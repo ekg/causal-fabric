@@ -1,0 +1,4903 @@
+{
+  "base_commit": "ea9e198",
+  "check_count": 12,
+  "checks": [
+    {
+      "detail": "ring/word-metric/duality/intrinsic coordinates declared; caps and startup search/fetch ids recorded",
+      "id": "C01",
+      "name": "declared conventions, caps, exact arithmetic, sources",
+      "passed": true
+    },
+    {
+      "detail": "28 rows n<=44 (3 not dividing n): ord(P_{2^A m})=2^A ord(P_m), ord(P_{2^A})=2^{A-1}, ord(P_n) odd for odd n, <S> cap <P> = {1}",
+      "id": "C02",
+      "name": "order recurrence and trivial intersection (R18CMR-02/03)",
+      "passed": true
+    },
+    {
+      "detail": "13 rows n=4..16: BFS matches D1(S^sP^j)=j+min(s,n-s); max D1=d-1+floor(n/2); D1>=rho; tau preserves G; gap=d-2j; max gap d-2",
+      "id": "C03",
+      "name": "exact radius-one word metric and duality gap (R18CMR-04/05)",
+      "passed": true
+    },
+    {
+      "detail": "28 rows n<=44: D_n=+-<2> (odd) and {1,n-1} (even); 56 image invariance checks phi_m(G)=G iff m in D_n, 0 failures",
+      "id": "C04",
+      "name": "good decimation set and decimation invariance (R18CMR-06)",
+      "passed": true
+    },
+    {
+      "detail": "15 rows n=2..16: unit part of semigroup equals G_n; sizes and max word lengths recorded; zero reachability and weight distribution",
+      "id": "C05",
+      "name": "full radius-one semigroup BFS (R18CMR-11)",
+      "passed": true
+    },
+    {
+      "detail": "9 gap rows n<=16: gap set {|d-2j|}, max gap d-2; exhaustive lambda equality 50168 cuts over 4 selected pairs at n=5,7, 0 mismatches",
+      "id": "C06",
+      "name": "matched pairs with differing minimal words (R18CMR-07)",
+      "passed": true
+    },
+    {
+      "detail": "22 Rule-150 rows n<=64: R_circ(P)=1, R_circ(Q)=R_tw(Q)=floor((n-1)/3)",
+      "id": "C07",
+      "name": "R_circ(Q)=R_tw(Q)=floor((n-1)/3) rows (R18CMR-08)",
+      "passed": true
+    },
+    {
+      "detail": "28 rows n<=44: even n D_circ(Q)=d-1; odd n D_circ(Q)=d-max_{a>=0}(2^a mod d); 0 failures (conditional on D_n)",
+      "id": "C08",
+      "name": "D_circ(Q_n) formula under D_n classification (R18CMR-12)",
+      "passed": true
+    },
+    {
+      "detail": "13 rows n=4..16 all units: chain R_tw<=R_circ<=R_circ_G<=D_circ and R_tw<=D_tw<=D_circ with 0 violations; conflict/penalty stats recorded",
+      "id": "C09",
+      "name": "intrinsic Aff(Z_n) census and chain (R18CMR-08/10)",
+      "passed": true
+    },
+    {
+      "detail": "11 Q_n rows: both layout conflicts and unreachable radius-optimal layouts observed; R_circ_G and word/radius penalties recorded",
+      "id": "C10",
+      "name": "Q_n layout tradeoff table (R18CMR-09)",
+      "passed": true
+    },
+    {
+      "detail": "8 register items O1-O8 and 6 open questions",
+      "id": "C11",
+      "name": "obstruction register and open questions (R18CMR-14)",
+      "passed": true
+    },
+    {
+      "detail": "AST scan of __init__.py, core.py, sections.py, run_all.py: 0 float literals, no forbidden or sibling imports",
+      "id": "C12",
+      "name": "discipline scan: no floats/RNG/clock/forbidden/sibling import",
+      "passed": true
+    }
+  ],
+  "conventions": {
+    "achievable_chain": "R_tw <= R_circ <= R_circ_G <= D_circ and R_tw <= D_tw <= D_circ (D_tw and R_circ are in general incomparable)",
+    "arithmetic": "Python int bit masks, math.gcd, extended Euclid over GF(2)[S], exact GF(2) cut ranks, exact integer enumeration",
+    "caps": {
+      "dcirc_q_formula_rows": {
+        "n_max": 44,
+        "n_min": 4
+      },
+      "full_semigroup_bfs": {
+        "n_max": 16,
+        "n_min": 2
+      },
+      "good_decimation": {
+        "n_max": 44,
+        "n_min": 4
+      },
+      "intrinsic_unit_census": {
+        "n_max": 16,
+        "n_min": 4
+      },
+      "lambda_exhaustive": {
+        "n": [
+          5,
+          7
+        ]
+      },
+      "matched_pair_gap": {
+        "n": [
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          13,
+          14,
+          16
+        ]
+      },
+      "order_intersection": {
+        "n_max": 44,
+        "n_min": 4
+      },
+      "qn_layout_table": {
+        "n": [
+          4,
+          5,
+          7,
+          8,
+          10,
+          11,
+          13,
+          14,
+          16,
+          17,
+          19
+        ]
+      },
+      "rule150_radius_rows": {
+        "n": [
+          5,
+          7,
+          8,
+          10,
+          11,
+          13,
+          14,
+          16,
+          17,
+          19,
+          23,
+          25,
+          29,
+          31,
+          32,
+          37,
+          41,
+          43,
+          47,
+          53,
+          59,
+          64
+        ]
+      },
+      "word_metric_bfs": {
+        "n_max": 16,
+        "n_min": 4
+      }
+    },
+    "complete_profile_B": "inherited graph-tensor complete labeled boundary profile B(T_p); duality-plus-flat-spectrum lemma used as committed text (R18CA-03, R18CAB-03) and cut-rank equality certified here",
+    "degeneracies": {
+      "n2": "P_2 = 1 (Rule 150 collapses to identity on the 2-ring)",
+      "n3": "P_3 = 1+S+S^2 = U is not a unit; 3|n",
+      "n4": "P_4 = Q_4 self-inverse; d_4 = 2; all matched pairs are self-pairs",
+      "n5": "Q_5 = phi_2^{-1}(P_5), same Aff orbit; R_circ = D_circ = 1 both sides",
+      "three_divides_n": "P_n not a unit; unit radius-one masks are shifts only"
+    },
+    "duality_involution": "tau(p) = rev(p^{-1}) = (rev p)^{-1}; on G_n (3 not dividing n): tau(S^s P^j) = S^s P^{-j}; tau fixes S and inverts P",
+    "good_decimation_set": "D_n = {m in U_n : phi_m(P_n) in G_n} = {m : phi_m(G_n) = G_n}",
+    "intrinsic_coordinates": {
+      "D_circ": "min_{m in U_n, phi_m p in G_n} D1(phi_m p) (tensor-orbit depth)",
+      "D_tw": "min_{m in U_n, phi_m p in G_n} j(phi_m p) (boundary-twist depth)",
+      "R_circ": "min_{m in U_n} rho(phi_m p) (untwisted tensor-orbit range)",
+      "R_circ_G": "min_{m in U_n, phi_m p in G_n} rho(phi_m p) (reachable-layout range)",
+      "R_tw": "min_{m in U_n, t in Z_n} rho(S^t phi_m p) = min_m ell(m supp p)//2",
+      "note": "D_circ and D_tw are minima over reachable layouts; R_circ and R_tw are support invariants defined for every mask"
+    },
+    "lane": "round18_ca_multirule",
+    "no_floats_no_rng_no_clock_no_sibling_import": true,
+    "prefix": "R18CMR-",
+    "radius_one_library_all": "all nonzero masks supported in {0,1,n-1}: 7 masks for n>=3, 3 masks for n=2 (declared full-semigroup generator library)",
+    "radius_one_unit_masks": "{1, S, S^{-1}} if 3|n; {1, S, S^{-1}, P_n} if 3 does not divide n; n>=4 (n=2 gives P_2=1; n=3 gives 1+S+S^2 non-unit)",
+    "ring": "R_n = GF(2)[S]/(S^n-1) = GF(2)[S]/(S^n+1), n>=2; bit e = coeff of S^e",
+    "rule150": "P_n = 1 + S + S^{-1}; unit iff 3 does not divide n",
+    "word_metric": "D1(p) = shortest word length of unit p in the radius-one unit masks"
+  },
+  "dcirc_formula": {
+    "all_ok": true,
+    "failures": [],
+    "hypothesis": "uses the good-decimation classification D_n = +-<2> (odd n) and D_n = {1,n-1} (even n), proved only as inclusions and certified exactly for n<=44; the all-n equality remains open",
+    "row_count": 28,
+    "rows": [
+      {
+        "D_circ_Q_actual": 1,
+        "D_circ_Q_predicted": 1,
+        "attaining_m": 1,
+        "d": 2,
+        "kind": "even: d-1",
+        "n": 4,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 1,
+        "D_circ_Q_predicted": 1,
+        "attaining_m": 2,
+        "d": 3,
+        "kind": "odd: d - max_{a>=0}(2^a mod d)",
+        "n": 5,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 3,
+        "D_circ_Q_predicted": 3,
+        "attaining_m": 3,
+        "d": 7,
+        "kind": "odd: d - max_{a>=0}(2^a mod d)",
+        "n": 7,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 3,
+        "D_circ_Q_predicted": 3,
+        "attaining_m": 1,
+        "d": 4,
+        "kind": "even: d-1",
+        "n": 8,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 5,
+        "D_circ_Q_predicted": 5,
+        "attaining_m": 1,
+        "d": 6,
+        "kind": "even: d-1",
+        "n": 10,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 15,
+        "D_circ_Q_predicted": 15,
+        "attaining_m": 5,
+        "d": 31,
+        "kind": "odd: d - max_{a>=0}(2^a mod d)",
+        "n": 11,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 5,
+        "D_circ_Q_predicted": 5,
+        "attaining_m": 3,
+        "d": 21,
+        "kind": "odd: d - max_{a>=0}(2^a mod d)",
+        "n": 13,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 13,
+        "D_circ_Q_predicted": 13,
+        "attaining_m": 1,
+        "d": 14,
+        "kind": "even: d-1",
+        "n": 14,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 7,
+        "D_circ_Q_predicted": 7,
+        "attaining_m": 1,
+        "d": 8,
+        "kind": "even: d-1",
+        "n": 16,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 7,
+        "D_circ_Q_predicted": 7,
+        "attaining_m": 8,
+        "d": 15,
+        "kind": "odd: d - max_{a>=0}(2^a mod d)",
+        "n": 17,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 255,
+        "D_circ_Q_predicted": 255,
+        "attaining_m": 9,
+        "d": 511,
+        "kind": "odd: d - max_{a>=0}(2^a mod d)",
+        "n": 19,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 11,
+        "D_circ_Q_predicted": 11,
+        "attaining_m": 1,
+        "d": 12,
+        "kind": "even: d-1",
+        "n": 20,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 61,
+        "D_circ_Q_predicted": 61,
+        "attaining_m": 1,
+        "d": 62,
+        "kind": "even: d-1",
+        "n": 22,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 1023,
+        "D_circ_Q_predicted": 1023,
+        "attaining_m": 11,
+        "d": 2047,
+        "kind": "odd: d - max_{a>=0}(2^a mod d)",
+        "n": 23,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 511,
+        "D_circ_Q_predicted": 511,
+        "attaining_m": 12,
+        "d": 1023,
+        "kind": "odd: d - max_{a>=0}(2^a mod d)",
+        "n": 25,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 41,
+        "D_circ_Q_predicted": 41,
+        "attaining_m": 1,
+        "d": 42,
+        "kind": "even: d-1",
+        "n": 26,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 27,
+        "D_circ_Q_predicted": 27,
+        "attaining_m": 1,
+        "d": 28,
+        "kind": "even: d-1",
+        "n": 28,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 8191,
+        "D_circ_Q_predicted": 8191,
+        "attaining_m": 14,
+        "d": 16383,
+        "kind": "odd: d - max_{a>=0}(2^a mod d)",
+        "n": 29,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 15,
+        "D_circ_Q_predicted": 15,
+        "attaining_m": 15,
+        "d": 31,
+        "kind": "odd: d - max_{a>=0}(2^a mod d)",
+        "n": 31,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 15,
+        "D_circ_Q_predicted": 15,
+        "attaining_m": 1,
+        "d": 16,
+        "kind": "even: d-1",
+        "n": 32,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 29,
+        "D_circ_Q_predicted": 29,
+        "attaining_m": 1,
+        "d": 30,
+        "kind": "even: d-1",
+        "n": 34,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 2047,
+        "D_circ_Q_predicted": 2047,
+        "attaining_m": 17,
+        "d": 4095,
+        "kind": "odd: d - max_{a>=0}(2^a mod d)",
+        "n": 35,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 12743,
+        "D_circ_Q_predicted": 12743,
+        "attaining_m": 7,
+        "d": 29127,
+        "kind": "odd: d - max_{a>=0}(2^a mod d)",
+        "n": 37,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 1021,
+        "D_circ_Q_predicted": 1021,
+        "attaining_m": 1,
+        "d": 1022,
+        "kind": "even: d-1",
+        "n": 38,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 23,
+        "D_circ_Q_predicted": 23,
+        "attaining_m": 1,
+        "d": 24,
+        "kind": "even: d-1",
+        "n": 40,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 511,
+        "D_circ_Q_predicted": 511,
+        "attaining_m": 20,
+        "d": 1023,
+        "kind": "odd: d - max_{a>=0}(2^a mod d)",
+        "n": 41,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 63,
+        "D_circ_Q_predicted": 63,
+        "attaining_m": 21,
+        "d": 127,
+        "kind": "odd: d - max_{a>=0}(2^a mod d)",
+        "n": 43,
+        "ok": true
+      },
+      {
+        "D_circ_Q_actual": 123,
+        "D_circ_Q_predicted": 123,
+        "attaining_m": 1,
+        "d": 124,
+        "kind": "even: d-1",
+        "n": 44,
+        "ok": true
+      }
+    ],
+    "status": "conditional theorem + certified rows n<=44",
+    "theorem": "R18CMR-12 (D_circ(Q_n) conditional on D_n classification)"
+  },
+  "decimation": {
+    "all_ok": true,
+    "failures": [],
+    "image_invariance_failures": [],
+    "image_invariance_ok": true,
+    "image_invariance_rows": 56,
+    "note": "D_n = {m : phi_m(G_n) = G_n}; translation and tau always preserve G_n, general decimation does not",
+    "row_count": 28,
+    "rows": [
+      {
+        "D_n": [
+          1,
+          3
+        ],
+        "d": 2,
+        "equal": true,
+        "kind": "even: {1,n-1}",
+        "n": 4,
+        "predicted": [
+          1,
+          3
+        ],
+        "size_D": 2
+      },
+      {
+        "D_n": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "d": 3,
+        "equal": true,
+        "kind": "odd: +-<2>",
+        "n": 5,
+        "predicted": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "size_D": 4
+      },
+      {
+        "D_n": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "d": 7,
+        "equal": true,
+        "kind": "odd: +-<2>",
+        "n": 7,
+        "predicted": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "size_D": 6
+      },
+      {
+        "D_n": [
+          1,
+          7
+        ],
+        "d": 4,
+        "equal": true,
+        "kind": "even: {1,n-1}",
+        "n": 8,
+        "predicted": [
+          1,
+          7
+        ],
+        "size_D": 2
+      },
+      {
+        "D_n": [
+          1,
+          9
+        ],
+        "d": 6,
+        "equal": true,
+        "kind": "even: {1,n-1}",
+        "n": 10,
+        "predicted": [
+          1,
+          9
+        ],
+        "size_D": 2
+      },
+      {
+        "D_n": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "d": 31,
+        "equal": true,
+        "kind": "odd: +-<2>",
+        "n": 11,
+        "predicted": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "size_D": 10
+      },
+      {
+        "D_n": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "d": 21,
+        "equal": true,
+        "kind": "odd: +-<2>",
+        "n": 13,
+        "predicted": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "size_D": 12
+      },
+      {
+        "D_n": [
+          1,
+          13
+        ],
+        "d": 14,
+        "equal": true,
+        "kind": "even: {1,n-1}",
+        "n": 14,
+        "predicted": [
+          1,
+          13
+        ],
+        "size_D": 2
+      },
+      {
+        "D_n": [
+          1,
+          15
+        ],
+        "d": 8,
+        "equal": true,
+        "kind": "even: {1,n-1}",
+        "n": 16,
+        "predicted": [
+          1,
+          15
+        ],
+        "size_D": 2
+      },
+      {
+        "D_n": [
+          1,
+          2,
+          4,
+          8,
+          9,
+          13,
+          15,
+          16
+        ],
+        "d": 15,
+        "equal": true,
+        "kind": "odd: +-<2>",
+        "n": 17,
+        "predicted": [
+          1,
+          2,
+          4,
+          8,
+          9,
+          13,
+          15,
+          16
+        ],
+        "size_D": 8
+      },
+      {
+        "D_n": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "d": 511,
+        "equal": true,
+        "kind": "odd: +-<2>",
+        "n": 19,
+        "predicted": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "size_D": 18
+      },
+      {
+        "D_n": [
+          1,
+          19
+        ],
+        "d": 12,
+        "equal": true,
+        "kind": "even: {1,n-1}",
+        "n": 20,
+        "predicted": [
+          1,
+          19
+        ],
+        "size_D": 2
+      },
+      {
+        "D_n": [
+          1,
+          21
+        ],
+        "d": 62,
+        "equal": true,
+        "kind": "even: {1,n-1}",
+        "n": 22,
+        "predicted": [
+          1,
+          21
+        ],
+        "size_D": 2
+      },
+      {
+        "D_n": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "d": 2047,
+        "equal": true,
+        "kind": "odd: +-<2>",
+        "n": 23,
+        "predicted": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "size_D": 22
+      },
+      {
+        "D_n": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24
+        ],
+        "d": 1023,
+        "equal": true,
+        "kind": "odd: +-<2>",
+        "n": 25,
+        "predicted": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          21,
+          22,
+          23,
+          24
+        ],
+        "size_D": 20
+      },
+      {
+        "D_n": [
+          1,
+          25
+        ],
+        "d": 42,
+        "equal": true,
+        "kind": "even: {1,n-1}",
+        "n": 26,
+        "predicted": [
+          1,
+          25
+        ],
+        "size_D": 2
+      },
+      {
+        "D_n": [
+          1,
+          27
+        ],
+        "d": 28,
+        "equal": true,
+        "kind": "even: {1,n-1}",
+        "n": 28,
+        "predicted": [
+          1,
+          27
+        ],
+        "size_D": 2
+      },
+      {
+        "D_n": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "d": 16383,
+        "equal": true,
+        "kind": "odd: +-<2>",
+        "n": 29,
+        "predicted": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "size_D": 28
+      },
+      {
+        "D_n": [
+          1,
+          2,
+          4,
+          8,
+          15,
+          16,
+          23,
+          27,
+          29,
+          30
+        ],
+        "d": 31,
+        "equal": true,
+        "kind": "odd: +-<2>",
+        "n": 31,
+        "predicted": [
+          1,
+          2,
+          4,
+          8,
+          15,
+          16,
+          23,
+          27,
+          29,
+          30
+        ],
+        "size_D": 10
+      },
+      {
+        "D_n": [
+          1,
+          31
+        ],
+        "d": 16,
+        "equal": true,
+        "kind": "even: {1,n-1}",
+        "n": 32,
+        "predicted": [
+          1,
+          31
+        ],
+        "size_D": 2
+      },
+      {
+        "D_n": [
+          1,
+          33
+        ],
+        "d": 30,
+        "equal": true,
+        "kind": "even: {1,n-1}",
+        "n": 34,
+        "predicted": [
+          1,
+          33
+        ],
+        "size_D": 2
+      },
+      {
+        "D_n": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          9,
+          11,
+          12,
+          13,
+          16,
+          17,
+          18,
+          19,
+          22,
+          23,
+          24,
+          26,
+          27,
+          29,
+          31,
+          32,
+          33,
+          34
+        ],
+        "d": 4095,
+        "equal": true,
+        "kind": "odd: +-<2>",
+        "n": 35,
+        "predicted": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          8,
+          9,
+          11,
+          12,
+          13,
+          16,
+          17,
+          18,
+          19,
+          22,
+          23,
+          24,
+          26,
+          27,
+          29,
+          31,
+          32,
+          33,
+          34
+        ],
+        "size_D": 24
+      },
+      {
+        "D_n": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "d": 29127,
+        "equal": true,
+        "kind": "odd: +-<2>",
+        "n": 37,
+        "predicted": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36
+        ],
+        "size_D": 36
+      },
+      {
+        "D_n": [
+          1,
+          37
+        ],
+        "d": 1022,
+        "equal": true,
+        "kind": "even: {1,n-1}",
+        "n": 38,
+        "predicted": [
+          1,
+          37
+        ],
+        "size_D": 2
+      },
+      {
+        "D_n": [
+          1,
+          39
+        ],
+        "d": 24,
+        "equal": true,
+        "kind": "even: {1,n-1}",
+        "n": 40,
+        "predicted": [
+          1,
+          39
+        ],
+        "size_D": 2
+      },
+      {
+        "D_n": [
+          1,
+          2,
+          4,
+          5,
+          8,
+          9,
+          10,
+          16,
+          18,
+          20,
+          21,
+          23,
+          25,
+          31,
+          32,
+          33,
+          36,
+          37,
+          39,
+          40
+        ],
+        "d": 1023,
+        "equal": true,
+        "kind": "odd: +-<2>",
+        "n": 41,
+        "predicted": [
+          1,
+          2,
+          4,
+          5,
+          8,
+          9,
+          10,
+          16,
+          18,
+          20,
+          21,
+          23,
+          25,
+          31,
+          32,
+          33,
+          36,
+          37,
+          39,
+          40
+        ],
+        "size_D": 20
+      },
+      {
+        "D_n": [
+          1,
+          2,
+          4,
+          8,
+          11,
+          16,
+          21,
+          22,
+          27,
+          32,
+          35,
+          39,
+          41,
+          42
+        ],
+        "d": 127,
+        "equal": true,
+        "kind": "odd: +-<2>",
+        "n": 43,
+        "predicted": [
+          1,
+          2,
+          4,
+          8,
+          11,
+          16,
+          21,
+          22,
+          27,
+          32,
+          35,
+          39,
+          41,
+          42
+        ],
+        "size_D": 14
+      },
+      {
+        "D_n": [
+          1,
+          43
+        ],
+        "d": 124,
+        "equal": true,
+        "kind": "even: {1,n-1}",
+        "n": 44,
+        "predicted": [
+          1,
+          43
+        ],
+        "size_D": 2
+      }
+    ],
+    "status": "proved inclusions + certified exact classification n<=44",
+    "theorem": "R18CMR-06 (good decimation set and decimation invariance)"
+  },
+  "discipline_scan": [
+    {
+      "file": "__init__.py",
+      "float_literals": 0,
+      "forbidden_imports": [],
+      "ok": true,
+      "sibling_imports": []
+    },
+    {
+      "file": "core.py",
+      "float_literals": 0,
+      "forbidden_imports": [],
+      "ok": true,
+      "sibling_imports": []
+    },
+    {
+      "file": "sections.py",
+      "float_literals": 0,
+      "forbidden_imports": [],
+      "ok": true,
+      "sibling_imports": []
+    },
+    {
+      "file": "run_all.py",
+      "float_literals": 0,
+      "forbidden_imports": [],
+      "ok": true,
+      "sibling_imports": []
+    }
+  ],
+  "failed_checks": [],
+  "intrinsic_census": {
+    "all_ok": true,
+    "failures": [],
+    "row_count": 13,
+    "rows": [
+      {
+        "D_circ_gt_D_tw_count": 6,
+        "R_circ_G_gt_R_circ_count": 0,
+        "R_circ_G_gt_R_circ_witness": null,
+        "chain_violations": {
+          "D_circ_lt_R_circ": 0,
+          "D_circ_lt_R_circ_G": 0,
+          "D_tw_gt_D_circ": 0,
+          "D_tw_lt_R_tw": 0,
+          "R_circ_G_gt_D_circ": 0,
+          "R_circ_gt_R_circ_G": 0
+        },
+        "conflict_count": 0,
+        "conflict_witness": null,
+        "dtw_vs_rcirc": {
+          "eq": 2,
+          "gt": 0,
+          "lt": 6
+        },
+        "max_radius_penalty": 0,
+        "max_radius_penalty_witness": null,
+        "max_word_penalty": 0,
+        "max_word_penalty_witness": null,
+        "n": 4,
+        "ok": true,
+        "orbit_reachable_count": 8,
+        "orbit_unreachable_count": 0,
+        "unit_count": 8
+      },
+      {
+        "D_circ_gt_D_tw_count": 12,
+        "R_circ_G_gt_R_circ_count": 0,
+        "R_circ_G_gt_R_circ_witness": null,
+        "chain_violations": {
+          "D_circ_lt_R_circ": 0,
+          "D_circ_lt_R_circ_G": 0,
+          "D_tw_gt_D_circ": 0,
+          "D_tw_lt_R_tw": 0,
+          "R_circ_G_gt_D_circ": 0,
+          "R_circ_gt_R_circ_G": 0
+        },
+        "conflict_count": 0,
+        "conflict_witness": null,
+        "dtw_vs_rcirc": {
+          "eq": 3,
+          "gt": 0,
+          "lt": 12
+        },
+        "max_radius_penalty": 0,
+        "max_radius_penalty_witness": null,
+        "max_word_penalty": 0,
+        "max_word_penalty_witness": null,
+        "n": 5,
+        "ok": true,
+        "orbit_reachable_count": 15,
+        "orbit_unreachable_count": 0,
+        "unit_count": 15
+      },
+      {
+        "D_circ_gt_D_tw_count": 5,
+        "R_circ_G_gt_R_circ_count": 0,
+        "R_circ_G_gt_R_circ_witness": null,
+        "chain_violations": {
+          "D_circ_lt_R_circ": 0,
+          "D_circ_lt_R_circ_G": 0,
+          "D_tw_gt_D_circ": 0,
+          "D_tw_lt_R_tw": 0,
+          "R_circ_G_gt_D_circ": 0,
+          "R_circ_gt_R_circ_G": 0
+        },
+        "conflict_count": 0,
+        "conflict_witness": null,
+        "dtw_vs_rcirc": {
+          "eq": 1,
+          "gt": 0,
+          "lt": 5
+        },
+        "max_radius_penalty": 0,
+        "max_radius_penalty_witness": null,
+        "max_word_penalty": 0,
+        "max_word_penalty_witness": null,
+        "n": 6,
+        "ok": true,
+        "orbit_reachable_count": 6,
+        "orbit_unreachable_count": 18,
+        "unit_count": 24
+      },
+      {
+        "D_circ_gt_D_tw_count": 42,
+        "R_circ_G_gt_R_circ_count": 0,
+        "R_circ_G_gt_R_circ_witness": null,
+        "chain_violations": {
+          "D_circ_lt_R_circ": 0,
+          "D_circ_lt_R_circ_G": 0,
+          "D_tw_gt_D_circ": 0,
+          "D_tw_lt_R_tw": 0,
+          "R_circ_G_gt_D_circ": 0,
+          "R_circ_gt_R_circ_G": 0
+        },
+        "conflict_count": 9,
+        "conflict_witness": {
+          "D_circ": 3,
+          "R_circ_G": 2,
+          "arg_D1": [
+            2,
+            5
+          ],
+          "arg_rho": [
+            3,
+            4
+          ],
+          "mask": 28
+        },
+        "dtw_vs_rcirc": {
+          "eq": 22,
+          "gt": 3,
+          "lt": 24
+        },
+        "max_radius_penalty": 1,
+        "max_radius_penalty_witness": {
+          "D_circ": 3,
+          "R_circ_G": 2,
+          "arg_D1_rho": [
+            3
+          ],
+          "mask": 28,
+          "penalty": 1
+        },
+        "max_word_penalty": 3,
+        "max_word_penalty_witness": {
+          "D_circ": 3,
+          "R_circ_G": 2,
+          "arg_rho_D1": [
+            6
+          ],
+          "mask": 28,
+          "penalty": 3
+        },
+        "n": 7,
+        "ok": true,
+        "orbit_reachable_count": 49,
+        "orbit_unreachable_count": 0,
+        "unit_count": 49
+      },
+      {
+        "D_circ_gt_D_tw_count": 42,
+        "R_circ_G_gt_R_circ_count": 2,
+        "R_circ_G_gt_R_circ_witness": {
+          "R_circ": 2,
+          "R_circ_G": 3,
+          "mask": 109
+        },
+        "chain_violations": {
+          "D_circ_lt_R_circ": 0,
+          "D_circ_lt_R_circ_G": 0,
+          "D_tw_gt_D_circ": 0,
+          "D_tw_lt_R_tw": 0,
+          "R_circ_G_gt_D_circ": 0,
+          "R_circ_gt_R_circ_G": 0
+        },
+        "conflict_count": 0,
+        "conflict_witness": null,
+        "dtw_vs_rcirc": {
+          "eq": 8,
+          "gt": 2,
+          "lt": 38
+        },
+        "max_radius_penalty": 0,
+        "max_radius_penalty_witness": null,
+        "max_word_penalty": 0,
+        "max_word_penalty_witness": null,
+        "n": 8,
+        "ok": true,
+        "orbit_reachable_count": 48,
+        "orbit_unreachable_count": 80,
+        "unit_count": 128
+      },
+      {
+        "D_circ_gt_D_tw_count": 8,
+        "R_circ_G_gt_R_circ_count": 0,
+        "R_circ_G_gt_R_circ_witness": null,
+        "chain_violations": {
+          "D_circ_lt_R_circ": 0,
+          "D_circ_lt_R_circ_G": 0,
+          "D_tw_gt_D_circ": 0,
+          "D_tw_lt_R_tw": 0,
+          "R_circ_G_gt_D_circ": 0,
+          "R_circ_gt_R_circ_G": 0
+        },
+        "conflict_count": 0,
+        "conflict_witness": null,
+        "dtw_vs_rcirc": {
+          "eq": 1,
+          "gt": 0,
+          "lt": 8
+        },
+        "max_radius_penalty": 0,
+        "max_radius_penalty_witness": null,
+        "max_word_penalty": 0,
+        "max_word_penalty_witness": null,
+        "n": 9,
+        "ok": true,
+        "orbit_reachable_count": 9,
+        "orbit_unreachable_count": 180,
+        "unit_count": 189
+      },
+      {
+        "D_circ_gt_D_tw_count": 81,
+        "R_circ_G_gt_R_circ_count": 2,
+        "R_circ_G_gt_R_circ_witness": {
+          "R_circ": 3,
+          "R_circ_G": 4,
+          "mask": 731
+        },
+        "chain_violations": {
+          "D_circ_lt_R_circ": 0,
+          "D_circ_lt_R_circ_G": 0,
+          "D_tw_gt_D_circ": 0,
+          "D_tw_lt_R_tw": 0,
+          "R_circ_G_gt_D_circ": 0,
+          "R_circ_gt_R_circ_G": 0
+        },
+        "conflict_count": 0,
+        "conflict_witness": null,
+        "dtw_vs_rcirc": {
+          "eq": 21,
+          "gt": 6,
+          "lt": 63
+        },
+        "max_radius_penalty": 0,
+        "max_radius_penalty_witness": null,
+        "max_word_penalty": 0,
+        "max_word_penalty_witness": null,
+        "n": 10,
+        "ok": true,
+        "orbit_reachable_count": 90,
+        "orbit_unreachable_count": 390,
+        "unit_count": 480
+      },
+      {
+        "D_circ_gt_D_tw_count": 310,
+        "R_circ_G_gt_R_circ_count": 0,
+        "R_circ_G_gt_R_circ_witness": null,
+        "chain_violations": {
+          "D_circ_lt_R_circ": 0,
+          "D_circ_lt_R_circ_G": 0,
+          "D_tw_gt_D_circ": 0,
+          "D_tw_lt_R_tw": 0,
+          "R_circ_G_gt_D_circ": 0,
+          "R_circ_gt_R_circ_G": 0
+        },
+        "conflict_count": 125,
+        "conflict_witness": {
+          "D_circ": 5,
+          "R_circ_G": 4,
+          "arg_D1": [
+            1,
+            5,
+            6,
+            10
+          ],
+          "arg_rho": [
+            3,
+            4,
+            7,
+            8
+          ],
+          "mask": 42
+        },
+        "dtw_vs_rcirc": {
+          "eq": 61,
+          "gt": 170,
+          "lt": 110
+        },
+        "max_radius_penalty": 1,
+        "max_radius_penalty_witness": {
+          "D_circ": 5,
+          "R_circ_G": 4,
+          "arg_D1_rho": [
+            5
+          ],
+          "mask": 42,
+          "penalty": 1
+        },
+        "max_word_penalty": 18,
+        "max_word_penalty_witness": {
+          "D_circ": 7,
+          "R_circ_G": 4,
+          "arg_rho_D1": [
+            25,
+            28
+          ],
+          "mask": 505,
+          "penalty": 18
+        },
+        "n": 11,
+        "ok": true,
+        "orbit_reachable_count": 341,
+        "orbit_unreachable_count": 682,
+        "unit_count": 1023
+      },
+      {
+        "D_circ_gt_D_tw_count": 11,
+        "R_circ_G_gt_R_circ_count": 0,
+        "R_circ_G_gt_R_circ_witness": null,
+        "chain_violations": {
+          "D_circ_lt_R_circ": 0,
+          "D_circ_lt_R_circ_G": 0,
+          "D_tw_gt_D_circ": 0,
+          "D_tw_lt_R_tw": 0,
+          "R_circ_G_gt_D_circ": 0,
+          "R_circ_gt_R_circ_G": 0
+        },
+        "conflict_count": 0,
+        "conflict_witness": null,
+        "dtw_vs_rcirc": {
+          "eq": 1,
+          "gt": 0,
+          "lt": 11
+        },
+        "max_radius_penalty": 0,
+        "max_radius_penalty_witness": null,
+        "max_word_penalty": 0,
+        "max_word_penalty_witness": null,
+        "n": 12,
+        "ok": true,
+        "orbit_reachable_count": 12,
+        "orbit_unreachable_count": 1524,
+        "unit_count": 1536
+      },
+      {
+        "D_circ_gt_D_tw_count": 252,
+        "R_circ_G_gt_R_circ_count": 0,
+        "R_circ_G_gt_R_circ_witness": null,
+        "chain_violations": {
+          "D_circ_lt_R_circ": 0,
+          "D_circ_lt_R_circ_G": 0,
+          "D_tw_gt_D_circ": 0,
+          "D_tw_lt_R_tw": 0,
+          "R_circ_G_gt_D_circ": 0,
+          "R_circ_gt_R_circ_G": 0
+        },
+        "conflict_count": 81,
+        "conflict_witness": {
+          "D_circ": 5,
+          "R_circ_G": 4,
+          "arg_D1": [
+            1,
+            12
+          ],
+          "arg_rho": [
+            3,
+            10
+          ],
+          "mask": 42
+        },
+        "dtw_vs_rcirc": {
+          "eq": 34,
+          "gt": 71,
+          "lt": 168
+        },
+        "max_radius_penalty": 1,
+        "max_radius_penalty_witness": {
+          "D_circ": 5,
+          "R_circ_G": 4,
+          "arg_D1_rho": [
+            5
+          ],
+          "mask": 42,
+          "penalty": 1
+        },
+        "max_word_penalty": 15,
+        "max_word_penalty_witness": {
+          "D_circ": 7,
+          "R_circ_G": 5,
+          "arg_rho_D1": [
+            22
+          ],
+          "mask": 2044,
+          "penalty": 15
+        },
+        "n": 13,
+        "ok": true,
+        "orbit_reachable_count": 273,
+        "orbit_unreachable_count": 3822,
+        "unit_count": 4095
+      },
+      {
+        "D_circ_gt_D_tw_count": 364,
+        "R_circ_G_gt_R_circ_count": 45,
+        "R_circ_G_gt_R_circ_witness": {
+          "R_circ": 5,
+          "R_circ_G": 6,
+          "mask": 107
+        },
+        "chain_violations": {
+          "D_circ_lt_R_circ": 0,
+          "D_circ_lt_R_circ_G": 0,
+          "D_tw_gt_D_circ": 0,
+          "D_tw_lt_R_tw": 0,
+          "R_circ_G_gt_D_circ": 0,
+          "R_circ_gt_R_circ_G": 0
+        },
+        "conflict_count": 9,
+        "conflict_witness": {
+          "D_circ": 6,
+          "R_circ_G": 4,
+          "arg_D1": [
+            5,
+            9
+          ],
+          "arg_rho": [
+            3,
+            11
+          ],
+          "mask": 336
+        },
+        "dtw_vs_rcirc": {
+          "eq": 58,
+          "gt": 150,
+          "lt": 184
+        },
+        "max_radius_penalty": 2,
+        "max_radius_penalty_witness": {
+          "D_circ": 6,
+          "R_circ_G": 4,
+          "arg_D1_rho": [
+            6
+          ],
+          "mask": 336,
+          "penalty": 2
+        },
+        "max_word_penalty": 6,
+        "max_word_penalty_witness": {
+          "D_circ": 6,
+          "R_circ_G": 4,
+          "arg_rho_D1": [
+            12
+          ],
+          "mask": 336,
+          "penalty": 6
+        },
+        "n": 14,
+        "ok": true,
+        "orbit_reachable_count": 392,
+        "orbit_unreachable_count": 5880,
+        "unit_count": 6272
+      },
+      {
+        "D_circ_gt_D_tw_count": 14,
+        "R_circ_G_gt_R_circ_count": 0,
+        "R_circ_G_gt_R_circ_witness": null,
+        "chain_violations": {
+          "D_circ_lt_R_circ": 0,
+          "D_circ_lt_R_circ_G": 0,
+          "D_tw_gt_D_circ": 0,
+          "D_tw_lt_R_tw": 0,
+          "R_circ_G_gt_D_circ": 0,
+          "R_circ_gt_R_circ_G": 0
+        },
+        "conflict_count": 0,
+        "conflict_witness": null,
+        "dtw_vs_rcirc": {
+          "eq": 1,
+          "gt": 0,
+          "lt": 14
+        },
+        "max_radius_penalty": 0,
+        "max_radius_penalty_witness": null,
+        "max_word_penalty": 0,
+        "max_word_penalty_witness": null,
+        "n": 15,
+        "ok": true,
+        "orbit_reachable_count": 15,
+        "orbit_unreachable_count": 10110,
+        "unit_count": 10125
+      },
+      {
+        "D_circ_gt_D_tw_count": 330,
+        "R_circ_G_gt_R_circ_count": 54,
+        "R_circ_G_gt_R_circ_witness": {
+          "R_circ": 4,
+          "R_circ_G": 6,
+          "mask": 112
+        },
+        "chain_violations": {
+          "D_circ_lt_R_circ": 0,
+          "D_circ_lt_R_circ_G": 0,
+          "D_tw_gt_D_circ": 0,
+          "D_tw_lt_R_tw": 0,
+          "R_circ_G_gt_D_circ": 0,
+          "R_circ_gt_R_circ_G": 0
+        },
+        "conflict_count": 0,
+        "conflict_witness": null,
+        "dtw_vs_rcirc": {
+          "eq": 28,
+          "gt": 22,
+          "lt": 302
+        },
+        "max_radius_penalty": 0,
+        "max_radius_penalty_witness": null,
+        "max_word_penalty": 0,
+        "max_word_penalty_witness": null,
+        "n": 16,
+        "ok": true,
+        "orbit_reachable_count": 352,
+        "orbit_unreachable_count": 32416,
+        "unit_count": 32768
+      }
+    ],
+    "scope": "all nonzero masks are tested for unit membership by exact extended Euclid; only units whose decimation orbit meets G_n have finite coordinates",
+    "status": "proved chain (analytic) + certified census (bounded n<=16)",
+    "theorem": "R18CMR-08/10 (intrinsic coordinates, chain, layout tradeoffs)"
+  },
+  "lane": "round18_ca_multirule",
+  "matched_pairs": {
+    "all_ok": true,
+    "failures": [],
+    "lambda_certificates": [
+      {
+        "all_ok": true,
+        "cuts": 1022,
+        "distinct_tensors": true,
+        "j": 1,
+        "mask_p": 19,
+        "mask_q": 13,
+        "mismatches": 0,
+        "n": 5,
+        "pair_kind": "P^1 vs P^2 (symmetric inverse pair)"
+      },
+      {
+        "all_ok": true,
+        "cuts": 16382,
+        "distinct_tensors": true,
+        "j": 1,
+        "mask_p": 67,
+        "mask_q": 91,
+        "mismatches": 0,
+        "n": 7,
+        "pair_kind": "P^1 vs P^6 (symmetric inverse pair)"
+      },
+      {
+        "all_ok": true,
+        "cuts": 16382,
+        "distinct_tensors": true,
+        "j": 2,
+        "mask_p": 37,
+        "mask_q": 103,
+        "mismatches": 0,
+        "n": 7,
+        "pair_kind": "P^2 vs P^5 (symmetric inverse pair)"
+      },
+      {
+        "all_ok": true,
+        "cuts": 16382,
+        "distinct_tensors": true,
+        "j": 3,
+        "mask_p": 61,
+        "mask_q": 25,
+        "mismatches": 0,
+        "n": 7,
+        "pair_kind": "P^3 vs P^4 (symmetric inverse pair)"
+      }
+    ],
+    "lambda_failures": [],
+    "lambda_total_cuts": 50168,
+    "lambda_total_mismatches": 0,
+    "row_count": 9,
+    "rows": [
+      {
+        "G_size": 8,
+        "d": 2,
+        "distinct_pairs": 0,
+        "expected_gap_values": [
+          0
+        ],
+        "gap_distribution": {
+          "0": 8
+        },
+        "gap_set_ok": true,
+        "gap_values": [
+          0
+        ],
+        "max_gap": 0,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 0,
+          "D1_tau_p": 0,
+          "p": 1,
+          "p_bin": "0001",
+          "tau_p": 1,
+          "tau_p_bin": "0001"
+        },
+        "n": 4,
+        "ok": true,
+        "pairs_with_unequal_D1": 0,
+        "rule150_pair_D1": [
+          1,
+          1
+        ],
+        "total_matched_pairs_in_G": 8
+      },
+      {
+        "G_size": 15,
+        "d": 3,
+        "distinct_pairs": 5,
+        "expected_gap_values": [
+          0,
+          1
+        ],
+        "gap_distribution": {
+          "0": 5,
+          "1": 5
+        },
+        "gap_set_ok": true,
+        "gap_values": [
+          0,
+          1
+        ],
+        "max_gap": 1,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 2,
+          "D1_tau_p": 3,
+          "p": 7,
+          "p_bin": "00111",
+          "tau_p": 26,
+          "tau_p_bin": "11010"
+        },
+        "n": 5,
+        "ok": true,
+        "pairs_with_unequal_D1": 5,
+        "rule150_pair_D1": [
+          1,
+          2
+        ],
+        "total_matched_pairs_in_G": 10
+      },
+      {
+        "G_size": 49,
+        "d": 7,
+        "distinct_pairs": 21,
+        "expected_gap_values": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "gap_distribution": {
+          "0": 7,
+          "1": 7,
+          "3": 7,
+          "5": 7
+        },
+        "gap_set_ok": true,
+        "gap_values": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "max_gap": 5,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 2,
+          "D1_tau_p": 7,
+          "p": 7,
+          "p_bin": "0000111",
+          "tau_p": 55,
+          "tau_p_bin": "0110111"
+        },
+        "n": 7,
+        "ok": true,
+        "pairs_with_unequal_D1": 21,
+        "rule150_pair_D1": [
+          1,
+          6
+        ],
+        "total_matched_pairs_in_G": 28
+      },
+      {
+        "G_size": 32,
+        "d": 4,
+        "distinct_pairs": 8,
+        "expected_gap_values": [
+          0,
+          2
+        ],
+        "gap_distribution": {
+          "0": 16,
+          "2": 8
+        },
+        "gap_set_ok": true,
+        "gap_values": [
+          0,
+          2
+        ],
+        "max_gap": 2,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 2,
+          "D1_tau_p": 4,
+          "p": 7,
+          "p_bin": "00000111",
+          "tau_p": 218,
+          "tau_p_bin": "11011010"
+        },
+        "n": 8,
+        "ok": true,
+        "pairs_with_unequal_D1": 8,
+        "rule150_pair_D1": [
+          1,
+          3
+        ],
+        "total_matched_pairs_in_G": 24
+      },
+      {
+        "G_size": 60,
+        "d": 6,
+        "distinct_pairs": 20,
+        "expected_gap_values": [
+          0,
+          2,
+          4
+        ],
+        "gap_distribution": {
+          "0": 20,
+          "2": 10,
+          "4": 10
+        },
+        "gap_set_ok": true,
+        "gap_values": [
+          0,
+          2,
+          4
+        ],
+        "max_gap": 4,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 2,
+          "D1_tau_p": 6,
+          "p": 7,
+          "p_bin": "0000000111",
+          "tau_p": 439,
+          "tau_p_bin": "0110110111"
+        },
+        "n": 10,
+        "ok": true,
+        "pairs_with_unequal_D1": 20,
+        "rule150_pair_D1": [
+          1,
+          5
+        ],
+        "total_matched_pairs_in_G": 40
+      },
+      {
+        "G_size": 341,
+        "d": 31,
+        "distinct_pairs": 165,
+        "expected_gap_values": [
+          0,
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29
+        ],
+        "gap_distribution": {
+          "0": 11,
+          "1": 11,
+          "11": 11,
+          "13": 11,
+          "15": 11,
+          "17": 11,
+          "19": 11,
+          "21": 11,
+          "23": 11,
+          "25": 11,
+          "27": 11,
+          "29": 11,
+          "3": 11,
+          "5": 11,
+          "7": 11,
+          "9": 11
+        },
+        "gap_set_ok": true,
+        "gap_values": [
+          0,
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19,
+          21,
+          23,
+          25,
+          27,
+          29
+        ],
+        "max_gap": 29,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 2,
+          "D1_tau_p": 31,
+          "p": 7,
+          "p_bin": "00000000111",
+          "tau_p": 1754,
+          "tau_p_bin": "11011011010"
+        },
+        "n": 11,
+        "ok": true,
+        "pairs_with_unequal_D1": 165,
+        "rule150_pair_D1": [
+          1,
+          30
+        ],
+        "total_matched_pairs_in_G": 176
+      },
+      {
+        "G_size": 273,
+        "d": 21,
+        "distinct_pairs": 130,
+        "expected_gap_values": [
+          0,
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19
+        ],
+        "gap_distribution": {
+          "0": 13,
+          "1": 13,
+          "11": 13,
+          "13": 13,
+          "15": 13,
+          "17": 13,
+          "19": 13,
+          "3": 13,
+          "5": 13,
+          "7": 13,
+          "9": 13
+        },
+        "gap_set_ok": true,
+        "gap_values": [
+          0,
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15,
+          17,
+          19
+        ],
+        "max_gap": 19,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 2,
+          "D1_tau_p": 21,
+          "p": 7,
+          "p_bin": "0000000000111",
+          "tau_p": 3511,
+          "tau_p_bin": "0110110110111"
+        },
+        "n": 13,
+        "ok": true,
+        "pairs_with_unequal_D1": 130,
+        "rule150_pair_D1": [
+          1,
+          20
+        ],
+        "total_matched_pairs_in_G": 143
+      },
+      {
+        "G_size": 196,
+        "d": 14,
+        "distinct_pairs": 84,
+        "expected_gap_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "gap_distribution": {
+          "0": 28,
+          "10": 14,
+          "12": 14,
+          "2": 14,
+          "4": 14,
+          "6": 14,
+          "8": 14
+        },
+        "gap_set_ok": true,
+        "gap_values": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+        ],
+        "max_gap": 12,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 2,
+          "D1_tau_p": 14,
+          "p": 7,
+          "p_bin": "00000000000111",
+          "tau_p": 14042,
+          "tau_p_bin": "11011011011010"
+        },
+        "n": 14,
+        "ok": true,
+        "pairs_with_unequal_D1": 84,
+        "rule150_pair_D1": [
+          1,
+          13
+        ],
+        "total_matched_pairs_in_G": 112
+      },
+      {
+        "G_size": 128,
+        "d": 8,
+        "distinct_pairs": 48,
+        "expected_gap_values": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "gap_distribution": {
+          "0": 32,
+          "2": 16,
+          "4": 16,
+          "6": 16
+        },
+        "gap_set_ok": true,
+        "gap_values": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "max_gap": 6,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 2,
+          "D1_tau_p": 8,
+          "p": 7,
+          "p_bin": "0000000000000111",
+          "tau_p": 28087,
+          "tau_p_bin": "0110110110110111"
+        },
+        "n": 16,
+        "ok": true,
+        "pairs_with_unequal_D1": 48,
+        "rule150_pair_D1": [
+          1,
+          7
+        ],
+        "total_matched_pairs_in_G": 80
+      }
+    ],
+    "status": "proved (analytic) + certified (bounded n<=16; lambda n=5,7)",
+    "theorem": "R18CMR-07 (matched pairs with differing minimal words)"
+  },
+  "obstructions": {
+    "open_questions": [
+      "Prove the good-decimation classification D_n=+-<2> (odd n) and D_n={1,n-1} (even n) for all n (currently proved inclusions plus exact certification n<=44).",
+      "Closed form for ord(P_n) for odd n (equivalently d_n) and hence for the anticlockwise gap d_n-2.",
+      "Exact D_circ(Q_n) for arbitrary n without assuming the D_n classification; closed form for R_circ_G(Q_n).",
+      "Asymptotic growth of the maximum layout word penalty and radius penalty over all units and over the Rule-150 family.",
+      "Whether the fixed-layout matched-pair word gap d_n-2 is maximal among all intrinsic coordinates on the same pair.",
+      "Nonlinear / partitioned multi-rule reachability and a layout-invariant causal separation theorem."
+    ],
+    "register": [
+      {
+        "id": "O1",
+        "kind": "proved no-go (reachability/duality)",
+        "statement": "tau(S^s P^j)=S^s P^{-j} fixes S and inverts P, hence preserves G_n and reachability; there is no mixed finite/infinite-D1 matched pair (both finite or both infinite) for every unit."
+      },
+      {
+        "id": "O2",
+        "kind": "proved negative (word metric asymmetry)",
+        "statement": "The radius-one word metric is not tau-invariant: for p=S^s P^j (1<=j<=d-1), D1(tau p)-D1(p)=d-2j independent of the shift s; maximum gap d-2 is attained at (P_n,Q_n) and at (S^sP_n,S^sQ_n)."
+      },
+      {
+        "id": "O3",
+        "kind": "proved no-go (3|n collapse)",
+        "statement": "If 3|n every radius-one unit mask is a shift, G_n=<S> of size n, and every non-monomial unit has D1=infinity at every depth; no non-monomial unit is reachable in any decimation."
+      },
+      {
+        "id": "O4",
+        "kind": "proved obstruction (reachability is not Aff-invariant)",
+        "statement": "Reachability is preserved by translations, by tau and by decimations m in D_n, but not by all Aff(Z_n): for even n the certified D_n={1,n-1} leaves radius-optimal decimations unreachable (R_circ_G > R_circ witnesses)."
+      },
+      {
+        "id": "O5",
+        "kind": "proved negative (layout conflict)",
+        "statement": "Radius-optimal and word-optimal reachable layouts can be disjoint: certified conflicts at n=7,11,13,14 (census) and n=7,11,13,19 (Q_n table); word penalty up to 18 in the n<=16 census and 224 for Q_19; radius penalty up to 3 for Q_19."
+      },
+      {
+        "id": "O6",
+        "kind": "proved chain + incomparability",
+        "statement": "R_tw <= R_circ <= R_circ_G <= D_circ and R_tw <= D_tw <= D_circ; D_tw and R_circ are incomparable (both D_tw<R_circ and D_tw>R_circ occur, e.g. at n=7,8,10,11)."
+      },
+      {
+        "id": "O7",
+        "kind": "honest negative / degeneracies",
+        "statement": "n=4: P_4=Q_4 self-inverse, 0 distinct pairs; n=5: Q_5 is a decimation of P_5 so intrinsic values tie at 1; n=2: P_2=1; for n=6,9,12,15 (3|n) no conflict or penalty occurs in the census."
+      },
+      {
+        "id": "O8",
+        "kind": "scope warning / non-claims",
+        "statement": "All intrinsic coordinates are static support/word invariants; no identification with causal complexity through B(T) is claimed, no nonlinear or partitioned matched pair is constructed, and no quantum, special-relativity, physical-spacetime or matrix-multiplication/omega>2 claim is made."
+      }
+    ]
+  },
+  "order_intersection": {
+    "all_ok": true,
+    "even_checks": 14,
+    "failures": [],
+    "max_n": 44,
+    "odd_checks": 14,
+    "row_count": 28,
+    "rows": [
+      {
+        "d": 2,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 2,
+        "n": 4,
+        "odd_n_d_odd": true,
+        "odd_part": 1,
+        "ok": true,
+        "predicted_d": 2,
+        "recurrence_ok": true,
+        "two_adic": 2
+      },
+      {
+        "d": 3,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 3,
+        "n": 5,
+        "odd_n_d_odd": true,
+        "odd_part": 5,
+        "ok": true,
+        "predicted_d": 3,
+        "recurrence_ok": true,
+        "two_adic": 0
+      },
+      {
+        "d": 7,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 7,
+        "n": 7,
+        "odd_n_d_odd": true,
+        "odd_part": 7,
+        "ok": true,
+        "predicted_d": 7,
+        "recurrence_ok": true,
+        "two_adic": 0
+      },
+      {
+        "d": 4,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 4,
+        "n": 8,
+        "odd_n_d_odd": true,
+        "odd_part": 1,
+        "ok": true,
+        "predicted_d": 4,
+        "recurrence_ok": true,
+        "two_adic": 3
+      },
+      {
+        "d": 6,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 6,
+        "n": 10,
+        "odd_n_d_odd": true,
+        "odd_part": 5,
+        "ok": true,
+        "predicted_d": 6,
+        "recurrence_ok": true,
+        "two_adic": 1
+      },
+      {
+        "d": 31,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 31,
+        "n": 11,
+        "odd_n_d_odd": true,
+        "odd_part": 11,
+        "ok": true,
+        "predicted_d": 31,
+        "recurrence_ok": true,
+        "two_adic": 0
+      },
+      {
+        "d": 21,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 21,
+        "n": 13,
+        "odd_n_d_odd": true,
+        "odd_part": 13,
+        "ok": true,
+        "predicted_d": 21,
+        "recurrence_ok": true,
+        "two_adic": 0
+      },
+      {
+        "d": 14,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 14,
+        "n": 14,
+        "odd_n_d_odd": true,
+        "odd_part": 7,
+        "ok": true,
+        "predicted_d": 14,
+        "recurrence_ok": true,
+        "two_adic": 1
+      },
+      {
+        "d": 8,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 8,
+        "n": 16,
+        "odd_n_d_odd": true,
+        "odd_part": 1,
+        "ok": true,
+        "predicted_d": 8,
+        "recurrence_ok": true,
+        "two_adic": 4
+      },
+      {
+        "d": 15,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 15,
+        "n": 17,
+        "odd_n_d_odd": true,
+        "odd_part": 17,
+        "ok": true,
+        "predicted_d": 15,
+        "recurrence_ok": true,
+        "two_adic": 0
+      },
+      {
+        "d": 511,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 511,
+        "n": 19,
+        "odd_n_d_odd": true,
+        "odd_part": 19,
+        "ok": true,
+        "predicted_d": 511,
+        "recurrence_ok": true,
+        "two_adic": 0
+      },
+      {
+        "d": 12,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 12,
+        "n": 20,
+        "odd_n_d_odd": true,
+        "odd_part": 5,
+        "ok": true,
+        "predicted_d": 12,
+        "recurrence_ok": true,
+        "two_adic": 2
+      },
+      {
+        "d": 62,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 62,
+        "n": 22,
+        "odd_n_d_odd": true,
+        "odd_part": 11,
+        "ok": true,
+        "predicted_d": 62,
+        "recurrence_ok": true,
+        "two_adic": 1
+      },
+      {
+        "d": 2047,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 2047,
+        "n": 23,
+        "odd_n_d_odd": true,
+        "odd_part": 23,
+        "ok": true,
+        "predicted_d": 2047,
+        "recurrence_ok": true,
+        "two_adic": 0
+      },
+      {
+        "d": 1023,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 1023,
+        "n": 25,
+        "odd_n_d_odd": true,
+        "odd_part": 25,
+        "ok": true,
+        "predicted_d": 1023,
+        "recurrence_ok": true,
+        "two_adic": 0
+      },
+      {
+        "d": 42,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 42,
+        "n": 26,
+        "odd_n_d_odd": true,
+        "odd_part": 13,
+        "ok": true,
+        "predicted_d": 42,
+        "recurrence_ok": true,
+        "two_adic": 1
+      },
+      {
+        "d": 28,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 28,
+        "n": 28,
+        "odd_n_d_odd": true,
+        "odd_part": 7,
+        "ok": true,
+        "predicted_d": 28,
+        "recurrence_ok": true,
+        "two_adic": 2
+      },
+      {
+        "d": 16383,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 16383,
+        "n": 29,
+        "odd_n_d_odd": true,
+        "odd_part": 29,
+        "ok": true,
+        "predicted_d": 16383,
+        "recurrence_ok": true,
+        "two_adic": 0
+      },
+      {
+        "d": 31,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 31,
+        "n": 31,
+        "odd_n_d_odd": true,
+        "odd_part": 31,
+        "ok": true,
+        "predicted_d": 31,
+        "recurrence_ok": true,
+        "two_adic": 0
+      },
+      {
+        "d": 16,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 16,
+        "n": 32,
+        "odd_n_d_odd": true,
+        "odd_part": 1,
+        "ok": true,
+        "predicted_d": 16,
+        "recurrence_ok": true,
+        "two_adic": 5
+      },
+      {
+        "d": 30,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 30,
+        "n": 34,
+        "odd_n_d_odd": true,
+        "odd_part": 17,
+        "ok": true,
+        "predicted_d": 30,
+        "recurrence_ok": true,
+        "two_adic": 1
+      },
+      {
+        "d": 4095,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 4095,
+        "n": 35,
+        "odd_n_d_odd": true,
+        "odd_part": 35,
+        "ok": true,
+        "predicted_d": 4095,
+        "recurrence_ok": true,
+        "two_adic": 0
+      },
+      {
+        "d": 29127,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 29127,
+        "n": 37,
+        "odd_n_d_odd": true,
+        "odd_part": 37,
+        "ok": true,
+        "predicted_d": 29127,
+        "recurrence_ok": true,
+        "two_adic": 0
+      },
+      {
+        "d": 1022,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 1022,
+        "n": 38,
+        "odd_n_d_odd": true,
+        "odd_part": 19,
+        "ok": true,
+        "predicted_d": 1022,
+        "recurrence_ok": true,
+        "two_adic": 1
+      },
+      {
+        "d": 24,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 24,
+        "n": 40,
+        "odd_n_d_odd": true,
+        "odd_part": 5,
+        "ok": true,
+        "predicted_d": 24,
+        "recurrence_ok": true,
+        "two_adic": 3
+      },
+      {
+        "d": 1023,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 1023,
+        "n": 41,
+        "odd_n_d_odd": true,
+        "odd_part": 41,
+        "ok": true,
+        "predicted_d": 1023,
+        "recurrence_ok": true,
+        "two_adic": 0
+      },
+      {
+        "d": 127,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 127,
+        "n": 43,
+        "odd_n_d_odd": true,
+        "odd_part": 43,
+        "ok": true,
+        "predicted_d": 127,
+        "recurrence_ok": true,
+        "two_adic": 0
+      },
+      {
+        "d": 124,
+        "intersection_trivial": true,
+        "min_k_P_power_shift": 124,
+        "n": 44,
+        "odd_n_d_odd": true,
+        "odd_part": 11,
+        "ok": true,
+        "predicted_d": 124,
+        "recurrence_ok": true,
+        "two_adic": 2
+      }
+    ],
+    "status": "proved (analytic) + certified (bounded n<=44)",
+    "theorem": "R18CMR-02/03 (order recurrence and trivial intersection)"
+  },
+  "owner": "round18-ca-multirule",
+  "prefix": "R18CMR-",
+  "round": 18,
+  "rule150_tables": {
+    "qn_all_ok": true,
+    "qn_failures": [],
+    "qn_row_count": 11,
+    "qn_rows": [
+      {
+        "D_circ": 1,
+        "D_tw": 1,
+        "R_circ": 1,
+        "R_circ_G": 1,
+        "R_tw": 1,
+        "all_reachable_layouts": [
+          {
+            "D1": 1,
+            "ell": 3,
+            "j": 1,
+            "m": 1,
+            "rho": 1,
+            "s": 0
+          },
+          {
+            "D1": 1,
+            "ell": 3,
+            "j": 1,
+            "m": 3,
+            "rho": 1,
+            "s": 0
+          }
+        ],
+        "arg_D_circ_reachable": [
+          {
+            "D1": 1,
+            "m": 1,
+            "rho": 1
+          },
+          {
+            "D1": 1,
+            "m": 3,
+            "rho": 1
+          }
+        ],
+        "arg_R_circ_G_reachable": [
+          {
+            "D1": 1,
+            "m": 1,
+            "rho": 1
+          },
+          {
+            "D1": 1,
+            "m": 3,
+            "rho": 1
+          }
+        ],
+        "arg_R_circ_all": [
+          {
+            "D1": 1,
+            "m": 1,
+            "reachable": true,
+            "rho": 1
+          },
+          {
+            "D1": 1,
+            "m": 3,
+            "reachable": true,
+            "rho": 1
+          }
+        ],
+        "common_optimal_layout": true,
+        "d": 2,
+        "n": 4,
+        "ok": true,
+        "radius_penalty_at_word_optimal": 0,
+        "standard_m1": {
+          "D1": 1,
+          "ell": 3,
+          "reachable": true,
+          "rho": 1
+        },
+        "word_penalty_at_radius_optimal": 0
+      },
+      {
+        "D_circ": 1,
+        "D_tw": 1,
+        "R_circ": 1,
+        "R_circ_G": 1,
+        "R_tw": 1,
+        "all_reachable_layouts": [
+          {
+            "D1": 2,
+            "ell": 4,
+            "j": 2,
+            "m": 1,
+            "rho": 2,
+            "s": 0
+          },
+          {
+            "D1": 1,
+            "ell": 3,
+            "j": 1,
+            "m": 2,
+            "rho": 1,
+            "s": 0
+          },
+          {
+            "D1": 1,
+            "ell": 3,
+            "j": 1,
+            "m": 3,
+            "rho": 1,
+            "s": 0
+          },
+          {
+            "D1": 2,
+            "ell": 4,
+            "j": 2,
+            "m": 4,
+            "rho": 2,
+            "s": 0
+          }
+        ],
+        "arg_D_circ_reachable": [
+          {
+            "D1": 1,
+            "m": 2,
+            "rho": 1
+          },
+          {
+            "D1": 1,
+            "m": 3,
+            "rho": 1
+          }
+        ],
+        "arg_R_circ_G_reachable": [
+          {
+            "D1": 1,
+            "m": 2,
+            "rho": 1
+          },
+          {
+            "D1": 1,
+            "m": 3,
+            "rho": 1
+          }
+        ],
+        "arg_R_circ_all": [
+          {
+            "D1": 1,
+            "m": 2,
+            "reachable": true,
+            "rho": 1
+          },
+          {
+            "D1": 1,
+            "m": 3,
+            "reachable": true,
+            "rho": 1
+          }
+        ],
+        "common_optimal_layout": true,
+        "d": 3,
+        "n": 5,
+        "ok": true,
+        "radius_penalty_at_word_optimal": 0,
+        "standard_m1": {
+          "D1": 2,
+          "ell": 4,
+          "reachable": true,
+          "rho": 2
+        },
+        "word_penalty_at_radius_optimal": 0
+      },
+      {
+        "D_circ": 3,
+        "D_tw": 3,
+        "R_circ": 2,
+        "R_circ_G": 2,
+        "R_tw": 2,
+        "all_reachable_layouts": [
+          {
+            "D1": 6,
+            "ell": 6,
+            "j": 6,
+            "m": 1,
+            "rho": 3,
+            "s": 0
+          },
+          {
+            "D1": 5,
+            "ell": 5,
+            "j": 5,
+            "m": 2,
+            "rho": 2,
+            "s": 0
+          },
+          {
+            "D1": 3,
+            "ell": 6,
+            "j": 3,
+            "m": 3,
+            "rho": 3,
+            "s": 0
+          },
+          {
+            "D1": 3,
+            "ell": 6,
+            "j": 3,
+            "m": 4,
+            "rho": 3,
+            "s": 0
+          },
+          {
+            "D1": 5,
+            "ell": 5,
+            "j": 5,
+            "m": 5,
+            "rho": 2,
+            "s": 0
+          },
+          {
+            "D1": 6,
+            "ell": 6,
+            "j": 6,
+            "m": 6,
+            "rho": 3,
+            "s": 0
+          }
+        ],
+        "arg_D_circ_reachable": [
+          {
+            "D1": 3,
+            "m": 3,
+            "rho": 3
+          },
+          {
+            "D1": 3,
+            "m": 4,
+            "rho": 3
+          }
+        ],
+        "arg_R_circ_G_reachable": [
+          {
+            "D1": 5,
+            "m": 2,
+            "rho": 2
+          },
+          {
+            "D1": 5,
+            "m": 5,
+            "rho": 2
+          }
+        ],
+        "arg_R_circ_all": [
+          {
+            "D1": 5,
+            "m": 2,
+            "reachable": true,
+            "rho": 2
+          },
+          {
+            "D1": 5,
+            "m": 5,
+            "reachable": true,
+            "rho": 2
+          }
+        ],
+        "common_optimal_layout": false,
+        "d": 7,
+        "n": 7,
+        "ok": true,
+        "radius_penalty_at_word_optimal": 1,
+        "standard_m1": {
+          "D1": 6,
+          "ell": 6,
+          "reachable": true,
+          "rho": 3
+        },
+        "word_penalty_at_radius_optimal": 2
+      },
+      {
+        "D_circ": 3,
+        "D_tw": 3,
+        "R_circ": 2,
+        "R_circ_G": 3,
+        "R_tw": 2,
+        "all_reachable_layouts": [
+          {
+            "D1": 3,
+            "ell": 7,
+            "j": 3,
+            "m": 1,
+            "rho": 3,
+            "s": 0
+          },
+          {
+            "D1": 3,
+            "ell": 7,
+            "j": 3,
+            "m": 7,
+            "rho": 3,
+            "s": 0
+          }
+        ],
+        "arg_D_circ_reachable": [
+          {
+            "D1": 3,
+            "m": 1,
+            "rho": 3
+          },
+          {
+            "D1": 3,
+            "m": 7,
+            "rho": 3
+          }
+        ],
+        "arg_R_circ_G_reachable": [
+          {
+            "D1": 3,
+            "m": 1,
+            "rho": 3
+          },
+          {
+            "D1": 3,
+            "m": 7,
+            "rho": 3
+          }
+        ],
+        "arg_R_circ_all": [
+          {
+            "D1": null,
+            "m": 3,
+            "reachable": false,
+            "rho": 2
+          },
+          {
+            "D1": null,
+            "m": 5,
+            "reachable": false,
+            "rho": 2
+          }
+        ],
+        "common_optimal_layout": true,
+        "d": 4,
+        "n": 8,
+        "ok": true,
+        "radius_penalty_at_word_optimal": 0,
+        "standard_m1": {
+          "D1": 3,
+          "ell": 7,
+          "reachable": true,
+          "rho": 3
+        },
+        "word_penalty_at_radius_optimal": 0
+      },
+      {
+        "D_circ": 5,
+        "D_tw": 5,
+        "R_circ": 3,
+        "R_circ_G": 4,
+        "R_tw": 3,
+        "all_reachable_layouts": [
+          {
+            "D1": 5,
+            "ell": 9,
+            "j": 5,
+            "m": 1,
+            "rho": 4,
+            "s": 0
+          },
+          {
+            "D1": 5,
+            "ell": 9,
+            "j": 5,
+            "m": 9,
+            "rho": 4,
+            "s": 0
+          }
+        ],
+        "arg_D_circ_reachable": [
+          {
+            "D1": 5,
+            "m": 1,
+            "rho": 4
+          },
+          {
+            "D1": 5,
+            "m": 9,
+            "rho": 4
+          }
+        ],
+        "arg_R_circ_G_reachable": [
+          {
+            "D1": 5,
+            "m": 1,
+            "rho": 4
+          },
+          {
+            "D1": 5,
+            "m": 9,
+            "rho": 4
+          }
+        ],
+        "arg_R_circ_all": [
+          {
+            "D1": null,
+            "m": 3,
+            "reachable": false,
+            "rho": 3
+          },
+          {
+            "D1": null,
+            "m": 7,
+            "reachable": false,
+            "rho": 3
+          }
+        ],
+        "common_optimal_layout": true,
+        "d": 6,
+        "n": 10,
+        "ok": true,
+        "radius_penalty_at_word_optimal": 0,
+        "standard_m1": {
+          "D1": 5,
+          "ell": 9,
+          "reachable": true,
+          "rho": 4
+        },
+        "word_penalty_at_radius_optimal": 0
+      },
+      {
+        "D_circ": 15,
+        "D_tw": 15,
+        "R_circ": 3,
+        "R_circ_G": 3,
+        "R_tw": 3,
+        "all_reachable_layouts": [
+          {
+            "D1": 30,
+            "ell": 10,
+            "j": 30,
+            "m": 1,
+            "rho": 5,
+            "s": 0
+          },
+          {
+            "D1": 29,
+            "ell": 9,
+            "j": 29,
+            "m": 2,
+            "rho": 5,
+            "s": 0
+          },
+          {
+            "D1": 23,
+            "ell": 10,
+            "j": 23,
+            "m": 3,
+            "rho": 5,
+            "s": 0
+          },
+          {
+            "D1": 27,
+            "ell": 7,
+            "j": 27,
+            "m": 4,
+            "rho": 3,
+            "s": 0
+          },
+          {
+            "D1": 15,
+            "ell": 9,
+            "j": 15,
+            "m": 5,
+            "rho": 4,
+            "s": 0
+          },
+          {
+            "D1": 15,
+            "ell": 9,
+            "j": 15,
+            "m": 6,
+            "rho": 4,
+            "s": 0
+          },
+          {
+            "D1": 27,
+            "ell": 7,
+            "j": 27,
+            "m": 7,
+            "rho": 3,
+            "s": 0
+          },
+          {
+            "D1": 23,
+            "ell": 10,
+            "j": 23,
+            "m": 8,
+            "rho": 5,
+            "s": 0
+          },
+          {
+            "D1": 29,
+            "ell": 9,
+            "j": 29,
+            "m": 9,
+            "rho": 5,
+            "s": 0
+          },
+          {
+            "D1": 30,
+            "ell": 10,
+            "j": 30,
+            "m": 10,
+            "rho": 5,
+            "s": 0
+          }
+        ],
+        "arg_D_circ_reachable": [
+          {
+            "D1": 15,
+            "m": 5,
+            "rho": 4
+          },
+          {
+            "D1": 15,
+            "m": 6,
+            "rho": 4
+          }
+        ],
+        "arg_R_circ_G_reachable": [
+          {
+            "D1": 27,
+            "m": 4,
+            "rho": 3
+          },
+          {
+            "D1": 27,
+            "m": 7,
+            "rho": 3
+          }
+        ],
+        "arg_R_circ_all": [
+          {
+            "D1": 27,
+            "m": 4,
+            "reachable": true,
+            "rho": 3
+          },
+          {
+            "D1": 27,
+            "m": 7,
+            "reachable": true,
+            "rho": 3
+          }
+        ],
+        "common_optimal_layout": false,
+        "d": 31,
+        "n": 11,
+        "ok": true,
+        "radius_penalty_at_word_optimal": 1,
+        "standard_m1": {
+          "D1": 30,
+          "ell": 10,
+          "reachable": true,
+          "rho": 5
+        },
+        "word_penalty_at_radius_optimal": 12
+      },
+      {
+        "D_circ": 5,
+        "D_tw": 5,
+        "R_circ": 4,
+        "R_circ_G": 4,
+        "R_tw": 4,
+        "all_reachable_layouts": [
+          {
+            "D1": 20,
+            "ell": 12,
+            "j": 20,
+            "m": 1,
+            "rho": 6,
+            "s": 0
+          },
+          {
+            "D1": 19,
+            "ell": 11,
+            "j": 19,
+            "m": 2,
+            "rho": 6,
+            "s": 0
+          },
+          {
+            "D1": 5,
+            "ell": 11,
+            "j": 5,
+            "m": 3,
+            "rho": 5,
+            "s": 0
+          },
+          {
+            "D1": 17,
+            "ell": 9,
+            "j": 17,
+            "m": 4,
+            "rho": 4,
+            "s": 0
+          },
+          {
+            "D1": 13,
+            "ell": 12,
+            "j": 13,
+            "m": 5,
+            "rho": 6,
+            "s": 0
+          },
+          {
+            "D1": 10,
+            "ell": 12,
+            "j": 10,
+            "m": 6,
+            "rho": 6,
+            "s": 0
+          },
+          {
+            "D1": 10,
+            "ell": 12,
+            "j": 10,
+            "m": 7,
+            "rho": 6,
+            "s": 0
+          },
+          {
+            "D1": 13,
+            "ell": 12,
+            "j": 13,
+            "m": 8,
+            "rho": 6,
+            "s": 0
+          },
+          {
+            "D1": 17,
+            "ell": 9,
+            "j": 17,
+            "m": 9,
+            "rho": 4,
+            "s": 0
+          },
+          {
+            "D1": 5,
+            "ell": 11,
+            "j": 5,
+            "m": 10,
+            "rho": 5,
+            "s": 0
+          },
+          {
+            "D1": 19,
+            "ell": 11,
+            "j": 19,
+            "m": 11,
+            "rho": 6,
+            "s": 0
+          },
+          {
+            "D1": 20,
+            "ell": 12,
+            "j": 20,
+            "m": 12,
+            "rho": 6,
+            "s": 0
+          }
+        ],
+        "arg_D_circ_reachable": [
+          {
+            "D1": 5,
+            "m": 3,
+            "rho": 5
+          },
+          {
+            "D1": 5,
+            "m": 10,
+            "rho": 5
+          }
+        ],
+        "arg_R_circ_G_reachable": [
+          {
+            "D1": 17,
+            "m": 4,
+            "rho": 4
+          },
+          {
+            "D1": 17,
+            "m": 9,
+            "rho": 4
+          }
+        ],
+        "arg_R_circ_all": [
+          {
+            "D1": 17,
+            "m": 4,
+            "reachable": true,
+            "rho": 4
+          },
+          {
+            "D1": 17,
+            "m": 9,
+            "reachable": true,
+            "rho": 4
+          }
+        ],
+        "common_optimal_layout": false,
+        "d": 21,
+        "n": 13,
+        "ok": true,
+        "radius_penalty_at_word_optimal": 1,
+        "standard_m1": {
+          "D1": 20,
+          "ell": 12,
+          "reachable": true,
+          "rho": 6
+        },
+        "word_penalty_at_radius_optimal": 12
+      },
+      {
+        "D_circ": 13,
+        "D_tw": 13,
+        "R_circ": 4,
+        "R_circ_G": 6,
+        "R_tw": 4,
+        "all_reachable_layouts": [
+          {
+            "D1": 13,
+            "ell": 13,
+            "j": 13,
+            "m": 1,
+            "rho": 6,
+            "s": 0
+          },
+          {
+            "D1": 13,
+            "ell": 13,
+            "j": 13,
+            "m": 13,
+            "rho": 6,
+            "s": 0
+          }
+        ],
+        "arg_D_circ_reachable": [
+          {
+            "D1": 13,
+            "m": 1,
+            "rho": 6
+          },
+          {
+            "D1": 13,
+            "m": 13,
+            "rho": 6
+          }
+        ],
+        "arg_R_circ_G_reachable": [
+          {
+            "D1": 13,
+            "m": 1,
+            "rho": 6
+          },
+          {
+            "D1": 13,
+            "m": 13,
+            "rho": 6
+          }
+        ],
+        "arg_R_circ_all": [
+          {
+            "D1": null,
+            "m": 5,
+            "reachable": false,
+            "rho": 4
+          },
+          {
+            "D1": null,
+            "m": 9,
+            "reachable": false,
+            "rho": 4
+          }
+        ],
+        "common_optimal_layout": true,
+        "d": 14,
+        "n": 14,
+        "ok": true,
+        "radius_penalty_at_word_optimal": 0,
+        "standard_m1": {
+          "D1": 13,
+          "ell": 13,
+          "reachable": true,
+          "rho": 6
+        },
+        "word_penalty_at_radius_optimal": 0
+      },
+      {
+        "D_circ": 7,
+        "D_tw": 7,
+        "R_circ": 5,
+        "R_circ_G": 7,
+        "R_tw": 5,
+        "all_reachable_layouts": [
+          {
+            "D1": 7,
+            "ell": 15,
+            "j": 7,
+            "m": 1,
+            "rho": 7,
+            "s": 0
+          },
+          {
+            "D1": 7,
+            "ell": 15,
+            "j": 7,
+            "m": 15,
+            "rho": 7,
+            "s": 0
+          }
+        ],
+        "arg_D_circ_reachable": [
+          {
+            "D1": 7,
+            "m": 1,
+            "rho": 7
+          },
+          {
+            "D1": 7,
+            "m": 15,
+            "rho": 7
+          }
+        ],
+        "arg_R_circ_G_reachable": [
+          {
+            "D1": 7,
+            "m": 1,
+            "rho": 7
+          },
+          {
+            "D1": 7,
+            "m": 15,
+            "rho": 7
+          }
+        ],
+        "arg_R_circ_all": [
+          {
+            "D1": null,
+            "m": 5,
+            "reachable": false,
+            "rho": 5
+          },
+          {
+            "D1": null,
+            "m": 11,
+            "reachable": false,
+            "rho": 5
+          }
+        ],
+        "common_optimal_layout": true,
+        "d": 8,
+        "n": 16,
+        "ok": true,
+        "radius_penalty_at_word_optimal": 0,
+        "standard_m1": {
+          "D1": 7,
+          "ell": 15,
+          "reachable": true,
+          "rho": 7
+        },
+        "word_penalty_at_radius_optimal": 0
+      },
+      {
+        "D_circ": 7,
+        "D_tw": 7,
+        "R_circ": 5,
+        "R_circ_G": 7,
+        "R_tw": 5,
+        "all_reachable_layouts": [
+          {
+            "D1": 14,
+            "ell": 16,
+            "j": 14,
+            "m": 1,
+            "rho": 8,
+            "s": 0
+          },
+          {
+            "D1": 13,
+            "ell": 15,
+            "j": 13,
+            "m": 2,
+            "rho": 7,
+            "s": 0
+          },
+          {
+            "D1": 11,
+            "ell": 16,
+            "j": 11,
+            "m": 4,
+            "rho": 8,
+            "s": 0
+          },
+          {
+            "D1": 7,
+            "ell": 15,
+            "j": 7,
+            "m": 8,
+            "rho": 7,
+            "s": 0
+          },
+          {
+            "D1": 7,
+            "ell": 15,
+            "j": 7,
+            "m": 9,
+            "rho": 7,
+            "s": 0
+          },
+          {
+            "D1": 11,
+            "ell": 16,
+            "j": 11,
+            "m": 13,
+            "rho": 8,
+            "s": 0
+          },
+          {
+            "D1": 13,
+            "ell": 15,
+            "j": 13,
+            "m": 15,
+            "rho": 7,
+            "s": 0
+          },
+          {
+            "D1": 14,
+            "ell": 16,
+            "j": 14,
+            "m": 16,
+            "rho": 8,
+            "s": 0
+          }
+        ],
+        "arg_D_circ_reachable": [
+          {
+            "D1": 7,
+            "m": 8,
+            "rho": 7
+          },
+          {
+            "D1": 7,
+            "m": 9,
+            "rho": 7
+          }
+        ],
+        "arg_R_circ_G_reachable": [
+          {
+            "D1": 13,
+            "m": 2,
+            "rho": 7
+          },
+          {
+            "D1": 7,
+            "m": 8,
+            "rho": 7
+          },
+          {
+            "D1": 7,
+            "m": 9,
+            "rho": 7
+          },
+          {
+            "D1": 13,
+            "m": 15,
+            "rho": 7
+          }
+        ],
+        "arg_R_circ_all": [
+          {
+            "D1": null,
+            "m": 6,
+            "reachable": false,
+            "rho": 5
+          },
+          {
+            "D1": null,
+            "m": 11,
+            "reachable": false,
+            "rho": 5
+          }
+        ],
+        "common_optimal_layout": true,
+        "d": 15,
+        "n": 17,
+        "ok": true,
+        "radius_penalty_at_word_optimal": 0,
+        "standard_m1": {
+          "D1": 14,
+          "ell": 16,
+          "reachable": true,
+          "rho": 8
+        },
+        "word_penalty_at_radius_optimal": 0
+      },
+      {
+        "D_circ": 255,
+        "D_tw": 255,
+        "R_circ": 6,
+        "R_circ_G": 6,
+        "R_tw": 6,
+        "all_reachable_layouts": [
+          {
+            "D1": 510,
+            "ell": 18,
+            "j": 510,
+            "m": 1,
+            "rho": 9,
+            "s": 0
+          },
+          {
+            "D1": 509,
+            "ell": 17,
+            "j": 509,
+            "m": 2,
+            "rho": 8,
+            "s": 0
+          },
+          {
+            "D1": 495,
+            "ell": 16,
+            "j": 495,
+            "m": 3,
+            "rho": 9,
+            "s": 0
+          },
+          {
+            "D1": 507,
+            "ell": 18,
+            "j": 507,
+            "m": 4,
+            "rho": 9,
+            "s": 0
+          },
+          {
+            "D1": 383,
+            "ell": 17,
+            "j": 383,
+            "m": 5,
+            "rho": 8,
+            "s": 0
+          },
+          {
+            "D1": 479,
+            "ell": 13,
+            "j": 479,
+            "m": 6,
+            "rho": 6,
+            "s": 0
+          },
+          {
+            "D1": 447,
+            "ell": 18,
+            "j": 447,
+            "m": 7,
+            "rho": 9,
+            "s": 0
+          },
+          {
+            "D1": 503,
+            "ell": 17,
+            "j": 503,
+            "m": 8,
+            "rho": 9,
+            "s": 0
+          },
+          {
+            "D1": 255,
+            "ell": 18,
+            "j": 255,
+            "m": 9,
+            "rho": 9,
+            "s": 0
+          },
+          {
+            "D1": 255,
+            "ell": 18,
+            "j": 255,
+            "m": 10,
+            "rho": 9,
+            "s": 0
+          },
+          {
+            "D1": 503,
+            "ell": 17,
+            "j": 503,
+            "m": 11,
+            "rho": 9,
+            "s": 0
+          },
+          {
+            "D1": 447,
+            "ell": 18,
+            "j": 447,
+            "m": 12,
+            "rho": 9,
+            "s": 0
+          },
+          {
+            "D1": 479,
+            "ell": 13,
+            "j": 479,
+            "m": 13,
+            "rho": 6,
+            "s": 0
+          },
+          {
+            "D1": 383,
+            "ell": 17,
+            "j": 383,
+            "m": 14,
+            "rho": 8,
+            "s": 0
+          },
+          {
+            "D1": 507,
+            "ell": 18,
+            "j": 507,
+            "m": 15,
+            "rho": 9,
+            "s": 0
+          },
+          {
+            "D1": 495,
+            "ell": 16,
+            "j": 495,
+            "m": 16,
+            "rho": 9,
+            "s": 0
+          },
+          {
+            "D1": 509,
+            "ell": 17,
+            "j": 509,
+            "m": 17,
+            "rho": 8,
+            "s": 0
+          },
+          {
+            "D1": 510,
+            "ell": 18,
+            "j": 510,
+            "m": 18,
+            "rho": 9,
+            "s": 0
+          }
+        ],
+        "arg_D_circ_reachable": [
+          {
+            "D1": 255,
+            "m": 9,
+            "rho": 9
+          },
+          {
+            "D1": 255,
+            "m": 10,
+            "rho": 9
+          }
+        ],
+        "arg_R_circ_G_reachable": [
+          {
+            "D1": 479,
+            "m": 6,
+            "rho": 6
+          },
+          {
+            "D1": 479,
+            "m": 13,
+            "rho": 6
+          }
+        ],
+        "arg_R_circ_all": [
+          {
+            "D1": 479,
+            "m": 6,
+            "reachable": true,
+            "rho": 6
+          },
+          {
+            "D1": 479,
+            "m": 13,
+            "reachable": true,
+            "rho": 6
+          }
+        ],
+        "common_optimal_layout": false,
+        "d": 511,
+        "n": 19,
+        "ok": true,
+        "radius_penalty_at_word_optimal": 3,
+        "standard_m1": {
+          "D1": 510,
+          "ell": 18,
+          "reachable": true,
+          "rho": 9
+        },
+        "word_penalty_at_radius_optimal": 224
+      }
+    ],
+    "radius_all_ok": true,
+    "radius_failures": [],
+    "radius_row_count": 22,
+    "radius_rows": [
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 1,
+        "R_tw_Q": 1,
+        "n": 5,
+        "ok": true,
+        "predicted": 1
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 2,
+        "R_tw_Q": 2,
+        "n": 7,
+        "ok": true,
+        "predicted": 2
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 2,
+        "R_tw_Q": 2,
+        "n": 8,
+        "ok": true,
+        "predicted": 2
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 3,
+        "R_tw_Q": 3,
+        "n": 10,
+        "ok": true,
+        "predicted": 3
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 3,
+        "R_tw_Q": 3,
+        "n": 11,
+        "ok": true,
+        "predicted": 3
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 4,
+        "R_tw_Q": 4,
+        "n": 13,
+        "ok": true,
+        "predicted": 4
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 4,
+        "R_tw_Q": 4,
+        "n": 14,
+        "ok": true,
+        "predicted": 4
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 5,
+        "R_tw_Q": 5,
+        "n": 16,
+        "ok": true,
+        "predicted": 5
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 5,
+        "R_tw_Q": 5,
+        "n": 17,
+        "ok": true,
+        "predicted": 5
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 6,
+        "R_tw_Q": 6,
+        "n": 19,
+        "ok": true,
+        "predicted": 6
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 7,
+        "R_tw_Q": 7,
+        "n": 23,
+        "ok": true,
+        "predicted": 7
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 8,
+        "R_tw_Q": 8,
+        "n": 25,
+        "ok": true,
+        "predicted": 8
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 9,
+        "R_tw_Q": 9,
+        "n": 29,
+        "ok": true,
+        "predicted": 9
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 10,
+        "R_tw_Q": 10,
+        "n": 31,
+        "ok": true,
+        "predicted": 10
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 10,
+        "R_tw_Q": 10,
+        "n": 32,
+        "ok": true,
+        "predicted": 10
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 12,
+        "R_tw_Q": 12,
+        "n": 37,
+        "ok": true,
+        "predicted": 12
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 13,
+        "R_tw_Q": 13,
+        "n": 41,
+        "ok": true,
+        "predicted": 13
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 14,
+        "R_tw_Q": 14,
+        "n": 43,
+        "ok": true,
+        "predicted": 14
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 15,
+        "R_tw_Q": 15,
+        "n": 47,
+        "ok": true,
+        "predicted": 15
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 17,
+        "R_tw_Q": 17,
+        "n": 53,
+        "ok": true,
+        "predicted": 17
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 19,
+        "R_tw_Q": 19,
+        "n": 59,
+        "ok": true,
+        "predicted": 19
+      },
+      {
+        "R_circ_P": 1,
+        "R_circ_Q": 21,
+        "R_tw_Q": 21,
+        "n": 64,
+        "ok": true,
+        "predicted": 21
+      }
+    ],
+    "theorem": "R18CMR-08/09/12 (R_circ(Q)=floor((n-1)/3), Q_n layout table)"
+  },
+  "semigroup": {
+    "all_ok": true,
+    "committed_cross_check": "semigroup_size and max_word for n<=13 match the committed R18CAB-03 table when the declared generator library is the 7 nonzero radius-one masks; values n=14,15,16 are new",
+    "failures": [],
+    "row_count": 15,
+    "rows": [
+      {
+        "G_size": 2,
+        "library_size": 3,
+        "max_word": 2,
+        "max_word_witness": 0,
+        "max_word_witness_bin": "00",
+        "n": 2,
+        "ok": true,
+        "semigroup_size": 4,
+        "size_if_zero_generator_added": 4,
+        "unit_part_matches_G": true,
+        "unit_reachable": 2,
+        "weight_distribution": {
+          "0": 1,
+          "1": 2,
+          "2": 1
+        },
+        "zero_reachable_from_nonzero": true
+      },
+      {
+        "G_size": 3,
+        "library_size": 7,
+        "max_word": 2,
+        "max_word_witness": 0,
+        "max_word_witness_bin": "000",
+        "n": 3,
+        "ok": true,
+        "semigroup_size": 8,
+        "size_if_zero_generator_added": 8,
+        "unit_part_matches_G": true,
+        "unit_reachable": 3,
+        "weight_distribution": {
+          "0": 1,
+          "1": 3,
+          "2": 3,
+          "3": 1
+        },
+        "zero_reachable_from_nonzero": true
+      },
+      {
+        "G_size": 8,
+        "library_size": 7,
+        "max_word": 3,
+        "max_word_witness": 14,
+        "max_word_witness_bin": "1110",
+        "n": 4,
+        "ok": true,
+        "semigroup_size": 16,
+        "size_if_zero_generator_added": 16,
+        "unit_part_matches_G": true,
+        "unit_reachable": 8,
+        "weight_distribution": {
+          "0": 1,
+          "1": 4,
+          "2": 6,
+          "3": 4,
+          "4": 1
+        },
+        "zero_reachable_from_nonzero": true
+      },
+      {
+        "G_size": 15,
+        "library_size": 7,
+        "max_word": 4,
+        "max_word_witness": 11,
+        "max_word_witness_bin": "01011",
+        "n": 5,
+        "ok": true,
+        "semigroup_size": 30,
+        "size_if_zero_generator_added": 31,
+        "unit_part_matches_G": true,
+        "unit_reachable": 15,
+        "weight_distribution": {
+          "1": 5,
+          "2": 10,
+          "3": 10,
+          "4": 5
+        },
+        "zero_reachable_from_nonzero": false
+      },
+      {
+        "G_size": 6,
+        "library_size": 7,
+        "max_word": 4,
+        "max_word_witness": 28,
+        "max_word_witness_bin": "011100",
+        "n": 6,
+        "ok": true,
+        "semigroup_size": 40,
+        "size_if_zero_generator_added": 40,
+        "unit_part_matches_G": true,
+        "unit_reachable": 6,
+        "weight_distribution": {
+          "0": 1,
+          "1": 6,
+          "2": 15,
+          "3": 8,
+          "4": 9,
+          "6": 1
+        },
+        "zero_reachable_from_nonzero": true
+      },
+      {
+        "G_size": 49,
+        "library_size": 7,
+        "max_word": 9,
+        "max_word_witness": 59,
+        "max_word_witness_bin": "0111011",
+        "n": 7,
+        "ok": true,
+        "semigroup_size": 98,
+        "size_if_zero_generator_added": 99,
+        "unit_part_matches_G": true,
+        "unit_reachable": 49,
+        "weight_distribution": {
+          "1": 7,
+          "2": 21,
+          "3": 21,
+          "4": 21,
+          "5": 21,
+          "6": 7
+        },
+        "zero_reachable_from_nonzero": false
+      },
+      {
+        "G_size": 32,
+        "library_size": 7,
+        "max_word": 7,
+        "max_word_witness": 123,
+        "max_word_witness_bin": "01111011",
+        "n": 8,
+        "ok": true,
+        "semigroup_size": 112,
+        "size_if_zero_generator_added": 112,
+        "unit_part_matches_G": true,
+        "unit_reachable": 32,
+        "weight_distribution": {
+          "0": 1,
+          "1": 8,
+          "2": 28,
+          "3": 16,
+          "4": 30,
+          "5": 8,
+          "6": 20,
+          "8": 1
+        },
+        "zero_reachable_from_nonzero": true
+      },
+      {
+        "G_size": 9,
+        "library_size": 7,
+        "max_word": 11,
+        "max_word_witness": 251,
+        "max_word_witness_bin": "011111011",
+        "n": 9,
+        "ok": true,
+        "semigroup_size": 198,
+        "size_if_zero_generator_added": 199,
+        "unit_part_matches_G": true,
+        "unit_reachable": 9,
+        "weight_distribution": {
+          "1": 9,
+          "2": 36,
+          "3": 27,
+          "4": 54,
+          "5": 27,
+          "6": 27,
+          "7": 9,
+          "8": 9
+        },
+        "zero_reachable_from_nonzero": false
+      },
+      {
+        "G_size": 60,
+        "library_size": 7,
+        "max_word": 10,
+        "max_word_witness": 411,
+        "max_word_witness_bin": "0110011011",
+        "n": 10,
+        "ok": true,
+        "semigroup_size": 240,
+        "size_if_zero_generator_added": 241,
+        "unit_part_matches_G": true,
+        "unit_reachable": 60,
+        "weight_distribution": {
+          "1": 10,
+          "2": 40,
+          "3": 30,
+          "4": 60,
+          "5": 10,
+          "6": 60,
+          "7": 10,
+          "8": 20
+        },
+        "zero_reachable_from_nonzero": false
+      },
+      {
+        "G_size": 341,
+        "library_size": 7,
+        "max_word": 35,
+        "max_word_witness": 859,
+        "max_word_witness_bin": "01101011011",
+        "n": 11,
+        "ok": true,
+        "semigroup_size": 682,
+        "size_if_zero_generator_added": 683,
+        "unit_part_matches_G": true,
+        "unit_reachable": 341,
+        "weight_distribution": {
+          "1": 11,
+          "2": 55,
+          "3": 55,
+          "4": 110,
+          "5": 110,
+          "6": 110,
+          "7": 110,
+          "8": 55,
+          "9": 55,
+          "10": 11
+        },
+        "zero_reachable_from_nonzero": false
+      },
+      {
+        "G_size": 12,
+        "library_size": 7,
+        "max_word": 9,
+        "max_word_witness": 756,
+        "max_word_witness_bin": "001011110100",
+        "n": 12,
+        "ok": true,
+        "semigroup_size": 292,
+        "size_if_zero_generator_added": 292,
+        "unit_part_matches_G": true,
+        "unit_reachable": 12,
+        "weight_distribution": {
+          "0": 1,
+          "1": 12,
+          "2": 54,
+          "3": 28,
+          "4": 87,
+          "5": 12,
+          "6": 60,
+          "8": 33,
+          "9": 4,
+          "12": 1
+        },
+        "zero_reachable_from_nonzero": true
+      },
+      {
+        "G_size": 273,
+        "library_size": 7,
+        "max_word": 26,
+        "max_word_witness": 3547,
+        "max_word_witness_bin": "0110111011011",
+        "n": 13,
+        "ok": true,
+        "semigroup_size": 1092,
+        "size_if_zero_generator_added": 1093,
+        "unit_part_matches_G": true,
+        "unit_reachable": 273,
+        "weight_distribution": {
+          "1": 13,
+          "2": 78,
+          "3": 78,
+          "4": 195,
+          "5": 39,
+          "6": 260,
+          "7": 26,
+          "8": 195,
+          "9": 117,
+          "10": 78,
+          "12": 13
+        },
+        "zero_reachable_from_nonzero": false
+      },
+      {
+        "G_size": 196,
+        "library_size": 7,
+        "max_word": 20,
+        "max_word_witness": 7131,
+        "max_word_witness_bin": "01101111011011",
+        "n": 14,
+        "ok": true,
+        "semigroup_size": 784,
+        "size_if_zero_generator_added": 785,
+        "unit_part_matches_G": true,
+        "unit_reachable": 196,
+        "weight_distribution": {
+          "1": 14,
+          "2": 70,
+          "3": 56,
+          "4": 140,
+          "5": 56,
+          "6": 140,
+          "7": 28,
+          "8": 112,
+          "9": 42,
+          "10": 98,
+          "12": 28
+        },
+        "zero_reachable_from_nonzero": false
+      },
+      {
+        "G_size": 15,
+        "library_size": 7,
+        "max_word": 22,
+        "max_word_witness": 14299,
+        "max_word_witness_bin": "011011111011011",
+        "n": 15,
+        "ok": true,
+        "semigroup_size": 1140,
+        "size_if_zero_generator_added": 1141,
+        "unit_part_matches_G": true,
+        "unit_reachable": 15,
+        "weight_distribution": {
+          "1": 15,
+          "2": 90,
+          "3": 60,
+          "4": 225,
+          "5": 60,
+          "6": 210,
+          "8": 210,
+          "9": 30,
+          "10": 90,
+          "11": 75,
+          "12": 60,
+          "14": 15
+        },
+        "zero_reachable_from_nonzero": false
+      },
+      {
+        "G_size": 128,
+        "library_size": 7,
+        "max_word": 16,
+        "max_word_witness": 28635,
+        "max_word_witness_bin": "0110111111011011",
+        "n": 16,
+        "ok": true,
+        "semigroup_size": 880,
+        "size_if_zero_generator_added": 880,
+        "unit_part_matches_G": true,
+        "unit_reachable": 128,
+        "weight_distribution": {
+          "0": 1,
+          "1": 16,
+          "2": 88,
+          "3": 48,
+          "4": 188,
+          "5": 32,
+          "6": 160,
+          "8": 158,
+          "9": 16,
+          "10": 72,
+          "11": 16,
+          "12": 84,
+          "16": 1
+        },
+        "zero_reachable_from_nonzero": true
+      }
+    ],
+    "status": "certified (bounded n<=16)",
+    "theorem": "R18CMR-11 (full radius-one semigroup BFS, bounded)"
+  },
+  "sources": {
+    "sources": [
+      {
+        "authors": "D. Hernandez Serrano, A. Martin del Rey",
+        "caveats": "journal article; repository PDF; Section 5.1 has an apparent n=0 mod 3 typo vs abstract/Theorem 4; no novelty is claimed for the inverse formula",
+        "doi": "10.1016/j.amc.2019.03.060",
+        "fetched_response_id": "my10xzmo8yyqta",
+        "id": "HSMR2019",
+        "quote_sha256": {
+          "Theorem 4": "0a2e6c45932cee993f6eaf2b7f7582176546e58e992c048cf2ebb66ad7db1c46",
+          "abstract": "6787147f993ddc9dca42927a863f8a4ef238199d59d009452aa159892858a9fb"
+        },
+        "theorems": {
+          "Theorem 1": "general (2R+1)-cyclic inverse transition dipolynomial",
+          "Theorem 4": "Rule-150 inverse D_k(x^3) when (n,3)=1"
+        },
+        "title": "A closed formula for the inverse of a reversible cellular automaton with (2R+1)-cyclic rule",
+        "url": "https://gredos.usal.es/bitstream/handle/10366/161854/06%5BHM%5DAMC.pdf?isAllowed=y&sequence=1",
+        "used": "Rule-150 reversibility iff 3 does not divide n and the inverse dipolynomial; our word-metric, layout and reachability results are proved self-containedly",
+        "venue": "Applied Mathematics and Computation 357 (2019) 23-34"
+      },
+      {
+        "authors": "A. Martin del Rey",
+        "caveats": "journal article, no DOI recorded in the fetched PDF",
+        "doi": null,
+        "fetched_response_id": "my10xxhdjppula",
+        "id": "DELREY2013",
+        "quote_sha256": {
+          "Proposition 1": "60df4446b0637bd99ab3cde3707ade50cc72ef36a705274b9809ba88598b6932"
+        },
+        "theorems": {
+          "Proposition 1": "ECA(150) reversible iff n != 0 mod 3"
+        },
+        "title": "A Note on the Reversibility Of Elementary Cellular Automaton 150 With Periodic Boundary Conditions",
+        "url": "https://www.romjist.ro/content/pdf/08-amdelrey.pdf",
+        "used": "background confirmation of the 3-divisibility criterion",
+        "venue": "Romanian J. Inform. Sci. Technol. 16(4) (2013) 365-372"
+      },
+      {
+        "caveats": "committed sibling lanes read as text only, never imported or edited",
+        "id": "SIBLING_TEXT",
+        "used": "R18CA-02/03, R18CAB-02/03/04, R18CAG-03/09, R18CAA-02/04, R18CI2-01/05 for conventions and prior matched-spectrum / s-window facts"
+      }
+    ],
+    "startup_web_search": {
+      "fetch_response_ids": [
+        "my10xzmo8yyqta",
+        "my10xxhdjppula"
+      ],
+      "search_response_ids": [
+        "my10xucurl72so",
+        "my10xo5h08gz0o"
+      ]
+    }
+  },
+  "startup_web_search": {
+    "fetch_response_ids": [
+      "my10xzmo8yyqta",
+      "my10xxhdjppula"
+    ],
+    "search_response_ids": [
+      "my10xucurl72so",
+      "my10xo5h08gz0o"
+    ]
+  },
+  "status": "proved",
+  "word_metric": {
+    "all_ok": true,
+    "failures": [],
+    "row_count": 13,
+    "rows": [
+      {
+        "D1_ge_rho": true,
+        "G_size": 8,
+        "canonical_size": 8,
+        "d": 2,
+        "distinct_matched_pairs_in_G": 0,
+        "formula_max_ok": true,
+        "formula_ok": true,
+        "gap_formula_ok": true,
+        "max_D1_bfs": 3,
+        "max_D1_formula": 3,
+        "max_abs_gap": 0,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": null,
+        "mixed_reachability_pairs": 0,
+        "n": 4,
+        "ok": true,
+        "set_ok": true,
+        "shift_only_when_3_divides": true,
+        "tau_preserves_G": true
+      },
+      {
+        "D1_ge_rho": true,
+        "G_size": 15,
+        "canonical_size": 15,
+        "d": 3,
+        "distinct_matched_pairs_in_G": 5,
+        "formula_max_ok": true,
+        "formula_ok": true,
+        "gap_formula_ok": true,
+        "max_D1_bfs": 4,
+        "max_D1_formula": 4,
+        "max_abs_gap": 1,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 1,
+          "D1_tau_p": 2,
+          "gap": 1,
+          "j": 1,
+          "p": 19,
+          "s": 0,
+          "tau_p": 13
+        },
+        "mixed_reachability_pairs": 0,
+        "n": 5,
+        "ok": true,
+        "set_ok": true,
+        "shift_only_when_3_divides": true,
+        "tau_preserves_G": true
+      },
+      {
+        "D1_ge_rho": true,
+        "G_size": 6,
+        "canonical_size": 6,
+        "d": null,
+        "distinct_matched_pairs_in_G": 0,
+        "formula_max_ok": true,
+        "formula_ok": true,
+        "gap_formula_ok": true,
+        "max_D1_bfs": 3,
+        "max_D1_formula": 3,
+        "max_abs_gap": 0,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": null,
+        "mixed_reachability_pairs": 0,
+        "n": 6,
+        "ok": true,
+        "set_ok": true,
+        "shift_only_when_3_divides": true,
+        "tau_preserves_G": true
+      },
+      {
+        "D1_ge_rho": true,
+        "G_size": 49,
+        "canonical_size": 49,
+        "d": 7,
+        "distinct_matched_pairs_in_G": 21,
+        "formula_max_ok": true,
+        "formula_ok": true,
+        "gap_formula_ok": true,
+        "max_D1_bfs": 9,
+        "max_D1_formula": 9,
+        "max_abs_gap": 5,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 1,
+          "D1_tau_p": 6,
+          "gap": 5,
+          "j": 1,
+          "p": 67,
+          "s": 0,
+          "tau_p": 91
+        },
+        "mixed_reachability_pairs": 0,
+        "n": 7,
+        "ok": true,
+        "set_ok": true,
+        "shift_only_when_3_divides": true,
+        "tau_preserves_G": true
+      },
+      {
+        "D1_ge_rho": true,
+        "G_size": 32,
+        "canonical_size": 32,
+        "d": 4,
+        "distinct_matched_pairs_in_G": 8,
+        "formula_max_ok": true,
+        "formula_ok": true,
+        "gap_formula_ok": true,
+        "max_D1_bfs": 7,
+        "max_D1_formula": 7,
+        "max_abs_gap": 2,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 1,
+          "D1_tau_p": 3,
+          "gap": 2,
+          "j": 1,
+          "p": 131,
+          "s": 0,
+          "tau_p": 109
+        },
+        "mixed_reachability_pairs": 0,
+        "n": 8,
+        "ok": true,
+        "set_ok": true,
+        "shift_only_when_3_divides": true,
+        "tau_preserves_G": true
+      },
+      {
+        "D1_ge_rho": true,
+        "G_size": 9,
+        "canonical_size": 9,
+        "d": null,
+        "distinct_matched_pairs_in_G": 0,
+        "formula_max_ok": true,
+        "formula_ok": true,
+        "gap_formula_ok": true,
+        "max_D1_bfs": 4,
+        "max_D1_formula": 4,
+        "max_abs_gap": 0,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": null,
+        "mixed_reachability_pairs": 0,
+        "n": 9,
+        "ok": true,
+        "set_ok": true,
+        "shift_only_when_3_divides": true,
+        "tau_preserves_G": true
+      },
+      {
+        "D1_ge_rho": true,
+        "G_size": 60,
+        "canonical_size": 60,
+        "d": 6,
+        "distinct_matched_pairs_in_G": 20,
+        "formula_max_ok": true,
+        "formula_ok": true,
+        "gap_formula_ok": true,
+        "max_D1_bfs": 10,
+        "max_D1_formula": 10,
+        "max_abs_gap": 4,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 1,
+          "D1_tau_p": 5,
+          "gap": 4,
+          "j": 1,
+          "p": 515,
+          "s": 0,
+          "tau_p": 731
+        },
+        "mixed_reachability_pairs": 0,
+        "n": 10,
+        "ok": true,
+        "set_ok": true,
+        "shift_only_when_3_divides": true,
+        "tau_preserves_G": true
+      },
+      {
+        "D1_ge_rho": true,
+        "G_size": 341,
+        "canonical_size": 341,
+        "d": 31,
+        "distinct_matched_pairs_in_G": 165,
+        "formula_max_ok": true,
+        "formula_ok": true,
+        "gap_formula_ok": true,
+        "max_D1_bfs": 35,
+        "max_D1_formula": 35,
+        "max_abs_gap": 29,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 1,
+          "D1_tau_p": 30,
+          "gap": 29,
+          "j": 1,
+          "p": 1027,
+          "s": 0,
+          "tau_p": 877
+        },
+        "mixed_reachability_pairs": 0,
+        "n": 11,
+        "ok": true,
+        "set_ok": true,
+        "shift_only_when_3_divides": true,
+        "tau_preserves_G": true
+      },
+      {
+        "D1_ge_rho": true,
+        "G_size": 12,
+        "canonical_size": 12,
+        "d": null,
+        "distinct_matched_pairs_in_G": 0,
+        "formula_max_ok": true,
+        "formula_ok": true,
+        "gap_formula_ok": true,
+        "max_D1_bfs": 6,
+        "max_D1_formula": 6,
+        "max_abs_gap": 0,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": null,
+        "mixed_reachability_pairs": 0,
+        "n": 12,
+        "ok": true,
+        "set_ok": true,
+        "shift_only_when_3_divides": true,
+        "tau_preserves_G": true
+      },
+      {
+        "D1_ge_rho": true,
+        "G_size": 273,
+        "canonical_size": 273,
+        "d": 21,
+        "distinct_matched_pairs_in_G": 130,
+        "formula_max_ok": true,
+        "formula_ok": true,
+        "gap_formula_ok": true,
+        "max_D1_bfs": 26,
+        "max_D1_formula": 26,
+        "max_abs_gap": 19,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 1,
+          "D1_tau_p": 20,
+          "gap": 19,
+          "j": 1,
+          "p": 4099,
+          "s": 0,
+          "tau_p": 5851
+        },
+        "mixed_reachability_pairs": 0,
+        "n": 13,
+        "ok": true,
+        "set_ok": true,
+        "shift_only_when_3_divides": true,
+        "tau_preserves_G": true
+      },
+      {
+        "D1_ge_rho": true,
+        "G_size": 196,
+        "canonical_size": 196,
+        "d": 14,
+        "distinct_matched_pairs_in_G": 84,
+        "formula_max_ok": true,
+        "formula_ok": true,
+        "gap_formula_ok": true,
+        "max_D1_bfs": 20,
+        "max_D1_formula": 20,
+        "max_abs_gap": 12,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 1,
+          "D1_tau_p": 13,
+          "gap": 12,
+          "j": 1,
+          "p": 8195,
+          "s": 0,
+          "tau_p": 7021
+        },
+        "mixed_reachability_pairs": 0,
+        "n": 14,
+        "ok": true,
+        "set_ok": true,
+        "shift_only_when_3_divides": true,
+        "tau_preserves_G": true
+      },
+      {
+        "D1_ge_rho": true,
+        "G_size": 15,
+        "canonical_size": 15,
+        "d": null,
+        "distinct_matched_pairs_in_G": 0,
+        "formula_max_ok": true,
+        "formula_ok": true,
+        "gap_formula_ok": true,
+        "max_D1_bfs": 7,
+        "max_D1_formula": 7,
+        "max_abs_gap": 0,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": null,
+        "mixed_reachability_pairs": 0,
+        "n": 15,
+        "ok": true,
+        "set_ok": true,
+        "shift_only_when_3_divides": true,
+        "tau_preserves_G": true
+      },
+      {
+        "D1_ge_rho": true,
+        "G_size": 128,
+        "canonical_size": 128,
+        "d": 8,
+        "distinct_matched_pairs_in_G": 48,
+        "formula_max_ok": true,
+        "formula_ok": true,
+        "gap_formula_ok": true,
+        "max_D1_bfs": 15,
+        "max_D1_formula": 15,
+        "max_abs_gap": 6,
+        "max_gap_equals_d_minus_2": true,
+        "max_gap_witness": {
+          "D1_p": 1,
+          "D1_tau_p": 7,
+          "gap": 6,
+          "j": 1,
+          "p": 32771,
+          "s": 0,
+          "tau_p": 46811
+        },
+        "mixed_reachability_pairs": 0,
+        "n": 16,
+        "ok": true,
+        "set_ok": true,
+        "shift_only_when_3_divides": true,
+        "tau_preserves_G": true
+      }
+    ],
+    "status": "proved (analytic) + certified (bounded n<=16)",
+    "theorem": "R18CMR-04/05 (exact word metric and duality word gap)"
+  }
+}

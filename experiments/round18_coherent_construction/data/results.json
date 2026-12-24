@@ -1,0 +1,932 @@
+{
+  "box_certificates": {
+    "pauli_n1": {
+      "certified": true,
+      "coefficients": [
+        "1",
+        "1"
+      ],
+      "diagonal_products": [
+        "1",
+        "1"
+      ],
+      "last_leg_weights": [
+        "1",
+        "1"
+      ],
+      "projection_sizes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "r": 2,
+      "terms": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          3,
+          3
+        ]
+      ]
+    },
+    "pauli_n2": {
+      "certified": true,
+      "coefficients": [
+        "1",
+        "-1",
+        "-1",
+        "1",
+        "1",
+        "-1"
+      ],
+      "diagonal_products": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "last_leg_weights": [
+        "1",
+        "-1",
+        "-1",
+        "1",
+        "1",
+        "-1"
+      ],
+      "projection_sizes": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "r": 6,
+      "terms": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          12,
+          3,
+          3
+        ],
+        [
+          8,
+          13,
+          5,
+          5
+        ],
+        [
+          1,
+          6,
+          7,
+          7
+        ],
+        [
+          4,
+          14,
+          10,
+          10
+        ],
+        [
+          2,
+          9,
+          11,
+          11
+        ]
+      ]
+    },
+    "trivial_n1": {
+      "certified": true,
+      "coefficients": [
+        "1",
+        "1"
+      ],
+      "diagonal_products": [
+        "1",
+        "1"
+      ],
+      "last_leg_weights": [
+        "1",
+        "1"
+      ],
+      "projection_sizes": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "r": 2,
+      "terms": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          3,
+          3
+        ]
+      ]
+    },
+    "trivial_n2": {
+      "certified": true,
+      "coefficients": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "diagonal_products": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "last_leg_weights": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "projection_sizes": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "r": 6,
+      "terms": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          12,
+          3,
+          3
+        ],
+        [
+          8,
+          13,
+          5,
+          5
+        ],
+        [
+          1,
+          6,
+          7,
+          7
+        ],
+        [
+          4,
+          14,
+          10,
+          10
+        ],
+        [
+          2,
+          9,
+          11,
+          11
+        ]
+      ]
+    }
+  },
+  "checks": [
+    {
+      "detail": "exact support/coefficient certificates for trivial and Pauli at n=1,2,3",
+      "name": "tensor_powers",
+      "ok": true
+    },
+    {
+      "detail": "exact <2>_4 and <6>_4 box certificates; exhaustive n=1 box maxima 2,2,1",
+      "name": "box_certificates_and_n1_maxima",
+      "ok": true
+    },
+    {
+      "detail": "Theorem 1 matrices P,Q,C_j,mu_j verified for both n=2 boxes (r=6)",
+      "name": "reduction_theorem_certificate",
+      "ok": true
+    },
+    {
+      "detail": "exact rational <4>_4 <= T(G_3) at N=8; bound N/2=4 makes it exact",
+      "name": "coherent_N8_certificate_Q_equals_4",
+      "ok": true
+    },
+    {
+      "detail": "exact integer inequalities: bound 2^{2n-1} below the 9/2^{4/3} threshold for n<=6, above-allowed only from n=7",
+      "name": "finite_witness_obstruction_thresholds",
+      "ok": true
+    },
+    {
+      "detail": "exact nullspace forced equality u_i(a)=u_i(a'); CVZ Definition 4.1 tightness fails for m=1,2 (proof covers all m)",
+      "name": "non_tightness_T_G_m",
+      "ok": true
+    },
+    {
+      "detail": "exact integer identities for x=9/2^{4/3}=(729/16)^{1/3}: 3<x<4, x^6>6^3",
+      "name": "endpoint_arithmetic",
+      "ok": true
+    },
+    {
+      "detail": "bounds/interval/open ledger consistent; no asymptotic improvement claimed",
+      "name": "asymptotic_and_open_ledger",
+      "ok": true
+    },
+    {
+      "detail": "honest open ledger and exploratory-only numerical note recorded",
+      "name": "open_ledger_recorded",
+      "ok": true
+    },
+    {
+      "detail": "declared exact caps and fields; finite certificates only",
+      "name": "caps_fields_scope",
+      "ok": true
+    }
+  ],
+  "coherent_n8_certificate": {
+    "characters": [
+      3,
+      5,
+      6,
+      7
+    ],
+    "classes": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "dim": 8,
+    "lambda": {
+      "0": "1/16",
+      "1": "-1/16",
+      "2": "-1/16",
+      "3": "-1/16",
+      "4": "1/16",
+      "5": "1/16",
+      "6": "1/16",
+      "7": "1/16"
+    },
+    "r": 4,
+    "verification": {
+      "equal_unit": true,
+      "matches_unit_tensor": true,
+      "nonzero_entry_count": 4,
+      "r": 4
+    }
+  },
+  "command": "python3 -m experiments.round18_coherent_construction.run_all",
+  "definitions": {
+    "Q": "Q(T) = max{r : <r>_4 <= T}; Q~(T) = lim_n Q(T^{x n})^{1/n}",
+    "Q_M": "coordinate-box (monomial diagonal) subrank: largest r with a coordinate matching box rescaled to <r>_4; Q_M <= Q",
+    "T_omega": "sum_{a,b in G} omega(a,b) |a,b,a+b,a+b>, G = F_2^m, N = |G| = 2^m",
+    "T_pauli": "omega(A,B) = (-1)^{sum_j a_{j,1} b_{j,2}} over two-bit blocks; tensor power n has m=2n, N=4^n",
+    "T_trivial": "omega = 1; tensor power n has m=2n, N=4^n",
+    "restriction": "S <= T iff S = (A_1 (x) A_2 (x) A_3 (x) A_4) T for complex/rational local linear maps",
+    "unit_tensor": "<r>_4 = sum_{j=1}^r e_j^{(x) 4}"
+  },
+  "endpoint_identities": {
+    "x6_den": 256,
+    "x6_gt_6_cubed": true,
+    "x6_num": 531441,
+    "x_cubed_den": 16,
+    "x_cubed_num": 729,
+    "x_gt_3": true,
+    "x_gt_sqrt6": true,
+    "x_lt_4": true
+  },
+  "exploration_note": "Exploratory floating-point optimization (outside this lane's evidence; not reproducible evidence) was run in a scratch directory and did not find exact coherent restrictions beyond the certified boxes for N=16 at r=7 or r=8.  Failure of a bounded numerical search is not an impossibility proof; the exact theorem gives only Q<=8.",
+  "finite_bound_theorem": {
+    "Q_upper_formula": "Q(T^{x n}) <= 4^n / 2 = 2^{2n-1}",
+    "n1_exact": {
+      "T_pauli": 2,
+      "T_trivial": 2,
+      "proof": "Theorem 2 gives <=2; certified <2>_4 box gives >=2"
+    },
+    "n2_bracket": {
+      "lower": 6,
+      "upper": 8
+    },
+    "statement": "Theorem 2 (sharp duplicate-output bound): For every even N and every omega: G x G -> Q\\{0}, Q(T_omega) <= N/2. Proof: by Theorem 1 any singleton class C_j makes M_j a monomial invertible matrix so r-1 <= N-r; if no class is a singleton then 2r <= sum |C_j| <= N."
+  },
+  "lane": "round18_coherent_construction",
+  "ledger": {
+    "bound_nth_root_identity": "(2^{2n-1})^{1/n} = 4 / 2^{1/n} -> 4; the factor 1/2 vanishes asymptotically, so Theorem 2 does not lower the upper endpoint 4",
+    "coherent_advantage_status": "OPEN: no construction with Q(T^{x n})^{1/n} > 9/2^{4/3} was found. Theorem 2 proves no diagonal-subrank witness exists at powers n<=6; the bound first fails to exclude a witness at n=7 (threshold r=7415 vs bound 8192).",
+    "committed_monomial_rate": {
+      "source": "committed round17_tcsf/round17_pauli/round17_balcon text (Kleinberg arXiv:1605.08416v1); not re-proved here",
+      "value_symbolic": "9/2^{4/3} = (729/16)^{1/3} = 2^{2 H_2(1/3)}"
+    },
+    "interval": "[9/2^{4/3}, 4] for Q~(T_trivial) and Q~(T_pauli); unchanged by this lane",
+    "n1_exact_values": {
+      "T_pauli": 2,
+      "T_trivial": 2
+    },
+    "n2_brackets": {
+      "T_pauli": [
+        6,
+        8
+      ],
+      "T_trivial": [
+        6,
+        8
+      ]
+    },
+    "n3_lower_bounds": {
+      "T_pauli": 12,
+      "T_trivial": 16,
+      "note": "T(G_3) certificate squared gives <16>_4 <= T(G_6)=T_trivial^{x3}; box products give <12>_4 <= T_pauli^{x3}"
+    },
+    "theorem_bound_sequence": [
+      2,
+      8,
+      32,
+      128,
+      512,
+      2048,
+      8192,
+      32768
+    ]
+  },
+  "n1_exhaustive_box_maxima": {
+    "T_G1": {
+      "matching_boxes_by_size": {
+        "1": 4,
+        "2": 0
+      },
+      "max_r": 1,
+      "witness": {
+        "certified": true,
+        "coefficients": [
+          "1"
+        ],
+        "diagonal_products": [
+          "1"
+        ],
+        "last_leg_weights": [
+          "1"
+        ],
+        "projection_sizes": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "r": 1,
+        "terms": [
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "T_pauli_n1": {
+      "matching_boxes_by_size": {
+        "1": 16,
+        "2": 48,
+        "3": 0,
+        "4": 0
+      },
+      "max_r": 2,
+      "witness": {
+        "certified": true,
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "diagonal_products": [
+          "1",
+          "1"
+        ],
+        "last_leg_weights": [
+          "1",
+          "1"
+        ],
+        "projection_sizes": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "r": 2,
+        "terms": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    "T_trivial_n1": {
+      "matching_boxes_by_size": {
+        "1": 16,
+        "2": 48,
+        "3": 0,
+        "4": 0
+      },
+      "max_r": 2,
+      "witness": {
+        "certified": true,
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "diagonal_products": [
+          "1",
+          "1"
+        ],
+        "last_leg_weights": [
+          "1",
+          "1"
+        ],
+        "projection_sizes": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "r": 2,
+        "terms": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            3,
+            3
+          ]
+        ]
+      }
+    }
+  },
+  "open_ledger": [
+    "Exact Q(T^{x n}) for n>=2: at n=2 only 6 <= Q <= 8 is proved for both tensors; whether Q(T^{x 2}) is 6, 7 or 8 is open.",
+    "Existence of coherent restrictions <7>_4 or <8>_4 into T_trivial^{x 2} or T_pauli^{x 2} (N=16) is open.",
+    "Growth of Q(T(G_m)) for m>=4 is open; exact values proved here: Q(T(G_1))=1, Q(T(G_3))=4 (new); for T(G_2)=T_trivial and T(G_4)=T_trivial^{x 2} only Q(T(G_2))=2 and 6<=Q(T(G_4))<=8 are proved.",
+    "Asymptotic subrank Q~(T_trivial), Q~(T_pauli) inside [9/2^{4/3},4] and equality/inquality: open; no coherent advantage over the monomial rate is proved or refuted here.",
+    "Whether Q(T_pauli^{x n}) differs from Q(T_trivial^{x n}) for any n>=2: open.",
+    "Generalization of the N/2 bound and equality-case classification (pairs partitioning G) to sharper constants: open.",
+    "Exotic universal spectral points (ALP26 context of committed lanes) have no explicit values here; no separator claimed.",
+    "Priority/novelty: no prior statement of the duplicate-output bound Q <= N/2 was found in the recorded searches; no priority is claimed."
+  ],
+  "owner": "round18-coherent-construction",
+  "parameters": {
+    "caps": {
+      "box_exhaustive_dim_max": 4,
+      "full_restriction_dim_max": 8,
+      "full_restriction_r_max": 4,
+      "note": "bounded exact computations certify finite facts only",
+      "tensor_support_n_max": 3,
+      "threshold_table_n_max": 8,
+      "tightness_m_max": 2
+    },
+    "exact_arithmetic": "Python int and fractions.Fraction only; no floats, RNG, clock or sibling imports in lane evidence",
+    "field": "Q for all finite certificates; asymptotic statements over C via cited CVZ/Kleinberg theorems",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18CCOH-",
+  "reduction_theorem": {
+    "certificate_pauli_n2": {
+      "N": 16,
+      "classes": [
+        [
+          0
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          7
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ]
+      ],
+      "mu": {
+        "0": "1",
+        "10": "1",
+        "11": "-1",
+        "3": "-1",
+        "5": "-1",
+        "7": "1"
+      },
+      "r": 6,
+      "verified": true
+    },
+    "certificate_trivial_n2": {
+      "N": 16,
+      "classes": [
+        [
+          0
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          7
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ]
+      ],
+      "mu": {
+        "0": "1",
+        "10": "1",
+        "11": "1",
+        "3": "1",
+        "5": "1",
+        "7": "1"
+      },
+      "r": 6,
+      "verified": true
+    },
+    "statement": "Theorem 1 (duplicate-output subrank reduction): If <r>_4 <= T_omega then there exist disjoint nonempty subsets C_1,...,C_r of G, nonzero lambdas on union C_j, and full-row-rank P,Q (r x N) with P M_j Q^T = E_jj for all j, where M_j[a,b] = mu_j(a+b) omega(a,b), mu_j = lambda on C_j and 0 elsewhere. Conversely such data yield <r>_4 <= T_omega via A_1=P, A_2=Q, A_3[row j, c] = lambda_c on C_j, A_4[row j, c] = 1 on C_j."
+  },
+  "round": 18,
+  "sources": {
+    "committed_context_text_only": [
+      {
+        "lane": "experiments/round17_tcsf",
+        "used": "committed monomial asymptotic subrank Q_M~(T_trivial) = Q_M~(T_pauli) = 2^{2H_2(1/3)} = 9/2^{4/3} and interval [9/2^{4/3}, 4]; cited as text only, not re-proved here."
+      },
+      {
+        "lane": "experiments/round17_k4_subrank",
+        "used": "Q(T_trivial)=2 (pointwise case) and open Q(T_pauli) in {2,3} with d_B=3 gap; our Theorem 2 independently gives Q(T_pauli) <= 2 and closes the value to 2."
+      },
+      {
+        "lane": "experiments/round17_coherent / round17_oa_subrank / round17_balcon",
+        "used": "committed n=1/n=2 monomial boxes, Q_M(T^{x 2})=6 for both tensors, and the open coherent-advantage ledger.  Read as committed text only; never imported."
+      }
+    ],
+    "novelty_scope": "No priority over Strassen, CVZ, Kleinberg, Kleinberg-Sawin-Speyer or the committed Round-17 lanes is claimed.  This lane contributes: the exact duplicate-output subrank reduction (Theorem 1); the sharp finite bound Q <= N/2 (Theorem 2) with exact consequences Q(T_pauli) = 2 and Q(T^{x n}) <= 2^{2n-1}, ruling out all brief finite witness targets at powers n <= 6; the exact rational certificate Q(T(G_3)) = 4 = N/2 at N = 8; the exact non-tightness of T(G_m); and the honest open ledger.",
+    "primary": [
+      {
+        "authors": "Matthias Christandl, Peter Vrana, Jeroen Zuiddam",
+        "fetched": [
+          "abstract via fetch_content (response id my0s3icjprle5a)",
+          "ar5iv full HTML via fetch_content (response id my0s7mj5gugugi)"
+        ],
+        "journal": "J. Amer. Math. Soc. 36(1) (2023) 31-79, DOI 10.1090/jams/996",
+        "key": "CVZ18",
+        "title": "Universal points in the asymptotic spectrum of tensors",
+        "url": "https://arxiv.org/abs/1709.07851",
+        "used": "Section 1.1: restriction preorder S <= T iff S = (x_i A_i)T, subrank Q(f)=max{s : <s> <= f}, asymptotic subrank Q~(f)=lim Q(f^{x n})^{1/n}.  Example 1.4 (gauge points), Proposition 1.6 (Q~ = min, R~ = max over spectral points).  Definition 4.1 (tightness of a support: injective u_i: I_i -> Z with sum_i u_i(alpha_i)=0 on the support), Theorem 4.4 and Corollary 4.5 (tight 3-tensor asymptotic subrank formulas).",
+        "version": "arXiv:1709.07851v3 (26 May 2018)"
+      },
+      {
+        "authors": "Robert Kleinberg",
+        "fetched": [
+          "abstract via fetch_content (response id my0s3ucsujvcoi)"
+        ],
+        "key": "KLEINBERG16",
+        "title": "A nearly tight upper bound on tri-colored sum-free sets in characteristic 2",
+        "url": "https://arxiv.org/abs/1605.08416",
+        "used": "Definition of tri-colored sum-free sets; upper bound |S| <= 6*C(n, floor(n/3)) (Theorem 1) and matching lower bound > C(n,floor(n/3))*2^{-sqrt(16n/3)} for large n (abstract).  Cited only as committed sibling context for the monomial rate 9/2^{4/3}; not re-proved in this lane.",
+        "version": "arXiv:1605.08416v1 (26 May 2016), math.CO"
+      },
+      {
+        "authors": "Robert Kleinberg, Will Sawin, David E. Speyer",
+        "journal": "Discrete Analysis 2018:12, DOI 10.19086/da.3734",
+        "key": "KSS18",
+        "title": "The Growth Rate of Tri-Colored Sum-Free Sets",
+        "url": "https://arxiv.org/abs/1607.00047",
+        "used": "Context for the characteristic-2 tri-colored sum-free rate theta = min_{rho>0}(1+rho)rho^{-1/3} = 3/2^{2/3} = 2^{H_2(1/3)} at q=2; not used inside any proof here.",
+        "version": "arXiv:1607.00047v3 (6 Jul 2018); Discrete Analysis 2018:12"
+      }
+    ],
+    "startup_web_search": {
+      "fetch_content_response_ids": [
+        "my0s3icjprle5a",
+        "my0s7mj5gugugi",
+        "my0s3ucsujvcoi"
+      ],
+      "note": "web_search and fetch_content were executed before any lane file was edited; source check queries found no matching prior statement of the duplicate-output bound Q <= N/2, and no priority/novelty is claimed.",
+      "web_search_response_ids": [
+        "my0s3f4aauhry8",
+        "my0s3qmg0x4yfi",
+        "my0s448a2rqiao",
+        "my0s8m3jjjkdgd",
+        "my0s95bgtmf2vm"
+      ]
+    }
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 10,
+    "checks_passed": 10
+  },
+  "tensor_powers": {
+    "pauli_n1": {
+      "N": 4,
+      "all_coefficients_nonzero": true,
+      "coefficients_match_formula": true,
+      "expected_16_pow_n": 16,
+      "minus_count": 4,
+      "n": 1,
+      "plus_count": 12,
+      "support_matches_formula": true,
+      "support_size": 16
+    },
+    "pauli_n2": {
+      "N": 16,
+      "all_coefficients_nonzero": true,
+      "coefficients_match_formula": true,
+      "expected_16_pow_n": 256,
+      "minus_count": 96,
+      "n": 2,
+      "plus_count": 160,
+      "support_matches_formula": true,
+      "support_size": 256
+    },
+    "pauli_n3": {
+      "N": 64,
+      "all_coefficients_nonzero": true,
+      "coefficients_match_formula": true,
+      "expected_16_pow_n": 4096,
+      "minus_count": 1792,
+      "n": 3,
+      "plus_count": 2304,
+      "support_matches_formula": true,
+      "support_size": 4096
+    },
+    "trivial_n1": {
+      "N": 4,
+      "all_coefficients_nonzero": true,
+      "coefficients_match_formula": true,
+      "expected_16_pow_n": 16,
+      "minus_count": 0,
+      "n": 1,
+      "plus_count": 16,
+      "support_matches_formula": true,
+      "support_size": 16
+    },
+    "trivial_n2": {
+      "N": 16,
+      "all_coefficients_nonzero": true,
+      "coefficients_match_formula": true,
+      "expected_16_pow_n": 256,
+      "minus_count": 0,
+      "n": 2,
+      "plus_count": 256,
+      "support_matches_formula": true,
+      "support_size": 256
+    },
+    "trivial_n3": {
+      "N": 64,
+      "all_coefficients_nonzero": true,
+      "coefficients_match_formula": true,
+      "expected_16_pow_n": 4096,
+      "minus_count": 0,
+      "n": 3,
+      "plus_count": 4096,
+      "support_matches_formula": true,
+      "support_size": 4096
+    }
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_coherent_construction.py",
+  "threshold_table": [
+    {
+      "N": 4,
+      "bound_below_threshold": true,
+      "bound_cube_below_monomial_cube": true,
+      "cube_comparison_lhs": 128,
+      "cube_comparison_rhs": 729,
+      "n": 1,
+      "theorem_bound_2pow2n_1": 2,
+      "threshold_witness_r": 4
+    },
+    {
+      "N": 16,
+      "bound_below_threshold": true,
+      "bound_cube_below_monomial_cube": true,
+      "cube_comparison_lhs": 131072,
+      "cube_comparison_rhs": 531441,
+      "n": 2,
+      "theorem_bound_2pow2n_1": 8,
+      "threshold_witness_r": 13
+    },
+    {
+      "N": 64,
+      "bound_below_threshold": true,
+      "bound_cube_below_monomial_cube": true,
+      "cube_comparison_lhs": 134217728,
+      "cube_comparison_rhs": 387420489,
+      "n": 3,
+      "theorem_bound_2pow2n_1": 32,
+      "threshold_witness_r": 46
+    },
+    {
+      "N": 256,
+      "bound_below_threshold": true,
+      "bound_cube_below_monomial_cube": true,
+      "cube_comparison_lhs": 137438953472,
+      "cube_comparison_rhs": 282429536481,
+      "n": 4,
+      "theorem_bound_2pow2n_1": 128,
+      "threshold_witness_r": 163
+    },
+    {
+      "N": 1024,
+      "bound_below_threshold": true,
+      "bound_cube_below_monomial_cube": true,
+      "cube_comparison_lhs": 140737488355328,
+      "cube_comparison_rhs": 205891132094649,
+      "n": 5,
+      "theorem_bound_2pow2n_1": 512,
+      "threshold_witness_r": 582
+    },
+    {
+      "N": 4096,
+      "bound_below_threshold": true,
+      "bound_cube_below_monomial_cube": true,
+      "cube_comparison_lhs": 144115188075855872,
+      "cube_comparison_rhs": 150094635296999121,
+      "n": 6,
+      "theorem_bound_2pow2n_1": 2048,
+      "threshold_witness_r": 2076
+    },
+    {
+      "N": 16384,
+      "bound_below_threshold": false,
+      "bound_cube_below_monomial_cube": false,
+      "cube_comparison_lhs": 147573952589676412928,
+      "cube_comparison_rhs": 109418989131512359209,
+      "n": 7,
+      "theorem_bound_2pow2n_1": 8192,
+      "threshold_witness_r": 7415
+    },
+    {
+      "N": 65536,
+      "bound_below_threshold": false,
+      "bound_cube_below_monomial_cube": false,
+      "cube_comparison_lhs": 151115727451828646838272,
+      "cube_comparison_rhs": 79766443076872509863361,
+      "n": 8,
+      "theorem_bound_2pow2n_1": 32768,
+      "threshold_witness_r": 26483
+    }
+  ],
+  "tightness": {
+    "consequence": "CVZ Theorem 4.4 / Corollary 4.5 tight-tensor formula cannot be applied to T(G_m).",
+    "linear_check_m1": {
+      "N": 2,
+      "equations": 4,
+      "forced_equalities": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "m": 1,
+      "no_injective_solution": true,
+      "nullity": 4,
+      "rank": 4,
+      "unknowns": 8
+    },
+    "linear_check_m2": {
+      "N": 4,
+      "equations": 16,
+      "forced_equalities": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "m": 2,
+      "no_injective_solution": true,
+      "nullity": 6,
+      "rank": 10,
+      "unknowns": 16
+    },
+    "symbolic_result": "T(G_m) is not tight in the CVZ Definition-4.1 sense for any m>=1: injective u_i: G->Z with u_1(a)+u_2(b)+u_3(a+b)+u_4(a+b)=0 for all a,b would force (for b!=0, comparing a=0 and a=b) u_1(b)-u_1(0)=u_1(0)-u_1(b), contradicting injectivity."
+  }
+}

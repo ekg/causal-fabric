@@ -1,0 +1,68 @@
+{
+  "check_count": 17,
+  "claim_count": 15,
+  "command": "python3 -m experiments.round18_manuscript_audit.run_all",
+  "evidence_type": "exact integer/Fraction recomputation of manuscript certificates (Pauli slice normal form, M_2 slice block identity, threshold table, group-basis profile/PT ranks, GF(4) OA catalogue, operator-matriod invariants, Rule-150 cycle identities), read-only committed-artifact consistency audit of 27 lane manifests/results/claims and the Round-18 docs/manuscript, primary-source metadata verification with recorded response ids, and a component verdict ledger with discrepancy register",
+  "lane": "round18_manuscript_audit",
+  "notes": "Independent Round-18 manuscript/artifact consistency audit for goal my0rmxio-n1hkoc. Verdicts: no refuted target-lane result is promoted in any canonical manifest/results/claim or in the manuscript; the manuscript proofs are internally complete and every recomputed certificate matches; discrepancies are prose staleness in two lane notes files (geometry_monotones GF(4) pre-correction values, ca_bridge overbroad reversible wording), one doc count (GOAL_SPEC wave2_audit 12 vs 15), an unverifiable test-count snapshot, five stale audit-lane target-snapshot hashes, and five bibliography metadata defects plus one missing reference (CLVW20). All promoted open problems and honest negatives are preserved.",
+  "notes_file": "notes.md",
+  "owner": "round18-manuscript-audit",
+  "parameters": {
+    "caps": {
+      "blowup_search_cap": 531441,
+      "ca_declared_n": [
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        16,
+        20,
+        25,
+        32
+      ],
+      "case_A_label_patterns_enumerated": 256,
+      "notes": "bounded exact checks certify finite facts only; the symbolic proof steps of the manuscript are audited structurally and by the recorded lane audits",
+      "operator_space_grid": "{-1,0,1}^dim",
+      "rule150_power_family_m": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "slice_block_grid": "{-1,0,1}^4 = 81 coefficient tuples"
+    },
+    "exact_arithmetic": "int, fractions.Fraction; F_7 subspace census for ncrank; no floats/RNG/clock",
+    "read_only_paths": [
+      "manuscript_round18.md",
+      "report_round18.md",
+      "GOAL_SPEC.md",
+      "STATUS.md",
+      "README.md",
+      "ASSUMPTIONS.md",
+      "COUNTEREXAMPLES.md",
+      "REFINEMENT.md",
+      "claims.tsv",
+      "experiments/round18_*/**",
+      "tests/test_*.py"
+    ]
+  },
+  "prefix": "R18MANA-",
+  "results_bytes": 69596,
+  "results_file": "data/results.json",
+  "results_sha256": "62b5da3721b8e5a36d42fd9b7939209456ec0b8d56d2824634d5b6a2f6441ef2",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_manuscript_audit/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round18_manuscript_audit/claims.tsv": "d73f122cfe98fa83ecae6df82130f81e8349e725dacb2619b3f932cf4917aa0e",
+    "experiments/round18_manuscript_audit/core.py": "e0b18d594eae29e2113ec2d8c345e13c0c1cbb52d838baa98f4cd0fa5c2bb49c",
+    "experiments/round18_manuscript_audit/notes.md": "c4da48f0e3b17bf1411832df83412d67ecb45ab3864fc9c73857153c76a9d6e7",
+    "experiments/round18_manuscript_audit/run_all.py": "12441cf63d9c2279c9b4ea2187e420a0d8598090735f531e1b2475b698028396",
+    "experiments/round18_manuscript_audit/sections.py": "aa09f0c29bace28a86b4fa9facd47564003eeac25e557066abd9c73d23bb3f50",
+    "tests/test_round18_manuscript_audit.py": "1e991072a92b7ae251a3c4c6dc4bb24f631c28b285322d19a97514d6659db096"
+  },
+  "test_command": "python3 -m pytest tests/test_round18_manuscript_audit.py -q"
+}

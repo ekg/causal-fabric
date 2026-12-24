@@ -127,14 +127,14 @@ def write_results_and_manifest(results: dict) -> dict:
             ),
         },
         "notes": (
-            "All-n extensive causal-realization separation for the matched complete-"
-            "spectrum Rule-150 pair (P_n, P_n^{-1}) on periodic rings n>=4, 3 not "
-            "dividing n: rho(P_n)=1 vs rho(P_n^{-1})=floor((n-1)/2) exactly; exact "
-            "causal area A_min=rho, minimum one-layer radius rho, communication "
-            "volume Omega_min=n(2rho+1), range-capped depth lower bound "
-            "ceil(rho/R0); scoped spectral-blindness no-go with quantitative "
-            "bounds; honest ties for spacetime volume and peak memory without a "
-            "range cap; exact bounded certificates up to declared caps."
+            "All-n matched complete-spectrum Rule-150 inverse pairs (P_n, P_n^{-1}) "
+            "on periodic rings n>=4, 3 not dividing n, with distinct tensors and "
+            "extensive causal costs for n>=5 (n=4 has P_4=Q_4 self-inverse); "
+            "rho(P_n)=1 vs rho(P_n^{-1})=floor((n-1)/2) exactly; for non-identity P "
+            "A_min=rho, one-layer radius=rho, Omega_min=n(2rho+1) (identity P=1 has "
+            "Omega_min=0 via empty tau=0 presentation); range-capped depth lower "
+            "bound ceil(rho/R0); scoped spectral-blindness no-go; honest ties for "
+            "spacetime volume/memory without a range cap; exact bounded certificates."
         ),
     }
     (LANE_DIR / "manifest.json").write_text(

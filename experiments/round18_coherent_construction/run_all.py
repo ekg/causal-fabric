@@ -112,13 +112,15 @@ def write_results_and_manifest(results: dict):
         "notes_file": "notes.md",
         "parameters": PARAMETERS,
         "notes": (
-            "Theorem 1 (duplicate-output reduction) and Theorem 2 (Q(T_omega) <= "
-            "N/2 for even N) are proved; exact consequences Q(T_pauli)=Q(T_trivial)=2 "
-            "at n=1 and Q(T^{x n}) <= 2^{2n-1}, which rules out every brief finite "
-            "witness target at powers n<=6. Exact new value Q(T(G_3))=4=N/2 at N=8 "
-            "via a rational character restriction. No coherent advantage over the "
-            "monomial rate 9/2^{4/3} is proved or refuted; Q~(T) remains in "
-            "[9/2^{4/3},4] with honest open ledger."
+            "Post-audit status: the CONVERSE of the duplicate-output reduction is proved "
+            "and exact lower-bound boxes/power certificates are verified; the forward "
+            "reduction lemma and proposed Theorem 2 Q(T_omega)<=N/2 are OPEN (forward "
+            "lemma refuted by round18_coherent_audit), and all Theorem-2 dependent bounds "
+            "are NOT promoted. Unconditional values: Q(T_trivial)=2 (imported R17K4-08), "
+            "Q(T_pauli)=2 (proved by round18_q2 lanes/audit), Q(T_trivial^{x2}) in [6,16], "
+            "Q(T_pauli^{x2}) in [6,12], lower <4>_4<=T(G_3), <16>_4<=T_trivial^{x3}, "
+            "<12>_4<=T_pauli^{x3}. No coherent advantage over 9/2^{4/3} is proved or "
+            "refuted; Q~ remains in [9/2^{4/3},4] with open ledger."
         ),
     }
     (LANE_DIR / "manifest.json").write_text(

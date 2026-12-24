@@ -333,19 +333,26 @@
     "x_gt_sqrt6": true,
     "x_lt_4": true
   },
-  "exploration_note": "Exploratory floating-point optimization (outside this lane's evidence; not reproducible evidence) was run in a scratch directory and did not find exact coherent restrictions beyond the certified boxes for N=16 at r=7 or r=8.  Failure of a bounded numerical search is not an impossibility proof; the exact theorem gives only Q<=8.",
+  "exploration_note": "Exploratory floating-point optimization (outside this lane's evidence; not reproducible evidence) was run in a scratch directory and did not find exact coherent restrictions beyond the certified boxes for N=16 at r=7 or r=8.  Failure of a bounded numerical search is not an impossibility proof; the conditional Theorem 2 would give Q<=8, but is not promoted; no exact theorem gives Q<=8.",
   "finite_bound_theorem": {
-    "Q_upper_formula": "Q(T^{x n}) <= 4^n / 2 = 2^{2n-1}",
+    "Q_upper_formula": "NOT PROMOTED (conditional only on open Theorem 2)",
     "n1_exact": {
       "T_pauli": 2,
       "T_trivial": 2,
-      "proof": "Theorem 2 gives <=2; certified <2>_4 box gives >=2"
+      "proof": "T_trivial imported R17K4-08; T_pauli proved by independent q2 lanes/audit; box >=2"
     },
     "n2_bracket": {
-      "lower": 6,
-      "upper": 8
+      "T_pauli": [
+        6,
+        12
+      ],
+      "T_trivial": [
+        6,
+        16
+      ]
     },
-    "statement": "Theorem 2 (sharp duplicate-output bound): For every even N and every omega: G x G -> Q\\{0}, Q(T_omega) <= N/2. Proof: by Theorem 1 any singleton class C_j makes M_j a monomial invertible matrix so r-1 <= N-r; if no class is a singleton then 2r <= sum |C_j| <= N."
+    "statement": "PROPOSED Theorem 2 Q(T_omega)<=N/2 is OPEN; the forward Theorem 1 proof lemma is refuted by round18_coherent_audit (Mat_2 counterexample). Conditional consequence Q(T^{x n})<=2^{2n-1} is NOT promoted. Unconditional: Q(T_trivial)=2 imported R17K4-08, Q(T_pauli)=2 proved by round18_q2_proof/q2_adv/geometry_compression/q2_audit; Q(T_trivial^{x2}) in [6,16], Q(T_pauli^{x2}) in [6,12].",
+    "status": "OPEN/refuted-proof (post-audit remediation)"
   },
   "lane": "round18_coherent_construction",
   "ledger": {

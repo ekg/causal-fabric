@@ -4,7 +4,7 @@
   "command": "python3 -m experiments.round18_coherent_construction.run_all",
   "evidence_type": "exact int/Fraction tensor support/coefficient certificates, coordinate box and full rational restriction certificates, Theorem-1 reduction matrices, exact linear-algebra nullspace checks, exact integer threshold inequalities, and cited primary theorems with exact versions/URLs/response ids",
   "lane": "round18_coherent_construction",
-  "notes": "Theorem 1 (duplicate-output reduction) and Theorem 2 (Q(T_omega) <= N/2 for even N) are proved; exact consequences Q(T_pauli)=Q(T_trivial)=2 at n=1 and Q(T^{x n}) <= 2^{2n-1}, which rules out every brief finite witness target at powers n<=6. Exact new value Q(T(G_3))=4=N/2 at N=8 via a rational character restriction. No coherent advantage over the monomial rate 9/2^{4/3} is proved or refuted; Q~(T) remains in [9/2^{4/3},4] with honest open ledger.",
+  "notes": "Post-audit status: the CONVERSE of the duplicate-output reduction is proved and exact lower-bound boxes/power certificates are verified; the forward reduction lemma and proposed Theorem 2 Q(T_omega)<=N/2 are OPEN (forward lemma refuted by round18_coherent_audit), and all Theorem-2 dependent bounds are NOT promoted. Unconditional values: Q(T_trivial)=2 (imported R17K4-08), Q(T_pauli)=2 (proved by round18_q2 lanes/audit), Q(T_trivial^{x2}) in [6,16], Q(T_pauli^{x2}) in [6,12], lower <4>_4<=T(G_3), <16>_4<=T_trivial^{x3}, <12>_4<=T_pauli^{x3}. No coherent advantage over 9/2^{4/3} is proved or refuted; Q~ remains in [9/2^{4/3},4] with open ledger.",
   "notes_file": "notes.md",
   "owner": "round18-coherent-construction",
   "parameters": {
@@ -24,17 +24,17 @@
     "no_sibling_imports": true
   },
   "prefix": "R18CCOH-",
-  "results_bytes": 23643,
+  "results_bytes": 23997,
   "results_file": "data/results.json",
-  "results_sha256": "d3713645fb1df96e089fad533146d41ea18249ad4e7558b9395b4500cdbcb0c7",
+  "results_sha256": "59b2d3401d02606b2cb80a355caa54e35e89a151a726666c8791c3392480193e",
   "round": 18,
   "source_sha256": {
     "experiments/round18_coherent_construction/__init__.py": "4b7a164ea09854165129dafe43d1182c9fd6392680635989f290c63524ee8da8",
     "experiments/round18_coherent_construction/claims.tsv": "f37df016debadc665117f069d0ec664f9155a8c0c3d32bef17f90b6f7bb98057",
     "experiments/round18_coherent_construction/core.py": "a5304cc1f7d24026cb0a12a40773b1af39a9fb06dbcb82b695b109cf689c28a8",
-    "experiments/round18_coherent_construction/notes.md": "2cba1d780b0ebd86cce3e9a930f0030210e0e05cc99edd7b70d3ecee0f062faa",
-    "experiments/round18_coherent_construction/run_all.py": "94ea2da309a3fbad191e8965cc6f77248696bac029600862c507e0b1f357467c",
-    "experiments/round18_coherent_construction/sections.py": "407abf27aacf90a9b7dcb5c4da31d6ae73ad93e8cbcf1a23c145da953dcd0ae8",
+    "experiments/round18_coherent_construction/notes.md": "92236b6ddaa33ef808c16b4610346fa4b4152b6c1af542537c5f2018dc4fc065",
+    "experiments/round18_coherent_construction/run_all.py": "18d47666a7ebaf9ffa2d72a2ba37f15ec0429c66167efb54fa964e2e2809420c",
+    "experiments/round18_coherent_construction/sections.py": "e24de200e2d894f622f13c35c2a21b5cece3c80387f608c0fe5ed632a887eedb",
     "tests/test_round18_coherent_construction.py": "97022fc1114516ed37938073e6191d7096c3f62b059db757ec47190ac98f3d63"
   },
   "test_command": "python3 -m pytest -q tests/test_round18_coherent_construction.py"

@@ -309,9 +309,15 @@ def test_manuscript_coordinate_wording():
     # the manuscript states fixed-layout floor((n-1)/2) values for every n>=5
     assert flags["floor_n_minus_1_over_2_present"]
     assert flags["claim_for_every_n_ge_5"]
-    # and it does not (yet) record the layout-minimized n=5 tie or cite R18CACH
-    assert flags["n5_tie_mentioned_near_thm71"] is False
-    assert flags["r18cach_cited"] is False
+    # remediation: it now records the layout-minimized n=5 tie and cites R18CACH
+    assert flags["n5_tie_mentioned_near_thm71"] is True
+    assert flags["r18cach_cited"] is True
+    assert flags["floor_n_minus_1_over_3_present"] is True
+    rv = integ["remediation_verification"]
+    assert rv["all_remediated"] is True
+    assert rv["D01_counterexample_pair_and_census_reworded"] is True
+    assert rv["D02_rule150_2_identity_fixed"] is True
+    assert rv["D03_manuscript_coordinates_and_n5_tie"] is True
     # fixed-layout vs orbit-minimized values both hold numerically
     for n in (5, 7, 8, 11):
         p = rule150(n)

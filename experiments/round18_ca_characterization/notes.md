@@ -262,11 +262,18 @@ table and dependency window, and **not** determined by dependency interval,
 dependency radius, or width alone. In particular:
 
 ```
-(a)  every rule on [0,2] (all 256) has profile_q = Mealy q at d0=2,
-     q_min distribution {1:4, 2:12, 3:96, 4:144};
-(b)  small nonlinear counterexample pairs at identical dependency set and
-     width W=2: NOR3 (tt=1, dep [0,1,2]) has q_min=3 while rule tt=6
-     (dep [0,1,2]) has q_min=4; on dep [0,1] tt=3 q_min=3 vs tt=60 q_min=4;
+(a)  every rule on the fixed window [0,2] (all 256) has profile_q = Mealy q
+     at d0=2, with window-[0,2] distribution {1:4, 2:12, 3:96, 4:144}; the
+     four q_min=1 rules are tt in {0,85,170,255}. Restricting all 256 rules
+     to their dependency hull gives the hull census {1:8,2:20,3:88,4:140}
+     (hull widths {0:8,1:20,2:228}, so 28/256 are not reduced in the declared
+     hull sense);
+(b)  reduced nonlinear counterexample pair at identical full dependency set
+     {0,1,2} and width W=2: NOR3 (tt=1) has q_min=3 while tt=6 has q_min=4.
+     On the unreduced declared window [0,2], tt=3 gives q_min=3 vs tt=60
+     q_min=4, but tt=60 is linear and at their dependency hull [0,1] both
+     have q_min=2, so this second pair is only a fixed-window illustration,
+     not a reduced-rule nonlinear counterexample;
 (c)  left-permutive rules f=z_0 xor g(z_1..z_W) have q_min=2^W for all W
      (all 20 rules with W<=2 certified);
 (d)  AND-shift f_W=z_W xor z_0...z_{W-1} and OR-shift
@@ -296,15 +303,29 @@ exact/proximate boundary classes; the exact class count sums to
 the `W<=6` rows are certified here; the proof is self-contained.)
 `square`
 
-**Exact bounded certificates (`C04`).** All `256` rules on `[0,2]`: `0`
+**Exact bounded certificates (`C04`).** All `256` rules on the fixed window
+`[0,2]` (hull census `{1:8,2:20,3:88,4:140}`; fixed-window census
+`{1:4,2:12,3:96,4:144}`): `0`
 profile-vs-Mealy failures; distribution above; `2` full-dependency
 counterexample pairs. Family rows `W=1..6`: AND/OR-shift `q=W+1`, left-permutive
 samples `q=2^W`, all threshold rows match the binomial formula, `0` failures.
-All `20` left-permutive rules on `W<=2` have `q=2^W`.
+All `20` left-permutive rules on `W<=2` have `q=2^W`. The four rules with
+`q_min=1` on the fixed window `[0,2]` are `tt in {0,85,170,255}` (the two
+constants and the two rules depending only on the newest input).
 
 ---
 
 ## 5. Algebraic boundary-data characterization (`R18CACH-05`, proved)
+
+**Labeled-slice convention.** The separating labeled slice data is the
+cut-rank vector `r_C(A)` over all labeled cuts; the labeled `lambda` vector
+alone is coarser (at `n=5` it has only 10 classes for 15 units, five
+singletons), and the complete spectrum `B` is coarser still on the matched
+pair. For `T_C` the partial-transpose rank on a cut `A` is
+`rank(PT_B(|T><T|))=2^{2 lambda_C(A)}`: the bipartite operator has Schmidt
+rank `2^{lambda_C(A)}` and PT rank is its square, so equality follows from
+`lambda` equality on every audited subset/all cuts (exhaustively `n=5`,
+1022 subsets; structurally all `n`).
 
 **Theorem (dual graph-code identity; all units `p in R_n`).** Define
 `tau(p)=rev(p^{-1})` (`rev(S^e)=S^{-e}`). Then:

@@ -357,6 +357,8 @@ ID_PREFIX = {
     "experiments/round18_heterodox8/claims.tsv": "R18HET8-",
     "experiments/round18_heterodox9/claims.tsv": "R18HET9-",
     "experiments/round18_ca_characterization/claims.tsv": "R18CACH-",
+    "experiments/round18_ca_characterization_audit/claims.tsv": "R18CAAU-",
+    "experiments/round18_cellular_spacetime_paper_audit/claims.tsv": "R18CSPA-",
 }
 
 LEDGERS = [
@@ -710,6 +712,8 @@ LEDGERS = [
     "experiments/round18_heterodox8/claims.tsv",
     "experiments/round18_heterodox9/claims.tsv",
     "experiments/round18_ca_characterization/claims.tsv",
+    "experiments/round18_ca_characterization_audit/claims.tsv",
+    "experiments/round18_cellular_spacetime_paper_audit/claims.tsv",
 ]
 
 

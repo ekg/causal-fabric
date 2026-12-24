@@ -55,9 +55,9 @@ def test_snapshot_and_stale_scan():
     r = core.audit_snapshot_and_stale()
     assert r["ok"] is True
     assert r["claims_total"] == 5106
-    assert r["root_claims_total"] == 5118
+    assert r["root_claims_total"] == 5150
     assert r["r18_claims"] == 1096
-    assert r["root_r18_claims"] == 1108
+    assert r["root_r18_claims"] == 1140
     assert r["r18_status_tally"] == {"proved": 791, "independently reproduced": 198,
                                      "conjectural": 75, "refuted": 32}
     assert r["r18_manifests"] == 82

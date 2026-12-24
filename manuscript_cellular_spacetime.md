@@ -19,7 +19,7 @@ classical cellular processes. For the periodic binary ring of size
 spectra on all `2^{2n}-2` cuts: their binary graph codes are dual, so a
 product of local Hadamard unitaries maps one boundary tensor to the other.
 Nevertheless their minimum one-layer causal radius is `1` versus
-`floor((n-1)/2)`, their nearest-neighbor depth is `Omega(n)`, their fixed-layout
+`floor((n-1)/2)`, their range-capped nearest-neighbor depth is `Omega(n)`, their fixed-layout
 communication volume is `3n` versus `Theta(n^2)`, and their causal streaming
 memory is `4` versus `2^{2 floor((n-1)/2)}`. Layout-minimized coordinates
 (`rho_circ`) retain an unbounded `1` versus `floor((n-1)/3)` separation, while
@@ -196,10 +196,12 @@ We use the following declared models; each theorem below states its model.
 - **Fixed-layout deterministic layered model (M1).** On `Z_n` or `Z_{n_1} x
   ... x Z_{n_d}`, `tau` synchronous layers; layer `s` has box radii
   `u_s=(u_{s,1},...,u_{s,d})` and an arbitrary Boolean local rule reading
-  the box of that radius. For `d=1`, `R_s=u_s`. Coordinates:
-  `Sigma_i=∑_s u_{s,i}`, `tau`, `A=∑_s ∏_i(2u_{s,i}+1)`,
-  `Omega=N ∑_s ∏_i(2u_{s,i}+1)`, `V_cone=∏_i(2Sigma_i+1)`,
-  `V_st=N tau`, `M_peak=N` if `tau>=2` else `0`.
+  the box of that radius. For `d=1`, `R_s=u_s`, `R(C)=max_s R_s` and
+  `A(C)=R(C)*tau`; in the `d`-dimensional box model with maximum radii
+  `U_i=max_s u_{s,i}`, the box-time area variant is
+  `A_box(C)=tau*∏_i(2U_i+1)`, reported separately. Coordinates:
+  `Sigma_i=∑_s u_{s,i}`, `tau`, `Omega=N ∑_s ∏_i(2u_{s,i}+1)`,
+  `V_cone=∏_i(2Sigma_i+1)`, `V_st=N tau`, `M_peak=N` if `tau>=2` else `0`.
 - **Range-capped depth:** `D_{R0}(F)=min{tau: some presentation has all layer
   radii <=R0}`; `D_R0` is `infinity` if none exists.
 - **Layout-minimized / intrinsic model (M2).** Minimize M1 coordinates over the
@@ -447,6 +449,19 @@ satisfies `rho_m(p)+rho_m(q)>=ceil(n/2)` and communication uncertainty
 independent-minimization subadditivity fails: `R^*(P_64)+R^*(Q_64)=22<32`
 (`round18_ca_analytic`/`R18CI2`).
 
+*Proof.* For `Q_n`, its support has size `2k+1` with `k=floor((n-1)/3)`,
+so `Lambda(Q_n)=k`; any circular radius `r` of a decimated copy satisfies
+`2r+1>=|supp|=2k+1`, while the explicit unit selection `3m≡1 mod n` maps the
+two residue classes `{0,n mod 3}` onto a consecutive arc of length `2k+1`,
+attaining `rho_circ=k`; the same support calculation gives `span_circ=2k` and
+`Omega_circ(Q_n)=n(2k+1)`. `P_n` has support `{−1,0,1}`, hence radius and
+span `1`, and no non-monomial unit has radius `0`. The shared-layout gap and
+width-uncertainty inequalities follow by minimizing `rho_m(p)+rho_m(q)` over
+units `m`; the certified maximum gap and `n=1,2 mod 3` values are exact
+substitutions from the residue-class supports. The Frobenius and
+non-subadditivity statements follow from the decimation identity and the
+exact small-`n` witnesses of the cited lanes. QED
+
 The exact `Aff(Z_n)` cost calculus in `round18_ca_analytic` packages these
 coordinates as
 
@@ -494,14 +509,21 @@ cuts at `n in {4,5,7,8}`, 30 shared-layout rows, 217 fixed-layout, 144
 Frobenius, 72 inverse-power and 39 composition checks, and the unit census
 `n<=12` with 3,457 units/1,548 distinct pairs. Shared-layout no-go and
 non-subadditivity witnesses (`rho_circ` `n=7`: `1+1<3`; `span_circ` `n=8`:
-`2+2<7`) are certified. Proof of the unit/inverse formula repeats the
-three-block argument of Theorem 3.1 with block width `d`; `B_h D_k(S^d)` is
-the constant-1 sum over residues modulo `d`, equal to `1` in `R_n` when
-`gcd(d,n)=1`. QED
+`2+2<7`) are certified.
+
+*Proof.* The unit/inverse formula repeats the block argument of Theorem 3.1
+with block width `d=2h+1`: `B_h D_k(S^d)` expands to the constant-1 sum over
+the contiguous interval `[-(dk+h),dk+h]`; for `n=dk+r` with `r=h` the interval
+is `[-n,n]` (residue `0` occurs three times, all others twice), and for
+`r=h+1` it is `[-(n-1),n-1]` (residue `0` once, all others twice), hence the
+sum reduces to `1` in characteristic 2. The condition `gcd(d,n)=1` is the
+separate unit criterion obtained by the same gcd computation as for `P_n`.
+QED
 
 ### 3.6 Model K dependence bridge and the `N=2^m` family
 
-For a Model-K presentation `Phi` with nonempty read-offset sets `O_s`, exact
+**Theorem 3.8 (Model K dependence-radius bridge).** For a Model-K presentation
+`Phi` with nonempty read-offset sets `O_s`, exact
 radii `R_s`, and dependency radius `delta(Phi)=∑_s R_s`, induction on layers
 gives `delta(Phi)<=sum_s R_s`, linear for additive maps
 `delta=rho(P)`, and the exact communication minimum
@@ -535,6 +557,16 @@ spectra, `D_1=1` vs `3`, `W_R_min=32` vs `64`; at `N=5`, masks 19/13 give
 `1` vs `2`, `20` vs `30`. Only permutation shifts `S^s` have the exact
 shift-zero-gap statement (`D_1=rho=min(s,N-s)`). This is a presentation-level
 scope correction, not a static-spectrum bridge.
+
+*Proof.* The inequality `delta(Phi)<=sum_s R_s` follows by induction on
+layers: a read-offset set `O_s` of radius `R_s` expands the dependency
+interval by at most `R_s`, and for additive maps `delta=rho(P)`. A single
+window layer attains `W_R_min=2N(delta+1)` for non-identity tensors; the
+fixed-depth formula substitutes `delta+tau` into the two-layer bound. The
+full-window `X_A` identity is the sum over layers of the contiguous-arc
+count `2R_s(R_s+1)`; the sparse-offset counterexamples show why its scope is
+restricted to full-window presentations. The `N=2^m` formulas follow by
+substituting the explicit cyclic inverse of Rule 150. QED
 
 ---
 
@@ -654,9 +686,11 @@ the stated non-constant count, and the non-permutive count removes the
 q_min(W,theta) = C(W,theta-2)+C(W,theta-1)+C(W,theta),
 ```
 
-with convention `C(n,k)=0` off range. In particular
-`q_min(W,0)=q_min(W,W+1)=1`, `q_min(W,1)=W(W+1)/2+1`, and
-`q_min(W,theta)=Theta(W^3)` is strictly below `2^W` for `W>=3`. The proof uses
+with convention `C(n,k)=0` off range. In particular, for `W>=1`,
+`q_min(W,0)=1`, `q_min(W,1)=q_min(W,W+1)=W+1`, and
+`q_min(W,2)=W(W+1)/2+1`; the value is bounded by a cubic polynomial in `W`
+and `max_theta q_min(W,theta)=Theta(W^3)`, strictly below `2^W` for `W>=3`
+(the boundary thetas `1` and `W+1` take value `W+1`). The proof uses
 absorbing-class decomposition and hockey-stick ballot counts with exact
 counts `N_exact=C(W,theta-1)`, `N_L=...+C(W,theta-2)`,
 `N_H=...+C(W,theta)`. Verified against the class graph for `W<=10` all
@@ -797,8 +831,9 @@ Axis layers `q_i(S_i)` have box radius `1` in coordinate `i` and cost
 `N(2rho_i+1)` each (or `k` nonzero axes), and their product is `p`; the
 product expansion yields the strict box inequality. QED
 
-Exact certificates: `4,657` weight/box checks, `192` Boolean Minkowski-sum
-checks, `5` nonlinear truth-table layer compositions, `16` cost rows, DP
+Exact certificates: `4,657` weight/box checks, `192` box subadditivity
+checks and `192` GF(2) box-product checks (`90` equalities, `102` strict
+cancellations), `5` nonlinear truth-table layer compositions, `16` cost rows, DP
 layered minima on `25/64/81` radius vectors in `d=2,3,4`, and `12` axis
 comparison rows; 2D transfer/cone certificates in `round18_ca_2d`.
 
@@ -813,7 +848,7 @@ R_{n_1..n_d} = ⊗_i R_{n_i},
 
 with product unit criterion: `∏_i q_i(S_i)` is a unit iff every `q_i` is a
 unit, with inverse `∏_i q_i^{-1}`, support product, and
-`rho_i(p)=rho_1(q_i)`. Every group homomorphism `phi:G->Z_m` gives a
+`rho_i(p)=rho(q_i)` (the 1D circular radius of `q_i` in `R_{n_i}`). Every group homomorphism `phi:G->Z_m` gives a
 coarsening GF(2)-algebra homomorphism preserving units/inverses; every
 dilation lift `iota: Z_{m_0}->G`, `e -> (a_1 e,...,a_d e)` (well-defined iff
 `n_i | m_0 a_i`) is a GF(2)-algebra homomorphism preserving units, inverses and
@@ -879,13 +914,14 @@ of these identities. QED
 
 ### 5.4 Extensive scaling, repeated execution and honest limits
 
-For `d>=2`, `n_i>=4`, `3∤n_i`, the matched product pair has
+**Theorem 5.4 (higher-dimensional scaling and power limits).** For `d>=2`,
+`n_i>=4`, `3∤n_i`, the matched product pair has
 `weight(P)=3^d`, `V_cone(P)=3^d`, `V_cone(Q)=∏_i(2floor((n_i-1)/2)+1)`
 (ratio `Theta(N)` on cube tori), while communication volume has
 
 ```
-Omega_min(P)=3dN,  Omega_min(Q)=N(2 sum_i k_i + d),
-ratio = (2 sum_i k_i + d)/(3d) = Theta(N^{1/d}).
+Omega_min(P)=3dN,  Omega_min(Q)=N(2 sum_i rho_i + d),
+ratio = (2 sum_i rho_i + d)/(3d) = Theta(N^{1/d}),  rho_i=floor((n_i-1)/2).
 ```
 
 Thus the cone coordinate gives a `Theta(N)` separation but communication
@@ -899,7 +935,16 @@ intrinsic linear repeated-execution amplification. Caps and open register
 `K1-K10/Q1-Q7` (intrinsic all-`S_N` minima, non-product `Omega_min`,
 nonlinear matched pairs, partitioned/reversible d-dim CA, radius law beyond
 linear regime, classification of tori with symmetric non-involutive units,
-capped Q-side attainment) are preserved. QED
+capped Q-side attainment) are preserved.
+
+*Proof.* The values `weight(P)=3^d`, `V_cone(P)=3^d` and the inverse
+support/volume formula are direct products of the 1D Rule-150 support
+formulas; the ratio is `(2sum_i floor((n_i-1)/2)+d)/(3d)`, which is
+`Theta(N^{1/d})` on cube tori by Theorem 5.1 and the axis-split lower bound.
+The dimension dichotomy follows from the generating-set criterion in the
+2D/d-dimensional transfer ring; Frobenius powers equal decimations in
+characteristic 2 and are `Aut`-images for odd sides, so `Aut`-invariant
+coordinates are constant. QED
 
 ---
 
@@ -907,7 +952,8 @@ capped Q-side attainment) are preserved. QED
 
 ### 6.1 Radius-one word metric and composition defects
 
-For the radius-one Rule-150 transfer `P_n=1+S+S^{-1}` on `3∤n`, the group
+**Proposition 6.1 (radius-one word metric and duality gap).** For the
+radius-one Rule-150 transfer `P_n=1+S+S^{-1}` on `3∤n`, the group
 generated by shift `S` and `P_n` is `G_n~=Z_n x Z_{d_n}` with canonical form
 `S^s P_n^j`, where `ord(P_{2^A})=2^{A-1}` and
 `ord(P_{2^A m})=2^A ord(P_m)` (`m>1` odd, certified `n<=44`), and exact word
@@ -943,11 +989,22 @@ Good decimation sets satisfy `+-<2> subseteq D_n` for odd `n` and
 `{1,n-1} subseteq D_n` for even `n`; equality is certified `n<=44` but open
 all-`n`, and reachability is not `Aff(Z_n)`-invariant. Proof of the word
 metric is the normal-form/BFS argument in `round18_ca_multirule`; the
-composition defect follows by substituting the group law. QED
+composition defect follows by substituting the group law.
+
+*Proof.* Both `S` and `P_n` are polynomials in `S`, hence commute, and the
+order recurrence gives the direct product `G_n~=Z_n x Z_{d_n}` with unique
+canonical form `S^sP_n^j`. A word of length `k` in the radius-one generators
+has exponent sum at most `k` in the `P_n` coordinate and shift at most
+`k-|j|` in the `S` coordinate modulo wrap, giving
+`D_1(S^sP_n^j)=j+min(s,n-s)`; the BFS certificates verify it for `n<=16`.
+The duality gap is the difference of the two normal forms under
+`j -> -j`, and the composition defect records the carries in adding the
+shift and exponent coordinates, then reducing into the canonical rectangle
+`0<=s<n`, `0<=j<d_n`. QED
 
 ### 6.2 Unbounded subadditivity defects and disjoint layouts
 
-**Theorem 6.1 (composition defects; `round18_ca_composition4` R18CC4-04/05/06/07).**
+**Theorem 6.2 (composition defects; `round18_ca_composition4` R18CC4-04/05/06/07).**
 For every `n=0 mod 4`, `n>=8`, `3∤n`, the weight-7 product
 `P_n * phi_{n/2-1}(P_n)` has `R_circ=R_tw=1` on both factors, but
 `R_circ=R_tw` on the product equals `n/4+1` (`8|n`) or `n/4+2`
@@ -973,16 +1030,16 @@ Omega_min(p^k)=N(4k+2) in the linear regime with every split defect 2N.
 The exact non-monomial `R_tw` maximum and general `D_n` remain open.
 
 *Proof.* The composition law for `D_1` follows by writing canonical forms
-`S^sP^j` and using the semidirect product relation `P^jS^t=S^{t-j?}`,
-equivalently adding shifts and exponents modulo `d_n`; the defect is the
-floor and cyclic-shift carry. For the linear subadditivity witness, direct
+`S^sP^j`; `S` and `P_n` commute (both are polynomials in `S`), so
+`G_n=Z_n x Z_{d_n}` and canonical forms multiply by adding shifts modulo `n`
+and exponents modulo `d_n`; the defect is the floor and cyclic-shift carry. For the linear subadditivity witness, direct
 expansion of the fixed weight-7 product in the cyclic ring gives its support
 and radius `n/4+1` or `n/4+2`, while each factor has radius `1`. The disjoint
 layout statement follows by comparing the two residue-class forms of the
 twist-optimal and cyclic-radius minimizers; the 2D product law follows from
 Theorem 5.1 applied to `p_m⊗p_n` and its axis factorization. QED
 
-**Theorem 6.2 (repeated execution and Frobenius).** For powers of
+**Theorem 6.3 (repeated execution and Frobenius).** For powers of
 translation-invariant rules, fixed-layout radii obey
 `rho(p^k)=k rho(p)` for `2k rho(p)<n`; `(∏_i q_i)^k=∏_i q_i^k`; in
 characteristic 2, `p^{2^a}=sigma_{2^a}(p)` on odd `n` and Frobenius powers
@@ -1046,7 +1103,7 @@ transfer rule carries the named dependency set and presentation class.
    rules have `q_min=W+1` while symmetric generic rules reach `2^W`.
 5. **Composition/local costs of a declared presentation class** are
    determined by the corresponding min-plus/word metric and its exact defect
-   laws (Theorem 6.1); the radius-one semigroup word metric and good
+   laws (Theorem 6.2); the radius-one semigroup word metric and good
    decimation set are explicitly part of the presentation data.
 
 ### 7.2 Obstructions: static boundary data do not determine causal cost
@@ -1065,8 +1122,13 @@ models, for every `n>=5` with `3` not dividing `n`, the distinct tensors
   `floor((n-1)/2)` (difference unbounded), their fixed-layout communication
   volumes are `3n` versus `n(2floor((n-1)/2)+1)` (ratio `Theta(n)`), their
   range-capped nearest-neighbor depths are `1` versus
-  `ceil(floor((n-1)/2)/R0)`, and their streaming memories are `4` versus
-  `2^{2floor((n-1)/2)}` (exponential ratio).
+  `>=ceil(floor((n-1)/2)/R0)`, and their streaming memories are `4` versus
+  `2^{2floor((n-1)/2)}` (exponential ratio). These are fixed-layout
+  coordinates `(rho, ell, signed span, Omega_fixed)`; under layout
+  minimization over `U_n` (`R18CACH-03`), the strict separation uses
+  `R_circ=R_tw=1` versus `k=floor((n-1)/3)` (and `Omega_circ=3n` versus
+  `n(2k+1)`), beginning at `n=7`; at `n=5` the layout-minimized pair ties
+  with `k=1` (`Q_5` lies in the decimation orbit of `P_5`).
 
 Consequently **no function `F(T)=f(B(T))` of the complete labeled boundary
 spectrum can determine any of these causal costs**, and no function constant
@@ -1106,7 +1168,7 @@ Known answers for declared subclasses (ledger `R18CACH-06`,
 bounds and communication (R18CACH-02; Theorems 3.4, 5.1); the Myhill–Nerode
 residual/suffix signature determines `q_min` (R18CACH-04; Theorems 4.1–4.5);
 radius-one word metric and exact defect laws determine the composition
-coordinates for `G_n=<S,P_n>` (Theorem 6.1); and the labeled graph code
+coordinates for `G_n=<S,P_n>` (Proposition 6.1); and the labeled graph code
 determines `P` uniquely (`224/224` units checked), while the algebraic
 involution `tau(p)=rev(p^{-1})` is an anti-automorphism with
 `C_{tau(p)}=C_p^perp` and does **not** preserve weight (Rule-150 weights
@@ -1191,8 +1253,8 @@ prior-art caveats where applicable.
   machine-readable determination/obstruction/open ledger (8 D laws, 6 O
   obstructions, 5 Q open conjectures).
 - `round18_heterodox9`: independent final completion audit (11/11 checks;
-  14 confirmed/2 qualified/0 refuted/1 open; no blocker/required mathematical
-  fix) with independent spot recomputations of Rule-150/memory/higher-dim
+  13 confirmed/2 qualified/0 refuted/1 open = 16 verdicts; no
+  blocker/required mathematical fix) with independent spot recomputations of Rule-150/memory/higher-dim
   code duality.
 
 **Standalone separation.** This paper excludes the broad tensor-coherent,

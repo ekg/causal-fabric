@@ -193,3 +193,20 @@ lane's analytic proofs and were checked structurally, not re-proved.
 5. The nonlinear dependency-radius subadditivity check uses a stride sample of
    first rules rather than all `256 x 256` pairs (the linear case is
    exhaustive), so it is a bounded certificate.
+
+
+## Post-audit remediation verification (coordinator integration)
+
+The historical verdict ledger (15 confirmed / 4 qualified / 2 refuted / 1
+open) and discrepancy register D01–D07 remain preserved above as the
+audit-time snapshot. Coordinator remediation is verified in
+`data/results.json["integration"]["remediation_verification"]`: D01 the
+second pair is now labelled a fixed-window [0,2] non-reduced illustration
+(tt=60 linear; hull [0,1] ties at 2) and both window-[0,2] and
+dependency-hull `{1:8,2:20,3:88,4:140}` censuses are stated; D02
+`rule150(2)` returns identity `P_2=1` via XOR/guard; D03 the standalone
+manuscript now names fixed-layout vs layout-minimized coordinates, cites
+`R18CACH-03`, records the n=5 layout tie, and uses `>=` for Q-side
+range-capped depth; D04/D05/D07 note `r_C(A)` (not the labeled lambda
+vector), the general PT-rank argument `2^{2 lambda_C(A)}`, and the four
+q_min=1 rules; D06 records the canonical `open -> conjectural` root mapping.

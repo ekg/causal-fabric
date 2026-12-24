@@ -47,6 +47,10 @@ STALE_PATTERNS = ("5,030", "1,020 Round-18", "4,175", "480 Round-18",
                   "480 Round-18 manifest", "75 lanes", "75 manifests")
 ROOT_DOCS = ("GOAL_SPEC.md", "STATUS.md", "README.md",
              "manuscript_round18.md", "report_round18.md", "REFINEMENT.md")
+FOLLOWON_LANES = (LANE, "round18_ca_characterization",
+                  "round18_ca_characterization_audit",
+                  "round18_cellular_spacetime_paper_audit")
+FOLLOWON_PREFIXES = ("R18HET9-", "R18CACH-", "R18CAAU-", "R18CSPA-")
 TARGET_LANES = (
     "round18_mm_windows6", "round18_coherent_bounds5", "round18_group_restriction3",
     "round18_ca_nonlinear4", "round18_spectral_no_go3", "round18_ca_higherdim",
@@ -157,10 +161,12 @@ def audit_snapshot_and_stale():
     # Historical audit target excludes this audit lane itself; the post-integration
     # root independently adds the 12 claims of this lane (5118 total / 1108 r18).
     root_claims_total = len(claims_rows)
-    self_rows = [r for r in claims_rows if r["id"].startswith(PREFIX)]
+    self_rows = [r for r in claims_rows
+                 if any(r["id"].startswith(p) for p in FOLLOWON_PREFIXES)]
     total = root_claims_total - len(self_rows)
     r18_all = [r for r in claims_rows if r["round"].strip() == "18"]
-    r18 = [r for r in r18_all if not r["id"].startswith(PREFIX)]
+    r18 = [r for r in r18_all
+           if not any(r["id"].startswith(p) for p in FOLLOWON_PREFIXES)]
     tally = {}
     for r in r18:
         tally[r["status"]] = tally.get(r["status"], 0) + 1
@@ -168,11 +174,11 @@ def audit_snapshot_and_stale():
     for r in r18_all:
         root_tally[r["status"]] = root_tally.get(r["status"], 0) + 1
     manifests = [m for m in sorted(glob.glob(os.path.join(REPO_ROOT, "experiments", "round18_*", "manifest.json")))
-                 if os.path.basename(os.path.dirname(m)) != LANE]
+                 if os.path.basename(os.path.dirname(m)) not in FOLLOWON_LANES]
     doc_tokens = {
-        "GOAL_SPEC.md": ["5,118", "1,108", "799", "201", "76", "32", "4,271", "338", "537", "83", "65 jobs"],
-        "STATUS.md": ["5,118", "1,108", "799", "201", "76", "32", "4,271", "338", "537", "83", "65 jobs"],
-        "README.md": ["5,118", "1,108", "799", "201", "76", "32", "4,271", "338", "537", "83", "65 jobs"],
+        "GOAL_SPEC.md": ["5,150", "1,140", "810", "216", "78", "36", "4,318", "341", "561", "86", "65 jobs"],
+        "STATUS.md": ["5,150", "1,140", "810", "216", "78", "36", "4,318", "341", "561", "86", "65 jobs"],
+        "README.md": ["5,150", "1,140", "810", "216", "78", "36", "4,318", "341", "561", "86", "65 jobs"],
     }
     missing = []
     for doc, tokens in doc_tokens.items():
@@ -183,7 +189,7 @@ def audit_snapshot_and_stale():
     # explicitly defer the full count block to STATUS.md / the commit message.
     deferred = {}
     for doc in ("manuscript_round18.md", "report_round18.md"):
-        toks = ["5,118", "1,108", "4,271", "338", "537", "83"]
+        toks = ["5,150", "1,140", "4,318", "341", "561", "86"]
         miss = [tok for tok in toks if tok not in docs[doc]]
         defers = ("STATUS.md" in docs[doc] and
                   ("commit message" in docs[doc] or "integration snapshot" in docs[doc]))
@@ -260,7 +266,7 @@ def _resolve_manifest_path(lane_dir, name):
 
 def audit_manifests_hashes_schema():
     manifests = [m for m in sorted(glob.glob(os.path.join(REPO_ROOT, "experiments", "round18_*", "manifest.json")))
-                 if os.path.basename(os.path.dirname(m)) != LANE]
+                 if os.path.basename(os.path.dirname(m)) not in FOLLOWON_LANES]
     hash_checked = 0
     hash_bad = []
     lane_reports = {}
@@ -443,7 +449,8 @@ def audit_d01_d08_remediation():
 
 def audit_refutation_consistency():
     _, root_rows = load_tsv(root_path("claims.tsv"))
-    r18 = [r for r in root_rows if r["round"] == "18"]
+    r18 = [r for r in root_rows if r["round"] == "18"
+           and not any(r["id"].startswith(p) for p in FOLLOWON_PREFIXES)]
     het8 = load_json(lane_path("round18_heterodox8", "data", "results.json"))
     refuted_verdicts = [v for v in het8["verdict_ledger"] if v["verdict"] == "refuted"]
     refuted_ok = all("count" in (v.get("subject", "") + " " + v.get("evidence", "")).lower()

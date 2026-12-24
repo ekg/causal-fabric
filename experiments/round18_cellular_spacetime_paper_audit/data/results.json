@@ -25,7 +25,7 @@
       "ok": true
     },
     {
-      "detail": "17 *Proof.* blocks, all end QED=True; 20 QED markers; unprotected theorems=['3.6']; orphan QED lines=[902]; placeholder hits=1",
+      "detail": "22 *Proof.* blocks, all end QED=True; 22 QED markers; unprotected theorems=[]; orphan QED lines=[]; placeholder hits=0",
       "name": "C02_manuscript_proof_structure",
       "ok": true
     },
@@ -60,7 +60,7 @@
       "ok": true
     },
     {
-      "detail": "W<=8 all theta: profile=Mealy=formula; strict<2^W for W>=3=True; manuscript specialisation mismatch recorded (D03)",
+      "detail": "W<=8 all theta: profile=Mealy=formula; strict<2^W for W>=3=True; historical manuscript D03 specialisation finding recorded and remediation verified",
       "name": "C09_threshold_binomial_law",
       "ok": true
     },
@@ -209,8 +209,8 @@
       "experiments/round18_ca_*/**",
       "tests/test_*.py"
     ],
-    "target_extraction_sha256": "3b20cc6f31fcfc7ba013d6fbbb6faf7158aa399bf23009337ce811da88ceace0",
-    "target_manuscript_sha256": "56ce017e041c061e7f23aa984daf362e346a5c0b56cb1debea3e4358f7bdca19"
+    "target_extraction_sha256": "62e1ae03779fe7a0890a5501baf2d3b8b505ebf346f9536368e20143966c6b42",
+    "target_manuscript_sha256": "b5886866d745d297fcb1a913588c36516f614891f23cd7f71cb12a83604458ed"
   },
   "discrepancy_register": {
     "items": [
@@ -311,271 +311,304 @@
   "lane": "round18_cellular_spacetime_paper_audit",
   "manuscript_structure": {
     "all_proof_blocks_end_qed": true,
-    "embedded_qed_lines": [
-      500,
-      946
-    ],
-    "line_count": 1203,
-    "orphan_qed_lines": [
-      902
-    ],
-    "placeholder_hits": [
-      {
-        "line": 976,
-        "text": "`S^sP^j` and using the semidirect product relation `P^jS^t=S^{t-j?}`,"
-      }
-    ],
-    "proof_block_count": 17,
+    "embedded_qed_lines": [],
+    "line_count": 1292,
+    "orphan_qed_lines": [],
+    "placeholder_hits": [],
+    "proof_block_count": 22,
     "proof_blocks": [
       {
         "ends_qed": true,
         "first_line": "*Proof.* Expand `P_n D_k(S^3)`. Each factor contributes three exponents",
-        "line": 258,
-        "qed_line": 270
+        "line": 260,
+        "qed_line": 272
       },
       {
         "ends_qed": true,
         "first_line": "*Proof.* For a code `C` on `E=A union A^c`, write",
-        "line": 295,
-        "qed_line": 314
+        "line": 297,
+        "qed_line": 316
       },
       {
         "ends_qed": true,
         "first_line": "*Proof.* For `T_P=\u2211_x |x,Px>` with normalized state",
-        "line": 329,
-        "qed_line": 338
+        "line": 331,
+        "qed_line": 340
       },
       {
         "ends_qed": true,
         "first_line": "*Proof.* By induction on layers, output cell `i` after `s` layers depends only",
-        "line": 386,
-        "qed_line": 394
+        "line": 388,
+        "qed_line": 396
       },
       {
         "ends_qed": true,
         "first_line": "*Proof.* A single-leg bit-flip acts on the boundary tensor by a permutation",
-        "line": 403,
-        "qed_line": 408
+        "line": 405,
+        "qed_line": 410
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* For `Q_n`, its support has size `2k+1` with `k=floor((n-1)/3)`,",
+        "line": 452,
+        "qed_line": 463
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* The unit/inverse formula repeats the block argument of Theorem 3.1",
+        "line": 514,
+        "qed_line": 521
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* The inequality `delta(Phi)<=sum_s R_s` follows by induction on",
+        "line": 561,
+        "qed_line": 569
       },
       {
         "ends_qed": true,
         "first_line": "*Proof.* Delay monotonicity follows because a machine of delay `d+1` can be",
-        "line": 566,
-        "qed_line": 575
+        "line": 598,
+        "qed_line": 607
       },
       {
         "ends_qed": true,
         "first_line": "*Proof.* In the canonical sliding-window Mealy machine for delay `d`, a state",
-        "line": 609,
-        "qed_line": 619
+        "line": 641,
+        "qed_line": 651
       },
       {
         "ends_qed": true,
         "first_line": "*Proof.* For a weight-symmetric rule, the residual output depends only on the",
-        "line": 635,
-        "qed_line": 648
+        "line": 667,
+        "qed_line": 680
       },
       {
         "ends_qed": true,
         "first_line": "*Proof.* For a threshold rule, every window of weight `<theta` is absorbing",
-        "line": 665,
-        "qed_line": 673
+        "line": 699,
+        "qed_line": 707
       },
       {
         "ends_qed": true,
         "first_line": "*Proof.* Rule `f=z_W xor [z_0..z_{W-1}=pattern]` differs from the shift",
-        "line": 686,
-        "qed_line": 693
+        "line": 720,
+        "qed_line": 727
       },
       {
         "ends_qed": true,
         "first_line": "*Proof.* Permutivity in the minimal dependency offset makes the state",
-        "line": 724,
-        "qed_line": 734
+        "line": 758,
+        "qed_line": 768
       },
       {
         "ends_qed": true,
         "first_line": "*Proof.* Induct on layers: a layer of box `u` maps a dependency set inside",
-        "line": 790,
-        "qed_line": 798
+        "line": 824,
+        "qed_line": 832
       },
       {
         "ends_qed": true,
         "first_line": "*Proof.* The tensor-product ring decomposition follows from",
-        "line": 839,
-        "qed_line": 847
+        "line": 874,
+        "qed_line": 882
       },
       {
         "ends_qed": true,
         "first_line": "*Proof.* Apply Theorem 3.2 with `E` the `2N` input/output legs of the torus",
-        "line": 872,
-        "qed_line": 878
+        "line": 907,
+        "qed_line": 913
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* The values `weight(P)=3^d`, `V_cone(P)=3^d` and the inverse",
+        "line": 940,
+        "qed_line": 947
+      },
+      {
+        "ends_qed": true,
+        "first_line": "*Proof.* Both `S` and `P_n` are polynomials in `S`, hence commute, and the",
+        "line": 994,
+        "qed_line": 1003
       },
       {
         "ends_qed": true,
         "first_line": "*Proof.* The composition law for `D_1` follows by writing canonical forms",
-        "line": 975,
-        "qed_line": 983
+        "line": 1032,
+        "qed_line": 1040
       },
       {
         "ends_qed": true,
         "first_line": "*Proof.* In characteristic 2, `(sum a_i S^i)^{2^a}=sum a_i S^{2^a i}`, so",
-        "line": 996,
-        "qed_line": 1001
+        "line": 1053,
+        "qed_line": 1058
       },
       {
         "ends_qed": true,
         "first_line": "*Proof.* The equality `B(T_{P_n})=B(T_{Q_n})` is Theorem 3.2; the local",
-        "line": 1081,
-        "qed_line": 1087
+        "line": 1143,
+        "qed_line": 1149
       }
     ],
-    "qed_count": 20,
+    "qed_count": 22,
     "theorem_like": [
       {
         "has_proof_header": true,
         "id": "3.1",
         "kind": "Theorem",
-        "line": 240,
+        "line": 242,
         "qed_in_block": true
       },
       {
         "has_proof_header": true,
         "id": "3.2",
         "kind": "Theorem",
-        "line": 278,
+        "line": 280,
         "qed_in_block": true
       },
       {
         "has_proof_header": true,
         "id": "3.3",
         "kind": "Proposition",
-        "line": 316,
+        "line": 318,
         "qed_in_block": true
       },
       {
         "has_proof_header": true,
         "id": "3.4",
         "kind": "Theorem",
-        "line": 349,
+        "line": 351,
         "qed_in_block": true
       },
       {
         "has_proof_header": true,
         "id": "3.5",
         "kind": "Corollary",
-        "line": 396,
+        "line": 398,
         "qed_in_block": true
       },
       {
-        "has_proof_header": false,
+        "has_proof_header": true,
         "id": "3.6",
         "kind": "Theorem",
-        "line": 423,
-        "qed_in_block": false
+        "line": 425,
+        "qed_in_block": true
       },
       {
-        "has_proof_header": false,
+        "has_proof_header": true,
         "id": "3.7",
         "kind": "Theorem",
-        "line": 472,
+        "line": 487,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "3.8",
+        "kind": "Theorem",
+        "line": 525,
         "qed_in_block": true
       },
       {
         "has_proof_header": true,
         "id": "4.1",
         "kind": "Theorem",
-        "line": 549,
+        "line": 581,
         "qed_in_block": true
       },
       {
         "has_proof_header": true,
         "id": "4.2",
         "kind": "Theorem",
-        "line": 585,
+        "line": 617,
         "qed_in_block": true
       },
       {
         "has_proof_header": true,
         "id": "4.3",
         "kind": "Theorem",
-        "line": 621,
+        "line": 653,
         "qed_in_block": true
       },
       {
         "has_proof_header": true,
         "id": "4.4",
         "kind": "Theorem",
-        "line": 650,
+        "line": 682,
         "qed_in_block": true
       },
       {
         "has_proof_header": true,
         "id": "4.5",
         "kind": "Theorem",
-        "line": 675,
+        "line": 709,
         "qed_in_block": true
       },
       {
         "has_proof_header": true,
         "id": "4.6",
         "kind": "Theorem",
-        "line": 695,
+        "line": 729,
         "qed_in_block": true
       },
       {
         "has_proof_header": true,
         "id": "5.1",
         "kind": "Theorem",
-        "line": 751,
+        "line": 785,
         "qed_in_block": true
       },
       {
         "has_proof_header": true,
         "id": "5.2",
         "kind": "Theorem",
-        "line": 807,
+        "line": 842,
         "qed_in_block": true
       },
       {
         "has_proof_header": true,
         "id": "5.3",
         "kind": "Theorem",
-        "line": 851,
+        "line": 886,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "5.4",
+        "kind": "Theorem",
+        "line": 917,
         "qed_in_block": true
       },
       {
         "has_proof_header": true,
         "id": "6.1",
-        "kind": "Theorem",
-        "line": 950,
+        "kind": "Proposition",
+        "line": 955,
         "qed_in_block": true
       },
       {
         "has_proof_header": true,
         "id": "6.2",
         "kind": "Theorem",
-        "line": 985,
+        "line": 1007,
+        "qed_in_block": true
+      },
+      {
+        "has_proof_header": true,
+        "id": "6.3",
+        "kind": "Theorem",
+        "line": 1042,
         "qed_in_block": true
       },
       {
         "has_proof_header": true,
         "id": "7.1",
         "kind": "Theorem",
-        "line": 1054,
+        "line": 1111,
         "qed_in_block": true
       }
     ],
-    "theorem_like_count": 19,
-    "unprotected_theorems": [
-      {
-        "has_proof_header": false,
-        "id": "3.6",
-        "kind": "Theorem",
-        "line": 423,
-        "qed_in_block": false
-      }
-    ]
+    "theorem_like_count": 22,
+    "unprotected_theorems": []
   },
   "numeric_crosscheck": {
     "missing_tokens": [],
@@ -861,6 +894,22 @@
       "note": "Cross-checked against committed R18CNL3/R18CM3 claims only; not independently recomputed in this lane."
     }
   ],
+  "remediation_verification": {
+    "D01_theorem_3_6_has_proof_qed": true,
+    "D02_M1_causal_area_definition": true,
+    "D03_threshold_specialisations_corrected": true,
+    "D04_word_metric_placeholder_and_commutation_fixed": true,
+    "D05_Bh_interval_sum_proof_corrected": true,
+    "D06_rho_i_notation_fixed": true,
+    "D07_range_capped_depth_lower_bound": true,
+    "D08_theorem_headers_and_certificate_wording": true,
+    "D09_section_54_rho_notation": true,
+    "D10_heterodox9_verdict_counts": true,
+    "D11_abstract_range_capped": true,
+    "all_remediated": true,
+    "historical_discrepancy_register_preserved": true,
+    "historical_verdict_ledger_preserved": true
+  },
   "round": 18,
   "spot_checks": {
     "C03_rule150": {

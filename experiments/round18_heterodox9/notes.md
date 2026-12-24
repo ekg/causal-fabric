@@ -93,7 +93,7 @@ Discrepancy D03 remains documentation-only.
 
 ## 7. Verdicts, discrepancies, opens
 
-16 verdicts: 14 confirmed, 2 qualified, 0 refuted, 1 open (full 5-minute suite
+16 verdicts: 13 confirmed, 2 qualified, 0 refuted, 1 open (full 5-minute suite
 not re-run inside this audit; committed log + own lane pytest relied on).
 6 discrepancies: 0 medium, 2 low (D02 CSV quoting, D03 manuscript snapshot
 token omission), 4 informational (D01 note wording, D04 legacy lane-local
@@ -119,7 +119,7 @@ manifests (target-scope: 5,106 claims / 1,096 Round-18 = 791/198/75/32,
 audit lane, the final self-inclusive root snapshot is 5,118 claims / 1,108
 Round-18 (799/201/76/32), 83 manifests, 537 verify_manifests hashes and
 4,271 collected tests across 338 files (final full quick run, Lake 65 jobs).
-The historical audit-target readings, verdict ledger (14 confirmed/2
+The historical audit-target readings, verdict ledger (13 confirmed/2
 qualified/0 refuted/1 open) and discrepancy register (0 medium/2 low/4
 informational) are preserved; D03 manuscript snapshot tokens and D01
 editorial note were repaired, and the ephemeral `/tmp` reproduction-log check

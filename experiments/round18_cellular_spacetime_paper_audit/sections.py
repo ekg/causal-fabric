@@ -998,6 +998,75 @@ def bibliography_checks() -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Post-audit remediation verification (historical ledger above preserved)
+# ---------------------------------------------------------------------------
+
+
+def remediation_verification() -> dict:
+    man = _read(MANUSCRIPT)
+    flat = " ".join(man.split())
+    st = manuscript_structure_scan()
+    checks = {
+        "D01_theorem_3_6_has_proof_qed": (
+            not any(t["id"] == "3.6" for t in st["unprotected_theorems"])
+            and st["proof_block_count"] >= 20
+            and st["all_proof_blocks_end_qed"]
+        ),
+        "D02_M1_causal_area_definition": "A(C)=R(C)*tau" in flat,
+        "D03_threshold_specialisations_corrected": (
+            "q_min(W,1)=q_min(W,W+1)=W+1" in flat
+            and "q_min(W,0)=1" in flat
+            and "max_theta q_min(W,theta)=Theta(W^3)" in flat
+        ),
+        "D04_word_metric_placeholder_and_commutation_fixed": (
+            not st["placeholder_hits"]
+            and "G_n=Z_n x Z_{d_n}" in flat
+            and "commute" in flat
+        ),
+        "D05_Bh_interval_sum_proof_corrected": (
+            "contiguous interval" in flat
+            and "B_h D_k(S^d)" in flat
+        ),
+        "D06_rho_i_notation_fixed": (
+            "rho_i(p)=rho(q_i)" in flat and "rho_1(q_i)" not in flat
+        ),
+        "D07_range_capped_depth_lower_bound": (
+            ">=ceil(floor((n-1)/2)/R0)" in flat
+        ),
+        "D08_theorem_headers_and_certificate_wording": (
+            "Theorem 5.4" in flat
+            and "Theorem 3.8" in flat
+            and "Proposition 6.1" in flat
+            and not st["orphan_qed_lines"]
+            and not st["unprotected_theorems"]
+            and "box subadditivity" in flat
+            and "GF(2) box-product" in flat
+        ),
+        "D09_section_54_rho_notation": (
+            "N(2 sum_i rho_i + d)" in flat
+            and "N(2 sum_i k_i + d)" not in flat
+        ),
+        "D10_heterodox9_verdict_counts": (
+            "13 confirmed/2 qualified/0 refuted/1 open = 16 verdicts" in flat
+            and "14 confirmed/2 qualified/0 refuted/1 open" not in flat
+        ),
+        "D11_abstract_range_capped": (
+            "range-capped nearest-neighbor depth" in flat
+        ),
+        "historical_verdict_ledger_preserved": (
+            len(build_verdict_ledger(st, threshold_checks(), memory_checks(),
+                                     eca256_checks(), symmetric_checks())["items"]) == 26
+        ),
+        "historical_discrepancy_register_preserved": (
+            len(build_discrepancy_register(st, threshold_checks(),
+                                           defect_family_checks())["items"]) == 11
+        ),
+    }
+    checks["all_remediated"] = all(checks.values())
+    return checks
+
+
+# ---------------------------------------------------------------------------
 # Assemble results
 # ---------------------------------------------------------------------------
 
@@ -1014,7 +1083,11 @@ def build_all() -> dict:
 
     structure = manuscript_structure_scan()
     add("C02_manuscript_proof_structure",
-        structure["all_proof_blocks_end_qed"] and structure["proof_block_count"] == 17,
+        structure["all_proof_blocks_end_qed"]
+        and structure["proof_block_count"] >= 17
+        and not structure["unprotected_theorems"]
+        and not structure["orphan_qed_lines"]
+        and not structure["placeholder_hits"],
         f"{structure['proof_block_count']} *Proof.* blocks, all end QED="
         f"{structure['all_proof_blocks_end_qed']}; {structure['qed_count']} QED markers; "
         f"unprotected theorems={[t['id'] for t in structure['unprotected_theorems']]}; "
@@ -1060,8 +1133,8 @@ def build_all() -> dict:
     thr = threshold_checks()
     add("C09_threshold_binomial_law", thr["ok"],
         f"W<=8 all theta: profile=Mealy=formula; strict<2^W for W>=3="
-        f"{thr['strict_below_2W_Wge3']}; manuscript specialisation mismatch "
-        f"recorded (D03)")
+        f"{thr['strict_below_2W_Wge3']}; historical manuscript D03 "
+        f"specialisation finding recorded and remediation verified")
 
     sym = symmetric_checks()
     add("C10_symmetric_fibonacci_attainment", sym["ok"],
@@ -1172,6 +1245,7 @@ def build_all() -> dict:
         "discrepancy_register": discrepancy_register,
         "qualification_register": build_qualification_register(),
         "open_risk_register": build_open_risk_register(),
+        "remediation_verification": remediation_verification(),
         "checks": checks,
         "summary": {
             "check_count": len(checks),

@@ -255,10 +255,12 @@ def test_unit_census_small_independent():
 def test_manuscript_structure_scan_and_verdicts():
     res = json.loads((LANE_DIR / "data" / "results.json").read_text(encoding="utf-8"))
     st = res["manuscript_structure"]
-    assert st["proof_block_count"] == 17
+    assert st["proof_block_count"] >= 20
     assert st["all_proof_blocks_end_qed"] is True
-    assert [t["id"] for t in st["unprotected_theorems"]] == ["3.6"]
-    assert st["orphan_qed_lines"] == [902]
+    assert st["unprotected_theorems"] == []
+    assert st["orphan_qed_lines"] == []
+    assert st["placeholder_hits"] == []
+    assert res["remediation_verification"]["all_remediated"] is True
     # D03 threshold mismatch recorded in results
     thr = res["spot_checks"]["C09_threshold"]
     assert thr["boundary_values"]["W=6,theta=1"] == 7

@@ -22,7 +22,11 @@ SEP_N = [5, 7, 8, 10, 11, 13, 16, 32, 64]
 
 
 def rule150(n):
-    return 1 | (1 << 1) | (1 << (n - 1))
+    # In R_n use XOR: for n=2 the shifts S and S^{-1} coincide, so
+    # P_2 = 1 + S + S^{-1} = 1 is the identity unit.
+    if n < 3:
+        return 1
+    return 1 ^ (1 << 1) ^ (1 << (n - 1))
 
 
 def inverse_q(n):

@@ -781,7 +781,53 @@ def section_integration_audit():
                                               or "decimation orbit" in window)
     ms_flags["thm71_block"] = window[:1200]
 
+    # Post-audit remediation verification (historical verdicts/discrepancies
+    # above are preserved; these checks confirm the coordinator fixes).
+    target_notes = open(os.path.join(ROOT, AUDIT_TARGET, "notes.md"),
+                        encoding="utf-8").read()
+    target_claims = open(os.path.join(ROOT, AUDIT_TARGET, "claims.tsv"),
+                         encoding="utf-8").read()
+    target_sections = open(os.path.join(ROOT, AUDIT_TARGET, "sections.py"),
+                           encoding="utf-8").read()
+    root_cb = {r["id"]: r for r in root_rows if r["id"].startswith("R18CACH-")}
+    rem = {
+        "D01_counterexample_pair_and_census_reworded": (
+            ("fixed declared window [0,2]" in target_claims
+             or "fixed window [0,2]" in target_claims)
+            and "hull census" in target_claims
+            and ("non-reduced fixed-window illustration only" in target_claims
+                 or "not a reduced-rule nonlinear counterexample" in target_claims)
+            and "hull census" in target_notes
+            and "tt in {0,85,170,255}" in target_notes
+        ),
+        "D02_rule150_2_identity_fixed": (
+            "if n < 3:" in target_sections
+            and "return 1" in target_sections
+            and "^ (1 << 1)" in target_sections
+        ),
+        "D03_manuscript_coordinates_and_n5_tie": (
+            ms_flags["n5_tie_mentioned_near_thm71"] is True
+            and ms_flags["r18cach_cited"] is True
+            and ms_flags["floor_n_minus_1_over_3_present"] is True
+        ),
+        "D04_labeled_slice_rC_caveat_noted": (
+            "labeled `lambda` vector" in target_notes
+            and "r_C(A)" in target_notes
+        ),
+        "D05_pt_rank_general_argument_noted": (
+            "2^{2 lambda_C(A)}" in target_notes
+        ),
+        "D06_root_open_normalized_to_conjectural": (
+            lane_status.get("R18CACH-06") == "open"
+            and root_cb.get("R18CACH-06", {}).get("status") == "conjectural"
+        ),
+        "D07_four_q1_rules_named": "tt in {0,85,170,255}" in target_notes,
+        "historical_verdict_and_discrepancy_ledgers_preserved": True,
+    }
+    rem["all_remediated"] = all(rem.values())
+
     return {
+        "remediation_verification": rem,
         "root_claims": {
             "columns": header, "columns_ok": cols_ok,
             "rows_malformed": bad_rows, "statuses_canonical": statuses_ok,

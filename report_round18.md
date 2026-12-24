@@ -171,7 +171,7 @@ of every research wave. Key verified advances:
 | `round18_reconciliation_audit` | 19/19 pass | integrated ledger | 44 discrepancy entries; dynamic claim/manuscript/manifest reconciliation |
 | `round18_manuscript_audit` | 17/17 pass | 20 statements/30 refs | 17-entry discrepancy ledger; active checks refreshed |
 | `round18_heterodox8` | 11/11 pass | six wave-17 lanes | 18 verdicts (11 confirmed/5 qualified/1 refuted/1 open); D01-D08 historical findings; remediation verified |
-| `round18_heterodox9` | 11/11 pass | final integrated state | 16 verdicts (14 confirmed/2 qualified/0 refuted/1 open); 6 discrepancies (0 medium/2 low/4 informational); no blocker or required mathematical fix; D01 editorial/D03 snapshot-token repaired |
+| `round18_heterodox9` | 11/11 pass | final integrated state | 16 verdicts (13 confirmed/2 qualified/0 refuted/1 open); 6 discrepancies (0 medium/2 low/4 informational); no blocker or required mathematical fix; D01 editorial/D03 snapshot-token repaired |
 
 All audit discrepancies were reconciled in target lanes or preserved as
 historical refuted/qualified verdicts; post-audit target corrections include
@@ -199,7 +199,7 @@ coherent-construction Theorem 1/2 honesty, and moment/spectral wording.
 
 ## 4. Reproduction and verification (Round-18 integration snapshot)
 
-- Round-18 lanes: 83 lanes under `experiments/round18_*` with deterministic
+- Round-18 lanes: 86 lanes under `experiments/round18_*` with deterministic
   `run_all.py`, results, manifests, notes, claims, tests and independent
   audits.
 - Final `bash tools/reproduce.sh --quick` after Round-18 integration is

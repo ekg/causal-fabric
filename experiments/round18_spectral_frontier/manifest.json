@@ -1,0 +1,60 @@
+{
+  "base_commit": "2bbe63a",
+  "check_count": 14,
+  "cited_text_sha256": {
+    "ROUND18_BRIEF.md": "733a4c353d8bfd9bd8c347f39a010892f19fc6cedba2789a0fa46f24b2dd0962",
+    "experiments/round17_balcon/notes.md": "9317eb8b103a308a186ea7d4226e62844a483a42ea9301ce3c2cfad6e4acbd89",
+    "experiments/round17_exotic_regularized/notes.md": "ac628b977e60a5d76b07115bca36908adc2d4b768bd95dc36636858a817121d6",
+    "experiments/round17_ftilde_status/notes.md": "493a2e248d8f4d91ddba5c092f39c5bfc53eea6adc2307d64566ae91bd4efa13",
+    "experiments/round17_pauli/notes.md": "324385cf48032e8b7d7ad0c8796675c87365d582eeebd42ebf7aacd8a76a57d3",
+    "experiments/round17_spectral_exotic/notes.md": "872b104a6807773b8567b14c33f01952ae501b147fee5449bc6ec66559d11deb",
+    "experiments/round18_heterodox/notes.md": "9ecd89e57598675cd4e6a6ee728e42a439dc89e369cd0b7aa6a7134c8b586439"
+  },
+  "claim_count": 16,
+  "claim_prefix_ok": true,
+  "command": "python3 -m experiments.round18_spectral_frontier.run_all",
+  "failed_checks": [],
+  "lane": "round18_spectral_frontier",
+  "notes": "Round-18 spectral-frontier lane: exact obstruction package and frontier map for universal spectral points beyond class K (cut/gauge/singleton quantum/support/groupings/laminar). Proved: spectral-pinning lemma; Holder additivity rigidity of rank-product moment functionals; exact non-multiplicativity of Q~ and R~ (hence they are not spectral points); non-monotonicity of slice-algebra, commutator-span and 111-algebra dimensions with exact invertible-filter witnesses; invariant-theory no-go on 2x2x2 with complete k=3 dims-2 frontier; orbit-closure degeneration and Fekete regularisation fixed points; flat evaluation entropy witness. Exact evaluation on T_trivial/T_pauli/K_4/OA/M_2/Delta_4.",
+  "owned_source_sha256": {
+    "experiments/round18_spectral_frontier/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/round18_spectral_frontier/claims.tsv": "b12279cf65dcbc36c50cc2514bb8fb29b3efe36b4c1e3ed5f422da122e1948c8",
+    "experiments/round18_spectral_frontier/core.py": "61d8aef085996b76b00d2dc6204f3921570fc148f2cfff4b7af26c18d6eb5232",
+    "experiments/round18_spectral_frontier/notes.md": "fbc99607bb7500e937e3a05e6bc343b961762aba7850565c682746e1bc71d63d",
+    "experiments/round18_spectral_frontier/run_all.py": "d79f40a32c15b7621c72898f402bb9f176d5bc087684bb0ac70c88cbcb3fc4a9",
+    "experiments/round18_spectral_frontier/sections.py": "1f49ee4c902fd49b45598e899c80fd771d8ddce5296fc38aba17e54f89f96232",
+    "tests/test_round18_spectral_frontier.py": "866a0361d8dde32f707b60720a8c1d5be3030493fb05b12ba8ac0e35d67802a3"
+  },
+  "owner": "round18-frontier",
+  "parameters": {
+    "bounded_scan_disclaimer": "All bounded scans certify finite facts only; nothing is promoted to an asymptotic statement.",
+    "caps": {
+      "catalogue_tensors": 13,
+      "coordinate_selection_search": "exhaustive over all equal-size coordinate selections per tensor; caps: largest 4-party case 1296 selections at r=2",
+      "declared_target_tensors": 7,
+      "filter_witnesses": 4,
+      "mixed_theta_defects": "all 21 k=4 cut pairs and all 3 k=3 cut pairs x 2 weight splits (alpha = 1/2, 1/3) = 48 instances, each with a declared witness tensor (T_trivial, K_4, OA_plus, S_0..S_3 for k=4; profile tensors (2,2,3), (3,2,2), (2,3,3) for k=3)",
+      "root_bracket_digits_max": 14
+    },
+    "exact_arithmetic": "int, fractions.Fraction; integer Bareiss rank; exact integer power certificates; certified integer root brackets (no floats)",
+    "no_clock": true,
+    "no_floating_point_in_lane_math": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18SPF-",
+  "primary_source_ids": [
+    "CVZ17",
+    "VZ26",
+    "LANDSBERG22",
+    "BREMNER12",
+    "DVC00",
+    "AAJT00",
+    "STR88_91"
+  ],
+  "results_bytes": 125970,
+  "results_file": "experiments/round18_spectral_frontier/data/results.json",
+  "results_sha256": "cd3e77434da8870601639d07be831934829c749471bbfe54d6540b8b27a52237",
+  "round": 18,
+  "test_command": "python3 -m pytest -q tests/test_round18_spectral_frontier.py"
+}

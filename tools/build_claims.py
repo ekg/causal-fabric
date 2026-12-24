@@ -285,6 +285,8 @@ ID_PREFIX = {
     "experiments/round18_q2_audit/claims.tsv": "R18Q2AUD-",
     "experiments/round18_coherent_construction/claims.tsv": "R18CCOH-",
     "experiments/round18_gauge_reformulation/claims.tsv": "R18GAUGE-",
+    "experiments/round18_spectral_frontier/claims.tsv": "R18SPF-",
+    "experiments/round18_geometry_monotones/claims.tsv": "R18GEOM-",
 }
 
 LEDGERS = [
@@ -566,6 +568,8 @@ LEDGERS = [
     "experiments/round18_q2_audit/claims.tsv",
     "experiments/round18_coherent_construction/claims.tsv",
     "experiments/round18_gauge_reformulation/claims.tsv",
+    "experiments/round18_spectral_frontier/claims.tsv",
+    "experiments/round18_geometry_monotones/claims.tsv",
 ]
 
 
@@ -585,7 +589,7 @@ def canonical_status(raw: str) -> str:
         or low.startswith("researcher inference")
     ):
         return "conjectural"
-    if "conjectural" in low or "coverage-limited negative" in low:
+    if low == "open" or "conjectural" in low or "coverage-limited negative" in low:
         return "conjectural"
     if "numerically supported" in low:
         return "numerically supported"

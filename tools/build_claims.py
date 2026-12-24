@@ -348,6 +348,11 @@ ID_PREFIX = {
     "experiments/round18_coherent_n6/claims.tsv": "R18CN6-",
     "experiments/round18_moment_asymptotic/claims.tsv": "R18MAS-",
     "experiments/round18_heterodox4/claims.tsv": "R18HET4-",
+    "experiments/round18_mm_windows6/claims.tsv": "R18MW6-",
+    "experiments/round18_coherent_bounds5/claims.tsv": "R18CB5-",
+    "experiments/round18_group_restriction3/claims.tsv": "R18GR3-",
+    "experiments/round18_ca_nonlinear4/claims.tsv": "R18CNL4-",
+    "experiments/round18_spectral_no_go3/claims.tsv": "R18SNG3-",
 }
 
 LEDGERS = [
@@ -692,6 +697,11 @@ LEDGERS = [
     "experiments/round18_coherent_n6/claims.tsv",
     "experiments/round18_moment_asymptotic/claims.tsv",
     "experiments/round18_heterodox4/claims.tsv",
+    "experiments/round18_mm_windows6/claims.tsv",
+    "experiments/round18_coherent_bounds5/claims.tsv",
+    "experiments/round18_group_restriction3/claims.tsv",
+    "experiments/round18_ca_nonlinear4/claims.tsv",
+    "experiments/round18_spectral_no_go3/claims.tsv",
 ]
 
 
@@ -725,7 +735,8 @@ def canonical_status(raw: str) -> str:
         return "proved"
     if "numerically supported" in low:
         return "numerically supported"
-    if "independently reproduced" in low:
+    norm = low.replace("_", " ").replace("-", " ")
+    if "independently reproduced" in norm:
         return "independently reproduced"
     if low.startswith("proved") or low.startswith("derived") or low.startswith("formalization") or low.startswith("standard") or low.startswith("exact"):
         return "proved"

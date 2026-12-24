@@ -341,6 +341,29 @@ manuscript (`manuscript_round18.md`) and the claim ledger.
   the GF(4) OA bug, CA layout critique and PT LU-only distinctions. No priority
   or completed-theory claim is made.
 
+- **Wave-17 exact windows, group/operator no-gos, coherent bounds and nonlinear transducer laws.**
+  `round18_mm_windows6` tabulates all 216 rectangular formats `[1..6]^3`
+  (105 exact, 111 open), keeps `Q(M_{3,3,5}) in [6,7]` with an equality-profile
+  proof and scoped `C(15,7)=6435` single-row/column ansatz no-go, keeps
+  `Q(M_5) in [12,14]`, and records rank-47 `F_2` as non-transferable search
+  provenance. `round18_coherent_bounds5` proves the output-slice dependency
+  support bound `|supp lambda|<=2(N-r)` and its method no-go `r<=N`, plus
+  monomial-one-sided-character lemma `2r<=2^t+N/2^t` capping the `N=8` family
+  at `r=4`, and re-certifies exact boxes including `<5>_4<=T_trivial^2`.
+  `round18_group_restriction3` extends the 27-record catalogue through `d=16`
+  with exact `I_d`, proves `LP` cocycle-blindness and cycle formulas, the rank
+  spectrum/minrank theorem, and the `A_m` family separating `64/67` pairs
+  (all 13 same-block) with all `67/67` all-n equal-copy separations.
+  `round18_spectral_no_go3` proves four-party cocycle-blind grids
+  (`1296x3`, `16x2`), gives ambient-box sandwich certificates
+  (`1516/4096`, `976/4096` blind), reproduces `D_2/W_3`, and gives exact
+  axiom failures for `maxrank/ncrank`, dual maxrank, `stab_dim`, slice
+  determinants, `I_4`, `R_d`, `LP`. `round18_ca_nonlinear4` proves the
+  all-width suffix-profile theorem, symmetric path-count and Fibonacci
+  attainment law `2F_{W+3}`, threshold formula
+  `C(W,theta-2)+C(W,theta-1)+C(W,theta)`, and class-A `q_min=W+1` with
+  strict submultiplicativity. All finite caps and open frontiers preserved.
+
 ## 6. Final open frontiers
 
 Exact coherent `Q~(T_trivial/T_pauli)` in `[9/2^{4/3},4]`, coherent rate and

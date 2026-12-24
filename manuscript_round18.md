@@ -595,6 +595,25 @@ values `Q(M_{2,2,5})=4`, `Q(M_{2,2,6})=4`, `Q(M_{2,3,5})=5`,
 `Q(M_64) in [729,2079]`; the `M_64` lower improves the prior `189`. These
 are exact finite bounds and no proof of `omega>2` is claimed.
 
+**Rectangular catalogue and scoped `M_{3,3,5}` obstruction (`round18_mm_windows6`).**
+All `216` formats in `[1..6]^3` are tabulated with exact quadratic-integer
+refinement, flattening, min-cut and cited complex KMZ `Qbar=GR` values:
+`105` rows are exact (91 min-dimension-one symbolic equalities, 9 own verified
+clean coordinate witnesses, 5 cited committed lower bounds) and `111` remain
+open with exact upper bounds and recorded lower bounds. `Q(M_{3,3,5})` stays
+in `[6,7]`: a size-6 clean coordinate witness and binding refinement at
+`s=4,n=7,j=2` (`28=3*6+5*2`) are certified, and equality forces exactly three
+`(t,u)=(3,1)` plus four `(2,2)` indices. A single-row/column rank-one ansatz
+exhausts all `C(15,7)=6435` cell subsets: all have clique number `>=4`, `1710`
+have no complete directed `K4`, `930` match the equality profile, and `210`
+of those contain a complete directed `K4` (infeasible in dimension 3); this
+is a scoped ansatz no-go, not a general restriction impossibility. `Q(M_5)`
+remains `[12,14]` (own upper `15`, upper `14` cited via unrefereed HEXAGON26
+odd-side exclusion), and rank brackets `R(M_3) in [17,23]`,
+`R(M_4) in [31,48]`, `Rbar(M_3) in [17,23]`, `Rbar(M_4) in [29,48]` are
+unchanged; the reported rank-47 `F_2` result is explicitly not a Q/C result
+and remains search-index-only provenance.
+
 ### 4.6 Diagonal-incidence and monomial no-gos (`round18_coherent_frontier2`)
 
 **Theorem 4.4 (CF2-1 diagonal-sparsity no-go).** For `T_omega` on `G=F_2^m`
@@ -750,6 +769,21 @@ mismatches. It records the exact finite-rate threshold table
 candidate necessary-condition counts (`3,55,1176,23436`; Pauli
 `55,45,21`). No numerical/optimization evidence is promoted; all arithmetic
 is exact int/Fraction.
+
+**Coherent output-slice and character-ansatz bounds (`round18_coherent_bounds5`).**
+For a restriction `<r>_4 <= T_omega` on `G=F_2^m` with `N=2^m` and output
+slice matrices `w_c=(A_2e_c)(A_3e_c)^T`, every nonzero `lambda in ker(lambda
+|-> sum_c lambda_c w_c)` satisfies `|supp(lambda)|<=2(N-r)` (over an infinite
+field `dim ker<=2(N-r)` and `d_w>=2r-N`), tight at `N=8,r=4`. Combined with
+`d_x+d_w<=N+r` and `d_x>=2r-N` this package only yields `r<=N` and cannot
+beat the trivial bound. On the one-sided character ansatz `A_0=C` times
+character rows, `C` is forced to be monomial and with `t=dim span{p_i}`,
+`s=N/2^t` one has `2r<=2^t+N/2^t`; at `N=8` the family caps at `r=4`, so it
+cannot realize `<5>_4<=T(F_2^3)`. Exact boxes are re-certified for both
+twists, and an in-lane pair-class certificate gives `<5>_4<=T_trivial^2`
+(`p=[15,7,11,13,14]`, `delta=[15,8,4,2,1]`, `M=I_5+J_5` over `F_2`, pairs
+`(0,15),(1,9),(2,6),(5,7),(10,11)`), escaping the character family (full
+Fourier support). All frontier bounds and open targets are unchanged.
 
 ---
 
@@ -1150,6 +1184,47 @@ concise singleton rank `d^n` and give the all-`n` line-pencil formula
 `d^n(|G[p]|^n-1)/2` for prime `p`, proving equal-copy separation for all four
 pairs by torsion sizes `6 vs 2`, `4 vs 6`, `9 vs 3`, `2 vs 4`. These remain
 single-copy/equal-copy algebraic separations, not universal spectral points.
+
+**Extended group/cocycle invariants through `d=16` (`round18_group_restriction3`).**
+A 27-record catalogue (orders `4,6,8,9,12,16`) with explicit irreducible
+projective representations and zero cocycle violations yields exact `I_d`
+through `d=16` via inclusion-exclusion over `D_T` and twisted Frobenius
+products, reconstructed modulo the certified prime
+`MOD=41845579776097=1 mod 24>2*16!`; all 14 committed sibling values match
+and new order-16 values include
+`I_16(C4Z4_triv)=501172122685538304000` and
+`I_16(Q16_triv)=-21253537350549504000`, with exact `R_d` and
+`R_8(D4)/R_8(Q8)=3^8`. `LP` is proved cocycle-blind with exact cycle-count
+formula `(d/2)*#{g: ord(g)=L}`, and the abelian cycle-product formula
+`-L*B(hb^{-1},k)+B(k,k)L(L-1)/2` with all projective cycle-product ratios
+`1`; `rank(M_lambda)=sum_i deg_i rank(rho_i(z_lambda))` has spectrum
+`{sum deg_i r_i}` and `minrank=min deg_i`. The GL^4-covariant family
+`A_m=(Lambda^m)^{tensor 4}T^{tensor m}` (`m=2,3`) has exact cut-flattening
+ranks separating `64/67` pairs including all `13` same-block pairs (e.g.
+`D8/Q16`: `8768` vs `10816`), and all `67/67` same-order pairs are separated
+and all-n equal-copy separated. Asymptotic restriction, exact `Q~`, and any
+universal spectral point remain open; PT rank is LU-only (`4->16` under
+`diag(1,2,1,1)`).
+
+**Four-party cocycle blindness and operator-axiom no-gos (`round18_spectral_no_go3`).**
+Six four-party group/cocycle records are reconstructed with exact flat profiles
+`[d,d,d^2,d,d^2,d,d]`; diagonal/torus cocycle-blindness is proved for all
+unit-modulus cocycles on a fixed group, certified over `1296` filters ×3
+cocycles on `F_2^2` and `16` filters ×2 on `F_2^3` (0 differences). Ambient-box
+sandwich support-functional certificates validate `17` achievable vertex
+tuples and prove `1516/4096` declared weight-grid functionals blind on
+`F_2^2` (`2580` undecided), and `42` tuples with `976/4096` blind on `F_2^3`
+(`3120` undecided). The corrected `2x2x2` rational separation `D_2/W_3`
+(`Lambda_w=-3/2` vs `-2`, gap `1/2`, matched profile `(2/3,1/3)^3`) is
+reproduced. Operator invariants fail universal spectral-point axioms:
+`maxrank/ncrank` fail multiplicativity (`1*1!=2`), dual maxrank fails
+normalization/anti-monotonicity/multiplicativity (`1*1!=4`), `stab_dim` fails
+all four (`2,4,6,8` vs `r`, `4->6`, `7*7!=24`, `18!=14`) while separating
+`T_trivial/T_pauli` (`8` vs `11`) and `F_2^3` trivial/k1 (`16` vs `22`);
+`D_triv` has four linear factors, `D_pauli=-q^2`, `I_4=0,0,0,24` with scaling
+`24->48`, and relative-character/domain/orthogonality no-gos show
+`I_4`/`R_d`/`LP` cannot serve universally. No four-party spectral separator
+and no new universal spectral point is obtained.
 
 **Exact subrank/rank values for small matched tensors (`round18_tensor_subrank5`).**
 Single-copy subranks: `Q(m0)=Q(m1)=3` (explicit size-3 boxes and no `<4>_4`
@@ -1746,6 +1821,31 @@ Reachable-layout tradeoffs and 2D product laws
 linear-regime defect `2N` on every split are certified for the declared
 families; the exact non-monomial `R_tw` maximum and general `D_n` remain open.
 
+### 6.12 All-width nonlinear transducer-memory laws (`round18_ca_nonlinear4`)
+
+For binary window rules on `[a,b]` with width `W=b-a` and streaming delay
+`d>=max(0,b)`, `L=d-a`, the exact suffix-profile theorem gives
+`q_min(f)=|{Sig(w)}|` with
+`Sig(w)=((f(w_s..w_{s+W}))_{s<L-W},(P_r(suffix_r w))_{r=min(W,L)..1})`, proved
+via sliding-window emission and Myhill–Nerode; it agrees with Mealy refinement
+on all `65,808` rules of width `<=3` and all `16` past-window rules on
+`[-2,-1]` (0 mismatches). For weight-symmetric rules, `q_min` is the exact
+number of directed paths level `1->W` in the tail-class graph of truncated
+tails `tau_r(k)=(F(k),...,F(k+W+1-r))` (0 mismatches on all 492 non-constant
+symmetric rules `W<=6`), and `q_min=2^W` iff the weight sequence has no three
+consecutive equal values, giving exactly `2F_{W+3}` attaining rules among
+`2^{W+2}-2` non-constant ones (`6,10,16,26,42,68` for `W=1..6`), with
+`2F_{W+3}-2` non-permutive attainments. Threshold rules obey the exact
+all-`W`, all-`theta` formula
+`q_min(W,theta)=C(W,theta-2)+C(W,theta-1)+C(W,theta)`
+(`Theta(W^3)`, strictly below `2^W` for `W>=3`), proved by absorbing-class
+ballot decomposition. Class-A single-point monomial rules
+`z_W xor [z_0..z_{W-1}=pattern]` have `q_min=W+1` (`W<=4` all polarities,
+AND/OR-shift `W<=6`), close under composition, and exhibit strict
+submultiplicativity (`3,4->8<12`); a partial-subcube `psi` counterexample
+(`W=4`, values `16,9,6,5`) and obstruction register O1–O8 are recorded.
+Costs are rule-intrinsic, finite caps only, and never identified with `B(T)`.
+
 ---
 
 ## 7. Heterodox critique, audits, and scope
@@ -1966,7 +2066,7 @@ used. No priority or completed-theory claim is made.*
 - **Pauli and matrix multiplication:** `round18_q2_proof`, `round18_q2_adv`,
   `round18_q2_audit` establish `Q(T_pauli)=2`; `round18_mm_connection`,
   `round18_mm_audit`, `round18_mm_rank_sandwich`, `round18_mm_frontier2`,
-  `round18_mm_higher`, `round18_mm_border3`, `round18_mm_decouple`,
+  `round18_mm_higher`, `round18_mm_border3`, `round18_mm_decouple`, `round18_mm_windows6`,
   `round18_mm_asymptotic2` give `Q(M_2)=2`, `R=Rbar=7`, `Q~=4`,
   `R~=2^omega`, rank/border windows, exact `Q(M_{3,4,4})=8` and
   `Q(M_{m,3,m})=2m`, Wedderburn endpoints and conditional `omega>2` chains.
@@ -1977,13 +2077,13 @@ used. No priority or completed-theory claim is made.*
   `round18_coherent_n2_exact`, `round18_coherent_frontier2`,
   `round18_coherent_structured`, `round18_coherent_rank_methods`,
   `round18_coherent_target_n4`, `round18_coherent_asymptotic3`,
-  `round18_coherent_witness4`: targets, crossing/quadratic/Fourier bounds,
+  `round18_coherent_witness4`, `round18_coherent_bounds5`: targets, crossing/quadratic/Fourier bounds,
   brackets, obstructions, exact finite-rate thresholds and open ledger.
 - **Algebraic, group, operator and moment separation:**
   `round18_algebraic_sep`, `round18_gauge_reformulation`,
   `round18_moment_spectral`, `round18_algebraic_restriction`,
   `round18_algebraic_asymptotic_sep`, `round18_algebraic_asymptotic`,
-  `round18_group_cocycle2`, `round18_group_restriction`,
+  `round18_group_cocycle2`, `round18_group_restriction`, `round18_group_restriction3`, `round18_spectral_no_go3`,
   `round18_operator_algebra3`, `round18_operator_dual4`,
   `round18_operator_matroids`, `round18_operatorsystems`,
   `round18_tensor_subrank5`, `round18_orbit_separator`,
@@ -1997,7 +2097,7 @@ used. No priority or completed-theory claim is made.*
   `round18_ca_nonlinear`, `round18_ca_bridge`, `round18_ca_general`,
   `round18_ca_analytic`, `round18_ca_intrinsic2`, `round18_ca_process2`,
   `round18_ca_memory3`, `round18_ca_nonlinear3`, `round18_ca_2d`,
-  `round18_ca_multirule`, `round18_ca_composition4`: Rule-150 and general
+  `round18_ca_multirule`, `round18_ca_composition4`, `round18_ca_nonlinear4`: Rule-150 and general
   cyclic costs, nonlinear/transducer memory, layout invariants, 2D cone
   transfer and composition-defect laws.
 - **Independent audits:** `round18_q2_audit`, `round18_mm_audit`,

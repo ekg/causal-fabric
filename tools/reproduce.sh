@@ -400,6 +400,11 @@ python3 -m experiments.round18_ca_composition4.run_all >/tmp/causal_fabric_round
 python3 -m experiments.round18_group_restriction.run_all >/tmp/causal_fabric_round18_group_restriction.log
 python3 -m experiments.round18_orbit_separator.run_all >/tmp/causal_fabric_round18_orbit_separator.log
 python3 -m experiments.round18_tensor_subrank5.run_all >/tmp/causal_fabric_round18_tensor_subrank5.log
+python3 -m experiments.round18_mm_windows6.run_all >/tmp/causal_fabric_round18_mm_windows6.log
+python3 -m experiments.round18_coherent_bounds5.run_all >/tmp/causal_fabric_round18_coherent_bounds5.log
+python3 -m experiments.round18_group_restriction3.run_all >/tmp/causal_fabric_round18_group_restriction3.log
+python3 -m experiments.round18_ca_nonlinear4.run_all >/tmp/causal_fabric_round18_ca_nonlinear4.log
+python3 -m experiments.round18_spectral_no_go3.run_all >/tmp/causal_fabric_round18_spectral_no_go3.log
 python3 -m experiments.round18_coherent_asymptotic3.run_all >/tmp/causal_fabric_round18_coherent_asymptotic3.log
 python3 -m experiments.round18_operator_dual4.run_all >/tmp/causal_fabric_round18_operator_dual4.log
 python3 -m experiments.round18_ca_multirule.run_all >/tmp/causal_fabric_round18_ca_multirule.log

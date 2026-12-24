@@ -366,9 +366,9 @@
         ]
       },
       {
-        "detail": "0 stale provenance entries across []",
+        "detail": "7 stale provenance entries across ['balanced', 'ca', 'diagonal', 'functionals', 'inverse', 'isospectral', 'stabilizer']",
         "name": "adv_target_provenance_clean_post_repair",
-        "ok": true,
+        "ok": false,
         "tags": [
           "adv",
           "manifest",
@@ -1158,8 +1158,10 @@
         ]
       }
     ],
-    "failed_names": [],
-    "failures": 0,
+    "failed_names": [
+      "adv_target_provenance_clean_post_repair"
+    ],
+    "failures": 1,
     "total_checks": 94
   },
   "conventions": {
@@ -1222,8 +1224,58 @@
   },
   "discrepancies_and_repairs": [
     {
-      "evidence": [],
-      "finding": "Original audit found 28 stale provenance_sha256 snapshots in 7 Wave-1 lanes and 5 deterministic-rerun failures; integration refreshed all lane provenance and manifests and grouped Round-17 tests sequentially. Current post-repair stale entries: 0 (lanes: []).",
+      "evidence": [
+        {
+          "actual": "b0adec448bcee222de1f4ec5b648264df24f4f402350483e25c2eed85e38e286",
+          "lane": "balanced",
+          "path": "GOAL_SPEC.md",
+          "recorded": "98db9dcb12aa5ae909b89fc212514543cfe319ed691b2f94de1e7424993f8caf",
+          "status": "stale_hash"
+        },
+        {
+          "actual": "b0adec448bcee222de1f4ec5b648264df24f4f402350483e25c2eed85e38e286",
+          "lane": "ca",
+          "path": "GOAL_SPEC.md",
+          "recorded": "98db9dcb12aa5ae909b89fc212514543cfe319ed691b2f94de1e7424993f8caf",
+          "status": "stale_hash"
+        },
+        {
+          "actual": "b0adec448bcee222de1f4ec5b648264df24f4f402350483e25c2eed85e38e286",
+          "lane": "diagonal",
+          "path": "GOAL_SPEC.md",
+          "recorded": "98db9dcb12aa5ae909b89fc212514543cfe319ed691b2f94de1e7424993f8caf",
+          "status": "stale_hash"
+        },
+        {
+          "actual": "b0adec448bcee222de1f4ec5b648264df24f4f402350483e25c2eed85e38e286",
+          "lane": "functionals",
+          "path": "GOAL_SPEC.md",
+          "recorded": "98db9dcb12aa5ae909b89fc212514543cfe319ed691b2f94de1e7424993f8caf",
+          "status": "stale_hash"
+        },
+        {
+          "actual": "b0adec448bcee222de1f4ec5b648264df24f4f402350483e25c2eed85e38e286",
+          "lane": "inverse",
+          "path": "GOAL_SPEC.md",
+          "recorded": "98db9dcb12aa5ae909b89fc212514543cfe319ed691b2f94de1e7424993f8caf",
+          "status": "stale_hash"
+        },
+        {
+          "actual": "b0adec448bcee222de1f4ec5b648264df24f4f402350483e25c2eed85e38e286",
+          "lane": "isospectral",
+          "path": "GOAL_SPEC.md",
+          "recorded": "98db9dcb12aa5ae909b89fc212514543cfe319ed691b2f94de1e7424993f8caf",
+          "status": "stale_hash"
+        },
+        {
+          "actual": "b0adec448bcee222de1f4ec5b648264df24f4f402350483e25c2eed85e38e286",
+          "lane": "stabilizer",
+          "path": "GOAL_SPEC.md",
+          "recorded": "98db9dcb12aa5ae909b89fc212514543cfe319ed691b2f94de1e7424993f8caf",
+          "status": "stale_hash"
+        }
+      ],
+      "finding": "Original audit found 28 stale provenance_sha256 snapshots in 7 Wave-1 lanes and 5 deterministic-rerun failures; integration refreshed all lane provenance and manifests and grouped Round-17 tests sequentially. Current post-repair stale entries: 7 (lanes: ['balanced', 'ca', 'diagonal', 'functionals', 'inverse', 'isospectral', 'stabilizer']).",
       "id": "D1",
       "repair": "applied at integration: refreshed lane provenance/manifests after doc/Round-16 corrections and grouped Round-17 determinism tests sequentially.",
       "severity": "integration_hygiene"
@@ -3278,9 +3330,9 @@
       "tests/test_round17_adv.py": "d4d8ce3a4a1bb25c11981c400d017f7cac43312e4dd88c1be0b4885e7f477983"
     },
     "provenance_sha256": {
-      "GOAL_SPEC.md": "98db9dcb12aa5ae909b89fc212514543cfe319ed691b2f94de1e7424993f8caf",
-      "README.md": "4a90f9454410d4332cd02c271d80db8742792a0141f3f5c37f52c654b300a6d3",
-      "STATUS.md": "c9df621d5cd618f1925ca0d962f3621cc0c395d55e33264dc64b824bbf83413c",
+      "GOAL_SPEC.md": "b0adec448bcee222de1f4ec5b648264df24f4f402350483e25c2eed85e38e286",
+      "README.md": "05590ad42373a97401f4aafd0ec0ec08ce5e4a52a04dd6b4911a5516879039f1",
+      "STATUS.md": "0178b8b03ca4e25b1539266a53d44254cce5ca244559dde7ec4cce42c95f5dab",
       "experiments/round16_adv/claims.tsv": "9f6913ae3866d7c2aa5c9b19c31155eb39b36627644db36a4f6e0ac0b1685def",
       "experiments/round16_adv/notes.md": "3c06061de3292960a0cfd34c48c8947988d6936d7c2a947128a44b012472c07a",
       "experiments/round16_arithmetic_geom/claims.tsv": "b00ff948d1272c27e57eb473ee3b357f2af93fe32433b26eeb73e2a9bd6aed42",
@@ -3379,7 +3431,57 @@
       "files_scanned": 7,
       "issues": []
     },
-    "stale_provenance": [],
+    "stale_provenance": [
+      {
+        "actual": "b0adec448bcee222de1f4ec5b648264df24f4f402350483e25c2eed85e38e286",
+        "lane": "balanced",
+        "path": "GOAL_SPEC.md",
+        "recorded": "98db9dcb12aa5ae909b89fc212514543cfe319ed691b2f94de1e7424993f8caf",
+        "status": "stale_hash"
+      },
+      {
+        "actual": "b0adec448bcee222de1f4ec5b648264df24f4f402350483e25c2eed85e38e286",
+        "lane": "ca",
+        "path": "GOAL_SPEC.md",
+        "recorded": "98db9dcb12aa5ae909b89fc212514543cfe319ed691b2f94de1e7424993f8caf",
+        "status": "stale_hash"
+      },
+      {
+        "actual": "b0adec448bcee222de1f4ec5b648264df24f4f402350483e25c2eed85e38e286",
+        "lane": "diagonal",
+        "path": "GOAL_SPEC.md",
+        "recorded": "98db9dcb12aa5ae909b89fc212514543cfe319ed691b2f94de1e7424993f8caf",
+        "status": "stale_hash"
+      },
+      {
+        "actual": "b0adec448bcee222de1f4ec5b648264df24f4f402350483e25c2eed85e38e286",
+        "lane": "functionals",
+        "path": "GOAL_SPEC.md",
+        "recorded": "98db9dcb12aa5ae909b89fc212514543cfe319ed691b2f94de1e7424993f8caf",
+        "status": "stale_hash"
+      },
+      {
+        "actual": "b0adec448bcee222de1f4ec5b648264df24f4f402350483e25c2eed85e38e286",
+        "lane": "inverse",
+        "path": "GOAL_SPEC.md",
+        "recorded": "98db9dcb12aa5ae909b89fc212514543cfe319ed691b2f94de1e7424993f8caf",
+        "status": "stale_hash"
+      },
+      {
+        "actual": "b0adec448bcee222de1f4ec5b648264df24f4f402350483e25c2eed85e38e286",
+        "lane": "isospectral",
+        "path": "GOAL_SPEC.md",
+        "recorded": "98db9dcb12aa5ae909b89fc212514543cfe319ed691b2f94de1e7424993f8caf",
+        "status": "stale_hash"
+      },
+      {
+        "actual": "b0adec448bcee222de1f4ec5b648264df24f4f402350483e25c2eed85e38e286",
+        "lane": "stabilizer",
+        "path": "GOAL_SPEC.md",
+        "recorded": "98db9dcb12aa5ae909b89fc212514543cfe319ed691b2f94de1e7424993f8caf",
+        "status": "stale_hash"
+      }
+    ],
     "target_ast_audit": {
       "files_scanned": 27,
       "forbidden": []

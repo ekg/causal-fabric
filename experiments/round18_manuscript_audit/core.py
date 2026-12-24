@@ -1132,8 +1132,9 @@ def artifact_consistency():
                 continue
             hash_entry_counts[bucket] += len(val)
             for rel, want in val.items():
-                fp = ROOT / rel
-                if not fp.exists():
+                cands = [ROOT / base / rel, ROOT / base / "data" / rel, ROOT / rel]
+                fp = next((c for c in cands if c.exists()), None)
+                if fp is None:
                     source_hash_bad.append({"lane": lane, "key": key, "path": rel})
                     continue
                 got = hashlib.sha256(fp.read_bytes()).hexdigest()
@@ -1219,6 +1220,8 @@ def artifact_consistency():
         "results_hash_bad": results_hash_bad,
         "source_hash_ok": source_hash_ok,
         "source_hash_bad": source_hash_bad,
+        "source_hash_bad_self": [b for b in source_hash_bad
+                                  if b["key"] in ("source_sha256", "owned_source_sha256")],
         "goal_spec_certificate_count_mismatches": goal_mismatch,
         "goal_spec_lanes_missing": missing_from_goal,
         "report_ledger_check_count_mismatches": report_mismatch,

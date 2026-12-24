@@ -1620,7 +1620,7 @@ is made.
     twisted group algebras).
 25. M. van den Berg, M. Christandl, V. Lysikov et al., *The moment polytope
     of matrix multiplication is not maximal*, arXiv:2503.22633v1 (28 Mar 2025;
-    unrefereed v1), Definition 1.1, Theorems 1.2, 1.4, 1.9, Example 4.4.
+    unrefereed v1), Definition 1.1, Theorem 1.2, Theorem 1.4, Theorem 1.9, Example 4.4.
 26. N. Botero, M. Christandl, T. C. Fraser, I. Leigh, H. Nieuwboer, *On
     quantum functionals for higher-order tensors*, arXiv:2604.18283v2 (18 Sep
     2026; unrefereed preprint), Theorem 3.14 / Claim D.3 (context only).

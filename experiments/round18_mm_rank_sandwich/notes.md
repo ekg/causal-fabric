@@ -720,7 +720,7 @@ exist as context; exact comparisons remain valid.
    fetched response id `my0yku4vqcl394`. Used: Definition 2.9 asymptotic
    subrank; Definition 3.20 asymptotic spectrum; Theorem 4.22 (Strassen
    [Str87]) `Q~(MM_m)=m²` for every `m`.
-4. **Jeroen Zuiddam**, *The asymptotic spectrum of tensors is connected*,
+4. **Peter Vrana, Jeroen Zuiddam**, *The asymptotic spectrum of tensors is connected*,
    arXiv:2611.34664v1 (2 Nov 2026), <https://arxiv.org/abs/2611.34664>,
    fetched ar5iv response id `my0yl1exv0hxxx`. Used: Theorem 1.1 (=Theorem
    3.1) path-connected/contractible spectrum, interval

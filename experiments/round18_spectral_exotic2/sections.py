@@ -265,8 +265,7 @@ def check_sources_and_status(cache) -> dict:
         },
         {
             "id": "BREMMER12",
-            "citation": ("A. Bremner, J. Hu, On Kruskal's theorem ... and invariants "
-                         "of 2x2x2 arrays, arXiv:1106.5068v1; LAA 437(1) (2012) 94-112"),
+            "citation": ("A. Bremner, A. Bickis, P. Soltanifar, Cayley's hyperdeterminant: a combinatorial approach via representation theory, arXiv:1106.5068v1; LAA 437(1) (2012) 94-112"),
             "doi": "10.1016/j.laa.2012.01.037",
             "used": ["Cayley hyperdeterminant degree 4 generates all SL_2^3 invariants of 2x2x2"],
             "verification": "committed provenance from round18_spectral_frontier",
@@ -835,7 +834,7 @@ def check_polynomial_and_matroid(cache) -> dict:
             "gl_law": "Det((A tensor B tensor C)T) = (det A det B det C)^2 Det(T)",
             "gl_law_check_ok": law_ok,
             "invariant_ring": ("C[(C^2)^(tensor 3)]^{SL_2^3} = C[Det] "
-                               "(Bremner-Hu, arXiv:1106.5068v1; cited)"),
+                               "(Bremner-Bickis-Soltanifar, arXiv:1106.5068v1; cited)"),
         },
         "phi_Det_candidate": {
             "formula": "1 + |Det|^{1/4} on 2x2x2 tensors",

@@ -83,7 +83,7 @@ def build_sources() -> dict:
         },
         {
             "key": "VZ26",
-            "authors": "Jeroen Zuiddam",
+            "authors": "Peter Vrana, Jeroen Zuiddam",
             "title": "The asymptotic spectrum of tensors is connected",
             "version": "arXiv:2611.34664v1 (2 Nov 2026)",
             "url": "https://arxiv.org/abs/2611.34664",

@@ -241,7 +241,7 @@ PRIMARY_SOURCES: Dict[str, Any] = {
         "caveats": "The upper quantum functional equality E^theta = E_theta is quoted for singleton-supported theta (CVZ Theorem 3.30); for n=3 every bipartition is a singleton cut so it covers all theta there. Crossing non-laminar upper quantum functionals are order-dependent and not spectral points.",
     },
     "VBCLNWZ25": {
-        "authors": "M. van den Berg, V. Lysikov, H. Nieuwboer, M. Walter, J. Zuiddam",
+        "authors": "M. van den Berg, M. Christandl, V. Lysikov, H. Nieuwboer, M. Walter, J. Zuiddam",
         "title": "The moment polytope of matrix multiplication is not maximal",
         "version": "arXiv:2503.22633v1 (28 Mar 2025), unrefereed v1 preprint",
         "doi": "10.48550/arXiv.2503.22633",

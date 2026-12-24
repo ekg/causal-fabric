@@ -366,7 +366,8 @@ def build_chains(cl: CheckList):
          "unconditional_restrictions": "8 <= 4+phi(M_2) <= 2 phi(M_2) "
                                        "for all spectral points phi",
          "strict_classes_iff_omega_gt_2": True,
-         "matched_profile_arity": 3},
+         "matched_profile_arity": 2,
+         "matched_profile_note": "Delta_8 and M_2^oplus2 are flat matched; C^4+M_2 in the Wedderburn block basis has singleton spectrum {1/12 x4, 1/6 x4} and is NOT B-matched to them (order-16 triple is matched)"},
         {"chain": "Delta_16 <~ M_2^oplus4 <~ M_4",
          "Q_tilde": [16, 16, 16],
          "R_tilde_forms": ["16", "4*2^omega", "4^omega"],
@@ -480,9 +481,9 @@ def build_matched_ledger(cl: CheckList):
             "certified_disjoint_interval": False,
         },
         {
-            "pair": "Delta_8 / C^4+M_2 / M_2^oplus2 (matched triple)",
+            "pair": "Delta_8 / C^4+M_2 / M_2^oplus2 (asymptotic chain; NOT a matched triple in Wedderburn basis)",
             "arity": 3,
-            "matched_complete_bipartite_spectrum": True,
+            "matched_complete_bipartite_spectrum": False,
             "Q_tilde": ["8", "8", "8"],
             "R_tilde": ["8", "4+2^omega", "2*2^omega"],
             "separator_condition": "strict three classes iff omega > 2",

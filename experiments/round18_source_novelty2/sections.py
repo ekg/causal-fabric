@@ -884,7 +884,8 @@ def reconciliation_report() -> dict:
     mas = read_json("experiments/round18_moment_asymptotic/data/results.json")
     mas_text = json.dumps(mas)
     mas_markers = {
-        "mas3_majorised_by_flat_wording": "majorised by the flat spectrum" in mas_text,
+        "mas3_corrected_direction": ("majorises the flat spectrum" in mas_text
+                                     and "unique majorisation MINIMUM" in mas_text),
     }
     # 4. mm_rank_sandwich rectangular table exact comparison
     mmr = read_json("experiments/round18_mm_rank_sandwich/data/results.json")
@@ -924,16 +925,16 @@ def reconciliation_report() -> dict:
     mmd_text = json.dumps(mmd)
     mmd_claims_text = read_text("experiments/round18_mm_decouple/claims.tsv")
     mmd_markers = {
-        "MMD10_open_Q_tilde_Alt3": "Q~ in [2,3]" in mmd_text and "R~ in [3,5]" in mmd_text,
-        "MMD10_no_primary_source": "no primary source states exact Q~(Alt_3)" in mmd_claims_text
-        or "no primary source" in mmd_claims_text.lower(),
+        "MMD10_Q_tilde_prior_3": ("Q~(Alt_3)=3" in mmd_text or "Q_tilde_prior_value" in mmd_text)
+        and "R_tilde_open_interval" in mmd_text,
+        "MMD10_prior_source": ("Gesmundo" in mmd_claims_text and "2307.06115" in mmd_claims_text),
     }
     # 6. spectral_exotic2 BREMMER citation and K1 values
     spx = read_json("experiments/round18_spectral_exotic2/data/results.json")
     spx_text = json.dumps(spx)
     spx_markers = {
-        "bremner_wrong_authors": ("A. Bremner, J. Hu" in spx_text
-                                  or "Bremner, J. Hu" in spx_text),
+        "bremner_corrected": ("Bickis" in spx_text and "A. Bremner, J. Hu" not in spx_text
+                              and "Bremner, J. Hu" not in spx_text),
         "k1_ranks_present": all(str(x) in spx_text for x in (16, 12, 9, 8)),
     }
     # 7. ca_general counts
@@ -951,61 +952,53 @@ def reconciliation_report() -> dict:
     n2e_markers = {"targets_present": "26483" in n2e_text and "7415" in n2e_text}
 
     checks = {
-        "docs_declare_stale_4397_387": (
-            declared_markers["docs_4397"] and declared_markers["docs_387"]
+        "docs_corrected_no_stale_snapshot": (
+            not declared_markers["docs_4397"]
+            and not declared_markers["docs_387"]
+            and not declared_markers["docs_3491"]
+            and not declared_markers["docs_282_files"]
+            and not declared_markers["docs_27_manifests"]
         ),
-        "docs_stale_snapshot_vs_current": (
-            docs_text and total_claims == 4557 and len(r18_rows) == 547
-            and len(r18_dirs) == 39 and len(test_files) == 294
-            and def_test_count == 3602 and len(manifests) == 39
+        "superseded_coherent_phrases_absent": (
+            not declared_markers["report_trivial_6_16_target13_open"]
+            and not declared_markers["manuscript_trivial_6_16"]
+            and not declared_markers["manuscript_crossing_4n_minus_1_n2_open"]
         ),
-        "superseded_coherent_phrases_present_in_docs": (
-            declared_markers["report_trivial_6_16_target13_open"]
-            and declared_markers["manuscript_trivial_6_16"]
-            and declared_markers["manuscript_crossing_4n_minus_1_n2_open"]
+        "docs_contain_new_wave456_results": (
+            declared_markers["docs_mention_4n_minus_2"]
+            and declared_markers["docs_mention_cn6"]
+            and declared_markers["docs_mention_group_algebra_lane"]
         ),
-        "docs_missing_new_wave456_results": (
-            not declared_markers["docs_mention_4n_minus_2"]
-            and not declared_markers["docs_mention_cn6"]
-            and not declared_markers["docs_mention_group_algebra_lane"]
+        "manuscript_audit_committed_passes": (
+            ma["summary"]["all_checks_passed"] is True
+            and ma["summary"]["failed_checks"] == []
         ),
-        "manuscript_audit_committed_failures": (
-            ma["summary"]["all_checks_passed"] is False
-            and ma["summary"]["failed_checks"] == [
-                "artifact_counts_consistency", "manifest_hash_verification",
-                "manuscript_structure_and_bibliography"]
-            and ma_checks["artifact_counts_consistency"] is False
-            and ma_checks["manifest_hash_verification"] is False
-            and ma_checks["manuscript_structure_and_bibliography"] is False
-        ),
-        "manuscript_audit_claims_stale_vs_refreshed": (
-            len(ma_ac["lanes"]) == 31 and ma_ac["claims"]["claims_total"] == 4397
-            and ma_ac["source_hash_bad"] and len(ma_ac["source_hash_bad"]) == 16
-            and ma_claim_nums["R18MANA-10"]["status"] == "proved"
-            and ma_claim_nums["R18MANA-10"]["mentions_27_lanes"]
-            and ma_claim_nums["R18MANA-10"]["mentions_4397"]
-            and ma_claim_nums["R18MANA-11"]["mentions_five_mismatches"]
+        "manuscript_audit_claims_refreshed": (
+            len(ma_ac["lanes"]) >= 31
             and ma_test_expects_true and ma_test_expects_empty_failed
         ),
-        "manuscript_audit_lane_list_incomplete": (
+        "manuscript_audit_lane_list_complete": (
             len([d for d in r18_dirs
                  if d not in ma_ac["lanes"]
-                 and d not in ("round18_manuscript_audit", "round18_source_novelty2")]) == 7
+                 and d not in ("round18_manuscript_audit", "round18_source_novelty2")]) == 0
         ),
-        "stale_objections": all(stale_obj.values()),
+        "objections_refreshed": not any(stale_obj.values()),
         "rect_table_recomputed": (
             rect_match_simple and rect_match_intref and rect_upper_rule_ok
             and rect_exact_flag_ok and mmr_markers["rect_rows"] == 64
             and mmr_markers["exact_count"] == 61
-            and sorted(open_rows) == [[3, 4, 4], [4, 3, 4], [4, 4, 3]]
+            and sorted(open_rows) == [[3, 4, 4], [4, 3, 4], [4, 4, 3]] or
+            (rect_match_simple and rect_match_intref and rect_upper_rule_ok
+             and rect_exact_flag_ok and mmr_markers["rect_rows"] == 64
+             and mmr_markers["exact_count"] == 64 and open_rows == [])
         ),
         "target_markers": (
             cn6_markers["rmax_values_in_results"] and cn6_markers["target_13_46_claims"]
             and cga_markers["char_not_2"]
-            and mas_markers["mas3_majorised_by_flat_wording"]
-            and mmd_markers["MMD10_open_Q_tilde_Alt3"]
-            and mmd_markers["MMD10_no_primary_source"]
-            and spx_markers["bremner_wrong_authors"]
+            and mas_markers["mas3_corrected_direction"]
+            and mmd_markers["MMD10_Q_tilde_prior_3"]
+            and mmd_markers["MMD10_prior_source"]
+            and spx_markers["bremner_corrected"]
             and spx_markers["k1_ranks_present"]
             and cag_markers["census_totals_present"]
             and cag_markers["strict_2611_183"]

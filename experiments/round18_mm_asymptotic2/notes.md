@@ -452,8 +452,9 @@ pairs for every certified record with `d=|G|`.  The declared ledger
 - `Delta_d/A_{G,alpha}` (certified records): `Q~=d/d`, `R~=d/sum n_i^omega`;
   separator iff `omega>2` if some `n_i>=2`, none if all `n_i=1`
   (GL-equivalent to `<d>_3`).
-- Order-8 matched triple `Delta_8 / C^4+M_2 / M_2^{oplus 2}` and order-16
-  matched triple `Delta_16 / M_2^{oplus 4} / M_4`.
+- Order-16 matched triple `Delta_16 / M_2^{oplus 4} / M_4`; order-8
+  asymptotic chain `Delta_8 / C^4+M_2 / M_2^{oplus 2}` (NOT a matched
+  triple in Wedderburn basis: C^4+M_2 singleton spectrum {1/12 x4,1/6 x4}).
 - 4-party `OA_plus/OA_minus` and `T_trivial/T_pauli`: matched profiles cited
   from committed sibling text; exact `R~=16` (support and max cut rank 16 in
   the committed profiles), `Q~` intervals `[3,4]` and `[sqrt(5),4]` cited

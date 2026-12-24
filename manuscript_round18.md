@@ -435,7 +435,7 @@ Explicit matching witnesses for `M_r` (`r>=3`: cyclic derangement
 
 ```
 Q(M_2)=2,  Q(M_3)=6,  Q(M_4)=9  exact;
-Q(M_8) in [21,35], Q(M_16) in [45,135], Q(M_32) in [93,527],
+Q(M_8) in [21,35], Q(M_16) in [81,135], Q(M_32) in [189,527],
 Q(M_64) in [729,2079].
 ```
 
@@ -548,7 +548,7 @@ identities `M_r (x) M_s = M_{rs}`; and sharpens:
 
 ```
 Q(M_5) in [12,14],  Q(M_7) in [18,27],  Q(M_8) in [21,35],
-Q(M_16) in [45,135], Q(M_32) in [93,527],
+Q(M_16) in [81,135], Q(M_32) in [189,527],
 Q(M_2)=2, Q(M_3)=6, Q(M_4)=9 exact;
 17 <= R(M_3) <= 23,  31 <= R(M_4) <= 48,  Rbar(M_4) in [29,48],
 R(T(G_3)) = Rbar(T(G_3)) = 64.
@@ -652,9 +652,8 @@ character and `N=16,r=5` pair-class boxes. No structured witness `r>=7` at
 `n=2` and no `n=3/4` lower-bound improvement (tight √N families give `4,8`
 versus current lower bounds `16,36` for trivial; `12` Pauli at n=3). The
 coherent-vs-monomial gap is exhibited at `T(F_2^3)` (box max 2 vs coherent
-`4`), while at `N=16` the known structured values are box 6, pair-character 5,
-tight √N 4, diagonal upper 8, general upper 11 (trivial)/9 (Pauli); the exact
-`N=16` box maximum remains open in `[6,8]`.
+`4`), while at `N=16` the box maximum is exactly 6 (CRM-1), pair-character 5,
+tight √N 4, diagonal upper 8, general upper 11 (trivial)/9 (Pauli).
 
 ### 4.8 Exponent-2 monomial and character-rowspace obstructions (`round18_coherent_rank_methods`)
 
@@ -942,8 +941,12 @@ d <= phi(A_{G,alpha}) <= sum_i n_i^omega
 for every universal spectral point `phi`; `<d>_3 <~ A_{G,alpha}`
 unconditionally, while the reverse asymptotic restriction holds iff `omega=2`
 or all `n_i=1` (all `n_i=1` gives GL-equivalence to `<d>_3`; `omega=2` gives only the asymptotic reverse without GL-equivalence). For the
-order-8 chain `C^8 <~ C^4 oplus M_2 <~ M_2^2`, all three have `Q~=8` and
-exact ranks `8,11,14`; all reverse restrictions are equivalent to `omega=2`.
+order-8 asymptotic chain `C^8 <~ C^4 oplus M_2 <~ M_2^2`, all three have
+`Q~=8` and exact ranks `8,11,14`; this chain is NOT a matched-profile triple
+(`C^4 oplus M_2` in the Wedderburn block basis has singleton spectrum
+`{1/12 x4,1/6 x4}`, nonflat), whereas the order-16 triple
+`Delta_16/M_2^{oplus 4}/M_4` is matched flat `[16,16,16]`; all reverse
+restrictions are equivalent to `omega=2`.
 This is the exact asymptotic counterpart of `round18_algebraic_sep`'s
 4-party group-basis family (whose rank/border/asymptotic rank is flat `d^2`,
 so no asymptotic rank separation occurs there): for 3-party algebra tensors
@@ -1032,6 +1035,33 @@ reproduced; exact GL-invariant separations include `T_sk/S_prime`
 common-kernel-certified). Fourier/Wedderburn relations, the `p_4`
 certificate and conditional `Delta_4/M_2` moment separation are recorded;
 no new universal spectral point is constructed.
+
+**Dual slice determinants and epsilon-contraction separations (`round18_operator_dual4`).**
+On cut `01|23` the dual slice-space determinant is `-(c_0 c_2)^2` for `m0`
+(a perfect square, multiplicities `(2,2)`, non-squarefree) and
+`(c_0 c_3-c_1 c_2)(c_0 c_3+c_1 c_2)` for `m1` (two distinct rank-4
+irreducible quadratics, squarefree); with concise singleton rank 4 this
+proves `m0/m1` non-GL and single-copy restriction-incomparable (also dual
+`maxrank(W^perp)` 3 vs 2 on cut `03|12`). The degree-4 epsilon contraction
+`I` is a relative `GL^4` invariant (character `prod_p det A_p`; covariance
+certified): `I(C_4 trivial)=0` vs `I(F_2^2 trivial)=192` (`T_alt=-192`,
+`OA_plus=96`, `OA_minus=48`, `K_4=288`), resolving `C_4` vs `F_2^2 trivial`
+in GL/single-copy restriction; `I` is format-specific (`4^4` only), fails
+normalization (`0,0,0,24` on `<r>_4`) and is not defined under tensor product
+or direct sum. A single-cut dual no-go (`P W(C_4) Q=W(V_4)` with explicit
+`Q(i)` `P,Q`) shows all single-cut `W`/`W^perp` invariants coincide on
+`C_4/V_4`; a separator must be multi-cut/full-party as `I` is. Dual
+`maxrank(W^perp)=d` is exact for `d=8,9,16` (dual dims `56,72,240`), all 72
+table rows exact; `T_sk/S_prime` dual invariants are blind (`maxrank=3`,
+`minrank=1`, both dual cubics irreducible) while slice det `0` vs
+`x_a(x_b^2+x_c^2)` recovers `maxrank(W)=2` vs 3. Complete candidate axiom
+refutations: `maxrank(W^perp)` fails monotonicity (`OA_plus 0->S_abs 4`),
+normalization (`<r>_4` all 4), multiplicativity (`1*1->4`) and additivity
+(`1+1->4`); `dim W^perp` fails all four; `minrank(W^perp)` fails
+normalization/multiplicativity/additivity (monotonicity open). No new
+universal spectral point is constructed; `D_4/Q_8` and order-8/16 matched
+pairs remain unseparated; `m0/m1` dual minrank on `02|13` is an open witness
+bound.
 
 **Moment/orbit-supremum results (`round18_moment_asymptotic`).**
 (a) `M(T)` determines exactly the orbit-supremum functionals; `Delta_T` is a
@@ -1525,6 +1555,32 @@ the axis split is strictly cheaper, so the intrinsic `Omega` ratio
 `V_cone/|supp|`. Uncapped depth, spacetime volume and peak memory tie; no
 nonlinear 2D matched pair or 2D partitioned/radius-one-depth result is claimed;
 exhaustive all-cut spectra are at `N=8` only.
+
+### 6.10 Multi-rule radius-one semigroup, word metric and intrinsic tradeoffs (`round18_ca_multirule`)
+
+For the radius-one Rule-150-like transfer `P_n=1+S+S^{-1}` on `3∤n`, the
+all-`n` order recurrence is `ord(P_{2^A})=2^{A-1}` and
+`ord(P_{2^A m})=2^A ord(P_m)` for odd `m>1` (`n<=44` certified), and
+`<S> cap <P_n>={1}` for `n>=4, 3∤n`; hence `G_n ~= Z_n x Z_{d_n}` with
+unique canonical form `S^s P_n^j`, `|G_n|=n d_n`, and exact word metric
+`D_1(S^s P_n^j)=j+min(s,n-s)` with maximum `d_n-1+floor(n/2)` (independent
+BFS `n<=16`). Duality `tau(S^s P^j)=S^s P^{-j}` preserves reachability (no
+mixed finite/infinite matched pair) but
+`D_1(tau p)-D_1(p)=d_n-2j`, maximum gap `d_n-2` at `(P_n,Q_n)`; matched
+pairs `(P_n^j,P_n^{-j})` have gap `|d_n-2j|` (`n/2-2` for `n=2^A`);
+exhaustive lambda equality holds on 50,168 cuts at `n=5,7` (0 mismatches).
+Good decimation classification: `+-<2> subseteq D_n` for odd `n` and
+`{1,n-1} subseteq D_n` for even `n`; exact equality is certified for
+`n<=44` but is open all-`n`, and reachability is not `Aff(Z_n)`-invariant.
+The intrinsic cost chain is
+`R_tw <= R_circ <= R_circ_G <= D_circ` and
+`R_tw <= D_tw <= D_circ`; all-`n` `R_circ(Q_n)=R_tw(Q_n)=floor((n-1)/3)`.
+Census `n<=16` produces `R_circ_G>R_circ` witnesses and layout conflicts
+(word penalty up to 18, 224 for `Q_19`; radius penalty up to 3).
+`D_circ(Q_n)` and the intrinsic linear gap at `n=2^A` are conditional on the
+open all-`n` `D_n` classification (certified `n<=44`). Full radius-one
+semigroup BFS `n<=16` and obstruction/open register O1-O8 are recorded; no
+quantum/SR/physics, `B`-from-static or `omega>2` claim is made.
 
 ---
 

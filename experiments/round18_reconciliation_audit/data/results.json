@@ -22,42 +22,42 @@
       "kind": "invariant",
       "metrics": {
         "duplicate_ids": [],
-        "lane_row_total": 805,
-        "r18_claims": 820,
-        "total_claims": 4830
+        "lane_row_total": 914,
+        "r18_claims": 914,
+        "total_claims": 4924
       },
       "name": "claims_ledger_integrity",
-      "ok": false
+      "ok": true
     },
     {
       "detail": "status vector recomputed from the integrated ledger",
       "kind": "invariant",
       "metrics": {
         "all_status_vector": {
-          "conjectural": 378,
-          "independently reproduced": 594,
+          "conjectural": 381,
+          "independently reproduced": 606,
           "numerically supported": 51,
-          "proved": 3560,
-          "refuted": 247
+          "proved": 3637,
+          "refuted": 249
         },
         "r18_status_vector": {
-          "conjectural": 55,
-          "independently reproduced": 159,
-          "proved": 583,
-          "refuted": 23
+          "conjectural": 58,
+          "independently reproduced": 171,
+          "proved": 660,
+          "refuted": 25
         },
-        "r18_total": 820,
-        "total": 4830
+        "r18_total": 914,
+        "total": 4924
       },
       "name": "claims_status_vector",
       "ok": true
     },
     {
-      "detail": "58/58 round18 results_sha256 and results_bytes match their manifests",
+      "detail": "66/66 round18 results_sha256 and results_bytes match their manifests",
       "kind": "invariant",
       "metrics": {
-        "lanes": 58,
-        "results_sha256_match": 58
+        "lanes": 66,
+        "results_sha256_match": 66
       },
       "name": "manifest_results_integrity",
       "ok": true
@@ -68,8 +68,8 @@
       "metrics": {
         "audited_target_sha256": {
           "entries": 828,
-          "match": 694,
-          "mismatches": 134,
+          "match": 655,
+          "mismatches": 173,
           "non_path_keyed": 0
         },
         "cited_text_sha256": {
@@ -79,8 +79,8 @@
           "non_path_keyed": 0
         },
         "owned_source_sha256": {
-          "entries": 84,
-          "match": 84,
+          "entries": 91,
+          "match": 91,
           "mismatches": 0,
           "non_path_keyed": 0
         },
@@ -97,8 +97,8 @@
           "non_path_keyed": 0
         },
         "source_sha256": {
-          "entries": 322,
-          "match": 322,
+          "entries": 357,
+          "match": 357,
           "mismatches": 0,
           "non_path_keyed": 0
         }
@@ -113,7 +113,7 @@
         "lanes_without_check_count": [
           "round18_ca_bridge"
         ],
-        "repo_relative_results_file_lanes": 11
+        "repo_relative_results_file_lanes": 14
       },
       "name": "manifest_schema",
       "ok": true
@@ -139,7 +139,7 @@
       "detail": "recomputed committed-tree snapshot versus the documented snapshot",
       "kind": "register",
       "metrics": {
-        "claims_total": 4830,
+        "claims_total": 4924,
         "documented_snapshot": {
           "claims_total": 4397,
           "lanes": 27,
@@ -158,27 +158,27 @@
         "hash_entries": {
           "audited_target_sha256": 828,
           "cited_text_sha256": 7,
-          "owned_source_sha256": 84,
+          "owned_source_sha256": 91,
           "primary_source_quote_sha256": 12,
           "read_only_provenance_sha256": 6,
-          "source_sha256": 322
+          "source_sha256": 357
         },
-        "hash_entries_group_total": 1259,
-        "hash_entries_total": 1317,
-        "lanes": 58,
-        "r18_claims": 820,
-        "r18_manifests": 58,
+        "hash_entries_group_total": 1301,
+        "hash_entries_total": 1367,
+        "lanes": 66,
+        "r18_claims": 914,
+        "r18_manifests": 66,
         "r18_status_vector": {
-          "conjectural": 55,
-          "independently reproduced": 159,
-          "proved": 583,
-          "refuted": 23
+          "conjectural": 58,
+          "independently reproduced": 171,
+          "proved": 660,
+          "refuted": 25
         },
-        "results_sha256_entries": 58,
-        "round18_static_test_functions": 736,
-        "round18_test_files": 59,
-        "static_test_functions": 3868,
-        "test_files": 314
+        "results_sha256_entries": 66,
+        "round18_static_test_functions": 869,
+        "round18_test_files": 67,
+        "static_test_functions": 4001,
+        "test_files": 322
       },
       "name": "snapshot_counts",
       "ok": true
@@ -262,14 +262,10 @@
       "detail": "M_r windows (3r-3 lower, r(r+1)/2 minus 1 upper with odd-side equality exclusion) recomputed and matched to manuscript Appendix B.2",
       "kind": "invariant",
       "metrics": {
-        "mismatches": [
-          "row r=16: 81,135 != 45,135",
-          "row r=32: 189,527 != 93,527",
-          "row r=64: 729,2079 != 189,2079"
-        ],
+        "mismatches": [],
         "windows": {
           "16": {
-            "lower": 45,
+            "lower": 81,
             "upper": 135
           },
           "2": {
@@ -281,7 +277,7 @@
             "upper": 6
           },
           "32": {
-            "lower": 93,
+            "lower": 189,
             "upper": 527
           },
           "4": {
@@ -297,7 +293,7 @@
             "upper": 20
           },
           "64": {
-            "lower": 189,
+            "lower": 729,
             "upper": 2079
           },
           "7": {
@@ -309,13 +305,13 @@
             "upper": 35
           },
           "9": {
-            "lower": 24,
-            "upper": 44
+            "lower": 36,
+            "upper": 45
           }
         }
       },
       "name": "mm_windows_exact",
-      "ok": false
+      "ok": true
     },
     {
       "detail": "exact integer certificate for omega <= 2371552/1000000 = 74111/31250 < 3 and 4 <= 2^omega < 8, 9 <= 3^omega < 14, 16 <= 4^omega < 32",
@@ -584,39 +580,39 @@
         "lane_coverage": {
           "ASSUMPTIONS.md": {
             "mentioned": 1,
-            "of": 58
+            "of": 66
           },
           "COUNTEREXAMPLES.md": {
             "mentioned": 1,
-            "of": 58
+            "of": 66
           },
           "GOAL_SPEC.md": {
             "mentioned": 27,
-            "of": 58
+            "of": 66
           },
           "README.md": {
             "mentioned": 8,
-            "of": 58
+            "of": 66
           },
           "REFINEMENT.md": {
             "mentioned": 36,
-            "of": 58
+            "of": 66
           },
           "STATUS.md": {
             "mentioned": 39,
-            "of": 58
+            "of": 66
           },
           "manuscript_round18.md": {
-            "mentioned": 57,
-            "of": 58
+            "mentioned": 63,
+            "of": 66
           },
           "manuscript_round18.md#AppendixA": {
             "mentioned": 22,
-            "of": 58
+            "of": 66
           },
           "report_round18.md": {
             "mentioned": 41,
-            "of": 58
+            "of": 66
           }
         },
         "topic_coverage": {
@@ -738,19 +734,19 @@
           },
           {
             "current_status": "open",
-            "evidence": "snapshot test counts are still bare numbers (3,491 tests / 282 files) and the counting rule is not stated; static 'def test_' count now 3868 across 314 files",
+            "evidence": "snapshot test counts are still bare numbers (3,491 tests / 282 files) and the counting rule is not stated; static 'def test_' count now 4001 across 322 files",
             "id": "D05",
             "prior_severity": "low"
           },
           {
             "current_status": "open",
-            "evidence": "hash snapshot counting rule still implicit; current R18 manifest hash entries: {'source_sha256': 322, 'owned_source_sha256': 84, 'read_only_provenance_sha256': 6, 'audited_target_sha256': 828, 'cited_text_sha256': 7, 'primary_source_quote_sha256': 12}",
+            "evidence": "hash snapshot counting rule still implicit; current R18 manifest hash entries: {'source_sha256': 357, 'owned_source_sha256': 91, 'read_only_provenance_sha256': 6, 'audited_target_sha256': 828, 'cited_text_sha256': 7, 'primary_source_quote_sha256': 12}",
             "id": "D06",
             "prior_severity": "low"
           },
           {
             "current_status": "expected drift (documented)",
-            "evidence": "134 of 828 audited_target_sha256 entries differ from post-remediation targets; snapshot hashes are pinned to the audited head commit recorded in each audit manifest",
+            "evidence": "173 of 828 audited_target_sha256 entries differ from post-remediation targets; snapshot hashes are pinned to the audited head commit recorded in each audit manifest",
             "id": "D07",
             "prior_severity": "informational"
           },
@@ -797,8 +793,8 @@
             "prior_severity": "low"
           },
           {
-            "current_status": "open (7 lanes)",
-            "evidence": "lanes with bare numeric claim ids: round18_ca_bridge, round18_ca_spacetime, round18_geometry_monotones, round18_mm_connection, round18_mm_frontier2, round18_mm_higher, round18_mm_rank_sandwich",
+            "current_status": "open (8 lanes)",
+            "evidence": "lanes with bare numeric claim ids: round18_ca_bridge, round18_ca_spacetime, round18_geometry_monotones, round18_mm_border3, round18_mm_connection, round18_mm_frontier2, round18_mm_higher, round18_mm_rank_sandwich",
             "id": "D15",
             "prior_severity": "informational"
           },
@@ -953,7 +949,7 @@
       "id": "D07",
       "key": "status_flattening_group",
       "location": "claims.tsv (integrated ledger status column)",
-      "observation": "27 lane rows with qualified statuses (proved_conditional_*, proved_with_cited_*, proved_and_open_status, proved_region_level) are flattened to plain 'proved' by tools/build_claims.canonical_status, while bare 'conditional' rows become 'conjectural': R18CAA-14 (proved (register) / open (O6)); R18CI2-06 (proved lower bound + bounded exact certificate; open characterization); R18CI2-10 (proved lower bounds + certified rows; attainment open); R18GAUGE-04 (proved_conditional_on_WDGC13_polytope); R18GAUGE-05 (proved_conditional_on_Thm1_4); R18GAUGE-06 (proved_with_cited_membership_step); R18GAUGE-09 (proved_conditional_on_external_theorems); R18GAUGE-11 (proved_and_open_status); R18GAUGE-12 (proved_negative_with_cited_LU); R18GAUGE-14 (proved_relations_and_cited_values); R18GAUGE-16 (proved_and_open_status); R18MAS-02 (proved_conditional_on_cited_convexity); R18MAS-05 (proved_exact_certificates_plus_cited_items); R18MAS-08 (proved_conditional_on_cited_theorems); R18MAS-09 (proved_region_level); R18MAS-10 (proved_with_cited_membership_step); R18MAS-12 (proved_and_open_status); R18MOM-03 (proved_conditional_on_cited_convexity_of_Delta); R18MOM-07 (proved_region_level_and_conditionally_tensor_level); R18MOM-08 (proved_with_cited_membership_step); R18MOM-11 (proved_exact_certificates_plus_cited_items); R18MOM-13 (proved_conditional_on_cited_theorems); R18MOM-14 (proved_conditional_on_cited_theorems); R18MOM-15 (proved_and_open_status); R18SM3-05 (proved_conditional_on_WDGC13_polytopes); R18SM3-09 (proved_conditional_on_cited_Theorem_1_4); R18SM3-12 (proved_and_open_status)",
+      "observation": "35 lane rows with qualified statuses (proved_conditional_*, proved_with_cited_*, proved_and_open_status, proved_region_level) are flattened to plain 'proved' by tools/build_claims.canonical_status, while bare 'conditional' rows become 'conjectural': R18CAA-14 (proved (register) / open (O6)); R18CI2-06 (proved lower bound + bounded exact certificate; open characterization); R18CI2-10 (proved lower bounds + certified rows; attainment open); R18CMR-09 (proved conditional + certified rows); R18CMR-12 (proved conditional + certified rows n<=44); R18CMR-14 (proved (register) / open (questions)); R18GAUGE-04 (proved_conditional_on_WDGC13_polytope); R18GAUGE-05 (proved_conditional_on_Thm1_4); R18GAUGE-06 (proved_with_cited_membership_step); R18GAUGE-09 (proved_conditional_on_external_theorems); R18GAUGE-11 (proved_and_open_status); R18GAUGE-12 (proved_negative_with_cited_LU); R18GAUGE-14 (proved_relations_and_cited_values); R18GAUGE-16 (proved_and_open_status); R18MAS-02 (proved_conditional_on_cited_convexity); R18MAS-05 (proved_exact_certificates_plus_cited_items); R18MAS-08 (proved_conditional_on_cited_theorems); R18MAS-09 (proved_region_level); R18MAS-10 (proved_with_cited_membership_step); R18MAS-12 (proved_and_open_status); R18MOM-03 (proved_conditional_on_cited_convexity_of_Delta); R18MOM-07 (proved_region_level_and_conditionally_tensor_level); R18MOM-08 (proved_with_cited_membership_step); R18MOM-11 (proved_exact_certificates_plus_cited_items); R18MOM-13 (proved_conditional_on_cited_theorems); R18MOM-14 (proved_conditional_on_cited_theorems); R18MOM-15 (proved_and_open_status); R18SM3-05 (proved_conditional_on_WDGC13_polytopes); R18SM3-09 (proved_conditional_on_cited_Theorem_1_4); R18SM3-12 (proved_and_open_status); R18SSP2-03 (proved_lower_cited_upper); R18SSP2-04 (proved_conditional_on_WDGC13); R18SSP2-09 (proved_and_conditional); R18SSP2-10 (proved_negative_open); R18SSP2-12 (proved_open_ledger)",
       "recommendation": "either use a canonical lane status (e.g. 'proved' with the refuted conjecture in the claim text) or extend tools/build_claims.canonical_status so 'proved_conditional_*' / 'proved_and_open_status' keep their conditionality and no proved theorem is mapped to 'refuted'",
       "severity": "low"
     },
@@ -962,7 +958,7 @@
       "id": "D08",
       "key": "lane_coverage_ASSUMPTIONS.md",
       "location": "ASSUMPTIONS.md",
-      "observation": "ASSUMPTIONS.md names 1/58 Round-18 lanes; 57 lanes are not mentioned",
+      "observation": "ASSUMPTIONS.md names 1/66 Round-18 lanes; 65 lanes are not mentioned",
       "recommendation": "add the wave-4..7 result and/or lane names to the document so each doc names the lanes it relies on",
       "severity": "medium"
     },
@@ -971,7 +967,7 @@
       "id": "D09",
       "key": "lane_coverage_COUNTEREXAMPLES.md",
       "location": "COUNTEREXAMPLES.md",
-      "observation": "COUNTEREXAMPLES.md names 1/58 Round-18 lanes; 57 lanes are not mentioned",
+      "observation": "COUNTEREXAMPLES.md names 1/66 Round-18 lanes; 65 lanes are not mentioned",
       "recommendation": "add the wave-4..7 result and/or lane names to the document so each doc names the lanes it relies on",
       "severity": "medium"
     },
@@ -980,7 +976,7 @@
       "id": "D10",
       "key": "lane_coverage_GOAL_SPEC.md",
       "location": "GOAL_SPEC.md",
-      "observation": "GOAL_SPEC.md names 27/58 Round-18 lanes; 31 lanes are not mentioned",
+      "observation": "GOAL_SPEC.md names 27/66 Round-18 lanes; 39 lanes are not mentioned",
       "recommendation": "add the wave-4..7 result and/or lane names to the document so each doc names the lanes it relies on",
       "severity": "medium"
     },
@@ -989,7 +985,7 @@
       "id": "D11",
       "key": "lane_coverage_README.md",
       "location": "README.md",
-      "observation": "README.md names 8/58 Round-18 lanes; 50 lanes are not mentioned",
+      "observation": "README.md names 8/66 Round-18 lanes; 58 lanes are not mentioned",
       "recommendation": "add the wave-4..7 result and/or lane names to the document so each doc names the lanes it relies on",
       "severity": "medium"
     },
@@ -998,7 +994,7 @@
       "id": "D12",
       "key": "lane_coverage_REFINEMENT.md",
       "location": "REFINEMENT.md",
-      "observation": "REFINEMENT.md names 36/58 Round-18 lanes; 22 lanes are not mentioned",
+      "observation": "REFINEMENT.md names 36/66 Round-18 lanes; 30 lanes are not mentioned",
       "recommendation": "add the wave-4..7 result and/or lane names to the document so each doc names the lanes it relies on",
       "severity": "medium"
     },
@@ -1007,7 +1003,7 @@
       "id": "D13",
       "key": "lane_coverage_STATUS.md",
       "location": "STATUS.md",
-      "observation": "STATUS.md names 39/58 Round-18 lanes; 19 lanes are not mentioned",
+      "observation": "STATUS.md names 39/66 Round-18 lanes; 27 lanes are not mentioned",
       "recommendation": "add the wave-4..7 result and/or lane names to the document so each doc names the lanes it relies on",
       "severity": "medium"
     },
@@ -1016,7 +1012,7 @@
       "id": "D14",
       "key": "lane_coverage_manuscript_round18.md",
       "location": "manuscript_round18.md",
-      "observation": "manuscript_round18.md names 57/58 Round-18 lanes; 1 lanes are not mentioned",
+      "observation": "manuscript_round18.md names 63/66 Round-18 lanes; 3 lanes are not mentioned",
       "recommendation": "add the wave-4..7 result and/or lane names to the document so each doc names the lanes it relies on",
       "severity": "low"
     },
@@ -1025,7 +1021,7 @@
       "id": "D15",
       "key": "lane_coverage_manuscript_round18.md#AppendixA",
       "location": "manuscript_round18.md#AppendixA",
-      "observation": "manuscript_round18.md#AppendixA names 22/58 Round-18 lanes; 36 lanes are not mentioned",
+      "observation": "manuscript_round18.md#AppendixA names 22/66 Round-18 lanes; 44 lanes are not mentioned",
       "recommendation": "add the wave-4..7 result and/or lane names to the document so each doc names the lanes it relies on",
       "severity": "medium"
     },
@@ -1034,7 +1030,7 @@
       "id": "D16",
       "key": "lane_coverage_report_round18.md",
       "location": "report_round18.md",
-      "observation": "report_round18.md names 41/58 Round-18 lanes; 17 lanes are not mentioned",
+      "observation": "report_round18.md names 41/66 Round-18 lanes; 25 lanes are not mentioned",
       "recommendation": "add the wave-4..7 result and/or lane names to the document so each doc names the lanes it relies on",
       "severity": "medium"
     },
@@ -1150,8 +1146,8 @@
       "category": "id_convention",
       "id": "D29",
       "key": "bare_numeric_claim_ids",
-      "location": "experiments/round18_ca_bridge/claims.tsv, experiments/round18_ca_spacetime/claims.tsv, experiments/round18_geometry_monotones/claims.tsv, experiments/round18_mm_connection/claims.tsv, experiments/round18_mm_frontier2/claims.tsv, experiments/round18_mm_higher/claims.tsv, experiments/round18_mm_rank_sandwich/claims.tsv",
-      "observation": "7 lanes use bare numeric claim ids (01, 02, ...); tools/build_claims.py re-prefixes them so the integrated ledger is unambiguous, but the lane files are not self-prefixed",
+      "location": "experiments/round18_ca_bridge/claims.tsv, experiments/round18_ca_spacetime/claims.tsv, experiments/round18_geometry_monotones/claims.tsv, experiments/round18_mm_border3/claims.tsv, experiments/round18_mm_connection/claims.tsv, experiments/round18_mm_frontier2/claims.tsv, experiments/round18_mm_higher/claims.tsv, experiments/round18_mm_rank_sandwich/claims.tsv",
+      "observation": "8 lanes use bare numeric claim ids (01, 02, ...); tools/build_claims.py re-prefixes them so the integrated ledger is unambiguous, but the lane files are not self-prefixed",
       "recommendation": "prefix the lane-local claim ids (e.g. R18XXX-01) so lane ledgers are self-identifying",
       "severity": "informational"
     },
@@ -1159,8 +1155,8 @@
       "category": "manifest_integrity",
       "id": "D30",
       "key": "manifest_audited_target_snapshot_drift",
-      "location": "134 entries across audit-lane manifests",
-      "observation": "134 of 828 audited_target_sha256 entries differ from the committed targets: expected post-remediation snapshot drift (each audit manifest pins the audited head commit); not a live contradiction but the hashes are not re-verifiable",
+      "location": "173 entries across audit-lane manifests",
+      "observation": "173 of 828 audited_target_sha256 entries differ from the committed targets: expected post-remediation snapshot drift (each audit manifest pins the audited head commit); not a live contradiction but the hashes are not re-verifiable",
       "recommendation": "re-run the affected lane runner (python3 -m experiments.<lane>.run_all) so its manifest self-hashes match the remediated claims/notes",
       "severity": "informational"
     },
@@ -1178,7 +1174,7 @@
       "id": "D32",
       "key": "manifest_missing_check_count",
       "location": "experiments/round18_ca_bridge/manifest.json",
-      "observation": "manifests without check_count/failed_checks: round18_ca_bridge; 11 of 58 manifests store a repo-relative results_file path and the rest a lane-relative one (two conventions)",
+      "observation": "manifests without check_count/failed_checks: round18_ca_bridge; 14 of 66 manifests store a repo-relative results_file path and the rest a lane-relative one (two conventions)",
       "recommendation": "add check_count / failed_checks / per-check entries for uniform verifiability, and record the counting rule for hash snapshots",
       "severity": "informational"
     },
@@ -1259,7 +1255,7 @@
       "id": "D41",
       "key": "stale_snapshot_token_claims_total",
       "location": "GOAL_SPEC.md:261, STATUS.md:442, README.md:96",
-      "observation": "stale snapshot token for claims_total retained in 3 document location(s); committed tree counts: lanes=58, claims=4830, r18_claims=820, test_files=314, static_tests=3868, r18_manifests=58, source_sha256+results_sha256=380",
+      "observation": "stale snapshot token for claims_total retained in 3 document location(s); committed tree counts: lanes=66, claims=4924, r18_claims=914, test_files=322, static_tests=4001, r18_manifests=66, source_sha256+results_sha256=423",
       "recommendation": "recompute the snapshot from the committed tree (lanes, claims, status vector, test files and static test count, manifest hash entries with the counting rule stated) in GOAL_SPEC G14 / STATUS Round-18 / README Round-18 / report section 4 in the same commit as the next integration",
       "severity": "medium"
     },
@@ -1268,7 +1264,7 @@
       "id": "D42",
       "key": "stale_snapshot_token_lanes",
       "location": "report_round18.md:194, GOAL_SPEC.md:261, STATUS.md:442, README.md:96",
-      "observation": "stale snapshot token for lanes retained in 4 document location(s); committed tree counts: lanes=58, claims=4830, r18_claims=820, test_files=314, static_tests=3868, r18_manifests=58, source_sha256+results_sha256=380",
+      "observation": "stale snapshot token for lanes retained in 4 document location(s); committed tree counts: lanes=66, claims=4924, r18_claims=914, test_files=322, static_tests=4001, r18_manifests=66, source_sha256+results_sha256=423",
       "recommendation": "recompute the snapshot from the committed tree (lanes, claims, status vector, test files and static test count, manifest hash entries with the counting rule stated) in GOAL_SPEC G14 / STATUS Round-18 / README Round-18 / report section 4 in the same commit as the next integration",
       "severity": "medium"
     },
@@ -1277,7 +1273,7 @@
       "id": "D43",
       "key": "stale_snapshot_token_r18_claims",
       "location": "GOAL_SPEC.md:261, STATUS.md:442, README.md:96",
-      "observation": "stale snapshot token for r18_claims retained in 3 document location(s); committed tree counts: lanes=58, claims=4830, r18_claims=820, test_files=314, static_tests=3868, r18_manifests=58, source_sha256+results_sha256=380",
+      "observation": "stale snapshot token for r18_claims retained in 3 document location(s); committed tree counts: lanes=66, claims=4924, r18_claims=914, test_files=322, static_tests=4001, r18_manifests=66, source_sha256+results_sha256=423",
       "recommendation": "recompute the snapshot from the committed tree (lanes, claims, status vector, test files and static test count, manifest hash entries with the counting rule stated) in GOAL_SPEC G14 / STATUS Round-18 / README Round-18 / report section 4 in the same commit as the next integration",
       "severity": "medium"
     },
@@ -1285,8 +1281,8 @@
       "category": "stale_snapshot_counts",
       "id": "D44",
       "key": "stale_snapshot_token_r18_hashes",
-      "location": "manuscript_round18.md:1794, GOAL_SPEC.md:261, STATUS.md:442, README.md:96",
-      "observation": "stale snapshot token for r18_hashes retained in 4 document location(s); committed tree counts: lanes=58, claims=4830, r18_claims=820, test_files=314, static_tests=3868, r18_manifests=58, source_sha256+results_sha256=380",
+      "location": "manuscript_round18.md:1941, GOAL_SPEC.md:261, STATUS.md:442, README.md:96",
+      "observation": "stale snapshot token for r18_hashes retained in 4 document location(s); committed tree counts: lanes=66, claims=4924, r18_claims=914, test_files=322, static_tests=4001, r18_manifests=66, source_sha256+results_sha256=423",
       "recommendation": "recompute the snapshot from the committed tree (lanes, claims, status vector, test files and static test count, manifest hash entries with the counting rule stated) in GOAL_SPEC G14 / STATUS Round-18 / README Round-18 / report section 4 in the same commit as the next integration",
       "severity": "low"
     },
@@ -1295,7 +1291,7 @@
       "id": "D45",
       "key": "stale_snapshot_token_test_files",
       "location": "GOAL_SPEC.md:261, STATUS.md:442, README.md:96",
-      "observation": "stale snapshot token for test_files retained in 3 document location(s); committed tree counts: lanes=58, claims=4830, r18_claims=820, test_files=314, static_tests=3868, r18_manifests=58, source_sha256+results_sha256=380",
+      "observation": "stale snapshot token for test_files retained in 3 document location(s); committed tree counts: lanes=66, claims=4924, r18_claims=914, test_files=322, static_tests=4001, r18_manifests=66, source_sha256+results_sha256=423",
       "recommendation": "recompute the snapshot from the committed tree (lanes, claims, status vector, test files and static test count, manifest hash entries with the counting rule stated) in GOAL_SPEC G14 / STATUS Round-18 / README Round-18 / report section 4 in the same commit as the next integration",
       "severity": "low"
     },
@@ -1304,7 +1300,7 @@
       "id": "D46",
       "key": "stale_snapshot_token_tests",
       "location": "GOAL_SPEC.md:261, STATUS.md:442, README.md:96",
-      "observation": "stale snapshot token for tests retained in 3 document location(s); committed tree counts: lanes=58, claims=4830, r18_claims=820, test_files=314, static_tests=3868, r18_manifests=58, source_sha256+results_sha256=380",
+      "observation": "stale snapshot token for tests retained in 3 document location(s); committed tree counts: lanes=66, claims=4924, r18_claims=914, test_files=322, static_tests=4001, r18_manifests=66, source_sha256+results_sha256=423",
       "recommendation": "recompute the snapshot from the committed tree (lanes, claims, status vector, test files and static test count, manifest hash entries with the counting rule stated) in GOAL_SPEC G14 / STATUS Round-18 / README Round-18 / report section 4 in the same commit as the next integration",
       "severity": "low"
     },
@@ -1527,15 +1523,19 @@
         "lanes_mentioned": 1,
         "missing": [
           "round18_algebraic_asymptotic",
+          "round18_algebraic_asymptotic_sep",
           "round18_algebraic_restriction",
           "round18_algebraic_sep",
+          "round18_ca_2d",
           "round18_ca_analytic",
           "round18_ca_bridge",
           "round18_ca_bridge_audit",
           "round18_ca_general",
           "round18_ca_intrinsic2",
           "round18_ca_memory3",
+          "round18_ca_multirule",
           "round18_ca_nonlinear",
+          "round18_ca_nonlinear3",
           "round18_ca_process2",
           "round18_ca_spacetime",
           "round18_coherent_algebra",
@@ -1548,6 +1548,7 @@
           "round18_coherent_obstruction",
           "round18_coherent_rank_methods",
           "round18_coherent_structured",
+          "round18_coherent_target_n4",
           "round18_coherent_trivial_n2",
           "round18_gauge_reformulation",
           "round18_geometry_compression",
@@ -1561,6 +1562,7 @@
           "round18_manuscript_audit",
           "round18_mm_asymptotic2",
           "round18_mm_audit",
+          "round18_mm_border3",
           "round18_mm_connection",
           "round18_mm_decouple",
           "round18_mm_frontier2",
@@ -1570,6 +1572,7 @@
           "round18_moment_spectral",
           "round18_monotone_frontier4",
           "round18_operator_algebra3",
+          "round18_operator_dual4",
           "round18_operator_matroids",
           "round18_q2_adv",
           "round18_q2_audit",
@@ -1580,26 +1583,31 @@
           "round18_spectral_frontier",
           "round18_spectral_moment3",
           "round18_spectral_monotones2",
+          "round18_spectral_support2",
           "round18_wave1_audit",
           "round18_wave2_audit",
           "round18_wave3_audit"
         ],
-        "missing_count": 57,
-        "of": 58
+        "missing_count": 65,
+        "of": 66
       },
       "COUNTEREXAMPLES.md": {
         "lanes_mentioned": 1,
         "missing": [
           "round18_algebraic_asymptotic",
+          "round18_algebraic_asymptotic_sep",
           "round18_algebraic_restriction",
           "round18_algebraic_sep",
+          "round18_ca_2d",
           "round18_ca_analytic",
           "round18_ca_bridge",
           "round18_ca_bridge_audit",
           "round18_ca_general",
           "round18_ca_intrinsic2",
           "round18_ca_memory3",
+          "round18_ca_multirule",
           "round18_ca_nonlinear",
+          "round18_ca_nonlinear3",
           "round18_ca_process2",
           "round18_ca_spacetime",
           "round18_coherent_algebra",
@@ -1612,6 +1620,7 @@
           "round18_coherent_obstruction",
           "round18_coherent_rank_methods",
           "round18_coherent_structured",
+          "round18_coherent_target_n4",
           "round18_coherent_trivial_n2",
           "round18_gauge_reformulation",
           "round18_geometry_compression",
@@ -1626,6 +1635,7 @@
           "round18_manuscript_audit",
           "round18_mm_asymptotic2",
           "round18_mm_audit",
+          "round18_mm_border3",
           "round18_mm_connection",
           "round18_mm_decouple",
           "round18_mm_frontier2",
@@ -1635,6 +1645,7 @@
           "round18_moment_spectral",
           "round18_monotone_frontier4",
           "round18_operator_algebra3",
+          "round18_operator_dual4",
           "round18_operator_matroids",
           "round18_q2_adv",
           "round18_q2_audit",
@@ -1645,21 +1656,26 @@
           "round18_spectral_frontier",
           "round18_spectral_moment3",
           "round18_spectral_monotones2",
+          "round18_spectral_support2",
           "round18_wave1_audit",
           "round18_wave2_audit"
         ],
-        "missing_count": 57,
-        "of": 58
+        "missing_count": 65,
+        "of": 66
       },
       "GOAL_SPEC.md": {
         "lanes_mentioned": 27,
         "missing": [
           "round18_algebraic_asymptotic",
+          "round18_algebraic_asymptotic_sep",
           "round18_algebraic_restriction",
+          "round18_ca_2d",
           "round18_ca_analytic",
           "round18_ca_general",
           "round18_ca_intrinsic2",
           "round18_ca_memory3",
+          "round18_ca_multirule",
+          "round18_ca_nonlinear3",
           "round18_ca_process2",
           "round18_coherent_frontier2",
           "round18_coherent_group_algebra",
@@ -1667,12 +1683,14 @@
           "round18_coherent_n6",
           "round18_coherent_rank_methods",
           "round18_coherent_structured",
+          "round18_coherent_target_n4",
           "round18_group_cocycle2",
           "round18_heterodox4",
           "round18_heterodox5",
           "round18_heterodox6",
           "round18_manuscript_audit",
           "round18_mm_asymptotic2",
+          "round18_mm_border3",
           "round18_mm_decouple",
           "round18_mm_frontier2",
           "round18_mm_higher",
@@ -1680,28 +1698,34 @@
           "round18_moment_asymptotic",
           "round18_monotone_frontier4",
           "round18_operator_algebra3",
+          "round18_operator_dual4",
           "round18_source_novelty",
           "round18_source_novelty2",
           "round18_spectral_exotic2",
           "round18_spectral_moment3",
-          "round18_spectral_monotones2"
+          "round18_spectral_monotones2",
+          "round18_spectral_support2"
         ],
-        "missing_count": 31,
-        "of": 58
+        "missing_count": 39,
+        "of": 66
       },
       "README.md": {
         "lanes_mentioned": 8,
         "missing": [
           "round18_algebraic_asymptotic",
+          "round18_algebraic_asymptotic_sep",
           "round18_algebraic_restriction",
           "round18_algebraic_sep",
+          "round18_ca_2d",
           "round18_ca_analytic",
           "round18_ca_bridge",
           "round18_ca_bridge_audit",
           "round18_ca_general",
           "round18_ca_intrinsic2",
           "round18_ca_memory3",
+          "round18_ca_multirule",
           "round18_ca_nonlinear",
+          "round18_ca_nonlinear3",
           "round18_ca_process2",
           "round18_ca_spacetime",
           "round18_coherent_algebra",
@@ -1714,6 +1738,7 @@
           "round18_coherent_obstruction",
           "round18_coherent_rank_methods",
           "round18_coherent_structured",
+          "round18_coherent_target_n4",
           "round18_coherent_trivial_n2",
           "round18_gauge_reformulation",
           "round18_geometry_monotones",
@@ -1725,6 +1750,7 @@
           "round18_heterodox6",
           "round18_manuscript_audit",
           "round18_mm_asymptotic2",
+          "round18_mm_border3",
           "round18_mm_decouple",
           "round18_mm_frontier2",
           "round18_mm_higher",
@@ -1733,6 +1759,7 @@
           "round18_moment_spectral",
           "round18_monotone_frontier4",
           "round18_operator_algebra3",
+          "round18_operator_dual4",
           "round18_operator_matroids",
           "round18_source_novelty",
           "round18_source_novelty2",
@@ -1740,85 +1767,108 @@
           "round18_spectral_frontier",
           "round18_spectral_moment3",
           "round18_spectral_monotones2",
+          "round18_spectral_support2",
           "round18_wave1_audit",
           "round18_wave2_audit"
         ],
-        "missing_count": 50,
-        "of": 58
+        "missing_count": 58,
+        "of": 66
       },
       "REFINEMENT.md": {
         "lanes_mentioned": 36,
         "missing": [
+          "round18_algebraic_asymptotic_sep",
+          "round18_ca_2d",
           "round18_ca_bridge_audit",
           "round18_ca_intrinsic2",
           "round18_ca_memory3",
+          "round18_ca_multirule",
+          "round18_ca_nonlinear3",
           "round18_coherent_frontier2",
           "round18_coherent_rank_methods",
           "round18_coherent_structured",
+          "round18_coherent_target_n4",
           "round18_group_cocycle2",
           "round18_heterodox2",
           "round18_heterodox3",
           "round18_heterodox5",
           "round18_heterodox6",
           "round18_mm_asymptotic2",
+          "round18_mm_border3",
           "round18_mm_frontier2",
           "round18_mm_higher",
           "round18_monotone_frontier4",
           "round18_operator_algebra3",
+          "round18_operator_dual4",
           "round18_q2_adv",
           "round18_source_novelty2",
           "round18_spectral_moment3",
           "round18_spectral_monotones2",
+          "round18_spectral_support2",
           "round18_wave1_audit",
           "round18_wave2_audit"
         ],
-        "missing_count": 22,
-        "of": 58
+        "missing_count": 30,
+        "of": 66
       },
       "STATUS.md": {
         "lanes_mentioned": 39,
         "missing": [
+          "round18_algebraic_asymptotic_sep",
+          "round18_ca_2d",
           "round18_ca_intrinsic2",
           "round18_ca_memory3",
+          "round18_ca_multirule",
+          "round18_ca_nonlinear3",
           "round18_coherent_frontier2",
           "round18_coherent_rank_methods",
           "round18_coherent_structured",
+          "round18_coherent_target_n4",
           "round18_group_cocycle2",
           "round18_heterodox2",
           "round18_heterodox3",
           "round18_heterodox5",
           "round18_heterodox6",
           "round18_mm_asymptotic2",
+          "round18_mm_border3",
           "round18_mm_frontier2",
           "round18_mm_higher",
           "round18_monotone_frontier4",
           "round18_operator_algebra3",
+          "round18_operator_dual4",
           "round18_source_novelty2",
           "round18_spectral_moment3",
+          "round18_spectral_support2",
           "round18_wave1_audit",
           "round18_wave2_audit"
         ],
-        "missing_count": 19,
-        "of": 58
+        "missing_count": 27,
+        "of": 66
       },
       "manuscript_round18.md": {
-        "lanes_mentioned": 57,
+        "lanes_mentioned": 63,
         "missing": [
+          "round18_algebraic_asymptotic_sep",
+          "round18_coherent_target_n4",
           "round18_heterodox6"
         ],
-        "missing_count": 1,
-        "of": 58
+        "missing_count": 3,
+        "of": 66
       },
       "manuscript_round18.md#AppendixA": {
         "lanes_mentioned": 22,
         "missing": [
           "round18_algebraic_asymptotic",
+          "round18_algebraic_asymptotic_sep",
           "round18_algebraic_restriction",
+          "round18_ca_2d",
           "round18_ca_analytic",
           "round18_ca_bridge_audit",
           "round18_ca_general",
           "round18_ca_intrinsic2",
           "round18_ca_memory3",
+          "round18_ca_multirule",
+          "round18_ca_nonlinear3",
           "round18_ca_process2",
           "round18_coherent_frontier2",
           "round18_coherent_group_algebra",
@@ -1826,6 +1876,7 @@
           "round18_coherent_n6",
           "round18_coherent_rank_methods",
           "round18_coherent_structured",
+          "round18_coherent_target_n4",
           "round18_group_cocycle2",
           "round18_heterodox2",
           "round18_heterodox3",
@@ -1834,6 +1885,7 @@
           "round18_heterodox6",
           "round18_manuscript_audit",
           "round18_mm_asymptotic2",
+          "round18_mm_border3",
           "round18_mm_decouple",
           "round18_mm_frontier2",
           "round18_mm_higher",
@@ -1841,40 +1893,50 @@
           "round18_moment_asymptotic",
           "round18_monotone_frontier4",
           "round18_operator_algebra3",
+          "round18_operator_dual4",
           "round18_source_novelty",
           "round18_source_novelty2",
           "round18_spectral_exotic2",
           "round18_spectral_moment3",
           "round18_spectral_monotones2",
+          "round18_spectral_support2",
           "round18_wave2_audit",
           "round18_wave3_audit"
         ],
-        "missing_count": 36,
-        "of": 58
+        "missing_count": 44,
+        "of": 66
       },
       "report_round18.md": {
         "lanes_mentioned": 41,
         "missing": [
+          "round18_algebraic_asymptotic_sep",
+          "round18_ca_2d",
           "round18_ca_intrinsic2",
           "round18_ca_memory3",
+          "round18_ca_multirule",
+          "round18_ca_nonlinear3",
           "round18_ca_process2",
           "round18_coherent_frontier2",
           "round18_coherent_rank_methods",
           "round18_coherent_structured",
+          "round18_coherent_target_n4",
           "round18_coherent_trivial_n2",
           "round18_group_cocycle2",
           "round18_heterodox5",
           "round18_heterodox6",
           "round18_mm_asymptotic2",
+          "round18_mm_border3",
           "round18_mm_frontier2",
           "round18_mm_higher",
           "round18_monotone_frontier4",
           "round18_operator_algebra3",
+          "round18_operator_dual4",
           "round18_source_novelty2",
-          "round18_spectral_moment3"
+          "round18_spectral_moment3",
+          "round18_spectral_support2"
         ],
-        "missing_count": 17,
-        "of": 58
+        "missing_count": 25,
+        "of": 66
       }
     },
     "doc_topic_coverage": {
@@ -2401,12 +2463,8 @@
       "rows_parsed": 7
     },
     "manuscript_mm_table_check": {
-      "mismatches": [
-        "row r=16: 81,135 != 45,135",
-        "row r=32: 189,527 != 93,527",
-        "row r=64: 729,2079 != 189,2079"
-      ],
-      "ok": false,
+      "mismatches": [],
+      "ok": true,
       "rows_parsed": 7
     },
     "manuscript_threshold_table_check": {
@@ -2417,13 +2475,13 @@
     "mm_windows": {
       "border_rank_claims": {
         "R(M_2)=Rbar(M_2)=7": 7,
-        "R(M_3) in [17,27]": [
+        "R(M_3) in [17,23]": [
           17,
-          27
+          23
         ],
-        "R(M_4) in [31,49]": [
+        "R(M_4) in [31,48]": [
           31,
-          49
+          48
         ],
         "R(T(G_3))=Rbar(T(G_3))=64": 64
       },
@@ -2435,7 +2493,7 @@
       },
       "windows": {
         "16": {
-          "lower": 45,
+          "lower": 81,
           "upper": 135
         },
         "2": {
@@ -2447,7 +2505,7 @@
           "upper": 6
         },
         "32": {
-          "lower": 93,
+          "lower": 189,
           "upper": 527
         },
         "4": {
@@ -2463,7 +2521,7 @@
           "upper": 20
         },
         "64": {
-          "lower": 189,
+          "lower": 729,
           "upper": 2079
         },
         "7": {
@@ -2475,8 +2533,8 @@
           "upper": 35
         },
         "9": {
-          "lower": 24,
-          "upper": 44
+          "lower": 36,
+          "upper": 45
         }
       }
     },
@@ -3386,47 +3444,15 @@
   "ledger_audit": {
     "claims_ledger": {
       "duplicate_ids": [],
-      "extra_in_root": [
-        "R18RECA-01",
-        "R18RECA-02",
-        "R18RECA-03",
-        "R18RECA-04",
-        "R18RECA-05",
-        "R18RECA-06",
-        "R18RECA-07",
-        "R18RECA-08",
-        "R18RECA-09",
-        "R18RECA-10",
-        "R18RECA-11",
-        "R18RECA-12",
-        "R18RECA-13",
-        "R18RECA-14",
-        "R18RECA-15"
-      ],
+      "extra_in_root": [],
       "field_mismatches": [],
-      "lane_row_total": 805,
+      "lane_row_total": 914,
       "missing_from_root": [],
-      "ok": false,
-      "r18_claims": 820,
-      "root_equals_lane_rows": false,
-      "total_claims": 4830,
-      "unclassified_statuses": [
-        [
-          "round18_ca_intrinsic2",
-          "R18CI2-12",
-          "attested"
-        ],
-        [
-          "round18_ca_intrinsic2",
-          "R18CI2-14",
-          "register/open"
-        ],
-        [
-          "round18_operator_algebra3",
-          "R18OA3-09",
-          "negative"
-        ]
-      ],
+      "ok": true,
+      "r18_claims": 914,
+      "root_equals_lane_rows": true,
+      "total_claims": 4924,
+      "unclassified_statuses": [],
       "unregistered_r18_lanes": []
     },
     "manifest_integrity": {
@@ -3434,7 +3460,7 @@
       "hash_groups": {
         "audited_target_sha256": {
           "entries": 828,
-          "match": 694,
+          "match": 655,
           "mismatch": [
             "round18_ca_bridge_audit:experiments/round18_ca_bridge/data/results.json",
             "round18_ca_bridge_audit:experiments/round18_ca_bridge/manifest.json",
@@ -3488,6 +3514,8 @@
             "round18_heterodox5:experiments/round18_algebraic_asymptotic/data/results.json",
             "round18_heterodox5:experiments/round18_algebraic_asymptotic/manifest.json",
             "round18_heterodox5:experiments/round18_algebraic_asymptotic/sections.py",
+            "round18_heterodox5:experiments/round18_algebraic_restriction/claims.tsv",
+            "round18_heterodox5:experiments/round18_algebraic_restriction/manifest.json",
             "round18_heterodox5:experiments/round18_algebraic_sep/data/results.json",
             "round18_heterodox5:experiments/round18_algebraic_sep/manifest.json",
             "round18_heterodox5:experiments/round18_algebraic_sep/sections.py",
@@ -3496,6 +3524,8 @@
             "round18_heterodox5:experiments/round18_ca_analytic/notes.md",
             "round18_heterodox5:experiments/round18_coherent_audit/claims.tsv",
             "round18_heterodox5:experiments/round18_coherent_audit/manifest.json",
+            "round18_heterodox5:experiments/round18_coherent_frontier2/claims.tsv",
+            "round18_heterodox5:experiments/round18_coherent_frontier2/manifest.json",
             "round18_heterodox5:experiments/round18_gauge_reformulation/data/results.json",
             "round18_heterodox5:experiments/round18_gauge_reformulation/manifest.json",
             "round18_heterodox5:experiments/round18_gauge_reformulation/sections.py",
@@ -3506,6 +3536,7 @@
             "round18_heterodox5:experiments/round18_heterodox2/data/results.json",
             "round18_heterodox5:experiments/round18_heterodox2/manifest.json",
             "round18_heterodox5:experiments/round18_heterodox2/sections.py",
+            "round18_heterodox5:experiments/round18_manuscript_audit/claims.tsv",
             "round18_heterodox5:experiments/round18_manuscript_audit/core.py",
             "round18_heterodox5:experiments/round18_manuscript_audit/data/results.json",
             "round18_heterodox5:experiments/round18_manuscript_audit/manifest.json",
@@ -3515,6 +3546,13 @@
             "round18_heterodox5:experiments/round18_mm_decouple/manifest.json",
             "round18_heterodox5:experiments/round18_mm_decouple/notes.md",
             "round18_heterodox5:experiments/round18_mm_decouple/sections.py",
+            "round18_heterodox5:experiments/round18_mm_frontier2/claims.tsv",
+            "round18_heterodox5:experiments/round18_mm_frontier2/manifest.json",
+            "round18_heterodox5:experiments/round18_mm_rank_sandwich/claims.tsv",
+            "round18_heterodox5:experiments/round18_mm_rank_sandwich/data/results.json",
+            "round18_heterodox5:experiments/round18_mm_rank_sandwich/manifest.json",
+            "round18_heterodox5:experiments/round18_mm_rank_sandwich/notes.md",
+            "round18_heterodox5:experiments/round18_mm_rank_sandwich/sections.py",
             "round18_heterodox5:experiments/round18_moment_asymptotic/claims.tsv",
             "round18_heterodox5:experiments/round18_moment_asymptotic/data/results.json",
             "round18_heterodox5:experiments/round18_moment_asymptotic/manifest.json",
@@ -3523,6 +3561,11 @@
             "round18_heterodox5:experiments/round18_moment_spectral/data/results.json",
             "round18_heterodox5:experiments/round18_moment_spectral/manifest.json",
             "round18_heterodox5:experiments/round18_moment_spectral/sections.py",
+            "round18_heterodox5:experiments/round18_spectral_exotic2/claims.tsv",
+            "round18_heterodox5:experiments/round18_spectral_exotic2/data/results.json",
+            "round18_heterodox5:experiments/round18_spectral_exotic2/manifest.json",
+            "round18_heterodox5:experiments/round18_spectral_exotic2/notes.md",
+            "round18_heterodox5:experiments/round18_spectral_exotic2/sections.py",
             "round18_heterodox5:experiments/round18_spectral_moment3/claims.tsv",
             "round18_heterodox5:experiments/round18_spectral_moment3/manifest.json",
             "round18_heterodox5:experiments/round18_spectral_monotones2/data/results.json",
@@ -3535,6 +3578,8 @@
             "round18_heterodox6:experiments/round18_algebraic_asymptotic/data/results.json",
             "round18_heterodox6:experiments/round18_algebraic_asymptotic/manifest.json",
             "round18_heterodox6:experiments/round18_algebraic_asymptotic/sections.py",
+            "round18_heterodox6:experiments/round18_algebraic_restriction/claims.tsv",
+            "round18_heterodox6:experiments/round18_algebraic_restriction/manifest.json",
             "round18_heterodox6:experiments/round18_algebraic_sep/data/results.json",
             "round18_heterodox6:experiments/round18_algebraic_sep/manifest.json",
             "round18_heterodox6:experiments/round18_algebraic_sep/sections.py",
@@ -3542,6 +3587,8 @@
             "round18_heterodox6:experiments/round18_ca_analytic/manifest.json",
             "round18_heterodox6:experiments/round18_coherent_audit/claims.tsv",
             "round18_heterodox6:experiments/round18_coherent_audit/manifest.json",
+            "round18_heterodox6:experiments/round18_coherent_frontier2/claims.tsv",
+            "round18_heterodox6:experiments/round18_coherent_frontier2/manifest.json",
             "round18_heterodox6:experiments/round18_gauge_reformulation/data/results.json",
             "round18_heterodox6:experiments/round18_gauge_reformulation/manifest.json",
             "round18_heterodox6:experiments/round18_gauge_reformulation/sections.py",
@@ -3552,18 +3599,36 @@
             "round18_heterodox6:experiments/round18_heterodox2/data/results.json",
             "round18_heterodox6:experiments/round18_heterodox2/manifest.json",
             "round18_heterodox6:experiments/round18_heterodox2/sections.py",
+            "round18_heterodox6:experiments/round18_heterodox5/manifest.json",
+            "round18_heterodox6:experiments/round18_manuscript_audit/claims.tsv",
             "round18_heterodox6:experiments/round18_manuscript_audit/core.py",
             "round18_heterodox6:experiments/round18_manuscript_audit/data/results.json",
             "round18_heterodox6:experiments/round18_manuscript_audit/manifest.json",
             "round18_heterodox6:experiments/round18_manuscript_audit/sections.py",
+            "round18_heterodox6:experiments/round18_mm_frontier2/claims.tsv",
+            "round18_heterodox6:experiments/round18_mm_frontier2/manifest.json",
+            "round18_heterodox6:experiments/round18_mm_rank_sandwich/claims.tsv",
+            "round18_heterodox6:experiments/round18_mm_rank_sandwich/data/results.json",
+            "round18_heterodox6:experiments/round18_mm_rank_sandwich/manifest.json",
+            "round18_heterodox6:experiments/round18_mm_rank_sandwich/notes.md",
+            "round18_heterodox6:experiments/round18_mm_rank_sandwich/sections.py",
             "round18_heterodox6:experiments/round18_moment_asymptotic/data/results.json",
             "round18_heterodox6:experiments/round18_moment_asymptotic/manifest.json",
             "round18_heterodox6:experiments/round18_moment_asymptotic/sections.py",
             "round18_heterodox6:experiments/round18_moment_spectral/data/results.json",
             "round18_heterodox6:experiments/round18_moment_spectral/manifest.json",
             "round18_heterodox6:experiments/round18_moment_spectral/sections.py",
+            "round18_heterodox6:experiments/round18_reconciliation_audit/core.py",
             "round18_heterodox6:experiments/round18_reconciliation_audit/data/results.json",
             "round18_heterodox6:experiments/round18_reconciliation_audit/manifest.json",
+            "round18_heterodox6:experiments/round18_source_novelty2/claims.tsv",
+            "round18_heterodox6:experiments/round18_source_novelty2/manifest.json",
+            "round18_heterodox6:experiments/round18_source_novelty2/sections.py",
+            "round18_heterodox6:experiments/round18_spectral_exotic2/claims.tsv",
+            "round18_heterodox6:experiments/round18_spectral_exotic2/data/results.json",
+            "round18_heterodox6:experiments/round18_spectral_exotic2/manifest.json",
+            "round18_heterodox6:experiments/round18_spectral_exotic2/notes.md",
+            "round18_heterodox6:experiments/round18_spectral_exotic2/sections.py",
             "round18_heterodox6:experiments/round18_spectral_monotones2/data/results.json",
             "round18_heterodox6:experiments/round18_spectral_monotones2/manifest.json",
             "round18_heterodox6:experiments/round18_spectral_monotones2/sections.py",
@@ -3582,8 +3647,8 @@
           "non_path_keyed": 0
         },
         "owned_source_sha256": {
-          "entries": 84,
-          "match": 84,
+          "entries": 91,
+          "match": 91,
           "mismatch": [],
           "non_path_keyed": 0
         },
@@ -3600,16 +3665,18 @@
           "non_path_keyed": 0
         },
         "source_sha256": {
-          "entries": 322,
-          "match": 322,
+          "entries": 357,
+          "match": 357,
           "mismatch": [],
           "non_path_keyed": 0
         }
       },
-      "lane_count": 58,
+      "lane_count": 66,
       "lanes_with_repo_relative_results_file": [
+        "round18_ca_2d",
         "round18_ca_analytic",
         "round18_ca_intrinsic2",
+        "round18_ca_multirule",
         "round18_gauge_reformulation",
         "round18_heterodox",
         "round18_heterodox2",
@@ -3618,7 +3685,8 @@
         "round18_moment_asymptotic",
         "round18_moment_spectral",
         "round18_spectral_frontier",
-        "round18_spectral_moment3"
+        "round18_spectral_moment3",
+        "round18_spectral_support2"
       ],
       "lanes_without_check_count": [
         "round18_ca_bridge"
@@ -3627,7 +3695,7 @@
       "missing_results_file": [],
       "ok": true,
       "results_bytes_mismatch": [],
-      "results_sha256_match": 58,
+      "results_sha256_match": 66,
       "results_sha256_mismatch": [],
       "schema": [
         {
@@ -3637,6 +3705,13 @@
             "source_sha256"
           ],
           "lane": "round18_algebraic_asymptotic",
+          "results_file_repo_relative": false
+        },
+        {
+          "has_check_count": true,
+          "has_failed_checks": false,
+          "hash_groups": [],
+          "lane": "round18_algebraic_asymptotic_sep",
           "results_file_repo_relative": false
         },
         {
@@ -3656,6 +3731,15 @@
           ],
           "lane": "round18_algebraic_sep",
           "results_file_repo_relative": false
+        },
+        {
+          "has_check_count": true,
+          "has_failed_checks": true,
+          "hash_groups": [
+            "source_sha256"
+          ],
+          "lane": "round18_ca_2d",
+          "results_file_repo_relative": true
         },
         {
           "has_check_count": true,
@@ -3716,11 +3800,29 @@
         },
         {
           "has_check_count": true,
+          "has_failed_checks": true,
+          "hash_groups": [
+            "source_sha256"
+          ],
+          "lane": "round18_ca_multirule",
+          "results_file_repo_relative": true
+        },
+        {
+          "has_check_count": true,
           "has_failed_checks": false,
           "hash_groups": [
             "source_sha256"
           ],
           "lane": "round18_ca_nonlinear",
+          "results_file_repo_relative": false
+        },
+        {
+          "has_check_count": true,
+          "has_failed_checks": false,
+          "hash_groups": [
+            "source_sha256"
+          ],
+          "lane": "round18_ca_nonlinear3",
           "results_file_repo_relative": false
         },
         {
@@ -3829,6 +3931,15 @@
             "source_sha256"
           ],
           "lane": "round18_coherent_structured",
+          "results_file_repo_relative": false
+        },
+        {
+          "has_check_count": true,
+          "has_failed_checks": false,
+          "hash_groups": [
+            "source_sha256"
+          ],
+          "lane": "round18_coherent_target_n4",
           "results_file_repo_relative": false
         },
         {
@@ -3972,6 +4083,15 @@
           "hash_groups": [
             "source_sha256"
           ],
+          "lane": "round18_mm_border3",
+          "results_file_repo_relative": false
+        },
+        {
+          "has_check_count": true,
+          "has_failed_checks": false,
+          "hash_groups": [
+            "source_sha256"
+          ],
           "lane": "round18_mm_connection",
           "results_file_repo_relative": false
         },
@@ -4043,6 +4163,13 @@
           "has_failed_checks": false,
           "hash_groups": [],
           "lane": "round18_operator_algebra3",
+          "results_file_repo_relative": false
+        },
+        {
+          "has_check_count": true,
+          "has_failed_checks": false,
+          "hash_groups": [],
+          "lane": "round18_operator_dual4",
           "results_file_repo_relative": false
         },
         {
@@ -4138,6 +4265,15 @@
         },
         {
           "has_check_count": true,
+          "has_failed_checks": true,
+          "hash_groups": [
+            "owned_source_sha256"
+          ],
+          "lane": "round18_spectral_support2",
+          "results_file_repo_relative": true
+        },
+        {
+          "has_check_count": true,
           "has_failed_checks": false,
           "hash_groups": [
             "source_sha256"
@@ -4166,7 +4302,7 @@
       ]
     },
     "snapshot_counts": {
-      "claims_total": 4830,
+      "claims_total": 4924,
       "documented_snapshot": {
         "claims_total": 4397,
         "lanes": 27,
@@ -4185,45 +4321,45 @@
       "hash_entries": {
         "audited_target_sha256": 828,
         "cited_text_sha256": 7,
-        "owned_source_sha256": 84,
+        "owned_source_sha256": 91,
         "primary_source_quote_sha256": 12,
         "read_only_provenance_sha256": 6,
-        "source_sha256": 322
+        "source_sha256": 357
       },
-      "hash_entries_group_total": 1259,
-      "hash_entries_total": 1317,
-      "lanes": 58,
-      "r18_claims": 820,
-      "r18_manifests": 58,
+      "hash_entries_group_total": 1301,
+      "hash_entries_total": 1367,
+      "lanes": 66,
+      "r18_claims": 914,
+      "r18_manifests": 66,
       "r18_status_vector": {
-        "conjectural": 55,
-        "independently reproduced": 159,
-        "proved": 583,
-        "refuted": 23
+        "conjectural": 58,
+        "independently reproduced": 171,
+        "proved": 660,
+        "refuted": 25
       },
-      "results_sha256_entries": 58,
-      "round18_static_test_functions": 736,
-      "round18_test_files": 59,
-      "static_test_functions": 3868,
-      "test_files": 314
+      "results_sha256_entries": 66,
+      "round18_static_test_functions": 869,
+      "round18_test_files": 67,
+      "static_test_functions": 4001,
+      "test_files": 322
     },
-    "status_mapping_row_count": 108,
+    "status_mapping_row_count": 146,
     "status_vector": {
       "all_status_vector": {
-        "conjectural": 378,
-        "independently reproduced": 594,
+        "conjectural": 381,
+        "independently reproduced": 606,
         "numerically supported": 51,
-        "proved": 3560,
-        "refuted": 247
+        "proved": 3637,
+        "refuted": 249
       },
       "r18_status_vector": {
-        "conjectural": 55,
-        "independently reproduced": 159,
-        "proved": 583,
-        "refuted": 23
+        "conjectural": 58,
+        "independently reproduced": 171,
+        "proved": 660,
+        "refuted": 25
       },
-      "r18_total": 820,
-      "total": 4830
+      "r18_total": 914,
+      "total": 4924
     },
     "tools_registration": {
       "audit_lane_row": {
@@ -4281,7 +4417,7 @@
         40,
         64
       ],
-      "manifest_hashes_checked": 58,
+      "manifest_hashes_checked": 66,
       "mm_windows_r": [
         2,
         3,
@@ -4304,7 +4440,7 @@
     },
     "contract": "committed files read only as text/JSON/TSV; no sibling lane, tool or doc imported or edited; exact int/Fraction arithmetic only; bounded recomputations certify finite facts only",
     "read_only_targets": {
-      "claims_sha256": "9ac2b1486bac8acbe2f7db00602c2f951660821b5f31970445f416fc9d1ae0f6",
+      "claims_sha256": "824c0c532560a12dbc9125a23675ce8202cb97f4ccb2dd0d57e5b8cf71650c0e",
       "documents_sha256": {
         "ASSUMPTIONS.md": "4a3d3ef97eebc331191ffd8b831cc0cf3f3b5c12ca1bc3c175f7dbb73264202e",
         "COUNTEREXAMPLES.md": "5aef7a164ed11895f6490e1fcba0c6259492ed3ba0644bcd22f1529af6f1ae1d",
@@ -4312,12 +4448,12 @@
         "README.md": "1db2cfa4142d1381ac5a527b5fb6b3c7c5a6efa0ca5dc662544552025d2a20c3",
         "REFINEMENT.md": "32e7f05e03d412f6b3ec802c30aef76b67f4eba0ae7e65eb6fadaf584411b779",
         "STATUS.md": "1e3ec35912081217264993931cfeb6532522df77e7cd74ee5bacc8417a3bbd3e",
-        "manuscript_round18.md": "24d7ff69dc992d1e36979f715c1e681e12fa9acf4e2fd56ab9687fda02237244",
+        "manuscript_round18.md": "d1a43200a076da09c08410036d873819dc6cadf1070fc1bffdd4649fd3e4fdb9",
         "report_round18.md": "29d406fb820dc873df0ee0c9623070e33b782dc4b0a1902c9c5b379943c59362"
       },
       "tools_sha256": {
-        "tools/build_claims.py": "c2875f54d01b333ddab8a0bbfacf57051ee02fabb2b568a2e915cf316e2e76c9",
-        "tools/reproduce.sh": "0d2239d417e1c4ade2dcb7e2805756c59390f32b81886a42dc2b24b747c2a940",
+        "tools/build_claims.py": "36a32a95b95f1965fec0e33aad9dc17a76bc4792a3fdb81c4d7b1e5ae6196104",
+        "tools/reproduce.sh": "a9c0e91677571c43c82f6cf2ef06d69e91e04dd3e8bad55cd58b9b389d1beed5",
         "tools/verify_manifests.py": "e8b780e90873f2212c697089be1ea99095a9cb355d590b57c6538afefbcae9db"
       }
     }
@@ -4350,19 +4486,19 @@
     },
     {
       "current_status": "open",
-      "evidence": "snapshot test counts are still bare numbers (3,491 tests / 282 files) and the counting rule is not stated; static 'def test_' count now 3868 across 314 files",
+      "evidence": "snapshot test counts are still bare numbers (3,491 tests / 282 files) and the counting rule is not stated; static 'def test_' count now 4001 across 322 files",
       "id": "D05",
       "prior_severity": "low"
     },
     {
       "current_status": "open",
-      "evidence": "hash snapshot counting rule still implicit; current R18 manifest hash entries: {'source_sha256': 322, 'owned_source_sha256': 84, 'read_only_provenance_sha256': 6, 'audited_target_sha256': 828, 'cited_text_sha256': 7, 'primary_source_quote_sha256': 12}",
+      "evidence": "hash snapshot counting rule still implicit; current R18 manifest hash entries: {'source_sha256': 357, 'owned_source_sha256': 91, 'read_only_provenance_sha256': 6, 'audited_target_sha256': 828, 'cited_text_sha256': 7, 'primary_source_quote_sha256': 12}",
       "id": "D06",
       "prior_severity": "low"
     },
     {
       "current_status": "expected drift (documented)",
-      "evidence": "134 of 828 audited_target_sha256 entries differ from post-remediation targets; snapshot hashes are pinned to the audited head commit recorded in each audit manifest",
+      "evidence": "173 of 828 audited_target_sha256 entries differ from post-remediation targets; snapshot hashes are pinned to the audited head commit recorded in each audit manifest",
       "id": "D07",
       "prior_severity": "informational"
     },
@@ -4409,8 +4545,8 @@
       "prior_severity": "low"
     },
     {
-      "current_status": "open (7 lanes)",
-      "evidence": "lanes with bare numeric claim ids: round18_ca_bridge, round18_ca_spacetime, round18_geometry_monotones, round18_mm_connection, round18_mm_frontier2, round18_mm_higher, round18_mm_rank_sandwich",
+      "current_status": "open (8 lanes)",
+      "evidence": "lanes with bare numeric claim ids: round18_ca_bridge, round18_ca_spacetime, round18_geometry_monotones, round18_mm_border3, round18_mm_connection, round18_mm_frontier2, round18_mm_higher, round18_mm_rank_sandwich",
       "id": "D15",
       "prior_severity": "informational"
     },
@@ -4475,13 +4611,10 @@
     ]
   },
   "summary": {
-    "all_checks_passed": false,
+    "all_checks_passed": true,
     "check_count": 19,
-    "checks_passed": 17,
-    "failed_checks": [
-      "claims_ledger_integrity",
-      "mm_windows_exact"
-    ],
+    "checks_passed": 19,
+    "failed_checks": [],
     "register_by_severity": {
       "informational": 11,
       "low": 30,

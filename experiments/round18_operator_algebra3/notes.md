@@ -344,7 +344,7 @@ and `round18_spectral_monotones2` results).
 | `maxrank(W^perp)` | restriction monotonicity | `OA_+` value `0` -> `S = (E_00 x E_00 x I x I) OA_+` value `>= 2` |
 | `maxrank(W^perp)` | normalization | `<1>_4: 0`, `<2>_4: 2`, `<3>_4: 3`, `<4>_4: 4` vs `phi(<r>_4) = r` |
 | `max irreducible factor degree of D_T` | normalization | `<r>_4` (local dimension `r`): `D = prod_{j<r} lambda_j`, value `1` for `r = 1,2,3,4` |
-| `I(T)` (degree-4 relative invariant) | normalization | `I(<r>_4) = 0` |
+| `I(T)` (degree-4 relative invariant) | normalization | `I(<r>_4) = 0,0,0,24` for `r=1,2,3,4` (not normalized; "0 for all units" corrected) |
 | flattening-determinant ratio | blind, not normalized | `OA_+`/`OA_-` ratios equal; determinant `0` for all group-basis tensors on cut `01` |
 
 No new universal spectral point and no new multiplicative invariant is

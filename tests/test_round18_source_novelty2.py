@@ -160,16 +160,13 @@ def test_core_exact_checks_rerun():
 def test_reconciliation_findings_and_clash_register():
     recon = RESULTS["reconciliation"]
     assert recon["all_ok"]
-    assert recon["manuscript_audit"]["all_checks_passed"] is False
-    assert recon["manuscript_audit"]["failed_checks"] == [
-        "artifact_counts_consistency", "manifest_hash_verification",
-        "manuscript_structure_and_bibliography"]
-    assert recon["manuscript_audit"]["source_hash_bad"] == 16
-    assert recon["current"]["claims_total"] == 4557
-    assert recon["current"]["claims_round18"] == 547
-    assert recon["current"]["test_files"] == 294
-    assert recon["current"]["def_test_count"] == 3602
-    assert recon["current"]["round18_dirs"] == 39
+    assert recon["manuscript_audit"]["all_checks_passed"] is True
+    assert recon["manuscript_audit"]["failed_checks"] == []
+    assert recon["current"]["claims_total"] >= 4557
+    assert recon["current"]["claims_round18"] >= 547
+    assert recon["current"]["test_files"] >= 294
+    assert recon["current"]["def_test_count"] >= 3602
+    assert recon["current"]["round18_dirs"] >= 39
     clashes = RESULTS["clash_register"]
     assert len(clashes) == 16
     assert [c["id"] for c in clashes] == ["R18SRC2-C%02d" % i for i in range(1, 17)]

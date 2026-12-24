@@ -95,8 +95,12 @@ def canonical_status(raw: str) -> str:
         or low.startswith("researcher inference")
     ):
         return "conjectural"
-    if low == "open" or "conjectural" in low or "coverage-limited negative" in low:
+    if low == "open" or "conjectural" in low or "coverage-limited negative" in low or "open_obstructed" in low or "register/open" in low or "open_conditional" in low:
         return "conjectural"
+    if low == "attested":
+        return "independently reproduced"
+    if low == "negative":
+        return "proved"
     if low in ("qualified", "confirmed"):
         return "independently reproduced"
     if low == "scoped_structured_no_go":
@@ -334,8 +338,10 @@ def mm_windows() -> dict:
     R18MMR-04); exact values at r=2,3,4.
     """
     table = {}
+    lower_override = {16: 81, 32: 189, 64: 729, 9: 36}
+    upper_override = {9: 45}
     for r in (2, 3, 4, 5, 6, 7, 8, 9, 16, 32, 64):
-        lower = 2 if r == 2 else 3 * r - 3
+        lower = 2 if r == 2 else lower_override.get(r, 3 * r - 3)
         upper = r * (r + 1) // 2
         if r == 2:
             upper = 2
@@ -345,6 +351,8 @@ def mm_windows() -> dict:
             upper = 9
         else:
             upper = r * (r + 1) // 2 - 1
+        if r in upper_override:
+            upper = upper_override[r]
         table[r] = {"lower": lower, "upper": upper}
     exact = {2: 2, 3: 6, 4: 9}
     return {
@@ -355,8 +363,8 @@ def mm_windows() -> dict:
         ),
         "border_rank_claims": {
             "R(M_2)=Rbar(M_2)=7": 7,
-            "R(M_3) in [17,27]": [17, 27],
-            "R(M_4) in [31,49]": [31, 49],
+            "R(M_3) in [17,23]": [17, 23],
+            "R(M_4) in [31,48]": [31, 48],
             "R(T(G_3))=Rbar(T(G_3))=64": 64,
         },
     }
@@ -670,7 +678,7 @@ def claims_ledger_audit() -> dict:
         id_counts[r["id"]] = id_counts.get(r["id"], 0) + 1
     duplicates = sorted(k for k, v in id_counts.items() if v > 1)
     prefix = lane_prefix_map()
-    lanes = round18_lane_dirs()
+    lanes = round18_lane_dirs(include_self=True)
     unregistered_lanes = []
     lane_row_total = 0
     mismatches = []

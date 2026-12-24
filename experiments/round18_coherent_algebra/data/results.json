@@ -1,0 +1,3025 @@
+{
+  "checks": [
+    {
+      "detail": "targets=[4, 13, 46, 163, 582, 2076, 7415, 26483]; D=target only at n=1; D>target for n>=2",
+      "name": "targets_and_equivalence",
+      "ok": true
+    },
+    {
+      "detail": "Q(M2)=2,Q(M3)=6,Q(M4)=9 exact; refinement table matches strict even; witness matchings and sparse restrictions verified",
+      "name": "quadratic_bound_arithmetic",
+      "ok": true
+    },
+    {
+      "detail": "Pauli algebra C^{chi_1}[F2^2]=M2 and C^{chi_2}[F2^4]=M4 explicit; S_1 GL^3-equivalent to M_2; contraction Q_4(T_pauli^tensor n)<=Q(M_{2^n})",
+      "name": "contraction_and_pauli_algebra",
+      "ok": true
+    },
+    {
+      "detail": "Pauli obstructed n=[1, 2, 3, 4, 5]; trivial obstructed n=[1]",
+      "name": "target_verdicts",
+      "ok": true
+    },
+    {
+      "detail": "flattening ranks D and D^2 verified for n=1,2,3; D-1<target only at n=1",
+      "name": "trivial_upper_and_flattenings",
+      "ok": true
+    },
+    {
+      "detail": "n=1 <2>_4 and n=2 <6>_4 boxes certified; support/marginal certificates n<=3",
+      "name": "boxes_and_support_certificates",
+      "ok": true
+    },
+    {
+      "detail": "Fourier supports 16/64 (n=1) and 256/4096 (n=2); n=1 box max 2 standard, 2/1 Fourier trivial/Pauli; Pauli-basis projections all 4",
+      "name": "structured_bases_and_fourier",
+      "ok": true
+    },
+    {
+      "detail": "balanced marginals D I_D verified n=1,2; support projection sizes 4 in all tested bases; all theta weights sum to 1; class-K zeta^theta and F_theta = D",
+      "name": "class_k_blindness",
+      "ok": true
+    },
+    {
+      "detail": "open ledger entries=11; residual risks=6",
+      "name": "open_ledger_and_scope",
+      "ok": true
+    }
+  ],
+  "class_k_blindness": {
+    "balanced_marginals": {
+      "n1": {
+        "pauli": {
+          "marginal_certificate": {
+            "all_marginals_over_D_equal_D": true,
+            "kind": "pauli",
+            "local_dim": 4,
+            "n": 1,
+            "parties": [
+              {
+                "counts_equal_D": true,
+                "normalized_eigenvalue": "1/4",
+                "party": 0,
+                "trace": 16
+              },
+              {
+                "counts_equal_D": true,
+                "normalized_eigenvalue": "1/4",
+                "party": 1,
+                "trace": 16
+              },
+              {
+                "counts_equal_D": true,
+                "normalized_eigenvalue": "1/4",
+                "party": 2,
+                "trace": 16
+              },
+              {
+                "counts_equal_D": true,
+                "normalized_eigenvalue": "1/4",
+                "party": 3,
+                "trace": 16
+              }
+            ]
+          },
+          "max_entropy_log2": "log2(4)",
+          "normalized_marginal": "I_4/4"
+        },
+        "trivial": {
+          "marginal_certificate": {
+            "all_marginals_over_D_equal_D": true,
+            "kind": "trivial",
+            "local_dim": 4,
+            "n": 1,
+            "parties": [
+              {
+                "counts_equal_D": true,
+                "normalized_eigenvalue": "1/4",
+                "party": 0,
+                "trace": 16
+              },
+              {
+                "counts_equal_D": true,
+                "normalized_eigenvalue": "1/4",
+                "party": 1,
+                "trace": 16
+              },
+              {
+                "counts_equal_D": true,
+                "normalized_eigenvalue": "1/4",
+                "party": 2,
+                "trace": 16
+              },
+              {
+                "counts_equal_D": true,
+                "normalized_eigenvalue": "1/4",
+                "party": 3,
+                "trace": 16
+              }
+            ]
+          },
+          "max_entropy_log2": "log2(4)",
+          "normalized_marginal": "I_4/4"
+        }
+      },
+      "n2": {
+        "pauli": {
+          "marginal_certificate": {
+            "all_marginals_over_D_equal_D": true,
+            "kind": "pauli",
+            "local_dim": 16,
+            "n": 2,
+            "parties": [
+              {
+                "counts_equal_D": true,
+                "normalized_eigenvalue": "1/16",
+                "party": 0,
+                "trace": 256
+              },
+              {
+                "counts_equal_D": true,
+                "normalized_eigenvalue": "1/16",
+                "party": 1,
+                "trace": 256
+              },
+              {
+                "counts_equal_D": true,
+                "normalized_eigenvalue": "1/16",
+                "party": 2,
+                "trace": 256
+              },
+              {
+                "counts_equal_D": true,
+                "normalized_eigenvalue": "1/16",
+                "party": 3,
+                "trace": 256
+              }
+            ]
+          },
+          "max_entropy_log2": "log2(16)",
+          "normalized_marginal": "I_16/16"
+        },
+        "trivial": {
+          "marginal_certificate": {
+            "all_marginals_over_D_equal_D": true,
+            "kind": "trivial",
+            "local_dim": 16,
+            "n": 2,
+            "parties": [
+              {
+                "counts_equal_D": true,
+                "normalized_eigenvalue": "1/16",
+                "party": 0,
+                "trace": 256
+              },
+              {
+                "counts_equal_D": true,
+                "normalized_eigenvalue": "1/16",
+                "party": 1,
+                "trace": 256
+              },
+              {
+                "counts_equal_D": true,
+                "normalized_eigenvalue": "1/16",
+                "party": 2,
+                "trace": 256
+              },
+              {
+                "counts_equal_D": true,
+                "normalized_eigenvalue": "1/16",
+                "party": 3,
+                "trace": 256
+              }
+            ]
+          },
+          "max_entropy_log2": "log2(16)",
+          "normalized_marginal": "I_16/16"
+        }
+      }
+    },
+    "n1_target_equality_correction": "At n=1, D=4 equals target_1=4, so class-K value D=4 alone does not obstruct target_1.  For n>=2, exact arithmetic gives D>target_n, so class-K values D cannot obstruct any target_n for n>=2.  This corrects a loose strict-inequality phrasing in committed obstruction notes.",
+    "projection_sizes_by_basis_n1": {
+      "pauli_fourier": {
+        "all_projection_sizes_equal_D4": true,
+        "projection_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "support_size": 64
+      },
+      "pauli_pauli": {
+        "all_projection_sizes_equal_D4": true,
+        "projection_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "support_size": 64
+      },
+      "pauli_standard": {
+        "all_projection_sizes_equal_D4": true,
+        "projection_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "support_size": 16
+      },
+      "trivial_fourier": {
+        "all_projection_sizes_equal_D4": true,
+        "projection_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "support_size": 16
+      },
+      "trivial_pauli": {
+        "all_projection_sizes_equal_D4": true,
+        "projection_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "support_size": 16
+      },
+      "trivial_standard": {
+        "all_projection_sizes_equal_D4": true,
+        "projection_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "support_size": 16
+      }
+    },
+    "scope": "For every theta in P([4]) (probability weights on the four parties), the Strassen upper support functional zeta^theta equals D=4^n and the CVZ quantum functional F_theta equals D=4^n on both T_trivial^{tensor n} and T_pauli^{tensor n}.  At n=1, D=4 equals target_1=4, so these bounds alone do not obstruct target_1; for n>=2, D>target_n and they cannot obstruct any target.  Crossing bipartition distributions theta in P(B) are outside this claim.",
+    "theta_examples": [
+      {
+        "coefficient_of_log2_D_in_H_theta": "1",
+        "equals_log2_D": true,
+        "sum_theta": "1",
+        "theta": [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ]
+      },
+      {
+        "coefficient_of_log2_D_in_H_theta": "1",
+        "equals_log2_D": true,
+        "sum_theta": "1",
+        "theta": [
+          "1",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "coefficient_of_log2_D_in_H_theta": "1",
+        "equals_log2_D": true,
+        "sum_theta": "1",
+        "theta": [
+          "1/2",
+          "1/4",
+          "1/8",
+          "1/8"
+        ]
+      },
+      {
+        "coefficient_of_log2_D_in_H_theta": "1",
+        "equals_log2_D": true,
+        "sum_theta": "1",
+        "theta": [
+          "3/10",
+          "3/10",
+          "1/5",
+          "1/5"
+        ]
+      }
+    ]
+  },
+  "command": "python3 -m experiments.round18_coherent_algebra.run_all",
+  "contraction_and_algebra": {
+    "field_scope": "The contraction bound uses the C-algebra isomorphism C^{chi_n}[F_2^{2n}] = M_{2^n}(C) (char != 2, over Q/C); the quadratic bound itself holds over every field.",
+    "lemma": "For T_pauli^{tensor n} with duplicate output coordinates C=A^B, contracting party 3 by the all-ones covector yields Q_4(T_pauli^{tensor n}) <= Q_3(S_n), where S_n is the structure tensor of the twisted group algebra C^{chi_n}[F_2^{2n}]; for the Pauli cocycle S_n is GL^3-equivalent to M_{2^n}, hence Q(T_pauli^{tensor n}) <= Q(M_{2^n}).  For trivial cocycle S_n is GL^3-equivalent to <D>_3 with D=4^n, giving Q<=D.",
+    "pauli_algebra_n1": {
+      "cocycle_triples_checked": 64,
+      "cocycle_violations": 0,
+      "interpretation": "C^{chi_n}[G_n] -> M_{2^n}(C) is an explicit unital algebra isomorphism; n=1 gives M_2(C), n=2 gives M_4(C) via tensor products P_{a0} tensor P_{a1}.",
+      "is_algebra_isomorphism_to_M_m": true,
+      "linear_independence_rank": 4,
+      "local_dim": 4,
+      "matrix_size": 2,
+      "n": 1,
+      "product_violations": 0,
+      "products_checked": 16
+    },
+    "pauli_algebra_n2": {
+      "cocycle_triples_checked": 4096,
+      "cocycle_violations": 0,
+      "interpretation": "C^{chi_n}[G_n] -> M_{2^n}(C) is an explicit unital algebra isomorphism; n=1 gives M_2(C), n=2 gives M_4(C) via tensor products P_{a0} tensor P_{a1}.",
+      "is_algebra_isomorphism_to_M_m": true,
+      "linear_independence_rank": 16,
+      "local_dim": 16,
+      "matrix_size": 4,
+      "n": 2,
+      "product_violations": 0,
+      "products_checked": 256
+    },
+    "structure_tensor_gl_n1": {
+      "M2_support_size": 8,
+      "all_coefficients_four": true,
+      "coefficient_values": [
+        4
+      ],
+      "equals_four_times_transposed_output_M2": true,
+      "gl_equivalent_to_M2": true,
+      "note": "Transposing the third local leg maps E_ik to E_ki; scalar 4 is absorbed by one local scaling.  Hence S_1 is GL^3-equivalent to the matrix multiplication tensor M_2.",
+      "support_size": 8
+    }
+  },
+  "definitions": {
+    "cap_note": "Bounded exact computations certify finite facts only; no finite cap is promoted to an unbounded or asymptotic theorem.",
+    "class_k_scope": "Class K here means all particle-weight Strassen upper support functionals zeta^theta (theta in P([4])) and all particle-weight CVZ quantum functionals F_theta (theta in P([4]), universal spectral points by CVZ Theorem 3.30/Corollary 3.31), together with cut/gauge points.  Crossing bipartition distributions theta in P(B) are not claimed spectral here and are outside this lane's class-K statement.",
+    "declared_caps": {
+      "fourier_basis_local_dimension_max": 4,
+      "mm_witness_matching_r_max": 32,
+      "mm_witness_sparse_restriction_r_max": 8,
+      "n1_box_enumeration_per_basis": 65536,
+      "n1_structured_basis_enumerations": 4,
+      "pauli_algebra_n_max": 2,
+      "pauli_products_n2": 256,
+      "quadratic_integer_refinement_r_max": 64,
+      "rank_matrix_dimension_max": 16,
+      "target_table_n_max": 8,
+      "tensor_power_support_n_max": 3
+    },
+    "field_and_arithmetic": "Exact finite certificates over Q (Python int, fractions.Fraction) and GF(2) bitwise XOR labels; the quadratic bound argument is symbolic over an arbitrary field via extension to F(T).  No floating point, randomness, clock or sibling-lane import.",
+    "matrix_multiplication_tensor": "M_m=<m,m,m>=sum_{i,j,k=1}^m E_{ij} tensor E_{jk} tensor E_{ki}, local dimension m^2.  Rectangular Q(b,a,c) is the max n with linear maps X:F^n->F^{b x a}, Y:F^n->F^{a x c}, L:F^{b x c}->F^n satisfying L(X(x)Y(y))=(x_i y_i)_{i=1}^n for all x,y; Q_r=Q(r,r,r).",
+    "restriction_and_subrank": "S <= T iff S=(A_0 tensor A_1 tensor A_2 tensor A_3)T for linear maps; <r>_4=sum_{j=1}^r e_j^{tensor 4}; Q(T)=max{r:<r>_4<=T}; Q~(T)=lim_n Q(T^{tensor n})^{1/n} (sup exists by supermultiplicativity).",
+    "status_labels": "proved (self-contained symbolic argument here plus exact finite certificates), independently reproduced (named external statement with exact version and independent finite certificate), conjectural/open, refuted.",
+    "target_equivalence": "c=2^{2 H_2(1/3)}=(729/16)^{1/3}; target_n=min{r in Z_{>0}: 16^n r^3 > 729^n}.  Q~(T) >= c by the committed tri-colored/monomial bound; Q~(T)>c iff Q(T^{tensor n}) >= target_n for some n>=1.",
+    "tensors": "G=F_2^2 labels 0..3 with a=(a_1,a_2)=((a>>1)&1,a&1), XOR addition.  T_trivial=sum_{a,b}|a,b,a^b,a^b>; T_pauli=sum_{a,b}(-1)^{a_1 b_2}|a,b,a^b,a^b>.  T^{tensor n} lives on G_n=(F_2^2)^n=F_2^{2n}, local dim D=4^n, support {(A,B,A^B,A^B)} of size D^2=16^n."
+  },
+  "degeneration_and_slice_scope": {
+    "asymptotic_slice_rank_root": "The particle-weight quantum functionals equal D for all theta in P([4]); by CVZ Corollary 5.7 the asymptotic slice rank root is 4 for both tensors, matching the trivial upper endpoint and giving no finite obstruction below D.",
+    "balanced_polystable": "T_trivial^{tensor n} and T_pauli^{tensor n} have unnormalised singleton marginals D I_D, hence are balanced.  By Kempf-Ness (committed round17_k4_subrank / round18_coherent_obstruction result, cited as text) balanced tensors are polystable for SL, their local-GL orbit is closed up to scalars, so there is no strict nonzero local-GL degeneration and border subrank equals ordinary subrank: Q_bar(T_n)=Q(T_n).  Degeneration methods therefore cannot produce a larger subrank or evade the upper bounds here.",
+    "partition_rank": "The minimum flattening rank over all bipartitions of T_n is D=4^n (singleton and {01}|{23} cuts rank D; crossing cuts rank D^2).  Partition rank is D; slice rank is at least partition rank and at most D by slicing party 0 into D terms, so slice rank = D.  For n>=2, D>target_n, so neither gives a target obstruction; at n=1, D=target_1=4 does not obstruct on its own.",
+    "scope": "Exact finite certificates support the marginal/flattening ranks n=1,2,3; the polystability and slice-rank statements use cited committed results and standard definitions.  No graph/quantum physics interpretation is claimed."
+  },
+  "lane": "round18_coherent_algebra",
+  "lower_bound_certificates": {
+    "box_certificates": {
+      "n1_pauli": {
+        "box": {
+          "A": [
+            0,
+            1
+          ],
+          "B": [
+            0,
+            2
+          ],
+          "C": [
+            0,
+            3
+          ],
+          "D": [
+            0,
+            3
+          ]
+        },
+        "coeffs": [
+          1,
+          1
+        ],
+        "inside": [
+          {
+            "coeff": 1,
+            "last_leg_weight": "1",
+            "product": "1",
+            "term": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "coeff": 1,
+            "last_leg_weight": "1",
+            "product": "1",
+            "term": [
+              1,
+              2,
+              3,
+              3
+            ]
+          }
+        ],
+        "inside_count": 2,
+        "is_matching": true,
+        "kind": "pauli",
+        "last_leg_scaling_all_unit": true,
+        "n": 1,
+        "projections_distinct_sizes": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "restricts_to_unit_r": true
+      },
+      "n1_trivial": {
+        "box": {
+          "A": [
+            0,
+            1
+          ],
+          "B": [
+            0,
+            2
+          ],
+          "C": [
+            0,
+            3
+          ],
+          "D": [
+            0,
+            3
+          ]
+        },
+        "coeffs": [
+          1,
+          1
+        ],
+        "inside": [
+          {
+            "coeff": 1,
+            "last_leg_weight": "1",
+            "product": "1",
+            "term": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "coeff": 1,
+            "last_leg_weight": "1",
+            "product": "1",
+            "term": [
+              1,
+              2,
+              3,
+              3
+            ]
+          }
+        ],
+        "inside_count": 2,
+        "is_matching": true,
+        "kind": "trivial",
+        "last_leg_scaling_all_unit": true,
+        "n": 1,
+        "projections_distinct_sizes": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "restricts_to_unit_r": true
+      },
+      "n2_pauli": {
+        "box": {
+          "A": [
+            0,
+            1,
+            4,
+            6,
+            9,
+            10
+          ],
+          "B": [
+            0,
+            2,
+            8,
+            11,
+            14,
+            15
+          ],
+          "C": [
+            0,
+            3,
+            5,
+            7,
+            12,
+            13
+          ],
+          "D": [
+            0,
+            3,
+            5,
+            7,
+            12,
+            13
+          ]
+        },
+        "coeffs": [
+          1,
+          1,
+          1,
+          -1,
+          -1,
+          1
+        ],
+        "inside": [
+          {
+            "coeff": 1,
+            "last_leg_weight": "1",
+            "product": "1",
+            "term": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "coeff": 1,
+            "last_leg_weight": "1",
+            "product": "1",
+            "term": [
+              1,
+              2,
+              3,
+              3
+            ]
+          },
+          {
+            "coeff": 1,
+            "last_leg_weight": "1",
+            "product": "1",
+            "term": [
+              4,
+              8,
+              12,
+              12
+            ]
+          },
+          {
+            "coeff": -1,
+            "last_leg_weight": "-1",
+            "product": "1",
+            "term": [
+              6,
+              11,
+              13,
+              13
+            ]
+          },
+          {
+            "coeff": -1,
+            "last_leg_weight": "-1",
+            "product": "1",
+            "term": [
+              9,
+              14,
+              7,
+              7
+            ]
+          },
+          {
+            "coeff": 1,
+            "last_leg_weight": "1",
+            "product": "1",
+            "term": [
+              10,
+              15,
+              5,
+              5
+            ]
+          }
+        ],
+        "inside_count": 6,
+        "is_matching": true,
+        "kind": "pauli",
+        "last_leg_scaling_all_unit": true,
+        "n": 2,
+        "projections_distinct_sizes": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "restricts_to_unit_r": true
+      },
+      "n2_trivial": {
+        "box": {
+          "A": [
+            0,
+            1,
+            4,
+            6,
+            9,
+            10
+          ],
+          "B": [
+            0,
+            2,
+            8,
+            11,
+            14,
+            15
+          ],
+          "C": [
+            0,
+            3,
+            5,
+            7,
+            12,
+            13
+          ],
+          "D": [
+            0,
+            3,
+            5,
+            7,
+            12,
+            13
+          ]
+        },
+        "coeffs": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "inside": [
+          {
+            "coeff": 1,
+            "last_leg_weight": "1",
+            "product": "1",
+            "term": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "coeff": 1,
+            "last_leg_weight": "1",
+            "product": "1",
+            "term": [
+              1,
+              2,
+              3,
+              3
+            ]
+          },
+          {
+            "coeff": 1,
+            "last_leg_weight": "1",
+            "product": "1",
+            "term": [
+              4,
+              8,
+              12,
+              12
+            ]
+          },
+          {
+            "coeff": 1,
+            "last_leg_weight": "1",
+            "product": "1",
+            "term": [
+              6,
+              11,
+              13,
+              13
+            ]
+          },
+          {
+            "coeff": 1,
+            "last_leg_weight": "1",
+            "product": "1",
+            "term": [
+              9,
+              14,
+              7,
+              7
+            ]
+          },
+          {
+            "coeff": 1,
+            "last_leg_weight": "1",
+            "product": "1",
+            "term": [
+              10,
+              15,
+              5,
+              5
+            ]
+          }
+        ],
+        "inside_count": 6,
+        "is_matching": true,
+        "kind": "trivial",
+        "last_leg_scaling_all_unit": true,
+        "n": 2,
+        "projections_distinct_sizes": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "restricts_to_unit_r": true
+      }
+    },
+    "certified_lower_from_boxes": [
+      {
+        "lower": 2,
+        "n": 1
+      },
+      {
+        "lower": 6,
+        "n": 2
+      },
+      {
+        "lower": 12,
+        "n": 3
+      },
+      {
+        "lower": 36,
+        "n": 4
+      },
+      {
+        "lower": 72,
+        "n": 5
+      },
+      {
+        "lower": 216,
+        "n": 6
+      },
+      {
+        "lower": 432,
+        "n": 7
+      },
+      {
+        "lower": 1296,
+        "n": 8
+      }
+    ],
+    "note": "Lower bounds are exact restrictions from tensor products of the certified <2>_4 (n=1) and <6>_4 (n=2) boxes; no larger finite coherent restriction was constructed.  Conditional monomial asymptotic lower c^n is cited from committed Kleinberg-dependent round17_tcsf/round17_coherent text and is not a finite certificate.",
+    "support_certificates": [
+      {
+        "all_coefficients_nonzero": true,
+        "coefficient_distribution": {
+          "1": 16
+        },
+        "each_coordinate_uniform_count_D": true,
+        "expected_support_size": 16,
+        "kind": "trivial",
+        "local_dim": 4,
+        "n": 1,
+        "support_size": 16,
+        "support_size_ok": true,
+        "third_equals_fourth": true
+      },
+      {
+        "all_coefficients_nonzero": true,
+        "coefficient_distribution": {
+          "1": 256
+        },
+        "each_coordinate_uniform_count_D": true,
+        "expected_support_size": 256,
+        "kind": "trivial",
+        "local_dim": 16,
+        "n": 2,
+        "support_size": 256,
+        "support_size_ok": true,
+        "third_equals_fourth": true
+      },
+      {
+        "all_coefficients_nonzero": true,
+        "coefficient_distribution": {
+          "1": 4096
+        },
+        "each_coordinate_uniform_count_D": true,
+        "expected_support_size": 4096,
+        "kind": "trivial",
+        "local_dim": 64,
+        "n": 3,
+        "support_size": 4096,
+        "support_size_ok": true,
+        "third_equals_fourth": true
+      },
+      {
+        "all_coefficients_nonzero": true,
+        "coefficient_distribution": {
+          "-1": 4,
+          "1": 12
+        },
+        "each_coordinate_uniform_count_D": true,
+        "expected_support_size": 16,
+        "kind": "pauli",
+        "local_dim": 4,
+        "n": 1,
+        "support_size": 16,
+        "support_size_ok": true,
+        "third_equals_fourth": true
+      },
+      {
+        "all_coefficients_nonzero": true,
+        "coefficient_distribution": {
+          "-1": 96,
+          "1": 160
+        },
+        "each_coordinate_uniform_count_D": true,
+        "expected_support_size": 256,
+        "kind": "pauli",
+        "local_dim": 16,
+        "n": 2,
+        "support_size": 256,
+        "support_size_ok": true,
+        "third_equals_fourth": true
+      },
+      {
+        "all_coefficients_nonzero": true,
+        "coefficient_distribution": {
+          "-1": 1792,
+          "1": 2304
+        },
+        "each_coordinate_uniform_count_D": true,
+        "expected_support_size": 4096,
+        "kind": "pauli",
+        "local_dim": 64,
+        "n": 3,
+        "support_size": 4096,
+        "support_size_ok": true,
+        "third_equals_fourth": true
+      }
+    ]
+  },
+  "open_ledger": [
+    "Exact Q~(T_trivial), Q~(T_pauli) in [c,4] and equality/separation remain open.",
+    "T_pauli finite witness targets 4,13,46,163,582 at n=1..5 are impossible (obstructed by Q(T_pauli^tensor n) <= Q(M_{2^n}) <= strict even quadratic bound); Q~(T_pauli)>c would require target_n at some n>=6.",
+    "At n=6 the Pauli upper bound is 2079 and target_6=2076 (gap 3); for n>=7 the strict quadratic bound exceeds target_n.  Targets n>=6 are open.",
+    "T_trivial target_1=4 is obstructed (upper D-1=3, committed exact Q=2); targets 13,46,163,582 at n=2..5 remain open with upper bounds 15,63,255,1023.",
+    "Exact Q(T_trivial^tensor 2) in [6,15]; exact Q(T_pauli^tensor 2) in [6,9] (improved from [6,12] via Q(M_4)=9).",
+    "Exact Q(M_2)=2, Q(M_3)=6, Q(M_4)=9; Q(M_8) in [21,35], Q(M_16) in [45,135], Q(M_32) in [93,527], Q(M_64) in [189,2079] open.",
+    "No larger finite coherent restriction or monomial box beyond <2>_4 (n=1) and <6>_4 (n=2) was constructed.",
+    "Exact Q(T_pauli)=2 over Q/C is independently reproved here via contraction and Q(M_2)=2; committed Q(T_trivial)=2 is cited as text; this lane alone gives Q(T_trivial) in [2,3].",
+    "Class-K support and quantum functionals for all particle-weight theta in P([4]) equal D=4^n; crossing bipartition theta in P(B), exotic spectral points and non-K monotones remain open.",
+    "The quadratic bound proof rests on a self-contained dimension-counting argument audited here; the unrefereed AI-generated source has no human verification and its Lean archive/odd-side classification are not relied on.",
+    "No source gives a finite n>=3 witness; no numerical optimization or unbounded scan was run."
+  ],
+  "owner": "round18-coherent-algebra",
+  "parameters": {
+    "caps": {
+      "fourier_basis_local_dimension_max": 4,
+      "mm_witness_matching_r_max": 32,
+      "mm_witness_sparse_restriction_r_max": 8,
+      "n1_box_enumeration_per_basis": 65536,
+      "n1_structured_basis_enumerations": 4,
+      "pauli_algebra_n_max": 2,
+      "pauli_products_n2": 256,
+      "quadratic_integer_refinement_r_max": 64,
+      "rank_matrix_dimension_max": 16,
+      "target_table_n_max": 8,
+      "tensor_power_support_n_max": 3
+    },
+    "exact_arithmetic": "Python int and fractions.Fraction over Q; GF(2) bitwise XOR labels; symbolic proof over an arbitrary field via extension F(T); no floating point, no RNG, no clock, no sibling-lane import",
+    "field": "Exact finite certificates over Q (and GF(2) labels); the quadratic subrank bound is symbolic over every field; contraction to M_{2^n} is over Q/C (char != 2)",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18CALG-",
+  "quadratic_subrank_bound": {
+    "mm_bound_table": [
+      {
+        "constructive_lower": 2,
+        "effective_upper": 2,
+        "exact_when_lower_equals_upper": true,
+        "r": 2,
+        "strict_even_upper": 2,
+        "upper_integer_refinement": 2,
+        "upper_simple": 3
+      },
+      {
+        "constructive_lower": 6,
+        "effective_upper": 6,
+        "exact_when_lower_equals_upper": true,
+        "r": 3,
+        "strict_even_upper": null,
+        "upper_integer_refinement": 6,
+        "upper_simple": 6
+      },
+      {
+        "constructive_lower": 9,
+        "effective_upper": 9,
+        "exact_when_lower_equals_upper": true,
+        "r": 4,
+        "strict_even_upper": 9,
+        "upper_integer_refinement": 9,
+        "upper_simple": 10
+      },
+      {
+        "constructive_lower": 21,
+        "effective_upper": 35,
+        "exact_when_lower_equals_upper": false,
+        "r": 8,
+        "strict_even_upper": 35,
+        "upper_integer_refinement": 35,
+        "upper_simple": 36
+      },
+      {
+        "constructive_lower": 45,
+        "effective_upper": 135,
+        "exact_when_lower_equals_upper": false,
+        "r": 16,
+        "strict_even_upper": 135,
+        "upper_integer_refinement": 135,
+        "upper_simple": 136
+      },
+      {
+        "constructive_lower": 93,
+        "effective_upper": 527,
+        "exact_when_lower_equals_upper": false,
+        "r": 32,
+        "strict_even_upper": 527,
+        "upper_integer_refinement": 527,
+        "upper_simple": 528
+      },
+      {
+        "constructive_lower": 189,
+        "effective_upper": 2079,
+        "exact_when_lower_equals_upper": false,
+        "r": 64,
+        "strict_even_upper": 2079,
+        "upper_integer_refinement": 2079,
+        "upper_simple": 2080
+      }
+    ],
+    "proof_location": "notes.md Section 3 (self-contained symbol audit of the dimension-counting argument)",
+    "provenance": "Same statement appears in unrefereed AI-generated hexagon:2612.04515v1; independently audited and reproved here; no reliance on its Lean archive or odd-side exclusion.",
+    "refinement_table": [
+      {
+        "integer_refinement_bound": 2,
+        "integer_refinement_matches_strict_even": true,
+        "r": 2,
+        "simple_floor_bound": 3,
+        "strict_even_bound": 2
+      },
+      {
+        "integer_refinement_bound": 6,
+        "integer_refinement_matches_strict_even": false,
+        "r": 3,
+        "simple_floor_bound": 6,
+        "strict_even_bound": null
+      },
+      {
+        "integer_refinement_bound": 9,
+        "integer_refinement_matches_strict_even": true,
+        "r": 4,
+        "simple_floor_bound": 10,
+        "strict_even_bound": 9
+      },
+      {
+        "integer_refinement_bound": 35,
+        "integer_refinement_matches_strict_even": true,
+        "r": 8,
+        "simple_floor_bound": 36,
+        "strict_even_bound": 35
+      },
+      {
+        "integer_refinement_bound": 135,
+        "integer_refinement_matches_strict_even": true,
+        "r": 16,
+        "simple_floor_bound": 136,
+        "strict_even_bound": 135
+      },
+      {
+        "integer_refinement_bound": 527,
+        "integer_refinement_matches_strict_even": true,
+        "r": 32,
+        "simple_floor_bound": 528,
+        "strict_even_bound": 527
+      },
+      {
+        "integer_refinement_bound": 2079,
+        "integer_refinement_matches_strict_even": true,
+        "r": 64,
+        "simple_floor_bound": 2080,
+        "strict_even_bound": 2079
+      }
+    ],
+    "scope": "The upper bound is exact arithmetic for all a,b,c; finite witness checks certify the stated small r only.  Odd-side equality classification and exact Q_r for r>=5 are not used or claimed.",
+    "theorem": "For every field F and positive integers a,b,c, Q(b,a,c) <= (a+1)bc/(b+c); for square r, Q_r <= r(r+1)/2, and strictly Q_r <= r(r+1)/2 - 1 for even r.",
+    "witness_matchings": [
+      {
+        "all_indices_in_range": true,
+        "is_matching": true,
+        "leg0_distinct": true,
+        "leg1_distinct": true,
+        "leg2_distinct": true,
+        "r": 2,
+        "triples": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "triples_count": 2
+      },
+      {
+        "all_indices_in_range": true,
+        "is_matching": true,
+        "leg0_distinct": true,
+        "leg1_distinct": true,
+        "leg2_distinct": true,
+        "r": 3,
+        "triples": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            2,
+            1,
+            0
+          ]
+        ],
+        "triples_count": 6
+      },
+      {
+        "all_indices_in_range": true,
+        "is_matching": true,
+        "leg0_distinct": true,
+        "leg1_distinct": true,
+        "leg2_distinct": true,
+        "r": 4,
+        "triples": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            2,
+            3,
+            0
+          ],
+          [
+            0,
+            3,
+            3
+          ],
+          [
+            3,
+            0,
+            3
+          ],
+          [
+            3,
+            1,
+            0
+          ]
+        ],
+        "triples_count": 9
+      },
+      {
+        "all_indices_in_range": true,
+        "is_matching": true,
+        "leg0_distinct": true,
+        "leg1_distinct": true,
+        "leg2_distinct": true,
+        "r": 8,
+        "triples": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            2,
+            3,
+            0
+          ],
+          [
+            0,
+            3,
+            3
+          ],
+          [
+            3,
+            0,
+            3
+          ],
+          [
+            3,
+            4,
+            0
+          ],
+          [
+            0,
+            4,
+            4
+          ],
+          [
+            4,
+            0,
+            4
+          ],
+          [
+            4,
+            5,
+            0
+          ],
+          [
+            0,
+            5,
+            5
+          ],
+          [
+            5,
+            0,
+            5
+          ],
+          [
+            5,
+            6,
+            0
+          ],
+          [
+            0,
+            6,
+            6
+          ],
+          [
+            6,
+            0,
+            6
+          ],
+          [
+            6,
+            7,
+            0
+          ],
+          [
+            0,
+            7,
+            7
+          ],
+          [
+            7,
+            0,
+            7
+          ],
+          [
+            7,
+            1,
+            0
+          ]
+        ],
+        "triples_count": 21
+      },
+      {
+        "all_indices_in_range": true,
+        "is_matching": true,
+        "leg0_distinct": true,
+        "leg1_distinct": true,
+        "leg2_distinct": true,
+        "r": 16,
+        "triples": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            2,
+            3,
+            0
+          ],
+          [
+            0,
+            3,
+            3
+          ],
+          [
+            3,
+            0,
+            3
+          ],
+          [
+            3,
+            4,
+            0
+          ],
+          [
+            0,
+            4,
+            4
+          ],
+          [
+            4,
+            0,
+            4
+          ],
+          [
+            4,
+            5,
+            0
+          ],
+          [
+            0,
+            5,
+            5
+          ],
+          [
+            5,
+            0,
+            5
+          ],
+          [
+            5,
+            6,
+            0
+          ],
+          [
+            0,
+            6,
+            6
+          ],
+          [
+            6,
+            0,
+            6
+          ],
+          [
+            6,
+            7,
+            0
+          ],
+          [
+            0,
+            7,
+            7
+          ],
+          [
+            7,
+            0,
+            7
+          ],
+          [
+            7,
+            8,
+            0
+          ],
+          [
+            0,
+            8,
+            8
+          ],
+          [
+            8,
+            0,
+            8
+          ],
+          [
+            8,
+            9,
+            0
+          ],
+          [
+            0,
+            9,
+            9
+          ],
+          [
+            9,
+            0,
+            9
+          ],
+          [
+            9,
+            10,
+            0
+          ],
+          [
+            0,
+            10,
+            10
+          ],
+          [
+            10,
+            0,
+            10
+          ],
+          [
+            10,
+            11,
+            0
+          ],
+          [
+            0,
+            11,
+            11
+          ],
+          [
+            11,
+            0,
+            11
+          ],
+          [
+            11,
+            12,
+            0
+          ],
+          [
+            0,
+            12,
+            12
+          ],
+          [
+            12,
+            0,
+            12
+          ],
+          [
+            12,
+            13,
+            0
+          ],
+          [
+            0,
+            13,
+            13
+          ],
+          [
+            13,
+            0,
+            13
+          ],
+          [
+            13,
+            14,
+            0
+          ],
+          [
+            0,
+            14,
+            14
+          ],
+          [
+            14,
+            0,
+            14
+          ],
+          [
+            14,
+            15,
+            0
+          ],
+          [
+            0,
+            15,
+            15
+          ],
+          [
+            15,
+            0,
+            15
+          ],
+          [
+            15,
+            1,
+            0
+          ]
+        ],
+        "triples_count": 45
+      },
+      {
+        "all_indices_in_range": true,
+        "is_matching": true,
+        "leg0_distinct": true,
+        "leg1_distinct": true,
+        "leg2_distinct": true,
+        "r": 32,
+        "triples": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            0,
+            2,
+            2
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            2,
+            3,
+            0
+          ],
+          [
+            0,
+            3,
+            3
+          ],
+          [
+            3,
+            0,
+            3
+          ],
+          [
+            3,
+            4,
+            0
+          ],
+          [
+            0,
+            4,
+            4
+          ],
+          [
+            4,
+            0,
+            4
+          ],
+          [
+            4,
+            5,
+            0
+          ],
+          [
+            0,
+            5,
+            5
+          ],
+          [
+            5,
+            0,
+            5
+          ],
+          [
+            5,
+            6,
+            0
+          ],
+          [
+            0,
+            6,
+            6
+          ],
+          [
+            6,
+            0,
+            6
+          ],
+          [
+            6,
+            7,
+            0
+          ],
+          [
+            0,
+            7,
+            7
+          ],
+          [
+            7,
+            0,
+            7
+          ],
+          [
+            7,
+            8,
+            0
+          ],
+          [
+            0,
+            8,
+            8
+          ],
+          [
+            8,
+            0,
+            8
+          ],
+          [
+            8,
+            9,
+            0
+          ],
+          [
+            0,
+            9,
+            9
+          ],
+          [
+            9,
+            0,
+            9
+          ],
+          [
+            9,
+            10,
+            0
+          ],
+          [
+            0,
+            10,
+            10
+          ],
+          [
+            10,
+            0,
+            10
+          ],
+          [
+            10,
+            11,
+            0
+          ],
+          [
+            0,
+            11,
+            11
+          ],
+          [
+            11,
+            0,
+            11
+          ],
+          [
+            11,
+            12,
+            0
+          ],
+          [
+            0,
+            12,
+            12
+          ],
+          [
+            12,
+            0,
+            12
+          ],
+          [
+            12,
+            13,
+            0
+          ],
+          [
+            0,
+            13,
+            13
+          ],
+          [
+            13,
+            0,
+            13
+          ],
+          [
+            13,
+            14,
+            0
+          ],
+          [
+            0,
+            14,
+            14
+          ],
+          [
+            14,
+            0,
+            14
+          ],
+          [
+            14,
+            15,
+            0
+          ],
+          [
+            0,
+            15,
+            15
+          ],
+          [
+            15,
+            0,
+            15
+          ],
+          [
+            15,
+            16,
+            0
+          ],
+          [
+            0,
+            16,
+            16
+          ],
+          [
+            16,
+            0,
+            16
+          ],
+          [
+            16,
+            17,
+            0
+          ],
+          [
+            0,
+            17,
+            17
+          ],
+          [
+            17,
+            0,
+            17
+          ],
+          [
+            17,
+            18,
+            0
+          ],
+          [
+            0,
+            18,
+            18
+          ],
+          [
+            18,
+            0,
+            18
+          ],
+          [
+            18,
+            19,
+            0
+          ],
+          [
+            0,
+            19,
+            19
+          ],
+          [
+            19,
+            0,
+            19
+          ],
+          [
+            19,
+            20,
+            0
+          ],
+          [
+            0,
+            20,
+            20
+          ],
+          [
+            20,
+            0,
+            20
+          ],
+          [
+            20,
+            21,
+            0
+          ],
+          [
+            0,
+            21,
+            21
+          ],
+          [
+            21,
+            0,
+            21
+          ],
+          [
+            21,
+            22,
+            0
+          ],
+          [
+            0,
+            22,
+            22
+          ],
+          [
+            22,
+            0,
+            22
+          ],
+          [
+            22,
+            23,
+            0
+          ],
+          [
+            0,
+            23,
+            23
+          ],
+          [
+            23,
+            0,
+            23
+          ],
+          [
+            23,
+            24,
+            0
+          ],
+          [
+            0,
+            24,
+            24
+          ],
+          [
+            24,
+            0,
+            24
+          ],
+          [
+            24,
+            25,
+            0
+          ],
+          [
+            0,
+            25,
+            25
+          ],
+          [
+            25,
+            0,
+            25
+          ],
+          [
+            25,
+            26,
+            0
+          ],
+          [
+            0,
+            26,
+            26
+          ],
+          [
+            26,
+            0,
+            26
+          ],
+          [
+            26,
+            27,
+            0
+          ],
+          [
+            0,
+            27,
+            27
+          ],
+          [
+            27,
+            0,
+            27
+          ],
+          [
+            27,
+            28,
+            0
+          ],
+          [
+            0,
+            28,
+            28
+          ],
+          [
+            28,
+            0,
+            28
+          ],
+          [
+            28,
+            29,
+            0
+          ],
+          [
+            0,
+            29,
+            29
+          ],
+          [
+            29,
+            0,
+            29
+          ],
+          [
+            29,
+            30,
+            0
+          ],
+          [
+            0,
+            30,
+            30
+          ],
+          [
+            30,
+            0,
+            30
+          ],
+          [
+            30,
+            31,
+            0
+          ],
+          [
+            0,
+            31,
+            31
+          ],
+          [
+            31,
+            0,
+            31
+          ],
+          [
+            31,
+            1,
+            0
+          ]
+        ],
+        "triples_count": 93
+      }
+    ],
+    "witness_sparse_restrictions": [
+      {
+        "diagonal_present": true,
+        "expected_nonzero_count": 2,
+        "inside_nonzero_count": 2,
+        "off_diagonal_nonzero_count": 0,
+        "r": 2,
+        "restricts_to_diagonal_exactly": true,
+        "witness_size_R": 2
+      },
+      {
+        "diagonal_present": true,
+        "expected_nonzero_count": 6,
+        "inside_nonzero_count": 6,
+        "off_diagonal_nonzero_count": 0,
+        "r": 3,
+        "restricts_to_diagonal_exactly": true,
+        "witness_size_R": 6
+      },
+      {
+        "diagonal_present": true,
+        "expected_nonzero_count": 9,
+        "inside_nonzero_count": 9,
+        "off_diagonal_nonzero_count": 0,
+        "r": 4,
+        "restricts_to_diagonal_exactly": true,
+        "witness_size_R": 9
+      },
+      {
+        "diagonal_present": true,
+        "expected_nonzero_count": 21,
+        "inside_nonzero_count": 21,
+        "off_diagonal_nonzero_count": 0,
+        "r": 8,
+        "restricts_to_diagonal_exactly": true,
+        "witness_size_R": 21
+      }
+    ]
+  },
+  "residual_risks": [
+    "Unrefereed AI-generated preprint provenance: the quadratic bound theorem is stated in hexagon:2612.04515v1 without human review; we audited and reproved it symbolically here, but independent human/formal audit is still recommended.",
+    "The generic-basis step in the quadratic bound proof uses standard Zariski-density/nonzero-polynomial reasoning over an infinite extension field F(T); it is written explicitly in notes but not machine-formalized.",
+    "Finite caps certify finite facts only; no finite search is promoted to an asymptotic claim.",
+    "Exact Q~ values, equality of the two tensors, targets n>=6 for T_pauli, and targets n>=2 for T_trivial remain open.",
+    "Contraction to M_{2^n} is over Q/C (char != 2); no characteristic-2 Pauli-algebra claim is made.",
+    "Fourier/Pauli basis support sizes are basis-dependent and are never used as GL invariants or obstruction certificates."
+  ],
+  "round": 18,
+  "sources": [
+    {
+      "authors": "Matthias Christandl, Peter Vrana, Jeroen Zuiddam",
+      "caveat": "Preprint/version theorem numbering recorded; published JAMS version cited.",
+      "doi": "10.1090/jams/996",
+      "fetched_url": "https://ar5iv.labs.arxiv.org/html/1709.07851",
+      "key": "CVZ18",
+      "response_ids": [
+        "my0srcra3u0kkd"
+      ],
+      "title": "Universal points in the asymptotic spectrum of tensors",
+      "url": "https://arxiv.org/abs/1709.07851",
+      "used": "Section 1.1 definitions of restriction, unit tensor, subrank Q, asymptotic subrank Q~; Theorem 1.1 spectral theorem; Example 1.4 gauge points; Proposition 1.6 Q~=min_phi, R~=max_phi; Definitions 2.1-2.3 and Theorem 2.4 upper support functional zeta^theta (monotone, normalized, submultiplicative, dimension bound); Proposition 2.6 filtration form; Theorem 3.30 and Corollary 3.31 (quantum functionals F_theta=F^theta are universal spectral points for theta in P_s(B), i.e. particle weights on [k]); Section 4.1 Definition 4.1 tight tensors; Corollary 5.7 asymptotic slice rank min_theta 2^{E_theta}.",
+      "version": "arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79"
+    },
+    {
+      "authors": "Swastik Kopparty, Guy Moshkovitz, Jeroen Zuiddam",
+      "caveat": "Theorem numbering in arXiv v3; GR is used only as context for prior upper bounds.",
+      "doi": "10.19086/da.73322",
+      "fetched_url": "https://ar5iv.labs.arxiv.org/html/2002.09472",
+      "key": "KMZ20",
+      "response_ids": [
+        "my0t3ksypw2pon",
+        "my0t3mld25jxqz"
+      ],
+      "title": "Geometric Rank of Tensors and Subrank of Matrix Multiplication",
+      "url": "https://arxiv.org/abs/2002.09472",
+      "used": "Theorem 1 Q(T) <= GR(T) <= SR(T); Theorem 2 border subrank <= GR; Theorem 3 Qbar(<e,h,l>) = GR(<e,h,l>) formula and consequence Q(<m,m,m>) <= Qbar(<m,m,m>) = GR = ceil(3 m^2/4).  Introduction records the prior bound Q(<m,m,m>) <= m^2 - m of Christandl-Lucia-Vrana-Werner.",
+      "version": "arXiv:2002.09472v3 (26 Apr 2023); Discrete Analysis 2023:1; CCC 2020 LIPIcs 169 Article 35 DOI 10.4230/LIPIcs.CCC.2020.35"
+    },
+    {
+      "authors": "Robert Kleinberg",
+      "caveat": "Asymptotic external premiss; finite box bounds here are exact and separate.",
+      "doi": "10.48550/arXiv.1605.08416",
+      "fetched_url": "https://arxiv.org/abs/1605.08416",
+      "key": "KLEINBERG16",
+      "response_ids": [
+        "my0t3kmc9bc61e"
+      ],
+      "title": "A nearly tight upper bound on tri-colored sum-free sets in characteristic 2",
+      "url": "https://arxiv.org/abs/1605.08416",
+      "used": "Abstract and Definition 1/Theorem 1/Section 3 as recorded in committed round17_tcsf/round17_coherent: tri-colored sum-free upper 6*C(m,floor(m/3)) and lower C(m,floor(m/3))*2^{-sqrt(16m/3)} for large m, giving asymptotic monomial constant c=2^{2H_2(1/3)}=(729/16)^{1/3} for both twisted tensors.  Used only as conditional asymptotic context; no finite lower bound in this lane relies on it.",
+      "version": "arXiv:1605.08416v1 (26 May 2016)"
+    },
+    {
+      "authors": "George Vengrovski (submitting contributor; AI-generated work)",
+      "caveat": "UNREFEREED AI-GENERATED PREPRINT, no human verification reported. Direct DNS fetch failed; text obtained through r.jina.ai.  Treated as a provenance pointer only; the result used here is the self-contained proof in notes.md, plus exact finite certificates.",
+      "doi": "none assigned; hexagon identifier 2612.04515v1",
+      "fetched_url": "https://r.jina.ai/https://hexagonmath.org/pdf/2612.04515v1 and https://r.jina.ai/https://hexagonmath.org/2612.04515v1",
+      "key": "HEXAGON2612_04515",
+      "response_ids": [
+        "my0sxjfsmcj2tx",
+        "my0sx87xlrlhuj"
+      ],
+      "title": "A quadratic bound for the exact subrank of matrix multiplication",
+      "url": "https://hexagonmath.org/2612.04515v1",
+      "used": "Same statement as our Theorem CALG-1 (quadratic bound Q(b,a,c) <= (a+1)bc/(b+c), strict even square bound, small exact values Q_2=2,Q_3=6,Q_4=9).  We independently audited and reproved the elementary dimension-counting argument from Sections 2-3 in notes.md; our lane does not rely on the source's Lean archive or on its odd-side exclusion.",
+      "version": "hexagon:2612.04515v1, Version 1, 20 Dec 2026 (7 pages)"
+    },
+    {
+      "authors": "Matthias Christandl, Fulvio Gesmundo, Jeroen Zuiddam",
+      "caveat": "Context only.",
+      "doi": "10.1137/22M1543276",
+      "fetched_url": "https://arxiv.org/html/2212.01668v2",
+      "key": "CGS23",
+      "response_ids": [
+        "my0swextrbpa30",
+        "my0swkygiofi9x"
+      ],
+      "title": "A Gap in the Subrank of Tensors",
+      "url": "https://arxiv.org/abs/2212.01668",
+      "used": "Context only: subrank gap constants c_k=k/(k-1)^{(k-1)/k} for order k and the statement that balanced tensors satisfy Strassen's stronger lower bound (Strassen 1988 Proposition 3.6).  Not used for any upper bound or obstruction in this lane.",
+      "version": "arXiv:2212.01668v2 (24 Nov 2023); SIAM J. Applied Alg. Geom. 7(4) 742-767 (2023)"
+    },
+    {
+      "authors": "committed Round-17/18 sibling lanes (read as committed text only, never imported)",
+      "caveat": "Text/data read only; no imports or edits.",
+      "doi": "n/a",
+      "key": "COMMITTED_SIBLINGS",
+      "response_ids": [],
+      "title": "round18_coherent_obstruction; round18_algebraic_sep; round18_q2_proof; round18_q2_adv; round17_tcsf; round17_coherent; round17_pauli",
+      "url": "local committed text/TSV/JSON only",
+      "used": "Definitions, target equivalence, contraction lemma statement, Kleinberg constant context, n=1/n=2 box witnesses, and prior class-K scope.  This lane recomputes the critical finite certificates independently and records one correction: at n=1, D=4 equals target_1=4 (not strictly greater).",
+      "version": "committed repository artifacts at base a4a3a61"
+    }
+  ],
+  "startup_web_search": {
+    "failed_fetches": [
+      "https://hexagonmath.org/pdf/2612.04515v1 (DNS EAI_AGAIN)",
+      "https://hexagonmath.org/2612.04515v1 (DNS EAI_AGAIN)"
+    ],
+    "fetch_content_response_ids": [
+      "my0srcra3u0kkd",
+      "my0sraob3k7jqa",
+      "my0swextrbpa30",
+      "my0swkygiofi9x",
+      "my0sv1xsptfuxp",
+      "my0sv1u9tgi103",
+      "my0sxjfsmcj2tx",
+      "my0sx87xlrlhuj",
+      "my0t3ksypw2pon",
+      "my0t3mld25jxqz",
+      "my0t3kmc9bc61e"
+    ],
+    "note": "web_search and fetch_content were executed before any lane file was created or edited; direct hexagonmath.org DNS resolution failed in this environment, so the Hexagon page/PDF text was retrieved through r.jina.ai.  Response ids are recorded verbatim.",
+    "web_search_response_ids": [
+      "my0sqp5heshvhh",
+      "my0suu8oc1pq9x",
+      "my0sv2jc1gxv2r",
+      "my0swfkw1lrnjq",
+      "my0t3ktdyvlpjb"
+    ]
+  },
+  "structured_basis_diagnostics": {
+    "box_max_n1": {
+      "pauli_fourier": {
+        "basis": "fourier",
+        "coefficient_distribution": {
+          "-8": 16,
+          "8": 48
+        },
+        "enumerated_boxes": 65536,
+        "example": {
+          "box": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "inside": [
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "reduced": true
+        },
+        "kind": "pauli",
+        "max_matching_size": 1,
+        "projection_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "raw_optimal_box_count": 4992,
+        "reduced_optimal_box_count": 64,
+        "support_size": 64
+      },
+      "pauli_standard": {
+        "basis": "standard",
+        "coefficient_distribution": {
+          "-1": 4,
+          "1": 12
+        },
+        "enumerated_boxes": 65536,
+        "example": {
+          "box": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "inside": [
+            [
+              0,
+              2,
+              2,
+              2
+            ],
+            [
+              1,
+              0,
+              1,
+              1
+            ]
+          ],
+          "reduced": true
+        },
+        "kind": "pauli",
+        "max_matching_size": 2,
+        "projection_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "raw_optimal_box_count": 432,
+        "reduced_optimal_box_count": 48,
+        "support_size": 16
+      },
+      "trivial_fourier": {
+        "basis": "fourier",
+        "coefficient_distribution": {
+          "16": 16
+        },
+        "enumerated_boxes": 65536,
+        "example": {
+          "box": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "inside": [
+            [
+              0,
+              0,
+              2,
+              2
+            ],
+            [
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "reduced": true
+        },
+        "kind": "trivial",
+        "max_matching_size": 2,
+        "projection_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "raw_optimal_box_count": 432,
+        "reduced_optimal_box_count": 48,
+        "support_size": 16
+      },
+      "trivial_standard": {
+        "basis": "standard",
+        "coefficient_distribution": {
+          "1": 16
+        },
+        "enumerated_boxes": 65536,
+        "example": {
+          "box": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "inside": [
+            [
+              0,
+              2,
+              2,
+              2
+            ],
+            [
+              1,
+              0,
+              1,
+              1
+            ]
+          ],
+          "reduced": true
+        },
+        "kind": "trivial",
+        "max_matching_size": 2,
+        "projection_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "raw_optimal_box_count": 432,
+        "reduced_optimal_box_count": 48,
+        "support_size": 16
+      }
+    },
+    "fourier_report": {
+      "H4_squared_equals_4I": true,
+      "n1": {
+        "pauli": {
+          "basis": "fourier",
+          "coefficient_distribution": {
+            "-8": 16,
+            "8": 48
+          },
+          "kind": "pauli",
+          "marginal_uniformity_D4": [
+            {
+              "counts": [
+                16,
+                16,
+                16,
+                16
+              ],
+              "party": 0,
+              "uniform": true
+            },
+            {
+              "counts": [
+                16,
+                16,
+                16,
+                16
+              ],
+              "party": 1,
+              "uniform": true
+            },
+            {
+              "counts": [
+                16,
+                16,
+                16,
+                16
+              ],
+              "party": 2,
+              "uniform": true
+            },
+            {
+              "counts": [
+                16,
+                16,
+                16,
+                16
+              ],
+              "party": 3,
+              "uniform": true
+            }
+          ],
+          "projection_sizes": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "support_size": 64
+        },
+        "trivial": {
+          "basis": "fourier",
+          "coefficient_distribution": {
+            "16": 16
+          },
+          "kind": "trivial",
+          "marginal_uniformity_D4": [
+            {
+              "counts": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "party": 0,
+              "uniform": true
+            },
+            {
+              "counts": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "party": 1,
+              "uniform": true
+            },
+            {
+              "counts": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "party": 2,
+              "uniform": true
+            },
+            {
+              "counts": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "party": 3,
+              "uniform": true
+            }
+          ],
+          "projection_sizes": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "support_size": 16
+        }
+      },
+      "n2": {
+        "pauli": {
+          "coefficient_distribution": {
+            "-64": 1536,
+            "64": 2560
+          },
+          "reason": "tensor square of n=1 Fourier transform distribution",
+          "support_size": 4096
+        },
+        "trivial": {
+          "coefficient_distribution": {
+            "256": 256
+          },
+          "reason": "tensor square of n=1 Fourier transform (H_{16}=H_4 tensor H_4)",
+          "support_size": 256
+        }
+      }
+    },
+    "note": "The Fourier/Pauli local basis changes are exact invertible changes of basis; support sizes and monomial box maxima are basis-dependent diagnostics, not GL invariants.  In particular Fourier maps T_pauli at n=1 to support 64 while reducing the coordinate-box maximum from 2 to 1, while Q(T_pauli)=2 remains unchanged.",
+    "pauli_representation_basis_n1": {
+      "pauli": {
+        "basis": "pauli",
+        "coefficient_distribution": {
+          "-1/8": 16,
+          "1/8": 48
+        },
+        "kind": "pauli",
+        "marginal_uniformity_D4": [
+          {
+            "counts": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "party": 0,
+            "uniform": true
+          },
+          {
+            "counts": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "party": 1,
+            "uniform": true
+          },
+          {
+            "counts": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "party": 2,
+            "uniform": true
+          },
+          {
+            "counts": [
+              16,
+              16,
+              16,
+              16
+            ],
+            "party": 3,
+            "uniform": true
+          }
+        ],
+        "projection_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "support_size": 64
+      },
+      "trivial": {
+        "basis": "pauli",
+        "coefficient_distribution": {
+          "1/4": 16
+        },
+        "kind": "trivial",
+        "marginal_uniformity_D4": [
+          {
+            "counts": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "party": 0,
+            "uniform": true
+          },
+          {
+            "counts": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "party": 1,
+            "uniform": true
+          },
+          {
+            "counts": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "party": 2,
+            "uniform": true
+          },
+          {
+            "counts": [
+              4,
+              4,
+              4,
+              4
+            ],
+            "party": 3,
+            "uniform": true
+          }
+        ],
+        "projection_sizes": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "support_size": 16
+      }
+    }
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 9,
+    "failed_checks": []
+  },
+  "target_verdicts": [
+    {
+      "D": 4,
+      "certified_lower_from_boxes": 2,
+      "matrix_side_m": 2,
+      "n": 1,
+      "pauli_margin_upper_minus_target": -2,
+      "pauli_target_obstructed": true,
+      "pauli_upper": 2,
+      "status": {
+        "pauli": "obstructed",
+        "trivial": "obstructed"
+      },
+      "target": 4,
+      "trivial_margin_upper_minus_target": -1,
+      "trivial_target_obstructed": true,
+      "trivial_upper": 3
+    },
+    {
+      "D": 16,
+      "certified_lower_from_boxes": 6,
+      "matrix_side_m": 4,
+      "n": 2,
+      "pauli_margin_upper_minus_target": -4,
+      "pauli_target_obstructed": true,
+      "pauli_upper": 9,
+      "status": {
+        "pauli": "obstructed",
+        "trivial": "open"
+      },
+      "target": 13,
+      "trivial_margin_upper_minus_target": 2,
+      "trivial_target_obstructed": false,
+      "trivial_upper": 15
+    },
+    {
+      "D": 64,
+      "certified_lower_from_boxes": 12,
+      "matrix_side_m": 8,
+      "n": 3,
+      "pauli_margin_upper_minus_target": -11,
+      "pauli_target_obstructed": true,
+      "pauli_upper": 35,
+      "status": {
+        "pauli": "obstructed",
+        "trivial": "open"
+      },
+      "target": 46,
+      "trivial_margin_upper_minus_target": 17,
+      "trivial_target_obstructed": false,
+      "trivial_upper": 63
+    },
+    {
+      "D": 256,
+      "certified_lower_from_boxes": 36,
+      "matrix_side_m": 16,
+      "n": 4,
+      "pauli_margin_upper_minus_target": -28,
+      "pauli_target_obstructed": true,
+      "pauli_upper": 135,
+      "status": {
+        "pauli": "obstructed",
+        "trivial": "open"
+      },
+      "target": 163,
+      "trivial_margin_upper_minus_target": 92,
+      "trivial_target_obstructed": false,
+      "trivial_upper": 255
+    },
+    {
+      "D": 1024,
+      "certified_lower_from_boxes": 72,
+      "matrix_side_m": 32,
+      "n": 5,
+      "pauli_margin_upper_minus_target": -55,
+      "pauli_target_obstructed": true,
+      "pauli_upper": 527,
+      "status": {
+        "pauli": "obstructed",
+        "trivial": "open"
+      },
+      "target": 582,
+      "trivial_margin_upper_minus_target": 441,
+      "trivial_target_obstructed": false,
+      "trivial_upper": 1023
+    },
+    {
+      "D": 4096,
+      "certified_lower_from_boxes": 216,
+      "matrix_side_m": 64,
+      "n": 6,
+      "pauli_margin_upper_minus_target": 3,
+      "pauli_target_obstructed": false,
+      "pauli_upper": 2079,
+      "status": {
+        "pauli": "open",
+        "trivial": "open"
+      },
+      "target": 2076,
+      "trivial_margin_upper_minus_target": 2019,
+      "trivial_target_obstructed": false,
+      "trivial_upper": 4095
+    },
+    {
+      "D": 16384,
+      "certified_lower_from_boxes": 432,
+      "matrix_side_m": 128,
+      "n": 7,
+      "pauli_margin_upper_minus_target": 840,
+      "pauli_target_obstructed": false,
+      "pauli_upper": 8255,
+      "status": {
+        "pauli": "open",
+        "trivial": "open"
+      },
+      "target": 7415,
+      "trivial_margin_upper_minus_target": 8968,
+      "trivial_target_obstructed": false,
+      "trivial_upper": 16383
+    },
+    {
+      "D": 65536,
+      "certified_lower_from_boxes": 1296,
+      "matrix_side_m": 256,
+      "n": 8,
+      "pauli_margin_upper_minus_target": 6412,
+      "pauli_target_obstructed": false,
+      "pauli_upper": 32895,
+      "status": {
+        "pauli": "open",
+        "trivial": "open"
+      },
+      "target": 26483,
+      "trivial_margin_upper_minus_target": 39052,
+      "trivial_target_obstructed": false,
+      "trivial_upper": 65535
+    }
+  ],
+  "targets": [
+    {
+      "D_equals_target": true,
+      "D_strictly_above_target": false,
+      "c_cube_power_of_16_check": "16^1 * 4^3 > 729^1",
+      "local_dim_D": 4,
+      "n": 1,
+      "previous_integer_inequality_ok": true,
+      "strict_upper_inequality_ok": true,
+      "target": 4
+    },
+    {
+      "D_equals_target": false,
+      "D_strictly_above_target": true,
+      "c_cube_power_of_16_check": "16^2 * 13^3 > 729^2",
+      "local_dim_D": 16,
+      "n": 2,
+      "previous_integer_inequality_ok": true,
+      "strict_upper_inequality_ok": true,
+      "target": 13
+    },
+    {
+      "D_equals_target": false,
+      "D_strictly_above_target": true,
+      "c_cube_power_of_16_check": "16^3 * 46^3 > 729^3",
+      "local_dim_D": 64,
+      "n": 3,
+      "previous_integer_inequality_ok": true,
+      "strict_upper_inequality_ok": true,
+      "target": 46
+    },
+    {
+      "D_equals_target": false,
+      "D_strictly_above_target": true,
+      "c_cube_power_of_16_check": "16^4 * 163^3 > 729^4",
+      "local_dim_D": 256,
+      "n": 4,
+      "previous_integer_inequality_ok": true,
+      "strict_upper_inequality_ok": true,
+      "target": 163
+    },
+    {
+      "D_equals_target": false,
+      "D_strictly_above_target": true,
+      "c_cube_power_of_16_check": "16^5 * 582^3 > 729^5",
+      "local_dim_D": 1024,
+      "n": 5,
+      "previous_integer_inequality_ok": true,
+      "strict_upper_inequality_ok": true,
+      "target": 582
+    },
+    {
+      "D_equals_target": false,
+      "D_strictly_above_target": true,
+      "c_cube_power_of_16_check": "16^6 * 2076^3 > 729^6",
+      "local_dim_D": 4096,
+      "n": 6,
+      "previous_integer_inequality_ok": true,
+      "strict_upper_inequality_ok": true,
+      "target": 2076
+    },
+    {
+      "D_equals_target": false,
+      "D_strictly_above_target": true,
+      "c_cube_power_of_16_check": "16^7 * 7415^3 > 729^7",
+      "local_dim_D": 16384,
+      "n": 7,
+      "previous_integer_inequality_ok": true,
+      "strict_upper_inequality_ok": true,
+      "target": 7415
+    },
+    {
+      "D_equals_target": false,
+      "D_strictly_above_target": true,
+      "c_cube_power_of_16_check": "16^8 * 26483^3 > 729^8",
+      "local_dim_D": 65536,
+      "n": 8,
+      "previous_integer_inequality_ok": true,
+      "strict_upper_inequality_ok": true,
+      "target": 26483
+    }
+  ],
+  "test_command": "python3 -m pytest -q tests/test_round18_coherent_algebra.py",
+  "trivial_upper_bound": {
+    "flattening_certificates": [
+      {
+        "D": 4,
+        "crossing_02_13_rank": 16,
+        "crossing_02_13_weighted_permutation_ok": true,
+        "cut_01_23_deterministic_column_ok": true,
+        "cut_01_23_rank": 4,
+        "kind": "trivial",
+        "n": 1,
+        "singleton_checks": [
+          {
+            "ok": true,
+            "party": 0,
+            "rank_structural": 4
+          },
+          {
+            "ok": true,
+            "party": 1,
+            "rank_structural": 4
+          },
+          {
+            "ok": true,
+            "party": 2,
+            "rank_structural": 4
+          },
+          {
+            "ok": true,
+            "party": 3,
+            "rank_structural": 4
+          }
+        ],
+        "singleton_rank": 4
+      },
+      {
+        "D": 16,
+        "crossing_02_13_rank": 256,
+        "crossing_02_13_weighted_permutation_ok": true,
+        "cut_01_23_deterministic_column_ok": true,
+        "cut_01_23_rank": 16,
+        "kind": "trivial",
+        "n": 2,
+        "singleton_checks": [
+          {
+            "ok": true,
+            "party": 0,
+            "rank_structural": 16
+          },
+          {
+            "ok": true,
+            "party": 1,
+            "rank_structural": 16
+          },
+          {
+            "ok": true,
+            "party": 2,
+            "rank_structural": 16
+          },
+          {
+            "ok": true,
+            "party": 3,
+            "rank_structural": 16
+          }
+        ],
+        "singleton_rank": 16
+      },
+      {
+        "D": 64,
+        "crossing_02_13_rank": 4096,
+        "crossing_02_13_weighted_permutation_ok": true,
+        "cut_01_23_deterministic_column_ok": true,
+        "cut_01_23_rank": 64,
+        "kind": "trivial",
+        "n": 3,
+        "singleton_checks": [
+          {
+            "ok": true,
+            "party": 0,
+            "rank_structural": 64
+          },
+          {
+            "ok": true,
+            "party": 1,
+            "rank_structural": 64
+          },
+          {
+            "ok": true,
+            "party": 2,
+            "rank_structural": 64
+          },
+          {
+            "ok": true,
+            "party": 3,
+            "rank_structural": 64
+          }
+        ],
+        "singleton_rank": 64
+      },
+      {
+        "D": 4,
+        "crossing_02_13_rank": 16,
+        "crossing_02_13_weighted_permutation_ok": true,
+        "cut_01_23_deterministic_column_ok": true,
+        "cut_01_23_rank": 4,
+        "kind": "pauli",
+        "n": 1,
+        "singleton_checks": [
+          {
+            "ok": true,
+            "party": 0,
+            "rank_structural": 4
+          },
+          {
+            "ok": true,
+            "party": 1,
+            "rank_structural": 4
+          },
+          {
+            "ok": true,
+            "party": 2,
+            "rank_structural": 4
+          },
+          {
+            "ok": true,
+            "party": 3,
+            "rank_structural": 4
+          }
+        ],
+        "singleton_rank": 4
+      },
+      {
+        "D": 16,
+        "crossing_02_13_rank": 256,
+        "crossing_02_13_weighted_permutation_ok": true,
+        "cut_01_23_deterministic_column_ok": true,
+        "cut_01_23_rank": 16,
+        "kind": "pauli",
+        "n": 2,
+        "singleton_checks": [
+          {
+            "ok": true,
+            "party": 0,
+            "rank_structural": 16
+          },
+          {
+            "ok": true,
+            "party": 1,
+            "rank_structural": 16
+          },
+          {
+            "ok": true,
+            "party": 2,
+            "rank_structural": 16
+          },
+          {
+            "ok": true,
+            "party": 3,
+            "rank_structural": 16
+          }
+        ],
+        "singleton_rank": 16
+      },
+      {
+        "D": 64,
+        "crossing_02_13_rank": 4096,
+        "crossing_02_13_weighted_permutation_ok": true,
+        "cut_01_23_deterministic_column_ok": true,
+        "cut_01_23_rank": 64,
+        "kind": "pauli",
+        "n": 3,
+        "singleton_checks": [
+          {
+            "ok": true,
+            "party": 0,
+            "rank_structural": 64
+          },
+          {
+            "ok": true,
+            "party": 1,
+            "rank_structural": 64
+          },
+          {
+            "ok": true,
+            "party": 2,
+            "rank_structural": 64
+          },
+          {
+            "ok": true,
+            "party": 3,
+            "rank_structural": 64
+          }
+        ],
+        "singleton_rank": 64
+      }
+    ],
+    "theorem": "Q(T_trivial^{tensor n}) <= D-1 with D=4^n for all n>=1.  If <D>_4 <= T_n, all four local maps C^D->C^D have rank D and are invertible, so T_n is locally GL-equivalent to <D>_4 whose every cut rank is D; but the crossing {0,2}|{1,3} flattening rank of T_n is D^2 > D for D>=4, contradiction.",
+    "verdict_note": "D-1 = 3,15,63,255,1023 for n=1..5; target_1=4 is obstructed (3<4) while targets n=2..5 stay open for T_trivial.  The committed exact Q(T_trivial)=2 at n=1 is strictly stronger at n=1 and is cited as committed text, not re-proved here."
+  }
+}

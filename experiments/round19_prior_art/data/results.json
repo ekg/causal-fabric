@@ -1,0 +1,1762 @@
+{
+  "checks": [
+    {
+      "mismatches": 0,
+      "name": "factorization_through_kernel",
+      "note": "exhaustive for |X|=3 and output alphabets of size 1..3",
+      "ok": true,
+      "pairs_checked": 1296
+    },
+    {
+      "mismatches": 0,
+      "name": "kernel_tuple_is_meet",
+      "note": "on X=0..3 over all 16x16 binary maps",
+      "ok": true,
+      "pairs_checked": 256
+    },
+    {
+      "distributivity_witness": {
+        "lhs_blocks": 2,
+        "rhs_blocks": 3
+      },
+      "m3_diamond": true,
+      "n5_pentagon": true,
+      "name": "partition_lattice_m3_n5",
+      "note": "Pi_3 is M_3 and non-distributive; Pi_4 contains N_5 and is non-modular",
+      "ok": true,
+      "pi3_size": 5,
+      "pi4_size": 15
+    },
+    {
+      "individual_block_counts": [
+        2,
+        2,
+        2
+      ],
+      "meet_pq_blocks": 4,
+      "meet_pr_blocks": 2,
+      "name": "class_counts_not_sufficient",
+      "note": "scalar class counts of inputs do not determine joint partition",
+      "ok": true
+    },
+    {
+      "class_count_inequality": true,
+      "joint_blocks": 2,
+      "kernel_containment": false,
+      "name": "scalar_rank_relaxation_unsound",
+      "note": "explicit witness that scalar rank inequalities admit non-factorizations",
+      "ok": true,
+      "out_blocks": 2
+    },
+    {
+      "implications_checked": 333,
+      "name": "chain_monotone",
+      "note": "class count cannot increase along a directed chain of deterministic factors",
+      "ok": true,
+      "strict_decreases": 180,
+      "violations": 0
+    },
+    {
+      "feasible_pairs": 12,
+      "mismatches_and_nonminimal": 0,
+      "name": "single_edge_exact",
+      "note": "with unrestricted local gates a single edge costs exactly |image(F)|",
+      "ok": true,
+      "partition_pairs_checked": 25
+    },
+    {
+      "cap": 2,
+      "global_feasible_partitions": 0,
+      "head_feasible_partitions": 1,
+      "name": "local_relaxation_gap",
+      "note": "tail/head decoupling relaxation is feasible while global realization is not",
+      "ok": true,
+      "tail_feasible_partitions": 1
+    },
+    {
+      "bottom_convention_maps_to_binary": 4,
+      "bottom_convention_partitions": 2,
+      "name": "empty_intersection_convention",
+      "note": "empty intersection of kernels must be declared as universal relation",
+      "ok": true,
+      "top_convention_maps_to_binary": 2,
+      "top_convention_partitions": 1
+    },
+    {
+      "ceil_log2_pairs": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          3
+        ]
+      ],
+      "name": "bit_cost_integrality",
+      "non_power_of_two_class_counts_1_to_8": [
+        3,
+        5,
+        6,
+        7
+      ],
+      "note": "log2 |image| bits is fractional for most class counts; fixed-length wires need ceil",
+      "ok": true
+    },
+    {
+      "functions_checked": 16,
+      "mismatches": 0,
+      "name": "one_way_communication_rows",
+      "note": "deterministic one-way complexity equals row-equivalence/footprint size",
+      "ok": true,
+      "row_count_histogram": {
+        "one_row": 4,
+        "two_rows": 12
+      }
+    },
+    {
+      "bell_sizes": [
+        1,
+        2,
+        5,
+        15
+      ],
+      "name": "partition_lattice_sizes",
+      "note": "bounded enumeration cap n<=4; Bell(5)=52 not used in evidence",
+      "ok": true
+    },
+    {
+      "maps_checked": 16,
+      "mismatches": 0,
+      "name": "source_multi_leg_meet",
+      "note": "joint boundary kernel is the meet of individual boundary kernels",
+      "ok": true
+    }
+  ],
+  "clash_register": [
+    {
+      "finding": "BRIEF foundational local equivalence and global partition formulation duplicate classical quotient factorization/FD/one-way footprint/network-computing models; BRIEF cites no prior art.",
+      "id": "R19AUD-C01",
+      "required_revision": "Cite and align with Armstrong 1974, Witsenhausen 1976, Appuswamy et al. 2011, Ahlswede et al. 2000, Li-Yeung-Cai 2003; state classical lemmas as cited lemmas.",
+      "severity": "major"
+    },
+    {
+      "finding": "BRIEF organization gap is a special/analogous instance of known cut-set/entropy relaxation gap; min-cut bound can be arbitrarily loose (Appuswamy Thm IV.7), linear coding can be insufficient (DFE 2005), and some cut-set bounds are invalid (Yang 2017).",
+      "id": "R19AUD-C02",
+      "required_revision": "Do not claim the gap phenomenon as new; define relaxation/cost precisely and cite prior gap results with exact theorem numbers/conditions.",
+      "severity": "major"
+    },
+    {
+      "finding": "Empty intersection of incoming kernels is undefined; universal-relation vs identity convention changes allowed messages (exact |X|=2 witness: 2 vs 4 binary maps).",
+      "id": "R19AUD-C03",
+      "required_revision": "Declare intersection over empty family = universal relation (top) in ROUND19_BRIEF and all lanes.",
+      "severity": "major"
+    },
+    {
+      "finding": "Decoupled tail/head local relaxation has unspecified capacity/cost copy accounting; Delta can change sign or become negative unless every global realization maps to relaxed object of equal declared cost.",
+      "id": "R19AUD-C04",
+      "required_revision": "Adopt an explicit restriction-map definition of relaxation with shared global cost and prove lower-bound property.",
+      "severity": "major"
+    },
+    {
+      "finding": "Partition lattice Pi(X) is non-distributive (Pi_3=M_3) and non-modular (Pi_4 contains N_5); scalar class-count/entropy cuts cannot characterize exact kernel containment; non-Shannon inequalities incomplete from 4 variables.",
+      "id": "R19AUD-C05",
+      "required_revision": "Separate exact partition containment from scalar relaxations; never call scalar condition equivalent.",
+      "severity": "moderate"
+    },
+    {
+      "finding": "'Spacetime network' is an acyclic combinational DAG over one global input; no sequential state, clock or feedback. Behavioral/coalgebraic/automata literatures are not special cases without explicit time unrolling.",
+      "id": "R19AUD-C06",
+      "required_revision": "Rename object or add explicit time/state/feedback semantics and hypotheses; state relation to CA spacetime and automata separately.",
+      "severity": "moderate"
+    },
+    {
+      "finding": "log2 |image| bit cost is fractional for non-power-of-two class counts; fixed-length binary wires require ceil(log2 |image|).",
+      "id": "R19AUD-C07",
+      "required_revision": "Declare either integer class-count capacities or variable-length/fractional bit accounting; do not mix silently.",
+      "severity": "moderate"
+    },
+    {
+      "finding": "Fanout free copying and uncharged boundary functions ambiguity; whether copied edges pay capacity and whether topology is fixed/optimized changes triviality.",
+      "id": "R19AUD-C08",
+      "required_revision": "State per-edge capacity charging, boundary resources, fixed vs optimized topology, direct-edge allowance.",
+      "severity": "moderate"
+    },
+    {
+      "finding": "No formal reduction/unification theorem links base model to tensor restriction, cybernetics, behavioral systems, categorical operads; those are analogies or require added linear/entropy/compositional structure.",
+      "id": "R19AUD-C09",
+      "required_revision": "Remove unification overclaim; present as deterministic finite specialization with related literatures.",
+      "severity": "moderate"
+    },
+    {
+      "finding": "Data exchange universal solutions/cores are homomorphism-minimal structures, not identical to partition-lattice CSP; overlap is dependency/FD vocabulary only.",
+      "id": "R19AUD-C10",
+      "required_revision": "Cite as related literature, do not claim equivalence without a reduction.",
+      "severity": "minor"
+    },
+    {
+      "finding": "Gacs-Korner common information/Wyner and graph entropy are missing from BRIEF vocabulary; deterministic common function corresponds to join of kernels.",
+      "id": "R19AUD-C11",
+      "required_revision": "Add common-information/graph-entropy discussion and deterministic special-case mapping.",
+      "severity": "minor"
+    },
+    {
+      "finding": "Hastad tensor rank NP-hardness does not directly imply hardness of finite-alphabet partition-lattice CSP; Zhuk/Bulatov dichotomy is for fixed finite templates whereas Pi(X) grows with |X|.",
+      "id": "R19AUD-C12",
+      "required_revision": "State complexity claims as separate open problems/conjectures with reduction certificates.",
+      "severity": "informational"
+    },
+    {
+      "finding": "Provenance limits: DFE 2005 PDF 404, Bulatov PDF aborted, Witsenhausen/Korner/GK original PDFs not text-extracted; some quotes are secondary/search summaries.",
+      "id": "R19AUD-C13",
+      "required_revision": "Coordinator should re-fetch primary PDFs before promoting any theorem-number citation from those records.",
+      "severity": "informational"
+    }
+  ],
+  "command": "python3 -m experiments.round19_prior_art.run_all",
+  "critique": {
+    "classical_or_trivial": [
+      "Internal vertex condition: existence of g with m_e = g((m_i)_i) iff ker((m_i)_i) subset ker(m_e); ker((m_i)_i) = intersection_i ker(m_i) = meet in Pi(X). This is the universal property of quotient sets / factorization through an equivalence relation (nLab partition preorder; Armstrong 1974 dependency definition; our checks factorization_through_kernel and kernel_tuple_is_meet).",
+      "Source boundary condition with legs S(e) is the same quotient factorization with joint kernel equal to meet of leg kernels; multi-leg check exact.",
+      "For a single edge and unrestricted gates, feasibility is exactly ker(I) subset ker(F) and the minimum alphabet is |image(F)|; no organization gap is possible without multiple sources, branching or capacity constraints (check single_edge_exact).",
+      "Deterministic one-way two-party communication with Alice knowing x and Bob knowing y has minimum alphabet equal to the number of row-equivalence classes of the communication matrix (Witsenhausen characteristic graph; Appuswamy Definition I.4/Remark I.6 footprint size; our exhaustive 16-function check).",
+      "Functional dependency A -> B means ker(A) subset ker(B); Armstrong's full families, saturated sets and integer-domain realization theorem are exactly finite partition-implication structures. Data exchange universal solutions/cores add homomorphism minimality, not a new partition algebra.",
+      "Moore state indistinguishability and Nerode residual equivalence are partition equivalences of a sequential state space; behavioral variable sharing (Willems) and coalgebraic bisimulation quotients (Rutten) are the established system-theoretic counterparts for stateful/feedback systems.",
+      "Ashby's requisite variety (V_o >= V_d - V_r; H(E) >= H(D) + H_d(R) - H(R)) is already a deterministic variety/capacity inequality; Conant-Ashby is a deterministic mapping theorem under entropy minimization.",
+      "Class count is monotone nonincreasing along every directed path of deterministic factors (check chain_monotone); chain networks are trivial."
+    ],
+    "counterexamples_and_hidden_assumptions": [
+      "Empty incoming set: BRIEF says a vertex with no incoming edges is a boundary source, but for an internal/non-boundary vertex the intersection over In(v)=empty is undefined. If empty intersection is taken as the universal relation (top), only constant messages are legal; if taken as identity (bottom), every map is legal (exact witness: 2 constant binary maps vs 4 binary maps on |X|=2). Must declare universal-relation convention.",
+      "Decoupled tail/head relaxation accounting: if capacities are charged per edge copy, the relaxed minimum can exceed the true minimum and Delta can be negative; if shared, decoupling can give feasibility while global realization is impossible (exact |X|=2 witness, cap 2). Must state copies and cost accounting.",
+      "Scalar class-count/rank inequality is strictly weaker than kernel containment: joint partition 012|3 and outgoing 01|23 have |out|=2<=|joint|=3 but no factorization (check scalar_rank_relaxation_unsound); individual class counts (2,2) determine neither meet size (4 or 2) nor realizability.",
+      "Partition lattice is non-distributive on 3 points (M_3) and non-modular on 4 points (N_5); therefore scalar identities mimicking modular/distributive reasoning can fail; Shannon entropy inequalities are incomplete from 4 variables (Zhang-Yeung).",
+      "Bit cost: log2 |image(m_e)| is not an integer for class counts 3,5,6,7,...; literal fixed-length binary edges cost ceil(log2 |image|). Mixing exact integer capacities with fractional bit sums is ambiguous.",
+      "Fanout/copying: 'fanout is free copying of an outgoing message' does not say whether each copied outgoing edge still pays its own capacity cost; in standard network coding each edge carries its own symbols, a vertex does not get unlimited free copies across cut edges. Clarify local copying vs edge capacity.",
+      "Topology optimization: for fixed G, the problem is finite partition CSP; if topology/universe U also allows a direct source-to-sink edge, many questions trivialize to |image(F)|. State whether G is fixed or optimized and whether direct edges are permitted.",
+      "Boundary outputs/sources and decoding are uncharged; a boundary source with identity leg can emit F directly on one edge. No novelty in single-source/no-capacity cases.",
+      "No time/state semantics: 'spacetime network' is a finite acyclic combinational DAG of functions m_e: X -> A_e; it has no sequential state, clock, feedback, or observation equivalence. Calling it spacetime invites confusion with CA spacetime/automata/behavioral systems; DAG depth is circuit depth, not physical time.",
+      "Unrestricted local gates are essential: under linear, monotone, bounded-fan-in or circuit-size restricted gates the kernel condition is necessary but not sufficient; the BRIEF must keep this restriction explicit in every theorem.",
+      "Local independence: if each vertex's local function g_{v,e} exists on the image tuples, global realization on a DAG follows by induction; cycles/feedback would need fixed-point semantics not provided.",
+      "Cost scalarization: C_realizable depends on declared C (sum bits, max edge, depth, edge count); organization gap Delta is only meaningful after fixing C, G, capacities, alphabets, relaxation and copy accounting. The BRIEF's two-sentence definition is not yet a well-defined scalar."
+    ],
+    "first_theorems": [
+      "T1 (classical, cite): local quotient-factorization lemma for finite sets and joint kernels = meet; one-way footprint = row-equivalence classes.",
+      "T2 (folklore, prove): global realizability on a finite DAG equivalently monotone Pi(X)-constraint system with declared capacities; exact equivalence to deterministic zero-error network code with arbitrary local gates.",
+      "T3 (validity hypothesis): any scalar relaxation used for C_local_bounds must be a proved lower bound on every realization; cut-set entropy bounds require message/kernel equivalence assumptions and may be invalid for general function computation (Yang 2017 correction); Shannon-type inequalities are incomplete from 4 variables (Zhang-Yeung).",
+      "T4 (unbounded gap transfer): via Appuswamy et al. Theorem IV.7, the min-cut/entropy lower bound can be arbitrarily loose for network computing; translate to the declared deterministic finite-alphabet setting only with explicit rate/block/finite-X hypotheses.",
+      "T5 (bounded exact certificate): exhaustive enumeration for declared caps (e.g. |X|<=4 or <=5) computing exact C_realizable and C_local_bounds, with reproducible integer certificates; no asymptotic claim.",
+      "T6 (complexity, open/conjecture): hardness of exact minimum-cost partition-lattice realization for declared fixed-topology/capacity families; compare Hastad tensor-rank NP-hardness and fixed-template CSP dichotomy without claiming direct implication.",
+      "T7 (strictness/witness theorem): explicit finite network family where local decoupled or scalar relaxation is feasible but global realization is not, and where Delta>0; classify minimal witnesses."
+    ],
+    "genuinely_nontrivial": [
+      "Simultaneous global consistency of partitions on all edges with capacities, source leg restrictions, fanout and output decoding is a finite constraint-satisfaction/optimization problem over Pi(X); its minimum cost and realization counts are nontrivial for |X| large.",
+      "The gap between local scalar relaxations (vertex-wise decoupling, cut/Shannon inequalities, class-count bounds) and exact global partition realizability is real, can be strict on small explicit networks (local_relaxation_gap witness), and can be unbounded for network function computation (Appuswamy Theorem IV.7); Shannon inequalities are incomplete from 4 variables (Zhang-Yeung) and some published cut-set bounds needed correction (Yang 2017).",
+      "Exact complexity classification of minimum-cost partition-lattice CSP for declared topology/capacity families is open in the BRIEF; finite enumeration for small X is bounded-certificate research, not a general theorem.",
+      "A clean exact finite-horizon/bounded-X atlas linking deterministic zero-error partition realization to known cut/footprint bounds (with explicit optimality/separations) could be a usable narrow contribution if it goes beyond special cases of prior art."
+    ],
+    "improved_hypotheses_scope": [
+      "Rename the base object 'finite deterministic acyclic message network' (combinational finite-alphabet circuit/network code) unless explicit sequential time, state and causality are added.",
+      "State the quotient-factorization lemma as a cited classical lemma (Armstrong / quotient universal property / Witsenhausen footprint), not as a discovery.",
+      "Formalize global realizability as a monotone constraint satisfaction problem over Pi(X): for each vertex v, meet_{i in In(v)} pi_i <= pi_e (refinement order), sources constrain pi_I <= pi_e, outputs constrain meet_{i in In(j)} pi_i <= pi_Fj, capacities |pi_e| <= cap_e. Declare Pi(empty)=top universal relation.",
+      "Declare the local relaxation explicitly as a separate object with copies of edge variables, exact cost functional counted once, and a proved map from every global realization to a relaxed object of the same cost; otherwise Delta sign is not guaranteed.",
+      "Separate three regimes: (a) single-source or unlimited capacities (trivial); (b) finite fixed topology and finite X with bounded enumeration (finite certificates); (c) parameterized families as |X|, capacities or topology grow (requires analytic proofs; no finite check promotion).",
+      "State the exact relation to deterministic zero-error network function computation and one-way/multiparty deterministic communication complexity; a two-party single-edge instance is Witsenhausen/Appuswamy footprint size.",
+      "Distinguish exact partition realizability from scalar relaxations (class-count, cut, Shannon entropy, LP/polymatroid) and cite non-Shannon/invalid-cut-bound caveats; do not present the organization gap as a new phenomenon without separating it from known integrality/min-cut gaps.",
+      "Keep tensor restriction/network coding linear theory and cybernetics/behavioral systems as contextual literature, not as special cases unless explicit functors/reductions and hypotheses are given.",
+      "No 'unification' or completed-theory claim; scope as a finite exact deterministic specialization with at most bounded-X classification plus complexity/open problems."
+    ],
+    "missing_literature": [
+      "Network coding/linear solvability: Ahlswede-Cai-Li-Yeung 2000; Li-Yeung-Cai 2003; Dougherty-Freiling-Zeger 2005 (linear insufficiency); Appuswamy et al. 2011 (network computing cut-set bounds, footprint size, unbounded min-cut looseness); Yang 2017 (invalid cut-set bounds and corrected input equivalence relation); Zhang-Yeung 1998 (non-Shannon inequalities).",
+      "Distributed function computation/communication complexity: deterministic one-way protocol = row/rectangle partition; Witsenhausen 1976 characteristic graph; Koulgi et al. 2003 complementary graph entropy; Lovasz 1979 Shannon capacity; Korner 1973 graph entropy; Gacs-Korner 1973 common information.",
+      "Partition bounds/equivalent relations: Birkhoff lattice theory (via nLab); Pi_3 = M_3 non-distributive and Pi_4 contains N_5 non-modular (our exact check); entropy/polymatroid relaxations of partition profiles are incomplete.",
+      "Database dependencies/data exchange: Armstrong 1974 full families/saturated sets/integer realization; Fagin-Kolaitis-Popa 2005 universal solutions and cores (homomorphic minimality, NP-hard core/join minimization).",
+      "Finite-state realization/automata minimization: Moore 1956 indistinguishability/isomorphism; Nerode 1958 residual quotient; coalgebraic bisimulation quotients (Rutten 2000).",
+      "Behavioral systems theory: Willems 2007 behavior = set of trajectories, interconnection = variable sharing, tearing-zooming-linking; latent variables and elimination.",
+      "Categorical systems theory/operads: Fong 2015 decorated cospans; Spivak 2022/2025 Poly structures; operads as arity/composition patterns (May 1972; Leinster 2004) - compositional syntax, not a solution theorem for partition constraints.",
+      "Cybernetics: Ashby 1956/1958 law of requisite variety; Conant-Ashby 1970 good regulator theorem; concepts of constraint and variety as logarithmic class counts.",
+      "Circuit complexity/CSP: Zhuk 2017 and Bulatov 2017 CSP dichotomy for fixed finite templates; Hastad 1990 tensor rank NP-completeness over finite fields/NP-hard over Q; note Pi(X) template grows with |X| so dichotomy theorems do not automatically yield tractability for the BRIEF's varying template.",
+      "Tensor networks/restriction: Christandl-Vrana-Zuiddam asymptotic restriction/spectral points (JAMS 2023); graph tensors/tensor network contraction are linear/algebraic leg maps, not arbitrary finite deterministic edge maps; overlap is only 'factorization with resource bounds' at high abstraction.",
+      "Information-flow lattices: Denning 1976 lattice model of secure information flow (security classes with join/meet); similar lattice vocabulary, different semantics (permission relation, not realizability of edge partitions)."
+    ],
+    "verdict": "The BRIEF's local kernel-compatibility construction is a classical finite quotient-factorization/partition-implication model (Armstrong functional dependencies; surjection factorization preorder; Witsenhausen/Appuswamy one-way footprint; deterministic zero-error side information). Its global realization is a monotone constraint problem over the partition lattice Pi(X) coupled to cardinality capacities, i.e. deterministic zero-error network coding for function computation with arbitrary local gates. The organization gap is the known relaxation gap between scalar cut/Shannon bounds and exact network computing capacity (can be unbounded). No theorem in the BRIEF unifies network coding, tensor restriction, cybernetics or behavioral systems; those overlaps are analogies/instances requiring extra hypotheses, not consequences of the base model."
+  },
+  "definitions": {
+    "caps": {
+      "X_size_checks": "<=4",
+      "binary_2x2_communication_matrices": 16,
+      "no_floats_rng_clock": true,
+      "partition_lattices": [
+        3,
+        4
+      ]
+    },
+    "exact_arithmetic": "int/bool/finite-set partitions only; no floats, RNG, clock, third-party or sibling imports",
+    "lane_scope": "primary-source and adversarial audit of ROUND19_BRIEF foundational construction",
+    "quote_hash_convention": "sha256 over declared ASCII transcription string (not remote PDF bytes)",
+    "record_hash_convention": "sha256 over canonical sorted JSON of source record excluding record_sha256"
+  },
+  "fetch_records": [
+    {
+      "note": "Armstrong 1974 full text",
+      "response_id": "my1j17frqea8ws",
+      "status": "fetched_primary_pdf",
+      "url": "https://apollo.inf.upol.cz/~urbanec/teaching/2021/data2/files/armstrong.pdf"
+    },
+    {
+      "note": "Zhang-Yeung 1998 full text",
+      "response_id": "my1j16mc24va79",
+      "status": "fetched_primary_pdf",
+      "url": "https://www.cs.cornell.edu/courses/cs783/2007fa/papers/ZYnonShannon.pdf"
+    },
+    {
+      "note": "Appuswamy et al. 2011 full text",
+      "response_id": "my1j176fox56ee",
+      "status": "fetched_primary_pdf",
+      "url": "https://web.eng.ucsd.edu/~massimo/Papers_files/networkcodingforcomp2001.pdf"
+    },
+    {
+      "note": "Ashby 1958 full text",
+      "response_id": "my1j1bby1g7227",
+      "status": "fetched_primary_pdf",
+      "url": "https://pespmc1.vub.ac.be/books/AshbyReqVar.pdf"
+    },
+    {
+      "note": "Conant-Ashby 1970 full text",
+      "response_id": "my1j1af7q7lj7f",
+      "status": "fetched_primary_pdf",
+      "url": "https://firstlaw.wordpress.com/wp-content/uploads/2011/10/goodregulator.pdf"
+    },
+    {
+      "note": "Lovasz 1979 full text",
+      "response_id": "my1j1aj67isegv",
+      "status": "fetched_primary_pdf",
+      "url": "https://people.orie.cornell.edu/miketodd/orie6327/lovshannon.pdf"
+    },
+    {
+      "note": "Gacs-Korner 1973 PDF extracted with no text",
+      "response_id": "my1j1b2afb9r54",
+      "status": "fetched_pdf_empty_text",
+      "url": "https://cs-web.bu.edu/faculty/gacs/papers/commoninf.pdf"
+    },
+    {
+      "note": "Hastad 1990 full text",
+      "response_id": "my1j1bp9hsugen",
+      "status": "fetched_primary_pdf",
+      "url": "https://www.cs.cornell.edu/courses/cs6241/2019sp/readings/Hastad-1990-rank.pdf"
+    },
+    {
+      "note": "Yang 2017 arXiv v3 abstract",
+      "response_id": "my1j1bgntrmqp3",
+      "status": "fetched_primary_abs",
+      "url": "https://arxiv.org/abs/1501.01084"
+    },
+    {
+      "note": "Willems 2007 full text",
+      "response_id": "my1j1k376m9au2",
+      "status": "fetched_primary_pdf",
+      "url": "https://homes.esat.kuleuven.be/~sistawww/smc/jwillems/Articles/JournalArticles/2007.1.pdf"
+    },
+    {
+      "note": "Rutten 2000 full text",
+      "response_id": "my1j1j1rul1lcv",
+      "status": "fetched_primary_pdf",
+      "url": "https://fldit-www.cs.tu-dortmund.de/~peter/Rutten/UniversalCoalgebra.pdf"
+    },
+    {
+      "note": "Moore 1956 chapter text",
+      "response_id": "my1j2h6inb875h",
+      "status": "fetched_primary_pdf",
+      "url": "https://www.cs.cmu.edu/~cdm/resources/Moore1956-gedanken-experiments.pdf"
+    },
+    {
+      "note": "Denning 1976 full text",
+      "response_id": "my1j2hycrjok96",
+      "status": "fetched_primary_pdf",
+      "url": "https://courses.cs.vt.edu/cs5204/fall11-kafura/Papers/Security/Lattice-Model-Denning.pdf"
+    },
+    {
+      "note": "Fagin-Kolaitis-Popa TODS 2005 full text",
+      "response_id": "my1j2ih6iba41g",
+      "status": "fetched_primary_pdf",
+      "url": "https://www.cs.ucdavis.edu/~green/courses/ecs289f-w10/p174-fagin.pdf"
+    },
+    {
+      "note": "Ahlswede et al. 2000 full text",
+      "response_id": "my1j38l4lzdksi",
+      "status": "fetched_primary_pdf",
+      "url": "https://web.mit.edu/~6.962/www/www_fall_2000/wsyoon/netflow.pdf"
+    },
+    {
+      "note": "Li-Yeung-Cai 2003 full text",
+      "response_id": "my1j38y48e8amg",
+      "status": "fetched_primary_pdf",
+      "url": "https://pdos.csail.mit.edu/archive/decouto/papers/li03.pdf"
+    },
+    {
+      "note": "Koulgi et al. 2003 full text",
+      "response_id": "my1j391f2gq89f",
+      "status": "fetched_primary_pdf",
+      "url": "https://scl.ece.ucsb.edu/sites/default/files/publications/d03_3_0.pdf"
+    },
+    {
+      "note": "Christandl-Vrana-Zuiddam arXiv v3 abstract",
+      "response_id": "my1j39d8jlaxkv",
+      "status": "fetched_primary_abs",
+      "url": "https://arxiv.org/abs/1709.07851"
+    },
+    {
+      "note": "Spivak Poly reference abstract",
+      "response_id": "my1j39gfccd97q",
+      "status": "fetched_primary_abs",
+      "url": "https://arxiv.org/abs/2202.00534"
+    },
+    {
+      "note": "nLab partition page",
+      "response_id": "my1j3akr6nw907",
+      "status": "fetched_primary_html",
+      "url": "https://ncatlab.org/nlab/show/partition"
+    },
+    {
+      "note": "Fong decorated cospans abstract",
+      "response_id": "my1j431alq9xay",
+      "status": "fetched_primary_abs",
+      "url": "https://arxiv.org/abs/1502.00872"
+    },
+    {
+      "note": "Zhuk CSP dichotomy abstract",
+      "response_id": "my1j434omecqu3",
+      "status": "fetched_primary_abs",
+      "url": "https://arxiv.org/abs/1704.01914"
+    },
+    {
+      "note": "search-background fetches; primary fetches above used for quotes",
+      "response_id": "my1izvijg0cnrm",
+      "status": "background_batch_partial",
+      "url": "multiple"
+    },
+    {
+      "note": "search-background fetches",
+      "response_id": "my1j03dsdp8vz8",
+      "status": "background_batch_partial",
+      "url": "multiple"
+    },
+    {
+      "note": "search-background fetches",
+      "response_id": "my1izxkdygf00d",
+      "status": "background_batch_partial",
+      "url": "multiple"
+    },
+    {
+      "note": "search-background fetches",
+      "response_id": "my1j1sf9xm0vyw",
+      "status": "background_batch_partial",
+      "url": "multiple"
+    },
+    {
+      "note": "search-background fetches",
+      "response_id": "my1j1q98ojjxzs",
+      "status": "background_batch_partial",
+      "url": "multiple"
+    },
+    {
+      "note": "search-background fetches",
+      "response_id": "my1j1r4gon6xd3",
+      "status": "background_batch_partial",
+      "url": "multiple"
+    },
+    {
+      "note": "Dougherty-Freiling-Zeger PDF fetch failed",
+      "response_id": "failed_citeseerx_dfe",
+      "status": "failed_http_404",
+      "url": "https://citeseerx.ist.psu.edu/document?doi=3ef457417c3e3d659b23f6635fd506b6f3c0a8bb&repid=rep1&type=pdf"
+    },
+    {
+      "note": "TAC abstract page fetch failed; arXiv abstract used",
+      "response_id": "failed_tac_fong",
+      "status": "fetch_failed",
+      "url": "https://www.tac.mta.ca/tac/volumes/30/33/30-33abs.html"
+    },
+    {
+      "note": "Bulatov PDF fetch aborted; metadata only",
+      "response_id": "failed_bulatov",
+      "status": "fetch_aborted",
+      "url": "https://www.cs.sfu.ca/~abulatov/papers/focs17.pdf"
+    }
+  ],
+  "lane": "round19_prior_art",
+  "novelty_verdicts": [
+    {
+      "basis": [
+        "ARMSTRONG74",
+        "NLAB_PARTITION",
+        "APPUSWAMY11",
+        "checks factorization_through_kernel/kernel_tuple_is_meet"
+      ],
+      "id": "NV-01",
+      "target": "BRIEF local vertex condition ker(intersection) subset ker(out)",
+      "verdict": "classical_restatement"
+    },
+    {
+      "basis": [
+        "quotient factorization",
+        "APPUSWAMY11 Remark I.6",
+        "check source_multi_leg_meet"
+      ],
+      "id": "NV-02",
+      "target": "BRIEF source/output kernel constraints",
+      "verdict": "classical_restatement"
+    },
+    {
+      "basis": [
+        "WITSENHAUSEN76",
+        "KOULGI03",
+        "APPUSWAMY11",
+        "check one_way_communication_rows"
+      ],
+      "id": "NV-03",
+      "target": "two-party single-edge realization = deterministic one-way complexity / footprint",
+      "verdict": "prior"
+    },
+    {
+      "basis": [
+        "APPUSWAMY11 Definitions I.1-I.5",
+        "AHLSWEDE00",
+        "LI_YEUNG_CAI03",
+        "deterministic special case of network coding for computing"
+      ],
+      "id": "NV-04",
+      "target": "BRIEF global realization and capacities",
+      "verdict": "prior_framework_special_case"
+    },
+    {
+      "basis": [
+        "APPUSWAMY11 Theorem IV.7 (unbounded min-cut looseness)",
+        "DOUGHERTY_FREILING_ZEGER05",
+        "YANG17_CUTSET",
+        "ZHANG_YEUNG98"
+      ],
+      "id": "NV-05",
+      "target": "BRIEF organization gap as new phenomenon",
+      "verdict": "prior_phenomenon"
+    },
+    {
+      "basis": [
+        "NLAB_PARTITION/Birkhoff",
+        "checks partition_lattice_m3_n5/class_counts_not_sufficient/scalar_rank_relaxation_unsound"
+      ],
+      "id": "NV-06",
+      "target": "partition lattice / class-count relaxation structure",
+      "verdict": "classical_mathematics"
+    },
+    {
+      "basis": [
+        "ARMSTRONG74",
+        "FAGIN_KOLAITIS_POPA05"
+      ],
+      "id": "NV-07",
+      "target": "database dependency overlap",
+      "verdict": "prior"
+    },
+    {
+      "basis": [
+        "MOORE56",
+        "NERODE58",
+        "WILLEMS07",
+        "RUTTEN00",
+        "FONG15",
+        "SPIVAK_POLY22"
+      ],
+      "id": "NV-08",
+      "target": "finite-state/behavioral/categorical overlap",
+      "verdict": "qualified_analogy_only"
+    },
+    {
+      "basis": [
+        "ASHBY58",
+        "CONANT_ASHBY70"
+      ],
+      "id": "NV-09",
+      "target": "cybernetic requisite variety/good regulator overlap",
+      "verdict": "prior_analogy_not_instance"
+    },
+    {
+      "basis": [
+        "CVZ18",
+        "HASTAD90"
+      ],
+      "id": "NV-10",
+      "target": "tensor restriction/rank overlap",
+      "verdict": "qualified_analogy_only"
+    },
+    {
+      "basis": [
+        "ZHUK17",
+        "BULATOV17",
+        "HASTAD90"
+      ],
+      "id": "NV-11",
+      "target": "CSP/complexity overlap",
+      "verdict": "qualified_scope"
+    },
+    {
+      "basis": [
+        "exact finite partition-lattice optimization atlas with declared caps/relaxations/witnesses; no broad priority claim"
+      ],
+      "id": "NV-12",
+      "target": "narrow possible contribution of programme",
+      "verdict": "bounded_no_prior_match_in_executed_searches"
+    }
+  ],
+  "open_ledger": [
+    "Exact complexity class of minimum-cost partition-lattice realization over declared topology/capacity families is open; no polynomial algorithm or hardness proof certified in this lane.",
+    "Unbounded-gap transfer from Appuswamy et al. Theorem IV.7 to the BRIEF's exact finite-alphabet deterministic model with explicit capacities is not formally proved here; requires a block/rate-to-finite-X translation.",
+    "Whether a clean narrow contribution survives (bounded-exact atlas + witness classification + complexity separation) requires coordinator/lane choice; no broad priority claim.",
+    "Primary texts of DFE 2005, Bulatov 2017, Witsenhausen 1976, Korner 1973, Gacs-Korner 1973 were not all fetched as text; theorem numbers from those records require re-fetch.",
+    "Categorical/operadic and tensor-network relations are only audited at abstract level; no functor/reduction theorem is established or refuted beyond scope mismatch.",
+    "Finite checks cover small sets only (|X|<=4, 16 binary 2x2 matrices, Pi_3/Pi_4); they do not certify any asymptotic claim."
+  ],
+  "owner": "round19-prior-art",
+  "prefix": "R19AUD-",
+  "recommendations": [
+    "Revise ROUND19_BRIEF to declare finite set-partition conventions (empty meet = top), exact capacity/cost accounting, fanout/copy charging, boundary resource charging, fixed vs optimized topology, and local-gate restrictions.",
+    "Reframe the programme from 'Theory of Necessary Organization' unification to a declared finite deterministic specialization: minimum-cost deterministic zero-error message networks over Pi(X), with explicit relation to network computing/one-way communication/footprint.",
+    "Add a mandatory prior-art paragraph/ledger to the final manuscript citing Armstrong 1974, Witsenhausen 1976, Korner 1973, Lovasz 1979, Gacs-Korner 1973, Koulgi et al. 2003, Ahlswede et al. 2000, Li-Yeung-Cai 2003, Appuswamy et al. 2011, Yang 2017, Zhang-Yeung 1998, Dougherty-Freiling-Zeger 2005, Moore 1956, Willems 2007, Rutten 2000, Ashby 1958, Conant-Ashby 1970, Denning 1976, Fagin-Kolaitis-Popa 2005, CVZ 2023, Hastad 1990.",
+    "Define the local relaxation via a restriction map preserving declared cost; prove every global realization gives a relaxed feasible object of equal cost; state Delta only after that proof.",
+    "Separate exact partition realizability from scalar class-count/cut/Shannon/polymatroid bounds; include exact finite counterexamples (M_3/N_5, class-count/meet witness, scalar inequality witness) in the manuscript.",
+    "State three scope tiers (trivial single-source/unlimited; bounded finite exact enumeration; asymptotic families requiring analytic proofs) and forbid promotion of finite checks.",
+    "For first theorems, designate T1-T2 as classical/folklore-with-proof, T3-T4 as prior-literature transfer under explicit hypotheses, T5 as bounded exact certificate, T6 complexity as open/conjecture, T7 witness classification as narrow candidate contribution.",
+    "Rename 'spacetime network' or add explicit sequential time/state/feedback semantics before comparing to CA spacetime, automata minimization or behavioral systems.",
+    "Add Gacs-Korner common information, graph entropy and Witsenhausen footprint to the model vocabulary; map deterministic joins/meets exactly.",
+    "Keep cybernetics/good regulator as motivation/constraint analogy only; do not claim regulation/agency or a good-regulator theorem from the finite partition model.",
+    "Keep tensor restriction/network coding linear theory as contextual prior art; if a reduction is claimed, specify linear/algebraic structures on edge alphabets and prove direction/hypotheses.",
+    "Coordinator must re-fetch DFE 2005, Bulatov 2017, Witsenhausen 1976, Korner 1973 and Gacs-Korner 1973 primary texts before promoting exact theorem numbers from this lane's secondary records."
+  ],
+  "reconciliation": {
+    "brief_has_empty_intersection_rule": false,
+    "brief_has_prior_art_citations_in_marker_scan": false,
+    "brief_marker_counts": {
+      "Ahlswede": 0,
+      "Appuswamy": 0,
+      "Armstrong": 0,
+      "Ashby": 0,
+      "Gacs": 0,
+      "Hastad": 0,
+      "Korner": 0,
+      "Lovasz": 0,
+      "Moore": 0,
+      "Myhill": 0,
+      "Nerode": 0,
+      "Willems": 0,
+      "Witsenhausen": 0,
+      "Yeung": 0,
+      "Zhang": 0,
+      "empty intersection": 0,
+      "network coding": 0,
+      "partition lattice": 0
+    },
+    "brief_mentions_copy_and_capacity": true,
+    "manuscript_mentions_partition_or_ker": true,
+    "note": "Read-only snapshot at this worktree commit; root docs are coordinator-owned and not edited in this lane.",
+    "root_files": [
+      {
+        "bytes": 6130,
+        "path": "ROUND19_BRIEF.md",
+        "sha256": "cd55fed8fcbd85da14a13d349b81b415ba4927f2ed5dce3d11ddb1960eae3a8c"
+      },
+      {
+        "bytes": 66339,
+        "path": "manuscript_cellular_spacetime.md",
+        "sha256": "b5886866d745d297fcb1a913588c36516f614891f23cd7f71cb12a83604458ed"
+      },
+      {
+        "bytes": 39641,
+        "path": "README.md",
+        "sha256": "05590ad42373a97401f4aafd0ec0ec08ce5e4a52a04dd6b4911a5516879039f1"
+      },
+      {
+        "bytes": 119579,
+        "path": "GOAL_SPEC.md",
+        "sha256": "b0adec448bcee222de1f4ec5b648264df24f4f402350483e25c2eed85e38e286"
+      },
+      {
+        "bytes": 47637,
+        "path": "STATUS.md",
+        "sha256": "0178b8b03ca4e25b1539266a53d44254cce5ca244559dde7ec4cce42c95f5dab"
+      }
+    ]
+  },
+  "residual_risks": [
+    "Some quote transcriptions are ASCII paraphrases/OCR-normalized, not remote byte hashes; hashes bind declared strings only.",
+    "Residual risk that older graph-entropy/Witsenhausen theorem numbers or Gacs-Korner terminology differ from secondary summaries; re-fetch before final manuscript citation.",
+    "Search-bounded absence of prior match for the narrow atlas is not proof of novelty; other literatures (e.g. secret sharing/polymatroid network coding, index coding) may overlap further.",
+    "Cost-accounting conventions in the BRIEF remain ambiguous until coordinator revision; different conventions yield different Delta signs.",
+    "BRIEF's mention of 'unification' is not formal; our audit rejects formal unification claims but does not exhaustively prove no future reduction exists.",
+    "Root docs/manifests are coordinator-owned; this lane does not register itself in tools/build_claims.py, tools/reproduce.sh or tools/verify_manifests.py."
+  ],
+  "round": 19,
+  "sources": [
+    {
+      "authors": [
+        "William W. Armstrong"
+      ],
+      "caveats": "OCR transcription; set symbols transliterated to ASCII.",
+      "doi": "none-reported (IFIP proceedings 1974)",
+      "fetch_status": "fetched_primary_pdf",
+      "id": "ARMSTRONG74",
+      "quotes": [
+        {
+          "key": "dependency_definition",
+          "sha256": "cfb1608fb95f09dd7a6fb1c7df3840864ef1158d7980c05e19cfe1c264b6c7f0",
+          "text": "If R is a relationship, we say that the dependency (A,B) holds in R iff for all f1,f2 in R f1|A=f2|A implies f1|B=f2|B."
+        },
+        {
+          "key": "theorem1",
+          "sha256": "4aca3c2102b4c3867073c81e06b0b025ae9ab3392dc4a37842e2a7f1f53c2570",
+          "text": "Theorem 1: The dependency structure of any relationship R is a full family of dependencies."
+        },
+        {
+          "key": "theorem5",
+          "sha256": "39aebab176ced7eca7163abd8d89abf38e9543080a2a835d0ba0cb72ae938597",
+          "text": "Theorem 5: Let F be any full family of dependencies over alpha. Then there exists a relationship R over alpha with integer domains such that F is equal to the dependency structure F_R of R."
+        }
+      ],
+      "record_sha256": "1f7cad72ace37419cd0f08187f18dcc3a5e66e0943f1e1ad89aff93621385603",
+      "response_ids": [
+        "my1j17frqea8ws"
+      ],
+      "theorem_labels": [
+        "Section 3 dependency definition",
+        "Section 4 axioms (S1)-(S4)",
+        "Theorem 1",
+        "Theorem 3",
+        "Theorem 5"
+      ],
+      "title": "Dependency Structures of Data Base Relationships",
+      "url": "https://apollo.inf.upol.cz/~urbanec/teaching/2021/data2/files/armstrong.pdf",
+      "venue": "Information Processing 74 (IFIP Congress), North-Holland, pp. 580-583",
+      "version": "IFIP 1974 proceedings text (4-page PDF)",
+      "year": 1974
+    },
+    {
+      "authors": [
+        "nLab contributors (citing Garrett Birkhoff, Lattice Theory, AMS)"
+      ],
+      "caveats": "Secondary/encyclopedic statement of Birkhoff lattice facts; our own finite check verifies M_3 and N_5.",
+      "doi": "none (web encyclopedia)",
+      "fetch_status": "fetched_primary_html",
+      "id": "NLAB_PARTITION",
+      "quotes": [
+        {
+          "key": "bijection",
+          "sha256": "e7239d10016fde5f72d0524dc5d7aba434fecd6f92bd55a283899586c195e641",
+          "text": "Partitions of S are in bijective correspondence with equivalence relations on S; a partition is precisely a collection of equivalence classes. Refinement corresponds to implication between relations."
+        },
+        {
+          "key": "factorization",
+          "sha256": "7d944dfa709df8a37ea7ca2d9043d9280bbc561ab7c3d1852c4cb40e389c4007",
+          "text": "there is a natural preorder on surjections defined by taking f <= g just in case there exists a (necessarily unique) h such that g = h o f."
+        },
+        {
+          "key": "lattice",
+          "sha256": "563e7a537c8c86b8873de089d7a096b2fe44d4d34d13768e9d17b67311a793be",
+          "text": "the meet of two equivalence relations pi and rho on S is the equivalence relation pi meet rho defined by x (pi meet rho) y iff x pi y and x rho y; the join of two equivalence relations pi and rho on S is the meet of all equivalence relations sigma such that pi subseteq sigma and rho subseteq sigma"
+        }
+      ],
+      "record_sha256": "1f6e8300c7ab68c908b88d4446a620fe56b10be9821463398dbea17cc46aec15",
+      "response_ids": [
+        "my1j3akr6nw907"
+      ],
+      "theorem_labels": [
+        "lattice of partitions of a finite set",
+        "refinement definition",
+        "surjection factorization preorder"
+      ],
+      "title": "Partition",
+      "url": "https://ncatlab.org/nlab/show/partition",
+      "venue": "nLab online encyclopedia",
+      "version": "last revised 2026-02-09",
+      "year": 2026
+    },
+    {
+      "authors": [
+        "Edward F. Moore"
+      ],
+      "caveats": "Fetched OCR slice covers Theorems 1-2 and definitions; later theorem numbers not cited from this fetch.",
+      "doi": "10.1515/9781400882618-006",
+      "fetch_status": "fetched_primary_pdf",
+      "id": "MOORE56",
+      "quotes": [
+        {
+          "key": "indistinguishable",
+          "sha256": "8f0da93d5cc44bc2309d673f9a6ef88820d8575e549f580390a4cd7bf4f6f2d6",
+          "text": "A state q_i of a machine S will be said to be indistinguishable from a state q_j of S if and only if every experiment performed on S starting in state q_i produces the same outcome as it would starting in state q_j."
+        },
+        {
+          "key": "isomorphic",
+          "sha256": "86ea86a1723ea6052da6e9b917a3241b3f8f924646b8cd0ef8ebd084801ac45c",
+          "text": "Two machines, S and T, will be said to be isomorphic if the table describing S can be obtained from the table describing T by substituting new names for the states wherever they occur as either the arguments or the entries of the table."
+        }
+      ],
+      "record_sha256": "b303635412ea6e948d1fdc9ea8cd463fb3fcd25977b84c026b61f6f8320c42d3",
+      "response_ids": [
+        "my1j2h6inb875h"
+      ],
+      "theorem_labels": [
+        "indistinguishability definition",
+        "isomorphism definition",
+        "Theorem 1",
+        "Theorem 2"
+      ],
+      "title": "Gedanken-experiments on Sequential Machines",
+      "url": "https://www.cs.cmu.edu/~cdm/resources/Moore1956-gedanken-experiments.pdf",
+      "venue": "Automata Studies (AM-34), Princeton University Press, pp. 129-154",
+      "version": "JSTOR stable PDF of Automata Studies chapter",
+      "year": 1956
+    },
+    {
+      "authors": [
+        "Anil Nerode"
+      ],
+      "caveats": "Only metadata fetched; standard Myhill-Nerode content not quoted as primary text.",
+      "doi": "10.1090/S0002-9939-1958-0135681-9",
+      "fetch_status": "search_metadata_only",
+      "id": "NERODE58",
+      "quotes": [
+        {
+          "basis": "bibliographic metadata transcription",
+          "key": "bib",
+          "sha256": "58a89c97ddfe8a5cb46ee57ac938ba0a86342ed67592434fa955840de7928797",
+          "text": "Anil Nerode, Linear Automaton Transformations, Proceedings of the American Mathematical Society 9, no. 4 (1958): 541-544."
+        }
+      ],
+      "record_sha256": "38b15deb77dbf16973aa496c0eb925a2a6d037e8781e0249581d2704e63f5d7d",
+      "response_ids": [
+        "my1j1sf9qc3aos"
+      ],
+      "theorem_labels": [
+        "bibliographic record only; residual equivalence theorem not fetched"
+      ],
+      "title": "Linear Automaton Transformations",
+      "url": "https://doi.org/10.1090/S0002-9939-1958-0135681-9",
+      "venue": "Proceedings of the American Mathematical Society 9(4):541-544",
+      "version": "bibliographic metadata via search; original PDF not fetched",
+      "year": 1958
+    },
+    {
+      "authors": [
+        "Jan C. Willems"
+      ],
+      "caveats": "OCR transcription.",
+      "doi": "10.1109/MCS.2007.906923",
+      "fetch_status": "fetched_primary_pdf",
+      "id": "WILLEMS07",
+      "quotes": [
+        {
+          "key": "behavior",
+          "sha256": "10e8cc6cc101572e52558c6d0fe8d9e4a23cd9cc59b9699084090b42af21010c",
+          "text": "The notion of a behavior as a model treats all of the system variables on an equal footing."
+        },
+        {
+          "key": "variable_sharing",
+          "sha256": "69e1f1465cab95119c64369c5ee090445e73e5f711f45ceb2a92e855184c5887",
+          "text": "Interconnection, as we shall see, results in variable sharing, not in output-to-input assignment."
+        },
+        {
+          "key": "tearing",
+          "sha256": "1fedf6293353f9143a71d587719bce149d0b4b256a8bab63240b8c5a581a16d9",
+          "text": "Tearing refers to viewing a system as an interconnection of subsystems. Zooming refers to modeling the subsystems. Linking refers to modeling the interconnections among the subsystems."
+        }
+      ],
+      "record_sha256": "205f285d2ef90f8c2e08283064b665bc3e45ee41a6044f08faea231083483dbf",
+      "response_ids": [
+        "my1j1k376m9au2"
+      ],
+      "theorem_labels": [
+        "definition of behavior",
+        "tearing-zooming-linking",
+        "variable sharing"
+      ],
+      "title": "The Behavioral Approach to Open and Interconnected Systems",
+      "url": "https://homes.esat.kuleuven.be/~sistawww/smc/jwillems/Articles/JournalArticles/2007.1.pdf",
+      "venue": "IEEE Control Systems Magazine 27(6):46-99",
+      "version": "author-hosted PDF, December 2007",
+      "year": 2007
+    },
+    {
+      "authors": [
+        "Jan J. M. M. Rutten"
+      ],
+      "caveats": "OCR transcription; Greek letters ASCII transliterated.",
+      "doi": "10.1016/S0304-3975(00)00056-6",
+      "fetch_status": "fetched_primary_pdf",
+      "id": "RUTTEN00",
+      "quotes": [
+        {
+          "key": "coalgebra_automata",
+          "sha256": "80771fcb80efdd66a21880d7f8c4ae209d9cbf5b41177de16f246c7b917906ac",
+          "text": "Coalgebras are also suitable for the description of the dynamics of systems such as deterministic automata"
+        },
+        {
+          "key": "correspondence",
+          "sha256": "82bd32e09759fd7e2f2ba435daee0d19798187f96652e0ce74c7c77908d060d4",
+          "text": "the three basic notions of universal algebra: algebra, homomorphism of algebras, and congruence, turn out to correspond to coalgebra, homomorphism of coalgebras, and bisimulation, respectively."
+        },
+        {
+          "key": "homomorphism",
+          "sha256": "840ab5ae96fb91b9f128486b8a93bad8950e0693206794d185d3f94ce00d0266",
+          "text": "A function f : S -> T is a homomorphism of F-systems, or F-homomorphism, if F(f) o sigma_S = sigma_T o f"
+        }
+      ],
+      "record_sha256": "cb8f619bd787b076e547f496c6256c0c752ed9c66e7265ab069d844b1f7c216f",
+      "response_ids": [
+        "my1j1j1rul1lcv"
+      ],
+      "theorem_labels": [
+        "Section 1 correspondence table",
+        "Section 2 definitions",
+        "Theorem 2.5"
+      ],
+      "title": "Universal coalgebra: a theory of systems",
+      "url": "https://fldit-www.cs.tu-dortmund.de/~peter/Rutten/UniversalCoalgebra.pdf",
+      "venue": "Theoretical Computer Science 249(1):3-80",
+      "version": "author-hosted PDF, PII S0304-3975(00)00056-6",
+      "year": 2000
+    },
+    {
+      "authors": [
+        "W. Ross Ashby"
+      ],
+      "caveats": "Web reprint transcription of 1958 article.",
+      "doi": "none-reported (1958 journal)",
+      "fetch_status": "fetched_primary_pdf",
+      "id": "ASHBY58",
+      "quotes": [
+        {
+          "key": "requisite",
+          "sha256": "b5d76a7d51d17a9f05487de18860c09abfb33f4f11ccc26e86aa6c126ff7d8f3",
+          "text": "If the varieties are measured logarithmically, this means that if the varieties of D, R, and actual outcomes are respectively Vd, Vr, and Vo then the minimal value of Vo is Vd - Vr. If now Vd is given, Vo's minimum can be lessened only by a corresponding increase in Vr. This is the law of requisite variety."
+        },
+        {
+          "key": "eq2",
+          "sha256": "708f8abe1cb1c6d6a814ad81c14fe18baebedf05ab7803fd3cdf23396f5aeafd",
+          "text": "H(E) >= H(D) + Hd(R) - H(R)"
+        }
+      ],
+      "record_sha256": "e1eba7e5c4773c600bf1dc16a91449c4af979a225bc800ae8c4f0e4fc6b1f301",
+      "response_ids": [
+        "my1j1bby1g7227"
+      ],
+      "theorem_labels": [
+        "law of requisite variety",
+        "Eq. (2)"
+      ],
+      "title": "Requisite variety and its implications for the control of complex systems",
+      "url": "https://pespmc1.vub.ac.be/books/AshbyReqVar.pdf",
+      "venue": "Cybernetica 1(2):83-99",
+      "version": "Principia Cybernetica web reprint PDF",
+      "year": 1958
+    },
+    {
+      "authors": [
+        "Roger C. Conant",
+        "W. Ross Ashby"
+      ],
+      "caveats": "OCR transcription; math symbols ASCII transliterated.",
+      "doi": "10.1080/00207727008920220",
+      "fetch_status": "fetched_primary_pdf",
+      "id": "CONANT_ASHBY70",
+      "quotes": [
+        {
+          "key": "theorem",
+          "sha256": "808c1f2b6f1193a9249f5941ec4a7c10233c86db08dd91e0b90f76741b2725da",
+          "text": "Theorem: The simplest optimal regulator R of a reguland S produces events R which are related to the events S by a mapping h : S -> R."
+        },
+        {
+          "key": "lemma",
+          "sha256": "b810cd34d00f3dfc3c9a84b526b713a4b75e30fa92474efd49cdfd788aaa820e",
+          "text": "for every s_j in S, p(R | s_j) is such that all r_i with positive probability map, with s_j under psi to the same z_k in Z."
+        }
+      ],
+      "record_sha256": "0df23a4743b1f13d88a87048e4b203a67aa32a15b5bda4893144e6088b0e2fc1",
+      "response_ids": [
+        "my1j1af7q7lj7f"
+      ],
+      "theorem_labels": [
+        "Theorem",
+        "Lemma"
+      ],
+      "title": "Every good regulator of a system must be a model of that system",
+      "url": "https://firstlaw.wordpress.com/wp-content/uploads/2011/10/goodregulator.pdf",
+      "venue": "International Journal of Systems Science 1(2):89-97",
+      "version": "author-hosted PDF, received 3 June 1970",
+      "year": 1970
+    },
+    {
+      "authors": [
+        "Rudolf Ahlswede",
+        "Ning Cai",
+        "Shuo-Yen Robert Li",
+        "Raymond W. Yeung"
+      ],
+      "caveats": "DOI from standard bibliographic record; PDF text OCR may omit symbols in Theorem 1.",
+      "doi": "10.1109/18.850663",
+      "fetch_status": "fetched_primary_pdf",
+      "id": "AHLSWEDE00",
+      "quotes": [
+        {
+          "key": "abstract",
+          "sha256": "6d1cbe58fc41fbb4b6e4550c13820a9beb2e9c3a1742dc834153dded2272f1cd",
+          "text": "Contrary to one's intuition, our work reveals that it is in general not optimal to regard the information to be multicast as a fluid which can simply be routed or replicated. Rather, by employing coding at the nodes, which we refer to as network coding, bandwidth can in general be saved."
+        },
+        {
+          "key": "theorem1",
+          "sha256": "7a032ee24e4888d314c156bddc2183f46a1d181476e7a450d5deaa5482d040df",
+          "text": "Theorem 1: C = C_bar."
+        }
+      ],
+      "record_sha256": "f88f06a04d33e6833e6224b2d35a97e89e271d29600e034c7c76780eed343350",
+      "response_ids": [
+        "my1j38l4lzdksi"
+      ],
+      "theorem_labels": [
+        "Abstract",
+        "Theorem 1",
+        "Section III"
+      ],
+      "title": "Network Information Flow",
+      "url": "https://web.mit.edu/~6.962/www/www_fall_2000/wsyoon/netflow.pdf",
+      "venue": "IEEE Transactions on Information Theory 46(4):1204-1216",
+      "version": "author-hosted PDF, July 2000",
+      "year": 2000
+    },
+    {
+      "authors": [
+        "Shuo-Yen Robert Li",
+        "Raymond W. Yeung",
+        "Ning Cai"
+      ],
+      "caveats": "OCR transcription.",
+      "doi": "10.1109/TIT.2002.807285",
+      "fetch_status": "fetched_primary_pdf",
+      "id": "LI_YEUNG_CAI03",
+      "quotes": [
+        {
+          "key": "abstract",
+          "sha256": "baae17fda5950abe6f197731e828c8c1839135d4aa4beacf3a31e2475731ac80",
+          "text": "We formulate this multicast problem and prove that linear coding suffices to achieve the optimum, which is the max-flow from the source to each receiving node."
+        },
+        {
+          "key": "law",
+          "sha256": "fb4b47367a91bfc61fdf23c9fd40c868dc369e96316036628562e5e1c3e10bd3",
+          "text": "The law of information flow: The content of any information flowing out of a set of nonsource nodes can be derived from the accumulated information that has flown into the set of nodes."
+        }
+      ],
+      "record_sha256": "168389abd748493e3a23b75a84fde6d37bda50f8bde60f0dc23c6de97278ba4d",
+      "response_ids": [
+        "my1j38y48e8amg"
+      ],
+      "theorem_labels": [
+        "Abstract",
+        "law of information flow",
+        "Proposition 2.3",
+        "Theorem 3.3"
+      ],
+      "title": "Linear Network Coding",
+      "url": "https://pdos.csail.mit.edu/archive/decouto/papers/li03.pdf",
+      "venue": "IEEE Transactions on Information Theory 49(2):371-381",
+      "version": "author-hosted PDF, February 2003",
+      "year": 2003
+    },
+    {
+      "authors": [
+        "Rathinakumar Appuswamy",
+        "Massimo Franceschetti",
+        "Nikhil Karamchandani",
+        "Kenneth Zeger"
+      ],
+      "caveats": "OCR symbols lost; remark quote is ASCII transcription of Remark I.6 with math transliterated.",
+      "doi": "10.1109/TIT.2010.2095070",
+      "fetch_status": "fetched_primary_pdf",
+      "id": "APPUSWAMY11",
+      "quotes": [
+        {
+          "key": "abstract",
+          "sha256": "6f0f0face3b5ce0073b1292902055432456b5d591e962747641963f3306b1f68",
+          "text": "We extend the definition of min-cut to the network computing problem and show that the min-cut is still an upper bound on the maximum achievable rate and is tight for computing (using coding) any target function in multi-edge tree networks. It is also tight for computing linear target functions in any network. We also show that for certain networks and target functions, the computing capacity can be less than an arbitrarily small fraction of the min-cut bound."
+        },
+        {
+          "key": "footprint",
+          "sha256": "8159c672c5af2075c89146343d14523390eb7ab72f6c8f71e739f719937ee332",
+          "text": "We call the footprint size of f with respect to A."
+        },
+        {
+          "key": "remark16",
+          "sha256": "691e892cd53c4840843031ddd28d04e9d45179e839b74f956987cede300fccfd",
+          "text": "Suppose a network has two nodes, X and Y, and both are sources. A single directed edge connects X to Y. Let X generate x and Y generate y. X communicates a function of its input, m(x), to Y so that Y can compute f(x,y). Then for any x, x' such that f(x,y) = f(x',y) for all y, we need m(x)=m(x')."
+        }
+      ],
+      "record_sha256": "32d1e0091482aa7da02d97cda6326a3892bda19e0c07e2b2fbaa498d78eacfec",
+      "response_ids": [
+        "my1j176fox56ee"
+      ],
+      "theorem_labels": [
+        "Definition I.4",
+        "Definition I.5",
+        "Remark I.6",
+        "Theorem II.1",
+        "Theorem III.2",
+        "Theorem III.3",
+        "Theorem IV.7"
+      ],
+      "title": "Network Coding for Computing: Cut-Set Bounds",
+      "url": "https://web.eng.ucsd.edu/~massimo/Papers_files/networkcodingforcomp2001.pdf",
+      "venue": "IEEE Transactions on Information Theory 57(2):1015-1030",
+      "version": "author-hosted PDF, February 2011",
+      "year": 2011
+    },
+    {
+      "authors": [
+        "Shenghao Yang"
+      ],
+      "caveats": "Abstract fetched; full theorem numbers not fetched.",
+      "doi": "10.48550/arXiv.1501.01084",
+      "fetch_status": "fetched_primary_abs",
+      "id": "YANG17_CUTSET",
+      "quotes": [
+        {
+          "key": "abstract",
+          "sha256": "2b8c7123c47cdb9d56ac64f0ab39fcd44fed5414fadaa43461b7c9754fc142a4",
+          "text": "In the papers [1], [2], two cut-set bounds were proposed on the computing rate. However, we show in this paper that these bounds are not valid for general network function computation problems. We analyze the arguments that lead to the invalidity of these bounds and fix the issue with a new cut-set bound, where a new equivalence relation associated with the inputs of the target function is used."
+        }
+      ],
+      "record_sha256": "b8bbf3e0fc961771759a68e98e54ed5a3b4d0984db7eb723a600b88073119d78",
+      "response_ids": [
+        "my1j1bgntrmqp3"
+      ],
+      "theorem_labels": [
+        "Abstract (corrected cut-set bound and new input equivalence relation)"
+      ],
+      "title": "Comments on Cut-Set Bounds on Network Function Computation",
+      "url": "https://arxiv.org/abs/1501.01084",
+      "venue": "arXiv:1501.01084v3 [cs.IT], 16 pages",
+      "version": "arXiv:1501.01084v3 (28 Mar 2017)",
+      "year": 2017
+    },
+    {
+      "authors": [
+        "Zhen Zhang",
+        "Raymond W. Yeung"
+      ],
+      "caveats": "OCR strips formulas; only qualitative statements quoted; DOI from standard bibliographic record.",
+      "doi": "10.1109/18.681318",
+      "fetch_status": "fetched_primary_pdf",
+      "id": "ZHANG_YEUNG98",
+      "quotes": [
+        {
+          "key": "abstract",
+          "sha256": "e10d27f3ba0a14bfb3cf73a5492c2fa5dfdce502149f92aca4b32f3c81561145",
+          "text": "Do these properties fully characterize the entropy function? ... Based on intuition, one may tend to believe that the answer should be yes for any n. The main discovery of this paper is a new information-theoretic inequality involving four discrete random variables which gives a negative answer to this fundamental problem in information theory: Gamma*_n is strictly smaller than Gamma_n whenever n > 3."
+        },
+        {
+          "key": "theorem3",
+          "sha256": "374fbd820946fa699d6afdd6edbf596ed62e448387bbf306031cd251af61dc2b",
+          "text": "Theorem 3: For any four discrete random variables X1, X2, X3, X4 ... Theorem 3 says that ..."
+        }
+      ],
+      "record_sha256": "7eec0282fac906857761299e6f6a741f98708119fed15de5e22b993275004f3d",
+      "response_ids": [
+        "my1j16mc24va79"
+      ],
+      "theorem_labels": [
+        "Theorem 3",
+        "Theorem 4",
+        "Theorem 5",
+        "Theorem 6"
+      ],
+      "title": "On Characterization of Entropy Function via Information Inequalities",
+      "url": "https://www.cs.cornell.edu/courses/cs783/2007fa/papers/ZYnonShannon.pdf",
+      "venue": "IEEE Transactions on Information Theory 44(4):1440-1452",
+      "version": "author-hosted PDF, July 1998",
+      "year": 1998
+    },
+    {
+      "authors": [
+        "Randall Dougherty",
+        "Christopher Freiling",
+        "Kenneth Zeger"
+      ],
+      "caveats": "Do not cite theorem numbers or exact constants from this record until PDF is re-fetched.",
+      "doi": "10.1109/TIT.2005.851744",
+      "fetch_status": "fetch_failed_404_search_only",
+      "id": "DOUGHERTY_FREILING_ZEGER05",
+      "quotes": [
+        {
+          "basis": "search-provider summary; not primary text; primary PDF fetch failed",
+          "key": "secondary_snippet",
+          "sha256": "3883a197ea0ca25fea2057e2034d46291f5d564cbdcd4d1cd663796e1caaec3d",
+          "text": "Their 2005 paper constructs a solvable network that has no linear solution over any finite field, for any vector dimension, and shows the network coding capacity is 10 percent greater than its maximum linear coding capacity."
+        }
+      ],
+      "record_sha256": "6b5368702b69c183e5c600245358d984b4bf9c5759b3c64ad90446f2ba1b159b",
+      "response_ids": [
+        "my1izvij51w62a"
+      ],
+      "theorem_labels": [
+        "abstract claim only (primary theorem numbers not fetched)"
+      ],
+      "title": "Insufficiency of Linear Coding in Network Information Flow",
+      "url": "https://doi.org/10.1109/TIT.2005.851744",
+      "venue": "IEEE Transactions on Information Theory 51(8):2745-2759",
+      "version": "bibliographic and abstract snippet via search; CiteseerX PDF returned HTTP 404",
+      "year": 2005
+    },
+    {
+      "authors": [
+        "Prashant Koulgi",
+        "Ertem Tuncel",
+        "Shankar L. Regunathan",
+        "Kenneth Rose"
+      ],
+      "caveats": "OCR symbols transliterated.",
+      "doi": "10.1109/TIT.2002.806154",
+      "fetch_status": "fetched_primary_pdf",
+      "id": "KOULGI03",
+      "quotes": [
+        {
+          "key": "confusable",
+          "sha256": "1d277abf7bbdb0a8b5a7422db1c06a064264237b2b9c1d998f79bff50175e732",
+          "text": "Distinct x, x' are confusable if there is a y such that p(x,y)>0 and p(x',y)>0. Two confusable letters may not be assigned the same codeword in any valid code. Thus, confusability defines a binary-symmetric relation on the letters of X."
+        },
+        {
+          "key": "witsenhausen",
+          "sha256": "5023d2c0e34e4a486a96c3fe791940898185f595a0e6fab096a3bb766d760e56",
+          "text": "Witsenhausen initiated the investigation of the zero-error side-information problem in [27], where he characterized the side-information structure as a confusability graph defined on the source alphabet."
+        },
+        {
+          "key": "korner",
+          "sha256": "f7649734b9d47ea8b71522cc42a2794d8839d0068c24f973b0eb9c40e097a5a3",
+          "text": "the minimum asymptotic variable-length coding rate for the side-information problem is the complementary graph entropy of the associated graph."
+        }
+      ],
+      "record_sha256": "4493c0e19e51786056bc91791d2c725d8302ee30a1fa45461a5975d058a4cb02",
+      "response_ids": [
+        "my1j391f2gq89f"
+      ],
+      "theorem_labels": [
+        "Introduction (Witsenhausen/Korner attribution)",
+        "Definition 1",
+        "Definition 2",
+        "Definition 5",
+        "Theorem 1"
+      ],
+      "title": "On Zero-Error Source Coding With Decoder Side Information",
+      "url": "https://scl.ece.ucsb.edu/sites/default/files/publications/d03_3_0.pdf",
+      "venue": "IEEE Transactions on Information Theory 49(1):99-115",
+      "version": "author-hosted PDF, January 2003",
+      "year": 2003
+    },
+    {
+      "authors": [
+        "Hans S. Witsenhausen"
+      ],
+      "caveats": "Original article not fetched; DOI not verified.",
+      "doi": "not_retrieved",
+      "fetch_status": "search_metadata_only",
+      "id": "WITSENHAUSEN76",
+      "quotes": [
+        {
+          "basis": "secondary quote from fetched Koulgi et al. 2003; original not fetched",
+          "key": "secondary",
+          "sha256": "a32de1d5da02c4d82357c166fcbd921f6330bbe56d11a5a7eefe5611ef458682",
+          "text": "Witsenhausen [27] captured this confusability relation of the source pair in the characteristic graph G_x."
+        }
+      ],
+      "record_sha256": "9970a87642cc4197fe231ecb141667d212bc10fb38b5cbfdc8c634bf60b4368d",
+      "response_ids": [
+        "my1izxfialskcz"
+      ],
+      "theorem_labels": [
+        "characteristic graph / confusability (secondary attribution)"
+      ],
+      "title": "The zero-error side information problem and chromatic numbers",
+      "url": "https://cir.nii.ac.jp/crid/1360011145655997184",
+      "venue": "IEEE Transactions on Information Theory 22(5):592-593",
+      "version": "metadata via search; original PDF not fetched",
+      "year": 1976
+    },
+    {
+      "authors": [
+        "Janos Korner"
+      ],
+      "caveats": "Original proceedings not fetched; DOI not verified.",
+      "doi": "not_retrieved",
+      "fetch_status": "search_metadata_only",
+      "id": "KORNER73",
+      "quotes": [
+        {
+          "basis": "secondary quote from fetched Koulgi et al. 2003; original not fetched",
+          "key": "secondary",
+          "sha256": "61a5ef576550b4052c841aa05600ac46d3be4e29a42be97ca1af350aaa3aeef6",
+          "text": "Korner derived a formula for the graph entropy in [18], and no formula is currently known for the complementary graph entropy."
+        }
+      ],
+      "record_sha256": "f70f5f9482008778b50ce5f85c6dca5787d11bb96d051f8a0b385a8b18458ec4",
+      "response_ids": [
+        "my1izxfialskcz"
+      ],
+      "theorem_labels": [
+        "graph entropy (secondary attribution)"
+      ],
+      "title": "Coding of an information source having ambiguous alphabet and the entropy of graphs",
+      "url": "https://iris.uniroma1.it/handle/11573/189670",
+      "venue": "Proceedings of the 6th Prague Conference on Information Theory, pp. 411-425",
+      "version": "metadata via search; proceedings PDF not fetched",
+      "year": 1973
+    },
+    {
+      "authors": [
+        "Laszlo Lovasz"
+      ],
+      "caveats": "OCR transcription; DOI from standard bibliographic record.",
+      "doi": "10.1109/TIT.1979.1055985",
+      "fetch_status": "fetched_primary_pdf",
+      "id": "LOVASZ79",
+      "quotes": [
+        {
+          "key": "abstract",
+          "sha256": "4a012e84a01feb60f3ada6b434e24a06676cddd4d4a517a455ce7720d5593e85",
+          "text": "It is proved that the Shannon zero-error capacity of the pentagon is sqrt(5). The method is then generalized to obtain upper bounds on the capacity of an arbitrary graph."
+        },
+        {
+          "key": "definition",
+          "sha256": "cd5f3db5ca94d0f7a30dfd66640b3e8f277d028c8d9bcb9850fdefacd51fc2e1",
+          "text": "Let there be a graph G, whose vertices are letters in an alphabet and in which adjacency means that the letters can be confused. Then the maximum number of one-letter messages which can be sent without danger of confusion is clearly alpha(G), the maximum number of independent points in the graph G."
+        }
+      ],
+      "record_sha256": "69044ef70a793ea9ae03e2415fc6537da480db20e84eb0145bce0fcd432b5eb1",
+      "response_ids": [
+        "my1j1aj67isegv"
+      ],
+      "theorem_labels": [
+        "Abstract",
+        "Theorem 1",
+        "Theorem 2",
+        "Theorem 4",
+        "Theorem 7"
+      ],
+      "title": "On the Shannon Capacity of a Graph",
+      "url": "https://people.orie.cornell.edu/miketodd/orie6327/lovshannon.pdf",
+      "venue": "IEEE Transactions on Information Theory 25(1):1-7",
+      "version": "author-hosted PDF, January 1979",
+      "year": 1979
+    },
+    {
+      "authors": [
+        "Peter Gacs",
+        "Janos Korner"
+      ],
+      "caveats": "Only secondary summary available; do not cite exact theorem numbering.",
+      "doi": "not_retrieved",
+      "fetch_status": "fetched_pdf_empty_text",
+      "id": "GACS_KORNER73",
+      "quotes": [
+        {
+          "basis": "search-provider summary; original PDF text extraction empty",
+          "key": "secondary",
+          "sha256": "50f52350ecc6307c6d70256cb4126be39fce0e1de2358053385592d67ffa932a",
+          "text": "GK common information C_GK(X;Y)=H(U), where U is the largest variable that can be computed exactly from either X or Y."
+        }
+      ],
+      "record_sha256": "0252c2eb70c174a4bb952839984f72e6d585f5a497a97221e5609394c9695bd6",
+      "response_ids": [
+        "my1j1b2afb9r54",
+        "my1izxfialskcz"
+      ],
+      "theorem_labels": [
+        "common information definition (secondary attribution)"
+      ],
+      "title": "Common information is far less than mutual information",
+      "url": "https://cs-web.bu.edu/faculty/gacs/papers/commoninf.pdf",
+      "venue": "Problems of Control and Information Theory 2(2):149-162",
+      "version": "metadata via search; PDF fetched but extracted text empty",
+      "year": 1973
+    },
+    {
+      "authors": [
+        "Matthias Christandl",
+        "Peter Vrana",
+        "Jeroen Zuiddam"
+      ],
+      "caveats": "Abstract fetched; theorem labels from full-text provenance in committed Round-18 source ledger (read as text).",
+      "doi": "10.1090/jams/996",
+      "fetch_status": "fetched_primary_abs",
+      "id": "CVZ18",
+      "quotes": [
+        {
+          "key": "abstract",
+          "sha256": "0ba53e58f68ee94ec52b1e420c14f0ad77d9ab28867b903c502813aa05744041",
+          "text": "The asymptotic restriction problem for tensors is to decide, given tensors s and t, whether the nth tensor power of s can be obtained from the (n+o(n))th tensor power of t by applying linear maps to the tensor legs (this we call restriction), when n goes to infinity."
+        },
+        {
+          "key": "spectral",
+          "sha256": "467a139cde8e2e67dd7c32c6fbde99087f260a79618fa52b012bd06d122725e0",
+          "text": "Essentially, the asymptotic restriction problem for a family of tensors X, closed under direct sum and tensor product, reduces to finding all maps from X to the reals that are monotone under restriction, normalised on diagonal tensors, additive under direct sum and multiplicative under tensor product, which Strassen named spectral points."
+        }
+      ],
+      "record_sha256": "99a76ec4d5c15616af5421509b205018d72bb7d4b743874a74ea3e75d3ef95ac",
+      "response_ids": [
+        "my1j39d8jlaxkv"
+      ],
+      "theorem_labels": [
+        "Abstract",
+        "Theorem 1.1",
+        "Proposition 1.6",
+        "Theorem 3.24"
+      ],
+      "title": "Universal points in the asymptotic spectrum of tensors",
+      "url": "https://arxiv.org/abs/1709.07851",
+      "venue": "J. Amer. Math. Soc. 36(1):31-79 (2023)",
+      "version": "arXiv:1709.07851v3 (26 May 2018)",
+      "year": 2023
+    },
+    {
+      "authors": [
+        "Johan Hastad"
+      ],
+      "caveats": "OCR transcription.",
+      "doi": "10.1016/0196-6774(90)90014-6",
+      "fetch_status": "fetched_primary_pdf",
+      "id": "HASTAD90",
+      "quotes": [
+        {
+          "key": "abstract",
+          "sha256": "4745ecbe4bc59d97a2be4450de37aea070e152e000aef7e25a76b23884bbb937",
+          "text": "We prove that computing the rank of a three-dimensional tensor over any finite field is NP-complete. Over the rational numbers the problem is NP-hard."
+        },
+        {
+          "key": "theorem1",
+          "sha256": "31cd12d3ceccf96e7ad60c74884414d2b2fe0286ff516b8cf56d09d95ed55101",
+          "text": "THEOREM 1. Tensor rank is NP-complete for any finite field and NP-hard for the rational numbers."
+        }
+      ],
+      "record_sha256": "ada59f2c66fd70eece1a3d1c9bfe60fc8222706320ae50fa9a9853d4de226325",
+      "response_ids": [
+        "my1j1bp9hsugen"
+      ],
+      "theorem_labels": [
+        "Theorem 1",
+        "Lemma 2"
+      ],
+      "title": "Tensor Rank Is NP-Complete",
+      "url": "https://www.cs.cornell.edu/courses/cs6241/2019sp/readings/Hastad-1990-rank.pdf",
+      "venue": "Journal of Algorithms 11(4):644-654",
+      "version": "author-hosted PDF, received 22 Nov 1988, accepted 15 Nov 1989",
+      "year": 1990
+    },
+    {
+      "authors": [
+        "Dmitriy Zhuk"
+      ],
+      "caveats": "Abstract fetched; FOCS DOI from standard bibliographic record.",
+      "doi": "10.1109/FOCS.2017.38",
+      "fetch_status": "fetched_primary_abs",
+      "id": "ZHUK17",
+      "quotes": [
+        {
+          "key": "abstract",
+          "sha256": "7054ed6acf108bc62e8ab42d6ac5c62188556ed1ca6876b7d45c8e2b6f78b7b8",
+          "text": "It was conjectured that if a constraint language has a weak near unanimity polymorphism then the corresponding constraint satisfaction problem is tractable, otherwise it is NP-complete. In the paper we present an algorithm that solves Constraint Satisfaction Problem in polynomial time for constraint languages having a weak near unanimity polymorphism, which proves the remaining part of the conjecture."
+        }
+      ],
+      "record_sha256": "37f5b4a61796ade117f04502a5a41937e9f7124ad2802918f7e26dae513b3f50",
+      "response_ids": [
+        "my1j434omecqu3"
+      ],
+      "theorem_labels": [
+        "Abstract"
+      ],
+      "title": "A Proof of the CSP Dichotomy Conjecture",
+      "url": "https://arxiv.org/abs/1704.01914",
+      "venue": "arXiv:1704.01914v11 (final version); FOCS 2017",
+      "version": "arXiv:1704.01914v11 (2 Oct 2020)",
+      "year": 2020
+    },
+    {
+      "authors": [
+        "Andrei A. Bulatov"
+      ],
+      "caveats": "Independent companion to Zhuk 2017; exact theorem numbers not fetched.",
+      "doi": "10.1109/FOCS.2017.37",
+      "fetch_status": "fetch_aborted_search_metadata_only",
+      "id": "BULATOV17",
+      "quotes": [
+        {
+          "basis": "search-provider summary; PDF fetch aborted",
+          "key": "secondary",
+          "sha256": "a21534f8bc953192623531febdea93aa84d037ebb0987cc7711e98b5920a812a",
+          "text": "For every finite constraint language Gamma, CSP(Gamma) is either solvable in polynomial time or NP-complete."
+        }
+      ],
+      "record_sha256": "a0c8bd2c7604ad4d402e78c84465193248fbafec5602986be39076c27b94a8be",
+      "response_ids": [
+        "my1j1q985xel3o"
+      ],
+      "theorem_labels": [
+        "dichotomy statement (secondary)"
+      ],
+      "title": "A Dichotomy Theorem for Nonuniform CSPs",
+      "url": "https://www.cs.sfu.ca/~abulatov/papers/focs17.pdf",
+      "venue": "FOCS 2017, pp. 319-330",
+      "version": "metadata via search; PDF fetch aborted",
+      "year": 2017
+    },
+    {
+      "authors": [
+        "Ronald Fagin",
+        "Phokion G. Kolaitis",
+        "Lucian Popa"
+      ],
+      "caveats": "Fetched paper is TODS 2005 Getting to the Core, not TCS 2005 Semantics and Query Answering; DOI not printed in PDF.",
+      "doi": "not_retrieved",
+      "fetch_status": "fetched_primary_pdf",
+      "id": "FAGIN_KOLAITIS_POPA05",
+      "quotes": [
+        {
+          "key": "abstract",
+          "sha256": "640df1bef584b681d79daa5383bd1d4ea9e7d90f63174c679d046c9be0c76821",
+          "text": "A universal solution has homomorphisms into every possible solution, and hence is a most general possible solution."
+        },
+        {
+          "key": "core",
+          "sha256": "bc69f339e72be169b3ca371fa910f278126c53771afc35bfb5c618efe3e734e0",
+          "text": "The core of a structure is the smallest substructure that is also a homomorphic image of the structure."
+        }
+      ],
+      "record_sha256": "b9ee085ab51a7bceb627d5c73419d433184183399803868b1212a71f95cb675f",
+      "response_ids": [
+        "my1j2ih6iba41g"
+      ],
+      "theorem_labels": [
+        "Abstract",
+        "Definition 2.1",
+        "Section 1.2 core definition"
+      ],
+      "title": "Data Exchange: Getting to the Core",
+      "url": "https://www.cs.ucdavis.edu/~green/courses/ecs289f-w10/p174-fagin.pdf",
+      "venue": "ACM Transactions on Database Systems 30(1):174-210",
+      "version": "author-hosted PDF, March 2005",
+      "year": 2005
+    },
+    {
+      "authors": [
+        "Dorothy E. Denning"
+      ],
+      "caveats": "OCR transcription.",
+      "doi": "10.1145/360051.360056",
+      "fetch_status": "fetched_primary_pdf",
+      "id": "DENNING76",
+      "quotes": [
+        {
+          "key": "abstract",
+          "sha256": "67919397d1f34c82214188f8b0da69c6e5442fe940980f40471f8441c83c1508",
+          "text": "The central component of the model is a lattice structure derived from the security classes and justified by the semantics of information flow."
+        },
+        {
+          "key": "lattice",
+          "sha256": "fef1015af95ba6efe3cf731c3e9a39c766b2858acabe379e70323893ba6a34f5",
+          "text": "A universally bounded lattice is a structure consisting of a finite partially ordered set together with least upper and greatest lower bound operators on the set."
+        }
+      ],
+      "record_sha256": "178203cd04ef9be72273bf0fc2190b0650b98fbcde8d508c4b48bf04203fac96",
+      "response_ids": [
+        "my1j2hycrjok96"
+      ],
+      "theorem_labels": [
+        "Abstract",
+        "Section 2.2 derivation of lattice structure"
+      ],
+      "title": "A Lattice Model of Secure Information Flow",
+      "url": "https://courses.cs.vt.edu/cs5204/fall11-kafura/Papers/Security/Lattice-Model-Denning.pdf",
+      "venue": "Communications of the ACM 19(5):236-243",
+      "version": "course-hosted PDF, May 1976",
+      "year": 1976
+    },
+    {
+      "authors": [
+        "Brendan Fong"
+      ],
+      "caveats": "Abstract fetched; TAC landing page fetch failed.",
+      "doi": "10.48550/arXiv.1502.00872",
+      "fetch_status": "fetched_primary_abs",
+      "id": "FONG15",
+      "quotes": [
+        {
+          "key": "abstract",
+          "sha256": "f5d0a0e7a8507d4928f516c1c4b1aaa5feed9e4920824533acf84640a9ac8fb8",
+          "text": "The objects of these categories, our so-called decorated cospan categories, are simply the objects of C, while the morphisms are pairs comprising a cospan X -> N <- Y in C together with an element 1 -> FN in D."
+        }
+      ],
+      "record_sha256": "42739108a32c39bfed24685170562979cd9f1726a381ceeb4e3a15771f22166d",
+      "response_ids": [
+        "my1j431alq9xay"
+      ],
+      "theorem_labels": [
+        "Abstract"
+      ],
+      "title": "Decorated Cospans",
+      "url": "https://arxiv.org/abs/1502.00872",
+      "venue": "Theory and Applications of Categories 30(33):1096-1120",
+      "version": "arXiv:1502.00872v3 (11 Aug 2015)",
+      "year": 2015
+    },
+    {
+      "authors": [
+        "David I. Spivak"
+      ],
+      "caveats": "Abstract fetched; full list not audited.",
+      "doi": "10.48550/arXiv.2202.00534",
+      "fetch_status": "fetched_primary_abs",
+      "id": "SPIVAK_POLY22",
+      "quotes": [
+        {
+          "key": "abstract",
+          "sha256": "4ccfc6d02d069d7d53d6c9a7d0501c3a7c3d68f3677c5227bc2e507ecb65f7ad",
+          "text": "In this document, we collect a list of categorical structures on the category Poly of polynomial functors. There is no implied claim that this list is in any way complete."
+        }
+      ],
+      "record_sha256": "81c5b63f70adfbf09f9375fedbeb8330608b3de3b0875d12ea2f2654bd3e3a65",
+      "response_ids": [
+        "my1j39gfccd97q"
+      ],
+      "theorem_labels": [
+        "Abstract"
+      ],
+      "title": "A reference for categorical structures on Poly",
+      "url": "https://arxiv.org/abs/2202.00534",
+      "venue": "arXiv:2202.00534v14 [math.CT]",
+      "version": "arXiv:2202.00534v14 (26 Sep 2025)",
+      "year": 2025
+    }
+  ],
+  "startup_searches": [
+    {
+      "note": "one-way partition/footprint and network computing cut-set bounds",
+      "queries": [
+        "deterministic one-way communication complexity row equivalence classes partition Kushilevitz Nisan",
+        "network coding for function computation cut-set bound insufficiency deterministic network"
+      ],
+      "response_id": "my1izyejk70sn1"
+    },
+    {
+      "note": "database functional dependencies and partition-lattice structure",
+      "queries": [
+        "Armstrong 1974 dependency structures of data base relationships functional dependencies",
+        "partition lattice equivalence relations non-distributive non-modular Birkhoff Ore"
+      ],
+      "response_id": "my1j03ds05beve"
+    },
+    {
+      "note": "linear coding insufficiency, non-Shannon inequalities, network coding foundations",
+      "queries": [
+        "Dougherty Freiling Zeger insufficiency of linear coding in network information flow",
+        "Zhang Yeung 1998 non-Shannon information inequalities entropy function",
+        "Ahlswede Cai Li Yeung network information flow 2000 Li Yeung Cai linear network coding 2003"
+      ],
+      "response_id": "my1izvij51w62a"
+    },
+    {
+      "note": "graph entropy, Shannon capacity, common information",
+      "queries": [
+        "Korner graph entropy coding ambiguous alphabet 1973",
+        "Lovasz 1979 Shannon capacity of a graph",
+        "Gacs Korner common information far less than mutual information Wyner common information"
+      ],
+      "response_id": "my1izxfialskcz"
+    },
+    {
+      "note": "behavioral systems, coalgebra, categorical/operadic network composition",
+      "queries": [
+        "Willems 2007 behavioral approach open and interconnected systems",
+        "Rutten 2000 universal coalgebra theory of systems",
+        "categorical systems theory operads decorated cospans network composition"
+      ],
+      "response_id": "my1izvjwt8gxbs"
+    },
+    {
+      "note": "cybernetics and tensor restriction/rank complexity",
+      "queries": [
+        "Ashby 1958 requisite variety implications control complex systems",
+        "Conant Ashby 1970 every good regulator must be a model of that system",
+        "Christandl Vrana Zuiddam restriction tensors asymptotic spectrum Hastad tensor rank NP-complete"
+      ],
+      "response_id": "my1izxkdur5af1"
+    },
+    {
+      "note": "Witsenhausen, DFE alternative URL, Moore/Nerode metadata",
+      "queries": [
+        "Witsenhausen zero-error side information problem chromatic numbers 1976 characteristic graph equivalence relation",
+        "Dougherty Freiling Zeger insufficiency linear coding network information flow pdf",
+        "Moore 1956 Gedanken-experiments on sequential machines Nerode 1958 linear automaton transformations"
+      ],
+      "response_id": "my1j1sf9qc3aos"
+    },
+    {
+      "note": "information-flow lattice, data exchange, CSP dichotomy",
+      "queries": [
+        "Denning 1976 lattice model of secure information flow CACM",
+        "Fagin Kolaitis Miller Popa 2005 data exchange semantics and query answering",
+        "Bulatov 2017 dichotomy theorem nonuniform CSPs Zhuk"
+      ],
+      "response_id": "my1j1q985xel3o"
+    },
+    {
+      "note": "categorical systems theory and operads",
+      "queries": [
+        "categorical systems theory Myers polynomial functors lenses 2022",
+        "Fong decorated cospans 2015 Theory and Applications of Categories",
+        "May operads definition 1972 Leinster operads book"
+      ],
+      "response_id": "my1j1r4gvn97ki"
+    }
+  ],
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 13,
+    "checks_failed": 0,
+    "checks_passed": 13,
+    "clash_count": 13,
+    "failed_checks": [],
+    "fetch_count": 31,
+    "novelty_verdict_count": 12,
+    "open_count": 6,
+    "recommendation_count": 12,
+    "residual_risk_count": 6,
+    "search_count": 9,
+    "source_count": 27
+  },
+  "test_command": "python3 -m pytest -q tests/test_round19_prior_art.py"
+}

@@ -1,0 +1,3707 @@
+{
+  "checks": {
+    "ashby_good_regulator_scope": {
+      "check_ok": true,
+      "conant_ashby_caveats": [
+        "Conant-Ashby theorem assumes probability, conditional law and minimises H(Z); not re-proved here",
+        "their paper notes other optimal regulators may be unnecessarily complex and leaves input interrelation open",
+        "this lane gives a deterministic combinatorial analogue, not biology/agency or a universal internal-model law"
+      ],
+      "failure_witnesses": {
+        "constant_table": {
+          "column_injective": false,
+          "goal": [
+            0
+          ],
+          "product_variety": 1,
+          "required_disturbance_variety": 4,
+          "table": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "violations": 0
+        },
+        "partial_observation": {
+          "demand_lists": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "discrete_partition_count": 1,
+          "goal": [
+            0
+          ],
+          "table": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "trivial_partition_admissible": false
+        },
+        "restricted_actuator": {
+          "column_injective": true,
+          "demand_lists": [
+            [
+              0
+            ],
+            []
+          ],
+          "goal": [
+            0
+          ],
+          "no_good_regulator": true,
+          "table": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "violations": 0
+        }
+      },
+      "failures": [],
+      "good_regulator_separation": [
+        {
+          "common_action": null,
+          "converse_constant_policy_exists": false,
+          "good_policies": 1,
+          "incompatibility_edges": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "name": "tight",
+          "separation_failures": 0
+        },
+        {
+          "common_action": null,
+          "converse_constant_policy_exists": false,
+          "good_policies": 8,
+          "incompatibility_edges": [],
+          "name": "helly",
+          "separation_failures": 0
+        },
+        {
+          "common_action": null,
+          "converse_constant_policy_exists": false,
+          "good_policies": 1,
+          "incompatibility_edges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "name": "partial",
+          "separation_failures": 0
+        }
+      ],
+      "helly_obstruction": {
+        "admissible_partition_count": {
+          "admissible_count": 4,
+          "admissible_partitions": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "total_partitions": 5
+        },
+        "demand_lists": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "goal": [
+          0
+        ],
+        "hitting_number": 2,
+        "incompatibility_edges": [],
+        "pairwise_compatible": true,
+        "strategy_scan": {
+          "column_injective": false,
+          "equalities": 0,
+          "good_policies": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              2,
+              2
+            ]
+          ],
+          "good_policy_count": 8,
+          "strategy_cases": 27,
+          "violations": 0
+        },
+        "table": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ]
+        ],
+        "triple_intersection_empty": true
+      },
+      "interactive_scope": {
+        "binding_note": "one-shot Ashby/good-regulator tables require a fixed column-injective phi and a static observation partition; the action-dependent 2-round probe succeeds although its pre-action disturbance observation partition is trivial",
+        "pre_action_obs_partition_trivial": true,
+        "probe_memoryless_policy_wins": 1,
+        "probe_open_loop_wins": 0
+      },
+      "one_shot_D2": {
+        "column_injective_tables": 4,
+        "equalities": 12,
+        "good_policy_total": 16,
+        "strategy_cases": 64,
+        "tables": 16,
+        "violations": 0
+      },
+      "one_shot_D3_column_injective": {
+        "singleton_goal": {
+          "admissible_partition_histogram": {
+            "1": 48
+          },
+          "equalities": 792,
+          "helly_tables": 0,
+          "regulable": 48,
+          "strategy_cases": 5832,
+          "tables": 216,
+          "tau_histogram": {
+            "3": 48
+          },
+          "violations": 0
+        },
+        "size2_goal": {
+          "admissible_partition_histogram": {
+            "3": 144,
+            "4": 48
+          },
+          "equalities": 792,
+          "helly_tables": 48,
+          "regulable": 192,
+          "strategy_cases": 5832,
+          "tables": 216,
+          "tau_histogram": {
+            "2": 192
+          },
+          "violations": 0
+        }
+      },
+      "tight_equality_witness": {
+        "column_injective": true,
+        "demand_lists": [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "equalities": 4,
+        "goal": [
+          0,
+          1
+        ],
+        "good_policies": [
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        "good_policy_count": 1,
+        "hitting_number": 2,
+        "strategy_cases": 16,
+        "table": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "tight_product": 4,
+        "violations": 0
+      }
+    },
+    "bounded_certificates_and_open": {
+      "caps": {
+        "CA_BFS_word_metric": "n<=43, 3 not dividing n, n*d_n<=50000 (declared rows only)",
+        "CA_layout_rows": "n in [4,60] with 3 not dividing n (38 rows), all unit decimations",
+        "CA_order_rows": "n in [4,43] with 3 not dividing n (27 rows), multiplication cap 200000",
+        "CA_transfer_rule_census": "n in {4,5,6}, all 1..2^n-1 rules (15+31+63=109)",
+        "F2_subspace_quadruples": "all 5^4=625 quadruples of subspaces of F2^2",
+        "U24_F2_quadruples": "all 3^4=81 ordered quadruples of nonzero vectors in F2^2",
+        "ashby_one_shot_scan": "D=2,A=2,Z=2 all 16 tables; D=3,A=3,Z=3 all 216 column-injective tables, both goals",
+        "graph_state_cuts": "n=3 all 8 graphs (48 cuts) + C4,K4 (28 cuts) = 76 cuts",
+        "interactive_memory_exhaustion": "T<=3, X<=6, D=A=Y<=2, controller memory m<=2",
+        "linear_factorization_F2_pairs": "all 16 M(2x2) x (4 L(1x2)+16 L(2x2)) = 320 pairs",
+        "note": "all bounded checks certify finite statements only; no finite scan is promoted to an all-n theorem",
+        "partition_witness_ingleton": "one 8-point 4-partition witness, exact integer verification only",
+        "resource_planar_interface": "q<=12, L<=4, R<=4, parallel factor k<=6; declared small tables",
+        "tensor_cells": "3-cell local-dim-4 tensors (64 entries); 2^4 flatten profile witness"
+      },
+      "check_ok": true,
+      "failures": [],
+      "honest_negatives": [
+        "no fresh web fetch is claimed; provenance is committed Round-19 text plus classical references",
+        "general Ye-Lim subspace restriction lemma not re-proved; only flattening-rank shadows and exact graph/partition model checks are in-lane",
+        "no exhaustive classification of all 8-point partitions or all Ingleton violators is performed",
+        "no multi-edge network cost separation between nonlinear deterministic and linear realization is constructed",
+        "odd-n Rule-150 order and unbounded ratio reduction remain open; no all-n D_n formula is assumed",
+        "no universal Ashby law without column injectivity or for action-dependent multi-round observations",
+        "no arbitrary sparse DAG or arbitrary planar-network resource theorem is claimed beyond declared models",
+        "no quantum/SR/physics, biology/agency, P-vs-NP/omega or completed-theory claim"
+      ],
+      "ledger": [
+        {
+          "id": "R20ACC-01",
+          "item": "provenance/scope/declared models/caps",
+          "status": "independently reproduced"
+        },
+        {
+          "id": "R20ACC-02",
+          "item": "linear dictionary theorem, 320-pair F2 check, AND/XOR non-coset and loss witnesses",
+          "status": "proved"
+        },
+        {
+          "id": "R20ACC-03",
+          "item": "Ingleton 8-point witness, 625 F2^2 subspace quadruples, U_{2,4} field dependence",
+          "status": "proved"
+        },
+        {
+          "id": "R20ACC-04",
+          "item": "tensor restriction extended to corrected graph/partition model and graph-state cut rank",
+          "status": "proved"
+        },
+        {
+          "id": "R20ACC-05",
+          "item": "Rule-150 inverse/support and layout support coordinates Lambda/R_tw/R_circ and uncertainty",
+          "status": "proved"
+        },
+        {
+          "id": "R20ACC-06",
+          "item": "corrected canonical word-metric endpoints and finite order/attainment table",
+          "status": "proved"
+        },
+        {
+          "id": "R20ACC-07",
+          "item": "exact interactive time-unrolling DAG certificates and memory lower bound",
+          "status": "independently reproduced"
+        },
+        {
+          "id": "R20ACC-08",
+          "item": "blockwise hitting/Helly, column-injective integer Ashby bound and good-regulator scope",
+          "status": "proved"
+        },
+        {
+          "id": "R20ACC-09",
+          "item": "resource/planar/interface tradeoff comparison and organization-gap witness",
+          "status": "proved"
+        },
+        {
+          "id": "R20ACC-10",
+          "item": "all-n odd-n order, sup d_m/m, and all-n causal-cone attainment",
+          "status": "open"
+        },
+        {
+          "id": "R20ACC-11",
+          "item": "naive endpoint, AND, Ashby-without-hypotheses and joint-interface claims",
+          "status": "refuted"
+        }
+      ],
+      "non_claims": [
+        "no quantum/SR/physics claim",
+        "no biological/agency or good-regulator universal theorem claim",
+        "no matrix-multiplication/omega or priority/novelty claim",
+        "no completed theory claim",
+        "no finite scan promoted to an all-n theorem"
+      ],
+      "open_problems": [
+        "all-n odd-n order d_n=ord(P_n) and whether sup_{m odd,3 not dividing m} d_m/m = infinity",
+        "all-n nonlinear radius-one CA depth equality or non-shortening and capped Q-side attainment",
+        "explicit network-level nonlinear-vs-linear cost gap under the exact fixed-DAG capacity model",
+        "complete characterization/complexity of linearly representable polymatroids over a declared field",
+        "general exact multi-round outcome-variety inequalities when columns collide or observations are action-dependent",
+        "combined resource/local-computation/broadcast/planar all-n optimal surfaces"
+      ],
+      "refuted_naive_claims": [
+        "Rule-150 word metric formula with negative canonical exponent j=-1 is invalid; Q_n requires canonical exponent d_n-1",
+        "AND has class counts (2,2) (corrected: 2 classes with fibres [1,3])",
+        "Ashby bound holds without column injectivity (constant-table counterexample)",
+        "one-shot Ashby/good-regulator bound is sufficient for existence (restricted actuator counterexample)",
+        "joint interface cost equals max of local quotient costs (organization gap 2 classes)",
+        "static pre-action partition decides interactive protocol success (probe frame counterexample)",
+        "serial composition / direct sum / regularization resource costs are always additive (model-dependent)"
+      ],
+      "status_counts": {
+        "independently reproduced": 2,
+        "open": 1,
+        "proved": 7,
+        "refuted": 1
+      }
+    },
+    "interactive_unrolling": {
+      "adaptation": {
+        "action_symbols_used": 3,
+        "belief_dp_each_model": {
+          "model0": true,
+          "model1": true
+        },
+        "joint_history_policies": {
+          "history_count": 3,
+          "total": 27,
+          "wins": 1
+        },
+        "joint_memoryless": {
+          "m": 1,
+          "total": 9,
+          "wins": 0
+        },
+        "joint_open_loop": {
+          "common_sequences": [],
+          "common_wins": 0,
+          "total": 9,
+          "wins_in_frame0": 1,
+          "wins_in_frame1": 1
+        },
+        "joint_two_state": {
+          "m": 2,
+          "total": 1296,
+          "wins": 24
+        },
+        "minimal_joint_controller_states": 2,
+        "unrolled_dag_model0": {
+          "Omega": 4,
+          "capacity_checks": 13,
+          "class_counts": {
+            "a0": 1,
+            "a1": 1,
+            "c0": 1,
+            "c1": 1,
+            "c2": 1,
+            "d0": 2,
+            "d1": 2,
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "y0": 1,
+            "y1": 1,
+            "z": 1
+          },
+          "computed_edges": [
+            "y0",
+            "a0",
+            "c1",
+            "x1",
+            "y1",
+            "a1",
+            "c2",
+            "x2",
+            "z"
+          ],
+          "dag_checks": 9,
+          "depth": 9,
+          "edges": 13,
+          "failure_count": 0,
+          "failures": {
+            "capacity": [],
+            "dag": [],
+            "local": [],
+            "output": [],
+            "run": []
+          },
+          "layers": {
+            "a0": 2,
+            "a1": 6,
+            "c0": 0,
+            "c1": 4,
+            "c2": 8,
+            "d0": 0,
+            "d1": 0,
+            "x0": 0,
+            "x1": 3,
+            "x2": 7,
+            "y0": 1,
+            "y1": 5,
+            "z": 9
+          },
+          "local_kernel_checks": 9,
+          "output_checks": 1,
+          "source_checks": 4,
+          "source_edges": [
+            "x0",
+            "c0",
+            "d0",
+            "d1"
+          ],
+          "sum_ceil_log2_bits": 2,
+          "sum_class_counts": 15,
+          "vertices": 13
+        },
+        "unrolled_dag_model1": {
+          "Omega": 4,
+          "capacity_checks": 13,
+          "class_counts": {
+            "a0": 1,
+            "a1": 1,
+            "c0": 1,
+            "c1": 1,
+            "c2": 1,
+            "d0": 2,
+            "d1": 2,
+            "x0": 1,
+            "x1": 1,
+            "x2": 1,
+            "y0": 1,
+            "y1": 1,
+            "z": 1
+          },
+          "computed_edges": [
+            "y0",
+            "a0",
+            "c1",
+            "x1",
+            "y1",
+            "a1",
+            "c2",
+            "x2",
+            "z"
+          ],
+          "dag_checks": 9,
+          "depth": 9,
+          "edges": 13,
+          "failure_count": 0,
+          "failures": {
+            "capacity": [],
+            "dag": [],
+            "local": [],
+            "output": [],
+            "run": []
+          },
+          "layers": {
+            "a0": 2,
+            "a1": 6,
+            "c0": 0,
+            "c1": 4,
+            "c2": 8,
+            "d0": 0,
+            "d1": 0,
+            "x0": 0,
+            "x1": 3,
+            "x2": 7,
+            "y0": 1,
+            "y1": 5,
+            "z": 9
+          },
+          "local_kernel_checks": 9,
+          "output_checks": 1,
+          "source_checks": 4,
+          "source_edges": [
+            "x0",
+            "c0",
+            "d0",
+            "d1"
+          ],
+          "sum_ceil_log2_bits": 2,
+          "sum_class_counts": 15,
+          "vertices": 13
+        }
+      },
+      "check_ok": true,
+      "failures": [],
+      "interactive_scope": {
+        "binding_consequence": "observation partitions in interactive protocols are action/strategy dependent and must be evaluated along the interaction tree; a fixed one-shot partition argument can reject a protocol that succeeds",
+        "probe_pre_action_observation_partition_on_disturbances_is_trivial": true
+      },
+      "memory": {
+        "belief_dp": {
+          "memo_entries": 7,
+          "per_initial_observation": {
+            "0": true
+          },
+          "win": true
+        },
+        "full_observation_history_policies": {
+          "history_count": 7,
+          "total": 128,
+          "wins": 16
+        },
+        "interaction_tree": {
+          "accepted": 8,
+          "all_leaves_accepted": true,
+          "distinct_observation_histories": 5,
+          "leaves": 8,
+          "nodes": 15
+        },
+        "memory_lower_bound": {
+          "intersection_empty": true,
+          "minimal_controller_memory": 2,
+          "safe_1_state_3": [
+            0
+          ],
+          "safe_1_state_4": [
+            1
+          ]
+        },
+        "memoryless": {
+          "m": 1,
+          "total": 4,
+          "wins": 0
+        },
+        "open_loop": {
+          "total": 8,
+          "wins": 0
+        },
+        "reachable_history_policies": {
+          "history_count": 6,
+          "total": 64,
+          "wins": 8
+        },
+        "two_state": {
+          "m": 2,
+          "total": 256,
+          "wins": 24
+        },
+        "unrolled_dag": {
+          "Omega": 8,
+          "capacity_checks": 18,
+          "class_counts": {
+            "a0": 1,
+            "a1": 1,
+            "a2": 2,
+            "c0": 1,
+            "c1": 1,
+            "c2": 2,
+            "c3": 1,
+            "d0": 2,
+            "d1": 2,
+            "d2": 2,
+            "x0": 1,
+            "x1": 2,
+            "x2": 2,
+            "x3": 1,
+            "y0": 1,
+            "y1": 2,
+            "y2": 1,
+            "z": 1
+          },
+          "computed_edges": [
+            "y0",
+            "a0",
+            "c1",
+            "x1",
+            "y1",
+            "a1",
+            "c2",
+            "x2",
+            "y2",
+            "a2",
+            "c3",
+            "x3",
+            "z"
+          ],
+          "dag_checks": 13,
+          "depth": 13,
+          "edges": 18,
+          "failure_count": 0,
+          "failures": {
+            "capacity": [],
+            "dag": [],
+            "local": [],
+            "output": [],
+            "run": []
+          },
+          "layers": {
+            "a0": 2,
+            "a1": 6,
+            "a2": 10,
+            "c0": 0,
+            "c1": 4,
+            "c2": 8,
+            "c3": 12,
+            "d0": 0,
+            "d1": 0,
+            "d2": 0,
+            "x0": 0,
+            "x1": 3,
+            "x2": 7,
+            "x3": 11,
+            "y0": 1,
+            "y1": 5,
+            "y2": 9,
+            "z": 13
+          },
+          "local_kernel_checks": 13,
+          "output_checks": 1,
+          "source_checks": 5,
+          "source_edges": [
+            "x0",
+            "c0",
+            "d0",
+            "d1",
+            "d2"
+          ],
+          "sum_ceil_log2_bits": 8,
+          "sum_class_counts": 26,
+          "vertices": 18
+        }
+      },
+      "probe": {
+        "belief_dp": {
+          "memo_entries": 5,
+          "per_initial_observation": {
+            "0": true
+          },
+          "win": true
+        },
+        "full_observation_history_policies": {
+          "history_count": 3,
+          "total": 8,
+          "wins": 1
+        },
+        "interaction_tree": {
+          "accepted": 4,
+          "all_leaves_accepted": true,
+          "distinct_observation_histories": 3,
+          "leaves": 4,
+          "nodes": 7
+        },
+        "memoryless": {
+          "m": 1,
+          "total": 4,
+          "wins": 1
+        },
+        "open_loop": {
+          "total": 4,
+          "wins": 0
+        },
+        "reachable_history_policies": {
+          "history_count": 3,
+          "total": 8,
+          "wins": 1
+        },
+        "two_state": {
+          "m": 2,
+          "total": 256,
+          "wins": 48
+        },
+        "unrolled_dag": {
+          "Omega": 4,
+          "capacity_checks": 13,
+          "class_counts": {
+            "a0": 1,
+            "a1": 2,
+            "c0": 1,
+            "c1": 1,
+            "c2": 1,
+            "d0": 2,
+            "d1": 2,
+            "x0": 1,
+            "x1": 2,
+            "x2": 1,
+            "y0": 1,
+            "y1": 2,
+            "z": 1
+          },
+          "computed_edges": [
+            "y0",
+            "a0",
+            "c1",
+            "x1",
+            "y1",
+            "a1",
+            "c2",
+            "x2",
+            "z"
+          ],
+          "dag_checks": 9,
+          "depth": 9,
+          "edges": 13,
+          "failure_count": 0,
+          "failures": {
+            "capacity": [],
+            "dag": [],
+            "local": [],
+            "output": [],
+            "run": []
+          },
+          "layers": {
+            "a0": 2,
+            "a1": 6,
+            "c0": 0,
+            "c1": 4,
+            "c2": 8,
+            "d0": 0,
+            "d1": 0,
+            "x0": 0,
+            "x1": 3,
+            "x2": 7,
+            "y0": 1,
+            "y1": 5,
+            "z": 9
+          },
+          "local_kernel_checks": 9,
+          "output_checks": 1,
+          "source_checks": 4,
+          "source_edges": [
+            "x0",
+            "c0",
+            "d0",
+            "d1"
+          ],
+          "sum_ceil_log2_bits": 5,
+          "sum_class_counts": 18,
+          "vertices": 13
+        }
+      }
+    },
+    "linear_dictionary_and_losses": {
+      "behavior_dictionary": {
+        "AND": {
+          "class_count": 2,
+          "fiber_sizes": [
+            1,
+            3
+          ],
+          "is_coset_partition": false,
+          "min_linear_boundary_rank": 2,
+          "period_subspace_dim": 0,
+          "values": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "XOR": {
+          "class_count": 2,
+          "fiber_sizes": [
+            2,
+            2
+          ],
+          "is_coset_partition": true,
+          "min_linear_boundary_rank": 1,
+          "period_subspace_dim": 1,
+          "values": [
+            0,
+            1,
+            1,
+            0
+          ]
+        }
+      },
+      "check_ok": true,
+      "declared_field_examples": {
+        "F3": {
+          "contained_factor": [
+            [
+              1,
+              1
+            ]
+          ],
+          "not_contained_factor": null
+        },
+        "Q": {
+          "contained_factor": [
+            [
+              1,
+              1
+            ]
+          ],
+          "not_contained_factor": null
+        }
+      },
+      "factorization_F2": {
+        "mismatch_count": 0,
+        "pairs_checked": 320
+      },
+      "failures": [],
+      "ingleton_witness_counts": {
+        "0": 1,
+        "1": 4,
+        "10": 5,
+        "11": 6,
+        "12": 6,
+        "13": 6,
+        "14": 7,
+        "15": 7,
+        "2": 3,
+        "3": 5,
+        "4": 3,
+        "5": 5,
+        "6": 4,
+        "7": 6,
+        "8": 3,
+        "9": 5
+      },
+      "non_power_class_count": {
+        "class_count": 3,
+        "class_count_remainder_divided_by_max_2": 1,
+        "partition": [
+          0,
+          1,
+          2,
+          2
+        ],
+        "possible_linear_class_counts": {
+          "F2": [
+            1,
+            2,
+            4
+          ],
+          "F3": [
+            1,
+            3,
+            9
+          ]
+        },
+        "power_of_two": false
+      },
+      "partition_lattice_nonmodular": {
+        "a_classes": 3,
+        "a_join_c_classes": 1,
+        "a_meet_c_classes": 4,
+        "a_refines_b": true,
+        "b_classes": 2,
+        "b_refines_c": false,
+        "c_classes": 2,
+        "modular_equality_in_class_count_product": false
+      },
+      "raw_class_count_witness": {
+        "counts": {
+          "0": 1,
+          "1": 2,
+          "2": 2,
+          "3": 4
+        },
+        "log_product_violations": 0,
+        "partitions": [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        "raw_additive_violations": 2
+      },
+      "subspace_lattice_modular": {
+        "dim_intersection": 0,
+        "dim_sum": 2,
+        "du": 1,
+        "dv": 1,
+        "modular_equality": true
+      },
+      "witness_log_submodularity": {
+        "first_violation": {
+          "c_a": 4,
+          "c_b": 5,
+          "c_inter": 3,
+          "c_union": 7,
+          "lhs_product": 20,
+          "mask_a": 6,
+          "mask_b": 10,
+          "rhs_product": 21
+        },
+        "raw_additive_violations": 6,
+        "violations": 2
+      }
+    },
+    "provenance_scope_and_model": {
+      "arithmetic_contract": {
+        "exact_arithmetic": "int and fractions.Fraction only",
+        "field": "F2,F3,F5,Q plus GF(2) bit-mask polynomials",
+        "no_clock": true,
+        "no_floating_point": true,
+        "no_randomness": true,
+        "no_sibling_imports": true,
+        "no_third_party": true
+      },
+      "caveats": [
+        "no fresh web fetch in this lane; provenance is committed Round-19 text plus classical references recorded above",
+        "all quantitative claims below are self-contained exact computations or symbolic arguments in this lane",
+        "no sibling module is imported; sibling artifacts are cited as committed text only",
+        "finite scans certify finite bounds only; all-n statements are named and proved separately or declared open"
+      ],
+      "check_ok": true,
+      "classical_references": [
+        {
+          "id": "INGLETON71",
+          "ref": "A. W. Ingleton, Representation of matroids, in Combinatorial Mathematics and its Applications (Oxford 1969), Academic Press 1971, pp. 149-167",
+          "use": "Ingleton rank inequality; exact formula re-verified in-lane on F2^2 subspace quadruples"
+        },
+        {
+          "id": "YEHL18",
+          "ref": "K. Ye and L.-H. Lim, Tensor network ranks, arXiv:1801.02662 (8 Jan 2018), Lemma 3.6",
+          "use": "restriction lemma cited as committed text; only flattening-rank shadows recomputed here"
+        },
+        {
+          "id": "HSMR2019",
+          "ref": "D. Hernandez Serrano and A. Martin del Rey, Appl. Math. Comput. 357 (2019) 23-34, DOI 10.1016/j.amc.2019.03.060",
+          "use": "prior art for the (2R+1)-cyclic inverse dipolynomial; not claimed as new"
+        },
+        {
+          "id": "KINSER09",
+          "ref": "R. Kinser, arXiv:0905.1519v3; JCTA 2010 DOI 10.1016/j.jcta.2009.10.014",
+          "use": "hierarchy of necessary rank inequalities; n=4 recovers Ingleton; higher inequalities not re-derived"
+        },
+        {
+          "id": "ASHBY56/58",
+          "ref": "W. R. Ashby, An Introduction to Cybernetics (1956), Ch. 11; Requisite variety and its implications for the control of complex systems, Cybernetica 1(2):83-99 (1958)",
+          "use": "requisite-variety table bound under explicit injective-column hypothesis"
+        },
+        {
+          "id": "CONANT_ASHBY70",
+          "ref": "R. C. Conant and W. R. Ashby, Every good regulator of a system must be a model of that system, Int. J. Systems Science 1(2):89-97 (1970), DOI 10.1080/00207727008920220",
+          "use": "motivation/constraint analogy only; entropy/probability theorem not re-proved"
+        }
+      ],
+      "declared_models": [
+        "static finite deterministic message network (kernels as partitions, capacities as class counts)",
+        "linear specialization over declared fields F2,F3,F5,Q (rowspace/kernel dictionary, subspace arrangements)",
+        "corrected deterministic graph/partition tensor model (paired cell legs local dim 4; unequal-fibre partitions included)",
+        "uniform graph-state tensor model on GF(2) adjacency matrices (one qubit leg per vertex)",
+        "periodic binary ring R_n=GF(2)[S]/(S^n+1) with deterministic layered CA presentations",
+        "finite deterministic interactive frame with time-unrolled finite DAG",
+        "one-shot deterministic regulatory table (D,A,Z,phi,goal) and finite-state controller",
+        "declared line-locality/BASE/PRODUCT/BROADCAST resource models for tradeoff comparison"
+      ],
+      "failures": [],
+      "prior_committed_text": [
+        {
+          "id": "R19ALG-02..08",
+          "lane": "round19_algebra",
+          "use": "linear factorization/global realization theorems, partition-rank dictionary and losses, AND non-coset witness, 8-point Ingleton witness, U_{2,4}, tensor restriction/flattening spectra"
+        },
+        {
+          "id": "R19CA-05..08",
+          "lane": "round19_ca_recovery",
+          "use": "Rule-150 inverse/support/radius formulas, layout coordinates Lambda/R_tw/R_circ, word metric and causal-cone attainability table"
+        },
+        {
+          "id": "R19CYB-02..09",
+          "lane": "round19_cybernetics",
+          "use": "blockwise common-action/hitting/Helly, integer Ashby bound, good-regulator deterministic analogue, belief DP, time-unrolling DAGs, probe/memory/adaptation witnesses"
+        },
+        {
+          "id": "R19RES-02..09",
+          "lane": "round19_resource",
+          "use": "cut/path bounds, BASE star collapse, q-only region, locality/memory/local-table tradeoffs, serial/direct-sum/amortization behavior"
+        },
+        {
+          "id": "R19DIST-01..13",
+          "lane": "round19_distinctions",
+          "use": "minimal sufficient quotient D_E(A), interface non-canonicity and organization-gap witness"
+        },
+        {
+          "id": "R19MANA-07",
+          "lane": "round19_manuscript_audit",
+          "use": "corrected AND statement: 2 classes with fibers [1,3] (not 'class counts (2,2)')"
+        },
+        {
+          "id": "R19GAP-13/15/16",
+          "lane": "round19_gap",
+          "use": "corrected repeated-discrete-partition semantics and additivity ledger; no positive combined gap claimed"
+        }
+      ],
+      "status_legend": [
+        "proved",
+        "independently reproduced",
+        "conjectural",
+        "refuted",
+        "open"
+      ]
+    },
+    "representability_and_ingleton": {
+      "F2_subspace_quadruples": {
+        "checked": 625,
+        "ingleton_violations": 0,
+        "submodularity_violations": 0
+      },
+      "U_2_4_field_dependence": {
+        "F2_ordered_quadruples_checked": 81,
+        "F2_representable_count": 0,
+        "F3_representable": true,
+        "F3_vectors": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "Q_representable": true,
+        "Q_vectors": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "field_dependent": true
+      },
+      "check_ok": true,
+      "declared_F3_Q_examples": {
+        "F3": {
+          "holds": true,
+          "lhs": 8,
+          "profile": {
+            "0": 0,
+            "1": 1,
+            "10": 2,
+            "11": 2,
+            "12": 2,
+            "13": 2,
+            "14": 2,
+            "15": 2,
+            "2": 1,
+            "3": 2,
+            "4": 1,
+            "5": 2,
+            "6": 2,
+            "7": 2,
+            "8": 1,
+            "9": 2
+          },
+          "rhs": 10
+        },
+        "Q": {
+          "holds": true,
+          "lhs": 8,
+          "profile": {
+            "0": 0,
+            "1": 1,
+            "10": 2,
+            "11": 2,
+            "12": 2,
+            "13": 2,
+            "14": 2,
+            "15": 2,
+            "2": 1,
+            "3": 2,
+            "4": 1,
+            "5": 2,
+            "6": 2,
+            "7": 2,
+            "8": 1,
+            "9": 2
+          },
+          "rhs": 10
+        }
+      },
+      "entropic_ingleton_witness": {
+        "class_count_cost_submodular": false,
+        "contains_non_prime_power_counts": true,
+        "ingleton_lhs_product": 2592,
+        "ingleton_rhs_product": 2500,
+        "ingleton_violated": true,
+        "joint_counts_masks_1_to_15": [
+          4,
+          3,
+          5,
+          3,
+          5,
+          4,
+          6,
+          3,
+          5,
+          5,
+          6,
+          6,
+          6,
+          7,
+          7
+        ],
+        "linear_realization_no_any_field_argument": "a linear realization over any field F inducing the same joint class counts would give rank rho(S)=log c(S)/log|F|, a positive multiple of a subspace rank function; Ingleton is homogeneous and holds for all subspace arrangements over every field, contradicting 2592>2500",
+        "matches_committed_profile": true,
+        "partitions": [
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            2,
+            1,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "failures": []
+    },
+    "resource_planar_interface_tradeoffs": {
+      "base_q6_region": [
+        {
+          "M": 6,
+          "excess_product": 0,
+          "extra_bit_ratio_den": 1,
+          "extra_bit_ratio_num": 1,
+          "min_active_edges": 1,
+          "min_comm_product": 6,
+          "min_sum_classes": 5
+        },
+        {
+          "M": 3,
+          "excess_product": 0,
+          "extra_bit_ratio_den": 1,
+          "extra_bit_ratio_num": 1,
+          "min_active_edges": 2,
+          "min_comm_product": 6,
+          "min_sum_classes": 5
+        },
+        {
+          "M": 2,
+          "excess_product": 2,
+          "extra_bit_ratio_den": 3,
+          "extra_bit_ratio_num": 4,
+          "min_active_edges": 3,
+          "min_comm_product": 8,
+          "min_sum_classes": 6
+        }
+      ],
+      "base_q_region_table": [
+        {
+          "at_M_ceil_root2": {
+            "M": 2,
+            "min_active_edges": 1,
+            "min_comm_product": 2,
+            "min_sum_classes": 2
+          },
+          "at_M_q": {
+            "M": 2,
+            "min_active_edges": 1,
+            "min_comm_product": 2,
+            "min_sum_classes": 2
+          },
+          "q": 2
+        },
+        {
+          "at_M_ceil_root2": {
+            "M": 2,
+            "min_active_edges": 2,
+            "min_comm_product": 4,
+            "min_sum_classes": 4
+          },
+          "at_M_q": {
+            "M": 3,
+            "min_active_edges": 1,
+            "min_comm_product": 3,
+            "min_sum_classes": 3
+          },
+          "q": 3
+        },
+        {
+          "at_M_ceil_root2": {
+            "M": 2,
+            "min_active_edges": 2,
+            "min_comm_product": 4,
+            "min_sum_classes": 4
+          },
+          "at_M_q": {
+            "M": 4,
+            "min_active_edges": 1,
+            "min_comm_product": 4,
+            "min_sum_classes": 4
+          },
+          "q": 4
+        },
+        {
+          "at_M_ceil_root2": {
+            "M": 3,
+            "min_active_edges": 2,
+            "min_comm_product": 6,
+            "min_sum_classes": 5
+          },
+          "at_M_q": {
+            "M": 5,
+            "min_active_edges": 1,
+            "min_comm_product": 5,
+            "min_sum_classes": 5
+          },
+          "q": 5
+        },
+        {
+          "at_M_ceil_root2": {
+            "M": 3,
+            "min_active_edges": 2,
+            "min_comm_product": 6,
+            "min_sum_classes": 5
+          },
+          "at_M_q": {
+            "M": 6,
+            "min_active_edges": 1,
+            "min_comm_product": 6,
+            "min_sum_classes": 5
+          },
+          "q": 6
+        },
+        {
+          "at_M_ceil_root2": {
+            "M": 3,
+            "min_active_edges": 2,
+            "min_comm_product": 8,
+            "min_sum_classes": 6
+          },
+          "at_M_q": {
+            "M": 8,
+            "min_active_edges": 1,
+            "min_comm_product": 8,
+            "min_sum_classes": 6
+          },
+          "q": 8
+        },
+        {
+          "at_M_ceil_root2": {
+            "M": 3,
+            "min_active_edges": 2,
+            "min_comm_product": 9,
+            "min_sum_classes": 6
+          },
+          "at_M_q": {
+            "M": 9,
+            "min_active_edges": 1,
+            "min_comm_product": 9,
+            "min_sum_classes": 6
+          },
+          "q": 9
+        },
+        {
+          "at_M_ceil_root2": {
+            "M": 4,
+            "min_active_edges": 2,
+            "min_comm_product": 12,
+            "min_sum_classes": 7
+          },
+          "at_M_q": {
+            "M": 12,
+            "min_active_edges": 1,
+            "min_comm_product": 12,
+            "min_sum_classes": 7
+          },
+          "q": 12
+        }
+      ],
+      "broadcast_regularization_rows": [
+        {
+          "amortized_ratio_den": 1,
+          "amortized_ratio_num": 2,
+          "broadcast_shared_plus_private_bits": 2,
+          "edge_charged_base_bits": 2,
+          "k": 1
+        },
+        {
+          "amortized_ratio_den": 2,
+          "amortized_ratio_num": 3,
+          "broadcast_shared_plus_private_bits": 3,
+          "edge_charged_base_bits": 4,
+          "k": 2
+        },
+        {
+          "amortized_ratio_den": 3,
+          "amortized_ratio_num": 4,
+          "broadcast_shared_plus_private_bits": 4,
+          "edge_charged_base_bits": 6,
+          "k": 3
+        },
+        {
+          "amortized_ratio_den": 4,
+          "amortized_ratio_num": 5,
+          "broadcast_shared_plus_private_bits": 5,
+          "edge_charged_base_bits": 8,
+          "k": 4
+        }
+      ],
+      "cap_k2_M2_infeasible": true,
+      "check_ok": true,
+      "comparison_note": "BASE collapses to a q-only region; locality adds span/depth and powers the communication product; parallel splits trade memory for edge count and local table size; interface quotients can have a strict organization gap and need not admit a canonical coarsest allowed interface",
+      "direct_sum": {
+        "disjoint_union_joint_classes": 6,
+        "log_additivity_holds": false,
+        "parallel_product": 9,
+        "q1": 3,
+        "q2": 3
+      },
+      "failures": [],
+      "interface_organization_gap": {
+        "F1_first_bit": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "F2_second_bit": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "X_size": 4,
+        "capacity_enumeration": {
+          "1": {
+            "class_counts": [],
+            "feasible_count": 0
+          },
+          "2": {
+            "class_counts": [],
+            "feasible_count": 0
+          },
+          "3": {
+            "class_counts": [],
+            "feasible_count": 0
+          },
+          "4": {
+            "class_counts": [
+              4
+            ],
+            "feasible_count": 1
+          }
+        },
+        "decoupled_local_bound_classes": 2,
+        "gap_classes": 2,
+        "gap_exact_bits": 1,
+        "global_min_classes": 4,
+        "joint_quotient_classes": 4,
+        "local_output_quotient_classes": [
+          2,
+          2
+        ]
+      },
+      "locality_chain_rows": [
+        {
+          "L": 1,
+          "R": 1,
+          "comm_product": 4,
+          "depth_min": 1,
+          "edges": 1,
+          "local_sum_table": 0,
+          "max_classes": 4
+        },
+        {
+          "L": 2,
+          "R": 1,
+          "comm_product": 16,
+          "depth_min": 2,
+          "edges": 2,
+          "local_sum_table": 4,
+          "max_classes": 4
+        },
+        {
+          "L": 2,
+          "R": 2,
+          "comm_product": 4,
+          "depth_min": 1,
+          "edges": 1,
+          "local_sum_table": 0,
+          "max_classes": 4
+        },
+        {
+          "L": 3,
+          "R": 1,
+          "comm_product": 64,
+          "depth_min": 3,
+          "edges": 3,
+          "local_sum_table": 8,
+          "max_classes": 4
+        },
+        {
+          "L": 3,
+          "R": 2,
+          "comm_product": 16,
+          "depth_min": 2,
+          "edges": 2,
+          "local_sum_table": 4,
+          "max_classes": 4
+        },
+        {
+          "L": 3,
+          "R": 3,
+          "comm_product": 4,
+          "depth_min": 1,
+          "edges": 1,
+          "local_sum_table": 0,
+          "max_classes": 4
+        },
+        {
+          "L": 4,
+          "R": 1,
+          "comm_product": 256,
+          "depth_min": 4,
+          "edges": 4,
+          "local_sum_table": 12,
+          "max_classes": 4
+        },
+        {
+          "L": 4,
+          "R": 2,
+          "comm_product": 16,
+          "depth_min": 2,
+          "edges": 2,
+          "local_sum_table": 4,
+          "max_classes": 4
+        },
+        {
+          "L": 4,
+          "R": 3,
+          "comm_product": 16,
+          "depth_min": 2,
+          "edges": 2,
+          "local_sum_table": 4,
+          "max_classes": 4
+        },
+        {
+          "L": 4,
+          "R": 4,
+          "comm_product": 4,
+          "depth_min": 1,
+          "edges": 1,
+          "local_sum_table": 0,
+          "max_classes": 4
+        }
+      ],
+      "memory_under_locality_q6_h2": [
+        {
+          "M": 6,
+          "extra_bit_ratio_den": 1,
+          "extra_bit_ratio_num": 1,
+          "feasible": true,
+          "k": 1,
+          "local_table": 6,
+          "per_hop_factor": [
+            6
+          ],
+          "per_hop_product": 6,
+          "per_hop_sum": 6,
+          "total_comm_product": 36,
+          "total_edges": 2
+        },
+        {
+          "M": 3,
+          "extra_bit_ratio_den": 1,
+          "extra_bit_ratio_num": 1,
+          "feasible": true,
+          "k": 2,
+          "local_table": 6,
+          "per_hop_factor": [
+            2,
+            3
+          ],
+          "per_hop_product": 6,
+          "per_hop_sum": 5,
+          "total_comm_product": 36,
+          "total_edges": 4
+        },
+        {
+          "M": 2,
+          "extra_bit_ratio_den": 9,
+          "extra_bit_ratio_num": 16,
+          "feasible": true,
+          "k": 3,
+          "local_table": 8,
+          "per_hop_factor": [
+            2,
+            2,
+            2
+          ],
+          "per_hop_product": 8,
+          "per_hop_sum": 6,
+          "total_comm_product": 64,
+          "total_edges": 6
+        }
+      ],
+      "noncanonicity_under_restricted_ops": {
+        "allowed_f": [
+          0,
+          1,
+          2,
+          2
+        ],
+        "allowed_g": [
+          0,
+          0,
+          1,
+          2
+        ],
+        "canonical_coarsest_allowed_exists": false,
+        "f_refines_g": false,
+        "f_sufficient": true,
+        "g_refines_f": false,
+        "g_sufficient": true,
+        "target": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "target_in_allowed_set": false
+      },
+      "same_behavior_resource_planar_interface_comparison": [
+        {
+          "comm_product": 6,
+          "depth": 1,
+          "edges": 1,
+          "local_sum_table": 0,
+          "max_classes": 6,
+          "max_span": 0,
+          "model": "BASE_star_M6"
+        },
+        {
+          "comm_product": 6,
+          "depth": 1,
+          "edges": 2,
+          "local_sum_table": 0,
+          "max_classes": 3,
+          "max_span": 0,
+          "model": "BASE_star_M3_split"
+        },
+        {
+          "comm_product": 1296,
+          "depth": 4,
+          "edges": 4,
+          "local_sum_table": 18,
+          "max_classes": 6,
+          "max_span": 1,
+          "model": "LOCALITY_L4_R1_chain"
+        },
+        {
+          "comm_product": 36,
+          "depth": 2,
+          "edges": 2,
+          "local_sum_table": 6,
+          "max_classes": 6,
+          "max_span": 2,
+          "model": "LOCALITY_L4_R2_chain"
+        },
+        {
+          "comm_product": 36,
+          "depth": 2,
+          "edges": 4,
+          "local_sum_table_per_hop": 6,
+          "max_classes": 3,
+          "max_span": 2,
+          "model": "LOCALITY_L4_R2_split_k2_M3"
+        }
+      ],
+      "serial_composition": {
+        "direct": {
+          "ceil_log2_bits": 1,
+          "comm_product": 2,
+          "depth": 1,
+          "edges": 1
+        },
+        "naive_additive_condition_holds": false,
+        "two_step_composition": {
+          "ceil_log2_bits": 2,
+          "comm_product": 4,
+          "depth": 2,
+          "edges": 2
+        }
+      }
+    },
+    "rule150_support_and_layout": {
+      "check_ok": true,
+      "failures": [],
+      "layout_coordinate_failures": 0,
+      "layout_row_count": 38,
+      "layout_rows": [
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 1,
+          "P_equals_Q": true,
+          "Q_weight": 3,
+          "R_circ_P": 1,
+          "R_circ_Q": 1,
+          "R_tw_P": 1,
+          "R_tw_Q": 1,
+          "k_floor_n_minus_1_over_3": 1,
+          "layout_gap_rho_minus_Lambda": 0,
+          "n": 4,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 1,
+          "uncertainty_ceiling_n_over_2": 2,
+          "uncertainty_max_pair_sum": 2,
+          "uncertainty_min_pair_sum": 2,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 1,
+          "P_equals_Q": false,
+          "Q_weight": 3,
+          "R_circ_P": 1,
+          "R_circ_Q": 1,
+          "R_tw_P": 1,
+          "R_tw_Q": 1,
+          "k_floor_n_minus_1_over_3": 1,
+          "layout_gap_rho_minus_Lambda": 1,
+          "n": 5,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 2,
+          "uncertainty_ceiling_n_over_2": 3,
+          "uncertainty_max_pair_sum": 3,
+          "uncertainty_min_pair_sum": 3,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 2,
+          "P_equals_Q": false,
+          "Q_weight": 5,
+          "R_circ_P": 1,
+          "R_circ_Q": 2,
+          "R_tw_P": 1,
+          "R_tw_Q": 2,
+          "k_floor_n_minus_1_over_3": 2,
+          "layout_gap_rho_minus_Lambda": 1,
+          "n": 7,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 3,
+          "uncertainty_ceiling_n_over_2": 4,
+          "uncertainty_max_pair_sum": 6,
+          "uncertainty_min_pair_sum": 4,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 2,
+          "P_equals_Q": false,
+          "Q_weight": 5,
+          "R_circ_P": 1,
+          "R_circ_Q": 2,
+          "R_tw_P": 1,
+          "R_tw_Q": 2,
+          "k_floor_n_minus_1_over_3": 2,
+          "layout_gap_rho_minus_Lambda": 1,
+          "n": 8,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 3,
+          "uncertainty_ceiling_n_over_2": 4,
+          "uncertainty_max_pair_sum": 5,
+          "uncertainty_min_pair_sum": 4,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 3,
+          "P_equals_Q": false,
+          "Q_weight": 7,
+          "R_circ_P": 1,
+          "R_circ_Q": 3,
+          "R_tw_P": 1,
+          "R_tw_Q": 3,
+          "k_floor_n_minus_1_over_3": 3,
+          "layout_gap_rho_minus_Lambda": 1,
+          "n": 10,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 4,
+          "uncertainty_ceiling_n_over_2": 5,
+          "uncertainty_max_pair_sum": 6,
+          "uncertainty_min_pair_sum": 5,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 3,
+          "P_equals_Q": false,
+          "Q_weight": 7,
+          "R_circ_P": 1,
+          "R_circ_Q": 3,
+          "R_tw_P": 1,
+          "R_tw_Q": 3,
+          "k_floor_n_minus_1_over_3": 3,
+          "layout_gap_rho_minus_Lambda": 2,
+          "n": 11,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 5,
+          "uncertainty_ceiling_n_over_2": 6,
+          "uncertainty_max_pair_sum": 9,
+          "uncertainty_min_pair_sum": 6,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 4,
+          "P_equals_Q": false,
+          "Q_weight": 9,
+          "R_circ_P": 1,
+          "R_circ_Q": 4,
+          "R_tw_P": 1,
+          "R_tw_Q": 4,
+          "k_floor_n_minus_1_over_3": 4,
+          "layout_gap_rho_minus_Lambda": 2,
+          "n": 13,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 6,
+          "uncertainty_ceiling_n_over_2": 7,
+          "uncertainty_max_pair_sum": 12,
+          "uncertainty_min_pair_sum": 7,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 4,
+          "P_equals_Q": false,
+          "Q_weight": 9,
+          "R_circ_P": 1,
+          "R_circ_Q": 4,
+          "R_tw_P": 1,
+          "R_tw_Q": 4,
+          "k_floor_n_minus_1_over_3": 4,
+          "layout_gap_rho_minus_Lambda": 2,
+          "n": 14,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 6,
+          "uncertainty_ceiling_n_over_2": 7,
+          "uncertainty_max_pair_sum": 9,
+          "uncertainty_min_pair_sum": 7,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 5,
+          "P_equals_Q": false,
+          "Q_weight": 11,
+          "R_circ_P": 1,
+          "R_circ_Q": 5,
+          "R_tw_P": 1,
+          "R_tw_Q": 5,
+          "k_floor_n_minus_1_over_3": 5,
+          "layout_gap_rho_minus_Lambda": 2,
+          "n": 16,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 7,
+          "uncertainty_ceiling_n_over_2": 8,
+          "uncertainty_max_pair_sum": 14,
+          "uncertainty_min_pair_sum": 8,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 5,
+          "P_equals_Q": false,
+          "Q_weight": 11,
+          "R_circ_P": 1,
+          "R_circ_Q": 5,
+          "R_tw_P": 1,
+          "R_tw_Q": 5,
+          "k_floor_n_minus_1_over_3": 5,
+          "layout_gap_rho_minus_Lambda": 3,
+          "n": 17,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 8,
+          "uncertainty_ceiling_n_over_2": 9,
+          "uncertainty_max_pair_sum": 15,
+          "uncertainty_min_pair_sum": 9,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 6,
+          "P_equals_Q": false,
+          "Q_weight": 13,
+          "R_circ_P": 1,
+          "R_circ_Q": 6,
+          "R_tw_P": 1,
+          "R_tw_Q": 6,
+          "k_floor_n_minus_1_over_3": 6,
+          "layout_gap_rho_minus_Lambda": 3,
+          "n": 19,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 9,
+          "uncertainty_ceiling_n_over_2": 10,
+          "uncertainty_max_pair_sum": 18,
+          "uncertainty_min_pair_sum": 10,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 6,
+          "P_equals_Q": false,
+          "Q_weight": 13,
+          "R_circ_P": 1,
+          "R_circ_Q": 6,
+          "R_tw_P": 1,
+          "R_tw_Q": 6,
+          "k_floor_n_minus_1_over_3": 6,
+          "layout_gap_rho_minus_Lambda": 3,
+          "n": 20,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 9,
+          "uncertainty_ceiling_n_over_2": 10,
+          "uncertainty_max_pair_sum": 17,
+          "uncertainty_min_pair_sum": 10,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 7,
+          "P_equals_Q": false,
+          "Q_weight": 15,
+          "R_circ_P": 1,
+          "R_circ_Q": 7,
+          "R_tw_P": 1,
+          "R_tw_Q": 7,
+          "k_floor_n_minus_1_over_3": 7,
+          "layout_gap_rho_minus_Lambda": 3,
+          "n": 22,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 10,
+          "uncertainty_ceiling_n_over_2": 11,
+          "uncertainty_max_pair_sum": 19,
+          "uncertainty_min_pair_sum": 11,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 7,
+          "P_equals_Q": false,
+          "Q_weight": 15,
+          "R_circ_P": 1,
+          "R_circ_Q": 7,
+          "R_tw_P": 1,
+          "R_tw_Q": 7,
+          "k_floor_n_minus_1_over_3": 7,
+          "layout_gap_rho_minus_Lambda": 4,
+          "n": 23,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 11,
+          "uncertainty_ceiling_n_over_2": 12,
+          "uncertainty_max_pair_sum": 21,
+          "uncertainty_min_pair_sum": 12,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 8,
+          "P_equals_Q": false,
+          "Q_weight": 17,
+          "R_circ_P": 1,
+          "R_circ_Q": 8,
+          "R_tw_P": 1,
+          "R_tw_Q": 8,
+          "k_floor_n_minus_1_over_3": 8,
+          "layout_gap_rho_minus_Lambda": 4,
+          "n": 25,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 12,
+          "uncertainty_ceiling_n_over_2": 13,
+          "uncertainty_max_pair_sum": 24,
+          "uncertainty_min_pair_sum": 13,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 8,
+          "P_equals_Q": false,
+          "Q_weight": 17,
+          "R_circ_P": 1,
+          "R_circ_Q": 8,
+          "R_tw_P": 1,
+          "R_tw_Q": 8,
+          "k_floor_n_minus_1_over_3": 8,
+          "layout_gap_rho_minus_Lambda": 4,
+          "n": 26,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 12,
+          "uncertainty_ceiling_n_over_2": 13,
+          "uncertainty_max_pair_sum": 23,
+          "uncertainty_min_pair_sum": 13,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 9,
+          "P_equals_Q": false,
+          "Q_weight": 19,
+          "R_circ_P": 1,
+          "R_circ_Q": 9,
+          "R_tw_P": 1,
+          "R_tw_Q": 9,
+          "k_floor_n_minus_1_over_3": 9,
+          "layout_gap_rho_minus_Lambda": 4,
+          "n": 28,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 13,
+          "uncertainty_ceiling_n_over_2": 14,
+          "uncertainty_max_pair_sum": 26,
+          "uncertainty_min_pair_sum": 14,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 9,
+          "P_equals_Q": false,
+          "Q_weight": 19,
+          "R_circ_P": 1,
+          "R_circ_Q": 9,
+          "R_tw_P": 1,
+          "R_tw_Q": 9,
+          "k_floor_n_minus_1_over_3": 9,
+          "layout_gap_rho_minus_Lambda": 5,
+          "n": 29,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 14,
+          "uncertainty_ceiling_n_over_2": 15,
+          "uncertainty_max_pair_sum": 27,
+          "uncertainty_min_pair_sum": 15,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 10,
+          "P_equals_Q": false,
+          "Q_weight": 21,
+          "R_circ_P": 1,
+          "R_circ_Q": 10,
+          "R_tw_P": 1,
+          "R_tw_Q": 10,
+          "k_floor_n_minus_1_over_3": 10,
+          "layout_gap_rho_minus_Lambda": 5,
+          "n": 31,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 15,
+          "uncertainty_ceiling_n_over_2": 16,
+          "uncertainty_max_pair_sum": 30,
+          "uncertainty_min_pair_sum": 16,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 10,
+          "P_equals_Q": false,
+          "Q_weight": 21,
+          "R_circ_P": 1,
+          "R_circ_Q": 10,
+          "R_tw_P": 1,
+          "R_tw_Q": 10,
+          "k_floor_n_minus_1_over_3": 10,
+          "layout_gap_rho_minus_Lambda": 5,
+          "n": 32,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 15,
+          "uncertainty_ceiling_n_over_2": 16,
+          "uncertainty_max_pair_sum": 29,
+          "uncertainty_min_pair_sum": 16,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 11,
+          "P_equals_Q": false,
+          "Q_weight": 23,
+          "R_circ_P": 1,
+          "R_circ_Q": 11,
+          "R_tw_P": 1,
+          "R_tw_Q": 11,
+          "k_floor_n_minus_1_over_3": 11,
+          "layout_gap_rho_minus_Lambda": 5,
+          "n": 34,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 16,
+          "uncertainty_ceiling_n_over_2": 17,
+          "uncertainty_max_pair_sum": 30,
+          "uncertainty_min_pair_sum": 17,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 11,
+          "P_equals_Q": false,
+          "Q_weight": 23,
+          "R_circ_P": 1,
+          "R_circ_Q": 11,
+          "R_tw_P": 1,
+          "R_tw_Q": 11,
+          "k_floor_n_minus_1_over_3": 11,
+          "layout_gap_rho_minus_Lambda": 6,
+          "n": 35,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 17,
+          "uncertainty_ceiling_n_over_2": 18,
+          "uncertainty_max_pair_sum": 33,
+          "uncertainty_min_pair_sum": 18,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 12,
+          "P_equals_Q": false,
+          "Q_weight": 25,
+          "R_circ_P": 1,
+          "R_circ_Q": 12,
+          "R_tw_P": 1,
+          "R_tw_Q": 12,
+          "k_floor_n_minus_1_over_3": 12,
+          "layout_gap_rho_minus_Lambda": 6,
+          "n": 37,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 18,
+          "uncertainty_ceiling_n_over_2": 19,
+          "uncertainty_max_pair_sum": 36,
+          "uncertainty_min_pair_sum": 19,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 12,
+          "P_equals_Q": false,
+          "Q_weight": 25,
+          "R_circ_P": 1,
+          "R_circ_Q": 12,
+          "R_tw_P": 1,
+          "R_tw_Q": 12,
+          "k_floor_n_minus_1_over_3": 12,
+          "layout_gap_rho_minus_Lambda": 6,
+          "n": 38,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 18,
+          "uncertainty_ceiling_n_over_2": 19,
+          "uncertainty_max_pair_sum": 33,
+          "uncertainty_min_pair_sum": 19,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 13,
+          "P_equals_Q": false,
+          "Q_weight": 27,
+          "R_circ_P": 1,
+          "R_circ_Q": 13,
+          "R_tw_P": 1,
+          "R_tw_Q": 13,
+          "k_floor_n_minus_1_over_3": 13,
+          "layout_gap_rho_minus_Lambda": 6,
+          "n": 40,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 19,
+          "uncertainty_ceiling_n_over_2": 20,
+          "uncertainty_max_pair_sum": 38,
+          "uncertainty_min_pair_sum": 20,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 13,
+          "P_equals_Q": false,
+          "Q_weight": 27,
+          "R_circ_P": 1,
+          "R_circ_Q": 13,
+          "R_tw_P": 1,
+          "R_tw_Q": 13,
+          "k_floor_n_minus_1_over_3": 13,
+          "layout_gap_rho_minus_Lambda": 7,
+          "n": 41,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 20,
+          "uncertainty_ceiling_n_over_2": 21,
+          "uncertainty_max_pair_sum": 39,
+          "uncertainty_min_pair_sum": 21,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 14,
+          "P_equals_Q": false,
+          "Q_weight": 29,
+          "R_circ_P": 1,
+          "R_circ_Q": 14,
+          "R_tw_P": 1,
+          "R_tw_Q": 14,
+          "k_floor_n_minus_1_over_3": 14,
+          "layout_gap_rho_minus_Lambda": 7,
+          "n": 43,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 21,
+          "uncertainty_ceiling_n_over_2": 22,
+          "uncertainty_max_pair_sum": 42,
+          "uncertainty_min_pair_sum": 22,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 14,
+          "P_equals_Q": false,
+          "Q_weight": 29,
+          "R_circ_P": 1,
+          "R_circ_Q": 14,
+          "R_tw_P": 1,
+          "R_tw_Q": 14,
+          "k_floor_n_minus_1_over_3": 14,
+          "layout_gap_rho_minus_Lambda": 7,
+          "n": 44,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 21,
+          "uncertainty_ceiling_n_over_2": 22,
+          "uncertainty_max_pair_sum": 41,
+          "uncertainty_min_pair_sum": 22,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 15,
+          "P_equals_Q": false,
+          "Q_weight": 31,
+          "R_circ_P": 1,
+          "R_circ_Q": 15,
+          "R_tw_P": 1,
+          "R_tw_Q": 15,
+          "k_floor_n_minus_1_over_3": 15,
+          "layout_gap_rho_minus_Lambda": 7,
+          "n": 46,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 22,
+          "uncertainty_ceiling_n_over_2": 23,
+          "uncertainty_max_pair_sum": 43,
+          "uncertainty_min_pair_sum": 23,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 15,
+          "P_equals_Q": false,
+          "Q_weight": 31,
+          "R_circ_P": 1,
+          "R_circ_Q": 15,
+          "R_tw_P": 1,
+          "R_tw_Q": 15,
+          "k_floor_n_minus_1_over_3": 15,
+          "layout_gap_rho_minus_Lambda": 8,
+          "n": 47,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 23,
+          "uncertainty_ceiling_n_over_2": 24,
+          "uncertainty_max_pair_sum": 45,
+          "uncertainty_min_pair_sum": 24,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 16,
+          "P_equals_Q": false,
+          "Q_weight": 33,
+          "R_circ_P": 1,
+          "R_circ_Q": 16,
+          "R_tw_P": 1,
+          "R_tw_Q": 16,
+          "k_floor_n_minus_1_over_3": 16,
+          "layout_gap_rho_minus_Lambda": 8,
+          "n": 49,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 24,
+          "uncertainty_ceiling_n_over_2": 25,
+          "uncertainty_max_pair_sum": 48,
+          "uncertainty_min_pair_sum": 25,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 16,
+          "P_equals_Q": false,
+          "Q_weight": 33,
+          "R_circ_P": 1,
+          "R_circ_Q": 16,
+          "R_tw_P": 1,
+          "R_tw_Q": 16,
+          "k_floor_n_minus_1_over_3": 16,
+          "layout_gap_rho_minus_Lambda": 8,
+          "n": 50,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 24,
+          "uncertainty_ceiling_n_over_2": 25,
+          "uncertainty_max_pair_sum": 47,
+          "uncertainty_min_pair_sum": 25,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 17,
+          "P_equals_Q": false,
+          "Q_weight": 35,
+          "R_circ_P": 1,
+          "R_circ_Q": 17,
+          "R_tw_P": 1,
+          "R_tw_Q": 17,
+          "k_floor_n_minus_1_over_3": 17,
+          "layout_gap_rho_minus_Lambda": 8,
+          "n": 52,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 25,
+          "uncertainty_ceiling_n_over_2": 26,
+          "uncertainty_max_pair_sum": 50,
+          "uncertainty_min_pair_sum": 26,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 17,
+          "P_equals_Q": false,
+          "Q_weight": 35,
+          "R_circ_P": 1,
+          "R_circ_Q": 17,
+          "R_tw_P": 1,
+          "R_tw_Q": 17,
+          "k_floor_n_minus_1_over_3": 17,
+          "layout_gap_rho_minus_Lambda": 9,
+          "n": 53,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 26,
+          "uncertainty_ceiling_n_over_2": 27,
+          "uncertainty_max_pair_sum": 51,
+          "uncertainty_min_pair_sum": 27,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 18,
+          "P_equals_Q": false,
+          "Q_weight": 37,
+          "R_circ_P": 1,
+          "R_circ_Q": 18,
+          "R_tw_P": 1,
+          "R_tw_Q": 18,
+          "k_floor_n_minus_1_over_3": 18,
+          "layout_gap_rho_minus_Lambda": 9,
+          "n": 55,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 27,
+          "uncertainty_ceiling_n_over_2": 28,
+          "uncertainty_max_pair_sum": 54,
+          "uncertainty_min_pair_sum": 28,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 18,
+          "P_equals_Q": false,
+          "Q_weight": 37,
+          "R_circ_P": 1,
+          "R_circ_Q": 18,
+          "R_tw_P": 1,
+          "R_tw_Q": 18,
+          "k_floor_n_minus_1_over_3": 18,
+          "layout_gap_rho_minus_Lambda": 9,
+          "n": 56,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 27,
+          "uncertainty_ceiling_n_over_2": 28,
+          "uncertainty_max_pair_sum": 53,
+          "uncertainty_min_pair_sum": 28,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 19,
+          "P_equals_Q": false,
+          "Q_weight": 39,
+          "R_circ_P": 1,
+          "R_circ_Q": 19,
+          "R_tw_P": 1,
+          "R_tw_Q": 19,
+          "k_floor_n_minus_1_over_3": 19,
+          "layout_gap_rho_minus_Lambda": 9,
+          "n": 58,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 28,
+          "uncertainty_ceiling_n_over_2": 29,
+          "uncertainty_max_pair_sum": 54,
+          "uncertainty_min_pair_sum": 29,
+          "uncertainty_saturated_at_m1": true
+        },
+        {
+          "Lambda_P": 1,
+          "Lambda_Q": 19,
+          "P_equals_Q": false,
+          "Q_weight": 39,
+          "R_circ_P": 1,
+          "R_circ_Q": 19,
+          "R_tw_P": 1,
+          "R_tw_Q": 19,
+          "k_floor_n_minus_1_over_3": 19,
+          "layout_gap_rho_minus_Lambda": 10,
+          "n": 59,
+          "rho_P_standard": 1,
+          "rho_Q_standard": 29,
+          "uncertainty_ceiling_n_over_2": 30,
+          "uncertainty_max_pair_sum": 57,
+          "uncertainty_min_pair_sum": 30,
+          "uncertainty_saturated_at_m1": true
+        }
+      ],
+      "layout_summary": {
+        "intrinsic_radius_pair": "R_circ(P_n)=R_tw(P_n)=1 vs R_circ(Q_n)=R_tw(Q_n)=Lambda(Q_n)=floor((n-1)/3)",
+        "intrinsic_strict_start": "n>=7 (tie at n=5; degenerate P_4=Q_4 at n=4)",
+        "layout_gap_formula": "rho(Q_n)-Lambda(Q_n)=floor((n-1)/2)-floor((n-1)/3)",
+        "standard_radius_pair": "rho(P_n)=1 vs rho(Q_n)=floor((n-1)/2), strict for n>=5"
+      },
+      "pair_uncertainty": {
+        "checks": 816,
+        "formula": "rho(phi_m(P_n))+rho(phi_m(Q_n)) >= ceil(n/2) for every unit m",
+        "saturation_at_m1": true,
+        "violations": 0
+      },
+      "rule150_small_ranks": {
+        "4": {
+          "invertible": true,
+          "rank": 4,
+          "three_divides_n": false
+        },
+        "5": {
+          "invertible": true,
+          "rank": 5,
+          "three_divides_n": false
+        },
+        "6": {
+          "invertible": false,
+          "rank": 4,
+          "three_divides_n": true
+        },
+        "7": {
+          "invertible": true,
+          "rank": 7,
+          "three_divides_n": false
+        },
+        "8": {
+          "invertible": true,
+          "rank": 8,
+          "three_divides_n": false
+        },
+        "9": {
+          "invertible": false,
+          "rank": 7,
+          "three_divides_n": true
+        }
+      },
+      "transfer_ring_census": [
+        {
+          "mismatches": 0,
+          "n": 4,
+          "rules": 15
+        },
+        {
+          "mismatches": 0,
+          "n": 5,
+          "rules": 31
+        },
+        {
+          "mismatches": 0,
+          "n": 6,
+          "rules": 63
+        }
+      ],
+      "transfer_ring_mismatch_count": 0
+    },
+    "rule150_word_metric_endpoints": {
+      "BFS_cap": 50000,
+      "BFS_mismatch_count": 0,
+      "BFS_rows": [
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 1,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 3,
+            "identity": 0
+          },
+          "formula_diameter": 3,
+          "group_size": 8,
+          "max_distance": 3,
+          "mismatches": 0,
+          "n": 4
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 2,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 4,
+            "identity": 0
+          },
+          "formula_diameter": 4,
+          "group_size": 15,
+          "max_distance": 4,
+          "mismatches": 0,
+          "n": 5
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 6,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 9,
+            "identity": 0
+          },
+          "formula_diameter": 9,
+          "group_size": 49,
+          "max_distance": 9,
+          "mismatches": 0,
+          "n": 7
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 3,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 7,
+            "identity": 0
+          },
+          "formula_diameter": 7,
+          "group_size": 32,
+          "max_distance": 7,
+          "mismatches": 0,
+          "n": 8
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 5,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 10,
+            "identity": 0
+          },
+          "formula_diameter": 10,
+          "group_size": 60,
+          "max_distance": 10,
+          "mismatches": 0,
+          "n": 10
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 30,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 35,
+            "identity": 0
+          },
+          "formula_diameter": 35,
+          "group_size": 341,
+          "max_distance": 35,
+          "mismatches": 0,
+          "n": 11
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 20,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 26,
+            "identity": 0
+          },
+          "formula_diameter": 26,
+          "group_size": 273,
+          "max_distance": 26,
+          "mismatches": 0,
+          "n": 13
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 13,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 20,
+            "identity": 0
+          },
+          "formula_diameter": 20,
+          "group_size": 196,
+          "max_distance": 20,
+          "mismatches": 0,
+          "n": 14
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 7,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 15,
+            "identity": 0
+          },
+          "formula_diameter": 15,
+          "group_size": 128,
+          "max_distance": 15,
+          "mismatches": 0,
+          "n": 16
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 14,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 22,
+            "identity": 0
+          },
+          "formula_diameter": 22,
+          "group_size": 255,
+          "max_distance": 22,
+          "mismatches": 0,
+          "n": 17
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 510,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 519,
+            "identity": 0
+          },
+          "formula_diameter": 519,
+          "group_size": 9709,
+          "max_distance": 519,
+          "mismatches": 0,
+          "n": 19
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 11,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 21,
+            "identity": 0
+          },
+          "formula_diameter": 21,
+          "group_size": 240,
+          "max_distance": 21,
+          "mismatches": 0,
+          "n": 20
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 61,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 72,
+            "identity": 0
+          },
+          "formula_diameter": 72,
+          "group_size": 1364,
+          "max_distance": 72,
+          "mismatches": 0,
+          "n": 22
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 2046,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 2057,
+            "identity": 0
+          },
+          "formula_diameter": 2057,
+          "group_size": 47081,
+          "max_distance": 2057,
+          "mismatches": 0,
+          "n": 23
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 1022,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 1034,
+            "identity": 0
+          },
+          "formula_diameter": 1034,
+          "group_size": 25575,
+          "max_distance": 1034,
+          "mismatches": 0,
+          "n": 25
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 41,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 54,
+            "identity": 0
+          },
+          "formula_diameter": 54,
+          "group_size": 1092,
+          "max_distance": 54,
+          "mismatches": 0,
+          "n": 26
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 27,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 41,
+            "identity": 0
+          },
+          "formula_diameter": 41,
+          "group_size": 784,
+          "max_distance": 41,
+          "mismatches": 0,
+          "n": 28
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 30,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 45,
+            "identity": 0
+          },
+          "formula_diameter": 45,
+          "group_size": 961,
+          "max_distance": 45,
+          "mismatches": 0,
+          "n": 31
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 15,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 31,
+            "identity": 0
+          },
+          "formula_diameter": 31,
+          "group_size": 512,
+          "max_distance": 31,
+          "mismatches": 0,
+          "n": 32
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 29,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 46,
+            "identity": 0
+          },
+          "formula_diameter": 46,
+          "group_size": 1020,
+          "max_distance": 46,
+          "mismatches": 0,
+          "n": 34
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 1021,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 1040,
+            "identity": 0
+          },
+          "formula_diameter": 1040,
+          "group_size": 38836,
+          "max_distance": 1040,
+          "mismatches": 0,
+          "n": 38
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 23,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 43,
+            "identity": 0
+          },
+          "formula_diameter": 43,
+          "group_size": 960,
+          "max_distance": 43,
+          "mismatches": 0,
+          "n": 40
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 1022,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 1042,
+            "identity": 0
+          },
+          "formula_diameter": 1042,
+          "group_size": 41943,
+          "max_distance": 1042,
+          "mismatches": 0,
+          "n": 41
+        },
+        {
+          "endpoint_distances": {
+            "P": 1,
+            "Q": 126,
+            "S": 1,
+            "S_inv": 1,
+            "diameter_element": 147,
+            "identity": 0
+          },
+          "formula_diameter": 147,
+          "group_size": 5461,
+          "max_distance": 147,
+          "mismatches": 0,
+          "n": 43
+        }
+      ],
+      "all_n_proof_status": {
+        "open": [
+          "all-n odd-n order d_n=ord(P_n) classification",
+          "whether sup_{m odd, 3 not dividing m} d_m/m = infinity",
+          "no all-n D_n or all-n equality to the causal-cone bound is assumed"
+        ],
+        "proved": [
+          "for n=2^A (A>=2), P_n^{2^{A-1}}=1 and no smaller positive power is 1, so d_n=n/2 and D1(Q_n)=floor((n-1)/2)",
+          "canonical formula holds for all n with 3 not dividing n conditional on the recovered all-n lemma |<S> cap <P_n>|={1}; this lemma is cited from committed Round-18 text and certified here only on declared rows"
+        ]
+      },
+      "check_ok": true,
+      "corrected_endpoint_statement": {
+        "D1_formula": "D1(S^s P_n^j) = j + min(s, n-s)",
+        "P_endpoint": "D1(P_n)=1",
+        "Q_endpoint": "D1(Q_n)=D1(P_n^{d_n-1})=d_n-1",
+        "correction": "the formula is only valid on canonical j in [0,d_n-1]; writing j=-1 would give a negative length. Q_n has canonical exponent d_n-1 and length d_n-1.",
+        "diameter": "D1_max = (d_n-1) + floor(n/2)",
+        "domain": "canonical representation S^s P_n^j with s in [0,n-1], j in [0,d_n-1]",
+        "inverse_pair_gap": "D1(P_n^{-j})-D1(P_n^j) = d_n-2j for 0<=j<=d_n-1"
+      },
+      "equality_even": [
+        4,
+        8,
+        16,
+        32
+      ],
+      "equality_odd": [
+        5
+      ],
+      "failures": [],
+      "max_certified_ratio": {
+        "n": 37,
+        "ratio_den": 9,
+        "ratio_num": 14563
+      },
+      "order_cap": 200000,
+      "order_row_count": 27,
+      "order_rows": [
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 1,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": true,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 3,
+          "intersection_trivial_certified": true,
+          "n": 4,
+          "order_d_n": 2,
+          "ratio_den": 1,
+          "ratio_num": 1,
+          "rho_Q_causal_cone": 1
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 2,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": true,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 4,
+          "intersection_trivial_certified": true,
+          "n": 5,
+          "order_d_n": 3,
+          "ratio_den": 1,
+          "ratio_num": 1,
+          "rho_Q_causal_cone": 2
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 6,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 9,
+          "intersection_trivial_certified": true,
+          "n": 7,
+          "order_d_n": 7,
+          "ratio_den": 1,
+          "ratio_num": 2,
+          "rho_Q_causal_cone": 3
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 3,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": true,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 7,
+          "intersection_trivial_certified": true,
+          "n": 8,
+          "order_d_n": 4,
+          "ratio_den": 1,
+          "ratio_num": 1,
+          "rho_Q_causal_cone": 3
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 5,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 10,
+          "intersection_trivial_certified": true,
+          "n": 10,
+          "order_d_n": 6,
+          "ratio_den": 4,
+          "ratio_num": 5,
+          "rho_Q_causal_cone": 4
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 30,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 35,
+          "intersection_trivial_certified": true,
+          "n": 11,
+          "order_d_n": 31,
+          "ratio_den": 1,
+          "ratio_num": 6,
+          "rho_Q_causal_cone": 5
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 20,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 26,
+          "intersection_trivial_certified": true,
+          "n": 13,
+          "order_d_n": 21,
+          "ratio_den": 3,
+          "ratio_num": 10,
+          "rho_Q_causal_cone": 6
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 13,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 20,
+          "intersection_trivial_certified": true,
+          "n": 14,
+          "order_d_n": 14,
+          "ratio_den": 6,
+          "ratio_num": 13,
+          "rho_Q_causal_cone": 6
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 7,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": true,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 15,
+          "intersection_trivial_certified": true,
+          "n": 16,
+          "order_d_n": 8,
+          "ratio_den": 1,
+          "ratio_num": 1,
+          "rho_Q_causal_cone": 7
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 14,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 22,
+          "intersection_trivial_certified": true,
+          "n": 17,
+          "order_d_n": 15,
+          "ratio_den": 4,
+          "ratio_num": 7,
+          "rho_Q_causal_cone": 8
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 510,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 519,
+          "intersection_trivial_certified": true,
+          "n": 19,
+          "order_d_n": 511,
+          "ratio_den": 3,
+          "ratio_num": 170,
+          "rho_Q_causal_cone": 9
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 11,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 21,
+          "intersection_trivial_certified": true,
+          "n": 20,
+          "order_d_n": 12,
+          "ratio_den": 9,
+          "ratio_num": 11,
+          "rho_Q_causal_cone": 9
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 61,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 72,
+          "intersection_trivial_certified": true,
+          "n": 22,
+          "order_d_n": 62,
+          "ratio_den": 10,
+          "ratio_num": 61,
+          "rho_Q_causal_cone": 10
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 2046,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 2057,
+          "intersection_trivial_certified": true,
+          "n": 23,
+          "order_d_n": 2047,
+          "ratio_den": 1,
+          "ratio_num": 186,
+          "rho_Q_causal_cone": 11
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 1022,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 1034,
+          "intersection_trivial_certified": true,
+          "n": 25,
+          "order_d_n": 1023,
+          "ratio_den": 6,
+          "ratio_num": 511,
+          "rho_Q_causal_cone": 12
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 41,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 54,
+          "intersection_trivial_certified": true,
+          "n": 26,
+          "order_d_n": 42,
+          "ratio_den": 12,
+          "ratio_num": 41,
+          "rho_Q_causal_cone": 12
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 27,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 41,
+          "intersection_trivial_certified": true,
+          "n": 28,
+          "order_d_n": 28,
+          "ratio_den": 13,
+          "ratio_num": 27,
+          "rho_Q_causal_cone": 13
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 16382,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 16396,
+          "intersection_trivial_certified": true,
+          "n": 29,
+          "order_d_n": 16383,
+          "ratio_den": 7,
+          "ratio_num": 8191,
+          "rho_Q_causal_cone": 14
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 30,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 45,
+          "intersection_trivial_certified": true,
+          "n": 31,
+          "order_d_n": 31,
+          "ratio_den": 1,
+          "ratio_num": 2,
+          "rho_Q_causal_cone": 15
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 15,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": true,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 31,
+          "intersection_trivial_certified": true,
+          "n": 32,
+          "order_d_n": 16,
+          "ratio_den": 1,
+          "ratio_num": 1,
+          "rho_Q_causal_cone": 15
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 29,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 46,
+          "intersection_trivial_certified": true,
+          "n": 34,
+          "order_d_n": 30,
+          "ratio_den": 16,
+          "ratio_num": 29,
+          "rho_Q_causal_cone": 16
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 4094,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 4111,
+          "intersection_trivial_certified": true,
+          "n": 35,
+          "order_d_n": 4095,
+          "ratio_den": 17,
+          "ratio_num": 4094,
+          "rho_Q_causal_cone": 17
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 29126,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 29144,
+          "intersection_trivial_certified": true,
+          "n": 37,
+          "order_d_n": 29127,
+          "ratio_den": 9,
+          "ratio_num": 14563,
+          "rho_Q_causal_cone": 18
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 1021,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 1040,
+          "intersection_trivial_certified": true,
+          "n": 38,
+          "order_d_n": 1022,
+          "ratio_den": 18,
+          "ratio_num": 1021,
+          "rho_Q_causal_cone": 18
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 23,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 43,
+          "intersection_trivial_certified": true,
+          "n": 40,
+          "order_d_n": 24,
+          "ratio_den": 19,
+          "ratio_num": 23,
+          "rho_Q_causal_cone": 19
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 1022,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 1042,
+          "intersection_trivial_certified": true,
+          "n": 41,
+          "order_d_n": 1023,
+          "ratio_den": 10,
+          "ratio_num": 511,
+          "rho_Q_causal_cone": 20
+        },
+        {
+          "D1_P": 1,
+          "D1_P_power_j": "j for 0<=j<d_n",
+          "D1_Q": 126,
+          "D1_formula_canonical": "D1(S^s P_n^j)=j+min(s,n-s)",
+          "D1_inverse_power": "d_n-j for P_n^{-j}",
+          "attains_conical_bound": false,
+          "canonical_domain": "0 <= s < n, 0 <= j < d_n",
+          "closed_form_Q_matches": true,
+          "diameter": 147,
+          "intersection_trivial_certified": true,
+          "n": 43,
+          "order_d_n": 127,
+          "ratio_den": 1,
+          "ratio_num": 6,
+          "rho_Q_causal_cone": 21
+        }
+      ],
+      "power_two_rows": [
+        {
+          "A": 2,
+          "attains_conical_bound": true,
+          "equals_n_over_2": true,
+          "n": 4,
+          "order_d_n": 2
+        },
+        {
+          "A": 3,
+          "attains_conical_bound": true,
+          "equals_n_over_2": true,
+          "n": 8,
+          "order_d_n": 4
+        },
+        {
+          "A": 4,
+          "attains_conical_bound": true,
+          "equals_n_over_2": true,
+          "n": 16,
+          "order_d_n": 8
+        },
+        {
+          "A": 5,
+          "attains_conical_bound": true,
+          "equals_n_over_2": true,
+          "n": 32,
+          "order_d_n": 16
+        }
+      ]
+    },
+    "tensor_restriction_graph_partition": {
+      "cell_relabeling_equivariance": true,
+      "check_ok": true,
+      "corrected_model_note": "graph-tensor input/output flattening rank equals |im F| even for non-coset unequal-fibre partitions (AND: rank 2, fibres [1,3]); this extends the restriction rank language to the corrected partition model, while labelled multi-cell flattening ranks remain a different object from subspace polymatroids",
+      "failures": [],
+      "flattening_profile_nonpolymatroid": {
+        "interior_first": {
+          "mask_a": 1,
+          "mask_b": 2,
+          "rho_a": 2,
+          "rho_b": 2,
+          "rho_inter": 1,
+          "rho_union": 4
+        },
+        "interior_submodularity_violations": 16,
+        "raw_submodularity_violations": 16,
+        "rho": {
+          "0": 1,
+          "1": 2,
+          "10": 4,
+          "11": 2,
+          "12": 4,
+          "13": 2,
+          "14": 2,
+          "15": 1,
+          "2": 2,
+          "3": 4,
+          "4": 2,
+          "5": 4,
+          "6": 3,
+          "7": 2,
+          "8": 2,
+          "9": 3
+        },
+        "tensor": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "graph_state_cut_rank": {
+        "checks": 76,
+        "mismatch_count": 0
+      },
+      "local_restriction": {
+        "invertible_shear_leg0": {
+          "preserves_all_cuts": true
+        },
+        "projection_leg0": {
+          "all_non_increasing": true,
+          "ranks_after": {
+            "0": 1,
+            "1": 1,
+            "2": 2,
+            "3": 2,
+            "4": 2,
+            "5": 2,
+            "6": 1,
+            "7": 1
+          },
+          "ranks_before": {
+            "0": 1,
+            "1": 4,
+            "2": 4,
+            "3": 4,
+            "4": 4,
+            "5": 4,
+            "6": 4,
+            "7": 1
+          },
+          "strict_drop_masks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ]
+        }
+      },
+      "partition_graph_flatten_rank_equals_class_count": {
+        "AND": {
+          "class_count": 2,
+          "equal": true,
+          "flatten_rank_Q": 2
+        },
+        "XOR": {
+          "class_count": 2,
+          "equal": true,
+          "flatten_rank_Q": 2
+        },
+        "constant": {
+          "class_count": 1,
+          "equal": true,
+          "flatten_rank_Q": 1
+        },
+        "identity": {
+          "class_count": 4,
+          "equal": true,
+          "flatten_rank_Q": 4
+        },
+        "three_class": {
+          "class_count": 3,
+          "equal": true,
+          "flatten_rank_Q": 3
+        }
+      },
+      "three_cell_tensors": {
+        "and_shared": {
+          "cut_ranks": {
+            "0": 1,
+            "1": 3,
+            "2": 3,
+            "3": 2,
+            "4": 2,
+            "5": 3,
+            "6": 3,
+            "7": 1
+          },
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            7
+          ]
+        },
+        "identity": {
+          "cut_ranks": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 1,
+            "5": 1,
+            "6": 1,
+            "7": 1
+          },
+          "values": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "linear_xor3": {
+          "cut_ranks": {
+            "0": 1,
+            "1": 4,
+            "2": 4,
+            "3": 4,
+            "4": 4,
+            "5": 4,
+            "6": 4,
+            "7": 1
+          },
+          "values": [
+            0,
+            3,
+            6,
+            5,
+            5,
+            6,
+            3,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "command": "python3 -m experiments.round20_algebra_ca_control.run_all",
+  "lane": "round20_algebra_ca_control",
+  "owner": "round20-algebra-ca-control",
+  "parameters": {
+    "caps": {
+      "CA_BFS_word_metric": "n<=43, 3 not dividing n, n*d_n<=50000 (declared rows only)",
+      "CA_layout_rows": "n in [4,60] with 3 not dividing n (38 rows), all unit decimations",
+      "CA_order_rows": "n in [4,43] with 3 not dividing n (27 rows), multiplication cap 200000",
+      "CA_transfer_rule_census": "n in {4,5,6}, all 1..2^n-1 rules (15+31+63=109)",
+      "F2_subspace_quadruples": "all 5^4=625 quadruples of subspaces of F2^2",
+      "U24_F2_quadruples": "all 3^4=81 ordered quadruples of nonzero vectors in F2^2",
+      "ashby_one_shot_scan": "D=2,A=2,Z=2 all 16 tables; D=3,A=3,Z=3 all 216 column-injective tables, both goals",
+      "graph_state_cuts": "n=3 all 8 graphs (48 cuts) + C4,K4 (28 cuts) = 76 cuts",
+      "interactive_memory_exhaustion": "T<=3, X<=6, D=A=Y<=2, controller memory m<=2",
+      "linear_factorization_F2_pairs": "all 16 M(2x2) x (4 L(1x2)+16 L(2x2)) = 320 pairs",
+      "note": "all bounded checks certify finite statements only; no finite scan is promoted to an all-n theorem",
+      "partition_witness_ingleton": "one 8-point 4-partition witness, exact integer verification only",
+      "resource_planar_interface": "q<=12, L<=4, R<=4, parallel factor k<=6; declared small tables",
+      "tensor_cells": "3-cell local-dim-4 tensors (64 entries); 2^4 flatten profile witness"
+    },
+    "exact_arithmetic": "int and fractions.Fraction only",
+    "field": "F2, F3, F5, Q and GF(2) bit-mask polynomials",
+    "no_clock": true,
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true,
+    "no_third_party": true
+  },
+  "prefix": "R20ACC-",
+  "round": 20,
+  "summary": {
+    "check_count": 10,
+    "check_failures": 0,
+    "check_names": [
+      "provenance_scope_and_model",
+      "linear_dictionary_and_losses",
+      "representability_and_ingleton",
+      "tensor_restriction_graph_partition",
+      "rule150_support_and_layout",
+      "rule150_word_metric_endpoints",
+      "interactive_unrolling",
+      "ashby_good_regulator_scope",
+      "resource_planar_interface_tradeoffs",
+      "bounded_certificates_and_open"
+    ],
+    "failed_checks": []
+  },
+  "test_command": "python3 -m pytest -q tests/test_round20_algebra_ca_control.py"
+}

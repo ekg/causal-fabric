@@ -24,6 +24,8 @@ run_quick() {
   python3 seed.py
   python3 tools/run_tests_parallel.py
   (cd proofs/lean && lake build)
+  (cd proofs/lean && lake build NecessaryOrganization)
+  python3 tools/check_necessary_organization_lean.py
   python3 tools/verify_manifests.py
 }
 
@@ -422,6 +424,19 @@ python3 -m experiments.round19_prior_art.run_all >/tmp/causal_fabric_round19_pri
 python3 -m experiments.round19_core_audit.run_all >/tmp/causal_fabric_round19_core_audit.log
 python3 -m experiments.round19_applied_audit.run_all >/tmp/causal_fabric_round19_applied_audit.log
 python3 -m experiments.round19_manuscript_audit.run_all >/tmp/causal_fabric_round19_manuscript_audit.log
+python3 -m experiments.round20_ca_repair.run_all >/tmp/causal_fabric_round20_ca_repair.log
+python3 -m experiments.round20_prior_art.run_all >/tmp/causal_fabric_round20_prior_art.log
+python3 -m experiments.round20_solver.run_all >/tmp/causal_fabric_round20_solver.log
+python3 -m experiments.round20_baseline_repair.run_all >/tmp/causal_fabric_round20_baseline_repair.log
+python3 -m experiments.round20_solver_audit.run_all >/tmp/causal_fabric_round20_solver_audit.log
+python3 -m experiments.round20_graph_theory.run_all >/tmp/causal_fabric_round20_graph_theory.log
+python3 -m experiments.round20_graph.run_all >/tmp/causal_fabric_round20_graph.log
+python3 -m experiments.round20_foundation.run_all >/tmp/causal_fabric_round20_foundation.log
+python3 -m experiments.round20_csp_hierarchy.run_all >/tmp/causal_fabric_round20_csp_hierarchy.log
+python3 -m experiments.round20_composition.run_all >/tmp/causal_fabric_round20_composition.log
+python3 -m experiments.round20_ca_nonlinear.run_all >/tmp/causal_fabric_round20_ca_nonlinear.log
+python3 -m experiments.round20_baseline_audit.run_all >/tmp/causal_fabric_round20_baseline_audit.log
+python3 -m experiments.round20_algebra_ca_control.run_all >/tmp/causal_fabric_round20_algebra_ca_control.log
 python3 -m experiments.round18_coherent_asymptotic3.run_all >/tmp/causal_fabric_round18_coherent_asymptotic3.log
 python3 -m experiments.round18_operator_dual4.run_all >/tmp/causal_fabric_round18_operator_dual4.log
 python3 -m experiments.round18_ca_multirule.run_all >/tmp/causal_fabric_round18_ca_multirule.log

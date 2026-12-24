@@ -210,7 +210,7 @@ def test_partition_lattice_exact_basics():
 
 def test_realizable_bruteforce_matches_profile_search():
     ids = core.identity_partition(4)
-    for m in (2, 3, 4):
+    for m in (2, 3, 4, 5):
         pairs = [(i, j) for i in range(m) for j in range(i + 1, m)]
         net = core.Network(
             4,
@@ -223,7 +223,7 @@ def test_realizable_bruteforce_matches_profile_search():
         bf = net.realizable()["min_product"]
         ps = core.pairwise_min_product(4, m)["min_product"]
         assert bf == ps
-        assert bf == {2: 4, 3: 8, 4: 32}[m]
+        assert bf == {2: 4, 3: 8, 4: 32, 5: 128}[m]
 
 
 def test_canonical_gadget_optimum_and_bound():

@@ -1,0 +1,55 @@
+{
+  "baseline_commit": "2fa96cc",
+  "check_count": 4,
+  "claim_count": 8,
+  "claim_ids": [
+    "R20PRIOR-01",
+    "R20PRIOR-02",
+    "R20PRIOR-03",
+    "R20PRIOR-04",
+    "R20PRIOR-05",
+    "R20PRIOR-06",
+    "R20PRIOR-07",
+    "R20PRIOR-08"
+  ],
+  "command": "python3 -m experiments.round20_prior_art.run_all",
+  "evidence_type": "verified HTTP/HTTPS primary-source retrieval (arXiv/DOI/OpenAlex/Crossref) with explicit publisher-block and metadata-only status; exact ASCII quote SHA-256; source ledger with theorem labels/hypotheses/caveats; exact finite QI(4,2)=K3 and G*/OA arithmetic checks; conservative novelty verdicts and uncertainty register",
+  "lane": "round20_prior_art",
+  "notes": "Prior-art/source ledger for covering arrays on graphs, qualitative independence, graph homomorphisms, multicoloring, OA(36,4,6,2)/Tarry/Stinson, network coding closure, entropy, graph entropy, bounded-width CSP vs bounded-treewidth, acyclic joins and projective GF(2^t) codes/projective spreads. Verifies tool access (web_search extension absent; HTTPS/OpenAlex/Crossref retrieval verified); preserves metadata-only/uncertain records; relates sources to four-state model (QI(4,2)=K3 iff 3-colorability) and corrected G* (2048 vs 1458/2916), with conservative novelty verdicts.",
+  "notes_file": "notes.md",
+  "owner": "round20-prior-art",
+  "parameters": {
+    "baseline_commit": "2fa96cc",
+    "exact_arithmetic": "int, bool, finite sets, SHA-256; no float/RNG/clock/third-party/sibling import in owned modules",
+    "four_state_check_graph_order_max": 4,
+    "required_topics": [
+      "covering_arrays_on_graphs",
+      "qualitative_independence",
+      "graph_homomorphisms",
+      "multicoloring",
+      "OA_36_4_6_2",
+      "network_coding_closure",
+      "entropy",
+      "graph_entropy",
+      "bounded_width_CSP",
+      "acyclic_joins",
+      "projective_GF2t_codes"
+    ],
+    "source_count": 32
+  },
+  "prefix": "R20PRIOR-",
+  "results_bytes": 95109,
+  "results_file": "data/results.json",
+  "results_sha256": "420192d9073e183c5f2930ac0113caa4ea1ddd2c109a26e7b447aee1cccc59f7",
+  "round": 20,
+  "source_sha256": {
+    "experiments/round20_prior_art/__init__.py": "489794d47c9cd81e0a7f92c788329b8d644c05a974ef2bbdcf51caa26730b1f5",
+    "experiments/round20_prior_art/claims.tsv": "b958bb53e8387d5e12ddff1c7cf05977149b03281f61b39dfbca09c76508ead5",
+    "experiments/round20_prior_art/core.py": "3d2d56ccbc6a5ced20be378d1472b2e9aa3305fc3cee6d254fac379a02e8730f",
+    "experiments/round20_prior_art/notes.md": "67df86e4485e0b4d661d1e93c35be8e2c5d6389e2dd2ce42395be628aa5640fc",
+    "experiments/round20_prior_art/run_all.py": "7f322529626d09631218d5efbfb2e84529529256805a04529668729563975175",
+    "experiments/round20_prior_art/sections.py": "18058ef065e478916ca4be895fee6997cf0d5cf41fd45fb78b63d12ae855ab2f",
+    "tests/test_round20_prior_art.py": "a0ac694c4497fbc70de5d6eac368e08db1874aaf25051d4ed005999d6cfa01e3"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round20_prior_art.py"
+}

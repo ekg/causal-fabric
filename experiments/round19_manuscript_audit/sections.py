@@ -901,7 +901,7 @@ def build_all() -> dict:
         "R4c": "R4c" in manuscript,
         "Delta_combined": "Δ_combined" in manuscript,
         "2592>2500": "2592>2500" in manuscript,
-        "2·3^6": "2·3^6" in manuscript,
+        "4·3^6": "2916=4·3^6" in manuscript,
         "17404": "17,404" in manuscript,
         "14563/9": "14563/9" in manuscript,
         "19683": "19,683" in manuscript,

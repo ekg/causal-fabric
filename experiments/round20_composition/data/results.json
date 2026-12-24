@@ -1,0 +1,1838 @@
+{
+  "caps": {
+    "coloring_colors_max": 3,
+    "coloring_vars_max": 4,
+    "composition_quadruple_carrier": 2,
+    "csp_binary_relations": 16,
+    "csp_domain_max": 2,
+    "csp_pair_hypergraph_edges_max": 3,
+    "csp_triangle_relation_systems": 4096,
+    "csp_vars_max": 4,
+    "galois_histories_max": 9,
+    "hypergraph_edges_max": 3,
+    "hypergraph_vars_max": 4,
+    "logical_carrier_max": 3,
+    "minimal_nontransitivity_domain": 1,
+    "minimal_nontransitivity_values": 2,
+    "minplus_states_max": 256,
+    "notes": "bounded exact enumerations certify finite statements only; all-n statements are the symbolic theorems with explicitly declared hypotheses or explicit open problems",
+    "pareto_dim": 2,
+    "pareto_front_max_points": 3,
+    "pareto_profile_coord_max": 4,
+    "pareto_weight_max": 5,
+    "partial_maps_domain_max": 2,
+    "partial_maps_value_max": 2,
+    "residual_admissible_total_maps": 4,
+    "type_set_max": 4
+  },
+  "certificates": {
+    "contextual_minplus": {
+      "contextual_equivalence": {
+        "behaviour_separation_equal_scalar_cost": {
+          "backend": [
+            0,
+            1,
+            1
+          ],
+          "closed_R": [
+            0,
+            1,
+            1
+          ],
+          "closed_S": [
+            1,
+            0,
+            1
+          ],
+          "equal_scalar_cost": true,
+          "module_R": {
+            "behavior": [
+              0,
+              1,
+              2
+            ],
+            "cost": "1",
+            "in_type": "raw",
+            "out_type": "raw"
+          },
+          "module_S": {
+            "behavior": [
+              1,
+              0,
+              2
+            ],
+            "cost": "1",
+            "in_type": "raw",
+            "out_type": "raw"
+          },
+          "separated_by_context": true
+        },
+        "behavioural_congruence_checks": 1458,
+        "behavioural_congruence_failures": 0,
+        "behavioural_same_type_cost_implies_contextual": true,
+        "contextual_equivalence_relation_violations": 0,
+        "cost_separation_equal_scalar_cost_equal_behaviour": {
+          "context": {
+            "ext_in": "raw",
+            "ext_out": "raw",
+            "post": "identity"
+          },
+          "context_cost_P": "1",
+          "context_cost_Q": "3",
+          "equal_logical_behaviour": true,
+          "equal_scalar_cost": true,
+          "module_P": {
+            "behavior": [
+              0,
+              1
+            ],
+            "cost": "1",
+            "in_type": "raw",
+            "out_type": "raw"
+          },
+          "module_Q": {
+            "behavior": [
+              0,
+              1
+            ],
+            "cost": "1",
+            "in_type": "dual",
+            "out_type": "dual"
+          },
+          "separated_by_context": true
+        },
+        "declared_module_family": [
+          {
+            "behavior": [
+              0,
+              1
+            ],
+            "cost": "1",
+            "in_type": "raw",
+            "name": "P",
+            "out_type": "raw"
+          },
+          {
+            "behavior": [
+              0,
+              1
+            ],
+            "cost": "1",
+            "in_type": "dual",
+            "name": "Q",
+            "out_type": "dual"
+          },
+          {
+            "behavior": [
+              0,
+              0
+            ],
+            "cost": "1",
+            "in_type": "raw",
+            "name": "R",
+            "out_type": "raw"
+          },
+          {
+            "behavior": [
+              1,
+              0
+            ],
+            "cost": "1",
+            "in_type": "raw",
+            "name": "S",
+            "out_type": "raw"
+          }
+        ],
+        "equal_behaviour_not_contextually_equivalent": [
+          [
+            "P",
+            "Q"
+          ],
+          [
+            "Q",
+            "P"
+          ]
+        ],
+        "equal_scalar_cost_not_contextually_equivalent": [
+          [
+            "P",
+            "Q"
+          ],
+          [
+            "P",
+            "R"
+          ],
+          [
+            "P",
+            "S"
+          ],
+          [
+            "Q",
+            "P"
+          ],
+          [
+            "Q",
+            "R"
+          ],
+          [
+            "Q",
+            "S"
+          ],
+          [
+            "R",
+            "P"
+          ],
+          [
+            "R",
+            "Q"
+          ],
+          [
+            "R",
+            "S"
+          ],
+          [
+            "S",
+            "P"
+          ],
+          [
+            "S",
+            "Q"
+          ],
+          [
+            "S",
+            "R"
+          ]
+        ]
+      },
+      "conversion_closure": {
+        "dual->dual": "0",
+        "dual->encoded": "1",
+        "dual->packed": "2",
+        "dual->raw": "3/2",
+        "encoded->dual": "1",
+        "encoded->encoded": "0",
+        "encoded->packed": "1",
+        "encoded->raw": "2",
+        "packed->dual": "4",
+        "packed->encoded": "3",
+        "packed->packed": "0",
+        "packed->raw": "5",
+        "raw->dual": "1/2",
+        "raw->encoded": "3/2",
+        "raw->packed": "5/2",
+        "raw->raw": "0"
+      },
+      "conversion_costs": {
+        "dual->encoded": "1",
+        "dual->packed": "4",
+        "dual->raw": "3/2",
+        "encoded->dual": "1",
+        "encoded->packed": "1",
+        "encoded->raw": "2",
+        "packed->dual": "4",
+        "packed->encoded": "3",
+        "packed->raw": "6",
+        "raw->dual": "1/2",
+        "raw->encoded": "2",
+        "raw->packed": "6"
+      },
+      "logical_carrier_size": 3,
+      "minplus_theorem_checks": {
+        "C1_failures": 0,
+        "C1_intermediate_type_checks": 36864,
+        "C1_total_terms": 262144,
+        "K_id_equals_conversion_closure_failures": 0
+      },
+      "sealed_library": {
+        "F": [
+          1,
+          1,
+          2
+        ],
+        "F1": [
+          0,
+          0,
+          1
+        ],
+        "F2": [
+          1,
+          2,
+          0
+        ],
+        "K_F1_raw_raw": "2",
+        "K_F2_raw_raw": "3",
+        "K_F_raw_raw": "5",
+        "M_minplus_bound_raw_raw": "5",
+        "M_terms": {
+          "dual": "7",
+          "encoded": "17/2",
+          "packed": "25/2",
+          "raw": "5"
+        },
+        "modules": [
+          {
+            "behavior": [
+              0,
+              0,
+              1
+            ],
+            "cost": "2",
+            "in_type": "raw",
+            "name": "M1",
+            "out_type": "raw"
+          },
+          {
+            "behavior": [
+              1,
+              2,
+              0
+            ],
+            "cost": "3",
+            "in_type": "raw",
+            "name": "M2",
+            "out_type": "raw"
+          }
+        ],
+        "optimal_path_behaviors": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            2
+          ]
+        ],
+        "optimal_path_cost": "5",
+        "optimal_path_passes_through_F1": true,
+        "sealed_equality_K_equals_M": true
+      },
+      "states": 256,
+      "strict_gaps": {
+        "bypass": {
+          "K_F_raw_raw": "3",
+          "behavior": [
+            1,
+            2,
+            2
+          ],
+          "bypass_composes_with_F1_to_F": true,
+          "cost": "1",
+          "module": "Mbypass",
+          "strictly_below_M": true
+        },
+        "fusion": {
+          "K_F_raw_raw": "2",
+          "behavior": [
+            1,
+            1,
+            2
+          ],
+          "cost": "2",
+          "module": "Mfused",
+          "strictly_below_M": true
+        },
+        "modular_minplus_bound_M": "5",
+        "shared_state": {
+          "description": "two module instances M1 and M2 share one declared state cell instead of owning two private cells; not expressible as a serial chain",
+          "logic_cost": "3",
+          "macro_strictly_below_serial": true,
+          "private_state_costs_in_serial": "2",
+          "serial_min_cost_in_sealed_library": "5",
+          "shared_state_macro_cost": "4"
+        }
+      },
+      "types": [
+        "raw",
+        "dual",
+        "encoded",
+        "packed"
+      ]
+    },
+    "join_tree": {
+      "acyclic_equivalence": {
+        "acyclic_hypergraphs": 6,
+        "global_sep_local_failures": 0,
+        "glue_example": {
+          "family": {
+            "[0, 1]": [
+              0,
+              0
+            ]
+          },
+          "hyperedges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "recovered_assignment": [
+            0,
+            0,
+            null
+          ],
+          "tree": []
+        },
+        "glue_failures": 0,
+        "glue_witnesses_checked": 1632,
+        "nonempty_condition_counts": {
+          "AC": 342,
+          "Global": 666,
+          "RelEq": 342,
+          "SepLocal": 666,
+          "SepNonempty": 666
+        },
+        "nonempty_relation_systems": 720,
+        "nonempty_strictness": {
+          "Global_not_AC": 324,
+          "Global_not_RelEq": 324,
+          "RelEq_not_Global": 0,
+          "SepNonempty_not_Global": 0
+        },
+        "relation_systems_enumerated": 816,
+        "statement": "for a hypergraph with a join tree T: Global <=> SepLocal(T); the gluing construction recovers a global solution"
+      },
+      "hierarchy": {
+        "consistency": {
+          "bounded_pair_family_counts": {
+            "counts": {
+              "AC": 342,
+              "Global": 666,
+              "RelEq": 342,
+              "SepLocal": 666,
+              "SepNonempty": 666
+            },
+            "note": "n=3, all three pair hyperedges, nonempty boolean relations, acyclic subfamilies",
+            "strictness": {
+              "Global_not_AC": 324,
+              "Global_not_RelEq": 324,
+              "RelEq_not_Global": 0,
+              "SepNonempty_not_Global": 0
+            },
+            "systems": 720
+          },
+          "inclusion_checks": {
+            "Global_not_SepLocal": 0,
+            "Global_not_SepNonempty": 0,
+            "RelEq_not_SepLocal": 0,
+            "SepLocal_not_SepNonempty": 0,
+            "systems_scanned": 4912,
+            "under_RIP_RelEq_not_AC": 0
+          },
+          "inclusion_summary": {
+            "incomparable_declared_witnesses": [
+              "AC and SepLocal(T) are incomparable (W1: AC holds, SepLocal fails)",
+              "AC and SepNonempty(T) are incomparable (W1 vs W3)",
+              "Global and AC are incomparable (bounded family: Global not AC; W1: AC not Global)"
+            ],
+            "unconditional": [
+              "Global => SepLocal(T)",
+              "SepLocal(T) => SepNonempty(T)",
+              "RelEq(T) => SepLocal(T)"
+            ],
+            "under_running_intersection": [
+              "Global <=> SepLocal(T)",
+              "RelEq(T) => AC"
+            ]
+          },
+          "witness_ac_not_sep_local": {
+            "arc_consistent": true,
+            "global": false,
+            "hyperedges": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                1,
+                2,
+                3
+              ]
+            ],
+            "rel_eq": false,
+            "relations": {
+              "R012": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ],
+              "R123": [
+                [
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ]
+              ]
+            },
+            "rip_holds": true,
+            "sep_local": false,
+            "sep_nonempty": false,
+            "statement": "AC holds but RelEq, SepLocal, SepNonempty and Global fail",
+            "tree": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "witness_sep_nonempty_not_ac": {
+            "arc_consistent": false,
+            "global": true,
+            "hyperedges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "sep_local": true,
+            "sep_nonempty": true,
+            "statement": "SepNonempty holds while AC fails",
+            "tree": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "witness_sep_nonempty_not_global_under_rip": {
+            "arc_consistent": false,
+            "global": false,
+            "hyperedges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "rel_eq": false,
+            "rip_holds": true,
+            "sep_local": false,
+            "sep_nonempty": true,
+            "statement": "under RIP SepNonempty holds but SepLocal and Global fail",
+            "tree": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        },
+        "execution_dag_vs_constraint_hypergraph": {
+          "acyclic_dag_cyclic_hypergraph": {
+            "constraint_hyperedges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "constraint_hypergraph_alpha_acyclic": false,
+            "constraint_primal_chordal": true,
+            "execution_dag_acyclic": true,
+            "execution_dag_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "execution_dag_nodes": 3
+          },
+          "acyclic_dag_cyclic_scopes": {
+            "constraint_hypergraph_alpha_acyclic": false,
+            "execution_dag_acyclic": true,
+            "execution_dag_edges": [],
+            "execution_dag_nodes": 3,
+            "vertex_input_scopes": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                0
+              ]
+            ]
+          },
+          "cyclic_execution_acyclic_hypergraph_2cycle": {
+            "constraint_hyperedges": [
+              [
+                0,
+                1
+              ]
+            ],
+            "constraint_hypergraph_alpha_acyclic": true,
+            "execution_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "execution_graph_acyclic": false,
+            "execution_nodes": 2
+          },
+          "cyclic_execution_acyclic_hypergraph_selfloop": {
+            "constraint_hyperedges": [
+              [
+                0
+              ]
+            ],
+            "constraint_hypergraph_alpha_acyclic": true,
+            "execution_edges": [
+              [
+                0,
+                0
+              ]
+            ],
+            "execution_graph_acyclic": false,
+            "execution_nodes": 1
+          },
+          "statement": "execution DAG acyclicity and constraint-hypergraph alpha-acyclicity are logically incomparable"
+        },
+        "structural": {
+          "inclusion": "Berge-acyclic subset alpha-acyclic subset chordal-primal subset all",
+          "universe_n3_max3_edges": {
+            "alpha_acyclic": 62,
+            "alpha_not_berge": 15,
+            "alpha_not_chordal": 0,
+            "berge_acyclic": 47,
+            "berge_not_alpha": 0,
+            "chordal_not_alpha": 1,
+            "chordal_primal": 63,
+            "hypergraphs": 63,
+            "n_vars": 3,
+            "witness_alpha_not_berge": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "witness_chordal_not_alpha": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          "universe_n4_max3_edges": {
+            "alpha_acyclic": 549,
+            "alpha_not_berge": 263,
+            "alpha_not_chordal": 0,
+            "berge_acyclic": 286,
+            "berge_not_alpha": 0,
+            "chordal_not_alpha": 26,
+            "chordal_primal": 575,
+            "hypergraphs": 575,
+            "n_vars": 4,
+            "witness_alpha_not_berge": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "witness_chordal_not_alpha": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          "witnesses": {
+            "alpha_not_berge": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "chordal_not_alpha": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        }
+      },
+      "rip_failure_triangle": {
+        "global_solutions_total": 2397,
+        "hypergraph": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "join_tree_exists": false,
+        "per_tree": [
+          {
+            "rel_eq": 711,
+            "rip_holds": false,
+            "sep_local": 2799,
+            "sep_local_not_global": 402,
+            "sep_nonempty": 2871,
+            "sep_nonempty_not_global": 474,
+            "tree": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ]
+            ]
+          },
+          {
+            "rel_eq": 711,
+            "rip_holds": false,
+            "sep_local": 2799,
+            "sep_local_not_global": 402,
+            "sep_nonempty": 2871,
+            "sep_nonempty_not_global": 474,
+            "tree": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          {
+            "rel_eq": 711,
+            "rip_holds": false,
+            "sep_local": 2799,
+            "sep_local_not_global": 402,
+            "sep_nonempty": 2871,
+            "sep_nonempty_not_global": 474,
+            "tree": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ]
+          }
+        ],
+        "relation_systems": 4096,
+        "rip_holds_for_any_tree": false,
+        "trees_checked": 3,
+        "witness": {
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "global_solutions": 0,
+          "masks": [
+            1,
+            1,
+            2
+          ],
+          "relations": {
+            "[0, 1]": [
+              [
+                0,
+                0
+              ]
+            ],
+            "[0, 2]": [
+              [
+                0,
+                0
+              ]
+            ],
+            "[1, 2]": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "sep_local_witnesses": {
+            "[[0, 1], [0, 2]]": {
+              "[0, 1]": [
+                0,
+                0
+              ],
+              "[0, 2]": [
+                0,
+                0
+              ],
+              "[1, 2]": [
+                0,
+                1
+              ]
+            }
+          }
+        }
+      }
+    },
+    "pareto": {
+      "algebra": {
+        "additive": {
+          "associativity_failures": 0,
+          "commutativity_failures": 0,
+          "identity": [
+            0,
+            0
+          ]
+        },
+        "parallel": {
+          "associativity_failures": 0,
+          "commutativity_failures": 0,
+          "identity": [
+            0,
+            0
+          ]
+        },
+        "serial_reuse": {
+          "associativity_failures": 0,
+          "commutativity_failures": 0,
+          "identity": [
+            0,
+            0
+          ]
+        }
+      },
+      "equal_scalar_sum_incomparable": {
+        "p": [
+          1,
+          4
+        ],
+        "p_dominates_q": false,
+        "q": [
+          3,
+          2
+        ],
+        "q_dominates_p": false,
+        "scalar_sums": [
+          5,
+          5
+        ]
+      },
+      "front_suffices_lemma": {
+        "additive": {
+          "checks": 225,
+          "failures": 0
+        },
+        "parallel": {
+          "checks": 225,
+          "failures": 0
+        },
+        "serial_reuse": {
+          "checks": 225,
+          "failures": 0
+        }
+      },
+      "frontier_sizes": {
+        "additive_composition_front": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "additive_front_larger_than_factor": true,
+        "additive_front_size": 3,
+        "factor_size": 2,
+        "factors": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "parallel_collapse_front": [
+          [
+            1,
+            0
+          ]
+        ],
+        "parallel_collapse_size": 1,
+        "parallel_collapse_smaller_than_product": true
+      },
+      "masking_strict_dominance": {
+        "equal_after_composition": true,
+        "p": [
+          2,
+          2
+        ],
+        "p_dominated_by_p_upper": false,
+        "p_upper": [
+          3,
+          2
+        ],
+        "q": [
+          5,
+          0
+        ],
+        "rule_parallel_p_q": [
+          5,
+          2
+        ],
+        "rule_parallel_p_upper_q": [
+          5,
+          2
+        ]
+      },
+      "pareto_fronts_considered": 225,
+      "per_module_scalarisation_failure": {
+        "A": [
+          [
+            1,
+            0
+          ]
+        ],
+        "B": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "composed_from_local_choices": [
+          1,
+          1
+        ],
+        "failure": true,
+        "local_scalarised_composite_cost": 3,
+        "per_module_chosen_B": [
+          0,
+          1
+        ],
+        "per_module_min_A": "2",
+        "per_module_min_B": "1",
+        "statement": "minimising each factor's scalar cost independently (2+1=3) misses the composite optimum (2), so additive scalarisation is not exact",
+        "sum_of_per_module_minima": "3",
+        "true_composite_front": [
+          [
+            1,
+            0
+          ]
+        ],
+        "true_composite_scalarised_min": "2",
+        "weights": [
+          2,
+          1
+        ]
+      },
+      "rules": {
+        "additive": "(d1+d2, s1+s2)",
+        "parallel": "(max(d1,d2), s1+s2)",
+        "serial_reuse": "(d1+d2, max(s1,s2))"
+      },
+      "scalarised_lower_bounds": {
+        "checks": 455625,
+        "non_tight": true,
+        "statement": "for p in A, q in B, wd*max(d_p,d_q)+ws*(s_p+s_q) >= wd*d_p+ws*s_p+ws*s_q, so LB = max(min_A(wd*d+ws*s)+min_B(ws*s), min_A(ws*s)+min_B(wd*d+ws*s), min_A(wd*d/2+ws*s)+min_B(wd*d/2+ws*s)) is a valid lower bound",
+        "strictness_witness": {
+          "A": [
+            [
+              1,
+              0
+            ]
+          ],
+          "B": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "lower_bound": "3/2",
+          "true_minimum": "2",
+          "weights": [
+            1,
+            1
+          ]
+        },
+        "violations": 0
+      },
+      "unsupported_pareto_point": {
+        "convex_hull_segment_at_depth_3_height": "2 (point (3,3) is strictly above)",
+        "pareto_front": [
+          [
+            0,
+            5
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "point": [
+          3,
+          3
+        ],
+        "point_is_pareto_optimal": true,
+        "point_is_supported": false,
+        "points": [
+          [
+            0,
+            5
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "statement": "Pareto point (3,3) of {(0,5),(3,3),(5,0)} is never a weighted-sum minimiser for any nonnegative integer weights, hence unsupported",
+        "weights_making_point_optimal": [],
+        "weights_range": [
+          0,
+          10
+        ]
+      }
+    },
+    "partial_maps": {
+      "carrier": {
+        "V_size": 2,
+        "X_size": 2,
+        "partial_map_count": 9,
+        "total_map_count": 4
+      },
+      "congruence_checks": {
+        "canonicity_failure": {
+          "distinct_total_behaviors_collapsed": 4,
+          "p_and_q_tilde_star_equivalent": true,
+          "transitive_closure_classes": 1,
+          "transitive_closure_universal": true,
+          "value_at_0_p": 0,
+          "value_at_0_q": 1,
+          "value_function_well_defined_on_quotient": false,
+          "value_witness_p": [
+            0,
+            -1
+          ],
+          "value_witness_q": [
+            1,
+            -1
+          ]
+        },
+        "compatibility_composition_congruence_failures": 0,
+        "compatibility_is_congruence": false,
+        "compatibility_is_equivalence": false,
+        "compatibility_restriction_checked": 243,
+        "compatibility_restriction_failures": 0,
+        "extension_non_monotone_witness": {
+          "empty": [
+            -1,
+            -1
+          ],
+          "empty_compatible_g": true,
+          "extended": [
+            1,
+            -1
+          ],
+          "extended_compatible_g": false,
+          "extended_extends_empty": true,
+          "g": [
+            0,
+            -1
+          ]
+        },
+        "quadruples_checked": 6561,
+        "strong_eq_composition_congruence_failures": 0
+      },
+      "equivalence_checks": {
+        "compatibility": {
+          "is_equivalence": false,
+          "reflexivity_violations": 0,
+          "symmetry_violations": 0,
+          "transitive_closure_classes": 1,
+          "transitive_closure_universal": true,
+          "transitivity_violations": 64
+        },
+        "strong_eq": {
+          "is_equivalence": true,
+          "reflexivity_violations": 0,
+          "symmetry_violations": 0,
+          "transitivity_violations": 0
+        }
+      },
+      "join_lub_characterisation": {
+        "least_upper_bound_checks": 729,
+        "least_upper_bound_compatible_checks": 441,
+        "least_upper_bound_failures": 0,
+        "statement": "p ~ q iff {p, q} has an upper bound in the extension order; then p union q is the unique least upper bound",
+        "upper_bound_checks": 81,
+        "upper_bound_failures": 0
+      },
+      "minimal_nontransitivity_witness": {
+        "V_size": 2,
+        "X_size": 1,
+        "empty_compatible_q": true,
+        "maps": {
+          "empty": [
+            -1
+          ],
+          "p": [
+            0
+          ],
+          "q": [
+            1
+          ]
+        },
+        "minimality_reason": "|V|=1 gives only one value so every pair agrees and ~ is transitive; |X| must be nonempty, so |X|=1, |V|=2, 3 partial maps is minimal",
+        "ordered_transitivity_violations": 2,
+        "p_compatible_empty": true,
+        "p_compatible_q": false
+      },
+      "no_nontransitivity_at_one_value": true
+    },
+    "residuals_coloring": {
+      "coloring": {
+        "compatible_but_residuals_disjoint": {
+          "colors": 2,
+          "graph": "P3 edges [[0,1],[1,2]]",
+          "p": [
+            0,
+            -1,
+            -1
+          ],
+          "p_compatible_q": true,
+          "proper_total_colorings": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          "q": [
+            -1,
+            -1,
+            1
+          ],
+          "residual_intersection": [],
+          "residual_p": [
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "residual_q": [
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        "globally_infeasible_residuals_empty": {
+          "colors": 2,
+          "graph": "K3 edges [[0,1],[1,2],[0,2]]",
+          "p": [
+            0,
+            -1,
+            -1
+          ],
+          "p_compatible_q": true,
+          "proper_total_colorings": [],
+          "q": [
+            -1,
+            0,
+            -1
+          ],
+          "residual_p": []
+        },
+        "graphs": [
+          {
+            "colorings": {
+              "1": {
+                "proper_partial_colorings": 3,
+                "proper_total_colorings": 0
+              },
+              "2": {
+                "proper_partial_colorings": 7,
+                "proper_total_colorings": 2
+              },
+              "3": {
+                "proper_partial_colorings": 13,
+                "proper_total_colorings": 6
+              }
+            },
+            "edges": [
+              [
+                0,
+                1
+              ]
+            ],
+            "n_vars": 2,
+            "name": "K2"
+          },
+          {
+            "colorings": {
+              "1": {
+                "proper_partial_colorings": 5,
+                "proper_total_colorings": 0
+              },
+              "2": {
+                "proper_partial_colorings": 17,
+                "proper_total_colorings": 2
+              },
+              "3": {
+                "proper_partial_colorings": 43,
+                "proper_total_colorings": 12
+              }
+            },
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "n_vars": 3,
+            "name": "P3"
+          },
+          {
+            "colorings": {
+              "1": {
+                "proper_partial_colorings": 4,
+                "proper_total_colorings": 0
+              },
+              "2": {
+                "proper_partial_colorings": 13,
+                "proper_total_colorings": 0
+              },
+              "3": {
+                "proper_partial_colorings": 34,
+                "proper_total_colorings": 6
+              }
+            },
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "n_vars": 3,
+            "name": "K3"
+          },
+          {
+            "colorings": {
+              "1": {
+                "proper_partial_colorings": 8,
+                "proper_total_colorings": 0
+              },
+              "2": {
+                "proper_partial_colorings": 41,
+                "proper_total_colorings": 2
+              },
+              "3": {
+                "proper_partial_colorings": 142,
+                "proper_total_colorings": 24
+              }
+            },
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "n_vars": 4,
+            "name": "P4"
+          },
+          {
+            "colorings": {
+              "1": {
+                "proper_partial_colorings": 7,
+                "proper_total_colorings": 0
+              },
+              "2": {
+                "proper_partial_colorings": 35,
+                "proper_total_colorings": 2
+              },
+              "3": {
+                "proper_partial_colorings": 121,
+                "proper_total_colorings": 18
+              }
+            },
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "n_vars": 4,
+            "name": "C4"
+          }
+        ],
+        "residual_equals_extension_checked": 493,
+        "residual_equals_extension_failures": 0
+      },
+      "galois_connection": {
+        "admissible_subsets": 16,
+        "checks": 8192,
+        "closure_operator": {
+          "extensive_failures": 0,
+          "idempotent_failures": 0,
+          "monotone_failures": 0,
+          "statement": "cl(X) = Phi(Psi(X)) is extensive, monotone and idempotent",
+          "subsets_checked": 16
+        },
+        "failures": 0,
+        "history_subsets": 512,
+        "statement": "Phi(H) = {c in Adm : c ~ h for all h in H}, Psi(X) = {h : c ~ h for all c in X}; H subset Psi(X) iff X subset Phi(H)"
+      },
+      "residual_identities": {
+        "admissible_total_maps": 4,
+        "compatible_union_identity_failures": 0,
+        "history_count": 9,
+        "incompatible_conflict_formula_failures": 0,
+        "pairs_checked": 81,
+        "statement": "h ~ h' implies Res(h) intersect Res(h') = Res(h union h'); for h not ~ h' every common admissible continuation is undefined on conflict(h, h')"
+      }
+    }
+  },
+  "checks": [
+    {
+      "id": "C01",
+      "name": "partial-map relations: ==_d equivalence, ~ reflexive/symmetric/non-transitive",
+      "passed": true
+    },
+    {
+      "id": "C02",
+      "name": "minimal non-transitivity witness at X={0}, V={0,1} (2 ordered violations)",
+      "passed": true
+    },
+    {
+      "id": "C03",
+      "name": "join/LUB characterisation of compatibility exhaustive",
+      "passed": true
+    },
+    {
+      "id": "C04",
+      "name": "congruence checks: ==_d congruence, ~ composition/restriction preserved, extension non-monotone",
+      "passed": true
+    },
+    {
+      "id": "C05",
+      "name": "canonicity failure: transitive closure universal and value not well-defined",
+      "passed": true
+    },
+    {
+      "id": "C06",
+      "name": "residual identities: union identity for compatible, conflict formula otherwise",
+      "passed": true
+    },
+    {
+      "id": "C07",
+      "name": "residual Galois connection and idempotent closure operator",
+      "passed": true
+    },
+    {
+      "id": "C08",
+      "name": "colouring residuals equal extensions; compatible-without-joint-extension witnesses",
+      "passed": true
+    },
+    {
+      "id": "C09",
+      "name": "join-tree gluing theorem exhaustive on all acyclic pair hypergraphs with 0 failures",
+      "passed": true
+    },
+    {
+      "id": "C10",
+      "name": "RIP-failure triangle: no join tree, strict sep-local vs global per tree",
+      "passed": true
+    },
+    {
+      "id": "C11",
+      "name": "structural hierarchy Berge subset alpha subset chordal subset all with strict witnesses",
+      "passed": true
+    },
+    {
+      "id": "C12",
+      "name": "consistency hierarchy inclusions and 4-variable witnesses (AC, SepNonempty, Global)",
+      "passed": true
+    },
+    {
+      "id": "C13",
+      "name": "execution-DAG acyclicity and constraint-hypergraph acyclicity are incomparable",
+      "passed": true
+    },
+    {
+      "id": "C14",
+      "name": "contextual equivalence: behavioural congruence, equal scalar cost separated by context",
+      "passed": true
+    },
+    {
+      "id": "C15",
+      "name": "K min-plus inequality C1 exhaustive, K_id=w*, sealed equality K=M=5",
+      "passed": true
+    },
+    {
+      "id": "C16",
+      "name": "strict gaps: fusion 2, bypass 3, shared state 4 all below modular M=5",
+      "passed": true
+    },
+    {
+      "id": "C17",
+      "name": "Pareto algebra and front-suffices lemma hold for all three rules",
+      "passed": true
+    },
+    {
+      "id": "C18",
+      "name": "Pareto scalarised bounds valid; masking/unsupported/scalarisation/front-size witnesses",
+      "passed": true
+    },
+    {
+      "id": "C19",
+      "name": "naive claim ledger complete: 12 refuted claims",
+      "passed": true
+    },
+    {
+      "id": "C20",
+      "name": "open problems recorded and caps declared",
+      "passed": true
+    }
+  ],
+  "command": "python3 -m experiments.round20_composition.run_all",
+  "definitions": {
+    "constraint_hypergraph": {
+      "alpha_acyclic": "the hypergraph admits at least one join tree",
+      "berge_acyclic": "the variable/hyperedge incidence bipartite graph is a forest",
+      "chordal_primal": "the primal graph (variables adjacent iff co-occurring) is chordal",
+      "consistency_conditions": {
+        "AC": "all R_S nonempty and every shared variable has equal single-variable projections in all constraints containing it",
+        "Global": "exists global solution",
+        "RelEq(T)": "for every tree edge, proj_{S intersect S'}(R_S) = proj_{S intersect S'}(R_{S'}) and all R_S nonempty",
+        "SepLocal(T)": "exists separator-consistent local family on T",
+        "SepNonempty(T)": "for every tree edge, the two separator projections have nonempty intersection"
+      },
+      "global_solution": "an assignment sigma: union E -> D with sigma|_S in R_S for all S",
+      "hypergraph": "finite (V, E) with hyperedges S in E nonempty subsets of V",
+      "join_tree": "a tree T on the hyperedge index set such that for every variable v the set {S in E : v in S} induces a connected subtree of T (running intersection property, RIP)",
+      "local_family": "a choice sigma_S in R_S for every hyperedge S",
+      "separator": "for a tree edge (S, S'), the separator is S intersect S'",
+      "separator_consistency": "sigma_S and sigma_{S'} agree on S intersect S' for every tree edge of the declared tree T"
+    },
+    "contextual_composition": {
+      "K_F": "K_F(a, b) = minimum exact total conversion+module cost of a serial program realizing logical behavior F with boundary types a, b",
+      "M_F1_F2": "M_{F1,F2}(a, b) = min over intermediate types tau of K_{F1}(a, tau) + K_{F2}(tau, b) (modular min-plus composition bound)",
+      "atomic_module": "(in_type, out_type, logical partial map f: D -> D, exact cost c); its physical action is pi_out o f o pi_in^{-1}",
+      "context": "C = (ext_in, ext_out, post): convert ext_in -> in(M), apply the hole module M, convert out(M) -> ext_out, apply declared backend post; closed behavior = post o behavior(M); closed cost = sum",
+      "contextual_equivalence": "M =_ctx M' iff for every declared context C the closed behaviors and closed costs agree (behavioral variant: behaviors only)",
+      "conversion": "a representation adapter tau -> sigma which is the logical identity and has a declared exact cost w(tau, sigma)",
+      "interface_type": "a representation tag tau of a fixed finite logical carrier D",
+      "serial_program": "a chain of atomic modules with declared conversions between consecutive interface types, with boundary types a and b"
+    },
+    "pareto": {
+      "dominance": "p <= q componentwise (Pareto order)",
+      "front": "the minimal antichain of a finite profile set",
+      "profile": "a pair (depth, space) of nonnegative integers",
+      "rules": {
+        "additive": "(d1+d2, s1+s2): both coordinates add",
+        "parallel": "(max(d1, d2), s1+s2): depth is max, space adds",
+        "serial_reuse": "(d1+d2, max(s1, s2)): depth adds, state space reused"
+      }
+    },
+    "partial_maps": {
+      "admissible_continuation": "a partial map c in a declared finite admissible set Adm; a history h is admissible (extendable) iff Res(h) != empty",
+      "agreement_where_both_defined": "h ~ h' iff for all x in dom(h) intersect dom(h'), h(x)=h'(x); equivalently h and h' have a common extension",
+      "conflict_set": "conflict(h, h') = {x in dom(h) intersect dom(h') : h(x) != h'(x)}",
+      "domain_value_equality": "h ==_d h' iff dom(h)=dom(h') and h(x)=h'(x) for all x in dom(h)",
+      "extension_order": "lo <=_ext hi iff dom(lo) subset dom(hi) and hi agrees with lo on dom(lo)",
+      "history": "a partial map h: D_h -> V with finite domain D_h subset of a finite carrier X; undefined points are admissible continuations that do not constrain the point",
+      "residual": "Res(h) = {c in Adm : c ~ h}"
+    }
+  },
+  "lane": "round20_composition",
+  "naive_claims": [
+    {
+      "claim": "agreement where both defined (~) is transitive / an equivalence relation",
+      "id": "N1",
+      "status": "refuted",
+      "witness": "X={0}, V={0,1}: empty ~ {0->0}, empty ~ {0->1}, {0->0} not~ {0->1}"
+    },
+    {
+      "claim": "compatibility (~) is a congruence",
+      "id": "N2",
+      "status": "refuted",
+      "witness": "not an equivalence (same witness); composition preserves it on overlaps only"
+    },
+    {
+      "claim": "extension preserves compatibility",
+      "id": "N3",
+      "status": "refuted",
+      "witness": "empty ~ {0->0}, empty extended to {0->1}: {0->1} not~ {0->0}"
+    },
+    {
+      "claim": "compatible partial histories always have a common admissible extension",
+      "id": "N4",
+      "status": "refuted",
+      "witness": "P3 with 2 colours: p={0->0}, q={2->1} compatible, residuals disjoint"
+    },
+    {
+      "claim": "the transitive closure of compatibility yields a canonical non-trivial quotient",
+      "id": "N5",
+      "status": "refuted",
+      "witness": "~* is universal on finite partial maps; value at 0 not well defined on the single class"
+    },
+    {
+      "claim": "execution-DAG acyclicity implies (or is implied by) constraint-hypergraph acyclicity",
+      "id": "N6",
+      "status": "refuted",
+      "witness": "DAG a<b<c with transitive edge has triangle scopes (no join tree); self-loop/2-cycle execution has a single acyclic hyperedge"
+    },
+    {
+      "claim": "local + separator consistency is sufficient without running intersection",
+      "id": "N7",
+      "status": "refuted",
+      "witness": "triangle {{0,1},{0,2},{1,2}} masks (1,1,2): 402 strict systems per tree"
+    },
+    {
+      "claim": "K_{G2 o G1} equals the modular min-plus bound M for every library",
+      "id": "N8",
+      "status": "refuted",
+      "witness": "fusion cost 2, bypass cost 3, shared state cost 4 all strictly below M = 5"
+    },
+    {
+      "claim": "equal scalar module cost determines contextual equivalence",
+      "id": "N9",
+      "status": "refuted",
+      "witness": "P (raw->raw) and Q (dual->dual) both cost 1, external raw->raw context costs 1 vs 3"
+    },
+    {
+      "claim": "optimising each factor's scalar Pareto cost yields the composite scalar optimum",
+      "id": "N10",
+      "status": "refuted",
+      "witness": "A={(1,0)}, B={(0,1),(1,0)}, weights (2,1): local choices cost 3, composite optimum 2"
+    },
+    {
+      "claim": "linear scalarisation recovers the whole Pareto front",
+      "id": "N11",
+      "status": "refuted",
+      "witness": "(3,3) in {(0,5),(3,3),(5,0)} is never optimal for nonnegative integer weights"
+    },
+    {
+      "claim": "strict Pareto dominance is preserved strictly by composition rules",
+      "id": "N12",
+      "status": "refuted",
+      "witness": "(2,2) strictly dominated by (3,2); composed with (5,0) under parallel rule both give (5,2)"
+    }
+  ],
+  "open_problems": [
+    {
+      "id": "Q1",
+      "text": "characterise exactly which module libraries satisfy the min-plus equality K_{G2 o G1}(a,b) = min_tau K_{G1}(a,tau)+K_{G2}(tau,b); only a sufficient factor-separated hypothesis and strict-gap counterexamples are proved here"
+    },
+    {
+      "id": "Q2",
+      "text": "all-n characterisation of when AC, SepNonempty, SepLocal and RelEq coincide; here only bounded pair-hypergraph counts and declared witnesses are exact"
+    },
+    {
+      "id": "Q3",
+      "text": "canonicity of compatibility quotients for restricted admissible sets Adm: the transitive closure is universal for unrestricted partial maps, but restricted Adm can leave a non-trivial closure"
+    },
+    {
+      "id": "Q4",
+      "text": "worst-case size of Pareto fronts under repeated composition rules; bounded examples show non-multiplicativity but no general bound"
+    },
+    {
+      "id": "Q5",
+      "text": "exact computation of K_F^general over an unrestricted circuit class (not just serial chains plus declared fusion/bypass/shared-state macros)"
+    },
+    {
+      "id": "Q6",
+      "text": "bridge from the partial-domain compatibility/residual theory to the finite-network realization problem of ROUND19_BRIEF.md (quotient kernels and organization gap); not proved here"
+    }
+  ],
+  "owner": "round20-composition",
+  "prefix": "R20COMP-",
+  "round": 20,
+  "summary": {
+    "check_count": 20,
+    "checks_failed": 0,
+    "checks_passed": 20,
+    "naive_claim_count": 12,
+    "open_problem_count": 6,
+    "refuted_naive_count": 12,
+    "theorem_count": 11
+  },
+  "test_command": "python3 -m pytest tests/test_round20_composition.py -q",
+  "theorems": [
+    {
+      "certificate": "certificates.partial_maps",
+      "hypotheses": "finite nonempty carrier X, finite value set V",
+      "id": "T1",
+      "name": "Partial-map relations: domain/value equality and compatibility",
+      "statement": "On finite partial maps over a carrier X: ==_d (domain plus value equality) is an equivalence relation; ~ (agreement where both defined) is reflexive and symmetric but not transitive whenever |X|>=1 and |V|>=2, with minimal witness X={0}, V={0,1}, empty ~ {0->0}, empty ~ {0->1}, {0->0} not~ {0->1}. In the extension order <=_ext, p ~ q iff {p,q} has an upper bound, and then p union q is the unique least upper bound.",
+      "status": "proved"
+    },
+    {
+      "certificate": "certificates.partial_maps.congruence_checks",
+      "hypotheses": "finite carrier; composition of partial maps; empty map allowed",
+      "id": "T2",
+      "name": "Congruence and canonicity failure",
+      "statement": "==_d is a congruence for partial composition; ~ is preserved by partial composition on overlaps and by restriction to subdomains; ~ is not an equivalence (hence not a congruence), its transitive closure is universal on finite partial maps (via the empty map), so no quotient value function is well-defined (canonicity fails); extension does not preserve compatibility.",
+      "status": "proved"
+    },
+    {
+      "certificate": "certificates.residuals_coloring",
+      "hypotheses": "finite carrier, finite Adm; graphs with finite colour set",
+      "id": "T3",
+      "name": "Residuals as compatibility neighbourhoods and colouring",
+      "statement": "For a declared admissible set Adm, Res(h) = {c in Adm : c ~ h}. If h ~ h' then Res(h union h') = Res(h) intersect Res(h'); if h not~ h' every common continuation is undefined on conflict(h,h'). The pair (Phi, Psi) is a Galois connection and cl(X) = Phi(Psi(X)) is an extensive, monotone, idempotent closure operator. With Adm the proper total colourings of a finite graph, Res(p) is exactly the set of proper total colourings extending the proper partial colouring p; compatible partial colourings need not have a common extension (P3 with two colours).",
+      "status": "proved"
+    },
+    {
+      "certificate": "certificates.join_tree.acyclic_equivalence",
+      "hypotheses": "finite hypergraph with running intersection tree T; finite relations",
+      "id": "T4",
+      "name": "Join-tree gluing theorem (constructive witness recovery)",
+      "statement": "Let H be a finite constraint hypergraph with a join tree T (running intersection property). Then H has a global solution iff there exists a separator-consistent local family on T; the gluing construction sigma(v) = sigma_S(v) for any hyperedge S containing v is well-defined and recovers a global solution, and every global solution arises this way.",
+      "status": "proved"
+    },
+    {
+      "certificate": "certificates.join_tree.rip_failure_triangle",
+      "hypotheses": "declared finite hypergraphs and DAGs at declared caps",
+      "id": "T5",
+      "name": "RIP failure and acyclicity distinctions",
+      "statement": "Without running intersection, separator-consistent local families need not glue: the triangle hypergraph {{0,1},{0,2},{1,2}} admits no join tree and for each candidate tree there are relation systems with a separator-consistent local family but no global solution. Execution-DAG acyclicity and constraint-hypergraph alpha-acyclicity are logically incomparable (both implications have exact witnesses).",
+      "status": "proved"
+    },
+    {
+      "certificate": "certificates.join_tree.hierarchy",
+      "hypotheses": "declared finite universe; declared 4-variable witnesses",
+      "id": "T6",
+      "name": "Acyclicity and consistency hierarchy inclusions",
+      "statement": "Structural classes: Berge-acyclic subset alpha-acyclic (join tree) subset chordal-primal subset all finite hypergraphs, all strict. Consistency notions: unconditionally Global => SepLocal(T) => SepNonempty(T) and RelEq(T) => SepLocal(T); under running intersection Global <=> SepLocal(T) and RelEq(T) => AC. AC is incomparable with SepLocal(T), SepNonempty(T) and Global, each with a declared exact witness.",
+      "status": "proved"
+    },
+    {
+      "certificate": "certificates.contextual_minplus.contextual_equivalence",
+      "hypotheses": "declared finite conversion costs, module family and contexts",
+      "id": "T7",
+      "name": "Contextual equivalence and scalar-cost incompleteness",
+      "statement": "Behavioural equivalence at a type is an equivalence relation and a congruence for serial composition and declaration of backend contexts. Contextual equivalence over a declared context family is an equivalence relation; behavioural equality together with equal type and equal scalar cost implies it, but equal scalar cost does not: two modules with equal scalar cost 1 and equal logical behaviour are separated by an external-boundary context whose conversion costs are 1 and 3.",
+      "status": "proved"
+    },
+    {
+      "certificate": "certificates.contextual_minplus",
+      "hypotheses": "declared finite type set, exact conversion costs w with min-plus closure w*, finite module library; equality requires the factor-separated hypothesis",
+      "id": "T8",
+      "name": "K_F(a,b) and the exact min-plus composition theorem",
+      "statement": "K_F(a,b) is the exact minimum cost of a serial chain of modules and conversions realizing logical behaviour F from boundary type a to b. For every intermediate type tau, K_{G2 o G1}(a,b) <= K_{G1}(a,tau) + K_{G2}(tau,b) (36864 finite right-hand side terms checked out of 262144 type-checked terms at carrier 3, 0 failures); when the min-plus bound M over tau is finite, K_{G2 o G1}(a,b) <= M. Equality K = M holds for the declared factor-separated library (the optimal path passes through the intermediate behaviour F1); in general equality fails when a fused/bypass/shared-state realization beats the modular bound. K_id(a,b) = w*(a,b) on the declared libraries.",
+      "status": "proved"
+    },
+    {
+      "certificate": "certificates.contextual_minplus.strict_gaps",
+      "hypotheses": "declared library and exact rational conversion costs",
+      "id": "T9",
+      "name": "Strict gaps: fusion, bypass and shared state beat modular cost",
+      "statement": "For the declared factorization F = F2 o F1, modular min-plus cost M = 5 at boundary (raw, raw). A fused module realizes F at cost 2, a bypass module composing with F1 to F realizes F at cost 3, and a non-serial shared-state program realizes F at cost 4; all strictly beat M, and the shared-state program is certified non-serial since its cost is below the exact serial minimum 5.",
+      "status": "proved"
+    },
+    {
+      "certificate": "certificates.pareto",
+      "hypotheses": "finite integer profile sets at declared coordinate cap",
+      "id": "T10",
+      "name": "Pareto composition rules and scalarised bounds",
+      "statement": "The serial-reuse (d1+d2, max(s1,s2)), parallel (max(d1,d2), s1+s2) and additive (d1+d2, s1+s2) rules are associative and commutative with identity (0,0); Pareto fronts suffice for composition (front(A o B) = front(front(A) o front(B))); the scalarised optimum of the parallel composition is bounded below by LB = max(min_A(wd d + ws s)+min_B(ws s), min_A(ws s)+min_B(wd d + ws s), min_A(wd d/2 + ws s)+min_B(wd d/2 + ws s)); the bound is valid and not tight.",
+      "status": "proved"
+    },
+    {
+      "certificate": "certificates.pareto",
+      "hypotheses": "declared finite profiles and integer weights",
+      "id": "T11",
+      "name": "Pareto counterexample ledger",
+      "statement": "Counterexamples: (i) strict dominance can be masked by a max rule so composition is not strictly monotone; (ii) (3,3) in {(0,5),(3,3),(5,0)} is Pareto-optimal but never a nonnegative weighted-sum minimiser; (iii) per-module scalar minimisation (weights (2,1)) gives composite cost 3 while the composite optimum is 2; (iv) equal scalar sum (5) does not imply Pareto dominance; (v) frontier size is neither multiplicative nor monotone in the factor sizes.",
+      "status": "proved"
+    }
+  ]
+}

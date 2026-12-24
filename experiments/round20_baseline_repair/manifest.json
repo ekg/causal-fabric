@@ -1,0 +1,47 @@
+{
+  "baseline_commit": "2fa96cc",
+  "check_count": 4,
+  "claim_count": 9,
+  "claim_ids": [
+    "R20BASE-01",
+    "R20BASE-02",
+    "R20BASE-03",
+    "R20BASE-04",
+    "R20BASE-05",
+    "R20BASE-06",
+    "R20BASE-07",
+    "R20BASE-08",
+    "R20BASE-09"
+  ],
+  "command": "python3 -m experiments.round20_baseline_repair.run_all",
+  "evidence_type": "independent from-scratch message-function/collision-set enumeration; exhaustive multiset and distinct-partition scans over Bell(4)=15; exact integer collision bound and R4* profile enumeration; exact ceiling-bit comparison; baseline scan inventory of repo paths/lines; historical refuted-claim ledger",
+  "lane": "round20_baseline_repair",
+  "notes": "Independent baseline reproduction: witness 0011,0101,0110,0123x4 has product 2048; exhaustive multiset scan over 15 partitions incl constants gives unique optimum 2048; distinct-only variant gives 2916; collision bound a=(6,2,1,0) and (prod q)^2>=2^22 gives 2048; R4*=1458 on q in [1,4] and [2,4]; combined bound 2048 closes gap; ceiling-bit convention distinguished from exact log-product; baseline scan inventory reports stale root docs/typos and reviewed code sites.",
+  "notes_file": "notes.md",
+  "owner": "round20-baseline-repair",
+  "parameters": {
+    "distinct_scan_total_combinations": 6435,
+    "exact_arithmetic": "int, fractions.Fraction; no float, RNG, clock, third-party library or sibling import",
+    "multiset_scan_cap": 300000,
+    "multiset_scan_m": 7,
+    "multiset_scan_n": 4,
+    "multiset_scan_total_combinations": 116280,
+    "note": "Bounded exact scans certify finite statements only; the collision lower bound and log-cost comparisons are proved algebraically in notes.md."
+  },
+  "prefix": "R20BASE-",
+  "results_bytes": 24204,
+  "results_file": "data/results.json",
+  "results_sha256": "18065f4e3f8a1f726723b9fc1438cb438e29eb590f7f28a9ebd666aefe350005",
+  "round": 20,
+  "source_sha256": {
+    "experiments/round20_baseline_repair/__init__.py": "bcd6accc2f635dfeecc4509b549ada04bb958c35ead4d9f9e8ecce40c4e45135",
+    "experiments/round20_baseline_repair/claims.tsv": "d85af9f8c2aac17e4d3a36f77ed3534b543992062f33dc923fb4f4c2a48c798f",
+    "experiments/round20_baseline_repair/core.py": "8cd26da69abb7715555c3a044ed61e759e15797634376b7a310c08ea4c38bda9",
+    "experiments/round20_baseline_repair/historical_ledger.md": "e8081c319cddc8ced772a8ef924c6d2432dfe8a9ec74f3e1a70c5e0f979e2556",
+    "experiments/round20_baseline_repair/notes.md": "89e5614b109d8769de4c36b9965e9b2f24e9eaf9b6e5ed621536a3334060b98b",
+    "experiments/round20_baseline_repair/run_all.py": "7cd3fde95a897a4e42e7be8a3330a74dd628fc7ed97c9fd004d9a19a9413e6d1",
+    "experiments/round20_baseline_repair/sections.py": "5f6df25c87aa476bfcacada01f46feb19ff075f6a0a18a64596f01af93fad7c2",
+    "tests/test_round20_baseline_repair.py": "d2b1c7996fc0610f6485c8f436501f8835baf52653bc8041faaa3f31927e04c0"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round20_baseline_repair.py"
+}

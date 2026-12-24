@@ -1,0 +1,138 @@
+{
+  "all_checks_passed": true,
+  "check_count": 15,
+  "checks_passed": 15,
+  "claim_count": 13,
+  "command": "python3 -m experiments.round20_ca_nonlinear.run_all",
+  "evidence_type": "exact GF(2) cyclic bit-mask algebra, exact finite-map and Myhill-Nerode enumeration, exhaustive meet-in-the-middle over bijective ECA radius-one layers, exact integer/rational graph-code ranks and Gram spots, state-space DP/BFS for charged-layout presentations, exact 2-torus masks, analytic all-n proofs and declared open limits",
+  "lane": "round20_ca_nonlinear",
+  "notes": "Round-20 CA nonlinear/layout lane beyond the linear radius-one word metric: exact Rule-150 inverse/duality/order rows, reversible-layer lemma, bounded nonlinear radius-one depth of Q_n (n=4,5,7,8,10 exact; n=11 in [9,30]), open sup ord(P_m)/m reduction, ten-cell enumeration and four-site shift/inverse depths, charged-layout L1/L2 witnesses, streaming memory and 2-torus product certificates.  All finite caps are declared and all unbounded statements remain open.",
+  "notes_file": "notes.md",
+  "owner": "round20-ca-nonlinear",
+  "parameters": {
+    "caps": {
+      "bijective_layer_n": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "duality_group_n": [
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13
+      ],
+      "flat_gram_n": [
+        5,
+        7
+      ],
+      "four_site_n": 4,
+      "lambda_exhaustive_n": [
+        5,
+        7
+      ],
+      "layout_L1_max_layer": {
+        "5": 3,
+        "7": 6,
+        "8": 4,
+        "10": 5,
+        "11": 7,
+        "13": 5
+      },
+      "layout_L1_n": [
+        5,
+        7,
+        8,
+        10,
+        11,
+        13
+      ],
+      "layout_L2_n": [
+        8,
+        10
+      ],
+      "mealy_linear_n": [
+        5,
+        7,
+        8,
+        10,
+        11
+      ],
+      "nonlinear_depth_exact_n": [
+        4,
+        5,
+        7,
+        8,
+        10
+      ],
+      "nonlinear_depth_n11_cap": 8,
+      "note": "Bounded exact scans certify only the declared finite caps; all-n statements are analytic claims in notes.md.  All arithmetic is integer/GF(2)/Fraction; no floats, RNG, clock or sibling imports.",
+      "order_multiply_cap": 500000,
+      "order_n_max": 46,
+      "rule150_inverse_n_max": 60,
+      "rule150_inverse_n_min": 4,
+      "ten_cell_n": 10,
+      "torus_pairs": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ]
+      ]
+    },
+    "exact_arithmetic": "Python int, GF(2) bit masks, finite maps, fractions.Fraction serialized as [num, den]; no floats, no RNG, no clock, no third-party package, no sibling-lane imports",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_lane_import": true,
+    "no_wall_clock": true,
+    "theorems": {
+      "R20CAN-01": "Declared models, exact arithmetic, caps and provenance",
+      "R20CAN-02": "Rule-150 inverse, duality, canonical group and word metric",
+      "R20CAN-03": "Reversible-layer lemma",
+      "R20CAN-04": "Affine radius-one depth equals the linear word metric",
+      "R20CAN-05": "Exact bijective radius-one layer classification for declared n",
+      "R20CAN-06": "Exact nonlinear radius-one depth of Q_n on declared caps",
+      "R20CAN-07": "Unbounded D_1/dep reduction to the open sup ord(P_m)/m",
+      "R20CAN-08": "Charged-layout L1 exact Pareto frontiers and witnesses",
+      "R20CAN-09": "L2 layout conflict and charged layout changes",
+      "R20CAN-10": "Ten-cell enumeration and four-site shift/inverse depth facts",
+      "R20CAN-11": "Streaming memory separation and exact small Mealy rows",
+      "R20CAN-12": "Higher-dimensional product scope: exact 2-torus certificates",
+      "R20CAN-13": "Obstruction/open register, non-claims and determinism"
+    }
+  },
+  "prefix": "R20CAN-",
+  "results_bytes": 114494,
+  "results_file": "data/results.json",
+  "results_sha256": "713b130701222ea5ef824c6ae5402174f06b2902833a4463429126d8b4a4ab81",
+  "round": 20,
+  "source_sha256": {
+    "experiments/round20_ca_nonlinear/__init__.py": "220ca85ddb0d4a37cd62cbd65dd6386b952c99f1b2a12f2184440771ff4ac5a9",
+    "experiments/round20_ca_nonlinear/claims.tsv": "cb0a3534f8898bfe8fd85fd218a63bc69490d66f16d5a02b58f97ed58d2f0e62",
+    "experiments/round20_ca_nonlinear/core.py": "0a67fe797068c8e1559f0444b3b18eaa9b830ccafe75f07541b109d0cb9f951c",
+    "experiments/round20_ca_nonlinear/notes.md": "b59d8107af9694e56f3bf0b6494258238692610ec0443e19ae5555796a1f1d0f",
+    "experiments/round20_ca_nonlinear/run_all.py": "770dffb570a7d18d3342fa779526d23fce5502d9cd3204990ac7011c0a331a85",
+    "experiments/round20_ca_nonlinear/sections.py": "9fc28bad123941f5b99b75dbfc1bd958a6007ba2da4b8ce010c7c9ecdc32744a",
+    "tests/test_round20_ca_nonlinear.py": "b06a9c5291786b149407caed1289b00983c1fde51efb149ec2c3860a18f628dc"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round20_ca_nonlinear.py"
+}

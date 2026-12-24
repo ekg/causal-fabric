@@ -18,7 +18,7 @@ from . import core
 
 CAPS = {
     "max_domain_size_bruteforce": 4,
-    "bruteforce_realizable_enumeration_cap": 60000,
+    "bruteforce_realizable_enumeration_cap": 1000000,
     "max_edges_bruteforce": 4,
     "pairwise_domain_sizes": [4, 5, 6],
     "pairwise_max_m": {"4": 7, "5": 11, "6": 7},
@@ -842,11 +842,13 @@ def check_pairwise_gap_table():
 
 
 def check_realizable_cross_check():
-    """Cross-check: brute force vs profile search agree for n=4, m in {2,3,4}."""
+    """Cross-check: brute force vs profile search agree for n=4, m in {2,3,4,5}.
+    The m=5 case has 15^5=759375 assignments (cap 1,000,000) and exposes the
+    repeated-discrete/constants bug that m<=4 masked (128 vs old 144)."""
     ids = core.identity_partition(4)
     rows = []
     ok = True
-    for m in (2, 3, 4):
+    for m in (2, 3, 4, 5):
         pairs = [(i, j) for i in range(m) for j in range(i + 1, m)]
         net = _product_network_from(pairs, 4, m, ids)
         r = net.realizable()

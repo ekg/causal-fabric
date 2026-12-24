@@ -1,0 +1,46 @@
+{
+  "baseline_commit": "2fa96cc",
+  "check_count": 5,
+  "claim_count": 6,
+  "claim_ids": [
+    "R20SOLV-01",
+    "R20SOLV-02",
+    "R20SOLV-03",
+    "R20SOLV-04",
+    "R20SOLV-05",
+    "R20SOLV-06"
+  ],
+  "command": "python3 -m experiments.round20_solver.run_all",
+  "evidence_type": "independent brute-force message-function enumeration with collision/factorization checks, explicit witnesses with independent pointwise verification, exhaustive no-pruning negative checks, metamorphic tests, and lane-local snapshot comparison against Round-19 foundation/gap solver outputs",
+  "lane": "round20_solver",
+  "notes": "Independent solver on declared small networks using normalized surjective message functions (not production partition enumeration); explicit edge maps, gate/decoder tables or exhaustive negative certificates; metamorphic tests for relabeling, adding message edges/inputs, cap relaxation, adding constraints, fanout copies, identical partitions, constants, repeated labels and repeated discrete partitions; compares 15 round19_foundation cases and 6 round19_gap small cases and lists uncompared caps.",
+  "notes_file": "notes.md",
+  "owner": "round20-solver",
+  "parameters": {
+    "domain_sizes": [
+      2,
+      3,
+      4
+    ],
+    "exact_arithmetic": "int and fractions.Fraction (exact); no float, RNG, clock, third-party library, sibling import",
+    "message_enumeration": "normalized surjective functions X -> {0,..,q-1}, q<=cap",
+    "note": "Bounded brute-force enumeration certifies finite small networks only.",
+    "plain_check_cap": 200000,
+    "solver_max_assignment_space": 1000000
+  },
+  "prefix": "R20SOLV-",
+  "results_bytes": 38575,
+  "results_file": "data/results.json",
+  "results_sha256": "19432481d1e4546f24e92bdb9a11144ee6f92aece5b2e5b2258f53e57a2723c1",
+  "round": 20,
+  "source_sha256": {
+    "experiments/round20_solver/__init__.py": "256f80c7cd8b11be1707d2c5cf60e72bb2cbc49ef09cb9b097f138164e3aad43",
+    "experiments/round20_solver/claims.tsv": "281658812dd3540fa29ab3ad9353a6151da5749fc2f60d76908da7bcceef67a4",
+    "experiments/round20_solver/core.py": "1d2c9e04e9307a8d6e88132d36656a90a229c8254a21e35bca46c3ff62b6c515",
+    "experiments/round20_solver/notes.md": "3c3c4f4a28bdd1bb9ff764a3c5d54d2e97ef60aca55e598c63514b00393625a7",
+    "experiments/round20_solver/run_all.py": "234b6ea669a2595d63353e2f7adcf09951e6e4f0098cfe2e0f7b2ebb36810363",
+    "experiments/round20_solver/sections.py": "a86d5f891fcaae581eafe01018c63ce2f47f6dfe7dc19fd29217b048e63a4d05",
+    "tests/test_round20_solver.py": "8f335977a48c8f18c615a07320c9ed332fb2a277bad4ea37665de22171b5ddf3"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round20_solver.py"
+}

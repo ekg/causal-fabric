@@ -1,0 +1,738 @@
+{
+  "baseline_commit": "2fa96cc",
+  "checks": [
+    {
+      "distinct_only_scan": {
+        "combinations_checked": 6435,
+        "combinations_total": 6435,
+        "distinct_only": true,
+        "feasible_multisets": 1,
+        "m": 7,
+        "max_collision_sum_over_feasible": 6,
+        "min_class_profile": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4
+        ],
+        "min_product": 2916,
+        "n": 4,
+        "optimal_multisets": [
+          [
+            [
+              0,
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              1
+            ],
+            [
+              0,
+              1,
+              2,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        ],
+        "optimal_multisets_count": 1,
+        "partitions_total": 15
+      },
+      "multiset_scan": {
+        "combinations_checked": 116280,
+        "combinations_total": 116280,
+        "distinct_only": false,
+        "feasible_multisets": 158,
+        "m": 7,
+        "max_collision_sum_over_feasible": 6,
+        "min_class_profile": [
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4
+        ],
+        "min_product": 2048,
+        "n": 4,
+        "optimal_multisets": [
+          [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ]
+        ],
+        "optimal_multisets_count": 1,
+        "partitions_total": 15
+      },
+      "name": "witness_and_exhaustive_multiset_scan",
+      "note": "Witness rows 0011,0101,0110,0123x4; exhaustive scans with replacement (116280) and distinct (6435) over all Bell(4)=15 partitions including constants.",
+      "passed": true,
+      "witness": {
+        "all_pairwise_injective": true,
+        "ceiling_bit_sum": 11,
+        "class_profile": [
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4
+        ],
+        "collision_sets": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        "message_count": 7,
+        "messages": [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        "n": 4,
+        "pairwise_meet_class_counts": {
+          "0,1": 4,
+          "0,2": 4,
+          "0,3": 4,
+          "0,4": 4,
+          "0,5": 4,
+          "0,6": 4,
+          "1,2": 4,
+          "1,3": 4,
+          "1,4": 4,
+          "1,5": 4,
+          "1,6": 4,
+          "2,3": 4,
+          "2,4": 4,
+          "2,5": 4,
+          "2,6": 4,
+          "3,4": 4,
+          "3,5": 4,
+          "3,6": 4,
+          "4,5": 4,
+          "4,6": 4,
+          "5,6": 4
+        },
+        "product": 2048,
+        "self_injective": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "ceiling_bit_comparison": {
+        "convention_A_exact_log_product": {
+          "combined_bound_product": 2048,
+          "exact_interval": {
+            "base_fraction": "1024/729",
+            "base_pow_gt_lower": true,
+            "base_pow_lt_upper": true,
+            "exponent_denominator": 100,
+            "interval": "49/100 < log2(1024/729) < 50/100",
+            "interval_verified": true,
+            "log2_symbolic": "log2(1024/729)",
+            "lower_exact_integer": 562949953421312,
+            "upper_exact_integer": 1125899906842624
+          },
+          "r4_star_only_log2_gap": "log2(2048/1458) = log2(1024/729)",
+          "r4_star_product": 1458,
+          "realizable_product": 2048
+        },
+        "convention_B_fixed_length_ceiling_bits_per_edge": {
+          "min_ceiling_sum_among_r4_star_feasible_profiles": 11,
+          "r4_star_optimal_profile": [
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "r4_star_optimal_profile_ceiling_bit_sum": 13,
+          "valid_derived_ceiling_lower_bound_ceil_log2_1458": 11,
+          "warning": "13 vs 11 compares the ceiling sum of the minimum-exact-product profile with the witness; it is a convention artifact, not a contradiction. The valid ceiling lower bound derived from R4*=1458 is 11.",
+          "witness_ceiling_bit_sum": 11,
+          "witness_profile": [
+            2,
+            2,
+            2,
+            4,
+            4,
+            4,
+            4
+          ]
+        }
+      },
+      "collision_bound": {
+        "collision_pair_cap": 6,
+        "m": 7,
+        "min_class_profiles": [
+          [
+            2,
+            2,
+            2,
+            4,
+            4,
+            4,
+            4
+          ]
+        ],
+        "min_collisions": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 0
+        },
+        "min_product": 2048,
+        "n": 4,
+        "n_squared": 16,
+        "prod_q_squared_lower_bound_exact": 4194304,
+        "prod_q_squared_lower_bound_fraction": "4194304",
+        "product_lower_bound": 2048,
+        "profile_families_feasible": 17,
+        "q_sq_times_2pow_a": {
+          "1": 64,
+          "2": 16,
+          "3": 18,
+          "4": 16
+        }
+      },
+      "collision_min_table": {
+        "collision_values_seen": {
+          "1": [
+            6
+          ],
+          "2": [
+            2,
+            3
+          ],
+          "3": [
+            1
+          ],
+          "4": [
+            0
+          ]
+        },
+        "min_collisions": {
+          "1": 6,
+          "2": 2,
+          "3": 1,
+          "4": 0
+        },
+        "n": 4
+      },
+      "combined_bound_product": 2048,
+      "combined_delta_bits_zero": true,
+      "feasible_profile_validity": {
+        "profiles_checked": 158,
+        "violations": []
+      },
+      "name": "collision_r4_and_ceiling_bit_comparison",
+      "note": "Collision min a(q)=(6,2,1,0); sum_i a(q_i)<=6; q^2*2^a(q)>=16 gives (prod q)^2>=2^22 and prod q>=2048; R4* min product 1458 for q in [1,4] and [2,4]; combined max = 2048.",
+      "passed": true,
+      "r4_star_q_1_to_4": {
+        "agreement_rhs": "5/2",
+        "averaging_failures": 0,
+        "feasible_profile_count": 21,
+        "m": 7,
+        "min_ceiling_bit_sum_among_feasible_profiles": 11,
+        "min_class_profiles": [
+          [
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        ],
+        "min_product": 1458,
+        "n": 4,
+        "q_min": 1
+      },
+      "r4_star_q_2_to_4": {
+        "agreement_rhs": "5/2",
+        "averaging_failures": 0,
+        "feasible_profile_count": 20,
+        "m": 7,
+        "min_ceiling_bit_sum_among_feasible_profiles": 11,
+        "min_class_profiles": [
+          [
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        ],
+        "min_product": 1458,
+        "n": 4,
+        "q_min": 2
+      },
+      "realizable_min_product": 2048
+    },
+    {
+      "baseline_commit": "2fa96cc",
+      "baseline_file_sha256": {
+        "COUNTEREXAMPLES.md": "4f0d2f166ee8d6210c0cb940a7ec4e2b7fa57786786cb413bea521e9dbc3871c",
+        "GOAL_SPEC.md": "73d982a4de4a82e01c5e2b70a5d8948735e7a07d446bbbe485fadd5889b954f5",
+        "README.md": "0aaf9be495d4438d4c3c1ac09169d2c84d24243b7eee30927dd42963d1cb7c86",
+        "REFINEMENT.md": "5d98e51e4d5b64cc28cf90be2701405c2f6e9359e05bf0296cbbea65cc8947c5",
+        "STATUS.md": "f04f8b00348bfa219f563830085f0bd00879ff07c5bd794cecd4fc3bd0aa0130",
+        "claims.tsv": "855466cf2ff61b9f5e8eca0c4772daea603807c761e4cd03fb4f8669b37ea465",
+        "experiments/round19_core_audit/core.py": "e72f1244ebb980787f4825c5da734adfebec07800215cf967a3b083a16ef53f5",
+        "experiments/round19_gap/claims.tsv": "09a3663d92d33d9a633a8eed990dfe345efdff93a2a5ec806fd67a5737cd9414",
+        "experiments/round19_gap/core.py": "f6c5d9255bfca94ec085d82cd73eb897bc9dd237c9305d6e7dd8558f7682e775",
+        "experiments/round19_gap/historical_ledger.md": "8957e352dba41ff5f597a01f8b95903788af84d736c38cef09b86f0b5d11c694",
+        "experiments/round19_gap/notes.md": "e255dd606672a15465cb3fa4f7876bb1d3db8d5b820d6b347ad2a7a8ccddda2c",
+        "experiments/round19_gap/sections.py": "7043184518a0f7b9af75830f343e320e7d9e398358773769842c84b31163e3ed",
+        "manuscript_necessary_organization.md": "290c603fe6c0fb7426e96481a7ccf90e2646f7f4f1639770a1993f62b02c4215",
+        "report_round19.md": "89f2499b9625dec368354fcc7eaef01bb7bf60a8eedda3f6061ce75b9538a236",
+        "tests/test_round19_gap.py": "57c95590e1d917bdcb57045eb1bb4897485546911efc3569412dba639e32f875"
+      },
+      "inventory": [
+        {
+          "category": "q_ge_2_restriction",
+          "detail": "bush_bound_product hard-codes q>=2 but has no call sites; live sharp_pairwise_bound defaults qmin=1.",
+          "excerpt": "rec(2, m, Fraction(0), 1)",
+          "line": 668,
+          "path": "experiments/round19_gap/core.py",
+          "verdict": "latent_unreachable_q_ge_2"
+        },
+        {
+          "category": "q_ge_2_restriction",
+          "detail": "Dead helper excludes q=1; not called by sections.py or solver paths.",
+          "excerpt": "def bush_bound_graph(n, m_vertices, edges): ... for q in range(2, n + 1)",
+          "line": 725,
+          "path": "experiments/round19_gap/core.py",
+          "verdict": "latent_unreachable_q_ge_2"
+        },
+        {
+          "category": "q_ge_2_restriction",
+          "detail": "Inside dead bush_bound_graph helper only.",
+          "excerpt": "for q in range(2, n + 1):",
+          "line": 760,
+          "path": "experiments/round19_gap/core.py",
+          "verdict": "latent_unreachable_q_ge_2"
+        },
+        {
+          "category": "irreflexive_simple_graph",
+          "detail": "Simple graph over distinct partitions; used only for distinct-only statistics, not the repeated-message solver.",
+          "excerpt": "def _orthogonality_graph ... for j in range(i + 1, len(parts))",
+          "line": 783,
+          "path": "experiments/round19_gap/core.py",
+          "verdict": "reviewed_distinct_only_graph"
+        },
+        {
+          "category": "irreflexive_simple_graph",
+          "detail": "Default excludes self-loops; standard solver path calls with include_self=not distinct_only (line 846).",
+          "excerpt": "def _orthogonality_bitsets(n, include_self=False):",
+          "line": 796,
+          "path": "experiments/round19_gap/core.py",
+          "verdict": "reviewed_default_distinct_only"
+        },
+        {
+          "category": "irreflexive_simple_graph",
+          "detail": "Cache default distinct-only; max_clique_size intentionally uses this simple graph.",
+          "excerpt": "def _get_bitsets(n, include_self=False):",
+          "line": 813,
+          "path": "experiments/round19_gap/core.py",
+          "verdict": "reviewed_default_distinct_only"
+        },
+        {
+          "category": "reflexive_compatibility",
+          "detail": "Standard message path includes self-compatible discrete partition; distinct_only=True keeps the historical variant.",
+          "excerpt": "parts, bits = _get_bitsets(n, include_self=not distinct_only)",
+          "line": 846,
+          "path": "experiments/round19_gap/core.py",
+          "verdict": "repaired_ok"
+        },
+        {
+          "category": "simple_clique_statistic",
+          "detail": "Reports distinct-partition clique size (7 for n=4); not the maximum message count when discrete partitions may repeat.",
+          "excerpt": "def max_clique_size(n):",
+          "line": 953,
+          "path": "experiments/round19_gap/core.py",
+          "verdict": "reviewed_distinct_only_stat"
+        },
+        {
+          "category": "q_ge_2_restriction",
+          "detail": "qmin=2 is an explicitly labelled historical variant; default qmin=1.",
+          "excerpt": "(q=1); qmin=2 reproduces the historical nonconstant domain",
+          "line": 984,
+          "path": "experiments/round19_gap/core.py",
+          "verdict": "reviewed_labeled_variant"
+        },
+        {
+          "category": "simple_clique_statistic",
+          "detail": "Diagnostic only; compares linear spread size with distinct-partition clique statistic.",
+          "excerpt": "\"matches_exact_max_clique\": core.max_clique_size(4) >= 3,",
+          "line": 1035,
+          "path": "experiments/round19_gap/sections.py",
+          "verdict": "reviewed_distinct_only_stat"
+        },
+        {
+          "category": "simple_clique_statistic",
+          "detail": "Value is correct for the simple graph (one discrete vertex plus six 3-class vertices); comment should not be read as maximum repeated-message count.",
+          "excerpt": "assert core.max_clique_size(4) == 7  # includes the discrete partition",
+          "line": 329,
+          "path": "tests/test_round19_gap.py",
+          "verdict": "reviewed_distinct_only_stat_misleading_comment"
+        },
+        {
+          "category": "historical_irreflexive_record",
+          "detail": "Historical error explicitly recorded in audit lane; not a live solver path.",
+          "excerpt": "subset search (2916) and the historical irreflexive error are preserved as",
+          "line": 1132,
+          "path": "experiments/round19_core_audit/core.py",
+          "verdict": "preserved_historical"
+        },
+        {
+          "category": "arithmetic_typo",
+          "detail": "2*3^6=1458, not 2916; 2916=4*3^6. Historical formula typo at baseline.",
+          "excerpt": "`2916 = 2\u00b73^6` (profile ...), `R4* = 1458`, ...",
+          "line": 4,
+          "path": "experiments/round19_gap/historical_ledger.md",
+          "verdict": "arithmetic_typo"
+        },
+        {
+          "category": "arithmetic_typo",
+          "detail": "Row R19GAP-08 is already marked refuted; the historical arithmetic formula remains wrong at baseline.",
+          "excerpt": "Exact realizable minimum product 2916 = 2 * 3^6",
+          "line": 9,
+          "path": "experiments/round19_gap/claims.tsv",
+          "verdict": "arithmetic_typo"
+        },
+        {
+          "category": "arithmetic_typo",
+          "detail": "Integrated root ledger copy of R19GAP-08; coordinator-owned, not edited here.",
+          "excerpt": "Exact realizable minimum product 2916 = 2 * 3^6",
+          "line": 5184,
+          "path": "claims.tsv",
+          "verdict": "arithmetic_typo_coordinator_owned"
+        },
+        {
+          "category": "arithmetic_typo",
+          "detail": "Should be 2916=4*3^6; labelled historical variant but wrong arithmetic.",
+          "excerpt": "all-distinct variant has minimum `2916=2\u00b73^6`",
+          "line": 432,
+          "path": "manuscript_necessary_organization.md",
+          "verdict": "arithmetic_typo_coordinator_owned"
+        },
+        {
+          "category": "arithmetic_typo",
+          "detail": "Should be 2916=4*3^6; labelled historical variant.",
+          "excerpt": "`2916=2\u00b73^6` and `Delta=1` bit against R4* alone",
+          "line": 466,
+          "path": "manuscript_necessary_organization.md",
+          "verdict": "arithmetic_typo_coordinator_owned"
+        },
+        {
+          "category": "stale_current_model_claim",
+          "detail": "Presents refuted 2916/Delta=1 as current standard message-model result.",
+          "excerpt": "`G*` ... exact realizable product `2916=2\u00b73^6` ... `Delta=1` bit",
+          "line": 204,
+          "path": "COUNTEREXAMPLES.md",
+          "verdict": "stale_root_doc"
+        },
+        {
+          "category": "stale_current_model_claim",
+          "detail": "Presents refuted 2916/Delta=1 as current result.",
+          "excerpt": "`G*` realizable `2916=2\u00b73^6` vs sharp local `1458` ... `Delta(tG*)=t`",
+          "line": 285,
+          "path": "GOAL_SPEC.md",
+          "verdict": "stale_root_doc"
+        },
+        {
+          "category": "stale_current_model_claim",
+          "detail": "Presents refuted 2916/Delta=1 as current result.",
+          "excerpt": "G* 2916 vs 1458 and Delta(tG*)=t",
+          "line": 107,
+          "path": "README.md",
+          "verdict": "stale_root_doc"
+        },
+        {
+          "category": "stale_current_model_claim",
+          "detail": "Presents refuted 2916/Delta=1 as current result.",
+          "excerpt": "G*=2916 vs sharp local 1458 ... Delta(tG*)=t",
+          "line": 59,
+          "path": "REFINEMENT.md",
+          "verdict": "stale_root_doc"
+        },
+        {
+          "category": "stale_current_model_claim",
+          "detail": "Presents refuted 2916/Delta=1 as current result.",
+          "excerpt": "G* realizable 2916=2*3^6 vs sharp local 1458 ... Delta(tG*)=t",
+          "line": 47,
+          "path": "STATUS.md",
+          "verdict": "stale_root_doc"
+        },
+        {
+          "category": "stale_current_model_claim",
+          "detail": "Presents refuted 2916/Delta=1 as current result.",
+          "excerpt": "`G*` realizable `2916=2\u00b73^6` vs sharp local `1458`, additivity `Delta(tG*)=t`",
+          "line": 15,
+          "path": "report_round19.md",
+          "verdict": "stale_root_doc"
+        },
+        {
+          "category": "labeled_historical_reference",
+          "detail": "Explicitly labelled refuted historical statement.",
+          "excerpt": "earlier G*=2916 vs R4*=1458 gap claim is preserved below as a refuted historical ledger entry",
+          "line": 9,
+          "path": "experiments/round19_gap/notes.md",
+          "verdict": "reviewed_labeled_historical"
+        },
+        {
+          "category": "labeled_historical_reference",
+          "detail": "Explicitly labelled variant; arithmetic typo separately listed at lines 432/466.",
+          "excerpt": "variant `2916` versus `1458` is retained only as a labeled historical variant",
+          "line": 50,
+          "path": "manuscript_necessary_organization.md",
+          "verdict": "reviewed_labeled_historical"
+        }
+      ],
+      "inventory_count": 25,
+      "name": "repo_reflexive_clique_qmin_scan_inventory",
+      "note": "Baseline 2fa96cc scan: no live standard-model solver error found; latent dead-code q>=2 helpers and simple-clique statistics reviewed; root docs stale/typo entries require coordinator repair (root files not edited here).",
+      "passed": true,
+      "path_count": 15,
+      "paths": [
+        "COUNTEREXAMPLES.md",
+        "GOAL_SPEC.md",
+        "README.md",
+        "REFINEMENT.md",
+        "STATUS.md",
+        "claims.tsv",
+        "experiments/round19_core_audit/core.py",
+        "experiments/round19_gap/claims.tsv",
+        "experiments/round19_gap/core.py",
+        "experiments/round19_gap/historical_ledger.md",
+        "experiments/round19_gap/notes.md",
+        "experiments/round19_gap/sections.py",
+        "manuscript_necessary_organization.md",
+        "report_round19.md",
+        "tests/test_round19_gap.py"
+      ],
+      "root_doc_paths_needing_coordinator_fix": [
+        "COUNTEREXAMPLES.md",
+        "GOAL_SPEC.md",
+        "README.md",
+        "REFINEMENT.md",
+        "STATUS.md",
+        "report_round19.md"
+      ],
+      "verdict_counts": {
+        "arithmetic_typo": 2,
+        "arithmetic_typo_coordinator_owned": 3,
+        "latent_unreachable_q_ge_2": 3,
+        "preserved_historical": 1,
+        "repaired_ok": 1,
+        "reviewed_default_distinct_only": 2,
+        "reviewed_distinct_only_graph": 1,
+        "reviewed_distinct_only_stat": 2,
+        "reviewed_distinct_only_stat_misleading_comment": 1,
+        "reviewed_labeled_historical": 2,
+        "reviewed_labeled_variant": 1,
+        "stale_root_doc": 6
+      }
+    },
+    {
+      "entries": [
+        {
+          "claimed": "G* optimum 2916=4*3^6 (profile (3,3,3,3,3,3,4)); R4* 1458; Delta=1 bit; Delta(tG*)=t",
+          "exhaustive_check": "116280 multisets of 7 from 15 partitions: unique optimal multiset 2048; 158 feasible multisets",
+          "id": "R19GAP-07/08/09/10/11@64cb316",
+          "independent_witness": "0011,0101,0110,0123,0123,0123,0123 product 2048 profile (2,2,2,4,4,4,4)",
+          "status": "refuted_for_standard_message_model",
+          "surviving_variant": "all-distinct-partitions-only variant: unique feasible 7-subset profile (3,3,3,3,3,3,4) product 2916; additive 1-bit gap against R4* alone in that non-model variant",
+          "unaffected": "512-network census and 3-edge structural counterexample (R19GAP-06) are not touched by this refutation"
+        }
+      ],
+      "name": "historical_refuted_claims_ledger",
+      "note": "Historical claims preserved as refuted; 2916 survives only as the explicitly labelled distinct-only variant optimum.",
+      "passed": true
+    }
+  ],
+  "command": "python3 -m experiments.round20_baseline_repair.run_all",
+  "definitions": {
+    "G_star": "|X|=4, m=7 broadcast source edges, all 21 pair outputs with identity kernel; all pairwise meets discrete",
+    "collision_set": "C(m) = {{x,y}: x<y, m(x)=m(y)}; pairwise injectivity of m_i,m_j iff C(m_i) cap C(m_j)=empty",
+    "message": "finite map m: X -> A_e with X = range(n); identified with its kernel partition",
+    "product_cost": "exact integer product prod_e |image(m_e)| with symbolic log2 cost; fixed-length ceiling convention adds per-edge ceil(log2 |image|) and must be named",
+    "scan_scope": "repo-wide targeted scan of committed text/code at baseline commit 2fa96cc for irreflexive compatibility graphs, simple-clique message-count confusion, q>=2 restrictions, 2916 arithmetic typos and stale current-model claims"
+  },
+  "lane": "round20_baseline_repair",
+  "owner": "round20-baseline-repair",
+  "parameters": {
+    "distinct_scan_total_combinations": 6435,
+    "exact_arithmetic": "int, fractions.Fraction; no float, RNG, clock, third-party library or sibling import",
+    "multiset_scan_cap": 300000,
+    "multiset_scan_m": 7,
+    "multiset_scan_n": 4,
+    "multiset_scan_total_combinations": 116280,
+    "note": "Bounded exact scans certify finite statements only; the collision lower bound and log-cost comparisons are proved algebraically in notes.md."
+  },
+  "prefix": "R20BASE-",
+  "round": 20,
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 4,
+    "claim_count": 9,
+    "failed_checks": []
+  },
+  "test_command": "python3 -m pytest -q tests/test_round20_baseline_repair.py"
+}

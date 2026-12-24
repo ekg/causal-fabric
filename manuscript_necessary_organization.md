@@ -429,7 +429,7 @@ to scalar class counts. The pairwise-injective two-layer family
 `n∈{4,5,6}` and declared `m` ranges with constants allowed and discrete
 partitions repeatable; e.g. `(|X|,m)=(4,7)` has exact minimum product
 `2048=2^3·4^4` (profile `(2,2,2,4,4,4,4)`), while the separately labeled
-all-distinct variant has minimum `2916=2·3^6` (profile `(3,3,3,3,3,3,4)`).
+all-distinct variant has minimum `2916=4·3^6` (profile `(3,3,3,3,3,3,4)`).
 All tables are bounded exact certificates, not asymptotic claims.
 
 *Proof.* Exhaustive finite enumeration verifies the counts and the minimal
@@ -463,7 +463,7 @@ identified unordered input pairs; on four points `(a(1),a(2),a(3),a(4))=
 `(Π_i q_i)^2≥16^7/2^6=2^22`, hence `Π_i q_i≥2048`.  This integer collision
 bound `R4c` attains the exact optimum and closes the log-product gap against
 the combined bound `max(R4*,R4c)`.  The all-distinct variant has minimum
-`2916=2·3^6` and `Δ=1` bit against R4\* alone; it is retained only as a
+`2916=4·3^6` and `Δ=1` bit against R4\* alone; it is retained only as a
 separately labeled historical variant, not the message model.
 
 For the declared coordinate-wise Cartesian product `G^t` (domain `X^t`, `t`
@@ -1050,16 +1050,63 @@ statements with declared caps; finite scans certify only Tier-2 facts.
 - `round19_prior_art` (R19AUD-01..16; 13/13 checks, 8 tests): 27-source
   primary ledger, 9 search ids, 31 fetch records, classical-anchor findings,
   specification faults, Revision-2 required coordinator changes preserved.
-- Independent audits `round19_core_audit` (14/14 checks; 31 confirmed/9
-  qualified/0 refuted/3 open), `round19_applied_audit` (12/12 checks; 50
-  verdict rows, 11 discrepancies) and `round19_manuscript_audit` (9/9 checks;
-  historical 15 discrepancies D01–D15 with remediation verified; 64/64 numeric
-  cross-checks), plus all historical Rounds 1–18 claims/manifests/tests
-  preserved intact. The 11 Round-19 lanes carry 135 claims and 153 targeted
-  tests across 11 files; the repository snapshot has 5,285 claims and 4,471
-  tests/352 files with 88 Round-19 manifest hashes.
+- Independent audits `round19_core_audit` (14/14 checks; 32 confirmed/8
+  qualified/4 refuted/3 open after baseline repair), `round19_applied_audit`
+  (12/12 checks; 50 verdict rows, 11 discrepancies) and
+  `round19_manuscript_audit` (9/9 checks; historical 15 discrepancies
+  D01–D15 with remediation verified; 64/64 numeric cross-checks), plus all
+  historical Rounds 1–19 ledgers preserved. The 11 Round-19 lanes carry 139
+  claims and 153 targeted tests across 11 files; the repository snapshot has
+  5,285 historical Round-19 claims and 4,471 tests/352 files with 88 Round-19
+  manifest hashes. The Round-20 extension adds 13 lanes and 168 claims (151
+  lane claims plus 17 Lean claims), 4,661 tests/366 files and 105 Round-20
+  manifest hashes; the corrected Round-20 snapshot has 5,457 total claims.
+- **Round-20 integrated extensions** (see `report_round20.md` and the
+  `round20_*` certificate lanes): the baseline correction is independently
+  audited (`round20_baseline_audit`), operational semantics and the
+  three-problem separation are in `round20_foundation`, the four-state graph
+  program (`round20_graph`, `round20_graph_theory`) proves uniform binary cap
+  iff 3-colourability, the exact weighted ceiling-cost formula and the
+  collision-alpha bound `2|V|-3α(H)` with equality characterization, plus
+  high-girth local-vs-global scope and `t`-copy `GF(2^t)` projective-direction
+  encoding; `round20_composition`/`round20_csp_hierarchy` add partial-domain
+  continuations, join-tree/RIP gluing, hierarchy inclusions, holonomy and
+  contextual composition/fusion gaps; `round20_ca_repair`/`round20_ca_nonlinear`
+  repair and extend CA statements; `round20_algebra_ca_control` synthesizes
+  algebra/CA/control; `round20_solver`/`round20_solver_audit` give two
+  independent exact solvers; `round20_prior_art` records 32 sources, 14 fetched
+  files, 8 novelty verdicts and 6 uncertainty items. The Mathlib-free
+  `NecessaryOrganization` Lean library (12 modules + umbrella, 123 public
+  declarations, theorem map, checker) builds in 93 default Lake jobs and 29
+  target jobs, with 123 theorem probes within the allowed axiom footprint and
+  explicit open statuses. These are exact finite-model and analytic results,
+  not a completed universal theory or priority claim; all open problems from
+  Rounds 1–20 remain explicit.
 
 All certificate files are deterministic canonical JSON with SHA-256 manifests;
 full-repository reproduction is verified by
 `REPRO_JOBS=16 bash tools/reproduce.sh --quick` (0 failures) under clean
 `origin/main`.
+
+
+## 12. Round-20 extension snapshot
+
+The Round-20 baseline repair corrects the standard-message-model optimum of
+`G*` to `2048=2^3·4^4` (profile `(2,2,2,4,4,4,4)`) while retaining the
+distinct-partitions-only `2916=4·3^6` value as a labelled historical variant,
+with `R4*=1458`, collision bound `R4c=2048` and combined gap `0`; the
+independent baseline audit and historical ledger are in
+`experiments/round20_baseline_audit` and
+`experiments/round19_gap/historical_ledger.md`.  Round-18 Proposition 6.1 and
+Theorem 6.2 are repaired in `round20_ca_repair` and
+`manuscript_cellular_spacetime.md`.  The four-state graph program proves
+`binary cap iff 3-colorable`, the exact weighted ceiling-cost minimization
+characterization and the collision-alpha bound `2|V|-3α(H)` with its equality
+condition; the high-girth family separates cardinality/edge-decoupled local
+bounds while remaining within the declared scope (not global alpha-aware
+hierarchies).  The composition, CSP/gluing, CA-nonlinear, algebra/CA/control,
+solver, prior-art and Lean lanes supply the remaining Round-20 extensions; the
+formal library `NecessaryOrganization` has 12 modules plus umbrella, 123
+public declarations checked with allowed axioms and an acyclic import graph.
+All open problems and bounded caps remain explicit; this extension is not a
+completed universal characterization.

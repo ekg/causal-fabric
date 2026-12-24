@@ -1,0 +1,1981 @@
+{
+  "baseline_commit": "2fa96cc",
+  "checks": [
+    {
+      "fetched_file_count": 14,
+      "fetched_files": {
+        "bartokozik_lmcs2012": {
+          "bytes": 343962,
+          "sha256": "f367c162d8971d124a0367e26034de9c4aa5cc22630b05c4b6fbb0e6e6bb7d5e",
+          "url": "https://lmcs.episciences.org/673/pdf"
+        },
+        "bonamy_esa2017": {
+          "bytes": 648672,
+          "sha256": "ba98666f411e6a6050e67cd9f8813ffb49a113495d5c1582e8ef17f913e5b76b",
+          "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol087-esa2017/LIPIcs.ESA.2017.18/LIPIcs.ESA.2017.18.pdf"
+        },
+        "csirmaz_gk_arxiv": {
+          "bytes": 369333,
+          "sha256": "2b2d258f425c3a254a2ad28e37fd6d1bbdeeb7805aa17a29be3214cfb5bffd39",
+          "url": "https://arxiv.org/pdf/2306.14718"
+        },
+        "dodunekov_ejc": {
+          "bytes": 204812,
+          "sha256": "fca7898057e8a3b78e01f5ae142b376e72fde0edfadd2b9c80c3bf0c5a626aec",
+          "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v5i1r37/pdf"
+        },
+        "dougherty_arxiv": {
+          "bytes": 451575,
+          "sha256": "0e46a1700e59d99a6dafc6340d87ac85f9709ff91d1d539409f060ba39cd52b3",
+          "url": "https://arxiv.org/pdf/1104.3602"
+        },
+        "gadouleau_closure_arxiv": {
+          "bytes": 256669,
+          "sha256": "7682b8b3a37135a311e21a63f8b8487a280a56e0ca3f1df75de31d93fda67e85",
+          "url": "https://arxiv.org/pdf/1209.6558v3"
+        },
+        "gadouleau_entropy_arxiv": {
+          "bytes": 198805,
+          "sha256": "905dea4544ec819cf006f4b7acb30e28a4d06d6ba3e9ee80f360d76b6abeb70a",
+          "url": "https://arxiv.org/pdf/1307.6059v1"
+        },
+        "gadouleau_entropy_mdpi": {
+          "bytes": 248318,
+          "sha256": "edabad8651b1fb2bf0762e2418bef78e8bb0fc85e44f86352a7db31b822f5f59",
+          "url": "https://www.mdpi.com/1099-4300/16/9/5122/pdf?version=1424785765"
+        },
+        "gadouleauriis_arxiv": {
+          "bytes": 327657,
+          "sha256": "7e549ac50401b36e36827ed2986f4c7a4c13b3197b626a70e2f4ed1c0596c891",
+          "url": "https://arxiv.org/pdf/1010.2619"
+        },
+        "katona2004_mtak": {
+          "bytes": 239840,
+          "sha256": "38dde074b6843e2200a75338fd5afea477b3ffc9c8c0ed16d233ce64d7241479",
+          "url": "http://real.mtak.hu/21069/1/paper_100.pdf"
+        },
+        "manganiello_arxiv": {
+          "bytes": 83336,
+          "sha256": "f787d5de5cee14f348e6e7871881ef323049310fcc1dbdb96103e3ce262a193b",
+          "url": "https://arxiv.org/pdf/0805.0507"
+        },
+        "meagher_thesis_arxiv": {
+          "bytes": 955564,
+          "sha256": "11514e8cea44fb6920845ee1347fda6804bd0370b5065833226b8b814f564fee",
+          "url": "https://arxiv.org/pdf/math/0701553v1"
+        },
+        "partial_spreads_arxiv": {
+          "bytes": 160031,
+          "sha256": "8a6e0873e13656780f05083aefe89661209bd848b050b223dab5d9d170652bc1",
+          "url": "https://arxiv.org/pdf/1306.5609v1"
+        },
+        "simonyi_survey": {
+          "bytes": 1143666,
+          "sha256": "4ffbd1e5d09b2be8e4aacd6d691948d0d90dcd9fa7a9b2577d07409cd959c665",
+          "url": "https://real-d.mtak.hu/88/1/Simonyi_Gabor.pdf"
+        }
+      },
+      "name": "tool_access_verification_and_provenance",
+      "note": "web_search extension tool is unavailable in the worker allowlist; HTTPS/OpenAlex/Crossref retrieval was verified and publisher blocks are recorded explicitly.",
+      "passed": true,
+      "tool_access": {
+        "https_retrieval": {
+          "available": true,
+          "verified": [
+            {
+              "check": "arXiv abs page",
+              "http_status": 200,
+              "url": "https://arxiv.org/abs/math/0701553"
+            },
+            {
+              "check": "arXiv export API",
+              "http_status": 200,
+              "url": "https://export.arxiv.org/api/query?search_query=all:test&max_results=1"
+            },
+            {
+              "bytes": 955564,
+              "check": "arXiv PDF",
+              "http_status": 200,
+              "url": "https://arxiv.org/pdf/math/0701553v1"
+            },
+            {
+              "check": "OpenAlex API",
+              "http_status": 200,
+              "url": "https://api.openalex.org/works?search=covering%20arrays%20on%20graphs"
+            },
+            {
+              "check": "Crossref API",
+              "http_status": 200,
+              "url": "https://api.crossref.org/works/10.1016/j.jctb.2005.03.005"
+            }
+          ]
+        },
+        "metadata_apis_used": [
+          "api.openalex.org",
+          "api.crossref.org",
+          "export.arxiv.org",
+          "arxiv.org/abs"
+        ],
+        "note": "Missing web_search extension tool is reported; primary-source URLs, HTTP statuses and retrieved-file SHA-256 values are recorded in the ledger.",
+        "retrieval_blocks": [
+          {
+            "affected": "several Elsevier open-archive PDF URLs",
+            "http_status": 403,
+            "publisher": "ScienceDirect"
+          },
+          {
+            "affected": "Bush 1952 PDF",
+            "content": "Incapsula challenge HTML not PDF",
+            "http_status": 200,
+            "publisher": "Project Euclid"
+          },
+          {
+            "affected": "Gadouleau accepted article mirror",
+            "http_status": 403,
+            "publisher": "Durham repository"
+          },
+          {
+            "affected": "Betten 2020 PDF; abstract obtained via OpenAlex",
+            "http_status": 503,
+            "publisher": "Springer"
+          }
+        ],
+        "web_search_extension_tool": {
+          "available": false,
+          "verification": "No web_search tool is present in the worker tool allowlist; source retrieval was performed with HTTPS via bash/python instead."
+        },
+        "worker_allowlist": [
+          "read",
+          "grep",
+          "find",
+          "ls",
+          "bash",
+          "edit",
+          "write",
+          "contact_supervisor"
+        ]
+      }
+    },
+    {
+      "bad_quote_hashes": [],
+      "fetch_status_counts": {
+        "abstract_metadata_only_no_oa": 6,
+        "abstract_metadata_only_pdf_403": 1,
+        "abstract_metadata_only_pdf_503": 1,
+        "abstract_metadata_only_pdf_challenge": 1,
+        "fetched_accepted_pdf": 1,
+        "fetched_primary_pdf": 11,
+        "fetched_survey_pdf": 1,
+        "metadata_only_no_full_text": 1,
+        "metadata_only_publisher_403": 6,
+        "metadata_only_publisher_403_accepted_401": 1,
+        "not_retrieved_online": 1,
+        "not_retrieved_online_bibliographic_only": 1
+      },
+      "missing_fields": [],
+      "name": "source_ledger_coverage_and_integrity",
+      "note": "Every required topic has at least one source record; quote hashes are exact ASCII SHA-256 values; full-text vs metadata-only status is explicit.",
+      "passed": true,
+      "required_topics": [
+        "covering_arrays_on_graphs",
+        "qualitative_independence",
+        "graph_homomorphisms",
+        "multicoloring",
+        "OA_36_4_6_2",
+        "network_coding_closure",
+        "entropy",
+        "graph_entropy",
+        "bounded_width_CSP",
+        "acyclic_joins",
+        "projective_GF2t_codes"
+      ],
+      "source_count": 32,
+      "source_ids": [
+        "MEAGHER2007_THESIS",
+        "MEAGHER_STEVENS2005",
+        "KORNER1992",
+        "GARGANO_KORNER_VACCARO1992",
+        "KATONA2004",
+        "BUSH1952",
+        "HELL_NESETRIL1990",
+        "BONAMY2017_2019_MULTICOLORING",
+        "LOVASZ1975",
+        "STINSON1984",
+        "BETTEN2020",
+        "TARRY1900",
+        "GADOULEAU2013_CLOSURE",
+        "GADOULEAU2014_ENTROPY",
+        "GADOULEAU_RIIS2011",
+        "ZHANG_YEUNG1998",
+        "ZHANG_YEUNG1997",
+        "DOUGHERTY2011",
+        "KORNER1973_GRAPH_ENTROPY",
+        "ALON_ORLITSKY1996",
+        "SIMONYI2006_SURVEY",
+        "CSIRMAZ2023_GK",
+        "BARTO_KOZIK2009",
+        "BARTO_KOZIK2012",
+        "GROHE2007_TREEWIDTH",
+        "BEERI_FAGIN_MAIER_YANNAKAKIS1983",
+        "GOTTLOB_LEONE_SCARCELLO2001",
+        "YANNAKAKIS1981",
+        "LANDJEV2000",
+        "DODUNEKOV_SIMONIS1998",
+        "MANGANIELLO2008_SPREAD_CODES",
+        "GORLA_RAVAGNANI2013_PARTIAL_SPREADS"
+      ],
+      "topic_hits": {
+        "OA_36_4_6_2": [
+          "MEAGHER2007_THESIS",
+          "BUSH1952",
+          "STINSON1984",
+          "BETTEN2020",
+          "TARRY1900"
+        ],
+        "acyclic_joins": [
+          "GROHE2007_TREEWIDTH",
+          "BEERI_FAGIN_MAIER_YANNAKAKIS1983",
+          "GOTTLOB_LEONE_SCARCELLO2001",
+          "YANNAKAKIS1981"
+        ],
+        "bounded_width_CSP": [
+          "BARTO_KOZIK2009",
+          "BARTO_KOZIK2012",
+          "GROHE2007_TREEWIDTH",
+          "BEERI_FAGIN_MAIER_YANNAKAKIS1983",
+          "GOTTLOB_LEONE_SCARCELLO2001"
+        ],
+        "covering_arrays_on_graphs": [
+          "MEAGHER2007_THESIS",
+          "MEAGHER_STEVENS2005",
+          "KORNER1992",
+          "KATONA2004",
+          "BUSH1952",
+          "HELL_NESETRIL1990"
+        ],
+        "entropy": [
+          "MEAGHER2007_THESIS",
+          "GADOULEAU2013_CLOSURE",
+          "GADOULEAU2014_ENTROPY",
+          "ZHANG_YEUNG1998",
+          "ZHANG_YEUNG1997",
+          "DOUGHERTY2011",
+          "KORNER1973_GRAPH_ENTROPY",
+          "ALON_ORLITSKY1996",
+          "SIMONYI2006_SURVEY",
+          "CSIRMAZ2023_GK"
+        ],
+        "graph_entropy": [
+          "GADOULEAU_RIIS2011",
+          "KORNER1973_GRAPH_ENTROPY",
+          "ALON_ORLITSKY1996",
+          "SIMONYI2006_SURVEY",
+          "CSIRMAZ2023_GK"
+        ],
+        "graph_homomorphisms": [
+          "MEAGHER2007_THESIS",
+          "GARGANO_KORNER_VACCARO1992",
+          "HELL_NESETRIL1990",
+          "BONAMY2017_2019_MULTICOLORING",
+          "BARTO_KOZIK2012",
+          "GROHE2007_TREEWIDTH"
+        ],
+        "multicoloring": [
+          "BONAMY2017_2019_MULTICOLORING",
+          "LOVASZ1975",
+          "SIMONYI2006_SURVEY"
+        ],
+        "network_coding_closure": [
+          "GADOULEAU2013_CLOSURE",
+          "GADOULEAU2014_ENTROPY",
+          "GADOULEAU_RIIS2011",
+          "MANGANIELLO2008_SPREAD_CODES",
+          "GORLA_RAVAGNANI2013_PARTIAL_SPREADS"
+        ],
+        "projective_GF2t_codes": [
+          "LANDJEV2000",
+          "DODUNEKOV_SIMONIS1998",
+          "MANGANIELLO2008_SPREAD_CODES",
+          "GORLA_RAVAGNANI2013_PARTIAL_SPREADS"
+        ],
+        "qualitative_independence": [
+          "MEAGHER2007_THESIS",
+          "MEAGHER_STEVENS2005",
+          "KORNER1992",
+          "GARGANO_KORNER_VACCARO1992",
+          "KATONA2004",
+          "STINSON1984"
+        ]
+      },
+      "uncovered_topics": []
+    },
+    {
+      "four_state_homomorphism": {
+        "balanced_clique_K3": true,
+        "balanced_count": 3,
+        "balanced_indices": [
+          3,
+          5,
+          6
+        ],
+        "binary_compatibility_edges": [
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            5
+          ]
+        ],
+        "binary_partitions": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            1
+          ]
+        ],
+        "note": "QI(4,2) on all q<=2 partitions of 4 points has exactly the three balanced 2+2 splits as its active K3; every graph on <=4 vertices admits a homomorphism to QI(4,2) iff it is 3-colorable (64 max graphs).",
+        "ok": true,
+        "rows": [
+          {
+            "graphs_checked": 1,
+            "mismatches": 0,
+            "n": 1
+          },
+          {
+            "graphs_checked": 2,
+            "mismatches": 0,
+            "n": 2
+          },
+          {
+            "graphs_checked": 8,
+            "mismatches": 0,
+            "n": 3
+          },
+          {
+            "graphs_checked": 64,
+            "mismatches": 0,
+            "n": 4
+          }
+        ]
+      },
+      "gstar_and_oa_arithmetic": {
+        "arithmetic_typo_note": "2916 = 4*3^6; the historical string '2916 = 2*3^6' equals 1458.",
+        "distinct_only_variant_product": 2916,
+        "distinct_over_r4": 2,
+        "katona_4_max_binary_qi_family": 3,
+        "oa_parameters": {
+          "N": 36,
+          "equivalent_mols_of_order_6": 2,
+          "k_columns": 4,
+          "s_symbols": 6,
+          "strength": 2
+        },
+        "ok": true,
+        "r4_star_product": 1458,
+        "witness_pairwise_qualitative_independence": true,
+        "witness_product": 2048,
+        "witness_profile": [
+          2,
+          2,
+          2,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      "name": "four_state_model_and_corrected_Gstar_relation",
+      "note": "Exact QI(4,2)=K3 check on all graphs on <=4 vertices; corrected G* arithmetic 2048/1458/2916 and OA(36,4,6,2) parameter equivalence; OA non-existence is classical background not re-proved.",
+      "passed": true,
+      "relations": {
+        "corrected_G_star": "G* has |X|=4, m=7 broadcast source edges and all 21 pair outputs with identity kernel, so every pair of messages is qualitatively independent with possibly different alphabets q_i in {1,2,3,4}. It is a mixed-alphabet qualitative-independence/covering-array instance, not an equal-level OA(k^2,r,k,2). Corrected message-model optimum is 2048 = 2^3*4^4 (three balanced binary splits plus four repeated discrete partitions); R4* averaging/capacity bound is 1458; integer collision bound R4c (a=(6,2,1,0), sum<=6) gives 2048 and closes the combined gap. All-distinct-only variant optimum is 2916=4*3^6. OA(36,4,6,2) (n=36,k=4,s=6) is a different classical design equivalent to two MOLS of order 6 and absent by Tarry/Stinson; it is background, not proved or contradicted by G*.",
+        "four_state_model": "Declared four-state binary-cap graph model: |X|=4; each edge message is a 2-class partition of X (cap 2); every constrained pair must have discrete meet, i.e. all four ordered symbol pairs occur. This is exactly a covering array CA(4,G,2): rows indexed by vertices of G, 4 columns, binary alphabet, adjacent rows qualitatively independent. Meagher thesis Theorem 5.2.7 + Example 5.2.8 state CA(4,G,2) exists iff G -> QI(4,2), and QI(4,2)=K3 (the three balanced 2+2 splits), hence iff G is 3-colorable. Constants q=1 and isolated 1+3 binary splits cannot serve as endpoints of constrained edges; edgeless graphs remain feasible via constants."
+      }
+    },
+    {
+      "name": "novelty_verdicts_and_uncertainty_register",
+      "note": "Conservative novelty classification: no priority or completed-theory claim; uncertainty preserved for unretrieved full texts, ambiguous 'projective GF(2^t) codes' term, Tarry metadata, and growing-template CSP relation.",
+      "novelty_verdicts": [
+        {
+          "basis": [
+            "MEAGHER2007_THESIS Thm 5.2.7/Example 5.2.8",
+            "HELL_NESETRIL1990",
+            "core check QI(4,2)=K3"
+          ],
+          "id": "NV-01",
+          "note": "Direct specialization of covering arrays on graphs / homomorphism to QI(4,2)=K3; no novelty claimed.",
+          "target": "Four-state uniform binary-cap graph model iff graph is 3-colorable",
+          "verdict": "classical_restatement_anchor"
+        },
+        {
+          "basis": [
+            "qualitative independence of partitions (Meagher Def 5.2.1, Korner/Katona)",
+            "Bush 1952/OA context",
+            "independent finite check core.check_gstar_and_oa_arithmetic"
+          ],
+          "id": "NV-02",
+          "note": "At most a bounded exact finite correction/certificate for a declared 4-point 7-message gadget; not a new general extremal theorem. Collision bound and repeated discrete partition observation are elementary.",
+          "target": "Corrected G* optimum 2048 (profile (2,2,2,4,4,4,4)) and distinct-only variant 2916",
+          "verdict": "finite_exact_repair_special_case"
+        },
+        {
+          "basis": [
+            "GADOULEAU2013_CLOSURE",
+            "GADOULEAU2014_ENTROPY",
+            "GADOULEAU_RIIS2011",
+            "ZHANG_YEUNG1998",
+            "DOUGHERTY2011"
+          ],
+          "id": "NV-03",
+          "note": "Finite deterministic partition coding is a special/analogous framework to network-coding closure and entropy models; no new closure or entropy theory claimed.",
+          "target": "Deterministic partition-network local/global model and closure/entropy analogies",
+          "verdict": "classical_analogous_framework"
+        },
+        {
+          "basis": [
+            "KORNER1973_GRAPH_ENTROPY",
+            "ALON_ORLITSKY1996",
+            "SIMONYI2006_SURVEY",
+            "CSIRMAZ2023_GK",
+            "KATONA2004"
+          ],
+          "id": "NV-04",
+          "note": "Classical literature; no new entropy/chromatic/Sperner-capacity result claimed.",
+          "target": "Graph entropy / Sperner capacity / qualitative independence extremal context",
+          "verdict": "classical_prior"
+        },
+        {
+          "basis": [
+            "BARTO_KOZIK2009",
+            "BARTO_KOZIK2012",
+            "GROHE2007_TREEWIDTH",
+            "BEERI_FAGIN_MAIER_YANNAKAKIS1983",
+            "GOTTLOB_LEONE_SCARCELLO2001"
+          ],
+          "id": "NV-05",
+          "note": "Bounded-width CSP is for fixed finite templates; our template Pi(X) grows with |X|. Bounded treewidth/acyclic joins explain tree-like tractability but not the general model. Relation is analogous/open, not a proved reduction.",
+          "target": "Global finite network realization as monotone Pi(X)-CSP / bounded-width / bounded-treewidth",
+          "verdict": "open_relation_not_claimed"
+        },
+        {
+          "basis": [
+            "DODUNEKOV_SIMONIS1998",
+            "LANDJEV2000",
+            "MANGANIELLO2008_SPREAD_CODES",
+            "GORLA_RAVAGNANI2013_PARTIAL_SPREADS"
+          ],
+          "id": "NV-06",
+          "note": "The phrase 'projective GF(2^t) codes' has no single standard object; interpreted as projective linear codes/projective multisets and finite-geometry spreads over F_q (q=2^t). Desarguesian spread/projective-direction constructions are classical; no novelty claimed.",
+          "target": "Linear spread / projective GF(2^t) code constructions",
+          "verdict": "classical_prior_interpretation_unclear"
+        },
+        {
+          "basis": [
+            "STINSON1984",
+            "BETTEN2020",
+            "TARRY1900",
+            "MEAGHER2007_THESIS Thm 2.3.3"
+          ],
+          "id": "NV-07",
+          "note": "Classical theorem; not reproved in this programme. Tarry original metadata uncertain (not retrieved).",
+          "target": "OA(36,4,6,2) non-existence / Tarry 36 officers",
+          "verdict": "background_not_reproved"
+        },
+        {
+          "basis": [
+            "BONAMY2017_2019_MULTICOLORING",
+            "LOVASZ1975",
+            "HELL_NESETRIL1990"
+          ],
+          "id": "NV-08",
+          "note": "Multicoloring is a different Kneser-target homomorphism generalization; four-state model is the b=1 K3-coloring special case; no multicoloring complexity transfer claimed.",
+          "target": "Multicoloring / fractional coloring / graph homomorphism frameworks",
+          "verdict": "classical_analogous_framework"
+        }
+      ],
+      "passed": true,
+      "uncertainty_register": [
+        "Full texts not retrieved for MEAGHER_STEVENS2005, KORNER1992, GARGANO_KORNER_VACCARO1992, BUSH1952, HELL_NESETRIL1990, LOVASZ1975, STINSON1984, BETTEN2020, TARRY1900, ZHANG_YEUNG1997/1998, ALON_ORLITSKY1996, KORNER1973_GRAPH_ENTROPY, GROHE2007, BEERI1983, GOTTLOB2001, YANNAKAKIS1981, LANDJEV2000; records are marked metadata/abstract-only and no unverified quantitative theorem is used.",
+        "web_search extension tool is not in the worker allowlist; HTTPS retrieval/OpenAlex/Crossref were verified and used instead; no search-engine response IDs exist for this lane.",
+        "The phrase 'projective GF(2^t) codes' is not a unique standard term; interpretation as projective linear codes/projective multisets/finite-geometry spreads over F_{2^t} is recorded explicitly.",
+        "Tarry 1900 bibliographic page numbers and original text were not retrieved; cite Betten 2020 and Meagher thesis for the negative answer.",
+        "The relation between the four-state graph model and 3-colorability is proved in Meagher Theorem 5.2.7/Example 5.2.8; the graph lane owns any broader formal theorem. The QI(4,2) finite check here covers graphs on <=4 vertices only.",
+        "Bounded-width CSP (fixed-template local consistency) and bounded treewidth CSP are distinct classical notions; neither is claimed to characterize the growing Pi(X) partition-network CSP."
+      ],
+      "verdict_count": 8
+    }
+  ],
+  "command": "python3 -m experiments.round20_prior_art.run_all",
+  "definitions": {
+    "novelty_classes": "classical_restatement_anchor, classical_prior, classical_prior_metadata_only, classical_prior_abstract_only, classical_analogous_framework, secondary_survey_context, background_not_reproved, finite_exact_repair_special_case, open_relation_not_claimed, classical_prior_interpretation_unclear",
+    "source_ledger": "list of source records with exact URLs/DOIs/arXiv versions, fetch status, quoted text hashes, theorem labels/summaries, hypotheses, caveats, relation to four-state model and corrected G*, novelty verdict",
+    "uncertainty_policy": "unretrieved full texts are marked metadata/abstract-only; no unverified quantitative theorem is imported; Tarry original and ambiguous projective-GF(2^t) term remain explicit uncertainties"
+  },
+  "fetched_files": {
+    "bartokozik_lmcs2012": {
+      "bytes": 343962,
+      "sha256": "f367c162d8971d124a0367e26034de9c4aa5cc22630b05c4b6fbb0e6e6bb7d5e",
+      "url": "https://lmcs.episciences.org/673/pdf"
+    },
+    "bonamy_esa2017": {
+      "bytes": 648672,
+      "sha256": "ba98666f411e6a6050e67cd9f8813ffb49a113495d5c1582e8ef17f913e5b76b",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol087-esa2017/LIPIcs.ESA.2017.18/LIPIcs.ESA.2017.18.pdf"
+    },
+    "csirmaz_gk_arxiv": {
+      "bytes": 369333,
+      "sha256": "2b2d258f425c3a254a2ad28e37fd6d1bbdeeb7805aa17a29be3214cfb5bffd39",
+      "url": "https://arxiv.org/pdf/2306.14718"
+    },
+    "dodunekov_ejc": {
+      "bytes": 204812,
+      "sha256": "fca7898057e8a3b78e01f5ae142b376e72fde0edfadd2b9c80c3bf0c5a626aec",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v5i1r37/pdf"
+    },
+    "dougherty_arxiv": {
+      "bytes": 451575,
+      "sha256": "0e46a1700e59d99a6dafc6340d87ac85f9709ff91d1d539409f060ba39cd52b3",
+      "url": "https://arxiv.org/pdf/1104.3602"
+    },
+    "gadouleau_closure_arxiv": {
+      "bytes": 256669,
+      "sha256": "7682b8b3a37135a311e21a63f8b8487a280a56e0ca3f1df75de31d93fda67e85",
+      "url": "https://arxiv.org/pdf/1209.6558v3"
+    },
+    "gadouleau_entropy_arxiv": {
+      "bytes": 198805,
+      "sha256": "905dea4544ec819cf006f4b7acb30e28a4d06d6ba3e9ee80f360d76b6abeb70a",
+      "url": "https://arxiv.org/pdf/1307.6059v1"
+    },
+    "gadouleau_entropy_mdpi": {
+      "bytes": 248318,
+      "sha256": "edabad8651b1fb2bf0762e2418bef78e8bb0fc85e44f86352a7db31b822f5f59",
+      "url": "https://www.mdpi.com/1099-4300/16/9/5122/pdf?version=1424785765"
+    },
+    "gadouleauriis_arxiv": {
+      "bytes": 327657,
+      "sha256": "7e549ac50401b36e36827ed2986f4c7a4c13b3197b626a70e2f4ed1c0596c891",
+      "url": "https://arxiv.org/pdf/1010.2619"
+    },
+    "katona2004_mtak": {
+      "bytes": 239840,
+      "sha256": "38dde074b6843e2200a75338fd5afea477b3ffc9c8c0ed16d233ce64d7241479",
+      "url": "http://real.mtak.hu/21069/1/paper_100.pdf"
+    },
+    "manganiello_arxiv": {
+      "bytes": 83336,
+      "sha256": "f787d5de5cee14f348e6e7871881ef323049310fcc1dbdb96103e3ce262a193b",
+      "url": "https://arxiv.org/pdf/0805.0507"
+    },
+    "meagher_thesis_arxiv": {
+      "bytes": 955564,
+      "sha256": "11514e8cea44fb6920845ee1347fda6804bd0370b5065833226b8b814f564fee",
+      "url": "https://arxiv.org/pdf/math/0701553v1"
+    },
+    "partial_spreads_arxiv": {
+      "bytes": 160031,
+      "sha256": "8a6e0873e13656780f05083aefe89661209bd848b050b223dab5d9d170652bc1",
+      "url": "https://arxiv.org/pdf/1306.5609v1"
+    },
+    "simonyi_survey": {
+      "bytes": 1143666,
+      "sha256": "4ffbd1e5d09b2be8e4aacd6d691948d0d90dcd9fa7a9b2577d07409cd959c665",
+      "url": "https://real-d.mtak.hu/88/1/Simonyi_Gabor.pdf"
+    }
+  },
+  "lane": "round20_prior_art",
+  "novelty_verdicts": [
+    {
+      "basis": [
+        "MEAGHER2007_THESIS Thm 5.2.7/Example 5.2.8",
+        "HELL_NESETRIL1990",
+        "core check QI(4,2)=K3"
+      ],
+      "id": "NV-01",
+      "note": "Direct specialization of covering arrays on graphs / homomorphism to QI(4,2)=K3; no novelty claimed.",
+      "target": "Four-state uniform binary-cap graph model iff graph is 3-colorable",
+      "verdict": "classical_restatement_anchor"
+    },
+    {
+      "basis": [
+        "qualitative independence of partitions (Meagher Def 5.2.1, Korner/Katona)",
+        "Bush 1952/OA context",
+        "independent finite check core.check_gstar_and_oa_arithmetic"
+      ],
+      "id": "NV-02",
+      "note": "At most a bounded exact finite correction/certificate for a declared 4-point 7-message gadget; not a new general extremal theorem. Collision bound and repeated discrete partition observation are elementary.",
+      "target": "Corrected G* optimum 2048 (profile (2,2,2,4,4,4,4)) and distinct-only variant 2916",
+      "verdict": "finite_exact_repair_special_case"
+    },
+    {
+      "basis": [
+        "GADOULEAU2013_CLOSURE",
+        "GADOULEAU2014_ENTROPY",
+        "GADOULEAU_RIIS2011",
+        "ZHANG_YEUNG1998",
+        "DOUGHERTY2011"
+      ],
+      "id": "NV-03",
+      "note": "Finite deterministic partition coding is a special/analogous framework to network-coding closure and entropy models; no new closure or entropy theory claimed.",
+      "target": "Deterministic partition-network local/global model and closure/entropy analogies",
+      "verdict": "classical_analogous_framework"
+    },
+    {
+      "basis": [
+        "KORNER1973_GRAPH_ENTROPY",
+        "ALON_ORLITSKY1996",
+        "SIMONYI2006_SURVEY",
+        "CSIRMAZ2023_GK",
+        "KATONA2004"
+      ],
+      "id": "NV-04",
+      "note": "Classical literature; no new entropy/chromatic/Sperner-capacity result claimed.",
+      "target": "Graph entropy / Sperner capacity / qualitative independence extremal context",
+      "verdict": "classical_prior"
+    },
+    {
+      "basis": [
+        "BARTO_KOZIK2009",
+        "BARTO_KOZIK2012",
+        "GROHE2007_TREEWIDTH",
+        "BEERI_FAGIN_MAIER_YANNAKAKIS1983",
+        "GOTTLOB_LEONE_SCARCELLO2001"
+      ],
+      "id": "NV-05",
+      "note": "Bounded-width CSP is for fixed finite templates; our template Pi(X) grows with |X|. Bounded treewidth/acyclic joins explain tree-like tractability but not the general model. Relation is analogous/open, not a proved reduction.",
+      "target": "Global finite network realization as monotone Pi(X)-CSP / bounded-width / bounded-treewidth",
+      "verdict": "open_relation_not_claimed"
+    },
+    {
+      "basis": [
+        "DODUNEKOV_SIMONIS1998",
+        "LANDJEV2000",
+        "MANGANIELLO2008_SPREAD_CODES",
+        "GORLA_RAVAGNANI2013_PARTIAL_SPREADS"
+      ],
+      "id": "NV-06",
+      "note": "The phrase 'projective GF(2^t) codes' has no single standard object; interpreted as projective linear codes/projective multisets and finite-geometry spreads over F_q (q=2^t). Desarguesian spread/projective-direction constructions are classical; no novelty claimed.",
+      "target": "Linear spread / projective GF(2^t) code constructions",
+      "verdict": "classical_prior_interpretation_unclear"
+    },
+    {
+      "basis": [
+        "STINSON1984",
+        "BETTEN2020",
+        "TARRY1900",
+        "MEAGHER2007_THESIS Thm 2.3.3"
+      ],
+      "id": "NV-07",
+      "note": "Classical theorem; not reproved in this programme. Tarry original metadata uncertain (not retrieved).",
+      "target": "OA(36,4,6,2) non-existence / Tarry 36 officers",
+      "verdict": "background_not_reproved"
+    },
+    {
+      "basis": [
+        "BONAMY2017_2019_MULTICOLORING",
+        "LOVASZ1975",
+        "HELL_NESETRIL1990"
+      ],
+      "id": "NV-08",
+      "note": "Multicoloring is a different Kneser-target homomorphism generalization; four-state model is the b=1 K3-coloring special case; no multicoloring complexity transfer claimed.",
+      "target": "Multicoloring / fractional coloring / graph homomorphism frameworks",
+      "verdict": "classical_analogous_framework"
+    }
+  ],
+  "owner": "round20-prior-art",
+  "prefix": "R20PRIOR-",
+  "relations": {
+    "corrected_G_star": "G* has |X|=4, m=7 broadcast source edges and all 21 pair outputs with identity kernel, so every pair of messages is qualitatively independent with possibly different alphabets q_i in {1,2,3,4}. It is a mixed-alphabet qualitative-independence/covering-array instance, not an equal-level OA(k^2,r,k,2). Corrected message-model optimum is 2048 = 2^3*4^4 (three balanced binary splits plus four repeated discrete partitions); R4* averaging/capacity bound is 1458; integer collision bound R4c (a=(6,2,1,0), sum<=6) gives 2048 and closes the combined gap. All-distinct-only variant optimum is 2916=4*3^6. OA(36,4,6,2) (n=36,k=4,s=6) is a different classical design equivalent to two MOLS of order 6 and absent by Tarry/Stinson; it is background, not proved or contradicted by G*.",
+    "four_state_model": "Declared four-state binary-cap graph model: |X|=4; each edge message is a 2-class partition of X (cap 2); every constrained pair must have discrete meet, i.e. all four ordered symbol pairs occur. This is exactly a covering array CA(4,G,2): rows indexed by vertices of G, 4 columns, binary alphabet, adjacent rows qualitatively independent. Meagher thesis Theorem 5.2.7 + Example 5.2.8 state CA(4,G,2) exists iff G -> QI(4,2), and QI(4,2)=K3 (the three balanced 2+2 splits), hence iff G is 3-colorable. Constants q=1 and isolated 1+3 binary splits cannot serve as endpoints of constrained edges; edgeless graphs remain feasible via constants."
+  },
+  "required_topics": [
+    "covering_arrays_on_graphs",
+    "qualitative_independence",
+    "graph_homomorphisms",
+    "multicoloring",
+    "OA_36_4_6_2",
+    "network_coding_closure",
+    "entropy",
+    "graph_entropy",
+    "bounded_width_CSP",
+    "acyclic_joins",
+    "projective_GF2t_codes"
+  ],
+  "round": 20,
+  "sources": [
+    {
+      "arxiv": "math/0701553v1",
+      "authors": [
+        "Karen Meagher"
+      ],
+      "caveats": "arXiv item is the 2005 thesis version deposited 2007; published JCTB 2005 article (MEAGHER_STEVENS2005) is separate. Some theorem numbers differ between thesis and paper. The OA(36,4,6,2) non-existence is cited as classical N(6)=1, not re-proved here.",
+      "doi": "10.48550/arXiv.math/0701553",
+      "fetch_status": "fetched_primary_pdf",
+      "fetched_file": "meagher_thesis_arxiv",
+      "hypotheses": "Strength-2 covering arrays; k-partitions with nonempty classes; QI(n,k) vertex set restricts classes size >=k; Theorem 2.3.3 requires k>=2,r>=3; OA notation OA(n,r,k,t) rows r, columns n, symbols k, strength t.",
+      "id": "MEAGHER2007_THESIS",
+      "novelty_verdict": "classical_restatement_anchor",
+      "quotes": [
+        {
+          "sha256": "f3b4fc21a08ab4b5f6cf729934d24805868e44af64eaddd76acef4f55fab3aca",
+          "text": "For a graph G, there exists a CA(4, G, 2) if and only if there is a homomorphism from G to QI(4, 2). Since QI(4, 2) is isomorphic to K3, there exists a CA(4, G, 2) if and only if G is 3-colourable."
+        },
+        {
+          "sha256": "d952044cccc75d2e31ff4e31fd7ee752f59247cbe36cc4df5af13d9b099bcf43",
+          "text": "a CA(n, G, k) exists if and only if there exists a graph homomorphism G -> QI(n, k)."
+        },
+        {
+          "sha256": "124a5c6bab2586464ae10cddb0b0e779caadda4784c5eade6a51c9a579b28e5f",
+          "text": "the existence of an OA(k2, r, k, 2) is equivalent to the existence of r - 2 MOLS of order k."
+        },
+        {
+          "sha256": "702a0086675fdb7e2658b830be3987d6175f64f21794a5e2cac186c3d66cc930",
+          "text": "since N(6) = 1, it is not possible to build an OA(36, 4, 6, 2)"
+        }
+      ],
+      "relation_to_corrected_Gstar": "Qualitative independence of partitions (Def 5.2.1) is the general-alphabet condition behind G*; Cor 2.3.4/Bush bound give the classical q+1/+bounds for uniform OAs, whereas G* allows unequal class counts, constants and repeated discrete partitions (2048 optimum; distinct-only 2916).",
+      "relation_to_four_state_model": "Exact classical anchor: a four-state binary-cap graph model is CA(4,G,2), equivalent to G -> QI(4,2)=K3, hence to 3-colorability.",
+      "theorem_labels": [
+        "Def 2.3.1",
+        "Thm 2.3.3",
+        "Cor 2.3.4",
+        "Cor 2.3.5",
+        "Def 2.4.1",
+        "Def 2.4.3",
+        "Def 5.2.1",
+        "Def 5.2.2",
+        "Thm 5.2.7",
+        "Example 5.2.8",
+        "Cor 5.2.9",
+        "Thm 5.3.2",
+        "Thm 5.3.3",
+        "Def 6.1.1",
+        "Thm 6.2.1"
+      ],
+      "theorem_summary": "Covering array on graph G = |V(G)| x n array with adjacent rows qualitatively independent; QI(n,k) has vertex set k-partitions of an n-set with classes size >=k; CA(n,G,k) exists iff G -> QI(n,k); QI(4,2)=K3 (Example 5.2.8); OA(k^2,r,k,2) <-> transversal design <-> r-2 MOLS(k); r<=k+1; no OA(36,4,6,2) since N(6)=1; binary QI graph omega=C(n-1,floor(n/2)-1), chi=ceil(1/2 C(n,floor n/2)).",
+      "title": "Covering arrays on graphs: qualitative independence graphs and extremal set partition theory",
+      "topics": [
+        "covering_arrays_on_graphs",
+        "qualitative_independence",
+        "graph_homomorphisms",
+        "OA_36_4_6_2",
+        "entropy"
+      ],
+      "url": "https://arxiv.org/pdf/math/0701553v1",
+      "venue": "PhD thesis, University of Ottawa (arXiv deposit 2007; thesis dated 2005)",
+      "year": 2007
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Karen Meagher",
+        "Brett Stevens"
+      ],
+      "caveats": "Full text not retrieved (ScienceDirect 403); metadata confirmed by Crossref. Theorem-level statements taken from author's thesis arXiv version with a version caveat.",
+      "doi": "10.1016/j.jctb.2005.03.005",
+      "fetch_status": "metadata_only_publisher_403",
+      "fetched_file": null,
+      "hypotheses": "As published; exact theorem numbers not re-read from PDF (publisher 403).",
+      "id": "MEAGHER_STEVENS2005",
+      "novelty_verdict": "classical_restatement_anchor",
+      "quotes": [],
+      "relation_to_corrected_Gstar": "General qualitative-independence framework; no specific G* parameters.",
+      "relation_to_four_state_model": "Published anchor for CA(4,G,2) iff 3-colorability.",
+      "theorem_labels": [
+        "published version of QI graph/homomorphism results"
+      ],
+      "theorem_summary": "Published article introducing covering arrays on graphs and qualitative independence graph homomorphism characterization; results overlap thesis Chapter 5.",
+      "title": "Covering arrays on graphs",
+      "topics": [
+        "covering_arrays_on_graphs",
+        "qualitative_independence"
+      ],
+      "url": "https://doi.org/10.1016/j.jctb.2005.03.005",
+      "venue": "Journal of Combinatorial Theory, Series B 95(1):134-151",
+      "year": 2005
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Janos Korner"
+      ],
+      "caveats": "Full text not retrieved (ScienceDirect 403; MTAK accepted version returned 401). No quantitative theorem is imported from this record.",
+      "doi": "10.1016/0097-3165(92)90100-9",
+      "fetch_status": "metadata_only_publisher_403_accepted_401",
+      "fetched_file": null,
+      "hypotheses": "Not verified from full text; title/venue/DOI metadata confirmed via OpenAlex/Crossref.",
+      "id": "KORNER1992",
+      "novelty_verdict": "classical_prior_metadata_only",
+      "quotes": [],
+      "relation_to_corrected_Gstar": "Background for extremal partition systems; G*'s distinct-only variant is a small partition-system census, not the set-family theorem.",
+      "relation_to_four_state_model": "General extremal theory behind pairwise qualitative independence (binary split families).",
+      "theorem_labels": [
+        "title-level Sperner-type/qualitative-independence theorem"
+      ],
+      "theorem_summary": "Sperner-type extremal theorem for qualitatively independent families of sets/partitions; full statement not re-read here.",
+      "title": "A Sperner-type theorem and qualitative independence",
+      "topics": [
+        "qualitative_independence",
+        "covering_arrays_on_graphs"
+      ],
+      "url": "https://doi.org/10.1016/0097-3165(92)90100-9",
+      "venue": "Journal of Combinatorial Theory, Series A 59(1):90-103",
+      "year": 1992
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Luisa Gargano",
+        "Janos Korner",
+        "Ugo Vaccaro"
+      ],
+      "caveats": "Full text not retrieved; asymptotic rate quoted only through Meagher thesis secondary statement and marked secondary.",
+      "doi": "10.1016/0097-3165(92)90016-N",
+      "fetch_status": "metadata_only_publisher_403",
+      "fetched_file": null,
+      "hypotheses": "Not full-text verified here; asymptotic n -> infinity.",
+      "id": "GARGANO_KORNER_VACCARO1992",
+      "novelty_verdict": "classical_prior_metadata_only",
+      "quotes": [],
+      "relation_to_corrected_Gstar": "Asymptotic context only; G* is finite n=4,m=7 and does not establish any exponent.",
+      "relation_to_four_state_model": "Asymptotic context for qualitative independence graphs; not needed for finite four-state K3 equivalence.",
+      "theorem_labels": [
+        "asymptotic log2 max qualitatively independent partitions / n = 2/k (reported via Meagher thesis Eq. 4)"
+      ],
+      "theorem_summary": "Asymptotic extremal results for qualitatively independent partitions and directed graph Sperner problems; asymptotic growth 2/k cited in Meagher thesis Section 2.4.2.",
+      "title": "Qualitative independence and Sperner problems for directed graphs",
+      "topics": [
+        "qualitative_independence",
+        "graph_homomorphisms"
+      ],
+      "url": "https://doi.org/10.1016/0097-3165(92)90016-N",
+      "venue": "Journal of Combinatorial Theory, Series A 59(1):104-114",
+      "year": 1992
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Gyula O. H. Katona"
+      ],
+      "caveats": "Accepted repository manuscript; publication year discrepancy (2004 volume, manuscript header 2012).",
+      "doi": "10.1016/S0166-218X(03)00190-2",
+      "fetch_status": "fetched_accepted_pdf",
+      "fetched_file": "katona2004_mtak",
+      "hypotheses": "Finite n-element set; pairwise qualitative independence; s<=n/4 for strong separation existence.",
+      "id": "KATONA2004",
+      "novelty_verdict": "classical_prior",
+      "quotes": [
+        {
+          "sha256": "912f8aa2439be352d7d9879ceace4cb1b167f6009c3855b6df3553a9bd5a5fe4",
+          "text": "The maximum number of pairwise qualitatively independent set in an n-element sets is C(n-1, floor(n/2)-1)."
+        },
+        {
+          "sha256": "9cc52a4179cbcf4c6489a292b2efba2cbb9b34fb2dd16efaf6a8e0140d53e29d",
+          "text": "The subsets A, B of the n-element X are said to be s-strongly separating if the two sets divide X into 4 sets of size at least s."
+        }
+      ],
+      "relation_to_corrected_Gstar": "Binary subset bound 3; G* uses larger alphabets q=2..4 and repeated discrete partitions, so this bound alone does not determine 2048.",
+      "relation_to_four_state_model": "At n=4, maximum pairwise qualitatively independent subsets is C(3,1)=3, exactly the three balanced binary splits forming QI(4,2)=K3.",
+      "theorem_labels": [
+        "Introduction definition",
+        "Theorem 1.1",
+        "Theorem 1.2"
+      ],
+      "theorem_summary": "Defines qualitatively independent subsets (all four Venn regions nonempty), cites Renyi's question and Theorem 1.1 maximum family size C(n-1,floor(n/2)-1); studies s-strong separation.",
+      "title": "Strong qualitative independence",
+      "topics": [
+        "qualitative_independence",
+        "covering_arrays_on_graphs"
+      ],
+      "url": "http://real.mtak.hu/21069/1/paper_100.pdf",
+      "venue": "Discrete Applied Mathematics 137(1):87-95 (accepted manuscript dated 2012 in repository)",
+      "year": 2004
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "K. A. Bush"
+      ],
+      "caveats": "Project Euclid PDF returned an Incapsula challenge HTML; abstract read via OpenAlex metadata, theorem statements not re-read from full PDF.",
+      "doi": "10.1214/aoms/1177729387",
+      "fetch_status": "abstract_metadata_only_pdf_challenge",
+      "fetched_file": null,
+      "hypotheses": "Index-unity orthogonal arrays OA(k^2,r,k,2); prime power for construction; odd/even distinction in bound.",
+      "id": "BUSH1952",
+      "novelty_verdict": "classical_prior_abstract_only",
+      "quotes": [
+        {
+          "sha256": "38e2483c43bf55eddeacb5ebb40c4873dda8cbe8f43a23680a04ae54420681fc",
+          "text": "In Section 2 we secure bounds for the number of constraints which are the counterpart of the familiar theorem which states that the number of mutually orthogonal Latin squares of side s is bounded above by s - 1. Curiously, our bound depends upon whether s is odd or even."
+        }
+      ],
+      "relation_to_corrected_Gstar": "R4*/averaging recovers the q+1-style index-one bound; G* m=7,q=4 is beyond the uniform OA design and permits repeated discrete/full partitions, giving 2048 vs R4*=1458.",
+      "relation_to_four_state_model": "OA/Bush bound is for equal-size class partitions; four-state binary case is the qualitative-independence analogue with q=2.",
+      "theorem_labels": [
+        "Section 2 bounds for constraints (index-unity OA Bush bound)",
+        "Section 3 finite-field construction"
+      ],
+      "theorem_summary": "Introduces orthogonal arrays of index unity; establishes bounds on number of constraints/rows, including the classical q+1 index-one strength-two bound; finite-field construction for prime powers.",
+      "title": "Orthogonal Arrays of Index Unity",
+      "topics": [
+        "OA_36_4_6_2",
+        "covering_arrays_on_graphs"
+      ],
+      "url": "https://doi.org/10.1214/aoms/1177729387",
+      "venue": "Annals of Mathematical Statistics 23(3):426-434",
+      "year": 1952
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Pavol Hell",
+        "Jaroslav Nesetril"
+      ],
+      "caveats": "Metadata/DOI confirmed via Crossref/OpenAlex; abstract absent and full text not retrieved (403). Dichotomy statement is standard textbook statement, not re-quoted from this PDF.",
+      "doi": "10.1016/0095-8956(90)90132-J",
+      "fetch_status": "metadata_only_publisher_403",
+      "fetched_file": null,
+      "hypotheses": "Fixed finite undirected graph H; H-coloring asks for a homomorphism G->H.",
+      "id": "HELL_NESETRIL1990",
+      "novelty_verdict": "classical_prior_metadata_only",
+      "quotes": [],
+      "relation_to_corrected_Gstar": "Graph-homomorphism language for the four-state graph model; G* is a complete pairwise-constraint instance rather than an H-coloring decision problem.",
+      "relation_to_four_state_model": "Graph homomorphism to K3 is exactly 3-coloring; Hell-Nesetril places K3-coloring in the NP-complete dichotomy class.",
+      "theorem_labels": [
+        "H-coloring dichotomy theorem (standard statement)"
+      ],
+      "theorem_summary": "For fixed undirected H, H-coloring is in P if H is bipartite or has a loop, and NP-complete otherwise; proper 3-coloring is the K3-coloring case.",
+      "title": "On the complexity of H-coloring",
+      "topics": [
+        "graph_homomorphisms",
+        "covering_arrays_on_graphs"
+      ],
+      "url": "https://doi.org/10.1016/0095-8956(90)90132-J",
+      "venue": "Journal of Combinatorial Theory, Series B 48(1):92-110",
+      "year": 1990
+    },
+    {
+      "arxiv": "1607.03432v3",
+      "authors": [
+        "Marthe Bonamy",
+        "Lukasz Kowalik",
+        "Michal Pilipczuk",
+        "Arkadiusz Socala",
+        "Marcin Wrochna"
+      ],
+      "caveats": "Conference version fetched; journal version (ACM TACT 2019, DOI 10.1145/3313906) has DOI metadata; theorem numbering may differ. Not about partition networks directly.",
+      "doi": "10.1145/3313906",
+      "fetch_status": "fetched_primary_pdf",
+      "fetched_file": "bonamy_esa2017",
+      "hypotheses": "Finite simple graph G; a>=b; ETH for lower bound.",
+      "id": "BONAMY2017_2019_MULTICOLORING",
+      "novelty_verdict": "classical_analogous_framework",
+      "quotes": [
+        {
+          "sha256": "b826150c9800541d56b89c24a5b2bc1eff46c7cf51799e28bca7f420ff17ca8f",
+          "text": "In the multicoloring problem, also known as (a:b)-coloring or b-fold coloring, we are given a graph G and a set of a colors, and the task is to assign a subset of b colors to each vertex of G so that adjacent vertices receive disjoint color subsets."
+        },
+        {
+          "sha256": "1bc149a9895fdc34bfeb58f41a9a7e24907f54b614c08ee08d69cb0d18258bed",
+          "text": "This natural generalization of the classic coloring problem (the b = 1 case) is equivalent to finding a homomorphism to the Kneser graph KGa,b, and gives relaxations approaching the fractional chromatic number."
+        }
+      ],
+      "relation_to_corrected_Gstar": "G* is not a multicoloring instance: it constrains partitions of a 4-point message domain rather than assigning color subsets to graph vertices; multicoloring is an analogous homomorphism framework only.",
+      "relation_to_four_state_model": "Multicoloring generalizes graph coloring (b=1 gives 3-coloring when a=3). The four-state model is the special case with target QI(4,2)=K3 and b=1/a=3, not a general multicoloring; fractional chromatic relaxations are related abstractly.",
+      "theorem_labels": [
+        "Abstract/introduction definitions",
+        "Main Theorem (ETH lower bound)"
+      ],
+      "theorem_summary": "(a:b)/b-fold coloring assigns b-subset of a colors to each vertex with adjacent disjoint; equivalent to homomorphism to Kneser graph KG_{a,b}; approaches fractional chromatic number; main result excludes f(b)*2^{o(log b)}*n algorithms under ETH.",
+      "title": "Tight Lower Bounds for the Complexity of Multicoloring",
+      "topics": [
+        "multicoloring",
+        "graph_homomorphisms"
+      ],
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol087-esa2017/LIPIcs.ESA.2017.18/LIPIcs.ESA.2017.18.pdf",
+      "venue": "ESA 2017 LIPIcs 87:18 (journal version ACM TACT 2019 DOI 10.1145/3313906)",
+      "year": 2017
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Laszlo Lovasz"
+      ],
+      "caveats": "Full text not retrieved (403); metadata via Crossref/OpenAlex; theorem statement not imported quantitatively.",
+      "doi": "10.1016/0012-365X(75)90058-8",
+      "fetch_status": "metadata_only_publisher_403",
+      "fetched_file": null,
+      "hypotheses": "Finite set covering/hypergraph setting; not full-text verified.",
+      "id": "LOVASZ1975",
+      "novelty_verdict": "classical_prior_metadata_only",
+      "quotes": [],
+      "relation_to_corrected_Gstar": "Background analogue for LP/integrality gaps; G* R4*/collision gap is a partition-class-count phenomenon, not the fractional chromatic ratio.",
+      "relation_to_four_state_model": "Background for fractional/multi-coloring relaxations; four-state K3 model is integral chromatic, not fractional.",
+      "theorem_labels": [
+        "integral/fractional cover ratio bound (title-level)"
+      ],
+      "theorem_summary": "Classical fractional covering/coloring integrality gap and ratio results behind fractional chromatic number and multicoloring relaxations.",
+      "title": "On the ratio of optimal integral and fractional covers",
+      "topics": [
+        "multicoloring"
+      ],
+      "url": "https://doi.org/10.1016/0012-365X(75)90058-8",
+      "venue": "Discrete Mathematics 13(4):383-390",
+      "year": 1975
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Douglas R. Stinson"
+      ],
+      "caveats": "Full text not retrieved (ScienceDirect 403); theorem statement is the title and classical equivalence in Meagher thesis Theorem 2.3.3.",
+      "doi": "10.1016/0097-3165(84)90044-X",
+      "fetch_status": "metadata_only_publisher_403",
+      "fetched_file": null,
+      "hypotheses": "Order-6 Latin squares; orthogonality of all ordered pairs.",
+      "id": "STINSON1984",
+      "novelty_verdict": "background_not_reproved",
+      "quotes": [
+        {
+          "sha256": "e5ef3a9ec39e18cc7c34ad95a441dd849079c174ae91f19e75aa691dbcda6899",
+          "text": "A short proof of the nonexistence of a pair of orthogonal latin squares of order six"
+        }
+      ],
+      "relation_to_corrected_Gstar": "Prior mathematics for the open OA/MOLS boundary mentioned in Round-19; G* does not reprove Tarry/Stinson and has different parameters (4-point domain, m=7 messages).",
+      "relation_to_four_state_model": "No direct relation; OA(36,4,6,2) is a different equal-size design with n=36.",
+      "theorem_labels": [
+        "title theorem: no pair of orthogonal Latin squares of order 6"
+      ],
+      "theorem_summary": "Modern short proof that no pair of orthogonal Latin squares of order 6 exists, equivalently no OA(36,4,6,2).",
+      "title": "A short proof of the nonexistence of a pair of orthogonal latin squares of order six",
+      "topics": [
+        "OA_36_4_6_2",
+        "qualitative_independence"
+      ],
+      "url": "https://doi.org/10.1016/0097-3165(84)90044-X",
+      "venue": "Journal of Combinatorial Theory, Series A 36(3):373-376",
+      "year": 1984
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Dieter Betten"
+      ],
+      "caveats": "PDF fetch returned 503; abstract obtained via OpenAlex metadata. Not full-text verified.",
+      "doi": "10.1007/s13366-020-00547-y",
+      "fetch_status": "abstract_metadata_only_pdf_503",
+      "fetched_file": null,
+      "hypotheses": "Latin squares of order 6 with a reflection automorphism; finite classification of 12 types.",
+      "id": "BETTEN2020",
+      "novelty_verdict": "background_not_reproved",
+      "quotes": [
+        {
+          "sha256": "84ede3d792bc0b6a8f87ac939a5e1e19d26a70ee5065b7581e7510943a071e9f",
+          "text": "This was first answered (in the negative) by Tarry (1900/01)."
+        }
+      ],
+      "relation_to_corrected_Gstar": "Historical/Tarry anchor for the OA(36,4,6,2) non-existence mentioned as open/background in R19GAP-10; not used in G* 2048/2916 computation.",
+      "relation_to_four_state_model": "None directly; different parameter regime.",
+      "theorem_labels": [
+        "main theorem on reflection in order-6 Latin squares"
+      ],
+      "theorem_summary": "Confirms Tarry's negative answer for 36 officers (no orthogonal square of order 6), and gives an alternative reflection-based proof on the 12 isomorphism types of order-6 Latin squares.",
+      "title": "The problem of Euler/Tarry revisited",
+      "topics": [
+        "OA_36_4_6_2"
+      ],
+      "url": "https://doi.org/10.1007/s13366-020-00547-y",
+      "venue": "Beitrage zur Algebra und Geometrie 62:1-10 (online 2020)",
+      "year": 2020
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Gaston Tarry"
+      ],
+      "caveats": "Not retrieved online; exact page numbers/metadata are from secondary citations and should be checked before formal citation; no DOI.",
+      "doi": "none",
+      "fetch_status": "not_retrieved_online",
+      "fetched_file": null,
+      "hypotheses": "Order 6 Latin squares; primary text not consulted.",
+      "id": "TARRY1900",
+      "novelty_verdict": "background_not_reproved_metadata_uncertain",
+      "quotes": [],
+      "relation_to_corrected_Gstar": "Background prior mathematics only; preserved uncertainty due to unretrieved original.",
+      "relation_to_four_state_model": "None.",
+      "theorem_labels": [
+        "original exhaustive nonexistence proof for 36 officers"
+      ],
+      "theorem_summary": "Original Tarry proof of nonexistence of a pair of orthogonal Latin squares/36 officers of order 6, as cited by Betten 2020 and Meagher thesis.",
+      "title": "Le probleme des 36 officiers",
+      "topics": [
+        "OA_36_4_6_2"
+      ],
+      "url": "not_retrieved_online_no_doi",
+      "venue": "Compte Rendu de l'Association Francaise pour l'Avancement des Sciences 29 (commonly cited pp. 170-203)",
+      "year": 1900
+    },
+    {
+      "arxiv": "1209.6558v3",
+      "authors": [
+        "Maximilien Gadouleau"
+      ],
+      "caveats": "arXiv v3 (23 Jul 2013) pagination/date watermark differs from published IEEE version; exact theorem numbering in published version not cross-checked.",
+      "doi": "10.1109/TIT.2013.2282293",
+      "fetch_status": "fetched_primary_pdf",
+      "fetched_file": "gadouleau_closure_arxiv",
+      "hypotheses": "Finite digraph/network; finite alphabet A with |A|>=2; closure operator on finite V; matroid case for Theorem 2.",
+      "id": "GADOULEAU2013_CLOSURE",
+      "novelty_verdict": "classical_analogous_framework",
+      "quotes": [
+        {
+          "sha256": "f959b537fd768dedb5374c937e9313dac045083d9bf8c2afa54c736301ea909b",
+          "text": "The network N is solvable over A if and only if clD has rank r and is solvable over A."
+        },
+        {
+          "sha256": "106be830600a09b1df9912facd386ee03cdacca56a5e5ec20cd8802f4b81cb58",
+          "text": "If cl is a matroid, then cl is solvable over some alphabet if and only if it is a secret-sharing matroid."
+        },
+        {
+          "sha256": "caf8dfbfb3a3e8bdf17d517178bf7a0209fbaa7d2b74f73b62d2921a1a1fe9de",
+          "text": "The problem, which used to be about coding functions, is now a simplified problem about partitions."
+        }
+      ],
+      "relation_to_corrected_Gstar": "Closure/partition language supports classical prior-art status of partition-coding models; G* 2048 vs 2916 is a finite two-layer special case outside closure-solvability theorem scope.",
+      "relation_to_four_state_model": "Closure/partition formulation is an abstract relative of our partition-network model; four-state graph model is a concrete fixed small-DAG instance not treated as closure solvability.",
+      "theorem_labels": [
+        "Def 2 D-closure",
+        "Def 3 coding function",
+        "Theorem 1",
+        "Theorem 2",
+        "Theorem 3",
+        "Theorem 5"
+      ],
+      "theorem_summary": "Defines digraph closure cl_D and closure coding functions via partitions f_X = f_{cl(X)}; Theorem 1 reduces network coding solvability to closure solvability; Theorem 2 matroid case reduces to secret-sharing matroids; rank-2 results.",
+      "title": "Closure solvability for network coding and secret sharing",
+      "topics": [
+        "network_coding_closure",
+        "entropy"
+      ],
+      "url": "https://arxiv.org/pdf/1209.6558v3",
+      "venue": "IEEE Transactions on Information Theory 59(12):7858-7869; arXiv:1209.6558v3",
+      "year": 2013
+    },
+    {
+      "arxiv": "1307.6059v1",
+      "authors": [
+        "Maximilien Gadouleau"
+      ],
+      "caveats": "arXiv v1 title differs from published Entropy 2014 article (MDPI PDF fetched separately); theorem numbering/version differences possible.",
+      "doi": "10.3390/e16095122",
+      "fetch_status": "fetched_primary_pdf",
+      "fetched_file": "gadouleau_entropy_arxiv",
+      "hypotheses": "Closure operator on finite V with rank r; finite alphabet A; partitions of A^r into at most |A| parts.",
+      "id": "GADOULEAU2014_ENTROPY",
+      "novelty_verdict": "classical_analogous_framework",
+      "quotes": [
+        {
+          "sha256": "49b7e701f1d0ced464b233e631505f16a7ea66a3845322c4e1dab75c00f712c4",
+          "text": "A coding function for cl over A is a family f of n partitions of Ar into at most |A| parts such that fX = fcl(X) for all X subseteq V."
+        },
+        {
+          "sha256": "a7acc2c10d9ac9fca32523155f16398b2e38a14587d880be4e77dbca076c15ec",
+          "text": "The entropy of a closure operator has been recently proposed for the study of network coding and secret sharing."
+        }
+      ],
+      "relation_to_corrected_Gstar": "Confirms entropy/closure rank bounds are classical prior framework; our G* exact integer class-count products are finite combinatorial, not entropy-region results.",
+      "relation_to_four_state_model": "Entropy/rank bounds are for closure operators on A^r; four-state graph model has fixed X of size 4 and no probability/entropy claim.",
+      "theorem_labels": [
+        "Def 1 coding function",
+        "Def 2 inner/outer rank",
+        "Cor 1",
+        "Theorem 1",
+        "Theorem 2",
+        "Cor 2",
+        "Definition 5"
+      ],
+      "theorem_summary": "Studies inner/outer/lower/upper ranks, matroid axioms via closure, entropy bounds r-H_f(V\\cl(X)) <= lr <= ur <= H_f(X) <= or(X), density of closure entropies.",
+      "title": "Entropy of Closure Operators and Network Coding Solvability",
+      "topics": [
+        "network_coding_closure",
+        "entropy"
+      ],
+      "url": "https://arxiv.org/pdf/1307.6059v1",
+      "venue": "Entropy 16(9):5122-5142; arXiv:1307.6059v1 titled 'Entropy of Closure Operators'",
+      "year": 2014
+    },
+    {
+      "arxiv": "1010.2619",
+      "authors": [
+        "Maximilien Gadouleau",
+        "Soren Riis"
+      ],
+      "caveats": "arXiv version 1010.2619; published theorem numbering not cross-checked.",
+      "doi": "10.1109/TIT.2011.2155618",
+      "fetch_status": "fetched_primary_pdf",
+      "fetched_file": "gadouleauriis_arxiv",
+      "hypotheses": "Finite directed graph/digraph; finite alphabet; guessing number entropy equivalence under declared model.",
+      "id": "GADOULEAU_RIIS2011",
+      "novelty_verdict": "classical_analogous_framework",
+      "quotes": [
+        {
+          "sha256": "b14ac2efc9f48dda108797c206b0eae7bb00a1dbbb70b4f0f017eabb20ad0a36",
+          "text": "We prove that the guessing number of a digraph is equal to the logarithm of the independence number of its guessing graph."
+        }
+      ],
+      "relation_to_corrected_Gstar": "Relevant analogy: pairwise-compatibility/independence-number encodings of message constraints; G* uses partition compatibility rather than guessing graph.",
+      "relation_to_four_state_model": "Graph independence/entropy constructions are a different (digraph guessing) framework; four-state graph model is a constraint homomorphism to QI(4,2)=K3.",
+      "theorem_labels": [
+        "guessing graph/independence-number theorem",
+        "guessing number/entropy equivalence"
+      ],
+      "theorem_summary": "Introduces guessing graph on configurations; guessing number (equivalent to entropy of digraph) equals log independence number; converts network coding solvability to independence-number problem.",
+      "title": "Graph-Theoretical Constructions for Graph Entropy and Network Coding Based Communications",
+      "topics": [
+        "graph_entropy",
+        "network_coding_closure"
+      ],
+      "url": "https://arxiv.org/pdf/1010.2619",
+      "venue": "IEEE Transactions on Information Theory 57(10):6703-6717; arXiv:1010.2619",
+      "year": 2011
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Zhen Zhang",
+        "Raymond W. Yeung"
+      ],
+      "caveats": "Not open access (OpenAlex is_oa=false); abstract obtained via OpenAlex metadata; full theorem numbers/resources not re-read.",
+      "doi": "10.1109/18.681320",
+      "fetch_status": "abstract_metadata_only_no_oa",
+      "fetched_file": null,
+      "hypotheses": "Finite sets of discrete random variables; entropy function on subsets; Shannon-type inequalities.",
+      "id": "ZHANG_YEUNG1998",
+      "novelty_verdict": "classical_prior_abstract_only",
+      "quotes": [
+        {
+          "sha256": "eb786f13248316a89777f4ee97e2b10e38ef6b7807d409878e44e16319b7cd48",
+          "text": "The nonnegativity of the joint entropies implies that this function is nonnegative; the nonnegativity of the conditional joint entropies implies that this function is nondecreasing"
+        }
+      ],
+      "relation_to_corrected_Gstar": "Warns that scalar/entropy inequalities are not complete characterizations; G* class-count bounds are exact integer combinatorial bounds, not Shannon entropy characterization.",
+      "relation_to_four_state_model": "No probability model in four-state graph model; entropy inequalities are a separate classical analogue.",
+      "theorem_labels": [
+        "Shannon inequality characterization; non-Shannon boundary"
+      ],
+      "theorem_summary": "Studies characterization of entropy functions via basic Shannon information inequalities; establishes limits of Shannon-type inequalities for n>=4 variables (with companion 1997 non-Shannon result).",
+      "title": "On characterization of entropy function via information inequalities",
+      "topics": [
+        "entropy"
+      ],
+      "url": "https://doi.org/10.1109/18.681320",
+      "venue": "IEEE Transactions on Information Theory 44(4):1440-1452",
+      "year": 1998
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Zhen Zhang",
+        "Raymond W. Yeung"
+      ],
+      "caveats": "Full text not available open access; metadata/abstract via OpenAlex; theorem expression not re-derived here.",
+      "doi": "10.1109/18.641561",
+      "fetch_status": "abstract_metadata_only_no_oa",
+      "fetched_file": null,
+      "hypotheses": "Four discrete random variables; conditional information quantities.",
+      "id": "ZHANG_YEUNG1997",
+      "novelty_verdict": "classical_prior_abstract_only",
+      "quotes": [],
+      "relation_to_corrected_Gstar": "Prior-art warning about incompleteness of naive scalar inequalities; our collision bound is a separate proven combinatorial inequality.",
+      "relation_to_four_state_model": "Not used; different probabilistic framework.",
+      "theorem_labels": [
+        "first non-Shannon-type conditional information inequality (4 variables)"
+      ],
+      "theorem_summary": "First non-Shannon-type conditional entropy inequality for four random variables; shows Shannon inequalities do not characterize the entropy region.",
+      "title": "A non-Shannon-type conditional inequality of information quantities",
+      "topics": [
+        "entropy"
+      ],
+      "url": "https://doi.org/10.1109/18.641561",
+      "venue": "IEEE Transactions on Information Theory 43(6):1982-1986",
+      "year": 1997
+    },
+    {
+      "arxiv": "1104.3602v1",
+      "authors": [
+        "Randall Dougherty",
+        "Chris Freiling",
+        "Kenneth Zeger"
+      ],
+      "caveats": "arXiv v1 preprint; search is exhaustive only for declared auxiliary-variable caps; not a complete finite characterisation.",
+      "doi": "10.48550/arXiv.1104.3602",
+      "fetch_status": "fetched_primary_pdf",
+      "fetched_file": "dougherty_arxiv",
+      "hypotheses": "Discrete random variables, entropy inequalities; copy lemma auxiliary variables.",
+      "id": "DOUGHERTY2011",
+      "novelty_verdict": "classical_prior",
+      "quotes": [
+        {
+          "sha256": "c5f4b392cac5af3095613e51f34be9047e782e2d55ef306a32293fe352914301",
+          "text": "Any unconstrained information inequality in three or fewer random variables can be written as a linear combination of instances of Shannon's inequality"
+        },
+        {
+          "sha256": "55e4ee61308f7a7db598b3d7be9b1e39b341cba07f391cce93573cdeb2f96703",
+          "text": "In 1998, Zhang and Yeung gave the first example of a non-Shannon information inequality in four variables."
+        }
+      ],
+      "relation_to_corrected_Gstar": "Supports keeping G* statements finite/exact and not claiming entropy characterization; no theorem imported.",
+      "relation_to_four_state_model": "No direct probabilistic relation; background on why scalar/entropy characterizations are subtle.",
+      "theorem_labels": [
+        "Definition 1 information inequality",
+        "Section VIII list",
+        "Section IX rules"
+      ],
+      "theorem_summary": "Shows Zhang-Yeung inequality derivable with one auxiliary variable; produces many non-Shannon inequalities in four variables by copy-lemma infinite rules; notes no finite linear inequality list characterizes entropy space.",
+      "title": "Non-Shannon Information Inequalities in Four Random Variables",
+      "topics": [
+        "entropy"
+      ],
+      "url": "https://arxiv.org/pdf/1104.3602",
+      "venue": "arXiv:1104.3602v1",
+      "year": 2011
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Janos Korner"
+      ],
+      "caveats": "No DOI; zbMATH metadata only; definition/theorem statements not re-read from primary text. Treat as metadata anchor via later sources.",
+      "doi": "none",
+      "fetch_status": "metadata_only_no_full_text",
+      "fetched_file": null,
+      "hypotheses": "Not verified from full text; classical graph entropy model.",
+      "id": "KORNER1973_GRAPH_ENTROPY",
+      "novelty_verdict": "classical_prior_metadata_only",
+      "quotes": [],
+      "relation_to_corrected_Gstar": "Background only; no quantitative bound used for G*.",
+      "relation_to_four_state_model": "Graph entropy is a different graph-based information quantity; four-state graph model is exact deterministic feasibility, not entropy.",
+      "theorem_labels": [
+        "original graph entropy definition (not full-text verified)"
+      ],
+      "theorem_summary": "Original source of graph entropy (Korner entropy) for source coding with ambiguous alphabet; full text not retrieved.",
+      "title": "Coding of an information source having ambiguous alphabet and the entropy of graphs",
+      "topics": [
+        "graph_entropy",
+        "entropy"
+      ],
+      "url": "https://zbmath.org/3468645",
+      "venue": "Transactions of the 6th Prague Conference on Information Theory, Statistical Decision Functions, Random Processes, pp. 411-425",
+      "year": 1973
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Noga Alon",
+        "Alon Orlitsky"
+      ],
+      "caveats": "Not open access; abstract via OpenAlex; full theorem statements not re-read.",
+      "doi": "10.1109/18.532875",
+      "fetch_status": "abstract_metadata_only_no_oa",
+      "fetched_file": null,
+      "hypotheses": "Sender/receiver with related side data; expected bit costs; graph entropy definitions.",
+      "id": "ALON_ORLITSKY1996",
+      "novelty_verdict": "classical_prior_abstract_only",
+      "quotes": [
+        {
+          "sha256": "40604e93053f6b19e7ecb4a7ce2305e422c9565f1228dc911b14a0cccedc2bf6",
+          "text": "We study the expected number of bits the sender must transmit for one and for multiple instances in two communication scenarios and relate this number to the chromatic and Korner (1973) entropies of a naturally defined graph."
+        }
+      ],
+      "relation_to_corrected_Gstar": "Graph entropy / chromatic context for qualitative-independence compatibility graphs; not used in integer product computation.",
+      "relation_to_four_state_model": "Provides context for zero-error / chromatic-type graph quantities; four-state deterministic model has no probability or expected length.",
+      "theorem_labels": [
+        "source coding/ graph entropy relation (abstract-level)"
+      ],
+      "theorem_summary": "Relates one-shot and multi-instance source coding costs to chromatic number and Korner graph entropy of naturally defined graphs.",
+      "title": "Source coding and graph entropies",
+      "topics": [
+        "graph_entropy",
+        "entropy"
+      ],
+      "url": "https://doi.org/10.1109/18.532875",
+      "venue": "IEEE Transactions on Information Theory 42(5):1329-1339",
+      "year": 1996
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Gabor Simonyi"
+      ],
+      "caveats": "Survey (secondary), not a primary theorem source; used only for orientation and terminology.",
+      "doi": "none",
+      "fetch_status": "fetched_survey_pdf",
+      "fetched_file": "simonyi_survey",
+      "hypotheses": "Survey covers multiple models; hypotheses vary by section.",
+      "id": "SIMONYI2006_SURVEY",
+      "novelty_verdict": "secondary_survey_context",
+      "quotes": [
+        {
+          "sha256": "55d268a833688bc26c57b7ed06305b0f8900a66211054810528888021f32e8d0",
+          "text": "Entropies, Capacities, and Colorings of Graphs"
+        }
+      ],
+      "relation_to_corrected_Gstar": "Terminology/context only; no quantitative G* inputs.",
+      "relation_to_four_state_model": "Connects graph entropy, Sperner capacity and coloring frameworks; illustrates the broader family in which four-state QI(4,2)=K3 sits.",
+      "theorem_labels": [
+        "Chapter 1 graph entropy definitions",
+        "Chapter 2 Sperner capacity/colorings",
+        "Section 2.3.7 fractional colorings"
+      ],
+      "theorem_summary": "Survey of graph entropy, entropy splitting, imperfection ratio, Witsenhausen rate, Sperner capacity, local chromatic number and fractional colorings; secondary source.",
+      "title": "Entropies, Capacities, and Colorings of Graphs",
+      "topics": [
+        "graph_entropy",
+        "entropy",
+        "multicoloring"
+      ],
+      "url": "https://real-d.mtak.hu/88/1/Simonyi_Gabor.pdf",
+      "venue": "Survey/lecture notes, Renyi Institute (150 pp.)",
+      "year": 2006
+    },
+    {
+      "arxiv": "2306.14718v1",
+      "authors": [
+        "Laszlo Csirmaz"
+      ],
+      "caveats": "Preprint; proof uses Zhang-Yeung non-Shannon inequality; original Gacs-Korner 1973 text not retrieved.",
+      "doi": "10.48550/arXiv.2306.14718",
+      "fetch_status": "fetched_primary_pdf",
+      "fetched_file": "csirmaz_gk_arxiv",
+      "hypotheses": "Two correlated discrete memoryless sources X,Y; asymptotic extraction rate; finite alphabets.",
+      "id": "CSIRMAZ2023_GK",
+      "novelty_verdict": "classical_prior",
+      "quotes": [
+        {
+          "sha256": "f56c4857e9040e683f0eec6a83d0ab011cc80e360742570dd429e95ac4f576fb",
+          "text": "We present a short proof of a celebrated result of Gacs and Korner giving sufficient and necessary condition on the joint distribution of two discrete random variables X and Y for the case when their mutual information matches the extractable (in the limit) common information."
+        }
+      ],
+      "relation_to_corrected_Gstar": "Supports classical status of partition join/common-information and non-Shannon caveats; G* uses meet (common refinement) for discrete outputs, not Gacs-Korner entropy.",
+      "relation_to_four_state_model": "Gacs-Korner common part is the join/common coarsening of partitions in the Round-19 lattice; no probabilistic variable in four-state graph model.",
+      "theorem_labels": [
+        "Theorem 2 (Gacs-Korner characterization)",
+        "Theorem 1 auxiliary criterion"
+      ],
+      "theorem_summary": "Short proof of Gacs-Korner common information theorem via block graph and a non-Shannon entropy inequality; relates common information to connected components of support.",
+      "title": "A short proof of the Gacs-Korner theorem",
+      "topics": [
+        "entropy",
+        "graph_entropy"
+      ],
+      "url": "https://arxiv.org/pdf/2306.14718",
+      "venue": "arXiv:2306.14718v1",
+      "year": 2023
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Libor Barto",
+        "Marcin Kozik"
+      ],
+      "caveats": "Full text not open access; abstract via OpenAlex; algebraic characterization (Taylor/absorption/cyclic terms) details deferred to BARTO_KOZIK2012. Not to be confused with bounded treewidth.",
+      "doi": "10.1109/FOCS.2009.32",
+      "fetch_status": "abstract_metadata_only_no_oa",
+      "fetched_file": null,
+      "hypotheses": "Non-uniform CSP: fixed finite template / finite relational structure; bounded-width/local consistency notion.",
+      "id": "BARTO_KOZIK2009",
+      "novelty_verdict": "classical_analogous_framework",
+      "quotes": [
+        {
+          "sha256": "8de6255307ef90b3779c1401513b4cbffca63dcf80c7f777c4f429ebf7ccf0b3",
+          "text": "We provide a full characterization of applicability of The Local Consistency Checking algorithm to solving the non-uniform Constraint Satisfaction Problems."
+        }
+      ],
+      "relation_to_corrected_Gstar": "Our finite partition-network realizability is a monotone Pi(X)-CSP whose template family Pi(X) grows with |X|; bounded-width results for fixed templates are context, not a characterization of our model.",
+      "relation_to_four_state_model": "Four-state graph model's 3-colorability is an H-coloring/CSP instance over a fixed template K3 (bounded-width questions are separate).",
+      "theorem_labels": [
+        "abstract full characterization of local-consistency applicability"
+      ],
+      "theorem_summary": "Full characterization of applicability of local consistency checking for non-uniform fixed-template CSPs (bounded-width CSP), settling the Larose-Zadori conjecture.",
+      "title": "Constraint Satisfaction Problems of Bounded Width",
+      "topics": [
+        "bounded_width_CSP"
+      ],
+      "url": "https://doi.org/10.1109/FOCS.2009.32",
+      "venue": "50th IEEE Symposium on Foundations of Computer Science (FOCS 2009), pp. 595-603",
+      "year": 2009
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Libor Barto",
+        "Marcin Kozik"
+      ],
+      "caveats": "Paper is about algebraic CSP dichotomy/absorption, not itself the bounded-width characterization (see BARTO_KOZIK2009); version 8(1:7) 2012.",
+      "doi": "10.2168/LMCS-8(1:7)2012",
+      "fetch_status": "fetched_primary_pdf",
+      "fetched_file": "bartokozik_lmcs2012",
+      "hypotheses": "Finite fixed template; algebras of polymorphisms; Taylor varieties / absorption.",
+      "id": "BARTO_KOZIK2012",
+      "novelty_verdict": "classical_analogous_framework",
+      "quotes": [
+        {
+          "sha256": "6477a3c545e8411f2aa5c2e4811cd8995514e1a059d0e781262f4d781a81bad8",
+          "text": "The Algebraic Dichotomy Conjecture states that the Constraint Satisfaction Problem over a fixed template is solvable in polynomial time if the algebra of polymorphisms associated to the template lies in a Taylor variety, and is NP-complete otherwise."
+        }
+      ],
+      "relation_to_corrected_Gstar": "Confirms CSP template fixedness assumptions; our partition-lattice CSP has growing domain X and is not directly covered.",
+      "relation_to_four_state_model": "Provides algebraic context for graph H-coloring dichotomy (including K3); four-state 3-colorability is a fixed-template CSP.",
+      "theorem_labels": [
+        "Abstract",
+        "Section 1 CSP/algebra definitions",
+        "Hell-Nesetril graph CSP as special case"
+      ],
+      "theorem_summary": "Characterizes finitely generated Taylor varieties by absorbing subalgebras and cyclic terms; elementary reproof of Hell-Nesetril graph dichotomy and other CSP dichotomy cases.",
+      "title": "Absorbing Subalgebras, Cyclic Terms, and the Constraint Satisfaction Problem",
+      "topics": [
+        "bounded_width_CSP",
+        "graph_homomorphisms"
+      ],
+      "url": "https://lmcs.episciences.org/673/pdf",
+      "venue": "Logical Methods in Computer Science 8(1:7):1-26",
+      "year": 2012
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Martin Grohe"
+      ],
+      "caveats": "Abstract via OpenAlex; full text not retrieved. Bounded treewidth is distinct from bounded width/local consistency; keep separate.",
+      "doi": "10.1145/1206035.1206036",
+      "fetch_status": "abstract_metadata_only_no_oa",
+      "fetched_file": null,
+      "hypotheses": "Class C of structures; parameterized complexity assumption (FPT != W[1]); modulo homomorphic equivalence.",
+      "id": "GROHE2007_TREEWIDTH",
+      "novelty_verdict": "classical_analogous_framework",
+      "quotes": [
+        {
+          "sha256": "39e620255d317b7c2a8230e73c93a833215942764d06d0c2aab72d3caa0e1c2f",
+          "text": "HOM(C,-) is in polynomial time if and only if C has bounded tree width modulo homomorphic equivalence."
+        }
+      ],
+      "relation_to_corrected_Gstar": "Our fixed DAG realization problem is defined on a fixed small network topology; bounded-treewidth/acyclic join results explain tractable tree-like cases (Round-19 T1/T2) but not the general partition-network CSP.",
+      "relation_to_four_state_model": "Graph acyclicity/treewidth would make CSP evaluation tractable; the four-state model for arbitrary H is 3-colorability, generally NP-complete (Hell-Nesetril).",
+      "theorem_labels": [
+        "bounded-treewidth modulo homomorphic equivalence characterization"
+      ],
+      "theorem_summary": "Under a parameterized-complexity assumption, HOM(C,-) is polynomial iff C has bounded treewidth modulo homomorphic equivalence; structural tractability characterization for left-hand-side restricted homomorphism/CSP instances.",
+      "title": "The complexity of homomorphism and constraint satisfaction problems seen from the other side",
+      "topics": [
+        "bounded_width_CSP",
+        "acyclic_joins",
+        "graph_homomorphisms"
+      ],
+      "url": "https://doi.org/10.1145/1206035.1206036",
+      "venue": "Journal of the ACM 54(1):Article 6",
+      "year": 2007
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Catriel Beeri",
+        "Ronald Fagin",
+        "David Maier",
+        "Mihalis Yannakakis"
+      ],
+      "caveats": "Abstract via OpenAlex; ACM PDF fetch 403; full characterizations/theorem numbers not re-read.",
+      "doi": "10.1145/2402.322389",
+      "fetch_status": "abstract_metadata_only_pdf_403",
+      "fetched_file": null,
+      "hypotheses": "Relational database schemes/hypergraphs; multivalued dependencies; acyclicity notions (alpha/gamma).",
+      "id": "BEERI_FAGIN_MAIER_YANNAKAKIS1983",
+      "novelty_verdict": "classical_prior_abstract_only",
+      "quotes": [
+        {
+          "sha256": "c83f95b7d79a732b2c557800b2ccc3e8464bf8d26d924503b2e44effee86451a",
+          "text": "A class of database schemes, called acyclic, was recently introduced. It is shown that this class has a number of desirable properties."
+        }
+      ],
+      "relation_to_corrected_Gstar": "Explains classical tractability of acyclic/tree-like joins; G* is a complete graph of pairwise constraints (cyclic), outside acyclic-join tractability.",
+      "relation_to_four_state_model": "Acyclic join/hypergraph theory is a different combinatorial structure; four-state graph model is arbitrary graph H, not necessarily acyclic.",
+      "theorem_labels": [
+        "equivalences characterizing acyclic database schemes/hypergraphs"
+      ],
+      "theorem_summary": "Shows several desirable database scheme properties are equivalent to acyclicity (achromatic/join-tree hypergraph acyclicity); gives graph/hypergraph characterizations and a simple acyclicity test; relates multivalued dependencies and join dependencies.",
+      "title": "On the Desirability of Acyclic Database Schemes",
+      "topics": [
+        "acyclic_joins",
+        "bounded_width_CSP"
+      ],
+      "url": "https://doi.org/10.1145/2402.322389",
+      "venue": "Journal of the ACM 30(3):479-513",
+      "year": 1983
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Georg Gottlob",
+        "Nicola Leone",
+        "Francesco Scarcello"
+      ],
+      "caveats": "Abstract via OpenAlex; full text not retrieved. Not about partition networks.",
+      "doi": "10.1145/382780.382783",
+      "fetch_status": "abstract_metadata_only_no_oa",
+      "fetched_file": null,
+      "hypotheses": "Finite relational database; acyclic Boolean conjunctive queries; complexity reductions.",
+      "id": "GOTTLOB_LEONE_SCARCELLO2001",
+      "novelty_verdict": "classical_prior_abstract_only",
+      "quotes": [
+        {
+          "sha256": "7a0c4194a8397921d98d928018428057794438f9301f65d8a4b5ef7fe02991ed",
+          "text": "We show that the problem of evaluating acyclic Boolean conjunctive queries is complete for LOGCFL"
+        }
+      ],
+      "relation_to_corrected_Gstar": "Acyclic join evaluation is classical; G* pairwise complete constraint graph is not acyclic; no join complexity claim is made for G*.",
+      "relation_to_four_state_model": "Acyclic join tractability is a database/CSP analogy; no relation to QI(4,2)=K3 equivalence except general CSP/homomorphism context.",
+      "theorem_labels": [
+        "LOGCFL completeness of acyclic Boolean conjunctive queries"
+      ],
+      "theorem_summary": "Evaluation of acyclic Boolean conjunctive queries is LOGCFL-complete (hence in AC1/NC2, highly parallelizable); gives parallel database algorithm with logarithmic number of parallel join operations; builds on Yannakakis 1981.",
+      "title": "The complexity of acyclic conjunctive queries",
+      "topics": [
+        "acyclic_joins",
+        "bounded_width_CSP"
+      ],
+      "url": "https://doi.org/10.1145/382780.382783",
+      "venue": "Journal of the ACM 48(3):431-498",
+      "year": 2001
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Mihalis Yannakakis"
+      ],
+      "caveats": "No DOI; full text not retrieved; bibliographic record from DBLP/OpenAlex and later papers.",
+      "doi": "none",
+      "fetch_status": "not_retrieved_online_bibliographic_only",
+      "fetched_file": null,
+      "hypotheses": "Acyclic database schemes; primary text not consulted.",
+      "id": "YANNAKAKIS1981",
+      "novelty_verdict": "classical_prior_metadata_only",
+      "quotes": [],
+      "relation_to_corrected_Gstar": "Background only; no quantitative G* claim.",
+      "relation_to_four_state_model": "Background database acyclic join algorithm; not used for four-state model.",
+      "theorem_labels": [
+        "acyclic join evaluation algorithm (reported via later literature)"
+      ],
+      "theorem_summary": "Classical polynomial-time algorithm for evaluating acyclic conjunctive queries / acyclic database schemes; cited by Beeri et al. 1983 and Gottlob et al. 2001.",
+      "title": "Algorithms for acyclic database schemes",
+      "topics": [
+        "acyclic_joins"
+      ],
+      "url": "https://dblp.uni-trier.de/db/conf/vldb/vldb81.html#Yannakakis81",
+      "venue": "Proceedings of the 7th International Conference on Very Large Data Bases (VLDB 1981), pp. 82-94",
+      "year": 1981
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Ivan Landjev"
+      ],
+      "caveats": "Full text not retrieved (403); metadata via Crossref/OpenAlex; no theorem number quoted. Related accessible source DODUNEKOV_SIMONIS1998 gives the correspondence in detail.",
+      "doi": "10.1016/S0012-365X(99)00183-1",
+      "fetch_status": "metadata_only_publisher_403",
+      "fetched_file": null,
+      "hypotheses": "Finite field GF(q), projective space PG(k-1,q); full-length linear codes.",
+      "id": "LANDJEV2000",
+      "novelty_verdict": "classical_prior_metadata_only",
+      "quotes": [],
+      "relation_to_corrected_Gstar": "Relevant to linear-spread/projective-direction construction for F_2^d linear message families (Round-19 R19GAP-10); G* uses arbitrary partitions and q up to 4, not only linear codes.",
+      "relation_to_four_state_model": "Not related to four-state deterministic K3 model.",
+      "theorem_labels": [
+        "linear codes / finite projective geometries correspondence (title-level)"
+      ],
+      "theorem_summary": "Surveys/derives correspondences between full-length q-ary linear codes and projective multisets/geometries (weights from hyperplane intersections); field size q may be 2^t.",
+      "title": "Linear codes over finite fields and finite projective geometries",
+      "topics": [
+        "projective_GF2t_codes"
+      ],
+      "url": "https://doi.org/10.1016/S0012-365X(99)00183-1",
+      "venue": "Discrete Mathematics 213(1-3):211-244",
+      "year": 2000
+    },
+    {
+      "arxiv": null,
+      "authors": [
+        "Stefan Dodunekov",
+        "Juriaan Simonis"
+      ],
+      "caveats": "Full text fetched; no finite field symbol 2^t specialization is singled out; interpretation of 'projective GF(2^t) codes' as this projective-code correspondence is an explicit lane interpretation.",
+      "doi": "10.37236/1375",
+      "fetch_status": "fetched_primary_pdf",
+      "fetched_file": "dodunekov_ejc",
+      "hypotheses": "q a prime power; full-length linear code (no zero generator columns); projective space over GF(q).",
+      "id": "DODUNEKOV_SIMONIS1998",
+      "novelty_verdict": "classical_prior",
+      "quotes": [
+        {
+          "sha256": "abd7ba35b8ffdb273583d8047416d75ac5d84e5f255f770ea2c2ce987b7a42ac",
+          "text": "The paper gives a matrix-free presentation of the correspondence between full-length linear codes and projective multisets."
+        },
+        {
+          "sha256": "fdbb8a89392c2eb13610387d61f81d3da954ef7f65b161c59dabdc0c21278544",
+          "text": "The equivalence classes of full-length q-ary linear codes and the projective equivalence classes of multisets in finite Desarguesian projective spaces."
+        }
+      ],
+      "relation_to_corrected_Gstar": "Provides the classical projective-geometry language behind linear subspace message constructions; G* correction is combinatorial/nonlinear and not limited to projective codes.",
+      "relation_to_four_state_model": "Not related to four-state K3 model.",
+      "theorem_labels": [
+        "Introduction correspondence",
+        "Section 2.1 definitions",
+        "Section 3 basic properties"
+      ],
+      "theorem_summary": "Full-length q-ary linear [n,k,d] codes correspond to projective multisets X in PG(k-1,q); minimum distance d = n - max hyperplane intersection |X cap H|; projective equivalences.",
+      "title": "Codes and Projective Multisets",
+      "topics": [
+        "projective_GF2t_codes"
+      ],
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v5i1r37/pdf",
+      "venue": "The Electronic Journal of Combinatorics 5(1):R37",
+      "year": 1998
+    },
+    {
+      "arxiv": "0805.0507v2",
+      "authors": [
+        "Felice Manganiello",
+        "Elisa Gorla",
+        "Joachim Rosenthal"
+      ],
+      "caveats": "arXiv v2 (21 May 2008); theorem statement abbreviated in quote; published ISIT version DOI metadata.",
+      "doi": "10.1109/ISIT.2008.4595113",
+      "fetch_status": "fetched_primary_pdf",
+      "fetched_file": "manganiello_arxiv",
+      "hypotheses": "q prime power, n=rk; irreducible polynomial degree k; subspaces in G(k,F_q^n).",
+      "id": "MANGANIELLO2008_SPREAD_CODES",
+      "novelty_verdict": "classical_prior",
+      "quotes": [
+        {
+          "sha256": "d1b775b8fed8b28f97086f95b2f82893918ba1fdae22c769f7fab0796490338b",
+          "text": "Spread Codes are based on the construction of spreads in finite projective geometry."
+        },
+        {
+          "sha256": "98fba3fdb51e42c555a8ebcafeb2749f97545ec680e5ee7eed0ea46fbb0e139c",
+          "text": "The collection of subspaces S ... is a spread of F_q^n."
+        }
+      ],
+      "relation_to_corrected_Gstar": "Describes the field-extension spread construction used for linear q+1 partitions over F_2^{2t}; relevant to R19GAP-10 linear spread certificates, not to the corrected 2048 G* witness (which is nonlinear repeated-discrete).",
+      "relation_to_four_state_model": "Not related to four-state K3 feasibility.",
+      "theorem_labels": [
+        "Theorem 1 spread construction",
+        "Corollary 6 algebraic criterion"
+      ],
+      "theorem_summary": "Constructs spreads of F_q^{rk} from companion matrix P of irreducible degree-k polynomial (F_q[P] isomorphic to F_{q^k}) and proves they are spreads; gives spread codes and decoding.",
+      "title": "Spread Codes and Spread Decoding in Network Coding",
+      "topics": [
+        "projective_GF2t_codes",
+        "network_coding_closure"
+      ],
+      "url": "https://arxiv.org/pdf/0805.0507",
+      "venue": "IEEE International Symposium on Information Theory (ISIT 2008); arXiv:0805.0507v2",
+      "year": 2008
+    },
+    {
+      "arxiv": "1306.5609v1",
+      "authors": [
+        "Elisa Gorla",
+        "Alberto Ravagnani"
+      ],
+      "caveats": "Preprint v1; used to interpret projective-direction linear constructions; no theorem imported into G* calculations.",
+      "doi": "10.48550/arXiv.1306.5609",
+      "fetch_status": "fetched_primary_pdf",
+      "fetched_file": "partial_spreads_arxiv",
+      "hypotheses": "q prime power; finite-dimensional vector space F_q^n; Grassmannian; network-code subspace distance.",
+      "id": "GORLA_RAVAGNANI2013_PARTIAL_SPREADS",
+      "novelty_verdict": "classical_prior",
+      "quotes": [
+        {
+          "sha256": "35bc3aa0518c0e82a8f15ada83c1b8942e656226babed002b788a84e7d3baead",
+          "text": "A partial k-spread of F_q^n is a subset C subseteq G_q(k,n) such that U cap V = {0} for any U,V in C with U != V."
+        },
+        {
+          "sha256": "d92667a20c6da1f5f011fb4d2c4f1c99e9ffb331a169595d73eab73d034ef5db",
+          "text": "A k-spread of F_q^n exists if and only if k divides n."
+        }
+      ],
+      "relation_to_corrected_Gstar": "Gives rigorous classical subspace/partial-spread language for the linear pairwise-injective construction: for X=F_2^{2t}, t-subspaces pairwise trivial intersection; classic Desarguesian spread gives q+1=2^t+1 directions; G* finite n=4 has its own combinatorial optimum 2048 and does not reprove spread theory.",
+      "relation_to_four_state_model": "Not related to K3 graph model.",
+      "theorem_labels": [
+        "Definition 5 k-spread",
+        "Remark 5 existence iff k|n",
+        "Definition 6 partial k-spread",
+        "Lemma 7 bound"
+      ],
+      "theorem_summary": "Defines k-spreads and partial k-spreads of F_q^n as subspace network codes; k-spread exists iff k|n with size (q^n-1)/(q^k-1); partial spread bound and decoding.",
+      "title": "Partial Spreads in Random Network Coding",
+      "topics": [
+        "projective_GF2t_codes",
+        "network_coding_closure"
+      ],
+      "url": "https://arxiv.org/pdf/1306.5609v1",
+      "venue": "arXiv:1306.5609v1",
+      "year": 2013
+    }
+  ],
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 4,
+    "claim_count": 8,
+    "failed_checks": [],
+    "fetched_file_count": 14,
+    "novelty_verdict_count": 8,
+    "source_count": 32,
+    "uncertainty_count": 6
+  },
+  "test_command": "python3 -m pytest -q tests/test_round20_prior_art.py",
+  "tool_access": {
+    "https_retrieval": {
+      "available": true,
+      "verified": [
+        {
+          "check": "arXiv abs page",
+          "http_status": 200,
+          "url": "https://arxiv.org/abs/math/0701553"
+        },
+        {
+          "check": "arXiv export API",
+          "http_status": 200,
+          "url": "https://export.arxiv.org/api/query?search_query=all:test&max_results=1"
+        },
+        {
+          "bytes": 955564,
+          "check": "arXiv PDF",
+          "http_status": 200,
+          "url": "https://arxiv.org/pdf/math/0701553v1"
+        },
+        {
+          "check": "OpenAlex API",
+          "http_status": 200,
+          "url": "https://api.openalex.org/works?search=covering%20arrays%20on%20graphs"
+        },
+        {
+          "check": "Crossref API",
+          "http_status": 200,
+          "url": "https://api.crossref.org/works/10.1016/j.jctb.2005.03.005"
+        }
+      ]
+    },
+    "metadata_apis_used": [
+      "api.openalex.org",
+      "api.crossref.org",
+      "export.arxiv.org",
+      "arxiv.org/abs"
+    ],
+    "note": "Missing web_search extension tool is reported; primary-source URLs, HTTP statuses and retrieved-file SHA-256 values are recorded in the ledger.",
+    "retrieval_blocks": [
+      {
+        "affected": "several Elsevier open-archive PDF URLs",
+        "http_status": 403,
+        "publisher": "ScienceDirect"
+      },
+      {
+        "affected": "Bush 1952 PDF",
+        "content": "Incapsula challenge HTML not PDF",
+        "http_status": 200,
+        "publisher": "Project Euclid"
+      },
+      {
+        "affected": "Gadouleau accepted article mirror",
+        "http_status": 403,
+        "publisher": "Durham repository"
+      },
+      {
+        "affected": "Betten 2020 PDF; abstract obtained via OpenAlex",
+        "http_status": 503,
+        "publisher": "Springer"
+      }
+    ],
+    "web_search_extension_tool": {
+      "available": false,
+      "verification": "No web_search tool is present in the worker tool allowlist; source retrieval was performed with HTTPS via bash/python instead."
+    },
+    "worker_allowlist": [
+      "read",
+      "grep",
+      "find",
+      "ls",
+      "bash",
+      "edit",
+      "write",
+      "contact_supervisor"
+    ]
+  },
+  "uncertainty_register": [
+    "Full texts not retrieved for MEAGHER_STEVENS2005, KORNER1992, GARGANO_KORNER_VACCARO1992, BUSH1952, HELL_NESETRIL1990, LOVASZ1975, STINSON1984, BETTEN2020, TARRY1900, ZHANG_YEUNG1997/1998, ALON_ORLITSKY1996, KORNER1973_GRAPH_ENTROPY, GROHE2007, BEERI1983, GOTTLOB2001, YANNAKAKIS1981, LANDJEV2000; records are marked metadata/abstract-only and no unverified quantitative theorem is used.",
+    "web_search extension tool is not in the worker allowlist; HTTPS retrieval/OpenAlex/Crossref were verified and used instead; no search-engine response IDs exist for this lane.",
+    "The phrase 'projective GF(2^t) codes' is not a unique standard term; interpretation as projective linear codes/projective multisets/finite-geometry spreads over F_{2^t} is recorded explicitly.",
+    "Tarry 1900 bibliographic page numbers and original text were not retrieved; cite Betten 2020 and Meagher thesis for the negative answer.",
+    "The relation between the four-state graph model and 3-colorability is proved in Meagher Theorem 5.2.7/Example 5.2.8; the graph lane owns any broader formal theorem. The QI(4,2) finite check here covers graphs on <=4 vertices only.",
+    "Bounded-width CSP (fixed-template local consistency) and bounded treewidth CSP are distinct classical notions; neither is claimed to characterize the growing Pi(X) partition-network CSP."
+  ]
+}

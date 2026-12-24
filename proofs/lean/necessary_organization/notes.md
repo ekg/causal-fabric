@@ -1,0 +1,135 @@
+# NecessaryOrganization Lean library — notes, inventory, limitations
+
+Owner: `necessary-organization-lean` · round 20 · dedicated Mathlib-free Lake
+target `NecessaryOrganization`.
+
+Owned paths:
+`proofs/lean/lakefile.toml` (target/default target), `proofs/lean/NecessaryOrganization.lean`,
+`proofs/lean/NecessaryOrganization/**/*.lean`,
+`proofs/lean/necessary_organization/{claims.tsv,notes.md,theorem_map.tsv}`,
+`tests/test_necessary_organization_lean.py`,
+`tools/check_necessary_organization_lean.py`.
+
+## Build and validation
+
+```bash
+cd proofs/lean && lake build NecessaryOrganization
+python3 -m pytest -q tests/test_necessary_organization_lean.py
+python3 tools/check_necessary_organization_lean.py --json
+```
+
+Lean toolchain: `leanprover/lean4:v4.37.1` (installed Lean 4.37.1, Lake 5.0.0).
+All modules import only local `NecessaryOrganization.*` modules; no Mathlib, no
+`Std`, no `sorry`, no `admit`, no custom axioms, no `native_decide`, no
+`noncomputable` data, and no `Classical.choice` in definitions.  Finite closed
+arithmetic is checked by core `decide` (kernel reduction), not `native_decide`.
+
+## Module layout and dependency order
+
+`Partition -> Network -> Realization -> Interface -> Relaxation`;
+`Graph` (uses Interface), `Gstar` (uses Graph), `Gluing` (uses Network,
+Realization), `Linear` (uses Partition), `Rule150` (uses Partition), `Layout`
+(uses Rule150), `Certificate` (uses Gstar, Gluing, Linear, Rule150, Layout).
+The umbrella file `proofs/lean/NecessaryOrganization.lean` imports all twelve.
+
+## Public theorem inventory
+
+The exact kernel-checked public theorem inventory is 123 declarations (see
+`theorem_map.tsv`, which lists every fully qualified theorem by module and is
+enforced by the test and tool checker).  Proof-assignment map:
+
+- NO-01 `Partition`: kernel-map `Refines` preorder, meet semilattice laws,
+  class counts, normalization kernel/class-count preservation, monotonicity,
+  meet product bound, 15 restricted-growth strings of length 4.
+- NO-02 `Realization`: computable `localGate` and
+  `local_quotient_factorization`; empty-input `top` convention appears in
+  `meetList`/`refines_top`.
+- NO-03 `Network` + `Realization`: declared finite networks, `ceilLog2` spec
+  and leastness, exact integer product/sum costs, relation-assignment
+  equivalence, realization cost equality, capacity monotonicity.
+- NO-04 `Realization`: `forcedClosure = meetList` with
+  `forcedClosure_refines_iff`/`forcedClosure_least`,
+  `capacityFree_realizable_iff` (vacuous cap `n`).
+- NO-05 `Interface`: `ResidualEq` equivalence, sufficiency iff normalized
+  refinement, `factor_unique`, finite class representatives.
+- NO-06 `Relaxation`: valid bound and `gap_nonneg`, chain product lower bound
+  and attainment, `productList_replicate`.
+- NO-07 `Graph`: `threeColorable_iff_binaryCap` via the three balanced binary
+  matching partitions, `collisionSet_independent`, exact Fin-4 minimum
+  collision profile `(6,2,1,0)` and convexity, exact collision lower bound
+  `collision_bound_of_indBound`/`collision_bound_pairwise`.
+- NO-08 `Gstar`: corrected `G*` witness profile `(2,2,2,4,4,4,4)`, product
+  `2048 = 2^3 * 4^4`, pairwise-injective witness, lower bound 2048 via the
+  proved collision bound (not via an unverified linear inequality), declared
+  `R4*` finite profile arithmetic `1458` under weight sum `12 * sum(1/q_i) <= 30`,
+  exact cross-multiplied diagnostic ratio `2048/1458 = 1024/729` reduced,
+  ordering `1458 < 2048 < 2916`, ceiling-bit gap zero
+  `ceilLog2 2048 = ceilLog2 1458 = 11`, repeated-product law,
+  `2916` kept as a labeled historical distinct-only value, and the
+  `2|V|-3 alpha` candidate recorded only as `.open` audit status.
+- NO-09 `Gluing`: disjoint sum network gluing, componentwise realization
+  equivalence, exact product cost multiplication, list direct-sum cost law.
+- NO-10 `Linear`: GF(2) `LinMap` with explicit linearity laws, factorization
+  implies kernel containment, `factorization_iff`, `factorizationRankLE`,
+  kernel/rowspace duality under an explicit `FieldDuality` hypothesis, a
+  proved unconditional dimension-one GF(2) duality certificate, and the
+  declared finite Ingleton profile arithmetic `2500 < 2592`.
+- NO-11 `Rule150` + `Layout`: concrete GF(2) cyclic masks, residue-support
+  inverse mask `Q_n`, support/radius/span definitions, abstract canonical-form
+  word metric `D_1(S^s P^j)=j+min(s,n-s)` with maximum
+  `d-1+floor(n/2)`, repaired endpoint duality formula
+  `tauGap = 0` at `j=0` and `d-2j` for `0<j<d` (equal to `((-j) mod d)-j`
+  piecewise), no-wrap zero-defect case, monomial layout radius
+  `R_circ(S^a)=gcd(a,n)` core, monomial defect bound, sharpness for `4|n`,
+  and the explicit `n=8` endpoint certificate.
+- NO-12 `Certificate`: executable Bool/Nat checkers with soundness theorems
+  for partition families, network costs, graph coloring, G* witness, local
+  bound ordering, GF(2)/Ingleton arithmetic, Rule-150 n=8 endpoint, and
+  `checkAll_sound`/`checkAll_true`.
+
+## Explicitly open or limited statements (not proved / not assumed)
+
+1. **Rule-150 exact composition defect formula** (`compDefectFormulaStatement`)
+   — `.open`; only `comp_defect_zero_of_no_wrap` for no circular/period wrap is
+   proved.  The generator-library caveat is explicit: the radius-one library is
+   `{S, S^{-1}, P_n}`; `Q_n = P_n^{-1}` is **not** a radius-one generator.
+   The `j=0` endpoint is handled separately, and `d_n=1`/`d_n=2` degeneracies
+   are documented in the manuscript repair notes rather than encoded as a
+   concrete polynomial-order recurrence.
+2. **Abstract tree and diamond exactness** (`tree_diamond_exactnessStatus`)
+   — `.open`; only chain exactness and abstract gap nonnegativity are proved.
+3. **General capacity-free partial extension in topological order**
+   (`capacityFreePartialExtensionStatus`) — `.open`; only the capacity-free
+   realizability equivalence is proved.
+4. **All-n `D_n` classification, exact non-monomial `R_tw` maximum, exact
+   general `R_circ` maxima** — `.open` markers `OpenItem`, `Rcirc_maximumStatement`,
+   `Rtw_nonomialMaximumStatement`; only the monomial defect bound and `n=8`
+   endpoint are proved.
+5. **`R4*` validity implication** — `R4*` is formalized as finite profile
+   arithmetic (min product 1458 under the declared weight inequality); the
+   averaging-inequality derivation that every realization satisfies
+   `12*sum_i(1/q_i) <= 30` is not formalized in Lean.  The proved G* lower
+   bound uses the exact collision bound `R4c` (`alpha(G)*C(4,2)`), not R4*.
+6. **`2|V|-3 alpha` candidate** — recorded only as a named audit proposition
+   with `.open` status and never used as a hypothesis; the exact collision
+   bound is the proved replacement.
+7. **Linear arbitrary-field duality** — `kernelContainment_iff_rowspace` is
+   proved from the explicit `FieldDuality` hypothesis; only the dimension-one
+   GF(2) case is proved unconditionally.  The Ingleton profile values are a
+   declared certificate; the partition-to-expression derivation is in the
+   Python lane.
+8. **Concrete polynomial ring orders `d_n` and all-n Rule-150 order
+   recurrence** are not formalized; the Lean `CanonicalForm` is the abstract
+   direct-product normal form used for the repaired word-metric statements.
+
+## Conventions kept distinct
+
+- Cost is exact integer class-count product `prod_e q_e`; ceiling-bit cost is
+  `sum_e ceilLog2 q_e`.  `ceilLog2 2048 = ceilLog2 1458 = 11`, while the
+  exact log-product diagnostic gap is `log2(1024/729)` (~0.4902 bits).  These
+  are different cost conventions and are kept separate.
+- G* corrected standard message model: `2048` (profile `(2,2,2,4,4,4,4)`);
+  all-distinct historical variant: `2916` (kept only as a labeled historical
+  value, refuted as the standard-model optimum).
+- `2|V|-3 alpha` is never assumed; the valid graph collision bound is
+  `sum_i collisionCount4(p_i) <= alpha(G)*6`.

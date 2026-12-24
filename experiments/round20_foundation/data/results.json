@@ -1,0 +1,1531 @@
+{
+  "bounded_enumeration": {
+    "families": {
+      "broadcast": {
+        "n3": {
+          "behavior_pair_count": 25,
+          "caps": [
+            1,
+            2,
+            3
+          ],
+          "per_cap": {
+            "1": {
+              "feasible": 1,
+              "total": 25
+            },
+            "2": {
+              "feasible": 10,
+              "total": 25
+            },
+            "3": {
+              "feasible": 25,
+              "total": 25
+            }
+          }
+        },
+        "n4": {
+          "behavior_pair_count": 225,
+          "caps": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "per_cap": {
+            "1": {
+              "feasible": 1,
+              "total": 225
+            },
+            "2": {
+              "feasible": 22,
+              "total": 225
+            },
+            "3": {
+              "feasible": 112,
+              "total": 225
+            },
+            "4": {
+              "feasible": 225,
+              "total": 225
+            }
+          }
+        }
+      },
+      "direct": {
+        "n3": {
+          "behavior_count": 5,
+          "caps": [
+            1,
+            2,
+            3
+          ],
+          "per_cap": {
+            "1": {
+              "feasible": 1,
+              "total": 5
+            },
+            "2": {
+              "feasible": 4,
+              "total": 5
+            },
+            "3": {
+              "feasible": 5,
+              "total": 5
+            }
+          }
+        },
+        "n4": {
+          "behavior_count": 15,
+          "caps": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "per_cap": {
+            "1": {
+              "feasible": 1,
+              "total": 15
+            },
+            "2": {
+              "feasible": 8,
+              "total": 15
+            },
+            "3": {
+              "feasible": 14,
+              "total": 15
+            },
+            "4": {
+              "feasible": 15,
+              "total": 15
+            }
+          }
+        }
+      }
+    },
+    "independent_predictors": {
+      "broadcast": "feasible iff class_count(meet(demand1 kernel, demand2 kernel)) <= min(cap, n); min classes = class_count(meet)",
+      "direct": "feasible iff class_count(demand kernel) <= min(cap, n); min classes = class_count(demand kernel)"
+    },
+    "totals": {
+      "min_cost_mismatches": 0,
+      "predictor_mismatches": 0,
+      "solver_calls": 1050
+    }
+  },
+  "capacity_coding": {
+    "binary_code_preview": {
+      "1": {
+        "bit_ceiling": 0,
+        "codes": [
+          []
+        ],
+        "codes_injective": true,
+        "minimal_bit_length": true,
+        "roundtrip_ok": true
+      },
+      "2": {
+        "bit_ceiling": 1,
+        "codes": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "codes_injective": true,
+        "minimal_bit_length": true,
+        "roundtrip_ok": true
+      },
+      "3": {
+        "bit_ceiling": 2,
+        "codes": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "codes_injective": true,
+        "minimal_bit_length": true,
+        "roundtrip_ok": true
+      },
+      "4": {
+        "bit_ceiling": 2,
+        "codes": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "codes_injective": true,
+        "minimal_bit_length": true,
+        "roundtrip_ok": true
+      }
+    },
+    "bit_ceiling_values": {
+      "1": 0,
+      "2": 1,
+      "3": 2,
+      "4": 2,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3
+    },
+    "codebook_rule": "effective_capacity = min(n, declared_capacity, alphabet_size)",
+    "formula": "bit_ceiling(k) = (k - 1).bit_length() = ceil(log2 k), 0 for k=1",
+    "per_n": {
+      "2": {
+        "bell_number": 2,
+        "capacity_criterion_mismatches": 0,
+        "class_count_histogram": {
+          "1": 1,
+          "2": 1
+        },
+        "codebook_criterion_mismatches": 0,
+        "coding_certificate_failures": 0
+      },
+      "3": {
+        "bell_number": 5,
+        "capacity_criterion_mismatches": 0,
+        "class_count_histogram": {
+          "1": 1,
+          "2": 3,
+          "3": 1
+        },
+        "codebook_criterion_mismatches": 0,
+        "coding_certificate_failures": 0
+      },
+      "4": {
+        "bell_number": 15,
+        "capacity_criterion_mismatches": 0,
+        "class_count_histogram": {
+          "1": 1,
+          "2": 7,
+          "3": 6,
+          "4": 1
+        },
+        "codebook_criterion_mismatches": 0,
+        "coding_certificate_failures": 0
+      }
+    },
+    "theorem": "R20FND-04",
+    "totals": {
+      "mismatches": 0,
+      "partitions_checked": 22
+    }
+  },
+  "checks": [
+    {
+      "details": {
+        "accepted_invalid": [],
+        "invalid_network_count": 10,
+        "invalid_networks_rejected": 10,
+        "passed": true,
+        "template_count": 7,
+        "templates_compiled_ok": 7
+      },
+      "name": "model_and_compiled_networks",
+      "passed": true
+    },
+    {
+      "details": {
+        "checks": 7955,
+        "mismatches": 0
+      },
+      "name": "local_factorization_exhaustive",
+      "passed": true
+    },
+    {
+      "details": {
+        "mismatches": 0,
+        "partitions_checked": 22
+      },
+      "name": "capacity_coding_exhaustive",
+      "passed": true
+    },
+    {
+      "details": {
+        "extraction_mismatches": 0,
+        "operational_failures": 0,
+        "relation_check_failures": 0,
+        "witnesses_verified": 52
+      },
+      "name": "derived_partition_semantics_and_converse_witness",
+      "passed": true
+    },
+    {
+      "details": {
+        "brute_force_mismatches": 0,
+        "case_count": 11,
+        "expected_mismatches": 0,
+        "infeasibility_certificate_failures": 0,
+        "witness_failures": 0
+      },
+      "name": "solver_exactness_and_certificates",
+      "passed": true
+    },
+    {
+      "details": {
+        "P1_capacity_tamper_ok": false,
+        "P1_table_tamper_ok": false,
+        "P1_valid_ok": true,
+        "P2_local_nonempty_not_sufficient": true,
+        "P3_broadcast_gap": 2,
+        "P3_trap_global_min_classes": 5,
+        "P3_trap_local_min_classes": 6
+      },
+      "name": "three_problem_separation",
+      "passed": true
+    },
+    {
+      "details": {
+        "capacities_refuted": true,
+        "fixed_codebook_refuted": true,
+        "inaccessible_tuples_refuted": true,
+        "restricted_gate_refuted": true
+      },
+      "name": "hidden_assumption_counterexamples",
+      "passed": true
+    },
+    {
+      "details": {
+        "min_cost_mismatches": 0,
+        "predictor_mismatches": 0,
+        "solver_calls": 1050
+      },
+      "name": "bounded_behavior_enumeration",
+      "passed": true
+    },
+    {
+      "details": {
+        "definition_count": 12,
+        "finite_result_count": 7,
+        "ledger_theorem_count": 6,
+        "open_question_count": 6,
+        "theorem_count": 13
+      },
+      "name": "theorem_ledger_consistency",
+      "passed": true
+    }
+  ],
+  "claim_prefix": "R20FND-",
+  "conventions": {
+    "cost_coordinates": [
+      "total_message_classes",
+      "total_bit_ceiling",
+      "max_wire_classes",
+      "wire_count"
+    ],
+    "declared_caps": {
+      "behavior_enumeration_n": [
+        3,
+        4
+      ],
+      "exhaustive_capacity_coding_n": [
+        2,
+        3,
+        4
+      ],
+      "exhaustive_local_n": [
+        2,
+        3,
+        4
+      ],
+      "max_table_entries_per_node": 4096,
+      "note": "All finite enumerations and the exact solver certify only the declared caps (|X| <= 4, wires <= 6, per-node table entries <= 4096). The local quotient-factorization and full-DAG soundness/converse statements are analytic for all finite X and all finite typed DAGs.",
+      "solver_max_n": 4,
+      "solver_max_wires": 6
+    },
+    "fields": {
+      "exact_arithmetic": "Python int and finite partition tables (RGS); exact",
+      "no_floating_point": true,
+      "no_randomness": true,
+      "no_root_file_edits": true,
+      "no_sibling_lane_import": true,
+      "no_third_party_import": true,
+      "no_wall_clock": true
+    },
+    "lane": "round20_foundation",
+    "model_axioms": {
+      "M10_partition_semantics": "A message map m has kernel ker(m) = {(x,x'): m(x)=m(x')} on X; partitions are canonical RGS tuples ordered by refinement (a <= b iff ker(a) subseteq ker(b)); meet is intersection of relations, and the empty meet is the universal relation X x X (top).",
+      "M11_operational_realization": "A realization is a single simultaneous assignment of executable wire messages and one total table per node satisfying every source, gate and sink equation for every x in X plus all codebook/capacity constraints; it is not a per-node local feasibility check.",
+      "M12_exact_costs": "Declared integer cost coordinates: sum of wire message classes, sum of exact fixed-length bit ceilings ceil(log2 k) with k=image size (0 for k=1), maximum wire classes and wire count. No floats.",
+      "M1_finite_carrier": "X is a finite nonempty set, represented exactly as {0, ..., n-1} with n >= 1. Only exact Python int arithmetic is used.",
+      "M2_source_observations": "Boundary source observations are executable total maps o: X -> A_o into declared finite nonempty integer alphabets; observations are uncharged and may be reused by several source nodes.",
+      "M3_typed_finite_dag": "The network is a typed finite DAG with source, gate and sink nodes; wires carry declared codebook alphabets and positive integer capacities; a declared topological order is required to be a permutation of all nodes with every producer before its consumers. Every wire has exactly one producer (a source or gate).",
+      "M4_local_gates_executable": "Each source/gate node has an executable total local table from the full declared product of its incoming alphabets (observation or wire alphabets) to its output alphabet; tables are finite dicts defined on every product tuple.",
+      "M5_wire_codebooks": "Each wire has a declared finite nonempty alphabet of distinct integer symbols (its fixed codebook in the typed model). A wire message is an executable total map m_w: X -> A_w.",
+      "M6_capacities": "Each wire has a positive integer declared capacity cap_w; a message must satisfy |image(m_w)| <= cap_w and also |image(m_w)| <= |A_w| (and <= |X|). Effective capacity = min(n, cap_w, |A_w|).",
+      "M7_sink_demands": "Each sink node consumes declared incoming wires and carries an executable demand map D_t: X -> Y_t into a declared demand alphabet; a total executable decoder table must satisfy d_t((m_w(x))_w) = D_t(x) for all x in X. Sink demands and decoders are uncharged.",
+      "M8_free_fanout": "A wire may occur in any number of consumer input lists at zero extra charge; the single wire message is shared by all consumers and is charged once. No copy-edge charge is introduced.",
+      "M9_uncharged_boundaries": "Source observation maps and sink demand maps/decoder tables are boundary resources and are not charged; only wire messages carry declared cost coordinates."
+    },
+    "no_primary_source_imported": true,
+    "relation_to_round19": "This lane is self-contained and does not import or edit experiments/round19_foundation or any root file. It re-derives the fixpoint/partition model from operational executable tables and adds typed DAGs with declared topological order, fixed codebooks, capacity coding, constructive extension from reachable tuples, witness reconstruction and explicit separation of verification, selection and local-minimum problems. Overlap with the Round-19 model conventions is intentional and acknowledged; no priority or external novelty claim is made.",
+    "source_note": "All proofs are self-contained in notes.md; the lane uses no external source, web result or sibling artifact as theorem evidence."
+  },
+  "counterexamples": {
+    "capacities": {
+      "capacity_nonclosure_witness": {
+        "both_under_cap2": true,
+        "cap": 2,
+        "classes_a": 2,
+        "classes_b": 2,
+        "meet": [
+          0,
+          1,
+          2
+        ],
+        "meet_classes": 3,
+        "meet_under_cap2": false,
+        "partition_a": [
+          0,
+          1,
+          1
+        ],
+        "partition_b": [
+          0,
+          0,
+          1
+        ]
+      },
+      "counterexample_verdict": "refuted",
+      "each_sink_alone_feasible_cap2": {
+        "sink1_feasible": true,
+        "sink1_min_classes": 2,
+        "sink2_feasible": true,
+        "sink2_min_classes": 2
+      },
+      "exact_reason": "The two sink demands have kernel meet equal to the 3-class discrete partition, so a shared message must carry 3 classes; cap 2 is infeasible even though each sink separately is decodable from a 2-class message. Under cap 2 the two 2-class partitions are each feasible but their meet has 3 classes, violating cap 2.",
+      "fanout_cost_comparison": {
+        "note": "A shared wire is charged once (free fanout): broadcast cap3 min 3 classes; two separate charged wires min 4 classes.",
+        "separate_fanout_cap2_each_min_classes": 4,
+        "shared_broadcast_cap3_min_classes": 3
+      },
+      "hidden_assumption": "Local per-sink admissibility plus per-edge capacity is sufficient for a shared broadcast assignment, or the capacity-constrained feasible set is closed under meet of partitions.",
+      "separate_fanout_cap2_each_feasible": true,
+      "shared_broadcast_cap2": {
+        "all_local_domains_nonempty": true,
+        "feasible": false,
+        "feasible_count": 0,
+        "infeasible_kind": "exhaustive_finite_domains",
+        "local_domain_sizes": {
+          "w0": 4
+        },
+        "local_minimum_bound_classes": 1
+      },
+      "shared_broadcast_cap3": {
+        "bound_attained": false,
+        "feasible": true,
+        "feasible_count": 1,
+        "local_minimum_bound_classes": 1,
+        "min_classes": 3,
+        "organization_gap_classes": 2
+      }
+    },
+    "fixed_codebooks": {
+      "alphabet_size": 2,
+      "capacity_only_relation_check_ok": true,
+      "codebook_relation_check_ok": false,
+      "codebook_violations": [
+        {
+          "detail": "class count 3 exceeds effective codebook/capacity limit 2",
+          "kind": "capacity_or_codebook",
+          "wire": "w0"
+        }
+      ],
+      "counterexample_verdict": "refuted",
+      "declared_alphabet": [
+        0,
+        1
+      ],
+      "declared_capacity": 3,
+      "effective_capacity": 2,
+      "exact_reason": "A 3-class message needs 3 distinct code symbols; the fixed alphabet {0,1} has only 2 symbols, so no executable map X -> {0,1} can carry 3 classes, independently of the declared class capacity 3.",
+      "hidden_assumption": "Relation-level kernel inclusion plus declared capacity class bound suffices even when a wire codebook is fixed in advance.",
+      "injective_encoding_3_classes_into_2_symbols": false,
+      "injective_encoding_3_classes_into_3_symbols": true,
+      "n": 3,
+      "solver_feasible": false,
+      "solver_infeasible_kind": "exhaustive_finite_domains"
+    },
+    "inaccessible_tuples": {
+      "both_well_defined": true,
+      "counterexample_verdict": "refuted",
+      "exact_reason": "Exactly one product tuple (1,1) is unreachable; both fills satisfy every equation on all x in {0,1,2}, so total table entries on inaccessible tuples are semantically unconstrained and non-unique.",
+      "extension_count": 2,
+      "fill0_table": [
+        {
+          "in": [
+            0,
+            0
+          ],
+          "out": 0
+        },
+        {
+          "in": [
+            0,
+            1
+          ],
+          "out": 1
+        },
+        {
+          "in": [
+            1,
+            0
+          ],
+          "out": 1
+        },
+        {
+          "in": [
+            1,
+            1
+          ],
+          "out": 0
+        }
+      ],
+      "fill1_table": [
+        {
+          "in": [
+            0,
+            0
+          ],
+          "out": 0
+        },
+        {
+          "in": [
+            0,
+            1
+          ],
+          "out": 1
+        },
+        {
+          "in": [
+            1,
+            0
+          ],
+          "out": 1
+        },
+        {
+          "in": [
+            1,
+            1
+          ],
+          "out": 1
+        }
+      ],
+      "hidden_assumption": "Checking the kernel condition determines a unique local table, or table values on all declared product tuples are constrained by the output demand.",
+      "inaccessible_count": 1,
+      "inaccessible_tuples": [
+        [
+          1,
+          1
+        ]
+      ],
+      "incoming_maps": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "kernel_condition": true,
+      "n": 3,
+      "network_best_relations": {
+        "w0": [
+          0,
+          1,
+          0
+        ],
+        "w1": [
+          0,
+          0,
+          1
+        ],
+        "w2": [
+          0,
+          1,
+          1
+        ]
+      },
+      "network_feasible": true,
+      "network_fill0_verified": true,
+      "network_fill1_verified": true,
+      "network_gate_entry_fill0": 0,
+      "network_gate_entry_fill1": 1,
+      "network_gate_entry_inaccessible": [
+        1,
+        1
+      ],
+      "network_gate_extension_report": {
+        "extension_count": 2,
+        "fill_symbol": 0,
+        "inaccessible_count": 1,
+        "inaccessible_tuples": [
+          [
+            1,
+            1
+          ]
+        ],
+        "kind": "gate",
+        "reachable_count": 3,
+        "total_domain_size": 4
+      },
+      "network_messages_identical": true,
+      "network_other_tables_identical": true,
+      "output_map": [
+        0,
+        1,
+        1
+      ],
+      "reachable_count": 3,
+      "tables_differ_only_on_inaccessible_tuples": [
+        {
+          "fill0_out": 0,
+          "fill1_out": 1,
+          "in": [
+            1,
+            1
+          ]
+        }
+      ],
+      "total_domain_size": 4
+    },
+    "restricted_gates": {
+      "counterexample_verdict": "refuted",
+      "exact_reason": "Neither binary input kernel refines the discrete output kernel; only the joint pair separates all four points, so an arity-1 gate cannot compute the output even though a joint total table exists.",
+      "hidden_assumption": "The local quotient-factorization criterion is sufficient when local gate tables are restricted to read at most one input.",
+      "incoming_kernels": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ]
+      ],
+      "meet_of_incoming": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "n": 4,
+      "network_name": "restricted_gate_network with fixed crossing source wires",
+      "network_restricted_report_ok": false,
+      "network_restricted_violations": [
+        {
+          "detail": "no single input coordinate refines output kernel",
+          "kind": "gate",
+          "node": "g0"
+        }
+      ],
+      "network_unrestricted_feasible": true,
+      "network_unrestricted_min_classes": 8,
+      "network_witness_verified": true,
+      "out_kernel": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "unary_kernel_condition": false,
+      "unary_table_exists": false,
+      "unrestricted_kernel_condition": true,
+      "unrestricted_table_exists": true
+    }
+  },
+  "dag_soundness": {
+    "cases": [
+      {
+        "declared_topo_order": [
+          "s0",
+          "t0"
+        ],
+        "extraction_mismatches": 0,
+        "failure_details": [],
+        "feasible_relation_count": 1,
+        "n": 3,
+        "name": "direct_n3_cap3",
+        "node_count": 2,
+        "relation_check_failures": 0,
+        "wire_count": 1,
+        "wire_order": [
+          "w0"
+        ],
+        "witnesses_verified": 1
+      },
+      {
+        "declared_topo_order": [
+          "s0",
+          "t1",
+          "t2"
+        ],
+        "extraction_mismatches": 0,
+        "failure_details": [],
+        "feasible_relation_count": 1,
+        "n": 3,
+        "name": "broadcast_n3_cap3",
+        "node_count": 3,
+        "relation_check_failures": 0,
+        "wire_count": 1,
+        "wire_order": [
+          "w0"
+        ],
+        "witnesses_verified": 1
+      },
+      {
+        "declared_topo_order": [
+          "s0",
+          "s1",
+          "t0"
+        ],
+        "extraction_mismatches": 0,
+        "failure_details": [],
+        "feasible_relation_count": 6,
+        "n": 3,
+        "name": "two_source_n3_cap2_cap2",
+        "node_count": 3,
+        "relation_check_failures": 0,
+        "wire_count": 2,
+        "wire_order": [
+          "w0",
+          "w1"
+        ],
+        "witnesses_verified": 6
+      },
+      {
+        "declared_topo_order": [
+          "s0",
+          "s1",
+          "s2",
+          "t0"
+        ],
+        "extraction_mismatches": 0,
+        "failure_details": [],
+        "feasible_relation_count": 42,
+        "n": 3,
+        "name": "three_wire_n3_cap2",
+        "node_count": 4,
+        "relation_check_failures": 0,
+        "wire_count": 3,
+        "wire_order": [
+          "w0",
+          "w1",
+          "w2"
+        ],
+        "witnesses_verified": 42
+      },
+      {
+        "declared_topo_order": [
+          "s0",
+          "s1",
+          "g0",
+          "t0"
+        ],
+        "extraction_mismatches": 0,
+        "failure_details": [],
+        "feasible_relation_count": 1,
+        "n": 4,
+        "name": "restricted_gate_fixed",
+        "node_count": 4,
+        "relation_check_failures": 0,
+        "wire_count": 3,
+        "wire_order": [
+          "w0",
+          "w1",
+          "w2"
+        ],
+        "witnesses_verified": 1
+      },
+      {
+        "declared_topo_order": [
+          "s0",
+          "s1",
+          "g0",
+          "t0"
+        ],
+        "extraction_mismatches": 0,
+        "failure_details": [],
+        "feasible_relation_count": 1,
+        "n": 3,
+        "name": "inaccessible_fixed",
+        "node_count": 4,
+        "relation_check_failures": 0,
+        "wire_count": 3,
+        "wire_order": [
+          "w0",
+          "w1",
+          "w2"
+        ],
+        "witnesses_verified": 1
+      }
+    ],
+    "converse_note": "For every enumerated feasible relation assignment, the constructive witness was verified by exhaustive evaluation over all x in X; the relations extracted from the executable messages equal the source assignment exactly and re-verify against (S),(G),(T),(C),(A).",
+    "theorem": "R20FND-05/R20FND-06",
+    "totals": {
+      "extraction_mismatches": 0,
+      "operational_failures": 0,
+      "relation_check_failures": 0,
+      "witnesses_verified": 52
+    }
+  },
+  "foundational_ledger": {
+    "definitions": [
+      {
+        "claim_id": "R20FND-01",
+        "id": "R20FND-D1",
+        "statement": "Finite nonempty carrier X, exact integer representation, integers only."
+      },
+      {
+        "claim_id": "R20FND-01",
+        "id": "R20FND-D2",
+        "statement": "Executable source observation maps into declared alphabets; uncharged."
+      },
+      {
+        "claim_id": "R20FND-01",
+        "id": "R20FND-D3",
+        "statement": "Typed finite DAG with source/gate/sink nodes and declared validated topological order."
+      },
+      {
+        "claim_id": "R20FND-01",
+        "id": "R20FND-D4",
+        "statement": "Executable total local gate/decoder tables over full declared input products."
+      },
+      {
+        "claim_id": "R20FND-01",
+        "id": "R20FND-D5",
+        "statement": "Fixed wire codebooks, declared capacities, effective capacity min(n, cap, |alphabet|)."
+      },
+      {
+        "claim_id": "R20FND-01",
+        "id": "R20FND-D6",
+        "statement": "Sink demands/decoders, free fanout, uncharged boundary observations and demands."
+      },
+      {
+        "claim_id": "R20FND-01",
+        "id": "R20FND-D7",
+        "statement": "Operational realization: single simultaneous messages and total tables for all x."
+      },
+      {
+        "claim_id": "R20FND-02",
+        "id": "R20FND-D8",
+        "statement": "Kernel partitions, refinement order, meet and empty meet = top = X x X."
+      },
+      {
+        "claim_id": "R20FND-03",
+        "id": "R20FND-D9",
+        "statement": "Reachable tuple image, inaccessible tuples and total table extension count."
+      },
+      {
+        "claim_id": "R20FND-04",
+        "id": "R20FND-D10",
+        "statement": "Canonical class/binary codes, bit ceiling and codebook cardinality condition."
+      },
+      {
+        "claim_id": "R20FND-07",
+        "id": "R20FND-D11",
+        "statement": "Problems P1 verify, P2 select from local admissible sets, P3 attain cost minimum."
+      },
+      {
+        "claim_id": "R20FND-08",
+        "id": "R20FND-D12",
+        "statement": "Declared solver caps, finite domains and exhaustive certificates."
+      }
+    ],
+    "finite_results": [
+      {
+        "claim_id": "R20FND-02",
+        "id": "R20FND-F1",
+        "statement": "Exhaustive local factorization certificates for n=2,3,4 plus restricted class."
+      },
+      {
+        "claim_id": "R20FND-04",
+        "id": "R20FND-F2",
+        "statement": "Exhaustive capacity coding and codebook cardinality certificates for n=2,3,4."
+      },
+      {
+        "claim_id": "R20FND-06",
+        "id": "R20FND-F3",
+        "statement": "Bounded witness reconstruction/roundtrip suite over all enumerated assignments."
+      },
+      {
+        "claim_id": "R20FND-08",
+        "id": "R20FND-F4",
+        "statement": "Exact solver verification suite cross-checked against raw product enumeration."
+      },
+      {
+        "claim_id": "R20FND-07",
+        "id": "R20FND-F5",
+        "statement": "Exact P1/P2/P3 separation witnesses including coordinatewise non-global local minimum."
+      },
+      {
+        "claim_id": "R20FND-09",
+        "id": "R20FND-F6",
+        "statement": "Fixed-codebook, restricted-gate, inaccessible-tuple and capacity counterexamples."
+      },
+      {
+        "claim_id": "R20FND-08",
+        "id": "R20FND-F7",
+        "statement": "Bounded direct/broadcast behavior enumeration with independent predictors."
+      }
+    ],
+    "open_questions": [
+      {
+        "id": "R20FND-O1",
+        "statement": "Analytic characterization of the capacity-constrained selection/optimization problem for all n and caps; only bounded exact search is given here."
+      },
+      {
+        "id": "R20FND-O2",
+        "statement": "Restricted gate classes (arity bounds, linear/monotone gates, bounded fan-in) lack a complete general sufficiency criterion; only the unary counterexample and its exact biconditional are supplied."
+      },
+      {
+        "id": "R20FND-O3",
+        "statement": "Independent-variable distributed observations (product domains rather than one global X) and geometric locality are outside the analytic theorems."
+      },
+      {
+        "id": "R20FND-O4",
+        "statement": "Variable or shared codebook constraints across wires and cost models charging boundary codebooks are not analysed."
+      },
+      {
+        "id": "R20FND-O5",
+        "statement": "Asymptotic or parameterized lower bounds for the organization gap and coordinatewise local-minimum traps are open."
+      },
+      {
+        "id": "R20FND-O6",
+        "statement": "External independent adversarial source/proof/novelty audit of this self-contained lane has not been performed."
+      }
+    ],
+    "theorems": [
+      {
+        "claim_id": "R20FND-02",
+        "id": "R20FND-T1",
+        "statement": "Local quotient factorization iff meet of incoming kernels refines output kernel."
+      },
+      {
+        "claim_id": "R20FND-03",
+        "id": "R20FND-T2",
+        "statement": "Constructive well-defined decoder extension and arbitrary off-image filling."
+      },
+      {
+        "claim_id": "R20FND-04",
+        "id": "R20FND-T3",
+        "statement": "Exact capacity coding and fixed-codebook cardinality criterion."
+      },
+      {
+        "claim_id": "R20FND-05",
+        "id": "R20FND-T4",
+        "statement": "Operational realization induces simultaneous kernel partition constraints."
+      },
+      {
+        "claim_id": "R20FND-06",
+        "id": "R20FND-T5",
+        "statement": "Full DAG soundness and converse with executable witness reconstruction."
+      },
+      {
+        "claim_id": "R20FND-08",
+        "id": "R20FND-T6",
+        "statement": "Bounded exact solver/selector correctness and certificate soundness."
+      }
+    ]
+  },
+  "lane": "round20_foundation",
+  "limitations": {
+    "analytic_scope": "R20FND-02, 03, 04, 05, 06 are analytic for all finite nonempty X and finite typed DAGs with validated declared topological order, unrestricted total deterministic tables and the declared codebook/capacity rules.",
+    "finite_caps_only": "All finite exhaustive checks and solver results are certified only for |X|<=4, wires<=6 and per-node table entries<=4096.",
+    "non_claims": [
+      "No asymptotic, all-n scaling or parameterized complexity claim.",
+      "No P-vs-NP or general tractability claim for P2/P3.",
+      "No quantum, relativistic, physical, biological/agency or completed-theory claim.",
+      "No claim that local quotient factorization suffices for restricted gate classes.",
+      "No claim that fixed codebook cardinality can be replaced by declared capacity alone.",
+      "No claim that total table extensions are unique when inaccessible tuples exist.",
+      "No priority or external novelty claim; no sibling/root edit or import."
+    ],
+    "relationship_to_prior_rounds": "The lane is intentionally self-contained and does not modify or replace Round-19 or earlier results; it recovers partition semantics as a derived consequence of executable tables and separates P1/P2/P3."
+  },
+  "local_factorization": {
+    "direction_warning": "Predicted condition is meet_i ker(in_i) SUBSETEQ ker(out); refines(a,b) means ker(a) subseteq ker(b) (a finer than b).",
+    "empty_meet_convention": "intersection over empty family = X x X (universal/top)",
+    "per_n": {
+      "2": {
+        "bell_number": 2,
+        "empty_input": {
+          "compatible": 1,
+          "mismatches": 0,
+          "total": 2
+        },
+        "restricted_unary_empty_input": {
+          "compatible": 1,
+          "mismatches": 0,
+          "total": 2
+        },
+        "restricted_unary_two_input": {
+          "mismatches": 0,
+          "predicted_true": 7,
+          "total": 8
+        },
+        "single_input": {
+          "actual_true": 3,
+          "mismatches": 0,
+          "predicted_true": 3,
+          "total": 4
+        },
+        "three_input": {
+          "actual_true": 15,
+          "mismatches": 0,
+          "predicted_true": 15,
+          "total": 16
+        },
+        "two_input": {
+          "actual_true": 7,
+          "mismatches": 0,
+          "predicted_true": 7,
+          "total": 8
+        }
+      },
+      "3": {
+        "bell_number": 5,
+        "empty_input": {
+          "compatible": 1,
+          "mismatches": 0,
+          "total": 5
+        },
+        "restricted_unary_empty_input": {
+          "compatible": 1,
+          "mismatches": 0,
+          "total": 5
+        },
+        "restricted_unary_two_input": {
+          "mismatches": 0,
+          "predicted_true": 82,
+          "total": 125
+        },
+        "single_input": {
+          "actual_true": 12,
+          "mismatches": 0,
+          "predicted_true": 12,
+          "total": 25
+        },
+        "three_input": {
+          "actual_true": 558,
+          "mismatches": 0,
+          "predicted_true": 558,
+          "total": 625
+        },
+        "two_input": {
+          "actual_true": 94,
+          "mismatches": 0,
+          "predicted_true": 94,
+          "total": 125
+        }
+      },
+      "4": {
+        "bell_number": 15,
+        "empty_input": {
+          "compatible": 1,
+          "mismatches": 0,
+          "total": 15
+        },
+        "restricted_unary_empty_input": {
+          "compatible": 1,
+          "mismatches": 0,
+          "total": 15
+        },
+        "restricted_unary_two_input": {
+          "mismatches": 0,
+          "predicted_true": 1402,
+          "total": 3375
+        },
+        "single_input": {
+          "actual_true": 60,
+          "mismatches": 0,
+          "predicted_true": 60,
+          "total": 225
+        },
+        "three_input": null,
+        "two_input": {
+          "actual_true": 2188,
+          "mismatches": 0,
+          "predicted_true": 2188,
+          "total": 3375
+        }
+      }
+    },
+    "restricted_biconditional_note": "Also verified exactly for the arity-at-most-1 restricted gate class: an executable unary gate exists iff some single incoming kernel refines the output kernel (empty inputs require a constant output).",
+    "theorem": "R20FND-02",
+    "totals": {
+      "checks": 7955,
+      "mismatches": 0
+    }
+  },
+  "owner": "round20-foundation",
+  "problem_separation": {
+    "P1_verify_one_assignment": {
+      "capacity_tamper_error_count": 1,
+      "capacity_tamper_ok": false,
+      "description": "Deterministic exact evaluation of a full message/table assignment over all x in X; no search.",
+      "table_tamper_error_count": 1,
+      "table_tamper_ok": false,
+      "valid_checks": {
+        "capacities": 1,
+        "equations": 6,
+        "messages": 1,
+        "table_entries": 6,
+        "x_evaluated": 3
+      },
+      "valid_ok": true
+    },
+    "P2_select_from_local_admissible_sets": {
+      "broadcast_n3_cap2": {
+        "all_local_domains_nonempty": true,
+        "feasible": false,
+        "infeasibility_certificate_kind": "exhaustive_finite_local_domains",
+        "local_domain_sizes": {
+          "w0": 4
+        },
+        "search_exhausted": true
+      },
+      "broadcast_n3_cap3": {
+        "all_local_domains_nonempty": true,
+        "feasible": true,
+        "local_domain_sizes": {
+          "w0": 5
+        },
+        "operational_verification_ok": true,
+        "roundtrip_relations_match": true,
+        "selection": {
+          "w0": [
+            0,
+            1,
+            2
+          ]
+        }
+      },
+      "description": "Select one element simultaneously from declared nonempty local admissible partition domains subject to gate and sink coupling.",
+      "fanout_separate_n3_cap2_each": {
+        "feasible": true,
+        "local_domain_sizes": {
+          "w0": 4,
+          "w1": 4
+        },
+        "operational_verification_ok": true,
+        "selection": {
+          "w0": [
+            0,
+            1,
+            1
+          ],
+          "w1": [
+            0,
+            0,
+            1
+          ]
+        }
+      },
+      "local_nonempty_not_sufficient": true
+    },
+    "P3_attain_local_minima_and_global_minimum": {
+      "broadcast_n3_cap3": {
+        "bound_attained": false,
+        "feasible_count": 1,
+        "local_minimum_bound_classes": 1,
+        "min_classes": 3,
+        "organization_gap_classes": 2,
+        "verification_ok": true
+      },
+      "description": "Minimize additive class cost over simultaneous assignments and compare with independent local minima and coordinatewise minima.",
+      "three_wire_n4_cap2_trap": {
+        "bound_attained": false,
+        "clean_witness_classes": 6,
+        "clean_witness_feasible": true,
+        "clean_witness_in_coordinatewise_minima": true,
+        "clean_witness_relations": {
+          "w0": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "w1": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "w2": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "clean_witness_strictly_improving_single_wire_changes": 0,
+        "coordinatewise_local_minima_count": 114,
+        "coordinatewise_local_minimum_not_global": true,
+        "feasible_count": 210,
+        "global_min_classes": 5,
+        "local_minima_classes_histogram": {
+          "5": 18,
+          "6": 96
+        },
+        "local_minimum_bound_classes": 3,
+        "min_classes": 5,
+        "non_global_local_minima_count": 96,
+        "organization_gap_classes": 2
+      }
+    }
+  },
+  "round": 20,
+  "solver_specification": {
+    "algorithm": [
+      "Validate typed finite DAG and declared topological order; compile wire/node alphabets and capacities.",
+      "Derive wire-local admissible partition domains (effective codebook/capacity limit, plus source observation kernel containment).",
+      "Backtracking in declared wire order with exact gate meet-refinement and sink meet-refinement pruning.",
+      "Count complete feasible leaves exactly; track minimum exact class/bit cost by deterministic key.",
+      "For the best assignment (or a selection), reconstruct wire messages via canonical prefix codebooks and total tables via constructive decoder extension from reachable tuples.",
+      "Independently verify all node equations, table signatures and capacities over all x in X; return exhaustive finite-domain certificate if infeasible."
+    ],
+    "certificate_schema": {
+      "infeasibility_certificate": "kind, exhausted=True, wire_order, local_domain_sizes, domain_product_upper_bound, search_nodes, pruned_branches",
+      "realization": "messages (wire maps), total tables (node tables), relations, extension_reports",
+      "relation_assignment": "canonical RGS per wire; S/G/T/C/(A) violations"
+    },
+    "declared_caps": {
+      "behavior_enumeration_n": [
+        3,
+        4
+      ],
+      "exhaustive_capacity_coding_n": [
+        2,
+        3,
+        4
+      ],
+      "exhaustive_local_n": [
+        2,
+        3,
+        4
+      ],
+      "max_table_entries_per_node": 4096,
+      "note": "All finite enumerations and the exact solver certify only the declared caps (|X| <= 4, wires <= 6, per-node table entries <= 4096). The local quotient-factorization and full-DAG soundness/converse statements are analytic for all finite X and all finite typed DAGs.",
+      "solver_max_n": 4,
+      "solver_max_wires": 6
+    },
+    "entrypoint": "experiments.round20_foundation.core.solve_network",
+    "optimization_entrypoint": "experiments.round20_foundation.core.attain_global_minimum",
+    "problems": {
+      "P1": "verify one simultaneous assignment (core.verify_operational_realization)",
+      "P2": "select from locally admissible sets (core.select_simultaneous)",
+      "P3": "attain local minima / global minimum (core.attain_global_minimum; core.coordinatewise_local_minima)"
+    },
+    "selection_entrypoint": "experiments.round20_foundation.core.select_simultaneous",
+    "verification": "core.verify_operational_realization (exhaustive over all x in X); core.verify_relation_assignment; cross-check core.brute_force_relations"
+  },
+  "solver_verification_suite": {
+    "cases": [
+      {
+        "brute_force_count": 0,
+        "brute_force_match": true,
+        "brute_force_min_classes": null,
+        "brute_force_product_size": 4,
+        "expected_count": 0,
+        "expected_feasible": false,
+        "expected_min_classes": null,
+        "feasible": false,
+        "feasible_count": 0,
+        "infeasibility_certificate_exhausted": true,
+        "matches_expected": true,
+        "min_classes": null,
+        "name": "direct_n3_cap2",
+        "witness_verified": null
+      },
+      {
+        "brute_force_count": 1,
+        "brute_force_match": true,
+        "brute_force_min_classes": 3,
+        "brute_force_product_size": 5,
+        "expected_count": 1,
+        "expected_feasible": true,
+        "expected_min_classes": 3,
+        "feasible": true,
+        "feasible_count": 1,
+        "infeasibility_certificate_exhausted": null,
+        "matches_expected": true,
+        "min_classes": 3,
+        "name": "direct_n3_cap3",
+        "witness_verified": true
+      },
+      {
+        "brute_force_count": 2,
+        "brute_force_match": true,
+        "brute_force_min_classes": 2,
+        "brute_force_product_size": 5,
+        "expected_count": 2,
+        "expected_feasible": true,
+        "expected_min_classes": 2,
+        "feasible": true,
+        "feasible_count": 2,
+        "infeasibility_certificate_exhausted": null,
+        "matches_expected": true,
+        "min_classes": 2,
+        "name": "direct_n3_cap3_K1",
+        "witness_verified": true
+      },
+      {
+        "brute_force_count": 0,
+        "brute_force_match": true,
+        "brute_force_min_classes": null,
+        "brute_force_product_size": 4,
+        "expected_count": 0,
+        "expected_feasible": false,
+        "expected_min_classes": null,
+        "feasible": false,
+        "feasible_count": 0,
+        "infeasibility_certificate_exhausted": true,
+        "matches_expected": true,
+        "min_classes": null,
+        "name": "broadcast_n3_cap2",
+        "witness_verified": null
+      },
+      {
+        "brute_force_count": 1,
+        "brute_force_match": true,
+        "brute_force_min_classes": 3,
+        "brute_force_product_size": 5,
+        "expected_count": 1,
+        "expected_feasible": true,
+        "expected_min_classes": 3,
+        "feasible": true,
+        "feasible_count": 1,
+        "infeasibility_certificate_exhausted": null,
+        "matches_expected": true,
+        "min_classes": 3,
+        "name": "broadcast_n3_cap3",
+        "witness_verified": true
+      },
+      {
+        "brute_force_count": 6,
+        "brute_force_match": true,
+        "brute_force_min_classes": 4,
+        "brute_force_product_size": 16,
+        "expected_count": 6,
+        "expected_feasible": true,
+        "expected_min_classes": 4,
+        "feasible": true,
+        "feasible_count": 6,
+        "infeasibility_certificate_exhausted": null,
+        "matches_expected": true,
+        "min_classes": 4,
+        "name": "two_source_n3_cap2_cap2",
+        "witness_verified": true
+      },
+      {
+        "brute_force_count": 6,
+        "brute_force_match": true,
+        "brute_force_min_classes": 4,
+        "brute_force_product_size": 64,
+        "expected_count": 6,
+        "expected_feasible": true,
+        "expected_min_classes": 4,
+        "feasible": true,
+        "feasible_count": 6,
+        "infeasibility_certificate_exhausted": null,
+        "matches_expected": true,
+        "min_classes": 4,
+        "name": "two_source_n4_cap2_cap2",
+        "witness_verified": true
+      },
+      {
+        "brute_force_count": 210,
+        "brute_force_match": true,
+        "brute_force_min_classes": 5,
+        "brute_force_product_size": 512,
+        "expected_count": 210,
+        "expected_feasible": true,
+        "expected_min_classes": 5,
+        "feasible": true,
+        "feasible_count": 210,
+        "infeasibility_certificate_exhausted": null,
+        "matches_expected": true,
+        "min_classes": 5,
+        "name": "three_wire_n4_cap2_trap",
+        "witness_verified": true
+      },
+      {
+        "brute_force_count": 1,
+        "brute_force_match": true,
+        "brute_force_min_classes": 8,
+        "brute_force_product_size": 15,
+        "expected_count": 1,
+        "expected_feasible": true,
+        "expected_min_classes": 8,
+        "feasible": true,
+        "feasible_count": 1,
+        "infeasibility_certificate_exhausted": null,
+        "matches_expected": true,
+        "min_classes": 8,
+        "name": "restricted_gate_fixed",
+        "witness_verified": true
+      },
+      {
+        "brute_force_count": 1,
+        "brute_force_match": true,
+        "brute_force_min_classes": 6,
+        "brute_force_product_size": 4,
+        "expected_count": 1,
+        "expected_feasible": true,
+        "expected_min_classes": 6,
+        "feasible": true,
+        "feasible_count": 1,
+        "infeasibility_certificate_exhausted": null,
+        "matches_expected": true,
+        "min_classes": 6,
+        "name": "inaccessible_fixed",
+        "witness_verified": true
+      },
+      {
+        "brute_force_count": 0,
+        "brute_force_match": true,
+        "brute_force_min_classes": null,
+        "brute_force_product_size": 4,
+        "expected_count": 0,
+        "expected_feasible": false,
+        "expected_min_classes": null,
+        "feasible": false,
+        "feasible_count": 0,
+        "infeasibility_certificate_exhausted": true,
+        "matches_expected": true,
+        "min_classes": null,
+        "name": "fixed_codebook_cap3_alphabet2",
+        "witness_verified": null
+      }
+    ],
+    "cross_check_note": "Each case is cross-checked against core.brute_force_relations, a raw product enumeration with no pruning, comparing both exact feasible count and exact minimum class cost.",
+    "totals": {
+      "brute_force_mismatches": 0,
+      "case_count": 11,
+      "expected_mismatches": 0,
+      "infeasibility_certificate_failures": 0,
+      "witness_failures": 0
+    }
+  },
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 9,
+    "checks_passed": 9
+  },
+  "theorems": {
+    "R20FND-01": {
+      "proof_ref": "notes.md sec.1",
+      "statement": "Define the finite carrier X, executable source observations, typed finite DAG with declared topological order, total local gate tables over declared codebooks, wire capacities, sink demands with decoder tables, free fanout, uncharged boundaries and exact integer cost coordinates (conventions M1-M12).",
+      "status": "proved",
+      "title": "Declared operational semantics and typed finite DAG model"
+    },
+    "R20FND-02": {
+      "direction_warning": "The condition is meet_i ker(m_i) SUBSETEQ ker(out): the output kernel is coarser than / contains the meet of incoming kernels. Refinement order is a <= b iff ker(a) subseteq ker(b).",
+      "proof_ref": "notes.md sec.2",
+      "statement": "Let m_i: X -> A_i (finite, possibly empty family) and m: X -> A_out be finite executable maps. There exists an executable total table g: prod_i A_i -> A_out with m(x)=g((m_i(x))_i) for all x iff meet_i ker(m_i) subseteq ker(m). Empty intersection is X x X (top), so with no incoming maps m must be constant.",
+      "status": "proved",
+      "title": "Local quotient-factorization theorem for executable tables"
+    },
+    "R20FND-03": {
+      "proof_ref": "notes.md sec.3",
+      "statement": "If meet_i ker(m_i) subseteq ker(m), the table on the reachable tuple image {(m_i(x))_i : x in X} is uniquely determined and well-defined by g(tuple(x)) := m(x). Extending arbitrarily on all inaccessible tuples yields a total executable table; for declared alphabets the exact number of total extensions is |A_out| ** inaccessible_count. If the condition fails, a conflict witness x != x' with equal tuple and unequal m exists.",
+      "status": "proved",
+      "title": "Constructive decoder extension from reachable tuples"
+    },
+    "R20FND-04": {
+      "proof_ref": "notes.md sec.4",
+      "statement": "A message with image size k has k kernel classes. Its canonical integer codebook is 0..k-1 and the minimal fixed-length binary code length is bit_ceiling(k) = ceil(log2 k) = (k-1).bit_length() (0 for k=1), with canonical binary code of k injective words; capacity permits the message iff k <= cap. A fixed declared wire codebook A_w permits it iff k <= |A_w|, so the effective limit is min(n, cap, |A_w|).",
+      "status": "proved",
+      "title": "Exact capacity coding and codebook cardinality"
+    },
+    "R20FND-05": {
+      "proof_ref": "notes.md sec.5",
+      "statement": "Every operational realization (messages and total tables satisfying all equations for all x in X and capacities) induces wire partitions R_w = ker(m_w) satisfying (S) source observation kernel meet refines R_w, (G) incoming wire meet refines gate output R, (T) incoming wire meet refines sink demand kernel, (C) class count <= cap and (A) class count <= |A_w|.",
+      "status": "proved",
+      "title": "Partition semantics derived from operational realization"
+    },
+    "R20FND-06": {
+      "proof_ref": "notes.md sec.6",
+      "statement": "For all finite X and finite typed DAGs with validated declared topological order, an operational realization exists iff a simultaneous partition assignment R_w satisfies (S), (G), (T), (C) and (A). Converse construction: map each class to the canonical prefix codebook of A_w, define wire messages, and at each source/gate/sink node build its total table by constructive extension from reachable tuples, filling inaccessible tuples arbitrarily. The reconstructed realization is executable, satisfies every equation for all x in X, and recovers R_w.",
+      "status": "proved",
+      "title": "Full DAG soundness and converse with witness reconstruction"
+    },
+    "R20FND-07": {
+      "proof_ref": "notes.md sec.7",
+      "statement": "P1 verifies one simultaneous assignment by deterministic exact evaluation over X; P2 asks whether one element can be selected simultaneously from declared nonempty local admissible sets and is a finite constraint-selection problem; local nonemptiness does not imply global feasibility (broadcast n=3 cap2). P3 minimizes the additive class cost over simultaneous assignments; the sum of per-wire local minima is a valid lower bound that need not be attained (broadcast cap3 gap 2), and coordinatewise local minima of the global cost can be strictly suboptimal (three-wire n=4 cap2 witness: cost 6 local minimum versus global minimum 5).",
+      "status": "proved",
+      "title": "Separation of verify, select and attain-local-minima problems"
+    },
+    "R20FND-08": {
+      "proof_ref": "notes.md sec.8",
+      "statement": "For declared caps |X|<=4, wires<=6 and table entries<=4096, the backtracking solver enumerates the finite product of wire-local admissible partition domains with exact gate/sink pruning, returns exact feasible counts and a minimum-cost assignment, builds an operational witness verified by exhaustive evaluation over X, and returns an exhaustive finite-domain certificate when infeasible. Cross-checked against raw product enumeration.",
+      "status": "proved",
+      "title": "Exact bounded solver, selector and certificates"
+    },
+    "R20FND-09": {
+      "proof_ref": "notes.md sec.9.1",
+      "statement": "On X={0,1,2} with declared capacity 3 but fixed wire codebook A={0,1}, the capacity-only relation assignment R=discrete (3 classes) passes the capacity-only kernel check, but no executable message X -> A has 3 image values; the typed model correctly reports infeasible because |A|=2<3.",
+      "status": "proved",
+      "title": "Counterexample: fixed codebooks break capacity-only sufficiency"
+    },
+    "R20FND-10": {
+      "proof_ref": "notes.md sec.9.2",
+      "statement": "On X={0,1,2,3}, two crossing binary maps have kernel meet equal to the discrete partition, so an unrestricted total joint table to the discrete output exists; no arity-at-most-1 restricted gate can compute it because neither binary input kernel alone refines the discrete kernel. The typed gate network is feasible unrestricted but fails the unary restricted report.",
+      "status": "proved",
+      "title": "Counterexample: restricted gates invalidate sufficiency"
+    },
+    "R20FND-11": {
+      "proof_ref": "notes.md sec.9.3",
+      "statement": "For X={0,1,2}, incoming maps m1=[0,1,0], m2=[0,0,1] and output [0,1,1] into alphabet {0,1}, exactly 3 of 4 product tuples are reachable and exactly 2 total table extensions exist, differing only at the inaccessible tuple (1,1); both satisfy all equations on every x in X and both give verified operational realizations in the corresponding network.",
+      "status": "proved",
+      "title": "Counterexample: inaccessible tuple extensions are arbitrary"
+    },
+    "R20FND-12": {
+      "proof_ref": "notes.md sec.9.4",
+      "statement": "On X={0,1,2}, a shared broadcast wire of capacity 2 fails the two 2-class demands whose kernel meet is discrete (3 classes), although each sink alone is locally feasible with 2 classes; capacity 3 is feasible with global minimum 3 classes versus local bound 1 (gap 2). Under cap 2 the feasible partitions are not closed under meet: two 2-class partitions meet to 3 classes.",
+      "status": "proved",
+      "title": "Counterexample: capacity coupling and non-closure"
+    },
+    "R20FND-13": {
+      "proof_ref": "notes.md sec.10-11",
+      "statement": "All finite enumerations and solver statements are bounded by the declared caps. The analytic theorems cover finite nonempty X and finite typed DAGs with unrestricted total deterministic tables and validated declared topological orders. No asymptotic, all-n, complexity/P-vs-NP, quantum, relativistic, physical, biological or completed-theory claim is made; restricted-gate, fixed codebook, multi-input distributed-variable and geometric-locality models remain outside the analytic results.",
+      "status": "proved",
+      "title": "Honest scope, finite caps and open limitations"
+    }
+  }
+}

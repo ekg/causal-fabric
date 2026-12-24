@@ -1,7 +1,7 @@
 # Historical refuted ledger for `round19_gap`
 
 At reference snapshot `64cb316`, Round-19 claims R19GAP-07/08/09/10/11 asserted `G*` minimum product
-`2916 = 2·3^6` (profile `(3,3,3,3,3,3,4)`), `R4* = 1458`, `Delta = 1 bit`, and `Delta(tG*)=t` bits
+`2916 = 4·3^6` (the original text also contained an arithmetic typo `2·3^6=1458`) (profile `(3,3,3,3,3,3,4)`), `R4* = 1458`, `Delta = 1 bit`, and `Delta(tG*)=t` bits
 unbounded under the coordinate-wise product.  The exact original rows remain in `claims.tsv` with
 status `refuted` and are preserved here verbatim in summary:
 

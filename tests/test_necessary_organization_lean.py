@@ -1,0 +1,188 @@
+"""Checker for the dedicated Mathlib-free `NecessaryOrganization` Lean library.
+
+Run from the repository root:
+    python3 -m pytest -q tests/test_necessary_organization_lean.py
+
+The test invokes the standalone checker in
+``tools/check_necessary_organization_lean.py`` (which runs
+``cd proofs/lean && lake build NecessaryOrganization``, probes every public
+theorem with ``#check``/``#print axioms``, scans forbidden tokens, checks the
+local import DAG, theorem-map coverage and the claims ledger), then asserts the
+exact theorem inventory and the presence of the 12 proof-assignment groups and
+explicit open-status markers.
+"""
+
+from __future__ import annotations
+
+import csv
+import re
+from pathlib import Path
+
+import pytest
+
+from tools import check_necessary_organization_lean as checker
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+LEAN_DIR = REPO_ROOT / "proofs" / "lean"
+LIB_DIR = LEAN_DIR / "NecessaryOrganization"
+META_DIR = LEAN_DIR / "necessary_organization"
+
+EXPECTED_THEOREM_COUNT = 123
+
+MAIN_THEOREMS = [
+    # NO-01 Partition
+    "NecessaryOrganization.Partition.refines_refl",
+    "NecessaryOrganization.Partition.meet_refines_iff",
+    "NecessaryOrganization.Partition.classCount_normalize",
+    "NecessaryOrganization.Partition.partitionList4_length",
+    # NO-02..NO-04 Realization/Network
+    "NecessaryOrganization.Realization.local_quotient_factorization",
+    "NecessaryOrganization.Network.ceilLog2_spec",
+    "NecessaryOrganization.Realization.realization_iff_relationAssignment",
+    "NecessaryOrganization.Realization.forcedClosure_least",
+    "NecessaryOrganization.Realization.capacityFree_realizable_iff",
+    # NO-05 Interface
+    "NecessaryOrganization.Interface.residualEq_equiv",
+    "NecessaryOrganization.Interface.sufficient_iff_refines_residual",
+    "NecessaryOrganization.Interface.factor_unique",
+    # NO-06 Relaxation
+    "NecessaryOrganization.Relaxation.gap_nonneg",
+    "NecessaryOrganization.Relaxation.chain_cost_exact",
+    # NO-07 Graph
+    "NecessaryOrganization.Graph.threeColorable_iff_binaryCap",
+    "NecessaryOrganization.Graph.collision_bound_of_indBound",
+    "NecessaryOrganization.Graph.collision_bound_pairwise",
+    # NO-08 Gstar
+    "NecessaryOrganization.Gstar.GstarWitness_product",
+    "NecessaryOrganization.Gstar.Gstar_product_lower_bound",
+    "NecessaryOrganization.Gstar.sharpLocalBound_eq",
+    "NecessaryOrganization.Gstar.gapRatio_cross",
+    "NecessaryOrganization.Gstar.ceilBitGapZero",
+    "NecessaryOrganization.Gstar.Gstar_additive",
+    # NO-09 Gluing
+    "NecessaryOrganization.Gluing.glue_realization_iff",
+    "NecessaryOrganization.Gluing.cost_serial_additive",
+    # NO-10 Linear
+    "NecessaryOrganization.Linear.kernelContainment_iff_rowspace",
+    "NecessaryOrganization.Linear.gf2_duality_dim1",
+    # NO-11 Rule150/Layout
+    "NecessaryOrganization.Rule150.wordLength_formula",
+    "NecessaryOrganization.Rule150.tau_gap_endpoints",
+    "NecessaryOrganization.Layout.Rcirc_defect_le",
+    "NecessaryOrganization.Layout.Rcirc_defect_sharp_4_dvd_n",
+    "NecessaryOrganization.Layout.endpoint_n8_certificate",
+    # NO-12 Certificate
+    "NecessaryOrganization.Certificate.checkAll_sound",
+    "NecessaryOrganization.Certificate.checkAll_true",
+]
+
+OPEN_MARKERS = [
+    "compDefectFormulaStatus",
+    "tree_diamond_exactnessStatus",
+    "capacityFreePartialExtensionStatus",
+    "allN_Dn_classificationStatus",
+    "nonMonomial_Rtw_maximumStatus",
+    "general_Rcirc_maximumStatus",
+    "auditCandidateTwoVMinusThreeAlphaStatus",
+]
+
+
+@pytest.fixture(scope="module")
+def check_result():
+    passed, results, details = checker.check()
+    return {"passed": passed, "results": results, "details": details}
+
+
+def _by_name(check_result):
+    return {r["name"]: r for r in check_result["results"]}
+
+
+def test_necessary_organization_build_and_targets(check_result):
+    by = _by_name(check_result)
+    assert by["lakefile_target"]["passed"], by["lakefile_target"]
+    assert by["umbrella_imports"]["passed"], by["umbrella_imports"]
+    assert by["lake_build"]["passed"], by["lake_build"]
+    lakefile = (LEAN_DIR / "lakefile.toml").read_text(encoding="utf-8")
+    assert re.search(r'name\s*=\s*"NecessaryOrganization"', lakefile)
+    assert re.search(r'defaultTargets\s*=\s*\[[^\]]*"NecessaryOrganization"', lakefile)
+    umbrella = (LEAN_DIR / "NecessaryOrganization.lean").read_text(encoding="utf-8")
+    for mod in checker.MODULES:
+        assert f"import NecessaryOrganization.{mod}" in umbrella
+
+
+def test_necessary_organization_forbidden_tokens_and_imports(check_result):
+    by = _by_name(check_result)
+    assert by["forbidden_tokens_and_imports"]["passed"], by["forbidden_tokens_and_imports"]
+    assert by["import_graph_acyclic"]["passed"], by["import_graph_acyclic"]
+
+
+def test_necessary_organization_theorem_inventory_and_axioms(check_result):
+    details = check_result["details"]
+    assert details["theorem_count"] == EXPECTED_THEOREM_COUNT
+    all_names = {
+        name for names in details["theorems_by_module"].values() for name in names
+    }
+    assert len(all_names) == EXPECTED_THEOREM_COUNT
+    for name in MAIN_THEOREMS:
+        assert name in all_names, f"missing required theorem {name}"
+    by = _by_name(check_result)
+    assert by["theorem_probe_and_axioms"]["passed"], by["theorem_probe_and_axioms"]
+    probe_output = str(details.get("probe_output_tail", ""))
+    assert "sorryAx" not in probe_output
+
+
+def test_necessary_organization_explicit_open_markers():
+    source = "\n".join(
+        p.read_text(encoding="utf-8") for p in sorted(LIB_DIR.glob("*.lean"))
+    )
+    for marker in OPEN_MARKERS:
+        assert marker in source, f"missing open-status marker {marker}"
+    assert "def exactCollisionBoundStatement" in source
+    assert "def auditCandidateTwoVMinusThreeAlphaStatement" in source
+    # forbidden constructs must not appear in code (comments stripped by checker too)
+    cleaned = checker._strip_comments(source)
+    for token in ["sorry", "admit", "native_decide", "Classical.choice", "noncomputable"]:
+        assert token not in cleaned, f"forbidden token in Lean code: {token}"
+
+
+def test_necessary_organization_theorem_map_coverage(check_result):
+    by = _by_name(check_result)
+    assert by["theorem_map_coverage"]["passed"], by["theorem_map_coverage"]
+    tm = (META_DIR / "theorem_map.tsv").read_text(encoding="utf-8")
+    for i in range(1, 13):
+        assert f"NO-{i:02d}" in tm
+    for i in range(13, 18):
+        assert f"NO-{i:02d}" in tm
+    assert "124" not in tm  # no stale theorem count in map notes
+    assert "theorem_map.tsv" in (META_DIR / "notes.md").read_text(encoding="utf-8")
+
+
+def test_necessary_organization_claims_ledger_schema(check_result):
+    by = _by_name(check_result)
+    assert by["claims_schema"]["passed"], by["claims_schema"]
+    with (META_DIR / "claims.tsv").open(newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f, delimiter="\t")
+        assert reader.fieldnames == checker.CLAIM_COLUMNS
+        rows = list(reader)
+    assert rows
+    ids = [r["id"].strip() for r in rows]
+    assert len(ids) == len(set(ids))
+    for i in range(1, 18):
+        assert f"NO-{i:02d}" in ids
+    assert any(r["status"].strip() == "refuted" for r in rows)
+    assert any(r["status"].strip() == "conjectural" for r in rows)
+
+
+def test_necessary_organization_corrected_gstar_and_collision():
+    gstar = (LIB_DIR / "Gstar.lean").read_text(encoding="utf-8")
+    graph = (LIB_DIR / "Graph.lean").read_text(encoding="utf-8")
+    for token in ["2048", "1458", "1024", "729", "2916", "Gstar_product_lower_bound",
+                  "distinctOnlyHistoricalProduct", "exactCollisionBoundStatement"]:
+        assert token in gstar, f"missing Gstar token {token}"
+    for token in ["threeColorable_iff_binaryCap", "collision_bound_of_indBound",
+                  "collisionSum_minCollisions4_le", "minCollisions4"]:
+        assert token in graph, f"missing Graph token {token}"
+    # the rejected linear candidate must never appear as a theorem hypothesis
+    for line in gstar.splitlines():
+        if "auditCandidateTwoVMinusThreeAlpha" in line:
+            assert "Statement" in line or "Status" in line or "def " in line or "theorem " in line

@@ -370,6 +370,19 @@ ID_PREFIX = {
     "experiments/round19_core_audit/claims.tsv": "R19CAUD-",
     "experiments/round19_applied_audit/claims.tsv": "R19AAUD-",
     "experiments/round19_manuscript_audit/claims.tsv": "R19MANA-",
+    "experiments/round20_solver_audit/claims.tsv": "R20AUD-",
+    "experiments/round20_graph_theory/claims.tsv": "R20GT-",
+    "experiments/round20_graph/claims.tsv": "R20GRAPH-",
+    "experiments/round20_foundation/claims.tsv": "R20FND-",
+    "experiments/round20_csp_hierarchy/claims.tsv": "R20CSP-",
+    "experiments/round20_composition/claims.tsv": "R20COMP-",
+    "experiments/round20_ca_nonlinear/claims.tsv": "R20CAN-",
+    "experiments/round20_baseline_audit/claims.tsv": "R20BAUD-",
+    "experiments/round20_algebra_ca_control/claims.tsv": "R20ACC-",
+    "experiments/round20_ca_repair/claims.tsv": "R20CAR-",
+    "experiments/round20_solver/claims.tsv": "R20SOLV-",
+    "experiments/round20_baseline_repair/claims.tsv": "R20BASE-",
+    "experiments/round20_prior_art/claims.tsv": "R20PRIOR-",
 }
 
 LEDGERS = [
@@ -736,6 +749,20 @@ LEDGERS = [
     "experiments/round19_core_audit/claims.tsv",
     "experiments/round19_applied_audit/claims.tsv",
     "experiments/round19_manuscript_audit/claims.tsv",
+    "experiments/round20_solver_audit/claims.tsv",
+    "experiments/round20_graph_theory/claims.tsv",
+    "experiments/round20_graph/claims.tsv",
+    "experiments/round20_foundation/claims.tsv",
+    "experiments/round20_csp_hierarchy/claims.tsv",
+    "experiments/round20_composition/claims.tsv",
+    "experiments/round20_ca_nonlinear/claims.tsv",
+    "experiments/round20_baseline_audit/claims.tsv",
+    "experiments/round20_algebra_ca_control/claims.tsv",
+    "experiments/round20_ca_repair/claims.tsv",
+    "proofs/lean/necessary_organization/claims.tsv",
+    "experiments/round20_solver/claims.tsv",
+    "experiments/round20_baseline_repair/claims.tsv",
+    "experiments/round20_prior_art/claims.tsv",
 ]
 
 

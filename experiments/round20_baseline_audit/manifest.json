@@ -1,0 +1,82 @@
+{
+  "all_checks_passed": true,
+  "baseline_commit": "2fa96cc96317e4f113d5481de472f872978705ec",
+  "check_count": 13,
+  "checks_passed": 13,
+  "claim_count": 12,
+  "claim_ids": [
+    "R20BAUD-01",
+    "R20BAUD-02",
+    "R20BAUD-03",
+    "R20BAUD-04",
+    "R20BAUD-05",
+    "R20BAUD-06",
+    "R20BAUD-07",
+    "R20BAUD-08",
+    "R20BAUD-09",
+    "R20BAUD-10",
+    "R20BAUD-11",
+    "R20BAUD-12"
+  ],
+  "claims_file": "claims.tsv",
+  "command": "python3 -m experiments.round20_baseline_audit.run_all",
+  "discrepancy_count": 7,
+  "evidence_type": "self-contained exact partition-multiset enumeration, exact integer collision/R4* profile searches, exact independent pairwise table solver, brute-force tiny product additivity, exact GF(2) ring/group/BFS CA recomputation, and read-only committed-baseline text/JSON/TSV scans",
+  "lane": "round20_baseline_audit",
+  "notes": "Independent Round-20 audit of baseline repair commit 2fa96cc: confirms repeated-discrete witness and 116280-multiset optimum 2048, distinct-only 2916, collision bound a=(6,2,1,0) and R4c=2048, R4*=1458 in both q ranges, exact log2 ratio 1024/729 vs ceiling-bit distinction, tiny product additivity 4=2*2, all 22 pairwise table rows, and Round-18 Prop6.1/Thm6.2 repairs; records residual compatibility-helper and stale root/typo findings with remediation statuses.",
+  "notes_file": "notes.md",
+  "owner": "round20-baseline-audit",
+  "parameters": {
+    "audited_baseline_paths": [
+      "experiments/round19_gap",
+      "experiments/round19_core_audit",
+      "experiments/round19_manuscript_audit",
+      "experiments/round18_cellular_spacetime_paper_audit",
+      "manuscript_necessary_organization.md",
+      "manuscript_cellular_spacetime.md",
+      "claims.tsv and root documentation as text only"
+    ],
+    "baseline_commit": "2fa96cc96317e4f113d5481de472f872978705ec",
+    "caps": {
+      "bell_4": 15,
+      "distinct_subsets_7_from_15": 6435,
+      "multisets_7_from_15": 116280,
+      "note": "finite exact checks certify declared finite instances only",
+      "pairwise_declared_rows": 22,
+      "partition_domain_max": 6,
+      "round18_bfs_max_n": 16,
+      "round18_composition_max_n": 16,
+      "round18_layout_conflict_n": [
+        7,
+        11,
+        13,
+        17
+      ],
+      "round18_order_max_n": 44,
+      "round18_weight7_max_n": 44
+    },
+    "exact_arithmetic": "Python int and fractions.Fraction only; logarithms compared via exact integer powers; no floats, RNG, clock or third-party library",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_lane_import": true,
+    "no_wall_clock": true,
+    "read_policy": "audited baseline artifacts read via git show/git grep of commit 2fa96cc96317e4f113d5481de472f872978705ec as text/JSON/TSV only"
+  },
+  "prefix": "R20BAUD-",
+  "results_bytes": 138724,
+  "results_file": "data/results.json",
+  "results_sha256": "eaf569a8cb68a016fbc86ef57135618ea7242660ad8587dfc8d94818deedc8f3",
+  "round": 20,
+  "source_sha256": {
+    "experiments/round20_baseline_audit/__init__.py": "fe0949755a594ddea5d98176dafc1d5bed85945069e9a2ed571764606931e3a4",
+    "experiments/round20_baseline_audit/claims.tsv": "6a81dd11fe5d73bb1910d0834aa684354dedcf631e014c5c93cbfdf0ba7bc73f",
+    "experiments/round20_baseline_audit/core.py": "bfbeb5a72ff882bc1c75473ab9a8836c584f7452ed6000d7dbaab61b89679936",
+    "experiments/round20_baseline_audit/notes.md": "06d9de0f76350dda3faba6ae016f529267506a6f1974a24172762f2ddb55c3a3",
+    "experiments/round20_baseline_audit/run_all.py": "aa5d95178a3c64d8f11242af049daef33cc1ccf68e11fe63f3fd7b262fa13296",
+    "experiments/round20_baseline_audit/sections.py": "0cf8dd9cbfab718840290a649a14eb7b439a38e45ce734a563113d0c3b3341c0",
+    "tests/test_round20_baseline_audit.py": "39736c39de2651d327396f6cdf63a13beb595b99f721942fff51104ebd44e385"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round20_baseline_audit.py",
+  "test_file": "tests/test_round20_baseline_audit.py",
+  "verdict_count": 12
+}

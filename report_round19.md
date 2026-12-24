@@ -12,7 +12,7 @@ Finite deterministic acyclic message networks with finite input set `X`, determi
 |---|---|---|
 | `round19_foundation` | R19FND-01..12 / 24 | local quotient-factorization `⋂ker(m_i)⊆ker(m_e)`, global fixed-DAG realization equivalence, meet propagation, capacity lattice CSP, exact solver `7,425` calls, 15 brute-force-checked instances, 8 realization + 7 infeasibility certificates, minimal infeasible examples |
 | `round19_distinctions` | R19DIST-01..13 / 25 | continuation equivalence and quotient `D_E(A)=X/~_A`, universal minimality, finite separating subfamily, adaptive closure, DFA/communication/matroid/causal-cut censuses, non-canonicity/failure catalogue |
-| `round19_gap` | R19GAP-01..12 / 16 | five valid relaxations R1/R3/R2/R4/R4*, chain/tree/diamond exactness, 512-network census, minimal 3-edge counterexample (`Delta=1` bit), `G*` realizable `2916=2·3^6` vs sharp local `1458`, additivity `Delta(tG*)=t` |
+| `round19_gap` | R19GAP-01..16 / 16 | relaxations R1/R3/R2/R4/R4*/R4c, chain/tree/diamond exactness, 512-network census, minimal 3-edge counterexample (`Delta=1` bit), corrected `G*` `2048` profile `(2,2,2,4,4,4,4)` vs R4* `1458` (diagnostic `log2(1024/729)`), collision bound `R4c=2048` closing combined gap, exact product additivity, labeled distinct-only `2916` historical variant |
 | `round19_algebra` | R19ALG-01..09 / 13 | linear kernel/rowspace dictionary, partition-to-rank losses, AND non-coset, 8-point Ingleton `2592>2500`, field-dependent `U_{2,4}`, CA transfer-ring/flattening recovery |
 | `round19_resource` | R19RES-01..09 / 10 | 13 exact resource fields, cut/path bounds, BASE star normal form/q-only region, serial/product/direct-sum/shared-prefix/broadcast/amortization laws, locality tradeoffs |
 | `round19_ca_recovery` | R19CA-01..13 / 14 | exact CA/transducer embedding, Rule-150 matched spectra/intrinsic costs, `D_1(S^sP_n^j)=j+min(s,n-s)`, `D_1(Q_n)=ord(P_n)-1`, cone attainment `n=5`/`2^A`, product-box `3dN` communication forcing depth `d` vs propagation 1, open `sup ord(P_m)/m` |
@@ -26,6 +26,21 @@ Finite deterministic acyclic message networks with finite input set `X`, determi
 - `round19_manuscript_audit` (R19MANA-01..15): 9/9 checks; historical 15 discrepancies (1 high D01, 7 moderate D02–D08, 7 low D09–D15) with remediation verified; all 19 theorem/proposition blocks carry proof/QED and Tier tags; numeric cross-check 64/64, spot checks exact.
 
 **Coordinator remediation applied and preserved:** audit-lane citations; Zhang–Yeung DOI `10.1109/18.681320`; `0/4` one-state controllers (not `0/256`); AND two-class/[1,3] wording; exact 13 resource-field list; Theorem 7.1 active-coordinate strictness; split Theorem 7.2 proof/QED; bibliography custody/lane pointers; explicit Tier tags; finite-interface subtitle/abstract; repo-relative manifest keys; normalized R19GAP statuses; R19ALG-05 subset labels; certificate wording. All historical discrepancy/verdict ledgers remain intact.
+
+## Baseline repair addendum (Round 20)
+
+Independent multiset enumeration with replacement over all 15 partitions (116,280
+multisets, constants allowed) gives `G*` optimum `2048=2^3·4^4`, not `2916`: the
+witness `0011,0101,0110,0123,0123,0123,0123` has all pairwise meets discrete and
+product 2048.  Distinct-only `2916` is retained solely as a labeled historical
+variant.  R4* remains 1458; exact R4*-only diagnostic log-gap is
+`log2(2048/1458)=log2(1024/729)` (~0.4902 bits; distinct from ceiling-bit sums),
+and the collision bound `a(1..4)=(6,2,1,0)`, `sum a<=6`, `(prod)^2>=2^22` gives
+`R4c=2048`, closing the combined bound on `G*` and all 22 declared pairwise rows.
+Product additivity of `C_realizable` remains proved, giving `Delta_combined=0`.
+Refuted old claims and arithmetic typo `2916=2·3^6` are preserved in
+`experiments/round19_gap/historical_ledger.md`; core and manuscript audits were
+updated.
 
 ## Manuscript
 

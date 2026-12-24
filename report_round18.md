@@ -36,17 +36,24 @@ of every research wave. Key verified advances:
    `round18_coherent_obstruction` gives exact witness targets
    `4,13,46,163,582,2076,7415,26483` (least `r` with `16^n r^3 > 729^n`)
    and proves target 13 impossible at n=2 for `T_pauli^2` via
-   `Q(T_pauli^2)<=12<13`; `T_trivial^2` stays in `[6,16]` with target 13
-   open. `round18_coherent_algebra` supplies a self-contained quadratic
-   subrank bound `Q(b,a,c)<=(a+1)bc/(b+c)` (confirmed by wave2 audit modulo
-   a Zariski generic-basis lemma, unrefereed Hexagon origin) giving
+   `Q(T_pauli^2)<=12<13`. `round18_coherent_algebra` supplies a self-contained
+   quadratic subrank bound `Q(b,a,c)<=(a+1)bc/(b+c)` (confirmed by wave2 audit
+   modulo a Zariski generic-basis lemma, unrefereed Hexagon origin) giving
    `Q(M_2)=2`, `Q(M_3)=6`, `Q(M_4)=9` and Pauli obstructions at n=1..5
-   (n=6 open: 2079 vs 2076); `T_trivial` n>=2 remains open. The wave1-coherent
-   construction's Theorem 1 forward lemma was refuted by an exact
-   `Mat_2⊗Mat_2` counterexample, and its proposed `Q(T_omega)<=N/2` is
-   explicitly OPEN; all dependent upper bounds were removed from promoted
-   claims by post-audit remediation. No coherent improvement over the
-   monomial rate is proved or refuted; `Q~` remains in `[9/2^{4/3},4]`.
+   (n=6 open: 2079 vs 2076). Later `round18_coherent_n6` proves the new
+   crossing-cut Sylvester bound `2r^2-r<=N^2`, giving `T_trivial` upper
+   bounds `3,11,45,181,724,2896,11585,46341` for n=1..8: targets 13 and 46
+   at n=2,3 are now also impossible (`Q(T_trivial^2)<=11<13`,
+   `Q(T_trivial^3)<=45<46`), while n=4..8 remain open. `round18_coherent_group_algebra`
+   adds the Fourier/character bound `Q(T_trivial^{⊗n})<=4^n-2` (char != 2);
+   `round18_coherent_n2_exact` proves `[6,15]`/`[6,9]` brackets and diagonal
+   output-slice no-gos; `round18_mm_rank_sandwich` sharpens `Q(M_5)` to
+   `[12,14]`. The wave1-coherent construction's Theorem 1 forward lemma was
+   refuted by an exact `Mat_2⊗Mat_2` counterexample, and its proposed
+   `Q(T_omega)<=N/2` is explicitly OPEN; all dependent upper bounds were
+   removed from promoted claims by post-audit remediation. No coherent
+   improvement over the monomial rate is proved or refuted; `Q~` remains in
+   `[9/2^{4/3},4]`.
 4. **Algebraic separation classifications and obstructions.**
    `round18_algebraic_sep` classifies four-party group-basis tensors
    `T_{G,alpha}=sum alpha(a,b)|a,b,ab,(ab)^{-1}>` (all balanced, concise,
@@ -116,7 +123,29 @@ of every research wave. Key verified advances:
    `round18_heterodox2/3` confirm `Q(T_pauli)=Q(M_2)=2`, resolve the `Q(M_2)`
    literature conflict, find the GF(4) OA bug, critique CA layout/gauge and
    definitional content, and redirect toward moment polytopes/asymptotic
-   restriction. No priority or completed-theory claim is made.
+   restriction. `round18_algebraic_restriction` refutes the sibling balanced
+   1-uniform rigidity lemma by exact GHZ_3/GHZ_4 nonunitary invertible
+   stabilizers, repairs matched-pair non-GL/incomparability via the
+   slice-space determinant GL invariant plus full-rank singleton rigidity,
+   and records the exact determinant factor-pattern ledger. No priority or
+   completed-theory claim is made.
+8. **Wave-4/5/6 additions.** `round18_moment_asymptotic` proves the
+   determination hierarchy, nonadditivity of orbit-suprema (`W_3` joint
+   `27/4<8`), flat-maximality of all-cuts-flat profiles, and the exact PT/
+   rank ledger; `round18_algebraic_asymptotic` proves exact
+   `Q~(A_{G,alpha})=|G|`, `R~(A_{G,alpha})=sum n_i^omega`, and the
+   asymptotic criterion `<d>_3 <~ A` reverse iff `omega=2` or all blocks size
+   1; `round18_mm_decouple` gives the Wedderburn reduction and Alt3 template;
+   `round18_spectral_exotic2` and `round18_spectral_monotones2` provide
+   exact Koszul/commutator/111 data and rank-vector/support-only/full-partition
+   no-gos with no new spectral point; `round18_ca_general` proves cyclic
+   unit duality `tau(p)=rev(p^{-1})`, layout-minimized radii
+   `rho_circ(P_n)=1` vs `floor((n-1)/3)`, shared-layout no-go and repeated-
+   execution collapse; `round18_ca_analytic` supplies the intrinsic
+   `Aff(Z_n)` cost calculus, s-window inverse theorem, range-0/1
+   classification, uncertainty relation, and non-subadditivity certificates;
+   `round18_source_novelty`/`round18_manuscript_audit`/`round18_heterodox4`
+   audit primary sources, certificates, counts and stale artifacts.
 
 ## 2. Independent audit ledger
 
@@ -132,6 +161,9 @@ of every research wave. Key verified advances:
 | `round18_heterodox` | 22/22 pass | 23 verdicts | 13 confirmed, 7 qualified, 2 reframed, 1 counterexample, 0 target refuted |
 | `round18_heterodox2` | 13/13 pass | 22 entries | 14 confirmed, 6 qualified, 1 refuted (R18COMP-18 OA balance), 1 open |
 | `round18_heterodox3` | 12/12 pass | 33 entries | 18 confirmed, 8 qualified, 4 reframed, 3 refuted |
+| `round18_heterodox4` | 12/12 pass | 17 claims | post-audit remediation verified; historical residual findings preserved |
+| `round18_manuscript_audit` | 17/17 pass | 20 entries | 10 confirmed, 10 qualified; 17 discrepancies |
+| `round18_source_novelty` | 15/15 pass | 17 verdicts | 12 version/theorem clashes, bounded provenance |
 
 All audit discrepancies were reconciled in target lanes or preserved as
 historical refuted/qualified verdicts; post-audit target corrections include
@@ -143,14 +175,17 @@ coherent-construction Theorem 1/2 honesty, and moment/spectral wording.
 
 - Exact coherent `Q~(T_trivial), Q~(T_pauli)` in `[9/2^{4/3},4]`, equality
   of the two values, and whether coherent maps beat the monomial rate; exact
-  `Q(T_pauli^⊗n)` at n>=6 and `Q(T_trivial^⊗n)` at n>=2.
+  `Q(T_pauli^⊗n)` at n>=6 and `Q(T_trivial^⊗n)` at n>=4 (targets n=2,3 are
+  now obstructed by the crossing bound).
 - `omega>2`; exact `R~(U_3)>3`; exact `Q~` of OA±/twisted/K4-adjacent
   families; F~ multiplicativity/additivity and spectral status outside T_lq;
   exotic universal spectral points and moment-polytope determination of all
-  spectral points.
-- General-N fibers/rigidity in CA, layout-invariant causal costs, nonlinear
-  matched-spectrum separations beyond finite caps, and any geometric-price
-  separator for a balanced matched-B pair.
+  spectral points; `M(T_trivial)=M(T_pauli)`, `M(OA_plus)=M(OA_minus)`,
+  `M(Y_3)=M(U_3)`, `M(Delta_4)=M(M_2)` (conditional iff `omega>2`).
+- General-N fibers/rigidity in CA, layout-invariant intrinsic costs (s-window
+  and general-unit classifications, composition tradeoffs, nonlinear beyond
+  finite caps), and any geometric-price separator for a balanced matched-B
+  pair.
 - Source Euclidean `P_E` thresholds/value d=2..24; general higher-dimensional
   tensor geometry; priority/novelty of all constructions remains bounded.
 

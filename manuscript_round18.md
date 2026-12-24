@@ -159,7 +159,7 @@ linear independence of `U_1,U_2,U_3`. QED
 
 **Theorem 2.4.** Over `C` (also `Q`), `Q(T_pauli) = 2`.
 
-*Lower bound.* In the coordinate box `A={0,1}`, `B={0,2}`, `C=D={0,3}` the
+*Proof.* *Lower bound.* In the coordinate box `A={0,1}`, `B={0,2}`, `C=D={0,3}` the
 inside support terms are exactly `(0,0,0,0)` (coefficient `+1`) and
 `(1,2,3,3)` (coefficient `omega(1,2)=(-1)^{0}=+1`). The four projections have
 size two and form a matching; coordinate selection restricts `T_pauli` to
@@ -263,7 +263,7 @@ element unless zero; contradiction. QED
 
 **Theorem 3.2.** Over any field, `Q(M_2)=2`.
 
-*Lower bound.* Coordinate subsets `S_1=[0,1]`, `S_2=[0,3]`, `S_3=[0,2]`
+*Proof.* *Lower bound.* Coordinate subsets `S_1=[0,1]`, `S_2=[0,3]`, `S_3=[0,2]`
 select inside terms `(0,0,0)` and `(1,3,2)`, a size-2 matching; exact
 exhaustive `n=1` monomial search over 3375 box families gives maximum 2
 (16 maximizers).
@@ -597,13 +597,15 @@ connectedness; singleton rank equals local dimension, giving conciseness and
 balance. QED
 
 **Theorem 5.2 (exact rank/asymptotic rank; `round18_algebraic_sep`).** For
-every such tensor, `R = border-rank = R~ = d^2` over `C`. Support size gives
+every such tensor, `R = border-rank = R~ = d^2` over `C`.
+
+*Proof.* Support size gives
 the upper bound `d^2`; the crossing `{0,2}` flattening has rank `d^2` (and is
 a weighted permutation), giving lower bounds for rank/border/asymptotic rank.
 Tensor powers have support `d^{2n}` and crossing flattening a weighted
 permutation of rank `d^{2n}` by the same unique-reconstruction calculation;
 `R(T^{(x)n})=d^{2n}` and `R~=lim (d^{2n})^{1/n}=d^2`. Thus the 4-party
-group-basis family cannot give a rank or asymptotic-rank separation.
+group-basis family cannot give a rank or asymptotic-rank separation. QED
 
 **Twisted algebras and cocycles.** For normalized 2-cocycles the twisted group
 algebra `C^alpha[G]` has basis `u_g u_h = alpha(g,h)u_{gh}`; over `C` it is
@@ -623,12 +625,15 @@ trivial, 8 Pauli); the 8 `+-1` sign-gauge classes are finer than LU.
 **Theorem 5.3 (partial-transpose rank; `round18_algebraic_sep`).** For finite
 abelian `G` of order `d` and any unit-modulus 2-cocycle,
 `rank(rho_{01}^{T_1}) = d^2/|R| = d * d_alg^2`, where `d_alg=sqrt(d/|R|)`.
-Each of the `d` blocks indexed by `r=b-a` is a character matrix of the
+
+*Proof.* Each of the `d` blocks indexed by `r=b-a` is a character matrix of the
 nondegenerate alternating bicharacter on `G/R`, satisfying `K K^* =
 (d/|R|) I`; `d` blocks give rank `d(d/|R|)=d^2/|R|`. Exact full-matrix
 checks for `d<=8`, exact block ranks for `d=9,16` give e.g. PT ranks 4 for
 `T_trivial`, 16 for `T_pauli`, 32 for `F_2^3` `k=1`, 256 for `F_2^4` `k=2`,
-81 for nondegenerate `Z_3^2`, 20 for `D_4/Q_8`. Eleven matched-profile pairs
+81 for nondegenerate `Z_3^2`, 20 for `D_4/Q_8`. QED
+
+Eleven matched-profile pairs
 with different PT ranks are non-LU (PT rank is LU-invariant); e.g. `C_4`
 trivial (4) vs `F_2^2` Pauli (16), `F_2^3` trivial (8) vs `k=1` (32),
 `F_2^4` classes (16,64,256), `Z_3^2` (9 vs81). The sibling balanced
@@ -1102,6 +1107,36 @@ for `s in {3,5,7}`, `n<=40`, 0 failures. Intrinsic depth (1 for every
 non-identity tensor), spacetime volume `n` and depth-1 peak memory `0` still
 tie; the separations live in range/area, communication volume, range-capped
 depth and streaming memory, and no `B(T)` function witnesses them.
+
+### 6.6 Generalized (2h+1)-balanced ball family and layout-invariant cost vectors (`round18_ca_process2`)
+
+For `h>=1`, `d=2h+1`, `n=dk+r` (`r in {h,h+1}`), let
+`B_h=sum_{a=-h}^{h} S^a` in `GF(2)[S]/(S^n+1)`. Then `B_h` is a unit iff
+`gcd(d,n)=1`, and its inverse is the residue-class polynomial
+`B_h^{-1}=D_k(S^d)` with support sizes `2h+1` vs `2k+1` (Rule 150 is
+`h=1`; `B_h=Q` only at `(h,k,n)=(1,1,4)`). Under the `Aff(Z_n)`-minimized
+(intrinsic) layout-invariant coordinates the pair has exact cost vector
+
+```
+rho_circ : h vs k,       support : 2h+1 vs 2k+1,
+span_circ: 2h vs 2k,     q_circ  : 2^{2h} vs 2^{2k},
+A_circ  : h vs k,        Omega_circ: n d vs n(2k+1).
+```
+
+Thus for fixed `d` (or fixed `h`) the radius/support/communication ratios
+diverge linearly and streaming memory exponentially in `k`/`h`, recovering
+and extending the Rule-150 layout-robust separation to all odd `d=2h+1`.
+Certificates: 156 family rows (`h=1..5`, `k=1..12`, plus Rule-150
+`k=13..30`), 236 unit-criterion checks, 82,554 exhaustive canonical-cut
+duality checks at `n in {4,5,7,8}` (0 mismatches), 30 shared-layout rows
+(`h=1` gap 0/1; `h=2,n=12` shared minimum gap 3), 217 fixed-layout,
+144 Frobenius and 72 inverse-power repeated-execution checks, 39 composition
+rows plus exact non-subadditivity witnesses (`rho_circ` `n=7`: `1+1<3`;
+`span_circ` `n=8`: `2+2<7`), and unit census `n<=12`: 3,457 units, 361
+`tau`-fixed pairs, 1,548 distinct pairs, 0 failures. The shared-layout
+no-go and the independent-minimization non-subadditivity show that the
+separation is intrinsic to the declared layout-minimized coordinates, not
+a static-spectrum or single-coordinate artifact.
 
 ---
 

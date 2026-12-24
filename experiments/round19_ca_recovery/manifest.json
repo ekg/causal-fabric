@@ -1,0 +1,113 @@
+{
+  "all_checks_passed": true,
+  "check_count": 10,
+  "checks_passed": 10,
+  "claim_count": 13,
+  "command": "python3 -m experiments.round19_ca_recovery.run_all",
+  "evidence_type": "exact GF(2) cyclic bit-mask algebra, exact integer graph-code ranks, exact integer Gram matrices and rational ranks, exact Myhill-Nerode partition refinement and suffix profiles, exact integer box DP and finite group BFS, analytic all-n proofs and primary-source provenance",
+  "lane": "round19_ca_recovery",
+  "notes": "Round-19 embedding and recovery of Round-18 cellular-spacetime results in the finite spacetime-network model: exact network dictionary (partitions, local meet compatibility, causal cones, depth/communication/intrinsic costs), recovered Rule-150 inverse/matched-spectra/intrinsic theorems, recovered d-box product factorisation and streaming suffix-profile memory, and new exact attainability-vs-factorisation and communication-constrained depth-to-propagation theorems.",
+  "notes_file": "notes.md",
+  "owner": "round19-ca-recovery",
+  "parameters": {
+    "caps": {
+      "box_depth_d": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "box_dp_d": [
+        2,
+        3
+      ],
+      "box_dp_radius_max": 2,
+      "gram_spot_min_side": 2,
+      "intrinsic_n_max": 60,
+      "note": "bounded exact scans certify only the declared finite caps; all-n statements R19CA-02..09 are proved analytically in notes.md",
+      "order_multiply_cap": 500000,
+      "order_n_max": 43,
+      "partitioned_closure_n": [
+        4,
+        6,
+        8
+      ],
+      "product_tori_2d": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "q_class_a_W_max": 4,
+      "q_profile_W3_stride": 37,
+      "q_profile_exhaustive_W_max": 2,
+      "q_profile_past_width1": 16,
+      "q_rule150_n": [
+        5,
+        7,
+        8
+      ],
+      "q_threshold_W_max": 5,
+      "rule150_formula_n_max": 60,
+      "rule150_formula_n_min": 4,
+      "spectrum_exhaustive_n": [
+        5,
+        7
+      ]
+    },
+    "exact_arithmetic": "Python int, GF(2) bit masks, fractions.Fraction, exact integer matrices; no floats, no RNG, no clock, no third-party package, no sibling-lane imports",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_lane_import": true,
+    "no_wall_clock": true,
+    "source_fetch_response_ids": [
+      "my1j1dv69c82dd",
+      "my1j1d2g273gnc"
+    ],
+    "theorems": {
+      "R19CA-01": "Declared unified model conventions and provenances",
+      "R19CA-02": "Exact embedding of cyclic layered CA presentations in model N",
+      "R19CA-03": "Embedding of d-dimensional product boxes and axis factorisation",
+      "R19CA-04": "Embedding of streaming transducers and suffix-profile memory",
+      "R19CA-05": "Recovered Rule-150 inverse, matched spectra and intrinsic costs",
+      "R19CA-06": "Recovered intrinsic coordinates rho_circ / R_tw and uncertainty",
+      "R19CA-07": "General causal-cone lower bound in model N and CA strata",
+      "R19CA-08": "Attainability versus algebraic factorisation in binary translation-invariant reversible linear radius-one CA",
+      "R19CA-09": "Communication-constrained product-box force: unbounded depth-to-propagation ratio",
+      "R19CA-10": "Nonlinear and partitioned regime scopes",
+      "R19CA-11": "Obstruction, open-problem and non-claim register",
+      "R19CA-12": "Primary provenance and exact caveats",
+      "R19CA-13": "Certificates, determinism and reproducibility"
+    },
+    "web_search_startup_response_ids": [
+      "my1iyk3lb7m3sz"
+    ]
+  },
+  "prefix": "R19CA-",
+  "results_bytes": 75096,
+  "results_file": "data/results.json",
+  "results_sha256": "789913f45cf4d9af452b3fb2e681fe0c079e379c8338117a315a2894426e7eee",
+  "round": 19,
+  "source_sha256": {
+    "experiments/round19_ca_recovery/__init__.py": "d3be253195cee18bda8df4fea37b5cd7caaeac7a95a9d765d83e5416fb81cdaa",
+    "experiments/round19_ca_recovery/claims.tsv": "56f66dd899c4ee33095187bdfdae4f9a4e33f980fd66b403314571ed5d0bcc58",
+    "experiments/round19_ca_recovery/core.py": "6e003f28e66515e6675924ed823cadc304e2e61e03ccae387575657b5cdafff6",
+    "experiments/round19_ca_recovery/notes.md": "427c745617859610ae861758cf7d65bc30121a73e772988c92e0dee7ad5b8850",
+    "experiments/round19_ca_recovery/run_all.py": "128668fcbe4d522eb2678122a022427d944e54e147e94cd079de833469abe64b",
+    "experiments/round19_ca_recovery/sections.py": "06dfcd6ca08e1360ec9f12a3ee332e6e9097cc19a402f23d55c2b48da076b613",
+    "tests/test_round19_ca_recovery.py": "8f82f207b35c2753935812cab0403e5220a3ad887aa50b378569d0dc790c99c8"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round19_ca_recovery.py"
+}

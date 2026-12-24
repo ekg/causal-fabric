@@ -1,0 +1,4803 @@
+{
+  "checks": {
+    "asymptotic_equivalence_criterion": {
+      "flags": {
+        "all_one_way_restrictions_hold": true,
+        "order8_chain_consistent": true
+      },
+      "key_equivalence": "For a finite group G whose twisted algebra has at least one block M_n with n>=2, the pair (A_{G,alpha}, <|G|>_3) of connected balanced matched-spectrum tensors has distinct asymptotic restriction classes if and only if omega>2; if omega=2 they are asymptotically equivalent.  Whether omega>2 is open.",
+      "omega_eq_2_collapse": {
+        "statement": "If omega=2 then for every finite group G and every normalised unit-modulus 2-cocycle alpha, every spectral point xi satisfies xi(A_{G,alpha})=|G|=xi(<|G|>_3), so A_{G,alpha} and <|G|>_3 are asymptotically equivalent.",
+        "status": "proved_conditional_on_omega_eq_2",
+        "uses": [
+          "Q~(MM_m)=m^2 and R~(MM_m)=m^omega (Strassen 1987/1988; WZ25)",
+          "omega=2 gives R~=Q~, so all spectral points equal m^2 on each block",
+          "Strassen duality Theorem 3.22 (CVZ Theorem 1.1)"
+        ]
+      },
+      "order8_chain": {
+        "Q_tilde_values": [
+          8,
+          8,
+          8
+        ],
+        "R_tilde_expressions": [
+          "8",
+          "4+2^omega",
+          "2*2^omega"
+        ],
+        "all_reverse_directions_equivalent_to_omega_eq_2": true,
+        "chain": [
+          "C^8",
+          "C^4+M_2",
+          "M_2^{oplus 2}"
+        ],
+        "distinct_classes_if_omega_gt_2": true,
+        "omega_eq_2_behaviour": "all three asymptotically equivalent to <8>_3",
+        "omega_gt_2_behaviour": "strictly totally ordered, three distinct asymptotic classes, distinct R~",
+        "reverse_equivalences": [
+          "C^4+M_2 <~ C^8 requires 4+R~(M_2) <= 8, i.e. 2^omega <= 4, i.e. omega=2",
+          "M_2^{oplus 2} <~ C^8 requires 2*R~(M_2) <= 8, i.e. omega=2",
+          "M_2^{oplus 2} <~ C^4+M_2 requires 2*R~(M_2) <= 4+R~(M_2), i.e. omega=2"
+        ],
+        "single_copy_ranks": [
+          8,
+          11,
+          14
+        ],
+        "unconditional_asymptotic_restrictions": [
+          "C^8 <~ C^4+M_2",
+          "C^4+M_2 <~ M_2^{oplus 2}"
+        ],
+        "unconditional_reason": "xi(M_2)>=Q~(M_2)=4; hence 8 <= 4+xi(M_2) <= 2*xi(M_2) for every spectral point xi"
+      },
+      "passed": true,
+      "per_algebra_rows": [
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "collapse_at_omega_eq_2": true,
+          "dim": 4,
+          "key": "alg_F2_2_trivial",
+          "noncommutative_block": false,
+          "one_way_reason": "for every spectral point xi, xi(A)=sum_i xi(MM_{d_i}) >= sum_i Q~(MM_{d_i}) = sum_i d_i^2 = dim = xi(<dim>_3)",
+          "one_way_trivial_asymptotically_restricted_by_A": true,
+          "reverse_direction_holds_always_if_all_blocks_size1": true,
+          "reverse_direction_holds_iff_omega_eq_2_if_noncommutative": false,
+          "status": "proved_implication_conditional_on_open_omega",
+          "strict_separation_from_trivial_if_omega_gt_2": false
+        },
+        {
+          "blocks": [
+            2
+          ],
+          "collapse_at_omega_eq_2": true,
+          "dim": 4,
+          "key": "alg_F2_2_pauli",
+          "noncommutative_block": true,
+          "one_way_reason": "for every spectral point xi, xi(A)=sum_i xi(MM_{d_i}) >= sum_i Q~(MM_{d_i}) = sum_i d_i^2 = dim = xi(<dim>_3)",
+          "one_way_trivial_asymptotically_restricted_by_A": true,
+          "reverse_direction_holds_always_if_all_blocks_size1": false,
+          "reverse_direction_holds_iff_omega_eq_2_if_noncommutative": true,
+          "status": "proved_implication_conditional_on_open_omega",
+          "strict_separation_from_trivial_if_omega_gt_2": true
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "collapse_at_omega_eq_2": true,
+          "dim": 8,
+          "key": "alg_F2_3_trivial",
+          "noncommutative_block": false,
+          "one_way_reason": "for every spectral point xi, xi(A)=sum_i xi(MM_{d_i}) >= sum_i Q~(MM_{d_i}) = sum_i d_i^2 = dim = xi(<dim>_3)",
+          "one_way_trivial_asymptotically_restricted_by_A": true,
+          "reverse_direction_holds_always_if_all_blocks_size1": true,
+          "reverse_direction_holds_iff_omega_eq_2_if_noncommutative": false,
+          "status": "proved_implication_conditional_on_open_omega",
+          "strict_separation_from_trivial_if_omega_gt_2": false
+        },
+        {
+          "blocks": [
+            2,
+            2
+          ],
+          "collapse_at_omega_eq_2": true,
+          "dim": 8,
+          "key": "alg_F2_3_k1",
+          "noncommutative_block": true,
+          "one_way_reason": "for every spectral point xi, xi(A)=sum_i xi(MM_{d_i}) >= sum_i Q~(MM_{d_i}) = sum_i d_i^2 = dim = xi(<dim>_3)",
+          "one_way_trivial_asymptotically_restricted_by_A": true,
+          "reverse_direction_holds_always_if_all_blocks_size1": false,
+          "reverse_direction_holds_iff_omega_eq_2_if_noncommutative": true,
+          "status": "proved_implication_conditional_on_open_omega",
+          "strict_separation_from_trivial_if_omega_gt_2": true
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "collapse_at_omega_eq_2": true,
+          "dim": 8,
+          "key": "alg_D4_trivial",
+          "noncommutative_block": true,
+          "one_way_reason": "for every spectral point xi, xi(A)=sum_i xi(MM_{d_i}) >= sum_i Q~(MM_{d_i}) = sum_i d_i^2 = dim = xi(<dim>_3)",
+          "one_way_trivial_asymptotically_restricted_by_A": true,
+          "reverse_direction_holds_always_if_all_blocks_size1": false,
+          "reverse_direction_holds_iff_omega_eq_2_if_noncommutative": true,
+          "status": "proved_implication_conditional_on_open_omega",
+          "strict_separation_from_trivial_if_omega_gt_2": true
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "collapse_at_omega_eq_2": true,
+          "dim": 16,
+          "key": "alg_F2_4_trivial",
+          "noncommutative_block": false,
+          "one_way_reason": "for every spectral point xi, xi(A)=sum_i xi(MM_{d_i}) >= sum_i Q~(MM_{d_i}) = sum_i d_i^2 = dim = xi(<dim>_3)",
+          "one_way_trivial_asymptotically_restricted_by_A": true,
+          "reverse_direction_holds_always_if_all_blocks_size1": true,
+          "reverse_direction_holds_iff_omega_eq_2_if_noncommutative": false,
+          "status": "proved_implication_conditional_on_open_omega",
+          "strict_separation_from_trivial_if_omega_gt_2": false
+        },
+        {
+          "blocks": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "collapse_at_omega_eq_2": true,
+          "dim": 16,
+          "key": "alg_F2_4_k1",
+          "noncommutative_block": true,
+          "one_way_reason": "for every spectral point xi, xi(A)=sum_i xi(MM_{d_i}) >= sum_i Q~(MM_{d_i}) = sum_i d_i^2 = dim = xi(<dim>_3)",
+          "one_way_trivial_asymptotically_restricted_by_A": true,
+          "reverse_direction_holds_always_if_all_blocks_size1": false,
+          "reverse_direction_holds_iff_omega_eq_2_if_noncommutative": true,
+          "status": "proved_implication_conditional_on_open_omega",
+          "strict_separation_from_trivial_if_omega_gt_2": true
+        },
+        {
+          "blocks": [
+            4
+          ],
+          "collapse_at_omega_eq_2": true,
+          "dim": 16,
+          "key": "alg_F2_4_k2",
+          "noncommutative_block": true,
+          "one_way_reason": "for every spectral point xi, xi(A)=sum_i xi(MM_{d_i}) >= sum_i Q~(MM_{d_i}) = sum_i d_i^2 = dim = xi(<dim>_3)",
+          "one_way_trivial_asymptotically_restricted_by_A": true,
+          "reverse_direction_holds_always_if_all_blocks_size1": false,
+          "reverse_direction_holds_iff_omega_eq_2_if_noncommutative": true,
+          "status": "proved_implication_conditional_on_open_omega",
+          "strict_separation_from_trivial_if_omega_gt_2": true
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "collapse_at_omega_eq_2": true,
+          "dim": 9,
+          "key": "alg_Z3_2_trivial",
+          "noncommutative_block": false,
+          "one_way_reason": "for every spectral point xi, xi(A)=sum_i xi(MM_{d_i}) >= sum_i Q~(MM_{d_i}) = sum_i d_i^2 = dim = xi(<dim>_3)",
+          "one_way_trivial_asymptotically_restricted_by_A": true,
+          "reverse_direction_holds_always_if_all_blocks_size1": true,
+          "reverse_direction_holds_iff_omega_eq_2_if_noncommutative": false,
+          "status": "proved_implication_conditional_on_open_omega",
+          "strict_separation_from_trivial_if_omega_gt_2": false
+        },
+        {
+          "blocks": [
+            3
+          ],
+          "collapse_at_omega_eq_2": true,
+          "dim": 9,
+          "key": "alg_Z3_2_nondeg",
+          "noncommutative_block": true,
+          "one_way_reason": "for every spectral point xi, xi(A)=sum_i xi(MM_{d_i}) >= sum_i Q~(MM_{d_i}) = sum_i d_i^2 = dim = xi(<dim>_3)",
+          "one_way_trivial_asymptotically_restricted_by_A": true,
+          "reverse_direction_holds_always_if_all_blocks_size1": false,
+          "reverse_direction_holds_iff_omega_eq_2_if_noncommutative": true,
+          "status": "proved_implication_conditional_on_open_omega",
+          "strict_separation_from_trivial_if_omega_gt_2": true
+        }
+      ]
+    },
+    "exact_asymptotic_rank_and_omega": {
+      "comparisons": [
+        {
+          "blocks_left": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "blocks_right": [
+            2
+          ],
+          "expected_at_omega_eq_2": 0,
+          "expected_omega_gt_2": -1,
+          "matches": true,
+          "name": "C4_vs_M2_order4",
+          "omega_eq_2_comparison": 0,
+          "omega_gt_2_comparison": -1
+        },
+        {
+          "blocks_left": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "blocks_right": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "expected_at_omega_eq_2": 0,
+          "expected_omega_gt_2": -1,
+          "matches": true,
+          "name": "C8_vs_C4M2_order8",
+          "omega_eq_2_comparison": 0,
+          "omega_gt_2_comparison": -1
+        },
+        {
+          "blocks_left": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "blocks_right": [
+            2,
+            2
+          ],
+          "expected_at_omega_eq_2": 0,
+          "expected_omega_gt_2": -1,
+          "matches": true,
+          "name": "C4M2_vs_M2sq_order8",
+          "omega_eq_2_comparison": 0,
+          "omega_gt_2_comparison": -1
+        },
+        {
+          "blocks_left": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "blocks_right": [
+            2,
+            2
+          ],
+          "expected_at_omega_eq_2": 0,
+          "expected_omega_gt_2": -1,
+          "matches": true,
+          "name": "C8_vs_M2sq_order8",
+          "omega_eq_2_comparison": 0,
+          "omega_gt_2_comparison": -1
+        },
+        {
+          "blocks_left": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "blocks_right": [
+            3
+          ],
+          "expected_at_omega_eq_2": 0,
+          "expected_omega_gt_2": -1,
+          "matches": true,
+          "name": "C9_vs_M3_order9",
+          "omega_eq_2_comparison": 0,
+          "omega_gt_2_comparison": -1
+        },
+        {
+          "blocks_left": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "blocks_right": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "expected_at_omega_eq_2": 0,
+          "expected_omega_gt_2": -1,
+          "matches": true,
+          "name": "C16_vs_M2four_order16",
+          "omega_eq_2_comparison": 0,
+          "omega_gt_2_comparison": -1
+        },
+        {
+          "blocks_left": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "blocks_right": [
+            4
+          ],
+          "expected_at_omega_eq_2": 0,
+          "expected_omega_gt_2": -1,
+          "matches": true,
+          "name": "C16_vs_M4_order16",
+          "omega_eq_2_comparison": 0,
+          "omega_gt_2_comparison": -1
+        }
+      ],
+      "flags": {
+        "all_R_tilde_forms_and_omega_comparisons_match": true
+      },
+      "passed": true,
+      "rows": [
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "dim": 4,
+          "expected_expression": "4",
+          "expression": "4",
+          "key": "alg_F2_2_trivial",
+          "matches_expected": true,
+          "status": "proved",
+          "strictly_greater_than_dim_if_omega_gt_2": false,
+          "value_at_omega_eq_2": 4,
+          "value_if_omega_gt_2_form": [
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            2
+          ],
+          "dim": 4,
+          "expected_expression": "2^omega",
+          "expression": "2^omega",
+          "key": "alg_F2_2_pauli",
+          "matches_expected": true,
+          "status": "proved",
+          "strictly_greater_than_dim_if_omega_gt_2": true,
+          "value_at_omega_eq_2": 4,
+          "value_if_omega_gt_2_form": [
+            {
+              "base": 2,
+              "exponent": "omega"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dim": 8,
+          "expected_expression": "8",
+          "expression": "8",
+          "key": "alg_F2_3_trivial",
+          "matches_expected": true,
+          "status": "proved",
+          "strictly_greater_than_dim_if_omega_gt_2": false,
+          "value_at_omega_eq_2": 8,
+          "value_if_omega_gt_2_form": [
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            2,
+            2
+          ],
+          "dim": 8,
+          "expected_expression": "2*2^omega",
+          "expression": "2*2^omega",
+          "key": "alg_F2_3_k1",
+          "matches_expected": true,
+          "status": "proved",
+          "strictly_greater_than_dim_if_omega_gt_2": true,
+          "value_at_omega_eq_2": 8,
+          "value_if_omega_gt_2_form": [
+            {
+              "base": 2,
+              "exponent": "omega"
+            },
+            {
+              "base": 2,
+              "exponent": "omega"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "dim": 8,
+          "expected_expression": "4+2^omega",
+          "expression": "4+2^omega",
+          "key": "alg_D4_trivial",
+          "matches_expected": true,
+          "status": "proved",
+          "strictly_greater_than_dim_if_omega_gt_2": true,
+          "value_at_omega_eq_2": 8,
+          "value_if_omega_gt_2_form": [
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 2,
+              "exponent": "omega"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dim": 16,
+          "expected_expression": "16",
+          "expression": "16",
+          "key": "alg_F2_4_trivial",
+          "matches_expected": true,
+          "status": "proved",
+          "strictly_greater_than_dim_if_omega_gt_2": false,
+          "value_at_omega_eq_2": 16,
+          "value_if_omega_gt_2_form": [
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "dim": 16,
+          "expected_expression": "4*2^omega",
+          "expression": "4*2^omega",
+          "key": "alg_F2_4_k1",
+          "matches_expected": true,
+          "status": "proved",
+          "strictly_greater_than_dim_if_omega_gt_2": true,
+          "value_at_omega_eq_2": 16,
+          "value_if_omega_gt_2_form": [
+            {
+              "base": 2,
+              "exponent": "omega"
+            },
+            {
+              "base": 2,
+              "exponent": "omega"
+            },
+            {
+              "base": 2,
+              "exponent": "omega"
+            },
+            {
+              "base": 2,
+              "exponent": "omega"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            4
+          ],
+          "dim": 16,
+          "expected_expression": "4^omega",
+          "expression": "4^omega",
+          "key": "alg_F2_4_k2",
+          "matches_expected": true,
+          "status": "proved",
+          "strictly_greater_than_dim_if_omega_gt_2": true,
+          "value_at_omega_eq_2": 16,
+          "value_if_omega_gt_2_form": [
+            {
+              "base": 4,
+              "exponent": "omega"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dim": 9,
+          "expected_expression": "9",
+          "expression": "9",
+          "key": "alg_Z3_2_trivial",
+          "matches_expected": true,
+          "status": "proved",
+          "strictly_greater_than_dim_if_omega_gt_2": false,
+          "value_at_omega_eq_2": 9,
+          "value_if_omega_gt_2_form": [
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            },
+            {
+              "base": 1,
+              "exponent": "omega"
+            }
+          ]
+        },
+        {
+          "blocks": [
+            3
+          ],
+          "dim": 9,
+          "expected_expression": "3^omega",
+          "expression": "3^omega",
+          "key": "alg_Z3_2_nondeg",
+          "matches_expected": true,
+          "status": "proved",
+          "strictly_greater_than_dim_if_omega_gt_2": true,
+          "value_at_omega_eq_2": 9,
+          "value_if_omega_gt_2_form": [
+            {
+              "base": 3,
+              "exponent": "omega"
+            }
+          ]
+        }
+      ],
+      "theorem_statement": "If C^alpha[G] = bigoplus_i M_{d_i}(C), then R~(A_{G,alpha}) = sum_i d_i^omega. For every declared group this is exact in terms of 2^omega, 3^omega, 4^omega; at omega=2 it equals |G|, and if any d_i>=2 and omega>2 it is strictly > |G|."
+    },
+    "exact_asymptotic_subrank": {
+      "flags": {
+        "all_Q_tilde_values_equal_dim": true
+      },
+      "passed": true,
+      "rows": [
+        {
+          "Q_tilde": 4,
+          "Q_tilde_matches_dim": true,
+          "blocks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "dim": 4,
+          "key": "alg_F2_2_trivial",
+          "proof_components": [
+            "Wedderburn GL equivalence to direct sum of MM_{d_i}",
+            "Q~(MM_m)=m^2 (Strassen 1987; WZ25 Theorem 4.22)",
+            "Q~ superadditivity under direct sum",
+            "all-cuts-flat profile [d,d,d] gives quantum functional upper bound d"
+          ],
+          "quantum_functional_upper_bound": 4,
+          "status": "proved",
+          "strassen_block_lower_sum": 4,
+          "sum_block_squares": 4
+        },
+        {
+          "Q_tilde": 4,
+          "Q_tilde_matches_dim": true,
+          "blocks": [
+            2
+          ],
+          "dim": 4,
+          "key": "alg_F2_2_pauli",
+          "proof_components": [
+            "Wedderburn GL equivalence to direct sum of MM_{d_i}",
+            "Q~(MM_m)=m^2 (Strassen 1987; WZ25 Theorem 4.22)",
+            "Q~ superadditivity under direct sum",
+            "all-cuts-flat profile [d,d,d] gives quantum functional upper bound d"
+          ],
+          "quantum_functional_upper_bound": 4,
+          "status": "proved",
+          "strassen_block_lower_sum": 4,
+          "sum_block_squares": 4
+        },
+        {
+          "Q_tilde": 8,
+          "Q_tilde_matches_dim": true,
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dim": 8,
+          "key": "alg_F2_3_trivial",
+          "proof_components": [
+            "Wedderburn GL equivalence to direct sum of MM_{d_i}",
+            "Q~(MM_m)=m^2 (Strassen 1987; WZ25 Theorem 4.22)",
+            "Q~ superadditivity under direct sum",
+            "all-cuts-flat profile [d,d,d] gives quantum functional upper bound d"
+          ],
+          "quantum_functional_upper_bound": 8,
+          "status": "proved",
+          "strassen_block_lower_sum": 8,
+          "sum_block_squares": 8
+        },
+        {
+          "Q_tilde": 8,
+          "Q_tilde_matches_dim": true,
+          "blocks": [
+            2,
+            2
+          ],
+          "dim": 8,
+          "key": "alg_F2_3_k1",
+          "proof_components": [
+            "Wedderburn GL equivalence to direct sum of MM_{d_i}",
+            "Q~(MM_m)=m^2 (Strassen 1987; WZ25 Theorem 4.22)",
+            "Q~ superadditivity under direct sum",
+            "all-cuts-flat profile [d,d,d] gives quantum functional upper bound d"
+          ],
+          "quantum_functional_upper_bound": 8,
+          "status": "proved",
+          "strassen_block_lower_sum": 8,
+          "sum_block_squares": 8
+        },
+        {
+          "Q_tilde": 8,
+          "Q_tilde_matches_dim": true,
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "dim": 8,
+          "key": "alg_D4_trivial",
+          "proof_components": [
+            "Wedderburn GL equivalence to direct sum of MM_{d_i}",
+            "Q~(MM_m)=m^2 (Strassen 1987; WZ25 Theorem 4.22)",
+            "Q~ superadditivity under direct sum",
+            "all-cuts-flat profile [d,d,d] gives quantum functional upper bound d"
+          ],
+          "quantum_functional_upper_bound": 8,
+          "status": "proved",
+          "strassen_block_lower_sum": 8,
+          "sum_block_squares": 8
+        },
+        {
+          "Q_tilde": 16,
+          "Q_tilde_matches_dim": true,
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dim": 16,
+          "key": "alg_F2_4_trivial",
+          "proof_components": [
+            "Wedderburn GL equivalence to direct sum of MM_{d_i}",
+            "Q~(MM_m)=m^2 (Strassen 1987; WZ25 Theorem 4.22)",
+            "Q~ superadditivity under direct sum",
+            "all-cuts-flat profile [d,d,d] gives quantum functional upper bound d"
+          ],
+          "quantum_functional_upper_bound": 16,
+          "status": "proved",
+          "strassen_block_lower_sum": 16,
+          "sum_block_squares": 16
+        },
+        {
+          "Q_tilde": 16,
+          "Q_tilde_matches_dim": true,
+          "blocks": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "dim": 16,
+          "key": "alg_F2_4_k1",
+          "proof_components": [
+            "Wedderburn GL equivalence to direct sum of MM_{d_i}",
+            "Q~(MM_m)=m^2 (Strassen 1987; WZ25 Theorem 4.22)",
+            "Q~ superadditivity under direct sum",
+            "all-cuts-flat profile [d,d,d] gives quantum functional upper bound d"
+          ],
+          "quantum_functional_upper_bound": 16,
+          "status": "proved",
+          "strassen_block_lower_sum": 16,
+          "sum_block_squares": 16
+        },
+        {
+          "Q_tilde": 16,
+          "Q_tilde_matches_dim": true,
+          "blocks": [
+            4
+          ],
+          "dim": 16,
+          "key": "alg_F2_4_k2",
+          "proof_components": [
+            "Wedderburn GL equivalence to direct sum of MM_{d_i}",
+            "Q~(MM_m)=m^2 (Strassen 1987; WZ25 Theorem 4.22)",
+            "Q~ superadditivity under direct sum",
+            "all-cuts-flat profile [d,d,d] gives quantum functional upper bound d"
+          ],
+          "quantum_functional_upper_bound": 16,
+          "status": "proved",
+          "strassen_block_lower_sum": 16,
+          "sum_block_squares": 16
+        },
+        {
+          "Q_tilde": 9,
+          "Q_tilde_matches_dim": true,
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dim": 9,
+          "key": "alg_Z3_2_trivial",
+          "proof_components": [
+            "Wedderburn GL equivalence to direct sum of MM_{d_i}",
+            "Q~(MM_m)=m^2 (Strassen 1987; WZ25 Theorem 4.22)",
+            "Q~ superadditivity under direct sum",
+            "all-cuts-flat profile [d,d,d] gives quantum functional upper bound d"
+          ],
+          "quantum_functional_upper_bound": 9,
+          "status": "proved",
+          "strassen_block_lower_sum": 9,
+          "sum_block_squares": 9
+        },
+        {
+          "Q_tilde": 9,
+          "Q_tilde_matches_dim": true,
+          "blocks": [
+            3
+          ],
+          "dim": 9,
+          "key": "alg_Z3_2_nondeg",
+          "proof_components": [
+            "Wedderburn GL equivalence to direct sum of MM_{d_i}",
+            "Q~(MM_m)=m^2 (Strassen 1987; WZ25 Theorem 4.22)",
+            "Q~ superadditivity under direct sum",
+            "all-cuts-flat profile [d,d,d] gives quantum functional upper bound d"
+          ],
+          "quantum_functional_upper_bound": 9,
+          "status": "proved",
+          "strassen_block_lower_sum": 9,
+          "sum_block_squares": 9
+        }
+      ],
+      "theorem_statement": "For every finite group G and normalised unit-modulus 2-cocycle alpha, Q~(A_{G,alpha}) = |G|. In particular asymptotic subrank is blind to G and alpha and to the noncommutative Wedderburn block structure."
+    },
+    "exact_single_copy_ranks": {
+      "alder_strassen_windows": {
+        "alg_D4_trivial": {
+          "alder_strassen_lower": 11,
+          "block_count_t": 5,
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "dim": 8,
+          "exact": true,
+          "expected": {
+            "exact": true,
+            "lower": 11,
+            "upper": 11
+          },
+          "key": "alg_D4_trivial",
+          "matches_expected": true,
+          "upper": 11
+        },
+        "alg_F2_2_pauli": {
+          "alder_strassen_lower": 7,
+          "block_count_t": 1,
+          "blocks": [
+            2
+          ],
+          "dim": 4,
+          "exact": true,
+          "expected": {
+            "exact": true,
+            "lower": 7,
+            "upper": 7
+          },
+          "key": "alg_F2_2_pauli",
+          "matches_expected": true,
+          "upper": 7
+        },
+        "alg_F2_2_trivial": {
+          "alder_strassen_lower": 4,
+          "block_count_t": 4,
+          "blocks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "dim": 4,
+          "exact": true,
+          "expected": {
+            "exact": true,
+            "lower": 4,
+            "upper": 4
+          },
+          "key": "alg_F2_2_trivial",
+          "matches_expected": true,
+          "upper": 4
+        },
+        "alg_F2_3_k1": {
+          "alder_strassen_lower": 14,
+          "block_count_t": 2,
+          "blocks": [
+            2,
+            2
+          ],
+          "dim": 8,
+          "exact": true,
+          "expected": {
+            "exact": true,
+            "lower": 14,
+            "upper": 14
+          },
+          "key": "alg_F2_3_k1",
+          "matches_expected": true,
+          "upper": 14
+        },
+        "alg_F2_3_trivial": {
+          "alder_strassen_lower": 8,
+          "block_count_t": 8,
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dim": 8,
+          "exact": true,
+          "expected": {
+            "exact": true,
+            "lower": 8,
+            "upper": 8
+          },
+          "key": "alg_F2_3_trivial",
+          "matches_expected": true,
+          "upper": 8
+        },
+        "alg_F2_4_k1": {
+          "alder_strassen_lower": 28,
+          "block_count_t": 4,
+          "blocks": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "dim": 16,
+          "exact": true,
+          "expected": {
+            "exact": true,
+            "lower": 28,
+            "upper": 28
+          },
+          "key": "alg_F2_4_k1",
+          "matches_expected": true,
+          "upper": 28
+        },
+        "alg_F2_4_k2": {
+          "alder_strassen_lower": 31,
+          "block_count_t": 1,
+          "blocks": [
+            4
+          ],
+          "dim": 16,
+          "exact": false,
+          "expected": {
+            "exact": false,
+            "lower": 31,
+            "upper": 49
+          },
+          "key": "alg_F2_4_k2",
+          "matches_expected": true,
+          "upper": 49
+        },
+        "alg_F2_4_trivial": {
+          "alder_strassen_lower": 16,
+          "block_count_t": 16,
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dim": 16,
+          "exact": true,
+          "expected": {
+            "exact": true,
+            "lower": 16,
+            "upper": 16
+          },
+          "key": "alg_F2_4_trivial",
+          "matches_expected": true,
+          "upper": 16
+        },
+        "alg_Z3_2_nondeg": {
+          "alder_strassen_lower": 17,
+          "block_count_t": 1,
+          "blocks": [
+            3
+          ],
+          "dim": 9,
+          "exact": false,
+          "expected": {
+            "exact": false,
+            "lower": 17,
+            "upper": 27
+          },
+          "key": "alg_Z3_2_nondeg",
+          "matches_expected": true,
+          "upper": 27
+        },
+        "alg_Z3_2_trivial": {
+          "alder_strassen_lower": 9,
+          "block_count_t": 9,
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dim": 9,
+          "exact": true,
+          "expected": {
+            "exact": true,
+            "lower": 9,
+            "upper": 9
+          },
+          "key": "alg_Z3_2_trivial",
+          "matches_expected": true,
+          "upper": 9
+        }
+      },
+      "family_rows": [
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "dim": 4,
+          "formula": "a+7b",
+          "name": "order4_C4",
+          "rank_exact": true,
+          "rank_exact_value": 4,
+          "rank_gap_over_dim": 0,
+          "rank_lower": 4,
+          "rank_upper": 4,
+          "strict_gap_over_dim": false
+        },
+        {
+          "blocks": [
+            2
+          ],
+          "dim": 4,
+          "formula": "a+7b",
+          "name": "order4_M2",
+          "rank_exact": true,
+          "rank_exact_value": 7,
+          "rank_gap_over_dim": 3,
+          "rank_lower": 7,
+          "rank_upper": 7,
+          "strict_gap_over_dim": true
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "dim": 8,
+          "formula": "a+7b",
+          "name": "order8_C8",
+          "rank_exact": true,
+          "rank_exact_value": 8,
+          "rank_gap_over_dim": 0,
+          "rank_lower": 8,
+          "rank_upper": 8,
+          "strict_gap_over_dim": false
+        },
+        {
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "dim": 8,
+          "formula": "a+7b",
+          "name": "order8_C4_plus_M2",
+          "rank_exact": true,
+          "rank_exact_value": 11,
+          "rank_gap_over_dim": 3,
+          "rank_lower": 11,
+          "rank_upper": 11,
+          "strict_gap_over_dim": true
+        },
+        {
+          "blocks": [
+            2,
+            2
+          ],
+          "dim": 8,
+          "formula": "a+7b",
+          "name": "order8_M2sq",
+          "rank_exact": true,
+          "rank_exact_value": 14,
+          "rank_gap_over_dim": 6,
+          "rank_lower": 14,
+          "rank_upper": 14,
+          "strict_gap_over_dim": true
+        }
+      ],
+      "flags": {
+        "all_rank_ledgers_and_windows_match": true
+      },
+      "passed": true,
+      "strassen_7_term_check": {
+        "reconstructed_support": 8,
+        "reconstruction_equal": true,
+        "target_support": 8,
+        "term_count": 7,
+        "terms": 7
+      },
+      "theorem_statement": "For A = C^a + M_2^{oplus b} of dimension d=a+4b, Alder-Strassen lower 2d-(a+b)=a+7b equals the direct-sum upper a+7b, so R(A)=a+7b exactly. Single-copy rank exceeds dim A by 3b whenever b>=1."
+    },
+    "family_enlargement_nonflat_pair": {
+      "flags": {
+        "both_balanced_concise_connected": true,
+        "complete_labelled_profiles_identical": true,
+        "has_nonflat_2x2_cuts": true,
+        "partial_transpose_ranks_differ": true,
+        "partial_transpose_ranks_exact": true
+      },
+      "nonflat_canonical_cut_masks": [
+        3,
+        5,
+        9
+      ],
+      "notes": [
+        "This is a family enlargement (function-lift family on F_2^2 x F_2^2), not a group-basis cocycle tensor.",
+        "Profiles are exact over Q; PT ranks are exact ranks of the 16x16 rational partial transpose.",
+        "Non-LU follows from PT-rank difference; balanced 1-uniform rigidity upgrades non-LU to non-GL and single-copy restriction-incomparability.",
+        "No asymptotic restriction or spectral-point separation is claimed."
+      ],
+      "passed": true,
+      "rows": [
+        {
+          "balanced": true,
+          "concise": true,
+          "connected": true,
+          "cut_ranks": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": false,
+              "rank": 12
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": false,
+              "rank": 12
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": false,
+              "rank": 12
+            },
+            {
+              "cut": [
+                0,
+                1,
+                2
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                3
+              ],
+              "flat": false,
+              "rank": 12
+            },
+            {
+              "cut": [
+                1,
+                3
+              ],
+              "flat": false,
+              "rank": 12
+            },
+            {
+              "cut": [
+                0,
+                1,
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                2,
+                3
+              ],
+              "flat": false,
+              "rank": 12
+            },
+            {
+              "cut": [
+                0,
+                2,
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                1,
+                2,
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "name": "m0",
+          "partial_transpose_rank_rho01_T1": 14,
+          "phi_tuple": [
+            3,
+            1,
+            1,
+            0,
+            0,
+            2,
+            2,
+            3,
+            2,
+            0,
+            3,
+            3,
+            2,
+            0,
+            1,
+            1
+          ],
+          "profile": {
+            "1": {
+              "diagonal_gram": true,
+              "diagonal_nonzero_entries": [
+                "4",
+                "4",
+                "4",
+                "4"
+              ],
+              "flat": true,
+              "normalized_eigenvalue_if_flat": "1/4",
+              "rank": 4,
+              "side": "L",
+              "side_key_count": 4,
+              "trace": "16"
+            },
+            "11": {
+              "diagonal_gram": true,
+              "diagonal_nonzero_entries": [
+                "4",
+                "4",
+                "4",
+                "4"
+              ],
+              "flat": true,
+              "normalized_eigenvalue_if_flat": "1/4",
+              "rank": 4,
+              "side": "R",
+              "side_key_count": 4,
+              "trace": "16"
+            },
+            "13": {
+              "diagonal_gram": true,
+              "diagonal_nonzero_entries": [
+                "4",
+                "4",
+                "4",
+                "4"
+              ],
+              "flat": true,
+              "normalized_eigenvalue_if_flat": "1/4",
+              "rank": 4,
+              "side": "R",
+              "side_key_count": 4,
+              "trace": "16"
+            },
+            "3": {
+              "diagonal_gram": true,
+              "diagonal_nonzero_entries": [
+                "2",
+                "2",
+                "2",
+                "2",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "flat": false,
+              "normalized_eigenvalue_if_flat": null,
+              "rank": 12,
+              "side": "R",
+              "side_key_count": 12,
+              "trace": "16"
+            },
+            "5": {
+              "diagonal_gram": true,
+              "diagonal_nonzero_entries": [
+                "2",
+                "2",
+                "2",
+                "2",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "flat": false,
+              "normalized_eigenvalue_if_flat": null,
+              "rank": 12,
+              "side": "R",
+              "side_key_count": 12,
+              "trace": "16"
+            },
+            "7": {
+              "diagonal_gram": true,
+              "diagonal_nonzero_entries": [
+                "4",
+                "4",
+                "4",
+                "4"
+              ],
+              "flat": true,
+              "normalized_eigenvalue_if_flat": "1/4",
+              "rank": 4,
+              "side": "R",
+              "side_key_count": 4,
+              "trace": "16"
+            },
+            "9": {
+              "diagonal_gram": true,
+              "diagonal_nonzero_entries": [
+                "2",
+                "2",
+                "2",
+                "2",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "flat": false,
+              "normalized_eigenvalue_if_flat": null,
+              "rank": 12,
+              "side": "L",
+              "side_key_count": 12,
+              "trace": "16"
+            }
+          },
+          "profile_signature": {
+            "1": {
+              "diagonal_nonzero_entries": [
+                "4",
+                "4",
+                "4",
+                "4"
+              ],
+              "flat": true,
+              "rank": 4,
+              "trace": "16"
+            },
+            "11": {
+              "diagonal_nonzero_entries": [
+                "4",
+                "4",
+                "4",
+                "4"
+              ],
+              "flat": true,
+              "rank": 4,
+              "trace": "16"
+            },
+            "13": {
+              "diagonal_nonzero_entries": [
+                "4",
+                "4",
+                "4",
+                "4"
+              ],
+              "flat": true,
+              "rank": 4,
+              "trace": "16"
+            },
+            "3": {
+              "diagonal_nonzero_entries": [
+                "2",
+                "2",
+                "2",
+                "2",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "flat": false,
+              "rank": 12,
+              "trace": "16"
+            },
+            "5": {
+              "diagonal_nonzero_entries": [
+                "2",
+                "2",
+                "2",
+                "2",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "flat": false,
+              "rank": 12,
+              "trace": "16"
+            },
+            "7": {
+              "diagonal_nonzero_entries": [
+                "4",
+                "4",
+                "4",
+                "4"
+              ],
+              "flat": true,
+              "rank": 4,
+              "trace": "16"
+            },
+            "9": {
+              "diagonal_nonzero_entries": [
+                "2",
+                "2",
+                "2",
+                "2",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "flat": false,
+              "rank": 12,
+              "trace": "16"
+            }
+          },
+          "signs_tuple": [
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "support": 16
+        },
+        {
+          "balanced": true,
+          "concise": true,
+          "connected": true,
+          "cut_ranks": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": false,
+              "rank": 12
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": false,
+              "rank": 12
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": false,
+              "rank": 12
+            },
+            {
+              "cut": [
+                0,
+                1,
+                2
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                3
+              ],
+              "flat": false,
+              "rank": 12
+            },
+            {
+              "cut": [
+                1,
+                3
+              ],
+              "flat": false,
+              "rank": 12
+            },
+            {
+              "cut": [
+                0,
+                1,
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                2,
+                3
+              ],
+              "flat": false,
+              "rank": 12
+            },
+            {
+              "cut": [
+                0,
+                2,
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                1,
+                2,
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            }
+          ],
+          "dims": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "name": "m1",
+          "partial_transpose_rank_rho01_T1": 12,
+          "phi_tuple": [
+            2,
+            0,
+            2,
+            1,
+            0,
+            1,
+            2,
+            2,
+            0,
+            3,
+            3,
+            1,
+            3,
+            3,
+            1,
+            0
+          ],
+          "profile": {
+            "1": {
+              "diagonal_gram": true,
+              "diagonal_nonzero_entries": [
+                "4",
+                "4",
+                "4",
+                "4"
+              ],
+              "flat": true,
+              "normalized_eigenvalue_if_flat": "1/4",
+              "rank": 4,
+              "side": "L",
+              "side_key_count": 4,
+              "trace": "16"
+            },
+            "11": {
+              "diagonal_gram": true,
+              "diagonal_nonzero_entries": [
+                "4",
+                "4",
+                "4",
+                "4"
+              ],
+              "flat": true,
+              "normalized_eigenvalue_if_flat": "1/4",
+              "rank": 4,
+              "side": "R",
+              "side_key_count": 4,
+              "trace": "16"
+            },
+            "13": {
+              "diagonal_gram": true,
+              "diagonal_nonzero_entries": [
+                "4",
+                "4",
+                "4",
+                "4"
+              ],
+              "flat": true,
+              "normalized_eigenvalue_if_flat": "1/4",
+              "rank": 4,
+              "side": "R",
+              "side_key_count": 4,
+              "trace": "16"
+            },
+            "3": {
+              "diagonal_gram": true,
+              "diagonal_nonzero_entries": [
+                "2",
+                "2",
+                "2",
+                "2",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "flat": false,
+              "normalized_eigenvalue_if_flat": null,
+              "rank": 12,
+              "side": "R",
+              "side_key_count": 12,
+              "trace": "16"
+            },
+            "5": {
+              "diagonal_gram": true,
+              "diagonal_nonzero_entries": [
+                "2",
+                "2",
+                "2",
+                "2",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "flat": false,
+              "normalized_eigenvalue_if_flat": null,
+              "rank": 12,
+              "side": "R",
+              "side_key_count": 12,
+              "trace": "16"
+            },
+            "7": {
+              "diagonal_gram": true,
+              "diagonal_nonzero_entries": [
+                "4",
+                "4",
+                "4",
+                "4"
+              ],
+              "flat": true,
+              "normalized_eigenvalue_if_flat": "1/4",
+              "rank": 4,
+              "side": "R",
+              "side_key_count": 4,
+              "trace": "16"
+            },
+            "9": {
+              "diagonal_gram": true,
+              "diagonal_nonzero_entries": [
+                "2",
+                "2",
+                "2",
+                "2",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "flat": false,
+              "normalized_eigenvalue_if_flat": null,
+              "rank": 12,
+              "side": "L",
+              "side_key_count": 12,
+              "trace": "16"
+            }
+          },
+          "profile_signature": {
+            "1": {
+              "diagonal_nonzero_entries": [
+                "4",
+                "4",
+                "4",
+                "4"
+              ],
+              "flat": true,
+              "rank": 4,
+              "trace": "16"
+            },
+            "11": {
+              "diagonal_nonzero_entries": [
+                "4",
+                "4",
+                "4",
+                "4"
+              ],
+              "flat": true,
+              "rank": 4,
+              "trace": "16"
+            },
+            "13": {
+              "diagonal_nonzero_entries": [
+                "4",
+                "4",
+                "4",
+                "4"
+              ],
+              "flat": true,
+              "rank": 4,
+              "trace": "16"
+            },
+            "3": {
+              "diagonal_nonzero_entries": [
+                "2",
+                "2",
+                "2",
+                "2",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "flat": false,
+              "rank": 12,
+              "trace": "16"
+            },
+            "5": {
+              "diagonal_nonzero_entries": [
+                "2",
+                "2",
+                "2",
+                "2",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "flat": false,
+              "rank": 12,
+              "trace": "16"
+            },
+            "7": {
+              "diagonal_nonzero_entries": [
+                "4",
+                "4",
+                "4",
+                "4"
+              ],
+              "flat": true,
+              "rank": 4,
+              "trace": "16"
+            },
+            "9": {
+              "diagonal_nonzero_entries": [
+                "2",
+                "2",
+                "2",
+                "2",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ],
+              "flat": false,
+              "rank": 12,
+              "trace": "16"
+            }
+          },
+          "signs_tuple": [
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            1
+          ],
+          "support": 16
+        }
+      ],
+      "verdict": {
+        "asymptotic_restriction_separation": "open; no spectral point or asymptotic invariant separator certified",
+        "grouped_quantum_functional_status": "not evaluated exactly; non-flat 2|2 cuts mean profile alone does not determine quantum functionals",
+        "matched_profile": true,
+        "non_gl_and_single_copy_incomparable_by_balanced_rigidity": true,
+        "non_lu": true,
+        "open_question": "Do any of the grouped/lower/upper quantum functionals or other spectral points separate this balanced connected matched-spectrum pair?"
+      }
+    },
+    "moment_polytope_conditional": {
+      "algebra_gl_types": {
+        "M_2": "M_2(C)",
+        "M_3": "M_3(C)",
+        "M_4": "M_4(C)",
+        "U_16": "C^{16}",
+        "U_4": "C^4",
+        "U_9": "C^9"
+      },
+      "flags": {
+        "all_pairs_in_theorem_range_with_rank_gaps": true,
+        "p4_exact_rational_membership_certificate": true
+      },
+      "notes": [
+        "p_c in Delta(U_c) is part of the cited Theorem 1.4 for every c in the range.",
+        "p_c not in Delta(M_n) is conditional on the unrefereed arXiv:2503.22633v1 preprint.",
+        "For n=2,c=4, Delta(U_4) equals the full Kronecker polytope (cited); for c=9,16 membership in Delta(U_c) comes from the theorem, not from a full-polytope equality.",
+        "Restriction monotonicity of Delta: S<=T implies Delta(S) subseteq Delta(T) (orbit-closure inclusion / Proposition 2.7 degeneration statement).",
+        "Theorem 1.9/Example 4.4 show Delta is not monotone under asymptotic restriction, so these moment-polytope differences do NOT yield asymptotic restriction separations."
+      ],
+      "p4_weighted_certificate": {
+        "all_rest_fibres_unique": true,
+        "entries": [
+          {
+            "key": [
+              0,
+              0,
+              0
+            ],
+            "squared_weight": "1/4"
+          },
+          {
+            "key": [
+              0,
+              1,
+              1
+            ],
+            "squared_weight": "1/6"
+          },
+          {
+            "key": [
+              1,
+              0,
+              1
+            ],
+            "squared_weight": "1/12"
+          },
+          {
+            "key": [
+              0,
+              2,
+              2
+            ],
+            "squared_weight": "1/12"
+          },
+          {
+            "key": [
+              1,
+              1,
+              2
+            ],
+            "squared_weight": "1/6"
+          },
+          {
+            "key": [
+              1,
+              2,
+              3
+            ],
+            "squared_weight": "1/4"
+          }
+        ],
+        "marginal_diagonals": [
+          [
+            "1/2",
+            "1/2",
+            "0",
+            "0"
+          ],
+          [
+            "1/3",
+            "1/3",
+            "1/3",
+            "0"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ]
+        ],
+        "marginals_match_target": true,
+        "target_marginals": [
+          [
+            "1/2",
+            "1/2",
+            "0",
+            "0"
+          ],
+          [
+            "1/3",
+            "1/3",
+            "1/3",
+            "0"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ]
+        ],
+        "weights_sum": "1",
+        "weights_sum_is_one": true
+      },
+      "pairs": [
+        {
+          "asymptotic_conclusion": "none; Delta inclusion is not monotone for <~ (Theorem 1.9)",
+          "c": 4,
+          "c_equals_top_allowed": true,
+          "group_algebra_pair": {
+            "nondegenerate": "alg_F2_2_pauli",
+            "trivial": "alg_F2_2_trivial"
+          },
+          "membership_p_c_in_Delta_U_c": "cited 2503.22633v1 Theorem 1.4 (and BCI11 construction)",
+          "n": 2,
+          "nonmembership_p_c_notin_Delta_M_n": "conditional on 2503.22633v1 Theorem 1.4 (unrefereed v1 preprint)",
+          "pair": {
+            "M_n": "M_2",
+            "U_c": "U_4"
+          },
+          "point": {
+            "c": 4,
+            "first_length": 4,
+            "first_rank": 2,
+            "formula": "(u_2 | u_{c-1} | u_c)",
+            "rational_coordinates": {
+              "first": [
+                "1/2",
+                "1/2",
+                "0",
+                "0"
+              ],
+              "second": [
+                "1/3",
+                "1/3",
+                "1/3",
+                "0"
+              ],
+              "third": [
+                "1/4",
+                "1/4",
+                "1/4",
+                "1/4"
+              ]
+            },
+            "second_length": 4,
+            "second_rank": 3,
+            "third_length": 4,
+            "third_rank": 4
+          },
+          "profile": [
+            4,
+            4,
+            4
+          ],
+          "rank_equal_to_trivial_M_n": 4,
+          "rank_gap_M_n_not_restricted_by_U_c": true,
+          "rank_lower_bound_M_n": 7,
+          "reverse_restriction_fails_conditionally": "if U_c <= M_n then Delta(U_c) subseteq Delta(M_n) by restriction/closure monotonicity, contradicting p_c in Delta(U_c) minus Delta(M_n)",
+          "single_copy_restriction_incomparable_conditional": true,
+          "status": "conditional_on_VBCLNWZ_Thm_1_4",
+          "theorem_1_4_range_condition": true
+        },
+        {
+          "asymptotic_conclusion": "none; Delta inclusion is not monotone for <~ (Theorem 1.9)",
+          "c": 9,
+          "c_equals_top_allowed": true,
+          "group_algebra_pair": {
+            "nondegenerate": "alg_Z3_2_nondeg",
+            "trivial": "alg_Z3_2_trivial"
+          },
+          "membership_p_c_in_Delta_U_c": "cited 2503.22633v1 Theorem 1.4 (and BCI11 construction)",
+          "n": 3,
+          "nonmembership_p_c_notin_Delta_M_n": "conditional on 2503.22633v1 Theorem 1.4 (unrefereed v1 preprint)",
+          "pair": {
+            "M_n": "M_3",
+            "U_c": "U_9"
+          },
+          "point": {
+            "c": 9,
+            "first_length": 9,
+            "first_rank": 2,
+            "formula": "(u_2 | u_{c-1} | u_c)",
+            "rational_coordinates": {
+              "first": [
+                "1/2",
+                "1/2",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "second": [
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "1/8",
+                "0"
+              ],
+              "third": [
+                "1/9",
+                "1/9",
+                "1/9",
+                "1/9",
+                "1/9",
+                "1/9",
+                "1/9",
+                "1/9",
+                "1/9"
+              ]
+            },
+            "second_length": 9,
+            "second_rank": 8,
+            "third_length": 9,
+            "third_rank": 9
+          },
+          "profile": [
+            9,
+            9,
+            9
+          ],
+          "rank_equal_to_trivial_M_n": 9,
+          "rank_gap_M_n_not_restricted_by_U_c": true,
+          "rank_lower_bound_M_n": 17,
+          "reverse_restriction_fails_conditionally": "if U_c <= M_n then Delta(U_c) subseteq Delta(M_n) by restriction/closure monotonicity, contradicting p_c in Delta(U_c) minus Delta(M_n)",
+          "single_copy_restriction_incomparable_conditional": true,
+          "status": "conditional_on_VBCLNWZ_Thm_1_4",
+          "theorem_1_4_range_condition": true
+        },
+        {
+          "asymptotic_conclusion": "none; Delta inclusion is not monotone for <~ (Theorem 1.9)",
+          "c": 16,
+          "c_equals_top_allowed": true,
+          "group_algebra_pair": {
+            "nondegenerate": "alg_F2_4_k2",
+            "trivial": "alg_F2_4_trivial"
+          },
+          "membership_p_c_in_Delta_U_c": "cited 2503.22633v1 Theorem 1.4 (and BCI11 construction)",
+          "n": 4,
+          "nonmembership_p_c_notin_Delta_M_n": "conditional on 2503.22633v1 Theorem 1.4 (unrefereed v1 preprint)",
+          "pair": {
+            "M_n": "M_4",
+            "U_c": "U_16"
+          },
+          "point": {
+            "c": 16,
+            "first_length": 16,
+            "first_rank": 2,
+            "formula": "(u_2 | u_{c-1} | u_c)",
+            "rational_coordinates": {
+              "first": [
+                "1/2",
+                "1/2",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                "0"
+              ],
+              "second": [
+                "1/15",
+                "1/15",
+                "1/15",
+                "1/15",
+                "1/15",
+                "1/15",
+                "1/15",
+                "1/15",
+                "1/15",
+                "1/15",
+                "1/15",
+                "1/15",
+                "1/15",
+                "1/15",
+                "1/15",
+                "0"
+              ],
+              "third": [
+                "1/16",
+                "1/16",
+                "1/16",
+                "1/16",
+                "1/16",
+                "1/16",
+                "1/16",
+                "1/16",
+                "1/16",
+                "1/16",
+                "1/16",
+                "1/16",
+                "1/16",
+                "1/16",
+                "1/16",
+                "1/16"
+              ]
+            },
+            "second_length": 16,
+            "second_rank": 15,
+            "third_length": 16,
+            "third_rank": 16
+          },
+          "profile": [
+            16,
+            16,
+            16
+          ],
+          "rank_equal_to_trivial_M_n": 16,
+          "rank_gap_M_n_not_restricted_by_U_c": true,
+          "rank_lower_bound_M_n": 31,
+          "reverse_restriction_fails_conditionally": "if U_c <= M_n then Delta(U_c) subseteq Delta(M_n) by restriction/closure monotonicity, contradicting p_c in Delta(U_c) minus Delta(M_n)",
+          "single_copy_restriction_incomparable_conditional": true,
+          "status": "conditional_on_VBCLNWZ_Thm_1_4",
+          "theorem_1_4_range_condition": true
+        }
+      ],
+      "passed": true,
+      "status": "conditional"
+    },
+    "open_ledger_and_residuals": {
+      "flags": {
+        "no_unconditional_omega_claim": true,
+        "open_items_at_least_5": true,
+        "residual_risks_at_least_5": true
+      },
+      "omega_status_quote": {
+        "bounds": "2 <= omega < 2.371339",
+        "open_question": "whether omega = 2 or omega > 2",
+        "source": "WZ25 PDF p. 59/60 (quote hashed in primary_sources)"
+      },
+      "open_items": [
+        {
+          "id": "ALAS-OPEN-1",
+          "notes": "2 <= omega < 2.371339 (WZ25 survey quote); equivalent to strictness of the Pauli/trivial and order-8 algebra family separations and to R~(M_2)>4.",
+          "statement": "Is omega = 2 or omega > 2?",
+          "status": "open"
+        },
+        {
+          "id": "ALAS-OPEN-2",
+          "notes": "Alder-Strassen lower bounds and naive/tensor-square upper bounds only.",
+          "statement": "Exact single-copy ranks R(M_3) in [17,27] and R(M_4) in [31,49].",
+          "status": "open"
+        },
+        {
+          "id": "ALAS-OPEN-3",
+          "notes": "Asymptotic subrank for the 3-party algebra tensors is exactly |G| here; the 4-party tensors are only bounded via flattening rank and sibling monomial bounds.",
+          "statement": "Exact coherent Q~ of the 4-party group-basis tensors T_{G,alpha}.",
+          "status": "open"
+        },
+        {
+          "id": "ALAS-OPEN-4",
+          "notes": "The cited arXiv:2503.22633v1 preprint is unrefereed in this worktree; no independent geometric proof is supplied.",
+          "statement": "Moment-polytope non-membership p_c not in Delta(M_n) beyond the cited unrefereed Theorem 1.4.",
+          "status": "conditional/open"
+        },
+        {
+          "id": "ALAS-OPEN-5",
+          "notes": "ALP26 Proposition 1.9 proves abstract existence for >=4-mode tensors, but supplies no explicit values on these tensors.",
+          "statement": "Explicit exotic universal spectral point values on matched flat or non-flat pairs.",
+          "status": "open"
+        },
+        {
+          "id": "ALAS-OPEN-6",
+          "notes": "PT rank separates LU/GL/single-copy; grouped and other spectral values not evaluated exactly.",
+          "statement": "Asymptotic/spectral status of the exact balanced matched non-flat function-lift pair m0/m1.",
+          "status": "open"
+        },
+        {
+          "id": "ALAS-OPEN-7",
+          "notes": "The Wedderburn formula for Q~ and R~ is symbolic for all finite groups; exact certificates cover only the declared 10 algebra records.",
+          "statement": "General nonabelian twisted group cocycle classification beyond the declared trivial-cocycle D_4 and declared abelian/F_2 groups.",
+          "status": "open"
+        }
+      ],
+      "passed": true,
+      "residual_risks": [
+        "External theorems (Strassen 1969/1987/1988, Alder-Strassen 1981, Winograd 1971, WZ25 survey, VBCLNWZ25, SDW26, ALP26, CVZ17, Gordienko-Schnabel 2017) are cited, not reproved from first principles; exact statements and small consequences only.",
+        "VBCLNWZ25 is an unrefereed arXiv v1 preprint; all moment-polytope non-membership and conditional restriction claims depend on it.",
+        "WZ25 survey quote for omega bounds and Theorems 4.13/4.14/4.22 is recorded as ASCII-normalised snippets and hashed; base-2 logarithm in Lemma 4.14 is normalized in the ASCII quote.",
+        "Winograd 1971 and Alder-Strassen 1981 metadata are carried from committed sibling notes rather than re-fetched; Strassen 1987 metadata comes from a search result and WZ25 reference list.",
+        "SDW26 and ALP26 are 2026 preprints/FOCS accepted papers; ALP26 Proposition 1.9 is used only as context for exotic-point existence, not as a proof of separation.",
+        "Symbolic statements about all finite groups rely on standard semisimple Wedderburn theory; finite computational certificates cover only the declared groups (orders 4,8,9,16) and declared cocycles.",
+        "The family-enlargement pair m0/m1 is not from the group-basis cocycle family; its exact profile and PT certificates are finite exact facts only and no asymptotic separation is claimed.",
+        "No priority or novelty over Strassen, Alder-Strassen, Winograd, CVZ, WZ25, VBCLNWZ25, SDW26, ALP26 or committed sibling lanes is claimed.",
+        "No graph/quantum/SR/physics or completed-theory interpretation is claimed."
+      ]
+    },
+    "profiles_and_tensor_power_closure": {
+      "flags": {
+        "all_balanced_concise_connected": true,
+        "all_power_support_checks_pass": true,
+        "all_profiles_match_flat_profile_theorem": true
+      },
+      "passed": true,
+      "profile_records": [
+        {
+          "arity": 3,
+          "balanced": true,
+          "bcc_matches": true,
+          "canonical_cut_masks": [
+            1,
+            3,
+            5
+          ],
+          "canonical_cut_ranks": [
+            4,
+            4,
+            4
+          ],
+          "canonical_cuts_flat": [
+            true,
+            true,
+            true
+          ],
+          "canonical_flat_normalized_eigenvalues": [
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          "concise": true,
+          "connected": true,
+          "cut_rank_table": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "rank": 4
+            }
+          ],
+          "dimensions": [
+            4,
+            4,
+            4
+          ],
+          "expected_ranks": [
+            4,
+            4,
+            4
+          ],
+          "field": "Q",
+          "key": "A_F2_2_trivial",
+          "order": 4,
+          "profile_matches_theorem": true,
+          "support_size": 16
+        },
+        {
+          "arity": 3,
+          "balanced": true,
+          "bcc_matches": true,
+          "canonical_cut_masks": [
+            1,
+            3,
+            5
+          ],
+          "canonical_cut_ranks": [
+            4,
+            4,
+            4
+          ],
+          "canonical_cuts_flat": [
+            true,
+            true,
+            true
+          ],
+          "canonical_flat_normalized_eigenvalues": [
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          "concise": true,
+          "connected": true,
+          "cut_rank_table": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "rank": 4
+            }
+          ],
+          "dimensions": [
+            4,
+            4,
+            4
+          ],
+          "expected_ranks": [
+            4,
+            4,
+            4
+          ],
+          "field": "Q",
+          "key": "A_F2_2_pauli",
+          "order": 4,
+          "profile_matches_theorem": true,
+          "support_size": 16
+        },
+        {
+          "arity": 3,
+          "balanced": true,
+          "bcc_matches": true,
+          "canonical_cut_masks": [
+            1,
+            3,
+            5
+          ],
+          "canonical_cut_ranks": [
+            8,
+            8,
+            8
+          ],
+          "canonical_cuts_flat": [
+            true,
+            true,
+            true
+          ],
+          "canonical_flat_normalized_eigenvalues": [
+            "1/8",
+            "1/8",
+            "1/8"
+          ],
+          "concise": true,
+          "connected": true,
+          "cut_rank_table": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "rank": 8
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "rank": 8
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "rank": 8
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "rank": 8
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "rank": 8
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "rank": 8
+            }
+          ],
+          "dimensions": [
+            8,
+            8,
+            8
+          ],
+          "expected_ranks": [
+            8,
+            8,
+            8
+          ],
+          "field": "Q",
+          "key": "A_F2_3_trivial",
+          "order": 8,
+          "profile_matches_theorem": true,
+          "support_size": 64
+        },
+        {
+          "arity": 3,
+          "balanced": true,
+          "bcc_matches": true,
+          "canonical_cut_masks": [
+            1,
+            3,
+            5
+          ],
+          "canonical_cut_ranks": [
+            8,
+            8,
+            8
+          ],
+          "canonical_cuts_flat": [
+            true,
+            true,
+            true
+          ],
+          "canonical_flat_normalized_eigenvalues": [
+            "1/8",
+            "1/8",
+            "1/8"
+          ],
+          "concise": true,
+          "connected": true,
+          "cut_rank_table": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "rank": 8
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "rank": 8
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "rank": 8
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "rank": 8
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "rank": 8
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "rank": 8
+            }
+          ],
+          "dimensions": [
+            8,
+            8,
+            8
+          ],
+          "expected_ranks": [
+            8,
+            8,
+            8
+          ],
+          "field": "Q",
+          "key": "A_F2_3_k1",
+          "order": 8,
+          "profile_matches_theorem": true,
+          "support_size": 64
+        },
+        {
+          "arity": 3,
+          "balanced": true,
+          "bcc_matches": true,
+          "canonical_cut_masks": [
+            1,
+            3,
+            5
+          ],
+          "canonical_cut_ranks": [
+            8,
+            8,
+            8
+          ],
+          "canonical_cuts_flat": [
+            true,
+            true,
+            true
+          ],
+          "canonical_flat_normalized_eigenvalues": [
+            "1/8",
+            "1/8",
+            "1/8"
+          ],
+          "concise": true,
+          "connected": true,
+          "cut_rank_table": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "rank": 8
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "rank": 8
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "rank": 8
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "rank": 8
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "rank": 8
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "rank": 8
+            }
+          ],
+          "dimensions": [
+            8,
+            8,
+            8
+          ],
+          "expected_ranks": [
+            8,
+            8,
+            8
+          ],
+          "field": "Q",
+          "key": "A_D4_trivial",
+          "order": 8,
+          "profile_matches_theorem": true,
+          "support_size": 64
+        },
+        {
+          "arity": 3,
+          "balanced": true,
+          "bcc_matches": true,
+          "canonical_cut_masks": [
+            1,
+            3,
+            5
+          ],
+          "canonical_cut_ranks": [
+            9,
+            9,
+            9
+          ],
+          "canonical_cuts_flat": [
+            true,
+            true,
+            true
+          ],
+          "canonical_flat_normalized_eigenvalues": [
+            "1/9",
+            "1/9",
+            "1/9"
+          ],
+          "concise": true,
+          "connected": true,
+          "cut_rank_table": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "rank": 9
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "rank": 9
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "rank": 9
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "rank": 9
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "rank": 9
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "rank": 9
+            }
+          ],
+          "dimensions": [
+            9,
+            9,
+            9
+          ],
+          "expected_ranks": [
+            9,
+            9,
+            9
+          ],
+          "field": "QZ3",
+          "key": "A_Z3_2_trivial",
+          "order": 9,
+          "profile_matches_theorem": true,
+          "support_size": 81
+        },
+        {
+          "arity": 3,
+          "balanced": true,
+          "bcc_matches": true,
+          "canonical_cut_masks": [
+            1,
+            3,
+            5
+          ],
+          "canonical_cut_ranks": [
+            9,
+            9,
+            9
+          ],
+          "canonical_cuts_flat": [
+            true,
+            true,
+            true
+          ],
+          "canonical_flat_normalized_eigenvalues": [
+            "1/9",
+            "1/9",
+            "1/9"
+          ],
+          "concise": true,
+          "connected": true,
+          "cut_rank_table": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "rank": 9
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "rank": 9
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "rank": 9
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "rank": 9
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "rank": 9
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "rank": 9
+            }
+          ],
+          "dimensions": [
+            9,
+            9,
+            9
+          ],
+          "expected_ranks": [
+            9,
+            9,
+            9
+          ],
+          "field": "QZ3",
+          "key": "A_Z3_2_nondeg",
+          "order": 9,
+          "profile_matches_theorem": true,
+          "support_size": 81
+        },
+        {
+          "arity": 3,
+          "balanced": true,
+          "bcc_matches": true,
+          "canonical_cut_masks": [
+            1,
+            3,
+            5
+          ],
+          "canonical_cut_ranks": [
+            16,
+            16,
+            16
+          ],
+          "canonical_cuts_flat": [
+            true,
+            true,
+            true
+          ],
+          "canonical_flat_normalized_eigenvalues": [
+            "1/16",
+            "1/16",
+            "1/16"
+          ],
+          "concise": true,
+          "connected": true,
+          "cut_rank_table": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "rank": 16
+            }
+          ],
+          "dimensions": [
+            16,
+            16,
+            16
+          ],
+          "expected_ranks": [
+            16,
+            16,
+            16
+          ],
+          "field": "Q",
+          "key": "A_F2_4_trivial",
+          "order": 16,
+          "profile_matches_theorem": true,
+          "support_size": 256
+        },
+        {
+          "arity": 3,
+          "balanced": true,
+          "bcc_matches": true,
+          "canonical_cut_masks": [
+            1,
+            3,
+            5
+          ],
+          "canonical_cut_ranks": [
+            16,
+            16,
+            16
+          ],
+          "canonical_cuts_flat": [
+            true,
+            true,
+            true
+          ],
+          "canonical_flat_normalized_eigenvalues": [
+            "1/16",
+            "1/16",
+            "1/16"
+          ],
+          "concise": true,
+          "connected": true,
+          "cut_rank_table": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "rank": 16
+            }
+          ],
+          "dimensions": [
+            16,
+            16,
+            16
+          ],
+          "expected_ranks": [
+            16,
+            16,
+            16
+          ],
+          "field": "Q",
+          "key": "A_F2_4_k1",
+          "order": 16,
+          "profile_matches_theorem": true,
+          "support_size": 256
+        },
+        {
+          "arity": 3,
+          "balanced": true,
+          "bcc_matches": true,
+          "canonical_cut_masks": [
+            1,
+            3,
+            5
+          ],
+          "canonical_cut_ranks": [
+            16,
+            16,
+            16
+          ],
+          "canonical_cuts_flat": [
+            true,
+            true,
+            true
+          ],
+          "canonical_flat_normalized_eigenvalues": [
+            "1/16",
+            "1/16",
+            "1/16"
+          ],
+          "concise": true,
+          "connected": true,
+          "cut_rank_table": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "rank": 16
+            }
+          ],
+          "dimensions": [
+            16,
+            16,
+            16
+          ],
+          "expected_ranks": [
+            16,
+            16,
+            16
+          ],
+          "field": "Q",
+          "key": "A_F2_4_k2",
+          "order": 16,
+          "profile_matches_theorem": true,
+          "support_size": 256
+        },
+        {
+          "arity": 4,
+          "balanced": true,
+          "bcc_matches": true,
+          "canonical_cut_masks": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13
+          ],
+          "canonical_cut_ranks": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "canonical_cuts_flat": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "canonical_flat_normalized_eigenvalues": [
+            "1/4",
+            "1/4",
+            "1/16",
+            "1/4",
+            "1/16",
+            "1/4",
+            "1/4"
+          ],
+          "concise": true,
+          "connected": true,
+          "cut_rank_table": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                0,
+                1,
+                2
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                3
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                1,
+                3
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                0,
+                1,
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                2,
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                2,
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                1,
+                2,
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            }
+          ],
+          "dimensions": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "expected_ranks": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "field": "Q",
+          "key": "T_F2_2_trivial",
+          "order": 4,
+          "profile_matches_theorem": true,
+          "support_size": 16
+        },
+        {
+          "arity": 4,
+          "balanced": true,
+          "bcc_matches": true,
+          "canonical_cut_masks": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13
+          ],
+          "canonical_cut_ranks": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "canonical_cuts_flat": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "canonical_flat_normalized_eigenvalues": [
+            "1/4",
+            "1/4",
+            "1/16",
+            "1/4",
+            "1/16",
+            "1/4",
+            "1/4"
+          ],
+          "concise": true,
+          "connected": true,
+          "cut_rank_table": [
+            {
+              "cut": [
+                0
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                1
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                1
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                2
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                2
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                1,
+                2
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                0,
+                1,
+                2
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                3
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                1,
+                3
+              ],
+              "flat": true,
+              "rank": 16
+            },
+            {
+              "cut": [
+                0,
+                1,
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                2,
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                0,
+                2,
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            },
+            {
+              "cut": [
+                1,
+                2,
+                3
+              ],
+              "flat": true,
+              "rank": 4
+            }
+          ],
+          "dimensions": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "expected_ranks": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "field": "Q",
+          "key": "T_F2_2_pauli",
+          "order": 4,
+          "profile_matches_theorem": true,
+          "support_size": 16
+        }
+      ],
+      "tensor_power_support_checks": [
+        {
+          "all_unit_modulus": true,
+          "cocycle_k": 0,
+          "equal": true,
+          "family": "A_F2_2",
+          "n": 2,
+          "support_expected": 256,
+          "support_power": 256
+        },
+        {
+          "all_unit_modulus": true,
+          "cocycle_k": 0,
+          "equal": true,
+          "family": "T_F2_2",
+          "n": 2,
+          "support_expected": 256,
+          "support_power": 256
+        },
+        {
+          "all_unit_modulus": true,
+          "cocycle_k": 1,
+          "equal": true,
+          "family": "A_F2_2",
+          "n": 2,
+          "support_expected": 256,
+          "support_power": 256
+        },
+        {
+          "all_unit_modulus": true,
+          "cocycle_k": 1,
+          "equal": true,
+          "family": "T_F2_2",
+          "n": 2,
+          "support_expected": 256,
+          "support_power": 256
+        }
+      ],
+      "theorem_statement": "For every finite group G of order d and every normalised unit-modulus 2-cocycle alpha, A_{G,alpha}=sum alpha(a,b)|a,b,a*b> has complete labelled profile [d,d,d] (all flat) and T_{G,alpha}=sum alpha(a,b)|a,b,a*b,(a*b)^-1> has [d,d,d^2,d,d^2,d,d] (all flat); tensor powers satisfy A_{G,alpha}^{tensor n}=A_{G^n,alpha^{tensor n}} and T_{G,alpha}^{tensor n}=T_{G^n,alpha^{tensor n}}."
+    },
+    "sources_and_provenance": {
+      "caps": {
+        "algebra_centre_system_rows_max": 256,
+        "algebra_matrix_size_max": 8,
+        "functional_lift_tensor_support": 16,
+        "groups": [
+          "F_2^2",
+          "F_2^3",
+          "D_4",
+          "Z_3^2",
+          "F_2^4"
+        ],
+        "labelled_cuts_3party": 6,
+        "labelled_cuts_4party": 14,
+        "max_order": 16,
+        "max_support_3party": 256,
+        "max_support_4party": 256,
+        "note": "bounded exact computations certify finite facts only; no finite cap is promoted to an unbounded/asymptotic theorem",
+        "partial_transpose_matrix_dim": 16
+      },
+      "definitions": {
+        "A_G_alpha": "sum_{a,b in G} alpha(a,b) |a,b,a*b> (multiplication tensor of C^alpha[G])",
+        "Q_tilde": "lim_n Q(T^{tensor n})^{1/n} = min over spectral points xi(T)",
+        "R_tilde": "lim_n R(T^{tensor n})^{1/n} = max over spectral points xi(T)",
+        "T_G_alpha": "sum_{a,b in G} alpha(a,b) |a,b,a*b,(a*b)^(-1)> (4-party duplicated-output tensor)",
+        "asymptotic_restriction": "S <~ T iff S^{tensor n} <= T^{tensor (n+o(n))}",
+        "declared_regimes": [
+          "omega = 2 (open hypothesis)",
+          "omega > 2 (open hypothesis)"
+        ],
+        "fields": "Q and Q(zeta_3) exact; GF(2) for group arithmetic; C for cited asymptotic statements",
+        "moment_polytope": "Delta(T) = closure spec(mu(S)) for S in closure(GL.T) (2503.22633 Def 1.1)",
+        "omega": "infimum of tau such that n x n matrix multiplication has tensor rank O(n^tau); omega = log_2 R~(MM_2)",
+        "parties_3party": [
+          0,
+          1,
+          2
+        ],
+        "parties_4party": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "restriction": "S <= T iff S = (x_i A_i) T with linear A_i (GL preorder if all A_i invertible)",
+        "spectral_point": "normalised restriction-monotone additive-under-direct-sum multiplicative-under-tensor-product functional (CVZ/Sec.1.2)",
+        "status_labels": [
+          "proved",
+          "independently reproduced",
+          "conditional",
+          "open",
+          "refuted"
+        ]
+      },
+      "flags": {
+        "caps_declared": "bounded exact computations certify finite facts only; no finite cap is promoted to an unbounded/asymptotic theorem",
+        "fetch_ids_present": true,
+        "primary_sources_have_exact_provenance": true,
+        "snippet_hashes_present": true,
+        "web_search_ids_present": true
+      },
+      "passed": true,
+      "primary_sources": [
+        {
+          "authors": "M. Christandl, P. Vrana, J. Zuiddam",
+          "doi": "10.1090/jams/996",
+          "fetched_response_ids": [
+            "my0y61ylsoy7sg",
+            "my0ym3oqwxi21j",
+            "my0ysxhqw3c502"
+          ],
+          "key": "CVZ17",
+          "snippet_key": "CVZ_QUANTUM",
+          "theorem_quote_hashes": {
+            "CVZ_QUANTUM": "06ea6885638cfb3c3fe5a9d16b94fea2edf47b8ac57ea7925658efc787ac63db"
+          },
+          "theorem_quote_texts": {
+            "CVZ_QUANTUM": "We construct for the first time a family of nontrivial universal spectral points over the complex numbers ... the quantum functionals."
+          },
+          "title": "Universal points in the asymptotic spectrum of tensors",
+          "url": "https://arxiv.org/abs/1709.07851",
+          "used": "Section 1.1-1.2 definitions of restriction/asymptotic restriction, spectral points, Theorem 1.1 spectral theorem; Section 3 definition F_theta=2^{E_theta} and universality; Q~=min and R~=max over spectral points; extended bipartition/grouped quantum functionals.",
+          "venue": "J. Amer. Math. Soc. 36(1) (2023) 31-79",
+          "version": "arXiv:1709.07851v3 (26 May 2018)"
+        },
+        {
+          "authors": "A. Wigderson, J. Zuiddam",
+          "doi": "10.1090/bull/1880",
+          "fetched_response_ids": [
+            "my0yqox7tiffeh"
+          ],
+          "key": "WZ25",
+          "snippet_keys": [
+            "WZ_THM_4_22",
+            "WZ_THM_4_13",
+            "WZ_LEM_4_14",
+            "WZ_OMEGA_STATUS"
+          ],
+          "theorem_quote_hashes": {
+            "WZ_LEM_4_14": "e50f8697efcacc1de63ecd4951262c84fdc17a572fe47f42bdaa42137dfdf811",
+            "WZ_OMEGA_STATUS": "2169939ba6c95aee04ea446171233f7b983b52c466daacb839b76bb97d8469da",
+            "WZ_THM_4_13": "e2556b6dcff5db11c995f81c579b9061c526d82e72c0309c256dbd5a5f52bcac",
+            "WZ_THM_4_22": "84819bdabb3088fc07be9ecf889f0cc79c2e3c320473346c8085ba5dff40fb47"
+          },
+          "theorem_quote_texts": {
+            "WZ_LEM_4_14": "Lemma 4.14. Let phi in X and m in N. Then phi(MM_m) = phi(MM_2)^{log_2 m}.",
+            "WZ_OMEGA_STATUS": "currently best upper bound of omega < 2.371339 ... leaving unanswered the question whether omega = 2 or omega > 2",
+            "WZ_THM_4_13": "Theorem 4.13 (Direct sum thm., Strassen [Str88]). R~(direct_sum_i MM_{n_i}) = sum_i R~(MM_{n_i}).",
+            "WZ_THM_4_22": "Theorem 4.22 (Strassen [Str87]). For every m in N, Q~(MM_m) = m^2. In particular, Q~(MM_2) = 4."
+          },
+          "title": "Asymptotic spectra: theory, applications and extensions",
+          "url": "https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf",
+          "used": "Theorem 4.22 (Q~(MM_m)=m^2, Strassen [Str87]); Theorem 4.13 direct sum theorem R~(direct sum MM_{n_i}) = sum R~(MM_{n_i}) (Strassen [Str88]); Lemma 4.14 phi(MM_m)=phi(MM_2)^{log_2 m}; Theorem 3.22 duality theorem for asymptotic preorder; current omega bounds and open status of omega=2 versus omega>2.",
+          "version": "Bull. Amer. Math. Soc., DOI 10.1090/bull/1880 (2026); author PDF August 5, 2025"
+        },
+        {
+          "authors": "V. Strassen",
+          "key": "STRASSEN_1987",
+          "provenance": "metadata via web_search response my0ym3s4xw81yg and WZ25 reference [Str87]",
+          "title": "Relative bilinear complexity and matrix multiplication",
+          "url": "https://eudml.org/doc/152921",
+          "used": "Q~(MM_m)=m^2 (via WZ25 Theorem 4.22); definition of subrank/asymptotic subrank.",
+          "venue": "J. reine angew. Math. 375/376 (1987) 406-443"
+        },
+        {
+          "authors": "V. Strassen",
+          "doi": "10.1515/crll.1988.384.102",
+          "key": "STRASSEN_1988",
+          "provenance": "metadata via web_search response my0y5wjgue2tuw; used via WZ25",
+          "title": "The asymptotic spectrum of tensors",
+          "url": "https://doi.org/10.1515/crll.1988.384.102",
+          "used": "Asymptotic spectrum duality; R~(MM_2)=2^omega; direct sum theorem for asymptotic rank; omega exponent.",
+          "venue": "J. reine angew. Math. 384 (1988) 102-152"
+        },
+        {
+          "authors": "V. Strassen",
+          "doi": "10.1007/BF02165411",
+          "key": "STRASSEN_1969",
+          "provenance": "carried primary metadata from committed Round-17/18 notes; not re-fetched here",
+          "title": "Gaussian elimination is not optimal",
+          "url": "https://doi.org/10.1007/BF02165411",
+          "used": "Rank decomposition R(MM_2) <= 7 (explicit 7-term decomposition verified exactly in core).",
+          "venue": "Numerische Mathematik 13 (1969) 354-356"
+        },
+        {
+          "authors": "S. Winograd",
+          "doi": "10.1016/0024-3795(71)90009-7",
+          "key": "WINOGRAD_1971",
+          "provenance": "carried metadata from committed Round-17/18 notes (prior fetch rate-limited); not re-fetched here",
+          "title": "On multiplication of 2 x 2 matrices",
+          "url": "https://doi.org/10.1016/0024-3795(71)90009-7",
+          "used": "R(MM_2) >= 7 (so R(MM_2)=7 with Strassen 1969).",
+          "venue": "Linear Algebra Appl. 4 (1971) 381-388"
+        },
+        {
+          "authors": "A. Alder, V. Strassen",
+          "doi": "10.1016/0304-3975(81)90070-0",
+          "key": "ALDER_STRASSEN_1981",
+          "provenance": "carried metadata from committed Round-17/18 notes; not re-fetched here",
+          "title": "On the algorithmic complexity of associative algebras",
+          "url": "https://doi.org/10.1016/0304-3975(81)90070-0",
+          "used": "Lower bound R(A) >= 2 dim A - t(A) for finite-dimensional associative algebras; exact rank windows here.",
+          "venue": "Theoret. Comput. Sci. 15(2) (1981) 201-211"
+        },
+        {
+          "authors": "M. van den Berg, V. Lysikov, H. Nieuwboer, M. Walter, J. Zuiddam",
+          "fetched_response_ids": [
+            "my0y61ud52pwtn",
+            "my0y64ll6xehnf"
+          ],
+          "key": "VBCLNWZ25",
+          "snippet_keys": [
+            "VBCLNWZ_THM_1_4",
+            "VBCLNWZ_THM_1_9"
+          ],
+          "theorem_quote_hashes": {
+            "VBCLNWZ_THM_1_4": "64cd4f849452b26a874152eecb5c14aee2a23bc1e442ff26691fe806b2b3d891",
+            "VBCLNWZ_THM_1_9": "e097e02a18ba6f3a3fe39ef8b900235c9b0cb64e987ad5c3c4f794ac5e163393"
+          },
+          "theorem_quote_texts": {
+            "VBCLNWZ_THM_1_4": "For every n in N, Delta(U_{n^2}) not subset Delta(M_n). More generally, for every c,n in N, if n^2 - n + 1 < c <= n^2, then Delta(U_c) not subset Delta(M_n). Namely, the point p_c := (u_2 | u_{c-1} | u_c) satisfies p_c in Delta(U_c) and p_c not in Delta(M_n).",
+            "VBCLNWZ_THM_1_9": "asymptotic restriction does not imply moment polytope inclusion"
+          },
+          "title": "The moment polytope of matrix multiplication is not maximal",
+          "url": "https://arxiv.org/abs/2503.22633",
+          "used": "Definition 1.1 (moment polytope), Theorem 1.4 (p_c membership and non-membership, conditional external premiss), Theorem 1.9 and Example 4.4 (asymptotic restriction does not imply moment-polytope inclusion), Proposition 2.7 (degeneration monotonicity), Delta(U_4) equals the full four-dimensional Kronecker polytope.",
+          "version": "arXiv:2503.22633v1 (28 Mar 2025), unrefereed v1 preprint"
+        },
+        {
+          "authors": "K. Sakabe, M. L. Dogan, M. Walter",
+          "fetched_response_ids": [
+            "my0y61pktrblul"
+          ],
+          "key": "SDW26",
+          "snippet_key": "SDW_SUPPORT",
+          "theorem_quote_hashes": {
+            "SDW_SUPPORT": "2a4e5691aa5923049e5f66454efd84f315b306756ef9263753807123918cb9fc"
+          },
+          "theorem_quote_texts": {
+            "SDW_SUPPORT": "we answer this question in the affirmative for tensors over complex numbers by proving that the support functionals coincide with the quantum functionals"
+          },
+          "title": "Strassen's support functionals coincide with the quantum functionals",
+          "url": "https://arxiv.org/abs/2601.21553",
+          "used": "Support functionals equal quantum functionals over C, hence known support/quantum spectral points coincide.",
+          "version": "arXiv:2601.21553v2 (2 Oct 2026), accepted to FOCS 2026"
+        },
+        {
+          "authors": "J. Alman, B. Li, K. Pratt",
+          "fetched_response_ids": [
+            "my0y7mfc6qsqeg",
+            "my0y7pm4xyvch4"
+          ],
+          "key": "ALP26",
+          "snippet_keys": [
+            "ALP_EDGE",
+            "ALP_PROP_1_9"
+          ],
+          "theorem_quote_hashes": {
+            "ALP_EDGE": "38dda7c603da8aacb35c37a6cda42f36f8a126c0b72baf97caaedfc00144c6e2",
+            "ALP_PROP_1_9": "687df7eca26f582e7de52d58fd55951822e3a3914687a0a11271a9d22f993282"
+          },
+          "theorem_quote_texts": {
+            "ALP_EDGE": "we prove the existence of spectral points for higher-mode tensors beyond those currently known",
+            "ALP_PROP_1_9": "For d >= 4, the asymptotic spectrum of d-mode tensors contains points other than the quantum functionals."
+          },
+          "title": "The edge of the asymptotic spectrum of tensors",
+          "url": "https://arxiv.org/abs/2604.01386",
+          "used": "Edge support functionals are spectral points over arbitrary fields; Proposition 1.9 abstract existence of higher-mode spectral points beyond quantum functionals; no explicit values on our tensors.",
+          "version": "arXiv:2604.01386v2 (27 Sep 2026), to appear in FOCS 2026"
+        },
+        {
+          "authors": "A. Gordienko, O. Schnabel",
+          "doi": "10.1016/j.jalgebra.2018.01.009",
+          "fetched_response_ids": [
+            "my0ystfj6zui2p"
+          ],
+          "key": "GORDIENKO_SCHNABEL_2018",
+          "title": "On weak equivalences of gradings",
+          "url": "https://arxiv.org/abs/1704.07170",
+          "used": "Section 2.1 normalised 2-cocycle and twisted group algebra definitions; used as background, decompositions verified directly here.",
+          "version": "arXiv:1704.07170v2 (11 May 2018); J. Algebra 501 (2018) 435-495"
+        }
+      ],
+      "startup_provenance": {
+        "fetch_content": [
+          {
+            "response_id": "my0y61ylsoy7sg",
+            "url": "https://arxiv.org/abs/1709.07851"
+          },
+          {
+            "response_id": "my0y61ud52pwtn",
+            "url": "https://arxiv.org/abs/2503.22633"
+          },
+          {
+            "response_id": "my0y61pktrblul",
+            "url": "https://arxiv.org/abs/2601.21553"
+          },
+          {
+            "response_id": "my0y64ll6xehnf",
+            "url": "https://arxiv.org/html/2503.22633v1"
+          },
+          {
+            "response_id": "my0y7mfc6qsqeg",
+            "url": "https://arxiv.org/abs/2604.01386"
+          },
+          {
+            "response_id": "my0y7pm4xyvch4",
+            "url": "https://arxiv.org/html/2604.01386v2"
+          },
+          {
+            "response_id": "my0yqmwz48jhoc",
+            "url": "https://arxiv.org/abs/2411.15789"
+          },
+          {
+            "response_id": "my0yqox7tiffeh",
+            "url": "https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf"
+          },
+          {
+            "response_id": "my0ym3oqwxi21j",
+            "url": "https://arxiv.org/abs/1709.07851v3"
+          },
+          {
+            "response_id": "my0ystfj6zui2p",
+            "url": "https://arxiv.org/abs/1704.07170"
+          },
+          {
+            "response_id": "my0ysxhqw3c502",
+            "url": "https://arxiv.org/html/1709.07851v3"
+          }
+        ],
+        "web_search": [
+          {
+            "provider": "openai/exa",
+            "response_id": "my0y5wjgue2tuw",
+            "topic": "omega lower bound / Strassen asymptotic rank Q~"
+          },
+          {
+            "provider": "exa",
+            "response_id": "my0y5qoy5ao0lr",
+            "topic": "CVZ restriction preorder / twisted group algebra"
+          },
+          {
+            "provider": "exa",
+            "response_id": "my0y64woyyz9j6",
+            "topic": "Strassen Q~(M_2)=4 and asymptotic subrank direct sums"
+          },
+          {
+            "provider": "exa",
+            "response_id": "my0ym3s4xw81yg",
+            "topic": "Strassen 1987 Q~(MM_m)=m^2"
+          }
+        ]
+      }
+    },
+    "spectral_point_obstruction": {
+      "class_k_blindness": {
+        "gauge_and_grouped_quantum_values_equal_across_matched_profile_pairs": true,
+        "uniform_7_bipartition_for_d_2_pow_r": "9r/7",
+        "uniform_7_bipartition_log2_rank_exponents_general": "9/7 * log2(d)",
+        "uniform_7_bipartition_values_r2_r3": [
+          "18/7",
+          "27/7"
+        ],
+        "uniform_singletons_values_r2_r3": [
+          "2",
+          "3"
+        ],
+        "uniform_three_2x2_log2_rank_exponents_general": "5/3 * log2(d)",
+        "uniform_three_2x2_values_r2_r3": [
+          "10/3",
+          "5"
+        ]
+      },
+      "flags": {
+        "class_k_log_sums_recorded": true,
+        "four_party_flat_profiles_and_standard_quantum_functionals_blind": true,
+        "grouped_quantum_functionals_rank_determined_on_flat_profiles": true
+      },
+      "four_party_records": [
+        {
+          "all_cuts_flat": true,
+          "cvz_quantum_functional_all_theta_value": 4,
+          "key": "T_F2_2_trivial",
+          "one_party_ranks": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "profile_ranks": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ]
+        },
+        {
+          "all_cuts_flat": true,
+          "cvz_quantum_functional_all_theta_value": 4,
+          "key": "T_F2_2_pauli",
+          "one_party_ranks": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "profile_ranks": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ]
+        }
+      ],
+      "grouped_quantum_functional_rank_table": [
+        {
+          "determined_by_ranks_only": true,
+          "flat_profile": true,
+          "grouped_block": "01",
+          "grouped_cut_rank": 4,
+          "other_singleton_ranks": [
+            4,
+            4
+          ],
+          "quantum_functional_formula": "r_B^{theta_grouped} * 4^{theta_other1+theta_other2}"
+        },
+        {
+          "determined_by_ranks_only": true,
+          "flat_profile": true,
+          "grouped_block": "02",
+          "grouped_cut_rank": 16,
+          "other_singleton_ranks": [
+            4,
+            4
+          ],
+          "quantum_functional_formula": "r_B^{theta_grouped} * 4^{theta_other1+theta_other2}"
+        },
+        {
+          "determined_by_ranks_only": true,
+          "flat_profile": true,
+          "grouped_block": "03",
+          "grouped_cut_rank": 16,
+          "other_singleton_ranks": [
+            4,
+            4
+          ],
+          "quantum_functional_formula": "r_B^{theta_grouped} * 4^{theta_other1+theta_other2}"
+        },
+        {
+          "determined_by_ranks_only": true,
+          "flat_profile": true,
+          "grouped_block": "12",
+          "grouped_cut_rank": 16,
+          "other_singleton_ranks": [
+            4,
+            4
+          ],
+          "quantum_functional_formula": "r_B^{theta_grouped} * 4^{theta_other1+theta_other2}"
+        },
+        {
+          "determined_by_ranks_only": true,
+          "flat_profile": true,
+          "grouped_block": "13",
+          "grouped_cut_rank": 16,
+          "other_singleton_ranks": [
+            4,
+            4
+          ],
+          "quantum_functional_formula": "r_B^{theta_grouped} * 4^{theta_other1+theta_other2}"
+        },
+        {
+          "determined_by_ranks_only": true,
+          "flat_profile": true,
+          "grouped_block": "23",
+          "grouped_cut_rank": 4,
+          "other_singleton_ranks": [
+            4,
+            4
+          ],
+          "quantum_functional_formula": "r_B^{theta_grouped} * 4^{theta_other1+theta_other2}"
+        }
+      ],
+      "known_spectral_points_ledger": {
+        "edge_support_functionals": "equal quantum functionals / determined by matrix multiplication behaviour (ALP26); equal on these tensors",
+        "exotic_universal_points": "abstract existence for >=4-mode tensors (ALP26 Proposition 1.9), no explicit values on our tensors",
+        "gauge_points": "cut ranks only; equal on matched profiles",
+        "quantum_functionals_grouped": "determined by grouped flat rank tuple; equal on matched flat pairs",
+        "quantum_functionals_standard": "all theta over parties: equal (=|G|) on flat balanced tensors",
+        "spectral_point_separator_constructed": false,
+        "support_functionals": "equal quantum functionals over C by SDW26; equal on these tensors"
+      },
+      "passed": true,
+      "schema_note": "no spectral-point separator, geometric-price separator, or unconditional asymptotic separation is constructed on any matched all-cuts-flat pair here"
+    },
+    "wedderburn_algebra_certificates": {
+      "flags": {
+        "all_wedderburn_certificates_pass": true
+      },
+      "passed": true,
+      "records": [
+        {
+          "alder_strassen_lower": 4,
+          "associativity_rows_checked": 64,
+          "associativity_violations": 0,
+          "blocks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "centre_dim": 4,
+          "centre_expected": 4,
+          "centre_matches": true,
+          "dim": 4,
+          "expected_blocks": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "expected_centre_dim": 4,
+          "expected_kind": "C^4",
+          "field": "Q",
+          "key": "alg_F2_2_trivial",
+          "matches_expected": true,
+          "rep_basis_matrix_rank": 4,
+          "rep_basis_rank_expected": 4,
+          "rep_basis_rank_matches": true,
+          "rep_entries_checked": 256,
+          "rep_matrix_size": 4,
+          "rep_violations": 0,
+          "wedderburn_kind": "C^4"
+        },
+        {
+          "alder_strassen_lower": 7,
+          "associativity_rows_checked": 64,
+          "associativity_violations": 0,
+          "blocks": [
+            2
+          ],
+          "centre_dim": 1,
+          "centre_expected": 1,
+          "centre_matches": true,
+          "dim": 4,
+          "expected_blocks": [
+            2
+          ],
+          "expected_centre_dim": 1,
+          "expected_kind": "M_2(C)",
+          "field": "Q",
+          "key": "alg_F2_2_pauli",
+          "matches_expected": true,
+          "rep_basis_matrix_rank": 4,
+          "rep_basis_rank_expected": 4,
+          "rep_basis_rank_matches": true,
+          "rep_entries_checked": 64,
+          "rep_matrix_size": 2,
+          "rep_violations": 0,
+          "wedderburn_kind": "M_2(C)"
+        },
+        {
+          "alder_strassen_lower": 8,
+          "associativity_rows_checked": 512,
+          "associativity_violations": 0,
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "centre_dim": 8,
+          "centre_expected": 8,
+          "centre_matches": true,
+          "dim": 8,
+          "expected_blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "expected_centre_dim": 8,
+          "expected_kind": "C^8",
+          "field": "Q",
+          "key": "alg_F2_3_trivial",
+          "matches_expected": true,
+          "rep_basis_matrix_rank": 8,
+          "rep_basis_rank_expected": 8,
+          "rep_basis_rank_matches": true,
+          "rep_entries_checked": 4096,
+          "rep_matrix_size": 8,
+          "rep_violations": 0,
+          "wedderburn_kind": "C^8"
+        },
+        {
+          "alder_strassen_lower": 14,
+          "associativity_rows_checked": 512,
+          "associativity_violations": 0,
+          "blocks": [
+            2,
+            2
+          ],
+          "centre_dim": 2,
+          "centre_expected": 2,
+          "centre_matches": true,
+          "dim": 8,
+          "expected_blocks": [
+            2,
+            2
+          ],
+          "expected_centre_dim": 2,
+          "expected_kind": "M_2(C)^{oplus 2}",
+          "field": "Q",
+          "key": "alg_F2_3_k1",
+          "matches_expected": true,
+          "rep_basis_matrix_rank": 8,
+          "rep_basis_rank_expected": 8,
+          "rep_basis_rank_matches": true,
+          "rep_entries_checked": 1024,
+          "rep_matrix_size": 4,
+          "rep_violations": 0,
+          "wedderburn_kind": "M_2(C)^{oplus 2}"
+        },
+        {
+          "alder_strassen_lower": 11,
+          "associativity_rows_checked": 512,
+          "associativity_violations": 0,
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "centre_dim": 5,
+          "centre_expected": 5,
+          "centre_matches": true,
+          "dim": 8,
+          "expected_blocks": [
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          "expected_centre_dim": 5,
+          "expected_kind": "C^4+M_2",
+          "field": "Q",
+          "key": "alg_D4_trivial",
+          "matches_expected": true,
+          "rep_basis_matrix_rank": 8,
+          "rep_basis_rank_expected": 8,
+          "rep_basis_rank_matches": true,
+          "rep_entries_checked": 2304,
+          "rep_matrix_size": 6,
+          "rep_violations": 0,
+          "wedderburn_kind": "C^4+M_2"
+        },
+        {
+          "alder_strassen_lower": 16,
+          "associativity_rows_checked": 4096,
+          "associativity_violations": 0,
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "centre_dim": 16,
+          "centre_expected": 16,
+          "centre_matches": true,
+          "dim": 16,
+          "expected_blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "expected_centre_dim": 16,
+          "expected_kind": "C^{16}",
+          "field": "Q",
+          "key": "alg_F2_4_trivial",
+          "matches_expected": true,
+          "rep_basis_matrix_rank": 16,
+          "rep_basis_rank_expected": 16,
+          "rep_basis_rank_matches": true,
+          "rep_entries_checked": 65536,
+          "rep_matrix_size": 16,
+          "rep_violations": 0,
+          "wedderburn_kind": "C^{16}"
+        },
+        {
+          "alder_strassen_lower": 28,
+          "associativity_rows_checked": 4096,
+          "associativity_violations": 0,
+          "blocks": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "centre_dim": 4,
+          "centre_expected": 4,
+          "centre_matches": true,
+          "dim": 16,
+          "expected_blocks": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "expected_centre_dim": 4,
+          "expected_kind": "M_2(C)^{oplus 4}",
+          "field": "Q",
+          "key": "alg_F2_4_k1",
+          "matches_expected": true,
+          "rep_basis_matrix_rank": 16,
+          "rep_basis_rank_expected": 16,
+          "rep_basis_rank_matches": true,
+          "rep_entries_checked": 16384,
+          "rep_matrix_size": 8,
+          "rep_violations": 0,
+          "wedderburn_kind": "M_2(C)^{oplus 4}"
+        },
+        {
+          "alder_strassen_lower": 31,
+          "associativity_rows_checked": 4096,
+          "associativity_violations": 0,
+          "blocks": [
+            4
+          ],
+          "centre_dim": 1,
+          "centre_expected": 1,
+          "centre_matches": true,
+          "dim": 16,
+          "expected_blocks": [
+            4
+          ],
+          "expected_centre_dim": 1,
+          "expected_kind": "M_4(C)",
+          "field": "Q",
+          "key": "alg_F2_4_k2",
+          "matches_expected": true,
+          "rep_basis_matrix_rank": 16,
+          "rep_basis_rank_expected": 16,
+          "rep_basis_rank_matches": true,
+          "rep_entries_checked": 4096,
+          "rep_matrix_size": 4,
+          "rep_violations": 0,
+          "wedderburn_kind": "M_4(C)"
+        },
+        {
+          "alder_strassen_lower": 9,
+          "associativity_rows_checked": 729,
+          "associativity_violations": 0,
+          "blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "centre_dim": 9,
+          "centre_expected": 9,
+          "centre_matches": true,
+          "dim": 9,
+          "expected_blocks": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "expected_centre_dim": 9,
+          "expected_kind": "C^9",
+          "field": "QZ3",
+          "key": "alg_Z3_2_trivial",
+          "matches_expected": true,
+          "rep_basis_matrix_rank": 9,
+          "rep_basis_rank_expected": 9,
+          "rep_basis_rank_matches": true,
+          "rep_entries_checked": 6561,
+          "rep_matrix_size": 9,
+          "rep_violations": 0,
+          "wedderburn_kind": "C^9"
+        },
+        {
+          "alder_strassen_lower": 17,
+          "associativity_rows_checked": 729,
+          "associativity_violations": 0,
+          "blocks": [
+            3
+          ],
+          "centre_dim": 1,
+          "centre_expected": 1,
+          "centre_matches": true,
+          "dim": 9,
+          "expected_blocks": [
+            3
+          ],
+          "expected_centre_dim": 1,
+          "expected_kind": "M_3(C)",
+          "field": "QZ3",
+          "key": "alg_Z3_2_nondeg",
+          "matches_expected": true,
+          "rep_basis_matrix_rank": 9,
+          "rep_basis_rank_expected": 9,
+          "rep_basis_rank_matches": true,
+          "rep_entries_checked": 729,
+          "rep_matrix_size": 3,
+          "rep_violations": 0,
+          "wedderburn_kind": "M_3(C)"
+        }
+      ],
+      "theorem_statement": "C^alpha[G] is semisimple over C; for finite abelian G it is bigoplus_{|R|} M_{sqrt(|G|/|R|)}(C), with R the radical of the alternating bicharacter beta(a,b)=alpha(a,b)/alpha(b,a)."
+    }
+  },
+  "command": "python3 -m experiments.round18_algebraic_asymptotic.run_all",
+  "definitions": {
+    "A_G_alpha": "sum_{a,b in G} alpha(a,b) |a,b,a*b> (multiplication tensor of C^alpha[G])",
+    "Q_tilde": "lim_n Q(T^{tensor n})^{1/n} = min over spectral points xi(T)",
+    "R_tilde": "lim_n R(T^{tensor n})^{1/n} = max over spectral points xi(T)",
+    "T_G_alpha": "sum_{a,b in G} alpha(a,b) |a,b,a*b,(a*b)^(-1)> (4-party duplicated-output tensor)",
+    "asymptotic_restriction": "S <~ T iff S^{tensor n} <= T^{tensor (n+o(n))}",
+    "declared_regimes": [
+      "omega = 2 (open hypothesis)",
+      "omega > 2 (open hypothesis)"
+    ],
+    "fields": "Q and Q(zeta_3) exact; GF(2) for group arithmetic; C for cited asymptotic statements",
+    "moment_polytope": "Delta(T) = closure spec(mu(S)) for S in closure(GL.T) (2503.22633 Def 1.1)",
+    "omega": "infimum of tau such that n x n matrix multiplication has tensor rank O(n^tau); omega = log_2 R~(MM_2)",
+    "parties_3party": [
+      0,
+      1,
+      2
+    ],
+    "parties_4party": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "restriction": "S <= T iff S = (x_i A_i) T with linear A_i (GL preorder if all A_i invertible)",
+    "spectral_point": "normalised restriction-monotone additive-under-direct-sum multiplicative-under-tensor-product functional (CVZ/Sec.1.2)",
+    "status_labels": [
+      "proved",
+      "independently reproduced",
+      "conditional",
+      "open",
+      "refuted"
+    ]
+  },
+  "lane": "round18_algebraic_asymptotic",
+  "owner": "round18-algebraic-asymptotic",
+  "parameters": {
+    "caps": {
+      "algebra_centre_system_rows_max": 256,
+      "algebra_matrix_size_max": 8,
+      "functional_lift_tensor_support": 16,
+      "groups": [
+        "F_2^2",
+        "F_2^3",
+        "D_4",
+        "Z_3^2",
+        "F_2^4"
+      ],
+      "labelled_cuts_3party": 6,
+      "labelled_cuts_4party": 14,
+      "max_order": 16,
+      "max_support_3party": 256,
+      "max_support_4party": 256,
+      "note": "bounded exact computations certify finite facts only; no finite cap is promoted to an unbounded/asymptotic theorem",
+      "partial_transpose_matrix_dim": 16
+    },
+    "exact_arithmetic": "Python int and fractions.Fraction over Q; Q(zeta_3) as pairs of Fractions; no floating point, no RNG, no clock, no third-party library, no sibling-lane import",
+    "field": "Q and Q(zeta_3) exact finite certificates; asymptotic statements over C via cited Strassen/CVZ/WZ25/Alder-Strassen results",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18ALAS-",
+  "round": 18,
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 11,
+    "claim_count": 16,
+    "failed_checks": []
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_algebraic_asymptotic.py"
+}

@@ -1,0 +1,69 @@
+{
+  "check_count": 11,
+  "claim_count": 16,
+  "claim_ids": [
+    "R18ALAS-01",
+    "R18ALAS-02",
+    "R18ALAS-03",
+    "R18ALAS-04",
+    "R18ALAS-05",
+    "R18ALAS-06",
+    "R18ALAS-07",
+    "R18ALAS-08",
+    "R18ALAS-09",
+    "R18ALAS-10",
+    "R18ALAS-11",
+    "R18ALAS-12",
+    "R18ALAS-13",
+    "R18ALAS-14",
+    "R18ALAS-15",
+    "R18ALAS-16"
+  ],
+  "command": "python3 -m experiments.round18_algebraic_asymptotic.run_all",
+  "evidence_type": "exact Q/Q(zeta_3) group-basis tensor profiles and Gram certificates, twisted group-algebra associativity/centre/Wedderburn-representation certificates, exact single-copy rank decompositions and Alder-Strassen windows, exact asymptotic subrank/rank formulas using Strassen theorems, conditional omega comparison ledgers, exact rational moment-point certificate, exact partial-transpose ranks for a matched non-flat pair, and cited primary theorems with exact versions/URLs/quote hashes",
+  "lane": "round18_algebraic_asymptotic",
+  "notes": "Exact Q~(A_{G,alpha})=|G| for all finite twisted group algebras; exact R~(A_{G,alpha})=sum d_i^omega from Wedderburn blocks; asymptotic equivalence with the trivial diagonal tensor iff omega=2 (or all blocks size 1); conditional strict asymptotic separation for any noncommutative block iff omega>2 (open). Single-copy rank gaps are unconditional. Conditional moment-polytope separations U_{n^2}/M_n for n=2,3,4 via 2503.22633v1 Theorem 1.4 are single-copy only and do not imply asymptotic separation. No spectral-point or geometric-price separator is constructed; an exact balanced matched non-flat pair has PT ranks 14 vs 12.",
+  "notes_file": "notes.md",
+  "owner": "round18-algebraic-asymptotic",
+  "parameters": {
+    "caps": {
+      "algebra_centre_system_rows_max": 256,
+      "algebra_matrix_size_max": 8,
+      "functional_lift_tensor_support": 16,
+      "groups": [
+        "F_2^2",
+        "F_2^3",
+        "D_4",
+        "Z_3^2",
+        "F_2^4"
+      ],
+      "labelled_cuts_3party": 6,
+      "labelled_cuts_4party": 14,
+      "max_order": 16,
+      "max_support_3party": 256,
+      "max_support_4party": 256,
+      "note": "bounded exact computations certify finite facts only; no finite cap is promoted to an unbounded/asymptotic theorem",
+      "partial_transpose_matrix_dim": 16
+    },
+    "exact_arithmetic": "Python int and fractions.Fraction over Q; Q(zeta_3) as pairs of Fractions; no floating point, no RNG, no clock, no third-party library, no sibling-lane import",
+    "field": "Q and Q(zeta_3) exact finite certificates; asymptotic statements over C via cited Strassen/CVZ/WZ25/Alder-Strassen results",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18ALAS-",
+  "results_bytes": 130395,
+  "results_file": "data/results.json",
+  "results_sha256": "2027ad1e4f3d9d26c57a5b6da95b2563409e383713a758f4be024ec66ba71d6d",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_algebraic_asymptotic/__init__.py": "8779e0a4404c17ee6d0431e80a5d364626fff27d01331527ae1dc702f8860eff",
+    "experiments/round18_algebraic_asymptotic/claims.tsv": "34f4a54813eaec20bb7e91a0502df97095dbe1a4734f7c7354a7f549146e1c70",
+    "experiments/round18_algebraic_asymptotic/core.py": "95c112be8ced3149f3cee11dcaec8f7aaa541225585a04ad9489c661f15d99f1",
+    "experiments/round18_algebraic_asymptotic/notes.md": "d139b9647e7802c5c008191584a1f07fd85b035c31234ec7920fd10002499ba8",
+    "experiments/round18_algebraic_asymptotic/run_all.py": "39aaee713477fcf447e640889fac310044c477d31b9a03b587cd3f2e43760907",
+    "experiments/round18_algebraic_asymptotic/sections.py": "22ec5cf3a51dbe82207406e0936d488263e049032f359aec3e4b20d1c1ac7d34",
+    "tests/test_round18_algebraic_asymptotic.py": "600addf65563b503554908f4bf389bbce0419fe9c32534a9404b59de32697004"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_algebraic_asymptotic.py"
+}

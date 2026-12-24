@@ -1,0 +1,834 @@
+{
+  "checks": {
+    "C01_conventions": {
+      "all_ok": true,
+      "ast_findings": [],
+      "exact_arithmetic_only": true,
+      "model_parameter_rows": [
+        {
+          "L": 1,
+          "L_equals_W": true,
+          "W": 1,
+          "d0": 1,
+          "label": "crossing [0,1]",
+          "window": [
+            0,
+            1
+          ]
+        },
+        {
+          "L": 1,
+          "L_equals_W": true,
+          "W": 1,
+          "d0": 0,
+          "label": "crossing [-1,0]",
+          "window": [
+            -1,
+            0
+          ]
+        },
+        {
+          "L": 2,
+          "L_equals_W": true,
+          "W": 2,
+          "d0": 1,
+          "label": "crossing [-1,1]",
+          "window": [
+            -1,
+            1
+          ]
+        },
+        {
+          "L": 3,
+          "L_equals_W": true,
+          "W": 3,
+          "d0": 3,
+          "label": "nonnegative [0,3]",
+          "window": [
+            0,
+            3
+          ]
+        },
+        {
+          "L": 2,
+          "L_equals_W": false,
+          "W": 1,
+          "d0": 0,
+          "label": "strictly past [-2,-1]",
+          "window": [
+            -2,
+            -1
+          ]
+        },
+        {
+          "L": 4,
+          "L_equals_W": false,
+          "W": 3,
+          "d0": 0,
+          "label": "strictly past [-4,-1]",
+          "window": [
+            -4,
+            -1
+          ]
+        }
+      ]
+    },
+    "C02_profile_formula": {
+      "all_ok": true,
+      "and_on_minus2_minus1_q": 3,
+      "copy_x_im1_q": 2,
+      "exhaustive_rules_checked": 65812,
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "past_window_rules_checked": 16,
+      "rules_by_W": {
+        "0": 4,
+        "1": 16,
+        "2": 256,
+        "3": 65536
+      }
+    },
+    "C03_symmetric_path_formula": {
+      "all_ok": true,
+      "exhaustive_rules_checked": 492,
+      "mismatch_count": 0,
+      "mismatch_examples": [],
+      "rows": [
+        {
+          "W": 1,
+          "attain_window_bound": 6,
+          "mismatches": 0,
+          "nonconstant_symmetric_rules": 6,
+          "three_consecutive_equal": 0,
+          "two_F_shift3": 6
+        },
+        {
+          "W": 2,
+          "attain_window_bound": 10,
+          "mismatches": 0,
+          "nonconstant_symmetric_rules": 14,
+          "three_consecutive_equal": 4,
+          "two_F_shift3": 10
+        },
+        {
+          "W": 3,
+          "attain_window_bound": 16,
+          "mismatches": 0,
+          "nonconstant_symmetric_rules": 30,
+          "three_consecutive_equal": 14,
+          "two_F_shift3": 16
+        },
+        {
+          "W": 4,
+          "attain_window_bound": 26,
+          "mismatches": 0,
+          "nonconstant_symmetric_rules": 62,
+          "three_consecutive_equal": 36,
+          "two_F_shift3": 26
+        },
+        {
+          "W": 5,
+          "attain_window_bound": 42,
+          "mismatches": 0,
+          "nonconstant_symmetric_rules": 126,
+          "three_consecutive_equal": 84,
+          "two_F_shift3": 42
+        },
+        {
+          "W": 6,
+          "attain_window_bound": 68,
+          "mismatches": 0,
+          "nonconstant_symmetric_rules": 254,
+          "three_consecutive_equal": 186,
+          "two_F_shift3": 68
+        }
+      ]
+    },
+    "C04_attainment_criterion": {
+      "all_ok": true,
+      "criterion": "q_min = 2^W iff the weight sequence F(0..W+1) has no three consecutive equal values",
+      "criterion_violations": 0,
+      "rows": [
+        {
+          "W": 1,
+          "agree_attain_equals_free": true,
+          "attain_count": 6,
+          "binary_strings_length_Wplus2_no_triple": 6,
+          "count_2F_{W+3}": 6,
+          "no_three_consecutive_count": 6
+        },
+        {
+          "W": 2,
+          "agree_attain_equals_free": true,
+          "attain_count": 10,
+          "binary_strings_length_Wplus2_no_triple": 10,
+          "count_2F_{W+3}": 10,
+          "no_three_consecutive_count": 10
+        },
+        {
+          "W": 3,
+          "agree_attain_equals_free": true,
+          "attain_count": 16,
+          "binary_strings_length_Wplus2_no_triple": 16,
+          "count_2F_{W+3}": 16,
+          "no_three_consecutive_count": 16
+        },
+        {
+          "W": 4,
+          "agree_attain_equals_free": true,
+          "attain_count": 26,
+          "binary_strings_length_Wplus2_no_triple": 26,
+          "count_2F_{W+3}": 26,
+          "no_three_consecutive_count": 26
+        },
+        {
+          "W": 5,
+          "agree_attain_equals_free": true,
+          "attain_count": 42,
+          "binary_strings_length_Wplus2_no_triple": 42,
+          "count_2F_{W+3}": 42,
+          "no_three_consecutive_count": 42
+        },
+        {
+          "W": 6,
+          "agree_attain_equals_free": true,
+          "attain_count": 68,
+          "binary_strings_length_Wplus2_no_triple": 68,
+          "count_2F_{W+3}": 68,
+          "no_three_consecutive_count": 68
+        }
+      ]
+    },
+    "C05_threshold_closed_form": {
+      "all_ok": true,
+      "bad_closed_vs_classgraph": 0,
+      "bad_decomposition_vs_binomials": 0,
+      "bad_mealy_cross_check": 0,
+      "closed_form": "q_min(W,theta) = C(W,theta-2) + C(W,theta-1) + C(W,theta), C(W,k)=0 off-range",
+      "rows": [
+        {
+          "W": 1,
+          "max": 2,
+          "strictly_below_window_bound": null,
+          "values": [
+            2,
+            2
+          ],
+          "window_bound": 2
+        },
+        {
+          "W": 2,
+          "max": 4,
+          "strictly_below_window_bound": null,
+          "values": [
+            3,
+            4,
+            3
+          ],
+          "window_bound": 4
+        },
+        {
+          "W": 3,
+          "max": 7,
+          "strictly_below_window_bound": true,
+          "values": [
+            4,
+            7,
+            7,
+            4
+          ],
+          "window_bound": 8
+        },
+        {
+          "W": 4,
+          "max": 14,
+          "strictly_below_window_bound": true,
+          "values": [
+            5,
+            11,
+            14,
+            11,
+            5
+          ],
+          "window_bound": 16
+        },
+        {
+          "W": 5,
+          "max": 25,
+          "strictly_below_window_bound": true,
+          "values": [
+            6,
+            16,
+            25,
+            25,
+            16,
+            6
+          ],
+          "window_bound": 32
+        },
+        {
+          "W": 6,
+          "max": 50,
+          "strictly_below_window_bound": true,
+          "values": [
+            7,
+            22,
+            41,
+            50,
+            41,
+            22,
+            7
+          ],
+          "window_bound": 64
+        },
+        {
+          "W": 7,
+          "max": 91,
+          "strictly_below_window_bound": true,
+          "values": [
+            8,
+            29,
+            63,
+            91,
+            91,
+            63,
+            29,
+            8
+          ],
+          "window_bound": 128
+        },
+        {
+          "W": 8,
+          "max": 182,
+          "strictly_below_window_bound": true,
+          "values": [
+            9,
+            37,
+            92,
+            154,
+            182,
+            154,
+            92,
+            37,
+            9
+          ],
+          "window_bound": 256
+        },
+        {
+          "W": 9,
+          "max": 336,
+          "strictly_below_window_bound": true,
+          "values": [
+            10,
+            46,
+            129,
+            246,
+            336,
+            336,
+            246,
+            129,
+            46,
+            10
+          ],
+          "window_bound": 512
+        },
+        {
+          "W": 10,
+          "max": 672,
+          "strictly_below_window_bound": true,
+          "values": [
+            11,
+            56,
+            175,
+            375,
+            582,
+            672,
+            582,
+            375,
+            175,
+            56,
+            11
+          ],
+          "window_bound": 1024
+        }
+      ],
+      "strict_below_window_bound_for_all_W_ge_3": true
+    },
+    "C06_threshold_decomposition": {
+      "all_ok": true,
+      "bad": 0,
+      "identities": [
+        "N_exact_end = C(W, theta-1)",
+        "N_Lexit = C(W, theta-2) - [theta = W+1]",
+        "N_Hexit = C(W, theta) - [theta = 1]"
+      ],
+      "rows_checked": 44
+    },
+    "C07_single_point_monomial": {
+      "all_ok": true,
+      "and_or_shift_rows": [
+        {
+          "AND_shift_q": 2,
+          "OR_shift_q": 2,
+          "W": 1,
+          "prediction_W_plus_1": 2,
+          "profile_q": 2,
+          "window_bound": 2
+        },
+        {
+          "AND_shift_q": 3,
+          "OR_shift_q": 3,
+          "W": 2,
+          "prediction_W_plus_1": 3,
+          "profile_q": 3,
+          "window_bound": 4
+        },
+        {
+          "AND_shift_q": 4,
+          "OR_shift_q": 4,
+          "W": 3,
+          "prediction_W_plus_1": 4,
+          "profile_q": 4,
+          "window_bound": 8
+        },
+        {
+          "AND_shift_q": 5,
+          "OR_shift_q": 5,
+          "W": 4,
+          "prediction_W_plus_1": 5,
+          "profile_q": 5,
+          "window_bound": 16
+        },
+        {
+          "AND_shift_q": 6,
+          "OR_shift_q": 6,
+          "W": 5,
+          "prediction_W_plus_1": 6,
+          "profile_q": 6,
+          "window_bound": 32
+        },
+        {
+          "AND_shift_q": 7,
+          "OR_shift_q": 7,
+          "W": 6,
+          "prediction_W_plus_1": 7,
+          "profile_q": 7,
+          "window_bound": 64
+        }
+      ],
+      "anf_rows": [
+        {
+          "W": 1,
+          "boolean_anf_degree": 1,
+          "dependency_set": [
+            0,
+            1
+          ],
+          "q": 2
+        },
+        {
+          "W": 2,
+          "boolean_anf_degree": 2,
+          "dependency_set": [
+            0,
+            1,
+            2
+          ],
+          "q": 3
+        },
+        {
+          "W": 3,
+          "boolean_anf_degree": 3,
+          "dependency_set": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "q": 4
+        },
+        {
+          "W": 4,
+          "boolean_anf_degree": 4,
+          "dependency_set": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "q": 5
+        }
+      ],
+      "polarity_failures": 0,
+      "polarity_rules_checked": 30
+    },
+    "C08_composition_powers": {
+      "all_ok": true,
+      "closure_failures": 0,
+      "closure_rows": [
+        {
+          "W1": 1,
+          "W2": 1,
+          "class_A_closed": true,
+          "pattern1": 1,
+          "pattern2": 1,
+          "product_q": 4,
+          "q_f": 2,
+          "q_fog": 4,
+          "q_g": 2,
+          "submultiplicative": true
+        },
+        {
+          "W1": 1,
+          "W2": 2,
+          "class_A_closed": true,
+          "pattern1": 1,
+          "pattern2": 3,
+          "product_q": 6,
+          "q_f": 2,
+          "q_fog": 5,
+          "q_g": 3,
+          "submultiplicative": true
+        },
+        {
+          "W1": 1,
+          "W2": 3,
+          "class_A_closed": true,
+          "pattern1": 1,
+          "pattern2": 2,
+          "product_q": 8,
+          "q_f": 2,
+          "q_fog": 6,
+          "q_g": 4,
+          "submultiplicative": true
+        },
+        {
+          "W1": 2,
+          "W2": 1,
+          "class_A_closed": true,
+          "pattern1": 3,
+          "pattern2": 1,
+          "product_q": 6,
+          "q_f": 3,
+          "q_fog": 6,
+          "q_g": 2,
+          "submultiplicative": true
+        },
+        {
+          "W1": 2,
+          "W2": 2,
+          "class_A_closed": true,
+          "pattern1": 3,
+          "pattern2": 3,
+          "product_q": 9,
+          "q_f": 3,
+          "q_fog": 7,
+          "q_g": 3,
+          "submultiplicative": true
+        },
+        {
+          "W1": 2,
+          "W2": 3,
+          "class_A_closed": true,
+          "pattern1": 3,
+          "pattern2": 2,
+          "product_q": 12,
+          "q_f": 3,
+          "q_fog": 8,
+          "q_g": 4,
+          "submultiplicative": true
+        },
+        {
+          "W1": 2,
+          "W2": 1,
+          "class_A_closed": true,
+          "pattern1": 1,
+          "pattern2": 1,
+          "product_q": 6,
+          "q_f": 3,
+          "q_fog": 6,
+          "q_g": 2,
+          "submultiplicative": true
+        },
+        {
+          "W1": 2,
+          "W2": 2,
+          "class_A_closed": true,
+          "pattern1": 1,
+          "pattern2": 3,
+          "product_q": 9,
+          "q_f": 3,
+          "q_fog": 7,
+          "q_g": 3,
+          "submultiplicative": true
+        },
+        {
+          "W1": 2,
+          "W2": 3,
+          "class_A_closed": true,
+          "pattern1": 1,
+          "pattern2": 2,
+          "product_q": 12,
+          "q_f": 3,
+          "q_fog": 8,
+          "q_g": 4,
+          "submultiplicative": true
+        },
+        {
+          "W1": 3,
+          "W2": 1,
+          "class_A_closed": true,
+          "pattern1": 5,
+          "pattern2": 1,
+          "product_q": 8,
+          "q_f": 4,
+          "q_fog": 8,
+          "q_g": 2,
+          "submultiplicative": true
+        },
+        {
+          "W1": 3,
+          "W2": 2,
+          "class_A_closed": true,
+          "pattern1": 5,
+          "pattern2": 3,
+          "product_q": 12,
+          "q_f": 4,
+          "q_fog": 9,
+          "q_g": 3,
+          "submultiplicative": true
+        },
+        {
+          "W1": 3,
+          "W2": 3,
+          "class_A_closed": true,
+          "pattern1": 5,
+          "pattern2": 2,
+          "product_q": 16,
+          "q_f": 4,
+          "q_fog": 10,
+          "q_g": 4,
+          "submultiplicative": true
+        }
+      ],
+      "power_rows": [
+        {
+          "W": 1,
+          "q_m": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "q_m1_equals_W_plus_1": true,
+          "q_m2_equals_3W_plus_1": true,
+          "strict_submultiplicative_at_m2": false
+        },
+        {
+          "W": 2,
+          "q_m": [
+            3,
+            7,
+            15,
+            30
+          ],
+          "q_m1_equals_W_plus_1": true,
+          "q_m2_equals_3W_plus_1": true,
+          "strict_submultiplicative_at_m2": true
+        },
+        {
+          "W": 3,
+          "q_m": [
+            4,
+            10,
+            22,
+            44
+          ],
+          "q_m1_equals_W_plus_1": true,
+          "q_m2_equals_3W_plus_1": true,
+          "strict_submultiplicative_at_m2": true
+        },
+        {
+          "W": 4,
+          "q_m": [
+            5,
+            13,
+            29,
+            58
+          ],
+          "q_m1_equals_W_plus_1": true,
+          "q_m2_equals_3W_plus_1": true,
+          "strict_submultiplicative_at_m2": true
+        }
+      ],
+      "submultiplicativity_witness": {
+        "f": "AND-shift W=2",
+        "g": "AND-shift W=3",
+        "q_f": 3,
+        "q_f_times_q_g": 12,
+        "q_fog": 8,
+        "q_g": 4,
+        "strict": true
+      }
+    },
+    "C09_obstruction_register": {
+      "all_ok": true,
+      "counts": {
+        "non_claims": 5,
+        "obstructions": 8,
+        "open_questions": 6
+      },
+      "non_claims": [
+        "No claim that q_min is a monotone or B-determined function of the boundary spectrum.",
+        "No priority or novelty claim beyond the self-contained proofs in notes.md.",
+        "No bounded-scan result promoted to an all-W theorem; each theorem is proved separately.",
+        "No claim about general alphabets (all results are binary, GF(2) truth tables).",
+        "No claim that the transitive pattern is a general nonlinear classification."
+      ],
+      "obstruction_register": [
+        "O1: q_min and all cost coordinates here are rule-intrinsic (they depend on a declared delay and on the rule's absolute offsets); no function of the complete labelled boundary spectrum B(T) is claimed to determine them (committed sibling R18CAN-07/R18CNL3-07 read as text).",
+        "O2: for b < 0 the state length L = -a exceeds the window W = b - a and q_min is not a function of the reduced rule alone (AND on {-2,-1} gives 3 < 4 = 2^W, reproduced here from own code); for b >= 0, L = W so q_min depends only on the reduced rule and W.",
+        "O3: the symmetric and threshold families are window families with b = W >= 0; every formula here is proved for the reduced symmetric class on offsets [0,W] and is not asserted for other weight-based forms (e.g. rules symmetric only up to reflection).",
+        "O4: the bond between 2^W attainment and permutivity in the minimal offset is only sufficient in general (committed) and here sharpened inside the symmetric class: exactly the no-three-consecutive-equal weight sequences attain, a vanishing fraction 2F_{W+3}/2^{W+2}.",
+        "O5: threshold rules have q_min = C(W,theta-2)+C(W,theta-1)+C(W,theta) = Theta(W^3) at worst, so every threshold rule with W >= 3 is strictly below the window bound; no claim is made for non-symmetric monotone rules in several variables (only weight-based thresholds are proved).",
+        "O6: class-A rules f = z_W xor psi are right-permutive in the maximum offset; their q_min can be linear (single-point psi gives exactly W+1) so Boolean ANF degree W and a full dependency interval do not force exponential streaming memory.",
+        "O7: submultiplicativity q_min(f o g) <= q_min(f) q_min(g) is inherited from committed text; the class-A composition and power tables are bounded exact certificates (W <= 4, m <= 4) and no closed form for q_min(f_W^m) is proved beyond m = 1.",
+        "O8: no matched complete-spectrum nonlinear pair with an all-W cost separation is produced here; no geometric-price, quantum/SR/physics, biological/agency, matrix-multiplication or completed-theory claim is made."
+      ],
+      "open_questions": [
+        "Q1: characterise, for general (non-symmetric) rules with all variables genuine, exactly when q_min = 2^W (a local structural criterion); the symmetric case is settled here.",
+        "Q2: closed form for q_min of the class-A rules with psi a monomial over a proper subset (exact tables: W=6,k=2 gives 28; no formula proved).",
+        "Q3: closed form for q_min(f_W^m) for the AND-shift rule (exact values: W+1, 3W+1, 7W+1, 14W+2 for W <= 4, m <= 4; the m-dependence is open).",
+        "Q4: is there an all-n matched complete-spectrum pair of genuinely nonlinear Boolean local rules whose q_min ratio is unbounded? (Only GF(2)-linear non-monomial rules, which are nonlinear as Boolean functions, give the committed exponential separation.)",
+        "Q5: joint classification of (dependency set, q_min) beyond exhaustive width 3 and the structured families here.",
+        "Q6: extension of the absorbing-class and class-graph methods to partitioned or 2D models."
+      ]
+    },
+    "C10_honest_negatives": {
+      "all_ok": true,
+      "negatives": [
+        {
+          "id": "N1",
+          "statement": "class-A composition is strictly submultiplicative in general",
+          "values": {
+            "q_f": 3,
+            "q_f_q_g": 12,
+            "q_fog": 8,
+            "q_g": 4
+          }
+        },
+        {
+          "id": "N2",
+          "rows": [
+            {
+              "W": 4,
+              "k": 1,
+              "q": 16,
+              "single_point_would_be": 5
+            },
+            {
+              "W": 4,
+              "k": 2,
+              "q": 9,
+              "single_point_would_be": 5
+            },
+            {
+              "W": 4,
+              "k": 3,
+              "q": 6,
+              "single_point_would_be": 5
+            },
+            {
+              "W": 4,
+              "k": 4,
+              "q": 5,
+              "single_point_would_be": 5
+            }
+          ],
+          "statement": "for a proper subcube indicator psi the W+1 law fails (only single-point psi, i.e. all W variables in literal form, gives W+1)"
+        },
+        {
+          "id": "N3",
+          "rows": [
+            {
+              "W": 3,
+              "max_q_threshold": 7,
+              "window_bound": 8
+            },
+            {
+              "W": 4,
+              "max_q_threshold": 14,
+              "window_bound": 16
+            },
+            {
+              "W": 5,
+              "max_q_threshold": 25,
+              "window_bound": 32
+            }
+          ],
+          "statement": "no threshold rule attains 2^W for W >= 3 (majority of 3 at W=2 is permutive)"
+        }
+      ]
+    }
+  },
+  "conventions": {
+    "caps": {
+      "and_shift_W": 6,
+      "attainment_criterion_W": 6,
+      "power_W": 4,
+      "power_m": 4,
+      "profile_vs_mealy_exhaustive_W": 3,
+      "profile_vs_mealy_past_window_W": 1,
+      "single_point_polarity_W": 4,
+      "symmetric_exhaustive_W": 6,
+      "threshold_closed_W": 10,
+      "threshold_decomposition_W": 8,
+      "threshold_mealy_W": 6
+    },
+    "definitions": {
+      "F_n": "Fibonacci numbers F_1 = F_2 = 1, F_n = F_{n-1} + F_{n-2}",
+      "L": "d - a (state length); L = W iff b >= 0",
+      "W": "b - a (window width)",
+      "q_min": "minimum number of states of a causal deterministic streaming transducer, attained at delay d0 = max(0,b)",
+      "window_bound": "2^W"
+    },
+    "field": "GF(2) truth tables and Python exact integers (no floats)",
+    "lane": "round18_ca_nonlinear4",
+    "models": {
+      "A": "class-A rules f = z_W xor psi(z_0..z_{W-1}) on offsets [0,W]",
+      "P": "single-point monomial rules f = z_W xor [z_0..z_{W-1} = pattern]",
+      "S": "reduced weight-symmetric binary rules F(k) on offsets [0,W] (b = W >= 0, L = W)",
+      "T4": "causal deterministic streaming transducer with declared delay d >= max(0,b); state length L = d - a; canonical de Bruijn Mealy machine on {0,1}^L; q_f(d) exact Myhill-Nerode class count; q_min = q_f(max(0,b))",
+      "TS": "threshold rules F(k) = [k >= theta] on offsets [0,W]"
+    },
+    "prefix": "R18CNL4-",
+    "primary_provenance": {
+      "notes": "permutivity terminology (left-/right-/bipermutive) checked against fetched search snippets; Fibonacci count 2F_{n+1} for binary strings with no three consecutive equal letters checked against MathOverflow 277573 snippet; follower-set / minimal right-resolving presentation background for the Myhill-Nerode transducer-state principle (Lind-Marcus) checked against fetched search snippets",
+      "search_response_id": "my14915g1et65r"
+    },
+    "status_legend": {
+      "bounded": "exact finite certificate within the declared cap only",
+      "proved": "analytic all-W proof in notes.md, certified within declared caps"
+    }
+  },
+  "lane": "round18_ca_nonlinear4",
+  "owner": "round18-ca-nonlinear4",
+  "prefix": "R18CNL4-",
+  "round": 18,
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 10,
+    "checks_passed": 10
+  },
+  "theorem_index": [
+    "R18CNL4-01",
+    "R18CNL4-02",
+    "R18CNL4-03",
+    "R18CNL4-04",
+    "R18CNL4-05",
+    "R18CNL4-06",
+    "R18CNL4-07",
+    "R18CNL4-08"
+  ]
+}

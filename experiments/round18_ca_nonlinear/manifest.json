@@ -1,0 +1,154 @@
+{
+  "all_checks_passed": true,
+  "check_count": 13,
+  "checks_passed": 13,
+  "claim_count": 13,
+  "command": "python3 -m experiments.round18_ca_nonlinear.run_all",
+  "evidence_type": "exact GF(2) cyclic bit-mask algebra, exact integer Gram matrices and characteristic polynomials (Faddeev-LeVerrier), exhaustive finite-map meet-in-the-middle, exact functional-graph group BFS, exact Myhill-Nerode window classes, analytic all-n proofs and primary-source provenance",
+  "lane": "round18_ca_nonlinear",
+  "notes": "Extends CA spacetime beyond additive/reversible cases: all-n nonlinear dependency-cone bridge and exact intrinsic costs; local-unitary gauge invariance no-go; exact linear streaming-transducer state complexity q_min=2^{max(0,b)-a} giving an exponential memory separation 4 vs 2^{2*floor((n-1)/2)} on the matched Rule-150 pair; nonlinear 3-state counterexample; partitioned CA two-block affine collapse and causal bridge; bounded nonlinear radius-one depth pins (n=7:6, n=10:5); complete boundary spectra of radius-one ECA at n=3,4 with genuine nonlinear n=4 matched pairs, including a power pair with delay-2 state counts 10 vs 8.",
+  "notes_file": "notes.md",
+  "owner": "round18-ca-nonlinear",
+  "parameters": {
+    "caps": {
+      "inverse_identity_n_max": 60,
+      "inverse_identity_n_min": 4,
+      "nonlinear_depth_cap_11": 9,
+      "nonlinear_depth_cap_n": 11,
+      "nonlinear_depth_cap_small": 6,
+      "nonlinear_depth_exact_n": [
+        5,
+        7,
+        8,
+        10
+      ],
+      "nonlinear_state_example_rules": [
+        1,
+        127,
+        128,
+        254
+      ],
+      "note": "bounded exact computations certify only their declared finite caps; the all-n statements R18CAN-02/03/04/06/07/13 are proved analytically and separated from the bounded checks",
+      "partitioned_affine_n": [
+        4,
+        6
+      ],
+      "partitioned_group_cap": 100000,
+      "partitioned_group_n": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "power_memory_delays": [
+        2,
+        3,
+        4
+      ],
+      "power_memory_pair": [
+        24,
+        66
+      ],
+      "power_pair_exponents": [
+        2
+      ],
+      "power_pair_n": 4,
+      "power_pair_rules": [
+        [
+          23,
+          77
+        ],
+        [
+          24,
+          66
+        ],
+        [
+          36,
+          126
+        ],
+        [
+          43,
+          113
+        ]
+      ],
+      "spectrum_full_n": [
+        3,
+        4
+      ],
+      "spectrum_side3_max": 3,
+      "structure_n": [
+        5,
+        7,
+        8,
+        10,
+        11
+      ],
+      "transducer_enum_n": [
+        5,
+        7,
+        8,
+        10,
+        11
+      ],
+      "transducer_formula_n": [
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        32,
+        64
+      ],
+      "transducer_small_window_L": 6
+    },
+    "exact_arithmetic": "Python int, GF(2) bit masks, exact integer characteristic polynomials, finite maps and exact finite-group BFS; no floats, no RNG, no clock, no sibling-lane imports",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_lane_import": true,
+    "no_wall_clock": true,
+    "observation_limit": "bounded exact certificates cover declared finite caps only; all-n theorems R18CAN-02/03/04/06/07 are proved analytically; no geometric-price separation, quantum, SR or physics claim is made",
+    "source_fetch_response_ids": [
+      "my0szki6ueg5os",
+      "my0t13t6n4wl85"
+    ],
+    "theorems": {
+      "R18CAN-01": "Declared nonlinear, transducer and partitioned model classes",
+      "R18CAN-02": "Nonlinear dependency-cone bridge and exact intrinsic costs",
+      "R18CAN-03": "Local bit-flip gauge lemma and cost invariance of matched orbits",
+      "R18CAN-04": "Exact streaming-transducer state complexity of linear rules and exponential memory separation",
+      "R18CAN-05": "Nonlinear transducer caveat: exact 3-state counterexample",
+      "R18CAN-06": "Two-block partitioned CA collapse to affine maps and non-affine no-go",
+      "R18CAN-07": "Partitioned causal-cone resource bridge",
+      "R18CAN-08": "Bounded exact two-block partitioned linear closure no-go for P_n, Q_n",
+      "R18CAN-09": "Exact nonlinear radius-one depth versus additive depth for Rule-150 inverse",
+      "R18CAN-10": "Structure of bijective radius-one ECA rules and short products",
+      "R18CAN-11": "Complete boundary spectra of radius-one nonlinear ECA at n=3,4",
+      "R18CAN-12": "Matched nonlinear power pair with differing streaming memory",
+      "R18CAN-13": "Honest ties, scope, non-claims and spectral-blindness inheritance"
+    },
+    "web_search_followup_response_ids": [
+      "my0szdxrphrsup"
+    ],
+    "web_search_startup_response_ids": [
+      "my0sjwf1u20wdt"
+    ]
+  },
+  "prefix": "R18CAN-",
+  "results_bytes": 77295,
+  "results_file": "data/results.json",
+  "results_sha256": "390e53b47449b5b87ca442b05e30c9f999029aaa96503166d8cd82285ebc0dae",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_ca_nonlinear/__init__.py": "5f9c07ff6e2a513d240cb56fbf75cf65825774327c304479bffcebf6b82961e1",
+    "experiments/round18_ca_nonlinear/claims.tsv": "71d3bfcfc28ce184a776937f3f2e66a32d197c450df79eae04a6a2f54331fe75",
+    "experiments/round18_ca_nonlinear/core.py": "d12a65d44dbf1eb1e084e94a1afa98608811adb3debf3ac81f6b4c1ce57c19f5",
+    "experiments/round18_ca_nonlinear/notes.md": "769057223d5c2ff57d17ffa2988e10fdd7b32495adc7d3ba1260f64a3753f49e",
+    "experiments/round18_ca_nonlinear/run_all.py": "64c95838ac5b88d679f1cb8dac0e73d1311c0216bd8e5c08caaa453283e10715",
+    "experiments/round18_ca_nonlinear/sections.py": "23c1378f02cc47c0eba2cc648c2dd2f46c464e182e2fa3da7ed61b476ba48a29",
+    "tests/test_round18_ca_nonlinear.py": "c8756b3574c1ac762ca292d26ed1f6f7b0f2e3f1a7505630792ef0494323f4d4"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_ca_nonlinear.py"
+}

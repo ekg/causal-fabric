@@ -1,0 +1,2586 @@
+{
+  "bridge_spot_certificates": {
+    "all_checks_pass": true,
+    "failures": 0,
+    "id": "R18CAN-02",
+    "rows": [
+      {
+        "causal_area_min_formula": 1,
+        "communication_volume_min_formula": 15,
+        "dependency_input_cells_output_0": [
+          0,
+          1,
+          4
+        ],
+        "dependency_radius": 1,
+        "n": 5,
+        "ok": true,
+        "rule": 1
+      },
+      {
+        "causal_area_min_formula": 1,
+        "communication_volume_min_formula": 12,
+        "dependency_input_cells_output_0": [
+          0,
+          1,
+          3
+        ],
+        "dependency_radius": 1,
+        "n": 4,
+        "ok": true,
+        "rule": 23
+      },
+      {
+        "causal_area_min_formula": 1,
+        "communication_volume_min_formula": 12,
+        "dependency_input_cells_output_0": [
+          0,
+          1,
+          3
+        ],
+        "dependency_radius": 1,
+        "n": 4,
+        "ok": true,
+        "rule": 24
+      },
+      {
+        "causal_area_min_formula": 1,
+        "communication_volume_min_formula": 12,
+        "dependency_input_cells_output_0": [
+          0,
+          1,
+          3
+        ],
+        "dependency_radius": 1,
+        "n": 4,
+        "ok": true,
+        "rule": 66
+      },
+      {
+        "causal_area_min_formula": 1,
+        "communication_volume_min_formula": 15,
+        "dependency_input_cells_output_0": [
+          0,
+          1,
+          4
+        ],
+        "dependency_radius": 1,
+        "n": 5,
+        "ok": true,
+        "rule": 150
+      },
+      {
+        "causal_area_min_formula": 1,
+        "communication_volume_min_formula": 15,
+        "dependency_input_cells_output_0": [
+          0,
+          1,
+          4
+        ],
+        "dependency_radius": 1,
+        "n": 5,
+        "ok": true,
+        "rule": 45
+      }
+    ],
+    "statement": "Spot checks that dependency sets and radii are computed exactly from the global truth tables (matching rho(P) for the linear Rule-150 case) and that the exact intrinsic cost formulas evaluate to integers."
+  },
+  "claim_prefix": "R18CAN-",
+  "complete_spectrum_certificates": {
+    "all_checks_pass": true,
+    "failures": 0,
+    "id": "R18CAN-11",
+    "n3": {
+      "class_size_histogram": {
+        "2": 16,
+        "4": 56
+      },
+      "cuts_checked": 31,
+      "each_orbit_inside_one_class": true,
+      "klein_orbit_size_histogram": {
+        "2": 16,
+        "4": 56
+      },
+      "n": 3,
+      "non_local_unitary_merges": [],
+      "num_complete_B_classes": 72,
+      "num_klein_orbits": 72,
+      "num_rules": 256
+    },
+    "n4": {
+      "candidate_orbits": [
+        [
+          [
+            23,
+            232
+          ],
+          [
+            77,
+            178
+          ]
+        ],
+        [
+          [
+            24,
+            231
+          ],
+          [
+            66,
+            189
+          ]
+        ],
+        [
+          [
+            36,
+            219
+          ],
+          [
+            126,
+            129
+          ]
+        ],
+        [
+          [
+            43,
+            212
+          ],
+          [
+            113,
+            142
+          ]
+        ]
+      ],
+      "complete_B_classes": 68,
+      "cuts_side_4": 35,
+      "cuts_side_le_3": 92,
+      "n": 4,
+      "non_local_unitary_merges": [
+        [
+          [
+            23,
+            232
+          ],
+          [
+            77,
+            178
+          ]
+        ],
+        [
+          [
+            24,
+            231
+          ],
+          [
+            66,
+            189
+          ]
+        ],
+        [
+          [
+            36,
+            219
+          ],
+          [
+            126,
+            129
+          ]
+        ],
+        [
+          [
+            43,
+            212
+          ],
+          [
+            113,
+            142
+          ]
+        ]
+      ],
+      "p3_candidate_classes": 4,
+      "p3_classes": 68,
+      "p3_single_orbit_classes": 64,
+      "refined_candidate_classes": 4
+    },
+    "statement": "Complete labeled boundary spectra of all 256 radius-one ECA rules: at n=3 there are exactly 72 classes, equal to the 72 local-unitary (Klein input/output-complement) orbits (16 of size 2, 56 of size 4); at n=4 there are exactly 68 classes, with four pairs of distinct Klein orbits merging (including {23,232} with {77,178} and {24,231} with {66,189}).  Hence at n=4 there exist genuinely non-local-unitary nonlinear matched complete-spectrum pairs, but all radius-one ECA tensors still share depth 1, radius 1 and delay-1 transducer state count 4."
+  },
+  "conventions": {
+    "caps": {
+      "inverse_identity_n_max": 60,
+      "inverse_identity_n_min": 4,
+      "nonlinear_depth_cap_11": 9,
+      "nonlinear_depth_cap_n": 11,
+      "nonlinear_depth_cap_small": 6,
+      "nonlinear_depth_exact_n": [
+        5,
+        7,
+        8,
+        10
+      ],
+      "nonlinear_state_example_rules": [
+        1,
+        127,
+        128,
+        254
+      ],
+      "note": "bounded exact computations certify only their declared finite caps; the all-n statements R18CAN-02/03/04/06/07/13 are proved analytically and separated from the bounded checks",
+      "partitioned_affine_n": [
+        4,
+        6
+      ],
+      "partitioned_group_cap": 100000,
+      "partitioned_group_n": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "power_memory_delays": [
+        2,
+        3,
+        4
+      ],
+      "power_memory_pair": [
+        24,
+        66
+      ],
+      "power_pair_exponents": [
+        2
+      ],
+      "power_pair_n": 4,
+      "power_pair_rules": [
+        [
+          23,
+          77
+        ],
+        [
+          24,
+          66
+        ],
+        [
+          36,
+          126
+        ],
+        [
+          43,
+          113
+        ]
+      ],
+      "spectrum_full_n": [
+        3,
+        4
+      ],
+      "spectrum_side3_max": 3,
+      "structure_n": [
+        5,
+        7,
+        8,
+        10,
+        11
+      ],
+      "transducer_enum_n": [
+        5,
+        7,
+        8,
+        10,
+        11
+      ],
+      "transducer_formula_n": [
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        32,
+        64
+      ],
+      "transducer_small_window_L": 6
+    },
+    "definitions": {
+      "B_T": "complete labeled boundary spectrum: for every nonempty proper A subset of the 2n labeled legs, the exact eigenvalue multiset of rho_A(T), including zeros",
+      "dep_f": "dep(f)=max circular distance min(j,n-j) over input cells j on which output cell 0 depends; by translation invariance all output cells have the same dependency offset set",
+      "klein_orbit": "local-unitary orbit inside radius-one ECA rules: {r, 255-r, rev(r), 255-rev(r)} where rev reverses the 3 input bit order (input complement) and 255-r complements the output; these are products of single-leg X gates and preserve B exactly",
+      "q_min": "minimal number of states |Q| of a deterministic causal streaming transducer realizing the local rule f with declared delay d; for a linear rule p with signed support interval [a,b], q_min(p)=2^{max(0,b)-a} exactly",
+      "signed_support_interval": "for a circulant polynomial mask with support residues on the n-ring, take representatives in (-n/2, n/2] (tie +n/2 declared for even n); a=min representative, b=max representative",
+      "two_block_affine_collapse": "every bijection of {0,1}^2 is affine (S_4 = AGL(2,2)); hence every 2-block partitioned layer and every composition of such layers computes an affine boundary map"
+    },
+    "fields": {
+      "amplitudes_and_spectra": "Q (integer Gram matrices and exact integer charpolys)",
+      "no_floating_point": true,
+      "no_randomness": true,
+      "no_sibling_lane_import": true,
+      "no_wall_clock": true,
+      "rules_and_codes": "GF(2) (bit masks, cyclic polynomials, ANF)"
+    },
+    "model_N_axioms": {
+      "N1_lattice": "periodic ring Z_n of n >= 2 binary cells; cell i carries x_i in {0,1}; indices modulo n",
+      "N2_layers": "a deterministic model-N presentation C=(n; R_0,...,R_{tau-1}; f_0,...,f_{tau-1}), tau >= 0 synchronous layers; layer s applies an arbitrary deterministic Boolean map f_s on the circular interval {i-R_s,...,i+R_s} mod n at every cell (translation-invariant layer, additive or nonlinear)",
+      "N3_boundary": "T(C) = sum_{x in {0,1}^n} |x>_{x_0..x_{n-1}} tensor |Phi_C(x)>_{y_0..y_{n-1}}, amplitudes 1 over Q, where Phi_C = f_{tau-1} o ... o f_0; tau=0 is the identity map",
+      "N4_dependency": "for a translation-invariant boundary map f, output cell 0 depends on input cell j if there exists x with f(x)_0 != f(x xor e_j)_0; the dependency set D(f) is the set of such j and the dependency radius is dep(f)=max_{j in D(f)} min(j, n-j) (0 if D(f) empty)",
+      "N5_costs": "exact integer presentation costs: depth tau; max radius R(C)=max_s R_s; radius sum Sigma(C)=sum_s R_s; causal area A(C)=R(C)*tau; communication volume Omega(C)=n*sum_s(2R_s+1); spacetime volume V(C)=n*tau; peak interlayer memory M_peak(C)=n if tau>=2 else 0; cumulative interlayer storage M_cum(C)=n*(tau-1)",
+      "N6_minima": "A_min(T_f)=min_C A(C); one-layer minimum radius = min{R(C): tau(C)=1}; Omega_min(T_f)=min_C Omega(C); minima over all deterministic model-N presentations",
+      "N7_spectra": "B(T) is the complete labeled boundary spectrum over all nonempty proper labeled leg subsets A of the 2n legs: exact eigenvalue multiset of rho_A(T)=Tr_{A^c}|T><T|/<T,T> over Q, including zeros and multiplicities; <T,T>=2^n for a graph tensor"
+    },
+    "model_P_axioms": {
+      "P1_lattice": "periodic ring Z_n of n binary cells, b | n for a b-block partition",
+      "P2_layer": "a b-block layer with offset s in {0,...,b-1} partitions Z_n into blocks B_j={s+jb,...,s+jb+b-1} mod n and applies one fixed bijection pi: {0,1}^b -> {0,1}^b to every block (the translation-invariant one-dimensional Margolus/partitioned layer of Kari 2024 Section 4.2)",
+      "P3_presentation": "a partitioned presentation is a finite sequence of block layers (possibly varying block sizes b_t and offsets s_t) and local bijections pi_t; every layer is a bijection on {0,1}^n",
+      "P4_costs": "exact integer costs: depth tau; max block size B(C)=max_t b_t; block-radius sum Sigma_b(C)=sum_t (b_t-1); communication volume Omega_P(C)=n*sum_t b_t; causal area A_P(C)=B(C)*tau",
+      "P5_scope": "b-block layers exist only when b | n; for prime n the only nontrivial block size is b=n (a single global permutation). Our two-block theorems concern even n (2 | n)"
+    },
+    "model_T_axioms": {
+      "T1_stream": "bi-infinite binary input stream x in {0,1}^Z; a deterministic streaming transducer has finite state set Q, transition delta: Q x {0,1} -> Q, output g: Q x {0,1} -> {0,1}, and declared causal delay d >= 0",
+      "T2_trajectory": "a state trajectory q_i satisfies q_{i+1}=delta(q_i,x_i) and emits e_i=g(q_i,x_i); it realizes a translation-invariant local rule f if e_i = f(x)_{i-d} for all i (on a declared window / all periodic words of length n)",
+      "T3_cost": "cost = number of states |Q| (rule-intrinsic, independent of ring size); q_min(f) is the minimum over valid causal transducers and declared delays",
+      "T4_causality": "on a one-way causal stream, a local rule with maximal dependency offset b requires d >= max(0,b) (otherwise output y_{i-d} would depend on an unread future bit); the lower bound for fixed d is proved by Myhill-Nerode distinguishability of L=d-a bit past windows, where a = min dependency offset"
+    },
+    "rule_convention": "polynomial bit e is the coefficient of S^e in GF(2)[S]/(S^n-1); circulant matrix P has row i bit j iff p_{(j-i) mod n}=1; Rule-150 transfer polynomial is P_n=1+S+S^{-1} (bits 0,1,n-1); ECA rule bit 4l+2c+h is the output for left/centre/right bits (l,c,h) with local ANF masks 1=h, 2=c, 4=l; for 3 not dividing n, Q_n=P_n^{-1}=D_k(S^3) (Hernandez Serrano and Martin del Rey 2019, Theorem 4)",
+    "source_fetch_response_ids": [
+      "my0szki6ueg5os",
+      "my0t13t6n4wl85"
+    ],
+    "status_labels": [
+      "proved",
+      "independently reproduced",
+      "numerically supported",
+      "conjectural",
+      "refuted"
+    ],
+    "web_search_followup_response_ids": [
+      "my0szdxrphrsup"
+    ],
+    "web_search_startup_response_ids": [
+      "my0sjwf1u20wdt"
+    ]
+  },
+  "inverse_identity_certificates": {
+    "all_checks_pass": true,
+    "failures": 0,
+    "id": "R18CAN-03",
+    "n_checked": 38,
+    "rows": [
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -1,
+          1
+        ],
+        "n": 4,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 1,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -2,
+          2
+        ],
+        "n": 5,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 2,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -3,
+          3
+        ],
+        "n": 7,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 3,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -3,
+          3
+        ],
+        "n": 8,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 3,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -4,
+          4
+        ],
+        "n": 10,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 4,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -5,
+          5
+        ],
+        "n": 11,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 5,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -6,
+          6
+        ],
+        "n": 13,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 6,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -6,
+          6
+        ],
+        "n": 14,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 6,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -7,
+          7
+        ],
+        "n": 16,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 7,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -8,
+          8
+        ],
+        "n": 17,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 8,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -9,
+          9
+        ],
+        "n": 19,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 9,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -9,
+          9
+        ],
+        "n": 20,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 9,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -10,
+          10
+        ],
+        "n": 22,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 10,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -11,
+          11
+        ],
+        "n": 23,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 11,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -12,
+          12
+        ],
+        "n": 25,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 12,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -12,
+          12
+        ],
+        "n": 26,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 12,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -13,
+          13
+        ],
+        "n": 28,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 13,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -14,
+          14
+        ],
+        "n": 29,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 14,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -15,
+          15
+        ],
+        "n": 31,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 15,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -15,
+          15
+        ],
+        "n": 32,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 15,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -16,
+          16
+        ],
+        "n": 34,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 16,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -17,
+          17
+        ],
+        "n": 35,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 17,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -18,
+          18
+        ],
+        "n": 37,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 18,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -18,
+          18
+        ],
+        "n": 38,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 18,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -19,
+          19
+        ],
+        "n": 40,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 19,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -20,
+          20
+        ],
+        "n": 41,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 20,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -21,
+          21
+        ],
+        "n": 43,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 21,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -21,
+          21
+        ],
+        "n": 44,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 21,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -22,
+          22
+        ],
+        "n": 46,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 22,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -23,
+          23
+        ],
+        "n": 47,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 23,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -24,
+          24
+        ],
+        "n": 49,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 24,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -24,
+          24
+        ],
+        "n": 50,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 24,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -25,
+          25
+        ],
+        "n": 52,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 25,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -26,
+          26
+        ],
+        "n": 53,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 26,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -27,
+          27
+        ],
+        "n": 55,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 27,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -27,
+          27
+        ],
+        "n": 56,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 27,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -28,
+          28
+        ],
+        "n": 58,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 28,
+        "symmetric": true
+      },
+      {
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "P_times_Q_is_one": true,
+        "Q_signed_interval": [
+          -29,
+          29
+        ],
+        "n": 59,
+        "ok": true,
+        "rho_P": 1,
+        "rho_Q": 29,
+        "symmetric": true
+      }
+    ],
+    "statement": "For declared n in [4,60] with 3 not dividing n: P_n*Q_n=1 in GF(2)[S]/(S^n-1), signed support intervals [-1,1] for P_n and [-floor((n-1)/2), floor((n-1)/2)] for Q_n, symmetric support, rho(P_n)=1, rho(Q_n)=floor((n-1)/2)."
+  },
+  "lane": "round18_ca_nonlinear",
+  "nonlinear_depth_certificates": {
+    "all_checks_pass": true,
+    "failures": 0,
+    "id": "R18CAN-09",
+    "row_n11": {
+      "additive_radius1_depth": 30,
+      "additive_unit_subgroup_size": 341,
+      "all_deterministic_depth_in_interval": [
+        10,
+        30
+      ],
+      "cap": 9,
+      "found_nonlinear_radius1_depth": null,
+      "lower_bound": 10,
+      "n": 11,
+      "num_C_ball": 90,
+      "num_D2_ball": 2338,
+      "num_bijective_eca_rules": 16,
+      "num_distinct_bijective_layers": 16,
+      "ok": true,
+      "rho_Q": 5
+    },
+    "rows": [
+      {
+        "additive_radius1_depth": 2,
+        "additive_unit_subgroup_size": 15,
+        "all_deterministic_depth_equals_additive": true,
+        "all_deterministic_depth_equals_rho": true,
+        "cap": 6,
+        "exact_all_deterministic_pinned": true,
+        "found_nonlinear_radius1_depth": 2,
+        "lower_bound": 2,
+        "n": 5,
+        "num_C_ball": 90,
+        "num_D2_ball": null,
+        "num_bijective_eca_rules": 16,
+        "num_distinct_bijective_layers": 16,
+        "ok": true,
+        "rho_Q": 2,
+        "witness_rules_chronological": [
+          105,
+          105
+        ],
+        "witness_verified": true
+      },
+      {
+        "additive_radius1_depth": 6,
+        "additive_unit_subgroup_size": 49,
+        "all_deterministic_depth_equals_additive": true,
+        "all_deterministic_depth_equals_rho": false,
+        "cap": 6,
+        "exact_all_deterministic_pinned": true,
+        "found_nonlinear_radius1_depth": 6,
+        "lower_bound": 6,
+        "n": 7,
+        "num_C_ball": 90,
+        "num_D2_ball": 2326,
+        "num_bijective_eca_rules": 16,
+        "num_distinct_bijective_layers": 16,
+        "ok": true,
+        "rho_Q": 3,
+        "witness_rules_chronological": [
+          105,
+          105,
+          105,
+          105,
+          105,
+          105
+        ],
+        "witness_verified": true
+      },
+      {
+        "additive_radius1_depth": 3,
+        "additive_unit_subgroup_size": 32,
+        "all_deterministic_depth_equals_additive": true,
+        "all_deterministic_depth_equals_rho": true,
+        "cap": 6,
+        "exact_all_deterministic_pinned": true,
+        "found_nonlinear_radius1_depth": 3,
+        "lower_bound": 3,
+        "n": 8,
+        "num_C_ball": 18,
+        "num_D2_ball": null,
+        "num_bijective_eca_rules": 8,
+        "num_distinct_bijective_layers": 8,
+        "ok": true,
+        "rho_Q": 3,
+        "witness_rules_chronological": [
+          105,
+          150,
+          105
+        ],
+        "witness_verified": true
+      },
+      {
+        "additive_radius1_depth": 5,
+        "additive_unit_subgroup_size": 60,
+        "all_deterministic_depth_equals_additive": true,
+        "all_deterministic_depth_equals_rho": false,
+        "cap": 6,
+        "exact_all_deterministic_pinned": true,
+        "found_nonlinear_radius1_depth": 5,
+        "lower_bound": 5,
+        "n": 10,
+        "num_C_ball": 18,
+        "num_D2_ball": null,
+        "num_bijective_eca_rules": 8,
+        "num_distinct_bijective_layers": 8,
+        "ok": true,
+        "rho_Q": 4,
+        "witness_rules_chronological": [
+          105,
+          105,
+          105,
+          150,
+          105
+        ],
+        "witness_verified": true
+      }
+    ],
+    "statement": "Exact exhaustive meet-in-the-middle over all deterministic radius-one layers (bijective 256-rule ECA subset; target bijective forces every layer bijective): for Q_n the exact minimum nonlinear radius-one depth equals the additive radius-one depth at n=5 (2), n=7 (6), n=8 (3), n=10 (5); for n=11 the depth exceeds the cap 10 while the additive depth is 30, so the all-deterministic exact value lies in [11,30].  At n=7 and n=10 this pins the previously open interval from R18CA-09."
+  },
+  "nonlinear_state_example_certificate": {
+    "all_checks_pass": true,
+    "failures": 0,
+    "id": "R18CAN-05",
+    "linear_comparisons": [
+      {
+        "automaton_valid": true,
+        "class_sizes": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "min_states_window_classes": 4,
+        "rule": 45
+      },
+      {
+        "automaton_valid": true,
+        "class_sizes": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "min_states_window_classes": 4,
+        "rule": 150
+      }
+    ],
+    "rows": [
+      {
+        "all_reps_distinguished": true,
+        "automaton_valid": true,
+        "class_sizes": [
+          1,
+          1,
+          2
+        ],
+        "declared_delay": 1,
+        "local_rule_offsets": [
+          -1,
+          0,
+          1
+        ],
+        "min_states_window_classes": 3,
+        "ok": true,
+        "rule": 1,
+        "span_bits": 2,
+        "two_pow_span_heuristic": 4
+      },
+      {
+        "all_reps_distinguished": true,
+        "automaton_valid": true,
+        "class_sizes": [
+          1,
+          1,
+          2
+        ],
+        "declared_delay": 1,
+        "local_rule_offsets": [
+          -1,
+          0,
+          1
+        ],
+        "min_states_window_classes": 3,
+        "ok": true,
+        "rule": 127,
+        "span_bits": 2,
+        "two_pow_span_heuristic": 4
+      },
+      {
+        "all_reps_distinguished": true,
+        "automaton_valid": true,
+        "class_sizes": [
+          1,
+          1,
+          2
+        ],
+        "declared_delay": 1,
+        "local_rule_offsets": [
+          -1,
+          0,
+          1
+        ],
+        "min_states_window_classes": 3,
+        "ok": true,
+        "rule": 128,
+        "span_bits": 2,
+        "two_pow_span_heuristic": 4
+      },
+      {
+        "all_reps_distinguished": true,
+        "automaton_valid": true,
+        "class_sizes": [
+          1,
+          1,
+          2
+        ],
+        "declared_delay": 1,
+        "local_rule_offsets": [
+          -1,
+          0,
+          1
+        ],
+        "min_states_window_classes": 3,
+        "ok": true,
+        "rule": 254,
+        "span_bits": 2,
+        "two_pow_span_heuristic": 4
+      }
+    ],
+    "statement": "Nonlinear local rules can need strictly fewer streaming states than 2^{span}: for NOR/OR/AND/NAND (ECA 1,127,128,254) with dependency offsets [-1,1] (span 2) the declared delay-1 transducer has exactly 3 states, whereas span-2 rules 45 (nonlinear) and 150 (linear) need 4 states.  This scopes the linear theorem R18CAN-04: its lower bound uses the extreme variable's unconditional (linear) dependence."
+  },
+  "nonlinear_structure_certificates": {
+    "all_checks_pass": true,
+    "failures": 0,
+    "id": "R18CAN-10",
+    "rows": [
+      {
+        "affine_rules": [
+          15,
+          51,
+          85,
+          105,
+          150,
+          170,
+          204,
+          240
+        ],
+        "n": 5,
+        "nonlinear_one_sided_permutive_rules": [
+          45,
+          75,
+          89,
+          101,
+          154,
+          166,
+          180,
+          210
+        ],
+        "nonlinear_quadratic_rules": [
+          45,
+          75,
+          89,
+          101,
+          154,
+          166,
+          180,
+          210
+        ],
+        "nonlinear_rules": [
+          45,
+          75,
+          89,
+          101,
+          154,
+          166,
+          180,
+          210
+        ],
+        "num_bijective_rules": 16,
+        "ok": true
+      },
+      {
+        "affine_rules": [
+          15,
+          51,
+          85,
+          105,
+          150,
+          170,
+          204,
+          240
+        ],
+        "n": 7,
+        "nonlinear_one_sided_permutive_rules": [
+          45,
+          75,
+          89,
+          101,
+          154,
+          166,
+          180,
+          210
+        ],
+        "nonlinear_quadratic_rules": [
+          45,
+          75,
+          89,
+          101,
+          154,
+          166,
+          180,
+          210
+        ],
+        "nonlinear_rules": [
+          45,
+          75,
+          89,
+          101,
+          154,
+          166,
+          180,
+          210
+        ],
+        "num_bijective_rules": 16,
+        "ok": true
+      },
+      {
+        "affine_rules": [
+          15,
+          51,
+          85,
+          105,
+          150,
+          170,
+          204,
+          240
+        ],
+        "n": 8,
+        "nonlinear_one_sided_permutive_rules": [],
+        "nonlinear_quadratic_rules": [],
+        "nonlinear_rules": [],
+        "num_bijective_rules": 8,
+        "ok": true
+      },
+      {
+        "affine_rules": [
+          15,
+          51,
+          85,
+          105,
+          150,
+          170,
+          204,
+          240
+        ],
+        "n": 10,
+        "nonlinear_one_sided_permutive_rules": [],
+        "nonlinear_quadratic_rules": [],
+        "nonlinear_rules": [],
+        "num_bijective_rules": 8,
+        "ok": true
+      },
+      {
+        "affine_rules": [
+          15,
+          51,
+          85,
+          105,
+          150,
+          170,
+          204,
+          240
+        ],
+        "n": 11,
+        "nonlinear_one_sided_permutive_rules": [
+          45,
+          75,
+          89,
+          101,
+          154,
+          166,
+          180,
+          210
+        ],
+        "nonlinear_quadratic_rules": [
+          45,
+          75,
+          89,
+          101,
+          154,
+          166,
+          180,
+          210
+        ],
+        "nonlinear_rules": [
+          45,
+          75,
+          89,
+          101,
+          154,
+          166,
+          180,
+          210
+        ],
+        "num_bijective_rules": 16,
+        "ok": true
+      }
+    ],
+    "statement": "For declared n in {5,7,8,10,11}, the bijective radius-one ECA rules are exactly the 8 affine rules {15,51,85,105,150,170,204,240} plus, for odd n only, the 8 quadratic one-sided-permutive nonlinear rules {45,75,89,101,154,166,180,210}.  Exhaustive products of length <=3 over the bijective rules at n=7,11 yield an affine global map only when all factors are affine.",
+    "triple_rows": [
+      {
+        "affine_results_by_number_of_nonlinear_factors": {
+          "0": 224,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "n": 7,
+        "ok": true
+      },
+      {
+        "affine_results_by_number_of_nonlinear_factors": {
+          "0": 224,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        },
+        "n": 11,
+        "ok": true
+      }
+    ]
+  },
+  "obstruction_register": {
+    "open_questions": [
+      "All-n lower bound: can nonlinear radius-one layers beat the additive radius-one depth for linear targets at any n?",
+      "General construction of nonlinear matched complete-spectrum pairs with differing intrinsic causal cost (beyond bounded n=4 power witness).",
+      "Minimum transducer state count over all delays for nonlinear local rules (Myhill-Nerode maximum over delays).",
+      "Partitioned CA realizability of P_n, Q_n with block size >=3 on even rings n>=12 and on composite odd rings.",
+      "Non-cut-determined geometric price separator on matched-spectrum CA pairs.",
+      "Higher-dimensional and non-binary nonlinear/partitioned generalisations."
+    ],
+    "register": [
+      {
+        "id": "O1",
+        "kind": "no-go (all n, scoped)",
+        "statement": "No function of B(T) can separate the matched linear pair T_{P_n}, T_{Q_n}; fixed-order tensor-network cut bond exponents max_k lambda(prefix_k) are functions of B and matched (inherited R18CA-06)."
+      },
+      {
+        "id": "O2",
+        "kind": "bridge (all n, not through B)",
+        "statement": "R18CAN-02 dependency-cone bridge and R18CAN-04 Myhill-Nerode transducer bridge relate rule-level dependency/state invariants to causal costs; neither is a function of the static spectrum B."
+      },
+      {
+        "id": "O3",
+        "kind": "no-go (all even n, 2-block partitioned)",
+        "statement": "2-block partitioned layers are affine; non-affine nonlinear targets are unrealizable at any depth. On n=8,10 the matched linear pair P_n,Q_n is also outside the 2-block linear closure, so block size >=3 is necessary (bounded exact group BFS)."
+      },
+      {
+        "id": "O4",
+        "kind": "tie / honest negative",
+        "statement": "Without a range cap the matched pair still ties in minimum depth (1), spacetime volume n and peak interlayer memory 0; at n<=4 radius-one nonlinear matched pairs have identical causal costs (depth 1, radius 1, 4 streaming states)."
+      },
+      {
+        "id": "O5",
+        "kind": "bounded caps",
+        "statement": "All finite scans are capped as declared; no bounded enumeration (n<=11, powers k<=2, group BFS n<=10) is promoted to an all-n theorem."
+      },
+      {
+        "id": "O6",
+        "kind": "open gap",
+        "statement": "Exact all-deterministic radius-one depth for Q_n at n=11 lies in [10,30]; no all-n theorem is proved that nonlinear radius-one layers fail to shorten the additive depth, and no closed form is claimed for nonlinear state counts."
+      },
+      {
+        "id": "O7",
+        "kind": "open gap",
+        "statement": "No general all-n nonlinear matched-spectrum pair with a provably differing causal cost is constructed; the n=4 power pair (24^2,66^2) is a finite witness at declared delay d=2 only, not a minimal-over-all-delays theorem."
+      },
+      {
+        "id": "O8",
+        "kind": "scope warning / external",
+        "statement": "No geometric-price separation is delivered; no quantum, relativistic or physics claim is made; Euclidean/GP prices are not evaluated."
+      }
+    ]
+  },
+  "owner": "round18-ca-nonlinear",
+  "partitioned_certificates": {
+    "affine_2bit_permutation_count": 24,
+    "affine_examples": [
+      {
+        "affine_rep": [
+          0,
+          [
+            1,
+            2
+          ]
+        ],
+        "perm": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "affine_rep": [
+          0,
+          [
+            3,
+            2
+          ]
+        ],
+        "perm": [
+          0,
+          1,
+          3,
+          2
+        ]
+      },
+      {
+        "affine_rep": [
+          0,
+          [
+            2,
+            1
+          ]
+        ],
+        "perm": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      {
+        "affine_rep": [
+          0,
+          [
+            2,
+            3
+          ]
+        ],
+        "perm": [
+          0,
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "affine_rep": [
+          0,
+          [
+            3,
+            1
+          ]
+        ],
+        "perm": [
+          0,
+          3,
+          1,
+          2
+        ]
+      },
+      {
+        "affine_rep": [
+          0,
+          [
+            1,
+            3
+          ]
+        ],
+        "perm": [
+          0,
+          3,
+          2,
+          1
+        ]
+      }
+    ],
+    "all_checks_pass": true,
+    "failures": 0,
+    "group_failures": 0,
+    "id": "R18CAN-06",
+    "layer_failures": 0,
+    "layer_rows": [
+      {
+        "depth2_nonaffine": 0,
+        "depth2_products_checked": 576,
+        "n": 4,
+        "nonaffine_layers_checked": 0,
+        "num_affine_perms": 24,
+        "num_perms": 24,
+        "ok": true
+      },
+      {
+        "depth2_nonaffine": 0,
+        "depth2_products_checked": 0,
+        "n": 6,
+        "nonaffine_layers_checked": 0,
+        "num_affine_perms": 24,
+        "num_perms": 24,
+        "ok": true
+      }
+    ],
+    "linear_group_closure_rows": [
+      {
+        "P_in_group": true,
+        "P_is_unit": true,
+        "P_min_depth": 3,
+        "Q_in_group": true,
+        "Q_min_depth": 3,
+        "defined": true,
+        "diameter": 3,
+        "group_size": 48,
+        "n": 4,
+        "num_generators": 11,
+        "truncated": false
+      },
+      {
+        "P_in_group": null,
+        "P_is_unit": false,
+        "P_min_depth": null,
+        "Q_in_group": null,
+        "Q_min_depth": null,
+        "defined": true,
+        "diameter": 5,
+        "group_size": 360,
+        "n": 6,
+        "num_generators": 11,
+        "truncated": false
+      },
+      {
+        "P_in_group": false,
+        "P_is_unit": true,
+        "P_min_depth": null,
+        "Q_in_group": false,
+        "Q_min_depth": null,
+        "defined": true,
+        "diameter": 8,
+        "group_size": 3072,
+        "n": 8,
+        "num_generators": 11,
+        "truncated": false
+      },
+      {
+        "P_in_group": false,
+        "P_is_unit": true,
+        "P_min_depth": null,
+        "Q_in_group": false,
+        "Q_min_depth": null,
+        "defined": true,
+        "diameter": 11,
+        "group_size": 24480,
+        "n": 10,
+        "num_generators": 11,
+        "truncated": false
+      }
+    ],
+    "statement": "All 24 bijections of {0,1}^2 are affine (S_4 = AGL(2,2)), so every 2-block partitioned layer is an affine map and every composition is affine; no non-affine boundary tensor is realizable by 2-block partitioned presentations.  Exact BFS in the linear group generated by the translation-invariant 2-block layers (offsets 0 and 1) gives sizes 48,360,3072,24480 for n=4,6,8,10; P_4 lies in the group at depth 3 while P_8, Q_8, P_10, Q_10 are outside it (n=6 has 3|6 so P_n,Q_n are not units).",
+    "two_bit_permutation_count": 24
+  },
+  "power_pair_certificates": {
+    "all_checks_pass": true,
+    "all_four_pairs_B_equal_at_k2": true,
+    "failures": 0,
+    "id": "R18CAN-12",
+    "memory_pair": {
+      "24": {
+        "delay_sweep": [
+          {
+            "all_reps_distinguished": true,
+            "automaton_valid": true,
+            "class_sizes": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              3,
+              3
+            ],
+            "delay_d": 2,
+            "num_states": 10,
+            "output_well_defined": true,
+            "transition_well_defined": true
+          },
+          {
+            "all_reps_distinguished": true,
+            "automaton_valid": true,
+            "class_sizes": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              4,
+              4,
+              4,
+              4
+            ],
+            "delay_d": 3,
+            "num_states": 14,
+            "output_well_defined": true,
+            "transition_well_defined": true
+          },
+          {
+            "all_reps_distinguished": true,
+            "automaton_valid": true,
+            "class_sizes": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              3,
+              3,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              5,
+              5,
+              6,
+              6
+            ],
+            "delay_d": 4,
+            "num_states": 20,
+            "output_well_defined": true,
+            "transition_well_defined": true
+          }
+        ],
+        "min_states_delay2": 10,
+        "ring_iterate_degree": 3
+      },
+      "66": {
+        "delay_sweep": [
+          {
+            "all_reps_distinguished": true,
+            "automaton_valid": true,
+            "class_sizes": [
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              3,
+              3
+            ],
+            "delay_d": 2,
+            "num_states": 8,
+            "output_well_defined": true,
+            "transition_well_defined": true
+          },
+          {
+            "all_reps_distinguished": true,
+            "automaton_valid": true,
+            "class_sizes": [
+              1,
+              1,
+              2,
+              2,
+              3,
+              3,
+              4,
+              4,
+              6,
+              6
+            ],
+            "delay_d": 3,
+            "num_states": 10,
+            "output_well_defined": true,
+            "transition_well_defined": true
+          },
+          {
+            "all_reps_distinguished": true,
+            "automaton_valid": true,
+            "class_sizes": [
+              1,
+              1,
+              2,
+              2,
+              3,
+              3,
+              3,
+              3,
+              5,
+              5,
+              6,
+              6,
+              12,
+              12
+            ],
+            "delay_d": 4,
+            "num_states": 14,
+            "output_well_defined": true,
+            "transition_well_defined": true
+          }
+        ],
+        "min_states_delay2": 8,
+        "ring_iterate_degree": 3
+      }
+    },
+    "memory_pair_gap_at_delay2": true,
+    "merged_pair_delay1_states": [
+      {
+        "all_reps_distinguished": true,
+        "automaton_valid": true,
+        "delay_d": 1,
+        "num_states": 4,
+        "ok": true,
+        "rule": 23
+      },
+      {
+        "all_reps_distinguished": true,
+        "automaton_valid": true,
+        "delay_d": 1,
+        "num_states": 4,
+        "ok": true,
+        "rule": 24
+      },
+      {
+        "all_reps_distinguished": true,
+        "automaton_valid": true,
+        "delay_d": 1,
+        "num_states": 4,
+        "ok": true,
+        "rule": 36
+      },
+      {
+        "all_reps_distinguished": true,
+        "automaton_valid": true,
+        "delay_d": 1,
+        "num_states": 4,
+        "ok": true,
+        "rule": 43
+      },
+      {
+        "all_reps_distinguished": true,
+        "automaton_valid": true,
+        "delay_d": 1,
+        "num_states": 4,
+        "ok": true,
+        "rule": 66
+      },
+      {
+        "all_reps_distinguished": true,
+        "automaton_valid": true,
+        "delay_d": 1,
+        "num_states": 4,
+        "ok": true,
+        "rule": 77
+      },
+      {
+        "all_reps_distinguished": true,
+        "automaton_valid": true,
+        "delay_d": 1,
+        "num_states": 4,
+        "ok": true,
+        "rule": 113
+      },
+      {
+        "all_reps_distinguished": true,
+        "automaton_valid": true,
+        "delay_d": 1,
+        "num_states": 4,
+        "ok": true,
+        "rule": 126
+      }
+    ],
+    "n": 4,
+    "pair_rows": [
+      {
+        "iterates": [
+          {
+            "B_equal": true,
+            "cuts_checked": 127,
+            "k": 2
+          }
+        ],
+        "rule_a": 23,
+        "rule_b": 77
+      },
+      {
+        "iterates": [
+          {
+            "B_equal": true,
+            "cuts_checked": 127,
+            "k": 2
+          }
+        ],
+        "rule_a": 24,
+        "rule_b": 66
+      },
+      {
+        "iterates": [
+          {
+            "B_equal": false,
+            "cuts_checked": 127,
+            "k": 2
+          }
+        ],
+        "rule_a": 36,
+        "rule_b": 126
+      },
+      {
+        "iterates": [
+          {
+            "B_equal": true,
+            "cuts_checked": 127,
+            "k": 2
+          }
+        ],
+        "rule_a": 43,
+        "rule_b": 113
+      }
+    ],
+    "statement": "On the 4-ring, the four pairs of Klein orbits merged in complete boundary spectra stay matched at k=2: B(T_{23^2})=B(T_{77^2}), B(T_{24^2})=B(T_{66^2}), B(T_{36^2})=B(T_{126^2}) is FALSE (split), and B(T_{43^2})=B(T_{113^2}) holds.  For the matched nonlinear pair T_{24^2}, T_{66^2} (both ring-iterate algebraic degree >1, dependency radius 2), the exact window-equivalence state count at declared causal delay d=2 is 10 vs 8 (and 14 vs 10 at d=3, 20 vs 14 at d=4); all induced transition/output maps are well-defined and distinct classes are distinguished by explicit continuations."
+  },
+  "provenance_sha256": {
+    "ROUND18_BRIEF.md": "733a4c353d8bfd9bd8c347f39a010892f19fc6cedba2789a0fa46f24b2dd0962",
+    "experiments/round17_ca/notes.md": "03464533a1f6e251843c44f41256eebff027f643efb1a5b9ed27f47da0f34854",
+    "experiments/round17_ca_level5/notes.md": "5473e6fc45625912ed8ea88342bc1ff32ff3aa06c90181020a2c66e492b38188",
+    "experiments/round17_inverse/notes.md": "5c607d449c2f2baf3fca513812d189c28a5414c1e77abb2f9e5f52ef55345eaf",
+    "experiments/round18_ca_spacetime/notes.md": "89e940101dbf3a31847d4d5ab0a7d8b01d060c5e2ad6d1454707f775597c02d5"
+  },
+  "round": 18,
+  "sources": [
+    {
+      "authors": "D. Hernandez Serrano, A. Martin del Rey",
+      "caveat": "Repository PDF of a peer-reviewed journal article; the R=1 formula is attributed therein to Encinas and del Rey (2007), not independently fetched here. The paper contains an apparent typo in Section 5.1 ('reversible if and only if n = 0 (modulo 3)') whereas its abstract and Theorem 4 use (n,3)=1; we use the Theorem 4 statement with (n,3)=1, as independently verified in-lane.",
+      "doi": "10.1016/j.amc.2019.03.060",
+      "key": "HSMR2019",
+      "response_id": "my0szki6ueg5os",
+      "search_response_id": "my0szdxrphrsup",
+      "title": "A closed formula for the inverse of a reversible cellular automaton with (2R+1)-cyclic rule",
+      "url": "https://gredos.usal.es/bitstream/handle/10366/161854/06%5BHM%5DAMC.pdf?isAllowed=y&sequence=1",
+      "used": "Primary source for the closed-form inverse of reversible (2R+1)-cyclic binary CA on finite rings with periodic boundary conditions. Theorem 4: when (n,3)=1, the Rule-150 inverse transition dipolynomial mod x^n-1 is D_k(x^3)=1+sum_{i=1}^k (x^{3i}+x^{-3i}), n=3k+r, local rule sum_{l=-k}^k s_{i+3l}. Corollary 4 gives D_k(x^N) for general radius. Background for our use of Q_n=P_n^{-1} and of the signed support interval of Q_n.",
+      "venue": "Applied Mathematics and Computation 357 (2019) 23-34"
+    },
+    {
+      "authors": "Jarkko Kari",
+      "caveat": "Unrefereed lecture notes; the CA setting is the infinite shift space, whereas our finite-ring statements are declared explicitly for periodic rings and do not infer infinite-line rigidity. The partitioned-layer model in this lane follows Section 4.2 translation-invariant block bijections restricted to rings with b | n; finite-ring properties are proved in-lane.",
+      "doi": "",
+      "key": "KARI2024",
+      "response_id": "my0szki6ueg5os",
+      "search_response_id": "my0szdxrphrsup",
+      "title": "Cellular Automata (lecture notes)",
+      "url": "https://users.utu.fi/jkari/wp-content/uploads/sites/1251/2023/12/fullnotes.pdf",
+      "used": "Primary source for the partitioned CA (PCA) definition: Section 4.1, state set S=S_1 x ... x S_m with local rule a permutation pi of S, Proposition 51 (partitioned CA are reversible), and Proposition 53 (every 1D reversible CA has a 2n-block presentation isomorphic to a radius-1/2 PCA). Section 4.2 Margolus neighborhood: one-dimensional version partitions the line into segments of length 2, applies a bijective function pi: S^2 -> S^2 in each segment, and repeats with the partitioning translated by one cell (and generalizations to other block sizes, choices of bijections and number of rounds). Section 2.2 defines reversible CA and proves Proposition 9 (every bijective CA is reversible) on the full shift.",
+      "venue": "University of Turku, Spring 2024 (135 pp.)"
+    },
+    {
+      "authors": "Akiko Manada, Navin Kashyap",
+      "caveat": "Unrefereed preprint (some proofs stated without full detail in this version). It treats constrained systems (sofic shifts), not local-rule transducers; our Myhill-Nerode lower bound for local rules is proved self-containedly and is not attributed to this source.",
+      "doi": "10.48550/arXiv.cs/0604104",
+      "key": "MANADA_KASHYAP2006",
+      "response_id": "my0t13t6n4wl85",
+      "search_response_id": "my0szdxrphrsup",
+      "title": "On the Shannon Covers of Certain Irreducible Constrained Systems of Finite Type",
+      "url": "https://arxiv.org/pdf/cs/0604104",
+      "used": "Background and terminology for deterministic finite-state presentations: a presentation G=(V,E,L) is deterministic if outgoing edges at each state have distinct labels; the Shannon cover is a deterministic presentation with the smallest number of states, obtained by follower-set merging (Section I). This motivates our streaming-transducer state count as a rule-intrinsic finite-state-encoder cost.",
+      "venue": "arXiv:cs/0604104v1 (26 Apr 2006)"
+    },
+    {
+      "authors": "Brian Marcus",
+      "caveat": "PDF text extraction from the fetched copy was garbled; only the URL, title and general topic were verified from the fetch/search records. No theorem number or exact quotation is relied upon; the streaming-transducer theorem is proved self-containedly.",
+      "doi": "",
+      "key": "MARCUS_HANDBOOK_CH2",
+      "response_id": "my0szki6ueg5os",
+      "search_response_id": "my0szdxrphrsup",
+      "title": "Chapter 2: Finite-State Codes (Handbook of Coding Theory chapter)",
+      "url": "https://personal.math.ubc.ca/~marcus/Handbook/chapter2.pdf",
+      "used": "Background reference for deterministic presentations and finite-state encoders of constrained systems.",
+      "venue": "Handbook of Coding Theory (1998), chapter draft"
+    },
+    {
+      "authors": "Jarkko Kari",
+      "caveat": "Metadata and search snippets only; full text not fetched. Hence no exact statement or quotation is attributed to this survey.",
+      "doi": "10.1016/j.tcs.2004.11.021",
+      "key": "KARI_SURVEY2005",
+      "response_id": "my0szdxrphrsup",
+      "search_response_id": "my0szdxrphrsup",
+      "title": "Theory of cellular automata: A survey",
+      "url": "https://doi.org/10.1016/j.tcs.2004.11.021",
+      "used": "Background on reversible CA, inverse neighborhoods and the radius-1/2 versus radius-1 paradigms; no theorem number is claimed.",
+      "venue": "Theoretical Computer Science 334(1-3) (2005) 3-33"
+    },
+    {
+      "authors": "Kari Eloranta",
+      "caveat": "Metadata and search snippet only; definitions of permutivity differ across sources, so no count or theorem is imported.",
+      "doi": "10.1088/0951-7715/6/6/010",
+      "key": "ELORANTA1993",
+      "response_id": "my0szdxrphrsup",
+      "search_response_id": "my0szdxrphrsup",
+      "title": "Partially permutive cellular automata",
+      "url": "https://doi.org/10.1088/0951-7715/6/6/010",
+      "used": "Background on permutive cellular automata (search snippet notes 4 permutive and 24 left-or-right-permutive elementary rules under that paper's convention). Our structural facts on bijective radius-one ECA rules are computed directly in-lane and do not rely on this count.",
+      "venue": "Nonlinearity 6(6) (1993) 1009-1025"
+    }
+  ],
+  "summary": {
+    "all_checks_passed": true,
+    "check_count": 13,
+    "checks": [
+      {
+        "detail": "all exact certificate blocks report all_checks_pass",
+        "name": "certificates_all_pass",
+        "ok": true
+      },
+      {
+        "detail": "13 theorem/claim entries with proved/proved(bounded) statuses",
+        "name": "theorem_statuses",
+        "ok": true
+      },
+      {
+        "detail": "n=5,7,8,10 exact depths 2,6,3,5; n=11 lower bound 10 vs additive 30",
+        "name": "nonlinear_depth_values",
+        "ok": true
+      },
+      {
+        "detail": "q_min(P_n)=4 vs q_min(Q_n)=2^{2 floor((n-1)/2)}; exact window machines",
+        "name": "transducer_state_separation",
+        "ok": true
+      },
+      {
+        "detail": "NOR/OR/AND/NAND local rules need exactly 3 delay-1 states; span-2 rules 45,150 need 4",
+        "name": "nonlinear_transducer_three_states",
+        "ok": true
+      },
+      {
+        "detail": "all 24 2-bit perms affine; group sizes 48/360/3072/24480; P4 depth3; P8,Q8,P10,Q10 outside",
+        "name": "partitioned_affine_and_closure",
+        "ok": true
+      },
+      {
+        "detail": "n=3 72 Klein classes; n=4 68 classes with four non-local-unitary merges",
+        "name": "complete_spectrum_classes",
+        "ok": true
+      },
+      {
+        "detail": "T_{24^2},T_{66^2} matched B with delay-2 state counts 10 vs 8; merged-pair rules delay-1 states all 4",
+        "name": "nonlinear_power_memory_gap",
+        "ok": true
+      },
+      {
+        "detail": "bijective radius-one ECA structure and no affine result from nonlinear factors at depth<=3",
+        "name": "structure_bijective_rules",
+        "ok": true
+      },
+      {
+        "detail": "O1-O8 with at least 4 open questions",
+        "name": "obstruction_register_complete",
+        "ok": true
+      },
+      {
+        "detail": "6 source records with URLs/DOIs/response ids/caveats",
+        "name": "sources_exact_provenance",
+        "ok": true
+      },
+      {
+        "detail": "n=5,7 inverse identities, streaming state counts, 24 affine 2-bit perms",
+        "name": "manual_arithmetic_spots",
+        "ok": true
+      },
+      {
+        "detail": "exact-arithmetic and isolation declarations present",
+        "name": "no_float_no_forbidden_imports",
+        "ok": true
+      }
+    ],
+    "checks_passed": 13
+  },
+  "theorems": {
+    "R18CAN-01": {
+      "all_n": false,
+      "proof_ref": "notes.md sec.1",
+      "status": "proved (declaration)",
+      "summary": "Model N (deterministic nonlinear ring CA layers), Model T (causal streaming finite-state transducers on bi-infinite streams with state cost) and Model P (translation-invariant partitioned/block CA layers), with exact integer cost coordinates, dependency sets and labeled spectra.",
+      "title": "Declared nonlinear, transducer and partitioned model classes"
+    },
+    "R18CAN-02": {
+      "all_n": true,
+      "proof_ref": "notes.md sec.2",
+      "statement": "For every translation-invariant deterministic boundary map f (arbitrary Boolean layers, additive or nonlinear) and every model-N presentation C computing f: sum_s R_s >= dep(f), A(C)=max_s R_s * tau >= dep(f), tau >= ceil(dep(f)/R0) if all R_s <= R0, max_s R_s >= ceil(dep(f)/tau0) if tau <= tau0, and Omega(C) >= n*(2 dep(f)+1). Moreover A_min(T_f)=dep(f), the minimum one-layer radius is dep(f) and Omega_min(T_f)=n*(2 dep(f)+1), attained by one layer of radius dep(f). Also dep(f o g) <= dep(f)+dep(g) for translation-invariant f,g.",
+      "status": "proved",
+      "title": "Nonlinear dependency-cone bridge and exact intrinsic costs"
+    },
+    "R18CAN-03": {
+      "all_n": true,
+      "proof_ref": "notes.md sec.3",
+      "statement": "For every classical 0/1 boundary tensor T on 2n legs, a product of single-leg bit-flip (X) gates on arbitrary input and output legs yields T' with B(T')=B(T) exactly on every labeled cut (local unitaries conjugate every cut Gram matrix by permutations and preserve its spectrum). For translation-invariant Boolean CA maps, the global input/output complement orbit (Klein four) preserves the dependency set D(f), hence dep(f), A_min, one-layer minimum radius and Omega_min; no causal cost separation can arise inside such a local-unitary orbit.",
+      "status": "proved",
+      "title": "Local bit-flip gauge lemma and cost invariance of matched orbits"
+    },
+    "R18CAN-04": {
+      "all_n": true,
+      "proof_ref": "notes.md sec.4",
+      "statement": "Let p be a GF(2)-linear local rule on bi-infinite streams with signed support interval [a,b] (a=min, b=max signed representatives of the support). Any causal deterministic streaming transducer with state set Q and delay d >= max(0,b) realizing p satisfies |Q| >= 2^{d-a}; the sliding-window transducer attains |Q|=2^{max(0,b)-a}. Hence q_min(p)=2^{max(0,b)-a}. For the matched-spectrum pair T_{P_n}, T_{Q_n} (n>=4, 3 not dividing n): q_min(P_n)=4 while q_min(Q_n)=2^{2*floor((n-1)/2)} (odd n: 2^{n-1}; even n: 2^{n-2}), an exponential separation in persistent streaming memory / causal tensor-network state dimension.",
+      "status": "proved",
+      "title": "Exact streaming-transducer state complexity of linear rules and exponential memory separation"
+    },
+    "R18CAN-05": {
+      "all_n": false,
+      "proof_ref": "notes.md sec.5",
+      "statement": "For a general nonlinear local rule with dependency offsets D, the 2^{span} upper bound with span=max(D)-min(D) still holds, but the linear lower bound can fail: for ECA rule 1 (local rule NOR(l,c,h), offsets [-1,1], span 2) and its local unitary orbit (rules 127 OR, 128 AND, 254 NAND), the exact delay-1 Myhill-Nerode state count is 3, not 4, with well-defined transition/output tables and pairwise-distinguished classes; span-2 rules 45 (nonlinear) and 150 (linear) need 4 states.",
+      "status": "proved (bounded exact rule certificates)",
+      "title": "Nonlinear transducer caveat: exact 3-state counterexample"
+    },
+    "R18CAN-06": {
+      "all_n": true,
+      "proof_ref": "notes.md sec.6",
+      "statement": "Every bijection of {0,1}^2 is affine (S_4 = AGL(2,2)). Hence for every even n every 2-block partitioned layer is an affine map on {0,1}^n, every composition of 2-block layers is affine, and no non-affine boundary tensor (e.g. NOR rule 1, AND rule 128, rule 30, rule 110) is realizable by a 2-block partitioned presentation at any depth.",
+      "status": "proved",
+      "title": "Two-block partitioned CA collapse to affine maps and non-affine no-go"
+    },
+    "R18CAN-07": {
+      "all_n": true,
+      "proof_ref": "notes.md sec.7",
+      "statement": "For any partitioned presentation with block sizes b_t (b_t | n) and arbitrary local bijections realizing a translation-invariant boundary map f: dep(f) <= sum_t (b_t-1), A_P(C)=B(C)*tau >= dep(f), and Omega_P(C)=n*sum_t b_t >= n*(dep(f)+1). If all b_t <= B0 with B0 >= 2 then tau >= ceil(dep(f)/(B0-1)); if tau <= tau0 then B(C) >= ceil(dep(f)/tau0)+1.",
+      "status": "proved",
+      "title": "Partitioned causal-cone resource bridge"
+    },
+    "R18CAN-08": {
+      "all_n": false,
+      "proof_ref": "notes.md sec.8",
+      "statement": "Exact closure of the linear group generated by the translation-invariant 2-block layers (offsets 0 and 1) on even rings n=4,6,8,10 has sizes 48,360,3072,24480. P_4 lies in the group at depth 3; P_8, Q_8, P_10, Q_10 are outside the group (n=6 has 3|6 so P_n,Q_n are not units). Thus for n=8,10 neither member of the matched pair is realizable by any depth of 2-block partitioned layers, and any partitioned realization on those rings needs a block size >=3 (or n).",
+      "status": "proved (bounded exact group BFS)",
+      "title": "Bounded exact two-block partitioned linear closure no-go for P_n, Q_n"
+    },
+    "R18CAN-09": {
+      "all_n": false,
+      "proof_ref": "notes.md sec.9",
+      "statement": "Over all deterministic radius-one layers (all 256 ECA rules; bijective subset because the target Q_n is bijective): the exact minimum depth equals the additive radius-one depth at n=5 (2), n=7 (6), n=8 (3), n=10 (5). At n=7 and n=10 this pins the all-deterministic radius-one minimum depth to the additive value, resolving the R18CA-09 open intervals [3,6] and [4,5]. At n=11 no presentation of depth <=9 exists while the additive depth is 30, leaving the exact value in [10,30].",
+      "status": "proved (bounded exact exhaustive meet-in-the-middle)",
+      "title": "Exact nonlinear radius-one depth versus additive depth for Rule-150 inverse"
+    },
+    "R18CAN-10": {
+      "all_n": false,
+      "proof_ref": "notes.md sec.10",
+      "statement": "For n in {5,7,8,10,11}, the bijective radius-one ECA rules are exactly the 8 affine rules {15,51,85,105,150,170,204,240} plus, for odd n only, the 8 quadratic one-sided-permutive nonlinear rules {45,75,89,101,154,166,180,210}. Exhaustive products of length <=3 over the bijective rules at n=7,11 yield an affine global map only when all factors are affine.",
+      "status": "proved (bounded exact certificates)",
+      "title": "Structure of bijective radius-one ECA rules and short products"
+    },
+    "R18CAN-11": {
+      "all_n": false,
+      "proof_ref": "notes.md sec.11",
+      "statement": "Complete labeled boundary spectra of all 256 radius-one ECA rules on the n-ring: at n=3 there are exactly 72 classes, equal to the 72 local-unitary (Klein input/output-complement) orbits (16 of size 2, 56 of size 4); at n=4 there are exactly 68 classes, with four pairs of distinct Klein orbits merging: {23,232} with {77,178}, {24,231} with {66,189}, {36,219} with {126,129}, {43,212} with {113,142}. Thus n=4 contains genuinely non-local-unitary nonlinear matched complete-spectrum pairs; all radius-one ECA tensors still share depth 1 and radius 1, and the eight representative nonlinear rules of the four merged pairs have delay-1 transducer state count 4.",
+      "status": "proved (bounded exact complete spectra)",
+      "title": "Complete boundary spectra of radius-one nonlinear ECA at n=3,4"
+    },
+    "R18CAN-12": {
+      "all_n": false,
+      "proof_ref": "notes.md sec.12",
+      "statement": "On the 4-ring, the four pairs of Klein orbits merged in complete boundary spectra have k=2 behaviour: B(T_{23^2})=B(T_{77^2}), B(T_{24^2})=B(T_{66^2}), B(T_{43^2})=B(T_{113^2}) hold, while B(T_{36^2}) != B(T_{126^2}). For the matched nonlinear pair T_{24^2}, T_{66^2} (ring-iterate algebraic degree >1, dependency radius 2), the exact delay-2 Myhill-Nerode state counts of the infinite-line iterated local rules are 10 and 8 respectively (14 vs 10 at delay 3; 20 vs 14 at delay 4), with well-defined transition/output tables and all class representatives pairwise distinguished.",
+      "status": "proved (bounded exact spectra and state classes)",
+      "title": "Matched nonlinear power pair with differing streaming memory"
+    },
+    "R18CAN-13": {
+      "all_n": false,
+      "proof_ref": "notes.md sec.13",
+      "statement": "No general nonlinear matched-spectrum pair with a differing causal cost is found beyond the bounded n=4 power witness; within radius-one ECA at n<=4 all matched pairs have equal causal costs; the linear matched pair T_{P_n}, T_{Q_n} still ties in minimum depth (1), spacetime volume n and peak interlayer memory 0 without a range cap, and its fixed-order tensor-network cut bond exponents are matched (functions of B, inherited from R18CA-06). All separations are declared in the specific model/cost coordinates and are never identified with static boundary spectra without an explicit bridge; no quantum/SR/physics claim and no geometric-price separation.",
+      "status": "proved (negative/scope findings)",
+      "title": "Honest ties, scope, non-claims and spectral-blindness inheritance"
+    }
+  },
+  "transducer_certificates": {
+    "all_checks_pass": true,
+    "failures": 0,
+    "id": "R18CAN-04",
+    "rows": [
+      {
+        "P_delay_d": 1,
+        "P_memory_bits_L": 2,
+        "P_min_states": 4,
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "Q_delay_d": 2,
+        "Q_memory_bits_L": 4,
+        "Q_min_states": 16,
+        "Q_signed_interval": [
+          -2,
+          2
+        ],
+        "extreme_coeffs_ok": true,
+        "formula_P_q_eq_2_pow_2": true,
+        "formula_Q_q_eq_2_pow_2r": true,
+        "n": 5,
+        "ok": true,
+        "sliding_window_machine_P": {
+          "all_ok": true,
+          "delay_d": 1,
+          "failures": 0,
+          "n": 5,
+          "output_checks": 160,
+          "window_bits_L": 2,
+          "words_checked": 32
+        },
+        "sliding_window_machine_Q": {
+          "all_ok": true,
+          "delay_d": 2,
+          "failures": 0,
+          "n": 5,
+          "output_checks": 160,
+          "window_bits_L": 4,
+          "words_checked": 32
+        },
+        "window_distinguish_P": {
+          "L": 2,
+          "a": -1,
+          "all_2_to_L_distinguishable": true,
+          "b": 1,
+          "explicit_enumeration_ok": true,
+          "explicit_pair_failures": 0,
+          "explicit_pairs_checked": 6,
+          "extreme_a_coeff_one": true,
+          "n": 5,
+          "no_support_below_a": true
+        },
+        "window_distinguish_Q": {
+          "L": 4,
+          "a": -2,
+          "all_2_to_L_distinguishable": true,
+          "b": 2,
+          "explicit_enumeration_ok": true,
+          "explicit_pair_failures": 0,
+          "explicit_pairs_checked": 120,
+          "extreme_a_coeff_one": true,
+          "n": 5,
+          "no_support_below_a": true
+        }
+      },
+      {
+        "P_delay_d": 1,
+        "P_memory_bits_L": 2,
+        "P_min_states": 4,
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "Q_delay_d": 3,
+        "Q_memory_bits_L": 6,
+        "Q_min_states": 64,
+        "Q_signed_interval": [
+          -3,
+          3
+        ],
+        "extreme_coeffs_ok": true,
+        "formula_P_q_eq_2_pow_2": true,
+        "formula_Q_q_eq_2_pow_2r": true,
+        "n": 7,
+        "ok": true,
+        "sliding_window_machine_P": {
+          "all_ok": true,
+          "delay_d": 1,
+          "failures": 0,
+          "n": 7,
+          "output_checks": 896,
+          "window_bits_L": 2,
+          "words_checked": 128
+        },
+        "sliding_window_machine_Q": {
+          "all_ok": true,
+          "delay_d": 3,
+          "failures": 0,
+          "n": 7,
+          "output_checks": 896,
+          "window_bits_L": 6,
+          "words_checked": 128
+        },
+        "window_distinguish_P": {
+          "L": 2,
+          "a": -1,
+          "all_2_to_L_distinguishable": true,
+          "b": 1,
+          "explicit_enumeration_ok": true,
+          "explicit_pair_failures": 0,
+          "explicit_pairs_checked": 6,
+          "extreme_a_coeff_one": true,
+          "n": 7,
+          "no_support_below_a": true
+        },
+        "window_distinguish_Q": {
+          "L": 6,
+          "a": -3,
+          "all_2_to_L_distinguishable": true,
+          "b": 3,
+          "explicit_enumeration_ok": true,
+          "explicit_pair_failures": 0,
+          "explicit_pairs_checked": 2016,
+          "extreme_a_coeff_one": true,
+          "n": 7,
+          "no_support_below_a": true
+        }
+      },
+      {
+        "P_delay_d": 1,
+        "P_memory_bits_L": 2,
+        "P_min_states": 4,
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "Q_delay_d": 3,
+        "Q_memory_bits_L": 6,
+        "Q_min_states": 64,
+        "Q_signed_interval": [
+          -3,
+          3
+        ],
+        "extreme_coeffs_ok": true,
+        "formula_P_q_eq_2_pow_2": true,
+        "formula_Q_q_eq_2_pow_2r": true,
+        "n": 8,
+        "ok": true,
+        "sliding_window_machine_P": {
+          "all_ok": true,
+          "delay_d": 1,
+          "failures": 0,
+          "n": 8,
+          "output_checks": 2048,
+          "window_bits_L": 2,
+          "words_checked": 256
+        },
+        "sliding_window_machine_Q": {
+          "all_ok": true,
+          "delay_d": 3,
+          "failures": 0,
+          "n": 8,
+          "output_checks": 2048,
+          "window_bits_L": 6,
+          "words_checked": 256
+        },
+        "window_distinguish_P": {
+          "L": 2,
+          "a": -1,
+          "all_2_to_L_distinguishable": true,
+          "b": 1,
+          "explicit_enumeration_ok": true,
+          "explicit_pair_failures": 0,
+          "explicit_pairs_checked": 6,
+          "extreme_a_coeff_one": true,
+          "n": 8,
+          "no_support_below_a": true
+        },
+        "window_distinguish_Q": {
+          "L": 6,
+          "a": -3,
+          "all_2_to_L_distinguishable": true,
+          "b": 3,
+          "explicit_enumeration_ok": true,
+          "explicit_pair_failures": 0,
+          "explicit_pairs_checked": 2016,
+          "extreme_a_coeff_one": true,
+          "n": 8,
+          "no_support_below_a": true
+        }
+      },
+      {
+        "P_delay_d": 1,
+        "P_memory_bits_L": 2,
+        "P_min_states": 4,
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "Q_delay_d": 4,
+        "Q_memory_bits_L": 8,
+        "Q_min_states": 256,
+        "Q_signed_interval": [
+          -4,
+          4
+        ],
+        "extreme_coeffs_ok": true,
+        "formula_P_q_eq_2_pow_2": true,
+        "formula_Q_q_eq_2_pow_2r": true,
+        "n": 10,
+        "ok": true,
+        "sliding_window_machine_P": {
+          "all_ok": true,
+          "delay_d": 1,
+          "failures": 0,
+          "n": 10,
+          "output_checks": 10240,
+          "window_bits_L": 2,
+          "words_checked": 1024
+        },
+        "sliding_window_machine_Q": {
+          "all_ok": true,
+          "delay_d": 4,
+          "failures": 0,
+          "n": 10,
+          "output_checks": 10240,
+          "window_bits_L": 8,
+          "words_checked": 1024
+        },
+        "window_distinguish_P": {
+          "L": 2,
+          "a": -1,
+          "all_2_to_L_distinguishable": true,
+          "b": 1,
+          "explicit_enumeration_ok": true,
+          "explicit_pair_failures": 0,
+          "explicit_pairs_checked": 6,
+          "extreme_a_coeff_one": true,
+          "n": 10,
+          "no_support_below_a": true
+        },
+        "window_distinguish_Q": {
+          "L": 8,
+          "a": -4,
+          "all_2_to_L_distinguishable": true,
+          "b": 4,
+          "explicit_enumeration_ok": true,
+          "explicit_pair_failures": 0,
+          "explicit_pairs_checked": 0,
+          "extreme_a_coeff_one": true,
+          "n": 10,
+          "no_support_below_a": true
+        }
+      },
+      {
+        "P_delay_d": 1,
+        "P_memory_bits_L": 2,
+        "P_min_states": 4,
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "Q_delay_d": 5,
+        "Q_memory_bits_L": 10,
+        "Q_min_states": 1024,
+        "Q_signed_interval": [
+          -5,
+          5
+        ],
+        "extreme_coeffs_ok": true,
+        "formula_P_q_eq_2_pow_2": true,
+        "formula_Q_q_eq_2_pow_2r": true,
+        "n": 11,
+        "ok": true,
+        "sliding_window_machine_P": {
+          "all_ok": true,
+          "delay_d": 1,
+          "failures": 0,
+          "n": 11,
+          "output_checks": 22528,
+          "window_bits_L": 2,
+          "words_checked": 2048
+        },
+        "sliding_window_machine_Q": {
+          "all_ok": true,
+          "delay_d": 5,
+          "failures": 0,
+          "n": 11,
+          "output_checks": 22528,
+          "window_bits_L": 10,
+          "words_checked": 2048
+        },
+        "window_distinguish_P": {
+          "L": 2,
+          "a": -1,
+          "all_2_to_L_distinguishable": true,
+          "b": 1,
+          "explicit_enumeration_ok": true,
+          "explicit_pair_failures": 0,
+          "explicit_pairs_checked": 6,
+          "extreme_a_coeff_one": true,
+          "n": 11,
+          "no_support_below_a": true
+        },
+        "window_distinguish_Q": {
+          "L": 10,
+          "a": -5,
+          "all_2_to_L_distinguishable": true,
+          "b": 5,
+          "explicit_enumeration_ok": true,
+          "explicit_pair_failures": 0,
+          "explicit_pairs_checked": 0,
+          "extreme_a_coeff_one": true,
+          "n": 11,
+          "no_support_below_a": true
+        }
+      },
+      {
+        "P_delay_d": 1,
+        "P_memory_bits_L": 2,
+        "P_min_states": 4,
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "Q_delay_d": 6,
+        "Q_memory_bits_L": 12,
+        "Q_min_states": 4096,
+        "Q_signed_interval": [
+          -6,
+          6
+        ],
+        "extreme_coeffs_ok": true,
+        "formula_P_q_eq_2_pow_2": true,
+        "formula_Q_q_eq_2_pow_2r": true,
+        "n": 13,
+        "ok": true
+      },
+      {
+        "P_delay_d": 1,
+        "P_memory_bits_L": 2,
+        "P_min_states": 4,
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "Q_delay_d": 6,
+        "Q_memory_bits_L": 12,
+        "Q_min_states": 4096,
+        "Q_signed_interval": [
+          -6,
+          6
+        ],
+        "extreme_coeffs_ok": true,
+        "formula_P_q_eq_2_pow_2": true,
+        "formula_Q_q_eq_2_pow_2r": true,
+        "n": 14,
+        "ok": true
+      },
+      {
+        "P_delay_d": 1,
+        "P_memory_bits_L": 2,
+        "P_min_states": 4,
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "Q_delay_d": 7,
+        "Q_memory_bits_L": 14,
+        "Q_min_states": 16384,
+        "Q_signed_interval": [
+          -7,
+          7
+        ],
+        "extreme_coeffs_ok": true,
+        "formula_P_q_eq_2_pow_2": true,
+        "formula_Q_q_eq_2_pow_2r": true,
+        "n": 16,
+        "ok": true
+      },
+      {
+        "P_delay_d": 1,
+        "P_memory_bits_L": 2,
+        "P_min_states": 4,
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "Q_delay_d": 15,
+        "Q_memory_bits_L": 30,
+        "Q_min_states": 1073741824,
+        "Q_signed_interval": [
+          -15,
+          15
+        ],
+        "extreme_coeffs_ok": true,
+        "formula_P_q_eq_2_pow_2": true,
+        "formula_Q_q_eq_2_pow_2r": true,
+        "n": 32,
+        "ok": true
+      },
+      {
+        "P_delay_d": 1,
+        "P_memory_bits_L": 2,
+        "P_min_states": 4,
+        "P_signed_interval": [
+          -1,
+          1
+        ],
+        "Q_delay_d": 31,
+        "Q_memory_bits_L": 62,
+        "Q_min_states": 4611686018427387904,
+        "Q_signed_interval": [
+          -31,
+          31
+        ],
+        "extreme_coeffs_ok": true,
+        "formula_P_q_eq_2_pow_2": true,
+        "formula_Q_q_eq_2_pow_2r": true,
+        "n": 64,
+        "ok": true
+      }
+    ],
+    "statement": "All-n linear transducer theorem: for a GF(2)-linear local rule with signed support interval [a,b], minimal causal streaming-transducer state count q_min = 2^{max(0,b)-a}.  For P_n: q_min=4; for Q_n: q_min=2^{2*floor((n-1)/2)}.  Declared n rows verify the closed form; n in {5,7,8,10,11} additionally enumerate all period-n ring words for the sliding-window machine and explicit window pairs."
+  }
+}

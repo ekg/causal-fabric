@@ -600,3 +600,18 @@ small-`n` bounds/DP), checks manifest hashes and deterministic rebuild
 equality, claims schema (`R18CN2E-01..11`, 9 columns, allowed statuses), and
 hygiene (no float/RNG/clock/numpy/scipy/sibling import in lane modules; no
 float or `Fraction(` text in `results.json`).
+
+---
+
+## Post-merge supersession note (coordinator integration)
+
+This lane was written against base `30b6ffb`, before `round18_coherent_n6`
+was merged.  Its `[6,15]` trivial n=2 bound and `[6,9]` Pauli n=2 bound
+remain valid explicitly proved bounds, but the statement that target 13 is
+open for `T_trivial` at n=2 is superseded by `R18CN6-03/04`: the
+crossing-cut Sylvester theorem gives `Q(T_trivial^{tensor 2}) <= 11 < 13`
+and `Q(T_trivial^{tensor 3}) <= 45 < 46`.  The current unconditional
+frontier is therefore `Q(T_trivial^2) in [6,11]` (target 13 impossible),
+`Q(T_pauli^2) in [6,9]`, and open only at `T_trivial n>=4` / `T_pauli n>=6`.
+See `claims.tsv` reconciled R18CN2E-03/09.  No published historical claim
+about the base snapshot is erased; this addendum records the supersession.

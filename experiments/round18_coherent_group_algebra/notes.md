@@ -706,3 +706,14 @@ characterization on the n=1 witness, Pauli cocycle products/rank, new-theorem
 grid lemmas and `Psi` ranks, contract/algebra identities, cut Gram flatness,
 analytic biases at `p=3`, schema/prefix/owner/round, 14-claim ledger, hygiene
 and deterministic rebuild equality).
+
+---
+
+## Post-merge supersession note (coordinator integration)
+
+This lane was computed at base `30b6ffb`, before `round18_coherent_n6` merged.
+The `4^n-2` upper bound remains valid, but the crossing-cut Sylvester theorem
+`R18CN6-03/04` sharpens `T_trivial^2` to `[6,11]` (target 13 impossible) and
+`T_trivial^3` to `[12,45]` (target 46 impossible); for n=4,5 crossing bounds
+181,724 are sharper than `4^n-2=254,1022`.  Historical lane bounds are kept;
+claims R18CGA-02/03/13 record the supersession.

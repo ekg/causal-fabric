@@ -393,6 +393,18 @@ python3 -m experiments.round18_operator_matroids.run_all >/tmp/causal_fabric_rou
 python3 -m experiments.round18_moment_spectral.run_all >/tmp/causal_fabric_round18_moment_spectral.log
 python3 -m experiments.round18_wave2_audit.run_all >/tmp/causal_fabric_round18_wave2_audit.log
 python3 -m experiments.round18_wave3_audit.run_all >/tmp/causal_fabric_round18_wave3_audit.log
+python3 -m experiments.round18_coherent_group_algebra.run_all >/tmp/causal_fabric_round18_coherent_group_algebra.log
+python3 -m experiments.round18_mm_decouple.run_all >/tmp/causal_fabric_round18_mm_decouple.log
+python3 -m experiments.round18_coherent_n2_exact.run_all >/tmp/causal_fabric_round18_coherent_n2_exact.log
+python3 -m experiments.round18_mm_rank_sandwich.run_all >/tmp/causal_fabric_round18_mm_rank_sandwich.log
+python3 -m experiments.round18_spectral_monotones2.run_all >/tmp/causal_fabric_round18_spectral_monotones2.log
+python3 -m experiments.round18_ca_general.run_all >/tmp/causal_fabric_round18_ca_general.log
+python3 -m experiments.round18_spectral_exotic2.run_all >/tmp/causal_fabric_round18_spectral_exotic2.log
+python3 -m experiments.round18_manuscript_audit.run_all >/tmp/causal_fabric_round18_manuscript_audit.log
+python3 -m experiments.round18_source_novelty.run_all >/tmp/causal_fabric_round18_source_novelty.log
+python3 -m experiments.round18_coherent_n6.run_all >/tmp/causal_fabric_round18_coherent_n6.log
+python3 -m experiments.round18_moment_asymptotic.run_all >/tmp/causal_fabric_round18_moment_asymptotic.log
+python3 -m experiments.round18_heterodox4.run_all >/tmp/causal_fabric_round18_heterodox4.log
 CMDS
   run_batch <<'CMDS'
 python3 -m experiments.round17_adv.run_all >/tmp/causal_fabric_round17_adv.log

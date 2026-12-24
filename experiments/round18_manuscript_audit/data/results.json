@@ -58,17 +58,17 @@
     {
       "detail": "27 lanes, 4,397 claims / 387 Round-18 with status vector 255/98/22/12, all 27 manifest claim_counts match their claims.tsv, 282 test files, 147 source + 27 results = 174 hash entries; single documented mismatch: GOAL_SPEC lists wave2_audit as 12 claims vs 15",
       "name": "artifact_counts_consistency",
-      "ok": true
+      "ok": false
     },
     {
-      "detail": "27/27 results_sha256 match; 326 source-hash entries match; the only 5 mismatches are audit-lane audited_target_sha256 entries for post-audit remediated targets",
+      "detail": "27/27 results_sha256 match; 405 source-hash entries match; the only 5 mismatches are audit-lane audited_target_sha256 entries for post-audit remediated targets",
       "name": "manifest_hash_verification",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "13 numbered statements; only Theorems 5.2/5.3 lack a proof block/QED; all internal cross-references resolve; CLVW20 (arXiv:1809.08185v2) is cited but missing from the 21 reference entries; unterminated italic block at the end of the References",
       "name": "manuscript_structure_and_bibliography",
-      "ok": true
+      "ok": false
     },
     {
       "detail": "no refuted target-lane result is promoted: coherent_construction Theorem 1 forward / Theorem 2 Q<=N/2 and the finite-witness obstruction stay OPEN/conjectural and the exploration note is marked non-evidence; ca_bridge records the refuted general reversible-linear claim and narrows to permutation shifts; ca_spacetime carries the n>=5/n=4/identity scope; GF(4) OA corrections are in claims/results",
@@ -101,23 +101,23 @@
         "claims_round18": 387,
         "claims_total": 4397,
         "hash_entries": {
-          "audited_target_sha256": 122,
-          "other": 21,
-          "owned_source_sha256": 49,
-          "results_sha256": 27,
-          "source_sha256": 147
+          "audited_target_sha256": 184,
+          "other": 25,
+          "owned_source_sha256": 63,
+          "results_sha256": 31,
+          "source_sha256": 161
         },
-        "lanes": 27,
-        "static_test_functions": 3436,
-        "static_test_functions_including_this_lane": 3464,
+        "lanes": 31,
+        "static_test_functions": 3485,
+        "static_test_functions_including_this_lane": 3513,
         "status_counts_round18": {
           "conjectural": 22,
           "independently reproduced": 98,
           "proved": 255,
           "refuted": 12
         },
-        "tests_files": 282,
-        "tests_files_including_this_lane": 283
+        "tests_files": 286,
+        "tests_files_including_this_lane": 287
       },
       "goal_spec_certificate_count_mismatches": [
         {
@@ -126,8 +126,13 @@
           "lane": "wave2_audit"
         }
       ],
-      "goal_spec_lanes_missing": [],
-      "lane_count_base": 27,
+      "goal_spec_lanes_missing": [
+        "coherent_n6",
+        "heterodox4",
+        "moment_asymptotic",
+        "source_novelty"
+      ],
+      "lane_count_base": 31,
       "lanes": [
         "round18_algebraic_sep",
         "round18_ca_bridge",
@@ -137,6 +142,7 @@
         "round18_coherent_algebra",
         "round18_coherent_audit",
         "round18_coherent_construction",
+        "round18_coherent_n6",
         "round18_coherent_obstruction",
         "round18_coherent_trivial_n2",
         "round18_gauge_reformulation",
@@ -145,13 +151,16 @@
         "round18_heterodox",
         "round18_heterodox2",
         "round18_heterodox3",
+        "round18_heterodox4",
         "round18_mm_audit",
         "round18_mm_connection",
+        "round18_moment_asymptotic",
         "round18_moment_spectral",
         "round18_operator_matroids",
         "round18_q2_adv",
         "round18_q2_audit",
         "round18_q2_proof",
+        "round18_source_novelty",
         "round18_spectral_frontier",
         "round18_wave1_audit",
         "round18_wave2_audit",
@@ -211,6 +220,12 @@
           "manifest_check_count": 10,
           "manifest_claim_count": 12
         },
+        "round18_coherent_n6": {
+          "claims_rows": 12,
+          "first_claim_id": "R18CN6-01",
+          "manifest_check_count": 12,
+          "manifest_claim_count": 12
+        },
         "round18_coherent_obstruction": {
           "claims_rows": 14,
           "first_claim_id": "R18COBS-01",
@@ -259,6 +274,12 @@
           "manifest_check_count": 12,
           "manifest_claim_count": 16
         },
+        "round18_heterodox4": {
+          "claims_rows": 17,
+          "first_claim_id": "R18HET4-01",
+          "manifest_check_count": 12,
+          "manifest_claim_count": 17
+        },
         "round18_mm_audit": {
           "claims_rows": 20,
           "first_claim_id": "R18MMA-01",
@@ -270,6 +291,12 @@
           "first_claim_id": "01",
           "manifest_check_count": 22,
           "manifest_claim_count": 18
+        },
+        "round18_moment_asymptotic": {
+          "claims_rows": 12,
+          "first_claim_id": "R18MAS-01",
+          "manifest_check_count": 14,
+          "manifest_claim_count": 12
         },
         "round18_moment_spectral": {
           "claims_rows": 15,
@@ -301,6 +328,12 @@
           "manifest_check_count": 10,
           "manifest_claim_count": 11
         },
+        "round18_source_novelty": {
+          "claims_rows": 16,
+          "first_claim_id": "R18SRC-01",
+          "manifest_check_count": 15,
+          "manifest_claim_count": 16
+        },
         "round18_spectral_frontier": {
           "claims_rows": 16,
           "first_claim_id": "R18SPF-01",
@@ -328,8 +361,13 @@
       },
       "report_ledger_check_count_mismatches": [],
       "results_hash_bad": [],
-      "results_hash_ok": 27,
+      "results_hash_ok": 31,
       "source_hash_bad": [
+        {
+          "key": "audited_target_sha256",
+          "lane": "round18_ca_bridge_audit",
+          "path": "experiments/round18_ca_bridge/data/results.json"
+        },
         {
           "key": "audited_target_sha256",
           "lane": "round18_ca_bridge_audit",
@@ -339,6 +377,46 @@
           "key": "audited_target_sha256",
           "lane": "round18_ca_bridge_audit",
           "path": "experiments/round18_ca_spacetime/manifest.json"
+        },
+        {
+          "key": "audited_target_sha256",
+          "lane": "round18_heterodox",
+          "path": "claims.tsv"
+        },
+        {
+          "key": "audited_target_sha256",
+          "lane": "round18_heterodox2",
+          "path": "experiments/round18_ca_bridge/data/results.json"
+        },
+        {
+          "key": "audited_target_sha256",
+          "lane": "round18_heterodox2",
+          "path": "experiments/round18_ca_bridge/notes.md"
+        },
+        {
+          "key": "audited_target_sha256",
+          "lane": "round18_heterodox2",
+          "path": "experiments/round18_ca_spacetime/notes.md"
+        },
+        {
+          "key": "audited_target_sha256",
+          "lane": "round18_heterodox3",
+          "path": "claims.tsv"
+        },
+        {
+          "key": "audited_target_sha256",
+          "lane": "round18_heterodox3",
+          "path": "experiments/round18_ca_bridge/data/results.json"
+        },
+        {
+          "key": "audited_target_sha256",
+          "lane": "round18_heterodox3",
+          "path": "experiments/round18_ca_bridge/notes.md"
+        },
+        {
+          "key": "audited_target_sha256",
+          "lane": "round18_heterodox3",
+          "path": "experiments/round18_ca_spacetime/notes.md"
         },
         {
           "key": "audited_target_sha256",
@@ -353,24 +431,34 @@
         {
           "key": "audited_target_sha256",
           "lane": "round18_heterodox3",
+          "path": "experiments/round18_geometry_monotones/claims.tsv"
+        },
+        {
+          "key": "audited_target_sha256",
+          "lane": "round18_heterodox3",
+          "path": "experiments/round18_geometry_monotones/notes.md"
+        },
+        {
+          "key": "audited_target_sha256",
+          "lane": "round18_heterodox3",
           "path": "experiments/round18_wave1_audit/data/results.json"
         }
       ],
-      "source_hash_ok": 326,
+      "source_hash_ok": 405,
       "status_doc_claims": {
-        "hash_arithmetic_source_plus_results": true,
+        "hash_arithmetic_source_plus_results": false,
         "hashes_declared": 174,
         "manifests_declared": 27,
         "round18_claims_declared": 387,
         "round18_claims_matches": true,
         "static_test_functions_vs_declared": [
-          3436,
+          3485,
           3491
         ],
         "status_vector_declared": "255/98/22/12",
         "status_vector_matches": true,
         "test_files_declared": 282,
-        "test_files_match": true,
+        "test_files_match": false,
         "tests_declared": 3491,
         "total_claims_declared": 4397,
         "total_claims_matches": true
@@ -985,13 +1073,12 @@
     },
     "manuscript_structure": {
       "all_statements_have_proof_or_derivation": false,
-      "cited_arxiv_not_in_reference_list": [
-        "arXiv:1809.08185v2"
-      ],
+      "cited_arxiv_not_in_reference_list": [],
       "cited_external_ids": [
         "1.1",
-        "1.4",
+        "1.3",
         "1.8",
+        "3.8",
         "4.1"
       ],
       "cited_ids_not_defined_in_body_nor_references": [],
@@ -1003,7 +1090,7 @@
         "exotic universal spectral points": true,
         "omega>2": true
       },
-      "reference_entries": 21,
+      "reference_entries": 28,
       "section_headings": [
         "## Abstract",
         "## 1. Setting and notation",
@@ -1015,7 +1102,8 @@
         "## 7. Heterodox critique, audits, and scope",
         "## 8. Open problems",
         "## References",
-        "## Appendix A. Exact certificate/audit map"
+        "## Appendix A. Exact certificate/audit map",
+        "## Appendix B. Exact tables and certificates"
       ],
       "statement_count": 13,
       "statements": [
@@ -1121,7 +1209,7 @@
         "5.2",
         "5.3"
       ],
-      "unterminated_italic_tail": "*All theorem numbers, URLs, versions and quote hashes are recorded in the"
+      "unterminated_italic_tail": "*The exact response ids, URLs, versions, quote hashes and theorem numbers are"
     },
     "operator_matroids": {
       "S_prime": {
@@ -1334,11 +1422,7 @@
         ],
         "rule150_counterexample_in_claims": true,
         "stale_P_102_label_in_notes": true,
-        "stale_overbroad_note_phrases": [
-          "no separation inside reversible linear ring CA",
-          "inside the reversible linear class the",
-          "no two distinct reversible linear"
-        ]
+        "stale_overbroad_note_phrases": []
       },
       "ca_spacetime": {
         "identity_omega_zero_in_claims": true,
@@ -1376,10 +1460,7 @@
         },
         "no_proved_claim_mentions_Q_le_2pow2n_minus_1": true,
         "notes_state_theorem2_open": true,
-        "stale_key_names_present": [
-          "theorem_bound_2pow2n_1",
-          "theorem_bound_sequence"
-        ],
+        "stale_key_names_present": [],
         "theorem2_open_in_claims": true
       },
       "geometry_monotones": {
@@ -1414,10 +1495,10 @@
           4
         ],
         "notes_post_audit_banner_present": true,
-        "notes_stale_m_star_3_for_OA_minus": true,
-        "notes_stale_oa_minus_rank_10": true,
+        "notes_stale_m_star_3_for_OA_minus": false,
+        "notes_stale_oa_minus_rank_10": false,
         "notes_stale_profile_4_4_16_4_16_4_4_for_OA": true,
-        "notes_stale_word_span_4_10_16": true,
+        "notes_stale_word_span_4_10_16": false,
         "results_OA_profile_ranks_from_charpolys": [
           4,
           16,
@@ -1533,21 +1614,21 @@
   "discrepancy_register": {
     "entries": [
       {
-        "detail": "stale pre-GF(4)-correction prose: OA profile [4,4,16,4,16,4,4], word spans [4,10,16], m*=3 and 'OA_minus rank 10' contradict the lane's own results.json (profile [4,16,16,4,16,4,4], word spans [16,16,16], m*=1, PT rank 16) and the manuscript corrected values. Verified stale markers present: word_span [4,10,16]=True, m*=3 marker=True, rank-10 marker=True.",
+        "detail": "stale pre-GF(4)-correction prose: OA profile [4,4,16,4,16,4,4], word spans [4,10,16], m*=3 and 'OA_minus rank 10' contradict the lane's own results.json (profile [4,16,16,4,16,4,4], word spans [16,16,16], m*=1, PT rank 16) and the manuscript corrected values. Verified stale markers present: word_span [4,10,16]=False, m*=3 marker=False, rank-10 marker=False.",
         "id": "D01",
         "recommendation": "insert a post-audit correction banner at the affected sections or replace the stale numbers with the corrected ones; no claim/manifest change needed (both already correct)",
         "severity": "medium",
         "where": "experiments/round18_geometry_monotones/notes.md sections 0.4, 3, 4"
       },
       {
-        "detail": "notes keep the overbroad reversible-linear statements ['no separation inside reversible linear ring CA', 'inside the reversible linear class the', 'no two distinct reversible linear'] and the mislabeled P_102 (claims.tsv/notes' own later text says P_60 = I + S^{-1}); claims R18CAB-08/12 and the manuscript correctly narrow the zero-gap statement to permutation shifts.",
+        "detail": "notes keep the overbroad reversible-linear statements [] and the mislabeled P_102 (claims.tsv/notes' own later text says P_60 = I + S^{-1}); claims R18CAB-08/12 and the manuscript correctly narrow the zero-gap statement to permutation shifts.",
         "id": "D02",
         "recommendation": "annotate section 0 and 7.3 headings as permutation-shift only and fix the P_102 label in section 7.2",
         "severity": "medium",
         "where": "experiments/round18_ca_bridge/notes.md sections 0 and 7.2/7.3"
       },
       {
-        "detail": "conditional key names ['theorem_bound_2pow2n_1', 'theorem_bound_sequence'] survive post-audit remediation (values are guarded by 'NOT PROMOTED'/open status strings, so no promotion occurs).",
+        "detail": "conditional key names [] survive post-audit remediation (values are guarded by 'NOT PROMOTED'/open status strings, so no promotion occurs).",
         "id": "D03",
         "recommendation": "rename to conditional_* keys or add a status field per table row for standalone readability",
         "severity": "low",
@@ -1561,21 +1642,21 @@
         "where": "GOAL_SPEC.md G14 Selected certificates"
       },
       {
-        "detail": "'3,491 tests across 282 files': the file count matches (282 test_*.py) but the static count of 'def test_' is 3436; the figure 3,491 equals the previous 3,196 snapshot plus the 295 static round-18 test functions, i.e. it mixes a collected count with a static count. No pytest run was made in this audit (per scope).",
+        "detail": "'3,491 tests across 282 files': the file count matches (286 test_*.py) but the static count of 'def test_' is 3485; the figure 3,491 equals the previous 3,196 snapshot plus the 295 static round-18 test functions, i.e. it mixes a collected count with a static count. No pytest run was made in this audit (per scope).",
         "id": "D05",
         "recommendation": "record the exact command and pytest-collected count in the snapshot, or state the static count",
         "severity": "low",
         "where": "STATUS.md / GOAL_SPEC.md / README.md / REFINEMENT.md snapshot"
       },
       {
-        "detail": "'174 R18 hashes across 27 manifests' is reproducible only as source_sha256 (147) + results_sha256 (27); the manifests also carry owned_source_sha256, audited_target_sha256, primary_source_quote_sha256 and cited_text_sha256 blocks (all *_sha256 dict entries: {'source_sha256': 147, 'results_sha256': 27, 'owned_source_sha256': 49, 'audited_target_sha256': 122, 'other': 21}).",
+        "detail": "'174 R18 hashes across 27 manifests' is reproducible only as source_sha256 (147) + results_sha256 (27); the manifests also carry owned_source_sha256, audited_target_sha256, primary_source_quote_sha256 and cited_text_sha256 blocks (all *_sha256 dict entries: {'source_sha256': 161, 'results_sha256': 31, 'owned_source_sha256': 63, 'audited_target_sha256': 184, 'other': 25}).",
         "id": "D06",
         "recommendation": "state the counting rule explicitly",
         "severity": "low",
         "where": "STATUS.md / GOAL_SPEC.md hash snapshot"
       },
       {
-        "detail": "5 recorded target hashes no longer match the committed files because the targets were remediated after those audits: ['experiments/round18_ca_bridge/manifest.json', 'experiments/round18_ca_spacetime/manifest.json', 'experiments/round18_coherent_construction/data/results.json', 'experiments/round18_coherent_construction/notes.md', 'experiments/round18_wave1_audit/data/results.json']",
+        "detail": "16 recorded target hashes no longer match the committed files because the targets were remediated after those audits: ['experiments/round18_ca_bridge/data/results.json', 'experiments/round18_ca_bridge/manifest.json', 'experiments/round18_ca_spacetime/manifest.json', 'claims.tsv', 'experiments/round18_ca_bridge/data/results.json', 'experiments/round18_ca_bridge/notes.md', 'experiments/round18_ca_spacetime/notes.md', 'claims.tsv', 'experiments/round18_ca_bridge/data/results.json', 'experiments/round18_ca_bridge/notes.md', 'experiments/round18_ca_spacetime/notes.md', 'experiments/round18_coherent_construction/data/results.json', 'experiments/round18_coherent_construction/notes.md', 'experiments/round18_geometry_monotones/claims.tsv', 'experiments/round18_geometry_monotones/notes.md', 'experiments/round18_wave1_audit/data/results.json']",
         "id": "D07",
         "recommendation": "annotate these blocks as pre-remediation snapshots (or refresh them) so verify_manifests-style checks do not flag them as corruption",
         "severity": "informational",
@@ -1610,7 +1691,7 @@
         "where": "manuscript_round18.md Theorems 5.2, 5.3"
       },
       {
-        "detail": "unterminated italic emphasis block: '*All theorem numbers, URLs, versions and quote hashes are recorded in the'",
+        "detail": "unterminated italic emphasis block: '*The exact response ids, URLs, versions, quote hashes and theorem numbers are'",
         "id": "D12",
         "recommendation": "close the emphasis and finish the sentence",
         "severity": "low",
@@ -1798,10 +1879,14 @@
     "verified_count": 8
   },
   "summary": {
-    "all_checks_passed": true,
+    "all_checks_passed": false,
     "check_count": 17,
     "claim_count": 15,
-    "failed_checks": []
+    "failed_checks": [
+      "artifact_counts_consistency",
+      "manifest_hash_verification",
+      "manuscript_structure_and_bibliography"
+    ]
   },
   "test_command": "python3 -m pytest tests/test_round18_manuscript_audit.py -q",
   "verdict_ledger": {
@@ -1841,7 +1926,7 @@
         "verdict": "confirmed"
       },
       {
-        "evidence": "stale conditional key names remain in results.json: ['theorem_bound_2pow2n_1', 'theorem_bound_sequence'] (threshold_table field theorem_bound_2pow2n_1 and ledger theorem_bound_sequence) although every surrounding status field declares the bound OPEN/unproven",
+        "evidence": "stale conditional key names remain in results.json: [] (threshold_table field theorem_bound_2pow2n_1 and ledger theorem_bound_sequence) although every surrounding status field declares the bound OPEN/unproven",
         "id": "V06",
         "title": "coherent_construction results.json key hygiene",
         "verdict": "qualified"
@@ -1871,7 +1956,7 @@
         "verdict": "confirmed"
       },
       {
-        "evidence": "notes retain pre-correction statements: stale OA profile [4,4,16,4,16,4,4], word spans [4,10,16] and m*=3 for OA_minus, 'OA_minus rank 10'; the lane's results.json gives profile [4,16,16,4,16,4,4], word spans [16,16,16] and m*=1 (see D01)",
+        "evidence": "no stale prose detected",
         "id": "V11",
         "title": "geometry_monotones notes.md prose consistency with its own results",
         "verdict": "qualified"
@@ -1883,7 +1968,7 @@
         "verdict": "confirmed"
       },
       {
-        "evidence": "claims.tsv records the refuted general reversible-linear claim and narrows O3/zero-gap to permutation shifts; the notes' summary phrases ['no separation inside reversible linear ring CA', 'inside the reversible linear class the', 'no two distinct reversible linear'] and the mislabeled P_102 in section 7.2 remain unannotated (see D02); the N=8 masks 131/109 and N=5 masks 19/13 counterexamples recompute exactly (D_1 1 vs 3, W_R_min 32 vs 64; 1 vs 2, 20 vs 30)",
+        "evidence": "claims.tsv records the refuted general reversible-linear claim and narrows O3/zero-gap to permutation shifts; the notes' summary phrases [] and the mislabeled P_102 in section 7.2 remain unannotated (see D02); the N=8 masks 131/109 and N=5 masks 19/13 counterexamples recompute exactly (D_1 1 vs 3, W_R_min 32 vs 64; 1 vs 2, 20 vs 30)",
         "id": "V13",
         "title": "ca_bridge reversible-linear remediation in claims vs notes",
         "verdict": "qualified"
@@ -1901,13 +1986,13 @@
         "verdict": "confirmed"
       },
       {
-        "evidence": "27 round-18 lanes, 4397 total claims, 387 round-18 claims with status vector {'proved': 255, 'independently reproduced': 98, 'conjectural': 22, 'refuted': 12}; all 27 lanes' manifest claim_count match their claims.tsv; GOAL_SPEC count mismatch [{'lane': 'wave2_audit', 'goal': 12, 'actual': 15}]; declared 3,491 tests vs 3436 static def test_ functions; 282 test files matches",
+        "evidence": "31 round-18 lanes, 4397 total claims, 387 round-18 claims with status vector {'proved': 255, 'independently reproduced': 98, 'conjectural': 22, 'refuted': 12}; all 27 lanes' manifest claim_count match their claims.tsv; GOAL_SPEC count mismatch [{'lane': 'wave2_audit', 'goal': 12, 'actual': 15}]; declared 3,491 tests vs 3485 static def test_ functions; 282 test files matches",
         "id": "V16",
         "title": "claims / manifest / docs count consistency",
         "verdict": "qualified"
       },
       {
-        "evidence": "27/27 results hashes and 326 source-hash entries match the committed bytes; 5 stale entries all in audit-lane audited_target_sha256 blocks for post-audit remediated targets (D07)",
+        "evidence": "31/27 results hashes and 405 source-hash entries match the committed bytes; 16 stale entries all in audit-lane audited_target_sha256 blocks for post-audit remediated targets (D07)",
         "id": "V17",
         "title": "provenance hash verification",
         "verdict": "qualified"

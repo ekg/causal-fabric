@@ -300,6 +300,18 @@ ID_PREFIX = {
     "experiments/round18_moment_spectral/claims.tsv": "R18MOM-",
     "experiments/round18_wave2_audit/claims.tsv": "R18W2AUD-",
     "experiments/round18_wave3_audit/claims.tsv": "R18W3AUD-",
+    "experiments/round18_coherent_group_algebra/claims.tsv": "R18CGA-",
+    "experiments/round18_mm_decouple/claims.tsv": "R18MMD-",
+    "experiments/round18_coherent_n2_exact/claims.tsv": "R18CN2E-",
+    "experiments/round18_mm_rank_sandwich/claims.tsv": "R18MMR-",
+    "experiments/round18_spectral_monotones2/claims.tsv": "R18SM2-",
+    "experiments/round18_ca_general/claims.tsv": "R18CAG-",
+    "experiments/round18_spectral_exotic2/claims.tsv": "R18SPX2-",
+    "experiments/round18_manuscript_audit/claims.tsv": "R18MANA-",
+    "experiments/round18_source_novelty/claims.tsv": "R18SRC-",
+    "experiments/round18_coherent_n6/claims.tsv": "R18CN6-",
+    "experiments/round18_moment_asymptotic/claims.tsv": "R18MAS-",
+    "experiments/round18_heterodox4/claims.tsv": "R18HET4-",
 }
 
 LEDGERS = [
@@ -596,6 +608,18 @@ LEDGERS = [
     "experiments/round18_moment_spectral/claims.tsv",
     "experiments/round18_wave2_audit/claims.tsv",
     "experiments/round18_wave3_audit/claims.tsv",
+    "experiments/round18_coherent_group_algebra/claims.tsv",
+    "experiments/round18_mm_decouple/claims.tsv",
+    "experiments/round18_coherent_n2_exact/claims.tsv",
+    "experiments/round18_mm_rank_sandwich/claims.tsv",
+    "experiments/round18_spectral_monotones2/claims.tsv",
+    "experiments/round18_ca_general/claims.tsv",
+    "experiments/round18_spectral_exotic2/claims.tsv",
+    "experiments/round18_manuscript_audit/claims.tsv",
+    "experiments/round18_source_novelty/claims.tsv",
+    "experiments/round18_coherent_n6/claims.tsv",
+    "experiments/round18_moment_asymptotic/claims.tsv",
+    "experiments/round18_heterodox4/claims.tsv",
 ]
 
 
@@ -619,6 +643,8 @@ def canonical_status(raw: str) -> str:
         return "conjectural"
     if low in ("qualified", "confirmed"):
         return "independently reproduced"
+    if low == "scoped_structured_no_go":
+        return "proved"
     if "numerically supported" in low:
         return "numerically supported"
     if "independently reproduced" in low:

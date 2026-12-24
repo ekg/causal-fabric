@@ -1,0 +1,108 @@
+{
+  "all_checks_passed": true,
+  "check_count": 9,
+  "checks_passed": 9,
+  "claim_count": 12,
+  "command": "python3 -m experiments.round19_foundation.run_all",
+  "evidence_type": "exact finite set-partition lattice tables (Python int), exact backtracking solver over declared caps, exhaustive certificate evaluation over all X, exhaustive bounded enumerations, analytic quotient/realization proofs and primary-source provenance",
+  "lane": "round19_foundation",
+  "notes_file": "notes.md",
+  "owner": "round19-foundation",
+  "parameters": {
+    "caps": {
+      "bell_numbers": {
+        "2": 2,
+        "3": 5,
+        "4": 15
+      },
+      "capacity_budgets": {
+        "diamond_n3_uniform_caps": [
+          1,
+          2,
+          3
+        ],
+        "diamond_n4_uniform_caps_for_full_behavior_scan": [
+          1,
+          2
+        ],
+        "n3": [
+          1,
+          2,
+          3
+        ],
+        "n4": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "two_index_n3_output_cap": 3,
+        "two_index_n3_source_caps": [
+          1,
+          2,
+          3
+        ]
+      },
+      "exact_X_sizes_enumerated": [
+        2,
+        3,
+        4
+      ],
+      "max_table_entries": 4096,
+      "note": "All finite enumerations certify only the declared finite caps (|X|<=4, declared templates and cap lists). The local compatibility and global realization characterizations R19FND-02/03/04/05 are analytic theorems for all finite X and finite DAGs.",
+      "solver_max_groups": 6,
+      "solver_max_n": 4
+    },
+    "exact_arithmetic": "Python int and finite partition-lattice tables; no floats, no RNG, no clock, no third-party or sibling-lane imports",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_lane_import": true,
+    "no_wall_clock": true,
+    "source_fetch_response_ids": [
+      "my1iz5oteyn127",
+      "my1iz8x3mwj7e3",
+      "my1iz96w9zjer4"
+    ],
+    "source_keys": [
+      "WALSH2012",
+      "HKM2005",
+      "TORONTO2022",
+      "LATTICE_SEARCH"
+    ],
+    "theorems": {
+      "R19FND-01": "Declared finite deterministic spacetime-network model and exact cost coordinates",
+      "R19FND-02": "Local compatibility theorem (necessary and sufficient quotient condition)",
+      "R19FND-03": "Global fixed-network realization theorem via simultaneous edge relations",
+      "R19FND-04": "Capacity-free global characterization and partial-extension theorem (forced closure)",
+      "R19FND-05": "Capacity monotonicity, minimum-cost existence and finite lattice-CSP reduction of partial extension",
+      "R19FND-06": "Exact small-instance solver: soundness, completeness and certificate checking",
+      "R19FND-07": "Bounded exact partition-lattice and local-compatibility certificates (|X| in {2,3,4})",
+      "R19FND-08": "Solver verification suite: certified realizations and exhaustive infeasibility (bounded exact)",
+      "R19FND-09": "Bounded exact enumeration of small behaviors, topologies and capacity budgets",
+      "R19FND-10": "Minimal infeasible / no-realization examples with exact certificates",
+      "R19FND-11": "Finite exact organization-gap example for a declared broadcast cost and local relaxation",
+      "R19FND-12": "Honest scope, negative findings and open questions"
+    },
+    "web_search_startup_response_ids": [
+      "my1iywai2lipyw",
+      "my1izjbw93acbr"
+    ]
+  },
+  "prefix": "R19FND-",
+  "results_bytes": 303602,
+  "results_file": "data/results.json",
+  "results_sha256": "5bc39f3f33a1b869fb8698c73192c0ccfea2c5320ab7c25c6f4d085ba89eff00",
+  "round": 19,
+  "solver_entrypoint": "experiments.round19_foundation.core.solve_network",
+  "source_sha256": {
+    "experiments/round19_foundation/__init__.py": "e6a742357c69f6c9ac98da13f54783dde3944d16f43d6ae491e74705b3e4ed2a",
+    "experiments/round19_foundation/claims.tsv": "9486221f3df89f02c8183dd2f55d97eca898370e0b1b61e21265fcdf9bb7a580",
+    "experiments/round19_foundation/core.py": "b8fc6c14f5d087b49aec46baa94b306c524b43ec9fd3135efb714754a4a79fe0",
+    "experiments/round19_foundation/notes.md": "fd6148bab166cc7ab34fffb09e774a81a362db1c59737b176692efd3f25fc9a3",
+    "experiments/round19_foundation/run_all.py": "8f0be02c8401b482cb033e8beee8eb93660cd778d5aa054f108e647891de7a7f",
+    "experiments/round19_foundation/sections.py": "bb358ebe52c0d2a80b78b19129c9079ed5baac8066fef08a723644a2f168f60b",
+    "tests/test_round19_foundation.py": "01573d5769876d9132f4d5c8ede3fdab9219b96f16eb0f9b76260b9f7a179c77"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round19_foundation.py",
+  "verification": "core.verify_realization (exhaustive over all x in X); cross-check core.brute_force_feasible"
+}

@@ -1215,3 +1215,106 @@ frontier is recorded in `report_round21.md` §6. ∎
 | 3-colourability one-shot anchor; order-6 MOLS background | classical (`MEAGHER2007` fetched, `STINSON1984`/`BETTEN2020` metadata) | `R21GX` scope; `threeColorable_iff_binaryCap` |
 | Shared-interface gluing | finite partition-component theorem + disjoint-argmin witness | `R21FND` + `R21FCA`; Lean `Gluing.shared_interface_gluing_iff`/`shared_interface_cost_product`; general network interface optimization open |
 | Finite exact certificates and solvers | bounded exact verification only | `R21FND`/`R21CAR`/`R21SOLV`/`R21SRC`; checker 152 probes, 13 modules |
+
+## 14. Round-22 irreducible organization under arbitrary joint encoding
+
+**Theorem 14.1 (thresholded weighted constants-forbidden law; `R22CF-02/03`, `R22CFA-02..05`).
+[Tier 3]** Let `H` be a finite simple graph with nonnegative rational weights `w`, `W=sum_v w_v`,
+and let `x in {0,1/2,1}^V` be an optimal half-integral fractional vertex cover with
+`V=V_0 union V_{1/2} union V_1` and `chi=chi(H[V_{1/2}])`. Define
+`T_dir=min{t>=1:2^t+1>=chi}` and `T_aff=1` if `V_1` is empty, otherwise
+`min{t>=1:2^{2t-1}-|V_{1/2}|2^{t-1}>=|V_1|}`. Then for every `t>=max(1,T_dir,T_aff)`,
+`C_{t,+}^w(H)=C_{t,+}^{w,ceil}(H)=W+(2t-2)tau_f^w(H)`; a uniform sufficient threshold is
+`t>=ceil(log_2(|V|+2))`.
+
+**Proof.** Since every constants-forbidden message is nonconstant, `q_v>=2` and
+`c_v=log_2 q_v>=1`; discrete meet gives `q_u q_v>=4^t` and `c_u+c_v>=2t`. For `t>=2`,
+`x_v=(c_v-1)/(2t-2)` is a fractional cover, giving the weighted lower bound for both log and
+ceiling costs. For the upper bound, use the fixed nonzero `F_2`-functional `ell` on `F_{2^t}^2`:
+`V_0` sends the two cosets of `ker ell`; `V_{1/2}` uses a proper colouring of
+`H[V_{1/2}]` into the `2^t+1` projective directions `x+c y` and `y`; `V_1` sends cosets of
+distinct binary lines `span(z_v)` with `ell(z_v)=1` selected outside the at most
+`|V_{1/2}|2^{t-1}` forbidden vectors in the affine hyperplane of size `2^{2t-1}`. All edge
+kernel intersections are trivial; the class counts are `2`, `2^t`, `2^{2t-1}`, so ceiling and
+log costs equal `W+(2t-2)tau_f^w`. At `t=1` the lower bound is `W`, attained exactly for
+3-colourable graphs. QED
+
+**Proposition 14.2 (constants-forbidden exact/negative extensions; `R22CF-04..09`). [Tier 2/3]**
+(i) All 52 atlas graphs `n<=5` and 218 weighted `n<=4` cases verify the construction at threshold
+and threshold+1; exhaustive t=1 enumeration gives K4 forbidden product `32` (5 bits) versus lower
+`4` bits. (ii) Stars satisfy `C_{t,+}(K_{1,k})=2t+k-1` for all `t>=1,k>=1`. (iii) Replacing
+constants by binary partitions gives `0<=C_{t,+}^w-C_t^w<=W`, with eventual difference
+`W-2tau_f^w`. (iv) The naive odd prime-power same-formula law is refuted: for `p=3,t=1`,
+K_{1,2} has exact product `20` versus predicted `18`; the rounded gap is `O(p^{-2t})`.
+(v) Bit caps require `beta_v>=1` and `beta_u+beta_v>=2t`, with exact K2/K3 boundary examples.
+(vi) Uniform mandatory-rank K_m LP optimum is `mt`, attained by all-half projective directions
+iff `m<=2^t+1`; K4 t=1 obstruction and t=2 GF(4) attainment are exact. General arbitrary-`r_v`
+LP, non-projective `m>2^t+1`, and non-prime-power ceiling formulas remain open. ∎
+
+**Theorem 14.3 (common-source hypergraph MDS collapse; `R22HG-02/03/08`, `R22HGA-02..04`).
+[Tier 3]** For every finite common-source full-recovery hypergraph `H` with nonnegative rational
+weights, `lim_{t->infty} C_t^w(H)/t = lim_{t->infty} C_t^{w,ceil}(H)/t = tau_f^w(H)`; every
+rational feasible local resource vector is asymptotically realizable.
+
+**Proof.** Edge transcript injectivity gives `prod_{v in e} q_v >= 2^t`, hence
+`sum_{v in e} c_v>=t` for log/ceiling costs and the lower bound `t tau_f^w`. For a rational
+optimal cover `x=a/D`, scale by `k`, set `R=kD`, `r_v=ka_v`, `M=sum r_v`, `s=max(1,ceil(log_2 M))`,
+`q=2^s>=M`, `t_0=Rs`. Distinct `GF(q)` evaluation points give a Vandermonde MDS generator; any
+`R` shares recover the input. Distribute `r_v` shares to vertex `v`; edge share count is at least
+`R`, class count `2^{s r_v}`, and weighted cost exactly `t_0 tau_f^w` (ceiling=log). Concatenate
+blocks for exact multiples of `t_0`; for `t=a t_0+b` send all `b` leftover bits at every vertex,
+giving `t tau_f^w<=C_t<=a t_0 tau_f^w+Wb`, hence the limit. QED
+
+**Proposition 14.4 (finite-blocklength boundary; `R22HG-04..07`). [Tier 2]** Exact vertex
+enumeration certifies five hypergraph LP values (`3/2,1,4/3,5/2,1`) and MDS rank checks at
+scales 1,2; exhaustive 2/4-state partition checks give triangle exact costs 2 bits at `t=1`
+(lower `1.5`) and 3 bits at `t=2`; fixed bounded alphabets satisfy `B^|e|<2^t` impossibilities.
+General nonmultiple exact finite-blocklength optima/multilevel diversity remain open. ∎
+
+**Theorem 14.5 (persistent C5 and observation-locality obstructions; `R22IC-02..07`,
+`R22CMP-02`, Lean `distributed_vs_common_persistent_gap`). [Tier 3]** (i) For undirected C5
+index coding, MAIS/cardinality gives 2 and fails; seven Shannon submodularity inequalities plus
+five decoding equalities sum to `2H(Y)-5t>=0`, scalar binary t=1 cost is 3, a rank-5 t=2 vector
+code attains `5/2`, and block concatenation yields `C_t<=5t/2+1/2` for odd `t`, so
+`C_infty(C5)=5/2` with persistent gap `t/2`. (ii) Separate-source t-bit encoders recovering
+`(X+Y) mod 2^t` must each be injective (cost `>=2t`) while a common-source encoder needs exactly
+`t`; gap `t` persists for all `t>=1` and exact t=1,2 enumeration gives products 4 vs2 and 16 vs4.
+∎
+
+**Proposition 14.6 (campaigns, hierarchies, locality; `R22CMP-03..05`, `R22HIE-02..05`,
+`R22CAL-02..05`). [Tier 2/3]** Directed 3-cycle index rate is 2 versus undirected triangle rate
+1. The 4-variable Shannon polymatroid `h(single)=2, h(01)=4, other pairs=3, triples/all=4` has
+Zhang–Yeung functional `-1` (non-entropic). Vámos V8 has Ingleton defect `-1` (non-representable
+over every field). On paths AC=tree-DP=global for all 256 relation pairs; K3/C5 not-equal are
+arc-consistent but not globally 2-colourable; K3 has feasible L2 but empty L3. Min-plus/Pareto/
+Kronecker algebra, regularized min-cycle-mean equivalence, named-order contextual cancellation,
+growing-family noncommuting limits and unbounded clique thresholds are exact. A four-site layout
+conflict has shared cost 8 versus separate 6 (gap 2), resolved by per-copy rearrangement but not
+by a shared layout; swap cut bit-distance is `2L` per copy for all `t`; 1D radius-1 all-input
+dependence needs depth at least `ceil((n-1)/2)` with sweep upper `n-1` and exact cost-vector
+tradeoffs; Rule-150 finite ring powers are exact for n=4,5,7. General optimal depth, catalytic
+and multidimensional locality classification remain open. ∎
+
+**Proposition 14.7 (formal correspondence, solvers and audits; `R22SOLV-01..08`,
+`R22ADV-01..07`, NO-18..NO-23). [Tier 2]** Independent primal/dual exact solvers agree on 25
+graph/hypergraph LP cases with verifiable primal/dual witnesses and negative certificates;
+metamorphic and multi-source/index/entropy/Vámos checks pass; CAT-01..CAT-10 classify bounded
+instances. The Mathlib-free `NecessaryOrganization` library now has 18 modules and 180 probed
+public theorems: NO-19 all-`t,k` constants-forbidden star, NO-20 arbitrary hyperedge ceiling
+lower + single-edge exact collapse, NO-21 all-`t` distributed-vs-common gap, NO-22 executable
+local-table realization equivalence, NO-23 executable shared-interface tables/product cost;
+no `sorry`/`admit`/custom axioms/circular or tautological hypotheses, checker 9/9 PASS, allowed
+axiom footprint. **Explicit gap D-R22-04:** the general weighted Round-21 theorem `NO-18`
+remains certificate-scope (supplied half-integral cover/dual packing/projective family); all-`t`
+projective-family and half-integrality/dual existence and general hypergraph MDS upper bounds
+are not yet formalized in Lean. Independent audits R22CFA/R22HGA/R22ICA/R22CMPA/R22HIEA/R22CALA
+and adversarial R22ADV pass with discrepancy ledger D-R22-01 resolved, D-R22-02/03 preserved
+refutations and D-R22-04..08 qualified/open caveats preserved. ∎
+
+**Open frontier (Round-22).** General R21 half-integrality/dual/projective and hypergraph MDS
+Lean formalization; exact below-threshold non-clique constants-forbidden costs; non-prime-power
+ceiling/orthogonality; arbitrary mandatory-dimension/capacity LP; general distributed/index
+classification; non-Shannon/copy-lemma separations beyond C5; catalytic/non-additive contexts;
+optimal local CA depths/multidimensional locality; structural collapse-vs-persistent
+classification and undecidability frontiers; preserved Rounds 1–21 open tensor/geometric/CA/
+control fronts. No priority or completed-theory claim is made. ∎

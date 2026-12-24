@@ -1,0 +1,407 @@
+{
+  "checks": {
+    "block_rate_bounds_subadditivity_and_strict_gap": {
+      "family_statement": "The t-fold repetition family C5^{(t)} has named MAIS/cut relaxation bound 2t bits, while the Shannon certificate proves C_t >= 5t/2, a strict gap t/2 >0 for every t>=1; at even t the vector code concatenation attains C_t=5t/2, and for arbitrary t floor blocks plus one scalar block give C_t <= 5t/2+1/2, so lim C_t/t=5/2 and C_infty=5/2 > 2.",
+      "name": "block_rate_bounds_subadditivity_and_strict_gap",
+      "passed": true,
+      "rows": [
+        {
+          "gap_bits_above_mais": "1/2",
+          "lower_bits": "5/2",
+          "lower_le_upper": true,
+          "rate_lower": "5/2",
+          "rate_upper": "3",
+          "t": 1,
+          "upper_bits": "3"
+        },
+        {
+          "gap_bits_above_mais": "1",
+          "lower_bits": "5",
+          "lower_le_upper": true,
+          "rate_lower": "5/2",
+          "rate_upper": "5/2",
+          "t": 2,
+          "upper_bits": "5"
+        },
+        {
+          "gap_bits_above_mais": "3/2",
+          "lower_bits": "15/2",
+          "lower_le_upper": true,
+          "rate_lower": "5/2",
+          "rate_upper": "8/3",
+          "t": 3,
+          "upper_bits": "8"
+        },
+        {
+          "gap_bits_above_mais": "2",
+          "lower_bits": "10",
+          "lower_le_upper": true,
+          "rate_lower": "5/2",
+          "rate_upper": "5/2",
+          "t": 4,
+          "upper_bits": "10"
+        },
+        {
+          "gap_bits_above_mais": "5/2",
+          "lower_bits": "25/2",
+          "lower_le_upper": true,
+          "rate_lower": "5/2",
+          "rate_upper": "13/5",
+          "t": 5,
+          "upper_bits": "13"
+        },
+        {
+          "gap_bits_above_mais": "3",
+          "lower_bits": "15",
+          "lower_le_upper": true,
+          "rate_lower": "5/2",
+          "rate_upper": "5/2",
+          "t": 6,
+          "upper_bits": "15"
+        },
+        {
+          "gap_bits_above_mais": "7/2",
+          "lower_bits": "35/2",
+          "lower_le_upper": true,
+          "rate_lower": "5/2",
+          "rate_upper": "18/7",
+          "t": 7,
+          "upper_bits": "18"
+        },
+        {
+          "gap_bits_above_mais": "4",
+          "lower_bits": "20",
+          "lower_le_upper": true,
+          "rate_lower": "5/2",
+          "rate_upper": "5/2",
+          "t": 8,
+          "upper_bits": "20"
+        }
+      ],
+      "subadditivity": {
+        "C2_bits": 5,
+        "C2_le_2xC2": true,
+        "C4_upper_bits": 10,
+        "rate_C2": "5/2",
+        "rate_C4": "5/2",
+        "subadditivity_argument": "Combine messages of independent blocks by taking product message classes; the concatenated broadcast alphabet is the product of block alphabets and receiver decoders operate blockwise. Thus C_{t+s}<=C_t+C_s, so Fekete's lemma yields lim C_t/t = inf_t C_t/t when C_t is the infimum over deterministic schemes (and the explicit lower/upper bounds pin it to 5/2)."
+      }
+    },
+    "explicit_failed_relaxation_identification": {
+      "failed_relaxation": {
+        "level": "cardinality/cut/MAIS",
+        "reason": "MAIS of C5 is alpha(C5)=2; misses the 5/2 operational asymptotic rate.",
+        "status": "fails",
+        "value_bits_per_copy": "2"
+      },
+      "name": "explicit_failed_relaxation_identification",
+      "only_shannon_no_non_shannon_claim": true,
+      "passed": true,
+      "rows": [
+        {
+          "level": "cardinality/cut/MAIS",
+          "reason": "MAIS of C5 is alpha(C5)=2; misses the 5/2 operational asymptotic rate.",
+          "status": "fails",
+          "value_bits_per_copy": "2"
+        },
+        {
+          "level": "Shannon entropy cone (polymatroid)",
+          "reason": "Exact 7-submodularity + 5-decoding certificate proves H(Y)>=5t/2; matching vector code.",
+          "status": "tight",
+          "value_bits_per_copy": "5/2"
+        },
+        {
+          "level": "finite-blocklength binary operational",
+          "reason": "Scalar binary linear optimum 3 bits; t=2 vector-linear code attains 5/2 exactly.",
+          "status": "explains scalar vs batching",
+          "value_bits_per_copy": "t=1:3 bits; t=2:5 bits; rate 5/2 at even t"
+        },
+        {
+          "level": "asymptotic structural/operational C_infinity",
+          "reason": "Subadditivity + Shannon lower + block code upper pin lim C_t/t=5/2.",
+          "status": "exact",
+          "value_bits_per_copy": "5/2"
+        },
+        {
+          "level": "stronger non-Shannon/copy-lemma relaxations",
+          "reason": "Shannon relaxation is already tight on C5; search for a Shannon-gap family is deferred to the campaigns.",
+          "status": "not needed for this calibration",
+          "value_bits_per_copy": "no additional gap needed for C5"
+        }
+      ]
+    },
+    "mais_cardinality_relaxation_bound_2": {
+      "name": "mais_cardinality_relaxation_bound_2",
+      "note": "The symmetric C5 side-info graph has MAIS equal to maximum independent set size 2; the cardinality/cut bound gives rate >=2 bits/copy, strictly below the operational 5/2.",
+      "passed": true,
+      "row": {
+        "all_acyclic_sets": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "argument": "For an acyclic/independent receiver set S of size alpha=2, fixing messages outside S, every assignment on S must produce a different broadcast because some receiver in S differs; hence q>=2^alpha and broadcast rate>=alpha.",
+        "cardinality_bound_bits_per_copy": 2,
+        "independent_max_sets": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "mais": 2
+      }
+    },
+    "one_shot_binary_code_3_bits": {
+      "name": "one_shot_binary_code_3_bits",
+      "note": "One-shot binary linear code sends y0=x0 xor x1, y1=x2 xor x3, y2=x4; all five receivers decode from y plus their two neighbor bits. It uses 8 broadcast classes (3 bits); Shannon lower log2 q >=5/2 implies binary integer broadcast length >=3 bits, so scalar binary cost is exactly 3 bits.",
+      "passed": true,
+      "row": {
+        "broadcast_bits": 3,
+        "broadcast_classes": 8,
+        "decoder_rows": [
+          {
+            "formula": "x0=(y0 xor x1)",
+            "receiver": 0
+          },
+          {
+            "formula": "x1=(y0 xor x0)",
+            "receiver": 1
+          },
+          {
+            "formula": "x2=(y1 xor x3)",
+            "receiver": 2
+          },
+          {
+            "formula": "x3=(y1 xor x2)",
+            "receiver": 3
+          },
+          {
+            "formula": "x4=y2",
+            "receiver": 4
+          }
+        ],
+        "input_states": 32,
+        "ok": true,
+        "uniform_fiber_size": [
+          4
+        ]
+      }
+    },
+    "operational_instance_C_infinity_and_exact_arithmetic_contract": {
+      "baseline_commit": "0883122",
+      "caps": {
+        "max_exact_input_bits_t": 2,
+        "scalar_code_broadcast_bits": 3,
+        "scalar_code_t": 1,
+        "vector_code_broadcast_bits": 5,
+        "vector_code_t": 2
+      },
+      "exact_arithmetic": "Python int and fractions.Fraction only; no floats/RNG/clock/third-party/sibling imports",
+      "name": "operational_instance_C_infinity_and_exact_arithmetic_contract",
+      "operational_definition": "A finite operational instance I has a base input set X_0, t-fold input X_t=(X_0)^t, a broadcast map B_t:X_t->Y_t, side-information maps S_i and demand maps D_i for receivers. Feasibility: for every i and x,x' with B_t(x)=B_t(x') and S_i(x)=S_i(x'), D_i(x)=D_i(x'). C_t(I)=inf_B log2 |im B_t| (and ceiling variant), and C_infty(I)=lim_{t->infinity} C_t(I)/t when the limit exists; for compositional instances product-block concatenation gives C_{t+s}<=C_t+C_s, so Fekete's lemma yields the limit =inf_t C_t/t. For C5, X_0={0,1}^5, S_i knows neighbor bits (i-1,i+1) mod 5, D_i knows bit i, and t-fold repetition concatenates t independent 5-bit copies.",
+      "passed": true
+    },
+    "shannon_entropy_lower_bound_certificate": {
+      "name": "shannon_entropy_lower_bound_certificate",
+      "note": "Exact symbolic certificate: seven submodularity inequalities I1..I7 plus five decoding equalities E0..E4 sum to 2H(Y)-5t>=0 after substituting independent input entropies and H(Y,X_all)=5t. Valid for every deterministic (linear or nonlinear) broadcast code and every t.",
+      "passed": true,
+      "row": {
+        "chain_note": "Chain: I4+E1 and monotonicity give h61=h63=5t; I5+E2 and monotonicity give h59=5t; I7+E3 gives h53>=h61; I1,I2 bound h50,h41<=hY+2t; I6+E0+E4+I5+E2 bounds h49; I3 bounds h53<=h49+t; summing I1..I7+E0..E4 gives exactly 2hY-5t.",
+        "combined_expression": {
+          "('h', 32)": "2",
+          "('t', 0)": "-5"
+        },
+        "decoding_equalities": [
+          {
+            "A": 50,
+            "B": 51,
+            "name": "E0"
+          },
+          {
+            "A": 37,
+            "B": 39,
+            "name": "E1"
+          },
+          {
+            "A": 42,
+            "B": 46,
+            "name": "E2"
+          },
+          {
+            "A": 52,
+            "B": 60,
+            "name": "E3"
+          },
+          {
+            "A": 41,
+            "B": 57,
+            "name": "E4"
+          }
+        ],
+        "expected": {
+          "('h', 32)": "2",
+          "('t', 0)": "-5"
+        },
+        "interpretation": "Sum of seven Shannon submodularity inequalities and five decoding equalities, after substituting input independence h(X_S)=|S|t and h(Y,X_all)=5t, equals 2H(Y)+5t-2h(Y,X_all)=2H(Y)-5t >= 0, hence H(Y)>=5t/2 for every deterministic broadcast code and all t.",
+        "ok": true,
+        "submod_pairs": [
+          {
+            "a": 9,
+            "b": 32,
+            "name": "I1"
+          },
+          {
+            "a": 18,
+            "b": 32,
+            "name": "I2"
+          },
+          {
+            "a": 21,
+            "b": 49,
+            "name": "I3"
+          },
+          {
+            "a": 39,
+            "b": 61,
+            "name": "I4"
+          },
+          {
+            "a": 46,
+            "b": 59,
+            "name": "I5"
+          },
+          {
+            "a": 51,
+            "b": 57,
+            "name": "I6"
+          },
+          {
+            "a": 53,
+            "b": 60,
+            "name": "I7"
+          }
+        ]
+      }
+    },
+    "two_copy_vector_code_rate_5_over_2": {
+      "name": "two_copy_vector_code_rate_5_over_2",
+      "note": "For t=2 copies, a rank-5 linear broadcast y=sum A_i x_i in F2^5 sends 5 bits for 10 input bits, rate 5/2; all 1024 input states and all five two-bit demands verified via explicit decoder masks. Combined with the Shannon lower bound C_2>=5 bits, C_2=5 bits exactly.",
+      "passed": true,
+      "row": {
+        "bases": [
+          [
+            1,
+            8
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            10,
+            20
+          ],
+          [
+            1,
+            10
+          ]
+        ],
+        "broadcast_bits": 5,
+        "broadcast_classes": 32,
+        "broadcast_rank": 5,
+        "decoders": [
+          [
+            1,
+            30
+          ],
+          [
+            20,
+            10
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            1,
+            18
+          ]
+        ],
+        "input_bits": 10,
+        "input_states": 1024,
+        "notes": "A linear map y=sum_i A_i x_i into F2^5; decoder i annihilates non-neighbors (i+2,i+3) and acts as identity on W_i. All 1024 inputs and all 32 broadcast values verified.",
+        "ok": true,
+        "rate_bits_per_copy": "5/2",
+        "t": 2,
+        "uniform_fiber_size": [
+          32
+        ]
+      }
+    }
+  },
+  "lane": "round22_index_coding",
+  "owner": "round22-index-coding",
+  "prefix": "R22IC-",
+  "round": 22,
+  "summary": {
+    "check_count": 7,
+    "checks_passed": 7,
+    "failed_checks": []
+  }
+}

@@ -819,6 +819,54 @@ def verify_round21() -> int:
     return checked
 
 
+def verify_round22() -> int:
+    """Verify Round-22 lane manifests without assuming one schema."""
+    checked = 0
+    manifests = sorted(ROOT.glob("experiments/round22_*/manifest.json"))
+    for mpath in manifests:
+        base = mpath.parent
+        manifest = json.loads(mpath.read_text())
+
+        def resolve(name: str) -> Path:
+            for cand in (base / name, base / "data" / name, ROOT / name):
+                if cand.exists():
+                    return cand
+            raise SystemExit(f"missing Round-22 manifest file {base.relative_to(ROOT)}/{name}")
+
+        def check_hash(label: str, path: Path, want: str) -> None:
+            nonlocal checked
+            got = sha256(path)
+            if got != want:
+                raise SystemExit(
+                    f"Round-22 hash mismatch {label} ({path}): {got} != {want}"
+                )
+            checked += 1
+
+        if "results_sha256" in manifest:
+            rfile = manifest.get("results_file", "results.json")
+            check_hash(f"{base.name}/results", resolve(rfile), manifest["results_sha256"])
+        for key in ("source_files", "source_sha256", "owned_source_sha256", "sources", "files", "source_hashes"):
+            group = manifest.get(key)
+            if isinstance(group, dict):
+                for name, meta in group.items():
+                    want = meta.get("sha256") if isinstance(meta, dict) else meta
+                    if not isinstance(want, str):
+                        raise SystemExit(f"bad hash entry {base.name}/{key}/{name}")
+                    check_hash(f"{base.name}/{name}", resolve(name), want)
+        for hkey, pkey, default in (
+            ("test_sha256", "test_file", f"tests/test_{base.name}.py"),
+            ("test_file_sha256", "test_file", f"tests/test_{base.name}.py"),
+            ("claims_sha256", "claims_file", "claims.tsv"),
+            ("notes_sha256", "notes_file", "notes.md"),
+            ("registry_sha256", "registry_file", "registry.json"),
+            ("report_sha256", "report_file", "report.md"),
+        ):
+            if hkey in manifest:
+                rel = manifest.get(pkey, default)
+                check_hash(f"{base.name}/{rel}", resolve(rel), manifest[hkey])
+    return checked
+
+
 def main() -> None:
     counts = {
         "ring_atlas": verify_ring_atlas(),
@@ -841,6 +889,7 @@ def main() -> None:
         "round19_hashes": verify_round19(),
         "round20_hashes": verify_round20(),
         "round21_hashes": verify_round21(),
+        "round22_hashes": verify_round22(),
     }
     for item in [
         ("r5_amort", "experiments/round5_amortized_theory"),

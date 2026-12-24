@@ -1,6 +1,6 @@
 # NecessaryOrganization Lean library — notes, inventory, limitations
 
-Owner: `necessary-organization-lean` · rounds 20–21 · dedicated Mathlib-free Lake
+Owner: `necessary-organization-lean` · rounds 20–22 · dedicated Mathlib-free Lake
 target `NecessaryOrganization`.
 
 Owned paths:
@@ -31,11 +31,11 @@ arithmetic is checked by core `decide` (kernel reduction), not `native_decide`.
 Realization, Graph), `JointEncoding` (uses Partition, Network, Graph, Gstar,
 Gluing), `Linear` (uses Partition), `Rule150` (uses Partition), `Layout`
 (uses Rule150), `Certificate` (uses Gstar, Gluing, Linear, Rule150, Layout).
-The umbrella file `proofs/lean/NecessaryOrganization.lean` imports all thirteen.
+The umbrella file `proofs/lean/NecessaryOrganization.lean` imports all eighteen modules (original thirteen + `ConstantsForbidden`, `HypergraphCollapse`, `PersistentObstruction`, `OperationalEquivalence`, `SharedInterface`).
 
 ## Public theorem inventory
 
-The exact kernel-checked public theorem inventory is 152 declarations (see
+The exact kernel-checked public theorem inventory is 180 declarations (see
 `theorem_map.tsv`, which lists every fully qualified theorem by module and is
 enforced by the test and tool checker).  Proof-assignment map:
 
@@ -188,3 +188,28 @@ enforced by the test and tool checker).  Proof-assignment map:
   value, refuted as the standard-model optimum).
 - `2|V|-3 alpha` is never assumed; the valid graph collision bound is
   `sum_i collisionCount4(p_i) <= alpha(G)*6`.
+
+
+## Round-22 additions (NO-19..NO-23; unconditional fragments and explicit gap)
+
+- NO-19 `ConstantsForbidden`: explicit parity/quotient partitions on `Fin(4^t)` prove
+  the all-`t,k` constants-forbidden star theorem `constants_forbidden_star_exact`
+  (`star_list_lower`, `star_parts_list_cost`, `leaf_center_meetDiscrete`, class counts);
+  no field/projective/dual certificate is assumed.
+- NO-20 `HypergraphCollapse`: arbitrary finite edge-list product lower bound
+  `classCount_meetList_le_product` / `hyperedge_ceiling_lower`, and unconditional exact
+  single-edge collapse `single_edge_collapse_exact`.
+- NO-21 `PersistentObstruction`: unconditional all-`t` distributed modular-sum gap
+  `distributed_vs_common_persistent_gap` (distributed cost ≥2t, common-source exact t),
+  with injective class-count and explicit common-source partition.
+- NO-22 `OperationalEquivalence`: local executable table semantics
+  `HasLocalTables` equivalent to relation realization with capacities
+  (`executable_tables_realizable_iff`) and capacity-free (`capacityFree_executable_tables_iff`).
+- NO-23 `SharedInterface`: interface factorization iff executable left/right tables
+  (`interface_tables_iff`) and shared-interface product cost boundary counted once.
+- **Explicit remaining gap (discrepancy D-R22-04)**: the general weighted Round-21 law
+  `weighted_joint_encoding_law_certified` remains certificate-scope (requires supplied
+  `HalfIntegralCover`, `DualCertificate`, `ProjectiveFamily`; existence of optimal
+  half-integral cover/dual and all-`t` projective family is not yet formalized in Lean).
+  General MDS/Vandermonde hypergraph upper bounds beyond the single edge are also not yet
+  formalized. This gap is preserved rather than hidden; NO-18 remains marked certificate scope.

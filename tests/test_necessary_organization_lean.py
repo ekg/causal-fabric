@@ -27,7 +27,7 @@ LEAN_DIR = REPO_ROOT / "proofs" / "lean"
 LIB_DIR = LEAN_DIR / "NecessaryOrganization"
 META_DIR = LEAN_DIR / "necessary_organization"
 
-EXPECTED_THEOREM_COUNT = 152
+EXPECTED_THEOREM_COUNT = 180
 
 MAIN_THEOREMS = [
     # NO-01 Partition
@@ -83,6 +83,14 @@ MAIN_THEOREMS = [
     "NecessaryOrganization.JointEncoding.regularization_constants_gap",
     "NecessaryOrganization.Gluing.shared_interface_gluing_iff",
     "NecessaryOrganization.Gluing.shared_interface_cost_product",
+    # NO-19..NO-23 Round-22 unconditional extensions
+    "NecessaryOrganization.ConstantsForbidden.constants_forbidden_star_exact",
+    "NecessaryOrganization.ConstantsForbidden.star_list_lower",
+    "NecessaryOrganization.HypergraphCollapse.hyperedge_ceiling_lower",
+    "NecessaryOrganization.HypergraphCollapse.single_edge_collapse_exact",
+    "NecessaryOrganization.PersistentObstruction.distributed_vs_common_persistent_gap",
+    "NecessaryOrganization.OperationalEquivalence.executable_tables_realizable_iff",
+    "NecessaryOrganization.SharedInterface.interface_tables_iff",
 ]
 
 OPEN_MARKERS = [
@@ -172,7 +180,7 @@ def test_necessary_organization_theorem_map_coverage(check_result):
     tm = (META_DIR / "theorem_map.tsv").read_text(encoding="utf-8")
     for i in range(1, 13):
         assert f"NO-{i:02d}" in tm
-    for i in range(13, 19):
+    for i in range(13, 24):
         assert f"NO-{i:02d}" in tm
     assert "124" not in tm  # no stale theorem count in map notes
     assert "theorem_map.tsv" in (META_DIR / "notes.md").read_text(encoding="utf-8")
@@ -189,7 +197,7 @@ def test_necessary_organization_claims_ledger_schema(check_result):
     assert rows
     ids = [r["id"].strip() for r in rows]
     assert len(ids) == len(set(ids))
-    for i in range(1, 19):
+    for i in range(1, 24):
         assert f"NO-{i:02d}" in ids
     assert any(r["status"].strip() == "refuted" for r in rows)
     assert any(r["status"].strip() == "conjectural" for r in rows)

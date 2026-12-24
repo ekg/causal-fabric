@@ -7,7 +7,7 @@ Run from the repository root:
 Checks:
   1. `cd proofs/lean && lake build NecessaryOrganization` succeeds.
   2. lakefile.toml defines the `NecessaryOrganization` lean_lib and includes it
-     in defaultTargets; the umbrella imports all thirteen modules.
+     in defaultTargets; the umbrella imports all eighteen modules.
   3. All Lean sources under proofs/lean/NecessaryOrganization/ and the umbrella
      contain none of the forbidden tokens (after stripping comments) and import
      only local NecessaryOrganization modules; the local import graph is acyclic.
@@ -42,6 +42,8 @@ THEOREM_MAP = META_DIR / "theorem_map.tsv"
 MODULES = [
     "Partition", "Network", "Realization", "Interface", "Relaxation", "Graph",
     "Gstar", "Gluing", "JointEncoding", "Linear", "Rule150", "Layout", "Certificate",
+    "ConstantsForbidden", "HypergraphCollapse", "PersistentObstruction",
+    "OperationalEquivalence", "SharedInterface",
 ]
 CLAIM_COLUMNS = [
     "id", "claim", "status", "evidence", "source", "assumptions",
@@ -115,7 +117,7 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
     expected = [f"NecessaryOrganization.{m}" for m in MODULES]
     umb_ok = set(imports) == set(expected)
     add("umbrella_imports", umb_ok,
-        "umbrella imports all thirteen modules" if umb_ok else f"umbrella imports {imports}")
+        "umbrella imports all eighteen modules" if umb_ok else f"umbrella imports {imports}")
 
     # 2. forbidden tokens and local import graph
     forbidden_hits: list[str] = []
@@ -231,7 +233,7 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
                     errs.append(f"{r['id']}:empty:{col}")
             if r["owner"].strip() != "necessary-organization-lean":
                 errs.append(f"{r['id']}:owner")
-            if r["round"].strip() not in {"20", "21"}:
+            if r["round"].strip() not in {"20", "21", "22"}:
                 errs.append(f"{r['id']}:round")
         claims_ok = not errs
         claims_detail = "claims.tsv schema/ids/statuses/owner/round valid" if claims_ok else "; ".join(errs[:8])

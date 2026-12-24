@@ -1,0 +1,239 @@
+{
+  "checks": {
+    "growing_family_nonuniformity_and_noncommuting_limits": {
+      "name": "growing_family_nonuniformity_and_noncommuting_limits",
+      "passed": true,
+      "row": {
+        "noncommutation_statement": "The constants-forbidden star gap k-1 grows with family size k and is independent of t; with the declared diagnostic normalization k+t the two iterated limits do not commute. Threshold T(K_m)=ceil(log2(m-1)) also grows unboundedly (m<=2^t+1 projective threshold), so no uniform batching t works for all growing graph sizes in the proved class. This is a scoped noncommutation/nonuniformity statement, not a claim of uniform all-graph tightness.",
+        "ok": true,
+        "order_limits": {
+          "fixed_k_then_t_to_infty": "lim_{k->infty} lim_{t->infty} (k-1)/(k+t) = 0 (inner lim=0 for every fixed k)",
+          "fixed_t_then_k_to_infty": "lim_{t->infty} lim_{k->infty} (k-1)/(k+t) = 1 (inner lim=1 for every fixed t)"
+        },
+        "rows": [
+          {
+            "gap": 1,
+            "k": 2,
+            "normalized_gap": "1/3",
+            "t": 1
+          },
+          {
+            "gap": 1,
+            "k": 2,
+            "normalized_gap": "1/7",
+            "t": 5
+          },
+          {
+            "gap": 4,
+            "k": 5,
+            "normalized_gap": "2/3",
+            "t": 1
+          },
+          {
+            "gap": 4,
+            "k": 5,
+            "normalized_gap": "2/5",
+            "t": 5
+          }
+        ]
+      },
+      "scope_note": "Constants-forbidden star gap k-1 yields noncommuting iterated limits under the declared diagnostic normalization k+t; K_m projective threshold T=ceil(log2(m-1)) grows unboundedly, so batching t cannot be uniform over growing graph size in the proved class. This is scoped nonuniformity, not a claim of exact strict gap for all non-projective constructions."
+    },
+    "hierarchy_kernel_tensor_exact_scope_contract": {
+      "baseline_commit": "0883122",
+      "caps": {
+        "csp_domain": 2,
+        "csp_max_vars_exact": 5,
+        "matrix_size_max": 3,
+        "pareto_cost_dim": 2,
+        "tensor_power_t_max": 6
+      },
+      "definitions": "Local marginal hierarchy L_k on subsets of size<=k with projection consistency and edge support; arc consistency and join-tree DP for binary CSPs; min-plus cost kernels with associative composition, Kronecker-sum tensor/fusion, entrywise min distributivity, Pareto vector frontiers, and min-cycle-mean regularized spectral invariant; contextual orders and catalytic noncancellation defined explicitly.",
+      "exact_arithmetic": "int/Fraction only; no floats/RNG/clock/third-party/sibling imports",
+      "name": "hierarchy_kernel_tensor_exact_scope_contract",
+      "passed": true
+    },
+    "local_relaxation_hierarchy_and_join_tree_gluing": {
+      "marginal_levels": {
+        "C5_level2_feasible_global_solutions": 0,
+        "K3_level3_global_solutions": 0,
+        "inclusion_note": "Projection of a feasible level-(k+1) local family to subsets of size <=k gives a feasible level-k family; K3 has strict drop from feasible L2 to empty L3, and C5 has feasible pairwise/L2 marginals yet no global assignment (full level).",
+        "level1_uniform": {
+          "0": {
+            "0": "1/2",
+            "1": "1/2"
+          },
+          "1": {
+            "0": "1/2",
+            "1": "1/2"
+          },
+          "2": {
+            "0": "1/2",
+            "1": "1/2"
+          }
+        },
+        "level2_edge_distribution": {
+          "(0, 1)": "1/2",
+          "(1, 0)": "1/2"
+        },
+        "level2_marginals_consistent": true,
+        "ok": true,
+        "projection_L2_to_L1_consistent": true
+      },
+      "name": "local_relaxation_hierarchy_and_join_tree_gluing",
+      "passed": true,
+      "statement": "For binary CSPs on a path (tree/join tree), AC consistency and tree DP agree with global satisfiability on all 256 relation pairs checked. On cyclic K3 and C5 not-equal, arc consistency is nonempty while no global assignment exists. Marginal hierarchy: K3 has feasible uniform L1 and edge-consistent L2 but empty L3; C5 has feasible L2 edge marginals but no global 2-coloring; L2 projects to L1.",
+      "tree_cycle": {
+        "c5_not_equal": {
+          "arc_consistent_nonempty": true,
+          "global_solutions": 0
+        },
+        "ok": true,
+        "path_ac_equals_global_equals_dp": true,
+        "path_mismatches": [],
+        "path_rule_pairs_checked": 256,
+        "triangle_not_equal": {
+          "arc_consistent_nonempty": true,
+          "domains": {
+            "0": [
+              0,
+              1
+            ],
+            "1": [
+              0,
+              1
+            ],
+            "2": [
+              0,
+              1
+            ]
+          },
+          "global_solutions": 0
+        }
+      }
+    },
+    "min_plus_composition_kronecker_and_pareto": {
+      "minplus_algebra": {
+        "distributive_over_entrywise_min": true,
+        "identity": true,
+        "kronecker_sum_associative": true,
+        "kronecker_sum_commutative": true,
+        "minplus_associative": true,
+        "ok": true
+      },
+      "name": "min_plus_composition_kronecker_and_pareto",
+      "pareto": {
+        "associative": true,
+        "commutative": true,
+        "ok": true,
+        "pareto_combine_AB": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "pareto_front_A": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "pruning_commutes_with_addition": true,
+        "scalar_choice": [
+          [
+            2,
+            1
+          ]
+        ],
+        "scalarization_loses_pareto_point": true
+      },
+      "passed": true,
+      "statement": "Min-plus matrix composition is associative, unital and distributes over entrywise min; Kronecker-sum fusion is associative and commutative up to tensor-coordinate order. Pareto-front addition/pruning is associative/commutative and pruning commutes with addition; scalarization with w=(1,1) drops Pareto option (1,3), an explicit noncommutation/loss counterexample."
+    },
+    "regularized_kernel_contextual_equivalence_and_catalysis_limits": {
+      "name": "regularized_kernel_contextual_equivalence_and_catalysis_limits",
+      "passed": true,
+      "row": {
+        "catalysis_scope": "Under entrywise min-plus order and under spectral-radius contextual order, Kronecker-sum contexts cancel (lambda(A kron E)=lambda(A)+lambda(E)); no catalysis witness exists in these named orders. General catalytic contextual order with non-additive contexts remains open and is not claimed.",
+        "entrywise_cancellation_ok": true,
+        "lambda_A": "0",
+        "lambda_A_plus_C": "1",
+        "lambda_B": "0",
+        "lambda_B_plus_C": "1",
+        "lambda_C": "1",
+        "matrix_powers_A": [
+          {
+            "min_diag": 3,
+            "ratio": "3",
+            "t": 1
+          },
+          {
+            "min_diag": 0,
+            "ratio": "0",
+            "t": 2
+          },
+          {
+            "min_diag": 3,
+            "ratio": "1",
+            "t": 3
+          },
+          {
+            "min_diag": 0,
+            "ratio": "0",
+            "t": 4
+          },
+          {
+            "min_diag": 3,
+            "ratio": "3/5",
+            "t": 5
+          },
+          {
+            "min_diag": 0,
+            "ratio": "0",
+            "t": 6
+          }
+        ],
+        "ok": true,
+        "one_shot_min_diag_A": 3,
+        "regularized_contextual_equivalence": "A and B have different matrices/one-shot diag (3 vs4) but same lambda=0 and same lambda under every Kronecker-sum context C by additivity; regularized contextual equivalence holds while one-shot equality fails.",
+        "tensor_additivity_ok": true
+      },
+      "scope_note": "Min-cycle mean lambda(Kronecker sum)=lambda(A)+lambda(B) is verified on explicit kernels; A=[[3,0],[0,3]] and B=[[4,0],[0,4]] share lambda=0 (regularized contextual equivalence under all Kronecker contexts) while differing one-shot. Entrywise and spectral contextual orders cancel contexts, so no catalysis exists in those named orders; general non-additive catalytic contextual orders remain explicitly open."
+    },
+    "structural_inclusions_open_status_and_audit_link": {
+      "counterexamples_proved": [
+        "cycle arc consistency fails to imply global (K3/C5 not-equal)",
+        "K3 strict local marginal drop L2 feasible/L3 empty",
+        "scalarization loses Pareto points",
+        "regularized-equivalent kernels differ one-shot",
+        "growing-family iterated limits noncommute / threshold not uniform"
+      ],
+      "inclusions_proved": [
+        "L2 projects to L1 (and generally feasible local family levels project downward)",
+        "tree/acyclic join-tree local consistency + DP equals global (checked exhaustively on all path relation pairs)",
+        "Pareto pruning commutes with vector addition (monotone dominance)",
+        "min-cycle-mean tensor additivity and entrywise/Kronecker cancellation"
+      ],
+      "name": "structural_inclusions_open_status_and_audit_link",
+      "open_statuses": "General growing-family k-consistency/Sherali-Adams exact characterization on arbitrary hypergraphs/CSPs; general catalysis/cancellation for arbitrary contextual orders; non-additive fusion; full tensor-spectral asymptotic spectra for arbitrary partition/cost systems; and structural classification of collapse vs persistent incompatibility remain open.",
+      "passed": true
+    }
+  },
+  "lane": "round22_hierarchies",
+  "owner": "round22-hierarchies",
+  "prefix": "R22HIE-",
+  "round": 22,
+  "summary": {
+    "check_count": 6,
+    "checks_passed": 6,
+    "failed_checks": []
+  }
+}

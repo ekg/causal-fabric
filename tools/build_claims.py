@@ -394,6 +394,21 @@ ID_PREFIX = {
     "experiments/round21_foundation_ca_audit/claims.tsv": "R21FCA-",
     "experiments/round21_solvers/claims.tsv": "R21SOLV-",
     "experiments/round21_sources/claims.tsv": "R21SRC-",
+    "experiments/round22_constants_forbidden/claims.tsv": "R22CF-",
+    "experiments/round22_constants_forbidden_audit/claims.tsv": "R22CFA-",
+    "experiments/round22_hypergraph/claims.tsv": "R22HG-",
+    "experiments/round22_hypergraph_audit/claims.tsv": "R22HGA-",
+    "experiments/round22_index_coding/claims.tsv": "R22IC-",
+    "experiments/round22_index_coding_audit/claims.tsv": "R22ICA-",
+    "experiments/round22_campaigns/claims.tsv": "R22CMP-",
+    "experiments/round22_campaigns_audit/claims.tsv": "R22CMPA-",
+    "experiments/round22_hierarchies/claims.tsv": "R22HIE-",
+    "experiments/round22_hierarchies_audit/claims.tsv": "R22HIEA-",
+    "experiments/round22_ca_locality/claims.tsv": "R22CAL-",
+    "experiments/round22_ca_locality_audit/claims.tsv": "R22CALA-",
+    "experiments/round22_sources/claims.tsv": "R22SRC-",
+    "experiments/round22_solvers/claims.tsv": "R22SOLV-",
+    "experiments/round22_adversarial_audit/claims.tsv": "R22ADV-",
 }
 
 LEDGERS = [
@@ -785,6 +800,21 @@ LEDGERS = [
     "experiments/round21_foundation_ca_audit/claims.tsv",
     "experiments/round21_solvers/claims.tsv",
     "experiments/round21_sources/claims.tsv",
+    "experiments/round22_constants_forbidden/claims.tsv",
+    "experiments/round22_constants_forbidden_audit/claims.tsv",
+    "experiments/round22_hypergraph/claims.tsv",
+    "experiments/round22_hypergraph_audit/claims.tsv",
+    "experiments/round22_index_coding/claims.tsv",
+    "experiments/round22_index_coding_audit/claims.tsv",
+    "experiments/round22_campaigns/claims.tsv",
+    "experiments/round22_campaigns_audit/claims.tsv",
+    "experiments/round22_hierarchies/claims.tsv",
+    "experiments/round22_hierarchies_audit/claims.tsv",
+    "experiments/round22_ca_locality/claims.tsv",
+    "experiments/round22_ca_locality_audit/claims.tsv",
+    "experiments/round22_sources/claims.tsv",
+    "experiments/round22_solvers/claims.tsv",
+    "experiments/round22_adversarial_audit/claims.tsv",
 ]
 
 

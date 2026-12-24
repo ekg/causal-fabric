@@ -1,0 +1,253 @@
+{
+  "checks": {
+    "collapse_vs_persistent_structural_scope": {
+      "classification_status": "partial scoped conditions and exact counterexamples; general necessary-and-sufficient classification open",
+      "name": "collapse_vs_persistent_structural_scope",
+      "passed": true,
+      "summary": {
+        "collapse_conditions_proved": [
+          "finite common-source full-recovery hypergraphs with unrestricted local messages collapse to t*tau_f (R22HG-03)",
+          "finite pairwise graph joint encoding with constants allowed collapses to 2t*tau_f beyond threshold (R21JE-03/R22CF-03)",
+          "undirected triangle index coding rate1 and directed 3-cycle rate2 are exact all-t constants; MAIS matches for these small topologies"
+        ],
+        "obstruction_certificates": [
+          "Zhang-Yeung Shannon polymatroid with ZY=-1: Shannon cone strictly wider than entropic cone",
+          "Vamos matroid Ingleton defect -1: non-representability over every field"
+        ],
+        "open_classification": "No general necessity-and-sufficiency theorem for arbitrary finite operational instances is claimed; observation locality, side information, non-Shannon/matroid obstructions, and entropy decidability remain explicit open/undecidability frontiers.",
+        "persistent_separations_proved": [
+          "distributed XOR local observation: 2t vs common-source t (gap t, all t)",
+          "C5 index coding: Shannon/operational 5t/2 vs MAIS/cut 2t (gap t/2, all t)",
+          "constants-forbidden stars: additive W-2tau gap survives finite t but normalized gap vanishes"
+        ]
+      }
+    },
+    "distributed_vs_common_xor_source_topology": {
+      "all_t_certificate": {
+        "all_t_claim": "distributed C_t=2t; common-source C_t=t; normalized gap 1",
+        "statement": "For every t>=1, two independent t-bit sources X,Y and local encoders f(X), g(Y) whose joint transcript determines X xor Y have |im f|>=2^t and |im g|>=2^t: if f(x)=f(x') for x!=x', fix any y; then the transcript is identical but xor differs. Thus cost >=2t bits; sending X and Y raw attains 2t. Common-source encoders observing (X,Y) only need |im|>=2^t and cost t (send X xor Y). Gap exactly t bits (1 per period) persists for every t."
+      },
+      "exact_rows": [
+        {
+          "common_exact_t": true,
+          "common_source_min_bits": 1,
+          "common_source_min_product": 2,
+          "distributed_exact_2t": true,
+          "distributed_min_bits": 2,
+          "distributed_min_product": 4,
+          "distributed_min_profile": [
+            2,
+            2
+          ],
+          "feasible_pairs": 1,
+          "gap_bits": 1,
+          "local_alphabet": 2,
+          "pairs_checked": 4,
+          "partition_count": 2,
+          "t": 1
+        },
+        {
+          "common_exact_t": true,
+          "common_source_min_bits": 2,
+          "common_source_min_product": 4,
+          "distributed_exact_2t": true,
+          "distributed_min_bits": 4,
+          "distributed_min_product": 16,
+          "distributed_min_profile": [
+            4,
+            4
+          ],
+          "feasible_pairs": 1,
+          "gap_bits": 2,
+          "local_alphabet": 4,
+          "pairs_checked": 225,
+          "partition_count": 15,
+          "t": 2
+        }
+      ],
+      "limited_failed_relaxation": "The common-source LP bound t is NOT attainable under separate-source local observation; the gap is the full t bits (1 bit per copy), not a vanishing threshold effect.",
+      "name": "distributed_vs_common_xor_source_topology",
+      "passed": true
+    },
+    "scoped_models_and_exact_arithmetic_contract": {
+      "arithmetic": "exact int/Fraction; no floats/RNG/clock/third-party/sibling imports",
+      "baseline_commit": "0883122",
+      "caps": {
+        "matroid_elements": 8,
+        "polymatroid_variables": 4,
+        "triangle_exact_inputs": 8,
+        "xor_exact_t_max": 2
+      },
+      "models": {
+        "distributed_source": "independent sources X,Y; local encoders f_v observe only designated source subsets; joint transcript on edge/decoder must determine target function",
+        "entropy_polymatroid": "set function h on subsets satisfying normalization, monotonicity and submodularity",
+        "index_coding": "receiver i knows designated side-information messages and decodes demanded message from broadcast and side information; arbitrary deterministic codes",
+        "matroid": "rank function satisfying matroid rank axioms; representability/Ingleton obstruction"
+      },
+      "name": "scoped_models_and_exact_arithmetic_contract",
+      "passed": true
+    },
+    "undirected_vs_directed_triangle_index_coding": {
+      "codes": {
+        "directed": {
+          "all_8_states_verified": true,
+          "bits": 2,
+          "broadcast_classes": 4,
+          "decoders": [
+            "rec0: x0 = y0 xor x1",
+            "rec1: x1 = y1 xor x2",
+            "rec2: x1 = y0 xor x0; x2 = y1 xor x1"
+          ],
+          "ok": true
+        },
+        "rates_all_t": {
+          "directed": "2 bits per copy (send y0=x0 xor x1, y1=x1 xor x2; all-t entropy lower 2t)",
+          "undirected": "1 bit per copy (send XOR of t-bit vectors; lower q>=2^t by fixing other two)"
+        },
+        "undirected": {
+          "all_8_states_verified": true,
+          "bits": 1,
+          "broadcast_classes": 2,
+          "decoders": [
+            "x_i = y xor XOR(other two known bits)",
+            "x_i = y xor XOR(other two known bits)",
+            "x_i = y xor XOR(other two known bits)"
+          ],
+          "ok": true
+        }
+      },
+      "directed_entropy_certificate": {
+        "decoding_equalities": [
+          "h11=h10 (rec0 knows X1 decodes X0)",
+          "h14=h12 (rec1 knows X2 decodes X1)"
+        ],
+        "intersection": 10,
+        "ok": true,
+        "result": "H(Y,X2) >= 3t; H(Y)>=2t because H(X2)=t",
+        "submod_sets": [
+          11,
+          14
+        ],
+        "union": 15,
+        "unnormalized_identity": "submod + (h10-h11) + (h12-h14) = h12-h15 = H(Y,X2)-H(X0,X1,X2)"
+      },
+      "name": "undirected_vs_directed_triangle_index_coding",
+      "passed": true,
+      "scope_note": "All eight one-shot states verified; all-t upper bounds use repeated/XOR vector code; undirected lower q>=2^t by fixing other two, directed lower H(Y)>=2t by exact entropy submodularity."
+    },
+    "vamos_matroid_ingleton_representability_obstruction": {
+      "name": "vamos_matroid_ingleton_representability_obstruction",
+      "passed": true,
+      "row": {
+        "ingleton_defect": -1,
+        "ingleton_lhs": 15,
+        "ingleton_rhs": 16,
+        "interpretation": "Vamos V8 is a rank-4 matroid on 8 elements violating Ingleton's inequality by defect -1. Since every linearly representable matroid satisfies Ingleton for every choice of four subsets, this is an exact representability obstruction over every field.",
+        "monotone": true,
+        "nonbases": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            1,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            6,
+            7
+          ],
+          [
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            2,
+            3,
+            6,
+            7
+          ]
+        ],
+        "normalized": true,
+        "ok": true,
+        "partition": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "submodularity_failures": [],
+        "subset_count": 256,
+        "unit_bound": true
+      },
+      "source_scope": "Ingleton necessary inequality and Vamos non-representability are classical; independent exact rank/submodularity/Ingleton recomputation here; primary sources recorded in round22_sources."
+    },
+    "zhang_yeung_non_shannon_polymatroid_witness": {
+      "name": "zhang_yeung_non_shannon_polymatroid_witness",
+      "passed": true,
+      "row": {
+        "interpretation": "This 4-variable Shannon polymatroid satisfies monotonicity and all submodularity inequalities but gives -1 for the Zhang-Yeung non-Shannon expression. Since every entropic vector satisfies the Zhang-Yeung inequality, the polymatroid is not entropic, certifying strict inclusion of the Shannon cone in the entropic cone (and showing Shannon-only relaxation can fail).",
+        "monotonicity_failures": [],
+        "mutual_informations": {
+          "I(A;B)": "0",
+          "I(A;CD)": "1",
+          "I(C;D)": "1",
+          "I(C;D|A)": "0",
+          "I(C;D|B)": "0"
+        },
+        "normalized": true,
+        "ok": true,
+        "submodularity_failures": [],
+        "values": {
+          "[0, 1, 2, 3]": "4",
+          "[0, 1, 2]": "4",
+          "[0, 1, 3]": "4",
+          "[0, 1]": "4",
+          "[0, 2, 3]": "4",
+          "[0, 2]": "3",
+          "[0, 3]": "3",
+          "[0]": "2",
+          "[1, 2, 3]": "4",
+          "[1, 2]": "3",
+          "[1, 3]": "3",
+          "[1]": "2",
+          "[2, 3]": "3",
+          "[2]": "2",
+          "[3]": "2",
+          "[]": "0"
+        },
+        "zy_expression_left_minus_rhs": "-1"
+      },
+      "source_scope": "Zhang-Yeung non-Shannon inequality is cited as a classical valid entropy inequality; independent exact verification that the listed 4-variable polymatroid satisfies all Shannon inequalities but has ZY functional -1; primary sources recorded in round22_sources."
+    }
+  },
+  "lane": "round22_campaigns",
+  "owner": "round22-campaigns",
+  "prefix": "R22CMP-",
+  "round": 22,
+  "summary": {
+    "check_count": 6,
+    "checks_passed": 6,
+    "failed_checks": []
+  }
+}

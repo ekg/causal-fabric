@@ -1,0 +1,1263 @@
+{
+  "checks": {
+    "classified_catalogue_bounded_claims": {
+      "classification_axes": [
+        "strongest_failed_relaxation",
+        "regularization_survival"
+      ],
+      "name": "classified_catalogue_bounded_claims",
+      "passed": true,
+      "rows": [
+        {
+          "best_status": "exact t bits",
+          "evidence": "R22SOLV joint/single-edge; R22HG hypergraph theory",
+          "id": "CAT-01",
+          "instance": "common-source single full-recovery hyperedge (finite)",
+          "regularization_survival": "asymptotically tight; no gap",
+          "strongest_failed_relaxation": "none (all-t edge lower and explicit collapse agree)"
+        },
+        {
+          "best_status": "C_infty=5/2; scalar binary3; vector t=2=5/2",
+          "evidence": "solver_b C5 codes+entropy; R22IC",
+          "id": "CAT-02",
+          "instance": "C5 undirected index coding",
+          "regularization_survival": "persistent gap t/2 under arbitrary joint encoding",
+          "strongest_failed_relaxation": "MAIS/cardinality (2 < 5/2); Shannon is tight"
+        },
+        {
+          "best_status": "distributed 2t vs common t",
+          "evidence": "solver_a exact t=1,2 enumeration; R22CMP/R22CF Lean",
+          "id": "CAT-03",
+          "instance": "distributed modular-sum / XOR sources",
+          "regularization_survival": "persistent observation-locality gap t",
+          "strongest_failed_relaxation": "common-source fractional-cover/cut bound t"
+        },
+        {
+          "best_status": "2t+k-1",
+          "evidence": "solver_a K_{1,2} base; R22CF/Lean star theorem",
+          "id": "CAT-04",
+          "instance": "constants-forbidden star K_{1,k} (binary)",
+          "regularization_survival": "additive gap k-1 persists finite t; normalized gap vanishes after batching",
+          "strongest_failed_relaxation": "constants-allowed fractional-cover normalized law misses additive k-1 at finite t"
+        },
+        {
+          "best_status": "product32 (5 bits) vs LP lower16 (4 bits)",
+          "evidence": "solver_a exhaustive K4 t1; solver_a GF4 directions",
+          "id": "CAT-05",
+          "instance": "K4 pairwise joint encoding t=1 (constants forbidden)",
+          "regularization_survival": "resolved at t=2 by four GF(4) directions product256=2^8",
+          "strongest_failed_relaxation": "one-shot binary/projective threshold (only 3 matchings in 4 states)"
+        },
+        {
+          "best_status": "rates 1 and 2; C_infty exact",
+          "evidence": "R22CMP triangle codes; solver checks side-info",
+          "id": "CAT-06",
+          "instance": "undirected K3 / directed 3-cycle index coding",
+          "regularization_survival": "tight constants under batching",
+          "strongest_failed_relaxation": "none for these small topologies (MAIS/cut matches rate)"
+        },
+        {
+          "best_status": "Ingleton defect -1",
+          "evidence": "solver_a/solver_b V8 exact rank check",
+          "id": "CAT-07",
+          "instance": "Vamos matroid V8",
+          "regularization_survival": "inherent matroid representability obstruction; no batching repair",
+          "strongest_failed_relaxation": "Ingleton linear-representability necessary condition"
+        },
+        {
+          "best_status": "Shannon feasible, ZY functional -1",
+          "evidence": "solver_b ZY exact check; R22CMP",
+          "id": "CAT-08",
+          "instance": "Zhang-Yeung 4-variable polymatroid witness",
+          "regularization_survival": "inherent entropy-cone obstruction (polymatroid non-entropic)",
+          "strongest_failed_relaxation": "Shannon-type entropy inequalities (not sufficient for entropic cone)"
+        },
+        {
+          "best_status": "exact integer product20 vs naive18",
+          "evidence": "R22CF prime-power counterexample",
+          "id": "CAT-09",
+          "instance": "odd prime-power constants-forbidden star K_{1,2} (p=3,t=1)",
+          "regularization_survival": "O(1) rounding factor gap log2(1+1/N); normalized collapses",
+          "strongest_failed_relaxation": "unrounded same-formula log/ceiling prime-power law"
+        },
+        {
+          "best_status": "asymptotic t*tau_f via MDS blocks",
+          "evidence": "R22HG exact MDS/LP; solver LP differential",
+          "id": "CAT-10",
+          "instance": "finite common-source hypergraph with fractional cover/MDS",
+          "regularization_survival": "asymptotically tight but nonmultiple t and fixed alphabet remain nuanced",
+          "strongest_failed_relaxation": "none for unconstrained common-source (LP tight); bounded alph/coded restrictions may fail"
+        }
+      ],
+      "scope_note": "Bounded finite solver certificates plus declared analytic/Round22 cross-references; no universal classification extrapolation."
+    },
+    "exact_two_solver_and_bounded_catalogue_contract": {
+      "arithmetic": "exact int/Fraction only; no floats/RNG/clock/third-party/sibling imports",
+      "baseline_commit": "0883122",
+      "caps": {
+        "max_diff_graph_n": 4,
+        "max_exhaustive_states": 4,
+        "max_partition_vertices": 4,
+        "max_weight_scale": 3
+      },
+      "name": "exact_two_solver_and_bounded_catalogue_contract",
+      "passed": true,
+      "solver_a": "primal fractional-cover vertex enumeration + exhaustive small partition semantics",
+      "solver_b": "independent dual fractional-packing vertex enumeration + code/entropy/matroid certificate checks"
+    },
+    "joint_blocks_multisource_indexcoding_linear_entropy_checks": {
+      "index_coding_linear_entropy": {
+        "codes": {
+          "t1_classes": 8,
+          "t1_ok": true,
+          "t2_classes": 32,
+          "t2_ok": true,
+          "t2_rank": 5
+        },
+        "entropy_mais": {
+          "const_t": -5,
+          "entropy_coeff": {
+            "32": "2"
+          },
+          "entropy_ok": true,
+          "mais": 2,
+          "max_sets": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        "solver_a_mais": {
+          "mais": 2,
+          "sets": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        }
+      },
+      "joint": {
+        "K2_cap_1_2_infeasible_certificate": "8<16",
+        "K3_t1_forbidden": {
+          "min_ceil_bits": 3,
+          "min_product": 8,
+          "partition_count": 14,
+          "profile": [
+            2,
+            2,
+            2
+          ]
+        },
+        "K4_t1_forbidden": {
+          "min_ceil_bits": 5,
+          "min_product": 32,
+          "partition_count": 14,
+          "profile": [
+            2,
+            2,
+            2,
+            4
+          ]
+        },
+        "K4_t2_GF4": {
+          "classes": 4,
+          "directions": 4,
+          "ok": true,
+          "product": 256
+        },
+        "star_K12_t1_forbidden": {
+          "min_ceil_bits": 3,
+          "min_product": 8,
+          "partition_count": 14,
+          "profile": [
+            2,
+            2,
+            2
+          ]
+        }
+      },
+      "multiple_sources": {
+        "t1": {
+          "common_source_min_product": 2,
+          "distributed_min_product": 4,
+          "distributed_profile": [
+            2,
+            2
+          ],
+          "feasible_pairs": 1,
+          "local_alphabet": 2,
+          "t": 1
+        },
+        "t2": {
+          "common_source_min_product": 4,
+          "distributed_min_product": 16,
+          "distributed_profile": [
+            4,
+            4
+          ],
+          "feasible_pairs": 1,
+          "local_alphabet": 4,
+          "t": 2
+        }
+      },
+      "name": "joint_blocks_multisource_indexcoding_linear_entropy_checks",
+      "obstructions": {
+        "vamos": {
+          "defect": -1,
+          "lhs": 15,
+          "ok": true,
+          "rhs": 16,
+          "submodular": true
+        },
+        "zhang_yeung": {
+          "ok": true,
+          "shannon": true,
+          "zy": "-1"
+        }
+      },
+      "passed": true
+    },
+    "metamorphic_relabel_scale_duplicate_delete_union": {
+      "name": "metamorphic_relabel_scale_duplicate_delete_union",
+      "passed": true,
+      "rows": [
+        {
+          "case": "triangle",
+          "delete_monotone": true,
+          "disjoint_union": true,
+          "duplicate": true,
+          "relabel": true,
+          "scale": true
+        },
+        {
+          "case": "path",
+          "delete_monotone": true,
+          "disjoint_union": true,
+          "duplicate": true,
+          "relabel": true,
+          "scale": true
+        },
+        {
+          "case": "K4_3uniform",
+          "delete_monotone": true,
+          "disjoint_union": true,
+          "duplicate": true,
+          "relabel": true,
+          "scale": true
+        },
+        {
+          "case": "weighted_triangle",
+          "delete_monotone": true,
+          "disjoint_union": true,
+          "duplicate": true,
+          "relabel": true,
+          "scale": true
+        },
+        {
+          "case": "mixed",
+          "delete_monotone": true,
+          "disjoint_union": true,
+          "duplicate": true,
+          "relabel": true,
+          "scale": true
+        }
+      ]
+    },
+    "primal_dual_lp_differential_and_witnesses": {
+      "case_count": 25,
+      "name": "primal_dual_lp_differential_and_witnesses",
+      "passed": true,
+      "rows": [
+        {
+          "agree": true,
+          "dual_opt": "0",
+          "dual_witness": [],
+          "dual_witness_ok": true,
+          "dual_witness_value": "0",
+          "edges": [],
+          "kind": "graph",
+          "n": 1,
+          "primal_opt": "0",
+          "primal_witness": [
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "0",
+          "weights": [
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "0",
+          "dual_witness": [],
+          "dual_witness_ok": true,
+          "dual_witness_value": "0",
+          "edges": [],
+          "kind": "graph",
+          "n": 2,
+          "primal_opt": "0",
+          "primal_witness": [
+            "0",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "0",
+          "weights": [
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "1",
+          "dual_witness": [
+            "1"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "1",
+          "edges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "kind": "graph",
+          "n": 2,
+          "negative_certificate": "dual feasible packing value 1 proves no primal optimum below it",
+          "primal_opt": "1",
+          "primal_witness": [
+            "0",
+            "1"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "1",
+          "weights": [
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "0",
+          "dual_witness": [],
+          "dual_witness_ok": true,
+          "dual_witness_value": "0",
+          "edges": [],
+          "kind": "graph",
+          "n": 3,
+          "primal_opt": "0",
+          "primal_witness": [
+            "0",
+            "0",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "0",
+          "weights": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "1",
+          "dual_witness": [
+            "1"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "1",
+          "edges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "kind": "graph",
+          "n": 3,
+          "negative_certificate": "dual feasible packing value 1 proves no primal optimum below it",
+          "primal_opt": "1",
+          "primal_witness": [
+            "0",
+            "1",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "1",
+          "weights": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "1",
+          "dual_witness": [
+            "0",
+            "1"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "1",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "kind": "graph",
+          "n": 3,
+          "negative_certificate": "dual feasible packing value 1 proves no primal optimum below it",
+          "primal_opt": "1",
+          "primal_witness": [
+            "1",
+            "0",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "1",
+          "weights": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "3/2",
+          "dual_witness": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "3/2",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "kind": "graph",
+          "n": 3,
+          "negative_certificate": "dual feasible packing value 3/2 proves no primal optimum below it",
+          "primal_opt": "3/2",
+          "primal_witness": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "3/2",
+          "weights": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "0",
+          "dual_witness": [],
+          "dual_witness_ok": true,
+          "dual_witness_value": "0",
+          "edges": [],
+          "kind": "graph",
+          "n": 4,
+          "primal_opt": "0",
+          "primal_witness": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "0",
+          "weights": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "1",
+          "dual_witness": [
+            "1"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "1",
+          "edges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "kind": "graph",
+          "n": 4,
+          "negative_certificate": "dual feasible packing value 1 proves no primal optimum below it",
+          "primal_opt": "1",
+          "primal_witness": [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "1",
+          "weights": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "1",
+          "dual_witness": [
+            "0",
+            "1"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "1",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "kind": "graph",
+          "n": 4,
+          "negative_certificate": "dual feasible packing value 1 proves no primal optimum below it",
+          "primal_opt": "1",
+          "primal_witness": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "1",
+          "weights": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "1",
+          "dual_witness": [
+            "0",
+            "0",
+            "1"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "1",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "kind": "graph",
+          "n": 4,
+          "negative_certificate": "dual feasible packing value 1 proves no primal optimum below it",
+          "primal_opt": "1",
+          "primal_witness": [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "1",
+          "weights": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "2",
+          "dual_witness": [
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "2",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "kind": "graph",
+          "n": 4,
+          "negative_certificate": "dual feasible packing value 2 proves no primal optimum below it",
+          "primal_opt": "2",
+          "primal_witness": [
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "2",
+          "weights": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "2",
+          "dual_witness": [
+            "0",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "2",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "kind": "graph",
+          "n": 4,
+          "negative_certificate": "dual feasible packing value 2 proves no primal optimum below it",
+          "primal_opt": "2",
+          "primal_witness": [
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "2",
+          "weights": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "2",
+          "dual_witness": [
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "2",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "kind": "graph",
+          "n": 4,
+          "negative_certificate": "dual feasible packing value 2 proves no primal optimum below it",
+          "primal_opt": "2",
+          "primal_witness": [
+            "1/2",
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "2",
+          "weights": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "3/2",
+          "dual_witness": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "3/2",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "kind": "graph",
+          "n": 4,
+          "negative_certificate": "dual feasible packing value 3/2 proves no primal optimum below it",
+          "primal_opt": "3/2",
+          "primal_witness": [
+            "1/2",
+            "1/2",
+            "1/2",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "3/2",
+          "weights": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "2",
+          "dual_witness": [
+            "0",
+            "1",
+            "1"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "2",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "kind": "graph",
+          "n": 4,
+          "negative_certificate": "dual feasible packing value 2 proves no primal optimum below it",
+          "primal_opt": "2",
+          "primal_witness": [
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "2",
+          "weights": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "2",
+          "dual_witness": [
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "2",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "kind": "graph",
+          "n": 4,
+          "negative_certificate": "dual feasible packing value 2 proves no primal optimum below it",
+          "primal_opt": "2",
+          "primal_witness": [
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "2",
+          "weights": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "2",
+          "dual_witness": [
+            "1",
+            "1"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "2",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "kind": "graph",
+          "n": 4,
+          "negative_certificate": "dual feasible packing value 2 proves no primal optimum below it",
+          "primal_opt": "2",
+          "primal_witness": [
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "2",
+          "weights": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "3/2",
+          "dual_witness": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "3/2",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "kind": "triangle",
+          "n": 3,
+          "negative_certificate": "dual feasible packing value 3/2 proves no primal optimum below it",
+          "primal_opt": "3/2",
+          "primal_witness": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "3/2",
+          "weights": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "1",
+          "dual_witness": [
+            "0",
+            "1"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "1",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "kind": "path",
+          "n": 3,
+          "negative_certificate": "dual feasible packing value 1 proves no primal optimum below it",
+          "primal_opt": "1",
+          "primal_witness": [
+            "0",
+            "1",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "1",
+          "weights": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "4/3",
+          "dual_witness": [
+            "1/3",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "4/3",
+          "edges": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "kind": "K4_3uniform",
+          "n": 4,
+          "negative_certificate": "dual feasible packing value 4/3 proves no primal optimum below it",
+          "primal_opt": "4/3",
+          "primal_witness": [
+            "1/3",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "4/3",
+          "weights": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "5/2",
+          "dual_witness": [
+            "1/2",
+            "1/2",
+            "3/2"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "5/2",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "kind": "weighted_triangle",
+          "n": 3,
+          "negative_certificate": "dual feasible packing value 5/2 proves no primal optimum below it",
+          "primal_opt": "5/2",
+          "primal_witness": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "5/2",
+          "weights": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "2",
+          "dual_witness": [
+            "1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "2",
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "kind": "mixed",
+          "n": 4,
+          "negative_certificate": "dual feasible packing value 2 proves no primal optimum below it",
+          "primal_opt": "2",
+          "primal_witness": [
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "2",
+          "weights": [
+            1,
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "1",
+          "dual_witness": [
+            "1"
+          ],
+          "dual_witness_ok": true,
+          "dual_witness_value": "1",
+          "edges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "kind": "edge_plus_isolated",
+          "n": 3,
+          "negative_certificate": "dual feasible packing value 1 proves no primal optimum below it",
+          "primal_opt": "1",
+          "primal_witness": [
+            "0",
+            "1",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "1",
+          "weights": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "agree": true,
+          "dual_opt": "0",
+          "dual_witness": [],
+          "dual_witness_ok": true,
+          "dual_witness_value": "0",
+          "edges": [],
+          "kind": "empty_edges",
+          "n": 2,
+          "primal_opt": "0",
+          "primal_witness": [
+            "0",
+            "0"
+          ],
+          "primal_witness_ok": true,
+          "primal_witness_value": "0",
+          "weights": [
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "lane": "round22_solvers",
+  "owner": "round22-solvers",
+  "prefix": "R22SOLV-",
+  "round": 22,
+  "summary": {
+    "check_count": 5,
+    "checks_passed": 5,
+    "failed_checks": []
+  }
+}

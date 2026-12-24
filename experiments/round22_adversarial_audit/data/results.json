@@ -1,0 +1,257 @@
+{
+  "checks": {
+    "adversarial_campaigns_hierarchies_locality_witnesses": {
+      "ac_path_ok": true,
+      "layout_conflict_ok": true,
+      "name": "adversarial_campaigns_hierarchies_locality_witnesses",
+      "passed": true,
+      "vamos_ok": true,
+      "xor_products": [
+        4,
+        16
+      ],
+      "zy_ok": true
+    },
+    "adversarial_constants_forbidden_edge_cases": {
+      "K3_independent": {
+        "balanced_binary_partition_count": 3,
+        "pairwise_ok": true,
+        "required_t_expected": 1
+      },
+      "K3_required_t_target": 1,
+      "K4_t1_min_product": 32,
+      "V1_empty_clause_present": true,
+      "historical_finding": "Initial affine threshold condition without V1-empty exception classified K3 t=1 as threshold2; corrected to T_aff=1 when V1 empty and re-audited.",
+      "name": "adversarial_constants_forbidden_edge_cases",
+      "passed": true,
+      "prime_power_p3_t1_min_vs_naive": [
+        20,
+        18
+      ]
+    },
+    "adversarial_hypergraph_rounding_and_scope": {
+      "fixed_alphabet_sample": "4^2<2^5",
+      "name": "adversarial_hypergraph_rounding_and_scope",
+      "nonmultiple_equality_open_documented": true,
+      "passed": true,
+      "triangle_t1_min_product": 4
+    },
+    "adversarial_index_coding_certificate": {
+      "entropy_ok": true,
+      "mais_independent_sets_ok": true,
+      "name": "adversarial_index_coding_certificate",
+      "no_nonshannon_overclaim": true,
+      "passed": true
+    },
+    "adversarial_lean_semantics_and_unconditional_scope": {
+      "coverage_ok": true,
+      "finding": "New star/hypergraph/persistent/operational/shared-interface declarations are unconditional (no certificate hypotheses); R21 weighted law remains certificate-scope (HalfIntegralCover/DualCertificate/ProjectiveFamily), recorded as open discrepancy.",
+      "general_r21_certificate_scope_open": true,
+      "issues": [],
+      "name": "adversarial_lean_semantics_and_unconditional_scope",
+      "passed": true,
+      "unconditional_headers": {
+        "constants_forbidden_star_exact": "theorem constants_forbidden_star_exact (k t : Nat) (hk : 1 \u2264 k) (ht : 1 \u2264 t) :\n    (\u2203 (center : Part (4 ^ t)) (leaves : List (Part (4 ^ t))),\n        leaves.length = k \u2227\n        2 \u2264 classCount center \u2227\n        (\u2200 p \u2208 leaves, 2 \u2264 classCount p) \u2227\n        (\u2200 p \u2208 leaves, MeetDiscrete center p) \u2227\n        starBits center leaves = 2 * t + k - 1) \u2227\n    (\u2200 (center : Part (4 ^ t)) (leaves : List (Part (4 ^ t))),\n        leaves.length = k \u2192\n        2 \u2264 classCount center \u2192\n        (\u2200 p \u2208 leaves, 2 \u2264 classCount p) \u2192\n        (\u2200 p \u2208 leaves, MeetDiscrete center p) \u2192\n        2 * t + k - 1 \u2264 starBits center leaves) ",
+        "distributed_vs_common_persistent_gap": "theorem distributed_vs_common_persistent_gap (t : Nat) (ht : 1 \u2264 t) :\n    let N := 2 ^ t\n    let hN : 0 < N := Nat.pow_pos (by decide : 0 < 2)\n    (\u2200 p q : Part N, RecoverMod hN p q \u2192 2 * t \u2264 bitsOfPart p + bitsOfPart q) \u2227\n    (\u2203 p : Part (N * N), DeterminesTarget (sumTarget N hN) p \u2227 bitsOfPart p = t) \u2227\n    (\u2200 p : Part (N * N), DeterminesTarget (sumTarget N hN) p \u2192 t \u2264 bitsOfPart p) ",
+        "executable_tables_realizable_iff": "theorem executable_tables_realizable_iff {n : Nat} {V E O : Type}\n    (N : Network n V E O) :\n    (\u2203 msg : E \u2192 Part n, HasLocalTables N msg \u2227\n        \u2200 e : E, e \u2208 N.edges \u2192 classCount (msg e) \u2264 N.cap e) \u2194\n      Realizable N ",
+        "interface_tables_iff": "theorem interface_tables_iff {n : Nat} (src b out : Part n) :\n    (Refines src b \u2227 Refines b out) \u2194\n      (\u2203 leftTable : Fin (classCount src) \u2192 Fin (classCount b),\n          \u2200 x : Fin n, leftTable (normalize src x) = normalize b x) \u2227\n      (\u2203 rightTable : Fin (classCount b) \u2192 Fin (classCount out),\n          \u2200 x : Fin n, rightTable (normalize b x) = normalize out x) ",
+        "single_edge_collapse_exact": "theorem single_edge_collapse_exact (m t : Nat) (hm : 1 \u2264 m) (ht : 1 \u2264 t) :\n    let H : Hypergraph m := { edges := [List.finRange m] }\n    (\u2203 p : Fin m \u2192 Part (2 ^ t), HyperFeasible H p \u2227 hyperCeilCost p = t) \u2227\n    (\u2200 p : Fin m \u2192 Part (2 ^ t), HyperFeasible H p \u2192 t \u2264 hyperCeilCost p) "
+      }
+    },
+    "adversarial_solvers_witnesses_and_catalogue": {
+      "catalogue_ok": true,
+      "name": "adversarial_solvers_witnesses_and_catalogue",
+      "passed": true,
+      "row_count": 25,
+      "row_errors": []
+    },
+    "adversarial_source_subsumption_and_caveats": {
+      "access_ok": true,
+      "caveat_ok": true,
+      "name": "adversarial_source_subsumption_and_caveats",
+      "passed": true,
+      "positive_priority_phrase_flags": [],
+      "schema_ok": true
+    },
+    "discrepancy_and_refutation_ledger": {
+      "ledger": [
+        {
+          "finding": "Initial constants-forbidden affine threshold T_aff=min{t:2^(2t-1)-|V_H|2^(t-1)>=|V_1|} overclassified K3 t=1 (gave T_aff=2) because V_1 empty needs no affine avoidance.",
+          "id": "D-R22-01",
+          "kind": "initial_finding_historical",
+          "remediation": "Target threshold changed to T_aff=1 when V_1 empty; target notes/claims/audit updated; adversarial recomputation now confirms K3 required_t=1.",
+          "status": "resolved"
+        },
+        {
+          "finding": "Threshold-free all-t R21 law fails at K4 t=1 (base cost5 vs lower4 bits).",
+          "id": "D-R22-02",
+          "kind": "preserved_refutation",
+          "remediation": "Preserved as historical refuted R21JE-11; thresholded theorem retained.",
+          "status": "refuted_preserved"
+        },
+        {
+          "finding": "Unqualified same-formula odd prime-power constants-forbidden star law predicts product18 vs exact20 at p=3,t=1.",
+          "id": "D-R22-03",
+          "kind": "preserved_refutation",
+          "remediation": "Preserved as R22CF-08 refuted; normalized asymptotic gap documented.",
+          "status": "refuted_preserved"
+        },
+        {
+          "finding": "General weighted R21 joint-encoding theorem in Lean remains certificate-scope (requires supplied HalfIntegralCover/DualCertificate/ProjectiveFamily); it is not unconditional, and all-t projective-family/half-integrality existence plus general R21 LP lifting are not formalized.",
+          "id": "D-R22-04",
+          "kind": "open_qualified_contract_gap",
+          "remediation": "Recorded explicitly as remaining Lean gap; new star/hypergraph/persistent/operational/shared-interface unconditional results added but do not discharge general R21 LP/projective certificates.",
+          "status": "open_qualified"
+        },
+        {
+          "finding": "Zhang-Yeung PDF math glyph extraction is garbled; exact formula not quoted from clean text.",
+          "id": "D-R22-05",
+          "kind": "source_qualification",
+          "remediation": "Source ledger caveat retained; formula cross-checked via secondary formulation and exact -1 polymatroid witness.",
+          "status": "qualified_open"
+        },
+        {
+          "finding": "Vamos 1968 original unpublished/not retrieved; Ingleton 1971 chapter metadata/fulltext blocked.",
+          "id": "D-R22-06",
+          "kind": "source_qualification",
+          "remediation": "Secondary fetched corroboration recorded; V8 rank/Ingleton defect independently exact-checked.",
+          "status": "qualified_open"
+        },
+        {
+          "finding": "Bar-Yossef2011 and Reed-Solomon1960 fulltexts publisher-blocked; metadata only.",
+          "id": "D-R22-07",
+          "kind": "source_qualification",
+          "remediation": "No theorem number imported; C5 and Vandermonde MDS claims independently verified.",
+          "status": "qualified_open"
+        },
+        {
+          "finding": "Exact optimal local CA depth for general n and general multidimensional locality tradeoffs remain open between proved bounds.",
+          "id": "D-R22-08",
+          "kind": "scope_qualification",
+          "remediation": "Scoped finite/lower-upper claims only; no asymptotic extrapolation or physics claim.",
+          "status": "qualified_open"
+        }
+      ],
+      "name": "discrepancy_and_refutation_ledger",
+      "passed": true,
+      "propagated_to_docs": true
+    },
+    "target_integrity_hygiene_and_root_claims": {
+      "issues": [],
+      "lanes": [
+        {
+          "checks": 12,
+          "claims": 10,
+          "lane": "round22_constants_forbidden",
+          "passed": 12,
+          "results_sha256": "fd1212b12f1def0cc86d9732390356f986c5fbcbced7fd09cd97dac0534eed6c"
+        },
+        {
+          "checks": 6,
+          "claims": 5,
+          "lane": "round22_constants_forbidden_audit",
+          "passed": 6,
+          "results_sha256": "2577e8591fed4ab42e4c5ef904c46e40177e7c6279b65cd7a04231bcdcadad5a"
+        },
+        {
+          "checks": 8,
+          "claims": 9,
+          "lane": "round22_hypergraph",
+          "passed": 8,
+          "results_sha256": "e1ff377de390560264cf76633e0e706a4515515ae7d52be718144fa8f6db97ae"
+        },
+        {
+          "checks": 6,
+          "claims": 5,
+          "lane": "round22_hypergraph_audit",
+          "passed": 6,
+          "results_sha256": "dfc7e2bb6779eb7f63f0e9d2ed950f009344da9d2ba1fca8000ddf2d7e946f5c"
+        },
+        {
+          "checks": 7,
+          "claims": 8,
+          "lane": "round22_index_coding",
+          "passed": 7,
+          "results_sha256": "21d5ea084a55f0253c52e9011471efcd7076f9d4e86716fc0d51bf8bdb16b8e8"
+        },
+        {
+          "checks": 5,
+          "claims": 5,
+          "lane": "round22_index_coding_audit",
+          "passed": 5,
+          "results_sha256": "53f4e156e474915a8ad9022acc7d89757af1925d5f23730c226c26f315f68151"
+        },
+        {
+          "checks": 6,
+          "claims": 7,
+          "lane": "round22_campaigns",
+          "passed": 6,
+          "results_sha256": "409f451c4bbe9626fecde770ddfabe3e14553628b19410cf3f7bf0f0dc584cdb"
+        },
+        {
+          "checks": 4,
+          "claims": 4,
+          "lane": "round22_campaigns_audit",
+          "passed": 4,
+          "results_sha256": "17044859041a1c6ce3343d40bfcb008fa42cd2288e2dc6af6297958478953d35"
+        },
+        {
+          "checks": 6,
+          "claims": 7,
+          "lane": "round22_hierarchies",
+          "passed": 6,
+          "results_sha256": "b549c01775596fa9eff9c8138d05892ca1b3c4cf08391a559b2d28328b16c822"
+        },
+        {
+          "checks": 4,
+          "claims": 4,
+          "lane": "round22_hierarchies_audit",
+          "passed": 4,
+          "results_sha256": "139a19859ae3f2d2564edaf2c05a17f58ed67edc87e3761bfc5a656ddd56eab0"
+        },
+        {
+          "checks": 5,
+          "claims": 6,
+          "lane": "round22_ca_locality",
+          "passed": 5,
+          "results_sha256": "53df761d320c664d061d150d732e8de5855373814f5840abef6cb9830b952e9c"
+        },
+        {
+          "checks": 3,
+          "claims": 3,
+          "lane": "round22_ca_locality_audit",
+          "passed": 3,
+          "results_sha256": "ddb23b76798af7d86a8eaf6416c6243932a9a76b25ddf968b3ed3d94f8c00df3"
+        },
+        {
+          "checks": 5,
+          "claims": 8,
+          "lane": "round22_sources",
+          "passed": 5,
+          "results_sha256": "b68571def88e48c123841c3c076285b3b0c2d57854666d717e98e0ffdef8bb99"
+        },
+        {
+          "checks": 5,
+          "claims": 9,
+          "lane": "round22_solvers",
+          "passed": 5,
+          "results_sha256": "ec177ac4f8fdaa3ba9907ae543d496baa1bf4bd5e17a362f2ba5f52075fc061e"
+        }
+      ],
+      "missing_root_claim_ids": [],
+      "name": "target_integrity_hygiene_and_root_claims",
+      "passed": true,
+      "root_claim_count": 5612,
+      "root_total_round22": 102
+    }
+  },
+  "lane": "round22_adversarial_audit",
+  "owner": "round22-adversarial-audit",
+  "prefix": "R22ADV-",
+  "round": 22,
+  "summary": {
+    "check_count": 9,
+    "checks_passed": 9,
+    "failed_checks": []
+  }
+}

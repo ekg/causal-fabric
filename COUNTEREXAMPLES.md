@@ -220,3 +220,12 @@ Exact finite witnesses (full evidence in each lane `data/results.json` and `clai
 - **Copywise product-form local maps:** restricting messages to coordinatewise products gives `C_t^prod(H)=t*C_1(H)`, so `K_m` (`m>=4`) retains linear gap `t(m-3)` at every `t`; this is a natural restricted-gate model, not unrestricted joint encoding.
 - **Ceiling rounding:** for prime-power base `p=3`, `q=3^t` is not a power of two, so exact log equality does not give exact ceiling equality (e.g. `K4`, `t=1`: ceiling cost `8` bits vs real log cost `4 log2 3<8`).
 - **Boundary/scope preserved:** weighted one-shot graph minimization (Round-20), unconditional high-girth/batching separation (conditional source-ledger only), non-prime-power orthogonality, general constants-forbidden `C_t`, exact below-threshold non-clique costs, all-n Rule-150/layout/nonlinear/control opens, and full Lean general joint/shared-interface/operational DAG equivalence remain open; finite exact certificates are not asymptotic claims.
+
+### Round-22 counterexamples and refutations
+
+- Naive odd prime-power same-formula constants-forbidden star law refuted: for p=3,t=1, K_{1,2} exact integer-class product is 20 vs predicted 18 (gap log2(10/9)); rounded center/leaf product 2(N+1) has normalized gap O(p^{-2t}) (R22CF-08).
+- Threshold-free all-t R21 law remains refuted (K4 t=1 product32/5 bits vs lower16/4 bits, R21JE-11).
+- Vámos V8 has Ingleton defect -1 and is non-representable over every field (exact rank/submodularity/Ingleton recomputation).
+- Zhang–Yeung 4-variable Shannon polymatroid has ZY functional -1, showing Shannon inequalities do not characterize the entropic cone.
+- Path/cycle AC and marginal hierarchy: K3/C5 not-equal are arc-consistent with zero global colourings; K3 L2 feasible but L3 empty.
+- Layout conflict: shared-layout cost 8 vs separate6; per-copy rearrangement resolves but shared ordering preserves gap2. Rule-150/hypergraph/local-CA exact nonmultiple/depth optimalities remain open, not assumed.

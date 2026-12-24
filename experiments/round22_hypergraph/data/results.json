@@ -1,0 +1,1515 @@
+{
+  "checks": {
+    "edge_entropy_lower_bound": {
+      "name": "edge_entropy_lower_bound",
+      "passed": true,
+      "rows": [
+        {
+          "edge_product_bound": "prod q_v >= 2",
+          "ok": true,
+          "t": 1
+        },
+        {
+          "edge_product_bound": "prod q_v >= 4",
+          "ok": true,
+          "t": 2
+        },
+        {
+          "edge_product_bound": "prod q_v >= 8",
+          "ok": true,
+          "t": 3
+        },
+        {
+          "edge_product_bound": "prod q_v >= 16",
+          "ok": true,
+          "t": 4
+        },
+        {
+          "edge_product_bound": "prod q_v >= 32",
+          "ok": true,
+          "t": 5
+        }
+      ],
+      "statement": "For any finite realization on 2^t input states and any edge e, injectivity of the joint edge transcript implies prod_{v in e} q_v >= 2^t, hence sum_{v in e} log2 q_v >= t and sum_{v in e} ceil(log2 q_v) >= t. With c_v=log2 q_v or ceil(log2 q_v), c is a fractional hypergraph cover scaled by t, so both weighted costs are >= t*tau_f^w(H)."
+    },
+    "entire_local_resource_region_scaling_example": {
+      "name": "entire_local_resource_region_scaling_example",
+      "passed": true,
+      "row": {
+        "R": 4,
+        "edge_share_ok": true,
+        "input_bits_t": 12,
+        "matches_target": true,
+        "normalized_cost": [
+          "1",
+          "1",
+          "0"
+        ],
+        "note": "Non-optimal local rate vectors can also be scaled into MDS share assignments.",
+        "optimum_tau": "3/2",
+        "optimum_x": [
+          "1/2",
+          "1/2",
+          "1/2"
+        ],
+        "q": 8,
+        "realized_shares": [
+          4,
+          4,
+          0
+        ],
+        "s": 3,
+        "target_normalized": [
+          "1",
+          "1",
+          "0"
+        ]
+      },
+      "statement": "The MDS construction is not limited to the scalar optimum: any rational vector c with sum_{v in e} c_v >= t can be realized in a sufficiently scaled block by taking shares r_v proportional to c_v and a large enough field."
+    },
+    "exact_arithmetic_and_model_contract": {
+      "baseline_commit": "0883122",
+      "caps": {
+        "exact_partition_t_max": 2,
+        "lp_edges_max": 5,
+        "lp_n_max": 4,
+        "mds_field_size_s_max": 5,
+        "state_bits_t_max": 2
+      },
+      "exact_arithmetic": "Python int and fractions.Fraction only; exact GF(2^s) tables and rank; no floats/RNG/clock/third-party/sibling imports",
+      "model": "finite hypergraph H=(V,E) with nonempty edges; common input X_t={0,1}^t of size 2^t; vertex v sends a partition/message of X_t with q_v>=1 classes; on every edge e, the joint transcript of messages at vertices in e must be injective on X_t (joint full recovery); log cost sum w_v log2 q_v and ceiling cost sum w_v ceil(log2 q_v); rational nonnegative weights",
+      "name": "exact_arithmetic_and_model_contract",
+      "passed": true
+    },
+    "exact_finite_blocklength_partition_checks": {
+      "name": "exact_finite_blocklength_partition_checks",
+      "passed": true,
+      "rows": [
+        {
+          "best_ceil_profile": [
+            1,
+            2,
+            2
+          ],
+          "best_class_profile": [
+            1,
+            2,
+            2
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "example": "triangle_pair_edges",
+          "min_ceil_bits": 2,
+          "min_product": 4,
+          "n": 3,
+          "nstates": 2,
+          "partition_count": 2,
+          "search_assignments": 8,
+          "t": 1
+        },
+        {
+          "best_ceil_profile": [
+            2,
+            2,
+            2
+          ],
+          "best_class_profile": [
+            2,
+            2,
+            2
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "example": "triangle_pair_edges",
+          "min_ceil_bits": 3,
+          "min_product": 8,
+          "n": 3,
+          "nstates": 4,
+          "partition_count": 15,
+          "search_assignments": 3375,
+          "t": 2
+        },
+        {
+          "best_ceil_profile": [
+            1,
+            2,
+            1
+          ],
+          "best_class_profile": [
+            1,
+            2,
+            1
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "example": "path_P3",
+          "min_ceil_bits": 1,
+          "min_product": 2,
+          "n": 3,
+          "nstates": 2,
+          "partition_count": 2,
+          "search_assignments": 8,
+          "t": 1
+        },
+        {
+          "best_ceil_profile": [
+            1,
+            4,
+            1
+          ],
+          "best_class_profile": [
+            1,
+            4,
+            1
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "example": "path_P3",
+          "min_ceil_bits": 2,
+          "min_product": 4,
+          "n": 3,
+          "nstates": 4,
+          "partition_count": 15,
+          "search_assignments": 3375,
+          "t": 2
+        }
+      ],
+      "scope_note": "Bounded exact exhaustive search on t=1 (2 states) and t=2 (4 states). Triangle lower t*tau=1.5 at t=1 rounds to exact 2 bits and equals 3 bits at t=2; path P3 equals t*tau at both t=1 and t=2."
+    },
+    "exact_fractional_cover_lp_vertex_enumeration": {
+      "name": "exact_fractional_cover_lp_vertex_enumeration",
+      "passed": true,
+      "rows": [
+        {
+          "denominator": 2,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "feasible": true,
+          "known_match": true,
+          "known_tau": "3/2",
+          "n": 3,
+          "name": "triangle_pair_edges",
+          "optimal": "3/2",
+          "scaled_integer_cover": [
+            1,
+            1,
+            1
+          ],
+          "vertex_witness": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "vertices_checked": 20,
+          "weights": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "denominator": 1,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "feasible": true,
+          "known_match": true,
+          "known_tau": "1",
+          "n": 3,
+          "name": "path_P3",
+          "optimal": "1",
+          "scaled_integer_cover": [
+            0,
+            1,
+            0
+          ],
+          "vertex_witness": [
+            "0",
+            "1",
+            "0"
+          ],
+          "vertices_checked": 10,
+          "weights": [
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "denominator": 3,
+          "edges": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              0,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "feasible": true,
+          "known_match": true,
+          "known_tau": "4/3",
+          "n": 4,
+          "name": "complete_3_uniform_K4_3",
+          "optimal": "4/3",
+          "scaled_integer_cover": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "vertex_witness": [
+            "1/3",
+            "1/3",
+            "1/3",
+            "1/3"
+          ],
+          "vertices_checked": 70,
+          "weights": [
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        },
+        {
+          "denominator": 2,
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "feasible": true,
+          "known_match": true,
+          "known_tau": "5/2",
+          "n": 3,
+          "name": "weighted_triangle",
+          "optimal": "5/2",
+          "scaled_integer_cover": [
+            1,
+            1,
+            1
+          ],
+          "vertex_witness": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          "vertices_checked": 20,
+          "weights": [
+            "2",
+            "1",
+            "2"
+          ]
+        },
+        {
+          "denominator": 1,
+          "edges": [
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "feasible": true,
+          "known_match": true,
+          "known_tau": "1",
+          "n": 3,
+          "name": "single_3_hyperedge",
+          "optimal": "1",
+          "scaled_integer_cover": [
+            0,
+            0,
+            1
+          ],
+          "vertex_witness": [
+            "0",
+            "0",
+            "1"
+          ],
+          "vertices_checked": 4,
+          "weights": [
+            "1",
+            "1",
+            "1"
+          ]
+        }
+      ]
+    },
+    "exact_mds_vandermonde_constructions": {
+      "accounting": "For rational cover x=a/D, scaling k gives R=kD F_q symbols of input (t=R*s bits), vertex shares r_v=k a_v with edge sum >=R, field F_(2^s) chosen with 2^s>=sum r_v, Vandermonde MDS generator any R shares recover; vertex class count 2^(s r_v), cost s*r_v bits and ceiling=log because power of two; total weighted cost=t*tau.",
+      "name": "exact_mds_vandermonde_constructions",
+      "passed": true,
+      "row_count": 10,
+      "rows": [
+        {
+          "M": 3,
+          "R": 2,
+          "class_counts": [
+            4,
+            4,
+            4
+          ],
+          "cost_bits_exact": "6",
+          "cost_ok": true,
+          "denominator": 2,
+          "edge_share_ok": true,
+          "edge_share_sums": [
+            2,
+            2,
+            2
+          ],
+          "example": "triangle_pair_edges",
+          "expected_t_tau": "6",
+          "f2_linearity_ok": true,
+          "input_bits_t": 4,
+          "k_scale": 1,
+          "ok": true,
+          "q": 4,
+          "r": [
+            1,
+            1,
+            1
+          ],
+          "rank_bad_count": 0,
+          "s": 2,
+          "scaled_a": [
+            1,
+            1,
+            1
+          ],
+          "subsets_checked": 3,
+          "tau": "3/2",
+          "total_shares_checked": 3,
+          "vandermonde_rows": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "x": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ]
+        },
+        {
+          "M": 6,
+          "R": 4,
+          "class_counts": [
+            64,
+            64,
+            64
+          ],
+          "cost_bits_exact": "18",
+          "cost_ok": true,
+          "denominator": 2,
+          "edge_share_ok": true,
+          "edge_share_sums": [
+            4,
+            4,
+            4
+          ],
+          "example": "triangle_pair_edges",
+          "expected_t_tau": "18",
+          "f2_linearity_ok": true,
+          "input_bits_t": 12,
+          "k_scale": 2,
+          "ok": true,
+          "q": 8,
+          "r": [
+            2,
+            2,
+            2
+          ],
+          "rank_bad_count": 0,
+          "s": 3,
+          "scaled_a": [
+            1,
+            1,
+            1
+          ],
+          "subsets_checked": 15,
+          "tau": "3/2",
+          "total_shares_checked": 6,
+          "vandermonde_rows": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              4,
+              3
+            ],
+            [
+              1,
+              3,
+              5,
+              4
+            ],
+            [
+              1,
+              4,
+              6,
+              5
+            ],
+            [
+              1,
+              5,
+              7,
+              6
+            ]
+          ],
+          "x": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ]
+        },
+        {
+          "M": 1,
+          "R": 1,
+          "class_counts": [
+            1,
+            2,
+            1
+          ],
+          "cost_bits_exact": "1",
+          "cost_ok": true,
+          "denominator": 1,
+          "edge_share_ok": true,
+          "edge_share_sums": [
+            1,
+            1
+          ],
+          "example": "path_P3",
+          "expected_t_tau": "1",
+          "f2_linearity_ok": true,
+          "input_bits_t": 1,
+          "k_scale": 1,
+          "ok": true,
+          "q": 2,
+          "r": [
+            0,
+            1,
+            0
+          ],
+          "rank_bad_count": 0,
+          "s": 1,
+          "scaled_a": [
+            0,
+            1,
+            0
+          ],
+          "subsets_checked": 1,
+          "tau": "1",
+          "total_shares_checked": 1,
+          "vandermonde_rows": [
+            [
+              1
+            ]
+          ],
+          "x": [
+            "0",
+            "1",
+            "0"
+          ]
+        },
+        {
+          "M": 2,
+          "R": 2,
+          "class_counts": [
+            1,
+            4,
+            1
+          ],
+          "cost_bits_exact": "2",
+          "cost_ok": true,
+          "denominator": 1,
+          "edge_share_ok": true,
+          "edge_share_sums": [
+            2,
+            2
+          ],
+          "example": "path_P3",
+          "expected_t_tau": "2",
+          "f2_linearity_ok": true,
+          "input_bits_t": 2,
+          "k_scale": 2,
+          "ok": true,
+          "q": 2,
+          "r": [
+            0,
+            2,
+            0
+          ],
+          "rank_bad_count": 0,
+          "s": 1,
+          "scaled_a": [
+            0,
+            1,
+            0
+          ],
+          "subsets_checked": 1,
+          "tau": "1",
+          "total_shares_checked": 2,
+          "vandermonde_rows": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "x": [
+            "0",
+            "1",
+            "0"
+          ]
+        },
+        {
+          "M": 4,
+          "R": 3,
+          "class_counts": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "cost_bits_exact": "8",
+          "cost_ok": true,
+          "denominator": 3,
+          "edge_share_ok": true,
+          "edge_share_sums": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "example": "complete_3_uniform_K4_3",
+          "expected_t_tau": "8",
+          "f2_linearity_ok": true,
+          "input_bits_t": 6,
+          "k_scale": 1,
+          "ok": true,
+          "q": 4,
+          "r": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "rank_bad_count": 0,
+          "s": 2,
+          "scaled_a": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "subsets_checked": 4,
+          "tau": "4/3",
+          "total_shares_checked": 4,
+          "vandermonde_rows": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              3,
+              2
+            ]
+          ],
+          "x": [
+            "1/3",
+            "1/3",
+            "1/3",
+            "1/3"
+          ]
+        },
+        {
+          "M": 8,
+          "R": 6,
+          "class_counts": [
+            64,
+            64,
+            64,
+            64
+          ],
+          "cost_bits_exact": "24",
+          "cost_ok": true,
+          "denominator": 3,
+          "edge_share_ok": true,
+          "edge_share_sums": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "example": "complete_3_uniform_K4_3",
+          "expected_t_tau": "24",
+          "f2_linearity_ok": true,
+          "input_bits_t": 18,
+          "k_scale": 2,
+          "ok": true,
+          "q": 8,
+          "r": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "rank_bad_count": 0,
+          "s": 3,
+          "scaled_a": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "subsets_checked": 28,
+          "tau": "4/3",
+          "total_shares_checked": 8,
+          "vandermonde_rows": "omitted",
+          "x": [
+            "1/3",
+            "1/3",
+            "1/3",
+            "1/3"
+          ]
+        },
+        {
+          "M": 3,
+          "R": 2,
+          "class_counts": [
+            4,
+            4,
+            4
+          ],
+          "cost_bits_exact": "10",
+          "cost_ok": true,
+          "denominator": 2,
+          "edge_share_ok": true,
+          "edge_share_sums": [
+            2,
+            2,
+            2
+          ],
+          "example": "weighted_triangle",
+          "expected_t_tau": "10",
+          "f2_linearity_ok": true,
+          "input_bits_t": 4,
+          "k_scale": 1,
+          "ok": true,
+          "q": 4,
+          "r": [
+            1,
+            1,
+            1
+          ],
+          "rank_bad_count": 0,
+          "s": 2,
+          "scaled_a": [
+            1,
+            1,
+            1
+          ],
+          "subsets_checked": 3,
+          "tau": "5/2",
+          "total_shares_checked": 3,
+          "vandermonde_rows": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "x": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ]
+        },
+        {
+          "M": 6,
+          "R": 4,
+          "class_counts": [
+            64,
+            64,
+            64
+          ],
+          "cost_bits_exact": "30",
+          "cost_ok": true,
+          "denominator": 2,
+          "edge_share_ok": true,
+          "edge_share_sums": [
+            4,
+            4,
+            4
+          ],
+          "example": "weighted_triangle",
+          "expected_t_tau": "30",
+          "f2_linearity_ok": true,
+          "input_bits_t": 12,
+          "k_scale": 2,
+          "ok": true,
+          "q": 8,
+          "r": [
+            2,
+            2,
+            2
+          ],
+          "rank_bad_count": 0,
+          "s": 3,
+          "scaled_a": [
+            1,
+            1,
+            1
+          ],
+          "subsets_checked": 15,
+          "tau": "5/2",
+          "total_shares_checked": 6,
+          "vandermonde_rows": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              4,
+              3
+            ],
+            [
+              1,
+              3,
+              5,
+              4
+            ],
+            [
+              1,
+              4,
+              6,
+              5
+            ],
+            [
+              1,
+              5,
+              7,
+              6
+            ]
+          ],
+          "x": [
+            "1/2",
+            "1/2",
+            "1/2"
+          ]
+        },
+        {
+          "M": 1,
+          "R": 1,
+          "class_counts": [
+            1,
+            1,
+            2
+          ],
+          "cost_bits_exact": "1",
+          "cost_ok": true,
+          "denominator": 1,
+          "edge_share_ok": true,
+          "edge_share_sums": [
+            1
+          ],
+          "example": "single_3_hyperedge",
+          "expected_t_tau": "1",
+          "f2_linearity_ok": true,
+          "input_bits_t": 1,
+          "k_scale": 1,
+          "ok": true,
+          "q": 2,
+          "r": [
+            0,
+            0,
+            1
+          ],
+          "rank_bad_count": 0,
+          "s": 1,
+          "scaled_a": [
+            0,
+            0,
+            1
+          ],
+          "subsets_checked": 1,
+          "tau": "1",
+          "total_shares_checked": 1,
+          "vandermonde_rows": [
+            [
+              1
+            ]
+          ],
+          "x": [
+            "0",
+            "0",
+            "1"
+          ]
+        },
+        {
+          "M": 2,
+          "R": 2,
+          "class_counts": [
+            1,
+            1,
+            4
+          ],
+          "cost_bits_exact": "2",
+          "cost_ok": true,
+          "denominator": 1,
+          "edge_share_ok": true,
+          "edge_share_sums": [
+            2
+          ],
+          "example": "single_3_hyperedge",
+          "expected_t_tau": "2",
+          "f2_linearity_ok": true,
+          "input_bits_t": 2,
+          "k_scale": 2,
+          "ok": true,
+          "q": 2,
+          "r": [
+            0,
+            0,
+            2
+          ],
+          "rank_bad_count": 0,
+          "s": 1,
+          "scaled_a": [
+            0,
+            0,
+            1
+          ],
+          "subsets_checked": 1,
+          "tau": "1",
+          "total_shares_checked": 2,
+          "vandermonde_rows": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "x": [
+            "0",
+            "0",
+            "1"
+          ]
+        }
+      ]
+    },
+    "fixed_alphabet_infeasibility": {
+      "name": "fixed_alphabet_infeasibility",
+      "passed": true,
+      "rows": [
+        {
+          "B": 1,
+          "edge_size": 1,
+          "infeasible": true,
+          "input_size": 2,
+          "max_joint_transcripts": 1,
+          "t": 1
+        },
+        {
+          "B": 1,
+          "edge_size": 1,
+          "infeasible": true,
+          "input_size": 4,
+          "max_joint_transcripts": 1,
+          "t": 2
+        },
+        {
+          "B": 1,
+          "edge_size": 1,
+          "infeasible": true,
+          "input_size": 16,
+          "max_joint_transcripts": 1,
+          "t": 4
+        },
+        {
+          "B": 1,
+          "edge_size": 1,
+          "infeasible": true,
+          "input_size": 256,
+          "max_joint_transcripts": 1,
+          "t": 8
+        },
+        {
+          "B": 1,
+          "edge_size": 2,
+          "infeasible": true,
+          "input_size": 2,
+          "max_joint_transcripts": 1,
+          "t": 1
+        },
+        {
+          "B": 1,
+          "edge_size": 2,
+          "infeasible": true,
+          "input_size": 4,
+          "max_joint_transcripts": 1,
+          "t": 2
+        },
+        {
+          "B": 1,
+          "edge_size": 2,
+          "infeasible": true,
+          "input_size": 16,
+          "max_joint_transcripts": 1,
+          "t": 4
+        },
+        {
+          "B": 1,
+          "edge_size": 2,
+          "infeasible": true,
+          "input_size": 256,
+          "max_joint_transcripts": 1,
+          "t": 8
+        },
+        {
+          "B": 1,
+          "edge_size": 3,
+          "infeasible": true,
+          "input_size": 2,
+          "max_joint_transcripts": 1,
+          "t": 1
+        },
+        {
+          "B": 1,
+          "edge_size": 3,
+          "infeasible": true,
+          "input_size": 4,
+          "max_joint_transcripts": 1,
+          "t": 2
+        },
+        {
+          "B": 1,
+          "edge_size": 3,
+          "infeasible": true,
+          "input_size": 16,
+          "max_joint_transcripts": 1,
+          "t": 4
+        },
+        {
+          "B": 1,
+          "edge_size": 3,
+          "infeasible": true,
+          "input_size": 256,
+          "max_joint_transcripts": 1,
+          "t": 8
+        },
+        {
+          "B": 2,
+          "edge_size": 1,
+          "infeasible": false,
+          "input_size": 2,
+          "max_joint_transcripts": 2,
+          "t": 1
+        },
+        {
+          "B": 2,
+          "edge_size": 1,
+          "infeasible": true,
+          "input_size": 4,
+          "max_joint_transcripts": 2,
+          "t": 2
+        },
+        {
+          "B": 2,
+          "edge_size": 1,
+          "infeasible": true,
+          "input_size": 16,
+          "max_joint_transcripts": 2,
+          "t": 4
+        },
+        {
+          "B": 2,
+          "edge_size": 1,
+          "infeasible": true,
+          "input_size": 256,
+          "max_joint_transcripts": 2,
+          "t": 8
+        },
+        {
+          "B": 2,
+          "edge_size": 2,
+          "infeasible": false,
+          "input_size": 2,
+          "max_joint_transcripts": 4,
+          "t": 1
+        },
+        {
+          "B": 2,
+          "edge_size": 2,
+          "infeasible": false,
+          "input_size": 4,
+          "max_joint_transcripts": 4,
+          "t": 2
+        },
+        {
+          "B": 2,
+          "edge_size": 2,
+          "infeasible": true,
+          "input_size": 16,
+          "max_joint_transcripts": 4,
+          "t": 4
+        },
+        {
+          "B": 2,
+          "edge_size": 2,
+          "infeasible": true,
+          "input_size": 256,
+          "max_joint_transcripts": 4,
+          "t": 8
+        },
+        {
+          "B": 2,
+          "edge_size": 3,
+          "infeasible": false,
+          "input_size": 2,
+          "max_joint_transcripts": 8,
+          "t": 1
+        },
+        {
+          "B": 2,
+          "edge_size": 3,
+          "infeasible": false,
+          "input_size": 4,
+          "max_joint_transcripts": 8,
+          "t": 2
+        },
+        {
+          "B": 2,
+          "edge_size": 3,
+          "infeasible": true,
+          "input_size": 16,
+          "max_joint_transcripts": 8,
+          "t": 4
+        },
+        {
+          "B": 2,
+          "edge_size": 3,
+          "infeasible": true,
+          "input_size": 256,
+          "max_joint_transcripts": 8,
+          "t": 8
+        },
+        {
+          "B": 4,
+          "edge_size": 1,
+          "infeasible": false,
+          "input_size": 2,
+          "max_joint_transcripts": 4,
+          "t": 1
+        },
+        {
+          "B": 4,
+          "edge_size": 1,
+          "infeasible": false,
+          "input_size": 4,
+          "max_joint_transcripts": 4,
+          "t": 2
+        },
+        {
+          "B": 4,
+          "edge_size": 1,
+          "infeasible": true,
+          "input_size": 16,
+          "max_joint_transcripts": 4,
+          "t": 4
+        },
+        {
+          "B": 4,
+          "edge_size": 1,
+          "infeasible": true,
+          "input_size": 256,
+          "max_joint_transcripts": 4,
+          "t": 8
+        },
+        {
+          "B": 4,
+          "edge_size": 2,
+          "infeasible": false,
+          "input_size": 2,
+          "max_joint_transcripts": 16,
+          "t": 1
+        },
+        {
+          "B": 4,
+          "edge_size": 2,
+          "infeasible": false,
+          "input_size": 4,
+          "max_joint_transcripts": 16,
+          "t": 2
+        },
+        {
+          "B": 4,
+          "edge_size": 2,
+          "infeasible": false,
+          "input_size": 16,
+          "max_joint_transcripts": 16,
+          "t": 4
+        },
+        {
+          "B": 4,
+          "edge_size": 2,
+          "infeasible": true,
+          "input_size": 256,
+          "max_joint_transcripts": 16,
+          "t": 8
+        },
+        {
+          "B": 4,
+          "edge_size": 3,
+          "infeasible": false,
+          "input_size": 2,
+          "max_joint_transcripts": 64,
+          "t": 1
+        },
+        {
+          "B": 4,
+          "edge_size": 3,
+          "infeasible": false,
+          "input_size": 4,
+          "max_joint_transcripts": 64,
+          "t": 2
+        },
+        {
+          "B": 4,
+          "edge_size": 3,
+          "infeasible": false,
+          "input_size": 16,
+          "max_joint_transcripts": 64,
+          "t": 4
+        },
+        {
+          "B": 4,
+          "edge_size": 3,
+          "infeasible": true,
+          "input_size": 256,
+          "max_joint_transcripts": 64,
+          "t": 8
+        },
+        {
+          "B": 8,
+          "edge_size": 1,
+          "infeasible": false,
+          "input_size": 2,
+          "max_joint_transcripts": 8,
+          "t": 1
+        },
+        {
+          "B": 8,
+          "edge_size": 1,
+          "infeasible": false,
+          "input_size": 4,
+          "max_joint_transcripts": 8,
+          "t": 2
+        },
+        {
+          "B": 8,
+          "edge_size": 1,
+          "infeasible": true,
+          "input_size": 16,
+          "max_joint_transcripts": 8,
+          "t": 4
+        },
+        {
+          "B": 8,
+          "edge_size": 1,
+          "infeasible": true,
+          "input_size": 256,
+          "max_joint_transcripts": 8,
+          "t": 8
+        },
+        {
+          "B": 8,
+          "edge_size": 2,
+          "infeasible": false,
+          "input_size": 2,
+          "max_joint_transcripts": 64,
+          "t": 1
+        },
+        {
+          "B": 8,
+          "edge_size": 2,
+          "infeasible": false,
+          "input_size": 4,
+          "max_joint_transcripts": 64,
+          "t": 2
+        },
+        {
+          "B": 8,
+          "edge_size": 2,
+          "infeasible": false,
+          "input_size": 16,
+          "max_joint_transcripts": 64,
+          "t": 4
+        },
+        {
+          "B": 8,
+          "edge_size": 2,
+          "infeasible": true,
+          "input_size": 256,
+          "max_joint_transcripts": 64,
+          "t": 8
+        },
+        {
+          "B": 8,
+          "edge_size": 3,
+          "infeasible": false,
+          "input_size": 2,
+          "max_joint_transcripts": 512,
+          "t": 1
+        },
+        {
+          "B": 8,
+          "edge_size": 3,
+          "infeasible": false,
+          "input_size": 4,
+          "max_joint_transcripts": 512,
+          "t": 2
+        },
+        {
+          "B": 8,
+          "edge_size": 3,
+          "infeasible": false,
+          "input_size": 16,
+          "max_joint_transcripts": 512,
+          "t": 4
+        },
+        {
+          "B": 8,
+          "edge_size": 3,
+          "infeasible": false,
+          "input_size": 256,
+          "max_joint_transcripts": 512,
+          "t": 8
+        }
+      ],
+      "statement": "If every message alphabet has bounded size B independent of t, an edge of size |e| has at most B^|e| joint transcripts; for t > |e| log2 B it cannot recover 2^t inputs. Thus fixed-alphabet restrictions prevent asymptotic recovery collapse; unbounded/message-growing alphabets are essential."
+    },
+    "mds_block_periodicity_and_all_t_convergence_bound": {
+      "name": "mds_block_periodicity_and_all_t_convergence_bound",
+      "passed": true,
+      "rows": [
+        {
+          "all_upper_ge_lower": true,
+          "bounds": [
+            {
+              "blocks": 1,
+              "bound_ok": true,
+              "lower_t_tau": "6",
+              "ratio_upper_over_t": "3/2",
+              "remainder": 0,
+              "t": 4,
+              "t0": 4,
+              "upper_bound": "6"
+            },
+            {
+              "blocks": 1,
+              "bound_ok": true,
+              "lower_t_tau": "15/2",
+              "ratio_upper_over_t": "9/5",
+              "remainder": 1,
+              "t": 5,
+              "t0": 4,
+              "upper_bound": "9"
+            },
+            {
+              "blocks": 2,
+              "bound_ok": true,
+              "lower_t_tau": "12",
+              "ratio_upper_over_t": "3/2",
+              "remainder": 0,
+              "t": 8,
+              "t0": 4,
+              "upper_bound": "12"
+            },
+            {
+              "blocks": 2,
+              "bound_ok": true,
+              "lower_t_tau": "27/2",
+              "ratio_upper_over_t": "5/3",
+              "remainder": 1,
+              "t": 9,
+              "t0": 4,
+              "upper_bound": "15"
+            },
+            {
+              "blocks": 10,
+              "bound_ok": true,
+              "lower_t_tau": "60",
+              "ratio_upper_over_t": "3/2",
+              "remainder": 0,
+              "t": 40,
+              "t0": 4,
+              "upper_bound": "60"
+            },
+            {
+              "blocks": 10,
+              "bound_ok": true,
+              "lower_t_tau": "129/2",
+              "ratio_upper_over_t": "69/43",
+              "remainder": 3,
+              "t": 43,
+              "t0": 4,
+              "upper_bound": "69"
+            }
+          ],
+          "example": "triangle_pair_edges",
+          "t0": 4,
+          "tau": "3/2"
+        }
+      ],
+      "statement": "One exact MDS block of length t0 gives equality at every multiple of t0. For arbitrary t=blocks*t0+rem, concatenate blocks and let every vertex send all rem leftover bits; cost <= blocks*t0*tau + W*rem, so C_t/t -> tau. This proves convergence for every finite hypergraph with a rational optimal cover; exact equality for nonmultiples of t0 is not claimed."
+    }
+  },
+  "lane": "round22_hypergraph",
+  "owner": "round22-hypergraph",
+  "prefix": "R22HG-",
+  "round": 22,
+  "summary": {
+    "check_count": 8,
+    "checks_passed": 8,
+    "failed_checks": []
+  }
+}

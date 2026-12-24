@@ -11,3 +11,8 @@ import NecessaryOrganization.Rule150
 import NecessaryOrganization.Layout
 import NecessaryOrganization.Certificate
 import NecessaryOrganization.JointEncoding
+import NecessaryOrganization.ConstantsForbidden
+import NecessaryOrganization.HypergraphCollapse
+import NecessaryOrganization.PersistentObstruction
+import NecessaryOrganization.OperationalEquivalence
+import NecessaryOrganization.SharedInterface

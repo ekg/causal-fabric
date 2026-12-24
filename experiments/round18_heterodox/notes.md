@@ -507,3 +507,9 @@ failures; results hash/bytes recorded in `manifest.json`. Owned files:
 `__init__.py`, `core.py`, `sections.py`, `run_all.py`, `notes.md`,
 `claims.tsv`, `manifest.json`, `data/results.json`; tests
 `tests/test_round18_heterodox.py`.
+
+---
+
+## Post-audit correction (coordinator, after round18_algebraic_restriction)
+
+The balanced 1-uniform rigidity lemma is **refuted** by GHZ_3/GHZ_4 nonunitary stabilizers (R18AR-04); PT rank is LU-only. T_trivial/T_pauli non-GL uses R18AR-06/08 determinant and full-rank singleton rigidity.

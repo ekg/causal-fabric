@@ -9,7 +9,7 @@ external theorem is explicitly cited with version and theorem number.
 
 ## Abstract
 
-We report the independently audited results of six Round-18 campaigns on
+We report the independently audited results of the Round-18 campaigns on
 whether the internal algebra and geometry of a multipartite tensor determine
 costs invisible to its complete labeled bipartite spectra. We prove that the
 Pauli-twisted copied-output tensor has exact single-copy subrank
@@ -18,18 +18,24 @@ the committed interval `[2,3]`), and re-prove and audit the exact value
 `Q(M_2) = 2` for the `2 x 2` matrix multiplication tensor, with
 `R(M_2) = border-rank(M_2) = 7`, `Q~(M_2) = 4`, and
 `R~(M_2) = 2^omega`. We delimit the coherent extraction frontier with exact
-witness thresholds `4,13,46,163,582,2076,7415,26483`, prove that the first
-five are impossible for `T_pauli` via a quadratic subrank bound
-`Q(b,a,c) <= (a+1)bc/(b+c)`, and explicitly refute a proposed general
-`Q(T_omega) <= N/2` proof while preserving its open status. We classify
-four-party group-basis tensors and their partial-transpose ranks, establish
-the orbit-closure/moment-polytope hierarchy `M(T)`, `Delta_T`, produce no-go
-theorems for natural spectral-point/monotone candidates, introduce exact
-additive non-multiplicative slice invariants (`maxrank`, `ncrank`) that
-separate a new matched all-cuts-flat pair, and prove extensive
-cellular-spacetime causal-resource separations for Rule-150 inverse pairs and
-for nonlinear deterministic and streaming-transducer processes, with
-independent audits and preserved open problems.
+witness thresholds `4,13,46,163,582,2076,7415,26483`: a quadratic subrank
+bound `Q(b,a,c) <= (a+1)bc/(b+c)` and a new crossing-cut Sylvester bound
+`2r^2-r <= N^2` make targets `n=1..5` impossible for `T_pauli`, while the
+new crossing bound also makes targets `13` (`n=2`) and `46` (`n=3`)
+impossible for `T_trivial`; targets `T_trivial n=4..8` and `T_pauli n>=6`
+remain open, and a proposed general `Q(T_omega) <= N/2` proof is explicitly
+refuted while the statement remains open. We prove a new Fourier/character
+bound `Q(T_trivial^{(x)n}) <= 4^n-2` (char != 2) and audit the group-algebra,
+four-party group-basis, partial-transpose, moment-polytope
+`M(T)/Delta_T`, non-additive orbit-supremum, flat-maximality and
+spectral-monotone no-go packages, introduce exact additive
+non-multiplicative slice invariants (`maxrank`, `ncrank`) separating a new
+matched all-cuts-flat pair, sharpen matrix-multiplication brackets (including
+`Q(M_5) in [12,14]` and 61/64 exact rectangular formats), and prove extensive
+cellular-spacetime causal-resource separations for cyclic/Rule-150 inverse
+pairs, layout-minimized supports, nonlinear deterministic and
+streaming-transducer processes, with independent source, heterodox,
+manuscript and adversarial audits and preserved open problems.
 
 ---
 
@@ -336,9 +342,10 @@ certificates give
 Kleinberg lower bound `Q~>=c`). Exact class-K values `4^n` equal `r_1=4` at
 `n=1` and exceed `r_n` for `n>=2`; they cannot obstruct any target.
 
-**Finite obstruction for `T_pauli`.** `round18_coherent_obstruction` proves
-`Q(T_pauli^{(x)2}) <= Q(M_4) <= 12 < 13`, target 13 impossible at `n=2`;
-`T_trivial^{(x)2}` remains in `[6,16]`.
+**Finite and crossing obstructions.** `round18_coherent_obstruction` proves
+`Q(T_pauli^{(x)2}) <= Q(M_4) <= 12 < 13`, target 13 impossible at `n=2`; the
+stronger quadratic and crossing-cut bounds of Sections 4.2-4.4 supersede the
+pre-wave-4 `[6,16]` trivial bracket (see Section 4.4).
 
 ### 4.2 Quadratic exact-subrank theorem
 
@@ -439,14 +446,20 @@ structure tensor of `G_n`; exact Pauli matrices `I,X,Z,ZX` verify
 `Q(T_pauli^{(x)n}) <= Q(M_{2^n}) <= 2^{n-1}(2^n+1)-1`. For `n=1..5` these
 upper bounds are `2,9,35,135,527`, strictly below the targets
 `4,13,46,163,582`; hence the first five Pauli targets are impossible. At
-`n=6` the upper bound is `2079` vs `target_6=2076` (open); for `n>=7` the
-bound exceeds the target. For `T_trivial`, the crossing-cut rank gives
-`Q(T_trivial^{(x)n}) <= 4^n-1`: target `n=1` is obstructed, while
-`n=2..5` remain open. Certified lower bounds from tensor products of `<2>_4`,
-`<6>_4` give `Q(T_trivial^{(x)2}) in [6,16]` and
-`Q(T_pauli^{(x)2}) in [6,12]` (with contraction bound `<=12`).
-Exact boxes `<2>_4`, `<6>_4`, `<4>_4<=T(G_3)` (rational character
-certificate at N=8), `<16>_4<=T_trivial^{(x)3}`,
+`n=6` the quadratic upper bound is `2079` vs `target_6=2076` (open); for
+`n>=7` that bound exceeds the target, while the crossing bound below is
+still weaker than the target. For `T_trivial`, the committed crossing-cut
+rank gives `Q(T_trivial^{(x)n}) <= 4^n-1`, and the new crossing-cut Sylvester
+theorem in Section 4.4 sharpens the upper bounds to
+`3,11,45,181,724,2896,11585,46341` for `n=1..8`. Thus `T_trivial` targets
+`13` (`n=2`) and `46` (`n=3`) are now also impossible; `n=4..8` remain open.
+Certified lower bounds from tensor products of `<2>_4`, `<6>_4` include
+`Q(T_trivial^{(x)n}) >= 2,6,16,36,96` for `n=1..5`, and
+`Q(T_pauli^{(x)n}) >= 2,6,12,36,72`; hence
+`Q(T_trivial^{(x)2}) in [6,11]` and `Q(T_pauli^{(x)2}) in [6,9]` after the
+quadratic/crossing improvements (historical bounds `[6,16]`/`[6,12]` remain
+valid weaker bounds). Exact boxes `<2>_4`, `<6>_4`, `<4>_4<=T(G_3)` (rational
+character certificate at `N=8`), `<16>_4<=T_trivial^{(x)3}`,
 `<12>_4<=T_pauli^{(x)3}` are certified; `T(G_m)` is not tight in the CVZ
 sense for any `m>=1`.
 
@@ -463,6 +476,89 @@ obstruction, exact `Q(T(G_3))=4`) are OPEN/removed from promoted claims.
 All lane artifacts/manifest/notes were reconciled post-rejection.
 Unconditional status: `Q~` open in `[9/2^{4/3},4]`; no coherent advantage
 over the monomial rate is proved or refuted.
+
+### 4.4 Crossing-cut Sylvester theorem, group-algebra bound, and reconciled frontier
+
+**Theorem 4.2 (CN6-1 crossing-cut Sylvester bound; `round18_coherent_n6`).**
+For every `m>=1`, `G=F_2^m`, `N=2^m`, and every phase
+`omega:G x G -> K\{0}` with all entries nonzero, every restriction
+`<r>_4 <= T_omega` satisfies
+
+```
+2 r^2 - r <= N^2,     Q(T_omega) <= r_max(N) = floor((1+sqrt(1+8N^2))/4).
+```
+
+*Proof.* Flatten `<r>_4 <= T_omega` across `{02}|{13}`. The unit tensor has
+flattening rank `r`; the crossing flattening of `T_omega` is a weighted
+permutation matrix (`(a,a+b) <-> (b,a+b)` with nonzero weights) of rank `N^2`;
+singleton flattening rank `N` forces every local map `A_i:K^N -> K^r` to have
+rank `r`, so `A_0 (x) A_2` and `A_1 (x) A_3` each have rank `r^2`. Sylvester's
+inequality gives `r >= r^2+N^2+r^2-2N^2 = 2r^2-N^2`. QED
+
+For `T_kind^{(x)n}` (`N=4^n`) this gives `r_max(1..8) =
+3,11,45,181,724,2896,11585,46341`; in particular
+`2*11^2-11=231<=256<276=2*12^2-12` and
+`2*45^2-45=4005<=4096<4186=2*46^2-46` certify that targets 13 and 46 are
+impossible for `T_trivial` at `n=2,3`. The class-structured (selector /
+converse-reduction) family satisfies the tighter `r <= N/2` bound, tight at
+`N=4,8`; the character-diagonal pair-class family satisfies
+`r <= min(m+1,2^{m-1})` with `<4>_4<=T(F_2^3)` and `<5>_4<=T_trivial^{(x)2}`
+certified, so the `N=8` certificate does not scale. `Q(M_5) in [12,14]` from
+`round18_mm_rank_sandwich` improves the Pauli/target margins; the explicit
+`Q(M_5)<=14` is from the quadratic formula and `Q(M_5)>=12` from coordinate
+boxes. General `Q(T_omega)<=N/2` remains OPEN (not proved by the class
+reduction; the forward lemma is refuted).
+
+**Theorem 4.3 (CGA-1 Fourier/character bound; `round18_coherent_group_algebra`).**
+Over every field `F` with `char F != 2` and every `n>=1`,
+`Q_F(T_trivial^{(x)n}) <= 4^n-2`. Exact Fourier-domain characterization:
+`<r>_4 <= T_trivial^{(x)n}` iff spanning tuples give
+`(1/D^2) sum_u R_u (x) T_u = sum_s E_ss (x) E_ss`, `D=4^n`,
+`R_u=x_u y_u^T`, `T_u=sum_{v+w=u} z_v (x) w_w`; a rank/support analysis of
+the WHT operator `Psi` (`rank Psi >= D-1`; rank `D-1` forces disjoint
+supports `f_q` with Fourier support `<=3` hence support `>=D/2`, contradicting
+`(D-1)D/2 > D`; rank `D` forces a coordinate partition `(2,1,...,1)` or one
+extra coordinate, eliminated by exact `2x2` principal-minor character
+coefficient identities). The same lane proves the asymptotically exact
+no-go `lim_n Q(M_{2^n})^{1/n}=Q~(M_2)=4`, rank/border-rank/slice/cut
+blindness for both twists at all `n`, and `p=3,5` analytic-rank comparisons.
+For `n=2` this gives `[6,14]`, superseded here by `[6,11]` from Theorem 4.2.
+
+**Reconciliation ledger.** Historical claims in
+`coherent_obstruction`, `coherent_algebra`, `coherent_trivial_n2`,
+`coherent_audit`, `coherent_construction`, `coherent_n2_exact`, and
+`coherent_group_algebra` stated target 13 open for `T_trivial` at their
+snapshots; these are explicitly superseded by `R18CN6-03/04` and retained as
+historical bounds with update notes. Current unconditional verdicts:
+`T_pauli` targets `n=1..5` obstructed (`2,9,35,135,527<4,13,46,163,582`),
+`n=6..8` open (upper bounds `2079,8255,32895` all exceed targets `2076,7415,26483`);
+`T_trivial` `n=1..3` obstructed (`2<4`, `11<13`, `45<46`), `n=4..8` open
+with crossing uppers `181,724,2896,11585,46341` versus targets
+`163,582,2076,7415,26483`. Exact `Q~(T_trivial/T_pauli)` remain in
+`[9/2^{4/3},4]` and equality/coherent advantage remain open.
+
+### 4.5 Exact `M_5`, rectangular formats and rank sandwiches
+
+`round18_mm_rank_sandwich` proves the slice-space block theorem
+`S(C)=blockdiag(C^T,...,C^T)` (`r` blocks), hence
+`rank S(C)=r rank(C)` and `R(M_r)>=r^2+1` for `r>=2`; exact Kronecker
+identities `M_r (x) M_s = M_{rs}`; and sharpens:
+
+```
+Q(M_5) in [12,14],  Q(M_7) in [18,27],  Q(M_8) in [21,35],
+Q(M_16) in [45,135], Q(M_32) in [93,527],
+Q(M_2)=2, Q(M_3)=6, Q(M_4)=9 exact;
+17 <= R(M_3) <= 27,  31 <= R(M_4) <= 49,
+R(T(G_3)) = Rbar(T(G_3)) = 64.
+```
+
+The rectangular table resolves 61 of 64 formats with `1<=b,a,c<=4` exactly
+(only cyclic permutations of `(3,4,4)` remain in `[7,8]`); the
+`min(a,b,c)=1` family has exact `Q=Qbar=min`, `R=Rbar=R~=abc`,
+`Delta=[min,abc]`. Exact clean-box maxima for `M_2..M_5` are `2,6,9,12`
+(no size-13 box for `M_5`); `R(M_2)=Rbar=7` and `Q~=4,R~=2^omega` remain as
+before; KMZ border/geometric-rank formulas give strict gaps
+`2<3,6<7,9<12,14<19`; no `omega>2` claim.
 
 ---
 
@@ -533,13 +629,23 @@ nondegenerate alternating bicharacter on `G/R`, satisfying `K K^* =
 checks for `d<=8`, exact block ranks for `d=9,16` give e.g. PT ranks 4 for
 `T_trivial`, 16 for `T_pauli`, 32 for `F_2^3` `k=1`, 256 for `F_2^4` `k=2`,
 81 for nondegenerate `Z_3^2`, 20 for `D_4/Q_8`. Eleven matched-profile pairs
-with different PT ranks are non-LU, non-GL and single-copy
-restriction-incomparable by 1-uniform rigidity (balanced singleton rank
-`d`); e.g. `C_4` trivial (4) vs `F_2^2` Pauli (16), `F_2^3` trivial (8) vs
-`k=1` (32), `F_2^4` classes (16,64,256), `Z_3^2` (9 vs81). The Fourier
-support diagnostic is basis-dependent and not used as a GL invariant. No
-asymptotic restriction class separation or spectral/geometric separator is
-obtained.
+with different PT ranks are non-LU (PT rank is LU-invariant); e.g. `C_4`
+trivial (4) vs `F_2^2` Pauli (16), `F_2^3` trivial (8) vs `k=1` (32),
+`F_2^4` classes (16,64,256), `Z_3^2` (9 vs81). The sibling balanced
+1-uniform rigidity lemma (non-LU => non-GL on balanced tensors) is **refuted**
+by exact GHZ_3/GHZ_4 nonunitary invertible stabilizers
+`diag(1,2),diag(1,1/2),I` (`R18AR-04`). Non-GL and single-copy
+restriction-incomparability of these 11 pairs are instead proved by the
+GL-invariant slice-space determinant factor pattern (`R18AR-06`: squarefree
+for abelian trivial cocycle, quadratic squares for F2^2 Pauli/F2^3 k1/F2^4 k1,
+fourth power for F2^4 k2, cube for Z3^2 nondeg, four-linear times squared
+irreducible quadratic for D4/Q8) and full-rank singleton restriction rigidity
+(`R18AR-08`). The Fourier support diagnostic is basis-dependent and not used
+as a GL invariant. No asymptotic restriction class separation or
+spectral/geometric separator is obtained; standard asymptotic restriction
+among these pairs remains open (equal-copy separation holds for 10 pairs at
+all n and the 11th at n=1), and 11 directed same-format degeneration
+obstructions follow from determinant semicontinuity.
 
 ### 5.2 Gauge-correct moment polytope and orbit-supremum hierarchy
 
@@ -644,6 +750,94 @@ and orthogonal-complement duality, and the regularized invariant `nu` with
 `nu(A_trivial)=1`, `nu(A_pauli)=2`; both `A_trivial` and `A_pauli` are
 balanced (`4I_4`), corrected after heterodox2. Minrank fails normalization and
 restriction monotonicity, so no spectral point.
+
+### 5.4 Group-algebra asymptotics, moment-polytope dynamics, and spectral no-gos
+
+**Theorem 5.4 (group-algebra asymptotic spectrum; `round18_algebraic_asymptotic`).**
+For every finite group `G` of order `d>=2` and normalized unit-modulus
+2-cocycle `alpha`, let
+`A_{G,alpha}=sum_{a,b in G} alpha(a,b)|a,b,ab>` be the 3-party algebra
+structure tensor. Artin-Wedderburn gives
+`A_{G,alpha} ~= bigoplus_{i=1}^s M_{n_i}(C)` at the algebra level with
+`sum_i n_i^2=d`, and
+
+```
+Q~(A_{G,alpha}) = d  exactly,
+R~(A_{G,alpha}) = sum_i n_i^omega  exactly,
+d <= phi(A_{G,alpha}) <= sum_i n_i^omega
+```
+
+for every universal spectral point `phi`; `<d>_3 <~ A_{G,alpha}`
+unconditionally, while the reverse asymptotic restriction holds iff `omega=2`
+or all `n_i=1` (i.e. `A_{G,alpha}` is GL-equivalent to `<d>_3`). For the
+order-8 chain `C^8 <~ C^4 oplus M_2 <~ M_2^2`, all three have `Q~=8` and
+exact ranks `8,11,14`; all reverse restrictions are equivalent to `omega=2`.
+This is the exact asymptotic counterpart of `round18_algebraic_sep`'s
+4-party group-basis family (whose rank/border/asymptotic rank is flat `d^2`,
+so no asymptotic rank separation occurs there): for 3-party algebra tensors
+the asymptotic endpoint `R~=sum n_i^omega` separates from `d` exactly
+conditionally on `omega>2`, while `Q~=d` is unconditional. Known constructive
+spectral points are blind on all-cuts-flat matched pairs. The exact balanced
+non-flat matched 4-party pair with identical complete profiles and PT ranks
+`14` vs `12` is non-LU/non-GL/single-copy incomparable; its asymptotic status
+remains open. A conditional moment-polytope ledger `U_{n^2}` vs `M_n`
+(`n=2,3,4`, cited `arXiv:2503.22633v1` Theorem 1.4, exact rational `p_4`
+certificate) is single-copy only and is not an asymptotic monotone.
+
+**Moment/orbit-supremum results (`round18_moment_asymptotic`).**
+(a) `M(T)` determines exactly the orbit-supremum functionals; `Delta_T` is a
+rational polytope, so rational linear support functionals determine it; for
+`n=3`, `M(T)!=M(S)` always admits a rational linear separator. Exact witness:
+`p_0=(1/2,1/2,1/2) in Delta(D_2) \ Delta(W_3)` and
+`w=(-1,-1,-1)` gives supremum `-3/2` vs `-2`.
+(b) Orbit-suprema are closed under pointwise `max`, scaling and constants,
+but are **not additive or multiplicative**: on `W_3` each single-cut entropy
+orbit-supremum is 1 bit (`F=2`, product 8), while the joint orbit-supremum is
+`3 log_2 3 - 2` bits (`F=27/4 < 8`, exact `27<32`); `D_2` attains the
+joint 8. Thus multiplicative/additive structure of the CVZ functionals is
+nontrivial, not a formal consequence of `M`.
+(c) Flat-maximality: on an all-cuts-flat tensor the flat profile uniquely
+maximizes `M(T)` in product majorisation; all CVZ lower values, single-cut
+Renyi orbit-suprema and coordinatewise Schur-monotone orbit-suprema collapse
+to cut ranks `sum theta_b log_2 r_b`; matched flat pairs are blind to all
+such single-cut/quantum-flat values.
+(d) The matched-pair ledger records exact profiles and ranks for
+`Delta_4/M_2`, `Y_3/U_3`, `OA_plus/OA_minus` and
+`T_trivial/T_pauli/T_alt`, proves PT rank is LU-only via the exact spectator
+filter `diag(1,2,1,1)` changing `T_trivial` `4 -> 16`, and proves
+`rank(Y_3)=3`, `rank(U_3)>=4` by an exact 3-dimensional rank-one-free slice
+space (with `rank(U_3)=4` over `C` cited). No universal spectral-point
+separator is constructed.
+
+**Spectral candidate no-gos (`round18_spectral_exotic2`,
+`round18_spectral_monotones2`).** Exact Koszul flattening ranks on the
+catalogue give `K_1(M_2)=16` vs `K_1(Delta_4)=12`,
+`K_1(T_sk)=9` vs `K_1(S_prime)=8`, and grouped `K_1(T_trivial)=12` vs
+`K_1(T_pauli)=16` (OA± equal `[4,16,24,16]`); raw `K_1` fails
+normalization (`K_1(<4>_3)=12`), additivity (`W_3 oplus T_x: 12!=4`) and
+multiplicativity (`W_3 (x) W_3: 6!=4`), and unit-normalized `phi_K` fails
+multiplicativity (`2*2=4 != 3`); `K_p` is GL-natural but singular-restriction
+monotonicity is not claimed. Exact commutator/111 dimensions across nine
+targets are recorded (e.g. `T_trivial 0` vs `T_pauli 6`; `M_2 1` vs
+`Delta_4 4` in the 111 algebra), but no candidate passes all spectral-point
+axioms. Rank-vector classification no-go: any normalized additive
+tensor-multiplicative functional of the 3-party cut-rank vector is one of
+the three single-cut gauge ranks (witness vectors `(2,2,1),(2,1,2),(1,2,2)`,
+coefficient determinant `-5`, forced equations `c_i=c_i^2`,
+`c_0+c_1+c_2=1`). Support-only no-go: the all-ones rank-one tensor and
+`(H(x)H(x)D)<2>_3` have the same support `{0,1}^3` but different values
+`1` vs `2` (dets `-2,-2,2`), refuting every normalized GL-invariant
+support-only functional. A full exact scan resolves all 235 canonical
+slicing spaces (25 four-party + 6 three-party partitions) with
+`maxrank`/`ncrank`; `dim W` equals the cut-rank gauge; `maxrank`/`ncrank`
+fail multiplicativity `1*1 -> 2` on `W_row (x) W_col`; only
+`T_sk/S_prime` is separated (`maxrank 2 vs 3`), and rank/locus/sheaf/support
+monotonicity failures are exact. Finally `round18_mm_decouple` proves the
+Wedderburn reduction `(Q^T (x) Q^T (x) Q^{-1}) A_{G,alpha}` to
+`bigoplus_r algebra_mult(n_r)`, gives the unconditional single-copy
+separation `Q(A)<=d-1<d<=R(A)-1` for `N=max n_r>=2`, and the exact
+`Alt_3=det_3` template with profile `[3,3,3]`, `Q=2`, `R=Rbar=5`, exact
+5-term decomposition and `maxrank=2<3`, separated from `Delta_3`.
 
 ---
 
@@ -833,6 +1027,82 @@ ordering flip); the layout-robust cyclic-support radius is
 `1 vs floor((n-1)/3)` with slope `1/3`, and no static-spectrum causal bridge
 is claimed.
 
+### 6.4 General cyclic CA, layout invariants, and repeated execution (`round18_ca_general`)
+
+For `R_n = GF(2)[S]/(S^n+1)`, a polynomial `p` is a unit iff
+`gcd(p,S^n+1)=1`, with inverse computed exactly by extended Euclid and
+cross-checked by GF(2) linear solve (never by `2^n` inverse search). Exact
+census `2<=n<=14`: 13,824 units, 538 `tau`-fixed, 6,643 distinct pairs, zero
+failures. The duality involution `tau(p)=rev(p^{-1})` is an order-2 group
+automorphism of the units commuting with every unit decimation
+`sigma_m`; code duality gives `B(T_p)=B(T_{tau(p)})` pointwise on all
+labelled cuts. Exhaustive lambda equality holds for every distinct pair at
+`n=5,6,7` (186,848 cuts, zero mismatches); `n=2,3,4` have zero distinct
+pairs, and at `n=4` all 8 units are fixed (`P_4=Q_4`). The identity `p=1` is
+the `tau=0` cost-0 presentation.
+
+Layout-invariant radii: let `rho_circ(p)` be the minimal circular support
+radius over all cyclic relabelings/unit decimations and `rho_span(p)` the
+layout-minimized span. Then `rho_circ(p)` and `rho_span(p)` are intrinsic
+graph invariants, and the layout-minimized causal bridge gives
+`A_min^circ=rho_circ`. For the Rule-150 pair for all `n>=5`, `3∤n`:
+`rho_circ(P_n)=1`, `rho_circ(Q_n)=floor((n-1)/3)`, support sizes `3` vs
+`2k+1`, an extensive slope-`1/3` separation (layout-robust, unlike the
+fixed-layout radius which can change under relabeling). Shared-layout no-go:
+simultaneously minimizing both members gives gap `0` for `n≡1 mod 3` and
+`1` for `n≡2 mod 3`, with max gap `floor((n-1)/2)-1` at `m=1`; thus layout
+minimization caps the shared-layout gap even though individual intrinsic
+costs diverge. Fixed-layout repeated execution obeys
+`rho(p^k)=k rho(p)` for `2k rho(p)<n` (9,834 exact checks), but
+layout-invariant repeated execution collapses under Frobenius:
+`p^{2^a}=sigma_{2^a}(p)` for odd `n` (183 strict reductions among 2,611
+pairs), and can reverse gap ordering. For multi-rule radius-one depth: if
+`3|n` only shifts are reachable, so every non-monomial unit has
+`D_1=infinity`; if `3∤n`, `tau`-invariant reachability forbids a
+matched-spectrum pair with one finite and one infinite `D_1`. These are
+layout-invariant refinements of the declared coordinate separations in
+Sections 6.1-6.3, not a physical or static-spectrum claim.
+
+### 6.5 Intrinsic layout-invariant cost calculus and s-window inverses (`round18_ca_analytic`)
+
+Costs of a tensor class `[T]` are minima over the declared relabeling group
+`Aff(Z_n)={i -> m i + t : gcd(m,n)=1}` of exact model-G/T values:
+`R^*(p)=min_m ceil((ell(m·supp p)-1)/2)` (intrinsic one-layer range = causal
+area = radius sum), `Omega^*=n(2R^*+1)`, range-capped depth
+`D^*_{R0}=ceil(R^*/R0)`, streaming memory `sigma^*=2R^*` for interval
+supports (`states^*=2^{sigma^*}`), and a relabeling-robust bound
+`Lambda=ceil((|supp p|-1)/2) <= dep(pi P pi^{-1})` for **every** cell
+permutation `pi` (not only `Aff(Z_n)`). Exact s-window inverse theorem:
+for odd `s>=3`, `gcd(s,n)=1`, `p_s=1+S+...+S^{s-1}` is a unit with closed
+form inverse `q_s` (an arithmetic-progression arc of length `L in {t,n-t}`,
+`t=s^{-1} mod n`, selected by parity of `(st-1)/n`), and
+`R^*(p_s)=(s-1)/2`, `R^*(q_s)=(L-1)/2` exactly (both equal `Lambda`); Rule
+150 is `s=3`. Complete range-0/1 classification: `R^*=0` iff `p` is a
+monomial; `R^*=1` iff `p` is an `Aff(Z_n)`-translate of
+`1+S^m+S^{-m}` (the Rule-150 orbit, only when `3∤n`), so the intrinsic inverse
+radius `floor((n-1)/3)` is the sharp maximal separation at `R^*=1`.
+Self-contained matched-spectrum theorem: for symmetric circulant units
+`lambda_p=lambda_{p^{-1}}` on all `4^n-2` labelled cuts; exhaustive `n=4,5`
+shows every non-symmetric unit fails labelled equality (duality partner is
+matched only up to leg swap). Layout-wise uncertainty:
+`rho_m(p)+rho_m(q) >= ceil(n/2)` for every non-monomial inverse pair and
+every decimation `m`, saturated by Rule-150; common-layout
+`Sigma^*(p,q)=min_m(rho_m(p)+rho_m(q))>=ceil(n/2)` is exact on Rule-150, but
+independent minimization fails (`R^*(P_64)+R^*(Q_64)=22<32`). Honest
+composition limits: layout-wise radius is subadditive (82,122 exact checks,
+0 failures) but `R^*` is **not** subadditive (`n=8: 1+1->3`, `n=10:
+1+1->4`, `n=12: 2+2->5`); repeated execution is matched but `R^*(P_n^k)` is
+not monotone (`P_11^4` is a decimation of `P_11`, `4->1` collapse). Intrinsic
+streaming memory gives `4` vs `2^{2 floor((n-1)/3)}` for the Rule-150 pair
+(nonlinear caveat: ECA 1/127/128/254 need only 3 states). Bounded exact
+certificates: all-units census `n<=12`, `R^*` classification `n<=12`,
+19,992 uncertainty checks, exhaustive lambda equality at `n=5,7,8`, 210..528
+sampled cuts at `n=10,11,13,14,16`, 160 Gram/charpoly spots, 82 s-window rows
+for `s in {3,5,7}`, `n<=40`, 0 failures. Intrinsic depth (1 for every
+non-identity tensor), spacetime volume `n` and depth-1 peak memory `0` still
+tie; the separations live in range/area, communication volume, range-capped
+depth and streaming memory, and no `B(T)` function witnesses them.
+
 ---
 
 ## 7. Heterodox critique, audits, and scope
@@ -846,7 +1116,11 @@ hyperdeterminant 2 vs0; three-tangle `8/9` vs0), that `P_theta` is a rescaling
 of one CVZ point on star metrics (`H(T;x)=L log2 F_theta(iota_S T)`), and
 that abstract Minkowski-additive prices satisfying A1,A2,A5,TB+HL/A6 are
 rigid (`f=W_2`). It records that PT rank is LU-only (a spectator filter
-changes 4→16) and is used only on balanced pairs via 1-uniform rigidity.
+changes 4→16). The attempted balanced 1-uniform rigidity upgrade to non-GL
+was later **refuted** by `round18_algebraic_restriction` (GHZ_3/GHZ_4 admit
+invertible nonunitary local stabilizers); non-GL/incomparability of specific
+matched pairs is repaired by the slice-space determinant GL invariant and
+full-rank singleton rigidity (`R18AR-06/08`).
 `round18_heterodox2/3` independently confirm `Q(T_pauli)=Q(M_2)=2`, resolve
 the literature conflict on `Q(M_2)` (CLVW20 Prop.15 vs secondary `Q=3`/`4`
 confusions), discover the GF(4) OA bug (fixed), and critique CA
@@ -857,11 +1131,33 @@ layout/definitional content. Independent wave audits: `round18_q2_audit`
 checks, 23 claims 14/8/1 refuted), `round18_wave1_audit` (36 checks, 89
 claims 68/20/0/1), `round18_wave2_audit` (19 checks, 41 components
 24/14/3/0), `round18_wave3_audit` (17 checks, 65 entries 34/22/5/4), and
-`round18_heterodox{,2,3}`. Historical refuted/qualified verdicts are retained
-in audit lanes; target lanes were corrected post-audit (coherent construction
-Theorem 1/2 honesty, GF(4) OA values, CA identity/n>=5/n=4/layout and
-reversible counterexample). No priority, completed-theory, quantum/SR/physics
-or unsupported novelty claim is made.
+`round18_heterodox{,2,3,4}`. `round18_heterodox4` verified post-rejection
+artifact synchronization and found residual stale text/subclaims; the
+coordinator fixed all of them (CA bridge full-window/reversible scope,
+geometry OA notes/claim06, moment D2 notation, CA spacetime identity displays,
+coherent-construction labels), and the audit lane's current runner
+`C04_post_audit_residual_remediation_confirmed` verifies all flags are false
+while preserving the historical findings. `round18_manuscript_audit` checked
+proofs, certificates, counts, provenance and bibliography at the pre-wave-4
+snapshot; subsequent manuscript expansion (complete proof blocks, verified
+bibliography and appendices) and new-lane integration were reconciled.
+`round18_source_novelty` audited primary-source versions/DOIs/theorem labels
+for Kleinberg/KSS, CLVW20, KMZ20, Landsberg, Hexagon and Wigderson–Zuiddam,
+confirming prior values and flagging the unrefereed/AI-generated Hexagon note
+and version clashes. `round18_moment_asymptotic`, `round18_spectral_exotic2`,
+`round18_spectral_monotones2`, `round18_source_novelty`,
+`round18_manuscript_audit`, `round18_heterodox4`, `round18_algebraic_asymptotic`,
+`round18_spectral_exotic2`, `round18_ca_general`, `round18_mm_rank_sandwich`,
+`round18_mm_decouple`, `round18_coherent_n2_exact`, `round18_coherent_n6`,
+`round18_coherent_group_algebra` and `round18_ca_general` are integrated with
+independent runners/tests; wave-7 `heterodox5`, `source_novelty2`,
+`coherent_frontier2`, `spectral_moment3`, `ca_process2`, `mm_frontier2` are
+audited in the final snapshot. Historical refuted/qualified verdicts are
+retained in audit lanes; target lanes were corrected post-audit (coherent
+construction Theorem 1/2 honesty, GF(4) OA values, CA identity/n>=5/n=4/layout
+and reversible counterexample, coherent target-13/46 supersession). No
+priority, completed-theory, quantum/SR/physics or unsupported novelty claim
+is made.
 
 ---
 
@@ -870,17 +1166,28 @@ or unsupported novelty claim is made.
 1. Exact coherent `Q~(T_trivial)`, `Q~(T_pauli)` in `[9/2^{4/3},4]`,
    equality/difference of the two, and whether coherent maps beat the
    tri-colored/monomial rate. Exact `Q(T_pauli^{(x)n})` for `n>=6` and
-   `Q(T_trivial^{(x)n})` for `n>=2`; whether some finite target is attained.
+   `Q(T_trivial^{(x)n})` for `n>=4` (targets `n=2,3` are now obstructed by
+   Theorem 4.2; open upper intervals are `181,724,2896,11585,46341` for
+   `T_trivial n=4..8`); whether some finite target is attained. General
+   `Q(T_omega)<=N/2` remains open; exact `Q(T(G_3))`, `Q(M_5)` in `[12,14]`,
+   rectangular `(3,4,4)`, `Q(M_m)` for `m>=5` and exact `R(M_3),R(M_4)`
+   remain open.
 2. `omega>2`; exact `R~(U_3)>3`; exact `Q~` of `OA±`, twisted, `K_4`-adjacent
    families; F~ multiplicity/additivity and spectral status outside `T_lq`;
    exotic universal spectral points and whether `M(T)` determines all
-   universal spectral points/asymptotic restriction.
+   universal spectral points/asymptotic restriction; determination/equality
+   `M(T_trivial)=M(T_pauli)`, `M(OA_plus)=M(OA_minus)`, `M(Y_3)=M(U_3)`,
+   `M(Delta_4)=M(M_2)` (conditional iff `omega>2`).
 3. General-N fiber rigidity and layout-invariant causal costs for cellular
-   automata; nonlinear matched-spectrum separations beyond finite caps; any
-   unconditional geometric-price separator for a balanced matched-B pair.
+   automata (layout-minimized `rho_circ` separation 1 vs floor((n-1)/3);
+   shared-layout gap is 0 or 1); nonlinear matched-spectrum separations beyond
+   finite caps; whether exact intrinsic causal costs are layout-independent;
+   any unconditional geometric-price separator for a balanced matched-B pair.
 4. Source Euclidean `P_E` value/ordinary-sum threshold (`d=2..24`);
    higher-dimensional Conjecture F under weaker hypotheses; priority/novelty
-   of all constructions bounded to fetched sources.
+   of all constructions bounded to fetched sources; open characteristics
+   (`char 2`, arbitrary finite fields/cocycles) and formal Lean/line-by-line
+   review of long symbolic case arguments.
 
 ---
 
@@ -1023,29 +1330,31 @@ used. No priority or completed-theory claim is made.*
 
 ## Appendix B. Exact tables and certificates
 
-### B.1 Coherent target thresholds and quadratic Pauli obstructions
+### B.1 Coherent target thresholds, crossing and quadratic bounds
 
-`target_n = min{r in Z_{>0}: 16^n r^3 > 729^n}`; the column
-`U_n = Q(M_{2^n}) <= 2^{n-1}(2^n+1)-1` is the exact quadratic
-duplicate-output upper bound from Theorem 4.1.
+`target_n = min{r in Z_{>0}: 16^n r^3 > 729^n}`;
+`C_n = r_max(4^n) = floor((1+sqrt(1+8*16^n))/4)` is the crossing-cut
+Sylvester upper bound; `U_n = Q(M_{2^n}) <= 2^{n-1}(2^n+1)-1` is the
+quadratic duplicate-output upper bound; `T_upper=min(4^n-1,C_n)`.
 
-| n | N=4^n | target_n | U_n | status for T_pauli |
-|---:|---:|---:|---:|---|
-| 1 | 4 | 4 | 2 | impossible (also exact Q=2) |
-| 2 | 16 | 13 | 9 | impossible |
-| 3 | 64 | 46 | 35 | impossible |
-| 4 | 256 | 163 | 135 | impossible |
-| 5 | 1024 | 582 | 527 | impossible |
-| 6 | 4096 | 2076 | 2079 | open (2076 < 2079) |
-| 7 | 16384 | 7415 | 8255 | open |
-| 8 | 65536 | 26483 | 32895 | open |
+| n | N=4^n | target_n | C_n | T_upper | status T_trivial | U_n | status T_pauli |
+|---:|---:|---:|---:|---:|---|---:|---|
+| 1 | 4 | 4 | 3 | 3 | impossible (Q=2 exact) | 2 | impossible |
+| 2 | 16 | 13 | 11 | 11 | impossible | 9 | impossible |
+| 3 | 64 | 46 | 45 | 45 | impossible | 35 | impossible |
+| 4 | 256 | 163 | 181 | 181 | open | 135 | impossible |
+| 5 | 1024 | 582 | 724 | 724 | open | 527 | impossible |
+| 6 | 4096 | 2076 | 2896 | 2896 | open | 2079 | open |
+| 7 | 16384 | 7415 | 11585 | 11585 | open | 8255 | open |
+| 8 | 65536 | 26483 | 46341 | 46341 | open | 32895 | open |
 
-The old contraction/geometric-rank bound `3*4^{n-1}` (12 at n=2) is
-strictly weaker for n>=3; the current unconditional quadratic bound above
-supersedes it for Pauli obstructions while the historical `<=12` n=2
-certificate remains valid. For `T_trivial`, the crossing-cut rank bound is
-`4^n-1` (target n=1 obstructed; n>=2 open), with certified lower bounds
-`Q(T_trivial^{x2}) >= 6`, `Q(T_trivial^{x3}) >= 16`.
+The historical `[6,16]`/`[6,12]`/`[6,14]`/`[6,15]` n=2 bounds remain valid
+weaker bounds; current unconditional intervals are
+`Q(T_trivial^{x2}) in [6,11]`, `Q(T_pauli^{x2}) in [6,9]`, and certified
+lower bounds `2,6,16,36,96` for `T_trivial` and `2,6,12,36,72` for
+`T_pauli` at n=1..5 (as recorded; higher n lower bounds from tensor
+products are in R18CN6-09). The old contraction bound `3*4^{n-1}` is
+strictly weaker for n>=3; the `<=12` n=2 certificate remains valid.
 
 ### B.2 Exact matrix-multiplication/quadratic ledger
 
@@ -1130,8 +1439,11 @@ certain cyclic relabelings, as recorded in `heterodox3`.)
 | `round18_heterodox` | 22/22 | 13 confirmed, 7 qualified, 2 reframed, 1 counterexample |
 | `round18_heterodox2` | 13/13 | 14 confirmed, 6 qualified, 1 refuted, 1 open |
 | `round18_heterodox3` | 12/12 | 18 confirmed, 8 qualified, 4 reframed, 3 refuted |
+| `round18_heterodox4` | 12/12 | 17 claims; post-audit residual remediation verified, historical findings preserved |
+| `round18_manuscript_audit` | 17/17 | 20-entry verdict ledger (10 confirmed/10 qualified), 17 discrepancies, 15 claims |
+| `round18_source_novelty` | 15/15 | 17 novelty verdicts, 12 version/theorem clashes; bounded primary provenance |
 
 All exact certificate files are deterministic JSON with canonical SHA-256
-manifests; the current `tools/verify_manifests.py` counts 174 Round-18
-manifest hashes at the pre-wave-4 snapshot (to be refreshed after the
-authorized wave-4/5/6 integration and final reproduction run).
+manifests; the current `tools/verify_manifests.py` count is updated in
+`STATUS.md` after the final integrated reproduction run (the pre-wave-4
+snapshot had 174 Round-18 hashes).

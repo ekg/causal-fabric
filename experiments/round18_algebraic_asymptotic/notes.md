@@ -652,3 +652,9 @@ Bounded exact computations are finite certificates only; every asymptotic
 claim is either proved symbolically from exact statements in these notes or
 cited with exact version/theorem label, and every moment/omega item is marked
 conditional or open.
+
+---
+
+## Post-audit correction (coordinator, after round18_algebraic_restriction)
+
+For the non-flat matched pair m0,m1, PT ranks 14 vs12 prove non-LU, but the claimed non-GL/incomparability via balanced 1-uniform rigidity is withdrawn because that lemma is refuted by GHZ_3/GHZ_4 stabilizers (R18AR-04). Non-GL/incomparability for this non-group pair remain open.

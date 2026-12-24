@@ -611,3 +611,9 @@ transpose ranks, a `729`-point slice box scan and 28-point rational entropy
 grid.  Owned files: `__init__.py`, `core.py`, `sections.py`, `run_all.py`,
 `notes.md`, `claims.tsv`, `manifest.json`, `data/results.json`; test file
 `tests/test_round18_moment_asymptotic.py`.
+
+---
+
+## Post-audit correction (coordinator, after round18_algebraic_restriction)
+
+The balanced 1-uniform rigidity lemma is **refuted** by GHZ_3/GHZ_4 nonunitary stabilizers (R18AR-04). PT rank is LU-only; non-GL of T_trivial/T_pauli follows from R18AR-06/08 determinant GL invariant and full-rank singleton rigidity.

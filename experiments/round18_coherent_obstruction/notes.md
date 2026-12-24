@@ -731,3 +731,9 @@ exact version/URL/theorem number.
    spectrum of tensors*, J. Reine Angew. Math. 384 (1988) 102–152;
    V. Strassen, *Degeneration and complexity of bilinear maps*, J. Reine
    Angew. Math. 413 (1991) 127–180; original articles not fetched.
+
+---
+
+## Post-audit correction (coordinator, after round18_algebraic_restriction)
+
+The balanced 1-uniform rigidity lemma is **refuted** (R18AR-04). PT rank 4 vs16 gives non-LU; non-GL/incomparability follows from R18AR-06/08 determinant GL invariant and full-rank singleton rigidity.

@@ -580,3 +580,9 @@ Deterministic (`sort_keys=True`, `indent=2`, trailing newline), 22 checks
 byte counts in `manifest.json`.  Owned files: `__init__.py`, `core.py`,
 `sections.py`, `run_all.py`, `notes.md`, `claims.tsv`, `manifest.json`,
 `data/results.json`; tests `tests/test_round18_moment_spectral.py`.
+
+---
+
+## Post-audit correction (coordinator, after round18_algebraic_restriction)
+
+The balanced 1-uniform rigidity lemma in Section 9 is **refuted** by GHZ_3/GHZ_4 nonunitary stabilizers (R18AR-04). PT ranks remain exact LU invariants and not GL invariants; non-GL of T_trivial/T_pauli uses R18AR-06/08 determinant and full-rank singleton rigidity.

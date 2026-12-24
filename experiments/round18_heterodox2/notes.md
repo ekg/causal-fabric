@@ -651,3 +651,9 @@ Owned files: `__init__.py`, `core.py`, `sections.py`, `run_all.py`, `notes.md`,
 6. No priority or novelty over CVZ, KMZ20, Strassen, Landsberg or committed
    sibling lanes is claimed; the load-bearing mechanisms audited are prior or
    classical.
+
+---
+
+## Post-audit correction (coordinator, after round18_algebraic_restriction)
+
+The restated balanced 1-uniform rigidity lemma is **refuted** by GHZ_3/GHZ_4 nonunitary stabilizers (R18AR-04). PT non-GL witness 4->16 remains valid; matched-pair non-GL uses R18AR-06/08.

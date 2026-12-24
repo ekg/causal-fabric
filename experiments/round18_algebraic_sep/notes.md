@@ -714,3 +714,9 @@ Bounded exact computations are finite certificates only; every asymptotic claim
 is either proved symbolically in these notes or cited with exact version/theorem
 number, and every Kleinberg-dependent bound is explicitly conditional on the
 cited external theorem.
+
+---
+
+## Post-audit correction (coordinator, after round18_algebraic_restriction)
+
+The balanced 1-uniform rigidity lemma used in Sections 5/7 is **false**: GHZ_3 and GHZ_4 are balanced yet have invertible nonunitary local stabilizers diag(1,2), diag(1,1/2), I (R18AR-04). PT rank remains a valid LU invariant, so the 11 differing-PT pairs are non-LU; their non-GL and single-copy restriction-incomparability are now proved by the slice-space determinant GL invariant (R18AR-06) plus full-rank singleton rigidity (R18AR-08), not by balanced rigidity.

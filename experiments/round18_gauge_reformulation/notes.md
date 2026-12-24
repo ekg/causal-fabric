@@ -498,3 +498,9 @@ Runner writes deterministic `data/results.json` and `manifest.json`
 `manifest.json`. Owned files: `__init__.py`, `core.py`, `sections.py`,
 `run_all.py`, `notes.md`, `claims.tsv`, `manifest.json`, `data/results.json`;
 tests `tests/test_round18_gauge_reformulation.py`.
+
+---
+
+## Post-audit correction (coordinator, after round18_algebraic_restriction)
+
+The balanced 1-uniform rigidity lemma in Section 7 is **refuted**: GHZ_3/GHZ_4 have invertible nonunitary local stabilizers (R18AR-04). Use R18AR-06 determinant factor pattern and R18AR-08 full-rank singleton rigidity for non-GL/incomparability of specific matched pairs; PT rank remains LU-only and not GL-invariant.

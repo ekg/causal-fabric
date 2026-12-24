@@ -1,0 +1,56 @@
+{
+  "check_count": 10,
+  "claim_count": 14,
+  "command": "python3 -m experiments.round18_coherent_group_algebra.run_all",
+  "evidence_type": "exact integer/Fraction tensor, box, Fourier-characterization, group-algebra, cut-Gram and analytic-bias certificates; symbolic proof of the new Q(T_trivial^{tensor n}) <= 4^n - 2 theorem and of the contraction asymptotic no-go; cited primary theorems with exact versions/URLs/theorem numbers",
+  "lane": "round18_coherent_group_algebra",
+  "notes": "New theorem: Q(T_trivial^{tensor n}) <= 4^n - 2 for all n>=1 over fields of char != 2 (proved by a Fourier-domain characterization and rank/support analysis), reproving Q(T_trivial)=2 in-lane and improving [6,15] to [6,14] at n=2.  Contraction asymptotic no-go: lim_n Q(M_{2^n})^{1/n} = Q~(M_2) = 4 (WZ Theorem 4.22), so the duplicate-output contraction route provably cannot improve the asymptotic upper endpoint 4.  Analytic-rank n=1 biases exceed D at p=3,5 for both twists.  Exact Q~ remains open in [(729/16)^{1/3}, 4].",
+  "notes_file": "notes.md",
+  "owner": "round18-coherent-group-algebra",
+  "parameters": {
+    "caps": {
+      "analytic_rank_primes": [
+        3,
+        5
+      ],
+      "analytic_rank_trivial_pairs_max": 390625,
+      "character_support_grid_D": [
+        4,
+        8
+      ],
+      "character_support_grid_coefficients_per_term": 8,
+      "cocycle_triples_n2": 4096,
+      "cut_gram_matrix_side_max": 64,
+      "cut_gram_n": 1,
+      "fourier_characterization_witness_n_max": 2,
+      "minor_identity_grid_instances_per_D": 3136,
+      "n1_box_enumeration_per_basis": 65536,
+      "n1_structured_basis_enumerations": 8,
+      "pauli_algebra_n_max": 2,
+      "pauli_products_n2": 256,
+      "psi_rank_matrix_dimension_max": 36,
+      "target_table_n_max": 8,
+      "tensor_power_support_n_max": 3
+    },
+    "exact_arithmetic": "Python int and fractions.Fraction over Q; GF(2)/F_p labels; exact Gaussian-integer pairs for character-combination grid checks; no floating point, no RNG, no clock, no third-party library, no sibling-lane import",
+    "field": "Exact finite certificates over Q (int / Fraction) and GF(2)/F_p labels; the Fourier-domain characterization and the new D-2 bound are proved over every field of characteristic != 2; the twisted algebra M_{2^n}(C) contraction is over Q/C (char != 2); analytic rank uses finite fields F_p for odd primes p in {3,5}.",
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "prefix": "R18CGA-",
+  "results_bytes": 74186,
+  "results_file": "data/results.json",
+  "results_sha256": "4706d33ad47caf1dd3ac5ee5f2a266bbd272bc7e838f6f07d0c32afe8a77d555",
+  "round": 18,
+  "source_sha256": {
+    "experiments/round18_coherent_group_algebra/__init__.py": "0c0260ac58ee7fedff3fc1f65c24d3fa70205f18368c598ed0340e842de03da2",
+    "experiments/round18_coherent_group_algebra/claims.tsv": "3a4f619fa673bd380ea54f95da7f99083326651804a612abf46f222a196a8f15",
+    "experiments/round18_coherent_group_algebra/core.py": "ca5ff80aae083022aeefae1174e9b25882787fadd89fb5e63bb112313596ceac",
+    "experiments/round18_coherent_group_algebra/notes.md": "2522c4f5a393754cca3699f8421e0d18e4975b6dcf9e0a41e2d9d5e0f0304711",
+    "experiments/round18_coherent_group_algebra/run_all.py": "9cf529780e821c7afacdbf282ef5edc97ac682c4a72ccd761bccf8adc4e3acc7",
+    "experiments/round18_coherent_group_algebra/sections.py": "57463a7b7e9519f6e6b8d09921e995f0270ca8a010b9f16f9b2502cfc2022b67",
+    "tests/test_round18_coherent_group_algebra.py": "7f3c4eec04a0e0c944669fea7e3d6ee20442fb22ff35ddaf47dcecd3346dff7f"
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_coherent_group_algebra.py"
+}

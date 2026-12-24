@@ -159,11 +159,17 @@ of every research wave. Key verified advances:
 | `round18_ca_bridge_audit` | 41/41 pass | 23 claims | 14 confirmed, 8 qualified, 1 refuted |
 | `round18_coherent_audit` | 14/14 pass | 26 entries | 16 confirmed, 8 qualified, 1 refuted, 1 open |
 | `round18_heterodox` | 22/22 pass | 23 verdicts | 13 confirmed, 7 qualified, 2 reframed, 1 counterexample, 0 target refuted |
-| `round18_heterodox2` | 13/13 pass | 22 entries | 14 confirmed, 6 qualified, 1 refuted (R18COMP-18 OA balance), 1 open |
+| `round18_heterodox2` | 13/13 pass | 22 entries | 10 confirmed, 1 confirmed_with_counterexample, 4 qualified, 4 reframed, 1 outdated, 2 refuted (raw ledger) |
 | `round18_heterodox3` | 12/12 pass | 33 entries | 18 confirmed, 8 qualified, 4 reframed, 3 refuted |
 | `round18_heterodox4` | 12/12 pass | 17 claims | post-audit remediation verified; historical residual findings preserved |
 | `round18_manuscript_audit` | 17/17 pass | 20 entries | 10 confirmed, 10 qualified; 17 discrepancies |
 | `round18_source_novelty` | 15/15 pass | 17 verdicts | 12 version/theorem clashes, bounded provenance |
+| `round18_source_novelty2` | 14/14 pass | 30 sources | 21 novelty verdicts, 16 version/authorship clashes; reconciliation pass |
+| `round18_heterodox5` | 16 checks | wave-9/10 residual scan | 15 discrepancies; Kron indexing bug and stale counts found; historical ledger preserved |
+| `round18_heterodox6` | 14/14 pass | 18 claims | 13 confirmed, 5 qualified, 5 refuted, 1 open; balanced-rigidity/Alt3/CA scope audit |
+| `round18_heterodox7` | 14/14 pass | 16 claims | 12 confirmed, 3 qualified, 4 refuted, 1 open; order-8/OA3/data-integrity corrections |
+| `round18_reconciliation_audit` | 19/19 pass | integrated ledger | 44 discrepancy entries; dynamic claim/manuscript/manifest reconciliation |
+| `round18_manuscript_audit` | 17/17 pass | 20 statements/30 refs | 17-entry discrepancy ledger; active checks refreshed |
 
 All audit discrepancies were reconciled in target lanes or preserved as
 historical refuted/qualified verdicts; post-audit target corrections include
@@ -296,6 +302,27 @@ manuscript (`manuscript_round18.md`) and the claim ledger.
   `Omega` claim (axis split is cheaper). `round18_ca_multirule` proved all-n
   order recurrence, exact word metric `D1(S^sP^j)=j+min(s,n-s)`, duality word
   gap, good-decimation classification up to n<=44, and intrinsic cost chains.
+
+- **Wave-13 -- Wave-16 tensor, operator and CA refinements.**
+  `round18_coherent_trivial_n2`/`round18_coherent_rank_methods`/`round18_coherent_witness4`
+  supplied exact finite brackets, exponent-2 monomial and character-rowspace
+  obstructions, exact witness re-certification and honest finite-rate cap
+  thresholds; `round18_tensor_subrank5` proved `Q(m0)=Q(m1)=Q(OA±)=3`,
+  `Q(T_sk)=Q(U3)=2`, `Q(Y3)=3`, `R=Rbar=5` for `T_sk=Alt3`,
+  `R=Rbar=20` for `D4/Q8` with `Q in {6,7}`, `R/Rbar in [4,6]` for `S_prime`
+  and tensor-square Koszul border lower `>=14`; `round18_orbit_separator`
+  proved the exact 1PS-limit oracle, conditional 3-party polytope
+  determination (`M(Y3)=M(U3)=M(S_prime)`, `M(T_sk)!=M(S_prime)`, rational
+  separators `Lambda_w(T_sk)=-1` vs `1/3`, `1/6` vs `0` on `Delta4/M2`) and
+  corrected the 2-qubit vertex counts; `round18_operatorsystems` proved
+  `stab_dim(W)` separations (10/4, 6/5, 8/11), dual identity, determinant
+  factor patterns, Amitsur-Levitzki certificates, matroid non-invariance and
+  normalized `Y3/U3` matching; `round18_group_restriction` proved exact
+  `I_d`, `R_d` (`3^8` D4/Q8 ratio), rank-pencil histograms and all-n
+  equal-copy torsion formulas; `round18_ca_composition4` proved exact word
+  metric composition/defect laws, unbounded linear `R_circ/R_tw`
+  subadditivity defects, disjoint twist/orbit layouts, `rho_m`/`Omega_m`
+  defect bounds and 2D product composition laws.
 
 - **Adversarial, source and reconciliation audits.** `round18_heterodox4`
   verified post-rejection remediation and preserved residual stale findings;

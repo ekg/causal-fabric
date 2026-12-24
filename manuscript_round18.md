@@ -1108,6 +1108,49 @@ universal spectral point is constructed; `D_4/Q_8` and order-8/16 matched
 pairs remain unseparated; `m0/m1` dual minrank on `02|13` is an open witness
 bound.
 
+**Operator-system/matrix-space invariants (`round18_operatorsystems`).**
+For a slice space `W <= Mat_{m x n}(Q)`, the infinitesimal left-right
+stabiliser dimension `stab_dim(W)=dim{(X,Y): XM+MY^T in W for all M in W}` is
+invariant under `W -> P W Q` and slice basis changes. Explicit exact
+separations on matched-profile pairs: `T_sk/S_prime` `10` vs `4`,
+`m0/m1` `6` vs `5` (cut `01|23`), and `T_trivial/T_pauli` `8` vs `11`; via
+full-rank singleton rigidity each gives non-GL and two-way single-copy
+restriction incomparability. The dual identity
+`stab_dim(W^perp)=stab_dim(W)` shows dual stabilisers add no separator.
+Slice determinants are reproduced as mixed-character products: `T_trivial`
+gives four distinct linear forms (squarefree `{1,1,1,1}`), while `T_pauli`
+gives `-q(lambda)^2` with `q=lambda_0^2-lambda_1^2-lambda_2^2+lambda_3^2`
+irreducible rank-4 quadratic (`{2,2}`); the identity `D_{PWQ^T}=det(P)det(Q^T)D`
+is certified polynomially. Amitsur-Levitzki standard polynomials give `s_4=0`
+on all 81 `{-1,0,1}^4` tuples for `Mat_2`, `s_4(E01,E12,E23,E30)=diag(1,-1,1,-1)`
+in `Mat_4`, and the alternating `S_4(W)` covariant is not left-right invariant
+on `T_trivial`. The coordinate matroid is basis-independent but not
+left-right invariant (a shear changes 4/16 rank-table entries); rank-locus
+and `minrank` monotonicity/no-go certificates are recorded. Normalized
+complete spectra confirm `Y_3/U_3` are matched (both flat `(1/3,1/3,1/3)` on
+every proper cut, rank profile `[3,3,3,3,3,3,1]`; the earlier raw-Gram
+comparison `3` vs `6` is not `B`), correcting the prior non-matched wording.
+
+**Alternating-contraction and rank-pencil separations for group/cocycle tensors (`round18_group_restriction`).**
+Across a 19-record twisted group/cocycle catalogue (orders `4,6,8,9,12,16`),
+the degree-`d` alternating contraction `I_d(T)` scales by
+`prod_p det(A_p)` under local `GL` and equals
+`d! sgn(g->g^{-1}) [prod_g lambda_g] D_T(lambda)` for `T_{G,alpha}`.
+Exact values include `I_4(C_4)=0`, `I_4(F_2^2)=192`, `I_8(D_4)=5160960`, `I_8(Q_8)=-15482880`, `I_8(Z_2Z_4 nontriv)=-5160960`, and
+`I_8(D_4 nontriv)=0`; the absolute invariant
+`R_d=det(X_{02|13})/I_d^d` separates `D_4` vs `Q_8` by `R_8` ratio
+`3^8=6561`, and its zero locus separates `Z_2Z_4 nontriv` vs `D_4 nontriv`.
+The line-pencil invariant `LP` records the exact projective similarity
+cycle-length histogram of `M_i^{-1}M_j`: it separates `D_4` vs `Q_8`
+(`[[2,20],[4,8]]` vs `[[2,4],[4,24]]`), `Z_2Z_4 nontriv` vs `D_4 nontriv`
+(`[[2,12],[4,16]]` vs `[[2,20],[4,8]]`), `A_4 nontriv` vs `Z_2Z_6 nontriv`
+(`[[2,18],[3,48]]` vs `[[2,18],[3,12],[6,36]]`, both `I_{12}=0`), and
+`C_4` vs `F_2^2` (`[[2,2],[4,4]]` vs `[[2,6]]`). Tensor powers preserve
+concise singleton rank `d^n` and give the all-`n` line-pencil formula
+`d^n(|G[p]|^n-1)/2` for prime `p`, proving equal-copy separation for all four
+pairs by torsion sizes `6 vs 2`, `4 vs 6`, `9 vs 3`, `2 vs 4`. These remain
+single-copy/equal-copy algebraic separations, not universal spectral points.
+
 **Exact subrank/rank values for small matched tensors (`round18_tensor_subrank5`).**
 Single-copy subranks: `Q(m0)=Q(m1)=3` (explicit size-3 boxes and no `<4>_4`
 via full-rank singleton rigidity), `Q(OA_plus)=Q(OA_minus)=3`,
@@ -1679,6 +1722,30 @@ open all-`n` `D_n` classification (certified `n<=44`). Full radius-one
 semigroup BFS `n<=16` and obstruction/open register O1-O8 are recorded; no
 quantum/SR/physics, `B`-from-static or `omega>2` claim is made.
 
+### 6.11 Composition defects, layout conflicts and 2D product laws (`round18_ca_composition4`)
+
+For canonical `p=S^s P_n^j`, `q=S^t P_n^k`, the radius-one word metric obeys
+`D_1(pq)=D_1(p)+D_1(q)-d_n floor((j+k)/d_n)-(|s|_n+|t|_n-|s+t|_n)`, with
+maximum additive defect `d_n+n` (even `n`) or `d_n+n-1` (odd `n`) for
+`d_n>=2` (`n`/`n-1` when `3|n`), and repeated execution
+`D_1(p^k)=(kj mod d_n)+|ks|_n` is periodic and bounded. For every
+`n=0 mod 4`, `n>=8`, `3∤n`, the fixed weight-7 product
+`P_n * phi_{n/2-1}(P_n)` has `R_circ=R_tw=1` on both factors but
+`R_circ=R_tw` equal to `n/4+1` (`8|n`) or `n/4+2` (`n=4 mod 8`), giving an
+unbounded linear subadditivity defect `n/4-1` or `n/4` and a weight-7 mask
+with intrinsic radius `Theta(n)`. For odd `n>=7`, `3∤n`, `p=S^{(n-1)/2}P_n`
+has twist-optimal decimations exactly `{1,n-1}` while every circular-radius
+argmin lies outside this set, so twist and orbit-optimal layouts are
+provably disjoint (communication optima `Omega_tw=3n` vs
+`Omega_circ=n(2R_circ+1)`). Exact layout-wise maximum defects are `n` (even)
+or `n-1` (odd) for `rho_m`, and `2n(n+1)`/`2n^2` for `Omega_m`;
+`R_circ<=floor(n/2)-2` is sharp for `4|n` by `S*S^{n/2-1}=S^{n/2}`.
+Reachable-layout tradeoffs and 2D product laws
+`Vol_aut(P_m x P_n)=9`, `Vol_aut(Q_m x Q_n)=(2k_m+1)(2k_n+1)`,
+`Omega_min(a)+Omega_min(b)-Omega_min(ab)=2N(delta_u+delta_v+1)>=2N`, and
+linear-regime defect `2N` on every split are certified for the declared
+families; the exact non-monomial `R_tw` maximum and general `D_n` remain open.
+
 ---
 
 ## 7. Heterodox critique, audits, and scope
@@ -1737,8 +1804,8 @@ discrepancies, which are reconciled in the final snapshot. `round18_moment_asymp
 `round18_spectral_exotic2`, `round18_ca_general`, `round18_mm_rank_sandwich`,
 `round18_mm_decouple`, `round18_coherent_n2_exact`, `round18_coherent_n6`,
 `round18_coherent_group_algebra` and `round18_ca_general` are integrated with
-independent runners/tests; wave-7 `heterodox5`, `source_novelty2`,
-`coherent_frontier2`, `spectral_moment3`, `ca_process2`, `mm_frontier2` are
+independent runners/tests; wave-7 `round18_heterodox5`, `round18_source_novelty2`,
+`round18_coherent_frontier2`, `round18_spectral_moment3`, `round18_ca_process2`, `round18_mm_frontier2` are
 audited in the final snapshot. Historical refuted/qualified verdicts are
 retained in audit lanes; target lanes were corrected post-audit (coherent
 construction Theorem 1/2 honesty, GF(4) OA values, CA identity/n>=5/n=4/layout
@@ -1896,26 +1963,50 @@ used. No priority or completed-theory claim is made.*
 
 ## Appendix A. Exact certificate/audit map
 
-- `round18_q2_proof` (10/10 checks), `round18_q2_adv` (10/10),
-  `round18_q2_audit` (10/10; 14 claims): `Q(T_pauli)=2`.
-- `round18_mm_connection` (22/22), `round18_mm_audit` (24/24): `Q(M_2)=2`,
-  `R=Rbar=7`, `Q~=4`, `R~=2^omega`, novelty refuted.
-- `round18_coherent_obstruction` (10/10), `round18_coherent_algebra`
-  (audited), `round18_coherent_trivial_n2` (10/10),
-  `round18_coherent_construction` (10/10 post-audit),
-  `round18_coherent_audit` (14/14): targets, quadratic bound, boxes,
-  refuted forward lemma and open Theorem 2.
-- `round18_algebraic_sep` (11/11), `round18_gauge_reformulation` (20/20),
-  `round18_moment_spectral` (22/22): group-basis/algebra/moment results.
-- `round18_geometry_compression` (41/41), `round18_geometry_monotones`
-  (9/9 post-GF4 correction), `round18_spectral_frontier` (14/14),
-  `round18_operator_matroids` (8/8): corrected catalogues, no-gos,
-  `maxrank/ncrank`, matched `T_sk/S_prime` separation.
-- `round18_ca_spacetime` (10/10), `round18_ca_nonlinear` (13/13),
-  `round18_ca_bridge` (checks all pass; post-audit corrections): exact
-  causal-resource theorems and audit-repaired reversible/layout/hypothesis
-  statements.
-- `round18_heterodox{,2,3}` and `round18_wave1/2/3_audit`: preserved
+- **Pauli and matrix multiplication:** `round18_q2_proof`, `round18_q2_adv`,
+  `round18_q2_audit` establish `Q(T_pauli)=2`; `round18_mm_connection`,
+  `round18_mm_audit`, `round18_mm_rank_sandwich`, `round18_mm_frontier2`,
+  `round18_mm_higher`, `round18_mm_border3`, `round18_mm_decouple`,
+  `round18_mm_asymptotic2` give `Q(M_2)=2`, `R=Rbar=7`, `Q~=4`,
+  `R~=2^omega`, rank/border windows, exact `Q(M_{3,4,4})=8` and
+  `Q(M_{m,3,m})=2m`, Wedderburn endpoints and conditional `omega>2` chains.
+- **Coherent frontier:** `round18_coherent_obstruction`,
+  `round18_coherent_algebra`, `round18_coherent_trivial_n2`,
+  `round18_coherent_construction` (post-audit), `round18_coherent_audit`,
+  `round18_coherent_n6`, `round18_coherent_group_algebra`,
+  `round18_coherent_n2_exact`, `round18_coherent_frontier2`,
+  `round18_coherent_structured`, `round18_coherent_rank_methods`,
+  `round18_coherent_target_n4`, `round18_coherent_asymptotic3`,
+  `round18_coherent_witness4`: targets, crossing/quadratic/Fourier bounds,
+  brackets, obstructions, exact finite-rate thresholds and open ledger.
+- **Algebraic, group, operator and moment separation:**
+  `round18_algebraic_sep`, `round18_gauge_reformulation`,
+  `round18_moment_spectral`, `round18_algebraic_restriction`,
+  `round18_algebraic_asymptotic_sep`, `round18_algebraic_asymptotic`,
+  `round18_group_cocycle2`, `round18_group_restriction`,
+  `round18_operator_algebra3`, `round18_operator_dual4`,
+  `round18_operator_matroids`, `round18_operatorsystems`,
+  `round18_tensor_subrank5`, `round18_orbit_separator`,
+  `round18_geometry_compression`, `round18_geometry_monotones`,
+  `round18_spectral_frontier`, `round18_spectral_monotones2`,
+  `round18_monotone_frontier4`, `round18_spectral_exotic2`,
+  `round18_spectral_moment3`, `round18_spectral_support2`,
+  `round18_moment_asymptotic`: profiles, invariants, polytope/separator
+  determinations and exact no-gos.
+- **Cellular spacetime and causal bridges:** `round18_ca_spacetime`,
+  `round18_ca_nonlinear`, `round18_ca_bridge`, `round18_ca_general`,
+  `round18_ca_analytic`, `round18_ca_intrinsic2`, `round18_ca_process2`,
+  `round18_ca_memory3`, `round18_ca_nonlinear3`, `round18_ca_2d`,
+  `round18_ca_multirule`, `round18_ca_composition4`: Rule-150 and general
+  cyclic costs, nonlinear/transducer memory, layout invariants, 2D cone
+  transfer and composition-defect laws.
+- **Independent audits:** `round18_q2_audit`, `round18_mm_audit`,
+  `round18_coherent_audit`, `round18_ca_bridge_audit`,
+  `round18_wave1_audit`, `round18_wave2_audit`, `round18_wave3_audit`,
+  `round18_heterodox`, `round18_heterodox2`, `round18_heterodox3`,
+  `round18_heterodox4`, `round18_heterodox5`, `round18_heterodox6`,
+  `round18_heterodox7`, `round18_source_novelty`, `round18_source_novelty2`,
+  `round18_manuscript_audit`, `round18_reconciliation_audit`: preserved
   confirmed/qualified/refuted/open ledgers and remediation record.
 
 ---
@@ -1990,6 +2081,18 @@ algebra `Mat_4`. The matched all-cuts-flat `T_sk/S_prime` pair in
 polynomials `(L-2)^3` singleton, `L^6(L-2)^3` pair, `L^26(L-6)` full, with
 `maxrank(T_sk)=2 < 3=maxrank(S_prime)` and `ncrank=3` on both.
 
+Exact additional group/cocycle and operator invariants
+(`round18_group_restriction`, `round18_operatorsystems`; `d=4/8` values):
+
+| invariant | values / separation |
+|---|---|
+| `I_4` | `C_4=0`, `F_2^2=192`, `T_alt=-192`, `OA_+=96`, `OA_-=48`, `K_4=288` |
+| `I_8` | `D_4=5160960`, `Q_8=-15482880`, `Z_2Z_4 nontriv=-5160960`, `D_4 nontriv=0` |
+| `R_8` ratio | `D_4/Q_8=3^8=6561`; zero vs nonzero separates `D_4 nontriv`/`Z_2Z_4 nontriv` |
+| `LP` histograms | `D_4 [[2,20],[4,8]]` vs `Q_8 [[2,4],[4,24]]`; `Z_2Z_4 nontriv [[2,12],[4,16]]` vs `D_4 nontriv [[2,20],[4,8]]`; `A_4 nontriv [[2,18],[3,48]]` vs `Z_2Z_6 nontriv [[2,18],[3,12],[6,36]]`; `C_4 [[2,2],[4,4]]` vs `F_2^2 [[2,6]]` |
+| `stab_dim(W)` | `T_sk 10` vs `S_prime 4`; `m0 6` vs `m1 5`; `T_trivial 8` vs `T_pauli 11` |
+| all-`n` `LP` prime-`p` count | `d^n(|G[p]|^n-1)/2`; torsion pairs `6 vs 2`, `4 vs 6`, `9 vs 3`, `2 vs 4` |
+
 ### B.4 Rule-150/cyclic CA exact separation values
 
 For `n>=5`, `3∤n`, `P_n=1+S+S^{-1}`, `Q_n=P_n^{-1}=D_k(S^3)` with
@@ -2017,6 +2120,18 @@ at `n in {5,8,16,32,64}`. The layout-robust cyclic support distance is
 `1 vs floor((n-1)/3)` and differs from the standard radius for n>=5 under
 certain cyclic relabelings, as recorded in `heterodox3`.)
 
+Composition and layout defects (`round18_ca_composition4`): for canonical
+`p=S^s P_n^j`, `q=S^t P_n^k`,
+`D_1(pq)=D_1(p)+D_1(q)-d_n floor((j+k)/d_n)-(|s|_n+|t|_n-|s+t|_n)`, with
+maximum additive defect `d_n+n` (even `n`) or `d_n+n-1` (odd `n`) for
+`d_n>=2`; the weight-7 product `P_n * phi_{n/2-1}(P_n)` on `4|n, n>=8, 3∤n`
+has `R_circ=R_tw=1` on both factors and `n/4+1` (`8|n`) or `n/4+2`
+(`n=4 mod 8`) on the product, giving linear defect `n/4-1`/`n/4`; the twist/orbit
+layout sets are disjoint for `p=S^{(n-1)/2}P_n` (`n` odd `>=7`, `3∤n`);
+exact layout-wise `rho_m` defect maxima are `n` (even) or `n-1` (odd), and
+`Omega_m` maxima `2n(n+1)`/`2n^2`; `R_circ<=floor(n/2)-2` is sharp for `4|n`;
+2D product law `Omega_min(a)+Omega_min(b)-Omega_min(ab)=2N(delta_u+delta_v+1)`.
+
 ### B.5 Audit verdict ledger
 
 | lane | checks | verdict summary |
@@ -2029,11 +2144,16 @@ certain cyclic relabelings, as recorded in `heterodox3`.)
 | `round18_wave2_audit` | 19/19 | 24 confirmed, 14 qualified, 3 refuted, 0 open |
 | `round18_wave3_audit` | 17/17 | 34 confirmed, 22 qualified, 5 refuted, 4 open |
 | `round18_heterodox` | 22/22 | 13 confirmed, 7 qualified, 2 reframed, 1 counterexample |
-| `round18_heterodox2` | 13/13 | 14 confirmed, 6 qualified, 1 refuted, 1 open |
+| `round18_heterodox2` | 13/13 | 10 confirmed + 1 counterexample, 4 qualified, 4 reframed, 1 outdated, 2 refuted (raw ledger) |
 | `round18_heterodox3` | 12/12 | 18 confirmed, 8 qualified, 4 reframed, 3 refuted |
 | `round18_heterodox4` | 12/12 | 17 claims; post-audit residual remediation verified, historical findings preserved |
 | `round18_manuscript_audit` | 17/17 | 20-entry verdict ledger (10 confirmed/10 qualified), 17 discrepancies, 15 claims |
 | `round18_source_novelty` | 15/15 | 17 novelty verdicts, 12 version/theorem clashes; bounded primary provenance |
+| `round18_source_novelty2` | 14/14 | 30 sources, 21 novelty verdicts, 16 version/authorship clashes; reconciliation checks pass |
+| `round18_heterodox5` | 16 checks | 15 discrepancies; Kron indexing bug and stale counts found; historical ledger preserved |
+| `round18_heterodox6` | 14/14 | 13 confirmed, 5 qualified, 5 refuted, 1 open; balanced-rigidity/Alt3/CA scope audit |
+| `round18_heterodox7` | 14/14 | 12 confirmed, 3 qualified, 4 refuted, 1 open; order-8/OA3/data-integrity corrections |
+| `round18_reconciliation_audit` | 19/19 | 44 discrepancy entries; claim/manuscript/manifest/recomputation reconciliation |
 
 All exact certificate files are deterministic JSON with canonical SHA-256
 manifests; the current `tools/verify_manifests.py` snapshot verifies 480

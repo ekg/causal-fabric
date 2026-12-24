@@ -1,0 +1,8105 @@
+{
+  "axiom_audit": {
+    "LP": {
+      "S1_normalization": {
+        "counterexample": {
+          "1": {
+            "all_slices_invertible": true,
+            "num_rank1_lines": 1,
+            "slice_matrix_ranks": [
+              1
+            ]
+          },
+          "2": {
+            "all_slices_invertible": false,
+            "num_rank1_lines": 2,
+            "slice_matrix_ranks": [
+              1,
+              1
+            ]
+          },
+          "3": {
+            "all_slices_invertible": false,
+            "num_rank1_lines": 3,
+            "slice_matrix_ranks": [
+              1,
+              1,
+              1
+            ]
+          },
+          "4": {
+            "all_slices_invertible": false,
+            "num_rank1_lines": 4,
+            "slice_matrix_ranks": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "detail": "unit tensors <r>_4 with r>=2 have rank-1 line slices E_jj of rank 1 < r, so invertible-slice hypothesis fails",
+        "status": "undefined"
+      },
+      "S2_S3_S4": "not real-valued/undefined; multiset invariant defined only on an open stratum",
+      "separates_groups": "yes: C4 histogram [(2, 2), (4, 4)] vs F2^2 [(2, 6)]",
+      "verdict": "domain no-go; not a scalar spectral point"
+    },
+    "R_d": {
+      "S1_normalization": {
+        "counterexample": {
+          "1": {
+            "ambient_crossing_dim_sq": 1,
+            "crossing_rank": 1,
+            "determinant_defined": true
+          },
+          "2": {
+            "ambient_crossing_dim_sq": 4,
+            "crossing_rank": 2,
+            "determinant_defined": false
+          },
+          "3": {
+            "ambient_crossing_dim_sq": 9,
+            "crossing_rank": 3,
+            "determinant_defined": false
+          },
+          "4": {
+            "ambient_crossing_dim_sq": 16,
+            "crossing_rank": 4,
+            "determinant_defined": false
+          }
+        },
+        "detail": "crossing flattening determinant is zero for every <r>_4 with r>=2 (rank r < r^2); R_d is defined only at r=1",
+        "status": "undefined"
+      },
+      "S2_S3_S4": "undefined on unit tensors; domain no-go",
+      "verdict": "cannot be a universal spectral point"
+    },
+    "alternating_contraction_I_4": {
+      "S1_normalization": {
+        "counterexample": {
+          "1": {
+            "I_4_fixed_format4": "0",
+            "I_r_natural_format_r4": "1",
+            "required_normalization_value": 1
+          },
+          "2": {
+            "I_4_fixed_format4": "0",
+            "I_r_natural_format_r4": "2",
+            "required_normalization_value": 2
+          },
+          "3": {
+            "I_4_fixed_format4": "0",
+            "I_r_natural_format_r4": "6",
+            "required_normalization_value": 3
+          },
+          "4": {
+            "I_4_fixed_format4": "24",
+            "I_r_natural_format_r4": "24",
+            "required_normalization_value": 4
+          }
+        },
+        "detail": "fixed format 4^4 values on <r>_4 r=1,2,3,4 are 0,0,0,24 vs required 1,2,3,4; natural format r^4 values are r! = 1,2,6,24 vs r",
+        "status": "fail"
+      },
+      "S2_monotonicity": {
+        "counterexample": {
+          "I_base": "24",
+          "I_scaled": "48"
+        },
+        "detail": "invertible restriction S=(diag(2,1,1,1) tensor I^3)T of T=<4>_4 has I_4=48 > 24=I_4(T)",
+        "status": "fail"
+      },
+      "S3_multiplicativity": {
+        "counterexample": {
+          "I4_factor_embedded_2": "0",
+          "I4_of_product_2x2_equals_I4_of_4": "24"
+        },
+        "detail": "<2>_4 (x) <2>_4 = <4>_4 gives I_4 factor 0 times 0 != 24",
+        "status": "fail"
+      },
+      "S4_additivity": {
+        "counterexample": {
+          "I4_of_2plus2_equals_I4_of_4": "24",
+          "I4_of_each_2_summand": "0"
+        },
+        "detail": "<2>_4 (+) <2>_4 = <4>_4 gives I_4 0+0 != 24",
+        "status": "fail"
+      },
+      "verdict": "not_a_spectral_point_fails_all_four"
+    },
+    "dual_maxrank": {
+      "S1_normalization": {
+        "counterexample": {
+          "diag_space_dim": 1,
+          "dual_dim": 0,
+          "dual_maxrank": 0,
+          "dual_maxrank_witness": null,
+          "maxrank": 1,
+          "maxrank_structural_upper": 1,
+          "maxrank_witness": "identity rank 1",
+          "minrank_grid": 1,
+          "stab_dim": 2
+        },
+        "detail": "on <1>_4 diagonal space in Mat_1 dual maxrank is 0 != 1; on r=2,3,4 equals r",
+        "status": "fail"
+      },
+      "S2_monotonicity": {
+        "counterexample": {
+          "S_terms": [
+            "|110>"
+          ],
+          "T_terms": [
+            "|000>",
+            "|110>"
+          ],
+          "W_S_dim": 1,
+          "W_T_dim": 2,
+          "dual_maxrank_S": 2,
+          "dual_maxrank_T": 1,
+          "dual_maxrank_upper_S": 2,
+          "dual_maxrank_upper_T": 1
+        },
+        "detail": "anti-monotone under restriction: T=|000>+|110> dual maxrank 1, restriction S=|110> dual maxrank 2",
+        "status": "fail"
+      },
+      "S3_multiplicativity": {
+        "counterexample": {
+          "dual_maxrank_W_prod": 4,
+          "in_perp": true,
+          "permutation_witness_in_Wprod_perp": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        "detail": "W_row^perp maxrank 1 times W_col^perp maxrank 1 differs from (W_prod)^perp maxrank 4",
+        "status": "fail"
+      },
+      "S4_additivity": {
+        "detail": "block-diagonal dual of direct sum adds maxrank on the tested spaces",
+        "status": "pass_on_witness"
+      },
+      "verdict": "not_a_spectral_point_fails_S1_S2_S3"
+    },
+    "maxrank": {
+      "S1_normalization": {
+        "detail": "on diagonal slice spaces of <r>_4 values r=1,2,3,4 equal r",
+        "status": "pass"
+      },
+      "S2_monotonicity": {
+        "detail": "under restriction W(S)<=A W(T) B every rank(AMB)<=rank(M), so maxrank nonincreasing in the source",
+        "status": "pass"
+      },
+      "S3_multiplicativity": {
+        "counterexample": {
+          "W_col": 1,
+          "W_prod": 2,
+          "W_row": 1
+        },
+        "detail": "W_row maxrank 1 times W_col maxrank 1 gives W_prod maxrank 2",
+        "status": "fail"
+      },
+      "S4_additivity": {
+        "detail": "block-diagonal direct sum; W_row+W_col maxrank 2 = 1+1",
+        "status": "pass"
+      },
+      "verdict": "not_a_spectral_point_fails_S3"
+    },
+    "ncrank": {
+      "S1_normalization": {
+        "detail": "diagonal slice space in Mat_r has ncrank r (blow-up upper r and maxrank r)",
+        "status": "pass"
+      },
+      "S2_monotonicity": {
+        "detail": "rank((A tensor I)(W tensor Mat_d)(B tensor I)) <= rank(W tensor Mat_d) implies ncrank(A W B)<=ncrank(W)",
+        "status": "pass"
+      },
+      "S3_multiplicativity": {
+        "counterexample": {
+          "blowup_d2_rank_W_prod": 4,
+          "ncrank_W_col": 1,
+          "ncrank_W_prod": 2,
+          "ncrank_W_row": 1
+        },
+        "detail": "ncrank(W_row)=ncrank(W_col)=1, ncrank(W_prod)=2",
+        "status": "fail"
+      },
+      "S4_additivity": {
+        "detail": "block diag W_sum blow-up ranks add; exact witness values 1+1",
+        "status": "pass_on_witness"
+      },
+      "verdict": "not_a_spectral_point_fails_S3"
+    },
+    "slice_determinant": {
+      "T_triv_vs_T_pauli": {
+        "pauli_irreducible_factor_count": 1,
+        "pauli_max_multiplicity": 2,
+        "triv_factor_count": 4
+      },
+      "max_factor_multiplicity": {
+        "S1": "fail (value 1 on all <r>_4, required r)",
+        "separates_Ttriv_Tpauli": "yes: 1 vs 2",
+        "verdict": "GL-orbit diagnostic only, not a spectral point"
+      },
+      "total_degree_gauge": {
+        "S1": "pass (degree = dim W = cut rank = r on <r>)",
+        "S2": "pass (slice rank monotone)",
+        "S3": "pass (dim W tensor-multiplicative)",
+        "S4": "pass (dim W direct-sum additive)",
+        "verdict": "passes all axioms but is exactly the class-K gauge point dim W; blind on matched pairs"
+      },
+      "zero_locus_indicator": {
+        "S1": "fail (value 1 on every <r>_4 with r=1..4, required r)",
+        "S2": "pass on declared tests (identically singular preserved under restriction)",
+        "S3": "pass on declared tests",
+        "S4": "fail (<2>_4 (+) <2>_4 = <4>_4 gives indicator 1 != 1+1)",
+        "verdict": "not normalized nor additive"
+      }
+    },
+    "stab_dim": {
+      "S1_normalization": {
+        "counterexample": {
+          "1": 2,
+          "2": 4,
+          "3": 6,
+          "4": 8
+        },
+        "detail": "diagonal slice spaces of <r>_4 give 2,4,6,8 vs required r=1,2,3,4",
+        "status": "fail"
+      },
+      "S2_monotonicity": {
+        "detail": "T=<2>_3 stab_dim 4; singular party-0 restriction S=|000> has stab_dim 6",
+        "status": "fail"
+      },
+      "S3_multiplicativity": {
+        "counterexample": {
+          "W_col": 7,
+          "W_prod": 24,
+          "W_row": 7
+        },
+        "detail": "stab_dim(W_row)=7 times stab_dim(W_col)=7 != stab_dim(W_prod)=24",
+        "status": "fail"
+      },
+      "S4_additivity": {
+        "detail": "stab_dim(W_row+W_col block diagonal)=18 != 7+7",
+        "status": "fail"
+      },
+      "verdict": "not_a_spectral_point_fails_all_four"
+    },
+    "support_size": {
+      "S1_normalization": {
+        "detail": "support of <r>_k is r",
+        "status": "pass"
+      },
+      "S2_monotonicity": {
+        "detail": "invertible shear [[1,1],[0,1]]^{x3} on <2>_3 raises support 2 -> 8",
+        "status": "fail"
+      },
+      "S3_multiplicativity": "pass (Kronecker product support multiplies with injective leg indexing)",
+      "S4_additivity": "pass (orthogonal direct sum support adds)",
+      "verdict": "fails GL invariance/monotonicity"
+    }
+  },
+  "base_commit": "fbaf7c8",
+  "check_count": 11,
+  "checks": [
+    {
+      "detail": {
+        "experiments/round18_spectral_no_go3/__init__.py": true,
+        "experiments/round18_spectral_no_go3/core.py": true,
+        "experiments/round18_spectral_no_go3/run_all.py": true,
+        "experiments/round18_spectral_no_go3/sections.py": true,
+        "tests/test_round18_spectral_no_go3.py": true
+      },
+      "id": "C01_static_hygiene_no_float_no_forbidden_no_sibling",
+      "ok": true
+    },
+    {
+      "detail": {
+        "matched_pairs": {
+          "T_C4_triv/T_F2_2_triv": true,
+          "T_F2_2_triv/T_F2_2_alt": true,
+          "T_F2_2_triv/T_F2_2_pauli": true,
+          "T_F2_3_triv/T_F2_3_k1": true
+        },
+        "ranks": {
+          "T_C4_triv": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "T_F2_2_alt": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "T_F2_2_pauli": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "T_F2_2_triv": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "T_F2_3_k1": [
+            8,
+            8,
+            64,
+            8,
+            64,
+            8,
+            8
+          ],
+          "T_F2_3_triv": [
+            8,
+            8,
+            64,
+            8,
+            64,
+            8,
+            8
+          ]
+        }
+      },
+      "id": "C02_four_party_matched_catalogue_profiles",
+      "ok": true
+    },
+    {
+      "detail": {
+        "F2_2": {
+          "all_identical": true,
+          "comparisons": {
+            "T_F2_2_triv/T_F2_2_alt": {
+              "filters_compared": 1296,
+              "profile_differences": 0
+            },
+            "T_F2_2_triv/T_F2_2_pauli": {
+              "filters_compared": 1296,
+              "profile_differences": 0
+            }
+          },
+          "filter_grid_size_per_record": 1296,
+          "records": [
+            "T_F2_2_triv",
+            "T_F2_2_pauli",
+            "T_F2_2_alt"
+          ]
+        },
+        "F2_3": {
+          "all_identical": true,
+          "comparisons": {
+            "T_F2_3_triv/T_F2_3_k1": {
+              "filters_compared": 16,
+              "profile_differences": 0
+            }
+          },
+          "filter_grid_size_per_record": 16,
+          "records": [
+            "T_F2_3_triv",
+            "T_F2_3_k1"
+          ]
+        }
+      },
+      "id": "C03_diagonal_torus_cocycle_blindness",
+      "ok": true
+    },
+    {
+      "detail": {
+        "F2_2": {
+          "achievable_vertex_tuples": 17,
+          "all_witnesses_valid": true,
+          "certified_blind_count": 1516,
+          "d": 4,
+          "special_candidates": {
+            "mixed_second_and_flat": {
+              "ambient_max": "5/4",
+              "certified_achievable_witness": [
+                2,
+                4,
+                4,
+                4
+              ],
+              "certified_blind": true,
+              "maximising_vertex_tuples": [
+                [
+                  2,
+                  4,
+                  4,
+                  4
+                ]
+              ]
+            },
+            "nonmonotone_second_eigenvalue_each_party": {
+              "ambient_max": "2",
+              "certified_achievable_witness": [
+                2,
+                2,
+                2,
+                2
+              ],
+              "certified_blind": true,
+              "maximising_vertex_tuples": [
+                [
+                  2,
+                  2,
+                  2,
+                  2
+                ]
+              ]
+            },
+            "single_party_top1_only": {
+              "ambient_max": "1",
+              "certified_achievable_witness": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "certified_blind": true,
+              "maximising_vertex_tuples": [
+                [
+                  1,
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  1,
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  1,
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  2,
+                  2
+                ],
+                [
+                  1,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  1,
+                  2,
+                  4
+                ],
+                [
+                  1,
+                  1,
+                  3,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  3,
+                  2
+                ],
+                [
+                  1,
+                  1,
+                  3,
+                  3
+                ],
+                [
+                  1,
+                  1,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  1,
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  4,
+                  2
+                ],
+                [
+                  1,
+                  1,
+                  4,
+                  3
+                ],
+                [
+                  1,
+                  1,
+                  4,
+                  4
+                ],
+                [
+                  1,
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  2,
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  2,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  2,
+                  2,
+                  4
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  3
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  3
+                ],
+                [
+                  1,
+                  2,
+                  4,
+                  4
+                ],
+                [
+                  1,
+                  3,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  3,
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  3,
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  3,
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  3,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  3,
+                  2,
+                  2
+                ],
+                [
+                  1,
+                  3,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  3,
+                  2,
+                  4
+                ],
+                [
+                  1,
+                  3,
+                  3,
+                  1
+                ],
+                [
+                  1,
+                  3,
+                  3,
+                  2
+                ],
+                [
+                  1,
+                  3,
+                  3,
+                  3
+                ],
+                [
+                  1,
+                  3,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  3,
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  3,
+                  4,
+                  2
+                ],
+                [
+                  1,
+                  3,
+                  4,
+                  3
+                ],
+                [
+                  1,
+                  3,
+                  4,
+                  4
+                ],
+                [
+                  1,
+                  4,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  4,
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  1,
+                  3
+                ],
+                [
+                  1,
+                  4,
+                  1,
+                  4
+                ],
+                [
+                  1,
+                  4,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  4,
+                  2,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  2,
+                  3
+                ],
+                [
+                  1,
+                  4,
+                  2,
+                  4
+                ],
+                [
+                  1,
+                  4,
+                  3,
+                  1
+                ],
+                [
+                  1,
+                  4,
+                  3,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  3,
+                  3
+                ],
+                [
+                  1,
+                  4,
+                  3,
+                  4
+                ],
+                [
+                  1,
+                  4,
+                  4,
+                  1
+                ],
+                [
+                  1,
+                  4,
+                  4,
+                  2
+                ],
+                [
+                  1,
+                  4,
+                  4,
+                  3
+                ],
+                [
+                  1,
+                  4,
+                  4,
+                  4
+                ]
+              ]
+            },
+            "sum_negative_top1_each_party": {
+              "ambient_max": "-1",
+              "certified_achievable_witness": [
+                4,
+                4,
+                4,
+                4
+              ],
+              "certified_blind": true,
+              "maximising_vertex_tuples": [
+                [
+                  4,
+                  4,
+                  4,
+                  4
+                ]
+              ]
+            }
+          },
+          "undecided_count": 2580,
+          "undecided_maximizing_tuples_count": 147,
+          "weight_grid_combinations": 4096,
+          "weight_patterns": 8,
+          "witness_validation": {
+            "(1, 1, 1, 1)": {
+              "subsets": [
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(1, 2, 2, 2)": {
+              "subsets": [
+                [
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(1, 3, 3, 3)": {
+              "subsets": [
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(1, 4, 4, 4)": {
+              "subsets": [
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(2, 1, 2, 2)": {
+              "subsets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(2, 2, 2, 2)": {
+              "subsets": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(2, 2, 4, 4)": {
+              "subsets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(2, 4, 4, 4)": {
+              "subsets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(3, 1, 3, 3)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(3, 4, 4, 4)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(4, 1, 4, 4)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(4, 2, 4, 4)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(4, 3, 4, 4)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(4, 4, 1, 1)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(4, 4, 2, 2)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(4, 4, 3, 3)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  1,
+                  2
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(4, 4, 4, 4)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            }
+          }
+        },
+        "F2_3": {
+          "achievable_vertex_tuples": 42,
+          "all_witnesses_valid": true,
+          "certified_blind_count": 976,
+          "d": 8,
+          "special_candidates": {},
+          "undecided_count": 3120,
+          "undecided_maximizing_tuples_count": 1504,
+          "weight_grid_combinations": 4096,
+          "weight_patterns": 8,
+          "witness_validation": {
+            "(1, 1, 1, 1)": {
+              "subsets": [
+                [
+                  0
+                ],
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(1, 2, 2, 2)": {
+              "subsets": [
+                [
+                  0
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(1, 3, 3, 3)": {
+              "subsets": [
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(1, 4, 4, 4)": {
+              "subsets": [
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(1, 5, 5, 5)": {
+              "subsets": [
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(1, 6, 6, 6)": {
+              "subsets": [
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(1, 7, 7, 7)": {
+              "subsets": [
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(1, 8, 8, 8)": {
+              "subsets": [
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(2, 1, 2, 2)": {
+              "subsets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(2, 2, 2, 2)": {
+              "subsets": [
+                [
+                  0,
+                  7
+                ],
+                [
+                  0,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(2, 2, 4, 4)": {
+              "subsets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(2, 3, 6, 6)": {
+              "subsets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  4
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(2, 4, 8, 8)": {
+              "subsets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  4,
+                  6
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(2, 8, 8, 8)": {
+              "subsets": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(3, 1, 3, 3)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(3, 2, 6, 6)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(3, 8, 8, 8)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(4, 1, 4, 4)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(4, 2, 8, 8)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(4, 4, 4, 4)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(4, 8, 8, 8)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(5, 1, 5, 5)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(5, 8, 8, 8)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(6, 1, 6, 6)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(6, 8, 8, 8)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(7, 1, 7, 7)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(7, 8, 8, 8)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(8, 1, 8, 8)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(8, 2, 8, 8)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(8, 3, 8, 8)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(8, 4, 8, 8)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(8, 5, 8, 8)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(8, 6, 8, 8)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(8, 7, 8, 8)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(8, 8, 1, 1)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0
+                ],
+                [
+                  0
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(8, 8, 2, 2)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(8, 8, 3, 3)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  1,
+                  2
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(8, 8, 4, 4)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(8, 8, 5, 5)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(8, 8, 6, 6)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(8, 8, 7, 7)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            },
+            "(8, 8, 8, 8)": {
+              "subsets": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "valid_first": true,
+              "valid_second": true
+            }
+          }
+        }
+      },
+      "id": "C04_ambient_box_sandwich_support_functionals",
+      "ok": true
+    },
+    {
+      "detail": {
+        "D2_single_party_spectrum": [
+          "2/3",
+          "1/3"
+        ],
+        "W3_profile_ranks": [
+          2,
+          2,
+          2
+        ],
+        "W3_profile_spectra": [
+          [
+            "2/3",
+            "1/3"
+          ],
+          [
+            "2/3",
+            "1/3"
+          ],
+          [
+            "2/3",
+            "1/3"
+          ]
+        ],
+        "extra_weights": {
+          "first_only": {
+            "ghz_class": "1",
+            "separates": false,
+            "w_class": "1"
+          },
+          "second_minus_first": {
+            "ghz_class": "1/2",
+            "separates": false,
+            "w_class": "1/2"
+          },
+          "sum_all_coords_negative": {
+            "ghz_class": "-3/2",
+            "separates": true,
+            "w_class": "-2"
+          },
+          "sum_top1": {
+            "ghz_class": "3",
+            "separates": false,
+            "w_class": "3"
+          }
+        },
+        "ghz_class_value": "-3/2",
+        "ghz_vertex_values": [
+          "-3/2",
+          "-2",
+          "-2",
+          "-2",
+          "-3"
+        ],
+        "kron_vertices": [
+          [
+            "1/2",
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2",
+            "1"
+          ],
+          [
+            "1/2",
+            "1",
+            "1/2"
+          ],
+          [
+            "1",
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1",
+            "1",
+            "1"
+          ]
+        ],
+        "matched_profile": true,
+        "separator_weight": [
+          "-1",
+          "-1",
+          "-1"
+        ],
+        "strict_separation_gap": "1/2",
+        "w_class_value": "-2",
+        "w_vertex_values": [
+          "-3",
+          "-2",
+          "-2",
+          "-2"
+        ],
+        "w_vertices": [
+          [
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1/2",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1",
+            "1/2"
+          ],
+          [
+            "1/2",
+            "1/2",
+            "1"
+          ]
+        ]
+      },
+      "id": "C05_three_party_rational_polytope_separator_and_blindnesses",
+      "ok": true
+    },
+    {
+      "detail": {
+        "LP_domain": {
+          "1": {
+            "all_slices_invertible": true,
+            "num_rank1_lines": 1,
+            "slice_matrix_ranks": [
+              1
+            ]
+          },
+          "2": {
+            "all_slices_invertible": false,
+            "num_rank1_lines": 2,
+            "slice_matrix_ranks": [
+              1,
+              1
+            ]
+          },
+          "3": {
+            "all_slices_invertible": false,
+            "num_rank1_lines": 3,
+            "slice_matrix_ranks": [
+              1,
+              1,
+              1
+            ]
+          },
+          "4": {
+            "all_slices_invertible": false,
+            "num_rank1_lines": 4,
+            "slice_matrix_ranks": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        "R_d_domain": {
+          "1": {
+            "ambient_crossing_dim_sq": 1,
+            "crossing_rank": 1,
+            "determinant_defined": true
+          },
+          "2": {
+            "ambient_crossing_dim_sq": 4,
+            "crossing_rank": 2,
+            "determinant_defined": false
+          },
+          "3": {
+            "ambient_crossing_dim_sq": 9,
+            "crossing_rank": 3,
+            "determinant_defined": false
+          },
+          "4": {
+            "ambient_crossing_dim_sq": 16,
+            "crossing_rank": 4,
+            "determinant_defined": false
+          }
+        },
+        "slice_det": {
+          "T_F2_2_pauli": {
+            "nonzero": true,
+            "polynomial_terms": 10,
+            "slice_dim": 4
+          },
+          "T_F2_2_triv": {
+            "nonzero": true,
+            "polynomial_terms": 11,
+            "slice_dim": 4
+          },
+          "pauli_distinct_irreducible_factor_count": 1,
+          "pauli_equals_minus_q_squared": true,
+          "pauli_max_factor_multiplicity": 2,
+          "triv_distinct_irreducible_factor_count": 4,
+          "triv_equals_product_of_four_linear_forms": true
+        },
+        "stab_catalogue": {
+          "<2>_3": {
+            "slice_dim": 2,
+            "stab_dim": 4
+          },
+          "<3>_3": {
+            "slice_dim": 3,
+            "stab_dim": 6
+          },
+          "GHZ_3": {
+            "slice_dim": 2,
+            "stab_dim": 4
+          },
+          "T_C4_triv": {
+            "slice_dim": 4,
+            "stab_dim": 8
+          },
+          "T_F2_2_alt": {
+            "slice_dim": 4,
+            "stab_dim": 8
+          },
+          "T_F2_2_pauli": {
+            "slice_dim": 4,
+            "stab_dim": 11
+          },
+          "T_F2_2_triv": {
+            "slice_dim": 4,
+            "stab_dim": 8
+          },
+          "T_F2_3_k1": {
+            "slice_dim": 8,
+            "stab_dim": 22
+          },
+          "T_F2_3_triv": {
+            "slice_dim": 8,
+            "stab_dim": 16
+          },
+          "W_3": {
+            "slice_dim": 2,
+            "stab_dim": 5
+          }
+        }
+      },
+      "id": "C06_operator_invariant_exact_catalogue",
+      "ok": true
+    },
+    {
+      "detail": {
+        "LP": {
+          "S1_normalization": {
+            "counterexample": {
+              "1": {
+                "all_slices_invertible": true,
+                "num_rank1_lines": 1,
+                "slice_matrix_ranks": [
+                  1
+                ]
+              },
+              "2": {
+                "all_slices_invertible": false,
+                "num_rank1_lines": 2,
+                "slice_matrix_ranks": [
+                  1,
+                  1
+                ]
+              },
+              "3": {
+                "all_slices_invertible": false,
+                "num_rank1_lines": 3,
+                "slice_matrix_ranks": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "4": {
+                "all_slices_invertible": false,
+                "num_rank1_lines": 4,
+                "slice_matrix_ranks": [
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            "detail": "unit tensors <r>_4 with r>=2 have rank-1 line slices E_jj of rank 1 < r, so invertible-slice hypothesis fails",
+            "status": "undefined"
+          },
+          "S2_S3_S4": "not real-valued/undefined; multiset invariant defined only on an open stratum",
+          "separates_groups": "yes: C4 histogram [(2, 2), (4, 4)] vs F2^2 [(2, 6)]",
+          "verdict": "domain no-go; not a scalar spectral point"
+        },
+        "R_d": {
+          "S1_normalization": {
+            "counterexample": {
+              "1": {
+                "ambient_crossing_dim_sq": 1,
+                "crossing_rank": 1,
+                "determinant_defined": true
+              },
+              "2": {
+                "ambient_crossing_dim_sq": 4,
+                "crossing_rank": 2,
+                "determinant_defined": false
+              },
+              "3": {
+                "ambient_crossing_dim_sq": 9,
+                "crossing_rank": 3,
+                "determinant_defined": false
+              },
+              "4": {
+                "ambient_crossing_dim_sq": 16,
+                "crossing_rank": 4,
+                "determinant_defined": false
+              }
+            },
+            "detail": "crossing flattening determinant is zero for every <r>_4 with r>=2 (rank r < r^2); R_d is defined only at r=1",
+            "status": "undefined"
+          },
+          "S2_S3_S4": "undefined on unit tensors; domain no-go",
+          "verdict": "cannot be a universal spectral point"
+        },
+        "alternating_contraction_I_4": {
+          "S1_normalization": {
+            "counterexample": {
+              "1": {
+                "I_4_fixed_format4": "0",
+                "I_r_natural_format_r4": "1",
+                "required_normalization_value": 1
+              },
+              "2": {
+                "I_4_fixed_format4": "0",
+                "I_r_natural_format_r4": "2",
+                "required_normalization_value": 2
+              },
+              "3": {
+                "I_4_fixed_format4": "0",
+                "I_r_natural_format_r4": "6",
+                "required_normalization_value": 3
+              },
+              "4": {
+                "I_4_fixed_format4": "24",
+                "I_r_natural_format_r4": "24",
+                "required_normalization_value": 4
+              }
+            },
+            "detail": "fixed format 4^4 values on <r>_4 r=1,2,3,4 are 0,0,0,24 vs required 1,2,3,4; natural format r^4 values are r! = 1,2,6,24 vs r",
+            "status": "fail"
+          },
+          "S2_monotonicity": {
+            "counterexample": {
+              "I_base": "24",
+              "I_scaled": "48"
+            },
+            "detail": "invertible restriction S=(diag(2,1,1,1) tensor I^3)T of T=<4>_4 has I_4=48 > 24=I_4(T)",
+            "status": "fail"
+          },
+          "S3_multiplicativity": {
+            "counterexample": {
+              "I4_factor_embedded_2": "0",
+              "I4_of_product_2x2_equals_I4_of_4": "24"
+            },
+            "detail": "<2>_4 (x) <2>_4 = <4>_4 gives I_4 factor 0 times 0 != 24",
+            "status": "fail"
+          },
+          "S4_additivity": {
+            "counterexample": {
+              "I4_of_2plus2_equals_I4_of_4": "24",
+              "I4_of_each_2_summand": "0"
+            },
+            "detail": "<2>_4 (+) <2>_4 = <4>_4 gives I_4 0+0 != 24",
+            "status": "fail"
+          },
+          "verdict": "not_a_spectral_point_fails_all_four"
+        },
+        "dual_maxrank": {
+          "S1_normalization": {
+            "counterexample": {
+              "diag_space_dim": 1,
+              "dual_dim": 0,
+              "dual_maxrank": 0,
+              "dual_maxrank_witness": null,
+              "maxrank": 1,
+              "maxrank_structural_upper": 1,
+              "maxrank_witness": "identity rank 1",
+              "minrank_grid": 1,
+              "stab_dim": 2
+            },
+            "detail": "on <1>_4 diagonal space in Mat_1 dual maxrank is 0 != 1; on r=2,3,4 equals r",
+            "status": "fail"
+          },
+          "S2_monotonicity": {
+            "counterexample": {
+              "S_terms": [
+                "|110>"
+              ],
+              "T_terms": [
+                "|000>",
+                "|110>"
+              ],
+              "W_S_dim": 1,
+              "W_T_dim": 2,
+              "dual_maxrank_S": 2,
+              "dual_maxrank_T": 1,
+              "dual_maxrank_upper_S": 2,
+              "dual_maxrank_upper_T": 1
+            },
+            "detail": "anti-monotone under restriction: T=|000>+|110> dual maxrank 1, restriction S=|110> dual maxrank 2",
+            "status": "fail"
+          },
+          "S3_multiplicativity": {
+            "counterexample": {
+              "dual_maxrank_W_prod": 4,
+              "in_perp": true,
+              "permutation_witness_in_Wprod_perp": [
+                1,
+                3,
+                0,
+                2
+              ]
+            },
+            "detail": "W_row^perp maxrank 1 times W_col^perp maxrank 1 differs from (W_prod)^perp maxrank 4",
+            "status": "fail"
+          },
+          "S4_additivity": {
+            "detail": "block-diagonal dual of direct sum adds maxrank on the tested spaces",
+            "status": "pass_on_witness"
+          },
+          "verdict": "not_a_spectral_point_fails_S1_S2_S3"
+        },
+        "maxrank": {
+          "S1_normalization": {
+            "detail": "on diagonal slice spaces of <r>_4 values r=1,2,3,4 equal r",
+            "status": "pass"
+          },
+          "S2_monotonicity": {
+            "detail": "under restriction W(S)<=A W(T) B every rank(AMB)<=rank(M), so maxrank nonincreasing in the source",
+            "status": "pass"
+          },
+          "S3_multiplicativity": {
+            "counterexample": {
+              "W_col": 1,
+              "W_prod": 2,
+              "W_row": 1
+            },
+            "detail": "W_row maxrank 1 times W_col maxrank 1 gives W_prod maxrank 2",
+            "status": "fail"
+          },
+          "S4_additivity": {
+            "detail": "block-diagonal direct sum; W_row+W_col maxrank 2 = 1+1",
+            "status": "pass"
+          },
+          "verdict": "not_a_spectral_point_fails_S3"
+        },
+        "ncrank": {
+          "S1_normalization": {
+            "detail": "diagonal slice space in Mat_r has ncrank r (blow-up upper r and maxrank r)",
+            "status": "pass"
+          },
+          "S2_monotonicity": {
+            "detail": "rank((A tensor I)(W tensor Mat_d)(B tensor I)) <= rank(W tensor Mat_d) implies ncrank(A W B)<=ncrank(W)",
+            "status": "pass"
+          },
+          "S3_multiplicativity": {
+            "counterexample": {
+              "blowup_d2_rank_W_prod": 4,
+              "ncrank_W_col": 1,
+              "ncrank_W_prod": 2,
+              "ncrank_W_row": 1
+            },
+            "detail": "ncrank(W_row)=ncrank(W_col)=1, ncrank(W_prod)=2",
+            "status": "fail"
+          },
+          "S4_additivity": {
+            "detail": "block diag W_sum blow-up ranks add; exact witness values 1+1",
+            "status": "pass_on_witness"
+          },
+          "verdict": "not_a_spectral_point_fails_S3"
+        },
+        "slice_determinant": {
+          "T_triv_vs_T_pauli": {
+            "pauli_irreducible_factor_count": 1,
+            "pauli_max_multiplicity": 2,
+            "triv_factor_count": 4
+          },
+          "max_factor_multiplicity": {
+            "S1": "fail (value 1 on all <r>_4, required r)",
+            "separates_Ttriv_Tpauli": "yes: 1 vs 2",
+            "verdict": "GL-orbit diagnostic only, not a spectral point"
+          },
+          "total_degree_gauge": {
+            "S1": "pass (degree = dim W = cut rank = r on <r>)",
+            "S2": "pass (slice rank monotone)",
+            "S3": "pass (dim W tensor-multiplicative)",
+            "S4": "pass (dim W direct-sum additive)",
+            "verdict": "passes all axioms but is exactly the class-K gauge point dim W; blind on matched pairs"
+          },
+          "zero_locus_indicator": {
+            "S1": "fail (value 1 on every <r>_4 with r=1..4, required r)",
+            "S2": "pass on declared tests (identically singular preserved under restriction)",
+            "S3": "pass on declared tests",
+            "S4": "fail (<2>_4 (+) <2>_4 = <4>_4 gives indicator 1 != 1+1)",
+            "verdict": "not normalized nor additive"
+          }
+        },
+        "stab_dim": {
+          "S1_normalization": {
+            "counterexample": {
+              "1": 2,
+              "2": 4,
+              "3": 6,
+              "4": 8
+            },
+            "detail": "diagonal slice spaces of <r>_4 give 2,4,6,8 vs required r=1,2,3,4",
+            "status": "fail"
+          },
+          "S2_monotonicity": {
+            "detail": "T=<2>_3 stab_dim 4; singular party-0 restriction S=|000> has stab_dim 6",
+            "status": "fail"
+          },
+          "S3_multiplicativity": {
+            "counterexample": {
+              "W_col": 7,
+              "W_prod": 24,
+              "W_row": 7
+            },
+            "detail": "stab_dim(W_row)=7 times stab_dim(W_col)=7 != stab_dim(W_prod)=24",
+            "status": "fail"
+          },
+          "S4_additivity": {
+            "detail": "stab_dim(W_row+W_col block diagonal)=18 != 7+7",
+            "status": "fail"
+          },
+          "verdict": "not_a_spectral_point_fails_all_four"
+        },
+        "support_size": {
+          "S1_normalization": {
+            "detail": "support of <r>_k is r",
+            "status": "pass"
+          },
+          "S2_monotonicity": {
+            "detail": "invertible shear [[1,1],[0,1]]^{x3} on <2>_3 raises support 2 -> 8",
+            "status": "fail"
+          },
+          "S3_multiplicativity": "pass (Kronecker product support multiplies with injective leg indexing)",
+          "S4_additivity": "pass (orthogonal direct sum support adds)",
+          "verdict": "fails GL invariance/monotonicity"
+        }
+      },
+      "id": "C07_operator_invariant_axiom_failures",
+      "ok": true
+    },
+    {
+      "detail": {
+        "arithmetic_mean": {
+          "mean_u": "5/3",
+          "mean_u_times_v": "8/3",
+          "mean_v": "5/3",
+          "passes": false,
+          "product_of_means": "25/9",
+          "witness": "8/3 != 25/9"
+        },
+        "geometric_mean": {
+          "cube_of_sum_geomeans_compare": "(P_u+P_v)^3 vs P_{u+v}: 8*4=32 vs 36",
+          "passes": null,
+          "product_u": 4,
+          "product_u_plus_v": 36,
+          "product_v": 4,
+          "witness": "36 > 32: (P_{u+v})^{1/3} > P_u^{1/3}+P_v^{1/3}"
+        },
+        "max_cut_rank": {
+          "add_x_plus_y": 5,
+          "max_u": 2,
+          "max_u_times_max_v": 4,
+          "max_u_times_v": 4,
+          "max_v": 2,
+          "max_x_times_max_y": 9,
+          "max_x_times_y": 6,
+          "sum_of_max_x_y": 6
+        },
+        "min_cut_rank": {
+          "add_u_plus_w": 3,
+          "min_u": 1,
+          "min_u_times_min_w": 1,
+          "min_u_times_w": 2,
+          "min_w": 1,
+          "sum_of_min_u_w": 2
+        },
+        "rank_product_M_theta": {
+          "M2_u": 4,
+          "M2_u_plus_v": 12,
+          "M2_v": 2,
+          "square_comparison": "M2(u+v)^2 = 4*3 = 12 vs (2 + sqrt(2))^2 = 6+4 sqrt(2): 12 > 6+4 sqrt(2) iff 36>32",
+          "strict_superadditive": true,
+          "theta": "1/2 delta_mask1 + 1/2 delta_mask3"
+        },
+        "rank_vectors": {
+          "u": [
+            2,
+            2,
+            1
+          ],
+          "v": [
+            2,
+            1,
+            2
+          ],
+          "w": [
+            1,
+            2,
+            2
+          ],
+          "x": [
+            3,
+            2,
+            2
+          ],
+          "y": [
+            2,
+            3,
+            2
+          ]
+        },
+        "root_mean_square_squared": {
+          "product_squares": "9",
+          "required_square": 4,
+          "value_square_on_2_3": "4",
+          "value_square_on_u": "3",
+          "value_square_on_u_times_v": "8",
+          "value_square_on_v": "3"
+        }
+      },
+      "id": "C08_symmetric_candidate_and_rank_vector_axiom_audit",
+      "ok": true
+    },
+    {
+      "detail": {
+        "T_C4_triv": {
+          "all_cuts_flat": true,
+          "d": 4,
+          "purity_sum_orbit_supremum": "-11/8",
+          "ranks": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "uniform_rank_product": 262144
+        },
+        "T_F2_2_alt": {
+          "all_cuts_flat": true,
+          "d": 4,
+          "purity_sum_orbit_supremum": "-11/8",
+          "ranks": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "uniform_rank_product": 262144
+        },
+        "T_F2_2_pauli": {
+          "all_cuts_flat": true,
+          "d": 4,
+          "purity_sum_orbit_supremum": "-11/8",
+          "ranks": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "uniform_rank_product": 262144
+        },
+        "T_F2_2_triv": {
+          "all_cuts_flat": true,
+          "d": 4,
+          "purity_sum_orbit_supremum": "-11/8",
+          "ranks": [
+            4,
+            4,
+            16,
+            4,
+            16,
+            4,
+            4
+          ],
+          "uniform_rank_product": 262144
+        },
+        "T_F2_3_k1": {
+          "all_cuts_flat": true,
+          "d": 8,
+          "purity_sum_orbit_supremum": "-21/32",
+          "ranks": [
+            8,
+            8,
+            64,
+            8,
+            64,
+            8,
+            8
+          ],
+          "uniform_rank_product": 134217728
+        },
+        "T_F2_3_triv": {
+          "all_cuts_flat": true,
+          "d": 8,
+          "purity_sum_orbit_supremum": "-21/32",
+          "ranks": [
+            8,
+            8,
+            64,
+            8,
+            64,
+            8,
+            8
+          ],
+          "uniform_rank_product": 134217728
+        }
+      },
+      "id": "C09_four_party_orbit_suprema_blindness_ledger",
+      "ok": true
+    },
+    {
+      "detail": {
+        "fetch_ids": [
+          "my1451osbp59hj",
+          "my1454gj18ag0m",
+          "my145a91ezh3o5"
+        ],
+        "sources": [
+          "CVZ17",
+          "VZ26",
+          "VBCLNWZ25",
+          "DM18",
+          "LANDSBERG22",
+          "WDGC13"
+        ],
+        "web_search_ids": [
+          "my144zejvvjr5d",
+          "my144yw631qhi1"
+        ]
+      },
+      "id": "C10_primary_sources_startup_ids_and_hashes",
+      "ok": true
+    },
+    {
+      "detail": {
+        "open_count": 8,
+        "risk_count": 6
+      },
+      "id": "C11_open_ledger_and_novelty_verdicts",
+      "ok": true
+    }
+  ],
+  "claim_count": 11,
+  "claim_ids": [
+    "R18SNG3-01",
+    "R18SNG3-02",
+    "R18SNG3-03",
+    "R18SNG3-04",
+    "R18SNG3-05",
+    "R18SNG3-06",
+    "R18SNG3-07",
+    "R18SNG3-08",
+    "R18SNG3-09",
+    "R18SNG3-10",
+    "R18SNG3-11"
+  ],
+  "command": "python3 -m experiments.round18_spectral_no_go3.run_all",
+  "definitions": {
+    "C4_distance": "distance between tensors measured by the exact labelled profile on canonical masks",
+    "T_G_alpha": "four-party group/cocycle tensor T_{G,alpha} = sum_{a,b in G} alpha(a,b) |a,b,ab,(ab)^{-1}>; support d^2; d=|G|; all amplitudes unit modulus; inverse-output convention differs from duplicated output by a local basis permutation of party 3",
+    "fields": "exact Python int and fractions.Fraction over Q for all in-lane certificates; real/complex only in cited spectral-point statements",
+    "moment_polytope": "Delta_T = pi(M(T)); M(T) = closure{B((x)_i A_i T) : A_i in GL(V_i)}; pi maps a profile to the tuple of one-party spectra; for n=3 pi is a bijection so M(T)=Delta_T",
+    "operator_invariants": {
+      "I_d": "alternating d-linear contraction I_d(T) = sum prod_p eps_d(x_{1,p},...,x_{d,p}) prod_k T_{x_k}; GL-covariant with character prod_p det(A_p)",
+      "LP": "rank-1 line-pencil multiset: for tensors whose support subspace has exactly d rank-1 lines with invertible slices, the multiset of projective similarity classes of M_i^{-1} M_j over unordered pairs",
+      "R_d": "absolute GL invariant det(X_{02|13}) / I_d(T)^d, defined only when I_d != 0 and the crossing flattening is invertible",
+      "dual_maxrank": "maxrank(W^perp) with W^perp = {Y : tr(M^T Y)=0 for all M in W}",
+      "maxrank": "max{rank M : M in W} (Derksen-Makam Definition 1.3)",
+      "ncrank": "max_d maxrank(W tensor Mat_d) / d (Derksen-Makam Definition 1.9 blow-up noncommutative rank)",
+      "slice_det": "homogeneous polynomial D_W(lambda)=det(sum_i lambda_i B_i) for a square slice-space basis",
+      "stab_dim": "dim{(X,Y) in Mat_m x Mat_n : X M + M Y^T in W for all M in W} for a matrix slice space W"
+    },
+    "parties": "party set [n] = {0,...,n-1}; labelled cut encoded by bit mask; canonical masks contain party 0 and exclude the full mask: n=3 [1,3,5], n=4 [1,3,5,7,9,11,13]",
+    "profile_B": "B(T) = tuple over canonical cuts of the sorted normalized nonzero eigenvalue spectrum of rho_A(T)",
+    "reduced_state": "rho_A(T) = Tr_{A^c}|T><T| / <T,T>; exact Gram computed on the smaller side of each canonical cut",
+    "simplex_vertices": "vertices of the sorted probability simplex are v_k = (1/k,...,1/k,0,...,0) for k=1..d",
+    "top_weight_oracle": "for rational/finite integer weight vectors a_i, the top-weight sub-tensor selects support terms maximising sum_i a_i[t_i]; it lies in the GL-orbit closure M(T)",
+    "universal_spectral_point": "CVZ17 Section 1.1: (S1) normalized xi(<r>_k)=r; (S2) restriction-monotone S<=T => xi(S)<=xi(T); (S3) tensor-multiplicative xi(S(x)T)=xi(S)xi(T); (S4) direct-sum additive xi(S(+)T)=xi(S)+xi(T)"
+  },
+  "diagonal_blindness": {
+    "F2_2": {
+      "all_identical": true,
+      "comparisons": {
+        "T_F2_2_triv/T_F2_2_alt": {
+          "filters_compared": 1296,
+          "profile_differences": 0
+        },
+        "T_F2_2_triv/T_F2_2_pauli": {
+          "filters_compared": 1296,
+          "profile_differences": 0
+        }
+      },
+      "filter_grid_size_per_record": 1296,
+      "records": [
+        "T_F2_2_triv",
+        "T_F2_2_pauli",
+        "T_F2_2_alt"
+      ]
+    },
+    "F2_3": {
+      "all_identical": true,
+      "comparisons": {
+        "T_F2_3_triv/T_F2_3_k1": {
+          "filters_compared": 16,
+          "profile_differences": 0
+        }
+      },
+      "filter_grid_size_per_record": 16,
+      "records": [
+        "T_F2_3_triv",
+        "T_F2_3_k1"
+      ]
+    }
+  },
+  "exact_results": {
+    "diagonal_blindness": {
+      "F2_2": true,
+      "F2_3": true
+    },
+    "matched_profiles": {
+      "T_C4_triv/T_F2_2_triv": true,
+      "T_F2_2_triv/T_F2_2_alt": true,
+      "T_F2_2_triv/T_F2_2_pauli": true,
+      "T_F2_3_triv/T_F2_3_k1": true
+    },
+    "stab_dim_T_trivial_T_pauli": {
+      "T_pauli": 11,
+      "T_trivial": 8
+    },
+    "support_functional_separator": {
+      "ghz_class": "-3/2",
+      "w_class": "-2"
+    }
+  },
+  "failed_checks": [],
+  "four_party_catalogue": {
+    "matched_pairs": {
+      "T_C4_triv/T_F2_2_triv": true,
+      "T_F2_2_triv/T_F2_2_alt": true,
+      "T_F2_2_triv/T_F2_2_pauli": true,
+      "T_F2_3_triv/T_F2_3_k1": true
+    },
+    "per_record": {
+      "T_C4_triv": {
+        "all_cuts_flat": true,
+        "cocycle": "trivial",
+        "cocycle_valid": true,
+        "concise": true,
+        "connected": true,
+        "d": 4,
+        "group": "C4",
+        "matched_profile_expected": true,
+        "ranks": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "spectra": [
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ]
+        ],
+        "support_size": 16
+      },
+      "T_F2_2_alt": {
+        "all_cuts_flat": true,
+        "cocycle": "a0*b1+a1*b0",
+        "cocycle_valid": true,
+        "concise": true,
+        "connected": true,
+        "d": 4,
+        "group": "F2_2",
+        "matched_profile_expected": true,
+        "ranks": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "spectra": [
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ]
+        ],
+        "support_size": 16
+      },
+      "T_F2_2_pauli": {
+        "all_cuts_flat": true,
+        "cocycle": "a0*b1",
+        "cocycle_valid": true,
+        "concise": true,
+        "connected": true,
+        "d": 4,
+        "group": "F2_2",
+        "matched_profile_expected": true,
+        "ranks": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "spectra": [
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ]
+        ],
+        "support_size": 16
+      },
+      "T_F2_2_triv": {
+        "all_cuts_flat": true,
+        "cocycle": "trivial",
+        "cocycle_valid": true,
+        "concise": true,
+        "connected": true,
+        "d": 4,
+        "group": "F2_2",
+        "matched_profile_expected": true,
+        "ranks": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "spectra": [
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16",
+            "1/16"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ],
+          [
+            "1/4",
+            "1/4",
+            "1/4",
+            "1/4"
+          ]
+        ],
+        "support_size": 16
+      },
+      "T_F2_3_k1": {
+        "all_cuts_flat": true,
+        "cocycle": "a0*b1",
+        "cocycle_valid": true,
+        "concise": true,
+        "connected": true,
+        "d": 8,
+        "group": "F2_3",
+        "matched_profile_expected": true,
+        "ranks": [
+          8,
+          8,
+          64,
+          8,
+          64,
+          8,
+          8
+        ],
+        "spectra": [
+          [
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8"
+          ],
+          [
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8"
+          ],
+          [
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64"
+          ],
+          [
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8"
+          ],
+          [
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64"
+          ],
+          [
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8"
+          ],
+          [
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8"
+          ]
+        ],
+        "support_size": 64
+      },
+      "T_F2_3_triv": {
+        "all_cuts_flat": true,
+        "cocycle": "trivial",
+        "cocycle_valid": true,
+        "concise": true,
+        "connected": true,
+        "d": 8,
+        "group": "F2_3",
+        "matched_profile_expected": true,
+        "ranks": [
+          8,
+          8,
+          64,
+          8,
+          64,
+          8,
+          8
+        ],
+        "spectra": [
+          [
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8"
+          ],
+          [
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8"
+          ],
+          [
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64"
+          ],
+          [
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8"
+          ],
+          [
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64",
+            "1/64"
+          ],
+          [
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8"
+          ],
+          [
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8",
+            "1/8"
+          ]
+        ],
+        "support_size": 64
+      }
+    }
+  },
+  "hygiene": {
+    "all_ok": true,
+    "modules": [
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [],
+        "ok": true,
+        "path": "experiments/round18_spectral_no_go3/__init__.py",
+        "sibling_lane_import_hits": []
+      },
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [
+          "__future__",
+          "fractions",
+          "itertools"
+        ],
+        "ok": true,
+        "path": "experiments/round18_spectral_no_go3/core.py",
+        "sibling_lane_import_hits": []
+      },
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [
+          "__future__"
+        ],
+        "ok": true,
+        "path": "experiments/round18_spectral_no_go3/sections.py",
+        "sibling_lane_import_hits": []
+      },
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [
+          "__future__",
+          "ast",
+          "csv",
+          "fractions",
+          "hashlib",
+          "itertools",
+          "json",
+          "pathlib",
+          "typing"
+        ],
+        "ok": true,
+        "path": "experiments/round18_spectral_no_go3/run_all.py",
+        "sibling_lane_import_hits": []
+      },
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [
+          "__future__",
+          "ast",
+          "csv",
+          "experiments",
+          "fractions",
+          "hashlib",
+          "json",
+          "pathlib",
+          "pytest"
+        ],
+        "ok": true,
+        "path": "tests/test_round18_spectral_no_go3.py",
+        "sibling_lane_import_hits": []
+      }
+    ]
+  },
+  "lane": "round18_spectral_no_go3",
+  "novelty_verdicts": [
+    "The four-party diagonal/torus cocycle-blindness theorem is elementary and consistent with committed sibling torus-blindness text; in-lane contribution is the exact structural statement for all unit-modulus cocycles on a fixed group.",
+    "The operator-invariant axiom audit reproduces and extends committed sibling obstruction statements with explicit exact certificates; no new invariant is constructed.",
+    "The ambient-box sandwich for support functionals on all-cuts-flat matched tensors is an elementary exact no-go package; no new universal spectral point is claimed.",
+    "The 2x2x2 rational polytope separation is a reproduction of the cited D_2/W_3 phenomenon with corrected vertex lists."
+  ],
+  "open_ledger": [
+    "OPEN-SNG3-1: M(T_trivial) = M(T_pauli) for the four-party F2_2 duplicated-output pair remains open.",
+    "OPEN-SNG3-2: M(T_F2_3_triv) = M(T_F2_3_k1) for the order-8 four-party pair remains open.",
+    "OPEN-SNG3-3: M(T_C4_triv) = M(T_F2_2_triv) across different groups of order 4 remains open.",
+    "OPEN-SNG3-4: whether any non-diagonal filter or non-Schubert support functional separates any same-order four-party group/cocycle pair remains open.",
+    "OPEN-SNG3-5: exact moment polytopes of four-party group/cocycle tensors (local dim 4 or 8) are not determined in this lane.",
+    "OPEN-SNG3-6: Q~(T_{G,alpha}) for four-party T_{G,alpha} remains open in [1,d].",
+    "OPEN-SNG3-7: whether a monotone/additive/multiplicative scalar exists beyond class K and the CVZ quantum functionals remains open; no such scalar is constructed here.",
+    "OPEN-SNG3-8: omega > 2 remains open and no omega claim is made."
+  ],
+  "operator_invariants": {
+    "LP": {
+      "catalogue_histograms": {
+        "T_C4_triv": {
+          "cycle_length_histogram": [
+            [
+              2,
+              2
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "group": "C4"
+        },
+        "T_F2_2_alt": {
+          "cycle_length_histogram": [
+            [
+              2,
+              6
+            ]
+          ],
+          "group": "F2_2"
+        },
+        "T_F2_2_pauli": {
+          "cycle_length_histogram": [
+            [
+              2,
+              6
+            ]
+          ],
+          "group": "F2_2"
+        },
+        "T_F2_2_triv": {
+          "cycle_length_histogram": [
+            [
+              2,
+              6
+            ]
+          ],
+          "group": "F2_2"
+        },
+        "T_F2_3_k1": {
+          "cycle_length_histogram": [
+            [
+              2,
+              28
+            ]
+          ],
+          "group": "F2_3"
+        },
+        "T_F2_3_triv": {
+          "cycle_length_histogram": [
+            [
+              2,
+              28
+            ]
+          ],
+          "group": "F2_3"
+        }
+      },
+      "unit_domain": {
+        "1": {
+          "all_slices_invertible": true,
+          "num_rank1_lines": 1,
+          "slice_matrix_ranks": [
+            1
+          ]
+        },
+        "2": {
+          "all_slices_invertible": false,
+          "num_rank1_lines": 2,
+          "slice_matrix_ranks": [
+            1,
+            1
+          ]
+        },
+        "3": {
+          "all_slices_invertible": false,
+          "num_rank1_lines": 3,
+          "slice_matrix_ranks": [
+            1,
+            1,
+            1
+          ]
+        },
+        "4": {
+          "all_slices_invertible": false,
+          "num_rank1_lines": 4,
+          "slice_matrix_ranks": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    "R_d_domain": {
+      "1": {
+        "ambient_crossing_dim_sq": 1,
+        "crossing_rank": 1,
+        "determinant_defined": true
+      },
+      "2": {
+        "ambient_crossing_dim_sq": 4,
+        "crossing_rank": 2,
+        "determinant_defined": false
+      },
+      "3": {
+        "ambient_crossing_dim_sq": 9,
+        "crossing_rank": 3,
+        "determinant_defined": false
+      },
+      "4": {
+        "ambient_crossing_dim_sq": 16,
+        "crossing_rank": 4,
+        "determinant_defined": false
+      }
+    },
+    "alternating_contraction": {
+      "direct_sum_failure": {
+        "I4_of_2plus2_equals_I4_of_4": "24",
+        "I4_of_each_2_summand": "0"
+      },
+      "multiplicativity_failure": {
+        "I4_factor_embedded_2": "0",
+        "I4_of_product_2x2_equals_I4_of_4": "24"
+      },
+      "scaling_covariance_base": "24",
+      "scaling_covariance_scaled_party0_det2": "48",
+      "scaling_factor": "2",
+      "values": {
+        "1": {
+          "I_4_fixed_format4": "0",
+          "I_r_natural_format_r4": "1",
+          "required_normalization_value": 1
+        },
+        "2": {
+          "I_4_fixed_format4": "0",
+          "I_r_natural_format_r4": "2",
+          "required_normalization_value": 2
+        },
+        "3": {
+          "I_4_fixed_format4": "0",
+          "I_r_natural_format_r4": "6",
+          "required_normalization_value": 3
+        },
+        "4": {
+          "I_4_fixed_format4": "24",
+          "I_r_natural_format_r4": "24",
+          "required_normalization_value": 4
+        }
+      }
+    },
+    "dual_antimonotone_witness": {
+      "S_terms": [
+        "|110>"
+      ],
+      "T_terms": [
+        "|000>",
+        "|110>"
+      ],
+      "W_S_dim": 1,
+      "W_T_dim": 2,
+      "dual_maxrank_S": 2,
+      "dual_maxrank_T": 1,
+      "dual_maxrank_upper_S": 2,
+      "dual_maxrank_upper_T": 1
+    },
+    "ncrank_witnesses": {
+      "W_col": {
+        "blowup_d2_ratio": "1",
+        "blowup_d2_witness_rank": 2,
+        "maxrank": 1,
+        "ncrank_exact": 1,
+        "structural_ncrank_upper": 1
+      },
+      "W_prod": {
+        "blowup_d2_ratio": "2",
+        "blowup_d2_witness_rank": 4,
+        "maxrank": 2,
+        "ncrank_exact": 2,
+        "structural_ncrank_upper": 2
+      },
+      "W_row": {
+        "blowup_d2_ratio": "1",
+        "blowup_d2_witness_rank": 2,
+        "maxrank": 1,
+        "ncrank_exact": 1,
+        "structural_ncrank_upper": 1
+      }
+    },
+    "slice_determinants": {
+      "matched_pair": {
+        "T_F2_2_pauli": {
+          "nonzero": true,
+          "polynomial_terms": 10,
+          "slice_dim": 4
+        },
+        "T_F2_2_triv": {
+          "nonzero": true,
+          "polynomial_terms": 11,
+          "slice_dim": 4
+        },
+        "pauli_distinct_irreducible_factor_count": 1,
+        "pauli_equals_minus_q_squared": true,
+        "pauli_max_factor_multiplicity": 2,
+        "triv_distinct_irreducible_factor_count": 4,
+        "triv_equals_product_of_four_linear_forms": true
+      },
+      "unit_tensors": {
+        "1": {
+          "distinct_linear_factors": 1,
+          "nonzero": true,
+          "terms": 1,
+          "total_degree": 1,
+          "zero_locus_indicator": 1
+        },
+        "2": {
+          "distinct_linear_factors": 2,
+          "nonzero": true,
+          "terms": 1,
+          "total_degree": 2,
+          "zero_locus_indicator": 1
+        },
+        "3": {
+          "distinct_linear_factors": 3,
+          "nonzero": true,
+          "terms": 1,
+          "total_degree": 3,
+          "zero_locus_indicator": 1
+        },
+        "4": {
+          "distinct_linear_factors": 4,
+          "nonzero": true,
+          "terms": 1,
+          "total_degree": 4,
+          "zero_locus_indicator": 1
+        }
+      }
+    },
+    "spaces": {
+      "W_col": {
+        "dim": 2,
+        "dual_dim": 2,
+        "maxrank": {
+          "exact": true,
+          "structural_upper": 1,
+          "value": 1,
+          "witness_coeffs": [
+            -1,
+            -1
+          ],
+          "witness_rank": 1
+        },
+        "stab_dim": 7
+      },
+      "W_prod": {
+        "dim": 4,
+        "dual_dim": 12,
+        "maxrank": {
+          "exact": true,
+          "structural_upper": 2,
+          "value": 2,
+          "witness_coeffs": [
+            -1,
+            -1,
+            -1,
+            0
+          ],
+          "witness_rank": 2
+        },
+        "stab_dim": 24
+      },
+      "W_row": {
+        "dim": 2,
+        "dual_dim": 2,
+        "maxrank": {
+          "exact": true,
+          "structural_upper": 1,
+          "value": 1,
+          "witness_coeffs": [
+            -1,
+            -1
+          ],
+          "witness_rank": 1
+        },
+        "stab_dim": 7
+      },
+      "W_sum": {
+        "dim": 4,
+        "dual_dim": 12,
+        "maxrank": {
+          "exact": true,
+          "structural_upper": 2,
+          "value": 2,
+          "witness_coeffs": [
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "witness_rank": 2
+        },
+        "stab_dim": 18
+      }
+    },
+    "stab_dim_catalogue": {
+      "<2>_3": {
+        "slice_dim": 2,
+        "stab_dim": 4
+      },
+      "<3>_3": {
+        "slice_dim": 3,
+        "stab_dim": 6
+      },
+      "GHZ_3": {
+        "slice_dim": 2,
+        "stab_dim": 4
+      },
+      "T_C4_triv": {
+        "slice_dim": 4,
+        "stab_dim": 8
+      },
+      "T_F2_2_alt": {
+        "slice_dim": 4,
+        "stab_dim": 8
+      },
+      "T_F2_2_pauli": {
+        "slice_dim": 4,
+        "stab_dim": 11
+      },
+      "T_F2_2_triv": {
+        "slice_dim": 4,
+        "stab_dim": 8
+      },
+      "T_F2_3_k1": {
+        "slice_dim": 8,
+        "stab_dim": 22
+      },
+      "T_F2_3_triv": {
+        "slice_dim": 8,
+        "stab_dim": 16
+      },
+      "W_3": {
+        "slice_dim": 2,
+        "stab_dim": 5
+      }
+    },
+    "unit_diag_spaces": {
+      "1": {
+        "diag_space_dim": 1,
+        "dual_dim": 0,
+        "dual_maxrank": 0,
+        "dual_maxrank_witness": null,
+        "maxrank": 1,
+        "maxrank_structural_upper": 1,
+        "maxrank_witness": "identity rank 1",
+        "minrank_grid": 1,
+        "stab_dim": 2
+      },
+      "2": {
+        "diag_space_dim": 2,
+        "dual_dim": 2,
+        "dual_maxrank": 2,
+        "dual_maxrank_witness": "all-ones-off-diagonal (J-I) rank 2",
+        "maxrank": 2,
+        "maxrank_structural_upper": 2,
+        "maxrank_witness": "identity rank 2",
+        "minrank_grid": 1,
+        "stab_dim": 4
+      },
+      "3": {
+        "diag_space_dim": 3,
+        "dual_dim": 6,
+        "dual_maxrank": 3,
+        "dual_maxrank_witness": "all-ones-off-diagonal (J-I) rank 3",
+        "maxrank": 3,
+        "maxrank_structural_upper": 3,
+        "maxrank_witness": "identity rank 3",
+        "minrank_grid": 1,
+        "stab_dim": 6
+      },
+      "4": {
+        "diag_space_dim": 4,
+        "dual_dim": 12,
+        "dual_maxrank": 4,
+        "dual_maxrank_witness": "all-ones-off-diagonal (J-I) rank 4",
+        "maxrank": 4,
+        "maxrank_structural_upper": 4,
+        "maxrank_witness": "identity rank 4",
+        "minrank_grid": 1,
+        "stab_dim": 8
+      }
+    }
+  },
+  "orbit_suprema": {
+    "T_C4_triv": {
+      "all_cuts_flat": true,
+      "d": 4,
+      "purity_sum_orbit_supremum": "-11/8",
+      "ranks": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "uniform_rank_product": 262144
+    },
+    "T_F2_2_alt": {
+      "all_cuts_flat": true,
+      "d": 4,
+      "purity_sum_orbit_supremum": "-11/8",
+      "ranks": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "uniform_rank_product": 262144
+    },
+    "T_F2_2_pauli": {
+      "all_cuts_flat": true,
+      "d": 4,
+      "purity_sum_orbit_supremum": "-11/8",
+      "ranks": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "uniform_rank_product": 262144
+    },
+    "T_F2_2_triv": {
+      "all_cuts_flat": true,
+      "d": 4,
+      "purity_sum_orbit_supremum": "-11/8",
+      "ranks": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "uniform_rank_product": 262144
+    },
+    "T_F2_3_k1": {
+      "all_cuts_flat": true,
+      "d": 8,
+      "purity_sum_orbit_supremum": "-21/32",
+      "ranks": [
+        8,
+        8,
+        64,
+        8,
+        64,
+        8,
+        8
+      ],
+      "uniform_rank_product": 134217728
+    },
+    "T_F2_3_triv": {
+      "all_cuts_flat": true,
+      "d": 8,
+      "purity_sum_orbit_supremum": "-21/32",
+      "ranks": [
+        8,
+        8,
+        64,
+        8,
+        64,
+        8,
+        8
+      ],
+      "uniform_rank_product": 134217728
+    }
+  },
+  "owner": "round18-spectral-no-go3",
+  "parameters": {
+    "caps": {
+      "alternating_contraction": "format 4^4, 4! = 24 permutations",
+      "bounded_scan_disclaimer": "all bounded scans certify finite facts only; nothing is promoted to an asymptotic theorem",
+      "canonical_cuts": "n=4: 7; n=3: 3",
+      "diagonal_filter_grid_n4_d4": "3^4 = 81 per cocycle record (four-party)",
+      "diagonal_filter_grid_n4_d8": "3^4 = 81 per cocycle record (four-party; filtered profile Gram size <= 64)",
+      "four_party_records": 6,
+      "max_group_order": 8,
+      "max_support": 64,
+      "maxrank_grid_search": "coefficient grid {-1,0,1}^k for k <= 4 (at most 81 tuples); paired with a structural active-row/column upper bound",
+      "polytope_vertices": "2x2x2 corrected vertex lists: 5 (Kronecker/GHZ class) and 4 (W class)",
+      "slice_det_polynomials": "square slice spaces up to 4 x 4, 24 Leibniz terms",
+      "stab_dim_linear_systems": "matrix spaces of size at most 4 x 4 and basis dimension <= 4 (at most 36 variables and 64 equations for the four-party slice spaces)",
+      "top_weight_vertex_enumeration": "subsets of size <= d; subgroup enumeration over 2^d <= 256 subsets for d <= 8",
+      "weight_grid_n4": "8^4 = 4096 per-party weight combinations"
+    },
+    "exact_arithmetic": "int and fractions.Fraction over Q"
+  },
+  "prefix": "R18SNG3-",
+  "primary_sources": {
+    "sources": [
+      {
+        "authors": "M. Christandl, P. Vrana, J. Zuiddam",
+        "fetched_ids": [
+          "my1451osbp59hj",
+          "my145a91ezh3o5"
+        ],
+        "id": "CVZ17",
+        "snippet_hashes": {
+          "Proposition 1.6. Let X subset T be a semiring": "965c5aacd45b57201c7d89ae816aa4e147aa0300e4fabb068ba7a07778d5bcb8",
+          "additive under direct sum": "e32b45c5657013b208d07df9d4424b8bcaa0a44f1158a7a3f7aab7380990feff",
+          "monotone under restriction": "b920ff84712b472363eb23b426f7bdbc707c00f844f12b4bac62a83fae8cdb0d",
+          "multiplicative under tensor product": "a5899bb612b2c147e086edbbee314a902b4431083ce06581c81973fd5c77eb39",
+          "normalised to have value n at the unit tensor": "8e775afeb732599abeeb63986e8f6164930fb5a34fb65d51aac5a8841bc5f255"
+        },
+        "title": "Universal points in the asymptotic spectrum of tensors",
+        "url": "https://arxiv.org/abs/1709.07851v3",
+        "used": [
+          "Section 1.1 items (a)-(d): spectral-point axioms (monotone, multiplicative, additive, normalized)",
+          "Theorem 1.1: spectral theorem/asymptotic spectrum",
+          "Example 1.4: gauge points zeta_(i)(f)=dim V_i",
+          "Proposition 1.6: Q~(a)=min_xi xi(a), R~(a)=max_xi xi(a)"
+        ],
+        "verified_snippets": [
+          "monotone under restriction",
+          "multiplicative under tensor product",
+          "additive under direct sum",
+          "normalised to have value n at the unit tensor",
+          "Proposition 1.6. Let X subset T be a semiring"
+        ],
+        "version": "arXiv:1709.07851v3 (26 May 2018); J. Amer. Math. Soc. 36(1) (2023) 31-79; DOI 10.1090/jams/996"
+      },
+      {
+        "authors": "J. Zuiddam",
+        "fetched_ids": [
+          "my1451osbp59hj"
+        ],
+        "id": "VZ26",
+        "snippet_hashes": {
+          "In particular, the asymptotic spectrum evaluated at any fixed tensor is a closed interval": "d49d5f00976bb9274a447b674df9bf75087cca187b28b653c71f6d30de4aae83"
+        },
+        "title": "The asymptotic spectrum of tensors is connected",
+        "url": "https://arxiv.org/abs/2611.34664v1",
+        "used": [
+          "abstract: asymptotic spectrum evaluated at any fixed tensor is a closed interval [Q~(s),R~(s)]",
+          "abstract: one-leg-versus-the-rest flattening rank; spectral point interpolation"
+        ],
+        "verified_snippets": [
+          "In particular, the asymptotic spectrum evaluated at any fixed tensor is a closed interval"
+        ],
+        "version": "arXiv:2611.34664v1 (25 Nov 2026); DOI 10.48550/arXiv.2611.34664; unrefereed v1 preprint"
+      },
+      {
+        "authors": "M. van den Berg, M. Christandl, V. Lysikov, H. Nieuwboer, M. Walter, J. Zuiddam",
+        "fetched_ids": [
+          "my1451osbp59hj"
+        ],
+        "id": "VBCLNWZ25",
+        "snippet_hashes": {
+          "matrix multiplication moment polytopes are not maximal": "b0e3bc1db85d4f00226b13c52cba87e2fa2688e905995ecb123d5bde82a9f0d2",
+          "no-go result for a natural operational characterization of moment polytope inclusion in terms of asymptotic restriction": "1eab1f270ce29d2c98566a0744838879547d33055c533c0c0b4b3c8ced706502"
+        },
+        "title": "The moment polytope of matrix multiplication is not maximal",
+        "url": "https://arxiv.org/abs/2503.22633v1",
+        "used": [
+          "abstract: separation between moment polytopes of matrix multiplication tensors and unit tensors; strict containment in the corresponding Kronecker polytope",
+          "abstract: no-go for a natural operational characterization of moment polytope inclusion in terms of asymptotic restriction"
+        ],
+        "verified_snippets": [
+          "matrix multiplication moment polytopes are not maximal",
+          "no-go result for a natural operational characterization of moment polytope inclusion in terms of asymptotic restriction"
+        ],
+        "version": "arXiv:2503.22633v1 (28 Mar 2025); DOI 10.48550/arXiv.2503.22633; unrefereed v1 preprint"
+      },
+      {
+        "authors": "H. Derksen, V. Makam",
+        "fetched_ids": [
+          "my1454gj18ag0m"
+        ],
+        "id": "DM18",
+        "snippet_hashes": {
+          "ncrk(X)=max_{d>=1} rk(X^{d})/d": "735348fc925d544edcab6f4e23f231f5c55dbbd0586c17e220eeff721d0d0ba6",
+          "the commutative and the non-commutative rank of a linear matrix": "bde07dba69a30f50a662561e43ca415d543c21a33896cbc97995cb0093120140"
+        },
+        "title": "On non-commutative rank and tensor rank",
+        "url": "https://arxiv.org/abs/1606.06701v1",
+        "used": [
+          "Definition 1.3: rk(X) = max_{M in X} rank(M)",
+          "Definition 1.9: ncrk(X) = max_d rk(X^{d}) / d with blow-up X tensor Mat_d",
+          "Proposition 1.11: maxrank <= ncrank < 2 maxrank"
+        ],
+        "verified_snippets": [
+          "the commutative and the non-commutative rank of a linear matrix",
+          "ncrk(X)=max_{d>=1} rk(X^{d})/d"
+        ],
+        "version": "Linear and Multilinear Algebra 66(6) (2018) 1069-1084; DOI 10.1080/03081087.2017.1337058; arXiv:1606.06701v1 (21 Jun 2016)"
+      },
+      {
+        "authors": "J. M. Landsberg",
+        "fetched_ids": [
+          "my1454gj18ag0m",
+          "my144yw631qhi1"
+        ],
+        "id": "LANDSBERG22",
+        "snippet_hashes": {
+          "A^T_{111} is a commutative unital subalgebra": "b91c7108b59b3eacd621fcd8bc17fbb4ed4c996182b81108bba015eee9f7e89c",
+          "Theorem 7.4": "351f5cc4658a749033910d1e4d03dc6ac5cc8eadfc21c91825bdf2e0a79d7803"
+        },
+        "title": "Geometry and complexity theory (survey)",
+        "url": "https://rendiconti.dmi.units.it/volumi/54/011.pdf",
+        "used": [
+          "Definition 7.3 and Theorem 7.4: 111-algebra commutative unital with injective projections",
+          "Section 2.1 Strassen commutator equations; Section 7.4 minimal-border-rank obstruction"
+        ],
+        "verified_snippets": [
+          "Theorem 7.4",
+          "A^T_{111} is a commutative unital subalgebra"
+        ],
+        "version": "Rend. Istit. Mat. Univ. Trieste 54 (2022) Art. 11; DOI 10.13137/2464-8728/34006"
+      },
+      {
+        "authors": "M. Walter, B. Doran, D. Gross, M. Christandl",
+        "fetched_ids": [
+          "my1454gj18ag0m",
+          "my144yw631qhi1"
+        ],
+        "id": "WDGC13",
+        "snippet_hashes": {
+          "distinct GHZ- and W-type classes": "0f149a8d30084cbef3c7cd247b05eeedba6646dd77434626d4bb857fda114512",
+          "entanglement polytope": "a0b1c199c6051a5d8c2f365d3cefe83ac0d2326cc35517b207110c0390298e7d"
+        },
+        "title": "Entanglement Polytopes: Multiparticle Entanglement from Single-Particle Information",
+        "url": "https://arxiv.org/abs/1208.0365v4",
+        "used": [
+          "three-qubit GHZ and W entanglement-polytope classes (corrected rational vertex lists in lane)"
+        ],
+        "verified_snippets": [
+          "entanglement polytope",
+          "distinct GHZ- and W-type classes"
+        ],
+        "version": "arXiv:1208.0365v4 (14 Nov 2014); Science 340(6137) (2013) 1205-1208; DOI 10.1126/science.1232957"
+      }
+    ],
+    "startup_fetch_ids": [
+      "my1451osbp59hj",
+      "my1454gj18ag0m",
+      "my145a91ezh3o5"
+    ],
+    "startup_web_search_ids": [
+      "my144zejvvjr5d",
+      "my144yw631qhi1"
+    ]
+  },
+  "residual_risks": [
+    "Bounded finite computations (filter grids, vertex lists, weight grids, coefficient grids) certify finite facts only.",
+    "The 2x2x2 polytope vertex lists are carried from the cited entanglement-polytope literature/corrected sibling transcription; the in-lane rational maximisation is exact but the polytope shapes are external premisses.",
+    "VBCLNWZ25 and VZ26 are unrefereed v1 preprints; only abstract-level statements are cited here.",
+    "The operator-invariant axiom failures are proved on declared small witness spaces and unit tensors; they refute the invariants as universal spectral points but do not classify all conceivable scalar functions of them.",
+    "The ambient-box sandwich certifies blindness only for the explicitly maximising vertex tuples that are also realised by coordinate-box selections; undecided weight vectors are recorded honestly and not claimed to separate.",
+    "No priority or novelty over cited authors or committed sibling lanes is claimed; no omega>2, physics, or completed-theory claim is made."
+  ],
+  "round": 18,
+  "startup_web_search": {
+    "fetch_response_ids": [
+      "my1451osbp59hj",
+      "my1454gj18ag0m",
+      "my145a91ezh3o5"
+    ],
+    "search_response_ids": [
+      "my144zejvvjr5d",
+      "my144yw631qhi1"
+    ]
+  },
+  "symmetric_candidates": {
+    "arithmetic_mean": {
+      "mean_u": "5/3",
+      "mean_u_times_v": "8/3",
+      "mean_v": "5/3",
+      "passes": false,
+      "product_of_means": "25/9",
+      "witness": "8/3 != 25/9"
+    },
+    "geometric_mean": {
+      "cube_of_sum_geomeans_compare": "(P_u+P_v)^3 vs P_{u+v}: 8*4=32 vs 36",
+      "passes": null,
+      "product_u": 4,
+      "product_u_plus_v": 36,
+      "product_v": 4,
+      "witness": "36 > 32: (P_{u+v})^{1/3} > P_u^{1/3}+P_v^{1/3}"
+    },
+    "max_cut_rank": {
+      "add_x_plus_y": 5,
+      "max_u": 2,
+      "max_u_times_max_v": 4,
+      "max_u_times_v": 4,
+      "max_v": 2,
+      "max_x_times_max_y": 9,
+      "max_x_times_y": 6,
+      "sum_of_max_x_y": 6
+    },
+    "min_cut_rank": {
+      "add_u_plus_w": 3,
+      "min_u": 1,
+      "min_u_times_min_w": 1,
+      "min_u_times_w": 2,
+      "min_w": 1,
+      "sum_of_min_u_w": 2
+    },
+    "rank_product_M_theta": {
+      "M2_u": 4,
+      "M2_u_plus_v": 12,
+      "M2_v": 2,
+      "square_comparison": "M2(u+v)^2 = 4*3 = 12 vs (2 + sqrt(2))^2 = 6+4 sqrt(2): 12 > 6+4 sqrt(2) iff 36>32",
+      "strict_superadditive": true,
+      "theta": "1/2 delta_mask1 + 1/2 delta_mask3"
+    },
+    "rank_vectors": {
+      "u": [
+        2,
+        2,
+        1
+      ],
+      "v": [
+        2,
+        1,
+        2
+      ],
+      "w": [
+        1,
+        2,
+        2
+      ],
+      "x": [
+        3,
+        2,
+        2
+      ],
+      "y": [
+        2,
+        3,
+        2
+      ]
+    },
+    "root_mean_square_squared": {
+      "product_squares": "9",
+      "required_square": 4,
+      "value_square_on_2_3": "4",
+      "value_square_on_u": "3",
+      "value_square_on_u_times_v": "8",
+      "value_square_on_v": "3"
+    }
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_spectral_no_go3.py",
+  "three_party_separator": {
+    "D2_single_party_spectrum": [
+      "2/3",
+      "1/3"
+    ],
+    "W3_profile_ranks": [
+      2,
+      2,
+      2
+    ],
+    "W3_profile_spectra": [
+      [
+        "2/3",
+        "1/3"
+      ],
+      [
+        "2/3",
+        "1/3"
+      ],
+      [
+        "2/3",
+        "1/3"
+      ]
+    ],
+    "extra_weights": {
+      "first_only": {
+        "ghz_class": "1",
+        "separates": false,
+        "w_class": "1"
+      },
+      "second_minus_first": {
+        "ghz_class": "1/2",
+        "separates": false,
+        "w_class": "1/2"
+      },
+      "sum_all_coords_negative": {
+        "ghz_class": "-3/2",
+        "separates": true,
+        "w_class": "-2"
+      },
+      "sum_top1": {
+        "ghz_class": "3",
+        "separates": false,
+        "w_class": "3"
+      }
+    },
+    "ghz_class_value": "-3/2",
+    "ghz_vertex_values": [
+      "-3/2",
+      "-2",
+      "-2",
+      "-2",
+      "-3"
+    ],
+    "kron_vertices": [
+      [
+        "1/2",
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "1"
+      ],
+      [
+        "1/2",
+        "1",
+        "1/2"
+      ],
+      [
+        "1",
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1",
+        "1",
+        "1"
+      ]
+    ],
+    "matched_profile": true,
+    "separator_weight": [
+      "-1",
+      "-1",
+      "-1"
+    ],
+    "strict_separation_gap": "1/2",
+    "w_class_value": "-2",
+    "w_vertex_values": [
+      "-3",
+      "-2",
+      "-2",
+      "-2"
+    ],
+    "w_vertices": [
+      [
+        "1",
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "1/2",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "1",
+        "1/2"
+      ],
+      [
+        "1/2",
+        "1/2",
+        "1"
+      ]
+    ]
+  },
+  "weight_sandwich": {
+    "F2_2": {
+      "achievable_vertex_tuples": 17,
+      "all_witnesses_valid": true,
+      "certified_blind_count": 1516,
+      "d": 4,
+      "special_candidates": {
+        "mixed_second_and_flat": {
+          "ambient_max": "5/4",
+          "certified_achievable_witness": [
+            2,
+            4,
+            4,
+            4
+          ],
+          "certified_blind": true,
+          "maximising_vertex_tuples": [
+            [
+              2,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        "nonmonotone_second_eigenvalue_each_party": {
+          "ambient_max": "2",
+          "certified_achievable_witness": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "certified_blind": true,
+          "maximising_vertex_tuples": [
+            [
+              2,
+              2,
+              2,
+              2
+            ]
+          ]
+        },
+        "single_party_top1_only": {
+          "ambient_max": "1",
+          "certified_achievable_witness": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "certified_blind": true,
+          "maximising_vertex_tuples": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              1,
+              1,
+              3
+            ],
+            [
+              1,
+              1,
+              1,
+              4
+            ],
+            [
+              1,
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              1,
+              2,
+              2
+            ],
+            [
+              1,
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              1,
+              2,
+              4
+            ],
+            [
+              1,
+              1,
+              3,
+              1
+            ],
+            [
+              1,
+              1,
+              3,
+              2
+            ],
+            [
+              1,
+              1,
+              3,
+              3
+            ],
+            [
+              1,
+              1,
+              3,
+              4
+            ],
+            [
+              1,
+              1,
+              4,
+              1
+            ],
+            [
+              1,
+              1,
+              4,
+              2
+            ],
+            [
+              1,
+              1,
+              4,
+              3
+            ],
+            [
+              1,
+              1,
+              4,
+              4
+            ],
+            [
+              1,
+              2,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              1,
+              3
+            ],
+            [
+              1,
+              2,
+              1,
+              4
+            ],
+            [
+              1,
+              2,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              2,
+              4
+            ],
+            [
+              1,
+              2,
+              3,
+              1
+            ],
+            [
+              1,
+              2,
+              3,
+              2
+            ],
+            [
+              1,
+              2,
+              3,
+              3
+            ],
+            [
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              2,
+              4,
+              1
+            ],
+            [
+              1,
+              2,
+              4,
+              2
+            ],
+            [
+              1,
+              2,
+              4,
+              3
+            ],
+            [
+              1,
+              2,
+              4,
+              4
+            ],
+            [
+              1,
+              3,
+              1,
+              1
+            ],
+            [
+              1,
+              3,
+              1,
+              2
+            ],
+            [
+              1,
+              3,
+              1,
+              3
+            ],
+            [
+              1,
+              3,
+              1,
+              4
+            ],
+            [
+              1,
+              3,
+              2,
+              1
+            ],
+            [
+              1,
+              3,
+              2,
+              2
+            ],
+            [
+              1,
+              3,
+              2,
+              3
+            ],
+            [
+              1,
+              3,
+              2,
+              4
+            ],
+            [
+              1,
+              3,
+              3,
+              1
+            ],
+            [
+              1,
+              3,
+              3,
+              2
+            ],
+            [
+              1,
+              3,
+              3,
+              3
+            ],
+            [
+              1,
+              3,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              4,
+              1
+            ],
+            [
+              1,
+              3,
+              4,
+              2
+            ],
+            [
+              1,
+              3,
+              4,
+              3
+            ],
+            [
+              1,
+              3,
+              4,
+              4
+            ],
+            [
+              1,
+              4,
+              1,
+              1
+            ],
+            [
+              1,
+              4,
+              1,
+              2
+            ],
+            [
+              1,
+              4,
+              1,
+              3
+            ],
+            [
+              1,
+              4,
+              1,
+              4
+            ],
+            [
+              1,
+              4,
+              2,
+              1
+            ],
+            [
+              1,
+              4,
+              2,
+              2
+            ],
+            [
+              1,
+              4,
+              2,
+              3
+            ],
+            [
+              1,
+              4,
+              2,
+              4
+            ],
+            [
+              1,
+              4,
+              3,
+              1
+            ],
+            [
+              1,
+              4,
+              3,
+              2
+            ],
+            [
+              1,
+              4,
+              3,
+              3
+            ],
+            [
+              1,
+              4,
+              3,
+              4
+            ],
+            [
+              1,
+              4,
+              4,
+              1
+            ],
+            [
+              1,
+              4,
+              4,
+              2
+            ],
+            [
+              1,
+              4,
+              4,
+              3
+            ],
+            [
+              1,
+              4,
+              4,
+              4
+            ]
+          ]
+        },
+        "sum_negative_top1_each_party": {
+          "ambient_max": "-1",
+          "certified_achievable_witness": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "certified_blind": true,
+          "maximising_vertex_tuples": [
+            [
+              4,
+              4,
+              4,
+              4
+            ]
+          ]
+        }
+      },
+      "undecided_count": 2580,
+      "undecided_maximizing_tuples_count": 147,
+      "weight_grid_combinations": 4096,
+      "weight_patterns": 8,
+      "witness_validation": {
+        "(1, 1, 1, 1)": {
+          "subsets": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(1, 2, 2, 2)": {
+          "subsets": [
+            [
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(1, 3, 3, 3)": {
+          "subsets": [
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(1, 4, 4, 4)": {
+          "subsets": [
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(2, 1, 2, 2)": {
+          "subsets": [
+            [
+              0,
+              1
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(2, 2, 2, 2)": {
+          "subsets": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(2, 2, 4, 4)": {
+          "subsets": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(2, 4, 4, 4)": {
+          "subsets": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(3, 1, 3, 3)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(3, 4, 4, 4)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(4, 1, 4, 4)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(4, 2, 4, 4)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(4, 3, 4, 4)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(4, 4, 1, 1)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(4, 4, 2, 2)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(4, 4, 3, 3)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(4, 4, 4, 4)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        }
+      }
+    },
+    "F2_3": {
+      "achievable_vertex_tuples": 42,
+      "all_witnesses_valid": true,
+      "certified_blind_count": 976,
+      "d": 8,
+      "special_candidates": {},
+      "undecided_count": 3120,
+      "undecided_maximizing_tuples_count": 1504,
+      "weight_grid_combinations": 4096,
+      "weight_patterns": 8,
+      "witness_validation": {
+        "(1, 1, 1, 1)": {
+          "subsets": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(1, 2, 2, 2)": {
+          "subsets": [
+            [
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(1, 3, 3, 3)": {
+          "subsets": [
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(1, 4, 4, 4)": {
+          "subsets": [
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(1, 5, 5, 5)": {
+          "subsets": [
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(1, 6, 6, 6)": {
+          "subsets": [
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(1, 7, 7, 7)": {
+          "subsets": [
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(1, 8, 8, 8)": {
+          "subsets": [
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(2, 1, 2, 2)": {
+          "subsets": [
+            [
+              0,
+              1
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(2, 2, 2, 2)": {
+          "subsets": [
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(2, 2, 4, 4)": {
+          "subsets": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(2, 3, 6, 6)": {
+          "subsets": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              4
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(2, 4, 8, 8)": {
+          "subsets": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2,
+              4,
+              6
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(2, 8, 8, 8)": {
+          "subsets": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(3, 1, 3, 3)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(3, 2, 6, 6)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(3, 8, 8, 8)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(4, 1, 4, 4)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(4, 2, 8, 8)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(4, 4, 4, 4)": {
+          "subsets": [
+            [
+              0,
+              1,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(4, 8, 8, 8)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(5, 1, 5, 5)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(5, 8, 8, 8)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(6, 1, 6, 6)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(6, 8, 8, 8)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(7, 1, 7, 7)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(7, 8, 8, 8)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(8, 1, 8, 8)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(8, 2, 8, 8)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(8, 3, 8, 8)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(8, 4, 8, 8)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(8, 5, 8, 8)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(8, 6, 8, 8)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(8, 7, 8, 8)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(8, 8, 1, 1)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(8, 8, 2, 2)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(8, 8, 3, 3)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              1,
+              2
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(8, 8, 4, 4)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(8, 8, 5, 5)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(8, 8, 6, 6)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(8, 8, 7, 7)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        },
+        "(8, 8, 8, 8)": {
+          "subsets": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          ],
+          "valid_first": true,
+          "valid_second": true
+        }
+      }
+    }
+  }
+}

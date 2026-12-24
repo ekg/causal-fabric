@@ -1,0 +1,3991 @@
+{
+  "audit_scope": {
+    "audited_lanes": [
+      "round18_heterodox (prior)",
+      "round18_heterodox2 (prior)",
+      "round18_wave1_audit",
+      "round18_coherent_audit",
+      "round18_ca_bridge_audit",
+      "round18_coherent_algebra",
+      "round18_gauge_reformulation",
+      "round18_spectral_frontier",
+      "round18_geometry_monotones",
+      "round18_coherent_construction (post-audit)",
+      "round18_mm_connection",
+      "round18_q2_proof",
+      "round18_q2_adv",
+      "round18_geometry_compression",
+      "round18_algebraic_sep",
+      "round18_ca_spacetime",
+      "round18_ca_bridge",
+      "round18_coherent_obstruction",
+      "root claims.tsv"
+    ],
+    "read_only": true,
+    "sibling_imports": false
+  },
+  "audited_base": "c1ff9c7",
+  "audited_head": "c1ff9c7",
+  "campaign_assessment": [
+    {
+      "detail": "Five routes converge. Q(M_2)=2 two-cover proof is purely linear algebra over any field. Q(T_pauli)=2 via contraction to M_2 plus exact Pauli algebra/box has no diagonal-compression case split and is the minimal-gap route. The quadratic-bound route is independent and sound modulo the standard Zariski generic-basis lemma.",
+      "focus": "(a) Q(T_pauli)=2 and Q(M_2)=2 robustness",
+      "verdict": "robust; contraction/two-cover route has minimal gaps"
+    },
+    {
+      "detail": "Boundary spectra matched; standard radius 1 vs floor((n-1)/2) is generator-dependent (n=5 conjugacy, n=11 flip, N=2^m shared-coordinate gap 0/1). Separate layout-minimised support radius 1 vs floor((n-1)/3) grows with slope 1/3, but is a static graph-range invariant with no operational bridge; V_min/depth/memory tie.",
+      "focus": "(b) CA spacetime separations meaningful or artifacts",
+      "verdict": "presentation/coordinate and static-support statements, not intrinsic causal complexity"
+    },
+    {
+      "detail": "Exact Q(M_2/3/4) and Pauli obstructions n<=5 are genuine; Q~ target equivalence and E_theta/M determination are definitional; M/Delta strictness conditional on unrefereed Theorem 1.4; operator invariants diagnostic/no-go only.",
+      "focus": "(c) Q~/moment polytope/operator algebra content",
+      "verdict": "mixed: finite subrank results substantive; asymptotic/gauge/type claims definitional or conditional"
+    },
+    {
+      "detail": "GF(4) multiplication bug in geometry_monotones makes OA_plus equal T_trivial and refutes R18GEOM-02/03/10; true OA profile [4,16,16,4,16,4,4] agrees with other lanes. Theorem 2 is open and endangered at N=16 by quadratic bound 9>8. Root claims retain stale open Q(T_pauli) entry.",
+      "focus": "(d) hidden errors in promoted claims",
+      "verdict": "one major error cluster found and refuted"
+    }
+  ],
+  "check_count": 12,
+  "checks": [
+    {
+      "detail": "AST hygiene, no floats/RNG/clock/sibling imports, startup ids",
+      "name": "C01_hygiene_provenance_contract",
+      "ok": true
+    },
+    {
+      "detail": "matching witnesses no extras; Q(M2/3/4); refinement; cyclic asymmetry; Pauli n<=5 obstructions and n=6 margin 3",
+      "name": "C02_quadratic_bound_and_M_r_certificates",
+      "ok": true
+    },
+    {
+      "detail": "Pauli algebra, contraction, boxes n=1/2, slice block, rank squeeze, Theorem-1 lemma counterexample, Theorem-2 arithmetic",
+      "name": "C03_Q_Tpauli_and_Q_M2_proof_route_audit",
+      "ok": true
+    },
+    {
+      "detail": "38 declared n in [4,60], 3 not dividing n: inverse, residue support, radii, symmetry, P4=P4^{-1}",
+      "name": "C04_ca_all_n_inverse_support_radius",
+      "ok": true
+    },
+    {
+      "detail": "unit decimation to radius floor((n-1)/3) ball; n=5 conjugacy; n=11 order flip; N=2^m shared gaps 0/1 and separate gaps k-1",
+      "name": "C05_ca_unit_decimation_layout",
+      "ok": true
+    },
+    {
+      "detail": "V_min/depth/memory ties; sparse X_A counterexamples; Rule-150 invertible non-permutation reversible-linear witness",
+      "name": "C06_ca_cost_ties_and_bridge_counterexamples",
+      "ok": true
+    },
+    {
+      "detail": "buggy GF(4) multiplication makes OA_plus=T_trivial; true OA profile [4,16,16,4,16,4,4], both Mat_4, PT rank 16",
+      "name": "C07_geometry_OA_GF4_bug_refutation",
+      "ok": true
+    },
+    {
+      "detail": "p4 exact certificate; D2/W3 matched profile and CVZ gap 32>27; Delta_4/M_2 flat balanced [4,4,4]",
+      "name": "C08_moment_polytope_certificates",
+      "ok": true
+    },
+    {
+      "detail": "slice/111 values, non-monotone filter witness, type no-go witness, M_2 rectangular factorization and 7-term rank certificate",
+      "name": "C09_operator_algebra_and_M2_factorization",
+      "ok": true
+    },
+    {
+      "detail": "target table n=1..8 exact and c cube bracket",
+      "name": "C10_coherent_targets_and_c_bracket",
+      "ok": true
+    },
+    {
+      "detail": "33 verdict entries, refutations present, D1 OA bug, questions",
+      "name": "C11_verdict_ledger_and_discrepancy_register",
+      "ok": true
+    },
+    {
+      "detail": "16 claims; definitional audit and four focus assessments present",
+      "name": "C12_claims_and_deliverable_contract",
+      "ok": true
+    }
+  ],
+  "command": "python3 -m experiments.round18_heterodox3.run_all",
+  "conflation_register": [
+    {
+      "conflation": "ORBIT INEQUIVALENCE vs MONOTONE VALUE GAP",
+      "detail": "PT rank / slice algebra separation is not a restriction-monotone or spectral-point gap.",
+      "id": "C1"
+    },
+    {
+      "conflation": "PRESENTATION RADIUS vs CAUSAL COMPLEXITY",
+      "detail": "rho in a fixed generator is a static boundary support coordinate; layout-minimised support radius is a graph bandwidth invariant, not an operational depth/memory cost.",
+      "id": "C2"
+    },
+    {
+      "conflation": "BOUNDARY SPECTRA vs PROCESS",
+      "detail": "B(T_P)=B(T_Q) is a duality identity for a linear map and its inverse; it does not identify CA processes or costs.",
+      "id": "C3"
+    },
+    {
+      "conflation": "DEFINITIONAL ORBIT SUPREMUM vs THEOREM",
+      "detail": "E_theta(t)=sup over GL of entropy equals the CVZ momentum-polytope optimisation by definition/identity.",
+      "id": "C4"
+    },
+    {
+      "conflation": "UNREFEREED PREPRINT vs ESTABLISHED THEOREM",
+      "detail": "p4 notin Delta(M_2) and interval attainment rely on unrefereed/unfetched preprints.",
+      "id": "C5"
+    },
+    {
+      "conflation": "MONOMIAL/BOX vs COHERENT SUBRANK",
+      "detail": "Q_M is basis-dependent and not restriction-monotone; the exact rate c belongs to monomial/tri-coloured combinatorics.",
+      "id": "C6"
+    },
+    {
+      "conflation": "EXACT vs BORDER SUBRANK/RANK",
+      "detail": "KMZ gives Q_bar=GR=ceil(3m^2/4), only an upper bound on Q; new exact values Q(M_2)=2, Q(M_3)=6, Q(M_4)=9 refine Q.",
+      "id": "C7"
+    },
+    {
+      "conflation": "SELF-DECLARED SOLVER CORRECTNESS vs EXACT CERTIFICATE",
+      "detail": "The geometry_monotones OA bug shows a wrong arithmetic helper can manufacture a convincing exact-looking no-go.",
+      "id": "C8"
+    }
+  ],
+  "definitional_audit": [
+    {
+      "item": "Q~(T)>c iff some n has Q(T^{x n})>=target_n",
+      "reason": "Q~=lim Q(T^{x n})^{1/n}=sup due to supermultiplicativity; target_n is the least integer above c^n. It adds no spectral-point construction; lower bound c is external (Kleinberg, carried).",
+      "verdict": "definitional/Fekete given Q~(T)>=c"
+    },
+    {
+      "item": "E_theta (and orbit-supremum F_psi) determined by M(T)/Delta_T",
+      "reason": "CVZ defines E_theta(t)=sup_{g in GL} sum theta H(Tr_i g.t) and states it equals the optimisation over Delta_t; orbit-supremum is the same definition.",
+      "verdict": "definitional/CVZ identity"
+    },
+    {
+      "item": "Class-K blindness on all-cuts-flat balanced tensors",
+      "reason": "identity filter attains maximal entropy log D and entropy <= log D on rank-D marginals; every lower/upper singleton functional is log D.",
+      "verdict": "structural/definitional"
+    },
+    {
+      "item": "Q~=c iff a universal spectral point attains c",
+      "reason": "uses CVZ Prop 1.6 (Q~=min_phi) and compactness/attainment plus known lower bound Q~>=c; constructs no point.",
+      "verdict": "conditional logical equivalence"
+    },
+    {
+      "item": "M/Delta strict hierarchy B < CVZ vector < M/Delta",
+      "reason": "first separation is classical GHZ/W; second separation p4 notin Delta(M_2) is an unrefereed external theorem (2503.22633v1 Thm 1.4). The CVZ-vector blindness on flat pairs is definitional.",
+      "verdict": "conceptual only conditional"
+    },
+    {
+      "item": "Operator-algebra invariants (dim A, commutator, 111, PT, minrank)",
+      "reason": "exact diagnostic separations, but non-GL-invariant and/or non-monotone; type-functional spectral points forced to value 4 on the catalogue; 4-party exact ranks both 16.",
+      "verdict": "descriptive/no-go, not spectral content"
+    },
+    {
+      "item": "Quadratic bound Q(M_m) and exact Q(M_2/3/4)",
+      "reason": "self-contained elementary proof plus exact matching certificates creates new exact small values and improved Pauli obstructions n<=5; not definitional.",
+      "verdict": "substantive finite mathematics"
+    }
+  ],
+  "definitions_and_scope": {
+    "bounded_searches_note": "bounded finite computations certify finite facts only; no finite scan is promoted to an asymptotic theorem",
+    "caps": {
+      "ca_inverse_n_cap": 60,
+      "ca_layout_extra_n": [
+        64
+      ],
+      "pt_rank_dim_max": 16,
+      "slice_algebra_dim_max": 4,
+      "slice_word_span_max": 3,
+      "tensor_power_n_for_boxes": 2,
+      "verdict_ledger_min": 30
+    },
+    "exact_arithmetic": true,
+    "fields": "Q (int/Fraction), GF(2) bit-mask cyclic polynomials, exact GF(4) tables, exact rational Gram matrices",
+    "no_clock": true,
+    "no_floats": true,
+    "no_randomness": true,
+    "no_sibling_imports": true,
+    "restriction": "S <= T iff S=(A_1 tensor ... tensor A_k) T for linear maps A_i",
+    "subrank": "Q(T)=max{r: <r>_k <= T}; Q~(T)=lim_n Q(T^{tensor n})^{1/n}"
+  },
+  "discrepancy_register": [
+    {
+      "evidence": "core.oa_bug_report; contradiction with root claims R18MM-13, R18GAUGE-11, R18SPF-02/03.",
+      "id": "D1",
+      "lane": "round18_geometry_monotones",
+      "severity": "major",
+      "summary": "core._gf4_mul is not field multiplication (e.g. 1*1=3, 2*2=2, and i*2=i for all i), so tensor_OA(False) is exactly T_trivial (16 terms (i,j,i^j,i^j)). True OA_plus/OA_minus have profile [4,16,16,4,16,4,4]; slice algebra of both is Mat_4 (dim 16, centre 1, generation degree 1); PT rank of both is 16. This refutes R18GEOM-02, R18GEOM-03, R18GEOM-10 and infects the OA entries of the slice/GL/separation tables (R18GEOM-07, R18GEOM-11, R18GEOM-12)."
+    },
+    {
+      "evidence": "primary_sources KMZ20 quote; search snippet my0ttk8ynsbqno.",
+      "id": "D2",
+      "lane": "round18_coherent_algebra / KMZ20",
+      "severity": "moderate",
+      "summary": "Prior CLVW bound is recorded as Q(M_m)<=m^2-m in the fetched published KMZ ar5iv v3 text, while a CCC 2020 PDF search snippet shows m^2-m+1; version difference, not a material error. Quadratic bound is strictly stronger for even m>=4 either way."
+    },
+    {
+      "evidence": "core.m2_factorization_report.",
+      "id": "D3",
+      "lane": "round18_spectral_frontier",
+      "severity": "minor",
+      "summary": "R18SPF-07 notes say factor dims (1,1,2) for the third rectangular factor; the correct dims are (1,2,2) (as in claims.tsv). Grouped dims are (4,4,4) and the factorization holds after party-2 transpose."
+    },
+    {
+      "evidence": "root claims.tsv lines for R17K4-08, R18Q2P-07; verdict V07/V11.",
+      "id": "D4",
+      "lane": "root claims.tsv",
+      "severity": "moderate",
+      "summary": "Root claims.tsv still contains R17K4-08 recording Q(T_pauli) in [2,3] and R18COBS-12/13 open, while R18Q2P-07, R18Q2A, R18GEOM compression and R18CALG-07 give Q(T_pauli)=2. Later claims supersede; root table stale."
+    },
+    {
+      "evidence": "core.oa_bug_report pt_rank_leg0.",
+      "id": "D5",
+      "lane": "round18_geometry_monotones",
+      "severity": "moderate",
+      "summary": "Claimed 'new exact PT rank 10 for OA_minus' is a bug artifact: true OA_minus PT rank is 16 (same as OA_plus and T_pauli); the buggy geometry OA_minus gives 10."
+    },
+    {
+      "evidence": "core.oa_bug_report slice_algebra_invariants.",
+      "id": "D6",
+      "lane": "round18_geometry_monotones",
+      "severity": "moderate",
+      "summary": "Separation table claims OA_plus vs OA_minus separated by slice algebra and gives stabilizer dimensions 9/6; both claims rest on buggy OA tensors. True OA_plus and OA_minus both have Mat_4 type, so slice algebra does not separate them."
+    },
+    {
+      "evidence": "core.quadratic_bound_report target_obstructions n=2; core.q2_route_report.",
+      "id": "D7",
+      "lane": "coherent_algebra / open Theorem 2",
+      "severity": "moderate",
+      "summary": "Proposed Theorem 2 (Q(T_omega)<=N/2) is not only unproved after the refuted forward lemma: at G=F_2^4 the quadratic bound gives Q(T_pauli^{x2})<=9 > 8=N/2. Finding a <9>_4 restriction would refute the theorem; the current lower is 6, so the theorem is endangered and falsifiable at n=2."
+    },
+    {
+      "evidence": "core.ca_inverse_report rows; core.ca_cost_tie_report.",
+      "id": "D8",
+      "lane": "round18_ca_spacetime",
+      "severity": "minor",
+      "summary": "Identity edge case Omega=0<n and n=4 self-inverse degeneracy confirmed from prior audit; our CA report shows P4=Q4 and P_neq_Q iff n>=5; named cost ties preserved."
+    },
+    {
+      "evidence": "root claims R18COHAUD-09/14; core.quadratic_bound_report.",
+      "id": "D9",
+      "lane": "round18_coherent_audit",
+      "severity": "minor",
+      "summary": "Coherent_audit still lists Q(T_pauli) in {2,3} open and n=2 Pauli bracket [6,12]; superseded by coherent_algebra Q(T_pauli)=2 and [6,9]. Conditional Theorem 2 statements remain conditional."
+    }
+  ],
+  "failed_checks": [],
+  "hidden_assumptions": [
+    {
+      "assumption": "Boundary bipartite spectra B(T) are treated as complete information, but B is only LU-invariant; matched B does not force matched tensor or matched process.",
+      "id": "H1"
+    },
+    {
+      "assumption": "CA causal costs (rho, depth-under-cap, V, Omega, W_R, X_A, D_1) are measured in a declared ring generator and range weighting. Unit decimation changes constants, ties and even ordering; only layout-minimised quantities are invariant.",
+      "id": "H2"
+    },
+    {
+      "assumption": "Exact field/group arithmetic must be checked by axioms, not by naming. The geometry_monotones GF(4) bug silently replaced OA_plus by T_trivial in an entire no-go claim.",
+      "id": "H3"
+    },
+    {
+      "assumption": "Load-bearing external premisses include unrefereed or unfetched preprints (arXiv:2503.22633v1, VZ26, BCFLN26, Hexagon 2612.04515v1); conditional status must propagate to any promoted claim.",
+      "id": "H4"
+    },
+    {
+      "assumption": "The quadratic subrank bound relies on a standard but unformalised Zariski-density generic-basis lemma; it is not cyclic-symmetric in rectangular format and is not tight for general r.",
+      "id": "H5"
+    },
+    {
+      "assumption": "Q~(T)>c iff target_n attained is Fekete definition plus integrality given the external monomial lower bound; Q~ is not multiplicative, so it is not a spectral point.",
+      "id": "H6"
+    },
+    {
+      "assumption": "Slice-algebra/commutator/111/PT invariants are representative-dependent or non-monotone; the type-functional argument is a conditional no-go and constructs no spectral point.",
+      "id": "H7"
+    },
+    {
+      "assumption": "Pauli contraction needs characteristic not 2 (the four Pauli matrices have rank 4 there); finite boxes certify only finite restrictions.",
+      "id": "H8"
+    },
+    {
+      "assumption": "Open problems (omega>2, Q~ in [c,4], exact Q(M_m) m>=5, R~(U_3)>3, Theorem 2) remain open; no finite scan or numerical search is an impossibility proof.",
+      "id": "H9"
+    },
+    {
+      "assumption": "Any downstream prose citing the 'five isospectral tensors' from geometry_monotones must be corrected before promotion, since the OA profile is wrong.",
+      "id": "H10"
+    }
+  ],
+  "hygiene": {
+    "all_ok": true,
+    "modules": [
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [],
+        "ok": true,
+        "path": "experiments/round18_heterodox3/__init__.py",
+        "sibling_lane_import_hits": []
+      },
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [
+          "__future__",
+          "collections",
+          "fractions",
+          "itertools",
+          "math"
+        ],
+        "ok": true,
+        "path": "experiments/round18_heterodox3/core.py",
+        "sibling_lane_import_hits": []
+      },
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [
+          "__future__",
+          "hashlib"
+        ],
+        "ok": true,
+        "path": "experiments/round18_heterodox3/sections.py",
+        "sibling_lane_import_hits": []
+      },
+      {
+        "float_or_complex_literals": [],
+        "forbidden_imports": [],
+        "imports": [
+          "__future__",
+          "ast",
+          "csv",
+          "fractions",
+          "hashlib",
+          "json",
+          "pathlib",
+          "typing"
+        ],
+        "ok": true,
+        "path": "experiments/round18_heterodox3/run_all.py",
+        "sibling_lane_import_hits": []
+      }
+    ],
+    "no_clock": true,
+    "no_floating_point": true,
+    "no_randomness": true,
+    "no_sibling_imports": true
+  },
+  "lane": "round18_heterodox3",
+  "narrative_sections": [
+    "Section 0: short verdict and top findings (GF(4) OA refutation; minimal-gap Q(T_pauli)=2 route; CA layout/decimation strongest honest statement; definitional vs substantive assessment; Theorem 2 tension).",
+    "Section 1: scope, exact arithmetic, startup provenance ids and fetched primary source quotes.",
+    "Section 2: robustness audit of Q(T_pauli)=2 and Q(M_2)=2 proof routes and minimal-gap ranking.",
+    "Section 3: quadratic exact-subrank bound and Q(M_r) audit.",
+    "Section 4: geometry_monotones GF(4) bug refutation and corrected OA catalogue.",
+    "Section 5: CA spacetime layout, unit decimation, conjugacy and honest scope.",
+    "Section 6: Q~, moment polytope and operator-algebra substantive vs definitional ledger.",
+    "Section 7: verdict ledger, discrepancy register, hidden assumptions, redirected questions and residual risks.",
+    "Section 8: deterministic reproduction and owned files."
+  ],
+  "owner": "round18-heterodox3",
+  "prefix": "R18HET3-",
+  "primary_sources": [
+    {
+      "citation": "M. Christandl, P. Vrana, J. Zuiddam, Universal points in the asymptotic spectrum of tensors",
+      "doi": "10.1090/jams/996",
+      "fetched_response_id": "my0tuwm6v0km1p",
+      "id": "CVZ17",
+      "journal": "J. Amer. Math. Soc. 36(1) (2023) 31-79",
+      "labels_used": [
+        "Section 1.1 (a)-(d) spectral points",
+        "Example 1.4 gauge points",
+        "Proposition 1.6 Q~=min, R~=max",
+        "Section 3 quantum functionals / entanglement polytope identity",
+        "Theorem 3.30 and Corollary 3.31 (singleton equality)"
+      ],
+      "normalized_quote_sha256": [
+        "b15e9c241776b31f1bb09aaf587e669278e0d4bd7c692291db5366abed930e1c",
+        "3e51df0a319ad13b7d4696de6794e1dadd26de3dec92dc4197e0640bf98ca9c6",
+        "9ff7b0e20737f4dd62081cc94717e3b48816db97e4beed53b537975c9ce4976d"
+      ],
+      "quotes": [
+        "Example 1.4 (Gauge points). The maps zeta_(i): T -> R_{>=0}: f |-> dim V_i are universal spectral points and are named gauge points.",
+        "Proposition 1.6. Q~(a) = min_{xi in Delta} phi(a)(xi) and R~(a) = max_{xi in Delta} phi(a)(xi).",
+        "Then E_theta(t) equals the following optimisation over the entanglement polytope, E_theta(t) = sup{ sum_i theta(i) H(lambda^(i)) | (lambda^(1),...,lambda^(k)) in Delta_t }, which is a convex optimisation problem."
+      ],
+      "status": "fetched_verified",
+      "url": "https://arxiv.org/abs/1709.07851",
+      "version": "arXiv:1709.07851v3 (26 May 2018)"
+    },
+    {
+      "citation": "S. Kopparty, G. Moshkovitz, J. Zuiddam, Geometric rank of tensors and subrank of matrix multiplication",
+      "doi": "10.19086/da.73322",
+      "extra_version": "CCC 2020, LIPIcs 169, Article 35, DOI 10.4230/LIPIcs.CCC.2020.35",
+      "fetched_response_id": "my0ttnzj35v27s",
+      "id": "KMZ20",
+      "journal": "Discrete Analysis 2023:1",
+      "labels_used": [
+        "Theorem 1: Q(T) <= GR(T) <= SR(T)",
+        "Theorem 2: Q_bar(T) <= GR(T)",
+        "Theorem 3: Q_bar(<e,h,l>) = GR(<e,h,l>) formula",
+        "Introduction: prior CLVW bound Q(<m,m,m>) <= m^2 - m in the published v3 text (a CCC PDF search snippet showed m^2-m+1; version difference recorded)"
+      ],
+      "normalized_quote_sha256": [
+        "b9b821defd9219f111da25761554c7d2281e16b6d81dfb414a340ebfe78e9fbb",
+        "cf0db26473d12c9ea20dbad5a3871d9844ab9e912fb4e571a3f026800c0f888f",
+        "0f8925118af8629e1b50c30649ec53febc6f1691292783c9518704813434f774"
+      ],
+      "quotes": [
+        "Theorem 1. For any tensor T, Q(T) <= GR(T) <= SR(T).",
+        "Theorem 3. For any positive integers e <= h <= l, Q_bar(<e,h,l>) = GR(<e,h,l>) = eh - floor((e+h-l)^2/4) if e+h >= l, and eh otherwise.",
+        "Our result improves the previously best known upper bound on the subrank of matrix multiplication of Christandl, Lucia, Vrana and Werner, which was Q(<m,m,m>) <= m^2 - m."
+      ],
+      "status": "fetched_verified",
+      "url": "https://arxiv.org/abs/2002.09472",
+      "version": "arXiv:2002.09472v3 (26 Apr 2023)"
+    },
+    {
+      "citation": "M. van den Berg, M. Christandl, V. Lysikov, H. Nieuwboer, M. Walter, J. Zuiddam, The moment polytope of matrix multiplication is not maximal",
+      "doi": "10.48550/arXiv.2503.22633",
+      "fetched_response_id": "my0ttncltgyt19",
+      "id": "VBCLNWZ25",
+      "journal": "preprint, no journal reference shown",
+      "labels_used": [
+        "Theorem 1.4: p_c in Delta(U_c) minus Delta(M_n) for n^2-n+1 < c <= n^2",
+        "Theorem 1.9: asymptotic restriction does not imply moment polytope inclusion",
+        "Proposition 2.7: degeneration implies moment polytope inclusion",
+        "Section 1: Delta(U_4) equals the full Kronecker polytope, stated via tensor scaling and VW17 vertices"
+      ],
+      "normalized_quote_sha256": [
+        "62634c8a9bde0746289e06febf7a849a2a01a2430207b09fe26b3f2112854d75",
+        "6f076ae7941fe31070ba17ab4d5ac65fae24b3cfbf9fc62567238d6ec983dd6e",
+        "623d1aa6af8e63ea6b053492d01851a46c7b3de26591f9ef67740d1b98705d92"
+      ],
+      "quotes": [
+        "Theorem 1.4. For every n in N, Delta(U_{n^2}) is not a subset of Delta(M_n). More generally, if n^2 - n + 1 < c <= n^2, then p_c = (u_2 | u_{c-1} | u_c) satisfies p_c in Delta(U_c) and p_c notin Delta(M_n).",
+        "We found computationally that p_4 = (1/2,1/2,0,0 | 1/3,1/3,1/3,0 | 1/4,1/4,1/4,1/4), which is an element of Delta(C^4 tensor C^4 tensor C^4), is not an element of Delta(M_2).",
+        "We show that asymptotic restriction does not imply moment polytope inclusion: Theorem 1.9. There exist tensors S, T such that S lesssim T and Delta(S) is not a subset of Delta(T)."
+      ],
+      "status": "fetched_unrefereed_v1",
+      "url": "https://arxiv.org/abs/2503.22633",
+      "version": "arXiv:2503.22633v1 (28 Mar 2025)"
+    },
+    {
+      "citation": "G. Vengrovski (AI-generated work), A quadratic bound for the exact subrank of matrix multiplication",
+      "doi": "none",
+      "fetched_response_id": "not_fetched",
+      "id": "HEXAGON26",
+      "journal": "unrefereed, no human verification reported",
+      "labels_used": [
+        "Statement of the quadratic bound only; this lane re-proves the bound self-containedly and relies on no source archive"
+      ],
+      "normalized_quote_sha256": [],
+      "quotes": [],
+      "status": "unfetched_provenance_pointer_only",
+      "url": "https://hexagonmath.org/2612.04515v1",
+      "version": "hexagon:2612.04515v1 (20 Dec 2026)"
+    },
+    {
+      "citation": "Kleinberg arXiv:1605.08416v1; Zuiddam VZ26 arXiv:2611.34664v1; BCFLN26 arXiv:2604.18283v2; Strassen Crelle 1988/1991 via CVZ17",
+      "doi": "see sibling lanes",
+      "fetched_response_id": "not_fetched",
+      "id": "CARRIED_OTHERS",
+      "journal": "mixed / preprints",
+      "labels_used": [
+        "monomial lower bound c=9/2^{4/3} (Kleinberg, carried)",
+        "interval theorem [Q~(T), R~(T)] (VZ26, carried/unrefereed)",
+        "non-laminar upper quantum functionals context (BCFLN26)",
+        "Strassen Q~(M_2)=4, R~(M_2)=2^omega via CVZ17"
+      ],
+      "normalized_quote_sha256": [],
+      "quotes": [],
+      "status": "carried_unverified",
+      "url": "",
+      "version": "carried from committed text / not re-fetched here"
+    }
+  ],
+  "redirected_questions": [
+    {
+      "id": "Q1",
+      "priority": "highest",
+      "question": "Decide Q(T_pauli^{x2}) and Q(T_trivial^{x2}) around 8/9. The quadratic bound gives Q(T_pauli^{x2})<=9, N/2=8 for G=F_2^4; constructing <9>_4 would REFUTE the open Q(T_omega)<=N/2, while a proof of Q<=8 repairs the boundary. Lower is 6.",
+      "why": "Sharp falsifiable test of the central open duplicate-output theorem using the newest exact upper bound."
+    },
+    {
+      "id": "Q2",
+      "priority": "high",
+      "question": "Re-audit all OA-dependent geometry_monotones claims with correct GF(4) tensors: compute stabilizer dimensions, invariants and whether any GL-invariant monotone separates true OA_plus/OA_minus (both Mat_4, profile identical, PT rank 16).",
+      "why": "One arithmetic helper bug invalidated several promoted claims; corrected catalogue is needed before any OA separation claim."
+    },
+    {
+      "id": "Q3",
+      "priority": "high",
+      "question": "Self-contained proof or refutation of p4 notin Delta(M_2) and Delta(U_4)=full without relying on unrefereed arXiv:2503.22633v1; ideally an exact rational separating functional/minrank certificate.",
+      "why": "The entire M/Delta strict hierarchy and its omega>2 connection currently depend on an unrefereed external theorem."
+    },
+    {
+      "id": "Q4",
+      "priority": "high",
+      "question": "Define a fully layout-invariant operational causal cost (minimum depth over all local bases/presentations, or bandwidth of the dependency hypergraph) and prove or refute an extensive separation for P_n vs Q_n; determine whether support-radius lower bound floor((n-1)/3) is attained as graph bandwidth.",
+      "why": "Needed to convert the CA presentation benchmark into an intrinsic causal-complexity theorem."
+    },
+    {
+      "id": "Q5",
+      "priority": "high",
+      "question": "Find exact Q(M_5) between 12 and 15, and general optimal exact subrank Q(M_m); test whether the quadratic bound r(r+1)/2 (strict even) is tight beyond r=2,3,4.",
+      "why": "New exact finite values and a check on the quadratic bound; currently gap between matching 3(r-1) and upper r(r+1)/2."
+    },
+    {
+      "id": "Q6",
+      "priority": "high",
+      "question": "Formalize (or formally audit) the minimal-gap route: two-cover proof of Q(M_2)=2, contraction/Pauli algebra equivalence, and Q(T_pauli)=2; and eliminate/formalize the Zariski generic-basis lemma in the quadratic bound.",
+      "why": "Turns the robust numerical consensus into proof-assistant-grade certificates."
+    },
+    {
+      "id": "Q7",
+      "priority": "medium",
+      "question": "Characteristic-2 and general-cocycle compression obstructions: Q(T_pauli)=2 proof fails in char 2 (Pauli matrices dependent); extend Q(M_2)=2 two-cover argument or find a char-2 counterexample; test general 2-cocycles.",
+      "why": "Field-robustness and scope of the commutativity obstruction."
+    },
+    {
+      "id": "Q8",
+      "priority": "medium",
+      "question": "Decide Q~(T_trivial) vs Q~(T_pauli) in [c,4]; Pauli obstruction now starts at n=6 with window [2076,2079]; trivial targets open at n=2..5; seek coherent non-monomial restrictions or sharper upper bounds.",
+      "why": "Only remaining route to a coherent-vs-monomial separation; currently no construction and no asymptotic no-go."
+    },
+    {
+      "id": "Q9",
+      "priority": "medium",
+      "question": "Does any GL-invariant orbit-closure refinement of slice algebra/111/minrank yield a normalized restriction-monotone or spectral point? Or prove a no-go for the whole class.",
+      "why": "Resolves whether operator-algebra geometry can ever contribute to the asymptotic spectrum rather than diagnostics."
+    },
+    {
+      "id": "Q10",
+      "priority": "medium",
+      "question": "Bridge or refute the static-to-causal bridge outside the additive/cut-determined class (nonlinear or partitioned CA with matched boundary spectra and genuinely different operational cost under a layout-invariant metric).",
+      "why": "Campaign 4 needs a model where matched B does not already force equal costs and where cost is not a coordinate artifact."
+    }
+  ],
+  "reports": {
+    "ca_bridge_counterexamples": {
+      "all_ok": true,
+      "reversible_linear": {
+        "5": {
+          "D1_P": 1,
+          "D1_Q": 2,
+          "P_mask": 19,
+          "Q_mask": 13,
+          "invertible": true,
+          "not_permutation_mask": true,
+          "popcount_P": 3,
+          "rho_P": 1,
+          "rho_Q": 2
+        },
+        "8": {
+          "D1_P": 1,
+          "D1_Q": 3,
+          "P_mask": 131,
+          "Q_mask": 109,
+          "invertible": true,
+          "not_permutation_mask": true,
+          "popcount_P": 3,
+          "rho_P": 1,
+          "rho_Q": 3
+        }
+      },
+      "sparse_example_a": {
+        "N": 8,
+        "P_mask": 128,
+        "R_s": 1,
+        "V_times_X_A": 16,
+        "X_A_exact": 2,
+        "claimed_bound": 32,
+        "formula_2R_R_plus_1": 4,
+        "full_window_X_A": 4,
+        "m": 1,
+        "offsets": [
+          7
+        ],
+        "refutes_formula": true,
+        "refutes_lower_bound": true,
+        "rho": 1
+      },
+      "sparse_example_b": {
+        "N": 8,
+        "Q_mask": 109,
+        "R_s": 3,
+        "V_times_X_A": 160,
+        "X_A_exact": 20,
+        "claimed_bound": 192,
+        "formula_2R_R_plus_1": 24,
+        "full_window_X_A": 24,
+        "m": 4,
+        "offsets_signed": [
+          0,
+          2,
+          3,
+          -3,
+          -2
+        ],
+        "refutes_formula": true,
+        "refutes_lower_bound": true,
+        "rho": 3,
+        "sparse_poly_equals_Q": true
+      }
+    },
+    "ca_cost_ties": {
+      "all_ties": true,
+      "rows": [
+        {
+          "V_min_both": 4,
+          "n": 4,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 1,
+          "separate_layout_gap": 0,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 3,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 5,
+          "n": 5,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 1,
+          "separate_layout_gap": 0,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 3,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 7,
+          "n": 7,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 2,
+          "separate_layout_gap": 1,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 5,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 8,
+          "n": 8,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 2,
+          "separate_layout_gap": 1,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 5,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 10,
+          "n": 10,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 3,
+          "separate_layout_gap": 2,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 7,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 11,
+          "n": 11,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 3,
+          "separate_layout_gap": 2,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 7,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 13,
+          "n": 13,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 4,
+          "separate_layout_gap": 3,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 9,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 14,
+          "n": 14,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 4,
+          "separate_layout_gap": 3,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 9,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 16,
+          "n": 16,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 5,
+          "separate_layout_gap": 4,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 11,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 17,
+          "n": 17,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 5,
+          "separate_layout_gap": 4,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 11,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 19,
+          "n": 19,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 6,
+          "separate_layout_gap": 5,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 13,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 20,
+          "n": 20,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 6,
+          "separate_layout_gap": 5,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 13,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 22,
+          "n": 22,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 7,
+          "separate_layout_gap": 6,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 15,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 23,
+          "n": 23,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 7,
+          "separate_layout_gap": 6,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 15,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 25,
+          "n": 25,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 8,
+          "separate_layout_gap": 7,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 17,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 26,
+          "n": 26,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 8,
+          "separate_layout_gap": 7,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 17,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 28,
+          "n": 28,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 9,
+          "separate_layout_gap": 8,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 19,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 29,
+          "n": 29,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 9,
+          "separate_layout_gap": 8,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 19,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 31,
+          "n": 31,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 10,
+          "separate_layout_gap": 9,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 21,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 32,
+          "n": 32,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 10,
+          "separate_layout_gap": 9,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 21,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 34,
+          "n": 34,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 11,
+          "separate_layout_gap": 10,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 23,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 35,
+          "n": 35,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 11,
+          "separate_layout_gap": 10,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 23,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 37,
+          "n": 37,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 12,
+          "separate_layout_gap": 11,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 25,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 38,
+          "n": 38,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 12,
+          "separate_layout_gap": 11,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 25,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 40,
+          "n": 40,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 13,
+          "separate_layout_gap": 12,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 27,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 41,
+          "n": 41,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 13,
+          "separate_layout_gap": 12,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 27,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 43,
+          "n": 43,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 14,
+          "separate_layout_gap": 13,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 29,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 44,
+          "n": 44,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 14,
+          "separate_layout_gap": 13,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 29,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 46,
+          "n": 46,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 15,
+          "separate_layout_gap": 14,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 31,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 47,
+          "n": 47,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 15,
+          "separate_layout_gap": 14,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 31,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 49,
+          "n": 49,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 16,
+          "separate_layout_gap": 15,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 33,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 50,
+          "n": 50,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 16,
+          "separate_layout_gap": 15,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 33,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 52,
+          "n": 52,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 17,
+          "separate_layout_gap": 16,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 35,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 53,
+          "n": 53,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 17,
+          "separate_layout_gap": 16,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 35,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 55,
+          "n": 55,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 18,
+          "separate_layout_gap": 17,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 37,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 56,
+          "n": 56,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 18,
+          "separate_layout_gap": 17,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 37,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 58,
+          "n": 58,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 19,
+          "separate_layout_gap": 18,
+          "shared_coordinate_min_gap": 0,
+          "support_size_Q": 39,
+          "unconstrained_depth_both": 1
+        },
+        {
+          "V_min_both": 59,
+          "n": 59,
+          "peak_memory_depth1_both": 0,
+          "radius_lower_bound_Q": 19,
+          "separate_layout_gap": 18,
+          "shared_coordinate_min_gap": 1,
+          "support_size_Q": 39,
+          "unconstrained_depth_both": 1
+        }
+      ],
+      "shared_coordinate_min_gap_histogram": {
+        "0": 19,
+        "1": 19
+      },
+      "ties": [
+        "V_min=n",
+        "unconstrained depth=1",
+        "depth-1 peak memory=0"
+      ]
+    },
+    "ca_inverse": {
+      "all_ok": true,
+      "checked_n": [
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        19,
+        20,
+        22,
+        23,
+        25,
+        26,
+        28,
+        29,
+        31,
+        32,
+        34,
+        35,
+        37,
+        38,
+        40,
+        41,
+        43,
+        44,
+        46,
+        47,
+        49,
+        50,
+        52,
+        53,
+        55,
+        56,
+        58,
+        59
+      ],
+      "count": 38,
+      "failures": [],
+      "rows": [
+        {
+          "P_eq_Q": true,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 11,
+          "inverse_ok": true,
+          "k": 1,
+          "n": 4,
+          "rho_P": 1,
+          "rho_Q": 1,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 3,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 13,
+          "inverse_ok": true,
+          "k": 1,
+          "n": 5,
+          "rho_P": 1,
+          "rho_Q": 2,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 3,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 91,
+          "inverse_ok": true,
+          "k": 2,
+          "n": 7,
+          "rho_P": 1,
+          "rho_Q": 3,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 5,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 109,
+          "inverse_ok": true,
+          "k": 2,
+          "n": 8,
+          "rho_P": 1,
+          "rho_Q": 3,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 5,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 731,
+          "inverse_ok": true,
+          "k": 3,
+          "n": 10,
+          "rho_P": 1,
+          "rho_Q": 4,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 7,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 877,
+          "inverse_ok": true,
+          "k": 3,
+          "n": 11,
+          "rho_P": 1,
+          "rho_Q": 5,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 7,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 5851,
+          "inverse_ok": true,
+          "k": 4,
+          "n": 13,
+          "rho_P": 1,
+          "rho_Q": 6,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 9,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 7021,
+          "inverse_ok": true,
+          "k": 4,
+          "n": 14,
+          "rho_P": 1,
+          "rho_Q": 6,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 9,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 46811,
+          "inverse_ok": true,
+          "k": 5,
+          "n": 16,
+          "rho_P": 1,
+          "rho_Q": 7,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 11,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 56173,
+          "inverse_ok": true,
+          "k": 5,
+          "n": 17,
+          "rho_P": 1,
+          "rho_Q": 8,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 11,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 374491,
+          "inverse_ok": true,
+          "k": 6,
+          "n": 19,
+          "rho_P": 1,
+          "rho_Q": 9,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 13,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 449389,
+          "inverse_ok": true,
+          "k": 6,
+          "n": 20,
+          "rho_P": 1,
+          "rho_Q": 9,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 13,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 2995931,
+          "inverse_ok": true,
+          "k": 7,
+          "n": 22,
+          "rho_P": 1,
+          "rho_Q": 10,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 15,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 3595117,
+          "inverse_ok": true,
+          "k": 7,
+          "n": 23,
+          "rho_P": 1,
+          "rho_Q": 11,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 15,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 23967451,
+          "inverse_ok": true,
+          "k": 8,
+          "n": 25,
+          "rho_P": 1,
+          "rho_Q": 12,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 17,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 28760941,
+          "inverse_ok": true,
+          "k": 8,
+          "n": 26,
+          "rho_P": 1,
+          "rho_Q": 12,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 17,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 191739611,
+          "inverse_ok": true,
+          "k": 9,
+          "n": 28,
+          "rho_P": 1,
+          "rho_Q": 13,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 19,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 230087533,
+          "inverse_ok": true,
+          "k": 9,
+          "n": 29,
+          "rho_P": 1,
+          "rho_Q": 14,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 19,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 1533916891,
+          "inverse_ok": true,
+          "k": 10,
+          "n": 31,
+          "rho_P": 1,
+          "rho_Q": 15,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 21,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 1840700269,
+          "inverse_ok": true,
+          "k": 10,
+          "n": 32,
+          "rho_P": 1,
+          "rho_Q": 15,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 21,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 12271335131,
+          "inverse_ok": true,
+          "k": 11,
+          "n": 34,
+          "rho_P": 1,
+          "rho_Q": 16,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 23,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 14725602157,
+          "inverse_ok": true,
+          "k": 11,
+          "n": 35,
+          "rho_P": 1,
+          "rho_Q": 17,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 23,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 98170681051,
+          "inverse_ok": true,
+          "k": 12,
+          "n": 37,
+          "rho_P": 1,
+          "rho_Q": 18,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 25,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 117804817261,
+          "inverse_ok": true,
+          "k": 12,
+          "n": 38,
+          "rho_P": 1,
+          "rho_Q": 18,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 25,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 785365448411,
+          "inverse_ok": true,
+          "k": 13,
+          "n": 40,
+          "rho_P": 1,
+          "rho_Q": 19,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 27,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 942438538093,
+          "inverse_ok": true,
+          "k": 13,
+          "n": 41,
+          "rho_P": 1,
+          "rho_Q": 20,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 27,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 6282923587291,
+          "inverse_ok": true,
+          "k": 14,
+          "n": 43,
+          "rho_P": 1,
+          "rho_Q": 21,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 29,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 7539508304749,
+          "inverse_ok": true,
+          "k": 14,
+          "n": 44,
+          "rho_P": 1,
+          "rho_Q": 21,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 29,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 50263388698331,
+          "inverse_ok": true,
+          "k": 15,
+          "n": 46,
+          "rho_P": 1,
+          "rho_Q": 22,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 31,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 60316066437997,
+          "inverse_ok": true,
+          "k": 15,
+          "n": 47,
+          "rho_P": 1,
+          "rho_Q": 23,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 31,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 402107109586651,
+          "inverse_ok": true,
+          "k": 16,
+          "n": 49,
+          "rho_P": 1,
+          "rho_Q": 24,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 33,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 482528531503981,
+          "inverse_ok": true,
+          "k": 16,
+          "n": 50,
+          "rho_P": 1,
+          "rho_Q": 24,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 33,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 3216856876693211,
+          "inverse_ok": true,
+          "k": 17,
+          "n": 52,
+          "rho_P": 1,
+          "rho_Q": 25,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 35,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 3860228252031853,
+          "inverse_ok": true,
+          "k": 17,
+          "n": 53,
+          "rho_P": 1,
+          "rho_Q": 26,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 35,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 25734855013545691,
+          "inverse_ok": true,
+          "k": 18,
+          "n": 55,
+          "rho_P": 1,
+          "rho_Q": 27,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 37,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 30881826016254829,
+          "inverse_ok": true,
+          "k": 18,
+          "n": 56,
+          "rho_P": 1,
+          "rho_Q": 27,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 37,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 205878840108365531,
+          "inverse_ok": true,
+          "k": 19,
+          "n": 58,
+          "rho_P": 1,
+          "rho_Q": 28,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 39,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        },
+        {
+          "P_eq_Q": false,
+          "P_neq_Q_iff_n_ge_5": true,
+          "Q_mask": 247054608130038637,
+          "inverse_ok": true,
+          "k": 19,
+          "n": 59,
+          "rho_P": 1,
+          "rho_Q": 29,
+          "rho_Q_eq_floor_n_minus_1_over_2": true,
+          "support_matches_residues": true,
+          "support_size": 39,
+          "support_size_eq_2k_plus_1": true,
+          "symmetric_Q": true
+        }
+      ]
+    },
+    "ca_layout": {
+      "all_ok": true,
+      "decimated_mask_equals_ball_all": true,
+      "failures": [],
+      "layout_invariant_slope_note": "layout-minimised radius gap is floor((n-1)/3)-1; slope 1/3 exists in static support radius but is not an operational cost.",
+      "layout_min_P_eq_1_all": true,
+      "layout_min_Q_eq_k_all": true,
+      "n11_ordering_flip": {
+        "decimated_rho_P": 4,
+        "decimated_rho_Q": 3,
+        "m_unit": 4,
+        "n": 11,
+        "ordering_reversed": true,
+        "standard_rho_P": 1,
+        "standard_rho_Q": 5
+      },
+      "n5_conjugacy": {
+        "P5_eq_Q5": false,
+        "P5_mask": 19,
+        "Pi_P5_Pi_inv_eq_Q5": true,
+        "Q5_mask": 13,
+        "layout_min_radius_P": 1,
+        "layout_min_radius_Q": 1,
+        "standard_rho_P": 1,
+        "standard_rho_Q": 2
+      },
+      "rows": [
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 1,
+          "decimated_rho_Q": 1,
+          "gcd_m_n": 1,
+          "kernel_k": 1,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 1,
+          "layout_min_radius_Q_argmin": 1,
+          "m_unit": 1,
+          "n": 4,
+          "separate_layout_gap": 0,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 1,
+          "support_lower_bound_k": 1
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 2,
+          "decimated_rho_Q": 1,
+          "gcd_m_n": 1,
+          "kernel_k": 1,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 1,
+          "layout_min_radius_Q_argmin": 2,
+          "m_unit": 2,
+          "n": 5,
+          "separate_layout_gap": 0,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 2,
+          "support_lower_bound_k": 1
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 2,
+          "decimated_rho_Q": 2,
+          "gcd_m_n": 1,
+          "kernel_k": 2,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 2,
+          "layout_min_radius_Q_argmin": 2,
+          "m_unit": 2,
+          "n": 7,
+          "separate_layout_gap": 1,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 3,
+          "support_lower_bound_k": 2
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 3,
+          "decimated_rho_Q": 2,
+          "gcd_m_n": 1,
+          "kernel_k": 2,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 2,
+          "layout_min_radius_Q_argmin": 3,
+          "m_unit": 3,
+          "n": 8,
+          "separate_layout_gap": 1,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 3,
+          "support_lower_bound_k": 2
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 3,
+          "decimated_rho_Q": 3,
+          "gcd_m_n": 1,
+          "kernel_k": 3,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 3,
+          "layout_min_radius_Q_argmin": 3,
+          "m_unit": 3,
+          "n": 10,
+          "separate_layout_gap": 2,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 4,
+          "support_lower_bound_k": 3
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 4,
+          "decimated_rho_Q": 3,
+          "gcd_m_n": 1,
+          "kernel_k": 3,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 3,
+          "layout_min_radius_Q_argmin": 4,
+          "m_unit": 4,
+          "n": 11,
+          "separate_layout_gap": 2,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 5,
+          "support_lower_bound_k": 3
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 4,
+          "decimated_rho_Q": 4,
+          "gcd_m_n": 1,
+          "kernel_k": 4,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 4,
+          "layout_min_radius_Q_argmin": 4,
+          "m_unit": 4,
+          "n": 13,
+          "separate_layout_gap": 3,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 6,
+          "support_lower_bound_k": 4
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 5,
+          "decimated_rho_Q": 4,
+          "gcd_m_n": 1,
+          "kernel_k": 4,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 4,
+          "layout_min_radius_Q_argmin": 5,
+          "m_unit": 5,
+          "n": 14,
+          "separate_layout_gap": 3,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 6,
+          "support_lower_bound_k": 4
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 5,
+          "decimated_rho_Q": 5,
+          "gcd_m_n": 1,
+          "kernel_k": 5,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 5,
+          "layout_min_radius_Q_argmin": 5,
+          "m_unit": 5,
+          "n": 16,
+          "separate_layout_gap": 4,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 7,
+          "support_lower_bound_k": 5
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 6,
+          "decimated_rho_Q": 5,
+          "gcd_m_n": 1,
+          "kernel_k": 5,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 5,
+          "layout_min_radius_Q_argmin": 6,
+          "m_unit": 6,
+          "n": 17,
+          "separate_layout_gap": 4,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 8,
+          "support_lower_bound_k": 5
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 6,
+          "decimated_rho_Q": 6,
+          "gcd_m_n": 1,
+          "kernel_k": 6,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 6,
+          "layout_min_radius_Q_argmin": 6,
+          "m_unit": 6,
+          "n": 19,
+          "separate_layout_gap": 5,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 9,
+          "support_lower_bound_k": 6
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 7,
+          "decimated_rho_Q": 6,
+          "gcd_m_n": 1,
+          "kernel_k": 6,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 6,
+          "layout_min_radius_Q_argmin": 7,
+          "m_unit": 7,
+          "n": 20,
+          "separate_layout_gap": 5,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 9,
+          "support_lower_bound_k": 6
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 7,
+          "decimated_rho_Q": 7,
+          "gcd_m_n": 1,
+          "kernel_k": 7,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 7,
+          "layout_min_radius_Q_argmin": 7,
+          "m_unit": 7,
+          "n": 22,
+          "separate_layout_gap": 6,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 10,
+          "support_lower_bound_k": 7
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 8,
+          "decimated_rho_Q": 7,
+          "gcd_m_n": 1,
+          "kernel_k": 7,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 7,
+          "layout_min_radius_Q_argmin": 8,
+          "m_unit": 8,
+          "n": 23,
+          "separate_layout_gap": 6,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 11,
+          "support_lower_bound_k": 7
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 8,
+          "decimated_rho_Q": 8,
+          "gcd_m_n": 1,
+          "kernel_k": 8,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 8,
+          "layout_min_radius_Q_argmin": 8,
+          "m_unit": 8,
+          "n": 25,
+          "separate_layout_gap": 7,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 12,
+          "support_lower_bound_k": 8
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 9,
+          "decimated_rho_Q": 8,
+          "gcd_m_n": 1,
+          "kernel_k": 8,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 8,
+          "layout_min_radius_Q_argmin": 9,
+          "m_unit": 9,
+          "n": 26,
+          "separate_layout_gap": 7,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 12,
+          "support_lower_bound_k": 8
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 9,
+          "decimated_rho_Q": 9,
+          "gcd_m_n": 1,
+          "kernel_k": 9,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 9,
+          "layout_min_radius_Q_argmin": 9,
+          "m_unit": 9,
+          "n": 28,
+          "separate_layout_gap": 8,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 13,
+          "support_lower_bound_k": 9
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 10,
+          "decimated_rho_Q": 9,
+          "gcd_m_n": 1,
+          "kernel_k": 9,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 9,
+          "layout_min_radius_Q_argmin": 10,
+          "m_unit": 10,
+          "n": 29,
+          "separate_layout_gap": 8,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 14,
+          "support_lower_bound_k": 9
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 10,
+          "decimated_rho_Q": 10,
+          "gcd_m_n": 1,
+          "kernel_k": 10,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 10,
+          "layout_min_radius_Q_argmin": 10,
+          "m_unit": 10,
+          "n": 31,
+          "separate_layout_gap": 9,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 15,
+          "support_lower_bound_k": 10
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 11,
+          "decimated_rho_Q": 10,
+          "gcd_m_n": 1,
+          "kernel_k": 10,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 10,
+          "layout_min_radius_Q_argmin": 11,
+          "m_unit": 11,
+          "n": 32,
+          "separate_layout_gap": 9,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 15,
+          "support_lower_bound_k": 10
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 11,
+          "decimated_rho_Q": 11,
+          "gcd_m_n": 1,
+          "kernel_k": 11,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 11,
+          "layout_min_radius_Q_argmin": 11,
+          "m_unit": 11,
+          "n": 34,
+          "separate_layout_gap": 10,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 16,
+          "support_lower_bound_k": 11
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 12,
+          "decimated_rho_Q": 11,
+          "gcd_m_n": 1,
+          "kernel_k": 11,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 11,
+          "layout_min_radius_Q_argmin": 12,
+          "m_unit": 12,
+          "n": 35,
+          "separate_layout_gap": 10,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 17,
+          "support_lower_bound_k": 11
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 12,
+          "decimated_rho_Q": 12,
+          "gcd_m_n": 1,
+          "kernel_k": 12,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 12,
+          "layout_min_radius_Q_argmin": 12,
+          "m_unit": 12,
+          "n": 37,
+          "separate_layout_gap": 11,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 18,
+          "support_lower_bound_k": 12
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 13,
+          "decimated_rho_Q": 12,
+          "gcd_m_n": 1,
+          "kernel_k": 12,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 12,
+          "layout_min_radius_Q_argmin": 13,
+          "m_unit": 13,
+          "n": 38,
+          "separate_layout_gap": 11,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 18,
+          "support_lower_bound_k": 12
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 13,
+          "decimated_rho_Q": 13,
+          "gcd_m_n": 1,
+          "kernel_k": 13,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 13,
+          "layout_min_radius_Q_argmin": 13,
+          "m_unit": 13,
+          "n": 40,
+          "separate_layout_gap": 12,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 19,
+          "support_lower_bound_k": 13
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 14,
+          "decimated_rho_Q": 13,
+          "gcd_m_n": 1,
+          "kernel_k": 13,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 13,
+          "layout_min_radius_Q_argmin": 14,
+          "m_unit": 14,
+          "n": 41,
+          "separate_layout_gap": 12,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 20,
+          "support_lower_bound_k": 13
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 14,
+          "decimated_rho_Q": 14,
+          "gcd_m_n": 1,
+          "kernel_k": 14,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 14,
+          "layout_min_radius_Q_argmin": 14,
+          "m_unit": 14,
+          "n": 43,
+          "separate_layout_gap": 13,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 21,
+          "support_lower_bound_k": 14
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 15,
+          "decimated_rho_Q": 14,
+          "gcd_m_n": 1,
+          "kernel_k": 14,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 14,
+          "layout_min_radius_Q_argmin": 15,
+          "m_unit": 15,
+          "n": 44,
+          "separate_layout_gap": 13,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 21,
+          "support_lower_bound_k": 14
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 15,
+          "decimated_rho_Q": 15,
+          "gcd_m_n": 1,
+          "kernel_k": 15,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 15,
+          "layout_min_radius_Q_argmin": 15,
+          "m_unit": 15,
+          "n": 46,
+          "separate_layout_gap": 14,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 22,
+          "support_lower_bound_k": 15
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 16,
+          "decimated_rho_Q": 15,
+          "gcd_m_n": 1,
+          "kernel_k": 15,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 15,
+          "layout_min_radius_Q_argmin": 16,
+          "m_unit": 16,
+          "n": 47,
+          "separate_layout_gap": 14,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 23,
+          "support_lower_bound_k": 15
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 16,
+          "decimated_rho_Q": 16,
+          "gcd_m_n": 1,
+          "kernel_k": 16,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 16,
+          "layout_min_radius_Q_argmin": 16,
+          "m_unit": 16,
+          "n": 49,
+          "separate_layout_gap": 15,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 24,
+          "support_lower_bound_k": 16
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 17,
+          "decimated_rho_Q": 16,
+          "gcd_m_n": 1,
+          "kernel_k": 16,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 16,
+          "layout_min_radius_Q_argmin": 17,
+          "m_unit": 17,
+          "n": 50,
+          "separate_layout_gap": 15,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 24,
+          "support_lower_bound_k": 16
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 17,
+          "decimated_rho_Q": 17,
+          "gcd_m_n": 1,
+          "kernel_k": 17,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 17,
+          "layout_min_radius_Q_argmin": 17,
+          "m_unit": 17,
+          "n": 52,
+          "separate_layout_gap": 16,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 25,
+          "support_lower_bound_k": 17
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 18,
+          "decimated_rho_Q": 17,
+          "gcd_m_n": 1,
+          "kernel_k": 17,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 17,
+          "layout_min_radius_Q_argmin": 18,
+          "m_unit": 18,
+          "n": 53,
+          "separate_layout_gap": 16,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 26,
+          "support_lower_bound_k": 17
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 18,
+          "decimated_rho_Q": 18,
+          "gcd_m_n": 1,
+          "kernel_k": 18,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 18,
+          "layout_min_radius_Q_argmin": 18,
+          "m_unit": 18,
+          "n": 55,
+          "separate_layout_gap": 17,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 27,
+          "support_lower_bound_k": 18
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 19,
+          "decimated_rho_Q": 18,
+          "gcd_m_n": 1,
+          "kernel_k": 18,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 18,
+          "layout_min_radius_Q_argmin": 19,
+          "m_unit": 19,
+          "n": 56,
+          "separate_layout_gap": 17,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 27,
+          "support_lower_bound_k": 18
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 19,
+          "decimated_rho_Q": 19,
+          "gcd_m_n": 1,
+          "kernel_k": 19,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 19,
+          "layout_min_radius_Q_argmin": 19,
+          "m_unit": 19,
+          "n": 58,
+          "separate_layout_gap": 18,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 28,
+          "support_lower_bound_k": 19
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 20,
+          "decimated_rho_Q": 19,
+          "gcd_m_n": 1,
+          "kernel_k": 19,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 19,
+          "layout_min_radius_Q_argmin": 20,
+          "m_unit": 20,
+          "n": 59,
+          "separate_layout_gap": 18,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 29,
+          "support_lower_bound_k": 19
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 21,
+          "decimated_rho_Q": 21,
+          "gcd_m_n": 1,
+          "kernel_k": 21,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 21,
+          "layout_min_radius_Q_argmin": 21,
+          "m_unit": 21,
+          "n": 64,
+          "separate_layout_gap": 20,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 31,
+          "support_lower_bound_k": 21
+        }
+      ],
+      "table": [
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 2,
+          "decimated_rho_Q": 1,
+          "gcd_m_n": 1,
+          "kernel_k": 1,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 1,
+          "layout_min_radius_Q_argmin": 2,
+          "m_unit": 2,
+          "n": 5,
+          "separate_layout_gap": 0,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 2,
+          "support_lower_bound_k": 1
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 2,
+          "decimated_rho_Q": 2,
+          "gcd_m_n": 1,
+          "kernel_k": 2,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 2,
+          "layout_min_radius_Q_argmin": 2,
+          "m_unit": 2,
+          "n": 7,
+          "separate_layout_gap": 1,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 3,
+          "support_lower_bound_k": 2
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 3,
+          "decimated_rho_Q": 2,
+          "gcd_m_n": 1,
+          "kernel_k": 2,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 2,
+          "layout_min_radius_Q_argmin": 3,
+          "m_unit": 3,
+          "n": 8,
+          "separate_layout_gap": 1,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 3,
+          "support_lower_bound_k": 2
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 3,
+          "decimated_rho_Q": 3,
+          "gcd_m_n": 1,
+          "kernel_k": 3,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 3,
+          "layout_min_radius_Q_argmin": 3,
+          "m_unit": 3,
+          "n": 10,
+          "separate_layout_gap": 2,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 4,
+          "support_lower_bound_k": 3
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 4,
+          "decimated_rho_Q": 3,
+          "gcd_m_n": 1,
+          "kernel_k": 3,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 3,
+          "layout_min_radius_Q_argmin": 4,
+          "m_unit": 4,
+          "n": 11,
+          "separate_layout_gap": 2,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 5,
+          "support_lower_bound_k": 3
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 4,
+          "decimated_rho_Q": 4,
+          "gcd_m_n": 1,
+          "kernel_k": 4,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 4,
+          "layout_min_radius_Q_argmin": 4,
+          "m_unit": 4,
+          "n": 13,
+          "separate_layout_gap": 3,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 6,
+          "support_lower_bound_k": 4
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 5,
+          "decimated_rho_Q": 5,
+          "gcd_m_n": 1,
+          "kernel_k": 5,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 5,
+          "layout_min_radius_Q_argmin": 5,
+          "m_unit": 5,
+          "n": 16,
+          "separate_layout_gap": 4,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 7,
+          "support_lower_bound_k": 5
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 11,
+          "decimated_rho_Q": 10,
+          "gcd_m_n": 1,
+          "kernel_k": 10,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 10,
+          "layout_min_radius_Q_argmin": 11,
+          "m_unit": 11,
+          "n": 32,
+          "separate_layout_gap": 9,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 15,
+          "support_lower_bound_k": 10
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 21,
+          "decimated_rho_Q": 21,
+          "gcd_m_n": 1,
+          "kernel_k": 21,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 21,
+          "layout_min_radius_Q_argmin": 21,
+          "m_unit": 21,
+          "n": 64,
+          "separate_layout_gap": 20,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 31,
+          "support_lower_bound_k": 21
+        }
+      ],
+      "two_power_separate_gaps": [
+        1,
+        4,
+        9,
+        20
+      ],
+      "two_power_shared_gaps": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "two_power_table": [
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 3,
+          "decimated_rho_Q": 2,
+          "gcd_m_n": 1,
+          "kernel_k": 2,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 2,
+          "layout_min_radius_Q_argmin": 3,
+          "m_unit": 3,
+          "n": 8,
+          "separate_layout_gap": 1,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 3,
+          "support_lower_bound_k": 2
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 5,
+          "decimated_rho_Q": 5,
+          "gcd_m_n": 1,
+          "kernel_k": 5,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 5,
+          "layout_min_radius_Q_argmin": 5,
+          "m_unit": 5,
+          "n": 16,
+          "separate_layout_gap": 4,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 7,
+          "support_lower_bound_k": 5
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 11,
+          "decimated_rho_Q": 10,
+          "gcd_m_n": 1,
+          "kernel_k": 10,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 10,
+          "layout_min_radius_Q_argmin": 11,
+          "m_unit": 11,
+          "n": 32,
+          "separate_layout_gap": 9,
+          "shared_coordinate_gap_abs": 1,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 15,
+          "support_lower_bound_k": 10
+        },
+        {
+          "decimated_Q_equals_ball_k": true,
+          "decimated_rho_P": 21,
+          "decimated_rho_Q": 21,
+          "gcd_m_n": 1,
+          "kernel_k": 21,
+          "layout_min_radius_P": 1,
+          "layout_min_radius_Q": 21,
+          "layout_min_radius_Q_argmin": 21,
+          "m_unit": 21,
+          "n": 64,
+          "separate_layout_gap": 20,
+          "shared_coordinate_gap_abs": 0,
+          "standard_rho_P": 1,
+          "standard_rho_Q": 31,
+          "support_lower_bound_k": 21
+        }
+      ]
+    },
+    "coherent_targets": {
+      "all_exact": true,
+      "c_bracket_3571652_1000000": "3571652/1000000 < c < 3571653/1000000",
+      "c_bracket_exact_cube_check": true,
+      "c_cube_729_over_16": true,
+      "finite_witness_equivalence": "Q~(T)>c iff exists n with Q(T^{x n})>=target_n is Fekete sup definition plus integrality, given the external monomial lower bound Q~(T)>=c.",
+      "target_1_to_5": [
+        4,
+        13,
+        46,
+        163,
+        582
+      ],
+      "target_1_to_8": [
+        4,
+        13,
+        46,
+        163,
+        582,
+        2076,
+        7415,
+        26483
+      ],
+      "targets": {
+        "1": {
+          "cur_cube_gt": true,
+          "prev_cube_le": true,
+          "target_n": 4
+        },
+        "2": {
+          "cur_cube_gt": true,
+          "prev_cube_le": true,
+          "target_n": 13
+        },
+        "3": {
+          "cur_cube_gt": true,
+          "prev_cube_le": true,
+          "target_n": 46
+        },
+        "4": {
+          "cur_cube_gt": true,
+          "prev_cube_le": true,
+          "target_n": 163
+        },
+        "5": {
+          "cur_cube_gt": true,
+          "prev_cube_le": true,
+          "target_n": 582
+        },
+        "6": {
+          "cur_cube_gt": true,
+          "prev_cube_le": true,
+          "target_n": 2076
+        },
+        "7": {
+          "cur_cube_gt": true,
+          "prev_cube_le": true,
+          "target_n": 7415
+        },
+        "8": {
+          "cur_cube_gt": true,
+          "prev_cube_le": true,
+          "target_n": 26483
+        }
+      }
+    },
+    "d2_w3": {
+      "CVZ_gap_positive_certificate": "2^(5/3) = 32^(1/3) > 3 iff 32 > 27",
+      "D2_marginals": [
+        [
+          "1/3",
+          "2/3"
+        ],
+        [
+          "1/3",
+          "2/3"
+        ],
+        [
+          "1/3",
+          "2/3"
+        ]
+      ],
+      "W3_marginals": [
+        [
+          "1/3",
+          "2/3"
+        ],
+        [
+          "1/3",
+          "2/3"
+        ],
+        [
+          "1/3",
+          "2/3"
+        ]
+      ],
+      "W_pyramid_threshold": "2",
+      "charpoly": "t^2 - t + 2/9",
+      "charpoly_coeffs": [
+        "1",
+        "2/9"
+      ],
+      "gap_certificate_32_gt_27": true,
+      "lambda_GHZ_sum": "3/2",
+      "lambda_in_Delta_D2": true,
+      "lambda_notin_Delta_W3": true,
+      "matched_profile": true,
+      "uniform_CVZ_value_D2_bits": "1",
+      "uniform_CVZ_value_W3_bits": "log_2 3 - 2/3"
+    },
+    "flat_cvz": {
+      "Delta4_all_flat": true,
+      "Delta4_profile_ranks": [
+        4,
+        4,
+        4
+      ],
+      "Delta4_singleton_gram_diag": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "M2_all_flat": true,
+      "M2_profile_ranks": [
+        4,
+        4,
+        4
+      ],
+      "M2_singleton_gram_diag": [
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "all_CVZ_lower_functionals_value_bits": "2",
+      "both_balanced": true,
+      "matched_flat_profile_4_4_4": true,
+      "reason": "n=3 has only singleton bipartitions; identity filter attains log_2 4 = 2 bits on flat tensors and entropy <= log_2 4 for every normalized marginal; CVZ Thm 3.30 gives upper = lower for singleton theta (= all theta)."
+    },
+    "m2_factorization": {
+      "Q_tilde_M2_ge_2_gt_1": true,
+      "Q_tilde_R_tilde_not_multiplicative": true,
+      "R_tilde_M2_le_7_lt_8": true,
+      "factor_dims": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          2
+        ]
+      ],
+      "factor_info": [
+        {
+          "Q_tilde": 1,
+          "R_tilde": 2,
+          "cut_ranks": [
+            2,
+            2,
+            1
+          ],
+          "dims": [
+            2,
+            1,
+            2
+          ],
+          "support": 2
+        },
+        {
+          "Q_tilde": 1,
+          "R_tilde": 2,
+          "cut_ranks": [
+            2,
+            1,
+            2
+          ],
+          "dims": [
+            2,
+            2,
+            1
+          ],
+          "support": 2
+        },
+        {
+          "Q_tilde": 1,
+          "R_tilde": 2,
+          "cut_ranks": [
+            1,
+            2,
+            2
+          ],
+          "dims": [
+            1,
+            2,
+            2
+          ],
+          "support": 2
+        }
+      ],
+      "factorization_holds_after_party2_transpose": true,
+      "grouped_dims": [
+        4,
+        4,
+        4
+      ],
+      "strassen_7_term_sum_equals_M2_spec": true
+    },
+    "oa_bug": {
+      "bug_mul_i_2_eq_i": true,
+      "bug_vs_correct_mismatches_sample": [
+        {
+          "bug": 3,
+          "x": 1,
+          "y": 1
+        },
+        {
+          "bug": 1,
+          "x": 1,
+          "y": 2
+        },
+        {
+          "bug": 2,
+          "x": 1,
+          "y": 3
+        },
+        {
+          "bug": 1,
+          "x": 2,
+          "y": 1
+        },
+        {
+          "bug": 2,
+          "x": 2,
+          "y": 2
+        },
+        {
+          "bug": 3,
+          "x": 2,
+          "y": 3
+        },
+        {
+          "bug": 2,
+          "x": 3,
+          "y": 1
+        },
+        {
+          "bug": 3,
+          "x": 3,
+          "y": 2
+        }
+      ],
+      "geometry_OA_minus_differs_from_T_trivial_only_at_origin": true,
+      "geometry_OA_plus_equals_T_trivial": true,
+      "geometry_bug_gf4_mul_table": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          3,
+          1
+        ]
+      ],
+      "geometry_profile_equals_4_4_16_4_16_4_4": true,
+      "profile_true_OA_eq_4_16_16_4_16_4_4": true,
+      "profiles": {
+        "OA_minus_geometry_bug": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "OA_minus_true": [
+          4,
+          16,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "OA_plus_geometry_bug": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "OA_plus_true": [
+          4,
+          16,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "OA_plus_true_alt_mult_convention": [
+          4,
+          16,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "T_alt": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "T_pauli": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ],
+        "T_trivial": [
+          4,
+          4,
+          16,
+          4,
+          16,
+          4,
+          4
+        ]
+      },
+      "pt_rank_leg0": {
+        "OA_minus_geometry_bug": 10,
+        "OA_minus_true": 16,
+        "OA_plus_geometry_bug": 4,
+        "OA_plus_true": 16,
+        "T_pauli": 16,
+        "T_trivial": 4
+      },
+      "refutes_R18GEOM_02": true,
+      "refutes_R18GEOM_03": true,
+      "slice_algebra_invariants": {
+        "OA_minus_geometry_bug": {
+          "centre_dim": 1,
+          "commutator_dim_A": 15,
+          "commutator_dim_L": 3,
+          "dim_A": 16,
+          "dim_L": 4,
+          "generation_degree": 3,
+          "identity_in_span": true,
+          "semisimple": true,
+          "trace_form_rank": 16,
+          "wordspans": [
+            4,
+            10,
+            16
+          ]
+        },
+        "OA_minus_true": {
+          "centre_dim": 1,
+          "commutator_dim_A": 15,
+          "commutator_dim_L": 15,
+          "dim_A": 16,
+          "dim_L": 16,
+          "generation_degree": 1,
+          "identity_in_span": true,
+          "semisimple": true,
+          "trace_form_rank": 16,
+          "wordspans": [
+            16,
+            16,
+            16
+          ]
+        },
+        "OA_plus_geometry_bug": {
+          "centre_dim": 4,
+          "commutator_dim_A": 0,
+          "commutator_dim_L": 0,
+          "dim_A": 4,
+          "dim_L": 4,
+          "generation_degree": 1,
+          "identity_in_span": true,
+          "semisimple": true,
+          "trace_form_rank": 4,
+          "wordspans": [
+            4,
+            4,
+            4
+          ]
+        },
+        "OA_plus_true": {
+          "centre_dim": 1,
+          "commutator_dim_A": 15,
+          "commutator_dim_L": 15,
+          "dim_A": 16,
+          "dim_L": 16,
+          "generation_degree": 1,
+          "identity_in_span": true,
+          "semisimple": true,
+          "trace_form_rank": 16,
+          "wordspans": [
+            16,
+            16,
+            16
+          ]
+        },
+        "T_trivial": {
+          "centre_dim": 4,
+          "commutator_dim_A": 0,
+          "commutator_dim_L": 0,
+          "dim_A": 4,
+          "dim_L": 4,
+          "generation_degree": 1,
+          "identity_in_span": true,
+          "semisimple": true,
+          "trace_form_rank": 4,
+          "wordspans": [
+            4,
+            4,
+            4
+          ]
+        }
+      },
+      "true_OA_flat_masks": {
+        "OA_minus": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "OA_plus": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "true_OA_slice_algebra_Mat4": true
+    },
+    "operator_algebra": {
+      "alg111_dim_not_monotone": true,
+      "alg111_separates_M2_Delta4": true,
+      "commutator_separates_M2_Delta4": true,
+      "expected_values_match": true,
+      "nonmonotone_filter": {
+        "after_commutator_dim": 1,
+        "after_slice_algebra_dim": 4,
+        "before_commutator_dim": 0,
+        "before_slice_algebra_dim": 2,
+        "commutator_increases": true,
+        "slice_algebra_increases": true
+      },
+      "three_party_values": {
+        "<2>_3": {
+          "alg111_dim": 2,
+          "centre_dim": 2,
+          "commutator_dim_A": 0,
+          "commutator_dim_L": 0,
+          "dim_A": 2,
+          "dim_L": 2,
+          "generation_degree": 1,
+          "wordspans": [
+            2,
+            2,
+            2
+          ]
+        },
+        "Delta_4": {
+          "alg111_dim": 4,
+          "centre_dim": 4,
+          "commutator_dim_A": 0,
+          "commutator_dim_L": 0,
+          "dim_A": 4,
+          "dim_L": 4,
+          "generation_degree": 1,
+          "wordspans": [
+            4,
+            4,
+            4
+          ]
+        },
+        "M_2": {
+          "alg111_dim": 1,
+          "centre_dim": 1,
+          "commutator_dim_A": 3,
+          "commutator_dim_L": 3,
+          "dim_A": 4,
+          "dim_L": 4,
+          "generation_degree": 1,
+          "wordspans": [
+            4,
+            4,
+            4
+          ]
+        },
+        "U_3": {
+          "alg111_dim": 1,
+          "centre_dim": 1,
+          "commutator_dim_A": 8,
+          "commutator_dim_L": 3,
+          "dim_A": 9,
+          "dim_L": 3,
+          "generation_degree": 2,
+          "wordspans": [
+            3,
+            9,
+            9
+          ]
+        },
+        "W_3": {
+          "alg111_dim": 2,
+          "centre_dim": 1,
+          "commutator_dim_A": 3,
+          "commutator_dim_L": 1,
+          "dim_A": 4,
+          "dim_L": 2,
+          "generation_degree": 2,
+          "wordspans": [
+            2,
+            4,
+            4
+          ]
+        }
+      },
+      "type_nogo_witness": {
+        "T_trivial_type_eq_unit4_type": true,
+        "U2_image_type_eq_T_pauli_type": true,
+        "centre_T_pauli": 1,
+        "centre_T_trivial": 4,
+        "centre_U2_image_unit4": 1,
+        "centre_unit4": 4,
+        "dim_A_T_pauli": 16,
+        "dim_A_T_trivial": 4,
+        "dim_A_U2_image_unit4": 16,
+        "dim_A_unit4": 4
+      },
+      "unit2_le_M2": true,
+      "unit2_le_M2_box": {
+        "bijective_matching": true,
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "projection_sizes": [
+          2,
+          2,
+          2
+        ],
+        "r": 2,
+        "selected_count": 2
+      }
+    },
+    "p4_certificate": {
+      "all_rest_fibres_unique": true,
+      "conditional_external_step": "p4 notin Delta(M_2) is external arXiv:2503.22633v1 Theorem 1.4 (unrefereed v1); Delta(U_4)=Delta(full) is stated there using tensor scaling and VW17 vertices.",
+      "diagonal_marginals": [
+        [
+          "1/2",
+          "1/2",
+          "0",
+          "0"
+        ],
+        [
+          "1/3",
+          "1/3",
+          "1/3",
+          "0"
+        ],
+        [
+          "1/4",
+          "1/4",
+          "1/4",
+          "1/4"
+        ]
+      ],
+      "keys": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "marginals_match_p4": true,
+      "membership_in_full_polytope_exact": true,
+      "sum_weights": "1",
+      "weights": [
+        "1/4",
+        "1/6",
+        "1/12",
+        "1/12",
+        "1/6",
+        "1/4"
+      ]
+    },
+    "q2_routes": {
+      "box_m2_unit2": {
+        "bijective_matching": true,
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "projection_sizes": [
+          2,
+          2,
+          2
+        ],
+        "r": 2,
+        "selected_count": 2
+      },
+      "box_n1_pauli": {
+        "bijective_matching": true,
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "projection_sizes": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "r": 2,
+        "selected_count": 2
+      },
+      "box_n1_trivial": {
+        "bijective_matching": true,
+        "coefficients": [
+          "1",
+          "1"
+        ],
+        "projection_sizes": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "r": 2,
+        "selected_count": 2
+      },
+      "box_n2": {
+        "construction_pauli": {
+          "bijective_matching": true,
+          "coefficients": [
+            "1",
+            "1",
+            "-1",
+            "1",
+            "-1",
+            "-1"
+          ],
+          "projection_sizes": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "r": 6,
+          "selected_count": 6
+        },
+        "construction_trivial": {
+          "bijective_matching": true,
+          "coefficients": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "projection_sizes": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "r": 6,
+          "selected_count": 6
+        },
+        "obstruction_pauli": {
+          "bijective_matching": true,
+          "coefficients": [
+            "1",
+            "1",
+            "1",
+            "-1",
+            "-1",
+            "1"
+          ],
+          "projection_sizes": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "r": 6,
+          "selected_count": 6
+        },
+        "obstruction_trivial": {
+          "bijective_matching": true,
+          "coefficients": [
+            "1",
+            "1",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          "projection_sizes": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "r": 6,
+          "selected_count": 6
+        }
+      },
+      "contraction_pauli_eq_S_pauli": true,
+      "contraction_trivial_eq_S_trivial": true,
+      "m2_slice_block_rank_formula": {
+        "nonzero_ranks": [
+          2,
+          4
+        ],
+        "rank_formula_holds_81": true
+      },
+      "pauli_basis_rank": 4,
+      "pauli_products_all_16": true,
+      "profiles_n1_pauli": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "profiles_n1_trivial": [
+        4,
+        4,
+        16,
+        4,
+        16,
+        4,
+        4
+      ],
+      "rank_squeeze": {
+        "T_pauli_exact_rank": 16,
+        "T_pauli_max_cut_rank": 16,
+        "T_pauli_support": 16,
+        "T_trivial_exact_rank": 16,
+        "T_trivial_max_cut_rank": 16,
+        "T_trivial_support": 16
+      },
+      "theorem1_forward_lemma_counterexample": {
+        "dim_D_2": 2,
+        "dim_span_u_c": 3,
+        "refutes_span_equals_D_r": true,
+        "sum_equals_E11xE11_plus_E22xE22": true,
+        "u1_not_diagonal": true
+      },
+      "theorem2_conditional_integer_inequality": {
+        "1": {
+          "2pow_10n_minus_3_lt_729pow_n": true
+        },
+        "2": {
+          "2pow_10n_minus_3_lt_729pow_n": true
+        },
+        "3": {
+          "2pow_10n_minus_3_lt_729pow_n": true
+        },
+        "4": {
+          "2pow_10n_minus_3_lt_729pow_n": true
+        },
+        "5": {
+          "2pow_10n_minus_3_lt_729pow_n": true
+        },
+        "6": {
+          "2pow_10n_minus_3_lt_729pow_n": true
+        },
+        "7": {
+          "2pow_10n_minus_3_lt_729pow_n": false
+        },
+        "8": {
+          "2pow_10n_minus_3_lt_729pow_n": false
+        }
+      },
+      "theorem2_fails_n7": true,
+      "theorem2_n1_to_6_inequality_true": true,
+      "theorem2_tension_n2": "Q(T_pauli^{x2}) <= 9 from quadratic bound; N/2=8, so attaining 9 would refute the open Theorem 2; lower is 6.",
+      "trace_gram_diagonal": [
+        [
+          "2",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "2",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "2",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "-2"
+        ]
+      ],
+      "trace_identity_all_64": true
+    },
+    "quadratic_bound": {
+      "Q_M2_exact_2": true,
+      "Q_M3_exact_6": true,
+      "Q_M4_exact_9": true,
+      "all_matchings_valid": true,
+      "cyclic_asymmetry": {
+        "bound_cyclic_middle_b": "100/17",
+        "bound_cyclic_middle_c": "100/17",
+        "bound_fixed_middle_a": "101",
+        "min_cyclic": "100/17",
+        "params_b_a_c": [
+          2,
+          100,
+          2
+        ],
+        "strict_cyclic_improvement": true
+      },
+      "matchings": [
+        {
+          "distinct_per_leg": true,
+          "extra_terms": 0,
+          "matching_size": 2,
+          "r": 2,
+          "valid_restriction": true
+        },
+        {
+          "distinct_per_leg": true,
+          "extra_terms": 0,
+          "matching_size": 6,
+          "r": 3,
+          "valid_restriction": true
+        },
+        {
+          "distinct_per_leg": true,
+          "extra_terms": 0,
+          "matching_size": 9,
+          "r": 4,
+          "valid_restriction": true
+        },
+        {
+          "distinct_per_leg": true,
+          "extra_terms": 0,
+          "matching_size": 12,
+          "r": 5,
+          "valid_restriction": true
+        },
+        {
+          "distinct_per_leg": true,
+          "extra_terms": 0,
+          "matching_size": 21,
+          "r": 8,
+          "valid_restriction": true
+        },
+        {
+          "distinct_per_leg": true,
+          "extra_terms": 0,
+          "matching_size": 45,
+          "r": 16,
+          "valid_restriction": true
+        },
+        {
+          "distinct_per_leg": true,
+          "extra_terms": 0,
+          "matching_size": 93,
+          "r": 32,
+          "valid_restriction": true
+        }
+      ],
+      "mm_table": [
+        {
+          "lower": 2,
+          "r": 2,
+          "status": "exact",
+          "upper": 2
+        },
+        {
+          "lower": 6,
+          "r": 3,
+          "status": "exact",
+          "upper": 6
+        },
+        {
+          "lower": 9,
+          "r": 4,
+          "status": "exact",
+          "upper": 9
+        },
+        {
+          "lower": 12,
+          "r": 5,
+          "status": "window",
+          "upper": 15
+        },
+        {
+          "lower": 21,
+          "r": 8,
+          "status": "window",
+          "upper": 35
+        },
+        {
+          "lower": 45,
+          "r": 16,
+          "status": "window",
+          "upper": 135
+        },
+        {
+          "lower": 93,
+          "r": 32,
+          "status": "window",
+          "upper": 527
+        },
+        {
+          "lower": 189,
+          "r": 64,
+          "status": "window",
+          "upper": 2079
+        }
+      ],
+      "pauli_obstructed_n1_to_5": true,
+      "pauli_open_at_n6_margin": 3,
+      "refinement_table": {
+        "16": {
+          "matches": true,
+          "min_int": 135,
+          "strict_even_bound": 135
+        },
+        "2": {
+          "matches": true,
+          "min_int": 2,
+          "strict_even_bound": 2
+        },
+        "32": {
+          "matches": true,
+          "min_int": 527,
+          "strict_even_bound": 527
+        },
+        "4": {
+          "matches": true,
+          "min_int": 9,
+          "strict_even_bound": 9
+        },
+        "64": {
+          "matches": true,
+          "min_int": 2079,
+          "strict_even_bound": 2079
+        },
+        "8": {
+          "matches": true,
+          "min_int": 35,
+          "strict_even_bound": 35
+        }
+      },
+      "target_obstructions": {
+        "1": {
+          "pauli_obstructed": true,
+          "pauli_upper": 2,
+          "pauli_upper_minus_target": -2,
+          "target_n": 4,
+          "trivial_obstructed": true,
+          "trivial_upper": 3
+        },
+        "2": {
+          "pauli_obstructed": true,
+          "pauli_upper": 9,
+          "pauli_upper_minus_target": -4,
+          "target_n": 13,
+          "trivial_obstructed": false,
+          "trivial_upper": 15
+        },
+        "3": {
+          "pauli_obstructed": true,
+          "pauli_upper": 35,
+          "pauli_upper_minus_target": -11,
+          "target_n": 46,
+          "trivial_obstructed": false,
+          "trivial_upper": 63
+        },
+        "4": {
+          "pauli_obstructed": true,
+          "pauli_upper": 135,
+          "pauli_upper_minus_target": -28,
+          "target_n": 163,
+          "trivial_obstructed": false,
+          "trivial_upper": 255
+        },
+        "5": {
+          "pauli_obstructed": true,
+          "pauli_upper": 527,
+          "pauli_upper_minus_target": -55,
+          "target_n": 582,
+          "trivial_obstructed": false,
+          "trivial_upper": 1023
+        },
+        "6": {
+          "pauli_obstructed": false,
+          "pauli_upper": 2079,
+          "pauli_upper_minus_target": 3,
+          "target_n": 2076,
+          "trivial_obstructed": false,
+          "trivial_upper": 4095
+        },
+        "7": {
+          "pauli_obstructed": false,
+          "pauli_upper": 8255,
+          "pauli_upper_minus_target": 840,
+          "target_n": 7415,
+          "trivial_obstructed": false,
+          "trivial_upper": 16383
+        },
+        "8": {
+          "pauli_obstructed": false,
+          "pauli_upper": 32895,
+          "pauli_upper_minus_target": 6412,
+          "target_n": 26483,
+          "trivial_obstructed": false,
+          "trivial_upper": 65535
+        }
+      }
+    }
+  },
+  "residual_risks": [
+    "Quadratic bound proof is audited in text, not formalized; generic basis lemma uses Zariski density over F(T); source note is unrefereed AI-generated (hexagon 2612.04515v1, unfetched).",
+    "2503.22633v1 is an unrefereed 2025 preprint; p4 notin Delta(M_2) and Delta(U_4)=full are conditional on it (v1 fetched).",
+    "VZ26, BCFLN26 and Kleinberg are carried from committed text, not fetched here; interval separation criterion inherits this risk.",
+    "CA analysis covers one-dimensional additive ring CA under cyclic generator relabeling and support radius; arbitrary graph layouts, nonlinear layers and operational depth/memory separations are not covered.",
+    "Layout-minimised radius floor((n-1)/3) is a static support bound; no proof it equals graph bandwidth or any physical interaction range.",
+    "The geometry_monotones OA bug is refuted for the standard OA tensors; any other lane using its buggy tensors or downstream prose must be reconciled by the coordinator.",
+    "No proof-assistant check of Q(T_pauli)=2, Q(M_2)=2, Q(M_3)=6, Q(M_4)=9 or the quadratic bound; finite caps certify finite facts.",
+    "Open problems remain open: omega>2, Q~ in [c,4], exact Q(M_m) m>=5, R~(U_3)>3, proposed Theorem 2 truth, exotic spectral points, layout-invariant causal cost.",
+    "No priority or novelty over CVZ, KMZ, Strassen, Landsberg, VBCLNWZ25 or committed sibling lanes is claimed.",
+    "All verdicts are judgments on committed text/JSON/TSV at base c1ff9c7; later coordinator edits are outside this lane's scope."
+  ],
+  "round": 18,
+  "startup_web_search": {
+    "fetch_content_response_ids": [
+      "my0tuwm6v0km1p",
+      "my0ttnzj35v27s",
+      "my0ttncltgyt19"
+    ],
+    "queries": [
+      "exact subrank of matrix multiplication Q(M_2) quadratic upper bound Kopparty Moshkovitz Zuiddam",
+      "moment polytope of matrix multiplication is not maximal 2503.22633 Theorem 1.4 p_4",
+      "Christandl Vrana Zuiddam universal points asymptotic spectrum of tensors Proposition 1.6 quantum functionals"
+    ],
+    "urls_fetched": [
+      "https://ar5iv.labs.arxiv.org/html/1709.07851",
+      "https://arxiv.org/html/2002.09472v3",
+      "https://arxiv.org/html/2503.22633v1"
+    ],
+    "web_search_response_ids": [
+      "my0ttk8ynsbqno",
+      "my0ttk9ekltjbo",
+      "my0ttk9jmcmagx"
+    ]
+  },
+  "test_command": "python3 -m pytest -q tests/test_round18_heterodox3.py",
+  "verdict_counts": {
+    "confirmed": 18,
+    "confirmed_with_qualification": 8,
+    "confirmed_with_reframing": 4,
+    "refuted": 3
+  },
+  "verdict_ledger": [
+    {
+      "evidence": "core.oa_bug_report; geometry core._gf4_mul gives _gf4_mul(i,2)=i; true OA profiles [4,16,16,4,16,4,4].",
+      "id": "V01",
+      "lane": "round18_geometry_monotones",
+      "summary": "OA_plus/OA_minus slice-algebra entries are artifacts of a wrong GF(4) multiplication. True OA_plus and OA_minus both have slicing (0,1|2,3) dim L=16, dim A=16, centre 1, generation degree 1 (Mat_4), not C^4 vs Mat_4 with degree 3.",
+      "target_claim": "R18GEOM-02",
+      "verdict": "refuted"
+    },
+    {
+      "evidence": "core.oa_bug_report geometry_OA_plus_equals_T_trivial=True; profile mismatch at canonical mask 3.",
+      "id": "V02",
+      "lane": "round18_geometry_monotones",
+      "summary": "Five-tensor isospectral blindness is false for the standard OA tensors: geometry OA_plus literally equals T_trivial, while true OA_plus/OA_minus have profile [4,16,16,4,16,4,4], not [4,4,16,4,16,4,4].",
+      "target_claim": "R18GEOM-03",
+      "verdict": "refuted"
+    },
+    {
+      "evidence": "core.operator_algebra_report type_nogo_witness: dim A(U2.<4>_4)=16, dim A(T_pauli)=16, dim A(<4>_4)=4.",
+      "id": "V03",
+      "lane": "round18_geometry_monotones",
+      "summary": "GL non-invariance of dim A and PT rank and the conditional type no-go logic are unaffected; OA rows in the action table are computed on buggy tensors and are not evidence.",
+      "target_claim": "R18GEOM-07",
+      "verdict": "confirmed_with_qualification"
+    },
+    {
+      "evidence": "core.operator_algebra_report; GL-invariance argument from mutual restriction.",
+      "id": "V04",
+      "lane": "round18_geometry_monotones",
+      "summary": "Conditional type-functional no-go is valid: spectral points are GL-invariant; U2.<4>_4 has Mat_4 type like T_pauli and both <4>_4 and T_trivial have C^4 type, forcing value 4.",
+      "target_claim": "R18GEOM-08",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "core.oa_bug_report refutes the OA profile and slice algebra premises.",
+      "id": "V05",
+      "lane": "round18_geometry_monotones",
+      "summary": "N3 (five isospectral tensors) and OA-pair separation via the slice algebra depend on the GF(4) bug; N1/N2/N4 survive as no-go statements.",
+      "target_claim": "R18GEOM-10",
+      "verdict": "refuted"
+    },
+    {
+      "evidence": "core.oa_bug_report; true OA profiles match each other.",
+      "id": "V06",
+      "lane": "round18_geometry_monotones",
+      "summary": "Open questions remain open; the premise 'five isospectral tensors' must be corrected to two matched pairs (T_trivial/T_pauli and OA_plus/OA_minus separately).",
+      "target_claim": "R18GEOM-11",
+      "verdict": "confirmed_with_qualification"
+    },
+    {
+      "evidence": "core.quadratic_bound_report refinement/matching checks; cyclic_asymmetry (2,100,2): fixed 101 vs cyclic 100/17.",
+      "id": "V07",
+      "lane": "round18_coherent_algebra",
+      "summary": "Quadratic exact-subrank bound proof audited line by line: sound modulo the standard Zariski-density generic-basis lemma over F(T); unrefereed source caveat retained. The bound is not cyclic-symmetric in rectangular format and can be sharpened by taking the minimum over cyclic rotations.",
+      "target_claim": "R18CALG-03",
+      "verdict": "confirmed_with_qualification"
+    },
+    {
+      "evidence": "core.quadratic_bound_report matchings all valid; mm_table exact for r=2,3,4.",
+      "id": "V08",
+      "lane": "round18_coherent_algebra",
+      "summary": "Exact Q(M_2)=2, Q(M_3)=6, Q(M_4)=9 certified: matching witnesses have pairwise distinct matrix units in every leg and zero extra support terms inside the selected subsets.",
+      "target_claim": "R18CALG-04",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "core.q2_route_report pauli_products_all_16, trace_identity_all_64, contraction identities.",
+      "id": "V09",
+      "lane": "round18_coherent_algebra",
+      "summary": "Contraction inequality and Pauli algebra isomorphism S_pauli -> M_2 are exact over Q/C (char != 2); all 16 products and 64 trace identities verified.",
+      "target_claim": "R18CALG-05",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "core.quadratic_bound_report target_obstructions.",
+      "id": "V10",
+      "lane": "round18_coherent_algebra",
+      "summary": "Pauli target obstructions n=1..5 are exact: upper bounds 2,9,35,135,527 are strictly below targets 4,13,46,163,582; at n=6 the upper 2079 exceeds target 2076 by 3.",
+      "target_claim": "R18CALG-06",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "core.q2_route_report boxes, rank squeeze, contraction; Q(M_2)=2 from quadratic_bound_report.",
+      "id": "V11",
+      "lane": "round18_coherent_algebra",
+      "summary": "Q(T_pauli)=2 follows by contraction plus Q(M_2)=2 and the box lower bound; trivial D-1 upper bound is valid.",
+      "target_claim": "R18CALG-07",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "primary_sources KMZ20 quote; core.quadratic_bound_report.",
+      "id": "V12",
+      "lane": "round18_coherent_algebra",
+      "summary": "Comparison with GR/CLVW bounds correct in substance; the fetched published KMZ v3 text states CLVW bound m^2-m (CCC PDF snippet showed m^2-m+1), a version difference; quadratic bound remains stronger for even m>=4.",
+      "target_claim": "R18CALG-12",
+      "verdict": "confirmed_with_qualification"
+    },
+    {
+      "evidence": "core.ca_bridge_counterexample_report.",
+      "id": "V13",
+      "lane": "round18_ca_bridge_audit",
+      "summary": "Sparse-read-offset counterexamples to X_A=2R(R+1) and V*X_A>=2N rho(rho+1) recomputed exactly: N=8 examples give X_A=2 vs 4 (V*X_A=16<32) and 20 vs 24 (160<192).",
+      "target_claim": "R18CABA-07",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "core.ca_bridge_counterexample_report reversible_linear.",
+      "id": "V14",
+      "lane": "round18_ca_bridge_audit",
+      "summary": "Reversible-linear no-separation claim refuted: invertible circulant GF(2) maps are reversible linear CA; Rule-150 masks are invertible, non-permutation, with D_1 1 vs 3 at N=8 and 1 vs 2 at N=5.",
+      "target_claim": "R18CABA-10",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "core.q2_route_report theorem1_forward_lemma_counterexample.",
+      "id": "V15",
+      "lane": "round18_coherent_audit",
+      "summary": "Theorem 1 forward proof lemma span{u_c}=D_r is refuted by an exact Mat_2 tensor counterexample: sum equals E11xE11+E22xE22 while dim span{u_c}=3>2 and u_1 is not diagonal.",
+      "target_claim": "R18COHAUD-07",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "core.q2_route_report theorem2_tension_n2; quadratic_bound_report targets n=2.",
+      "id": "V16",
+      "lane": "round18_coherent_audit",
+      "summary": "Proposed Theorem 2 Q(T_omega)<=N/2 is OPEN: both cases depend on the refuted forward lemma; additionally the new quadratic bound leaves Q(T_pauli^{x2})<=9>8=N/2, so the open theorem is endangered at N=16.",
+      "target_claim": "R18COHAUD-08",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "core.quadratic_bound_report; core.q2_route_report.",
+      "id": "V17",
+      "lane": "round18_coherent_audit",
+      "summary": "Conditional arithmetic correct; after coherent_algebra the unconditional Pauli n=2 bracket is [6,9] (was [6,12]) and targets n<=5 are unconditionally excluded; residual unconditional status updated.",
+      "target_claim": "R18COHAUD-09",
+      "verdict": "confirmed_with_qualification"
+    },
+    {
+      "evidence": "core.ca_layout_report; core.ca_cost_tie_report.",
+      "id": "V18",
+      "lane": "round18_heterodox2",
+      "summary": "Unit decimation/support-ball theorem exact for all 38 declared n; the 'layout-invariant minimum' must be read as cyclic-generator minimum (not arbitrary cell layouts), and it is a static support-radius invariant, not an operational causal cost.",
+      "target_claim": "R18HET2-07",
+      "verdict": "confirmed_with_reframing"
+    },
+    {
+      "evidence": "core.ca_inverse_report.",
+      "id": "V19",
+      "lane": "round18_heterodox2",
+      "summary": "All-n Rule-150 inverse/residue support/rho formulas recomputed for the 38 declared n in [4,60], 3 not dividing n, with zero failures.",
+      "target_claim": "R18HET2-08",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "core.ca_cost_tie_report.",
+      "id": "V20",
+      "lane": "round18_heterodox2",
+      "summary": "Unweighted cost ties persist: V_min=n, unconstrained depth 1 and depth-1 peak memory 0 for both tensors; only range-weighted coordinates separate.",
+      "target_claim": "R18HET2-09",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "core.coherent_targets_report; core.quadratic_bound_report.",
+      "id": "V21",
+      "lane": "round18_heterodox2",
+      "summary": "Coherent target equivalence is Fekete/definitional; updated with new finite content Q(M_2)=2, Q(M_3)=6, Q(M_4)=9 and Pauli obstructions through n=5; Q~ itself remains open.",
+      "target_claim": "R18HET2-11",
+      "verdict": "confirmed_with_reframing"
+    },
+    {
+      "evidence": "primary_source CVZ17 quote; core.flat_cvz_pair_report.",
+      "id": "V22",
+      "lane": "round18_gauge_reformulation",
+      "summary": "Gauge/orbit-supremum determination is definitional plus the CVZ identity E_theta(t)=sup_{Delta_t} sum theta H(lambda); CVZ itself states this entanglement-polytope optimisation.",
+      "target_claim": "R18GAUGE-02",
+      "verdict": "confirmed_with_reframing"
+    },
+    {
+      "evidence": "core.p4_certificate_report; primary_sources VBCLNWZ25.",
+      "id": "V23",
+      "lane": "round18_gauge_reformulation",
+      "summary": "Output-gap theorem conditional on the unrefereed v1 preprint arXiv:2503.22633 Theorem 1.4; p4 belongs to Delta(U_4)=full conditional on the same source; p4 exact certificate verified in-lane.",
+      "target_claim": "R18GAUGE-05",
+      "verdict": "confirmed_with_qualification"
+    },
+    {
+      "evidence": "core.p4_certificate_report.",
+      "id": "V24",
+      "lane": "round18_gauge_reformulation",
+      "summary": "Exact p4 six-term rational squared-weight certificate: weights sum 1, rest-fibres unique and diagonal marginals match ((1/2,1/2,0,0),(1/3,1/3,1/3,0),(1/4,1/4,1/4,1/4)).",
+      "target_claim": "R18GAUGE-06",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "core.oa_bug_report profiles.",
+      "id": "V25",
+      "lane": "round18_gauge_reformulation",
+      "summary": "OA_plus/OA_minus profile [4,16,16,4,16,4,4] is correct and directly contradicts R18GEOM-03; T_trivial/T_pauli profile [4,4,16,4,16,4,4] confirmed.",
+      "target_claim": "R18GAUGE-11",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "core.oa_bug_report; gauge cross-check.",
+      "id": "V26",
+      "lane": "round18_spectral_frontier",
+      "summary": "Catalogue profiles/class-K data are consistent with the correct OA tensors; the OA profile is [4,16,16,4,16,4,4] with uniform rank product 2^20.",
+      "target_claim": "R18SPF-02",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "core.m2_factorization_report.",
+      "id": "V27",
+      "lane": "round18_spectral_frontier",
+      "summary": "M_2 rectangular factorization and Q~/R~ nonmultiplicativity certified exactly; notes typo dims (1,1,2) must read (1,2,2) as in claims.tsv; correct grouped dims (4,4,4).",
+      "target_claim": "R18SPF-07",
+      "verdict": "confirmed_with_qualification"
+    },
+    {
+      "evidence": "core.operator_algebra_report.",
+      "id": "V28",
+      "lane": "round18_spectral_frontier",
+      "summary": "Slice-space commutator span and slice algebra values reproduced exactly with leg-0 slicing; invertible filter I x [[1,1],[1,2]] x I changes <2>_3 from (comm,alg)=(0,2) to (1,4), so neither is a monotone or spectral point.",
+      "target_claim": "R18SPF-08",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "core.operator_algebra_report.",
+      "id": "V29",
+      "lane": "round18_spectral_frontier",
+      "summary": "111-algebra dimensions reproduced: Delta_4 4, M_2 1, <2>_3 2, W_3 2, U_3 1; dimension separates Delta_4 from M_2 but fails monotonicity (<2>_3 <= M_2 yet 2>1).",
+      "target_claim": "R18SPF-09",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "primary_sources CARRIED_OTHERS; directed ledger notes.",
+      "id": "V30",
+      "lane": "round18_spectral_frontier",
+      "summary": "Interval separation criterion is valid only conditional on the unrefetched/unrefereed VZ26 interval theorem; the omega>2 equivalence is inherited from Round-17.",
+      "target_claim": "R18SPF-13",
+      "verdict": "confirmed_with_qualification"
+    },
+    {
+      "evidence": "core.q2_route_report box_n2, theorem1 counterexample.",
+      "id": "V31",
+      "lane": "round18_coherent_construction",
+      "summary": "Post-audit status retained: Theorem 1 converse proved and certified exactly; forward statement open after the refuted span lemma; n=2 boxes verified for both twists.",
+      "target_claim": "R18CCOH-03",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "core.q2_route_report theorem2_tension_n2.",
+      "id": "V32",
+      "lane": "round18_coherent_construction",
+      "summary": "Post-audit open status of Theorem 2 is correct; update: the quadratic bound gives Q(T_pauli^{x2})<=9, so attaining 9 would refute Theorem 2 at N=16; lower remains 6.",
+      "target_claim": "R18CCOH-04",
+      "verdict": "confirmed"
+    },
+    {
+      "evidence": "discrepancy_register D1-D4; verdict counts.",
+      "id": "V33",
+      "lane": "round18_heterodox2",
+      "summary": "Cross-lane reconciliation mostly stands but must add the GF(4)/OA bug refutations, the exact Q(M_3)=6/Q(M_4)=9 values, and the surviving stale root R17K4-08 open entry.",
+      "target_claim": "R18HET2-12",
+      "verdict": "confirmed_with_reframing"
+    }
+  ]
+}

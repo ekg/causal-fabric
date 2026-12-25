@@ -14,3 +14,4 @@ import NecessaryOrganizationMathlib.Round23Linear
 import NecessaryOrganizationMathlib.CausalEvent
 import NecessaryOrganizationMathlib.CausalDelay
 import NecessaryOrganizationMathlib.CausalGraph
+import NecessaryOrganizationMathlib.CausalMemory

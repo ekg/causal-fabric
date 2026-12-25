@@ -131,3 +131,12 @@ limit bound `C_w <= ((q+1)/q) alpha`, the weighted upper bound
 partition-homomorphism characterization and the `KG(6,2)` separation
 (`chi_f=3 <= 3` but not 3-colourable), this formalizes the weighted
 obstruction and its scope boundary.  All three public theorems are probed.
+
+## Round-24 finite-state memory lower bounds (`CausalMemory.lean`)
+
+`NecessaryOrganizationMathlib.CausalMemory` formalizes finite-state residual
+distinguishability: `distinct_residuals_need_states` proves N pairwise
+distinguishable histories require at least N states, and `few_states_collide`
+gives the contrapositive.  This is the formal Myhill–Nerode/Hankel lower-bound
+principle behind the `q^D` encoder/decoder state bounds and memoryless-delay
+collapse recorded in the Python memory lane.

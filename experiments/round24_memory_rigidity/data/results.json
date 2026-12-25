@@ -1,0 +1,375 @@
+{
+  "checks": {
+    "d0_q2_rigidity": {
+      "K2_ordered_valid_pairs": 6,
+      "K3_count": 6,
+      "K3_valid_assignments": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      "note": "At q=2,D=0 equality m=3 uses all three balanced partitions bijectively; every valid assignment is equivalent under vertex/partition permutation; K2 may use any distinct two of the three.",
+      "ok": true
+    },
+    "decoder_residual_lower_q2": {
+      "ok": true,
+      "rows": [
+        {
+          "D": 0,
+          "classes": 1,
+          "lower_state_bound": 1,
+          "ok": true,
+          "q": 2
+        },
+        {
+          "D": 1,
+          "distinct_residual_classes": 2,
+          "histories": 2,
+          "lower_state_bound": 2,
+          "note": "Pair Y0=A, Y1=A+z^D B has B_s read from current difference but A_{s-D+1..s} must be delivered at the next D deadlines; distinct pending A blocks are distinguishable under fixed future inputs.",
+          "ok": true,
+          "q": 2
+        },
+        {
+          "D": 2,
+          "distinct_residual_classes": 4,
+          "histories": 4,
+          "lower_state_bound": 4,
+          "note": "Pair Y0=A, Y1=A+z^D B has B_s read from current difference but A_{s-D+1..s} must be delivered at the next D deadlines; distinct pending A blocks are distinguishable under fixed future inputs.",
+          "ok": true,
+          "q": 2
+        },
+        {
+          "D": 3,
+          "distinct_residual_classes": 8,
+          "histories": 8,
+          "lower_state_bound": 8,
+          "note": "Pair Y0=A, Y1=A+z^D B has B_s read from current difference but A_{s-D+1..s} must be delivered at the next D deadlines; distinct pending A blocks are distinguishable under fixed future inputs.",
+          "ok": true,
+          "q": 2
+        }
+      ]
+    },
+    "decoder_window_exact_simulation": {
+      "ok": true,
+      "rows": [
+        {
+          "D": 0,
+          "T": 4,
+          "ok": true,
+          "pairs": [
+            {
+              "det_valuation": 0,
+              "kind": "first_first",
+              "ok": true,
+              "sequences_tested": 256,
+              "state_upper_q_symbols": 2,
+              "symbols_recovered": 1024
+            },
+            {
+              "det_valuation": 0,
+              "kind": "mixed",
+              "ok": true,
+              "sequences_tested": 256,
+              "state_upper_q_symbols": 2,
+              "symbols_recovered": 1024
+            }
+          ],
+          "q": 2,
+          "state_upper_count": 4,
+          "state_upper_symbols": 2
+        },
+        {
+          "D": 1,
+          "T": 4,
+          "ok": true,
+          "pairs": [
+            {
+              "det_valuation": 1,
+              "kind": "first_first",
+              "ok": true,
+              "sequences_tested": 256,
+              "state_upper_q_symbols": 6,
+              "symbols_recovered": 768
+            },
+            {
+              "det_valuation": 0,
+              "kind": "mixed",
+              "ok": true,
+              "sequences_tested": 256,
+              "state_upper_q_symbols": 6,
+              "symbols_recovered": 1024
+            }
+          ],
+          "q": 2,
+          "state_upper_count": 64,
+          "state_upper_symbols": 6
+        },
+        {
+          "D": 2,
+          "T": 5,
+          "ok": true,
+          "pairs": [
+            {
+              "det_valuation": 2,
+              "kind": "first_first",
+              "ok": true,
+              "sequences_tested": 1024,
+              "state_upper_q_symbols": 10,
+              "symbols_recovered": 3072
+            },
+            {
+              "det_valuation": 0,
+              "kind": "mixed",
+              "ok": true,
+              "sequences_tested": 1024,
+              "state_upper_q_symbols": 10,
+              "symbols_recovered": 5120
+            },
+            {
+              "det_valuation": 2,
+              "kind": "second_second",
+              "ok": true,
+              "sequences_tested": 1024,
+              "state_upper_q_symbols": 10,
+              "symbols_recovered": 3072
+            }
+          ],
+          "q": 2,
+          "state_upper_count": 1024,
+          "state_upper_symbols": 10
+        },
+        {
+          "D": 0,
+          "T": 4,
+          "ok": true,
+          "pairs": [
+            {
+              "det_valuation": 0,
+              "kind": "first_first",
+              "ok": true,
+              "sequences_tested": 7,
+              "state_upper_q_symbols": 2,
+              "symbols_recovered": 28
+            },
+            {
+              "det_valuation": 0,
+              "kind": "mixed",
+              "ok": true,
+              "sequences_tested": 7,
+              "state_upper_q_symbols": 2,
+              "symbols_recovered": 28
+            }
+          ],
+          "q": 3,
+          "state_upper_count": 9,
+          "state_upper_symbols": 2
+        },
+        {
+          "D": 1,
+          "T": 4,
+          "ok": true,
+          "pairs": [
+            {
+              "det_valuation": 1,
+              "kind": "first_first",
+              "ok": true,
+              "sequences_tested": 7,
+              "state_upper_q_symbols": 6,
+              "symbols_recovered": 21
+            },
+            {
+              "det_valuation": 0,
+              "kind": "mixed",
+              "ok": true,
+              "sequences_tested": 7,
+              "state_upper_q_symbols": 6,
+              "symbols_recovered": 28
+            }
+          ],
+          "q": 3,
+          "state_upper_count": 729,
+          "state_upper_symbols": 6
+        }
+      ]
+    },
+    "encoder_residual_lower_q2": {
+      "ok": true,
+      "rows": [
+        {
+          "D": 0,
+          "classes": 1,
+          "distinct_residual_classes": 1,
+          "histories": 1,
+          "lower_state_bound": 1,
+          "note": "D=0: a(z)=1; output at time s is A_s+B_s, no past memory required.",
+          "ok": true,
+          "q": 2
+        },
+        {
+          "D": 1,
+          "distinct_residual_classes": 2,
+          "histories": 2,
+          "lower_state_bound": 2,
+          "note": "Future A=B=0 continuation makes stream a=z^D output the reversed/delayed past B block; all q^D classes distinct, so any deterministic state realization storing this stream needs >=q^D states.",
+          "ok": true,
+          "q": 2
+        },
+        {
+          "D": 2,
+          "distinct_residual_classes": 4,
+          "histories": 4,
+          "lower_state_bound": 4,
+          "note": "Future A=B=0 continuation makes stream a=z^D output the reversed/delayed past B block; all q^D classes distinct, so any deterministic state realization storing this stream needs >=q^D states.",
+          "ok": true,
+          "q": 2
+        },
+        {
+          "D": 3,
+          "distinct_residual_classes": 8,
+          "histories": 8,
+          "lower_state_bound": 8,
+          "note": "Future A=B=0 continuation makes stream a=z^D output the reversed/delayed past B block; all q^D classes distinct, so any deterministic state realization storing this stream needs >=q^D states.",
+          "ok": true,
+          "q": 2
+        }
+      ]
+    },
+    "memory_formula_bounds": {
+      "note": "Explicit upper bounds: per-stream encoder q^D states, common encoder q^(2D), decoder q^(4D+2) via last-D source + last-(D+1) output windows.",
+      "ok": true,
+      "rows": [
+        {
+          "D": 0,
+          "common_encoder_bits_bound": 0,
+          "common_encoder_states_bound": 1,
+          "convention": "state count q^k over q-ary symbols; binary storage bits <= k*ceil(log2 q)",
+          "decoder_bits_bound": 2,
+          "decoder_states_bound": 4,
+          "ok": true,
+          "per_stream_encoder_bits_bound": 0,
+          "per_stream_encoder_states_bound": 1,
+          "q": 2
+        },
+        {
+          "D": 1,
+          "common_encoder_bits_bound": 2,
+          "common_encoder_states_bound": 4,
+          "convention": "state count q^k over q-ary symbols; binary storage bits <= k*ceil(log2 q)",
+          "decoder_bits_bound": 6,
+          "decoder_states_bound": 64,
+          "ok": true,
+          "per_stream_encoder_bits_bound": 1,
+          "per_stream_encoder_states_bound": 2,
+          "q": 2
+        },
+        {
+          "D": 2,
+          "common_encoder_bits_bound": 4,
+          "common_encoder_states_bound": 16,
+          "convention": "state count q^k over q-ary symbols; binary storage bits <= k*ceil(log2 q)",
+          "decoder_bits_bound": 10,
+          "decoder_states_bound": 1024,
+          "ok": true,
+          "per_stream_encoder_bits_bound": 2,
+          "per_stream_encoder_states_bound": 4,
+          "q": 2
+        },
+        {
+          "D": 1,
+          "common_encoder_bits_bound": 4,
+          "common_encoder_states_bound": 9,
+          "convention": "state count q^k over q-ary symbols; binary storage bits <= k*ceil(log2 q)",
+          "decoder_bits_bound": 12,
+          "decoder_states_bound": 729,
+          "ok": true,
+          "per_stream_encoder_bits_bound": 2,
+          "per_stream_encoder_states_bound": 3,
+          "q": 3
+        },
+        {
+          "D": 2,
+          "common_encoder_bits_bound": 8,
+          "common_encoder_states_bound": 256,
+          "convention": "state count q^k over q-ary symbols; binary storage bits <= k*ceil(log2 q)",
+          "decoder_bits_bound": 20,
+          "decoder_states_bound": 1048576,
+          "ok": true,
+          "per_stream_encoder_bits_bound": 4,
+          "per_stream_encoder_states_bound": 16,
+          "q": 4
+        }
+      ]
+    },
+    "memoryless_D1_collapse": {
+      "balanced_functions": 6,
+      "max_pairwise_orthogonal": 3,
+      "note": "Memoryless D=1 encoders cannot use future outputs (future source independent), so the zero-delay partition graph K3 applies; max streams=3<6, hence reaching M_2(1)=6 requires memory.",
+      "ok": true,
+      "witness_functions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    "open_frontier": {
+      "items": [
+        "Whether every optimal causal code attaining (q+1)q^D for D>0 forces state growth of at least D q-ary symbols or can be memory-compressed remains open.",
+        "General equality/rigidity beyond q=2,D=0 and approximate stability bounds remain open.",
+        "Memory tradeoffs with decoder locality, variable-length/async semantics and higher-order recovery remain open."
+      ],
+      "ok": true
+    }
+  },
+  "lane": "round24_memory_rigidity",
+  "owner": "round24-memory-rigidity",
+  "prefix": "R24MEM-",
+  "round": 24,
+  "summary": {
+    "check_count": 7,
+    "checks_passed": 7,
+    "failed_checks": []
+  }
+}

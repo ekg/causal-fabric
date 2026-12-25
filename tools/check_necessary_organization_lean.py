@@ -277,6 +277,27 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
         if not corr_errors else "; ".join(corr_errors[:8]))
     details["correspondence_errors"] = corr_errors
 
+    # 7. Pinned Mathlib-backed project check (post-audit Round-22 remediation).
+    # Invokes the dedicated standalone checker, which builds the pinned project,
+    # probes every public theorem with #check/#print axioms, scans forbidden
+    # tokens/imports and validates its own MM-00..MM-04 metadata.
+    mathlib_checker = ROOT / "tools" / "check_necessary_organization_mathlib_lean.py"
+    if mathlib_checker.exists():
+        try:
+            mproc = subprocess.run(
+                [sys.executable, str(mathlib_checker), "--json"],
+                cwd=str(ROOT), capture_output=True, text=True, timeout=1200,
+            )
+            mok = mproc.returncode == 0
+            detail = "pinned Mathlib-backed NecessaryOrganizationMathlib checker PASS"
+            if not mok:
+                detail = (mproc.stdout + mproc.stderr)[-1200:]
+            add("mathlib_backed_project", mok, detail)
+        except Exception as exc:  # noqa: BLE001 - checker reports failure detail
+            add("mathlib_backed_project", False, f"exception: {exc}")
+    else:
+        add("mathlib_backed_project", False, "missing tools/check_necessary_organization_mathlib_lean.py")
+
     passed = all(bool(r["passed"]) for r in results)
     return passed, results, details
 

@@ -1,0 +1,81 @@
+# NecessaryOrganizationMathlib (pinned Mathlib-backed Lean project)
+
+This project was added after the independent Round-22 goal audit rejected completion
+because the Mathlib-free library left the general Round-21 weighted law,
+all-`t` finite fields/projective families, general hypergraph MDS collapse,
+complete operational DAG equivalence, multi-boundary gluing, and general
+constants-forbidden theorem as certificate-scope or special cases.
+
+Toolchain and dependency pinning:
+
+- `lean-toolchain`: `leanprover/lean4:v4.37.1`.
+- `lakefile.toml` / `lake-manifest.json`: Mathlib4 git dependency pinned at
+  `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` (tag `v4.37.1`), plus local
+  Mathlib-free `../lean` dependency for the compatible `NecessaryOrganization`
+  partition/graph definitions.
+- All sources are under `NecessaryOrganizationMathlib/`; the umbrella
+  `NecessaryOrganizationMathlib.lean` imports every module.
+
+Discharged obligations (all proved, no `sorry`, `admit`, custom `axiom`, or
+`native_decide`; `#print axioms` dependencies stay inside
+`{propext, Classical.choice, Quot.sound}`):
+
+1. `Projective.projectiveFamily_exists`: `GaloisField 2 t` and explicit
+   projective direction families for every `t >= 1`.
+2. `HalfIntegral.extreme_point_half_integral` and
+   `fractional_half_integral_rounding`: compact convex fractional-cover polytope
+   extreme points are `0`, `1`, or `1/2`; weighted fractional covers round to
+   half-integral covers without increasing objective.
+3. `JointLaw.weighted_joint_encoding_law_unconditional` and
+   `clique_threshold_unconditional`: internally choose an optimal half-integral
+   cover and construct direction assignments from the projective family; no
+   supplied cover, dual, projective-family, or direction-assignment certificate
+   remains on `m <= 2^t + 1`.
+4. `MDS.mds_linear_injective` (Vandermonde evaluation at distinct points) and
+   `HypergraphMDS.mds_block_construction`, `hypergraph_collapse_asymptotic`:
+   finite-field MDS block coding with rational-cover scaling, field-size rounding,
+   floor-block plus remainder, weighted ceiling-bit accounting, and all-`t`
+   eventual convergence `WCost_w(t)/t -> tau_f^w` for arbitrary finite
+   hypergraphs with nonempty edges and nonnegative real weights.
+5. `DagEquivalence.dag_program_iff_partition`: complete finite acyclic executable
+   producer/level/gate/output program with capacities exists iff the partition
+   decomposition exists.
+6. `MultiInterface.multi_interface_tables_iff` and
+   `multi_interface_cost_product`: arbitrary finite chains of shared boundary
+   ports factor through executable multi-interface tables with product cost.
+7. `ConstantsForbiddenGeneral.constants_forbidden_general` and
+   `constants_forbidden_uniform_threshold`, and `ProductForm.joint_beats_coordinatewise_k4_t2`
+   (joint-vs-coordinatewise K4 t=2 distinction: product-form ceiling cost 10 versus unrestricted
+   joint constants-forbidden feasible cost `<= 8`): general finite simple graphs,
+   optimal half-integral cover existence, binary functional + projective
+   directions + binary kernel-coset avoidance construction, weighted ceiling
+   exactness, all-`t` nonconstant lower bound, and uniform explicit threshold
+   `ceilLog2(m) <= t` (hence `m <= 2^t`). The cost is stated as
+   `W + (t-1)*halfCoverCost(x2)` for the internally chosen optimal half-integral
+   `x2`, equivalently `W + (2t-2)*tau_f`; rational-weight scaling and the exact
+   chromatic/affine `T_dir`/`T_aff` below the uniform threshold remain recorded in
+   the exact Round-22 lanes and are not overclaimed here.
+
+Residual scope notes (not hidden):
+
+- The mathematical hypergraph theorem uses a finite message-function model
+  `HGraph m = Finset (Finset (Fin m))` with full-recovery injective joint
+  messages; this is equivalent to normalized partition models up to class-count
+  ceiling cost (normalizing a function gives a partition with at most `q`
+  classes and preserves joint injectivity). Exact nonmultiple blocklength optima,
+  extension-field prime-power refinements, and non-projective `m > 2^t+1`
+  realization remain open in the Round-22 lanes.
+- The weighted constants-forbidden Lean theorem is stated for nonnegative integer
+  weights; rational weights are covered by the exact Python/atlas lane and
+  rescale to integer weights after clearing denominators, while the general
+  below-threshold exact optimum remains open as recorded in R22CF-10.
+
+Build/check commands:
+
+```
+cd proofs/lean_mathlib
+lake build
+cd ../..
+python3 tools/check_necessary_organization_mathlib_lean.py --json
+# also invoked automatically from tools/check_necessary_organization_lean.py
+```

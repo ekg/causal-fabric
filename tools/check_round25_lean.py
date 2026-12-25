@@ -4,7 +4,7 @@ import argparse,csv,json,re,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; PROJ=ROOT/'proofs/lean_mathlib'
 LIB=PROJ/'NecessaryOrganizationMathlib/Round25'; META=PROJ/'round25_metadata'
-EXPECTED=['CausalOperational','CausalOperationalGeneral','CausalOperationalCollision','CausalTimeVarying','CausalCadenceOperational','CausalNetworkTrace','CausalNetworkTradeoff']
+EXPECTED=['CausalOperational','CausalOperationalGeneral','CausalOperationalCollision','CausalProjectiveOperational','CausalTimeVarying','CausalCadenceOperational','CausalNetworkTrace','CausalNetworkTradeoff']
 ALLOWED={'propext','Classical.choice','Quot.sound'}; FORBIDDEN=['sorry','admit','native_decide','unsafe','axiom']
 def strip_comments(t):
  t=re.sub(r'/-.*?-/','',t,flags=re.S); return re.sub(r'--[^\n]*','',t)
@@ -81,6 +81,10 @@ def check():
   'NecessaryOrganizationMathlib.Round25.CausalNetworkTradeoff.cut_residual_memory_lower_bound':['CutResidualCompatible','Fintype.card H','Fintype.card S'],
   'NecessaryOrganizationMathlib.Round25.CausalNetworkTradeoff.ordered_schedule_charge':['k.factorial','Fintype.card A'],
   'NecessaryOrganizationMathlib.Round25.CausalNetworkTradeoff.phased_resource_tradeoff':['q ^ (2 * D)','e.phase s = D','Fintype.card e.enc.State','Decodes e.enc D'],
+  'NecessaryOrganizationMathlib.Round25.CausalProjectiveOperational.projective_decodes':['Decodes','projectiveEncoder','D'],
+  'NecessaryOrganizationMathlib.Round25.CausalProjectiveOperational.projective_end_to_end_memory_theorem':['projectiveEncoder','PairWordDecoder','Q F ^ (2 * D)','State F D'],
+  'NecessaryOrganizationMathlib.Round25.CausalProjectiveOperational.projective_inverse_decoder_bridge':['PairWordDecoder','detPS','transferMat'],
+  'NecessaryOrganizationMathlib.Round25.CausalProjectiveOperational.equality_history_state_bijection':['Function.Bijective','applyList','Fintype.card enc.State','q ^ (2 * D)'],
  }
  for th,toks in exp.items():
   blk_start=pout.find(th)

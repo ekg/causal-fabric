@@ -215,9 +215,11 @@ def cut_residual_characterization_check():
     # factored state representation must inject if pair separation holds
     state_of=lambda h:h
     injective=len({state_of(h) for h in H})==len(H)
-    # common-source q=2,D=1 cut gives 4 histories; independent 3-node cut gives 8 (not q^(2D) for q=2,D integer)
-    common_count=4; independent_count=8
-    not_power_4D=all(4**D!=independent_count for D in range(0,6))
+    # common-source q=2,D=1 cut: enumerate D=1 source pairs over F_2^2
+    common_count=len(list(product([(a,b) for a in range(2) for b in range(2)], repeat=1)))
+    # three independent one-bit nodes: enumerate all 3-bit residual histories
+    independent_count=len(list(product((0,1), repeat=3)))
+    not_power_4D=all(common_count**D != independent_count for D in range(0,6))
     return {"ok":compatible and injective and common_count==4 and independent_count==8 and not_power_4D,
             "residual_histories":len(H),"family_streams":3,"all_pairs_separate":compatible,
             "state_factor_injective":injective,"common_source_q2_D1_histories":common_count,

@@ -13,7 +13,7 @@ Delivered six research experiment lanes and one adversarial audit lane:
   charging (hidden order bit), no-common-source network example and conditional
   causal-cut calibration.
 - `round25_cadence_refinement`: vendored actual Cadence core modules (Basic, Bound, Chain, Recursion, Interrogation, Falsify, Spec.BoundDynamics, Network.TwoNode) compiled in-project; kernel-checked bridge from actual step/run, Node.commit and Schedule consumption to event/cut/frontier, commitment, residual and send-before-receive payload semantics; finite trace-to-event checks.
-- `round25_crossdomain`: exact linear-matroid rank connection, orthogonal-array tensor flattening ranks, distributed cut communication bound, causal regulation state lower bound, universal resource tradeoffs and symmetry-reduced partition search.
+- `round25_crossdomain`: exact linear-matroid rank connection, orthogonal-array tensor flattening ranks, distributed cut communication bound, declared delay-D tracking regulator state accounting, universal resource tradeoffs and symmetry-reduced partition search.
 - `round25_sources`: 26 content-validated primary records (including newly fetched Shannon 1948, two Myhill-Nerode notes, matroid notes, Latin-square/OA notes, tensor-rank survey, distributed functional-compression paper and delayed causal state-estimation paper) and 13-row conservative Round-25 novelty matrix with URLs/theorem labels/support scope.
 - `round25_adversarial_audit`: baseline/manifests, independent recomputations
   (Pareto q=2 D=1, diamond geometry, partition clique certificates, D=1
@@ -34,8 +34,8 @@ No priority, physical-spacetime, biological or agency claim is made.
 
 `REPRO_JOBS=16 bash tools/reproduce.sh --quick` passes with zero failures
 (4,791 pytest tests across 423 files); old Mathlib-free checker 180 probes PASS;
-Round-24 checkers/manifests PASS; Round-25 `check_all`, `verify_manifests`
-(61 hashes) and Lean checker (7 modules, 132 public declarations, 24 statement-token
+Round-24 checkers/manifests PASS; Round-25 end-to-end operational projective Lean module `CausalProjectiveOperational` plus `check_all`, `verify_manifests`
+(61 hashes) and Lean checker (8 modules, 159 public declarations, 28 statement-token
 correspondences, vendored actual Cadence modules compiled, allowed axioms only) PASS. The separate Round-25 claim ledger
 includes explicit requirement-status rows R25REQ-01..12; all
 Lean metadata and experiment claims are included; root `claims.tsv`

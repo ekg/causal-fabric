@@ -120,7 +120,10 @@ claimed.
 
 ## 5. Formalization and status
 
-Round-25 Lean modules define the operational state/encoder model, prove the
+Round-25 Lean modules define the operational state/encoder model and the
+finite-field projective encoder construction (`CausalProjectiveOperational`: genuine
+`CausalEncoder`, q^(2D) states, kernel `Decodes`/`PairWordDecoder`, equality
+history-state bijection and inverse-identity bridge), prove the
 operational collision recurrence, saturation equality, pair-decoder bridge and
 all-D memory lower bound from endpoint decoders (`CausalOperationalCollision.lean`)
 in the fixed step/out model, formalize phased time-varying state-slice memory
@@ -148,7 +151,7 @@ The exact finite cross-domain lane establishes: (i) the q+1 projective
 functionals form the uniform rank-2 matroid U_{2,q+1} over F_q and pairwise
 matroid independence equals pairwise orthogonal partitions of F_q^2 (q=2,3);
 (ii) the orthogonal-array compatibility tensor has exact rational mode
-flattening ranks (mode-1 rank q^2) and every pair stream map has full rank q^2;
+flattening ranks (mode-1 rank q^2) and every pair stream map has injective joint map with image size q^2 (linear rank 2);
 (iii) a distributed cut with H residual histories requires at least
 ceil(log_q H) q-ary communication symbols (2D for the common-source D-cut, 2Dk
 for k independent sources); (iv) a deterministic delay-D causal regulator needs

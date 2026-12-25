@@ -322,8 +322,9 @@ def send_before_receive_network_check():
         "m2": {"edge": (2, 1), "sender": 2, "receiver": 1, "payload": {"id": 42, "level": 5, "e620": 9}},
     }
     def deliver(p):
-        # receiver reads a deterministic function of the sender payload fields
-        return {"id": p["id"], "level": p["level"], "e620": p["e620"], "consumed": True}
+        # receiver decodes a transformed deterministic function of sender fields
+        return {"id": p["id"], "level": p["level"] + 1,
+                "e620": -p["e620"], "consumed": True}
     recv_payloads = {}
     for msg in messages.values():
         recv_payloads[msg["receiver"]] = deliver(msg["payload"])

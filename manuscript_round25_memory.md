@@ -123,7 +123,10 @@ classifications beyond these scoped theorems remain research directions.
 The saturation proof and memory lower bound are mathematical proofs; the
 all-D operational collision recurrence, stream upper bound, saturation equality
 conditions, pairWordDecoder endpoint equivalence and memory lower bound are
-formalized in Lean `CausalOperationalCollision.lean` for the fixed step/out
+formalized in Lean `CausalOperationalCollision.lean`; the genuine finite-field
+projective encoder instance with kernel-checked `Decodes`/`PairWordDecoder`,
+q^(2D) state count, all-D equality history-state bijection and inverse-identity
+bridge is formalized in `CausalProjectiveOperational.lean` for the fixed step/out
 (time-homogeneous) operational encoder model; the general-D state-injection
 lemma is in `CausalOperationalGeneral.lean`, and the all-D algebraic projective
 construction/decoder identity is in `CausalProjective.lean`.  Time-varying

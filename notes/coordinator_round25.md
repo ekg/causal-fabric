@@ -28,3 +28,7 @@ Source ledger expanded to 21 records with two additional fetched Myhill-Nerode l
 [Historical wave 8; superseded] Vendored and compiled eight actual Cadence core Lean modules, added direct kernel bridge theorems; then 116 declarations, 17 statement correspondences, 52 manifest hashes. Time-varying then qualified.
 
 Round-25 wave 10: completed projective subfamily Pareto region, equality state-rigidity, private/local memory, scalable GF synthesis, nonlinear/time-varying labs, general geometry/charged observation/cut-residual network theory, crossdomain matroid/tensor/distributed/regulation/universal tradeoffs, phased time-varying Lean and actual Cadence send-before-receive payload partial-order theorem; 7 Lean modules, 131 declarations, 24 statement correspondences; 26 primary sources and 13-row novelty matrix.
+
+Round-25 wave 12: added end-to-end Lean finite-field projective operational encoder/decoder construction (CausalProjectiveOperational) proving Decodes/PairWordDecoder, q^(2D) state count, memory attainment and inverse-identity bridge; addressed post-audit stale statements and hardcoded checks; 8 Lean modules, 158 declarations, 27 statement correspondences.
+
+Round-25 wave 12 final: genuine finite-field projective operational Lean encoder/decoder construction added (`CausalProjectiveOperational`) with 159 total Round-25 declarations/28 statement correspondences; all stale contradictions remediated; 67-claim union and 61 manifests verified.

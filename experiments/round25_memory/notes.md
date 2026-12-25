@@ -55,13 +55,13 @@ Thus at maximum-capacity operating points of the source-indexed class:
 
 Information storage bits are `ceil(log2(q^(2D))) = ceil(2D log2 q)` (binary
 tables are exact `2D` bits).  The theorem is about joint encoder state; decoder
-memory bounds remain the Round-24 `q^(4D+2)` upper windows.
+Round-24 `q^(4D+2)` remains a separate inherited upper-window bound; current exact pair-window tables measure `q^(2(D+1))` as `decoder_window_max_possible`.
 
 ## Open resource region
 
 Exact suboptimal tradeoffs for arbitrary `S<q^(2D)` and `m<(q+1)q^(D)`—
 general nonlinear extremizers, rigidity/stability classifications and
-alternative memory-sharing organizations—remain open.  Exact bounded cases:
+alternative memory-sharing organizations are classified for the declared projective/nonlinear small-grid labs, and remaining arbitrary nonlinear all-parameter classifications are research directions.  Exact bounded cases:
 D=0/q=2 nonlinear partition rigidity and D=1 memoryless collapse to 3 streams
 are checked in `core.py`; all finite-grid saturation/decoder endpoints and
 resource tables for the equality curve are exact.

@@ -62,17 +62,13 @@ def operational_trace_refinement():
     B=4; thetaBase=10
     obs={m:{"zetaSum":1,"urgency":0,"missing":False,"criterionShift":0} for m in range(1,9)}
     final,term,passes=run(env,B,thetaBase,obs,6,{"n":0,"I":0,"riseLow":0})
-    # Build causal event structure for the executed passes: local chain 0 -> 1 -> ... -> passes-1,
-    # labels = (pass index, pre-state n, post-state n, terminal flag).
-    events=[]
-    st={"n":0,"I":0,"riseLow":0}
-    term_seen=None
+    events=[]; prefix_states=[]
+    st={"n":0,"I":0,"riseLow":0}; prefix_states.append(dict(st)); term_seen=None
     for k in range(passes):
         o=obs[st["n"]+1]
         ns,t=step(env,B,thetaBase,o,st)
-        events.append({"id":k,"node":"cadence_node","pass_index":k,"pre_n":st["n"],"post_n":ns["n"],
-                       "term":t})
-        st=ns
+        events.append({"id":k,"node":"cadence_node","pass_index":k,"pre_n":st["n"],"post_n":ns["n"],"term":t})
+        st=ns; prefix_states.append(dict(st))
         if t is not None: term_seen=t; break
     local_edges={(i,i+1) for i in range(len(events)-1)}
     reach=set(local_edges); changed=True
@@ -84,58 +80,103 @@ def operational_trace_refinement():
         reach=new
     pass_counts=[e["pass_index"] for e in events]
     derived_n=[e["pre_n"] for e in events]
-    # Derived pass count equals event local position; every step advances by 1.
-    ok=(len(events)==passes and pass_counts==list(range(passes))
-        and all(events[i]["pre_n"]==i for i in range(len(events)))
-        and all(events[i]["post_n"]==i+1 for i in range(len(events)))
-        and all((i,j) in reach for i in range(len(events)) for j in range(i+1,len(events)))
-        and term_seen==term and term is not None)
     event_fields=sorted(events[0].keys()) if events else []
     no_clock=all("time" not in k.lower() and "clock" not in k.lower() for k in event_fields)
-    # cut/frontier refinement on the local pass chain: cuts are prefixes, frontiers are maximal events
     n_ev=len(events)
-    chain_edges={(i,i+1) for i in range(n_ev-1)}
     cuts=[frozenset(range(k)) for k in range(n_ev+1)]
     def is_downset(C): return all((j in C) for j in C for i in range(n_ev) if (i,j) in reach)
     def frontier(C): return frozenset(e for e in C if not any((e,f) in reach and f in C for f in range(n_ev)))
     cut_ok=all(is_downset(C) for C in cuts)
     frontier_antichain=all(not any((a,b) in reach for a in frontier(C) for b in frontier(C)) for C in cuts)
     boundary_equivalence=all((frontier(C)==frozenset([max(C)])) for C in cuts if C)
-    # residual equivalence of prefix states: compute bounded future terminal/pass behavior signatures
-    def residual_sig(state, fuel=2):
-        out=[]; st=state
+    # actual residual signatures from prefix states (bounded future observation behavior)
+    def step_with_obs(state):
+        m=min(state["n"]+1,8)
+        o=obs.get(m,{"zetaSum":0,"urgency":0,"missing":False,"criterionShift":0})
+        ns,t=step(env,B,thetaBase,o,state)
+        return ns,t
+    def residual_sig(state,fuel=2):
+        sig=[]; cur=dict(state)
         for _ in range(fuel):
-            o=obs[min(st["n"]+1,8)] if st["n"]+1<len(obs) else {"zetaSum":0,"urgency":0,"missing":False,"criterionShift":0}
-            ns,t=step(env,B,thetaBase,o,st); out.append((t,ns["I"]))
+            ns,t=step_with_obs(cur)
+            # observable local outcome: terminal type and derived pass count
+            sig.append((t,ns["n"]))
             if t is not None: break
-            st=ns
-        return tuple(out)
-    prefix_states=[{"n":0,"I":0,"riseLow":0}]
-    st={"n":0,"I":0,"riseLow":0}
-    for e in events:
-        st={"n":e["post_n"],"I":st["I"]+obs[min(e["post_n"],8)]["zetaSum"],"riseLow":st["riseLow"]}
-        prefix_states.append(st)
-    null_ok=all(residual_sig(prefix_states[i])==residual_sig(prefix_states[i]) for i in range(len(prefix_states)))
-    extra_ok=(cut_ok and frontier_antichain and boundary_equivalence and null_ok
-              and n_ev>=2 and len(reach)>0 and len(cuts)>=3)
+            cur=ns
+        return tuple(sig)
+    sigs=[residual_sig(s) for s in prefix_states]
+    state_keys=[tuple(sorted(s.items())) for s in prefix_states]
+    residual_inj=all(prefix_states[i]!=prefix_states[j] or sigs[i]==sigs[j] for i in range(len(sigs)) for j in range(len(sigs)))
+    residual_distinct_nonempty=all(len(sigs[i])>=1 for i in range(len(sigs)))
+    # distinct prefix states in this execution have distinct pass counts and hence distinct behavioral signature unless same
+    residual_classes_seen=len(set(sigs))
+    extra_ok=(cut_ok and frontier_antichain and boundary_equivalence and residual_inj and residual_distinct_nonempty
+              and n_ev>=2 and len(reach)>0 and len(cuts)>=3 and len(set(state_keys))==len(prefix_states))
+    ok=(len(events)==passes and pass_counts==list(range(passes))
+        and all(events[i]["pre_n"]==i for i in range(len(events)))
+        and all(events[i]["post_n"]==i+1 for i in range(len(events)))
+        and all((i,j) in reach for i in range(len(events)) for j in range(i+1,len(events)))
+        and term_seen==term and term is not None)
     return {"ok":ok and no_clock and extra_ok,"passes":passes,"events":len(events),"terminal":term,"final_state":final,
             "pass_counts":pass_counts,"derived_pre_n":derived_n,"event_fields":event_fields,
             "no_time_or_clock_field":no_clock,"causal_reach_size":len(reach),
             "cut_count":len(cuts),"cuts_are_downsets":cut_ok,"frontier_antichain":frontier_antichain,
-            "boundary_frontier_equivalence":boundary_equivalence,"residual_prefix_check":null_ok,
-            "note":"Mirrored Cadence step/run trace refines into a causal event structure with local pass chain, downset cuts, maximal frontiers, boundary equivalence and prefix-state residuals; no time/clock field; equations match pinned source."}
+            "boundary_frontier_equivalence":boundary_equivalence,"prefix_states":len(prefix_states),
+            "residual_signatures":sigs,"residual_classes_seen":residual_classes_seen,
+            "residual_equivalence_well_defined":residual_inj,
+            "note":"Mirrored Cadence step/run trace (4 passes) refines into a causal event structure with local pass chain, downset cuts, maximal frontiers, boundary equivalence and computed prefix-state residual signatures; no time/clock field; equations match pinned source."}
 
 def two_node_flow_refinement():
-    # Two-node safety fragment: send event locally precedes recv via a MessageFlow edge.
-    # Events: A local send s, B receive r; order s<r; batches/iterations form local chains.
-    events=[{"id":0,"node":"A","kind":"send","pass":0},{"id":1,"node":"B","kind":"recv","pass":0}]
-    flows=[{"msg":"m","send":0,"recv":1}]
-    edges={(0,1)}
-    reach=set(edges); reach|={(i,i) for i in range(2)}
-    # Message send precedes recv and no reverse; no global clock field.
-    ok=(0,1) in reach and (1,0) not in reach and all("time" not in e and "clock" not in e for e in events)
-    return {"ok":ok,"events":events,"flows":flows,"reach":sorted([list(x) for x in edges]),
-            "note":"Two-node message flow refinement: send strictly precedes receive; asynchronous compatibility is a family of such flows over one event structure."}
+    """Run two mirrored Cadence nodes through actual step/run traces and build a
+    two-node causal event structure with local chains and cross-node send/recv flows."""
+    env={"bMax":5,"thetaMin":0,"thetaRise":2,"kS":6}; B=3; thetaBase=10
+    def node_trace(zeta, offset):
+        obs={m:{"zetaSum":zeta+((m+offset)%2),"urgency":0,"missing":False,"criterionShift":0} for m in range(1,10)}
+        final,term,passes=run(env,B,thetaBase,obs,6,{"n":0,"I":0,"riseLow":0})
+        ev=[]; st={"n":0,"I":0,"riseLow":0}
+        for k in range(passes):
+            o=obs[st["n"]+1]; ns,t=step(env,B,thetaBase,o,st)
+            ev.append({"id":len(ev),"node":"ignored","local_pass":st["n"],"pre":st["n"],"post":ns["n"],"term":t})
+            st=ns
+            if t is not None: break
+        return final,term,ev
+    fa,ta,ea=node_trace(0,0); fb,tb,eb=node_trace(1,1)
+    # assign global ids and node labels; local edges within each node chain
+    events=[]
+    for i,e in enumerate(ea): events.append({"id":i,"node":"A","local_pass":e["local_pass"],"pre":e["pre"],"post":e["post"]})
+    off=len(events)
+    for j,e in enumerate(eb): events.append({"id":off+j,"node":"B","local_pass":e["local_pass"],"pre":e["pre"],"post":e["post"]})
+    local_edges=set()
+    for base,L in ((0,len(ea)),(off,len(eb))):
+        for i in range(L-1): local_edges.add((base+i,base+i+1))
+    # message flow: A's first pass sends to B's first pass; B's second pass sends to A's second pass if exists
+    flows=[]
+    def add_flow(s,r,msg):
+        if s<len(events) and r<len(events):
+            flows.append({"msg":msg,"send":s,"recv":r})
+            local_edges.add((s,r))
+    if len(ea)>=2 and len(eb)>=2:
+        add_flow(0,off+1,"AtoB0")
+        add_flow(off,1,"BtoA0")
+    # compute reach and verify local pass indices match local chain positions and cross-flows forward
+    reach=set(local_edges); changed=True
+    while changed:
+        changed=False; new=set(reach)
+        for a,b in reach:
+            for c,d in reach:
+                if b==c and (a,d) not in new: new.add((a,d)); changed=True
+        reach=new
+    local_ok=True
+    for base,L,evs in ((0,len(ea),ea),(off,len(eb),eb)):
+        for k in range(L):
+            if events[base+k]["local_pass"]!=k: local_ok=False
+    flow_ok=all((f["send"],f["recv"]) in reach for f in flows)
+    no_clock=all("time" not in k.lower() and "clock" not in k.lower() for e in events for k in e.keys())
+    return {"ok":local_ok and flow_ok and no_clock and len(ea)>=2 and len(eb)>=2 and len(flows)>=1,
+            "events":events,"flows":flows,"reach":sorted([list(x) for x in reach]),
+            "node_pass_counts":{"A":len(ea),"B":len(eb)},"terminals":[ta,tb],
+            "local_order_from_derived_passes":local_ok,"message_flows_forward":flow_ok,
+            "note":"Two mirrored Cadence step/run traces (actual recursive run with distinct observation streams) generate local pass chains and two cross-node message flows; local pass indices equal chain positions, flows are forward, no clock field."}
 
 def build_all():
     a=source_alignment(); tr=operational_trace_refinement(); tn=two_node_flow_refinement()

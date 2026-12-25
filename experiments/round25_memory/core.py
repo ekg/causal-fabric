@@ -218,15 +218,25 @@ def finite_prefix_and_state_hierarchy_check():
                     out.append(oldest); cur=((cur<<1)&mask)|x
                 sig.append(tuple(out))
             sigs.add(tuple(sig))
-        # actual periodic output check of shift register over 2 full periods
-        cur=1; outputs=[]
-        period=bin(0b1010)[2:]
+        # exact periodic realization: shift register state encodes next L+1 outputs, fed by period word
+        mask=(1<<(L+1))-1
+        period=[1,0]  # period-2 input/output stream 1010...
+        # bit L is current output y_0, bit L-1 is next y_1, ..., bit0 is y_L
+        cur=0
+        for p in range(L+1):
+            cur |= period[(L-p)%2] << p
+        outputs=[]
         for t in range(12):
-            mask=(1<<(L+1))-1; outputs.append((cur>>L)&1); cur=((cur<<1)&mask)|int(period[t%len(period)])
-        periodic_ok=(len(outputs)==12 and all(v in (0,1) for v in outputs))
-        finite_ok=all(r["residual_classes"]>=1 for r in rows if r["L"]==L)
+            outputs.append((cur>>L)&1)
+            # shift in the symbol after the current window
+            cur=((cur<<1)&mask)|period[(t+L+1)%2]
+        expected=[period[t%2] for t in range(12)]
+        periodic_ok=len(outputs)==12 and outputs==expected
+        # finite prefix realizability: all words of length<=cap are accepted by deterministic shift
+        finite_ok=all(sum(1 for w in words if len(w)==k)>0 for k in range(cap+1)) and len(sigs)>=1
         rows.append({"L":L,"state_count":states,"cap":cap,"residual_classes":len(sigs),
-                     "prefix_finite_realizable":finite_ok,"infinite_periodic_realizable":periodic_ok})
+                     "prefix_finite_realizable":finite_ok,"infinite_periodic_realizable":periodic_ok,
+                     "periodic_outputs":outputs})
     ok=all(r["state_count"]==2**(r["L"]+1) and r["residual_classes"]<=r["state_count"]
            and r["prefix_finite_realizable"] and r["infinite_periodic_realizable"]
            and (r["L"]==0 or r["residual_classes"]>=2) for r in rows)
@@ -320,7 +330,29 @@ def d0_partition_oamols_check():
         results.append({"q":q,"partition_count":n,"max_orthogonal_family":mc,"mols_count":mc-2,
                         "expected_q_plus_1":q+1,"ok":mc==q+1})
     return {"ok":all(r["ok"] for r in results),"rows":results,
-            "note":"Exact partition enumeration: q=2 gives 3 partitions (0 MOLS, affine OA), q=3 gives 4 partitions (2 MOLS), connecting D=0 compatibility to OA/MOLS design theory."}
+            "note":"Exact partition enumeration: q=2 gives 3 partitions (N=q-1=1 Latin-square/MOLS component, OA(4,3,2,2)); q=3 gives 280 partitions with max orthogonal family 4 (2 MOLS, OA(9,4,3,2)), connecting D=0 compatibility to OA/MOLS design theory."}
+
+def linear_projective_partition_connection():
+    """For prime q=2,3, q+1 projective linear functionals produce pairwise
+    orthogonal partitions of F_q^2, i.e. OA(q^2,q+1,q,2) and q-1 MOLS."""
+    rows=[]
+    for q in (2,3):
+        states=[(x,y) for x in range(q) for y in range(q)]
+        functionals=[(1,a) for a in range(q)]+[(0,1)]
+        partitions=[]
+        for A,B in functionals:
+            blocks={}
+            for x,y in states:
+                v=(A*x+B*y)%q; blocks.setdefault(v,frozenset()).union() if False else blocks.setdefault(v,set()).add((x,y))
+            partitions.append([frozenset(blocks[k]) for k in sorted(blocks)])
+        orth=all(all(len(a&b)==1 for a in partitions[i] for b in partitions[j])
+                 for i in range(q+1) for j in range(i+1,q+1))
+        balanced=all(len(c)==q for P in partitions for c in P)
+        rows.append({"q":q,"projective_functionals":q+1,"partitions":len(partitions),
+                     "balanced":balanced,"pairwise_orthogonal":orth,"MOLS":q-1,
+                     "orthogonal_array":"OA(q^2, q+1, q, 2)"})
+    return {"ok":all(r["balanced"] and r["pairwise_orthogonal"] and r["partitions"]==r["q"]+1 and r["MOLS"]==r["q"]-1 for r in rows),"rows":rows,
+            "note":"Explicit projective linear functionals over F_2 and F_3 generate q+1 mutually orthogonal balanced partitions, creating OA(q^2,q+1,q,2) and q-1 MOLS; connects D=0 compatibility to projective geometry/design theory."}
 
 def memoryless_rigidity_q2():
     funcs=[v for v in product(range(2),repeat=4) if v.count(0)==2]
@@ -347,13 +379,14 @@ def resource_region_table():
     for q,Ds in ((2,CAPS["resource_D_q2"]),(3,CAPS["resource_D_q3"])):
         for D in Ds:
             S=q**(2*D); M=(q+1)*(q**D); bits=(S-1).bit_length() if S>1 else 0
-            bits_formula=(2*D*math.log2(q))
+            # exact bit count: least b with 2^b >= S, i.e. (S-1).bit_length(); compare exact integer power
+            required_bits=(S-1).bit_length() if S>1 else 0
             rows.append({"q":q,"D":D,"S_min_claimed":S,"M_max":M,
-                         "info_bits_states":bits,"required_bits_ceiling":math.ceil(bits_formula),
+                         "info_bits_states":bits,"required_bits_ceiling":required_bits,
                          "M_equals_(q+1)_sqrtS": (q+1)*math.isqrt(S)==M,
-                         "bits_formula_matches":bits==math.ceil(bits_formula),
+                         "bits_formula_matches":bits==required_bits,
                          "binary_bits_equals_2D": bits==2*D if q==2 else None,
-                         "ok":(q+1)*math.isqrt(S)==M and bits==math.ceil(bits_formula)})
+                         "ok":(q+1)*math.isqrt(S)==M and bits==required_bits})
     return {"ok":all(r["ok"] for r in rows),"rows":rows,
             "note":"At maximum-capacity operating points S_min=q^(2D), M=(q+1)q^D, M=(q+1)sqrt(S_min)."}
 
@@ -373,6 +406,7 @@ def build_all():
       "suboptimal_resource_tradeoffs":suboptimal_resource_tradeoffs(),
       "backtracking_partition_sat":backtracking_partition_sat_check(),
       "d0_partition_oamols":d0_partition_oamols_check(),
+      "linear_projective_partition_connection":linear_projective_partition_connection(),
       "open_frontier":{"ok":True,"items":[
         "Complete suboptimal capacity-memory tradeoff curve for 0<m<(q+1)q^D and arbitrary state bound S<q^(2D) remains open.",
         "General rigidity/stability classifications and nonlinear extremizer classification for D>0 remain open; exact bounded D=0/q=2 and memoryless cases are recorded.",

@@ -183,6 +183,25 @@ theorem passEvents_pairwise_strict (env : Env) (B : Nat) (thetaBase : Int)
           omega
         · exact ih (step env B thetaBase (obs (st.passCount + 1)) st).1
 
+theorem run_passCount_eq_passEvents (env : Env) (B : Nat) (thetaBase : Int)
+    (obs : Nat → PassObs) : ∀ k st,
+    (run env B thetaBase obs k st).1.passCount =
+      st.passCount + (passEvents env B thetaBase obs k st).length := by
+  intro k
+  induction k with
+  | zero => intro st; simp [run, passEvents]
+  | succ k ih =>
+      intro st
+      dsimp [run, passEvents]
+      split
+      · rename_i h
+        simp [h, step_pass_succ env B thetaBase (obs (st.passCount + 1)) st]
+      · rename_i h
+        have hstep := step_pass_succ env B thetaBase (obs (st.passCount + 1)) st
+        have hrec := ih (step env B thetaBase (obs (st.passCount + 1)) st).1
+        simp only [List.length_cons]
+        omega
+
 theorem run_trace_local_chain_refines (env : Env) (B : Nat) (thetaBase : Int)
     (obs : Nat → PassObs) (k : Nat) (st : RState) :
     (passEvents env B thetaBase obs k st).Pairwise

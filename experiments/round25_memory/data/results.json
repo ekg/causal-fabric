@@ -62,7 +62,7 @@
       ]
     },
     "d0_partition_oamols": {
-      "note": "Exact partition enumeration: q=2 gives 3 partitions (0 MOLS, affine OA), q=3 gives 4 partitions (2 MOLS), connecting D=0 compatibility to OA/MOLS design theory.",
+      "note": "Exact partition enumeration: q=2 gives 3 partitions (N=q-1=1 Latin-square/MOLS component, OA(4,3,2,2)); q=3 gives 280 partitions with max orthogonal family 4 (2 MOLS, OA(9,4,3,2)), connecting D=0 compatibility to OA/MOLS design theory.",
       "ok": true,
       "rows": [
         {
@@ -779,6 +779,20 @@
           "L": 0,
           "cap": 1,
           "infinite_periodic_realizable": true,
+          "periodic_outputs": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
           "prefix_finite_realizable": true,
           "residual_classes": 2,
           "state_count": 2
@@ -787,6 +801,20 @@
           "L": 1,
           "cap": 2,
           "infinite_periodic_realizable": true,
+          "periodic_outputs": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
           "prefix_finite_realizable": true,
           "residual_classes": 4,
           "state_count": 4
@@ -795,6 +823,20 @@
           "L": 2,
           "cap": 3,
           "infinite_periodic_realizable": true,
+          "periodic_outputs": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
           "prefix_finite_realizable": true,
           "residual_classes": 8,
           "state_count": 8
@@ -803,6 +845,20 @@
           "L": 3,
           "cap": 4,
           "infinite_periodic_realizable": true,
+          "periodic_outputs": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
           "prefix_finite_realizable": true,
           "residual_classes": 16,
           "state_count": 16
@@ -810,6 +866,30 @@
       ],
       "note": "Finite-window signatures are exact on each cap; the shift register also gives a finite-state realization of the infinite periodic stream. Prefix extendibility alone is distinguished from finite-state minimality (state count grows with L).",
       "ok": true
+    },
+    "linear_projective_partition_connection": {
+      "note": "Explicit projective linear functionals over F_2 and F_3 generate q+1 mutually orthogonal balanced partitions, creating OA(q^2,q+1,q,2) and q-1 MOLS; connects D=0 compatibility to projective geometry/design theory.",
+      "ok": true,
+      "rows": [
+        {
+          "MOLS": 1,
+          "balanced": true,
+          "orthogonal_array": "OA(q^2, q+1, q, 2)",
+          "pairwise_orthogonal": true,
+          "partitions": 3,
+          "projective_functionals": 3,
+          "q": 2
+        },
+        {
+          "MOLS": 2,
+          "balanced": true,
+          "orthogonal_array": "OA(q^2, q+1, q, 2)",
+          "pairwise_orthogonal": true,
+          "partitions": 4,
+          "projective_functionals": 4,
+          "q": 3
+        }
+      ]
     },
     "memory_state_construction_checks": {
       "ok": true,
@@ -1288,8 +1368,8 @@
   "prefix": "R25MEM-",
   "round": 25,
   "summary": {
-    "check_count": 11,
-    "checks_passed": 11,
+    "check_count": 12,
+    "checks_passed": 12,
     "failed_checks": []
   }
 }

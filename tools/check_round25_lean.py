@@ -59,6 +59,7 @@ def check():
   'NecessaryOrganizationMathlib.Round25.CausalOperational.memory_lower_bound_D1':['q ^ 2 ≤ Fintype.card','Saturated enc'],
   'NecessaryOrganizationMathlib.Round25.CausalOperationalGeneral.memory_lower_bound_general':['q ^ (2 * D) ≤ Fintype.card','SaturatedD enc D'],
   'NecessaryOrganizationMathlib.Round25.CausalCadenceOperational.step_fires_by_bound':['st.passCount + 1 ≥ B','.2.isSome = true'],
+  'NecessaryOrganizationMathlib.Round25.CausalCadenceOperational.run_passCount_eq_passEvents':['run','passEvents','st.passCount +'],
   'NecessaryOrganizationMathlib.Round25.CausalCadenceOperational.run_trace_local_chain_refines':['passEvents','Pairwise','length ≤ k'],
   'NecessaryOrganizationMathlib.Round25.CausalNetworkTrace.independent_trace_commutation':['.Perm','[a, b]','[b, a]'],
   'NecessaryOrganizationMathlib.Round25.CausalNetworkTrace.charged_order_alphabet_card':['Fintype.card','q * q * k'],

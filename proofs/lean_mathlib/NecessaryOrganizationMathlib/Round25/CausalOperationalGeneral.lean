@@ -107,6 +107,26 @@ private theorem full_of_prefix_same {enc : CausalEncoder q m} (s : enc.State)
     _ = outList enc s i ((y :: tail') ++ f) := (outList_append enc s i (y :: tail') f).symm
     _ = outList enc s i (y :: (tail' ++ f)) := rfl
 
+/-- Operational pair-decoder semantics: for a fixed state and horizon D, all
+two-stream output-word pairs distinguish differing first source symbols. -/
+def PairDecodableD (enc : CausalEncoder q m) (D : Nat) (s : enc.State)
+    (i j : Fin m) : Prop :=
+  ∀ x y : Fin q × Fin q, ∀ ta tb : List (Fin q × Fin q),
+    ta.length = D → tb.length = D →
+    outList enc s i (x :: ta) = outList enc s i (y :: tb) →
+    outList enc s j (x :: ta) = outList enc s j (y :: tb) → x = y
+
+/-- Operational pair decoding implies at most one stream can collide on a
+window whose first source symbols differ. -/
+theorem pair_decodable_at_most_one {enc : CausalEncoder q m} {D : Nat}
+    {s : enc.State} (hdec : ∀ i j : Fin m, i ≠ j → PairDecodableD enc D s i j)
+    {x y : Fin q × Fin q} (hxy : x ≠ y) (ta tb : List (Fin q × Fin q))
+    (hta : ta.length = D) (htb : tb.length = D)
+    {i j : Fin m} (hij : i ≠ j)
+    (hi : outList enc s i (x :: ta) = outList enc s i (y :: tb))
+    (hj : outList enc s j (x :: ta) = outList enc s j (y :: tb)) : False :=
+  hxy (hdec i j hij x y ta tb hta htb hi hj)
+
 theorem hist_injection_aux {enc : CausalEncoder q m} {D : Nat} (hq : 2 ≤ q)
     (hs : SaturatedD enc D) : ∀ (l : Nat), l ≤ D → ∀ (s : enc.State)
     (h h' : List (Fin q × Fin q)),

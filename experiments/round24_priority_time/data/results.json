@@ -1,0 +1,120 @@
+{
+  "checks": {
+    "refinement_noninvariance_and_memory_distinction": {
+      "duration_height": {
+        "constant": 1,
+        "delay2_shift": 2,
+        "parity": 1,
+        "two_step_chain_fixed": 2
+      },
+      "fixed_chain_height_original": 1,
+      "fixed_chain_height_silent_refinement": 2,
+      "memory_states": {
+        "constant": 1,
+        "delay2_shift": 4,
+        "parity": 2,
+        "two_step_chain_fixed": 1
+      },
+      "note": "Fixed silent-bookkeeping refinement inflates raw height 1->2, but height minimization over a universe containing a parallel silent event keeps tau=1; raw height is presentation-dependent and tau requires declared primitive/refinement constraints or weighted count. Duration and residual memory are distinct: parity has height1/memory2; fixed two-step chain height2/memory1.",
+      "ok": true,
+      "tau_original": 1,
+      "tau_with_silent_label_universe": 1
+    },
+    "scope_and_open_frontier": {
+      "definition": "tau_U(F)=min{height(P): P U-admissible finite causal realization with trace-set behavior F}; resource-weighted variant tau_U^w(F)=min sum_e w(label(e)); empty family leaves tau undefined/open, never 0.",
+      "ok": true,
+      "open_items": [
+        "General weighted tau, arbitrary partial-order realization classes, asynchronous interface semantics, and computability/undecidability thresholds remain open or conjectural.",
+        "No physical-spacetime or unique-duration claim is made without declared primitive transformations/refinement/resource valuation."
+      ],
+      "proved_scope": "Nonempty behavior has tau>=1; tau=1 iff an admissible single-event realization exists; sequential composition tau(F;G)<=tau(F)+tau(G) in the chain/concatenation class; silent refinement can inflate raw height; duration and residual memory are distinct invariants."
+    },
+    "tau_atomic_vs_decomposed_noncollapse": {
+      "F": [
+        "ab"
+      ],
+      "atomic": {
+        "considered": 11,
+        "ok": true,
+        "tau": 1,
+        "witness": {
+          "edges": [],
+          "labels": [
+            "ab"
+          ],
+          "n": 1,
+          "trace": [
+            [
+              "a",
+              "b"
+            ]
+          ]
+        }
+      },
+      "both": {
+        "considered": 237,
+        "ok": true,
+        "tau": 1,
+        "witness": {
+          "edges": [],
+          "labels": [
+            "ab"
+          ],
+          "n": 1,
+          "trace": [
+            [
+              "a",
+              "b"
+            ]
+          ]
+        }
+      },
+      "decomposed": {
+        "considered": 74,
+        "ok": true,
+        "tau": 2,
+        "witness": {
+          "edges": [
+            [
+              0,
+              1
+            ]
+          ],
+          "labels": [
+            "a",
+            "b"
+          ],
+          "n": 2,
+          "trace": [
+            [
+              "a",
+              "b"
+            ]
+          ]
+        }
+      },
+      "note": "tau(F)>=1 for nonempty behavior; tau=1 iff an admissible single-event realization exists. Including a fused primitive collapses decomposed duration from 2 to 1, so primitive repertoire/refinement rules must be declared.",
+      "ok": true
+    },
+    "tau_composition_and_regularization": {
+      "note": "Sequential composition of distinguishable external traces obeys tau(F;G)<=tau(F)+tau(G) (1+2=3); independent parallel traces have antichain height1. An antichain of two identical a-events also has longest-chain height1, so height-only tau collapses repeated identical symbols unless labels/occurrences or a weighted count are part of the declared duration.",
+      "ok": true,
+      "sum_bound": 3,
+      "tau_F1": 1,
+      "tau_F2": 2,
+      "tau_parallel_independent": 1,
+      "tau_repeat_same_symbol_height": 1,
+      "tau_seq_composition": 3,
+      "tau_two_distinguishable_outputs": 2
+    }
+  },
+  "lane": "round24_priority_time",
+  "owner": "round24-priority-time",
+  "prefix": "R24PRI-",
+  "round": 24,
+  "summary": {
+    "check_count": 4,
+    "checks_passed": 4,
+    "failed_checks": []
+  }
+}

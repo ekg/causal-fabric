@@ -17,4 +17,6 @@ Independent bounded audit of the twelve Round-24 research lanes:
 4. **Discrepancy ledger:** D-R24-01 qualified (cross-toolchain Cadence interface
    not a compiled import), D-R24-02 qualified (759/298 conditional on source
    copy-lemma derivations), D-R24-03 open_preserved (composite-q, async,
-   higher-order D>0, general stability). No blocking unremediated finding.
+   higher-order D>0, general stability); D-R24-04 resolved (priority tau lane,
+   CausalProjective/GraphDefs/HigherOrder/Priority Lean modules, Appendix C
+   copy certificates, expanded sources, historical restore, expanded manuscripts). No blocking unremediated finding.

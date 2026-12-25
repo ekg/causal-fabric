@@ -37,13 +37,12 @@ MANIFEST = PROJECT / "lake-manifest.json"
 TOOLCHAIN = PROJECT / "lean-toolchain"
 META = PROJECT / "necessary_organization_mathlib"
 CLAIMS = META / "claims.tsv"
-CLAIMS_ROUND24 = META / "claims_round24.tsv"
 THEOREM_MAP = META / "theorem_map.tsv"
 NOTES = META / "notes.md"
 PINNED_REV = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
 EXPECTED_MODULES = [
     "Basic", "Projective", "HalfIntegral", "JointLaw", "DagEquivalence",
-    "MultiInterface", "MDS", "HypergraphMDS", "ConstantsForbiddenGeneral", "ProductForm", "Round23", "Round23Model", "Round23Linear", "CausalEvent", "CausalDelay", "CausalGraph", "CausalMemory", "CausalSpatial", "CausalRegularization", "CausalCommitment", "CausalCadenceBridge", "CausalBinaryCode",
+    "MultiInterface", "MDS", "HypergraphMDS", "ConstantsForbiddenGeneral", "ProductForm", "Round23", "Round23Model", "Round23Linear",
 ]
 ALLOWED_STATUSES = {
     "proved", "independently reproduced", "numerically supported",
@@ -121,7 +120,7 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
     expected = [f"NecessaryOrganizationMathlib.{m}" for m in EXPECTED_MODULES]
     umb_ok = set(imports) == set(expected)
     add("umbrella_imports", umb_ok,
-        "umbrella imports all twenty-two modules" if umb_ok else f"umbrella imports {imports}")
+        "umbrella imports all thirteen modules" if umb_ok else f"umbrella imports {imports}")
 
     # 2. forbidden tokens and local import graph
     forbidden_hits: list[str] = []
@@ -194,31 +193,6 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
         "NecessaryOrganizationMathlib.Round23Linear.ingleton_subspaces",
         "NecessaryOrganizationMathlib.Round23Linear.linear_separation_lower",
         "NecessaryOrganizationMathlib.Round23Linear.linear_profile_reduction",
-        "NecessaryOrganizationMathlib.CausalEvent.maximal_frontier_antichain",
-        "NecessaryOrganizationMathlib.CausalEvent.boundary_sources_not_antichain_example",
-        "NecessaryOrganizationMathlib.CausalEvent.local_execution_no_self_return",
-        "NecessaryOrganizationMathlib.CausalEvent.refinement_preserves_reach",
-        "NecessaryOrganizationMathlib.CausalEvent.residual_equiv_trans",
-        "NecessaryOrganizationMathlib.CausalDelay.collision_horizon_bound",
-        "NecessaryOrganizationMathlib.CausalDelay.collision_limit_bound",
-        "NecessaryOrganizationMathlib.CausalDelay.collision_upper_bound",
-        "NecessaryOrganizationMathlib.CausalGraph.weighted_collision_limit_bound",
-        "NecessaryOrganizationMathlib.CausalGraph.weighted_collision_upper_bound",
-        "NecessaryOrganizationMathlib.CausalGraph.fractional_chromatic_necessary_bound",
-        "NecessaryOrganizationMathlib.CausalMemory.distinct_residuals_need_states",
-        "NecessaryOrganizationMathlib.CausalMemory.few_states_collide",
-        "NecessaryOrganizationMathlib.CausalSpatial.lineDist_triangle",
-        "NecessaryOrganizationMathlib.CausalSpatial.path_order_reach_iff",
-        "NecessaryOrganizationMathlib.CausalRegularization.burstRate_antitone",
-        "NecessaryOrganizationMathlib.CausalRegularization.exists_burstRate_le",
-        "NecessaryOrganizationMathlib.CausalRegularization.burstStateRate_persistent_gap",
-        "NecessaryOrganizationMathlib.CausalCommitment.runN_passCount",
-        "NecessaryOrganizationMathlib.CausalCommitment.commitment_pass_strict",
-        "NecessaryOrganizationMathlib.CausalCadenceBridge.cadence_iterated_pass",
-        "NecessaryOrganizationMathlib.CausalCadenceBridge.message_flow_not_reversed",
-        "NecessaryOrganizationMathlib.CausalCadenceBridge.path_layering_strict_order",
-        "NecessaryOrganizationMathlib.CausalBinaryCode.binary_assignment_disjoint",
-        "NecessaryOrganizationMathlib.CausalBinaryCode.positions_lengths",
     }
     missing_core = sorted(expected_core - set(theorem_names))
     if build_ok:
@@ -278,14 +252,8 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
             reader = csv.DictReader(f, delimiter="\t")
             fieldnames = reader.fieldnames
             rows = list(reader)
-        errs: list[str] = []
-        if CLAIMS_ROUND24.exists():
-            with CLAIMS_ROUND24.open(newline="", encoding="utf-8") as f:
-                r2 = csv.DictReader(f, delimiter="\t")
-                if r2.fieldnames != fieldnames:
-                    errs.append("round24_headermismatch")
-                rows.extend(list(r2))
         ids = [r["id"].strip() for r in rows]
+        errs: list[str] = []
         if fieldnames != CLAIM_COLUMNS:
             errs.append(f"columns={fieldnames}")
         if len(ids) != len(set(ids)):
@@ -298,7 +266,7 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
                     errs.append(f"{r['id']}:empty:{col}")
             if r["owner"].strip() != "necessary-organization-mathlib":
                 errs.append(f"{r['id']}:owner")
-            if r["round"].strip() not in {"22", "23", "24"}:
+            if r["round"].strip() not in {"22", "23"}:
                 errs.append(f"{r['id']}:round")
         claims_ok = not errs
         claims_detail = "claims.tsv schema/ids/statuses/owner/round valid" if claims_ok else "; ".join(errs[:8])
@@ -310,9 +278,6 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
         tm_by_id = {r.get("assignment", "").strip(): r for r in tm_rows}
         with CLAIMS.open(newline="", encoding="utf-8") as f:
             c_rows = list(csv.DictReader(f, delimiter="\t"))
-        if CLAIMS_ROUND24.exists():
-            with CLAIMS_ROUND24.open(newline="", encoding="utf-8") as f:
-                c_rows.extend(list(csv.DictReader(f, delimiter="\t")))
         for r in c_rows:
             cid = r.get("id", "").strip()
             tr = tm_by_id.get(cid)

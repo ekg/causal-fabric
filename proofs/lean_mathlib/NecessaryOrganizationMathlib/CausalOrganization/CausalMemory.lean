@@ -1,5 +1,5 @@
 import Mathlib
-import NecessaryOrganizationMathlib.CausalEvent
+import NecessaryOrganizationMathlib.CausalOrganization.CausalEvent
 
 /-!
 # Finite-state residual lower bounds for causal engines

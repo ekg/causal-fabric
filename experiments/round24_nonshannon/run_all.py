@@ -5,7 +5,7 @@ from . import sections
 ROOT=Path(__file__).resolve().parents[2]; LANE_DIR=Path(__file__).resolve().parent; REL=LANE_DIR.relative_to(ROOT)
 LANE="round24_nonshannon"; OWNER="round24-nonshannon"; ROUND=24; PREFIX="R24NSF-"
 COMMAND="python3 -m experiments.round24_nonshannon.run_all"; TEST_COMMAND="python3 -m pytest -q tests/test_round24_nonshannon.py"
-SRC=["__init__.py","core.py","sections.py","run_all.py","notes.md","claims.tsv"]
+SRC=["__init__.py","core.py","sections.py","run_all.py","notes.md","claims.tsv","data/copy_certificates.json"]
 def bh(b): return hashlib.sha256(b).hexdigest()
 def fh(p): return bh(p.read_bytes())
 def cc():

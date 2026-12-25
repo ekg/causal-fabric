@@ -9,11 +9,15 @@ import hashlib, json, os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-LEAN = ROOT / "proofs/lean_mathlib/NecessaryOrganizationMathlib"
+LEAN = ROOT / "proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalOrganization"
+META = ROOT / "proofs/lean_mathlib/causal_organization_metadata"
 CADENCE = Path(os.environ.get("CADENCE_LEAN_ROOT", str(Path.home() / "cadence-lean")))
 SOURCE_FILES = [
     "CausalEvent.lean","CausalSpatial.lean","CausalCommitment.lean",
     "CausalCadenceBridge.lean","CausalMemory.lean","CausalRegularization.lean",
+    "CausalDelay.lean","CausalGraph.lean","CausalBinaryCode.lean",
+    "CausalPriority.lean","CausalProjective.lean","CausalGraphDefs.lean",
+    "CausalHigherOrder.lean",
 ]
 CADENCE_FILES = ["Cadence/Now.lean","Cadence/Recursion.lean","Cadence/Arrow.lean",
                  "Cadence/Network/TwoNode.lean","Cadence/Network/Authority.lean"]
@@ -47,17 +51,26 @@ def check_lean_bridge() -> dict:
         "cadence_iterated_pass": "theorem cadence_iterated_pass" in bridge,
         "message_flow_not_reversed": "theorem message_flow_not_reversed" in bridge,
         "path_layering_strict_order": "theorem path_layering_strict_order" in bridge,
+        "PriorityUniverse": "structure PriorityUniverse" in (LEAN/"CausalPriority.lean").read_text(),
+        "tau_le_of_witness": "theorem tau_le_of_witness" in (LEAN/"CausalPriority.lean").read_text(),
+        "projectiveD0_pair_recoverable": "theorem projectiveD0_pair_recoverable" in (LEAN/"CausalProjective.lean").read_text(),
+        "orth2_pairwise_orthogonal": "theorem orth2_pairwise_orthogonal" in (LEAN/"CausalGraphDefs.lean").read_text(),
+        "binary_k3_m4_recover": "theorem binary_k3_m4_recover" in (LEAN/"CausalHigherOrder.lean").read_text(),
     }
     # metadata correspondence
-    tm = (ROOT / "proofs/lean_mathlib/necessary_organization_mathlib/theorem_map.tsv").read_text()
-    claims = (ROOT / "proofs/lean_mathlib/necessary_organization_mathlib/claims.tsv").read_text()
+    tm = (META / "theorem_map.tsv").read_text()
+    claims = (META / "claims.tsv").read_text()
     meta_tokens = all(t in tm for t in [
         "NecessaryOrganizationMathlib.CausalCommitment.runN_passCount",
         "NecessaryOrganizationMathlib.CausalCommitment.commitment_pass_strict",
         "NecessaryOrganizationMathlib.CausalCadenceBridge.cadence_iterated_pass",
         "NecessaryOrganizationMathlib.CausalCadenceBridge.message_flow_not_reversed",
         "NecessaryOrganizationMathlib.CausalCadenceBridge.path_layering_strict_order",
-    ]) and "MM-15" in claims and "MM-15" in tm
+        "NecessaryOrganizationMathlib.CausalPriority.tau_le_of_witness",
+        "NecessaryOrganizationMathlib.CausalProjective.projectiveD0_pair_recoverable",
+        "NecessaryOrganizationMathlib.CausalGraphDefs.orth2_pairwise_orthogonal",
+        "NecessaryOrganizationMathlib.CausalHigherOrder.binary_k3_m4_recover",
+    ]) and all(cid in claims and cid in tm for cid in ["MM-15","MM-17","MM-18","MM-19","MM-20"])
     all_bad = [x for v in files.values() for x in v["forbidden_hits"]]
     return {"ok": (not all_bad and all(target_tokens.values()) and meta_tokens),
             "files": files, "target_tokens": target_tokens,

@@ -1,5 +1,5 @@
 import Mathlib
-import NecessaryOrganizationMathlib.CausalSpatial
+import NecessaryOrganizationMathlib.CausalOrganization.CausalSpatial
 
 /-!
 # Commitment-bounded local recursion

@@ -55,5 +55,29 @@ theorem positions_lengths :
     (List.range 11).all (fun k => (pos (k + 1)).length == 5) = true := by
   decide
 
+namespace DecoderIdentityCheck
+
+def nthNat : List Nat → Nat → Nat
+  | [], _ => 0
+  | x :: _, 0 => x
+  | _ :: xs, n + 1 => nthNat xs n
+
+def entriesEqual (i j b c : Nat) : Bool :=
+  nthNat (pos (i + 1)) b == nthNat (pos (j + 1)) c
+
+def identityOK (k : Nat) : Bool :=
+  (List.range 5).all (fun b =>
+    (List.range 5).all (fun c => entriesEqual k k b c == (b == c)))
+
+def killOK (k : Nat) : Bool :=
+  (intf (k + 1)).all (fun j =>
+    (List.range 5).all (fun b =>
+      (List.range 5).all (fun c => !entriesEqual k (j - 1) b c)))
+
+theorem binary_decoder_identities :
+    (List.range 11).all (fun k => identityOK k && killOK k) = true := by
+  decide
+
+end DecoderIdentityCheck
 end CausalBinaryCode
 end NecessaryOrganizationMathlib

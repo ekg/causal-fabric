@@ -20,3 +20,17 @@ regularization-with-deadlines formulas are marked as candidate contributions
 with explicit prior-art caveats; the 759/298 bound is conditionally verified on
 source copy-lemma inequalities.  Full-text verification and theorem-level
 priority comparisons remain explicit open frontier items.
+
+
+## Post-audit source expansion
+
+The ledger now has 18 records. Seven primary files were fetched and hashed:
+AIRR working-paper PDF, Sun–Jafar PDF, DFZ PDF, Csirmaz PDF, Lamport PDF,
+Gürpınar–Romashchenko PDF, and the Capacity Atlas HTML page; each has byte hash,
+extracted first-page/abstract quote with SHA-256, and theorem labels. Eleven
+further literature records cover Matúš, Winskel event structures, Kahn process
+networks, Murata Petri nets, vector clocks, trace theory/asynchronous automata,
+causal sets, MDP convolutional codes/superregular matrices, chain-ring
+projective geometry, streaming/tree codes/anytime information theory and the
+pinned Cadence snapshot. Metadata-only records explicitly mark title-only quote
+hashes and unfetched full texts; no theorem-level priority claim is made.

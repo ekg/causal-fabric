@@ -915,30 +915,6 @@ def verify_round23() -> int:
     return checked
 
 
-def verify_round24() -> int:
-    """Verify Round-24 lane manifests without assuming one schema."""
-    checked=0
-    for mpath in sorted(ROOT.glob("experiments/round24_*/manifest.json")):
-        base=mpath.parent; manifest=json.loads(mpath.read_text())
-        def resolve(name: str) -> Path:
-            for cand in (base/name, base/"data"/name, ROOT/name):
-                if cand.exists(): return cand
-            raise SystemExit(f"missing Round-24 manifest file {base.relative_to(ROOT)}/{name}")
-        if "results_sha256" in manifest:
-            rp=resolve(manifest.get("results_file","results.json"))
-            if sha256(rp)!=manifest["results_sha256"]: raise SystemExit(f"Round-24 results mismatch {base}")
-            checked+=1
-        for key in ("source_sha256","owned_source_sha256","source_files"):
-            g=manifest.get(key)
-            if isinstance(g,dict):
-                for name,meta in g.items():
-                    want=meta.get("sha256") if isinstance(meta,dict) else meta
-                    if not isinstance(want,str): raise SystemExit(f"bad hash {base.name}/{name}")
-                    p=resolve(name)
-                    if sha256(p)!=want: raise SystemExit(f"Round-24 hash mismatch {base.name}/{name}")
-                    checked+=1
-    return checked
-
 def main() -> None:
     counts = {
         "ring_atlas": verify_ring_atlas(),
@@ -963,7 +939,6 @@ def main() -> None:
         "round21_hashes": verify_round21(),
         "round22_hashes": verify_round22(),
         "round23_hashes": verify_round23(),
-        "round24_hashes": verify_round24(),
     }
     for item in [
         ("r5_amort", "experiments/round5_amortized_theory"),

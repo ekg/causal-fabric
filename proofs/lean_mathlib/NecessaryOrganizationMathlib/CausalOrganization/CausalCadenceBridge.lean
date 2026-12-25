@@ -1,5 +1,5 @@
 import Mathlib
-import NecessaryOrganizationMathlib.CausalCommitment
+import NecessaryOrganizationMathlib.CausalOrganization.CausalCommitment
 
 /-!
 # Cadence ↔ causal-fabric bridge and asynchronous compatibility

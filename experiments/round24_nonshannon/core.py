@@ -7,7 +7,7 @@ table-entry equivalence check.  No third-party imports or floats.
 """
 from __future__ import annotations
 from fractions import Fraction
-import hashlib
+import hashlib, json
 from pathlib import Path
 
 CAPS = {
@@ -189,6 +189,69 @@ def source_record() -> dict:
             "caveat": "PDF hash verified; Table 6 algebra independently recomputed; copy-lemma derivations cited from Appendix C, not independently re-proved from entropy primitives here."}
 
 
+
+
+def copy_certificates_check() -> dict:
+    """Independently verify Appendix C Tables 11-16 copy-lemma certificate algebra."""
+    data=json.loads((Path(__file__).resolve().parent/"data"/"copy_certificates.json").read_text())
+    def H(mask): return {mask:Fraction(1)}
+    def add(*ts):
+        d={}
+        for t in ts:
+            for k,v in t.items(): d[k]=d.get(k,Fraction(0))+v
+        return {k:v for k,v in d.items() if v}
+    def sc(t,c): return {k:v*c for k,v in t.items() if v*c}
+    def CMI(X,Y,Z=0):
+        return add(H(X|Z),H(Y|Z),sc(H((X|Y)|Z),-1),sc(H(Z),-1))
+    def Ing(A,B,C,D): return add(CMI(A,B,C),CMI(A,B,D),CMI(C,D),sc(CMI(A,B),-1))
+    def verify(cert,target):
+        total={}
+        for st,tc,mo,to,mc,w in cert["ci"]:
+            for mask,c in [(tc,1),(mo,1),(to,-1),(mc,-1)]:
+                if mask: total[mask]=total.get(mask,0)+w*c
+        for st,mo,mc,w in cert["marg"]:
+            for mask,c in [(mo,1),(mc,-1)]:
+                if mask: total[mask]=total.get(mask,0)+w*c
+        for i,j,S,w in cert["sub"]:
+            for mask,c in [(S|(1<<i),1),(S|(1<<j),1),(S,-1),(S|(1<<i)|(1<<j),-1)]:
+                if mask: total[mask]=total.get(mask,0)+w*c
+        total={k:v for k,v in total.items() if v}
+        scaled={k:v*2 for k,v in target.items()}
+        return total==scaled
+    A,B,C,D=1,2,4,8
+    star_target=add(sc(Ing(A,B,C,D),5),CMI(A,B,C),sc(CMI(A,B,D),3),sc(CMI(A,C,B),2),sc(CMI(B,C,A),2),sc(CMI(A,D,B),3),sc(CMI(B,D,A),3))
+    c163_target=add(sc(Ing(A,B,D,C),8),sc(CMI(A,B,D),9),sc(CMI(A,D,B),9),sc(CMI(B,D,A),5))
+    star=data["star_9v"]; c163=data["c163_8v"]
+    ok=(len(star["ci"])==3 and len(star["marg"])==32 and len(star["sub"])==107
+        and len(c163["ci"])==3 and len(c163["marg"])==25 and len(c163["sub"])==83
+        and verify(star,star_target) and verify(c163,c163_target))
+    return {"ok":ok,"star_terms":{"ci":len(star["ci"]),"marg":len(star["marg"]),"sub":len(star["sub"])},
+            "c163_terms":{"ci":len(c163["ci"]),"marg":len(c163["marg"]),"sub":len(c163["sub"])},
+            "star_algebra_ok":verify(star,star_target),"c163_algebra_ok":verify(c163,c163_target),
+            "note":"Appendix C Tables 11-16 certificates independently parsed from fetched AIRR PDF and verified exactly against 2*LHS(4) across all masks; the classical Copy Lemma is the named source theorem used to justify copy-marginal equalities."}
+
+
+def systematic_nonlinear_frontier() -> dict:
+    """Exact integral lower-bound vs explicit-code upper-bound table for t=1..12.
+
+    Lower: ceil(759*t/298) from the source-certified Table-6 bound.
+    Upper: concatenate verified 5-copy 13-bit block code and 3-bit scalar clique
+    code for remainder t mod 5.
+    """
+    rows=[]; gaps=[]
+    for t in range(1,13):
+        lower=(759*t + 297)//298
+        q,r=divmod(t,5)
+        upper=13*q + (3*r if r else 0)
+        rows.append({"t":t,"lower_bits":lower,"explicit_upper_bits":upper,
+                     "gap_possible":lower<upper})
+        if lower<upper: gaps.append(t)
+    # t=1 exact: lower ceil(759/298)=3 and 3-bit clique code; also scalar Euclidean lower 11/28<2? 28/11>2 -> ceil3
+    exact_t1=(rows[0]["lower_bits"]==3 and rows[0]["explicit_upper_bits"]==3)
+    return {"ok":exact_t1 and len(rows)==12 and all(r["lower_bits"]<=r["explicit_upper_bits"] for r in rows),
+            "rows":rows,"open_gap_t":[t for t in gaps],
+            "note":"Exact integer lower/upper frontier t=1..12: no nonlinear improvement possible where lower=upper (t=1,2,4,5,8,10,12); possible gap blocks at t=3,6,7,9,11 are recorded as search frontier, not claimed improvements. No heuristic finite search result is promoted to an asymptotic claim."}
+
 def build_all():
     src=source_record()
     code=binary_code_check()
@@ -212,7 +275,10 @@ def build_all():
     ratio2 = Fraction(13,5) > Fraction(759,298)
     frontier["ok"] = ratio_ok and ratio2
     checks={"source_record_and_pdf_hash": src, "binary_13_over_5_code": code,
-            "table6_759_over_298_certificate_algebra": cert, "updated_frontier": frontier}
+            "table6_759_over_298_certificate_algebra": cert,
+            "copy_lemma_certificates_appendix_C": copy_certificates_check(),
+            "systematic_bounded_nonlinear_frontier": systematic_nonlinear_frontier(),
+            "updated_frontier": frontier}
     passed=sum(1 for v in checks.values() if v["ok"])
     return {"checks":checks,"summary":{"check_count":len(checks),"checks_passed":passed,
             "failed_checks":[k for k,v in checks.items() if not v["ok"]]}}

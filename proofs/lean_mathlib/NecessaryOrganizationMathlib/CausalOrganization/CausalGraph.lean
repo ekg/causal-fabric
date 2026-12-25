@@ -1,5 +1,5 @@
 import Mathlib
-import NecessaryOrganizationMathlib.CausalDelay
+import NecessaryOrganizationMathlib.CausalOrganization.CausalDelay
 
 /-!
 # Weighted collision bound for causal compatibility graphs

@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parents[2]
 LANES=["round24_reconcile","round24_foundations","round24_flagship","round24_graphs",
        "round24_higher_order","round24_memory_rigidity","round24_spatial_geometry",
        "round24_regularization_deadlines","round24_cadence_bridge","round24_nonshannon",
-       "round24_causal_lab","round24_sources"]
+       "round24_causal_lab","round24_sources","round24_priority_time"]
 CAPS={"lanes":len(LANES),"baseline_rows":5655}
 
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -68,8 +68,8 @@ def independent_recomputations():
     c5_ok=len(classes)==8
     col_ok=Fraction((2+1)*(2**2),2**3)==Fraction(3,2) and Fraction(1+Fraction(1,2))==Fraction(3,2)
     # collision words / Lean files
-    lean=ROOT/"proofs/lean_mathlib/NecessaryOrganizationMathlib"
-    mods=["CausalEvent","CausalDelay","CausalGraph","CausalMemory","CausalSpatial","CausalRegularization","CausalCommitment","CausalCadenceBridge","CausalBinaryCode"]
+    lean=ROOT/"proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalOrganization"
+    mods=["CausalEvent","CausalDelay","CausalGraph","CausalMemory","CausalSpatial","CausalRegularization","CausalCommitment","CausalCadenceBridge","CausalBinaryCode","CausalPriority","CausalProjective","CausalGraphDefs","CausalHigherOrder"]
     lean_ok=all((lean/f"{m}.lean").exists() for m in mods)
     return {"ok":all([ok13,orth,kg_ok,c5_ok,col_ok,lean_ok]),"binary_13_5_disjoint":ok13,
             "d0_three_partition_orthogonal":orth,"kg62_alpha":alpha,"kg62_exact_frac3_ok":kg_ok,
@@ -79,8 +79,9 @@ def independent_recomputations():
 def scope_and_clock_audit():
     errs=[]
     # no clock field in CadenceNodeModel / CommitmentContract
-    br=(ROOT/"proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalCadenceBridge.lean").read_text()
-    co=(ROOT/"proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalCommitment.lean").read_text()
+    cdir=ROOT/"proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalOrganization"
+    br=(cdir/"CausalCadenceBridge.lean").read_text()
+    co=(cdir/"CausalCommitment.lean").read_text()
     if "time :" in br or "clock :" in br or "time :" in co or "clock :" in co: errs.append("clock_field_detected")
     # working paper status cannot be peer-reviewed
     nsf=json.loads((ROOT/"experiments/round24_nonshannon/data/results.json").read_text())
@@ -89,8 +90,8 @@ def scope_and_clock_audit():
     src=json.loads((ROOT/"experiments/round24_sources/data/results.json").read_text())
     if not all(("priority" not in n["verdict"]) or ("no_priority" in n["verdict"]) for n in src["novelty_matrix"]): errs.append("priority_claim")
     # theorem-map correspondence metadata
-    tm=(ROOT/"proofs/lean_mathlib/necessary_organization_mathlib/theorem_map.tsv").read_text()
-    for t in ["CausalEvent.maximal_frontier_antichain","CausalDelay.collision_upper_bound","CausalGraph.weighted_collision_upper_bound","CausalMemory.distinct_residuals_need_states","CausalCadenceBridge.message_flow_not_reversed","CausalBinaryCode.binary_assignment_disjoint"]:
+    tm=(ROOT/"proofs/lean_mathlib/causal_organization_metadata/theorem_map.tsv").read_text()
+    for t in ["CausalEvent.maximal_frontier_antichain","CausalDelay.collision_upper_bound","CausalGraph.weighted_collision_upper_bound","CausalMemory.distinct_residuals_need_states","CausalCadenceBridge.message_flow_not_reversed","CausalBinaryCode.binary_assignment_disjoint","CausalPriority.tau_le_of_witness","CausalProjective.projectiveD0_pair_recoverable","CausalGraphDefs.orth2_pairwise_orthogonal","CausalHigherOrder.binary_k3_m4_recover"]:
         if t not in tm: errs.append(f"missing_theorem_map:{t}")
     return {"ok":not errs,"errors":errs,"clock_contract_ok":not errs,
             "scope_note":"Round-24 keeps asynchronous/endogenous semantics explicitly separate from clocked/source-indexed models; 759/298 is source-certified conditional; no physical-spacetime or priority claim."}
@@ -100,8 +101,9 @@ def discrepancy_ledger():
       {"id":"D-R24-01","kind":"scope_caveat","status":"qualified","finding":"Direct import of cadence-lean not done because separate Lean toolchain v4.35.0-rc21 vs v4.37.1; interface is audited-contract Lean module plus source hashes.","remediation":"Documented in cadence_bridge notes/claims; no compiled cross-project import claim."},
       {"id":"D-R24-02","kind":"source_caveat","status":"qualified","finding":"AIRR 759/298 manuscript is screened working paper, not peer reviewed; Table-6 dual algebra independently verified but star/C163 copy-lemma derivations cited.","remediation":"Frontier records conditional 759/298; exact nonlinear capacity remains open."},
       {"id":"D-R24-03","kind":"proof_scope","status":"open_preserved","finding":"General M_q(D) for composite q, asynchronous emission, exact higher-order k>=3,D>0 and general equality/stability remain open.","remediation":"Recorded in lane open frontiers; bounded exact counterexamples/non-sharpness retained."},
+      {"id":"D-R24-04","kind":"post_audit_remediation_resolved","status":"resolved","finding":"First Round-24 audit found priority-theorem tau(F) absent, missing Lean projective/graph/higher-order/priority modules, conditional-only copy-lemma verification, thin sources, historical audit rewrites and short manuscript.","remediation":"Added round24_priority_time and CausalPriority; added CausalProjective, CausalGraphDefs, CausalHigherOrder and decoder-identity Lean check; independently verified Appendix C Tables 11-16 certificates; expanded sources to 18 records/7 fetched files; restored historical files to f92944e and separated Round24 claims ledger; expanded manuscripts and status ledgers."},
     ]
-    return {"ok":len(entries)==3 and all(e["status"] in {"qualified","open_preserved"} for e in entries),"entries":entries,"blocking_open":[]}
+    return {"ok":len(entries)==4 and all(e["status"] in {"qualified","open_preserved","resolved"} for e in entries),"entries":entries,"blocking_open":[]}
 
 def build_all():
     checks={"hygiene_manifests":hygiene_manifests(),

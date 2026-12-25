@@ -1,5 +1,5 @@
 import Mathlib
-import NecessaryOrganizationMathlib.CausalEvent
+import NecessaryOrganizationMathlib.CausalOrganization.CausalEvent
 
 /-!
 # Intrinsic causal line metric and finite path causal order

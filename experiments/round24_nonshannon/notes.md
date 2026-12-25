@@ -45,3 +45,26 @@ broadcast cost is exactly `13/5` and linear symmetric capacity exactly `5/13`.
 `CausalBinaryCode.lean` kernel-checks the assignment's disjointness and message
 length properties by finite reduction.  No priority claim is made for the
 assignment.
+
+
+## Post-audit copy-lemma verification and nonlinear frontier
+
+Appendix C Tables 11–16 were parsed from the fetched canonical AIRR PDF
+(`sources/round24/arr_eriksson_2026.pdf`) and independently verified in exact
+Fraction linear algebra: the 3 CI, 32 copy-marginal and 107 submodularity terms
+for the 9-variable star certificate sum to `2*LHS(4)`, and the 3 CI, 25
+marginal and 83 submodularity terms for the 8-variable C163 certificate sum to
+`2*(8 Ing(A,B;D,C)+9 I(A;B|D)+9 I(A;D|B)+5 I(B;D|A))` across all nonempty
+masks.  The classical Copy Lemma theorem is the source theorem justifying the
+copy-marginal equalities; it is cited rather than re-proved from entropy
+primitives.  Together with the earlier Table-6 dual algebra (`4172H-10626u`)
+this makes the 759/298 bound a certificate-checked result conditional only on
+the classical Copy Lemma.
+
+A systematic bounded t=1..12 integer frontier compares the source-certified
+lower `ceil(759t/298)` with the explicit block upper
+`13 floor(t/5)+3(t mod 5)` (verified 5-copy 13/5 block plus scalar 3-bit clique
+code).  Lower equals upper at t=1,2,4,5,8,10,12 (t=1 scalar optimum exactly 3);
+possible gap blocks t=3,6,7,9,11 are recorded as open search targets rather than
+improvements.  No heuristic bounded search is promoted to an asymptotic or
+unrestricted nonlinear optimum claim.

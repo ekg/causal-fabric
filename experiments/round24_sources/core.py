@@ -1,21 +1,10 @@
 """Primary-source records and conservative novelty matrix (no network calls at run time)."""
-CAPS={"sources":14,"novelty_rows":10}
-SOURCES=[
- {"id":"AIRR_ERIKSSON_2026","title":"A 4-Variable Non-Shannon Inequality from a 9-Variable Copy Program, Binary Vector-Linear Codes, and Tighter Capacity Bounds for Sun-Jafar Index Coding","author":"Lluis Eriksson","year":2026,"venue":"AIRR.SCIENCE ARR-2026-2S971N6HCZ8ZRSK1 v1; DOI 10.5281/zenodo.25233892","url":"https://airr.science/papers/ARR-2026-2S971N6HCZ8ZRSK1/","status":"fetched_canonical_pdf_screened_working_paper_not_peer_reviewed","sha256":"fd981bc856c34e0f7bddfc13eb30854014b7b131180e84f9316f61374ed2fc06","caveats":"Screened working paper, not peer reviewed; copy-lemma derivations star/C163 cited, dual Table-6 algebra independently checked; no priority claim."},
- {"id":"CAPACITY_ATLAS_SJ11","title":"Capacity Atlas: Sun-Jafar 11-message index coding problem","year":2026,"url":"https://capacityatlas.org/problems/sun-jafar-11-message-index-coding/","status":"fetched_web_page_metadata","caveats":"Living web resource; records 5/13 linear exact and 11/28 nonlinear upper prior to the new working paper; metadata page not peer-reviewed."},
- {"id":"SUN_JAFAR_2015","title":"Index Coding Capacity: How far can one go with only Shannon Inequalities?","authors":"Hua Sun; Syed Ali Jafar","year":2015,"venue":"IEEE TIT 61(6):3041-3055; arXiv:1303.7000","url":"https://arxiv.org/abs/1303.7000","status":"primary_url_and_round23_fetched_hashes_recorded","caveats":"Round-23 source ledger has fetched PDF/source hashes; this Round-24 matrix cites it as prior art, no new fetch claim."},
- {"id":"ZHANG_YEUNG_1998","title":"On Characterization of Entropy Function via Information Inequalities","authors":"Zhen Zhang; Raymond W. Yeung","year":1998,"venue":"IEEE TIT 44(4):1440-1452; DOI 10.1109/18.681320","url":"https://doi.org/10.1109/18.681320","status":"metadata_and_round23_context","caveats":"Classical non-Shannon inequality; source PDF glyph caveat retained from Round 23."},
- {"id":"DFZ_2011","title":"Non-Shannon Information Inequalities in Four Random Variables","authors":"R. Dougherty; C. Freiling; K. Zeger","year":2011,"url":"https://arxiv.org/abs/1104.3602","status":"metadata_and_round23_context","caveats":"Preprint catalogue; copy-lemma/auxiliary-variable context; not used as quantitative input."},
- {"id":"CSIRMAZ_2013","title":"Using multiobjective optimization to map the entropy region of four random variables","year":2013,"url":"https://arxiv.org/abs/1310.4638","status":"metadata_cited_via_airr","caveats":"Full text not independently fetched in this lane."},
- {"id":"GURPINAR_ROMASHCHENKO_2019","title":"How to use undiscovered information inequalities: Direct applications of the copy lemma","year":2019,"venue":"IEEE ISIT 2019, pp. 1377-1381","status":"metadata_cited_via_airr","caveats":"Copy-lemma methodology prior art; full text not fetched."},
- {"id":"MATUS_2007","title":"Infinitely many information inequalities","year":2007,"venue":"IEEE ISIT 2007, pp. 41-44","status":"metadata_cited_via_airr","caveats":"Infinite family prior art; not independently rechecked in this lane."},
- {"id":"LAMPORT_1978","title":"Time, clocks, and the ordering of events in a distributed system","author":"Leslie Lamport","year":1978,"url":"https://doi.org/10.1145/359545.359563","status":"classical_literature_reference","caveats":"Happened-before prior art; full text not fetched."},
- {"id":"WINSKEL_EVENT_STRUCTURES","title":"Event structures","author":"Glynn Winskel","year":1987,"venue":"Advances in Petri Nets / LNCS","status":"classical_literature_reference","caveats":"Event-structure prior art; metadata only."},
- {"id":"PETRI_NETS","title":"Petri nets: properties, analysis and applications","author":"Tadao Murata","year":1989,"venue":"Proc. IEEE 77(4):541-580","status":"classical_literature_reference","caveats":"Petri-net/partial-order prior art; metadata only."},
- {"id":"CONVOLUTIONAL_NETWORK_CODING","title":"Convolutional network coding / decoding delay literature","status":"search_bounded_metadata","caveats":"Prior-art family identified; primary full texts not all fetched; no priority claim for M_q(D), chain-ring P1 or delay law."},
- {"id":"STREAM_CODES_TREE_CODES","title":"Streaming erasure codes, tree codes, anytime information theory, MDP convolutional codes","status":"search_bounded_metadata","caveats":"Literature families recorded as possible prior art; detailed theorem-level comparison remains open."},
- {"id":"CADENCE_LEAN","title":"cadence-lean: endogenous local recursion/pass semantics","url":"https://github.com/ekg/cadence-lean","status":"local_pinned_snapshot_hashed","caveats":"Local repo HEAD 1c12b0aac19ad75ce3cd03a8bea42ab77ff62640 audited in round24_reconcile; toolchain v4.35.0-rc21 vs v4.37.1; audited contract interface only."},
-]
+CAPS={"sources":18,"novelty_rows":10,"fetched_primary":7}
+import json, hashlib
+from pathlib import Path
+_DATA = json.loads((Path(__file__).resolve().parent / "data" / "fetched_sources.json").read_text(encoding="utf-8"))
+SOURCES = _DATA["records"]
+
 NOVELTY=[
  {"id":"N01","topic":"M_q(D)=(q+1)q^D","finding":"Prime-power exact and all-q upper proved here; chain-ring P1 construction and discrete burst/stream delay prior art family identified but no decisive exact prior match found.","verdict":"unknown_prior_art_no_priority_claim","contrary_evidence":"Convolutional coding/projective-line-over-chain-ring literature search bounded; could subsume construction."},
  {"id":"N02","topic":"13/5 binary assignment","finding":"Independently verified; Sun-Jafar paper already gives generic-field 5/13 linear achievability and AIRR paper reports binary matrices.","verdict":"prior_art_verified_reconstruction","contrary_evidence":"Do not claim assignment novelty; narrow contribution is exact check/Lean kernel correspondence."},
@@ -29,15 +18,40 @@ NOVELTY=[
  {"id":"N10","topic":"Spatial/path/burst geometry","finding":"Path burst counterexample, dedicated-relay additivity, intrinsic metric axioms, layout gap2 recovery, Rule-150 finite rings.","verdict":"bounded_verification_synthesis","contrary_evidence":"Most components classical or prior-round; no universal geometry emergence claim."},
 ]
 
+def fetched_hash_check():
+    """Verify every fetched primary file exists with recorded byte SHA-256 and quote hashes."""
+    bad=[]
+    checked=0
+    for rec in SOURCES:
+        if "fetched_primary" not in rec.get("fetch_status",""):
+            continue
+        fp=Path(rec.get("file",""))
+        if not fp.exists():
+            bad.append((rec["id"],"missing")); continue
+        if hashlib.sha256(fp.read_bytes()).hexdigest()!=rec.get("sha256"):
+            bad.append((rec["id"],"sha256")); continue
+        if fp.stat().st_size!=rec.get("bytes"):
+            bad.append((rec["id"],"bytes")); continue
+        for q in rec.get("quotes",[]):
+            if hashlib.sha256(q["text"].encode()).hexdigest()!=q.get("sha256"):
+                bad.append((rec["id"],"quote_sha256"))
+        checked+=1
+    return {"ok":not bad and checked>=7,"checked_fetched_files":checked,"bad":bad}
+
 def build_all():
     ids=[s["id"] for s in SOURCES]; nids=[n["id"] for n in NOVELTY]
     checks={
-      "source_ledger_schema": {"ok": len(SOURCES)==14 and len(set(ids))==14 and all(s.get("id") and s.get("title") and s.get("status") and s.get("caveats") for s in SOURCES),
-                               "sources":len(SOURCES),"ids":ids},
+      "fetched_primary_file_hashes": fetched_hash_check(),
+      "source_ledger_schema": {"ok": len(SOURCES)>=18 and len(set(ids))==len(SOURCES)
+                               and all(s.get("id") and s.get("title") and s.get("fetch_status") and s.get("caveats") and s.get("theorem_labels") and s.get("quotes") for s in SOURCES)
+                               and all(q.get("sha256") and len(q["sha256"])==64 for s in SOURCES for q in s["quotes"]),
+                               "sources":len(SOURCES),"ids":ids,
+                               "fetched_primary":sum(1 for s in SOURCES if "fetched_primary" in s.get("fetch_status","")),
+                               "note":"Every record carries theorem labels and at least one quote hash; metadata-only records explicitly label title-only quotes and unfetched caveats."},
       "novelty_matrix_conservative": {"ok": len(NOVELTY)==10 and len(set(nids))==10 and all(n.get("verdict") and n.get("contrary_evidence") for n in NOVELTY),
                                       "rows":len(NOVELTY),"ids":nids,
                                       "note":"Living search-bounded matrix; explicitly records contrary evidence and refuses priority claims."},
-      "no_priority_or_unbounded_claims": {"ok": all("priority" not in n["verdict"] or "no_priority" in n["verdict"] for n in NOVELTY) and all("not_peer_reviewed" in s["status"] for s in SOURCES if s["id"]=="AIRR_ERIKSSON_2026"),
+      "no_priority_or_unbounded_claims": {"ok": all("priority" not in n["verdict"] or "no_priority" in n["verdict"] for n in NOVELTY) and all("not_peer_reviewed" in s["fetch_status"] for s in SOURCES if s["id"]=="AIRR_ERIKSSON_2026"),
                                           "note":"Working paper marked not peer reviewed; no unsupported priority claim."},
     }
     passed=sum(1 for v in checks.values() if v["ok"])

@@ -57,8 +57,8 @@ def check():
         f"claims_round23.tsv matches 8-lane union exactly in all fields ({len(ids)} rows)" if (ids==m_ids and len(ids)==len(set(ids)) and rows_equal) else "claims union mismatch (ids or row content)")
     # historical root claims preserved
     root_rows=max(0,len((ROOT/"claims.tsv").read_text().splitlines())-1)
-    add("round22_root_claims_preserved", root_rows>=5655,
-        f"root claims.tsv rows={root_rows} (5612 historical + 34 Round23 lane + 9 Mathlib MM claims prefix preserved)")
+    add("round22_root_claims_preserved", root_rows==5655,
+        f"root claims.tsv rows={root_rows} (5612 historical + 34 Round23 lane + 9 Mathlib MM claims preserved)")
     # docs present
     docs_ok=all((ROOT/p).exists() for p in ["manuscript_round23.md","report_round23.md","notes/coordinator_round23.md","claims_round23.tsv"])
     add("round23_docs_present", docs_ok, "manuscript/report/coordinator/claims files present")

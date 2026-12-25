@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sun-Jafar 11-message multiple-unicast index-coding instance · Capacity Atlas</title>
+  <meta name="description" content="The linear-encoder symmetric capacity is known, while unrestricted nonlinear capacity remains open.">
+  <meta name="theme-color" content="#16243a">
+  <link rel="canonical" href="https://capacityatlas.org/problems/sun-jafar-11-message-index-coding/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="/assets/site.js"></script>
+</head>
+<body data-page="problem">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="/"><span class="brand__mark">C</span><strong>Capacity Atlas</strong></a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary" data-site-nav>
+        <a aria-current="page" href="/problems/">Browse</a>
+        <a href="https://github.com/TomasOrtega/CapacityAtlas/discussions">Discussions</a>
+        <a  href="/contribute/">Contribute</a>
+        <a  href="/about/">About</a>
+        <a href="https://github.com/TomasOrtega/CapacityAtlas">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content"><header class="problem-header"><div class="container problem-header__grid"><div><code class="problem-id">sun-jafar-11-message-index-coding</code><h1>Sun-Jafar 11-message multiple-unicast index-coding instance</h1><p>The linear-encoder symmetric capacity is known, while unrestricted nonlinear capacity remains open.</p>    <div class="tag-list" aria-label="Problem tags">
+        <span class="tag tag--model">Index coding</span>
+        <span class="tag tag--features">Finite alphabet</span>
+        <span class="tag tag--features">Multiple unicast</span>
+        <span class="tag tag--features">Non-Shannon inequalities</span>
+        <span class="tag tag--features">Nonlinear coding</span>
+        <span class="tag tag--quantity">Symmetric capacity</span>
+        <span class="tag tag--knowledge">Bounds only</span>
+        <span class="tag tag--knowledge">Linear-encoder-only result</span>
+    </div>
+</div><aside><span class="status status--open">Open</span><p class="muted">Updated 2026-08-13</p><nav class="problem-actions" aria-label="Contribute to this entry"><a href="https://github.com/TomasOrtega/CapacityAtlas/issues/new?template=bug_report.yml&amp;location=problems%2Fsun-jafar-11-message-index-coding">Suggest a correction</a><a href="https://github.com/TomasOrtega/CapacityAtlas/issues/new?template=add_bound.yml&amp;problem=sun-jafar-11-message-index-coding">Add a bound</a><a href="https://github.com/TomasOrtega/CapacityAtlas/discussions?discussions_q=capacityatlas%3Asun-jafar-11-message-index-coding">Discuss</a><a href="https://github.com/TomasOrtega/CapacityAtlas/edit/main/data/problems/sun-jafar-11-message-index-coding.yaml">Edit YAML</a></nav></aside></div></header>
+<div class="container problem-layout"><article class="problem-content">
+  <section id="question"><h2>Channel and question</h2><dl class="specification"><div><dt>Input</dt><dd>Eleven independent messages \(W_1,\ldots,W_{11}\) held by one broadcaster.</dd></div><div><dt>Output</dt><dd>Receiver \(j\) recovers \(W_j\) from the broadcast and its side information.</dd></div><div><dt>Law</dt><dd>The unknown interferer sets are \(\{4,5\},\{5\},\varnothing,\varnothing,\{2\},\{2,3\},\{1,3\},\{2,4\},\{3,4\},\{3,5\},\{4,6\}\).</dd></div><div><dt>Quantity</dt><dd>Nonlinear symmetric capacity \(C_{\mathrm{sym}}\), measured in message symbols per broadcast symbol.</dd></div></dl><p><strong>Criterion.</strong> Zero-error symmetric multiple-unicast capacity in message symbols per broadcast symbol.</p><ul><li>Messages are uniform, independent, equal-length words over one common finite alphabet.</li><li>Decoding error is exactly zero for every message tuple and receiver.</li><li>Arbitrary finite alphabets, blocklengths, and nonlinear encoders and decoders are allowed.</li></ul></section>
+
+  <section id="status"><h2>Current status</h2><div class="capacity-display">\[\frac5{13}\le C_{\mathrm{sym}}\le\frac{11}{28}\]</div><p>The linear-encoder symmetric capacity is exactly 5/13. The formal quantity constrains the encoder to be linear and permits arbitrary zero-error decoders; equivalence with a definition requiring linear decoders is not yet established.</p><div class="table-wrap"><table><caption>Known results and bounds for Sun-Jafar 11-message multiple-unicast index-coding instance</caption><thead><tr><th>Result</th><th>Relation</th><th>Method</th><th>Year</th></tr></thead><tbody><tr><td>Lower</td><td>\(C_{\mathrm{sym}}\ge\frac5{13}\)</td><td>Explicit vector-linear interference alignment.</td><td>2015</td></tr><tr><td>Upper</td><td>\(C_{\mathrm{sym}}\le\frac{11}{28}\)</td><td>Entropic converse using a non-Shannon inequality.</td><td>2015</td></tr><tr><td>Linear Encoder Exact</td><td>\(C_{\mathrm{sym}}^{\mathrm{linear\text{-}enc}}=\frac5{13}\)</td><td>Linear-encoder achievability plus an Ingleton linear-rank converse.</td><td>2015</td></tr><tr><td>Upper</td><td>\(C_{\mathrm{sym}}\le\frac25\)</td><td>Best outer bound obtainable from normalized Shannon polymatroid constraints.<small>The Zhang-Yeung inequality strictly improves this relaxation value.</small></td><td>2015</td></tr></tbody></table></div></section>
+
+  <section id="frontier">
+    <h2>Open question</h2>
+    <p class="lead">Prove \(C_{\mathrm{sym}}=5/13\), or construct a nonlinear code above \(5/13\).</p>
+    <p>Linear-rank inequalities close the linear-encoder problem, while known entropic inequalities do not close the nonlinear gap.</p>
+    <p>Rule out a concrete nonlinear code family.</p>
+    <h3>Tasks</h3>
+    <ul class="task-list"><li><span class="task task--done">done</span>Formalize the operational zero-error and linear-encoder capacity quantities.</li><li><span class="task task--done">done</span>Machine-check the one-based table, alignment graph, inner diamond, and internal conflict distance.</li><li><span class="task task--open">open</span>Formalize the 5/13 vector-linear code.</li><li><span class="task task--open">open</span>Formalize the 11/28 converse.</li></ul>
+  </section>
+
+  <section id="formalization">
+    <h2>Formal verification</h2>
+    <div class="formal-record">
+      <div><strong>Lean coverage</strong><span class="status status--lean">Formally stated</span></div>
+      <h3>Claims</h3>
+      <ul><li><strong>Unrestricted nonlinear zero-error symmetric capacity equals 5/13.</strong><br><code>exact-capacity</code> · exact capacity · open · Formally stated · v2</li><li><strong>Published 5/13 linear-encoder achievability bound.</strong><br><code>linear-achievability</code> · achievability · solved · Formally stated · v3</li><li><strong>Unrestricted 5/13 lower bound derived from linear-encoder achievability.</strong><br><code>unrestricted-achievability</code> · achievability · solved · Formally stated · v1</li><li><strong>Global finite-field linear-encoder symmetric capacity is at most 5/13.</strong><br><code>linear-converse</code> · converse · solved · Formally stated · v2</li><li><strong>Unrestricted nonlinear zero-error symmetric capacity is at most 11/28.</strong><br><code>nonlinear-converse</code> · converse · solved · Formally stated · v2</li><li><strong>The Shannon polymatroid relaxation equals 2/5.</strong><br><code>shannon-relaxation-value</code> · converse · solved · Formally stated · v2</li><li><strong>Operational 2/5 outer bound derived from the Shannon relaxation.</strong><br><code>shannon-outer-bound</code> · converse · solved · Formally stated · v1</li><li><strong>Exact enumeration of the abstractly defined internal conflicts.</strong><br><code>internal-conflicts-exact</code> · structural · test · Formally proved · v1</li><li><strong>Every internal conflict has alignment-graph distance two.</strong><br><code>internal-conflict-distance</code> · structural · test · Formally proved · v1</li></ul>
+      <details class="formal-details">
+        <summary>Lean declarations (9)</summary>
+        <ul><li><code>CapacityAtlas.IndexCoding.sunJafar11_exact_capacity_conjecture</code> <span class="muted">claim · exact-capacity</span><br><a href="https://github.com/TomasOrtega/CapacityAtlas/blob/main/lean/CapacityAtlas/Network/SunJafar11.lean">lean/CapacityAtlas/Network/SunJafar11.lean</a> — Unrestricted nonlinear zero-error symmetric capacity equals 5/13.</li><li><code>CapacityAtlas.IndexCoding.sunJafar11_linear_achievability</code> <span class="muted">claim · linear-achievability</span><br><a href="https://github.com/TomasOrtega/CapacityAtlas/blob/main/lean/CapacityAtlas/Network/SunJafar11.lean">lean/CapacityAtlas/Network/SunJafar11.lean</a> — Published 5/13 linear-encoder achievability bound.</li><li><code>CapacityAtlas.IndexCoding.sunJafar11_unrestricted_achievability</code> <span class="muted">claim · unrestricted-achievability</span><br><a href="https://github.com/TomasOrtega/CapacityAtlas/blob/main/lean/CapacityAtlas/Network/SunJafar11.lean">lean/CapacityAtlas/Network/SunJafar11.lean</a> — Unrestricted 5/13 lower bound derived from linear-encoder achievability.</li><li><code>CapacityAtlas.IndexCoding.sunJafar11_linear_converse</code> <span class="muted">claim · linear-converse</span><br><a href="https://github.com/TomasOrtega/CapacityAtlas/blob/main/lean/CapacityAtlas/Network/SunJafar11.lean">lean/CapacityAtlas/Network/SunJafar11.lean</a> — Global finite-field linear-encoder symmetric capacity is at most 5/13.</li><li><code>CapacityAtlas.IndexCoding.sunJafar11_nonlinear_converse</code> <span class="muted">claim · nonlinear-converse</span><br><a href="https://github.com/TomasOrtega/CapacityAtlas/blob/main/lean/CapacityAtlas/Network/SunJafar11.lean">lean/CapacityAtlas/Network/SunJafar11.lean</a> — Unrestricted nonlinear zero-error symmetric capacity is at most 11/28.</li><li><code>CapacityAtlas.IndexCoding.sunJafar11_shannon_outer_bound_limit</code> <span class="muted">claim · shannon-relaxation-value</span><br><a href="https://github.com/TomasOrtega/CapacityAtlas/blob/main/lean/CapacityAtlas/Network/SunJafar11.lean">lean/CapacityAtlas/Network/SunJafar11.lean</a> — The Shannon polymatroid relaxation equals 2/5.</li><li><code>CapacityAtlas.IndexCoding.sunJafar11_shannon_outer_bound</code> <span class="muted">claim · shannon-outer-bound</span><br><a href="https://github.com/TomasOrtega/CapacityAtlas/blob/main/lean/CapacityAtlas/Network/SunJafar11.lean">lean/CapacityAtlas/Network/SunJafar11.lean</a> — Operational 2/5 outer bound derived from the Shannon relaxation.</li><li><code>CapacityAtlas.IndexCoding.sunJafar11_internalConflicts_exact</code> <span class="muted">claim · internal-conflicts-exact</span><br><a href="https://github.com/TomasOrtega/CapacityAtlas/blob/main/lean/CapacityAtlas/Network/SunJafar11.lean">lean/CapacityAtlas/Network/SunJafar11.lean</a> — Exact enumeration of the abstractly defined internal conflicts.</li><li><code>CapacityAtlas.IndexCoding.sunJafar11_internalConflictDistance_two</code> <span class="muted">claim · internal-conflict-distance</span><br><a href="https://github.com/TomasOrtega/CapacityAtlas/blob/main/lean/CapacityAtlas/Network/SunJafar11.lean">lean/CapacityAtlas/Network/SunJafar11.lean</a> — Every internal conflict has alignment-graph distance two.</li></ul>
+      </details>
+    </div>
+  </section>
+
+
+  <section id="references"><h2>References</h2><ol class="references"><li><span>Hua Sun and Syed A. Jafar (2015).</span> <a href="https://arxiv.org/abs/1303.7000">Index Coding Capacity: How Far Can One Go With Only Shannon Inequalities?</a>. <em>IEEE Transactions on Information Theory</em>. DOI 10.1109/TIT.2015.2418289.</li><li><span>Zhen Zhang and Raymond W. Yeung (1998).</span> <a href="https://doi.org/10.1109/18.681320">On Characterization of Entropy Function via Information Inequalities</a>. <em>IEEE Transactions on Information Theory</em>. DOI 10.1109/18.681320.</li></ol></section>
+
+  <section id="discussion"><h2>Discussion</h2><div class="discussion-actions"><a class="button" href="https://github.com/TomasOrtega/CapacityAtlas/discussions?discussions_q=capacityatlas%3Asun-jafar-11-message-index-coding">Find discussion</a><a class="button button--quiet" href="https://github.com/TomasOrtega/CapacityAtlas/discussions/new?category=general&amp;title=capacityatlas%3Asun-jafar-11-message-index-coding&amp;body=Discussion%20for%20%5BSun-Jafar%2011-message%20multiple-unicast%20index-coding%20instance%5D%28https%3A//capacityatlas.org/problems/sun-jafar-11-message-index-coding/%29.%0A%0APlease%20state%20the%20claim%20you%20want%20to%20discuss%20and%20cite%20a%20source%20where%20possible.">Start discussion</a></div>
+<script src="https://giscus.app/client.js" data-repo="TomasOrtega/CapacityAtlas" data-repo-id="R_kgDOTzuIlQ" data-category="General" data-category-id="DIC_kwDOTzuIlc4DDFDj" data-mapping="specific" data-term="capacityatlas:sun-jafar-11-message-index-coding" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" crossorigin="anonymous" async></script>  </section>
+</article>
+<aside class="on-this-page"><strong>On this page</strong><a href="#question">Channel</a><a href="#status">Status</a><a href="#frontier">Open question</a><a href="#formalization">Formal verification</a><a href="#references">References</a><a href="#discussion">Discussion</a></aside></div>
+<section class="section section--alt"><div class="container"><h2>Related problems</h2><div class="problem-list"><article class="problem-row"
+  data-problem-row
+  data-search="sun-jafar six-message groupcast index-coding instance sj6-gc a six-message, ten-receiver groupcast instance has linear-encoder capacity 5/13 and a non-shannon nonlinear upper bound 11/28. index-coding finite-alphabet non-shannon nonlinear-coding symmetric-capacity bounds linear-encoder-only prove the nonlinear capacity is 5/13 or construct a zero-error nonlinear code above it. known non-shannon inequalities improve the converse but do not meet the linear construction. improve either endpoint with an auditable certificate."
+  data-status="open"
+  data-formalization="formally-stated"
+data-model="index-coding" data-features="finite-alphabet non-shannon nonlinear-coding" data-quantity="symmetric-capacity" data-knowledge="bounds linear-encoder-only" >
+  <div class="problem-row__main">
+    <div class="problem-row__title">
+      <a href="/problems/sun-jafar-six-message-groupcast-index-coding/">Sun-Jafar six-message groupcast index-coding instance</a>
+<span class="muted">SJ6-GC</span>    </div>
+    <p>A six-message, ten-receiver groupcast instance has linear-encoder capacity 5/13 and a non-Shannon nonlinear upper bound 11/28.</p>
+        <div class="tag-list" aria-label="Problem tags">
+        <span class="tag tag--model">Index coding</span>
+        <span class="tag tag--features">Finite alphabet</span>
+        <span class="tag tag--features">Non-Shannon inequalities</span>
+        <span class="tag tag--features">Nonlinear coding</span>
+        <span class="tag tag--quantity">Symmetric capacity</span>
+        <span class="tag tag--knowledge">Bounds only</span>
+        <span class="tag tag--knowledge">Linear-encoder-only result</span>
+    </div>
+
+  </div>
+  <div class="problem-row__status">
+    <span class="status status--open">Open</span>
+    <span class="formula formula--compact">\(\frac5{13}\le C_{\mathrm{sym}}\le\frac{11}{28}\)</span>
+  </div>
+</article><article class="problem-row"
+  data-problem-row
+  data-search="directed-cycle index-coding problem  each receiver in a directed cycle knows its successor message and requests its own message. index-coding finite-alphabet side-information multiple-unicast nonlinear-coding symmetric-capacity exact  "
+  data-status="solved"
+  data-formalization="formally-stated"
+data-model="index-coding" data-features="finite-alphabet side-information multiple-unicast nonlinear-coding" data-quantity="symmetric-capacity" data-knowledge="exact" >
+  <div class="problem-row__main">
+    <div class="problem-row__title">
+      <a href="/problems/directed-cycle-index-coding/">Directed-cycle index-coding problem</a>
+    </div>
+    <p>Each receiver in a directed cycle knows its successor message and requests its own message.</p>
+        <div class="tag-list" aria-label="Problem tags">
+        <span class="tag tag--model">Index coding</span>
+        <span class="tag tag--features">Finite alphabet</span>
+        <span class="tag tag--features">Side information</span>
+        <span class="tag tag--features">Multiple unicast</span>
+        <span class="tag tag--features">Nonlinear coding</span>
+        <span class="tag tag--quantity">Symmetric capacity</span>
+        <span class="tag tag--knowledge">Exact</span>
+    </div>
+
+  </div>
+  <div class="problem-row__status">
+    <span class="status status--solved">Solved</span>
+    <span class="formula formula--compact">\(C_{\mathrm{sym}}=1/(m-1)\)</span>
+  </div>
+</article><article class="problem-row"
+  data-problem-row
+  data-search="undirected five-cycle index-coding problem  each of five receivers knows its two neighbours and asks for its own independent message. index-coding finite-alphabet side-information multiple-unicast nonlinear-coding symmetric-capacity exact  "
+  data-status="solved"
+  data-formalization="formally-stated"
+data-model="index-coding" data-features="finite-alphabet side-information multiple-unicast nonlinear-coding" data-quantity="symmetric-capacity" data-knowledge="exact" >
+  <div class="problem-row__main">
+    <div class="problem-row__title">
+      <a href="/problems/five-cycle-index-coding/">Undirected five-cycle index-coding problem</a>
+    </div>
+    <p>Each of five receivers knows its two neighbours and asks for its own independent message.</p>
+        <div class="tag-list" aria-label="Problem tags">
+        <span class="tag tag--model">Index coding</span>
+        <span class="tag tag--features">Finite alphabet</span>
+        <span class="tag tag--features">Side information</span>
+        <span class="tag tag--features">Multiple unicast</span>
+        <span class="tag tag--features">Nonlinear coding</span>
+        <span class="tag tag--quantity">Symmetric capacity</span>
+        <span class="tag tag--knowledge">Exact</span>
+    </div>
+
+  </div>
+  <div class="problem-row__status">
+    <span class="status status--solved">Solved</span>
+    <span class="formula formula--compact">\(C_{\mathrm{sym}}=2/5\)</span>
+  </div>
+</article><article class="problem-row"
+  data-problem-row
+  data-search="binary deletion channel bdc each input bit is independently deleted without an erasure marker; the exact capacity is unknown for every nontrivial deletion probability. point-to-point binary finite-alphabet memory deletion capacity bounds determine \(c_{\mathrm{del}}(d)\), even at \(d=1/2\). deletions destroy alignment, and finite-letter optimizations grow exponentially without a known single-letter reduction. improve a certified pointwise bound. prove structure of capacity-achieving stationary inputs."
+  data-status="open"
+  data-formalization="formally-stated"
+data-model="point-to-point" data-features="binary finite-alphabet memory deletion" data-quantity="capacity" data-knowledge="bounds" >
+  <div class="problem-row__main">
+    <div class="problem-row__title">
+      <a href="/problems/binary-deletion-channel/">Binary deletion channel</a>
+<span class="muted">BDC</span>    </div>
+    <p>Each input bit is independently deleted without an erasure marker; the exact capacity is unknown for every nontrivial deletion probability.</p>
+        <div class="tag-list" aria-label="Problem tags">
+        <span class="tag tag--model">Point-to-point</span>
+        <span class="tag tag--features">Binary</span>
+        <span class="tag tag--features">Finite alphabet</span>
+        <span class="tag tag--features">Memory</span>
+        <span class="tag tag--features">Deletion</span>
+        <span class="tag tag--quantity">Capacity</span>
+        <span class="tag tag--knowledge">Bounds only</span>
+    </div>
+
+  </div>
+  <div class="problem-row__status">
+    <span class="status status--open">Open</span>
+    <span class="formula formula--compact">\(0.1221(1-d)&lt;C_{\mathrm{del}}(d)\le0.3578(1-d)\)</span>
+  </div>
+</article></div></div></section></main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>Code: Apache-2.0 · Data and prose: CC-BY-4.0</span>
+      <span><a href="/api/">API</a> · <a href="https://github.com/TomasOrtega/CapacityAtlas/discussions">Discussions</a> · <a href="https://github.com/TomasOrtega/CapacityAtlas/issues">Issues</a></span>
+    </div>
+  </footer>
+</body>
+</html>

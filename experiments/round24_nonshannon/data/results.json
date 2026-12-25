@@ -1,0 +1,315 @@
+{
+  "checks": {
+    "binary_13_over_5_code": {
+      "all_13_broadcast_positions_used": true,
+      "all_55_message_bits_have_broadcast_position": true,
+      "assignments": {
+        "1": [
+          3,
+          5,
+          9,
+          10,
+          13
+        ],
+        "10": [
+          6,
+          8,
+          9,
+          10,
+          13
+        ],
+        "11": [
+          3,
+          4,
+          5,
+          9,
+          10
+        ],
+        "2": [
+          1,
+          3,
+          6,
+          9,
+          10
+        ],
+        "3": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "4": [
+          1,
+          2,
+          6,
+          7,
+          8
+        ],
+        "5": [
+          2,
+          4,
+          7,
+          11,
+          12
+        ],
+        "6": [
+          7,
+          8,
+          11,
+          12,
+          13
+        ],
+        "7": [
+          6,
+          7,
+          8,
+          11,
+          12
+        ],
+        "8": [
+          4,
+          5,
+          11,
+          12,
+          13
+        ],
+        "9": [
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "broadcast_bits": 13,
+      "linear_broadcast_cost": "13/5",
+      "message_bits": 5,
+      "messages": 11,
+      "note": "Every receiver's desired positions P_i are disjoint from all unknown interference positions; D_i selects P_i and satisfies D_i V_i=I5 and D_i V_j=0 for j in I_i. Combined with Round23Linear linear lower bound 13t<=5H, linear cost is exactly 13/5 and symmetric linear capacity exactly 5/13.",
+      "ok": true,
+      "receivers": [
+        {
+          "contributors_known": true,
+          "decoder_identity_ok": true,
+          "decoder_kills_interference_ok": true,
+          "desired_positions_0based": [
+            2,
+            4,
+            8,
+            9,
+            12
+          ],
+          "disjoint_interference": true,
+          "ok": true,
+          "receiver": 1
+        },
+        {
+          "contributors_known": true,
+          "decoder_identity_ok": true,
+          "decoder_kills_interference_ok": true,
+          "desired_positions_0based": [
+            0,
+            2,
+            5,
+            8,
+            9
+          ],
+          "disjoint_interference": true,
+          "ok": true,
+          "receiver": 2
+        },
+        {
+          "contributors_known": true,
+          "decoder_identity_ok": true,
+          "decoder_kills_interference_ok": true,
+          "desired_positions_0based": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "disjoint_interference": true,
+          "ok": true,
+          "receiver": 3
+        },
+        {
+          "contributors_known": true,
+          "decoder_identity_ok": true,
+          "decoder_kills_interference_ok": true,
+          "desired_positions_0based": [
+            0,
+            1,
+            5,
+            6,
+            7
+          ],
+          "disjoint_interference": true,
+          "ok": true,
+          "receiver": 4
+        },
+        {
+          "contributors_known": true,
+          "decoder_identity_ok": true,
+          "decoder_kills_interference_ok": true,
+          "desired_positions_0based": [
+            1,
+            3,
+            6,
+            10,
+            11
+          ],
+          "disjoint_interference": true,
+          "ok": true,
+          "receiver": 5
+        },
+        {
+          "contributors_known": true,
+          "decoder_identity_ok": true,
+          "decoder_kills_interference_ok": true,
+          "desired_positions_0based": [
+            6,
+            7,
+            10,
+            11,
+            12
+          ],
+          "disjoint_interference": true,
+          "ok": true,
+          "receiver": 6
+        },
+        {
+          "contributors_known": true,
+          "decoder_identity_ok": true,
+          "decoder_kills_interference_ok": true,
+          "desired_positions_0based": [
+            5,
+            6,
+            7,
+            10,
+            11
+          ],
+          "disjoint_interference": true,
+          "ok": true,
+          "receiver": 7
+        },
+        {
+          "contributors_known": true,
+          "decoder_identity_ok": true,
+          "decoder_kills_interference_ok": true,
+          "desired_positions_0based": [
+            3,
+            4,
+            10,
+            11,
+            12
+          ],
+          "disjoint_interference": true,
+          "ok": true,
+          "receiver": 8
+        },
+        {
+          "contributors_known": true,
+          "decoder_identity_ok": true,
+          "decoder_kills_interference_ok": true,
+          "desired_positions_0based": [
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "disjoint_interference": true,
+          "ok": true,
+          "receiver": 9
+        },
+        {
+          "contributors_known": true,
+          "decoder_identity_ok": true,
+          "decoder_kills_interference_ok": true,
+          "desired_positions_0based": [
+            5,
+            7,
+            8,
+            9,
+            12
+          ],
+          "disjoint_interference": true,
+          "ok": true,
+          "receiver": 10
+        },
+        {
+          "contributors_known": true,
+          "decoder_identity_ok": true,
+          "decoder_kills_interference_ok": true,
+          "desired_positions_0based": [
+            2,
+            3,
+            4,
+            8,
+            9
+          ],
+          "disjoint_interference": true,
+          "ok": true,
+          "receiver": 11
+        }
+      ],
+      "receivers_checked": 11,
+      "symmetric_rate": "5/13"
+    },
+    "source_record_and_pdf_hash": {
+      "author": "Lluis Eriksson",
+      "binary_code_claim": "explicit 13x5 binary vector-linear code for SJ6-GC/SJ11 achieving linear capacity 5/13",
+      "bytes": 807273,
+      "caveat": "PDF hash verified; Table 6 algebra independently recomputed; copy-lemma derivations cited from Appendix C, not independently re-proved from entropy primitives here.",
+      "claim_sj11": "298 H(X) >= 759 u via coupled non-Shannon inequalities (Theorem 4.6)",
+      "date": "2026-12-15",
+      "doi": "10.5281/zenodo.25233892",
+      "ok": true,
+      "sha256": "fd981bc856c34e0f7bddfc13eb30854014b7b131180e84f9316f61374ed2fc06",
+      "status": "AIRR v1 screened working paper, not peer reviewed",
+      "title": "A 4-Variable Non-Shannon Inequality from a 9-Variable Copy Program, Binary Vector-Linear Codes, and Tighter Capacity Bounds for Sun-Jafar Index Coding",
+      "url": "https://airr.science/papers/ARR-2026-2S971N6HCZ8ZRSK1/ARR-2026-2S971N6HCZ8ZRSK1-v1.pdf"
+    },
+    "table6_759_over_298_certificate_algebra": {
+      "bound": "298 H(X) >= 759 u",
+      "caveat": "The algebraic dual certificate and C163/star formulas are independently checked here; the copy-lemma derivations of the two non-Shannon inequalities are cited from the source PDF, not re-proved from entropy primitives in this lane.",
+      "gcd": 14,
+      "normalized_cost_lower": "759/298",
+      "ok": true,
+      "remaining_g_coeffs": {
+        "63": "4172"
+      },
+      "star_matches_paper_joint_form": true,
+      "symmetric_rate_upper": "298/759",
+      "table6_entry_count": 30,
+      "u_constant": "-10626"
+    },
+    "updated_frontier": {
+      "general_nonlinear_bounds": "28/11 <= C_infty (Round23 ZY) and claimed 759/298 >= 28/11 (difference tiny; 759*11=8349 > 8344=298*28); if source copy-lemma inequalities accepted, lower improves. Upper remains 13/5 via verified binary code (improving 3).",
+      "linear_capacity_exact": "5/13 symmetric / 13/5 cost: upper binary code verified, lower Round23Linear Ingleton Lean theorem 13t<=5H.",
+      "new_verified_items": {
+        "binary_linear_code": "13/5 broadcast cost (5/13 symmetric), independently verified receiver matrices",
+        "claimed_nonlinear_bound_source": "759/298 cost (298/759 symmetric), dual Table 6 algebra verified conditional on star/C163 copy-lemma inequalities"
+      },
+      "ok": true,
+      "open": "independent from-scratch verification/Lean formalization of the 9- and 8-variable copy-lemma inequalities (star, C163), exact unrestricted nonlinear capacity, and any tighter certified bound.",
+      "previous_verified_interval": {
+        "clique_upper": "3",
+        "linear": "13/5",
+        "non_shannon": "28/11",
+        "shannon": "5/2"
+      }
+    }
+  },
+  "lane": "round24_nonshannon",
+  "owner": "round24-nonshannon",
+  "prefix": "R24NSF-",
+  "round": 24,
+  "summary": {
+    "check_count": 4,
+    "checks_passed": 4,
+    "failed_checks": []
+  }
+}

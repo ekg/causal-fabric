@@ -19,3 +19,4 @@ import NecessaryOrganizationMathlib.CausalSpatial
 import NecessaryOrganizationMathlib.CausalRegularization
 import NecessaryOrganizationMathlib.CausalCommitment
 import NecessaryOrganizationMathlib.CausalCadenceBridge
+import NecessaryOrganizationMathlib.CausalBinaryCode

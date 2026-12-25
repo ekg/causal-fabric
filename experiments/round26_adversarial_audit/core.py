@@ -147,7 +147,7 @@ def independent_recomputations():
  # 7: vacuity source markers
  r26=(ROOT/'proofs/lean_mathlib/NecessaryOrganizationMathlib/Round26/CausalTimeVaryingRemediation.lean').read_text()
  vacuity_ok='phasedCausalEncoder_impossible' in r26 and 'ReachableSliceEncoder' in r26 and 'reachableSlice_memory_lower_bound' in r26
- ok=A_ok and prefix_ok and (not conj) and state_dep_ok and sols==12 and resource_ok and source_ok and vacuity_ok
+ ok=A_ok and hist_ok and prefix_ok and (not conj) and state_dep_ok and sols==12 and resource_ok and source_ok and vacuity_ok
  return {'ok':ok,'A_D1_is_J4':A_ok,'history_bijection_D1':hist_ok,'prefix_K1':sorted(prefix_counts),
          'collected_prefix_ok':prefix_ok,'fixed_input_conjugate_found':conj,
          'state_dependent_input_edge_ok':state_dep_ok,'binary_N4_A2_J_count':sols,

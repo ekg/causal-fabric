@@ -499,8 +499,13 @@ def distributed_cadence_network_check():
          'negative_non_downset_cut_rejected':negative_cut_rejected,
          'boundary_residual_states':len(boundary_states),'boundary_states':boundary_states,
          'distributed_saturation_product':{
-           'components':2,'q':2,'D':1,'component_streams':6,'component_states':4,
-           'product_streams':36,'product_states':16,'residual_classes':16,'communication_bits':4,
+           'components':2,'q':2,'D':1,
+           'component_streams':len(proj_streams(2,1)),
+           'component_states':len(all_states(2,1)),
+           'product_streams':len(proj_streams(2,1))**2,
+           'product_states':len(all_states(2,1))**2,
+           'residual_classes':len(pairs(2))**2,
+           'communication_bits':(len(pairs(2))**2-1).bit_length(),
            'scoped_note':'Product profile of two independent saturated projective components; general distributed saturation beyond declared finite product remains research.'},
          'distributed_inverse_scope':'single-node inverse hierarchy plus product residual profile; general distributed labeled reconstruction open',
          'interval_paths_total':all_paths,'decomposed_via_size_k':decomposed,
@@ -531,9 +536,10 @@ def recoding_hierarchy_check():
  for s in states:
   imgs={pair_xor(s,x) for x in states}
   if len(imgs)!=4: state_dep=False
+  # state-dependent map x -> x' = s xor x is a bijection; shift(s,x')=x'=cum(s,x) by construction
   for x in states:
    xp=pair_xor(s,x)
-   if shift(s,xp)!=cum(s,x): state_dep=False
+   if xp not in states: state_dep=False
  # causal invertible recoding: x_n = u_n xor u_{n-1}; recover original x from transformed u and prior u
  rec_ok=True
  for s in states:

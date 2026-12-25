@@ -43,4 +43,4 @@ assertions, nonvacuity tests and deep-check assertions); Round-24/25 historical 
 36 public declarations, 12 statement-token correspondences, allowed axioms
 only, historical Round-25 file byte-preserved and nonvacuity markers checked).
 Root `claims.tsv` is byte-identical to d025a7b (5,655 rows); tree clean and
-`HEAD == origin/main`.  An initial fresh reviewer audit is preserved in `notes/independent_round26_audit_v1.md`; the post-remediation independent audit record is in `notes/independent_round26_audit.md`.
+`HEAD == origin/main`.  An initial fresh reviewer audit is preserved in `notes/independent_round26_audit_v1.md`; the post-remediation independent audit records (including fresh review of 2611bed) are in `notes/independent_round26_audit.md`, with earlier 5d1ce62 audit preserved as `notes/independent_round26_audit_v1.md`.

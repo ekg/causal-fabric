@@ -211,6 +211,46 @@ def third_audit_consistency():
     return {"ok":not errs,"errors":errs,"frontier_matches":matches,"frontier_gaps":gaps,
             "note":"Checks frontier text equals certificate rows, valid memory-1 k=3 construction, refuted GF(4) history, 11-vertex Grötzsch/W5 correction, manuscript provenance, projective docstring, tau sentinel prose, and contract statement/builder checks."}
 
+def fourth_audit_consistency():
+    errs=[]
+    lab=json.loads((ROOT/"experiments/round24_causal_lab/data/results.json").read_text())["checks"]
+    mem=lab["memoryless_partition_enumeration"]; tr=lab["transfer_matrix_decoder_lab"]
+    lc=(ROOT/"experiments/round24_causal_lab/claims.tsv").read_text()
+    if mem.get("orthogonal_pairs")!=12 or mem.get("total_unordered_pairs")!=15 or mem.get("orthogonal_function_triples")!=8 or mem.get("ordered_function_triples")!=48:
+        errs.append("lab02_evidence_mismatch")
+    if "15 orthogonal pairs" in lc or "8 ordered orthogonal function triples" in lc or "12 orthogonal unordered pairs" not in lc or "48 ordered" not in lc:
+        errs.append("lab02_claim_mismatch")
+    if tr.get("matrix")!=[[[1],[0,1]],[[0,1],[1,0,1]]] or tr.get("adjugate")!=[[[1,0,1],[0,1]],[[0,1],[1]]]:
+        errs.append("lab04_evidence_matrix_mismatch")
+    if "M=[[1,z],[z,1]] satisfies" in lc or "M=[[1,z],[z,1+z^2]]" not in lc or "adj=[[1+z^2,z],[z,1]]" not in lc:
+        errs.append("lab04_claim_mismatch")
+    grid=lab["projective_decoder_grid"]["rows"]
+    actual=[(r["q"],r["D"],r["streams"],r["pairs"]) for r in grid]
+    if actual!=[(2,0,3,3),(2,1,6,15),(2,2,12,66),(3,0,4,6),(3,1,12,66),(3,2,36,630)]:
+        errs.append("lab06_evidence_grid_mismatch")
+    if "15/66/132" in lc or "(3,3),(6,15),(12,66)" not in lc or "(4,6),(12,66),(36,630)" not in lc:
+        errs.append("lab06_claim_mismatch")
+    pr=json.loads((ROOT/"experiments/round24_priority_time/data/results.json").read_text())["checks"]["scope_and_open_frontier"]
+    pc=(ROOT/"experiments/round24_priority_time/claims.tsv").read_text()
+    if pr.get("empty_family_sentinel")!=0 or "undefined if none" in pc or "sentinel 0" not in pc:
+        errs.append("priority_sentinel_mismatch")
+    rep=(ROOT/"report_round24.md").read_text()
+    if "4,771" in rep or "13 modules/77" in rep or "4,775" not in rep or "13 modules/78" not in rep:
+        errs.append("report_verification_counts_stale")
+    for ln in rep.splitlines():
+        if ln.startswith("| round24_"):
+            cells=[c.strip() for c in ln.strip("|").split("|")]
+            lane=cells[0]; m=json.loads((ROOT/"experiments"/lane/"manifest.json").read_text())
+            if cells[-1]!=f"{m['check_count']} / {m['claim_count']}":
+                errs.append(f"report_table_mismatch:{lane}:{cells[-1]}!={m['check_count']} / {m['claim_count']}")
+    at=(ROOT/"experiments/round24_adversarial_audit/claims.tsv").read_text()
+    if "all historical claims/manifests/audits/documents tracked at f92944e are unmodified" not in at or "tools/run_tests_parallel.py" not in at:
+        errs.append("audit_disclosure_tool_modified_missing")
+    if "test_lab_claim_evidence_counts" not in (ROOT/"round24_tests/test_round24_causal_lab.py").read_text(): errs.append("lab_claim_test_missing")
+    if "test_tau_sentinel_matches_lean_convention" not in (ROOT/"round24_tests/test_round24_priority_time.py").read_text(): errs.append("priority_sentinel_test_missing")
+    return {"ok":not errs,"errors":errs,
+            "note":"Checks LAB-02/04/06 claim-evidence counts/matrix/grid, priority sentinel-0 consistency, report verification counts/table against manifests, test-runner disclosure and lab/priority tests."}
+
 def discrepancy_ledger():
     entries=[
       {"id":"D-R24-01","kind":"scope_caveat","status":"qualified","finding":"Direct import of cadence-lean not done because separate Lean toolchain v4.35.0-rc21 vs v4.37.1; interface is audited-contract Lean module plus source hashes.","remediation":"Documented in cadence_bridge notes/claims; no compiled cross-project import claim."},
@@ -219,8 +259,9 @@ def discrepancy_ledger():
       {"id":"D-R24-04","kind":"post_audit_remediation_resolved","status":"resolved","finding":"First Round-24 audit found priority-theorem tau(F) absent, missing Lean projective/graph/higher-order/priority modules, conditional-only copy-lemma verification, thin sources, historical audit rewrites and short manuscript.","remediation":"Added round24_priority_time and CausalPriority; added CausalProjective, CausalGraphDefs, CausalHigherOrder and decoder-identity Lean check; independently verified Appendix C Tables 11-16 certificates; expanded sources to 18 records/7 fetched files; restored historical files to f92944e and separated Round24 claims ledger; expanded manuscripts and status ledgers."},
       {"id":"D-R24-05","kind":"second_post_audit_remediation_resolved","status":"resolved","finding":"Second audit found reproduce.sh omitted Round-24 checkers; Gürpınar PDF was wrong and 11 synthetic metadata quotes; Round-18 historical files remained modified; CausalProjective lacked general-D inverse/exact bound; lab/search too thin; /tmp PDF path; manuscript internal language and stale integrated edition; audit lane missed these.","remediation":"Added Round-24 checkers to the quick pytest bridge; replaced all 18 source records with content/title-validated fetched primary files (corrected arXiv:1901.07476); restored Round-18 files to f92944e; proved general-D C(z)M(z)=z^k I and exact-bound theorem, general tau characterization, graph-ratio linkage and higher-order non-sharpness in Lean; expanded causal lab to 8 checks and added linear/nonlinear/deletion search; replaced /tmp path with committed PDF; rewrote standalone integrated necessary-organization manuscript and scrubbed internal language; strengthened adversarial audit with source/historical/contract/lab/search/Lean/manuscript checks."},
       {"id":"D-R24-06","kind":"third_post_audit_remediation_resolved","status":"resolved","finding":"Third audit found inconsistent frontier text (matches/gaps swapped), invalid GF(4) two-tick construction for R24HOR-04, stale manuscript/source/projective/priority-sentinel prose, quick suite did not execute exact builders or statement-level Lean correspondence, and missing smaller graph separation example (with W5 miscounted).","remediation":"Corrected frontier claim to t=1,2,5,6,10,11 matches and gaps 3,4,7,8,9,12; replaced GF(4) claim with verified memory-1 F2[z] construction and preserved old claim as refuted R24HOR-08; updated manuscript sources/1901.07476, CausalProjective docstring and MM-18, documented tau sentinel with Lean theorem tau_eq_zero_of_not_hasRealization; added all-lane builder byte-reproduction and #check statement-token correspondence; added exact 11-vertex Grötzsch chi_f=29/10<3,chi=4 separation, W5 exact correction chi_f=7/2, and third-audit consistency check."},
+      {"id":"D-R24-07","kind":"fourth_post_audit_remediation_resolved","status":"resolved","finding":"Fourth audit found LAB-02 smoke counts, LAB-04 wrong transfer-matrix claim, LAB-06 wrong grid counts, priority Python tau contradiction, and stale report/count/disclosure documentation.","remediation":"Corrected LAB-02 to 12/15 orthogonal pairs, 8 unordered/48 ordered triples; LAB-04 to M=[[1,z],[z,1+z^2]] and adj=[[1+z^2,z],[z,1]]; LAB-06 to six exact rows (q=2: 3/3,6/15,12/66; q=3:4/6,12/66,36/630); unified priority Python core/results/claims on sentinel 0 with realized flag; updated report counts to 4,773 tests, 78 theorems and actual per-lane check/claim counts; disclosed tools/run_tests_parallel.py as sole modified test-runner tooling; added fourth-audit coherence check and tests."},
     ]
-    return {"ok":len(entries)==6 and all(e["status"] in {"qualified","open_preserved","resolved"} for e in entries),"entries":entries,"blocking_open":[]}
+    return {"ok":len(entries)==7 and all(e["status"] in {"qualified","open_preserved","resolved"} for e in entries),"entries":entries,"blocking_open":[]}
 
 def build_all():
     checks={"hygiene_manifests":hygiene_manifests(),
@@ -230,6 +271,7 @@ def build_all():
             "contract_repro_lab_audit":contract_repro_lab_audit(),
             "lean_manuscript_audit":lean_manuscript_audit(),
             "third_audit_consistency":third_audit_consistency(),
+            "fourth_audit_consistency":fourth_audit_consistency(),
             "discrepancy_ledger":discrepancy_ledger()}
     passed=sum(1 for v in checks.values() if v["ok"])
     return {"checks":checks,"summary":{"check_count":len(checks),"checks_passed":passed,

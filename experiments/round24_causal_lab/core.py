@@ -64,9 +64,10 @@ def memoryless_d0_enumeration():
         blocks=tuple(sorted((frozenset(i for i in range(4) if f[i]==v) for v in (0,1)), key=lambda b:sorted(b)))
         parts.add(blocks)
     return {"ok": len(funcs)==6 and len(pairs)==12 and len(triples)==8 and len(parts)==3,
-            "balanced_functions":len(funcs),"orthogonal_pairs":len(pairs),
-            "orthogonal_function_triples":len(triples),"partition_classes":len(parts),
-            "note":"# unordered partition triples = C(3,3)=1; the 8 ordered function triples correspond to orientations of 3 partitions."}
+            "balanced_functions":len(funcs),"total_unordered_pairs":len(funcs)*(len(funcs)-1)//2,
+            "orthogonal_pairs":len(pairs),"orthogonal_function_triples":len(triples),
+            "ordered_function_triples":len(triples)*6,"partition_classes":len(parts),
+            "note":"There are 12 orthogonal unordered pairs among 15 total unordered function pairs; 8 orthogonal unordered function triples (48 ordered triples, 2^3 orientation choices); and 3 unordered partition classes (1 unordered partition triple)."}
 
 def c5_collision_profile():
     # C5 scalar broadcast: 32 states, 8 broadcast classes fiber4
@@ -80,7 +81,7 @@ def c5_collision_profile():
             "note":"Exact collision/fiber profile for the scalar C5 code; uniform 4-point fibers."}
 
 def transfer_matrix_lab():
-    # simple GF(2) transfer matrix M=[[1,z],[z,1]]; det=1+z^2=z^0*u; verify causal inverse C=adj/u mandatory? det constant1 => unit
+    # GF(2) transfer matrix M=[[1,z],[z,1+z^2]]; det=1 is a unit; adj=[[1+z^2,z],[z,1]]
     # M = [[1, z],[z, 1]], det = 1+z^2 = 1 unit; adj=[[1,z],[z,1]]; inverse series mod z^4
     # verify C*M=1 mod z^4 over F2
     def mul(a,b,cap=4):
@@ -185,7 +186,8 @@ def projective_decoder_grid():
                 if not pair_ok: break
             rows.append({"q":p,"D":D,"streams":len(streams),"pairs":pairs,"ok":pair_ok})
             all_ok = all_ok and pair_ok
-    return {"ok":all_ok,"rows":rows,"note":"Exact truncated polynomial adjugate identity C*M=det*I and valuation<=D checked for all distinct projective stream pairs q=2,3, D=0,1,2."}
+    return {"ok":all_ok,"rows":rows,
+            "note":"Exact truncated polynomial adjugate identity C*M=det*I and valuation<=D checked for all distinct projective stream pairs q=2,3, D=0,1,2: q=2 rows (streams,pairs)=(3,3),(6,15),(12,66); q=3 rows=(4,6),(12,66),(36,630)."}
 
 def higher_order_and_graph_lab():
     """Exact small graph fractional/chromatic values and binary k=3 MDS checks."""

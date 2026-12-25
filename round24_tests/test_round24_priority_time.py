@@ -14,3 +14,9 @@ def test_tau_examples():
  a=res["checks"]["tau_atomic_vs_decomposed_noncollapse"]; assert a["ok"] and a["atomic"]["tau"]==1 and a["decomposed"]["tau"]==2
  c=res["checks"]["tau_composition_and_regularization"]; assert c["ok"] and c["tau_seq_composition"]==3 and c["tau_repeat_same_symbol_height"]==1
  r=res["checks"]["refinement_noninvariance_and_memory_distinction"]; assert r["ok"] and r["fixed_chain_height_silent_refinement"]==2 and r["tau_with_silent_label_universe"]==1
+
+
+def test_tau_sentinel_matches_lean_convention():
+    res=json.loads((LANE/"data"/"results.json").read_text())
+    sc=res["checks"]["scope_and_open_frontier"]
+    assert sc["empty_family_sentinel"]==0 and "sentinel value 0" in sc["definition"]

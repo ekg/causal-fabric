@@ -70,7 +70,7 @@ def tau_for_universe(U_labels, emissions_map, F, max_n=4):
                     h=height(n,edges)
                     if best is None or h<best:
                         best=h; witness={"n":n,"labels":labs,"edges":edges,"trace":sorted(list(F))}
-    return {"ok":best is not None,"tau":best,"witness":witness,"considered":considered}
+    return {"ok":best is not None,"tau":(0 if best is None else best),"realized":best is not None,"witness":witness,"considered":considered}
 
 def atomic_notation_check():
     # F = trace ('a','b')
@@ -128,7 +128,7 @@ def build_all():
       "refinement_noninvariance_and_memory_distinction": refinement_and_memory_examples(),
       "scope_and_open_frontier": {
         "ok":True,
-        "definition":"tau_U(F)=min{height(P): P U-admissible finite causal realization with trace-set behavior F}; resource-weighted variant tau_U^w(F)=min sum_e w(label(e)); empty family leaves tau undefined/open, never 0.",
+        "definition":"tau_U(F)=min{height(P): P U-admissible finite causal realization with trace-set behavior F}, with the explicit sentinel value 0 when no admissible realization exists (matching Lean CausalPriority.tau and tau_eq_zero_of_not_hasRealization); resource-weighted variant tau_U^w(F)=min sum_e w(label(e)); every characterization theorem assumes HasRealization U F.","empty_family_sentinel":0,
         "proved_scope":"Nonempty behavior has tau>=1; tau=1 iff an admissible single-event realization exists; sequential composition tau(F;G)<=tau(F)+tau(G) in the chain/concatenation class; silent refinement can inflate raw height; duration and residual memory are distinct invariants.",
         "open_items":["General weighted tau, arbitrary partial-order realization classes, asynchronous interface semantics, and computability/undecidability thresholds remain open or conjectural.","No physical-spacetime or unique-duration claim is made without declared primitive transformations/refinement/resource valuation."],
       },

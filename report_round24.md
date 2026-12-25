@@ -14,8 +14,8 @@ claims = 97; historical `claims.tsv` remains 5,655 rows).
 | round24_reconcile | Cadence/causal snapshots, 10-row clock-invariance ledger, historical prefix preservation | 3 / 5 |
 | round24_foundations | event orders, cuts/frontiers/boundary witness, relation distinctions, residuals, refinement, layering | 6 / 6 |
 | round24_flagship | M_q(D)=(q+1)q^D prime-power exact + all-q collision upper, finite/infinite checks, q=6 scope, memoryless embedding | 4 / 6 |
-| round24_graphs | weighted/fractional bound, exact D=0 Orth_q, KG(6,2) chi_f=3 vs chi=4 | 6 / 7 |
-| round24_higher_order | generalized converse, binary MDS exact/non-sharpness, memory-1 F2[z] bounds (GF4 block claim refuted), Smith delay, chain-ring | 5 / 7 |
+| round24_graphs | weighted/fractional bound, exact D=0 Orth_q, KG(6,2), Grötzsch/W5 exact separations | 7 / 9 |
+| round24_higher_order | generalized converse, binary MDS exact/non-sharpness, memory-1 F2[z] bounds (GF4 block claim refuted), Smith delay, chain-ring | 5 / 8 |
 | round24_memory_rigidity | q^D/q^(2D)/q^(4D+2) bounds, residual q^D lower bounds, memoryless collapse, D=0 rigidity | 7 / 6 |
 | round24_spatial_geometry | layout gap2, path burst counterexample, relay additivity, causal metric, Rule-150 | 5 / 7 |
 | round24_regularization_deadlines | C5 collapse, burst/T_epsilon tables, identical asymptotics different T_epsilon, fixed-state gap | 5 / 6 |
@@ -24,7 +24,7 @@ claims = 97; historical `claims.tsv` remains 5,655 rows).
 | round24_causal_lab | residual minimization, partition enumeration, collision profile, transfer matrix, projective decoder grid, graph/higher-order, SAT certificates, realizability hierarchy | 8 / 8 |
 | round24_sources | 18 fetched primary PDF/HTML/local-snapshot records with content-validated quotes/titles and 10-row conservative novelty matrix | 4 / 3 |
 | round24_priority_time | tau_U(F) definition, atomic/decomposed noncollapse, composition/regularization, refinement/memory distinctions | 4 / 4 |
-| round24_adversarial_audit | manifest/root-prefix hygiene, independent recomputations, clock/source scope, source/historical content audit, contract/lab/search audit, Lean/manuscript audit, D-R24-01..05 ledger | 7 / 5 |
+| round24_adversarial_audit | manifest/root-prefix hygiene, independent recomputations, clock/source scope, source/historical content audit, contract/lab/search audit, Lean/manuscript audit, third/fourth-audit consistency, D-R24-01..07 ledger | 9 / 6 |
 
 ## Formal correspondence (pinned Mathlib-backed CausalOrganization)
 
@@ -41,8 +41,8 @@ Mathlib project and its checker remain byte-identical to `f92944e`.
 ## Verification snapshot
 
 `REPRO_JOBS=16 bash tools/reproduce.sh --quick` passes with zero failures
-(4,771 tests across 415 files); old Mathlib-free checker 180 probes PASS; old
-Round-22/23 Mathlib checker 9/9 PASS; new Causal Lean checker 13 modules/77
+(4,775 tests across 415 files); old Mathlib-free checker 180 probes PASS; old
+Round-22/23 Mathlib checker 9/9 PASS; new Causal Lean checker 13 modules/78
 theorems PASS; `tools/check_round24_all.py` PASS (14 lane manifests, 97 claims,
 root historical 5,655 rows byte-preserved); `tools/verify_round24_manifests.py`
 PASS; all historical manifests verified. Historical files/audit logic were

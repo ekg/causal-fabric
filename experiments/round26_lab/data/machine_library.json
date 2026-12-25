@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {"id":"unit_saturated_q2_D0","kind":"reachable_slice_saturated","q":2,"D":0,"states":1,"streams":3,"delay":0,"note":"Binary memoryless a,b,a+b saturated witness for genuine nonstationary memory bound."},
+    {"id":"binaryD1_projective_lift","kind":"reachable_slice_projective_lift","q":2,"D":1,"states":4,"streams":6,"delay":1,"note":"Phase-lifted Round-25 finite-field projective encoder over F_2."},
+    {"id":"projective_q2_D2","kind":"projective_encoder","q":2,"D":2,"states":16,"streams":12,"delay":2,"note":"Canonical projective shift-register encoder with A^2=J_16."},
+    {"id":"shift_register_q2_D1","kind":"canonical_shift_register","q":2,"D":1,"states":4,"streams":6,"delay":1,"note":"Ordinary last-pair shift register; one-step synchronizing."},
+    {"id":"cumulative_recoding_q2_D1","kind":"causal_recoding","q":2,"D":1,"states":4,"streams":6,"delay":1,"decoder_delay":1,"note":"Cumulative u_n=x_n+u_{n-1}; operational decoder recovers original x0; not fixed-input conjugate to shift."},
+    {"id":"cumulative_recoding_q2_D2","kind":"causal_recoding","q":2,"D":2,"states":16,"streams":12,"delay":2,"decoder_delay":2,"note":"D=2 cumulative recoding preserving A^2=J_16 and original-source pair recovery."},
+    {"id":"vacuity_counterexample_PCE","kind":"impossible_structure","q_nonempty":true,"inhabited":false,"note":"Historical Round-25 PhasedCausalEncoder with finite State and phase_step; proved IsEmpty by finite max-phase contradiction."},
+    {"id":"resource_counterexample_S2_M5","kind":"resource_counterexample","q":2,"D":1,"S":2,"M":5,"note":"Refutes universal M<=(q+1)sqrt(S): 25>18 using exact projective subfamily."},
+    {"id":"transition_N4_binary_A2J","kind":"minimal_transition_graph","N":4,"solutions":12,"orbits":1,"note":"Exhaustive binary A^2=J_4 enumeration: 12 labeled solutions in one de Bruijn central-groupoid orbit."}
+  ]
+}

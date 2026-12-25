@@ -36,12 +36,11 @@ than overclaimed.
 ## Verification snapshot
 
 `REPRO_JOBS=16 bash tools/reproduce.sh --quick` passes with zero failures
-(4,796 pytest tests across 425 files, including round26_tests contract rebuilds
-and assertions); Round-24/25 historical checkers/manifests pass; Round-26
-`check_round26_all` PASS (four lanes, 29 manifest hashes, 30 claims),
-`verify_round26_manifests` PASS, and `check_round26_lean` PASS (3 modules,
-34 public declarations, 10 statement-token correspondences, allowed axioms
+(4,800 pytest tests across 426 files, including round26_tests contract rebuilds,
+assertions, nonvacuity tests and deep-check assertions); Round-24/25 historical checkers/manifests pass; Round-26
+`check_round26_all` PASS (four lanes, 33 manifest hashes, 39-claim union / 35 lane-or-metadata rows),
+`verify_round26_manifests` PASS, and `check_round26_lean` PASS (4 modules,
+36 public declarations, 12 statement-token correspondences, allowed axioms
 only, historical Round-25 file byte-preserved and nonvacuity markers checked).
 Root `claims.tsv` is byte-identical to d025a7b (5,655 rows); tree clean and
-`HEAD == origin/main`.  Independent fresh reviewer audit is recorded in
-`notes/independent_round26_audit.md` after the final commit.
+`HEAD == origin/main`.  An initial fresh reviewer audit is preserved in `notes/independent_round26_audit_v1.md`; the post-remediation independent audit of the final commit is recorded in `notes/independent_round26_audit.md`.

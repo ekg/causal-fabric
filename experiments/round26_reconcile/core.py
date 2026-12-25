@@ -1,6 +1,7 @@
 """Round-26 baseline reconciliation and vacuous phased-encoder remediation checks."""
 from __future__ import annotations
 import hashlib, json, os, re, subprocess
+from . import nonvacuity_audit
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 BASE = "d025a7bd7d15ce5ed11d2f71bb25efc9901465da"
@@ -110,10 +111,24 @@ def vacuity_remediation_check():
               'Round25.CausalNetworkTradeoff.phased_resource_tradeoff'],
             'note':'Historical empty PhasedCausalEncoder and its vacuous consequences are preserved as a counterexample/retraction; Round-26 supplies the impossibility theorem, inhabited ReachableSliceEncoder, saturated concrete instances and genuine slice memory lower bound.'}
 
+def affected_claims_classification():
+    p=ROOT/'experiments/round26_reconcile/affected_claims.tsv'
+    if not p.exists(): return {'ok':False,'error':'missing_affected_claims_tsv'}
+    import csv
+    rows=list(csv.DictReader(p.open(newline='',encoding='utf-8'),delimiter='	'))
+    required={'R25MEM-02','R25MEM-17','R25REQ-04','R25REQ-06','R25REQ-09','MM-R25-04','MM-R25-05','MM-R25-06'}
+    ids={r['historical_id'] for r in rows}
+    note=(ROOT/'notes/round26_affected_claims_classification.md').exists()
+    ok=required<=ids and note and all(r.get('classification') and r.get('round26_replacement') and r.get('status') for r in rows)
+    return {'ok':ok,'rows':len(rows),'historical_ids':sorted(ids),
+            'note':'Round-26 classification/retraction ledger covers affected historical claims, manuscripts and theorem-map entries without modifying historical files.'}
+
 def build_all():
     checks={'baseline_and_history':baseline_check(),
             'cadence_snapshot':cadence_snapshot(),
-            'vacuity_and_remediation':vacuity_remediation_check()}
+            'vacuity_and_remediation':vacuity_remediation_check(),
+            'affected_claims_classification':affected_claims_classification(),
+            'nonvacuity_audit':nonvacuity_audit.audit()}
     return {'checks':checks,'summary':{'check_count':len(checks),
         'checks_passed':sum(1 for v in checks.values() if v['ok']),
         'failed_checks':[k for k,v in checks.items() if not v['ok']]}}

@@ -7,6 +7,7 @@ from itertools import product, permutations, combinations
 from fractions import Fraction
 import math, re
 from pathlib import Path
+from . import deep
 
 ROOT = Path(__file__).resolve().parents[2]
 CAPS = {
@@ -555,6 +556,12 @@ def build_all():
         "inverse_reconstruction": inverse_reconstruction_check(),
         "lean_nonvacuity_audit": lean_nonvacuity_audit(),
         "causal_geometry_profile": causal_geometry_profile_check(),
+        "prefix_design_analysis": deep.prefix_design_analysis_check(),
+        "transition_graph_structure": deep.transition_graph_structure_check(),
+        "stability_nonlinear_search": deep.stability_nonlinear_search_check(),
+        "distributed_cadence_network": deep.distributed_cadence_network_check(),
+        "recoding_hierarchy": deep.recoding_hierarchy_check(),
+        "machine_library": deep.machine_library_check(),
     }
     return {"checks": checks,
             "summary": {"check_count": len(checks),

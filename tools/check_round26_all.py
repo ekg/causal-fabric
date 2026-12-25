@@ -4,7 +4,7 @@ import argparse,csv,hashlib,json,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; BASE='d025a7bd7d15ce5ed11d2f71bb25efc9901465da'
 LANES=['round26_reconcile','round26_lab','round26_sources','round26_adversarial_audit']
-MODS=['CausalTimeVaryingRemediation','CausalRigidity','CausalRecoding']
+MODS=['CausalTimeVaryingRemediation','CausalRigidity','CausalRecoding','CausalPrefixDesigns']
 def sh(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def check():
  errs=[]; total_hashes=0; total_claims=0
@@ -49,7 +49,7 @@ def check():
   if hv.read_bytes()!=subprocess.check_output(['git','show',f'{BASE}:proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CausalTimeVarying.lean'],cwd=str(ROOT)): errs.append('historical_timevarying_modified')
  except Exception as e: errs.append('historical_timevarying_error')
  if not all((ROOT/'proofs/lean_mathlib/NecessaryOrganizationMathlib/Round26'/f'{m}.lean').exists() for m in MODS): errs.append('lean_modules_missing')
- docs=all((ROOT/f).exists() for f in ['manuscript_round26_rigidity.md','manuscript_round26_inverse.md','report_round26.md','notes/coordinator_round26.md','notes/round26_nonvacuity_audit.md','claims_round26.tsv'])
+ docs=all((ROOT/f).exists() for f in ['manuscript_round26_rigidity.md','manuscript_round26_inverse.md','report_round26.md','notes/coordinator_round26.md','notes/round26_nonvacuity_audit.md','notes/round26_affected_claims_classification.md','notes/independent_round26_audit.md','claims_round26.tsv'])
  if not docs: errs.append('docs_missing')
  return {'overall':'PASS' if not errs else 'FAIL','lanes':LANES,'hashes':total_hashes,'claims':total_claims,'root_rows':max(0,len(cur.splitlines())-1),'docs':docs,'errors':errs}
 def main():

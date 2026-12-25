@@ -112,6 +112,131 @@
         }
       ]
     },
+    "distributed_cadence_network": {
+      "boundary_residual_states": 25,
+      "boundary_states": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "cadence_events": 8,
+      "cadence_flows": 2,
+      "communication_bits": 4,
+      "commutation_trace_classes": 1,
+      "decomposed_via_size_k": 40,
+      "downsets": 256,
+      "frontiers_antichain_ok": true,
+      "height_base": 4,
+      "height_refined": 5,
+      "interval_paths_total": 40,
+      "linear_extensions": 40,
+      "message_order_ok_all_extensions": true,
+      "message_send_recv_distances": [
+        1,
+        1
+      ],
+      "note": "Actual Cadence two-node step/run traces generate an 8-event causal DAG with local chains and payload flows; all linear extensions respect send-before-receive, adjacent incomparable swaps form one commutation class, downsets/frontiers and interval path decomposition by cut size are exact, refinement preserves primitive reachability while changing height, and send-receive causal distances are computed from the poset. Boundary product residual profile 16 classes/4 bits is the exact two-chain lower-bound calibration.",
+      "ok": true,
+      "refinement_primitive_reach_preserved": true,
+      "two_chain_residual_classes": 16
+    },
     "inverse_reconstruction": {
       "note": "Scoped D=1 binary inverse hierarchy: state count and the specific incidence matrix J_4 are determined (Lean generalizes A^D=J), labeled transition dynamics are not unique up to fixed-state conjugacy, residual signatures distinguish all four states, and causal dependency order is explicitly note-only/not determined by this profile.",
       "ok": true,
@@ -171,6 +296,73 @@
       "round26_inhabited_reachable_slice_model": true,
       "round26_memory_lower_bound": true,
       "round26_saturated_example": true
+    },
+    "machine_library": {
+      "entries": 9,
+      "ids": [
+        "binaryD1_projective_lift",
+        "cumulative_recoding_q2_D1",
+        "cumulative_recoding_q2_D2",
+        "projective_q2_D2",
+        "resource_counterexample_S2_M5",
+        "shift_register_q2_D1",
+        "transition_N4_binary_A2J",
+        "unit_saturated_q2_D0",
+        "vacuity_counterexample_PCE"
+      ],
+      "note": "Machine library catalog of extremal projective/shift/cumulative machines, vacuity counterexample, resource counterexample and minimal transition graph enumerates inequivalent constructions with exact resource labels.",
+      "ok": true,
+      "sha256": "4ad68d9f78eace39a372342fb8d0a89ae70b2b40a487e6263ea157adaa5dde79"
+    },
+    "prefix_design_analysis": {
+      "nested_rows": [
+        {
+          "D": 1,
+          "full_one_ok": true,
+          "nested_subset_and_sizes_ok": true,
+          "ok": true,
+          "q": 2,
+          "representative_chains_checked": 8
+        },
+        {
+          "D": 2,
+          "full_one_ok": true,
+          "nested_subset_and_sizes_ok": true,
+          "ok": true,
+          "q": 2,
+          "representative_chains_checked": 8
+        },
+        {
+          "D": 1,
+          "full_one_ok": true,
+          "nested_subset_and_sizes_ok": true,
+          "ok": true,
+          "q": 3,
+          "representative_chains_checked": 8
+        }
+      ],
+      "note": "Exact OA(q^2,q+1,q,2) pair balance for q=2,3 and nested agreement sets A_{r+1} subset A_r with cardinalities q^(D+1-r) down to unique full-window agreement on projective grids; conditional exact-hypothesis double counting is formalized in CausalPrefixDesigns.prefix_collision_law.",
+      "oa_rows": [
+        {
+          "MOLS": 1,
+          "OA_params": "OA(4,3,2,2)",
+          "columns": 3,
+          "ok": true,
+          "pair_balance_ok": true,
+          "q": 2,
+          "rows": 4
+        },
+        {
+          "MOLS": 2,
+          "OA_params": "OA(9,4,3,2)",
+          "columns": 4,
+          "ok": true,
+          "pair_balance_ok": true,
+          "q": 3,
+          "rows": 9
+        }
+      ],
+      "ok": true
     },
     "prefix_law": {
       "note": "Exact prefix collision law K_r(u,v)=q^(D+1-r) verified for the projective family on declared grids by complete nonzero-difference sweep (linear difference law) plus exhaustive ordered prefix pairs on small grids and zero/nonzero shared prior histories; not promoted to an all-nonlinear theorem.",
@@ -329,6 +521,47 @@
           "prefix_pairs_tested": 1296,
           "q": 3,
           "r": 3
+        }
+      ]
+    },
+    "recoding_hierarchy": {
+      "note": "Seven-level causal recoding hierarchy evaluated on shift vs cumulative D=1 binary machines: fixed-state and global I/O relabeling fail; state-dependent input-edge relabeling, causal invertible recoding and bounded-memory conversion with same resource profile succeed; contextual equivalence fails under repeated zero-input experiments.",
+      "ok": true,
+      "rows": [
+        {
+          "equivalent": false,
+          "level": "fixed_state_input_preserving_conjugacy",
+          "ok": true
+        },
+        {
+          "equivalent": false,
+          "level": "global_input_output_relabeling",
+          "ok": true
+        },
+        {
+          "equivalent": true,
+          "level": "state_dependent_input_edge_relabeling",
+          "ok": true
+        },
+        {
+          "equivalent": true,
+          "level": "causal_invertible_recoding",
+          "ok": true
+        },
+        {
+          "delay": 1,
+          "equivalent": true,
+          "level": "bounded_memory_conversion_resource_profile",
+          "ok": true,
+          "recoding_extra_memory_states": 0,
+          "state_count": 4,
+          "streams": 6
+        },
+        {
+          "distinguishing_context": "repeated zero inputs merge shift-register states but not cumulative states",
+          "equivalent": false,
+          "level": "contextual_equivalence",
+          "ok": true
         }
       ]
     },
@@ -982,6 +1215,121 @@
         }
       ]
     },
+    "stability_nonlinear_search": {
+      "balanced_partition_q3": {
+        "affine_partitions": 4,
+        "max_families_with_nonaffine": 840,
+        "max_family": 4,
+        "max_family_count": 840,
+        "nonlinear_extremizer_exists": true,
+        "ok": true,
+        "partitions": 280
+      },
+      "memoryless_q2": {
+        "all_balanced_affine": true,
+        "balanced_functions": 6,
+        "max_families_count": 8,
+        "max_family_size": 3,
+        "nonlinear_max_family_exists": false,
+        "ok": true
+      },
+      "near_optimal_rows": [
+        {
+          "D": 1,
+          "collision_sums_by_stream_count": {
+            "1": [
+              "1/4"
+            ],
+            "2": [
+              "1/2"
+            ],
+            "3": [
+              "3/4"
+            ],
+            "4": [
+              "1"
+            ],
+            "5": [
+              "5/4"
+            ],
+            "6": [
+              "3/2"
+            ]
+          },
+          "frontier": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "ok": true,
+          "q": 2,
+          "single_stream_jump": {
+            "memory_doubled_for_one_stream": true,
+            "min_states_M5": 2,
+            "min_states_M6": 4
+          }
+        },
+        {
+          "D": 2,
+          "collision_sums_by_stream_count": {},
+          "frontier": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              16,
+              12
+            ]
+          ],
+          "ok": true,
+          "q": 2,
+          "single_stream_jump": null
+        }
+      ],
+      "nonlinear_relabel_q4": {
+        "non_affine": true,
+        "ok": true,
+        "pair_decoding_preserved": true,
+        "permutation": {
+          "0": 0,
+          "1": 2,
+          "2": 1,
+          "3": 3
+        },
+        "saturation_preserved": true
+      },
+      "note": "Near-optimal exact frontier/collision sums and single-stream memory jump recorded for projective grids; exhaustive q=2 balanced memoryless functions (all affine, max family3), exhaustive q=3 280 partitions with explicit non-affine max families, non-affine GF(4) relabel and phase-dependent q=3,D=1 operational pair decoding verified. Scope is bounded/exact, not a universal nonlinear classification or stability theorem.",
+      "ok": true,
+      "time_varying_phase_q3": {
+        "D": 1,
+        "ok": true,
+        "pair_decoding_all_phases": true,
+        "phases": 3,
+        "q": 3
+      }
+    },
     "transition_graph_enumeration": {
       "note": "Exhaustive binary matrix enumeration A^2=J_N for N=2,3,4: no solutions for N<4; N=4 has 12 labeled solutions in one isomorphism orbit (the 2-ary order-2 de Bruijn transition graph). Larger N classification is not inferred from this bounded search.",
       "ok": true,
@@ -1040,6 +1388,72 @@
           ]
         }
       ]
+    },
+    "transition_graph_structure": {
+      "central_rows": [
+        {
+          "N": 4,
+          "Q": 2,
+          "central_groupoid_identity": true,
+          "col_sums_Q": true,
+          "deBruijn_A2_is_J": true,
+          "ok": true,
+          "row_sums_Q": true
+        },
+        {
+          "N": 9,
+          "Q": 3,
+          "central_groupoid_identity": true,
+          "col_sums_Q": true,
+          "deBruijn_A2_is_J": true,
+          "ok": true,
+          "row_sums_Q": true
+        },
+        {
+          "N": 16,
+          "Q": 4,
+          "central_groupoid_identity": true,
+          "col_sums_Q": true,
+          "deBruijn_A2_is_J": true,
+          "ok": true,
+          "row_sums_Q": true
+        },
+        {
+          "N": 4,
+          "all_are_central_groupoids": true,
+          "all_binary_A2_J_solutions": 12,
+          "isomorphism_orbits": 1,
+          "ok": true
+        }
+      ],
+      "line_digraph_rows": [
+        {
+          "Q": 2,
+          "edges": 4,
+          "line_adjacency_equals_deBruijn_D2": true,
+          "line_graph_square_is_J": true,
+          "ok": true,
+          "ordering_matches": true
+        },
+        {
+          "Q": 3,
+          "edges": 9,
+          "line_adjacency_equals_deBruijn_D2": true,
+          "line_graph_square_is_J": true,
+          "ok": true,
+          "ordering_matches": true
+        },
+        {
+          "Q": 4,
+          "edges": 16,
+          "line_adjacency_equals_deBruijn_D2": true,
+          "line_graph_square_is_J": true,
+          "ok": true,
+          "ordering_matches": true
+        }
+      ],
+      "note": "All 12 binary N=4 solutions A^2=J are central groupoids with unique operation x*y satisfying (x*y)*(y*z)=y; standard deBruijn B(Q,2) for Q=2,3,4 satisfies row/column Q and central-groupoid identity; B(Q,2) is exactly the line digraph of B(Q,1) (iterated edge-state splitting). Larger-N nonisomorphic classification remains open/prior-art studied.",
+      "ok": true
     }
   },
   "lane": "round26_lab",
@@ -1047,8 +1461,8 @@
   "prefix": "R26LAB-",
   "round": 26,
   "summary": {
-    "check_count": 9,
-    "checks_passed": 9,
+    "check_count": 15,
+    "checks_passed": 15,
     "failed_checks": []
   }
 }

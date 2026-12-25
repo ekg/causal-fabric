@@ -5,7 +5,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; PROJ=ROOT/'proofs/lean_mathlib'
 LIB=PROJ/'NecessaryOrganizationMathlib/Round26'; META=PROJ/'round26_metadata'
 BASE='d025a7bd7d15ce5ed11d2f71bb25efc9901465da'
-EXPECTED=['CausalTimeVaryingRemediation','CausalRigidity','CausalRecoding']
+EXPECTED=['CausalTimeVaryingRemediation','CausalRigidity','CausalRecoding','CausalPrefixDesigns']
 ALLOWED={'propext','Classical.choice','Quot.sound'}; FORBIDDEN=['sorry','admit','native_decide','unsafe','axiom']
 def strip_comments(t):
  t=re.sub(r'/-.*?-/','',t,flags=re.S); return re.sub(r'--[^\n]*','',t)
@@ -66,6 +66,8 @@ def check():
   'NecessaryOrganizationMathlib.Round26.CausalRigidity.pathCard_eq_one':['pathCard','= 1'],
   'NecessaryOrganizationMathlib.Round26.CausalRigidity.transitionMatrix_pow_eq_one':['transitionMatrix enc ^ D = fun'],
   'NecessaryOrganizationMathlib.Round26.CausalRecoding.cumulative_not_fixed_input_conjugate':['¬∃ φ','cumulativeStep','shiftRegisterStep'],
+  'NecessaryOrganizationMathlib.Round26.CausalPrefixDesigns.prefix_count_law':['Finset.filter agree Finset.univ','(Finset.filter agree Finset.univ).card = k'],
+  'NecessaryOrganizationMathlib.Round26.CausalPrefixDesigns.prefix_collision_law':['q ^ (2 * k)','(Finset.filter agree Finset.univ).card = q ^ k'],
  }
  for th,toks in exp.items():
   blk_start=pout.find(th); blk=pout[blk_start:blk_start+2600] if blk_start>=0 else ''

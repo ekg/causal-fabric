@@ -1,5 +1,25 @@
 {
   "checks": {
+    "affected_claims_classification": {
+      "historical_ids": [
+        "LEAN-R25-TR",
+        "LEAN-R25-TV",
+        "MAN-R25-FOUND",
+        "MAN-R25-MEM",
+        "MM-R25-04",
+        "MM-R25-05",
+        "MM-R25-06",
+        "R25MEM-02",
+        "R25MEM-17",
+        "R25REQ-04",
+        "R25REQ-06",
+        "R25REQ-09",
+        "RM25-MAP-MM06"
+      ],
+      "note": "Round-26 classification/retraction ledger covers affected historical claims, manuscripts and theorem-map entries without modifying historical files.",
+      "ok": true,
+      "rows": 13
+    },
     "baseline_and_history": {
       "base": "d025a7bd7d15ce5ed11d2f71bb25efc9901465da",
       "base_is_ancestor": true,
@@ -36,6 +56,640 @@
       "note": "Pinned cadence-lean commit remains clean and source-hashed.",
       "ok": true
     },
+    "nonvacuity_audit": {
+      "flagged_structures": [
+        {
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CausalTimeVarying.lean",
+          "reason": "finite state plus strictly increasing Nat phase_step",
+          "structure": "PhasedCausalEncoder"
+        }
+      ],
+      "forbidden_tokens": [],
+      "module_count": 46,
+      "modules": [
+        {
+          "bytes": 247,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Basic.lean",
+          "sha256": "8517fe31ac16877b5223787f188b1f4177f643880e657a25a5f6d36a234a3320",
+          "structures": [],
+          "theorem_like_decls": 1
+        },
+        {
+          "bytes": 2162,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalOrganization/CausalBinaryCode.lean",
+          "sha256": "a90118f09203e857e900fc3316a2264d5108a835fde6007c1a589cb9da5bc197",
+          "structures": [],
+          "theorem_like_decls": 3
+        },
+        {
+          "bytes": 3965,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalOrganization/CausalCadenceBridge.lean",
+          "sha256": "c658e94132d3a7cdae305ecd2ec02a438866d7fcff79da15250b644903267fae",
+          "structures": [
+            {
+              "finite_field": false,
+              "name": "CadenceNodeModel",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            },
+            {
+              "finite_field": false,
+              "name": "MessageFlow",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            },
+            {
+              "finite_field": false,
+              "name": "AsyncCompatibility",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            }
+          ],
+          "theorem_like_decls": 7
+        },
+        {
+          "bytes": 2223,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalOrganization/CausalCommitment.lean",
+          "sha256": "8bd29a39a0f91ad040232a629933210c8aef99c0ea525faaa5c0fa7c528e2fcc",
+          "structures": [
+            {
+              "finite_field": false,
+              "name": "CommitmentContract",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            }
+          ],
+          "theorem_like_decls": 4
+        },
+        {
+          "bytes": 8920,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalOrganization/CausalDelay.lean",
+          "sha256": "f25ab29b0e854b7be17f14a1d55486930b0f37b53c40439734f0ead64427a3be",
+          "structures": [],
+          "theorem_like_decls": 9
+        },
+        {
+          "bytes": 8883,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalOrganization/CausalEvent.lean",
+          "sha256": "fe8ec4b39795812044fa5c0d23c447e557f59ec00303abcef9ccff2c9a0b003f",
+          "structures": [
+            {
+              "finite_field": false,
+              "name": "EventStructure",
+              "phase_pattern": false,
+              "status": "inhabited_witness",
+              "witness": "CausalEvent.threeEventStructure"
+            },
+            {
+              "finite_field": false,
+              "name": "CausalCut",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            },
+            {
+              "finite_field": false,
+              "name": "LocalExecution",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            },
+            {
+              "finite_field": false,
+              "name": "Refinement",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            },
+            {
+              "finite_field": false,
+              "name": "Layering",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            }
+          ],
+          "theorem_like_decls": 16
+        },
+        {
+          "bytes": 5393,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalOrganization/CausalGraph.lean",
+          "sha256": "813a4da546d8a1d6aa25fee32df8027d82ac0322855f2a5aacd1da0b07e4f386",
+          "structures": [],
+          "theorem_like_decls": 4
+        },
+        {
+          "bytes": 3351,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalOrganization/CausalGraphDefs.lean",
+          "sha256": "75cae1079ed904f02483e1f30b1e1fd6194134831ad8f02fbe4d6eb9770954a6",
+          "structures": [
+            {
+              "finite_field": false,
+              "name": "FinGraph",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            },
+            {
+              "finite_field": false,
+              "name": "BalancedPartition",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            }
+          ],
+          "theorem_like_decls": 3
+        },
+        {
+          "bytes": 3007,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalOrganization/CausalHigherOrder.lean",
+          "sha256": "8c7e4629d17b96e93d358f6718c3a228772f1e32f47eb244f081ec3f865247b3",
+          "structures": [],
+          "theorem_like_decls": 5
+        },
+        {
+          "bytes": 4178,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalOrganization/CausalMemory.lean",
+          "sha256": "5f6b82d9691152271e750b51c4b58828a9708c9ff1339203e60808c7d1f21994",
+          "structures": [],
+          "theorem_like_decls": 3
+        },
+        {
+          "bytes": 4445,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalOrganization/CausalPriority.lean",
+          "sha256": "f801e691f514c254632e8eb7b6e1ac48d2bc2500178be3994e2058cad43b936d",
+          "structures": [
+            {
+              "finite_field": true,
+              "name": "PriorityUniverse",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            }
+          ],
+          "theorem_like_decls": 6
+        },
+        {
+          "bytes": 20148,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalOrganization/CausalProjective.lean",
+          "sha256": "2c9831a62ab76603346cdb7b4d8d0af4f6f8a6e989c3e5711093be982ba31ae2",
+          "structures": [],
+          "theorem_like_decls": 13
+        },
+        {
+          "bytes": 3294,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalOrganization/CausalRegularization.lean",
+          "sha256": "5e4194cc9e593a768defac236ac89843b57126a0006a112e73d049f6a53a6821",
+          "structures": [],
+          "theorem_like_decls": 6
+        },
+        {
+          "bytes": 2385,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/CausalOrganization/CausalSpatial.lean",
+          "sha256": "6d7fa3a3f64031b084faf3f91cc96fca3d5fb483f8799cee329b79e4c594d410",
+          "structures": [],
+          "theorem_like_decls": 7
+        },
+        {
+          "bytes": 50610,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/ConstantsForbiddenGeneral.lean",
+          "sha256": "245777e652fa5535f73db57c9cd86411b73b48c6df0afe4ac438ec74a9f2a53d",
+          "structures": [],
+          "theorem_like_decls": 48
+        },
+        {
+          "bytes": 14241,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/DagEquivalence.lean",
+          "sha256": "2ede3cf1dbe7b0b93639f5ddcc0b69e82a7e3a3042be847a100aaa566dbb0b06",
+          "structures": [
+            {
+              "finite_field": false,
+              "name": "DagShape",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            },
+            {
+              "finite_field": false,
+              "name": "DagProgram",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            },
+            {
+              "finite_field": false,
+              "name": "DagPartition",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            }
+          ],
+          "theorem_like_decls": 15
+        },
+        {
+          "bytes": 21091,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/HalfIntegral.lean",
+          "sha256": "f483845259e6ea829da8de3cfd352cc9ad06e8e30a0af317b148c8154b6ce07d",
+          "structures": [],
+          "theorem_like_decls": 9
+        },
+        {
+          "bytes": 22620,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/HypergraphMDS.lean",
+          "sha256": "500c2db67153791eb8a2a2e354e30bd57327c50d633de31f516b13787eb4da08",
+          "structures": [],
+          "theorem_like_decls": 13
+        },
+        {
+          "bytes": 12127,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/JointLaw.lean",
+          "sha256": "fc4b1e5cb683415c61baa7daeb7bdd321e8b5b09348ee992a2961b51bebdf54d",
+          "structures": [],
+          "theorem_like_decls": 8
+        },
+        {
+          "bytes": 3326,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/MDS.lean",
+          "sha256": "cda5a0b4a2d56c6913959ac36846fb59d1f62be815a3489c4fe3f5c98f0fde34",
+          "structures": [],
+          "theorem_like_decls": 2
+        },
+        {
+          "bytes": 3401,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/MultiInterface.lean",
+          "sha256": "d1acc648923262a7b7e55001a241a937cbd9f337825c0f0be73342d2224501a5",
+          "structures": [],
+          "theorem_like_decls": 4
+        },
+        {
+          "bytes": 14741,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/ProductForm.lean",
+          "sha256": "f513eb82a1ff751d89dc2a9eda5d4d2909c685a75da81879202a4dc6147cc49c",
+          "structures": [],
+          "theorem_like_decls": 18
+        },
+        {
+          "bytes": 6976,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Projective.lean",
+          "sha256": "315114063cd4291b8d43205375a20307685e97b46ffecc0ae7333f7e37e1996b",
+          "structures": [],
+          "theorem_like_decls": 8
+        },
+        {
+          "bytes": 5295,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round23.lean",
+          "sha256": "b70eb095001a091160d8f81c5c8e69ced98f945dd59e8b5e6ea4af40f771c5fd",
+          "structures": [],
+          "theorem_like_decls": 8
+        },
+        {
+          "bytes": 23834,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round23Linear.lean",
+          "sha256": "33b818e30440b2a57d081d16e241b696878d0e55eced1fe51b6d16a009645544",
+          "structures": [
+            {
+              "finite_field": false,
+              "name": "LinearRealization",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            }
+          ],
+          "theorem_like_decls": 21
+        },
+        {
+          "bytes": 13647,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round23Model.lean",
+          "sha256": "c23147b9e0be6b240ec3dd89e8a17ba81cf7db7930fd287e155a87148873e0c6",
+          "structures": [
+            {
+              "finite_field": false,
+              "name": "Demand",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            },
+            {
+              "finite_field": false,
+              "name": "ObsInstance",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            },
+            {
+              "finite_field": false,
+              "name": "LocalEncoder",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            },
+            {
+              "finite_field": false,
+              "name": "Realization",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            }
+          ],
+          "theorem_like_decls": 8
+        },
+        {
+          "bytes": 1136,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CadenceVendor/Basic.lean",
+          "sha256": "ec64250878454ca15cdb9db73ac0417ef00e53e3c5234186d805f787fec7240b",
+          "structures": [],
+          "theorem_like_decls": 0
+        },
+        {
+          "bytes": 12571,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CadenceVendor/Bound.lean",
+          "sha256": "8a2160e4c135297362a7042d34c322c318f7e7934f8ece927a3a771a4e54e620",
+          "structures": [],
+          "theorem_like_decls": 17
+        },
+        {
+          "bytes": 18160,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CadenceVendor/Chain.lean",
+          "sha256": "c9a0040c447cad8cb1946edd8df5b083da6102150ab549f7149c2efd7c134be7",
+          "structures": [
+            {
+              "finite_field": false,
+              "name": "CState",
+              "phase_pattern": false,
+              "status": "actual_vendored_operational_structure",
+              "witness": "exercised by CausalCadenceOperational actual Node.commit/Schedule theorems"
+            }
+          ],
+          "theorem_like_decls": 14
+        },
+        {
+          "bytes": 43721,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CadenceVendor/Falsify.lean",
+          "sha256": "817876319226f01f5a9a49f482400ae990e4052ab2a13eb0c8cfd8b4fb10396b",
+          "structures": [
+            {
+              "finite_field": false,
+              "name": "CStateM",
+              "phase_pattern": false,
+              "status": "actual_vendored_operational_structure",
+              "witness": "exercised by CausalCadenceOperational actual Node.commit/Schedule theorems"
+            }
+          ],
+          "theorem_like_decls": 35
+        },
+        {
+          "bytes": 12314,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CadenceVendor/Interrogation.lean",
+          "sha256": "ae9ae95668f86e4363f4d2cbb689079aaefcde9423a02309c910acd36a8327f5",
+          "structures": [],
+          "theorem_like_decls": 17
+        },
+        {
+          "bytes": 11781,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CadenceVendor/Network/TwoNode.lean",
+          "sha256": "d8e0d150c3dbb604595d18aa57246aa9e2999efe8349b7389667aee40d91f1f5",
+          "structures": [
+            {
+              "finite_field": false,
+              "name": "Msg",
+              "phase_pattern": false,
+              "status": "actual_vendored_operational_structure",
+              "witness": "exercised by CausalCadenceOperational actual Node.commit/Schedule theorems"
+            },
+            {
+              "finite_field": false,
+              "name": "Node",
+              "phase_pattern": false,
+              "status": "actual_vendored_operational_structure",
+              "witness": "exercised by CausalCadenceOperational actual Node.commit/Schedule theorems"
+            },
+            {
+              "finite_field": false,
+              "name": "Edge",
+              "phase_pattern": false,
+              "status": "actual_vendored_operational_structure",
+              "witness": "exercised by CausalCadenceOperational actual Node.commit/Schedule theorems"
+            },
+            {
+              "finite_field": false,
+              "name": "Schedule",
+              "phase_pattern": false,
+              "status": "actual_vendored_operational_structure",
+              "witness": "exercised by CausalCadenceOperational actual Node.commit/Schedule theorems"
+            },
+            {
+              "finite_field": false,
+              "name": "Gains",
+              "phase_pattern": false,
+              "status": "actual_vendored_operational_structure",
+              "witness": "exercised by CausalCadenceOperational actual Node.commit/Schedule theorems"
+            }
+          ],
+          "theorem_like_decls": 9
+        },
+        {
+          "bytes": 14528,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CadenceVendor/Recursion.lean",
+          "sha256": "c065a44c2309b117c667fd801b7782ed3042d4b8c3f3b98ca0c4512dc594a2ae",
+          "structures": [
+            {
+              "finite_field": false,
+              "name": "Env",
+              "phase_pattern": false,
+              "status": "actual_vendored_operational_structure",
+              "witness": "exercised by CausalCadenceOperational actual Node.commit/Schedule theorems"
+            },
+            {
+              "finite_field": false,
+              "name": "PassObs",
+              "phase_pattern": false,
+              "status": "actual_vendored_operational_structure",
+              "witness": "exercised by CausalCadenceOperational actual Node.commit/Schedule theorems"
+            },
+            {
+              "finite_field": false,
+              "name": "RState",
+              "phase_pattern": false,
+              "status": "actual_vendored_operational_structure",
+              "witness": "exercised by CausalCadenceOperational actual Node.commit/Schedule theorems"
+            }
+          ],
+          "theorem_like_decls": 15
+        },
+        {
+          "bytes": 10033,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CadenceVendor/Spec/BoundDynamics.lean",
+          "sha256": "d1b744be034262f61adcdfb6cf641a30157ef473db9c010515e344a691acc5d7",
+          "structures": [
+            {
+              "finite_field": false,
+              "name": "Edge",
+              "phase_pattern": false,
+              "status": "actual_vendored_operational_structure",
+              "witness": "exercised by CausalCadenceOperational actual Node.commit/Schedule theorems"
+            }
+          ],
+          "theorem_like_decls": 16
+        },
+        {
+          "bytes": 30837,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CausalCadenceOperational.lean",
+          "sha256": "6562506ffc14331b88ae71fb373c1375cbc95da3dc2b148d98712236c0953556",
+          "structures": [
+            {
+              "finite_field": false,
+              "name": "PassObs",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            },
+            {
+              "finite_field": false,
+              "name": "Env",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            },
+            {
+              "finite_field": false,
+              "name": "RState",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            },
+            {
+              "finite_field": false,
+              "name": "PassEvent",
+              "phase_pattern": false,
+              "status": "no_finite_unbounded_phase_pattern",
+              "witness": "static pattern audit; negative phase tests in round26_tests"
+            }
+          ],
+          "theorem_like_decls": 34
+        },
+        {
+          "bytes": 2970,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CausalNetworkTrace.lean",
+          "sha256": "bcce3590aacbd2f7ce8e87846f2c347146ceec4a615d824f3b2fdfb3478eda5a",
+          "structures": [],
+          "theorem_like_decls": 8
+        },
+        {
+          "bytes": 5851,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CausalNetworkTradeoff.lean",
+          "sha256": "712ffdd19600a9159e62bdd18b1954518b1bb90bed426700933f792ed70228f7",
+          "structures": [],
+          "theorem_like_decls": 9
+        },
+        {
+          "bytes": 7264,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CausalOperational.lean",
+          "sha256": "f2a8b879786b697b31703f97f39c0d24eb0db913e363368f8706eff660abfa79",
+          "structures": [
+            {
+              "finite_field": true,
+              "name": "CausalEncoder",
+              "phase_pattern": false,
+              "status": "inhabited_and_saturated_witnesses",
+              "witness": "CausalProjectiveOperational.projectiveEncoder; unitSaturatedEncoder; binaryD1ProjectiveSlice"
+            }
+          ],
+          "theorem_like_decls": 2
+        },
+        {
+          "bytes": 34993,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CausalOperationalCollision.lean",
+          "sha256": "53e030e648a587faa32dabbfda48d6da484a512b384b2a850f216f8ea81c3597",
+          "structures": [],
+          "theorem_like_decls": 65
+        },
+        {
+          "bytes": 12119,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CausalOperationalGeneral.lean",
+          "sha256": "4d522762156e2acedb3d36a3dcee6bace3f8ba12f2b75403640bbbe37c034931",
+          "structures": [],
+          "theorem_like_decls": 12
+        },
+        {
+          "bytes": 38941,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CausalProjectiveOperational.lean",
+          "sha256": "b291c7e9b2ab69ab75c08904b80689367d68a035bc375008f02d447f42686358",
+          "structures": [],
+          "theorem_like_decls": 27
+        },
+        {
+          "bytes": 4624,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CausalTimeVarying.lean",
+          "sha256": "01942bef7442eb259b2010a00d2a0c4b225ea2d1193f39861da81f0ea41fdf41",
+          "structures": [
+            {
+              "finite_field": false,
+              "name": "PhasedCausalEncoder",
+              "phase_pattern": true,
+              "status": "flagged_vacuous_historical",
+              "witness": "Round26.CausalTimeVaryingRemediation.phasedCausalEncoder_impossible"
+            },
+            {
+              "finite_field": true,
+              "name": "TimeSliceEncoder",
+              "phase_pattern": false,
+              "status": "finite_phase_slices_structural",
+              "witness": "Round26 ReachableSliceEncoder provides inhabited equivalent operational replacement"
+            }
+          ],
+          "theorem_like_decls": 4
+        },
+        {
+          "bytes": 3781,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round26/CausalPrefixDesigns.lean",
+          "sha256": "0beb0cf693dda42ee7a29e321755f5adaee0c1976ced236383673597361149e0",
+          "structures": [],
+          "theorem_like_decls": 2
+        },
+        {
+          "bytes": 1960,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round26/CausalRecoding.lean",
+          "sha256": "6b056ab0c8980cbede7577d4d6b1d6e18be5a6d75e640fbc825b41473af87594",
+          "structures": [],
+          "theorem_like_decls": 2
+        },
+        {
+          "bytes": 8188,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round26/CausalRigidity.lean",
+          "sha256": "9fdaa22958785501fb65caf996410eeb2a7186e5f5d284f9df6dc6dbce619a77",
+          "structures": [],
+          "theorem_like_decls": 8
+        },
+        {
+          "bytes": 22172,
+          "file": "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round26/CausalTimeVaryingRemediation.lean",
+          "sha256": "8be8d7e3fcce010d2fb2cdaa93af9114cbbba2dfcd9d2f4a916f25ca47fb2d32",
+          "structures": [
+            {
+              "finite_field": true,
+              "name": "ReachableSliceEncoder",
+              "phase_pattern": true,
+              "status": "unrestricted_state_finite_slices",
+              "witness": "trivialSliceEncoder_inhabited; unitSaturatedEncoder_saturated; binaryD1ProjectiveSlice_saturated; reachableSlice_memory_lower_bound"
+            }
+          ],
+          "theorem_like_decls": 26
+        }
+      ],
+      "negative_tests": {
+        "dropping_stream_breaks_exact_one": true,
+        "finite_phase_counter_impossible": true,
+        "historical_file_preserved": true,
+        "round26_no_impossible_redefinition": true
+      },
+      "note": "Systematic static audit across all Lean modules plus finite phase-map enumeration, historical hash preservation, Round26 no-redefinition and saturation-necessity variant tests.",
+      "ok": true,
+      "structure_count": 39
+    },
     "vacuity_and_remediation": {
       "affected_round25_declarations": [
         "Round25.CausalTimeVarying.phase_applyList",
@@ -71,8 +725,8 @@
   "prefix": "R26REC-",
   "round": 26,
   "summary": {
-    "check_count": 3,
-    "checks_passed": 3,
+    "check_count": 5,
+    "checks_passed": 5,
     "failed_checks": []
   }
 }

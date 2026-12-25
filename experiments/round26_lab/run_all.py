@@ -4,7 +4,7 @@ from pathlib import Path
 from . import sections
 ROOT=Path(__file__).resolve().parents[2]; LANE_DIR=Path(__file__).resolve().parent; REL=LANE_DIR.relative_to(ROOT)
 PREFIX="R26LAB-"; OWNER="round26-lab"; ROUND=26
-SRC=["__init__.py","core.py","sections.py","run_all.py","notes.md","claims.tsv"]
+SRC=["__init__.py","core.py","deep.py","sections.py","run_all.py","notes.md","claims.tsv","data/machine_library.json"]
 def bh(b): return hashlib.sha256(b).hexdigest()
 def fh(p): return bh(p.read_bytes())
 def main():

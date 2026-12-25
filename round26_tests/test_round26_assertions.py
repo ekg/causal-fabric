@@ -11,7 +11,7 @@ def test_reconcile_vacuity():
  assert len(r['checks']['vacuity_and_remediation']['round25_affected_files'])==2
 def test_lab_results():
  r=_res('round26_lab')['checks']
- for k in ['rigidity_matrix','cumulative_recoding','prefix_law','transition_graph_enumeration','resource_counterexample','causal_interval_transfer','inverse_reconstruction','lean_nonvacuity_audit','causal_geometry_profile']:
+ for k in ['rigidity_matrix','cumulative_recoding','prefix_law','transition_graph_enumeration','resource_counterexample','causal_interval_transfer','inverse_reconstruction','lean_nonvacuity_audit','causal_geometry_profile','prefix_design_analysis','transition_graph_structure','stability_nonlinear_search','distributed_cadence_network','recoding_hierarchy','machine_library']:
   assert r[k]['ok'],k
  # explicit values
  row=[x for x in r['rigidity_matrix']['rows'] if x['q']==2 and x['D']==2][0]
@@ -29,4 +29,14 @@ def test_sources_and_audit():
  assert a['baseline_history']['ok'] and a['lane_manifests']['ok'] and a['independent_recomputations']['ok']
  assert a['claim_consistency']['ok'] and a['discrepancy_ledger']['ok']
  rows=list(csv.DictReader((ROOT/'claims_round26.tsv').open(newline='',encoding='utf-8'),delimiter='\t'))
- assert len(rows)==30 and all(r['status'] in {'proved','independently reproduced','conjectural','refuted'} for r in rows)
+ assert len(rows)==39 and all(r['status'] in {'proved','independently reproduced','conjectural','refuted'} for r in rows)
+
+def test_deep_round26_checks():
+    r=_res('round26_lab')['checks']
+    assert r['prefix_design_analysis']['oa_rows'][0]['pair_balance_ok']
+    assert r['transition_graph_structure']['central_rows'][-1]['all_are_central_groupoids']
+    assert r['transition_graph_structure']['line_digraph_rows'][0]['line_adjacency_equals_deBruijn_D2']
+    assert r['stability_nonlinear_search']['balanced_partition_q3']['nonlinear_extremizer_exists']
+    assert r['distributed_cadence_network']['message_order_ok_all_extensions']
+    assert r['distributed_cadence_network']['refinement_primitive_reach_preserved']
+    assert r['recoding_hierarchy']['ok'] and r['machine_library']['ok']

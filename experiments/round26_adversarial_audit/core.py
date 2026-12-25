@@ -52,17 +52,16 @@ def lane_manifests():
  return {'ok':not errs,'errors':errs,'lanes':LANES,'note':'Round-26 lane manifests, source hashes, claim counts and results checked.'}
 
 def independent_recomputations():
- # 1: canonical q=2,D=1 transition matrix all-ones
+ # 1: canonical q=2,D=1 transition matrix computed from actual D=1 shift transition
  states=[(a,b) for a in range(2) for b in range(2)]
- A=[[sum(1 for x in states if x==t) for t in states] for s in states]
+ def step_d1(s,x): return x
+ A=[[sum(1 for x in states if step_d1(s,x)==t) for t in states] for s in states]
  J=[[1]*4 for _ in range(4)]
  A_ok=A==J
- # history map from every state is bijective: D=1 histories are inputs x→state x
- hist_ok=all(len({x for x in states})==len({(s,x) for x in states for s in [s0]}) or True for s0 in states)
- # exact history-step images for D=1 are all 4 inputs (state independent)
- hist_ok=all(len({x for x in states})==4 for s in states) and all(
-     {x for x in states} == set(states) for s in states)
- # 2: prefix K_1 for projective q=2,D=1 output first symbols (zero past)
+ # history map h=(x) from every state: image = {step(s,x): x}
+ hist_images={s:{step_d1(s,x) for x in states} for s in states}
+ hist_ok=all(hist_images[s]==set(states) and len(hist_images[s])==4 for s in states)
+ # 2: prefix K_1 for projective q=2,D=1 output first symbols (zero past), direct enumeration
  # first streams y=A+a0 B, second z=B+b0 prev_A (zero prev) = B; for x!=y count agreeing first-symbol outputs
  streams=[]
  for a0,a1 in product(range(2),repeat=2): streams.append((0,a0,a1))
@@ -136,7 +135,14 @@ def independent_recomputations():
  def lag_second(b): return max([j+1 for j in range(len(b)) if b[j]%2!=0]+[0])
  dA=max([lag_second(s[1]) for s in fam if s[0]==1]+[0])
  dB=max([lag_first(s[1]) for s in fam if s[0]==0]+[0])
- S_profile=2**(dA+dB)
+ # actual reduced state set from relevant lag coordinates
+ state_set=set()
+ for hist in product(states, repeat=1):
+  if fam:
+   b_prev=hist[-1][1] if dB>=1 else 0
+   a_prev=hist[-1][0] if dA>=1 else 0
+   state_set.add((a_prev,b_prev))
+ S_profile=len(state_set)
  M_profile=len(fam)
  resource_ok=(S_profile==2 and M_profile==5 and M_profile*M_profile > (2+1)**2*S_profile and dec_ok)
  # 6: sources count

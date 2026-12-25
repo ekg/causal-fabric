@@ -237,7 +237,11 @@ def two_node_flow_refinement():
     for f in flows:
         r=f["recv"]; e=events[r]
         if e["post_I"] != e["pre_I"] + e["observed"]["zetaSum"]: consumed_step_ok=False
-    payloads_distinct=len({(f["send_payload"]["edge"],f["send_payload"]["zetaSum"],f["send_payload"]["level"]) for f in flows})==2
+    payloads_distinct=len({(f["send_payload"]["zetaSum"],f["send_payload"]["criterionShift"],
+                            f["send_payload"]["urgency"],f["send_payload"]["missing"],
+                            f["send_payload"]["sender_pass"],f["send_payload"]["level"],
+                            f["send_payload"]["e620"],f["send_payload"]["src"],
+                            f["send_payload"]["dst"]) for f in flows})==2
     def has_clock_key(k): return "time" in k.lower() or "clock" in k.lower()
     no_clock=all(not has_clock_key(k) for e in events for k in e.keys())
     no_clock_nontrivial=(not has_clock_key("pass_index")) and has_clock_key("time")

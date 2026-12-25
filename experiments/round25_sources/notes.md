@@ -9,3 +9,4 @@ All records carry explicit URL, version/identifier, theorem labels/caveats and
 DOI where assigned. The 13-row Round-25 novelty matrix includes URLs and
 theorem-label fields with conservative verdicts and contrary evidence; no
 priority claim is made.
+New Round-25 primary PDFs: Shannon 1948, Myhill-Nerode (Columbia 2024, IIT Madras 2012), matroid notes (Cooper), Latin-square/OA notes (DeVos), tensor-rank survey (Juvekar/Nadjimzadah), distributed functional compression (Doshi et al.), delayed state-estimation TAC 2024 (Soleymani et al.); total 26 records, 13-row novelty matrix.

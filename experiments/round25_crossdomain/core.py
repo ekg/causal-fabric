@@ -118,7 +118,7 @@ def tensor_geometry_connection_check():
         mode3 = [[T[x][i][v] for x in range(q * q) for i in range(m)] for v in range(q)]
         r1 = _rank_fraction(mode1); r2 = _rank_fraction(mode2); r3 = _rank_fraction(mode3)
         # pair flattening: stack two stream indicator matrices over states; pair partition
-        # gives q^2 distinct output words, so pair (i,j) map has rank q^2 on source states.
+        # gives q^2 distinct output words, so the pair (i,j) map is injective with image size q^2 (linear rank 2).
         pair_map_rank = all(
             len({((funcs[i][0] * x + funcs[i][1] * y) % q,
                   (funcs[j][0] * x + funcs[j][1] * y) % q)
@@ -226,13 +226,17 @@ def causal_regulation_connection_check():
             s = sum(a + b for a, b in state) + x[0] - x[1]
             return s % q
         fb_table = {}
-        fb_det = True
+        fb_values_second = {}
         for h in histories:
             for x in pairs:
                 key = (tuple(h), x)
-                val = feedback_policy(tuple(h), x)
-                if key in fb_table and fb_table[key] != val: fb_det = False
-                fb_table[key] = val
+                fb_table[key] = feedback_policy(tuple(h), x)
+        for h in reversed(histories):
+            for x in reversed(pairs):
+                key = (tuple(h), x)
+                fb_values_second[key] = feedback_policy(tuple(h), x)
+        fb_det = (fb_table == fb_values_second and
+                  len(fb_table) == len(histories) * len(pairs))
         rows.append({"q": q, "D": D, "histories": len(histories),
                      "regulator_states": len(hist_states),
                      "state_equals_q2D": state_ok,
@@ -265,7 +269,7 @@ def universal_resource_tradeoff_check():
         rows.append({"q": q, "D": D, "actual_stream_count": actual_m,
                      "expected_stream_count": expected_m,
                      "actual_history_states": actual_states,
-                     "min_states_equality": expected_m and q ** (2 * D),
+                     "min_states_equality": actual_states == q ** (2 * D),
                      "state_bits": bits, "communication_qary_symbols": comm,
                      "per_stream_window_alphabet": Q, "pair_window_space": pair_word_space,
                      "residual_histories": H, "pair_space_ge_histories": pair_word_space >= H,

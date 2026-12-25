@@ -289,12 +289,11 @@ def state_transition_rigidity_check():
                 nxt_step = _canonical_step_state(st, x, D)
                 if nxt_actual != nxt_step:
                     trans_ok = False
-                for k, stream in enumerate(streams):
-                    outs = tuple(_canonical_output_at(q, D, stream, list(h), x) for stream in streams)
-                    key = (st, x)
-                    if key in table and table[key] != outs:
-                        trans_ok = False
-                    table[key] = outs
+                outs = tuple(_canonical_output_at(q, D, stream, list(h), x) for stream in streams)
+                key = (st, x)
+                if key in table and table[key] != outs:
+                    trans_ok = False
+                table[key] = outs
         state_sufficient = len(table) == q ** (2 * D) * (q * q)
         rows.append({"q": q, "D": D, "history_count": len(pair_hist),
                      "states": len(set(states)), "state_map_injective": injective,
@@ -544,9 +543,16 @@ def nonlinear_and_time_varying_check():
     seqs = list(product(allpairs, repeat=D + 1))
     timevar_ok = True; phases_rows = []
     for ph in range(T):
-        states_ph = [(ph, tuple(h)) for h in product(allpairs, repeat=D)]
-        hist_ok = (len(set(states_ph)) == q ** (2 * D) and
-                   all(s[0] == ph for s in states_ph))
+        target_phase = D + ph
+        reachable = set()
+        for seq in product(allpairs, repeat=target_phase):
+            st = (0, zero_hist)
+            for x in seq:
+                st = tv_step(st, x)
+            reachable.add(st)
+        states_ph = sorted(reachable)
+        hist_ok = (len(states_ph) == q ** (2 * D) and
+                   all(s[0] == target_phase for s in states_ph))
         step_ok = all(tv_step((ph, tuple(h)), x)[0] == ph + 1
                       and tv_step((ph, tuple(h)), x)[1] == _canonical_step_state(tuple(h), x, D)
                       for h in product(allpairs, repeat=D) for x in allpairs)

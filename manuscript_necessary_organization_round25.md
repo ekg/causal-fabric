@@ -154,8 +154,9 @@ matroid independence equals pairwise orthogonal partitions of F_q^2 (q=2,3);
 flattening ranks (mode-1 rank q^2) and every pair stream map has injective joint map with image size q^2 (linear rank 2);
 (iii) a distributed cut with H residual histories requires at least
 ceil(log_q H) q-ary communication symbols (2D for the common-source D-cut, 2Dk
-for k independent sources); (iv) a deterministic delay-D causal regulator needs
-q^(2D) joint states and suffix-shift regulation attains it; (v) universal
+for k independent sources); (iv) in the declared finite-state delay-D tracking regulator model the suffix-shift
+machine needs and attains q^(2D) states with a deterministic feedback action
+table; no lower bound for arbitrary external-memory controllers is claimed; (v) universal
 resource tables verify streams `(q+1)q^D`, states `q^(2D)`, bits
 `ceil(2D log_2 q)`, q-ary cut communication `2D`, per-stream window alphabet
 `Q=q^(D+1)` with `Q^2>=q^(2D)`; and (vi) symmetry-reduced and exact

@@ -19,7 +19,9 @@ Delivered six research experiment lanes and one adversarial audit lane:
   (Pareto q=2 D=1, diamond geometry, partition clique certificates, D=1
   saturation), claim/evidence/source scope, manuscript hygiene and computed
   discrepancy ledger.  A fresh independent reviewer audit report and
-  remediation record are saved in `notes/independent_round25_wave10_audit.md`.
+  remediation record are saved in `notes/independent_round25_wave10_audit.md`;
+  a post-remediation independent wave-12 audit (no mandatory blockers) and
+  coordinator remediation record are saved in `notes/independent_round25_wave12_audit.md`.
 
 Open research directions are explicit: arbitrary nonlinear encoder
 classification beyond the declared projective class/grids, infinite-trace

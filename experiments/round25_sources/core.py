@@ -22,7 +22,7 @@ NOVELTY=[
  {"id":"N25-08","topic":"Complete suboptimal memory-capacity region","finding":"Complete Pareto region proved for the declared projective polynomial subfamily with equality rigidity/private-local memory and exact nonlinear/time-varying labs; arbitrary nonlinear all-parameter classification left as research direction.","verdict":"scoped_model_contribution","contrary_evidence":"General memory-capacity tradeoffs and nonlinear extremizer classifications remain open beyond declared class."},
  {"id":"N25-09","topic":"Matroid rank connection for D=0 compatibility","finding":"q+1 projective functionals form uniform rank-2 matroid U_{2,q+1}; pair independence equals orthogonal partition family (q=2,3 exact).","verdict":"scoped_model_contribution","contrary_evidence":"Classical matroid/projective geometry; no new matroid theorem or priority claim."},
  {"id":"N25-10","topic":"Orthogonal array / MOLS connection","finding":"Balanced pairwise orthogonal partitions are OA(q^2,q+1,q,2) and q-1 MOLS for q=2,3; symmetry-reduced search independently gives max family 3 at q=2.","verdict":"scoped_model_contribution","contrary_evidence":"Classical design theory; finite scoped computation."},
- {"id":"N25-11","topic":"Tensor flattening rank connection","finding":"Compatibility tensor mode ranks and pair full-rank q^2 computed exactly for q=2,3; flattening ranks recorded as necessary bounds only.","verdict":"scoped_model_contribution","contrary_evidence":"Standard tensor flattening bounds; no tensor rank separation claimed."},
+ {"id":"N25-11","topic":"Tensor flattening rank connection","finding":"Compatibility tensor mode ranks and pair injective joint map with image size q^2 (linear rank 2) computed exactly for q=2,3; flattening ranks recorded as necessary bounds only.","verdict":"scoped_model_contribution","contrary_evidence":"Standard tensor flattening bounds; no tensor rank separation claimed."},
  {"id":"N25-12","topic":"Distributed cut-residual communication bound","finding":"H residual histories need ceil(log_q H) q-ary symbols; common-source D-cut 2D, k independent sources 2Dk.","verdict":"scoped_model_contribution","contrary_evidence":"Distributed functional compression literature broader; our finite cut-residual task is scoped."},
  {"id":"N25-13","topic":"Causal regulation state lower bound","finding":"Delay-D source-pair regulator needs q^(2D) joint states; suffix-shift regulator attains; declared delay-D tracking regulator model and deterministic feedback action table.","verdict":"scoped_model_contribution","contrary_evidence":"Control/estimation literature has broad delay/loss models; our finite deterministic regulator is scoped."},
 ]
@@ -89,8 +89,8 @@ def source_validation():
         if not rec.get("url") or not rec.get("version") or not rec.get("theorem_labels"):
             bad.append((rec["id"],"metadata_missing")); continue
         checked+=1
-    return {"ok":not bad and checked>=21,"checked":checked,"bad":bad,
-            "note":"All 21 inherited primary files plus 5 new Round-25 primary PDFs revalidated by hash, normalized quote substring/hash and title-token content check."}
+    return {"ok":not bad and checked>=CAPS["primary_records_expected"],"checked":checked,"bad":bad,
+            "note":"All 18 inherited primary files plus 8 new Round-25 primary PDFs (26 total) revalidated by hash, normalized quote substring/hash and title-token content check."}
 
 def novelty_check():
     ok=(len(NOVELTY)==13 and len({n["id"] for n in NOVELTY})==13

@@ -817,7 +817,8 @@ theorem projective_pairWordDecoders (D : Nat) :
 /-- End-to-end operational construction theorem: the projective encoder has
 exactly q^(2D) states, exactly (q+1)q^D streams, and kernel-checked operational
 pair decoding; hence it attains the memory lower bound from the collision
-theorem.  The inverse power-series identity is bundled for the same pair. -/
+theorem.  The inverse power-series identity for the same stream pair is stated
+in the separate `projective_inverse_decoder_bridge` theorem. -/
 theorem projective_end_to_end_memory_theorem (D : Nat) :
     (∀ s : (projectiveEncoder (F := F) D).State,
       ∀ i j : Fin (Fintype.card (Stream F D)), i ≠ j →

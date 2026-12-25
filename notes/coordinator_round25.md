@@ -32,3 +32,5 @@ Round-25 wave 10: completed projective subfamily Pareto region, equality state-r
 Round-25 wave 12: added end-to-end Lean finite-field projective operational encoder/decoder construction (CausalProjectiveOperational) proving Decodes/PairWordDecoder, q^(2D) state count, memory attainment and inverse-identity bridge; addressed post-audit stale statements and hardcoded checks; 8 Lean modules, 158 declarations, 27 statement correspondences.
 
 Round-25 wave 12 final: genuine finite-field projective operational Lean encoder/decoder construction added (`CausalProjectiveOperational`) with 159 total Round-25 declarations/28 statement correspondences; all stale contradictions remediated; 67-claim union and 61 manifests verified.
+
+Post-remediation independent wave-12 reviewer audit saved in notes/independent_round25_wave12_audit.md with no mandatory blockers; residual P1/P2 evidence-strengthening/wording items addressed and recorded; final round25_tests 16 passed, 61 manifest hashes, 8 Lean modules/159 declarations/28 statement correspondences, 4,791 quick tests/423 files.

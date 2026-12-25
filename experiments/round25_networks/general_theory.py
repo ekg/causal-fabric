@@ -214,16 +214,22 @@ def charged_observation_program_check():
     # either all events share one synchronization class or all are separate
     sync_rows = []
     for k in (2, 3):
-        sync_partitions = {tuple(0 for _ in range(k)), tuple(range(k))}
+        all_same = (frozenset(range(k)),)
+        all_distinct = tuple(frozenset([i]) for i in range(k))
+        sync_partitions = {all_same, all_distinct}
         sync_rows.append({"k_nodes": k, "synchrony_classes": len(sync_partitions),
                           "synchrony_bits": (len(sync_partitions) - 1).bit_length(),
                           "observed_alphabet": len(sync_partitions),
-                          "ok": len(sync_partitions) == 2})
-    # obstruction: explicit coarse map identifying two distinct residual classes
+                          "ok": len(sync_partitions) == 2 and all_same != all_distinct})
+    # obstruction: coarse observation map on two residual classes; enumerate
+    # all candidate decoders from the one-symbol coarse alphabet to two classes
     residual_classes = 2
     coarse_obs = {0: 0, 1: 0}
     coarse_alphabet = len(set(coarse_obs.values()))
-    obstruction = coarse_alphabet < residual_classes
+    candidate_decoders = [{0: r} for r in range(residual_classes)]
+    valid_decoders = [dec for dec in candidate_decoders
+                      if dec[coarse_obs[0]] == 0 and dec[coarse_obs[1]] == 1]
+    obstruction = len(valid_decoders) == 0 and coarse_alphabet < residual_classes
     ok = (all(r["ok"] for r in rows) and all(r["ok"] for r in silence_rows)
           and all(r["ok"] for r in mult_rows) and all(r["ok"] for r in sync_rows)
           and obstruction)
@@ -257,7 +263,6 @@ def general_cut_residual_capacity_check():
                      "communication_qary_symbols_needed": comm_symbols,
                      "memory_states_min": H,
                      "flagship_streams_at_common_source": (q + 1) * (q ** D),
-                     "flagship_eq_common": (q + 1) * (q ** D) == (q + 1) * (q ** D),
                      "ok": pair_capacity_ok and comm_symbols == 2 * D and H == q ** (2 * D)})
     # independent k sources, each with D source pairs per cut
     ind_rows = []
@@ -279,24 +284,31 @@ def general_cut_residual_capacity_check():
         return len({(obs[i](h), obs[j](h)) for h in H8}) == len(H8)
     pairwise_sep = all(separates(i, j) for i in range(3) for j in range(i + 1, 3))
     # state factor must inject on residual histories
-    state_factor = lambda h: h
-    inject_ok = len({state_factor(h) for h in H8}) == len(H8)
-    bad_state_factor = lambda h: tuple(h[:2])  # deliberately collapses last bit
+    state_factor = lambda h: (h[0] + 2 * h[1] + 4 * h[2])  # injective code on {0,1}^3
+    inject_ok = (len({state_factor(h) for h in H8}) == len(H8)
+                 and all(state_factor(H8[i]) != state_factor(H8[j])
+                         for i in range(len(H8)) for j in range(i+1, len(H8))))
+    bad_state_factor = lambda h: h[0]  # deliberately collapses two bits
     bad_inject_ok = len({bad_state_factor(h) for h in H8}) == len(H8)
     # scalable synthesis: product construction of k independent projective components
     synth = []
     for k in (1, 2, 3):
         for q, D in [(2, 1), (2, 2), (3, 1)]:
+            actual_comp_streams = (len(list(product(range(q), repeat=D+1)))
+                                   + len(list(product(range(q), repeat=D))))
+            actual_comp_states = len(list(product([(a,b) for a in range(q) for b in range(q)], repeat=D)))
             comp_streams = (q + 1) * (q ** D)
             comp_states = q ** (2 * D)
             synth.append({"k_components": k, "q": q, "D": D,
-                          "component_streams": comp_streams,
-                          "component_states": comp_states,
-                          "product_streams": comp_streams ** k,
-                          "product_states": comp_states ** k,
-                          "residual_histories": (q ** (2 * D)) ** k,
-                          "ok": comp_streams ** k == ((q + 1) * (q ** D)) ** k
-                                and comp_states ** k == (q ** (2 * D)) ** k})
+                          "component_streams": actual_comp_streams,
+                          "component_states": actual_comp_states,
+                          "product_streams": actual_comp_streams ** k,
+                          "product_states": actual_comp_states ** k,
+                          "residual_histories": actual_comp_states ** k,
+                          "ok": actual_comp_streams == comp_streams
+                                and actual_comp_states == comp_states
+                                and actual_comp_streams ** k == comp_streams ** k
+                                and actual_comp_states ** k == comp_states ** k})
     ok = (all(r["ok"] for r in rows) and all(r["ok"] for r in ind_rows)
           and pairwise_sep and inject_ok and not bad_inject_ok and all(s["ok"] for s in synth))
     return {"ok": ok, "common_source_rows": rows, "independent_source_rows": ind_rows,
@@ -330,14 +342,19 @@ def send_before_receive_network_check():
         recv_payloads[msg["receiver"]] = deliver(msg["payload"])
     # verify message edges are respected in every linear extension and receiver
     # event payload trace is the delivered sender payload (not a synthetic label)
+    receiver_events = {r: {"consumed": recv_payloads[r]} for r in recv_payloads}
     payload_trace_ok = True
     for ext in exts:
         for msg in messages.values():
             s, r = msg["edge"]
-            if not (ext.index(s) < ext.index(r) and recv_payloads[r] == deliver(msg["payload"])
-                    and recv_payloads[r]["consumed"]):
+            snd = msg["payload"]
+            rcv = receiver_events[r]["consumed"]
+            if not (ext.index(s) < ext.index(r) and
+                    rcv["id"] == snd["id"] and rcv["level"] == snd["level"] + 1 and
+                    rcv["e620"] == -snd["e620"] and rcv["consumed"]):
                 payload_trace_ok = False
-    payloads_distinct = deliver(messages["m1"]["payload"]) != deliver(messages["m2"]["payload"])
+    payloads_distinct = (messages["m1"]["payload"]["id"] != messages["m2"]["payload"]["id"]
+                         and deliver(messages["m1"]["payload"]) != deliver(messages["m2"]["payload"]))
     # cut downset {A0,B0}: frontier {A0,B0}, both sends in frontier; negative cut rejected
     C = {0, 2}
     cut_ok = is_downset(n, edges, C) and maximal_frontier(n, edges, C) == [0, 2]

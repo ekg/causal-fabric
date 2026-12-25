@@ -41,7 +41,7 @@ not an intrinsic invariant without declared primitive/resource structure.
 For the source-indexed finite deterministic class with source \(X_s\in[q]^2\),
 each of \(m\) streams emits one \(q\)-ary symbol causally and each stream pair
 recovers \(X_s\) by commitment \(s+D\).  The collision converse gives
-\(m\le(q+1)q^D\).  At equality \(m=(q+1)q^D\), every inequality in the
+\(m\le(q+1)q^D\).  At the equality-attaining prime-power points \(m=(q+1)q^D\) (the upper bound holds for all q; for q=6,D=0 it is not attained), every inequality in the
 converse is saturated: each stream's length-\((D+1)\) output word is uniform
 over \(q^{D+1}\) words, and every pair of continuations with different first
 source commitment collides on exactly one stream.  The memory theorem then shows
@@ -95,7 +95,9 @@ and Python source-alignment checks provide the audited operational bridge.
 ## 5. Formalization and status
 
 Round-25 Lean modules define the operational state/encoder model, prove the
-D=1 saturation-to-state memory lower bound, mirror/prove actual Cadence
+operational collision recurrence, saturation equality, pair-decoder bridge and
+all-D memory lower bound from endpoint decoders (`CausalOperationalCollision.lean`)
+in the fixed step/out model, mirror/prove actual Cadence
 step/run and event-chain refinement properties, and state causal-network trace
 invariants.  Round-24 Lean modules retain the all-D collision upper bound,
 projective cardinality and causal inverse identity; the all-D operational

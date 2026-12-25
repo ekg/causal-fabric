@@ -4,7 +4,7 @@ import argparse,csv,json,re,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; PROJ=ROOT/'proofs/lean_mathlib'
 LIB=PROJ/'NecessaryOrganizationMathlib/Round25'; META=PROJ/'round25_metadata'
-EXPECTED=['CausalOperational','CausalOperationalGeneral','CausalCadenceOperational','CausalNetworkTrace']
+EXPECTED=['CausalOperational','CausalOperationalGeneral','CausalOperationalCollision','CausalCadenceOperational','CausalNetworkTrace']
 ALLOWED={'propext','Classical.choice','Quot.sound'}; FORBIDDEN=['sorry','admit','native_decide','unsafe','axiom']
 def strip_comments(t):
  t=re.sub(r'/-.*?-/','',t,flags=re.S); return re.sub(r'--[^\n]*','',t)
@@ -65,6 +65,10 @@ def check():
   'NecessaryOrganizationMathlib.Round25.CausalNetworkTrace.independent_trace_commutation':['.Perm','[a, b]','[b, a]'],
   'NecessaryOrganizationMathlib.Round25.CausalNetworkTrace.charged_order_alphabet_card':['Fintype.card','q * q * k'],
   'NecessaryOrganizationMathlib.Round25.CausalNetworkTrace.cut_residual_state_injective':['CutResidualCompatible','Function.Injective'],
+  'NecessaryOrganizationMathlib.Round25.CausalOperationalCollision.collision_recurrence':['Decodes','C enc (D + 1)','avgE'],
+  'NecessaryOrganizationMathlib.Round25.CausalOperationalCollision.stream_bound':['m ≤','(q + 1) * q ^ D'],
+  'NecessaryOrganizationMathlib.Round25.CausalOperationalCollision.saturation_of_stream_equality':['SaturatedD','Decodes','(q + 1) * q ^ D'],
+  'NecessaryOrganizationMathlib.Round25.CausalOperationalCollision.operational_memory_lower_bound':['q ^ (2 * D) ≤ Fintype.card','Decodes','(q + 1) * q ^ D'],
  }
  for th,toks in exp.items():
   blk_start=pout.find(th)

@@ -48,8 +48,8 @@ def commutation_and_refinement():
     def poset_height(n,edges):
         rr=closure(n,edges); best=0
         for r in range(1,n+1):
-            for sub in __import__('itertools').combinations(range(n),r):
-                if all((sub[i],sub[j]) in rr for i in range(r) for j in range(i+1,r)): best=max(best,r)
+            for p in __import__('itertools').permutations(range(n),r):
+                if all((p[i],p[j]) in rr for i in range(r) for j in range(i+1,r)): best=max(best,r)
         return best
     base_height=poset_height(3,edges); refined_height=poset_height(4,refined_edges)
     preserve=all(((a,b) in reach)==((m[a],m[b]) in rref) for a in range(3) for b in range(3) if a!=b)
@@ -61,11 +61,11 @@ def commutation_and_refinement():
     schedule_orders=set()
     for p in exts: schedule_orders.add(tuple(e for e in p if e in (0,1)))
     return {"ok":same_multiset and len(exts)==2 and reach=={(0,2),(1,2)} and preserve and refined_n!=n
-                  and len(collapsed_traces)==1 and len(schedule_orders)==2,
+                  and len(collapsed_traces)==1 and len(schedule_orders)==2 and refined_height!=base_height,
             "linear_extensions":[list(p) for p in exts],
             "commutation_trace_behavior":sorted(["".join(w) for w in linear_orders]),
             "refinement_preserves_primitive_reach":preserve,
-            "raw_heights":{"base":3,"refined_chain":4},
+            "raw_heights":{"base":base_height,"refined_chain":refined_height},
             "coarse_grained_trace_classes":len(collapsed_traces),
             "concurrent_order_variants":len(schedule_orders),
             "note":"Independent events commute (same causal trace behavior) while raw event count/height changes on refinement; collapsing labels can reduce trace behavior; observing which independent event first adds a separate scheduling bit that must be charged."}

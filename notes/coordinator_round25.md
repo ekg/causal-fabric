@@ -20,3 +20,5 @@ clock-field/channel checks. Open/qualified rows are retained honestly.
 Cadence bridge further extended in wave 5: CausalEvent prefix cuts/frontiers, CausalCommitment contract chain and residual equivalence laws kernel-checked in CausalCadenceOperational, with run/passEvents correspondence and non-vacuous Python cut/residual checks.
 
 Source ledger expanded to 21 records with two additional fetched Myhill-Nerode lecture-note PDFs; cut-residual characterization and Lean state-injectivity theorem added.
+
+End-to-end Lean collision/saturation/decoder/memory theorem added in CausalOperationalCollision.lean (103 total declarations across 5 Round-25 modules); time-homogeneous fixed step/out model is formalized, time-varying remains qualified. Report counts corrected to 21 primary sources and 5 modules/103 declarations.

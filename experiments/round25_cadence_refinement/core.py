@@ -106,9 +106,8 @@ def operational_trace_refinement():
         return tuple(sig)
     sigs=[residual_sig(s) for s in prefix_states]
     state_keys=[tuple(sorted(s.items())) for s in prefix_states]
-    residual_inj=all(prefix_states[i]!=prefix_states[j] or sigs[i]==sigs[j] for i in range(len(sigs)) for j in range(len(sigs)))
+    residual_inj=(len(set(sigs))==len(set(state_keys)))
     residual_distinct_nonempty=all(len(sigs[i])>=1 for i in range(len(sigs)))
-    # distinct prefix states in this execution have distinct pass counts and hence distinct behavioral signature unless same
     residual_classes_seen=len(set(sigs))
     extra_ok=(cut_ok and frontier_antichain and boundary_equivalence and residual_inj and residual_distinct_nonempty
               and n_ev>=2 and len(reach)>0 and len(cuts)>=3 and len(set(state_keys))==len(prefix_states))
@@ -150,16 +149,23 @@ def two_node_flow_refinement():
     for base,L in ((0,len(ea)),(off,len(eb))):
         for i in range(L-1): local_edges.add((base+i,base+i+1))
     # message flow: A's first pass sends to B's first pass; B's second pass sends to A's second pass if exists
-    flows=[]
+    flows=[]; flow_edges=set()
     def add_flow(s,r,msg):
         if s<len(events) and r<len(events):
             flows.append({"msg":msg,"send":s,"recv":r})
-            local_edges.add((s,r))
+            if events[s]["node"]!=events[r]["node"]: flow_edges.add((s,r))
     if len(ea)>=2 and len(eb)>=2:
         add_flow(0,off+1,"AtoB0")
         add_flow(off,1,"BtoA0")
-    # compute reach and verify local pass indices match local chain positions and cross-flows forward
-    reach=set(local_edges); changed=True
+    # compute reach from local + flow edges; check flows cross nodes, are not local-chain edges and cannot reverse
+    local_reach=set(local_edges); ch=True
+    while ch:
+        ch=False; new=set(local_reach)
+        for a,b in local_reach:
+            for c,d in local_reach:
+                if b==c and (a,d) not in new: new.add((a,d)); ch=True
+        local_reach=new
+    reach=set(local_edges|flow_edges); changed=True
     while changed:
         changed=False; new=set(reach)
         for a,b in reach:
@@ -170,7 +176,8 @@ def two_node_flow_refinement():
     for base,L,evs in ((0,len(ea),ea),(off,len(eb),eb)):
         for k in range(L):
             if events[base+k]["local_pass"]!=k: local_ok=False
-    flow_ok=all((f["send"],f["recv"]) in reach for f in flows)
+    flow_ok=(all((f["send"],f["recv"]) in flow_edges and (f["send"],f["recv"]) not in local_reach
+                 and (f["recv"],f["send"]) not in reach for f in flows) and len(flow_edges)==len(flows))
     no_clock=all("time" not in k.lower() and "clock" not in k.lower() for e in events for k in e.keys())
     return {"ok":local_ok and flow_ok and no_clock and len(ea)>=2 and len(eb)>=2 and len(flows)>=1,
             "events":events,"flows":flows,"reach":sorted([list(x) for x in reach]),

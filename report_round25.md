@@ -18,7 +18,7 @@ Delivered five research experiment lanes and one adversarial audit lane:
 - `round25_adversarial_audit`: baseline/manifests, independent recomputations,
   claim/evidence/source scope, manuscript hygiene and discrepancy ledger.
 
-Open frontiers are explicit: all-D operational saturation/collision-recurrence derivation in Lean,
+Open frontiers are explicit: time-varying Lean operational structure and direct cross-toolchain Cadence import,
 suboptimal capacity-memory region, higher-D rigidity/stability, general
 asynchronous capacity without common-source cut and full intrinsic geometry.
 No priority, physical-spacetime, biological or agency claim is made.
@@ -27,9 +27,9 @@ No priority, physical-spacetime, biological or agency claim is made.
 ## Verification snapshot
 
 `REPRO_JOBS=16 bash tools/reproduce.sh --quick` passes with zero failures
-(4,786 pytest tests across 422 files); old Mathlib-free checker 180 probes PASS;
+(4,787 pytest tests across 422 files); old Mathlib-free checker 180 probes PASS;
 Round-24 checkers/manifests PASS; Round-25 `check_all`, `verify_manifests`
-(44 hashes) and Lean checker (4 modules, 38 public declarations, 9 statement-token
+(44 hashes) and Lean checker (5 modules, 103 public declarations, 13 statement-token
 correspondences, allowed axioms only) PASS. The separate Round-25 claim ledger
 includes explicit requirement-status rows R25REQ-01..12; all
 Lean metadata and experiment claims are included; root `claims.tsv`

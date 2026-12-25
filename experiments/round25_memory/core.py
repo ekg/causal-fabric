@@ -129,27 +129,18 @@ def state_construction_check(q,D):
     st=streams(q,D); ok=True; samples=0; trans_ok=True; sufficiency_ok=True
     # (a) state transition/emission table on length-D+1 histories sharing last-D state
     all_cur=[(a,b) for a in range(q) for b in range(q)]
-    longs=list(product(all_cur, repeat=D+1)) if D+1<=2 else None
-    if longs is not None:
-        table={}
-        for hist in longs:
-            state=_state_after(hist,D)
-            if state!=tuple(hist[-D:]) if D>0 else state!=( ):
-                trans_ok=False
-            for cur in all_cur:
-                outs=tuple(_stream_output_at(q,D,stream,list(hist),cur) for stream in st)
-                key=(state,cur)
-                if key in table and table[key]!=outs: sufficiency_ok=False
-                table[key]=outs
-                samples+=1
-    else:
-        # general D: sample deterministic histories via product of first/last symbols
-        for hist in ([((0,0),)*D, ((1%q,1%q),)*D] if q>=2 else [((0,0),)*D]):
-            state=_state_after(hist,D)
-            for cur in all_cur[:2]:
-                out=tuple(_stream_output_at(q,D,stream,list(hist),cur) for stream in st)
-                samples+=1
-                if _state_after(tuple(hist[1:])+(cur,),D)!=((state+(cur,))[-D:] if D>0 else ()): trans_ok=False
+    longs=list(product(all_cur, repeat=D+1))
+    table={}
+    for hist in longs:
+        state=_state_after(hist,D)
+        if D>0 and state!=tuple(hist[-D:]):
+            trans_ok=False
+        for cur in all_cur:
+            outs=tuple(_stream_output_at(q,D,stream,list(hist),cur) for stream in st)
+            key=(state,cur)
+            if key in table and table[key]!=outs: sufficiency_ok=False
+            table[key]=outs
+            samples+=1
     states={(_state_after(h,D)) for h in histories}
     ok=len(states)==q**(2*D) and trans_ok and sufficiency_ok
     return {"ok":ok,"q":q,"D":D,"distinct_histories":len(histories),
@@ -379,14 +370,14 @@ def resource_region_table():
     for q,Ds in ((2,CAPS["resource_D_q2"]),(3,CAPS["resource_D_q3"])):
         for D in Ds:
             S=q**(2*D); M=(q+1)*(q**D); bits=(S-1).bit_length() if S>1 else 0
-            # exact bit count: least b with 2^b >= S, i.e. (S-1).bit_length(); compare exact integer power
-            required_bits=(S-1).bit_length() if S>1 else 0
+            bits=(S-1).bit_length() if S>1 else 0
+            bit_bound_ok=(bits==0 and S==1) or (bits>0 and (2**(bits-1) < S <= 2**bits))
             rows.append({"q":q,"D":D,"S_min_claimed":S,"M_max":M,
-                         "info_bits_states":bits,"required_bits_ceiling":required_bits,
+                         "info_bits_states":bits,
                          "M_equals_(q+1)_sqrtS": (q+1)*math.isqrt(S)==M,
-                         "bits_formula_matches":bits==required_bits,
+                         "bit_bound_ok":bit_bound_ok,
                          "binary_bits_equals_2D": bits==2*D if q==2 else None,
-                         "ok":(q+1)*math.isqrt(S)==M and bits==required_bits})
+                         "ok":(q+1)*math.isqrt(S)==M and bit_bound_ok})
     return {"ok":all(r["ok"] for r in rows),"rows":rows,
             "note":"At maximum-capacity operating points S_min=q^(2D), M=(q+1)q^D, M=(q+1)sqrt(S_min)."}
 

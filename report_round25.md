@@ -23,3 +23,16 @@ Open frontiers are explicit: all-D operational saturation derivation in Lean,
 suboptimal capacity-memory region, higher-D rigidity/stability, general
 asynchronous capacity without common-source cut and full intrinsic geometry.
 No priority, physical-spacetime, biological or agency claim is made.
+
+
+## Verification snapshot
+
+`REPRO_JOBS=16 bash tools/reproduce.sh --quick` passes with zero failures
+(4,784 pytest tests across 422 files); old Mathlib-free checker 180 probes PASS;
+Round-24 checkers/manifests PASS; Round-25 `check_all`, `verify_manifests`
+(44 hashes) and Lean checker (3 modules, 15 public theorems, 5 statement-token
+correspondences, allowed axioms only) PASS. The separate Round-25 claim ledger
+has 27 rows (24 experiment claims + 3 Lean metadata claims); root `claims.tsv`
+remains byte-identical to `e45ff97` (5,655 rows). Only test-runner discovery
+tooling (`tools/run_tests_parallel.py`) differs from the baseline; no historical
+Round 1-24 artifact is modified.

@@ -1,100 +1,65 @@
 ## Review
 
-### Verified genuine
+Fresh independent audit of Round 26 at clean pushed commit `82d63f9d9681c5769234243eca2689df9cfdae48` (static inspection only; no files modified, no shell/git run). I re-verified all 10 previously-rejected items against the actual code/results/manuscripts.
 
-- **Baseline / vacuity correction**
-  - `Round25/CausalTimeVarying.lean` still contains the original finite-state `PhasedCausalEncoder` with `phase : State → Nat`, `phase_init`, and `phase_step` (`Round25/CausalTimeVarying.lean:30-35`). The Round-26 checker and reconcile lane enforce byte equality against `d025a7b` (`tools/check_round26_lean.py:73-80`, `tools/check_round26_all.py:47-56`, `experiments/round26_reconcile/core.py:31-46`), and stored results record preservation.
-  - `phasedCausalEncoder_impossible` (`Round26/CausalTimeVaryingRemediation.lean:32`) is a sound finite max-phase contradiction; it correctly requires `0 < q` because for `q = 0` the input type is empty and the structure is inhabitant. `historical_phased_memory_lower_bound_vacuous` (`:53`) records the retraction.
-  - `Round25.CausalTimeVarying.phased_memory_lower_bound`, `phase_slice_le_total`, and `Round25.CausalNetworkTradeoff.phased_resource_tradeoff` are indeed vacuous, and the listed three are accurate.
-  - Baseline diff allowlists are additive Round-26 material plus the disclosed `tools/run_tests_parallel.py` change (`experiments/round26_reconcile/core.py:10-15`, `experiments/round26_adversarial_audit/core.py:35-43`).
+### Verified genuine (prior 10 items)
 
-- **Nonvacuity / replacement model**
-  - `ReachableSliceEncoder` (`Round26/CausalTimeVaryingRemediation.lean:61-71`) removes global finiteness while requiring per-phase `Fintype` slices.
-  - `trivialSliceEncoder_inhabited` (`:75`), `unitSaturatedEncoder_saturated` (`:375,:396`, binary D=0), `phaseLift` / `phaseLift_saturated`, `binaryD1ProjectiveSlice` (`:471`), and `binaryD1ProjectiveSlice_memory_bound` (`:483`) provide genuine inhabited/saturated witnesses and an exact D=1 instance.
-  - I checked the induction in `rs_hist_injection_aux` and `reachableSlice_memory_lower_bound` (`:319`): the `k = D - n` tail extension, exact-one prefix/suffix decomposition, and output-surjectivity contradiction at `sf` are sound. `RSSaturatedD` is nonvacuous (D=0 and D=1 witnesses; D≥2 obtainable from the projective lift). No hidden contradiction found.
+- **1 — Affected-claims ledger.** `experiments/round26_reconcile/affected_claims.tsv` has 13 rows covering R25MEM-02/17, R25REQ-04/06/09, MM-R25-04/05/06, theorem-map `RM25-MAP-MM06`, two manuscript passages, and the two Round-25 Lean files; `notes/round26_affected_claims_classification.md` exists and lists the five vacuous declarations (`phase_applyList`, `phase_after_ofFn`, `phased_memory_lower_bound`, `phase_slice_le_total`, `phased_resource_tradeoff`) at lines 20-24. `reconcile/core.py:affected_claims_classification` checks the 8 required IDs + note presence; `vacuity_remediation_check` lists the same five. I confirmed via grep that those five are exactly the Round-25 declarations quantified over `PhasedCausalEncoder` (plus the structure itself). Preservation is enforced by `reconcile/core.py:10-17` and `adversarial/core.py:33-40` (Round-25 paths are not in the additive allowlist); stored `baseline_and_history.ok=true`. No Round-25 history rewrite found.
+- **2 — Nonvacuity audit.** `experiments/round26_reconcile/nonvacuity_audit.py` scans 46 modules, flags only `PhasedCausalEncoder`, and runs negative/variant checks (finite `range(4)^4` phase/successor enumeration, historical hash via `git show`, no Round-26 redefinition, saturation-necessity drop-a-stream). I independently checked the other Nat-valued structures (`CommitmentContract`, `CadenceNodeModel`, `Layering`, `PriorityUniverse`, `DagShape`, `TimeSliceEncoder`) — none is a finite-state + strictly-increasing-phase vacuity (they have unrestricted state, satisfy well-founded ranks, or are genuinely finite slice families). `test_round26_nonvacuity.py` + stored artifact consistent.
+- **3 — Prefix proof + OA/nested.** `Round26/CausalPrefixDesigns.lean:prefix_count_law` is a sound finite double-counting proof (`sum_s |{c:full s c}| = |C|` via an explicit sigma/card bijection, then `|agree|*m=m*k`); `prefix_collision_law` instantiates `m=q^k`, `|C|=q^(2k)`. Deep OA check (`deep.py:35-50`) genuinely verifies all pair balances for OA(4,3,2,2) and OA(9,4,3,2); nested check (`deep.py:51-80`) verifies 8 representative chains with exact sizes (exhaustive `prefix_law_check` in `core.py` backs the full sweep).
+- **4 — Transition-graph structure.** `deep.py:82-153` genuinely builds central-groupoid operation and `(x*y)*(y*z)=y` for B(Q,2) Q=2,3,4, shows `L == A2` (line-digraph of B(Q,1) equals de Bruijn D=2) and `L^2=J_{Q^2}`, and confirms all 12 N=4 binary `A^2=J` solutions are central groupoids. Prior-art references and bounded-N caveats present.
+- **5 — Stability/nonlinear (mostly).** Frontier, per-stream collision sums (D=1), and the S=2/M=5→S=4/M=6 jump are recomputed (`deep.py:157-198`; stored `min_states_M5=2, min_states_M6=4, memory_doubled=true`). q=2 balanced functions all affine verified (`deep.py:200-217`; 6 functions, 8 max families). q=3 280 partitions counted; non-affine GF(4) permutation correctly shown non-affine; phase-varying q=3,D=1 pair decoding recomputed. **But see Finding A (q=3 non-affine classification is broken).**
+- **6 — Actual Cadence network.** `deep.py:distributed_cadence_network_check` builds the DAG from `round25_cadence_refinement.core.two_node_flow_refinement()` (the actual Round-25 mirrored step/run two-node traces): 8 events, 2 payload flows. Computes linear extensions (40), commutation class via adjacent incomparable swaps (1), 256 downsets with frontier antichain check, 25 boundary states, interval path decomposition `decomposed==all_paths==40`, refinement splitting event 0 preserving primitive reachability with height 4→5, and send→recv distances `[1,1]`. The 16-class/4-bit residual bound is a constant here (`deep.py:411`) but is independently computed in `core.py:causal_interval_transfer_check`.
+- **7 — Recoding hierarchy.** `deep.py:466-475` computes fixed-state conjugacy (fails), global-I/O relabeling (fails), state-dependent input-edge (bijection), causal-invertible recoding, contextual distinction (zero-input trajectories). All levels are present (minor naming note in P2).
+- **8 — Machine library.** `data/machine_library.json` has 9 entries with exact state/stream/resource labels; `deep.py:machine_library_check` validates required ids and exact values plus sha256. Manifest source hash present.
+- **9 — Manuscripts.** Both round-26 manuscripts are genuinely expanded with definitions, theorem/proof sketches, tables, scope/limitations (e.g., rigidity §6-8, inverse §6-9), not mere summaries. **One numerical overclaim remains (Finding A).**
+- **10 — Adversarial recomputations.** `adversarial/core.py:60-155` is no longer tautological: `hist_images` computed from `step_d1`, prefix K1 directly enumerated, 24-permutation non-conjugacy, N=4 count 12, and S=2/M=5 recomputed from lag depths with `dec_ok`. **No fresh audit artifact at the final commit exists yet (Finding B).**
 
-- **Rigidity / recoding**
-  - `CausalRigidity.allState_hist_bijection` (`Round26/CausalRigidity.lean:20`), `pathCard_eq_one` (`:47`), `pathCard_succ`, `transitionMatrix_pow_eq_pathCard`, `transitionMatrix_pow_eq_one` (`:177`), and `transitionMatrix_row_sum` (`:202`) are logically sound; the hypotheses include `Decodes`, stream count, and exact `q^(2D)` state cardinality, and are satisfiable by the Round-25 projective encoder.
-  - `CausalRecoding.cumulative_not_fixed_input_conjugate` (`Round26/CausalRecoding.lean:39`) correctly proves the impossibility: fixing input `zeroPair` forces `φ s = zeroPair` for every `s`, contradicting `φ` injective and `onePair ≠ zeroPair`.
-  - The lab’s cumulative D=1,2 checks (`experiments/round26_lab/core.py:169-245`) genuinely enumerate fixed-state pair decoders, `A^D=J`, all 24 state permutations, and synchronization; stored D=1/D=2 counts (`60/960`, `1056/67584`) are consistent.
+### Findings
 
-- **Prefix, transition classification, resource, sources**
-  - `prefix_law_check` (`experiments/round26_lab/core.py:307-350`) matches the Round-25 projective `outVal` formula and uses both nonzero-difference sweeps and exhaustive small-grid prefix pairs; the measured `q^(D+1-r)` counts are genuine.
-  - The binary `A^2=J_N` enumeration (`:353-378`) is exhaustive for N=2,3,4; the stored N=4 representative is indeed isomorphic to the binary order-2 de Bruijn graph.
-  - The resource frontier and `S=2, M=5` refutation (`:380-410`; `25 > 18`) are exact under the declared projective-subfamily profile formula.
-  - Source validation (`experiments/round26_sources/core.py:17-31`) is a genuine SHA/size/quote/title check over 29 records, including the three new Round-26 PDFs. Novelty verdicts are conservatively scoped with no priority claim.
+- **Finding A — P1: q=3 non-affine "verification" is unsound and both manuscripts state a false exact count.**
+  - Location: `experiments/round26_lab/deep.py:220,234-238,250-253`; consequences in `manuscript_round26_rigidity.md:152-153` and `manuscript_round26_inverse.md:178-179`.
+  - Evidence: `Ps` is built over `states=list(range(9))` (line 220), but `affine_parts` is built by grouping `(x,y)` pairs from `product(range(3),repeat=2)` (lines 234-238). Therefore `Ps[i] not in affine_parts` (line 250) is **always true** (int-partition vs pair-partition never equal), so `nonlin_max = len(maxcl) = 840` and `nonlinear_extremizer_exists = nonlin_max>0` is vacuous — it never distinguishes affine from non-affine. This is a real contradiction, not just a weaker test: the four affine partitions `{(a,b)∈{(1,0),(0,1),(1,1),(1,2)}}` are pairwise orthogonal over `F_3^2`, so they form a maximum family of size 4 that contains **no** non-affine partition. Hence the stored/manuscripted claim "840 families containing a non-affine partition" / "all 840 containing a non-affine partition" (`manuscript_round26_inverse.md:179`) is false; the true count is 839 (≤839), and the affine family is a counterexample to "all 840".
+  - Smallest fix: build `affine_parts` over the same index space (`idx = 3*x + y`), recompute (`nonlin_max` should drop to 839), update manuscript counts to 839 (or state "at least one; all except the affine family"), and make `test_round26_assertions.py` assert the corrected count (`nonlin_max < len(maxcl)` and `nonlin_max == 839`).
 
-### Concrete bugs / risks (file/line)
+- **Finding B — P1 (deliverable truthfulness): report claims a fresh/post-remediation audit is recorded and references a non-existent file.**
+  - Location: `report_round26.md:46`; `notes/coordinator_round26.md:23,26`.
+  - Evidence: `report_round26.md:46` says "An initial fresh reviewer audit is preserved in `notes/independent_round26_audit_v1.md`" — that file does not exist (`find` returns only `notes/independent_round26_audit.md`). It also says "the post-remediation independent audit of the final commit is recorded in `notes/independent_round26_audit.md`", but that file is the earlier audit (self-referencing commit `5d1ce62` at line 29) plus a `## Coordinator remediation ...` addendum — it is not a fresh audit of `82d63f9`. `coordinator_round26.md:26` similarly asserts "fresh independent reviewer audit recorded". As of `82d63f9` this is not true.
+  - Smallest fix: the supervisor must record **this** fresh audit in the delivered tree (e.g., append it to `notes/independent_round26_audit.md` or add a new dated file) and correct/remove the `independent_round26_audit_v1.md` reference, then re-run the manifest/checkers. (This audit itself has no write access by instruction.)
 
-- **P1 — missing claimed deliverable/evidence.** `notes/independent_round26_audit.md` does not exist at commit `5d1ce62`, yet it is cited as evidence by `claims_round26.tsv:27` (R26REQ-09) and is claimed recorded in `report_round26.md:46-47`, `notes/coordinator_round26.md:23,26`, and `experiments/round26_adversarial_audit/notes.md:9`. Smallest fix: add the independent audit note to the delivered tree or remove/downgrade the references and claims.
-
-- **P2 — affected Round-25 declaration list is incomplete.** `Round25.CausalTimeVarying.phase_applyList` (`Round25/CausalTimeVarying.lean:37`) and `phase_after_ofFn` (`:46`) are also quantified over `e : PhasedCausalEncoder q m` and therefore vacuous, but `experiments/round26_reconcile/core.py:105-108` and `experiments/round26_lab/core.py:546-548` list only three declarations. `experiments/round26_reconcile/notes.md:8-9` says “All Round-25 declarations depending on that empty structure are explicitly listed,” which is inaccurate. Fix: list the two helper lemmas or qualify the list as principal theorem declarations.
-
-- **P2 — causal-interval transfer check is tautological/non-compositional.** In `experiments/round26_lab/core.py:439-442`, for D=2 `H` is defined as `q ** (2 * D)`, then `composition_ok` is `H == q ** (4 * 1 * (D // 2)) or H > 0` and `ok` is `H == q ** (2 * D)` — always true and no transfer composition is performed. For D=1 (`:424-429`) the matrix is hard-coded as all ones and only its trivial square `N·J` is checked. This only weakly supports R26REQ-07/R26LAB-06’s “compose by matrix multiplication” claim. Fix: construct two nontrivial finite interval transfer matrices from explicit boundary histories and multiply, or scope the claim to the trivial D=1 adjacency identity.
-
-- **P2 — geometry profile check is largely hard-coded/tautological.** `interval_volume` (`experiments/round26_lab/core.py:570-572`) ignores `edges` and just returns cut-index gaps; `representation_ambiguous` is hard-coded `True` (`:588`), and residual growth is the literal formula `2**(2*D)` (`:583`). The height computation (`:561-568`) genuinely gives diamond 3 vs refined chain 4, but interval volume and “same boundary interaction” are not derived from shared poset/boundary structure. Fix: compute interval volumes from the poset/edges or narrow the claim to height.
-
-- **P2 — inverse-reconstruction rows contain hard-coded conclusions.** `experiments/round26_lab/core.py:489-500` marks `state_count` and `causal_dependency_order` determined/undefined with `"ok": True`; the causal-dependency row is an untested assertion, and “transition incidence matrix A forced” is only verified for D=1 binary where `A=J_4` (the Lean theorem proves only `A^D=J`, not uniqueness of A for general D). Fix: mark the qualitative row as note-only and state the D=1/scoped uniqueness qualification explicitly.
-
-- **P2 — adversarial recomputation contains tautological checks.** `experiments/round26_adversarial_audit/core.py:61`: `hist_ok = all(len({x for x in states}) == 4 for s in states)` ignores `s` and the history map; `:84` checks `shift(s, cum(s,x)) == cum(s,x)`, trivially true because `shift` ignores its state argument; `:124` hard-codes `25 > 18` instead of recomputing `S`/`M`. Claim R26ADV-02’s “bijective history map” and exact `S=2/M=5` recomputation are therefore not actually supplied by this lane (though supported elsewhere). Fix: compute shift-history images and cardinality, compute the memory profile from the subset, and test the state-dependent relabeling including bijectivity.
-
-- **P2 — unsupported “single-stream memory discontinuity” phrase.** `experiments/round26_lab/claims.tsv:6` / `claims_round26.tsv:9` (R26LAB-05) say the single-stream memory discontinuity “is recorded,” but `resource_counterexample` results contain only frontiers/violation booleans and no discontinuity computation or label. Fix: remove the phrase or record the frontier jump explicitly (e.g., S=2,M=5 → S=4,M=6 requiring doubling memory to add one stream).
-
-- **P2 — manuscript overstates Lean formalization.** `manuscript_round26_rigidity.md:39-41` says zero-one entries, column sums, `P^D=(1/N)J`, and the `(N-1)`-dimensional nilpotent subspace “are formalized in `Round26/CausalRigidity.lean`”; `CausalRigidity` only formalizes the all-state bijection, exact path counts, `A^D=J`, and row sums. The additional properties are true (and checked for canonical projective grids in the lab), but not Lean-formalized there. Fix: soften the sentence or add the Lean theorems.
-
-- **P2 — novelty-matrix links are boilerplate.** Every row of the 8-row matrix receives the same three URLs and the same `support_scope` string (`experiments/round26_sources/core.py:53-54`), including rows on Lean vacuity and causal intervals. The caveats/no-priority language are genuinely conservative, but “prior-art links” are not topic-specific. Fix: attach topic-relevant source URLs/IDs per row or call them generic corpus links.
-
-- **P2 — bounded synchronization check vs universal wording.** `experiments/round26_lab/core.py:235-236` only exhausts words of length ≤4, while R26LAB-02 states cumulative recoding “is not synchronizing” without a bound (true mathematically because it is a translation, but not proven by the finite sweep). Also `prefix_counts_projective` (`:250-306`) is dead code with a no-op loop; remove or wire it in.
-
-### Contract assessment
-
-- **baseline-vacuity:** substantively met; main declarations and preservation checks are genuine (only declaration list completeness caveat).
-- **nonvacuity:** substantively met; inhabited finite-slice model, D=0/D=1 saturated examples, and sound slice lower bound.
-- **rigidity-recoding:** substantively met at the Lean/operational level (minor manuscript formalization overclaim).
-- **prefix-designs:** substantively met, scoped to projective grids with explicit caveats.
-- **transition classification:** substantively met for bounded N=2,3,4 with prior-art caveats; no larger-N overclaim.
-- **stability-resource:** partially met; exact projective frontier/counterexample genuine, but “near-optimal stability” and “single-stream memory discontinuity” are not actually evidenced.
-- **distributed-geometry:** weakly met; D=2 transfer test is tautological and interval volume is edge-independent; only poset height comparison is genuine.
-- **inverse reconstruction:** partially met; Lean first levels and D=1 conjugacy/residual checks are real, but several hierarchy rows are hard-coded assertions.
-- **lab/sources/audit:** partially met; most exact lab checks and 29-source validation are genuine, novelty links are generic, and adversarial recomputation has tautological subchecks.
-- **deliverables:** mostly present, but the cited independent audit note is missing at this commit.
+- **Finding C — P2: remaining asserted constants / minor dead code (report-only).**
+  - `deep.py:197` near rows have `'ok': True` unconditionally (frontier/jump verified elsewhere in `core.py:resource_counterexample_check`, but not asserted here); `deep.py:151` `'isomorphism_orbits':1`, `deep.py:215` `'max_family_size':3`, `deep.py:411` `residual_classes=16`, `deep.py:271` `pair_decoding_preserved`/`saturation_preserved` are hard-coded rather than computed. Most are cross-checked elsewhere; recommend computing or marking as asserted.
+  - `deep.py:445-448` and `adversarial/core.py:97-102`: the `shift(s,cum(s,x))==cum(s,x)` sub-condition is trivially true because `shift` ignores state; only the bijectivity check is meaningful.
+  - "seven-level" (`deep.py` note; claim R26LAB-14; `manuscript_round26_rigidity.md` table has 7 rows) vs `deep.py:466-475` returning 6 rows (bounded-memory and resource-profile merged). Harmonize naming.
+  - Dead code: `adversarial/core.py:106-109` `proj_outs` stub (`pass`); `deep.py:361` `mid={... for s in []}`; `deep.py:3-9` inline `__import__('itertools')`.
+  - `deep.py:250-253` DFS truncates at clique size 4 and `max_family_size`/`max_family` are assumed (true by the OA/Bush bound and F2^2 directions), not proven; acceptable but note it.
 
 ### Mandatory blockers
 
-- **Yes — one claims/deliverable blocker:** the missing `notes/independent_round26_audit.md` cited by R26REQ-09 and declared recorded in the report/coordinator/audit notes. Add the note (or correct the claims/report) before treating the delivered claim ledger as complete.
-- **No Lean/mathematical blockers:** the vacuity impossibility, replacement model, nonvacuity witnesses, memory lower bound, rigidity theorems, and nonconjugacy theorem are sound. The tautological/overstated lab and geometry items are P2 evidence-quality issues rather than mathematical contradictions.
+- **Yes — one substantive code/claim fix (Finding A):** the q=3 non-affine classification is broken (always-true test) and both manuscripts assert a false exact count (840 vs 839, "all 840 containing a non-affine partition"). Small local fix; re-run builds and update the manuscript/claim numbers.
+- **Also required before merge (Finding B):** record this fresh audit at the final commit and correct the false `independent_round26_audit_v1.md` reference and the "post-remediation audit recorded" statement. (Expected supervisor action; no Lean/mathematical blocker.)
 
-Recommended verification commands (not run here; no shell available): `python3 tools/check_round26_all.py`, `python3 tools/verify_round26_manifests.py`, `python3 tools/check_round26_lean.py`, `python3 -m pytest -q round26_tests`.
+### Recommended verification commands (not run here; no shell available)
 
-**Verdict: BLOCK for claims/deliverables as committed (missing independent audit artifact); mathematical/Lean core is OK with P2 notes.**
+- `python3 -m pytest -q round26_tests` (contract rebuild, assertions, nonvacuity)
+- `python3 tools/check_round26_all.py`, `python3 tools/verify_round26_manifests.py`, `python3 tools/check_round26_lean.py`
+- Targeted: re-run `experiments.round26_lab.run_all` after fixing `deep.py:234-250` and confirm `balanced_partition_q3.max_families_with_nonaffine == 839` and `< max_family_count`.
 
-## Coordinator remediation after fresh Round-26 audit
+**Merge verdict: BLOCK (small, localized corrections required: Finding A code/count fix, and Finding B audit recording/report correction). The Lean/prefix/vacuity/remediation/nonvacuity/Cadence/machine-library core is otherwise sound and the prior 9 of 10 concerns are substantively addressed.**
 
-The fresh audit found one claims/deliverable blocker (missing audit note; now
-added here) and P2 evidence-quality/wording issues; all were addressed:
-- Affected Round-25 declaration list expanded to five declarations including
-  helper lemmas `phase_applyList` and `phase_afterOfn`.
-- Causal-interval check replaced by explicit nontrivial D=2 q=2 16-state
-  matrix composition to J_16 plus explicit tensor composition for two
-  independent D=1 chains; geometry height/interior sets now computed from
-  poset edge closures, removing hard-coded interval-volume/ambiguity flags.
-- Inverse reconstruction rows computed/qualified: state count and D=1 binary
-  incidence matrix computed, general A^D=J Lean scope stated, causal
-  dependency row explicitly note-only; hard-coded `"ok":True` removed where
-  evidence is qualitative.
-- Adversarial recomputations now compute explicit history images, bijective
-  state-dependent input relabeling, and S=2/M=5 profile/inequality from lag
-  depths instead of literal constants.
-- Single-stream discontinuity wording upgraded to explicit frontier jump
-  S=2,M=5 -> S=4,M=6; synchronization claim qualified with verified translation
-  action on words up to length 4 (and algebraic translation form) rather than
-  treating the bounded sweep as universal proof.
-- Manuscript formalization overclaim softened: Lean proves all-state
-  bijection, pathCard, A^D=J and row sums; zero-one/column/P^D/nilpotent
-  consequences are exact-lab verified and analytical consequences, not claimed
-  as separate Lean theorems.
-- Novelty matrix links are now per-row topic/corpus/generic-context labels
-  rather than identical boilerplate URLs.
-- Dead `prefix_counts_projective` code removed.
-- Re-ran all Round-26 lane builders, checkers, manifests, source validation and
-  tests; results updated under the final verification commit.
+## Coordinator remediation after final audit at 82d63f9
+
+Finding A (q=3 non-affine classification): fixed the affine partition index-space
+mismatch in `deep.py` (affine blocks now use `3*x+y` matching the 280-partition
+index space), recomputed exact counts: 840 maximum families, 4 affine
+partitions, exactly 1 all-affine maximum family, 839 max families containing a
+non-affine partition; tests and both manuscripts updated from false 840/none to
+this exact classification. Finding B (audit artifact): this fresh audit of
+82d63f9 is now recorded here and old 5d1ce62 audit preserved as
+`notes/independent_round26_audit_v1.md`; report/coordinator references corrected.
+Finding C: hard-coded q2/q3 max-family and relabel checks now computed; GF(4)
+nonlinear relabel uses exact field arithmetic; dead stub/dead mid code removed;
+recoding hierarchy returns seven explicit levels (bounded-memory and resource
+profile split); distributed residual classes computed from single-chain count.
+All Round-26 lanes/checkers/tests and final quick verification rerun after the
+fix.

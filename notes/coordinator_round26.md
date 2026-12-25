@@ -23,6 +23,6 @@ Key outcomes:
 - Independent freshest audit is recorded in `notes/independent_round26_audit.md`
   after the final clean commit; all current checks and quick verification pass.
 
-Final Round-26 verification snapshot: quick suite 4,796 tests/425 files; Round-26 checkers PASS (29 hashes, 30 claims, 3 Lean modules/34 declarations/10 statement correspondences); root claims preserved from d025a7b; fresh independent reviewer audit recorded in notes/independent_round26_audit.md.
+Final Round-26 verification snapshot: quick suite 4,796 tests/425 files; Round-26 checkers PASS (29 hashes, 30 claims, 3 Lean modules/34 declarations/10 statement correspondences); root claims preserved from d025a7b; fresh independent reviewer audit recorded in notes/independent_round26_audit.md (initial 5d1ce62 audit preserved as v1).
 
 Round-26 deeper remediation: affected claims/manuscript/theorem-map classification ledger, standing nonvacuity audit across all Lean modules with negative tests, exact-hypothesis prefix double-counting Lean theorem plus OA/nested-design analysis, central-groupoid/line-digraph transition structure, near-optimal/nonlinear search, actual-Cadence two-node causal DAG interval/transfer audit, full recoding hierarchy, machine library, and substantially expanded manuscripts were added. Final counts: 33 manifest hashes, 39-claim union, 4 Lean modules/36 declarations/12 statement correspondences, 4,800 quick tests/426 files.

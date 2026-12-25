@@ -175,8 +175,7 @@ For the projective subfamily at q=2,D=1 the Pareto frontier is
 `{(1,3),(2,5),(4,9),(8,10),(16,12)}`.  The single-stream jump `S=2,M=5` to
 `S=4,M=6` shows memory doubling for one additional stream.  Exhaustive q=2
 balanced memoryless functions are all affine with max family 3; q=3 gives 280
-balanced partitions, 4 affine partitions and 840 max orthogonal families of
-size 4, all 840 containing a non-affine partition.  This confirms nonlinear
+balanced partitions, 4 affine partitions and 840 max orthogonal families of size 4; one is the all-affine projective family and 839 contain a non-affine partition.  This confirms nonlinear
 extremizers exist at q=3 D=0 while keeping all claims bounded and exact.
 
 ## 9. Operational semantics, nonvacuity and research frontier

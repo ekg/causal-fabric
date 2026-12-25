@@ -88,8 +88,8 @@ def independent_recomputations():
   imgs=set()
   for x in states:
    xp=cum(s,x)
-   if shift(s,xp)!=cum(s,x): state_dep_ok=False
    imgs.add(xp)
+  if imgs != set(states): state_dep_ok=False
   if len(imgs)!=4: state_dep_ok=False
  # 4: binary N=4 A^2=J enumeration
  sols=0
@@ -103,10 +103,6 @@ def independent_recomputations():
  # first polynomials a degree<=1: 4 streams; second b degree0: 2 streams.
  # subset with max B-lag=1 (first only) and one second b0=0? shared state q^(dA+dB)=2
  # choose all 4 first + second b=0? state q^(1+0)=2, streams=5, check pair decoding delay<=1 by exhaustive words.
- def proj_outs(stream,x,y): # stream poly tuple type, current pair x, previous pair y (source seq two)
-  typ,c,prevB,prevA=stream
-  # use zero prior for first symbol/window? use full word output over x then y zero prior
-  pass
  def out_word(stream, seq):
   typ,c=stream; A=[0,0]+[z[0] for z in seq]; B=[0,0]+[z[1] for z in seq]; off=2; out=[]
   for t in range(2):

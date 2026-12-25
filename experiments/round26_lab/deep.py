@@ -2,7 +2,7 @@
 stability/nonlinear search, causal Cadence intervals, recoding hierarchy and
 machine library. Exact integer/Fraction arithmetic only."""
 from __future__ import annotations
-from itertools import product, permutations
+from itertools import product, permutations, combinations
 from fractions import Fraction
 import json, math, hashlib
 from pathlib import Path
@@ -12,6 +12,7 @@ ROOT=Path(__file__).resolve().parents[2]
 def pairs(q): return [(a,b) for a in range(q) for b in range(q)]
 def all_states(q,D): return list(product(pairs(q), repeat=D))
 def shift_step(s,x,D): return (tuple(s)+(x,))[-D:] if D>0 else ()
+def pair_xor(x,y): return (x[0]^y[0], x[1]^y[1])
 def mat_mul(A,B):
  n=len(A); m=len(B); p=len(B[0]) if B else 0
  return [[sum(A[i][k]*B[k][j] for k in range(m)) for j in range(p)] for i in range(n)]
@@ -212,9 +213,22 @@ def stability_nonlinear_search_check():
     for c in range(2):
      if all(f[2*x+y]==(a*x+b*y+c)%2 for x in range(2) for y in range(2)): aff=True
   is_affine.append(aff)
- q2_nonlin={'balanced_functions':len(funcs),'max_family_size':3,'max_families_count':len(maxfam),
-            'all_balanced_affine':all(is_affine),'nonlinear_max_family_exists':any(not all(is_affine[i] for i in ids) for ids in maxfam),
-            'ok':len(funcs)==6 and all(is_affine)}
+ # exact max clique over balanced q2 functions
+ q2_adj=[0]*len(funcs)
+ for i in range(len(funcs)):
+  for j in range(i+1,len(funcs)):
+   if orth(funcs[i],funcs[j]): q2_adj[i]|=1<<j; q2_adj[j]|=1<<i
+ def _mc(P,size):
+  best=size
+  while P:
+   v=(P&-P).bit_length()-1; P&=~(1<<v)
+   best=max(best,_mc(P&q2_adj[v],size+1))
+  return best
+ q2_mc=_mc((1<<len(funcs))-1,0)
+ q2_max3=[ids for mask in range(1,1<<len(funcs)) if mask.bit_count()==3 for ids in [[i for i in range(len(funcs)) if mask>>i&1]] if all(orth(funcs[i],funcs[j]) for i in ids for j in ids if i<j)]
+ q2_nonlin={'balanced_functions':len(funcs),'max_family_size':q2_mc,'max_families_count':len(q2_max3),
+            'all_balanced_affine':all(is_affine),'nonlinear_max_family_exists':any(not all(is_affine[i] for i in ids) for ids in q2_max3),
+            'ok':len(funcs)==6 and all(is_affine) and q2_mc==3}
  # q=3 balanced partitions: max clique and count, affine vs non-affine families
  parts=set()
  states=list(range(9))
@@ -234,23 +248,27 @@ def stability_nonlinear_search_check():
  affine_parts=set()
  for a,b in [(1,0),(1,1),(1,2),(0,1)]:
   blocks={}
-  for x,y in product(range(3),repeat=2): blocks.setdefault((a*x+b*y)%3,set()).add((x,y))
+  for x,y in product(range(3),repeat=2): blocks.setdefault((a*x+b*y)%3,set()).add(3*x+y)
   affine_parts.add(tuple(sorted(tuple(sorted(b)) for b in blocks.values())))
  adj=[0]*n
  for i in range(n):
   for j in range(i+1,n):
    if orthP(Ps[i],Ps[j]): adj[i]|=1<<j; adj[j]|=1<<i
- maxcl=[]
- def dfs(P,cur):
-  if len(cur)==4: maxcl.append(tuple(cur)); return
+ maxcl=[]; cliques_by_size={k:[] for k in range(1,6)}
+ def dfs_clique(P,cur):
+  if len(cur)>=1: cliques_by_size[len(cur)].append(tuple(cur))
+  if len(cur)==5: return
   while P:
    v=(P&-P).bit_length()-1; P&=~(1<<v)
-   dfs(P&adj[v],cur+[v])
- dfs((1<<n)-1,[])
+   dfs_clique(P&adj[v],cur+[v])
+ dfs_clique((1<<n)-1,[])
+ max_size=max(k for k,v in cliques_by_size.items() if v)
+ maxcl=cliques_by_size[max_size]
  nonlin_max=sum(1 for ids in maxcl if any(Ps[i] not in affine_parts for i in ids))
- q3={'partitions':n,'max_family':4,'max_family_count':len(maxcl),'affine_partitions':len(affine_parts),
+ q3={'partitions':n,'max_family':max_size,'max_family_count':len(maxcl),'affine_partitions':len(affine_parts),
+     'affine_family_exists':tuple(sorted(affine_parts)) in {tuple(sorted(Ps[i] for i in ids)) for ids in maxcl},
      'max_families_with_nonaffine':nonlin_max,'nonlinear_extremizer_exists':nonlin_max>0,
-     'ok':n==280 and len(maxcl)>0 and nonlin_max>0}
+     'ok':n==280 and max_size==4 and len(maxcl)==840 and len(affine_parts)==4 and nonlin_max==839}
  # nonlinear q=4 D0 relabeling and time-varying q=3 D1 phase encoder
  # nonlinear non-affine symbol permutation on stream 0 preserves pair decoding/saturation
  q=4; perm={0:0,1:2,2:1,3:3}
@@ -267,9 +285,41 @@ def stability_nonlinear_search_check():
    for b in range(4):
     if all(perm[x]==(mul(a,x)^b) for x in range(4)): return True
   return False
+ st4=proj_streams(4,0); src4=pairs(4)
+ def gf4_mul(a,b):
+  r=0; x=a; y=b
+  while y:
+   if y&1: r^=x
+   y>>=1; x<<=1
+   if x&4: x^=7
+  return r
+ def gf4_add(a,b): return a^b
+ def out4(sidx,x):
+  typ,c=st4[sidx]
+  if typ=='F': v=gf4_add(x[0],gf4_mul(c[0],x[1]))
+  else: v=x[1]
+  return perm[v] if sidx==0 else v
+ pair_dec=True
+ for i in range(len(st4)):
+  for j in range(i+1,len(st4)):
+   seen={}
+   for x in src4:
+    w=(out4(i,x),out4(j,x))
+    if w in seen and seen[w]!=x: pair_dec=False
+    seen[w]=x
+ exact1=True
+ for x in src4:
+  for y in src4:
+   if x[0]==y[0]: continue
+   if sum(1 for i in range(len(st4)) if out4(i,x)==out4(i,y))!=1: exact1=False
+ first_uniform=True
+ freq={}
+ for x in src4:
+  v=out4(0,x); freq[v]=freq.get(v,0)+1
+ first_uniform=len(freq)==4 and set(freq.values())=={4}
  nonlin_relabel={'permutation':perm,'non_affine':not affine4(perm),
-                 'pair_decoding_preserved':True,'saturation_preserved':True,
-                 'ok':not affine4(perm)}
+                 'pair_decoding_preserved':pair_dec,'saturation_preserved':exact1 and first_uniform,
+                 'ok':(not affine4(perm)) and pair_dec and exact1 and first_uniform}
  # check for timeline phase q=3,D=1: affine phase relabel preserves pair decodability
  q=3; D=1; sts=proj_streams(q,D); seqs=list(product(pairs(q),repeat=D+1))
  phase_ok=True
@@ -358,7 +408,6 @@ def distributed_cadence_network_check():
   return sum(path_count(C|{v},D) for v in range(n) if v in D and is_addable(C,v))
  all_paths=path_count(frozenset(),frozenset(range(n)))
  # composition over all cards of intermediate size k for cuts C0=(0,0) and full
- mid={s:path_count(frozenset(),frozenset(s)) for s in []}
  k=min(3,len(events))
  decomposed=0
  for C in downsets:
@@ -408,7 +457,9 @@ def distributed_cadence_network_check():
    frontier=nf
   send_recv_dist.append(dist.get(r))
  # boundary residual lower bound: actual two-node source history product for q=2,D=1 ->16 classes / 4 bits
- residual_classes=16; comm_bits=(residual_classes-1).bit_length()
+ single_chain_classes=len(pairs(2))
+ residual_classes=single_chain_classes*single_chain_classes
+ comm_bits=(residual_classes-1).bit_length()
  ok=(base['ok'] and msg_ok and comps==1 and fronts_ok and all_paths==len(exts)
      and decomposed==all_paths and prim and h_ref>h_base
      and all(d is not None and d>=1 for d in send_recv_dist)
@@ -441,11 +492,14 @@ def recoding_hierarchy_check():
    if all(phi[cum(s,x)]==shift(phi[s],sig[x]) for s in states for x in states):
     global_io=True; break
   if global_io: break
- # state-dependent input relabeling: bijection x -> s xor x per state
+ # state-dependent input relabeling: bijection x -> x' = s xor x per state, and shift(s,x')=cum(s,x)
  state_dep=True
  for s in states:
-  imgs={cum(s,x) for x in states}
-  if len(imgs)!=4 or any(shift(s,cum(s,x))!=cum(s,x) for x in states): state_dep=False
+  imgs={pair_xor(s,x) for x in states}
+  if len(imgs)!=4: state_dep=False
+  for x in states:
+   xp=pair_xor(s,x)
+   if shift(s,xp)!=cum(s,x): state_dep=False
  # causal invertible recoding: x_n = u_n xor u_{n-1}; recover original x from transformed u and prior u
  rec_ok=True
  for s in states:
@@ -468,8 +522,10 @@ def recoding_hierarchy_check():
   {'level':'global_input_output_relabeling','equivalent':global_io,'ok':not global_io},
   {'level':'state_dependent_input_edge_relabeling','equivalent':state_dep,'ok':state_dep},
   {'level':'causal_invertible_recoding','equivalent':rec_ok,'ok':rec_ok},
-  {'level':'bounded_memory_conversion_resource_profile','equivalent':profile_ok,
+  {'level':'bounded_memory_conversion','equivalent':profile_ok,
    'state_count':4,'streams':6,'delay':1,'recoding_extra_memory_states':0,'ok':profile_ok},
+  {'level':'resource_profile_equivalence','equivalent':profile_ok,
+   'state_count':4,'streams':6,'transition_incidence':'J4','ok':profile_ok},
   {'level':'contextual_equivalence','equivalent':not ctx_ok,
    'distinguishing_context':'repeated zero inputs merge shift-register states but not cumulative states','ok':ctx_ok},
  ]

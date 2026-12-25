@@ -37,6 +37,8 @@ def test_deep_round26_checks():
     assert r['transition_graph_structure']['central_rows'][-1]['all_are_central_groupoids']
     assert r['transition_graph_structure']['line_digraph_rows'][0]['line_adjacency_equals_deBruijn_D2']
     assert r['stability_nonlinear_search']['balanced_partition_q3']['nonlinear_extremizer_exists']
+    assert r['stability_nonlinear_search']['balanced_partition_q3']['max_families_with_nonaffine']==839
+    assert r['stability_nonlinear_search']['balanced_partition_q3']['max_family_count']==840
     assert r['distributed_cadence_network']['message_order_ok_all_extensions']
     assert r['distributed_cadence_network']['refinement_primitive_reach_preserved']
     assert r['recoding_hierarchy']['ok'] and r['machine_library']['ok']

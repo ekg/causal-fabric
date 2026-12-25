@@ -149,8 +149,7 @@ premise is explicitly assumed; projective grids verify it exhaustively.
 | 3 | OA(9,4,3,2) | 4 | 3,1 for D=1 |
 
 The exhaustive q=3 balanced-partition enumeration finds 280 partitions, 4
-affine partitions, 840 maximum orthogonal families of size 4, and 840 families
-containing a non-affine partition; hence nonlinear memoryless extremizers exist
+affine partitions, 840 maximum orthogonal families of size 4; exactly one (the projective/affine family) contains only affine partitions and 839 contain a non-affine partition; hence nonlinear memoryless extremizers exist
 for q=3, while all six balanced q=2 Boolean functions are affine.
 
 **Transition graph classification and prior art.**

@@ -551,11 +551,19 @@
         {
           "delay": 1,
           "equivalent": true,
-          "level": "bounded_memory_conversion_resource_profile",
+          "level": "bounded_memory_conversion",
           "ok": true,
           "recoding_extra_memory_states": 0,
           "state_count": 4,
           "streams": 6
+        },
+        {
+          "equivalent": true,
+          "level": "resource_profile_equivalence",
+          "ok": true,
+          "state_count": 4,
+          "streams": 6,
+          "transition_incidence": "J4"
         },
         {
           "distinguishing_context": "repeated zero inputs merge shift-register states but not cumulative states",
@@ -1217,8 +1225,9 @@
     },
     "stability_nonlinear_search": {
       "balanced_partition_q3": {
+        "affine_family_exists": true,
         "affine_partitions": 4,
-        "max_families_with_nonaffine": 840,
+        "max_families_with_nonaffine": 839,
         "max_family": 4,
         "max_family_count": 840,
         "nonlinear_extremizer_exists": true,

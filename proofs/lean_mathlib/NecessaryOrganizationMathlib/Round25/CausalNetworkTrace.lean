@@ -53,6 +53,27 @@ theorem binary_order_channel_count :
       Fintype.card (Fin 2 × Fin 2) = 4 := by
   simp
 
+
+/-- General cut-residual compatibility predicate: distinct residual histories
+must be separated by every pair of declared stream observations through a
+state/residual factor. -/
+def CutResidualCompatible {H S Obs : Type} {m : Nat}
+    (stateOf : H → S) (obs : Fin m → S → Obs) : Prop :=
+  ∀ i j : Fin m, i ≠ j → ∀ h h' : H, h ≠ h' →
+    (obs i (stateOf h), obs j (stateOf h)) ≠
+      (obs i (stateOf h'), obs j (stateOf h'))
+
+/-- Any state/residual factor realizing a pairwise-compatible family is
+injective on the residual histories, yielding the general cut memory lower
+bound `|H| ≤ |S|`. -/
+theorem cut_residual_state_injective {H S Obs : Type} {m : Nat}
+    (stateOf : H → S) (obs : Fin m → S → Obs)
+    (hcomp : CutResidualCompatible stateOf obs)
+    {i j : Fin m} (hij : i ≠ j) : Function.Injective stateOf := by
+  intro h h' heq
+  by_contra hne
+  exact hcomp i j hij h h' hne (by rw [heq])
+
 end CausalNetworkTrace
 end Round25
 end NecessaryOrganizationMathlib

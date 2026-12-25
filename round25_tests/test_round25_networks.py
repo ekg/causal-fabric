@@ -15,3 +15,9 @@ def test_geometry_and_scalable_order():
     assert res["checks"]["scalable_order_channel_family"]["ok"]
     row=res["checks"]["intrinsic_geometry_and_duration"]["rows"]
     assert row["height"]==3 and row["shortest_distance_0_3"]==2 and not row["layering_invariance"]
+
+
+def test_cut_residual_characterization():
+    res=json.loads((LANE/"data/results.json").read_text())
+    c=res["checks"]["cut_residual_characterization"]
+    assert c["ok"] and c["residual_histories"]==8 and c["eight_is_not_4_to_D"]

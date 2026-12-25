@@ -64,6 +64,7 @@ def check():
   'NecessaryOrganizationMathlib.Round25.CausalCadenceOperational.run_trace_local_chain_refines':['passEvents','Pairwise','length ≤ k'],
   'NecessaryOrganizationMathlib.Round25.CausalNetworkTrace.independent_trace_commutation':['.Perm','[a, b]','[b, a]'],
   'NecessaryOrganizationMathlib.Round25.CausalNetworkTrace.charged_order_alphabet_card':['Fintype.card','q * q * k'],
+  'NecessaryOrganizationMathlib.Round25.CausalNetworkTrace.cut_residual_state_injective':['CutResidualCompatible','Function.Injective'],
  }
  for th,toks in exp.items():
   blk_start=pout.find(th)

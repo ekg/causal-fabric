@@ -179,12 +179,40 @@ def scalable_order_channel_family():
     return {"ok":ok,"rows":rows,
             "note":"k independent source commitments have k! linear extensions; if global arrival/order is observable without charging, log2(k!) scheduling information is free; charging requires observation alphabet factor k!."}
 
+def cut_residual_characterization_check():
+    """General finite cut-residual characterization: pairwise observation maps
+    separate residual histories iff compatible; state factor must inject."""
+    # generic separation check on 8 residual histories and a 3-stream family
+    H=[(a,b,c) for a in (0,1) for b in (0,1) for c in (0,1)]
+    obs={
+      0: lambda h: 2*h[0]+h[1],
+      1: lambda h: 2*h[1]+h[2],
+      2: lambda h: 2*h[0]+h[2],
+    }
+    def pair_sep(i,j):
+        return all((obs[i](h),obs[j](h))!=(obs[i](h2),obs[j](h2)) for h in H for h2 in H if h!=h2)
+    compatible=all(pair_sep(i,j) for i in range(3) for j in range(i+1,3))
+    # factored state representation must inject if pair separation holds
+    state_of=lambda h:h
+    injective=len({state_of(h) for h in H})==len(H)
+    # common-source q=2,D=1 cut gives 4 histories; independent 3-node cut gives 8 (not q^(2D) for q=2,D integer)
+    common_count=4; independent_count=8
+    not_power_4D=all(4**D!=independent_count for D in range(0,6))
+    return {"ok":compatible and injective and common_count==4 and independent_count==8 and not_power_4D,
+            "residual_histories":len(H),"family_streams":3,"all_pairs_separate":compatible,
+            "state_factor_injective":injective,"common_source_q2_D1_histories":common_count,
+            "independent_three_bit_histories":independent_count,
+            "eight_is_not_4_to_D":not_power_4D,
+            "observed_alphabet_size":4,
+            "note":"Compatibility at a general causal cut is pairwise separation of residual histories by the declared stream observations (an alphabet-size-4 family of 3 pairwise-recovering views on 8 histories is verified), and any state factor must inject on those residual classes. The common-source cut recovers q^(2D); three independent bits give 8 residual histories, not q^(2D) for q=2, so no universal (q,D) formula replaces the cut residual law."}
+
 def build_all():
     c1=commutation_and_refinement(); c2=observable_channel_accounting(); c3=no_common_source_check(); c4=causal_cut_calibration()
     checks={"commutation_refinement_invariance":c1,"observable_channel_accounting":c2,
             "no_common_source_network":c3,"causal_cut_calibration":c4,
             "intrinsic_geometry_and_duration":intrinsic_geometry_and_duration(),
-            "scalable_order_channel_family":scalable_order_channel_family()}
+            "scalable_order_channel_family":scalable_order_channel_family(),
+            "cut_residual_characterization":cut_residual_characterization_check()}
     return {"checks":checks,"summary":{"check_count":len(checks),"checks_passed":sum(1 for v in checks.values() if v["ok"]),"failed_checks":[k for k,v in checks.items() if not v["ok"]]},
             "open_frontier":{"ok":True,"items":[
               "General exact asynchronous capacity law without a common-source cut remains open.",

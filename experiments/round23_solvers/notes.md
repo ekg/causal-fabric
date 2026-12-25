@@ -47,7 +47,7 @@ CAT-07, and general observation-demand characterization remain open.
 ## Extended remediation checks (post-audit)
 
 - Solver A canonical-set-partition enumeration and Solver B exhaustive labeled-map
-  enumeration are differentially checked on 9 finite operational instances
+  enumeration are differentially checked on 10 finite operational instances
   (common/distributed XOR at t=1,2, both-recovery, side-info, two demands,
   weighted, infeasible missing observation, fixed-alphabet/joint-block).
 - Exact entropic/polymatroid/matroid certificate solver checks the 4-variable

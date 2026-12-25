@@ -308,7 +308,7 @@ def locality_calibration():
     # Swap schedule model-level certificates + cut dependency counts
     swap_rows = []
     for L in (2, 3, 4):
-        for t in (1, 2):
+        for t in (1, 2, 5):
             sch = swap_schedule_certificate(L, t)
             swap_rows.append({"L": L, "t": t, "total_bit_crossings": sch["total_bit_crossings"],
                               "per_copy_bit_distance": str(Fraction(sch["total_bit_crossings"], t)),

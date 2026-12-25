@@ -77,11 +77,31 @@ def negative_feasibility_cases():
                         covered = all(any(i in dict(observers)[v] for v in dec)
                                       for i in target - side)
                         witness = None
+                        witness_ok = covered
                         if not covered:
                             missing = next(i for i in target - side
                                            if not any(i in dict(observers)[v] for v in dec))
-                            witness = {"state_a": 0, "state_b": 1 << missing, "missing": missing,
-                                       "side_equal": True, "target_differs": True}
+                            state_a = 0
+                            state_b = 1 << missing
+                            def view(state, coords):
+                                return tuple((state >> i) & 1 for i in sorted(coords))
+                            side_equal = view(state_a, side) == view(state_b, side)
+                            target_differs = view(state_a, target) != view(state_b, target)
+                            decoder_views_equal = all(
+                                view(state_a, dict(observers)[v]) == view(state_b, dict(observers)[v])
+                                for v in dec)
+                            witness = {
+                                "state_a": state_a, "state_b": state_b, "missing": missing,
+                                "side_equal": side_equal, "target_differs": target_differs,
+                                "decoder_views_equal": decoder_views_equal,
+                                "side_values": [list(view(state_a, side)), list(view(state_b, side))],
+                                "target_values": [list(view(state_a, target)), list(view(state_b, target))],
+                                "decoder_views": {
+                                    v: [list(view(state_a, dict(observers)[v])),
+                                        list(view(state_b, dict(observers)[v]))]
+                                    for v in dec},
+                            }
+                            witness_ok = bool(side_equal and target_differs and decoder_views_equal)
                         key = (tuple((n, tuple(sorted(o))) for n, o in observers), tuple(dec), tuple(sorted(target)), tuple(sorted(side)))
                         if key in seen: continue
                         seen.add(key)
@@ -89,7 +109,7 @@ def negative_feasibility_cases():
                                       "decoder_obs": list(dec), "target": sorted(target),
                                       "side_info": sorted(side), "feasible": covered,
                                       "negative_witness": witness,
-                                      "witness_ok": covered or (witness is not None and witness["target_differs"])})
+                                      "witness_ok": witness_ok})
     return {"ok": all(c["witness_ok"] for c in cases) and len(cases) >= 100,
             "cases": cases, "count": len(cases),
             "note": "Systematic n=2 coordinate instances; every infeasible case carries explicit indistinguishable-state witness."}
@@ -368,36 +388,3 @@ def polymatroid_and_matroid_solver():
     return {"ok": shannon and mono and zy==-1 and matroid and defect==-1,
             "shannon_polymatroid": shannon, "monotone": mono, "zy_functional": str(zy),
             "matroid_axioms": matroid, "v8_ingleton_defect": defect}
-
-def catalogue_extended():
-    rows = [
-        {"id":"CAT-01","instance":"C5 index coding","tier0_cut":"MAIS 2","tier1_shannon":"5/2",
-         "tier2_non_shannon":"5/2 tight (not needed)","operational":"5/2","upper":"5/2","strongest_failed":"cardinality/cut/MAIS","mechanically_checked":True},
-        {"id":"CAT-02","instance":"undirected K3 index coding","tier0_cut":"1","tier1_shannon":"1",
-         "tier2_non_shannon":"1","operational":"1","upper":"1","strongest_failed":"none","mechanically_checked":True},
-        {"id":"CAT-03","instance":"directed 3-cycle index coding","tier0_cut":"2","tier1_shannon":"2",
-         "tier2_non_shannon":"2","operational":"2","upper":"2","strongest_failed":"none","mechanically_checked":True},
-        {"id":"CAT-04","instance":"distributed XOR vs common source","tier0_cut":"coverage holds (naive COMMON model fails)",
-         "tier1_shannon":"common-source 1 inapplicable","tier2_non_shannon":"n/a","operational":"distributed 2 vs common 1","upper":"2",
-         "strongest_failed":"common-source/fractional-cover observation relaxation","mechanically_checked":True},
-        {"id":"CAT-05","instance":"3-cycle common-source hypergraph full recovery","tier0_cut":"integral cover 2 is NOT a valid lower bound for fractional-rate operational optimum; integral-cut model fails",
-         "tier1_shannon":"fractional-cover LP 3/2","tier2_non_shannon":"n/a","operational":"3/2","upper":"3/2 (t even; ceil rounding odd)",
-         "strongest_failed":"integral vertex-cover/cut relaxation","mechanically_checked":True},
-        {"id":"CAT-06","instance":"single-demand disjoint observation","tier0_cut":"exact weighted sum",
-         "tier1_shannon":"exact weighted sum","tier2_non_shannon":"n/a","operational":"exact weighted sum","upper":"exact",
-         "strongest_failed":"none","mechanically_checked":True},
-        {"id":"CAT-07","instance":"11-message Sun-Jafar index coding","tier0_cut":"cut tier not adequate (not used)",
-         "tier1_shannon":"5/2","tier2_non_shannon":"28/11 (ZY lower)","operational":"C_infty in [28/11,3] (exact open)","upper":"3 explicit clique code",
-         "strongest_failed":"every Shannon inequality (gap 1/22)","mechanically_checked":True},
-        {"id":"CAT-08","instance":"4-variable ZY polymatroid witness","tier0_cut":"n/a",
-         "tier1_shannon":"Shannon-valid polymatroid","tier2_non_shannon":"ZY functional -1 (not entropic)","operational":"n/a","upper":"n/a",
-         "strongest_failed":"entropic/non-Shannon tier","mechanically_checked":True},
-        {"id":"CAT-09","instance":"V8 matroid / Ingleton","tier0_cut":"matroid rank4",
-         "tier1_shannon":"Shannon-valid matroid rank","tier2_non_shannon":"Ingleton defect -1 (not linear-representable)","operational":"n/a","upper":"n/a",
-         "strongest_failed":"linear/Igleton relaxation","mechanically_checked":True},
-        {"id":"CAT-10","instance":"endpoint swap/layout locality","tier0_cut":"path-cut 2tL bit-crossings",
-         "tier1_shannon":"information alone omits distance","tier2_non_shannon":"n/a","operational":"per-copy 2L; layout gap2","upper":"2L schedule",
-         "strongest_failed":"purely informational/local batching relaxation","mechanically_checked":True},
-    ]
-    return {"ok":len(rows)==10 and {r["id"] for r in rows}=={f"CAT-{i:02d}" for i in range(1,11)},
-            "rows":rows,"semantic_note":"Each row has explicit tier fields; CAT-05 integral 2 is marked failed model not lower bound; CAT-07 marks exact C_infty open and only explicit clique upper3."}

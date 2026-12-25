@@ -826,6 +826,17 @@ LEDGERS = [
     "experiments/round23_adversarial_audit/claims.tsv",
 ]
 
+ROUND23_LANE_LEDGERS = [
+    "experiments/round23_foundations/claims.tsv",
+    "experiments/round23_characterization/claims.tsv",
+    "experiments/round23_separation/claims.tsv",
+    "experiments/round23_separation_audit/claims.tsv",
+    "experiments/round23_calibration/claims.tsv",
+    "experiments/round23_sources/claims.tsv",
+    "experiments/round23_solvers/claims.tsv",
+    "experiments/round23_adversarial_audit/claims.tsv",
+]
+
 
 def canonical_status(raw: str) -> str:
     """Map ledger-specific status phrasing to the five required labels."""
@@ -897,6 +908,21 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(rows)
     print(f"wrote {out} with {len(rows)} claims")
+    r23_rows: list[dict[str, str]] = []
+    for rel in ROUND23_LANE_LEDGERS:
+        path = ROOT / rel
+        with path.open(newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f, delimiter="\t")
+            if reader.fieldnames != COLUMNS:
+                raise SystemExit(f"bad header in {rel}: {reader.fieldnames}")
+            for row in reader:
+                r23_rows.append({col: (row.get(col) or "").strip() for col in COLUMNS})
+    out23 = ROOT / "claims_round23.tsv"
+    with out23.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=COLUMNS, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(r23_rows)
+    print(f"wrote {out23} with {len(r23_rows)} claims")
     for rel in missing:
         print(f"missing ledger (skipped): {rel}")
 

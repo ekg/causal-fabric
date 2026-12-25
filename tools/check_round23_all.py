@@ -50,8 +50,11 @@ def check():
     with (ROOT/"claims_round23.tsv").open(newline="",encoding="utf-8") as f:
         committed=list(csv.DictReader(f,delimiter="\t"))
     ids=[r["id"] for r in committed]; m_ids=[r["id"] for r in merged]
-    add("round23_claims_union", ids==m_ids and len(ids)==len(set(ids)),
-        f"claims_round23.tsv matches 8-lane union ({len(ids)} rows)" if ids==m_ids and len(ids)==len(set(ids)) else "claims union mismatch")
+    def _norm_rows(rows):
+        return [{k:(r.get(k) or "").strip() for k in ["id","claim","status","evidence","source","assumptions","strongest_objection","owner","round"]} for r in rows]
+    rows_equal = _norm_rows(committed) == _norm_rows(merged)
+    add("round23_claims_union", ids==m_ids and len(ids)==len(set(ids)) and rows_equal,
+        f"claims_round23.tsv matches 8-lane union exactly in all fields ({len(ids)} rows)" if (ids==m_ids and len(ids)==len(set(ids)) and rows_equal) else "claims union mismatch (ids or row content)")
     # historical root claims preserved
     root_rows=max(0,len((ROOT/"claims.tsv").read_text().splitlines())-1)
     add("round22_root_claims_preserved", root_rows==5655,

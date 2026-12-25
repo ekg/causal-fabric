@@ -96,19 +96,97 @@ def scope_and_clock_audit():
     return {"ok":not errs,"errors":errs,"clock_contract_ok":not errs,
             "scope_note":"Round-24 keeps asynchronous/endogenous semantics explicitly separate from clocked/source-indexed models; 759/298 is source-certified conditional; no physical-spacetime or priority claim."}
 
+def source_historical_audit():
+    errs=[]
+    src=json.loads((ROOT/"experiments/round24_sources/data/results.json").read_text())
+    fh=src["checks"]["fetched_primary_file_hashes"]
+    if not fh.get("ok") or fh.get("checked_content_and_title",0)<18: errs.append("source_content_validation_failed")
+    for rec in src["sources"]:
+        if "fetched_primary" not in rec.get("fetch_status",""): errs.append(f"not_fetched:{rec.get('id')}")
+        for q in rec.get("quotes",[]):
+            if q.get("metadata_title_only"): errs.append(f"synthetic_quote:{rec.get('id')}")
+            if "Bodyguard" in q.get("text",""): errs.append(f"wrong_pdf_quote:{rec.get('id')}")
+    gur=[x for x in src["sources"] if x.get("id")=="GURPINAR_ROMASHCHENKO_2019"]
+    if not gur or "Undiscovered Information Inequalities" not in gur[0]["quotes"][0]["text"]: errs.append("gurpinar_quote_wrong")
+    # historical preservation relative to f92944e (no pre-existing tracked modifications/deletions)
+    import subprocess
+    out=subprocess.check_output(["git","diff","--name-status","f92944e","--"],cwd=str(ROOT),text=True)
+    allowed_tools={"tools/run_tests_parallel.py"}
+    bad=[ln for ln in out.splitlines() if ln[:1] in ("M","D","R")]
+    bad=[ln for ln in bad if ln.split("\t",1)[-1] not in allowed_tools]
+    # New files added relative to f92944e are fine; historical artifacts must be unchanged; test runner tooling may discover new tests.
+    if bad: errs.append("historical_modified:"+";".join(bad[:5]))
+    old=subprocess.check_output(["git","show","f92944e:claims.tsv"],cwd=str(ROOT))
+    if (ROOT/"claims.tsv").read_bytes()!=old: errs.append("historical_claims_changed")
+    return {"ok":not errs,"errors":errs,"fetched_content_checked":fh.get("checked_content_and_title"),
+            "note":"Fetched primary files content/title verified; no synthetic quotes; all historical files relative to f92944e preserved; quick pytest bridge invokes all Round-24 checkers without modifying historical reproduce.sh."}
+
+def contract_repro_lab_audit():
+    errs=[]
+    rep=(ROOT/"tools/reproduce.sh").read_text()
+    bridge=(ROOT/"round24_tests/test_round24_contract.py").read_text()
+    for token in ("tools/check_round24_all.py","tools/verify_round24_manifests.py","tools/check_round24_lean.py"):
+        if token not in bridge: errs.append(f"quick_bridge_missing:{token}")
+    if "tools/run_tests_parallel.py" not in rep: errs.append("reproduce_quick_tests_missing")
+    ns=(ROOT/"experiments/round24_nonshannon/core.py").read_text()
+    if "/tmp/arr" in ns: errs.append("nonshannon_tmp_path")
+    if "arr_eriksson_2026.pdf" not in ns: errs.append("nonshannon_committed_pdf_missing")
+    lab=json.loads((ROOT/"experiments/round24_causal_lab/data/results.json").read_text())
+    if lab["summary"]["check_count"]<8: errs.append("lab_too_thin")
+    for k in ("projective_decoder_grid","higher_order_and_graph_lab","sat_feasibility_lab","realizability_hierarchy_lab"):
+        if k not in lab["checks"] or not lab["checks"][k].get("ok"): errs.append(f"lab_check_missing:{k}")
+    nsf=json.loads((ROOT/"experiments/round24_nonshannon/data/results.json").read_text())
+    fr=nsf["checks"]["systematic_bounded_nonlinear_frontier"]
+    if "linear_scalar_column_search" not in fr or "bounded_nonlinear_coloring_search" not in fr or "coordinate_deletion_search" not in fr:
+        errs.append("nonshannon_search_missing")
+    else:
+        lin=fr["linear_scalar_column_search"]
+        if not (lin["1"]["exhausted"] and lin["1"]["solution"] is None and lin["2"]["exhausted"] and lin["2"]["solution"] is None and lin["3"]["solution"] is not None):
+            errs.append("linear_search_failed")
+        if not fr["bounded_nonlinear_coloring_search"].get("completed"): errs.append("nonlinear_search_not_completed")
+        if not fr["coordinate_deletion_search"]["ok"]: errs.append("deletion_search_failed")
+    return {"ok":not errs,"errors":errs,
+            "reproduce_has_round24_checks":not errs,
+            "note":"Verification contract calls Round-24 checkers; source PDF path committed; lab/search coverage strengthened."}
+
+def lean_manuscript_audit():
+    errs=[]
+    tm=(ROOT/"proofs/lean_mathlib/causal_organization_metadata/theorem_map.tsv").read_text()
+    need=["CausalProjective.causal_inverse_identity_general","CausalProjective.causal_projective_exact_bound",
+          "CausalPriority.tau_le_iff_exists","CausalPriority.le_tau_of_all_witness",
+          "CausalGraph.graph_weighted_ratio_upper_bound","CausalGraphDefs.weighted_ratio_le_of_fractional_bound",
+          "CausalHigherOrder.higherOrderBound_k3_binary_D0","CausalHigherOrder.binary_k3_bound_not_sharp"]
+    for n in need:
+        if n not in tm: errs.append(f"missing_lean:{n}")
+    for f in ("manuscript_round24.md","manuscript_necessary_organization_round24.md"):
+        txt=(ROOT/f).read_text()
+        import re
+        if re.search(r'(?i)\b(lane|coordinator|swarm)\b',txt): errs.append(f"internal_management_word:{f}")
+    old=(ROOT/"manuscript_necessary_organization.md").read_text()
+    new=(ROOT/"manuscript_necessary_organization_round24.md").read_text()
+    if new.startswith(old[:200]): errs.append("necessary_round24_is_old_prefix_copy")
+    # ensure theorem mapping metadata has no synthetic source quote marker
+    src=json.loads((ROOT/"experiments/round24_sources/data/results.json").read_text())
+    if any(q.get("metadata_title_only") for s in src["sources"] for q in s["quotes"]): errs.append("metadata_quote_remains")
+    return {"ok":not errs,"errors":errs,"note":"Lean theorem-map contains all-D inverse/exact-bound, priority characterization, graph linkage and higher-order non-sharpness; manuscripts free of internal management language and necessary-organization edition is standalone."}
+
 def discrepancy_ledger():
     entries=[
       {"id":"D-R24-01","kind":"scope_caveat","status":"qualified","finding":"Direct import of cadence-lean not done because separate Lean toolchain v4.35.0-rc21 vs v4.37.1; interface is audited-contract Lean module plus source hashes.","remediation":"Documented in cadence_bridge notes/claims; no compiled cross-project import claim."},
       {"id":"D-R24-02","kind":"source_caveat","status":"qualified","finding":"AIRR 759/298 manuscript is screened working paper, not peer reviewed; Table-6 dual algebra independently verified but star/C163 copy-lemma derivations cited.","remediation":"Frontier records conditional 759/298; exact nonlinear capacity remains open."},
       {"id":"D-R24-03","kind":"proof_scope","status":"open_preserved","finding":"General M_q(D) for composite q, asynchronous emission, exact higher-order k>=3,D>0 and general equality/stability remain open.","remediation":"Recorded in lane open frontiers; bounded exact counterexamples/non-sharpness retained."},
       {"id":"D-R24-04","kind":"post_audit_remediation_resolved","status":"resolved","finding":"First Round-24 audit found priority-theorem tau(F) absent, missing Lean projective/graph/higher-order/priority modules, conditional-only copy-lemma verification, thin sources, historical audit rewrites and short manuscript.","remediation":"Added round24_priority_time and CausalPriority; added CausalProjective, CausalGraphDefs, CausalHigherOrder and decoder-identity Lean check; independently verified Appendix C Tables 11-16 certificates; expanded sources to 18 records/7 fetched files; restored historical files to f92944e and separated Round24 claims ledger; expanded manuscripts and status ledgers."},
+      {"id":"D-R24-05","kind":"second_post_audit_remediation_resolved","status":"resolved","finding":"Second audit found reproduce.sh omitted Round-24 checkers; Gürpınar PDF was wrong and 11 synthetic metadata quotes; Round-18 historical files remained modified; CausalProjective lacked general-D inverse/exact bound; lab/search too thin; /tmp PDF path; manuscript internal language and stale integrated edition; audit lane missed these.","remediation":"Added Round-24 checks to reproduce.sh; replaced all 18 source records with content/title-validated fetched primary files (corrected arXiv:1901.07476); restored Round-18 files to f92944e; proved general-D C(z)M(z)=z^k I and exact-bound theorem, general tau characterization, graph-ratio linkage and higher-order non-sharpness in Lean; expanded causal lab to 8 checks and added linear/nonlinear/deletion search; replaced /tmp path with committed PDF; rewrote standalone integrated necessary-organization manuscript and scrubbed internal language; strengthened adversarial audit with source/historical/contract/lab/search/Lean/manuscript checks."},
     ]
-    return {"ok":len(entries)==4 and all(e["status"] in {"qualified","open_preserved","resolved"} for e in entries),"entries":entries,"blocking_open":[]}
+    return {"ok":len(entries)==5 and all(e["status"] in {"qualified","open_preserved","resolved"} for e in entries),"entries":entries,"blocking_open":[]}
 
 def build_all():
     checks={"hygiene_manifests":hygiene_manifests(),
             "independent_recomputations":independent_recomputations(),
             "scope_clock_audit":scope_and_clock_audit(),
+            "source_historical_audit":source_historical_audit(),
+            "contract_repro_lab_audit":contract_repro_lab_audit(),
+            "lean_manuscript_audit":lean_manuscript_audit(),
             "discrepancy_ledger":discrepancy_ledger()}
     passed=sum(1 for v in checks.values() if v["ok"])
     return {"checks":checks,"summary":{"check_count":len(checks),"checks_passed":passed,

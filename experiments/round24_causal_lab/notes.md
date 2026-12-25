@@ -25,3 +25,17 @@ beyond memoryless D=0/D=1 and small grids; finite-window-to-infinite existence
 requires a compactness argument (Kőnig's lemma for finitely branching trees)
 under finite alphabets; symbolic SAT/SMT scaling and global minimality remain
 open.  These are research frontiers, not blockers for the bounded certificates.
+
+
+## Post-audit expansion
+
+The lab now has eight checks: original transducer residuals, memoryless partitions,
+C5 collision profile and transfer-matrix decoder, plus an exact finite-field
+projective decoder grid (q=2,3; D=0,1,2; all distinct pairs), graph/higher-order
+checks (C5 chromatic/fractional values and binary k=3 all-source/all-omission
+parity recovery), SAT-style negative-certificate/backtracking checks, and an
+explicit realizability-hierarchy check distinguishing finite-window signatures,
+arbitrarily extendible prefixes, infinite causal existence and finite-state
+realizability.  The delay-L residual-state count grows as 2^(L+1) for L=0..3,
+while each finite truncation is realizable; no bounded-cap result is promoted to
+an unbounded impossibility claim.

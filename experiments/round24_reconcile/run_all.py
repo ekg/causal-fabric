@@ -8,7 +8,7 @@ LANE_DIR = Path(__file__).resolve().parent
 REL_DIR = LANE_DIR.relative_to(ROOT)
 LANE = "round24_reconcile"; OWNER = "round24-reconcile"; ROUND = 24; PREFIX = "R24REC-"
 COMMAND = "python3 -m experiments.round24_reconcile.run_all"
-TEST_COMMAND = "python3 -m pytest -q tests/test_round24_reconcile.py"
+TEST_COMMAND = "python3 -m pytest -q round24_tests/test_round24_reconcile.py"
 SOURCE_NAMES = ["__init__.py", "core.py", "sections.py", "run_all.py", "notes.md", "claims.tsv"]
 
 def bh(b): return hashlib.sha256(b).hexdigest()
@@ -24,8 +24,8 @@ def main():
     blob = (json.dumps(results, sort_keys=True, indent=2, default=str) + "\n").encode()
     (d / "results.json").write_bytes(blob)
     src = {str((REL_DIR / n).as_posix()): fh(LANE_DIR / n) for n in SOURCE_NAMES if (LANE_DIR / n).exists()}
-    tp = ROOT / "tests" / "test_round24_reconcile.py"
-    if tp.exists(): src["tests/test_round24_reconcile.py"] = fh(tp)
+    tp = ROOT / "round24_tests" / "test_round24_reconcile.py"
+    if tp.exists(): src["round24_tests/test_round24_reconcile.py"] = fh(tp)
     man = {"lane": LANE, "owner": OWNER, "round": ROUND, "prefix": PREFIX,
            "command": COMMAND, "test_command": TEST_COMMAND,
            "results_file": "data/results.json", "results_sha256": bh(blob),

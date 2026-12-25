@@ -289,7 +289,56 @@
       "url": "https://airr.science/papers/ARR-2026-2S971N6HCZ8ZRSK1/ARR-2026-2S971N6HCZ8ZRSK1-v1.pdf"
     },
     "systematic_bounded_nonlinear_frontier": {
-      "note": "Exact integer lower/upper frontier t=1..12: no nonlinear improvement possible where lower=upper (t=1,2,4,5,8,10,12); possible gap blocks at t=3,6,7,9,11 are recorded as search frontier, not claimed improvements. No heuristic finite search result is promoted to an asymptotic claim.",
+      "bounded_nonlinear_coloring_search": {
+        "completed": true,
+        "found": false,
+        "max_colors": 4,
+        "node_cap": 600,
+        "nodes": 257,
+        "note": "DSATUR nonlinear coloring on exact SJ11 confusion graph; capped search is bounded evidence, not an impossibility proof.",
+        "ok": true
+      },
+      "coordinate_deletion_search": {
+        "coordinates_tested": 13,
+        "deletions_preserving_all_receivers": [],
+        "ok": true
+      },
+      "linear_scalar_column_search": {
+        "1": {
+          "H": 1,
+          "exhausted": true,
+          "nodes": 3,
+          "solution": null,
+          "symmetry_fixed": "v_4=1"
+        },
+        "2": {
+          "H": 2,
+          "exhausted": true,
+          "nodes": 39,
+          "solution": null,
+          "symmetry_fixed": "v_4=1"
+        },
+        "3": {
+          "H": 3,
+          "exhausted": false,
+          "nodes": 12,
+          "solution": {
+            "1": 2,
+            "2": 2,
+            "3": 1,
+            "4": 1,
+            "5": 1,
+            "6": 4,
+            "7": 4,
+            "8": 4,
+            "9": 2,
+            "10": 2,
+            "11": 2
+          },
+          "symmetry_fixed": "v_4=1"
+        }
+      },
+      "note": "Exact integer frontier t=1..12 plus symmetry-reduced exhaustive linear-column search for H=1,2 and feasible H=3 certificate, bounded DSATUR nonlinear coloring search on the exact 2048-state confusion graph, and exhaustive coordinate-deletion check. Bounded/capped searches are never promoted to asymptotic impossibility claims.",
       "ok": true,
       "open_gap_t": [
         3,

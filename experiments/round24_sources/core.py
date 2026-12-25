@@ -1,5 +1,5 @@
 """Primary-source records and conservative novelty matrix (no network calls at run time)."""
-CAPS={"sources":18,"novelty_rows":10,"fetched_primary":7}
+CAPS={"sources":18,"novelty_rows":10,"fetched_primary":18}
 import json, hashlib
 from pathlib import Path
 _DATA = json.loads((Path(__file__).resolve().parent / "data" / "fetched_sources.json").read_text(encoding="utf-8"))
@@ -18,25 +18,65 @@ NOVELTY=[
  {"id":"N10","topic":"Spatial/path/burst geometry","finding":"Path burst counterexample, dedicated-relay additivity, intrinsic metric axioms, layout gap2 recovery, Rule-150 finite rings.","verdict":"bounded_verification_synthesis","contrary_evidence":"Most components classical or prior-round; no universal geometry emergence claim."},
 ]
 
+def _source_text(path):
+    """Deterministic text extraction used to validate stored quotes/title tokens."""
+    import re, html
+    if path.suffix.lower() == ".pdf":
+        from pypdf import PdfReader
+        r = PdfReader(str(path))
+        return "\n".join((pg.extract_text() or "") for pg in r.pages[:3])
+    if path.suffix.lower() in (".html", ".htm"):
+        s = path.read_text(encoding="utf-8", errors="ignore")
+        s = re.sub(r"<script.*?</script>|<style.*?</style>", " ", s, flags=re.S | re.I)
+        s = re.sub(r"<[^>]+>", " ", s)
+        return html.unescape(s)
+    return path.read_text(encoding="utf-8", errors="ignore")
+
+def _norm_text(s):
+    s = "".join(ch if (ch.isprintable() or ch in "\n\t") else " " for ch in s)
+    return " ".join(s.split())
+
+def _canon(s):
+    import re, unicodedata
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return " ".join(re.findall(r"[a-z0-9]+", s))
+
 def fetched_hash_check():
-    """Verify every fetched primary file exists with recorded byte SHA-256 and quote hashes."""
-    bad=[]
-    checked=0
+    """Verify every fetched primary file, its stored quote hash, quote text, and title tokens."""
+    bad = []
+    checked = 0
+    root = Path(__file__).resolve().parents[2]
     for rec in SOURCES:
-        if "fetched_primary" not in rec.get("fetch_status",""):
+        if "fetched_primary" not in rec.get("fetch_status", ""):
             continue
-        fp=Path(rec.get("file",""))
+        fp = root / rec.get("file", "")
         if not fp.exists():
-            bad.append((rec["id"],"missing")); continue
-        if hashlib.sha256(fp.read_bytes()).hexdigest()!=rec.get("sha256"):
-            bad.append((rec["id"],"sha256")); continue
-        if fp.stat().st_size!=rec.get("bytes"):
-            bad.append((rec["id"],"bytes")); continue
-        for q in rec.get("quotes",[]):
-            if hashlib.sha256(q["text"].encode()).hexdigest()!=q.get("sha256"):
-                bad.append((rec["id"],"quote_sha256"))
-        checked+=1
-    return {"ok":not bad and checked>=7,"checked_fetched_files":checked,"bad":bad}
+            bad.append((rec["id"], "missing")); continue
+        raw = fp.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != rec.get("sha256"):
+            bad.append((rec["id"], "sha256")); continue
+        if len(raw) != rec.get("bytes"):
+            bad.append((rec["id"], "bytes")); continue
+        text = _norm_text(_source_text(fp))
+        if not text:
+            bad.append((rec["id"], "empty_extracted_text")); continue
+        quotes = rec.get("quotes", [])
+        if not quotes or any(q.get("metadata_title_only") for q in quotes):
+            bad.append((rec["id"], "missing_or_synthetic_quote")); continue
+        for q in quotes:
+            qt = _norm_text(q.get("text", ""))
+            if hashlib.sha256(q.get("text", "").encode()).hexdigest() != q.get("sha256"):
+                bad.append((rec["id"], "quote_sha256")); break
+            if len(qt) < 40 or qt not in text:
+                bad.append((rec["id"], "quote_not_in_source")); break
+        ct = _canon(rec.get("title", ""))
+        toks = [w for w in ct.split() if len(w) >= 4]
+        st = _canon(text)
+        if not toks or sum(1 for w in toks if w in st) / len(toks) < 0.6:
+            bad.append((rec["id"], "title_not_in_source")); continue
+        checked += 1
+    return {"ok": not bad and checked >= 18, "checked_fetched_files": checked,
+            "checked_content_and_title": checked, "bad": bad}
 
 def build_all():
     ids=[s["id"] for s in SOURCES]; nids=[n["id"] for n in NOVELTY]
@@ -44,10 +84,10 @@ def build_all():
       "fetched_primary_file_hashes": fetched_hash_check(),
       "source_ledger_schema": {"ok": len(SOURCES)>=18 and len(set(ids))==len(SOURCES)
                                and all(s.get("id") and s.get("title") and s.get("fetch_status") and s.get("caveats") and s.get("theorem_labels") and s.get("quotes") for s in SOURCES)
-                               and all(q.get("sha256") and len(q["sha256"])==64 for s in SOURCES for q in s["quotes"]),
+                               and all(q.get("sha256") and len(q["sha256"])==64 and not q.get("metadata_title_only") for s in SOURCES for q in s["quotes"]),
                                "sources":len(SOURCES),"ids":ids,
                                "fetched_primary":sum(1 for s in SOURCES if "fetched_primary" in s.get("fetch_status","")),
-                               "note":"Every record carries theorem labels and at least one quote hash; metadata-only records explicitly label title-only quotes and unfetched caveats."},
+                               "note":"Every record is a fetched primary PDF/HTML/local snapshot with theorem labels and at least one content-validated quote hash; no synthetic title-only quotes remain."},
       "novelty_matrix_conservative": {"ok": len(NOVELTY)==10 and len(set(nids))==10 and all(n.get("verdict") and n.get("contrary_evidence") for n in NOVELTY),
                                       "rows":len(NOVELTY),"ids":nids,
                                       "note":"Living search-bounded matrix; explicitly records contrary evidence and refuses priority claims."},

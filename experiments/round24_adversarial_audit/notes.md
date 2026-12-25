@@ -20,3 +20,17 @@ Independent bounded audit of the twelve Round-24 research lanes:
    higher-order D>0, general stability); D-R24-04 resolved (priority tau lane,
    CausalProjective/GraphDefs/HigherOrder/Priority Lean modules, Appendix C
    copy certificates, expanded sources, historical restore, expanded manuscripts). No blocking unremediated finding.
+
+
+## Second post-audit hardening
+
+The audit now has seven checks, adding source/historical validation, reproduce
+contract/lab/search validation, and Lean/manuscript validation.  It rejects
+synthetic source quotes and wrong PDF content, verifies that no file tracked at
+`f92944e` is modified, confirms `tools/reproduce.sh --quick` invokes the three
+Round-24 checkers, checks the 8-check causal lab and systematic linear/DSATUR/
+deletion searches, checks the general-D Lean inverse/exact-bound, priority
+characterization, graph-linkage and higher-order non-sharpness theorem-map
+entries, and enforces that the manuscripts contain no internal management
+language and the necessary-organization edition is a standalone integrated
+text rather than an appended copy.

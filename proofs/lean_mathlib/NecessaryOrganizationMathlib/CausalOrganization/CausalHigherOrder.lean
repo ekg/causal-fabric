@@ -69,5 +69,24 @@ theorem binary_k3_m4_recover (x : Fin 3 → ZMod 2) (omitted : Fin 4) :
   fin_cases omitted <;> fin_cases i <;> simp [recoverOmit, encode3] <;>
     ring_nf <;> simp [h2]
 
+
+/-- The binary k=3,D=0 candidate bound is `14/3`; the explicit 4-stream parity
+code has size 4, so the candidate bound is strictly non-sharp here. -/
+theorem higherOrderBound_k3_binary_D0 :
+    higherOrderBound 2 3 0 = (14 : ℝ) / 3 := by
+  unfold higherOrderBound
+  norm_num
+
+theorem binary_k3_bound_not_sharp :
+    (4 : ℝ) < higherOrderBound 2 3 0 := by
+  rw [higherOrderBound_k3_binary_D0]
+  norm_num
+
+/-- General k=2 reduction written in `(q+1)q^D` cardinality form. -/
+theorem higherOrderBound_k2_eq_card (q : Nat) (hq : 2 ≤ q) (D : Nat) :
+    higherOrderBound q 2 D = (Fintype.card (Fin q) + 1) * (Fintype.card (Fin q)) ^ D := by
+  have hq' := higherOrderBound_k2 hq D
+  simpa [Fintype.card_fin] using hq'
+
 end CausalHigherOrder
 end NecessaryOrganizationMathlib

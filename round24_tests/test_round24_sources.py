@@ -14,3 +14,9 @@ def test_sources_and_novelty():
     assert len(res["sources"])>=18 and len(res["novelty_matrix"])==10
     assert res["checks"]["source_ledger_schema"]["ok"] and res["checks"]["novelty_matrix_conservative"]["ok"]
     assert all("caveats" in s and s["quotes"] for s in res["sources"])
+    assert all("fetched_primary" in s["fetch_status"] for s in res["sources"])
+    assert not any(q.get("metadata_title_only") for s in res["sources"] for q in s["quotes"])
+    assert res["checks"]["fetched_primary_file_hashes"]["checked_content_and_title"] >= 18
+    g=[s for s in res["sources"] if s["id"]=="GURPINAR_ROMASHCHENKO_2019"][0]
+    assert "Undiscovered Information Inequalities" in g["quotes"][0]["text"]
+    assert "Bodyguard" not in g["quotes"][0]["text"]

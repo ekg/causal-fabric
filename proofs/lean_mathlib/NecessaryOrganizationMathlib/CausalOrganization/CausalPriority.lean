@@ -43,6 +43,46 @@ theorem tau_composition_le_of_witness [DecidableEq (List α)] {C : Finset (List 
   have hle := tau_le_of_witness U hadmT hbehT
   omega
 
+
+theorem tau_witness [DecidableEq (List α)] {F : Finset (List α)}
+    (h : HasRealization U F) :
+    ∃ r : U.R, U.admissible r ∧ U.behavior r = F ∧ U.height r = tau U F := by
+  classical
+  unfold tau
+  let S : Finset Nat :=
+    (Finset.univ.filter (fun r : U.R => U.admissible r ∧ U.behavior r = F)).image U.height
+  have hS : S.Nonempty := by
+    rcases h with ⟨r, hadm, hbeh⟩
+    exact ⟨U.height r, Finset.mem_image.mpr
+      ⟨r, Finset.mem_filter.mpr ⟨Finset.mem_univ r, hadm, hbeh⟩, rfl⟩⟩
+  have hne : ((Finset.univ.filter (fun x : U.R => U.admissible x ∧ U.behavior x = F)).image U.height).Nonempty := hS
+  simp only [dif_pos hne]
+  obtain ⟨r, hr_mem, hheight⟩ := Finset.mem_image.mp (Finset.min'_mem _ hne)
+  exact ⟨r, (Finset.mem_filter.mp hr_mem).2.1, (Finset.mem_filter.mp hr_mem).2.2, hheight⟩
+
+/-- General order-characterization of `tau`: over realized behaviors, `tau(F)<=N`
+iff an admissible realization of `F` has height at most `N`. -/
+theorem tau_le_iff_exists [DecidableEq (List α)] {F : Finset (List α)}
+    (h : HasRealization U F) (N : Nat) :
+    tau U F ≤ N ↔
+      ∃ r : U.R, U.admissible r ∧ U.behavior r = F ∧ U.height r ≤ N := by
+  constructor
+  · intro hle
+    obtain ⟨r, hadm, hbeh, hheight⟩ := tau_witness U (F := F) h
+    exact ⟨r, hadm, hbeh, by omega⟩
+  · rintro ⟨r, hadm, hbeh, hheight⟩
+    exact le_trans (tau_le_of_witness U hadm hbeh) hheight
+
+/-- General lower-bound principle: if every admissible realization of `F` has
+height at least `N`, then `tau(F)>=N`. -/
+theorem le_tau_of_all_witness [DecidableEq (List α)] {F : Finset (List α)}
+    (h : HasRealization U F) (N : Nat)
+    (hN : ∀ r : U.R, U.admissible r → U.behavior r = F → N ≤ U.height r) :
+    N ≤ tau U F := by
+  obtain ⟨r, hadm, hbeh, hheight⟩ := tau_witness U (F := F) h
+  rw [← hheight]
+  exact hN r hadm hbeh
+
 end
 end CausalPriority
 end NecessaryOrganizationMathlib

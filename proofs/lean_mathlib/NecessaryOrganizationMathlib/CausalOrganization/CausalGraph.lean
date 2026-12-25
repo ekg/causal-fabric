@@ -1,5 +1,6 @@
 import Mathlib
 import NecessaryOrganizationMathlib.CausalOrganization.CausalDelay
+import NecessaryOrganizationMathlib.CausalOrganization.CausalGraphDefs
 
 /-!
 # Weighted collision bound for causal compatibility graphs
@@ -84,6 +85,28 @@ theorem fractional_chromatic_necessary_bound {q D : Nat} (hq : 2 ≤ q)
     (hlower : W / ((q : ℝ) ^ (D + 1)) ≤ C []) :
     W ≤ ((q : ℝ) + 1) * (q : ℝ) ^ D * alpha :=
   weighted_collision_upper_bound hq W alpha C hrec hbound hlower
+
+
+/-- Graph-parameterized form of the weighted collision bound: for a finite
+simple graph `G`, a nonnegative weight vector `w` with positive weighted
+independence number, and collision profiles bounded by that weighted
+independent-set number, the weighted ratio obeys the fractional-chromatic
+upper bound `W/alpha <= (q+1)q^D`. -/
+theorem graph_weighted_ratio_upper_bound {V : Type} [Fintype V]
+    (G : CausalGraphDefs.FinGraph V) {q D : Nat} (hq : 2 ≤ q)
+    (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) (hpos : 0 < CausalGraphDefs.alphaWeighted G w)
+    (C : List (Fin (q * q)) → ℝ)
+    (hrec : ∀ h, C h ≤
+      (1 - ((q : ℝ)⁻¹) ^ 2) * CausalGraphDefs.alphaWeighted G w +
+      ((q : ℝ)⁻¹) * avgE (fun x : Fin (q * q) => C (h ++ [x])))
+    (hbound : ∀ h, C h ≤ CausalGraphDefs.alphaWeighted G w)
+    (hlower : (∑ v : V, w v) / ((q : ℝ) ^ (D + 1)) ≤ C []) :
+    CausalGraphDefs.weightedRatio G w ≤ ((q : ℝ) + 1) * (q : ℝ) ^ D := by
+  have h := weighted_collision_upper_bound hq (∑ v : V, w v)
+    (CausalGraphDefs.alphaWeighted G w) C hrec hbound hlower
+  unfold CausalGraphDefs.weightedRatio
+  rw [div_le_iff₀ hpos]
+  exact h
 
 end
 end CausalGraph

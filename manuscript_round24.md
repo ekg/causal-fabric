@@ -3,7 +3,7 @@
 Round 24 focused manuscript. Starting snapshot: clean `f92944e`; audited
 `cadence-lean` snapshot HEAD `1c12b0aac19ad75ce3cd03a8bea42ab77ff62640`.
 All historical Rounds 1–23 artifacts remain byte-identical to `f92944e`; Round-24
-claims live in the separate `claims_round24.tsv` ledger (77 lane + 12 MM claims).
+claims live in the separate `claims_round24.tsv` ledger.
 
 ## 1. Endogenous causal semantics and admissibility
 

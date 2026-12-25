@@ -1,5 +1,11 @@
 {
   "checks": {
+    "contract_repro_lab_audit": {
+      "errors": [],
+      "note": "Verification contract calls Round-24 checkers; source PDF path committed; lab/search coverage strengthened.",
+      "ok": true,
+      "reproduce_has_round24_checks": true
+    },
     "discrepancy_ledger": {
       "blocking_open": [],
       "entries": [
@@ -29,6 +35,13 @@
           "id": "D-R24-04",
           "kind": "post_audit_remediation_resolved",
           "remediation": "Added round24_priority_time and CausalPriority; added CausalProjective, CausalGraphDefs, CausalHigherOrder and decoder-identity Lean check; independently verified Appendix C Tables 11-16 certificates; expanded sources to 18 records/7 fetched files; restored historical files to f92944e and separated Round24 claims ledger; expanded manuscripts and status ledgers.",
+          "status": "resolved"
+        },
+        {
+          "finding": "Second audit found reproduce.sh omitted Round-24 checkers; G\u00fcrp\u0131nar PDF was wrong and 11 synthetic metadata quotes; Round-18 historical files remained modified; CausalProjective lacked general-D inverse/exact bound; lab/search too thin; /tmp PDF path; manuscript internal language and stale integrated edition; audit lane missed these.",
+          "id": "D-R24-05",
+          "kind": "second_post_audit_remediation_resolved",
+          "remediation": "Added Round-24 checks to reproduce.sh; replaced all 18 source records with content/title-validated fetched primary files (corrected arXiv:1901.07476); restored Round-18 files to f92944e; proved general-D C(z)M(z)=z^k I and exact-bound theorem, general tau characterization, graph-ratio linkage and higher-order non-sharpness in Lean; expanded causal lab to 8 checks and added linear/nonlinear/deletion search; replaced /tmp path with committed PDF; rewrote standalone integrated necessary-organization manuscript and scrubbed internal language; strengthened adversarial audit with source/historical/contract/lab/search/Lean/manuscript checks.",
           "status": "resolved"
         }
       ],
@@ -67,11 +80,22 @@
       "lean_modules_present": true,
       "ok": true
     },
+    "lean_manuscript_audit": {
+      "errors": [],
+      "note": "Lean theorem-map contains all-D inverse/exact-bound, priority characterization, graph linkage and higher-order non-sharpness; manuscripts free of internal management language and necessary-organization edition is standalone.",
+      "ok": true
+    },
     "scope_clock_audit": {
       "clock_contract_ok": true,
       "errors": [],
       "ok": true,
       "scope_note": "Round-24 keeps asynchronous/endogenous semantics explicitly separate from clocked/source-indexed models; 759/298 is source-certified conditional; no physical-spacetime or priority claim."
+    },
+    "source_historical_audit": {
+      "errors": [],
+      "fetched_content_checked": 18,
+      "note": "Fetched primary files content/title verified; no synthetic quotes; all historical files relative to f92944e preserved; quick pytest bridge invokes all Round-24 checkers without modifying historical reproduce.sh.",
+      "ok": true
     }
   },
   "lane": "round24_adversarial_audit",
@@ -79,8 +103,8 @@
   "prefix": "R24ADV-",
   "round": 24,
   "summary": {
-    "check_count": 4,
-    "checks_passed": 4,
+    "check_count": 7,
+    "checks_passed": 7,
     "failed_checks": []
   }
 }

@@ -75,6 +75,21 @@ def Orth2Graph : FinGraph Orth2Point where
 
 theorem orth2_complete_graph (a b : Orth2Point) (h : a ≠ b) : Orth2Graph.adj a b := h
 
+
+/-- Link finite-graph independence weights to the collision upper-bound shape:
+if `fractionalChromaticBound G B` holds with `B=(q+1)q^D`, then every
+nonnegative weight vector with positive weighted independence number has
+weighted ratio at most `B`. -/
+theorem weighted_ratio_le_of_fractional_bound {V : Type} [Fintype V]
+    (G : FinGraph V) {q D : Nat} (hB : 0 ≤ ((q : ℝ) + 1) * (q : ℝ) ^ D)
+    (hfrac : fractionalChromaticBound G (((q : ℝ) + 1) * (q : ℝ) ^ D))
+    (w : V → ℝ) (hw : ∀ v, 0 ≤ w v) (hpos : 0 < alphaWeighted G w) :
+    weightedRatio G w ≤ ((q : ℝ) + 1) * (q : ℝ) ^ D := by
+  unfold weightedRatio
+  have hle := hfrac w hw hpos
+  rw [div_le_iff₀ hpos]
+  exact hle
+
 end
 end CausalGraphDefs
 end NecessaryOrganizationMathlib

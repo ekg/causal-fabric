@@ -68,3 +68,16 @@ code).  Lower equals upper at t=1,2,4,5,8,10,12 (t=1 scalar optimum exactly 3);
 possible gap blocks t=3,6,7,9,11 are recorded as open search targets rather than
 improvements.  No heuristic bounded search is promoted to an asymptotic or
 unrestricted nonlinear optimum claim.
+
+
+## Post-audit systematic encoder search
+
+The frontier routine now performs more than integer rounding: it executes a
+symmetry-reduced exhaustive linear-column encoder search over GF(2)^H for
+H=1,2,3 (H=1,2 exhausted with no feasible code; H=3 finds a feasible
+certificate), a bounded DSATUR coloring search on the exact 2048-state SJ11
+confusion graph for 4-color nonlinear scalar broadcasts (capped and reported as
+bounded, not as impossibility), and an exhaustive 13-coordinate deletion
+search showing every single-coordinate deletion from the verified 13-position
+block code destroys some receiver's rank-5 decoder.  The open gap blocks
+remain open; no capped search is converted into an asymptotic claim.

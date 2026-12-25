@@ -68,8 +68,8 @@
       "metrics": {
         "audited_target_sha256": {
           "entries": 1294,
-          "match": 1244,
-          "mismatches": 50,
+          "match": 1246,
+          "mismatches": 48,
           "non_path_keyed": 0
         },
         "cited_text_sha256": {
@@ -175,8 +175,8 @@
         "results_sha256_entries": 85,
         "round18_static_test_functions": 1122,
         "round18_test_files": 86,
-        "static_test_functions": 4706,
-        "test_files": 414
+        "static_test_functions": 4672,
+        "test_files": 400
       },
       "name": "snapshot_counts",
       "ok": true
@@ -730,7 +730,7 @@
           },
           {
             "current_status": "open",
-            "evidence": "snapshot test counts are still bare numbers (3,491 tests / 282 files) and the counting rule is not stated; static 'def test_' count now 4706 across 414 files",
+            "evidence": "snapshot test counts are still bare numbers (3,491 tests / 282 files) and the counting rule is not stated; static 'def test_' count now 4672 across 400 files",
             "id": "D05",
             "prior_severity": "low"
           },
@@ -742,7 +742,7 @@
           },
           {
             "current_status": "expected drift (documented)",
-            "evidence": "50 of 1294 audited_target_sha256 entries differ from post-remediation targets; snapshot hashes are pinned to the audited head commit recorded in each audit manifest",
+            "evidence": "48 of 1294 audited_target_sha256 entries differ from post-remediation targets; snapshot hashes are pinned to the audited head commit recorded in each audit manifest",
             "id": "D07",
             "prior_severity": "informational"
           },
@@ -1110,8 +1110,8 @@
       "category": "manifest_integrity",
       "id": "D26",
       "key": "manifest_audited_target_snapshot_drift",
-      "location": "50 entries across audit-lane manifests",
-      "observation": "50 of 1294 audited_target_sha256 entries differ from the committed targets: expected post-remediation snapshot drift (each audit manifest pins the audited head commit); not a live contradiction but the hashes are not re-verifiable",
+      "location": "48 entries across audit-lane manifests",
+      "observation": "48 of 1294 audited_target_sha256 entries differ from the committed targets: expected post-remediation snapshot drift (each audit manifest pins the audited head commit); not a live contradiction but the hashes are not re-verifiable",
       "recommendation": "re-run the affected lane runner (python3 -m experiments.<lane>.run_all) so its manifest self-hashes match the remediated claims/notes",
       "severity": "informational"
     },
@@ -1174,7 +1174,7 @@
       "id": "D33",
       "key": "stale_snapshot_token_r18_hashes",
       "location": "manuscript_round18.md:2306",
-      "observation": "stale snapshot token for r18_hashes retained in 1 document location(s); committed tree counts: lanes=85, claims=5655, r18_claims=1140, test_files=414, static_tests=4706, r18_manifests=85, source_sha256+results_sha256=547",
+      "observation": "stale snapshot token for r18_hashes retained in 1 document location(s); committed tree counts: lanes=85, claims=5655, r18_claims=1140, test_files=400, static_tests=4672, r18_manifests=85, source_sha256+results_sha256=547",
       "recommendation": "recompute the snapshot from the committed tree (lanes, claims, status vector, test files and static test count, manifest hash entries with the counting rule stated) in GOAL_SPEC G14 / STATUS Round-18 / README Round-18 / report section 4 in the same commit as the next integration",
       "severity": "low"
     },
@@ -3210,7 +3210,7 @@
       "hash_groups": {
         "audited_target_sha256": {
           "entries": 1294,
-          "match": 1244,
+          "match": 1246,
           "mismatch": [
             "round18_ca_bridge_audit:experiments/round17_ca_level5/data/results.json",
             "round18_ca_bridge_audit:experiments/round17_ca_level5/manifest.json",
@@ -3254,8 +3254,6 @@
             "round18_heterodox6:experiments/round18_ca_spacetime/manifest.json",
             "round18_heterodox6:experiments/round18_heterodox4/data/results.json",
             "round18_heterodox6:experiments/round18_heterodox4/manifest.json",
-            "round18_heterodox6:experiments/round18_heterodox7/data/results.json",
-            "round18_heterodox6:experiments/round18_heterodox7/manifest.json",
             "round18_heterodox6:experiments/round18_source_novelty2/data/results.json",
             "round18_heterodox6:experiments/round18_source_novelty2/manifest.json",
             "round18_heterodox6:experiments/round18_wave1_audit/data/results.json",
@@ -4138,8 +4136,8 @@
       "results_sha256_entries": 85,
       "round18_static_test_functions": 1122,
       "round18_test_files": 86,
-      "static_test_functions": 4706,
-      "test_files": 414
+      "static_test_functions": 4672,
+      "test_files": 400
     },
     "status_mapping_row_count": 190,
     "status_vector": {
@@ -4284,7 +4282,7 @@
     },
     {
       "current_status": "open",
-      "evidence": "snapshot test counts are still bare numbers (3,491 tests / 282 files) and the counting rule is not stated; static 'def test_' count now 4706 across 414 files",
+      "evidence": "snapshot test counts are still bare numbers (3,491 tests / 282 files) and the counting rule is not stated; static 'def test_' count now 4672 across 400 files",
       "id": "D05",
       "prior_severity": "low"
     },
@@ -4296,7 +4294,7 @@
     },
     {
       "current_status": "expected drift (documented)",
-      "evidence": "50 of 1294 audited_target_sha256 entries differ from post-remediation targets; snapshot hashes are pinned to the audited head commit recorded in each audit manifest",
+      "evidence": "48 of 1294 audited_target_sha256 entries differ from post-remediation targets; snapshot hashes are pinned to the audited head commit recorded in each audit manifest",
       "id": "D07",
       "prior_severity": "informational"
     },

@@ -96,6 +96,8 @@ def main(argv: list[str] | None = None) -> int:
     else:
         files = sorted(
             str(p.relative_to(ROOT)) for p in (ROOT / "tests").glob("test_*.py")
+        ) + sorted(
+            str(p.relative_to(ROOT)) for p in (ROOT / "round24_tests").glob("test_*.py")
         )
     if not files:
         print("no test files found", file=sys.stderr)

@@ -230,5 +230,231 @@ theorem projective_pair_det_nonzero (D : Nat)
           simp [pVec, qVec, hleft, hright, n, secondP] at hn
           exact hk (sub_eq_zero.mp hn)
 
+
+
+open PowerSeries
+
+noncomputable section
+
+/-- Map a degree-≤D coefficient vector to a formal power series. -/
+def vecToPS (D : Nat) (v : Fin (D + 1) → F) : PowerSeries F :=
+  PowerSeries.mk (fun n => if h : n < D + 1 then v ⟨n, h⟩ else 0)
+
+/-- Embed a degree-<D coefficient vector into degree ≤ D. -/
+def embedD (D : Nat) (b : Fin D → F) : Fin (D + 1) → F :=
+  fun n => if h : n.val < D then b ⟨n.val, h⟩ else 0
+
+/-- First formal-series coordinate of a projective stream. -/
+def pPS (D : Nat) : (firstClass (F := F) D ⊕ secondClass (F := F) D) → PowerSeries F
+  | Sum.inl _ => 1
+  | Sum.inr b => PowerSeries.X * vecToPS D (embedD D b)
+
+/-- Second formal-series coordinate of a projective stream. -/
+def qPS (D : Nat) : (firstClass (F := F) D ⊕ secondClass (F := F) D) → PowerSeries F
+  | Sum.inl a => vecToPS D a
+  | Sum.inr _ => 1
+
+/-- 2x2 transfer matrix of a pair of projective streams over formal power series. -/
+def transferMat (D : Nat) (i j : (firstClass (F := F) D ⊕ secondClass (F := F) D)) :
+    Matrix (Fin 2) (Fin 2) (PowerSeries F) :=
+  !![pPS D i, qPS D i; pPS D j, qPS D j]
+
+/-- Determinant of the 2x2 transfer matrix. -/
+def detPS (D : Nat) (i j : (firstClass (F := F) D ⊕ secondClass (F := F) D)) : PowerSeries F :=
+  pPS D i * qPS D j - qPS D i * pPS D j
+
+private theorem vecToPS_sub (D : Nat) (v w : Fin (D + 1) → F) :
+    vecToPS D (fun n => v n - w n) = vecToPS D v - vecToPS D w := by
+  apply PowerSeries.ext
+  intro n
+  by_cases hn : n ≤ D
+  · simp [vecToPS, hn, Nat.lt_succ_iff]
+  · simp [vecToPS, hn, Nat.lt_succ_iff]
+
+private theorem ps_factor_of_vec (D : Nat) (v : Fin (D + 1) → F) (k : Fin (D + 1))
+    (hnz : v k ≠ 0) (hzero : ∀ j : Fin (D + 1), j.val < k.val → v j = 0) :
+    ∃ u : PowerSeries F, PowerSeries.constantCoeff u ≠ 0 ∧
+      vecToPS D v = (PowerSeries.X : PowerSeries F) ^ k.val * u := by
+  classical
+  let u : PowerSeries F := PowerSeries.mk
+    (fun n => if h : n + k.val < D + 1 then v ⟨n + k.val, h⟩ else 0)
+  have hu : PowerSeries.constantCoeff u ≠ 0 := by
+    have hconst : PowerSeries.constantCoeff u = v k := by
+      unfold u
+      rw [PowerSeries.constantCoeff_mk]
+      have h0k : 0 + k.val < D + 1 := by omega
+      rw [dif_pos h0k]
+      congr 1
+      ext
+      simp
+    rw [hconst]; exact hnz
+  refine ⟨u, hu, ?_⟩
+  apply PowerSeries.ext
+  intro n
+  rw [PowerSeries.coeff_X_pow_mul']
+  by_cases hnk : k.val ≤ n
+  · have hsub : n - k.val + k.val = n := Nat.sub_add_cancel hnk
+    simp only [hnk, if_true, vecToPS, PowerSeries.coeff_mk, u]
+    by_cases hn : n < D + 1
+    · have huk : n - k.val + k.val < D + 1 := by rw [hsub]; exact hn
+      simp [hn, huk, hsub]
+    · have huk : ¬ (n - k.val + k.val < D + 1) := by rw [hsub]; exact hn
+      simp [hn, huk]
+  · have hzero_n : (if h : n < D + 1 then v ⟨n, h⟩ else 0) = 0 := by
+      by_cases hn : n < D + 1
+      · rw [dif_pos hn]
+        have hlt : n < k.val := by omega
+        exact hzero ⟨n, hn⟩ hlt
+      · simp [hn]
+    simp only [hnk, if_false, vecToPS, PowerSeries.coeff_mk]
+    exact hzero_n
+
+private theorem detPS_factor (D : Nat)
+    (i j : (firstClass (F := F) D ⊕ secondClass (F := F) D)) (hij : i ≠ j) :
+    ∃ k : Nat, k ≤ D ∧ ∃ u : PowerSeries F,
+      PowerSeries.constantCoeff u ≠ 0 ∧ detPS D i j = (PowerSeries.X : PowerSeries F) ^ k * u := by
+  classical
+  cases i with
+  | inl a =>
+      cases j with
+      | inl a' =>
+          have hne : a ≠ a' := by intro h; apply hij; rw [h]
+          let v : Fin (D + 1) → F := fun n => a' n - a n
+          have hvne : ∃ n : Fin (D + 1), v n ≠ 0 := by
+            have hfun : (fun n : Fin (D + 1) => a' n - a n) ≠ 0 := by
+              intro h; apply hne; ext m
+              exact (sub_eq_zero.mp (congrFun h m)).symm
+            exact Function.ne_iff.mp hfun
+          let S : Finset (Fin (D + 1)) := Finset.univ.filter (fun n => v n ≠ 0)
+          have hS : S.Nonempty := by
+            obtain ⟨n, hn⟩ := hvne
+            exact ⟨n, Finset.mem_filter.mpr ⟨Finset.mem_univ n, hn⟩⟩
+          let k : Fin (D + 1) := S.min' hS
+          have hkmem : k ∈ S := Finset.min'_mem S hS
+          have hknz : v k ≠ 0 := (Finset.mem_filter.mp hkmem).2
+          have hkzero : ∀ n : Fin (D + 1), n.val < k.val → v n = 0 := by
+            intro n hnlt; by_contra hne0
+            have hmem : n ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ n, hne0⟩
+            have hle : k ≤ n := Finset.min'_le S n hmem
+            have hval : k.val ≤ n.val := hle
+            omega
+          obtain ⟨u, hu, hfac⟩ := ps_factor_of_vec D v k hknz hkzero
+          refine ⟨k.val, by omega, u, hu, ?_⟩
+          have hdet : detPS D (Sum.inl a) (Sum.inl a') = vecToPS D v := by
+            simp [detPS, pPS, qPS, v, vecToPS_sub]
+          rw [hdet, hfac]
+      | inr b =>
+          refine ⟨0, by omega, detPS D (Sum.inl a) (Sum.inr b), ?_, ?_⟩
+          · -- constant term is 1
+            have hconst : PowerSeries.constantCoeff (detPS D (Sum.inl a) (Sum.inr b)) = 1 := by
+              simp [detPS, pPS, qPS, vecToPS, PowerSeries.constantCoeff_mk]
+            rw [hconst]; exact one_ne_zero
+          · simp
+  | inr b =>
+      cases j with
+      | inl a =>
+          refine ⟨0, by omega, detPS D (Sum.inr b) (Sum.inl a), ?_, ?_⟩
+          · have hconst : PowerSeries.constantCoeff (detPS D (Sum.inr b) (Sum.inl a)) = -1 := by
+              simp [detPS, pPS, qPS, vecToPS, PowerSeries.constantCoeff_mk]
+            rw [hconst]; exact neg_ne_zero.mpr one_ne_zero
+          · simp
+      | inr b' =>
+          have hne : b ≠ b' := by intro h; apply hij; rw [h]
+          let v : Fin (D + 1) → F := fun n => embedD D b n - embedD D b' n
+          have hvne : ∃ n : Fin (D + 1), v n ≠ 0 := by
+            obtain ⟨n, hn⟩ := Function.ne_iff.mp hne
+            refine ⟨⟨n.val, by omega⟩, ?_⟩
+            simpa [v, embedD, n.isLt] using (sub_ne_zero.mpr hn : b n - b' n ≠ 0)
+          let S : Finset (Fin (D + 1)) := Finset.univ.filter (fun n => v n ≠ 0)
+          have hS : S.Nonempty := by
+            obtain ⟨n, hn⟩ := hvne
+            exact ⟨n, Finset.mem_filter.mpr ⟨Finset.mem_univ n, hn⟩⟩
+          let k : Fin (D + 1) := S.min' hS
+          have hkmem : k ∈ S := Finset.min'_mem S hS
+          have hknz : v k ≠ 0 := (Finset.mem_filter.mp hkmem).2
+          have hkzero : ∀ n : Fin (D + 1), n.val < k.val → v n = 0 := by
+            intro n hnlt; by_contra hne0
+            have hmem : n ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ n, hne0⟩
+            have hle : k ≤ n := Finset.min'_le S n hmem
+            have hval : k.val ≤ n.val := hle
+            omega
+          obtain ⟨u, hu, hfac⟩ := ps_factor_of_vec D v k hknz hkzero
+          have hkD : k.val < D := by
+            by_contra h
+            have hz : embedD D b k = 0 := by simp [embedD, h]
+            have hz' : embedD D b' k = 0 := by simp [embedD, h]
+            apply hknz; simp [v, hz, hz']
+          refine ⟨k.val + 1, by omega, u, hu, ?_⟩
+          have hdet : detPS D (Sum.inr b) (Sum.inr b') =
+              (PowerSeries.X : PowerSeries F) * vecToPS D v := by
+            simp [detPS, pPS, qPS, v, vecToPS_sub]
+            ring
+          rw [hdet, hfac, pow_succ']
+          ring_nf
+
+/-- General-D causal inverse identity in the formal power series ring: for
+distinct projective streams the 2x2 transfer determinant is `z^k u(z)` with
+`k<=D` and `u(0)!=0`, and left multiplication by `(1/u) * adjugate` yields
+`C(z) M(z) = z^k I`.  This is the all-D algebraic decoder identity; the exact
+Python flagship lane additionally evaluates its finite-field coefficient
+decoders on concrete streams. -/
+theorem causal_inverse_identity_general (D : Nat)
+    (i j : (firstClass (F := F) D ⊕ secondClass (F := F) D)) (hij : i ≠ j) :
+    ∃ k : Nat, k ≤ D ∧ ∃ u : PowerSeries F,
+      PowerSeries.constantCoeff u ≠ 0 ∧
+      detPS D i j = (PowerSeries.X : PowerSeries F) ^ k * u ∧
+      ∃ C : Matrix (Fin 2) (Fin 2) (PowerSeries F),
+        C * transferMat D i j =
+          ((PowerSeries.X : PowerSeries F) ^ k) • (1 : Matrix (Fin 2) (Fin 2) (PowerSeries F)) := by
+  obtain ⟨k, hk, u, hu, hfac⟩ := detPS_factor D i j hij
+  let M : Matrix (Fin 2) (Fin 2) (PowerSeries F) := transferMat D i j
+  have hdet : M.det = detPS D i j := by
+    simp [M, transferMat, Matrix.det_fin_two, detPS]
+  refine ⟨k, hk, u, hu, hfac, PowerSeries.inv u • M.adjugate, ?_⟩
+  rw [Matrix.smul_mul, Matrix.adjugate_mul, hdet, hfac]
+  have hu_inv : PowerSeries.inv u * u = 1 := PowerSeries.inv_mul_cancel u hu
+  have hcancel : PowerSeries.inv u * ((PowerSeries.X : PowerSeries F) ^ k * u) =
+      (PowerSeries.X : PowerSeries F) ^ k := by
+    rw [show PowerSeries.inv u * ((PowerSeries.X : PowerSeries F) ^ k * u) =
+        (PowerSeries.X : PowerSeries F) ^ k * (PowerSeries.inv u * u) by ring]
+    rw [hu_inv, mul_one]
+  ext a b
+  by_cases hab : a = b
+  · subst hab
+    simp [Matrix.smul_apply, Matrix.one_apply, mul_assoc, hcancel]
+  · simp [Matrix.smul_apply, Matrix.one_apply, hab]
+
+
+/-- The projective index set cardinality equals `(q+1) q^D`. -/
+theorem causalProjective_card_eq_mul (D : Nat) :
+    Fintype.card (firstClass (F := F) D ⊕ secondClass (F := F) D) =
+      (Fintype.card F + 1) * (Fintype.card F) ^ D := by
+  rw [Fintype.card_sum]
+  have h1 : Fintype.card (firstClass (F := F) D) = (Fintype.card F) ^ (D + 1) := by
+    simp [firstClass, TruncPoly, Fintype.card_fun]
+  have h2 : Fintype.card (secondClass (F := F) D) = (Fintype.card F) ^ D := by
+    simp [secondClass, Fintype.card_fun]
+  rw [h1, h2, pow_succ]
+  ring
+
+/-- All-D exact construction theorem: the projective family has exactly
+`(q+1)q^D` streams (the collision upper bound value), and every distinct pair
+yields the causal inverse identity `C(z) M(z) = z^k I` with `k<=D`. -/
+theorem causal_projective_exact_bound (D : Nat) :
+    Fintype.card (firstClass (F := F) D ⊕ secondClass (F := F) D) =
+      (Fintype.card F + 1) * (Fintype.card F) ^ D ∧
+    (∀ i j : (firstClass (F := F) D ⊕ secondClass (F := F) D), i ≠ j →
+      ∃ k : Nat, k ≤ D ∧ ∃ u : PowerSeries F,
+        PowerSeries.constantCoeff u ≠ 0 ∧
+        detPS D i j = (PowerSeries.X : PowerSeries F) ^ k * u ∧
+        ∃ C : Matrix (Fin 2) (Fin 2) (PowerSeries F),
+          C * transferMat D i j =
+            ((PowerSeries.X : PowerSeries F) ^ k) •
+              (1 : Matrix (Fin 2) (Fin 2) (PowerSeries F))) := by
+  refine ⟨causalProjective_card_eq_mul (F := F) D, ?_⟩
+  intro i j hij
+  exact causal_inverse_identity_general D i j hij
+
+end
 end CausalProjective
 end NecessaryOrganizationMathlib

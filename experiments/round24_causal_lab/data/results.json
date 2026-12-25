@@ -122,6 +122,18 @@
         }
       ]
     },
+    "higher_order_and_graph_lab": {
+      "binary_k3_m4_all_8_sources_all_4_omissions": true,
+      "c5": {
+        "chi": 3,
+        "chi_f": "5/2",
+        "max_indep": 2,
+        "n": 5,
+        "two_colorable": false
+      },
+      "higher_k3_bound": "14/3 > 4 explicit code (non-sharp)",
+      "ok": true
+    },
     "memoryless_partition_enumeration": {
       "balanced_functions": 6,
       "note": "# unordered partition triples = C(3,3)=1; the 8 ordered function triples correspond to orientations of 3 partitions.",
@@ -129,6 +141,101 @@
       "orthogonal_function_triples": 8,
       "orthogonal_pairs": 12,
       "partition_classes": 3
+    },
+    "projective_decoder_grid": {
+      "note": "Exact truncated polynomial adjugate identity C*M=det*I and valuation<=D checked for all distinct projective stream pairs q=2,3, D=0,1,2.",
+      "ok": true,
+      "rows": [
+        {
+          "D": 0,
+          "ok": true,
+          "pairs": 3,
+          "q": 2,
+          "streams": 3
+        },
+        {
+          "D": 1,
+          "ok": true,
+          "pairs": 15,
+          "q": 2,
+          "streams": 6
+        },
+        {
+          "D": 2,
+          "ok": true,
+          "pairs": 66,
+          "q": 2,
+          "streams": 12
+        },
+        {
+          "D": 0,
+          "ok": true,
+          "pairs": 6,
+          "q": 3,
+          "streams": 4
+        },
+        {
+          "D": 1,
+          "ok": true,
+          "pairs": 66,
+          "q": 3,
+          "streams": 12
+        },
+        {
+          "D": 2,
+          "ok": true,
+          "pairs": 630,
+          "q": 3,
+          "streams": 36
+        }
+      ]
+    },
+    "realizability_hierarchy_lab": {
+      "delay_rows": [
+        {
+          "L": 0,
+          "cap": 2,
+          "residual_classes": 2,
+          "states_exact": 2
+        },
+        {
+          "L": 1,
+          "cap": 3,
+          "residual_classes": 4,
+          "states_exact": 4
+        },
+        {
+          "L": 2,
+          "cap": 4,
+          "residual_classes": 8,
+          "states_exact": 8
+        },
+        {
+          "L": 3,
+          "cap": 4,
+          "residual_classes": 16,
+          "states_exact": 16
+        }
+      ],
+      "note": "Finite-window signatures and finite-state residuals are distinct from infinite causal existence; delay-L family has exact state count 2^(L+1) and unbounded growth, while each finite truncation is realizable. No uniform finite-state bound is inferred from finite caps.",
+      "ok": true,
+      "prefix_extendible_depth5": true,
+      "unbounded_residual_growth": [
+        2,
+        4,
+        8,
+        16
+      ]
+    },
+    "sat_feasibility_lab": {
+      "c5_odd_cycle_edge": [
+        3,
+        2
+      ],
+      "k3_three_colorings": 6,
+      "k3_two_colorings": 0,
+      "note": "Explicit negative certificate (odd cycle) plus symmetry-based backtracking counts for K3.",
+      "ok": true
     },
     "transfer_matrix_decoder_lab": {
       "adjugate": [
@@ -182,8 +289,8 @@
   "lane": "round24_causal_lab",
   "open_frontier": {
     "items": [
-      "Exhaustive nonlinear causal encoder search beyond memoryless D=0/D=1 and small finite grids remains open.",
-      "Compactness extension from all finite-window prefixes to infinite causal existence is proved by K\u0151nig's lemma under finitely branching finite-alphabet assumptions, but not machine-formalized here.",
+      "Exhaustive nonlinear causal encoder search beyond the exact bounded grids remains open; the lab now includes linear/adjugate decoder verification for q=2,3 D=0..2, graph/higher-order cases, SAT-style negative certificates, and explicit realizability-hierarchy witnesses.",
+      "Compactness extension from all finite-window prefixes to infinite causal existence is proved by K\u0151nig's lemma under finitely branching finite-alphabet assumptions; the lab records the distinction and bounded prefix witnesses but does not machine-formalize K\u0151nig's lemma.",
       "Finite-state minimality and symbolic SAT/SMT scaling for larger parameter grids remain open."
     ],
     "ok": true
@@ -192,8 +299,8 @@
   "prefix": "R24LAB-",
   "round": 24,
   "summary": {
-    "check_count": 4,
-    "checks_passed": 4,
+    "check_count": 8,
+    "checks_passed": 8,
     "failed_checks": []
   }
 }

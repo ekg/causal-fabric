@@ -20,6 +20,11 @@ def check():
   src=strip_comments(p.read_text())
   for tok in FORBIDDEN:
    if tok in src: errs.append(f'forbidden:{p.name}:{tok}')
+ # build nested modules first (so the umbrella check works on a clean checkout)
+ targets=['NecessaryOrganizationMathlib.CausalOrganization.'+m for m in EXPECTED]
+ rb=subprocess.run(['lake','build',*targets],cwd=str(PROJ),capture_output=True,text=True)
+ if rb.returncode!=0 or 'error:' in (rb.stdout+rb.stderr):
+  errs.append('nested_lake_build_failed')
  # build/probe via lean on umbrella
  umb=PROJ/'CausalOrganizationMathlib.lean'
  if not umb.exists(): errs.append('missing_umbrella')

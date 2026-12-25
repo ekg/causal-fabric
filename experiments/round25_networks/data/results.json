@@ -154,13 +154,15 @@
           "k_nodes": 2,
           "observed_alphabet": 2,
           "ok": true,
-          "synchrony_bits": 1
+          "synchrony_bits": 1,
+          "synchrony_classes": 2
         },
         {
           "k_nodes": 3,
           "observed_alphabet": 2,
           "ok": true,
-          "synchrony_bits": 1
+          "synchrony_bits": 1,
+          "synchrony_classes": 2
         }
       ]
     },
@@ -267,6 +269,7 @@
         }
       ],
       "eight_history_cut": {
+        "bad_state_factor_injective": false,
         "comm_symbols_q2": 3,
         "communication_bits": 3,
         "histories": 8,
@@ -499,7 +502,8 @@
         ],
         "strict_valid": true
       },
-      "note": "Height and directed shortest-path distance are poset invariants; simultaneity is foliation-relative (incomparable events are simultaneous only in a declared slice); causal refinement preserves primitive reachability while changing raw event count/height; coarse-graining can collapse height.",
+      "negative_downset_witness_fails": true,
+      "note": "Height and directed shortest-path distance are poset invariants; simultaneity is foliation-relative (incomparable events are simultaneous only in a declared slice); causal refinement preserves primitive reachability while changing raw event count/height; coarse-graining can collapse height. A negative non-downset witness {1} is rejected by is_downset.",
       "ok": true,
       "refinement": {
         "event_count": 6,
@@ -605,6 +609,7 @@
           2
         ]
       ],
+      "cuts_are_downsets": true,
       "edges": [
         [
           0,
@@ -617,18 +622,21 @@
       ],
       "events": [
         {
+          "derived_local_pass": 0,
           "id": 0,
           "local_pass": 0,
           "node": "A",
           "value": 0
         },
         {
+          "derived_local_pass": 0,
           "id": 1,
           "local_pass": 0,
           "node": "B",
           "value": 1
         },
         {
+          "derived_local_pass": 0,
           "id": 2,
           "local_pass": 0,
           "node": "C",
@@ -664,8 +672,9 @@
         ]
       ],
       "local_pass_counts_derived": true,
+      "negative_cut_rejected": true,
       "no_common_source_chain": true,
-      "note": "Independently advancing nodes have derived local passes, downset/frontier structure and no common source chain; two linear extensions are two schedules but one causal trace class modulo commutation.",
+      "note": "Independently advancing nodes have derived local passes, downset/frontier structure and no common source chain; the linear-extension graph under commuting adjacent independent swaps has one connected causal trace class while ordered schedules are two.",
       "ok": true,
       "ordered_schedule_count": 2
     },
@@ -748,18 +757,58 @@
           1
         ]
       ],
+      "messages": {
+        "m1": {
+          "edge": [
+            0,
+            3
+          ],
+          "payload": {
+            "e620": -3,
+            "id": 17,
+            "level": 7
+          },
+          "receiver": 3,
+          "sender": 0
+        },
+        "m2": {
+          "edge": [
+            2,
+            1
+          ],
+          "payload": {
+            "e620": 9,
+            "id": 42,
+            "level": 5
+          },
+          "receiver": 1,
+          "sender": 2
+        }
+      },
+      "negative_cut_rejected": true,
       "nodes": [
         "A0",
         "A1",
         "B0",
         "B1"
       ],
-      "note": "A two-node finite event DAG with distinct payloads verifies send-before-receive in every linear extension, frontier cut membership and payload identity; raw interleavings vary without reversing message order.",
+      "note": "A two-node finite event DAG with distinct payload objects verifies send-before-receive in every linear extension, receiver consumption as a deterministic delivery of all sender payload fields, frontier cut membership and a negative non-downset witness.",
       "ok": true,
-      "payload_identity_preserved": true,
-      "payloads": {
-        "0": "p1_sender",
-        "2": "p2_sender"
+      "payload_identity_and_delivery": true,
+      "payloads_distinct": true,
+      "receiver_delivered_payloads": {
+        "1": {
+          "consumed": true,
+          "e620": 9,
+          "id": 42,
+          "level": 5
+        },
+        "3": {
+          "consumed": true,
+          "e620": -3,
+          "id": 17,
+          "level": 7
+        }
       },
       "send_before_receive_all_linear_extensions": true
     }

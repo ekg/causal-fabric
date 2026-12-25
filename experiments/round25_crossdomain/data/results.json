@@ -1,87 +1,111 @@
 {
   "checks": {
     "causal_regulation_connection": {
-      "note": "A causal delay-D regulator that tracks source pairs must retain q^(2D) joint states on reachable histories; the suffix-shift regulator attains it. Feedback/actions are functions of current input and state and cannot reduce this state requirement.",
+      "note": "Declared finite-state delay-D tracking regulator model: suffix state/recovery emits the delayed pair, reproduces every D-history under future inputs, uses q^(2D) distinct states, and has a deterministic feedback action table on state/current input. No lower bound for arbitrary external-memory controllers is claimed.",
       "ok": true,
       "rows": [
         {
           "D": 0,
-          "future_distinguishable": true,
+          "delay_tracking_outputs_reproduce_history": true,
+          "distinct_future_tracking_outputs": true,
+          "feedback_actions_deterministic": true,
+          "feedback_table_entries": 4,
           "histories": 1,
-          "injective_histories": true,
           "ok": true,
           "q": 2,
           "regulator_states": 1,
+          "shift_transition_ok": true,
           "state_equals_q2D": true
         },
         {
           "D": 1,
-          "future_distinguishable": true,
+          "delay_tracking_outputs_reproduce_history": true,
+          "distinct_future_tracking_outputs": true,
+          "feedback_actions_deterministic": true,
+          "feedback_table_entries": 16,
           "histories": 4,
-          "injective_histories": true,
           "ok": true,
           "q": 2,
           "regulator_states": 4,
+          "shift_transition_ok": true,
           "state_equals_q2D": true
         },
         {
           "D": 2,
-          "future_distinguishable": true,
+          "delay_tracking_outputs_reproduce_history": true,
+          "distinct_future_tracking_outputs": true,
+          "feedback_actions_deterministic": true,
+          "feedback_table_entries": 64,
           "histories": 16,
-          "injective_histories": true,
           "ok": true,
           "q": 2,
           "regulator_states": 16,
+          "shift_transition_ok": true,
           "state_equals_q2D": true
         },
         {
           "D": 3,
-          "future_distinguishable": true,
+          "delay_tracking_outputs_reproduce_history": true,
+          "distinct_future_tracking_outputs": true,
+          "feedback_actions_deterministic": true,
+          "feedback_table_entries": 256,
           "histories": 64,
-          "injective_histories": true,
           "ok": true,
           "q": 2,
           "regulator_states": 64,
+          "shift_transition_ok": true,
           "state_equals_q2D": true
         },
         {
           "D": 4,
-          "future_distinguishable": true,
+          "delay_tracking_outputs_reproduce_history": true,
+          "distinct_future_tracking_outputs": true,
+          "feedback_actions_deterministic": true,
+          "feedback_table_entries": 1024,
           "histories": 256,
-          "injective_histories": true,
           "ok": true,
           "q": 2,
           "regulator_states": 256,
+          "shift_transition_ok": true,
           "state_equals_q2D": true
         },
         {
           "D": 0,
-          "future_distinguishable": true,
+          "delay_tracking_outputs_reproduce_history": true,
+          "distinct_future_tracking_outputs": true,
+          "feedback_actions_deterministic": true,
+          "feedback_table_entries": 9,
           "histories": 1,
-          "injective_histories": true,
           "ok": true,
           "q": 3,
           "regulator_states": 1,
+          "shift_transition_ok": true,
           "state_equals_q2D": true
         },
         {
           "D": 1,
-          "future_distinguishable": true,
+          "delay_tracking_outputs_reproduce_history": true,
+          "distinct_future_tracking_outputs": true,
+          "feedback_actions_deterministic": true,
+          "feedback_table_entries": 81,
           "histories": 9,
-          "injective_histories": true,
           "ok": true,
           "q": 3,
           "regulator_states": 9,
+          "shift_transition_ok": true,
           "state_equals_q2D": true
         },
         {
           "D": 2,
-          "future_distinguishable": true,
+          "delay_tracking_outputs_reproduce_history": true,
+          "distinct_future_tracking_outputs": true,
+          "feedback_actions_deterministic": true,
+          "feedback_table_entries": 729,
           "histories": 81,
-          "injective_histories": true,
           "ok": true,
           "q": 3,
           "regulator_states": 81,
+          "shift_transition_ok": true,
           "state_equals_q2D": true
         }
       ]
@@ -92,50 +116,55 @@
           "D": 1,
           "communication_bits": 2,
           "communication_qary_symbols": 2,
-          "lower_bound_tight": true,
+          "explicit_qary_serialization_injective": true,
           "matches_2D": true,
           "ok": true,
           "q": 2,
+          "q_to_C_minus_1_less_than_H": true,
           "residual_histories": 4
         },
         {
           "D": 2,
           "communication_bits": 4,
           "communication_qary_symbols": 4,
-          "lower_bound_tight": true,
+          "explicit_qary_serialization_injective": true,
           "matches_2D": true,
           "ok": true,
           "q": 2,
+          "q_to_C_minus_1_less_than_H": true,
           "residual_histories": 16
         },
         {
           "D": 3,
           "communication_bits": 6,
           "communication_qary_symbols": 6,
-          "lower_bound_tight": true,
+          "explicit_qary_serialization_injective": true,
           "matches_2D": true,
           "ok": true,
           "q": 2,
+          "q_to_C_minus_1_less_than_H": true,
           "residual_histories": 64
         },
         {
           "D": 1,
           "communication_bits": 4,
           "communication_qary_symbols": 2,
-          "lower_bound_tight": true,
+          "explicit_qary_serialization_injective": true,
           "matches_2D": true,
           "ok": true,
           "q": 3,
+          "q_to_C_minus_1_less_than_H": true,
           "residual_histories": 9
         },
         {
           "D": 2,
           "communication_bits": 7,
           "communication_qary_symbols": 4,
-          "lower_bound_tight": true,
+          "explicit_qary_serialization_injective": true,
           "matches_2D": true,
           "ok": true,
           "q": 3,
+          "q_to_C_minus_1_less_than_H": true,
           "residual_histories": 81
         }
       ],
@@ -143,6 +172,7 @@
         {
           "D": 1,
           "bits": 2,
+          "explicit_product_serialization_injective": true,
           "histories": 4,
           "k_sources": 1,
           "ok": true,
@@ -152,6 +182,7 @@
         {
           "D": 2,
           "bits": 4,
+          "explicit_product_serialization_injective": true,
           "histories": 16,
           "k_sources": 1,
           "ok": true,
@@ -161,6 +192,7 @@
         {
           "D": 1,
           "bits": 4,
+          "explicit_product_serialization_injective": true,
           "histories": 16,
           "k_sources": 2,
           "ok": true,
@@ -170,6 +202,7 @@
         {
           "D": 2,
           "bits": 8,
+          "explicit_product_serialization_injective": true,
           "histories": 256,
           "k_sources": 2,
           "ok": true,
@@ -179,6 +212,7 @@
         {
           "D": 1,
           "bits": 6,
+          "explicit_product_serialization_injective": true,
           "histories": 64,
           "k_sources": 3,
           "ok": true,
@@ -188,6 +222,7 @@
         {
           "D": 2,
           "bits": 12,
+          "explicit_product_serialization_injective": true,
           "histories": 4096,
           "k_sources": 3,
           "ok": true,
@@ -195,7 +230,7 @@
           "qary_messages": 12
         }
       ],
-      "note": "A distributed cut task with H distinguishable residual histories needs at least ceil(log_q H) q-ary message symbols; exact no-message-below-bound checked. For a common-source D-history cut this equals 2D symbols and for k independent sources 2Dk.",
+      "note": "Explicit q-ary serialization of every residual history is injective into 2D (or 2Dk) symbols; the counting inequality q^(C-1)<H<=q^C rejects one fewer symbol. For common-source D-history cuts this gives 2D q-ary message symbols and for k independent sources 2Dk, verified on the listed finite grids.",
       "ok": true
     },
     "linear_matroid_connection": {
@@ -235,7 +270,7 @@
       "ok": true
     },
     "tensor_geometry_connection": {
-      "note": "The orthogonal-array compatibility tensor has exact mode flattening ranks computed over Q for q=2,3; every stream pair's joint output map from q^2 source states has full rank q^2. This records the tensor-flattening/orthogonal-array geometry connection, without claiming a new tensor rank separation.",
+      "note": "The orthogonal-array compatibility tensor has exact mode flattening ranks computed over Q for q=2,3; every stream pair's joint output map from q^2 source states is injective (image size q^2; linear map rank 2). This records the tensor-flattening/orthogonal-array geometry connection, without claiming a new tensor rank separation.",
       "ok": true,
       "rows": [
         {
@@ -244,7 +279,7 @@
           "mode3_rank": 2,
           "ok": true,
           "orthogonal_array_tensor": true,
-          "pair_output_map_full_rank_q2": true,
+          "pair_output_map_injective_image_q2": true,
           "q": 2,
           "stream_slices": 3,
           "tensor_shape": [
@@ -259,7 +294,7 @@
           "mode3_rank": 3,
           "ok": true,
           "orthogonal_array_tensor": true,
-          "pair_output_map_full_rank_q2": true,
+          "pair_output_map_injective_image_q2": true,
           "q": 3,
           "stream_slices": 4,
           "tensor_shape": [
@@ -271,13 +306,15 @@
       ]
     },
     "universal_resource_tradeoff": {
-      "note": "Universal resource table at equality-attaining common-source points: streams M=(q+1)q^D, states S=q^(2D), bits ceil(2D log2 q), q-ary cut communication 2D, observation window Q=q^(D+1) with Q^2>=H. The actual cut-residual profile is the general no-source replacement.",
+      "note": "Actual enumeration calibration of the declared resource table: projective stream count, history-state count, bits and pair-window capacity match the formula identities q=2,3 grids; the finite cardinal injectivity bound is separately proved in Lean CausalNetworkTradeoff.observed_message_injective_bound.",
       "ok": true,
       "rows": [
         {
           "D": 1,
+          "actual_history_states": 4,
+          "actual_stream_count": 6,
           "communication_qary_symbols": 2,
-          "max_streams": 6,
+          "expected_stream_count": 6,
           "min_states_equality": 4,
           "ok": true,
           "pair_space_ge_histories": true,
@@ -289,8 +326,10 @@
         },
         {
           "D": 2,
+          "actual_history_states": 16,
+          "actual_stream_count": 12,
           "communication_qary_symbols": 4,
-          "max_streams": 12,
+          "expected_stream_count": 12,
           "min_states_equality": 16,
           "ok": true,
           "pair_space_ge_histories": true,
@@ -302,8 +341,10 @@
         },
         {
           "D": 3,
+          "actual_history_states": 64,
+          "actual_stream_count": 24,
           "communication_qary_symbols": 6,
-          "max_streams": 24,
+          "expected_stream_count": 24,
           "min_states_equality": 64,
           "ok": true,
           "pair_space_ge_histories": true,
@@ -315,8 +356,10 @@
         },
         {
           "D": 1,
+          "actual_history_states": 9,
+          "actual_stream_count": 12,
           "communication_qary_symbols": 2,
-          "max_streams": 12,
+          "expected_stream_count": 12,
           "min_states_equality": 9,
           "ok": true,
           "pair_space_ge_histories": true,
@@ -328,8 +371,10 @@
         },
         {
           "D": 2,
+          "actual_history_states": 81,
+          "actual_stream_count": 36,
           "communication_qary_symbols": 4,
-          "max_streams": 36,
+          "expected_stream_count": 36,
           "min_states_equality": 81,
           "ok": true,
           "pair_space_ge_histories": true,

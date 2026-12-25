@@ -96,26 +96,45 @@ def no_common_source_check():
     exts=linear_extensions(3,edges)
     reach=closure(3,edges)
     no_common=not any((a in {0,1} and b in {0,1} and (a,b) in reach) for a in {0,1} for b in {0,1})
-    # local pass counts are derived from local chains (one event per node -> 0)
-    # derive local pass counts from local single-event histories for each node
-    local_pass={e["node"]:0 for e in events}
-    local_ok=all(e["local_pass"]==local_pass[e["node"]] for e in events)
-    # cut/frontier properties on the network poset
-    cut_ok=all(front(C)<=C for C in cuts)
+    # derive local pass counts from per-node event order rather than hardcoding
+    seen_nodes={}
+    for e in events:
+        seen_nodes[e["node"]]=seen_nodes.get(e["node"],-1)+1
+        e["derived_local_pass"]=seen_nodes[e["node"]]
+    local_ok=all(e["local_pass"]==e["derived_local_pass"] for e in events)
+    def is_downset(C): return all(i in C for j in C for i in range(3) if (i,j) in reach)
+    cut_ok=all(is_downset(C) for C in cuts)
+    negative_cut_rejected=not is_downset(frozenset([2]))
     frontier_antichain=all(not any((a,b) in reach for a in front(C) for b in front(C)) for C in cuts)
-    # different linear extensions correspond to same causal trace behavior (labels)
+    # trace classes modulo commuting independent adjacent events: connected
+    # components of the linear-extension graph under adjacent incomparable swaps
+    ext_list=[tuple(p) for p in exts]
+    def incomparable(a,b): return a!=b and (a,b) not in reach and (b,a) not in reach
+    adj={p:set() for p in ext_list}
+    for p in ext_list:
+        for i in range(len(p)-1):
+            if incomparable(p[i],p[i+1]):
+                q=list(p); q[i],q[i+1]=q[i+1],q[i]; q=tuple(q)
+                if q in adj: adj[p].add(q); adj[q].add(p)
+    unvisited=set(ext_list); comps=0
+    while unvisited:
+        comps+=1; stack=[unvisited.pop()]
+        while stack:
+            u=stack.pop()
+            for v in adj[u]:
+                if v in unvisited: unvisited.remove(v); stack.append(v)
+    causal_trace_count=comps
     ext_labels={tuple((events[e]["node"],events[e]["local_pass"]) for e in p) for p in exts}
-    # modulo independent commutation the causal trace behavior is one class; ordered schedules are 2
-    causal_trace_count=1
     schedule_count=len(ext_labels)
-    ok=no_common and len(exts)==2 and local_ok and cut_ok and frontier_antichain and causal_trace_count==1 and schedule_count==2 and len(cuts)>=3
+    ok=no_common and len(exts)==2 and local_ok and cut_ok and negative_cut_rejected and frontier_antichain and causal_trace_count==1 and schedule_count==2 and len(cuts)>=3
     return {"ok":ok,"events":events,"edges":sorted([list(e) for e in edges]),
             "linear_extensions":[list(p) for p in exts],"cuts":[sorted(c) for c in cuts],
             "frontiers":[sorted(front(c)) for c in cuts],
             "no_common_source_chain":no_common,"local_pass_counts_derived":local_ok,
+            "cuts_are_downsets":cut_ok,"negative_cut_rejected":negative_cut_rejected,
             "causal_trace_classes":causal_trace_count,
             "ordered_schedule_count":schedule_count,
-            "note":"Independently advancing nodes have derived local passes, downset/frontier structure and no common source chain; two linear extensions are two schedules but one causal trace class modulo commutation."}
+            "note":"Independently advancing nodes have derived local passes, downset/frontier structure and no common source chain; the linear-extension graph under commuting adjacent independent swaps has one connected causal trace class while ordered schedules are two."}
 
 def causal_cut_calibration():
     rows=[]

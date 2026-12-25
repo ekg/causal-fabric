@@ -127,92 +127,151 @@ def tensor_geometry_connection_check():
         # flattening rank lower bound on tensor rank via mode ranks
         row = {"q": q, "stream_slices": m, "tensor_shape": [q * q, m, q],
                "mode1_rank": r1, "mode2_rank": r2, "mode3_rank": r3,
-               "pair_output_map_full_rank_q2": pair_map_rank,
+               "pair_output_map_injective_image_q2": pair_map_rank,
                "orthogonal_array_tensor": pair_map_rank and r1 == q * q,
                "ok": pair_map_rank and r1 == q * q and r2 > 0 and r3 > 0}
         rows.append(row)
         ok = ok and row["ok"]
     return {"ok": ok, "rows": rows,
-            "note": "The orthogonal-array compatibility tensor has exact mode flattening ranks computed over Q for q=2,3; every stream pair's joint output map from q^2 source states has full rank q^2. This records the tensor-flattening/orthogonal-array geometry connection, without claiming a new tensor rank separation."}
+            "note": "The orthogonal-array compatibility tensor has exact mode flattening ranks computed over Q for q=2,3; every stream pair's joint output map from q^2 source states is injective (image size q^2; linear map rank 2). This records the tensor-flattening/orthogonal-array geometry connection, without claiming a new tensor rank separation."}
+
+
+def _qary_digits(histories, q, D, k_sources=1):
+    """Serially encode each tuple of k_sources one-source histories into q-ary
+    digits (each source pair contributes two digits)."""
+    out = []
+    for combo in histories:
+        digits = []
+        for h in combo:
+            for (a, b) in h:
+                digits.extend([a, b])
+        out.append(tuple(digits))
+    return out
 
 
 def distributed_computation_connection_check():
     rows = []
     for q, D in [(2, 1), (2, 2), (2, 3), (3, 1), (3, 2)]:
-        H = q ** (2 * D)
-        C = 0; p = 1
-        while p < H:
-            p *= q; C += 1
-        # exact lower bound: q^(C-1) < H <= q^C
-        lower = (q ** (C - 1) < H <= q ** C) if C > 0 else H == 1
+        pairs = [(a, b) for a in range(q) for b in range(q)]
+        histories = list(product(pairs, repeat=D))
+        H = len(histories)
+        C = 2 * D
+        # explicit q-ary serialization of every history, and counting check
+        # that C-1 symbols cannot accommodate H histories.
+        digits = _qary_digits([(h,) for h in histories], q, D, k_sources=1)
+        inj_ok = (len(digits) == H and all(len(x) == 2 * D for x in digits)
+                  and len(set(digits)) == H and H == q ** (2 * D))
+        lower_count = (q ** (C - 1) < H <= q ** C) if C > 0 else H == 1
         rows.append({"q": q, "D": D, "residual_histories": H,
                      "communication_qary_symbols": C,
                      "communication_bits": (H - 1).bit_length(),
-                     "lower_bound_tight": lower,
+                     "explicit_qary_serialization_injective": inj_ok,
+                     "q_to_C_minus_1_less_than_H": lower_count,
                      "matches_2D": C == 2 * D,
-                     "ok": lower and C == 2 * D})
-    # distributed task table for independent sources k
+                     "ok": inj_ok and lower_count and C == 2 * D})
     ind = []
     for k in (1, 2, 3):
         for q, D in [(2, 1), (2, 2)]:
-            H = q ** (2 * D * k)
-            C = 0; p = 1
-            while p < H:
-                p *= q; C += 1
+            pairs = [(a, b) for a in range(q) for b in range(q)]
+            one = list(product(pairs, repeat=D))
+            if k == 1:
+                combos = [(h,) for h in one]
+            else:
+                combos = list(product(one, repeat=k))
+            H = len(combos)
+            C = 2 * D * k
+            digits = _qary_digits(combos, q, D, k_sources=k)
+            inj_ok = len(set(digits)) == H == len(combos) and all(len(x) == C for x in digits)
             ind.append({"k_sources": k, "q": q, "D": D, "histories": H,
                         "qary_messages": C, "bits": (H - 1).bit_length(),
-                        "ok": C == 2 * D * k})
+                        "explicit_product_serialization_injective": inj_ok,
+                        "ok": inj_ok and C == 2 * D * k})
     return {"ok": all(r["ok"] for r in rows) and all(r["ok"] for r in ind),
             "common_source_rows": rows, "independent_source_rows": ind,
-            "note": "A distributed cut task with H distinguishable residual histories needs at least ceil(log_q H) q-ary message symbols; exact no-message-below-bound checked. For a common-source D-history cut this equals 2D symbols and for k independent sources 2Dk."}
+            "note": "Explicit q-ary serialization of every residual history is injective into 2D (or 2Dk) symbols; the counting inequality q^(C-1)<H<=q^C rejects one fewer symbol. For common-source D-history cuts this gives 2D q-ary message symbols and for k independent sources 2Dk, verified on the listed finite grids."}
 
 
 def causal_regulation_connection_check():
     rows = []
     for q, D in [(2, 0), (2, 1), (2, 2), (2, 3), (2, 4), (3, 0), (3, 1), (3, 2)]:
-        histories = list(product([(a, b) for a in range(q) for b in range(q)], repeat=D))
-        states = {tuple(h[-D:]) if D > 0 else () for h in histories}
-        # shift-register regulator: state is enough to schedule a tracking output
-        # and last-D transition is deterministic and injective on histories
-        inj = len(states) == len(histories) == q ** (2 * D)
-        # Delay-D regulator emits the retained pair history over the next D
-        # steps (under a fixed future input stream): distinct histories must give
-        # distinct delay-tracking output prefixes.
-        future_inputs = [(0, 0)] * D
-        def future_tracking_signature(h):
-            seq = list(h) + future_inputs
-            return tuple(seq[t] for t in range(D))  # delayed outputs for next D steps
-        future_distinguishable = (len({future_tracking_signature(h) for h in histories})
-                                 == len(histories) == q ** (2 * D))
+        pairs = [(a, b) for a in range(q) for b in range(q)]
+        histories = list(product(pairs, repeat=D))
+        def reg_step(hist, x):
+            return (hist + (x,))[-D:] if D > 0 else ()
+        def reg_output(hist, x):
+            # D=0 outputs current pair; D>0 outputs delayed pair from D steps ago
+            return x if D == 0 else hist[0]
+        future = [(1 % q, 1 % q)] * D
+        sigs = []
+        tracking_ok = True
+        transition_ok = True
+        for h in histories:
+            st = tuple(h); outs = []
+            for x in future:
+                outs.append(reg_output(st, x))
+                st = reg_step(st, x)
+            outs = tuple(outs)
+            # tracking outputs over next D steps reproduce initial D-history
+            # (for D=0 the output is the future/current input handled separately)
+            if D > 0:
+                if outs != tuple(h): tracking_ok = False
+            if st != (tuple(future[-D:]) if D > 0 else ()): transition_ok = False
+            sigs.append(outs if D > 0 else tuple(h))
+        hist_states = {tuple(h[-D:]) if D > 0 else () for h in histories}
+        state_ok = len(hist_states) == len(histories) == q ** (2 * D)
+        future_distinct = len(set(sigs)) == len(histories) == q ** (2 * D)
+        # explicit feedback policy on (state,current input): action table is a
+        # function of state/input and adds no hidden memory to the state bound.
+        def feedback_policy(state, x):
+            s = sum(a + b for a, b in state) + x[0] - x[1]
+            return s % q
+        fb_table = {}
+        fb_det = True
+        for h in histories:
+            for x in pairs:
+                key = (tuple(h), x)
+                val = feedback_policy(tuple(h), x)
+                if key in fb_table and fb_table[key] != val: fb_det = False
+                fb_table[key] = val
         rows.append({"q": q, "D": D, "histories": len(histories),
-                     "regulator_states": len(states),
-                     "state_equals_q2D": len(states) == q ** (2 * D),
-                     "injective_histories": inj,
-                     "future_distinguishable": future_distinguishable,
-                     "ok": inj and len(states) == q ** (2 * D) and future_distinguishable})
+                     "regulator_states": len(hist_states),
+                     "state_equals_q2D": state_ok,
+                     "shift_transition_ok": transition_ok,
+                     "delay_tracking_outputs_reproduce_history": tracking_ok,
+                     "distinct_future_tracking_outputs": future_distinct,
+                     "feedback_actions_deterministic": fb_det,
+                     "feedback_table_entries": len(fb_table),
+                     "ok": state_ok and transition_ok and tracking_ok and future_distinct and fb_det})
     return {"ok": all(r["ok"] for r in rows), "rows": rows,
-            "note": "A causal delay-D regulator that tracks source pairs must retain q^(2D) joint states on reachable histories; the suffix-shift regulator attains it. Feedback/actions are functions of current input and state and cannot reduce this state requirement."}
+            "note": "Declared finite-state delay-D tracking regulator model: suffix state/recovery emits the delayed pair, reproduces every D-history under future inputs, uses q^(2D) distinct states, and has a deterministic feedback action table on state/current input. No lower bound for arbitrary external-memory controllers is claimed."}
 
 
 def universal_resource_tradeoff_check():
     rows = []
     for q, D in [(2, 1), (2, 2), (2, 3), (3, 1), (3, 2)]:
-        m = (q + 1) * (q ** D)
-        S = q ** (2 * D)
-        Q = q ** (D + 1)  # per-stream window alphabet
-        comm = 2 * D
-        bits = (S - 1).bit_length() if S > 1 else 0
+        pairs = [(a, b) for a in range(q) for b in range(q)]
+        histories = list(product(pairs, repeat=D))
+        actual_m = len([1 for a in product(range(q), repeat=D + 1)] + [1 for b in product(range(q), repeat=D)])
+        actual_states = len({tuple(h[-D:]) if D > 0 else () for h in histories})
+        Q = q ** (D + 1)
         pair_word_space = Q ** 2
-        H = q ** (2 * D)
-        ok = (m == (q + 1) * (q ** D) and S == H and Q ** 2 >= H and
-              q ** comm == H and (bits == 0 or 2 ** (bits - 1) < S <= 2 ** bits))
-        rows.append({"q": q, "D": D, "max_streams": m, "min_states_equality": S,
+        H = len(histories)
+        comm = 2 * D
+        bits = (actual_states - 1).bit_length() if actual_states > 1 else 0
+        expected_m = (q + 1) * (q ** D)
+        ok = (actual_m == expected_m and actual_states == H == q ** (2 * D) and
+              pair_word_space >= H and q ** comm == H and
+              (bits == 0 or 2 ** (bits - 1) < actual_states <= 2 ** bits))
+        rows.append({"q": q, "D": D, "actual_stream_count": actual_m,
+                     "expected_stream_count": expected_m,
+                     "actual_history_states": actual_states,
+                     "min_states_equality": expected_m and q ** (2 * D),
                      "state_bits": bits, "communication_qary_symbols": comm,
                      "per_stream_window_alphabet": Q, "pair_window_space": pair_word_space,
-                     "residual_histories": H, "pair_space_ge_histories": Q ** 2 >= H,
+                     "residual_histories": H, "pair_space_ge_histories": pair_word_space >= H,
                      "ok": ok})
     return {"ok": all(r["ok"] for r in rows), "rows": rows,
-            "note": "Universal resource table at equality-attaining common-source points: streams M=(q+1)q^D, states S=q^(2D), bits ceil(2D log2 q), q-ary cut communication 2D, observation window Q=q^(D+1) with Q^2>=H. The actual cut-residual profile is the general no-source replacement."}
+            "note": "Actual enumeration calibration of the declared resource table: projective stream count, history-state count, bits and pair-window capacity match the formula identities q=2,3 grids; the finite cardinal injectivity bound is separately proved in Lean CausalNetworkTradeoff.observed_message_injective_bound."}
 
 
 def symmetry_reduced_partition_search_check():

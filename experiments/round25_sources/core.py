@@ -49,7 +49,7 @@ for _n in NOVELTY:
     _n["url"]=_u; _n["theorem_labels"]=_l
     # Explicitly mark generic context rows vs topic-aligned records.
     _n["support_scope"]=("generic_context_only_no_theorem_level_support"
-                         if _n["id"] in {"N25-03","N25-08"}
+                         if _n["id"] in {"N25-02","N25-03","N25-06","N25-08"}
                          else "topic_aligned_prior_or_project_context")
 
 def _source_text(path):

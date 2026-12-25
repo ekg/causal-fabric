@@ -15,8 +15,11 @@ Delivered six research experiment lanes and one adversarial audit lane:
 - `round25_cadence_refinement`: vendored actual Cadence core modules (Basic, Bound, Chain, Recursion, Interrogation, Falsify, Spec.BoundDynamics, Network.TwoNode) compiled in-project; kernel-checked bridge from actual step/run, Node.commit and Schedule consumption to event/cut/frontier, commitment, residual and send-before-receive payload semantics; finite trace-to-event checks.
 - `round25_crossdomain`: exact linear-matroid rank connection, orthogonal-array tensor flattening ranks, distributed cut communication bound, causal regulation state lower bound, universal resource tradeoffs and symmetry-reduced partition search.
 - `round25_sources`: 26 content-validated primary records (including newly fetched Shannon 1948, two Myhill-Nerode notes, matroid notes, Latin-square/OA notes, tensor-rank survey, distributed functional-compression paper and delayed causal state-estimation paper) and 13-row conservative Round-25 novelty matrix with URLs/theorem labels/support scope.
-- `round25_adversarial_audit`: baseline/manifests, independent recomputations,
-  claim/evidence/source scope, manuscript hygiene and discrepancy ledger.
+- `round25_adversarial_audit`: baseline/manifests, independent recomputations
+  (Pareto q=2 D=1, diamond geometry, partition clique certificates, D=1
+  saturation), claim/evidence/source scope, manuscript hygiene and computed
+  discrepancy ledger.  A fresh independent reviewer audit report and
+  remediation record are saved in `notes/independent_round25_wave10_audit.md`.
 
 Open research directions are explicit: arbitrary nonlinear encoder
 classification beyond the declared projective class/grids, infinite-trace
@@ -30,9 +33,9 @@ No priority, physical-spacetime, biological or agency claim is made.
 ## Verification snapshot
 
 `REPRO_JOBS=16 bash tools/reproduce.sh --quick` passes with zero failures
-(4,788 pytest tests across 423 files); old Mathlib-free checker 180 probes PASS;
+(4,791 pytest tests across 423 files); old Mathlib-free checker 180 probes PASS;
 Round-24 checkers/manifests PASS; Round-25 `check_all`, `verify_manifests`
-(59 hashes) and Lean checker (7 modules, 131 public declarations, 24 statement-token
+(61 hashes) and Lean checker (7 modules, 132 public declarations, 24 statement-token
 correspondences, vendored actual Cadence modules compiled, allowed axioms only) PASS. The separate Round-25 claim ledger
 includes explicit requirement-status rows R25REQ-01..12; all
 Lean metadata and experiment claims are included; root `claims.tsv`

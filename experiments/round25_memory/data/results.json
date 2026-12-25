@@ -1008,7 +1008,7 @@
       }
     },
     "nonlinear_and_time_varying": {
-      "note": "Nonlinear output relabeling over GF(4) preserves saturation/decoder structure while being non-affine; a nonstationary time-varying phase family over q=3,D=1 passes exact uniformity, exact-one collision and state injection at every phase. Finite-horizon tests calibrate, not replace, the general proofs.",
+      "note": "Exact nonlinear relabeling over GF(4) is verified non-affine and preserves uniform fibers, pair decoding and exact-one collision; the q=3,D=1 phase machine stores phase inside state, advances it on every step, and passes uniformity/exact-one with phase-D state injection. Finite-horizon tests calibrate; the general phased theorem is Lean-proved.",
       "ok": true,
       "rows": [
         {
@@ -1017,17 +1017,20 @@
           "family": "nonlinear_q4_D0_relabel",
           "nonlinear_permutation_non_affine": true,
           "ok": true,
+          "pair_decoding_injective": true,
           "pair_first_decode_ok": true,
           "uniform_first_fibers": true
         },
         {
-          "family": "time_varying_q3_D1_horizon3",
+          "family": "state_derived_time_varying_q3_D1_horizon3",
           "ok": true,
           "phase_rows": [
             {
               "distinct_phase_states": 9,
               "exact_one": true,
               "phase": 0,
+              "phase_advances_on_step": true,
+              "phase_from_state_field": true,
               "state_injection": true,
               "uniform_fibers": true
             },
@@ -1035,6 +1038,8 @@
               "distinct_phase_states": 9,
               "exact_one": true,
               "phase": 1,
+              "phase_advances_on_step": true,
+              "phase_from_state_field": true,
               "state_injection": true,
               "uniform_fibers": true
             },
@@ -1042,19 +1047,14 @@
               "distinct_phase_states": 9,
               "exact_one": true,
               "phase": 2,
+              "phase_advances_on_step": true,
+              "phase_from_state_field": true,
               "state_injection": true,
               "uniform_fibers": true
             }
           ]
         }
       ]
-    },
-    "open_frontier": {
-      "items": [
-        "Arbitrary nonlinear encoder classification beyond equality-saturation and declared small finite grids remains an open research direction; the complete suboptimal Pareto region is proved for the declared projective polynomial family, and equality state dynamics is rigid.",
-        "General asynchronous network capacity is formulated by cut-residual classes and finite trace charging in round25_networks and crossdomain; no universal numeric formula without a declared source/cut structure is claimed."
-      ],
-      "ok": true
     },
     "private_local_memory": {
       "note": "Common shift-register memory shares one A/B history across streams; private per-stream local memories sum the per-stream lag depths and strictly exceed shared memory for D>=1.",
@@ -1729,7 +1729,7 @@
       ]
     },
     "state_transition_rigidity": {
-      "note": "Equality-optimal encoders with exactly q^(2D) reachable states have a bijective history-to-state map; transition on that state set is conjugate to the last-D pair suffix shift. Output maps retain freedom subject to saturation/decoder constraints; arbitrary larger state spaces may add redundant states.",
+      "note": "Canonical suffix-shift construction verification: explicit state map is bijective at q^(2D), transition matches suffix shift, and grouped state/current emission table is deterministic. The general memory theorem gives injectivity of history-to-state maps at equality; uniqueness of arbitrary equality-optimal encoder transition/output relabelings is not claimed.",
       "ok": true,
       "rows": [
         {
@@ -1737,63 +1737,84 @@
           "canonical_bijection": true,
           "history_count": 1,
           "q": 2,
+          "scope": "canonical suffix-shift construction",
+          "state_emission_table_entries": 4,
           "state_map_injective": true,
+          "state_output_sufficient": true,
           "states": 1,
-          "suffix_shift_commutes": true
+          "suffix_shift_transition_ok": true
         },
         {
           "D": 1,
           "canonical_bijection": true,
           "history_count": 4,
           "q": 2,
+          "scope": "canonical suffix-shift construction",
+          "state_emission_table_entries": 16,
           "state_map_injective": true,
+          "state_output_sufficient": true,
           "states": 4,
-          "suffix_shift_commutes": true
+          "suffix_shift_transition_ok": true
         },
         {
           "D": 2,
           "canonical_bijection": true,
           "history_count": 16,
           "q": 2,
+          "scope": "canonical suffix-shift construction",
+          "state_emission_table_entries": 64,
           "state_map_injective": true,
+          "state_output_sufficient": true,
           "states": 16,
-          "suffix_shift_commutes": true
+          "suffix_shift_transition_ok": true
         },
         {
           "D": 3,
           "canonical_bijection": true,
           "history_count": 64,
           "q": 2,
+          "scope": "canonical suffix-shift construction",
+          "state_emission_table_entries": 256,
           "state_map_injective": true,
+          "state_output_sufficient": true,
           "states": 64,
-          "suffix_shift_commutes": true
+          "suffix_shift_transition_ok": true
         },
         {
           "D": 0,
           "canonical_bijection": true,
           "history_count": 1,
           "q": 3,
+          "scope": "canonical suffix-shift construction",
+          "state_emission_table_entries": 9,
           "state_map_injective": true,
+          "state_output_sufficient": true,
           "states": 1,
-          "suffix_shift_commutes": true
+          "suffix_shift_transition_ok": true
         },
         {
           "D": 1,
           "canonical_bijection": true,
           "history_count": 9,
           "q": 3,
+          "scope": "canonical suffix-shift construction",
+          "state_emission_table_entries": 81,
           "state_map_injective": true,
+          "state_output_sufficient": true,
           "states": 9,
-          "suffix_shift_commutes": true
+          "suffix_shift_transition_ok": true
         },
         {
           "D": 2,
           "canonical_bijection": true,
           "history_count": 81,
           "q": 3,
+          "scope": "canonical suffix-shift construction",
+          "state_emission_table_entries": 729,
           "state_map_injective": true,
+          "state_output_sufficient": true,
           "states": 81,
-          "suffix_shift_commutes": true
+          "suffix_shift_transition_ok": true
         }
       ]
     },
@@ -1897,17 +1918,21 @@
           "streams": 12
         }
       ],
-      "note": "Exact construction families below full capacity: first-class q^(D+1) streams on q^D B-history states; second-class q^D streams on q^D A-history states; full family q^(2D) states and q^(4D+2) decoder window. General suboptimal optimization remains open.",
+      "note": "Exact construction families below full capacity: first-class q^(D+1) streams on q^D B-history states; second-class q^D streams on q^D A-history states; full family q^(2D) states and pair-window space q^(2D+2). General suboptimal optimization remains open beyond the declared projective region.",
       "ok": true
     }
   },
   "lane": "round25_memory",
   "owner": "round25-memory",
   "prefix": "R25MEM-",
+  "research_directions": [
+    "Arbitrary nonlinear encoder classification beyond equality-saturation and declared finite grids remains a research direction; complete suboptimal Pareto region is proved for the declared projective polynomial family and canonical suffix-shift construction is verified.",
+    "General asynchronous network capacity is formulated by cut-residual classes and finite trace charging in round25_networks and crossdomain; no universal numeric formula without a declared source/cut structure is claimed."
+  ],
   "round": 25,
   "summary": {
-    "check_count": 17,
-    "checks_passed": 17,
+    "check_count": 16,
+    "checks_passed": 16,
     "failed_checks": []
   }
 }

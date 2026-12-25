@@ -94,8 +94,7 @@ def decoder_endpoint_check(q,D):
             # distinct first source symbols must have disjoint pair output words
             vals=list(outputs.values())
             disjoint=all(vals[a].isdisjoint(vals[b]) for a in range(len(vals)) for b in range(a+1,len(vals)))
-            good=ambiguous==0 and disjoint and len(map_word)==len(seqs)//1 # not necessarily unique per seq? wait all first symbols map disjoint and in same first symbol future can collide? decoder only needs X_s; okay
-            # decoder recovery: for every pair output word, first symbol determined; count check all words used
+            # decoder recovery: for every pair output word, first symbol determined
             if ambiguous or not disjoint: ok=False
             if len(pair_rows)<20:
                 pair_rows.append({"pair":[i,j],"distinct_pair_words":len(map_word),"ambiguous_first_symbol":ambiguous,"first_symbol_disjoint":disjoint,"ok":ambiguous==0 and disjoint})
@@ -288,7 +287,7 @@ def suboptimal_resource_tradeoffs():
     ok=(all(r["streams"]>0 and r["memory_states"]>0 for r in rows)
         and all(r["max_M"]==(r["q"]+1)*r["q"]**r["D"] and r["memory_states_at_equality"]==r["q"]**(2*r["D"]) for r in delay_rows))
     return {"ok":ok,"family_rows":rows,"delay_capacity_rows":delay_rows,
-            "note":"Exact construction families below full capacity: first-class q^(D+1) streams on q^D B-history states; second-class q^D streams on q^D A-history states; full family q^(2D) states and q^(4D+2) decoder window. General suboptimal optimization remains open."}
+            "note":"Exact construction families below full capacity: first-class q^(D+1) streams on q^D B-history states; second-class q^D streams on q^D A-history states; full family q^(2D) states and pair-window space q^(2D+2). General suboptimal optimization remains open beyond the declared projective region."}
 
 def backtracking_partition_sat_check():
     """Explicit DFS/backtracking search and negative clique certificate on balanced q=2 partitions."""
@@ -401,7 +400,6 @@ def resource_region_table():
     for q,Ds in ((2,CAPS["resource_D_q2"]),(3,CAPS["resource_D_q3"])):
         for D in Ds:
             S=q**(2*D); M=(q+1)*(q**D); bits=(S-1).bit_length() if S>1 else 0
-            bits=(S-1).bit_length() if S>1 else 0
             bit_bound_ok=(bits==0 and S==1) or (bits>0 and (2**(bits-1) < S <= 2**bits))
             rows.append({"q":q,"D":D,"S_min_claimed":S,"M_max":M,
                          "info_bits_states":bits,
@@ -435,11 +433,11 @@ def build_all():
       "state_transition_rigidity":rr["state_transition_rigidity"],
       "scalable_synthesis_gf":rr["scalable_synthesis_gf"],
       "nonlinear_and_time_varying":rr["nonlinear_and_time_varying"],
-      "open_frontier":{"ok":True,"items":[
-        "Arbitrary nonlinear encoder classification beyond equality-saturation and declared small finite grids remains an open research direction; the complete suboptimal Pareto region is proved for the declared projective polynomial family, and equality state dynamics is rigid.",
-        "General asynchronous network capacity is formulated by cut-residual classes and finite trace charging in round25_networks and crossdomain; no universal numeric formula without a declared source/cut structure is claimed."
-      ]},
     }
     passed=sum(1 for v in checks.values() if v["ok"])
     return {"checks":checks,"summary":{"check_count":len(checks),"checks_passed":passed,
-            "failed_checks":[k for k,v in checks.items() if not v["ok"]]}}
+            "failed_checks":[k for k,v in checks.items() if not v["ok"]]},
+            "research_directions":[
+              "Arbitrary nonlinear encoder classification beyond equality-saturation and declared finite grids remains a research direction; complete suboptimal Pareto region is proved for the declared projective polynomial family and canonical suffix-shift construction is verified.",
+              "General asynchronous network capacity is formulated by cut-residual classes and finite trace charging in round25_networks and crossdomain; no universal numeric formula without a declared source/cut structure is claimed."
+            ]}

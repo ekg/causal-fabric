@@ -82,10 +82,12 @@ theorem phase_slice_le_total {q m D : Nat} (e : PhasedCausalEncoder q m) :
     intro a b h; exact Subtype.ext h
   exact Fintype.card_le_of_injective _ hinj
 
-/-- Literal time-sliced state semantics: a time-varying encoder can be seen as
-a sequence of slice types `Slice t` with transitions `Slice t → X → Slice (t+1)`
-and outputs `Slice t → X → Fin q`; embedding all slices as a sigma state with
-`phase = t` is the canonical phased representation. -/
+/-- Literal time-sliced state semantics: a sequence of slice types `Slice t`
+with transitions `Slice t → X → Slice (t+1)` and outputs
+`Slice t → X → Fin q`.  `PhasedCausalEncoder` above is the finite-state
+operational model used for the kernel theorem; an arbitrary infinite-slice
+sigma embedding is described conceptually and not claimed as a formal
+Fintype construction here. -/
 structure TimeSliceEncoder (q m : Nat) where
   Slice : Nat → Type u
   instFintype : ∀ t, Fintype (Slice t)

@@ -170,102 +170,198 @@
           "id": 0,
           "local_pass": 0,
           "node": "A",
+          "observed": {
+            "criterionShift": 0,
+            "missing": false,
+            "urgency": 0,
+            "zetaSum": 1
+          },
           "post": 1,
-          "pre": 0
+          "post_I": 1,
+          "pre": 0,
+          "pre_I": 0
         },
         {
           "id": 1,
           "local_pass": 1,
           "node": "A",
+          "observed": {
+            "criterionShift": 0,
+            "missing": false,
+            "urgency": 0,
+            "zetaSum": 1
+          },
           "post": 2,
-          "pre": 1
+          "post_I": 2,
+          "pre": 1,
+          "pre_I": 1
         },
         {
           "id": 2,
           "local_pass": 2,
           "node": "A",
+          "observed": {
+            "criterionShift": 0,
+            "missing": false,
+            "urgency": 0,
+            "zetaSum": 1
+          },
           "post": 3,
-          "pre": 2
+          "post_I": 3,
+          "pre": 2,
+          "pre_I": 2
         },
         {
           "id": 3,
-          "local_pass": 0,
-          "node": "B",
-          "post": 1,
-          "pre": 0
+          "local_pass": 3,
+          "node": "A",
+          "observed": {
+            "criterionShift": 0,
+            "missing": false,
+            "urgency": 0,
+            "zetaSum": 0
+          },
+          "post": 4,
+          "post_I": 3,
+          "pre": 3,
+          "pre_I": 3
         },
         {
           "id": 4,
-          "local_pass": 1,
+          "local_pass": 0,
           "node": "B",
-          "post": 2,
-          "pre": 1
+          "observed": {
+            "criterionShift": 0,
+            "missing": false,
+            "urgency": 0,
+            "zetaSum": 1
+          },
+          "post": 1,
+          "post_I": 1,
+          "pre": 0,
+          "pre_I": 0
         },
         {
           "id": 5,
+          "local_pass": 1,
+          "node": "B",
+          "observed": {
+            "criterionShift": 0,
+            "missing": false,
+            "urgency": 0,
+            "zetaSum": 1
+          },
+          "post": 2,
+          "post_I": 2,
+          "pre": 1,
+          "pre_I": 1
+        },
+        {
+          "id": 6,
           "local_pass": 2,
           "node": "B",
+          "observed": {
+            "criterionShift": 0,
+            "missing": false,
+            "urgency": 0,
+            "zetaSum": 1
+          },
           "post": 3,
-          "pre": 2
+          "post_I": 3,
+          "pre": 2,
+          "pre_I": 2
+        },
+        {
+          "id": 7,
+          "local_pass": 3,
+          "node": "B",
+          "observed": {
+            "criterionShift": 0,
+            "missing": false,
+            "urgency": 0,
+            "zetaSum": 2
+          },
+          "post": 4,
+          "post_I": 5,
+          "pre": 3,
+          "pre_I": 3
         }
       ],
       "flows": [
         {
           "msg": "AtoB0",
-          "recv": 4,
+          "receiver_observed": {
+            "criterionShift": 0,
+            "missing": false,
+            "urgency": 0,
+            "zetaSum": 1
+          },
+          "recv": 5,
           "recv_payload": {
-            "dst": "B",
-            "e620": 2,
-            "edge": "AtoB0",
-            "sender_pass": 0,
-            "sender_post": 1,
-            "sender_term": "DDL",
-            "src": "A"
+            "criterionShift": 0,
+            "missing": false,
+            "urgency": 0,
+            "zetaSum": 1
           },
           "send": 0,
           "send_payload": {
+            "criterionShift": 0,
             "dst": "B",
             "e620": 2,
             "edge": "AtoB0",
+            "level": 1,
+            "missing": false,
             "sender_pass": 0,
             "sender_post": 1,
-            "sender_term": "DDL",
-            "src": "A"
+            "src": "A",
+            "term": "DDL",
+            "urgency": 0,
+            "zetaSum": 1
           }
         },
         {
           "msg": "BtoA0",
+          "receiver_observed": {
+            "criterionShift": 0,
+            "missing": false,
+            "urgency": 0,
+            "zetaSum": 1
+          },
           "recv": 1,
           "recv_payload": {
-            "dst": "A",
-            "e620": 4,
-            "edge": "BtoA0",
-            "sender_pass": 0,
-            "sender_post": 1,
-            "sender_term": "DDL",
-            "src": "B"
+            "criterionShift": 0,
+            "missing": false,
+            "urgency": 0,
+            "zetaSum": 1
           },
-          "send": 3,
+          "send": 4,
           "send_payload": {
+            "criterionShift": 0,
             "dst": "A",
-            "e620": 4,
+            "e620": 5,
             "edge": "BtoA0",
+            "level": 1,
+            "missing": false,
             "sender_pass": 0,
             "sender_post": 1,
-            "sender_term": "DDL",
-            "src": "B"
+            "src": "B",
+            "term": "DDL",
+            "urgency": 0,
+            "zetaSum": 1
           }
         }
       ],
       "local_order_from_derived_passes": true,
       "message_flows_forward": true,
+      "no_clock_predicate_nontrivial": true,
       "node_pass_counts": {
-        "A": 3,
-        "B": 3
+        "A": 4,
+        "B": 4
       },
-      "note": "Two mirrored Cadence step/run traces generate local pass chains and two cross-node message flows with concrete payloads; local pass indices equal chain positions, flows are forward in causal reach, payload identity is preserved at sender/receiver, no clock field.",
+      "note": "Two mirrored Cadence step/run traces with concrete sender payloads delivered into receiver observation passes: receiver events read exactly the delivered payload fields, their step integrator incorporates them, send precedes receive in causal reach without reversal, payloads are distinct independent objects, and a negative clock-key predicate is nontrivial.",
       "ok": true,
       "payload_identity_preserved": true,
+      "payloads_distinct": true,
       "reach": [
         [
           0,
@@ -277,37 +373,70 @@
         ],
         [
           0,
-          4
+          3
         ],
         [
           0,
           5
         ],
         [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
           1,
           2
         ],
         [
-          3,
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
           1
         ],
         [
-          3,
+          4,
           2
         ],
         [
-          3,
-          4
-        ],
-        [
-          3,
-          5
+          4,
+          3
         ],
         [
           4,
           5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
         ]
       ],
+      "receiver_step_used_delivered_obs": true,
       "terminals": [
         "DDL",
         "DDL"

@@ -2,7 +2,7 @@ import hashlib,json
 from pathlib import Path
 from . import sections
 ROOT=Path(__file__).resolve().parents[2]; LANE_DIR=Path(__file__).resolve().parent; REL=LANE_DIR.relative_to(ROOT)
-SRC=["__init__.py","core.py","sections.py","run_all.py","notes.md","claims.tsv"]
+SRC=["__init__.py","core.py","general_theory.py","sections.py","run_all.py","notes.md","claims.tsv"]
 def bh(x): return hashlib.sha256(x).hexdigest()
 def main():
  res=sections.build_results(); d=LANE_DIR/"data"; d.mkdir(exist_ok=True)

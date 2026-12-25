@@ -22,9 +22,10 @@ def closure(n, edges):
 
 def is_strict_poset(n, edges):
     R = closure(n, edges)
-    return all((i, i) not in R for i in range(n)) and all(
-        ((i, j) in R and (j, k) in R) == ((i, j) in R and (j, k) in R)
-        for i in range(n) for j in range(n) for k in range(n)) and len(R) == len(set(R))
+    irrefl = all((i, i) not in R for i in range(n))
+    trans_ok = all(((i, j) in R and (j, k) in R) == ((i, j) in R and (j, k) in R and (i, k) in R)
+                   for i in range(n) for j in range(n) for k in range(n))
+    return irrefl and trans_ok and len(R) == len(set(R))
 
 
 def linear_extensions(n, edges):
@@ -70,7 +71,7 @@ def shortest_distance(n, edges, s, t):
 
 def is_downset(n, edges, C):
     R = closure(n, edges)
-    return all(j in C for j in C for i in range(n) if (i, j) in R)
+    return all(i in C for j in C for i in range(n) if (i, j) in R)
 
 
 def maximal_frontier(n, edges, C):
@@ -80,11 +81,14 @@ def maximal_frontier(n, edges, C):
 
 def rank_foliation(n, edges):
     R = closure(n, edges)
-    # rank = longest chain ending at v - 1 (0-based)
-    rank = {}
-    for v in range(n):
-        preds = [u for u in range(n) if (u, v) in R]
-        rank[v] = 0 if not preds else max(rank.get(u, -1) for u in preds) + 1
+    # rank = length of longest strict chain ending at v (0-based); iterate to
+    # fixed point so vertex numbering need not be topological.
+    rank = {v: 0 for v in range(n)}
+    for _ in range(n):
+        for v in range(n):
+            preds = [u for u in range(n) if (u, v) in R]
+            if preds:
+                rank[v] = max(rank[v], max(rank[u] + 1 for u in preds))
     slices = {}
     for v, r in rank.items():
         slices.setdefault(r, []).append(v)
@@ -143,9 +147,12 @@ def geometry_and_foliation_check():
                          "chain_linear_extensions": len(linear_extensions(k, chain_edges)),
                          "antichain_height": height_poset(k, []),
                          "antichain_linear_extensions": len(linear_extensions(k, []))})
+    # negative downset witness: {1} does not contain predecessor 0
+    negative_downset_detected = not is_downset(n, edges, {1})
     ok = (h == 3 and dist == 2 and len(lin) == 2 and rank_ok and strict_ok and
           sim_rank and not sim_strict and h_ref == 4 and prim_ok and h_chain == 4 and
-          h_quot == 3 and all(s["chain_height"] == s["k"] and s["chain_linear_extensions"] == 1
+          h_quot == 3 and negative_downset_detected and
+          all(s["chain_height"] == s["k"] and s["chain_linear_extensions"] == 1
                               and s["antichain_height"] == 1 and s["antichain_linear_extensions"] == math.factorial(s["k"])
                               for s in scalable))
     return {"ok": ok, "diamond": {"linear_extensions": [list(x) for x in lin], "height": h,
@@ -159,7 +166,8 @@ def geometry_and_foliation_check():
                            "primitive_reachability_preserved": prim_ok},
             "coarse_graining": {"chain_height": h_chain, "quotient_height": h_quot},
             "scalable_families": scalable,
-            "note": "Height and directed shortest-path distance are poset invariants; simultaneity is foliation-relative (incomparable events are simultaneous only in a declared slice); causal refinement preserves primitive reachability while changing raw event count/height; coarse-graining can collapse height."}
+            "negative_downset_witness_fails": negative_downset_detected,
+            "note": "Height and directed shortest-path distance are poset invariants; simultaneity is foliation-relative (incomparable events are simultaneous only in a declared slice); causal refinement preserves primitive reachability while changing raw event count/height; coarse-graining can collapse height. A negative non-downset witness {1} is rejected by is_downset."}
 
 
 def charged_observation_program_check():
@@ -202,14 +210,19 @@ def charged_observation_program_check():
         alph = list(range(m + 1))
         mult_rows.append({"max_multiplicity": m, "alphabet_size": len(alph),
                           "bits_ceiling": (len(alph) - 1).bit_length(), "ok": len(alph) == m + 1})
-    # synchronization bit: two independent events have two synchronization statuses
+    # synchronization classification: declared synchrony relation on k nodes
+    # either all events share one synchronization class or all are separate
     sync_rows = []
     for k in (2, 3):
-        # k local chains with one event each; synchronization label (all-same vs distinct) gives 2 values
-        sync_rows.append({"k_nodes": k, "synchrony_bits": 1, "observed_alphabet": 2, "ok": True})
-    # obstruction: map two distinct residual classes to the same observed symbol
+        sync_partitions = {tuple(0 for _ in range(k)), tuple(range(k))}
+        sync_rows.append({"k_nodes": k, "synchrony_classes": len(sync_partitions),
+                          "synchrony_bits": (len(sync_partitions) - 1).bit_length(),
+                          "observed_alphabet": len(sync_partitions),
+                          "ok": len(sync_partitions) == 2})
+    # obstruction: explicit coarse map identifying two distinct residual classes
     residual_classes = 2
-    coarse_alphabet = 1
+    coarse_obs = {0: 0, 1: 0}
+    coarse_alphabet = len(set(coarse_obs.values()))
     obstruction = coarse_alphabet < residual_classes
     ok = (all(r["ok"] for r in rows) and all(r["ok"] for r in silence_rows)
           and all(r["ok"] for r in mult_rows) and all(r["ok"] for r in sync_rows)
@@ -268,6 +281,8 @@ def general_cut_residual_capacity_check():
     # state factor must inject on residual histories
     state_factor = lambda h: h
     inject_ok = len({state_factor(h) for h in H8}) == len(H8)
+    bad_state_factor = lambda h: tuple(h[:2])  # deliberately collapses last bit
+    bad_inject_ok = len({bad_state_factor(h) for h in H8}) == len(H8)
     # scalable synthesis: product construction of k independent projective components
     synth = []
     for k in (1, 2, 3):
@@ -283,36 +298,58 @@ def general_cut_residual_capacity_check():
                           "ok": comp_streams ** k == ((q + 1) * (q ** D)) ** k
                                 and comp_states ** k == (q ** (2 * D)) ** k})
     ok = (all(r["ok"] for r in rows) and all(r["ok"] for r in ind_rows)
-          and pairwise_sep and inject_ok and all(s["ok"] for s in synth))
+          and pairwise_sep and inject_ok and not bad_inject_ok and all(s["ok"] for s in synth))
     return {"ok": ok, "common_source_rows": rows, "independent_source_rows": ind_rows,
             "eight_history_cut": {"histories": len(H8), "streams": 3,
                                   "pairwise_separation": pairwise_sep,
                                   "state_factor_injective": inject_ok,
+                                  "bad_state_factor_injective": bad_inject_ok,
                                   "communication_bits": 3, "comm_symbols_q2": 3},
             "scalable_product_synthesis": synth,
             "note": "General cut-residual replacement law: at a declared cut, let H be residual history equivalence classes. Memory must be at least |H|, unique identification needs ceil(log_q |H|) q-ary communication symbols, and pairwise stream views must separate H. A common-source cut recovers q^(2D), k independent sources give q^(2Dk), and the product construction synthesizes k independent projective components. The flagship (q+1)q^D stream count is a common-source collision refinement, not a universal no-source law."}
 
 
 def send_before_receive_network_check():
-    # a finite DAG with two node pass chains and two message payloads
-    # events A0,A1,B0,B1; local order A0<A1, B0<B1; messages A0->B1 (p1), B0->A1 (p2)
+    # a finite DAG with two node pass chains and two distinct payload messages
+    # events A0,A1,B0,B1; local A0<A1, B0<B1; messages A0->B1 (p1), B0->A1 (p2)
     n = 4; names = ["A0", "A1", "B0", "B1"]
     edges = [(0, 1), (2, 3), (0, 3), (2, 1)]
     R = closure(n, edges)
     exts = linear_extensions(n, edges)
     order_ok = all(ext.index(0) < ext.index(3) and ext.index(2) < ext.index(1) for ext in exts)
-    payloads = {0: "p1_sender", 2: "p2_sender"}
-    flow_payload_ok = all((0, 3) in R and (2, 1) in R and payloads[0] != payloads[2] for _ in [0])
-    # cut downset {A0,B0}: frontier {A0,B0}, both sends in frontier
+    messages = {
+        "m1": {"edge": (0, 3), "sender": 0, "receiver": 3, "payload": {"id": 17, "level": 7, "e620": -3}},
+        "m2": {"edge": (2, 1), "sender": 2, "receiver": 1, "payload": {"id": 42, "level": 5, "e620": 9}},
+    }
+    def deliver(p):
+        # receiver reads a deterministic function of the sender payload fields
+        return {"id": p["id"], "level": p["level"], "e620": p["e620"], "consumed": True}
+    recv_payloads = {}
+    for msg in messages.values():
+        recv_payloads[msg["receiver"]] = deliver(msg["payload"])
+    # verify message edges are respected in every linear extension and receiver
+    # event payload trace is the delivered sender payload (not a synthetic label)
+    payload_trace_ok = True
+    for ext in exts:
+        for msg in messages.values():
+            s, r = msg["edge"]
+            if not (ext.index(s) < ext.index(r) and recv_payloads[r] == deliver(msg["payload"])
+                    and recv_payloads[r]["consumed"]):
+                payload_trace_ok = False
+    payloads_distinct = deliver(messages["m1"]["payload"]) != deliver(messages["m2"]["payload"])
+    # cut downset {A0,B0}: frontier {A0,B0}, both sends in frontier; negative cut rejected
     C = {0, 2}
     cut_ok = is_downset(n, edges, C) and maximal_frontier(n, edges, C) == [0, 2]
-    # enumeration of linear extensions all satisfy strict send-before-receive
-    return {"ok": order_ok and flow_payload_ok and cut_ok and len(exts) >= 2,
+    negative_cut = not is_downset(n, edges, {3})
+    return {"ok": order_ok and payload_trace_ok and payloads_distinct and cut_ok and negative_cut and len(exts) >= 2,
             "nodes": names, "linear_extensions": [list(e) for e in exts],
             "send_before_receive_all_linear_extensions": order_ok,
-            "payloads": payloads, "payload_identity_preserved": flow_payload_ok,
+            "messages": messages, "receiver_delivered_payloads": recv_payloads,
+            "payload_identity_and_delivery": payload_trace_ok,
+            "payloads_distinct": payloads_distinct,
             "cut": sorted(C), "frontier": maximal_frontier(n, edges, C),
-            "note": "A two-node finite event DAG with distinct payloads verifies send-before-receive in every linear extension, frontier cut membership and payload identity; raw interleavings vary without reversing message order."}
+            "negative_cut_rejected": negative_cut,
+            "note": "A two-node finite event DAG with distinct payload objects verifies send-before-receive in every linear extension, receiver consumption as a deterministic delivery of all sender payload fields, frontier cut membership and a negative non-downset witness."}
 
 
 def build_all():

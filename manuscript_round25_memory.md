@@ -128,7 +128,8 @@ formalized in Lean `CausalOperationalCollision.lean` for the fixed step/out
 lemma is in `CausalOperationalGeneral.lean`, and the all-D algebraic projective
 construction/decoder identity is in `CausalProjective.lean`.  Time-varying
 operational encoders are covered by the mathematical proof (with per-time state
-sets) but not yet by a separate Lean structure; bounded exact Python checks are
+sets) and by the Lean phased state-slice theorem
+`CausalTimeVarying.phased_memory_lower_bound`; bounded exact Python checks are
 calibration, not proofs of all-parameter statements.
 
 

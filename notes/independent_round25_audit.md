@@ -33,3 +33,5 @@ Lean derivation, direct cross-toolchain Cadence import, complete suboptimal
 resource classification, general asynchronous capacity and broad cross-domain
 classifications).  This review is independent analysis, not an external human
 audit.
+
+Wave-10 independent reviewer report with coordinator remediation record saved in notes/independent_round25_wave10_audit.md; all mandatory audit findings B1-B4 were remediated in the Round-25 code/Lean/claims/manifests.

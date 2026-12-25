@@ -87,11 +87,16 @@ theorem ordered_schedule_charge {k : Nat} {A : Type*} [Fintype A]
   simpa [hcard] using h
 
 /-- A two-event independent schedule has 2 observable order classes; when
-order is not in the alphabet both collapse to the same unlabeled trace. -/
+order is not in the alphabet every permutation maps to the same unlabeled
+trace in `Fin 1`. -/
 theorem two_event_schedule_collapse :
     Fintype.card (Equiv.Perm (Fin 2)) = 2 ∧
-      (fun _ : Equiv.Perm (Fin 2) => (0 : Fin 1)) (Equiv.refl (Fin 2)) = 0 := by
-  simp [Fintype.card_perm]
+      ∀ σ τ : Equiv.Perm (Fin 2),
+        (fun _ : Equiv.Perm (Fin 2) => (0 : Fin 1)) σ =
+        (fun _ : Equiv.Perm (Fin 2) => (0 : Fin 1)) τ := by
+  constructor
+  · simp [Fintype.card_perm]
+  · intro σ τ; rfl
 
 end ChargedOrder
 

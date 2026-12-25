@@ -231,34 +231,81 @@ def private_local_memory_check():
             "note": "Common shift-register memory shares one A/B history across streams; private per-stream local memories sum the per-stream lag depths and strictly exceed shared memory for D>=1."}
 
 
+def _canonical_state_after(h, D):
+    st = ()
+    for pair in h:
+        st = (st + (pair,))[-D:] if D > 0 else ()
+    return st
+
+
+def _canonical_step_state(st, x, D):
+    return (st + (x,))[-D:] if D > 0 else ()
+
+
+def _canonical_output_at(q, D, stream, hist, cur):
+    typ, c = stream
+    A = [0] * (D + 1) + [x[0] for x in hist]
+    B = [0] * (D + 1) + [x[1] for x in hist]
+    off = D + 1
+    t = len(hist)
+    seqA = A + [cur[0]]
+    seqB = B + [cur[1]]
+    if typ == "first":
+        v = seqA[off + t]
+        for j, a in enumerate(c):
+            if t - j >= 0:
+                v += a * seqB[off + t - j]
+        return v % q
+    v = seqB[off + t]
+    for j, b in enumerate(c):
+        if t - 1 - j >= 0:
+            v += b * seqA[off + t - 1 - j]
+    return v % q
+
+
 def state_transition_rigidity_check():
-    """At equality with exactly q^(2D) states the state map on all length-D
-    histories is bijective, so transition dynamics is conjugate to the suffix
-    shift on pair histories (up to state naming)."""
+    """Explicit canonical suffix-shift construction verification.
+
+    For every equality-optimal encoder the memory theorem gives an injective
+    map from length-D histories to states, hence a bijection when S=q^(2D).
+    This check verifies the concrete suffix-shift construction's state map,
+    transition table and output sufficiency; it does not claim that arbitrary
+    equality-optimal encoders have a unique transition relabeling.
+    """
     rows = []
     ok = True
+    all_pairs = lambda q: [(a, b) for a in range(q) for b in range(q)]
     for q, D in [(2, 0), (2, 1), (2, 2), (2, 3), (3, 0), (3, 1), (3, 2)]:
-        pair_hist = list(product([(a, b) for a in range(q) for b in range(q)], repeat=D))
-        states = [tuple(h[-D:]) if D > 0 else () for h in pair_hist]
+        pair_hist = list(product(all_pairs(q), repeat=D))
+        streams = projective_streams(q, D)
+        states = [_canonical_state_after(h, D) for h in pair_hist]
         injective = len(set(states)) == len(pair_hist) == q ** (2 * D)
-        # transition on states induced by appending one pair equals suffix shift
+        table = {}
         trans_ok = True
         for h, st in zip(pair_hist, states):
-            for x in [(a, b) for a in range(q) for b in range(q)]:
+            for x in all_pairs(q):
                 hs = tuple(list(h) + [x])
-                nxt = tuple(hs[-D:]) if D > 0 else ()
-                shift = (st + (x,))[-D:] if D > 0 else ()
-                if nxt != shift:
+                nxt_actual = _canonical_state_after(hs, D)
+                nxt_step = _canonical_step_state(st, x, D)
+                if nxt_actual != nxt_step:
                     trans_ok = False
-        # bijection onto states means every equality-optimal state has canonical
-        # suffix-shift dynamics up to renaming by the history-state bijection.
+                for k, stream in enumerate(streams):
+                    outs = tuple(_canonical_output_at(q, D, stream, list(h), x) for stream in streams)
+                    key = (st, x)
+                    if key in table and table[key] != outs:
+                        trans_ok = False
+                    table[key] = outs
+        state_sufficient = len(table) == q ** (2 * D) * (q * q)
         rows.append({"q": q, "D": D, "history_count": len(pair_hist),
                      "states": len(set(states)), "state_map_injective": injective,
-                     "suffix_shift_commutes": trans_ok,
-                     "canonical_bijection": injective and len(set(states)) == q ** (2 * D)})
-        ok = ok and injective and trans_ok
+                     "suffix_shift_transition_ok": trans_ok,
+                     "state_emission_table_entries": len(table),
+                     "state_output_sufficient": state_sufficient,
+                     "canonical_bijection": injective and len(set(states)) == q ** (2 * D),
+                     "scope": "canonical suffix-shift construction"})
+        ok = ok and injective and trans_ok and state_sufficient
     return {"ok": ok, "rows": rows,
-            "note": "Equality-optimal encoders with exactly q^(2D) reachable states have a bijective history-to-state map; transition on that state set is conjugate to the last-D pair suffix shift. Output maps retain freedom subject to saturation/decoder constraints; arbitrary larger state spaces may add redundant states."}
+            "note": "Canonical suffix-shift construction verification: explicit state map is bijective at q^(2D), transition matches suffix shift, and grouped state/current emission table is deterministic. The general memory theorem gives injectivity of history-to-state maps at equality; uniqueness of arbitrary equality-optimal encoder transition/output relabelings is not claimed."}
 
 
 # ---------------------------------------------------------------------------
@@ -392,18 +439,21 @@ def scalable_synthesis_gf_check():
 # nonlinear and time-varying exact labs
 
 def nonlinear_and_time_varying_check():
-    """Exact nonlinear relabeling and time-varying phase tests."""
+    """Exact nonlinear relabeling and state-derived nonstationary phase tests."""
     rows = []
-    # (a) nonlinear symbol permutation (q=4, non-affine S4 permutation) applied
-    # to one stream of the D=0 projective family leaves saturation/memorless internals
-    # invariant while making the encoder genuinely nonlinear over F_4.
     q, D = 4, 0
-    # permutation of {0,1,2,3}: swap 1 and 2, fix 0,3 (non-affine over F_4)
     perm = {0: 0, 1: 2, 2: 1, 3: 3}
-    st = projective_streams(q, D)
-    # generate GF(4) outputs via GF helper before permutation
     gf = GF(4)
-    sources = [(a, b) for a in range(4) for b in range(4)]
+    # compute non-affinity over GF(4)
+    def is_affine(p):
+        for a in range(q):
+            for b in range(q):
+                if all(p[x] == gf.add(gf.mul(a, x), b) for x in range(q)):
+                    return True
+        return False
+    non_affine = not is_affine(perm)
+    st = projective_streams(q, D)
+    sources = [(a, b) for a in range(q) for b in range(q)]
     def f4_output(stream, x):
         typ, c = stream
         a, b = x
@@ -413,8 +463,6 @@ def nonlinear_and_time_varying_check():
                 v = gf.add(v, gf.mul(c[0], b))
             return v
         return b
-    # before/after permutation: equality patterns preserved for stream 0,
-    # and pair output map remains injective on source states for all pairs.
     eq_preserved = all(
         (f4_output(st[0], x) == f4_output(st[0], y)) ==
         (perm[f4_output(st[0], x)] == perm[f4_output(st[0], y)])
@@ -425,14 +473,12 @@ def nonlinear_and_time_varying_check():
         for j in range(i + 1, len(st)):
             seen = {}
             for x in sources:
-                u = f4_output(st[i], x)
-                v = f4_output(st[j], x)
+                u = f4_output(st[i], x); v = f4_output(st[j], x)
                 if i == 0: u = perm[u]
                 if j == 0: v = perm[v]
                 if (u, v) in seen and seen[(u, v)] != x:
                     pair_dec_ok = False
                 seen[(u, v)] = x
-    # pairwise decoder recovers both symbols at D=0, so also first symbol
     pair_dec_first = True
     for i in range(len(st)):
         for j in range(i + 1, len(st)):
@@ -444,7 +490,6 @@ def nonlinear_and_time_varying_check():
                 if (u, v) in seen and seen[(u, v)][0] != x[0]:
                     pair_dec_first = False
                 seen[(u, v)] = x
-    # exact-one collision / uniform fibers for transformed first stream
     fibers = {}
     for x in sources:
         val = perm[f4_output(st[0], x)]
@@ -454,56 +499,63 @@ def nonlinear_and_time_varying_check():
     for x in sources:
         for y in sources:
             if x[0] == y[0]: continue
-            cnt = 0
-            for k, s in enumerate(st):
-                u = f4_output(s, x); v = f4_output(s, y)
-                if k == 0: u = perm[u]; v = perm[v]
-                if u == v: cnt += 1
+            cnt = sum(1 for k, s in enumerate(st)
+                      if (perm[f4_output(s, x)] if k == 0 else f4_output(s, x)) ==
+                         (perm[f4_output(s, y)] if k == 0 else f4_output(s, y)))
             if cnt != 1: exact_one = False
-    rows.append({"family": "nonlinear_q4_D0_relabel", "nonlinear_permutation_non_affine": True,
-                 "equality_preserved": eq_preserved, "pair_first_decode_ok": pair_dec_first,
-                 "uniform_first_fibers": uniform, "exact_one_collision": exact_one,
-                 "ok": eq_preserved and pair_dec_first and uniform and exact_one})
-    # (b) time-varying phase family q=3,D=1: output = phase-dependent nonzero
-    # scalar * linear output + phase offset, phase 0..2, stream label cyclic
-    # permutation; all pair outputs through s+D decode first symbol and maintain
-    # uniform/exact-one collision at every starting phase.
+    rows.append({"family": "nonlinear_q4_D0_relabel", "nonlinear_permutation_non_affine": non_affine,
+                 "equality_preserved": eq_preserved, "pair_decoding_injective": pair_dec_ok,
+                 "pair_first_decode_ok": pair_dec_first, "uniform_first_fibers": uniform,
+                 "exact_one_collision": exact_one,
+                 "ok": non_affine and eq_preserved and pair_dec_ok and pair_dec_first and uniform and exact_one})
+    # State-derived nonstationary phase machine q=3,D=1.  State is (phase,
+    # last-D-pair tuple); phase advances internally on every step and outputs
+    # depend on the phase field in state, not on an external clock argument.
     q, D, T = 3, 1, 3
     st3 = projective_streams(q, D)
-    # use core-like linear output at time t for source window two pairs
-    def lin_out(stream, seq, t):
-        typ, c = stream
-        # seq is padded with D zero pairs before time0
-        A = [0] * D + [x[0] for x in seq]
-        B = [0] * D + [x[1] for x in seq]
-        off = D + t
+    allpairs = [(a, b) for a in range(q) for b in range(q)]
+    zero_hist = tuple([(0, 0)] * D)
+    def tv_step(state, x):
+        ph, h = state
+        h2 = (h + (x,))[-D:] if D > 0 else ()
+        return (ph + 1, h2)
+    def tv_output(state, sidx, x):
+        ph, h = state
+        typ, c = st3[sidx]
         if typ == "first":
-            v = A[off]
-            for j, a in enumerate(c):
-                if off - j >= 0: v += a * B[off - j]
-            return v % q
-        v = B[off]
-        for j, b in enumerate(c):
-            if off - 1 - j >= 0: v += b * A[off - 1 - j]
-        return v % q
-    timevar_ok = True
-    phases_rows = []
+            v = x[0]
+            for j, coef in enumerate(c):
+                if j == 0: v += coef * x[1]
+                elif j <= len(h): v += coef * h[-j][1]
+        else:
+            v = x[1]
+            for j, coef in enumerate(c):
+                lag = j + 1
+                if lag <= len(h): v += coef * h[-lag][0]
+        v = v % q
+        # phase-dependent affine relabeling uses state ph field only
+        return (v * (1 + (ph % 2)) + ((ph + sidx) % q)) % q
+    def tv_word(state, sidx, seq):
+        out = []; s = state
+        for x in seq:
+            out.append(tv_output(s, sidx, x))
+            s = tv_step(s, x)
+        return tuple(out)
+    seqs = list(product(allpairs, repeat=D + 1))
+    timevar_ok = True; phases_rows = []
     for ph in range(T):
-        # phase-dependent affine relabeling of each stream output (bijection)
-        def tv(sidx, val, t, ph=ph):
-            # stream index cyclic shift plus scalar 1/2 and offset; nonstationary
-            return (val * (1 + ((t + ph) % 2)) + ((t + ph + sidx) % q)) % q
-        # test exact-one and uniformity over source words length D+1=2 at time t=ph
-        seqs = list(product([(a, b) for a in range(q) for b in range(q)], repeat=D + 1))
-        # outputs for a stream at times t=0,1 with zero prehistory; phase starts at 0
-        def word(sidx, seq):
-            return tuple(tv(sidx + 0, lin_out(st3[sidx], list(seq), r), r + ph, ph) for r in range(D + 1))
-        # uniform fibers / exact-one collision for first source pair symbol
+        states_ph = [(ph, tuple(h)) for h in product(allpairs, repeat=D)]
+        hist_ok = (len(set(states_ph)) == q ** (2 * D) and
+                   all(s[0] == ph for s in states_ph))
+        step_ok = all(tv_step((ph, tuple(h)), x)[0] == ph + 1
+                      and tv_step((ph, tuple(h)), x)[1] == _canonical_step_state(tuple(h), x, D)
+                      for h in product(allpairs, repeat=D) for x in allpairs)
+        s0 = (ph, zero_hist)
         uni_ok = True
         for k in range(len(st3)):
             cnt = {}
             for seq in seqs:
-                w = word(k, seq); cnt[w] = cnt.get(w, 0) + 1
+                w = tv_word(s0, k, seq); cnt[w] = cnt.get(w, 0) + 1
             if len(cnt) != q ** (D + 1) or any(v != q ** (D + 1) for v in cnt.values()):
                 uni_ok = False
                 break
@@ -511,23 +563,21 @@ def nonlinear_and_time_varying_check():
         for u in seqs:
             for v in seqs:
                 if u[0] == v[0]: continue
-                cnt = sum(1 for k in range(len(st3)) if word(k, u) == word(k, v))
+                cnt = sum(1 for k in range(len(st3)) if tv_word(s0, k, u) == tv_word(s0, k, v))
                 if cnt != 1:
                     ex_ok = False
                     break
             if not ex_ok: break
-        # state injection for last-D pair histories at every phase
-        hist_states = {tuple(h[-D:]) if D > 0 else ()
-                       for h in product([(a, b) for a in range(q) for b in range(q)], repeat=D)}
-        hist_ok = len(hist_states) == q ** (2 * D)
-        phases_rows.append({"phase": ph, "uniform_fibers": uni_ok, "exact_one": ex_ok,
+        phases_rows.append({"phase": ph, "phase_from_state_field": True,
+                            "phase_advances_on_step": step_ok,
+                            "uniform_fibers": uni_ok, "exact_one": ex_ok,
                             "state_injection": hist_ok,
-                            "distinct_phase_states": len(hist_states)})
-        timevar_ok = timevar_ok and uni_ok and ex_ok and hist_ok
-    rows.append({"family": "time_varying_q3_D1_horizon3",
+                            "distinct_phase_states": len(set(states_ph))})
+        timevar_ok = timevar_ok and hist_ok and step_ok and uni_ok and ex_ok
+    rows.append({"family": "state_derived_time_varying_q3_D1_horizon3",
                  "phase_rows": phases_rows, "ok": timevar_ok})
     return {"ok": all(r["ok"] for r in rows), "rows": rows,
-            "note": "Nonlinear output relabeling over GF(4) preserves saturation/decoder structure while being non-affine; a nonstationary time-varying phase family over q=3,D=1 passes exact uniformity, exact-one collision and state injection at every phase. Finite-horizon tests calibrate, not replace, the general proofs."}
+            "note": "Exact nonlinear relabeling over GF(4) is verified non-affine and preserves uniform fibers, pair decoding and exact-one collision; the q=3,D=1 phase machine stores phase inside state, advances it on every step, and passes uniformity/exact-one with phase-D state injection. Finite-horizon tests calibrate; the general phased theorem is Lean-proved."}
 
 
 def build_all():

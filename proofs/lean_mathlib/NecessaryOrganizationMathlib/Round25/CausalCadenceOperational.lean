@@ -637,9 +637,25 @@ def twoNodeSendEvent (nS nR : Nat) (hS : 0 < nS) : Fin (nS + nR) :=
 def twoNodeRecvEvent (nS nR p : Nat) (hp : p < nR) : Fin (nS + nR) :=
   ⟨nS + p, by omega⟩
 
+/-- Actual `Node.commit` message fields are the sender run state/termination
+fields and requested payload coefficient, not synthetic placeholders. -/
+theorem actual_node_commit_payload_fields (nd : Cadence.Network.Node)
+    (id : Bool) (B : Nat) (obs : Nat → Cadence.PassObs) (e620 : Int)
+    (h1 : 1 ≤ B) (h2 : B ≤ nd.env.bMax) :
+    let r := Cadence.run nd.env B nd.thetaBase obs B ⟨0, 0, 0⟩
+    let msg := (Cadence.Network.Node.commit nd id B obs e620 h1 h2).msg
+    msg.src = id ∧ msg.e620 = e620 ∧ msg.level = r.1.I ∧
+      msg.term = r.2.get (Cadence.termination_within_bound nd.env nd.thetaBase obs B h1 h2) ∧
+      r.2.isSome := by
+  dsimp [Cadence.Network.Node.commit]
+  refine ⟨rfl, rfl, rfl, rfl, Cadence.termination_within_bound nd.env nd.thetaBase obs B h1 h2⟩
+
 /-- Direct actual-Cadence message flow into a causal event structure with
 kernel-checked strict send-before-receive order, non-reversal, payload source
-identity, and consumption by the actual schedule. -/
+identity, field-level sender payload propagation, and consumption by the actual
+schedule.  `TwoNodeReach.message` is the declared causal edge representing the
+actual consumed sender message; the theorem composes it with actual message
+production and schedule consumption rather than deriving order from a clock. -/
 theorem actual_two_node_send_before_receive_event
     (ndA ndB : Cadence.Network.Node) (idA : Bool) (BA BB p : Nat)
     (obsA base : Nat → Cadence.PassObs)
@@ -662,6 +678,9 @@ theorem actual_two_node_send_before_receive_event
     STRUCT.prec sendEv recvEv ∧
       ¬ STRUCT.prec recvEv sendEv ∧
       (Cadence.Network.Node.commit ndA idA BA obsA e620 hA1 hA2).msg.src = idA ∧
+      (Cadence.Network.Node.commit ndA idA BA obsA e620 hA1 hA2).msg.e620 = e620 ∧
+      (Cadence.Network.Node.commit ndA idA BA obsA e620 hA1 hA2).msg.level =
+        (Cadence.run ndA.env BA ndA.thetaBase obsA BA ⟨0, 0, 0⟩).1.I ∧
       s.obs deliver base (p + 1) =
         deliver (Cadence.Network.Node.commit ndA idA BA obsA e620 hA1 hA2).msg (p + 1) ∧
       (Cadence.run ndB.env BB ndB.thetaBase (s.obs deliver base) BB
@@ -671,10 +690,12 @@ theorem actual_two_node_send_before_receive_event
     dsimp [STRUCT, sendEv, recvEv, twoNodeEventStructure,
       twoNodeSendEvent, twoNodeRecvEvent]
     exact TwoNodeReach.message hS hp
-  refine ⟨hprec, ?_, ?_, ?_, ?_⟩
+  refine ⟨hprec, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro hrev
     exact Nat.lt_irrefl _ (Nat.lt_trans (twoNodeReach_val_lt hprec)
       (twoNodeReach_val_lt hrev))
+  · rfl
+  · rfl
   · rfl
   · exact Cadence.Network.Schedule.obs_at s deliver base hsch
   · exact Cadence.termination_within_bound ndB.env ndB.thetaBase

@@ -9,8 +9,8 @@ error corrected by erratum.  Cadence operational trace refinement delivered;
 general asynchronous capacity and suboptimal resource region preserved as open.
 
 
-Updated audit remediation: all-D Lean general memory lower bound added in
-`CausalOperationalGeneral.lean` (from exact-one collision + output surjectivity),
+Updated audit remediation: all-D Lean general memory lower bound and operational pair-decoder semantics added in
+`CausalOperationalGeneral.lean` (from exact-one collision + output surjectivity), run pass/event trace theorem added in CausalCadenceOperational,
 first-class/second-class resource families and finite-prefix hierarchy checks
 added, network intrinsic duration/distance/simultaneity and scalable k! order
 channel family added, new Shannon 1948 primary web retrieval plus DOI/version

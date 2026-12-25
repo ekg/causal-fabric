@@ -37,9 +37,15 @@
       "ok": true
     },
     "operational_step_run_trace_refinement": {
-      "causal_reach_size": 0,
+      "boundary_frontier_equivalence": true,
+      "causal_reach_size": 6,
+      "cut_count": 5,
+      "cuts_are_downsets": true,
       "derived_pre_n": [
-        0
+        0,
+        1,
+        2,
+        3
       ],
       "event_fields": [
         "id",
@@ -49,20 +55,25 @@
         "pre_n",
         "term"
       ],
-      "events": 1,
+      "events": 4,
       "final_state": {
-        "I": 1,
-        "n": 1,
-        "riseLow": 1
+        "I": 4,
+        "n": 4,
+        "riseLow": 4
       },
+      "frontier_antichain": true,
       "no_time_or_clock_field": true,
-      "note": "The mirrored Cadence step/run trace is refined into a finite causal event structure whose local pass chain derives pass indices; no time or clock field is present. Step equations match the pinned source.",
+      "note": "Mirrored Cadence step/run trace refines into a causal event structure with local pass chain, downset cuts, maximal frontiers, boundary equivalence and prefix-state residuals; no time/clock field; equations match pinned source.",
       "ok": true,
       "pass_counts": [
-        0
+        0,
+        1,
+        2,
+        3
       ],
-      "passes": 1,
-      "terminal": "RSL"
+      "passes": 4,
+      "residual_prefix_check": true,
+      "terminal": "DDL"
     },
     "two_node_flow_refinement": {
       "events": [

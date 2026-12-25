@@ -32,7 +32,7 @@ def check():
     if m.group(1) and ns and ns[-1]==m.group(1): ns.pop()
     elif not m.group(1) and ns: ns.pop()
     continue
-   m=re.match(r'theorem\s+([A-Za-z0-9_\']+)',line)
+   m=re.match(r'(?:@\[[^\]]*\]\s*)?(?:theorem|lemma)\s+([A-Za-z0-9_\']+)',line)
    if m and not line.startswith('private '): names.append('.'.join(ns+[m.group(1)]))
  details['theorem_count']=len(names)
  probe='\n'.join('import NecessaryOrganizationMathlib.Round25.'+m for m in EXPECTED)+'\n\n'+'\n'.join(f'#check @{n}' for n in names)+'\n\n'+'\n'.join(f'#print axioms {n}' for n in names)+'\n'
@@ -59,7 +59,7 @@ def check():
   'NecessaryOrganizationMathlib.Round25.CausalOperational.memory_lower_bound_D1':['q ^ 2 ≤ Fintype.card','Saturated enc'],
   'NecessaryOrganizationMathlib.Round25.CausalOperationalGeneral.memory_lower_bound_general':['q ^ (2 * D) ≤ Fintype.card','SaturatedD enc D'],
   'NecessaryOrganizationMathlib.Round25.CausalCadenceOperational.step_fires_by_bound':['st.passCount + 1 ≥ B','.2.isSome = true'],
-  'NecessaryOrganizationMathlib.Round25.CausalCadenceOperational.run_trace_local_chain_refines':['localPassPrec','↑i < ↑j'],
+  'NecessaryOrganizationMathlib.Round25.CausalCadenceOperational.run_trace_local_chain_refines':['passEvents','Pairwise','length ≤ k'],
   'NecessaryOrganizationMathlib.Round25.CausalNetworkTrace.independent_trace_commutation':['.Perm','[a, b]','[b, a]'],
   'NecessaryOrganizationMathlib.Round25.CausalNetworkTrace.charged_order_alphabet_card':['Fintype.card','q * q * k'],
  }

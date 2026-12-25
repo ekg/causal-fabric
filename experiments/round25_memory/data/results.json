@@ -1,5 +1,12 @@
 {
   "checks": {
+    "backtracking_partition_sat": {
+      "max_clique": 3,
+      "negative_certificate": "DFS exhausts all subsets for target 4; no 4-clique exists",
+      "nodes_last": 12,
+      "note": "Exact SAT-style backtracking on the balanced partition compatibility graph; target 3 feasible, target 4 exhausted negative.",
+      "ok": true
+    },
     "constructive_synthesis_algorithm": {
       "note": "Explicit synthesis algorithm: enumerate projective first/second stream polynomials, build pair-output lookup decoders for all source words length D+1, and construct the q^(2D) last-D-state encoder table on small grids.",
       "ok": true,
@@ -7,42 +14,72 @@
         {
           "D": 0,
           "encoder_states": 1,
+          "encoder_table_entries": 4,
           "lookup_reconstructs_all_sources": true,
           "ok": true,
           "pair_decoder_tables": 3,
           "q": 2,
           "state_count_formula": 1,
+          "state_emission_table_deterministic": true,
           "streams_synthesized": 3
         },
         {
           "D": 1,
           "encoder_states": 4,
+          "encoder_table_entries": 16,
           "lookup_reconstructs_all_sources": true,
           "ok": true,
           "pair_decoder_tables": 15,
           "q": 2,
           "state_count_formula": 4,
+          "state_emission_table_deterministic": true,
           "streams_synthesized": 6
         },
         {
           "D": 0,
           "encoder_states": 1,
+          "encoder_table_entries": 9,
           "lookup_reconstructs_all_sources": true,
           "ok": true,
           "pair_decoder_tables": 6,
           "q": 3,
           "state_count_formula": 1,
+          "state_emission_table_deterministic": true,
           "streams_synthesized": 4
         },
         {
           "D": 1,
           "encoder_states": 9,
+          "encoder_table_entries": 81,
           "lookup_reconstructs_all_sources": true,
           "ok": true,
           "pair_decoder_tables": 66,
           "q": 3,
           "state_count_formula": 9,
+          "state_emission_table_deterministic": true,
           "streams_synthesized": 12
+        }
+      ]
+    },
+    "d0_partition_oamols": {
+      "note": "Exact partition enumeration: q=2 gives 3 partitions (0 MOLS, affine OA), q=3 gives 4 partitions (2 MOLS), connecting D=0 compatibility to OA/MOLS design theory.",
+      "ok": true,
+      "rows": [
+        {
+          "expected_q_plus_1": 3,
+          "max_orthogonal_family": 3,
+          "mols_count": 1,
+          "ok": true,
+          "partition_count": 3,
+          "q": 2
+        },
+        {
+          "expected_q_plus_1": 4,
+          "max_orthogonal_family": 4,
+          "mols_count": 2,
+          "ok": true,
+          "partition_count": 280,
+          "q": 3
         }
       ]
     },
@@ -780,98 +817,91 @@
         {
           "D": 0,
           "distinct_histories": 1,
-          "emission_samples_checked": 4,
-          "history_length": 0,
-          "note": "Projective encoder state is the last D source pairs; q^(2D) states verified, shift transition and state+current emission match the stream formulas on all samples.",
+          "emission_samples_checked": 16,
+          "note": "State is last-D source-pair shift register; distinct histories give q^(2D) states; histories sharing the same state produce identical next outputs for every stream and current pair, and state transition matches suffix shift.",
           "ok": true,
           "q": 2,
           "state_count_formula": 1,
-          "state_emission_ok": true,
           "state_shift_transition_ok": true,
+          "state_sufficiency_same_state_same_outputs": true,
           "states_used": 1,
           "streams": 3
         },
         {
           "D": 1,
           "distinct_histories": 4,
-          "emission_samples_checked": 16,
-          "history_length": 1,
-          "note": "Projective encoder state is the last D source pairs; q^(2D) states verified, shift transition and state+current emission match the stream formulas on all samples.",
+          "emission_samples_checked": 64,
+          "note": "State is last-D source-pair shift register; distinct histories give q^(2D) states; histories sharing the same state produce identical next outputs for every stream and current pair, and state transition matches suffix shift.",
           "ok": true,
           "q": 2,
           "state_count_formula": 4,
-          "state_emission_ok": true,
           "state_shift_transition_ok": true,
+          "state_sufficiency_same_state_same_outputs": true,
           "states_used": 4,
           "streams": 6
         },
         {
           "D": 2,
           "distinct_histories": 16,
-          "emission_samples_checked": 64,
-          "history_length": 2,
-          "note": "Projective encoder state is the last D source pairs; q^(2D) states verified, shift transition and state+current emission match the stream formulas on all samples.",
+          "emission_samples_checked": 4,
+          "note": "State is last-D source-pair shift register; distinct histories give q^(2D) states; histories sharing the same state produce identical next outputs for every stream and current pair, and state transition matches suffix shift.",
           "ok": true,
           "q": 2,
           "state_count_formula": 16,
-          "state_emission_ok": true,
           "state_shift_transition_ok": true,
+          "state_sufficiency_same_state_same_outputs": true,
           "states_used": 16,
           "streams": 12
         },
         {
           "D": 3,
           "distinct_histories": 64,
-          "emission_samples_checked": 256,
-          "history_length": 3,
-          "note": "Projective encoder state is the last D source pairs; q^(2D) states verified, shift transition and state+current emission match the stream formulas on all samples.",
+          "emission_samples_checked": 4,
+          "note": "State is last-D source-pair shift register; distinct histories give q^(2D) states; histories sharing the same state produce identical next outputs for every stream and current pair, and state transition matches suffix shift.",
           "ok": true,
           "q": 2,
           "state_count_formula": 64,
-          "state_emission_ok": true,
           "state_shift_transition_ok": true,
+          "state_sufficiency_same_state_same_outputs": true,
           "states_used": 64,
           "streams": 24
         },
         {
           "D": 0,
           "distinct_histories": 1,
-          "emission_samples_checked": 9,
-          "history_length": 0,
-          "note": "Projective encoder state is the last D source pairs; q^(2D) states verified, shift transition and state+current emission match the stream formulas on all samples.",
+          "emission_samples_checked": 81,
+          "note": "State is last-D source-pair shift register; distinct histories give q^(2D) states; histories sharing the same state produce identical next outputs for every stream and current pair, and state transition matches suffix shift.",
           "ok": true,
           "q": 3,
           "state_count_formula": 1,
-          "state_emission_ok": true,
           "state_shift_transition_ok": true,
+          "state_sufficiency_same_state_same_outputs": true,
           "states_used": 1,
           "streams": 4
         },
         {
           "D": 1,
           "distinct_histories": 9,
-          "emission_samples_checked": 81,
-          "history_length": 1,
-          "note": "Projective encoder state is the last D source pairs; q^(2D) states verified, shift transition and state+current emission match the stream formulas on all samples.",
+          "emission_samples_checked": 729,
+          "note": "State is last-D source-pair shift register; distinct histories give q^(2D) states; histories sharing the same state produce identical next outputs for every stream and current pair, and state transition matches suffix shift.",
           "ok": true,
           "q": 3,
           "state_count_formula": 9,
-          "state_emission_ok": true,
           "state_shift_transition_ok": true,
+          "state_sufficiency_same_state_same_outputs": true,
           "states_used": 9,
           "streams": 12
         },
         {
           "D": 2,
           "distinct_histories": 81,
-          "emission_samples_checked": 729,
-          "history_length": 2,
-          "note": "Projective encoder state is the last D source pairs; q^(2D) states verified, shift transition and state+current emission match the stream formulas on all samples.",
+          "emission_samples_checked": 4,
+          "note": "State is last-D source-pair shift register; distinct histories give q^(2D) states; histories sharing the same state produce identical next outputs for every stream and current pair, and state transition matches suffix shift.",
           "ok": true,
           "q": 3,
           "state_count_formula": 81,
-          "state_emission_ok": true,
           "state_shift_transition_ok": true,
+          "state_sufficiency_same_state_same_outputs": true,
           "states_used": 81,
           "streams": 36
         }
@@ -906,9 +936,11 @@
           "M_max": 3,
           "S_min_claimed": 1,
           "binary_bits_equals_2D": true,
+          "bits_formula_matches": true,
           "info_bits_states": 0,
           "ok": true,
-          "q": 2
+          "q": 2,
+          "required_bits_ceiling": 0
         },
         {
           "D": 1,
@@ -916,9 +948,11 @@
           "M_max": 6,
           "S_min_claimed": 4,
           "binary_bits_equals_2D": true,
+          "bits_formula_matches": true,
           "info_bits_states": 2,
           "ok": true,
-          "q": 2
+          "q": 2,
+          "required_bits_ceiling": 2
         },
         {
           "D": 2,
@@ -926,9 +960,11 @@
           "M_max": 12,
           "S_min_claimed": 16,
           "binary_bits_equals_2D": true,
+          "bits_formula_matches": true,
           "info_bits_states": 4,
           "ok": true,
-          "q": 2
+          "q": 2,
+          "required_bits_ceiling": 4
         },
         {
           "D": 3,
@@ -936,9 +972,11 @@
           "M_max": 24,
           "S_min_claimed": 64,
           "binary_bits_equals_2D": true,
+          "bits_formula_matches": true,
           "info_bits_states": 6,
           "ok": true,
-          "q": 2
+          "q": 2,
+          "required_bits_ceiling": 6
         },
         {
           "D": 4,
@@ -946,9 +984,11 @@
           "M_max": 48,
           "S_min_claimed": 256,
           "binary_bits_equals_2D": true,
+          "bits_formula_matches": true,
           "info_bits_states": 8,
           "ok": true,
-          "q": 2
+          "q": 2,
+          "required_bits_ceiling": 8
         },
         {
           "D": 5,
@@ -956,9 +996,11 @@
           "M_max": 96,
           "S_min_claimed": 1024,
           "binary_bits_equals_2D": true,
+          "bits_formula_matches": true,
           "info_bits_states": 10,
           "ok": true,
-          "q": 2
+          "q": 2,
+          "required_bits_ceiling": 10
         },
         {
           "D": 6,
@@ -966,9 +1008,11 @@
           "M_max": 192,
           "S_min_claimed": 4096,
           "binary_bits_equals_2D": true,
+          "bits_formula_matches": true,
           "info_bits_states": 12,
           "ok": true,
-          "q": 2
+          "q": 2,
+          "required_bits_ceiling": 12
         },
         {
           "D": 7,
@@ -976,9 +1020,11 @@
           "M_max": 384,
           "S_min_claimed": 16384,
           "binary_bits_equals_2D": true,
+          "bits_formula_matches": true,
           "info_bits_states": 14,
           "ok": true,
-          "q": 2
+          "q": 2,
+          "required_bits_ceiling": 14
         },
         {
           "D": 8,
@@ -986,9 +1032,11 @@
           "M_max": 768,
           "S_min_claimed": 65536,
           "binary_bits_equals_2D": true,
+          "bits_formula_matches": true,
           "info_bits_states": 16,
           "ok": true,
-          "q": 2
+          "q": 2,
+          "required_bits_ceiling": 16
         },
         {
           "D": 0,
@@ -996,9 +1044,11 @@
           "M_max": 4,
           "S_min_claimed": 1,
           "binary_bits_equals_2D": null,
+          "bits_formula_matches": true,
           "info_bits_states": 0,
           "ok": true,
-          "q": 3
+          "q": 3,
+          "required_bits_ceiling": 0
         },
         {
           "D": 1,
@@ -1006,9 +1056,11 @@
           "M_max": 12,
           "S_min_claimed": 9,
           "binary_bits_equals_2D": null,
+          "bits_formula_matches": true,
           "info_bits_states": 4,
           "ok": true,
-          "q": 3
+          "q": 3,
+          "required_bits_ceiling": 4
         },
         {
           "D": 2,
@@ -1016,9 +1068,11 @@
           "M_max": 36,
           "S_min_claimed": 81,
           "binary_bits_equals_2D": null,
+          "bits_formula_matches": true,
           "info_bits_states": 7,
           "ok": true,
-          "q": 3
+          "q": 3,
+          "required_bits_ceiling": 7
         },
         {
           "D": 3,
@@ -1026,9 +1080,11 @@
           "M_max": 108,
           "S_min_claimed": 729,
           "binary_bits_equals_2D": null,
+          "bits_formula_matches": true,
           "info_bits_states": 10,
           "ok": true,
-          "q": 3
+          "q": 3,
+          "required_bits_ceiling": 10
         },
         {
           "D": 4,
@@ -1036,9 +1092,11 @@
           "M_max": 324,
           "S_min_claimed": 6561,
           "binary_bits_equals_2D": null,
+          "bits_formula_matches": true,
           "info_bits_states": 13,
           "ok": true,
-          "q": 3
+          "q": 3,
+          "required_bits_ceiling": 13
         }
       ]
     },
@@ -1230,8 +1288,8 @@
   "prefix": "R25MEM-",
   "round": 25,
   "summary": {
-    "check_count": 9,
-    "checks_passed": 9,
+    "check_count": 11,
+    "checks_passed": 11,
     "failed_checks": []
   }
 }

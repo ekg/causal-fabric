@@ -56,7 +56,7 @@ def cadence_snapshot():
       "now_def":"def now (st : RState) : Nat := st.n" in now,
       "arrow_strict":"theorem present_strictly_advances" in arrow,
     }
-    return {"ok":not errs and all(flags.values()),"root":str(root),"head":head,
+    return {"ok":not errs and all(flags.values()),"head":head,
             "clean":status==[],"files":files,"flags":flags,"errors":errs}
 
 def d1_errata_check():
@@ -74,7 +74,9 @@ def d1_errata_check():
         for b in bs:
             for bp in bs:
                 if b==bp: continue
-                vals.append({"b":b,"b_prime":bp,"det_coeffs":[0,(b-bp)%q],"valuation":1})
+                det=[0,(b-bp)%q]
+                val=next((i for i,x in enumerate(det) if x%q!=0),None)
+                vals.append({"b":b,"b_prime":bp,"det_coeffs":det,"valuation":val})
         rows.append({"q":q,"second_class_count":len(bs),"b_values":bs,
                      "all_distinct_pairs_have_valuation_1":all(x["valuation"]==1 for x in vals),
                      "pair_count":len(vals),

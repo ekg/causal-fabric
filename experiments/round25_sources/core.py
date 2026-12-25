@@ -22,9 +22,19 @@ NOVELTY=[
  {"id":"N25-08","topic":"Complete suboptimal memory-capacity region","finding":"Not solved; only equality-point theorem, exact bounded rigidity examples and explicit open frontier recorded.","verdict":"open_frontier_no_claim","contrary_evidence":"General memory-capacity tradeoffs and nonlinear extremizer classifications remain open."},
 ]
 
+_NOV_URLS={
+ "N25-01":("https://arxiv.org/abs/1303.7000",["index-coding capacity / Shannon inequalities context"]),
+ "N25-02":("https://arxiv.org/abs/1104.3602",["four-variable non-Shannon inequalities context"]),
+ "N25-03":("https://arxiv.org/abs/1901.07476",["copy lemma / projective background context"]),
+ "N25-04":("https://github.com/ekg/cadence-lean",["Cadence Recursion.lean step/run; Now.lean local present"]),
+ "N25-05":("https://doi.org/10.1007/3-540-17906-2_31",["event structures / causal order"]),
+ "N25-06":("https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf",["Shannon entropy/coding foundations; observation channels context"]),
+ "N25-07":("https://arxiv.org/abs/1102.3526",["causal linear codes / anytime reliability"]),
+ "N25-08":("https://arxiv.org/abs/1104.3602",["open non-Shannon/frontier context"]),
+}
 for _n in NOVELTY:
-    _n.setdefault("url", "https://arxiv.org/abs/1303.7000" if _n["id"] in {"N25-01","N25-02","N25-05"} else "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf")
-    _n.setdefault("theorem_labels", ["search-bounded Round-25 assessment"])
+    _u,_l=_NOV_URLS[_n["id"]]
+    _n["url"]=_u; _n["theorem_labels"]=_l
 
 def _source_text(path):
     if path.suffix.lower()==".pdf":
@@ -50,6 +60,7 @@ def source_validation():
         if not p.exists(): bad.append((rec["id"],"missing")); continue
         raw=p.read_bytes()
         if hashlib.sha256(raw).hexdigest()!=rec["sha256"]: bad.append((rec["id"],"sha")); continue
+        if p.stat().st_size!=rec.get("bytes"): bad.append((rec["id"],"size")); continue
         text=_norm(_source_text(p)); qt=[]
         for q in rec.get("quotes",[]):
             qn=_norm(q.get("text",""))

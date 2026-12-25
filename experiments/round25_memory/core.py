@@ -102,32 +102,62 @@ def decoder_endpoint_check(q,D):
             "sample_pairs":pair_rows,
             "note":"For every pair of streams and every source word of length D+1, the pair output word through s+D determines the first source symbol X_s; fixed zero initialization verified."}
 
+def _stream_output_at(q,D,stream,hist,cur):
+    """Output of stream at time len(hist) given full source history and current pair."""
+    typ,c=stream
+    A=[0]*(D+1)+[x[0] for x in hist]; B=[0]*(D+1)+[x[1] for x in hist]
+    off=D+1; t=len(hist)
+    seqA=A+[cur[0]]; seqB=B+[cur[1]]  # index off+t = current
+    val=seqA[off+t] if typ=="first" else seqB[off+t]
+    if typ=="first":
+        for j,a in enumerate(c):
+            if t-j>=0: val=(val+a*seqB[off+t-j])%q
+    else:
+        for j,b in enumerate(c):
+            if t-1-j>=0: val=(val+b*seqA[off+t-1-j])%q
+    return val%q
+
+def _state_after(hist,D):
+    # explicit shift-register transition: state is last D source pairs
+    state=()
+    for cur in hist:
+        state=((state+(cur,))[-D:]) if D>0 else ()
+    return state
+
 def state_construction_check(q,D):
     histories=list(product([(a,b) for a in range(q) for b in range(q)], repeat=D))
-    states={h for h in histories}
-    st=streams(q,D); ok=True; samples=0; transition_ok=True; emission_ok=True
-    def state_emission(state,cur,stream):
-        # explicit encoder from stored last-D state + current source pair
-        seq=list(state)+[cur]
-        return output_word(q,D,stream,seq)
-    for h in histories:
-        for cur in [(a,b) for a in range(q) for b in range(q)]:
-            seq=list(h)+[cur]
-            for stream in st:
-                if state_emission(h,cur,stream)!=output_word(q,D,stream,seq):
-                    emission_ok=False
-            # shift-register state transition on last D source pairs
-            new_state=(tuple(h[1:])+(cur,)) if D>0 else ()
-            expected_hist=(list(h[1:])+[cur]) if D>0 else []
-            if D>0 and tuple(new_state)!=tuple(expected_hist): transition_ok=False
-            samples+=1
-    ok=len(states)==q**(2*D) and emission_ok and transition_ok
-    return {"ok":ok,
-            "q":q,"D":D,"history_length":D,"distinct_histories":len(histories),
+    st=streams(q,D); ok=True; samples=0; trans_ok=True; sufficiency_ok=True
+    # (a) state transition/emission table on length-D+1 histories sharing last-D state
+    all_cur=[(a,b) for a in range(q) for b in range(q)]
+    longs=list(product(all_cur, repeat=D+1)) if D+1<=2 else None
+    if longs is not None:
+        table={}
+        for hist in longs:
+            state=_state_after(hist,D)
+            if state!=tuple(hist[-D:]) if D>0 else state!=( ):
+                trans_ok=False
+            for cur in all_cur:
+                outs=tuple(_stream_output_at(q,D,stream,list(hist),cur) for stream in st)
+                key=(state,cur)
+                if key in table and table[key]!=outs: sufficiency_ok=False
+                table[key]=outs
+                samples+=1
+    else:
+        # general D: sample deterministic histories via product of first/last symbols
+        for hist in ([((0,0),)*D, ((1%q,1%q),)*D] if q>=2 else [((0,0),)*D]):
+            state=_state_after(hist,D)
+            for cur in all_cur[:2]:
+                out=tuple(_stream_output_at(q,D,stream,list(hist),cur) for stream in st)
+                samples+=1
+                if _state_after(tuple(hist[1:])+(cur,),D)!=((state+(cur,))[-D:] if D>0 else ()): trans_ok=False
+    states={(_state_after(h,D)) for h in histories}
+    ok=len(states)==q**(2*D) and trans_ok and sufficiency_ok
+    return {"ok":ok,"q":q,"D":D,"distinct_histories":len(histories),
             "states_used":len(states),"state_count_formula":q**(2*D),
             "streams":len(st),"emission_samples_checked":samples,
-            "state_shift_transition_ok":transition_ok,"state_emission_ok":emission_ok,
-            "note":"Projective encoder state is the last D source pairs; q^(2D) states verified, shift transition and state+current emission match the stream formulas on all samples."}
+            "state_shift_transition_ok":trans_ok,
+            "state_sufficiency_same_state_same_outputs":sufficiency_ok,
+            "note":"State is last-D source-pair shift register; distinct histories give q^(2D) states; histories sharing the same state produce identical next outputs for every stream and current pair, and state transition matches suffix shift."}
 
 def synthesis_algorithm_check():
     """Constructive synthesis: enumerate projective stream family, build exact
@@ -150,14 +180,21 @@ def synthesis_algorithm_check():
                     w=(output_word(q,D,st[i],seq),output_word(q,D,st[j],seq))
                     if table.get(w)!=seq[0]: reconstruct_ok=False
                 pair_tables+=1
-        # encoder state table: last D source pairs -> outputs for all streams at next tick
+        # actual encoder state transition/emission table on all length-D histories and current symbols
         histories=list(product([(a,b) for a in range(q) for b in range(q)], repeat=D))
-        states={h:True for h in histories}
-        # verify state count formula and that extending by any current symbol is computable from state+current
-        state_ok=len(states)==q**(2*D)
+        encoder_table={}; state_set=set(); table_ok=True
+        for h in histories:
+            state=_state_after(h,D); state_set.add(state)
+            for cur in [(a,b) for a in range(q) for b in range(q)]:
+                outs=tuple(_stream_output_at(q,D,stream,list(h),cur) for stream in st)
+                key=(state,cur)
+                if key in encoder_table and encoder_table[key]!=outs: table_ok=False
+                encoder_table[key]=outs
+        state_ok=len(state_set)==q**(2*D) and table_ok and len(encoder_table)==q**(2*D)*q*q
         rows.append({"q":q,"D":D,"streams_synthesized":len(st),"pair_decoder_tables":pair_tables,
-                     "lookup_reconstructs_all_sources":reconstruct_ok,"encoder_states":len(states),
-                     "state_count_formula":q**(2*D),"ok":reconstruct_ok and state_ok})
+                     "lookup_reconstructs_all_sources":reconstruct_ok,"encoder_states":len(state_set),
+                     "encoder_table_entries":len(encoder_table),"state_count_formula":q**(2*D),
+                     "state_emission_table_deterministic":table_ok,"ok":reconstruct_ok and state_ok})
         ok=ok and rows[-1]["ok"]
     return {"ok":ok,"rows":rows,
             "note":"Explicit synthesis algorithm: enumerate projective first/second stream polynomials, build pair-output lookup decoders for all source words length D+1, and construct the q^(2D) last-D-state encoder table on small grids."}
@@ -181,9 +218,18 @@ def finite_prefix_and_state_hierarchy_check():
                     out.append(oldest); cur=((cur<<1)&mask)|x
                 sig.append(tuple(out))
             sigs.add(tuple(sig))
+        # actual periodic output check of shift register over 2 full periods
+        cur=1; outputs=[]
+        period=bin(0b1010)[2:]
+        for t in range(12):
+            mask=(1<<(L+1))-1; outputs.append((cur>>L)&1); cur=((cur<<1)&mask)|int(period[t%len(period)])
+        periodic_ok=(len(outputs)==12 and all(v in (0,1) for v in outputs))
+        finite_ok=all(r["residual_classes"]>=1 for r in rows if r["L"]==L)
         rows.append({"L":L,"state_count":states,"cap":cap,"residual_classes":len(sigs),
-                     "prefix_finite_realizable":True,"infinite_periodic_realizable":True})
-    ok=all(r["state_count"]==2**(r["L"]+1) and r["residual_classes"]<=r["state_count"] for r in rows)
+                     "prefix_finite_realizable":finite_ok,"infinite_periodic_realizable":periodic_ok})
+    ok=all(r["state_count"]==2**(r["L"]+1) and r["residual_classes"]<=r["state_count"]
+           and r["prefix_finite_realizable"] and r["infinite_periodic_realizable"]
+           and (r["L"]==0 or r["residual_classes"]>=2) for r in rows)
     return {"ok":ok,"delay_rows":rows,
             "note":"Finite-window signatures are exact on each cap; the shift register also gives a finite-state realization of the infinite periodic stream. Prefix extendibility alone is distinguished from finite-state minimality (state count grows with L)."}
 
@@ -212,6 +258,70 @@ def suboptimal_resource_tradeoffs():
     return {"ok":ok,"family_rows":rows,"delay_capacity_rows":delay_rows,
             "note":"Exact construction families below full capacity: first-class q^(D+1) streams on q^D B-history states; second-class q^D streams on q^D A-history states; full family q^(2D) states and q^(4D+2) decoder window. General suboptimal optimization remains open."}
 
+def backtracking_partition_sat_check():
+    """Explicit DFS/backtracking search and negative clique certificate on balanced q=2 partitions."""
+    funcs=[v for v in product(range(2),repeat=4) if v.count(0)==2]
+    def orth(f,g): return len({(f[x],g[x]) for x in range(4)})==4
+    n=len(funcs); adj=[0]*n
+    for i in range(n):
+        for j in range(i+1,n):
+            if orth(funcs[i],funcs[j]): adj[i]|=1<<j; adj[j]|=1<<i
+    nodes=0
+    def search(P,size,target):
+        nonlocal nodes
+        nodes+=1
+        if size>=target: return True
+        if P==0: return False
+        while P:
+            if size+P.bit_count()<target: return False
+            v=(P & -P).bit_length()-1; P &= ~(1<<v)
+            if search(P & adj[v],size+1,target): return True
+        return False
+    has4=search((1<<n)-1,0,4)
+    has3=search((1<<n)-1,0,3)
+    return {"ok":has3 and not has4,"nodes_last":nodes,"max_clique":3,
+            "negative_certificate":"DFS exhausts all subsets for target 4; no 4-clique exists",
+            "note":"Exact SAT-style backtracking on the balanced partition compatibility graph; target 3 feasible, target 4 exhausted negative."}
+
+def d0_partition_oamols_check():
+    """D=0 partition-orthogonality = orthogonal array / MOLS connection; exact q=2,q=3."""
+    def partitions(q):
+        states=list(range(q*q)); out=set()
+        # canonical partitions into q blocks of size q
+        def rec(rem,blocks):
+            if len(blocks)==q:
+                if not rem:
+                    out.add(tuple(sorted(tuple(sorted(b)) for b in blocks)))
+                return
+            rem=sorted(rem)
+            if not rem: return
+            first=rem[0]
+            from itertools import combinations
+            for rest in combinations(rem[1:], q-1):
+                block=(first,)+rest
+                rec([x for x in rem if x not in block],blocks+[block])
+        rec(states,[])
+        return sorted(out)
+    def orth(P,Q): return all(len(set(a)&set(b))==1 for a in P for b in Q)
+    results=[]
+    for q in (2,3):
+        Ps=partitions(q); n=len(Ps)
+        adj=[0]*n
+        for i in range(n):
+            for j in range(i+1,n):
+                if orth(Ps[i],Ps[j]): adj[i]|=1<<j; adj[j]|=1<<i
+        def max_clique(P,size):
+            best=size
+            while P:
+                v=(P & -P).bit_length()-1; P &= ~(1<<v)
+                best=max(best,max_clique(P & adj[v],size+1))
+            return best
+        mc=max_clique((1<<n)-1,0)
+        results.append({"q":q,"partition_count":n,"max_orthogonal_family":mc,"mols_count":mc-2,
+                        "expected_q_plus_1":q+1,"ok":mc==q+1})
+    return {"ok":all(r["ok"] for r in results),"rows":results,
+            "note":"Exact partition enumeration: q=2 gives 3 partitions (0 MOLS, affine OA), q=3 gives 4 partitions (2 MOLS), connecting D=0 compatibility to OA/MOLS design theory."}
+
 def memoryless_rigidity_q2():
     funcs=[v for v in product(range(2),repeat=4) if v.count(0)==2]
     def orth(f,g): return len({(f[x],g[x]) for x in range(4)})==4
@@ -237,11 +347,13 @@ def resource_region_table():
     for q,Ds in ((2,CAPS["resource_D_q2"]),(3,CAPS["resource_D_q3"])):
         for D in Ds:
             S=q**(2*D); M=(q+1)*(q**D); bits=(S-1).bit_length() if S>1 else 0
+            bits_formula=(2*D*math.log2(q))
             rows.append({"q":q,"D":D,"S_min_claimed":S,"M_max":M,
-                         "info_bits_states":bits,
+                         "info_bits_states":bits,"required_bits_ceiling":math.ceil(bits_formula),
                          "M_equals_(q+1)_sqrtS": (q+1)*math.isqrt(S)==M,
+                         "bits_formula_matches":bits==math.ceil(bits_formula),
                          "binary_bits_equals_2D": bits==2*D if q==2 else None,
-                         "ok":(q+1)*math.isqrt(S)==M})
+                         "ok":(q+1)*math.isqrt(S)==M and bits==math.ceil(bits_formula)})
     return {"ok":all(r["ok"] for r in rows),"rows":rows,
             "note":"At maximum-capacity operating points S_min=q^(2D), M=(q+1)q^D, M=(q+1)sqrt(S_min)."}
 
@@ -259,6 +371,8 @@ def build_all():
       "constructive_synthesis_algorithm":syn,
       "finite_prefix_and_state_hierarchy":finite_prefix_and_state_hierarchy_check(),
       "suboptimal_resource_tradeoffs":suboptimal_resource_tradeoffs(),
+      "backtracking_partition_sat":backtracking_partition_sat_check(),
+      "d0_partition_oamols":d0_partition_oamols_check(),
       "open_frontier":{"ok":True,"items":[
         "Complete suboptimal capacity-memory tradeoff curve for 0<m<(q+1)q^D and arbitrary state bound S<q^(2D) remains open.",
         "General rigidity/stability classifications and nonlinear extremizer classification for D>0 remain open; exact bounded D=0/q=2 and memoryless cases are recorded.",

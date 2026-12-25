@@ -112,12 +112,84 @@ theorem localPassPrec_trans {a b c : PassEvent}
   simp only [localPassPrec] at hab hbc ⊢
   omega
 
-/-- The executed finite pass trace refines to the local chain of events indexed
-by `Fin k`: every earlier pass strictly precedes every later pass, while the
-pass count is derived from local event position. -/
-theorem run_trace_local_chain_refines (k : Nat) (i j : Fin k) (hij : i.val < j.val) :
-    localPassPrec ⟨i.val, i.val, 0⟩ ⟨j.val, j.val, 0⟩ := by
-  simp only [localPassPrec]; exact hij
+/-- Emit the actual finite pass-event trace by following the operational `step`
+function and stopping when a termination fires. -/
+def passEvents (env : Env) (B : Nat) (thetaBase : Int) (obs : Nat → PassObs) :
+    Nat → RState → List PassEvent
+  | 0, _ => []
+  | k + 1, st =>
+      let r := step env B thetaBase (obs (st.passCount + 1)) st
+      let ev : PassEvent := ⟨st.passCount, st.passCount, 0⟩
+      if r.2.isSome then [ev] else ev :: passEvents env B thetaBase obs k r.1
+
+theorem passEvents_length_le (env : Env) (B : Nat) (thetaBase : Int)
+    (obs : Nat → PassObs) : ∀ k st,
+    (passEvents env B thetaBase obs k st).length ≤ k := by
+  intro k
+  induction k with
+  | zero => intro st; simp [passEvents]
+  | succ k ih =>
+      intro st
+      dsimp [passEvents]
+      split
+      · simp
+      · have h := ih (step env B thetaBase (obs (st.passCount + 1)) st).1
+        simp only [List.length_cons]
+        omega
+
+theorem passEvents_index_ge (env : Env) (B : Nat) (thetaBase : Int)
+    (obs : Nat → PassObs) : ∀ k st e,
+    e ∈ passEvents env B thetaBase obs k st → st.passCount ≤ e.index := by
+  intro k
+  induction k with
+  | zero => intro st e he; simp [passEvents] at he
+  | succ k ih =>
+      intro st e he
+      dsimp [passEvents] at he
+      split at he
+      · simp only [List.mem_singleton] at he
+        subst he
+        rfl
+      · rcases List.mem_cons.mp he with rfl | hmem
+        · rfl
+        · have hstep := step_pass_succ env B thetaBase
+            (obs (st.passCount + 1)) st
+          have hge := ih (step env B thetaBase (obs (st.passCount + 1)) st).1 e hmem
+          omega
+
+/-- The operational pass-event list is pairwise strictly ordered by its derived
+local indices, and its length is bounded by the fuel.  This theorem references
+the actual `step`-generated trace rather than a bare index inequality. -/
+theorem passEvents_pairwise_strict (env : Env) (B : Nat) (thetaBase : Int)
+    (obs : Nat → PassObs) : ∀ k st,
+    (passEvents env B thetaBase obs k st).Pairwise (fun a b => localPassPrec a b) := by
+  intro k
+  induction k with
+  | zero => intro st; simp [passEvents]
+  | succ k ih =>
+      intro st
+      dsimp [passEvents]
+      split
+      · simp
+      · rename_i h
+        apply List.pairwise_cons.mpr
+        constructor
+        · intro e he
+          have hge := passEvents_index_ge env B thetaBase obs k
+            (step env B thetaBase (obs (st.passCount + 1)) st).1 e he
+          have hstep := step_pass_succ env B thetaBase
+            (obs (st.passCount + 1)) st
+          simp only [localPassPrec, PassEvent.index]
+          omega
+        · exact ih (step env B thetaBase (obs (st.passCount + 1)) st).1
+
+theorem run_trace_local_chain_refines (env : Env) (B : Nat) (thetaBase : Int)
+    (obs : Nat → PassObs) (k : Nat) (st : RState) :
+    (passEvents env B thetaBase obs k st).Pairwise
+        (fun a b => localPassPrec a b) ∧
+      (passEvents env B thetaBase obs k st).length ≤ k :=
+  ⟨passEvents_pairwise_strict env B thetaBase obs k st,
+   passEvents_length_le env B thetaBase obs k st⟩
 
 end CausalCadenceOperational
 end Round25

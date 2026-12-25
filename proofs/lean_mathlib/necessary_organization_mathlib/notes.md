@@ -121,3 +121,13 @@ bound, the elementary `q^L >= L` inequality for `q>=2`, the limiting bound
 `m <= (q+1)q^D`.  The module uses no measure-theoretic probability, global
 clock or supremum attainment; all 9 public theorems are probed by the Mathlib
 checker.
+
+## Round-24 weighted graph compatibility (`CausalGraph.lean`)
+
+`NecessaryOrganizationMathlib.CausalGraph` proves the weighted-collision
+limit bound `C_w <= ((q+1)/q) alpha`, the weighted upper bound
+`W <= (q+1) q^D alpha`, and its fractional-chromatic consequence
+`fractional_chromatic_necessary_bound`.  Together with the exact `D=0`
+partition-homomorphism characterization and the `KG(6,2)` separation
+(`chi_f=3 <= 3` but not 3-colourable), this formalizes the weighted
+obstruction and its scope boundary.  All three public theorems are probed.

@@ -1,0 +1,285 @@
+{
+  "checks": {
+    "d0_affine_q3_partial": {
+      "balanced_ok": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "note": "F3 affine plane gives 4 pairwise orthogonal partitions (clique K4 in Orth_3); general D=0 feasibility is graph homomorphism into Orth_q.",
+      "ok": true,
+      "orthogonality_matrix": [
+        [
+          false,
+          true,
+          true,
+          true
+        ],
+        [
+          true,
+          false,
+          true,
+          true
+        ],
+        [
+          true,
+          true,
+          false,
+          true
+        ],
+        [
+          true,
+          true,
+          true,
+          false
+        ]
+      ],
+      "partition_count": 4
+    },
+    "d0_exhaustive_q2_3colourability": {
+      "checked_graphs": 1099,
+      "mismatches": [],
+      "note": "For q=2, Orth_2=K3, and every graph on <=5 labelled vertices has a D=0 causal realization iff it is 3-colourable.",
+      "ok": true,
+      "orthogonality_graph": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    "d0_partition_graph_q2": {
+      "note": "Three balanced binary partitions of 4 points; all distinct pairs orthogonal; Orth_2=K3.",
+      "ok": true,
+      "row": {
+        "ok": true,
+        "orthogonality_matrix": [
+          [
+            false,
+            true,
+            true
+          ],
+          [
+            true,
+            false,
+            true
+          ],
+          [
+            true,
+            true,
+            false
+          ]
+        ],
+        "partitions": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        ]
+      }
+    },
+    "kg62_fractional_vs_chromatic_separation": {
+      "3_colorable": false,
+      "4_colorable": true,
+      "alpha": 5,
+      "dual_ok": true,
+      "dual_uniform_weight": "1/5",
+      "fractional_chromatic_exact": "3",
+      "fractional_ratio": "3",
+      "independent_set_count": 192,
+      "m": 45,
+      "max_independent_set_count": 6,
+      "n": 15,
+      "ok": true,
+      "primal_cover_counts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "primal_star_count": 6,
+      "separation": "chi_f=3 <= (q+1)q^D=3 satisfies the weighted-collision necessary condition at q=2,D=0, yet KG(6,2) is 4-chromatic and therefore has no D=0 realization (which equals 3-colourability).",
+      "weighted_bound_q2_D0": true
+    },
+    "named_graph_checks": {
+      "C5": {
+        "alpha": 2,
+        "chi_f": "5/2",
+        "maximal_independent_sets": 5,
+        "primal_cover": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "three_colorable": true
+      },
+      "K3_D0_feasible": true,
+      "K4_D0_infeasible": true,
+      "ok": true
+    },
+    "weighted_fractional_chromatic_bound_algebra": {
+      "note": "For all q>=2, alpha>=0, W/q^(D+1) <= (1+1/q)alpha iff W <= (q+1)q^D alpha; weights are arbitrary nonnegative (linearity of collision sum).",
+      "ok": true,
+      "rows": [
+        {
+          "D": 0,
+          "W": "9",
+          "alpha": "3",
+          "bound_ratio": "3/2",
+          "q": 2,
+          "violation_on_plus_one": true
+        },
+        {
+          "D": 1,
+          "W": "18",
+          "alpha": "3",
+          "bound_ratio": "3/2",
+          "q": 2,
+          "violation_on_plus_one": true
+        },
+        {
+          "D": 2,
+          "W": "36",
+          "alpha": "3",
+          "bound_ratio": "3/2",
+          "q": 2,
+          "violation_on_plus_one": true
+        },
+        {
+          "D": 0,
+          "W": "12",
+          "alpha": "3",
+          "bound_ratio": "4/3",
+          "q": 3,
+          "violation_on_plus_one": true
+        },
+        {
+          "D": 1,
+          "W": "36",
+          "alpha": "3",
+          "bound_ratio": "4/3",
+          "q": 3,
+          "violation_on_plus_one": true
+        },
+        {
+          "D": 2,
+          "W": "108",
+          "alpha": "3",
+          "bound_ratio": "4/3",
+          "q": 3,
+          "violation_on_plus_one": true
+        },
+        {
+          "D": 0,
+          "W": "15",
+          "alpha": "3",
+          "bound_ratio": "5/4",
+          "q": 4,
+          "violation_on_plus_one": true
+        },
+        {
+          "D": 1,
+          "W": "60",
+          "alpha": "3",
+          "bound_ratio": "5/4",
+          "q": 4,
+          "violation_on_plus_one": true
+        },
+        {
+          "D": 2,
+          "W": "240",
+          "alpha": "3",
+          "bound_ratio": "5/4",
+          "q": 4,
+          "violation_on_plus_one": true
+        },
+        {
+          "D": 0,
+          "W": "18",
+          "alpha": "3",
+          "bound_ratio": "6/5",
+          "q": 5,
+          "violation_on_plus_one": true
+        },
+        {
+          "D": 1,
+          "W": "90",
+          "alpha": "3",
+          "bound_ratio": "6/5",
+          "q": 5,
+          "violation_on_plus_one": true
+        },
+        {
+          "D": 2,
+          "W": "450",
+          "alpha": "3",
+          "bound_ratio": "6/5",
+          "q": 5,
+          "violation_on_plus_one": true
+        }
+      ]
+    }
+  },
+  "lane": "round24_graphs",
+  "open_frontier": {
+    "D0_general_q": "D=0 feasibility is exact graph homomorphism into Orth_q; for q=2 this is 3-colourability; general Orth_q homomorphism complexity/classification open.",
+    "general_characterization": "For arbitrary graph H and q,D, exact causal feasibility remains between weighted/fractional chromatic condition (necessary) and ordinary chromatic sufficiency; general invariant unknown.",
+    "time_memory": "Time-varying encoders and finite-state memory bounds at D=0 reduce to partition assignment; D>0 graph tradeoffs with memory remain open."
+  },
+  "owner": "round24-graphs",
+  "prefix": "R24GRF-",
+  "round": 24,
+  "summary": {
+    "check_count": 6,
+    "checks_passed": 6,
+    "failed_checks": []
+  }
+}

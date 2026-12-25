@@ -17,3 +17,5 @@ import NecessaryOrganizationMathlib.CausalGraph
 import NecessaryOrganizationMathlib.CausalMemory
 import NecessaryOrganizationMathlib.CausalSpatial
 import NecessaryOrganizationMathlib.CausalRegularization
+import NecessaryOrganizationMathlib.CausalCommitment
+import NecessaryOrganizationMathlib.CausalCadenceBridge

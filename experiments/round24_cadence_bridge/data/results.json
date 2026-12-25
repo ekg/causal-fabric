@@ -1,0 +1,101 @@
+{
+  "checks": {
+    "cadence_snapshot_contract": {
+      "files": {
+        "Cadence/Arrow.lean": {
+          "bytes": 4365,
+          "sha256": "2cd1d12637438cf07adf316805ca904ec766cd9bfea7cf1626b2bbeb62b61705"
+        },
+        "Cadence/Network/Authority.lean": {
+          "bytes": 4756,
+          "sha256": "cd271cd745072ae8a87b7d3677e5414d83ae0ebed239cd0cfce4499a031afac6"
+        },
+        "Cadence/Network/TwoNode.lean": {
+          "bytes": 11695,
+          "sha256": "91da580749a9310f522cf1a6cd55099d47428b89d68f5af93b6300bf8403ca2b"
+        },
+        "Cadence/Now.lean": {
+          "bytes": 13704,
+          "sha256": "88b37256a28b757e0e51f2d72434432648054e11f1125405dfea289840661a70"
+        },
+        "Cadence/Recursion.lean": {
+          "bytes": 14485,
+          "sha256": "4e873fd5b5d5f315345ef2d611b66b8e44a898953c91d6159af6461d9109adcc"
+        }
+      },
+      "flags": {
+        "Arrow_advances": true,
+        "Now_no_clock": true,
+        "Now_present_pass": true,
+        "Recursion_run_no_time": true,
+        "TwoNode_no_clock_field": true
+      },
+      "ok": true
+    },
+    "lean_bridge_metadata_and_hygiene": {
+      "files": {
+        "CausalCadenceBridge.lean": {
+          "bytes": 3946,
+          "forbidden_hits": [],
+          "has_clock_word": true,
+          "sha256": "49f83ade3618e6e3127371c566e27e396991e8ddba98f26363b33edb718987f6"
+        },
+        "CausalCommitment.lean": {
+          "bytes": 2204,
+          "forbidden_hits": [],
+          "has_clock_word": true,
+          "sha256": "5164c1d2c65b7bcdfbd76b00278d86547778f2c5172ef212cb467809273163a1"
+        },
+        "CausalEvent.lean": {
+          "bytes": 8883,
+          "forbidden_hits": [],
+          "has_clock_word": true,
+          "sha256": "fe8ec4b39795812044fa5c0d23c447e557f59ec00303abcef9ccff2c9a0b003f"
+        },
+        "CausalMemory.lean": {
+          "bytes": 4159,
+          "forbidden_hits": [],
+          "has_clock_word": true,
+          "sha256": "3b6d299cf53d93376517e938565f245fc7970f0dc9ed1503a9de5e95635c6ebd"
+        },
+        "CausalRegularization.lean": {
+          "bytes": 3294,
+          "forbidden_hits": [],
+          "has_clock_word": false,
+          "sha256": "5e4194cc9e593a768defac236ac89843b57126a0006a112e73d049f6a53a6821"
+        },
+        "CausalSpatial.lean": {
+          "bytes": 2366,
+          "forbidden_hits": [],
+          "has_clock_word": false,
+          "sha256": "58161578ad9abf73b6be34be1e2b0d1314638c8518f6972da905e8bf03330b5a"
+        }
+      },
+      "forbidden_hits": [],
+      "metadata_tokens_ok": true,
+      "ok": true,
+      "target_tokens": {
+        "AsyncCompatibility": true,
+        "CadenceNodeModel": true,
+        "CommitmentContract": true,
+        "MessageFlow": true,
+        "cadence_iterated_pass": true,
+        "commitment_pass_strict": true,
+        "message_flow_not_reversed": true,
+        "pathLayering": true,
+        "path_layering_strict_order": true,
+        "runN_passCount": true
+      },
+      "toolchain_note": "cadence-lean uses leanprover/lean4:v4.35.0-rc21; causal-fabric lean_mathlib pins v4.37.1, so direct cross-toolchain import is not attempted; this is an audited Lean contract interface plus independently hashed Cadence source snapshot."
+    }
+  },
+  "lane": "round24_cadence_bridge",
+  "owner": "round24-cadence-bridge",
+  "prefix": "R24BRG-",
+  "round": 24,
+  "summary": {
+    "check_count": 2,
+    "checks_passed": 2,
+    "failed_checks": []
+  }
+}

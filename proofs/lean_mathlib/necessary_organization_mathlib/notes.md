@@ -158,3 +158,18 @@ fixed-state-cap persistent gap `e/(S+1)>0`.  Together with the Python C5
 deadline collapse, polynomial overhead tables and identical-asymptotics /
 different-`T_epsilon` family, this formalizes the declared block-window
 regularization hierarchy.
+
+## Round-24 Cadence bridge (`CausalCommitment.lean`, `CausalCadenceBridge.lean`)
+
+`CausalCommitment` proves `runN` advances `passCount` by exactly `n` and embeds
+commitment chains into finite path causal orders.  `CausalCadenceBridge`
+extracts the audited Cadence local-recursion present and two-node message-flow
+contracts: `CadenceNodeModel` has no global clock field, `MessageFlow` excludes
+causal reversal, `AsyncCompatibility` is a family of message flows over one
+event structure, and `pathLayering` yields a synchronous coordinate/rank.
+Together with the `CausalEvent` regional/frontier/residual/refinement modules
+this forms the Round-24 causal organization library.  The separate
+`~/cadence-lean` repository uses Lean v4.35.0-rc21 while this project is pinned
+to v4.37.1; the Python reconciliation lane pins source hashes and this Lean
+module is the explicit audited-contract interface, not a hidden cross-toolchain
+import.

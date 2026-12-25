@@ -5,7 +5,7 @@ import NecessaryOrganizationMathlib.CausalEvent
 # Intrinsic causal line metric and finite path causal order
 
 A simple but genuine spatial layer for Round 24: the interaction-path metric on
-a line satisfies the metric axioms (in particular the triangle inequality), and
+a line satisfies the metric laws (in particular the triangle inequality), and
 finite directed paths form strict causal orders compatible with `EventStructure`.
 No physical-spacetime embedding is asserted.
 -/

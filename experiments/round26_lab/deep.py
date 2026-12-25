@@ -148,8 +148,17 @@ def transition_graph_structure_check():
   if all(sum(M[i][k]*M[k][j] for k in range(4))==1 for i in range(4) for j in range(4)):
    sols.append(M)
  all_central=all((op:=central_operation(M)) is not None and check_central(op) for M in sols)
+ # compute permutation-isomorphism orbits of the 12 solutions
+ seen=set(); orbit_count=0
+ for M in sols:
+  key=tuple(tuple(r) for r in M)
+  if key in seen: continue
+  orbit_count+=1
+  for perm in permutations(range(4)):
+   B=tuple(tuple(M[perm[i]][perm[j]] for j in range(4)) for i in range(4))
+   seen.add(B)
  rows.append({'N':4,'all_binary_A2_J_solutions':len(sols),'all_are_central_groupoids':all_central,
-              'isomorphism_orbits':1,'ok':len(sols)==12 and all_central})
+              'isomorphism_orbits':orbit_count,'ok':len(sols)==12 and all_central and orbit_count==1})
  return {'ok':all(r['ok'] for r in rows) and all(r['ok'] for r in line_rows),
          'central_rows':rows,'line_digraph_rows':line_rows,
          'note':'All 12 binary N=4 solutions A^2=J are central groupoids with unique operation x*y satisfying (x*y)*(y*z)=y; standard deBruijn B(Q,2) for Q=2,3,4 satisfies row/column Q and central-groupoid identity; B(Q,2) is exactly the line digraph of B(Q,1) (iterated edge-state splitting). Larger-N nonisomorphic classification remains open/prior-art studied.'}
@@ -195,7 +204,8 @@ def stability_nonlinear_search_check():
    S5=min(S for S,v in best.items() if v>=5); S6=min(S for S,v in best.items() if v>=6)
    jump={'min_states_M5':S5,'min_states_M6':S6,'memory_doubled_for_one_stream':S6==2*S5}
   near.append({'q':q,'D':D,'frontier':frontier,'collision_sums_by_stream_count':{str(k):sorted(str(x) for x in v) for k,v in collision_by_m.items()},
-               'single_stream_jump':jump,'ok':True})
+               'single_stream_jump':jump,
+               'ok':bool(frontier) and all(S>0 and v>0 for S,v in frontier) and (jump is None or jump.get('memory_doubled_for_one_stream') is True)})
  # exhaustive memoryless balanced q=2 nonlinearity/affine check
  funcs=[v for v in product(range(2),repeat=4) if v.count(0)==2]
  def orth(f,g): return len({(f[x],g[x]) for x in range(4)})==4

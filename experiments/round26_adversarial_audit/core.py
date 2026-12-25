@@ -166,7 +166,6 @@ def claim_consistency():
  if len(req)<10: errs.append('requirement_matrix_missing')
  # check core scoped phrases
  lab=(ROOT/'experiments/round26_lab/claims.tsv').read_text()
- if 'not a all-nonlinear' in lab and False: pass
  return {'ok':not errs,'errors':errs,'requirements':req,
          'note':'Claim schema/statuses and Round-26 requirement matrix checked.'}
 

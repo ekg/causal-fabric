@@ -39,8 +39,7 @@ degree-D path counts are exactly one.  Defining transition adjacency
 together with the all-state bijection, exact path counts and `A^D=J`; for
 `D≥1` zero-one entries, column sums, `P^D=(1/N)J`, and the
 `N-1`-dimensional nilpotent nonprincipal subspace follow by the exact path
-interpretation and are verified on declared projective matrices in
-`round26_lab` rather than separately formalized in Lean.
+interpretation and are recorded analytically; the lab records exact rational `P^D=(1/N)J`, ranks and matrix powers, while nilpotency on the sum-zero subspace is an analytic consequence not separately theorem-mapped in Lean.
 
 ## 3. Failure of naive shift-register rigidity
 

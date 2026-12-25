@@ -1,5 +1,51 @@
 {
   "checks": {
+    "constructive_synthesis_algorithm": {
+      "note": "Explicit synthesis algorithm: enumerate projective first/second stream polynomials, build pair-output lookup decoders for all source words length D+1, and construct the q^(2D) last-D-state encoder table on small grids.",
+      "ok": true,
+      "rows": [
+        {
+          "D": 0,
+          "encoder_states": 1,
+          "lookup_reconstructs_all_sources": true,
+          "ok": true,
+          "pair_decoder_tables": 3,
+          "q": 2,
+          "state_count_formula": 1,
+          "streams_synthesized": 3
+        },
+        {
+          "D": 1,
+          "encoder_states": 4,
+          "lookup_reconstructs_all_sources": true,
+          "ok": true,
+          "pair_decoder_tables": 15,
+          "q": 2,
+          "state_count_formula": 4,
+          "streams_synthesized": 6
+        },
+        {
+          "D": 0,
+          "encoder_states": 1,
+          "lookup_reconstructs_all_sources": true,
+          "ok": true,
+          "pair_decoder_tables": 6,
+          "q": 3,
+          "state_count_formula": 1,
+          "streams_synthesized": 4
+        },
+        {
+          "D": 1,
+          "encoder_states": 9,
+          "lookup_reconstructs_all_sources": true,
+          "ok": true,
+          "pair_decoder_tables": 66,
+          "q": 3,
+          "state_count_formula": 9,
+          "streams_synthesized": 12
+        }
+      ]
+    },
     "decoder_endpoint_checks": {
       "ok": true,
       "rows": [
@@ -1035,8 +1081,8 @@
   "prefix": "R25MEM-",
   "round": 25,
   "summary": {
-    "check_count": 6,
-    "checks_passed": 6,
+    "check_count": 7,
+    "checks_passed": 7,
     "failed_checks": []
   }
 }

@@ -8,3 +8,10 @@ def test_memory_checks():
  # q=2,D=1: 6 streams, 4 states, M=6
  row=[r for r in res['checks']['resource_region_table']['rows'] if r['q']==2 and r['D']==1][0]
  assert row['S_min_claimed']==4 and row['M_max']==6
+
+
+def test_constructive_synthesis():
+    res=json.loads((LANE/"data/results.json").read_text())
+    assert res["checks"]["constructive_synthesis_algorithm"]["ok"]
+    row=res["checks"]["constructive_synthesis_algorithm"]["rows"][1]
+    assert row["q"]==2 and row["D"]==1 and row["streams_synthesized"]==6 and row["encoder_states"]==4

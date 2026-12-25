@@ -35,6 +35,16 @@ def check():
  cur=(ROOT/'claims.tsv').read_bytes()
  if cur!=base: errs.append('root_claims_not_byte_identical_baseline')
  if not all((ROOT/'proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25'/f'{m}.lean').exists() for m in MODS): errs.append('lean_modules_missing')
+ recres=json.loads((ROOT/'experiments/round25_reconcile/data/results.json').read_text())
+ vend=recres.get('checks',{}).get('cadence_operational_snapshot',{}).get('vendored',{})
+ if not vend: errs.append('cadence_vendor_missing_results')
+ for src_rel,v in vend.items():
+  lp=ROOT/v.get('local_path','')
+  if not lp.exists() or sh(lp)!=v.get('local_sha256'): errs.append('cadence_vendor_hash:'+src_rel)
+ cad=ROOT/'proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CausalCadenceOperational.lean'
+ ct=cad.read_text() if cad.exists() else ''
+ for tok in ['CadenceVendor.Recursion','CadenceVendor.Network.TwoNode','Cadence.step','Cadence.run','Cadence.Network.Node.commit','Cadence.Network.Schedule']:
+  if tok not in ct: errs.append('cadence_direct_bridge_missing:'+tok)
  docs=all((ROOT/f).exists() for f in ['manuscript_round25_memory.md','manuscript_necessary_organization_round25.md','report_round25.md','notes/coordinator_round25.md','claims_round25.tsv'])
  if not docs: errs.append('docs_missing')
  return {'overall':'PASS' if not errs else 'FAIL','lanes':LANES,'hashes':total_hashes,'claims':total_claims,'root_rows':max(0,len(cur.splitlines())-1),'docs':docs,'errors':errs}

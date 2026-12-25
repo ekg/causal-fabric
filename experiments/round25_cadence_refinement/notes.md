@@ -13,8 +13,15 @@ time/clock field.  This is a substantive refinement of the operational `step`
 equation, not merely a field asserting `n := n+1`.  The two-node fragment maps
 send/receive flows to strict prerequisite edges with send before receive.
 
-The Lean module `CausalCadenceOperational.lean` in Round25 mirrors the pinned
-operational definitions and proves local advance, deadline firing, run-pass
-bounds and event-chain refinement in-project.  Direct cross-toolchain import is
-not claimed because Cadence uses Lean `v4.35.0-rc21` while this project pins
-`v4.37.1`; source hashes and exact equation alignment are recorded.
+The Lean module `CausalCadenceOperational.lean` in Round25 now imports
+byte-for-byte vendored copies of eight actual `cadence-lean` core modules
+(Basic, Bound, Chain, Recursion, Interrogation, Falsify, Spec.BoundDynamics and
+Network.TwoNode), with only module import prefixes adapted and source/local
+hashes recorded in the reconciliation manifest.  It proves kernel-checked
+bridge theorems directly about actual `Cadence.step`/`Cadence.run`,
+`Cadence.Network.Node.commit` and `Cadence.Network.Schedule`: mirror-to-actual
+step alignment, actual pass-event traces/run pass-count equality, CausalEvent
+prefix cuts/frontiers, CausalCommitment contract chains, residual equivalence
+laws, and concrete sender-message production/consumption with independent
+termination.  The separate Lake-package dependency and other Cadence network
+modules remain unimported and are not claimed.

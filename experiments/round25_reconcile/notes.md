@@ -11,3 +11,6 @@ The Round-24 D=1 note mistake is recorded in `errata.md`: for D=1 the second
 projective family contains all q constant field elements b, not only b=0, and
 the common memory remains `q^(2D)=q^2`.  The historical Round-24 ledger is
 preserved.
+
+
+Round-25 also vendors eight actual Cadence core Lean files under `proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CadenceVendor/` (Basic, Bound, Chain, Recursion, Interrogation, Falsify, Spec.BoundDynamics, Network.TwoNode), byte-for-byte except adapted module import prefixes; both original and local hashes plus reverse-import check are recorded in `results.json` and the manifest.

@@ -1,6 +1,8 @@
 import Mathlib
 import NecessaryOrganizationMathlib.CausalOrganization.CausalEvent
 import NecessaryOrganizationMathlib.CausalOrganization.CausalCommitment
+import NecessaryOrganizationMathlib.Round25.CadenceVendor.Recursion
+import NecessaryOrganizationMathlib.Round25.CadenceVendor.Network.TwoNode
 
 /-!
 # Round-25 operational Cadence mirror and finite-event refinement
@@ -338,6 +340,260 @@ theorem cadence_residual_equiv_trans (env : Env) (B : Nat) (thetaBase : Int)
     cadenceResidualEquiv env B thetaBase obs s1 s3 :=
   CausalEvent.residual_equiv_trans
     (fun (s : RState) (o : PassObs) => step env B thetaBase o s) h12 h23
+
+/-! ## Direct kernel bridge to the vendored actual `Cadence` definitions
+
+`CadenceVendor/Recursion.lean` is a byte-for-byte copy of the pinned
+`cadence-lean` `Cadence/Basic.lean` and `Cadence/Recursion.lean` (only the
+module import path is adapted).  The definitions below call the actual
+`Cadence.step` and `Cadence.run`; these theorems therefore connect the real
+operational semantics, not only the local mirror, to `CausalEvent`,
+`CausalCommitment` and residual equivalence.
+-/
+
+def cadenceEnvOfMirror (env : Env) : Cadence.Env :=
+  ⟨env.bMax, env.thetaMin, env.thetaRise, env.kS⟩
+
+def cadenceObsOfMirror (o : PassObs) : Cadence.PassObs :=
+  ⟨o.zetaSum, o.urgency, o.missing, o.criterionShift⟩
+
+def cadenceStateOfMirror (st : RState) : Cadence.RState :=
+  ⟨st.passCount, st.integrator, st.riseLow⟩
+
+def cadenceTermOfMirror : TermType → Cadence.TermType
+  | .STL => .STL
+  | .RSL => .RSL
+  | .DDL => .DDL
+  | .DEF => .DEF
+
+theorem termTest_align (env : Env) (B : Nat) (thetaC : Int) (o : PassObs)
+    (riseLow : Nat) (n : Nat) (I : Int) :
+    (termTest env B thetaC o riseLow n I).map cadenceTermOfMirror =
+      Cadence.termTest (cadenceEnvOfMirror env) B thetaC (cadenceObsOfMirror o)
+        riseLow n I := by
+  simp only [termTest, Cadence.termTest, cadenceEnvOfMirror, cadenceObsOfMirror]
+  by_cases h1 : env.kS ≤ riseLow
+  · simp [h1, cadenceTermOfMirror]
+  · by_cases h2 : thetaC ≤ I
+    · simp [h1, h2, cadenceTermOfMirror]
+    · by_cases h3 : B ≤ n
+      · simp [h1, h2, h3, cadenceTermOfMirror]
+      · by_cases h4 : (o.missing && decide (I < thetaC)) = true
+        · have h4' : o.missing = true ∧ I < thetaC := by
+            simpa using h4
+          simp [h1, h2, h3, h4, h4', cadenceTermOfMirror]
+        · have h4' : ¬ (o.missing = true ∧ I < thetaC) := by
+            intro h
+            apply h4
+            simpa using h
+          simp [h1, h2, h3, h4', cadenceTermOfMirror]
+/-- The local mirror and the vendored actual `Cadence.step` agree on next
+pass state and mapped termination type. -/
+theorem mirror_step_eq_actual_cadence (env : Env) (B : Nat) (thetaBase : Int)
+    (o : PassObs) (st : RState) :
+    let r := step env B thetaBase o st
+    (cadenceStateOfMirror r.1, r.2.map cadenceTermOfMirror) =
+      Cadence.step (cadenceEnvOfMirror env) B thetaBase (cadenceObsOfMirror o)
+        (cadenceStateOfMirror st) := by
+  simp only [step, Cadence.step, cadenceStateOfMirror, cadenceEnvOfMirror,
+    cadenceObsOfMirror, cadenceTermOfMirror]
+  rw [termTest_align]
+  rfl
+
+/-- Event trace generated directly by the actual `Cadence.step`; no global
+clock is present, and `passCount` is the derived local counter. -/
+def actualPassEvents (env : Cadence.Env) (B : Nat) (thetaBase : Int)
+    (obs : Nat → Cadence.PassObs) : Nat → Cadence.RState → List PassEvent
+  | 0, _ => []
+  | k + 1, st =>
+      let r := Cadence.step env B thetaBase (obs (st.n + 1)) st
+      let ev : PassEvent := ⟨st.n, st.n, 0⟩
+      if r.2.isSome then [ev] else ev :: actualPassEvents env B thetaBase obs k r.1
+
+theorem actual_passEvents_length_le (env : Cadence.Env) (B : Nat)
+    (thetaBase : Int) (obs : Nat → Cadence.PassObs) : ∀ k st,
+    (actualPassEvents env B thetaBase obs k st).length ≤ k := by
+  intro k
+  induction k with
+  | zero => intro st; simp [actualPassEvents]
+  | succ k ih =>
+      intro st
+      dsimp [actualPassEvents]
+      split
+      · simp
+      · have h := ih (Cadence.step env B thetaBase (obs (st.n + 1)) st).1
+        simp only [List.length_cons]
+        omega
+
+theorem actual_passEvents_index_ge (env : Cadence.Env) (B : Nat)
+    (thetaBase : Int) (obs : Nat → Cadence.PassObs) : ∀ k st e,
+    e ∈ actualPassEvents env B thetaBase obs k st → st.n ≤ e.index := by
+  intro k
+  induction k with
+  | zero => intro st e he; simp [actualPassEvents] at he
+  | succ k ih =>
+      intro st e he
+      dsimp [actualPassEvents] at he
+      split at he
+      · simp only [List.mem_singleton] at he
+        subst he
+        rfl
+      · rcases List.mem_cons.mp he with rfl | hmem
+        · rfl
+        · have hstep := Cadence.step_n_succ env B thetaBase
+            (obs (st.n + 1)) st
+          have hge := ih (Cadence.step env B thetaBase (obs (st.n + 1)) st).1 e hmem
+          omega
+
+theorem actual_passEvents_pairwise_strict (env : Cadence.Env) (B : Nat)
+    (thetaBase : Int) (obs : Nat → Cadence.PassObs) : ∀ k st,
+    (actualPassEvents env B thetaBase obs k st).Pairwise
+      (fun a b => localPassPrec a b) := by
+  intro k
+  induction k with
+  | zero => intro st; simp [actualPassEvents]
+  | succ k ih =>
+      intro st
+      dsimp [actualPassEvents]
+      split
+      · simp
+      · apply List.pairwise_cons.mpr
+        constructor
+        · intro e he
+          have hge := actual_passEvents_index_ge env B thetaBase obs k
+            (Cadence.step env B thetaBase (obs (st.n + 1)) st).1 e he
+          have hstep := Cadence.step_n_succ env B thetaBase
+            (obs (st.n + 1)) st
+          simp only [localPassPrec, PassEvent.index]
+          omega
+        · exact ih (Cadence.step env B thetaBase (obs (st.n + 1)) st).1
+
+theorem actual_run_passCount_eq_passEvents (env : Cadence.Env) (B : Nat)
+    (thetaBase : Int) (obs : Nat → Cadence.PassObs) : ∀ k st,
+    (Cadence.run env B thetaBase obs k st).1.n =
+      st.n + (actualPassEvents env B thetaBase obs k st).length := by
+  intro k
+  induction k with
+  | zero => intro st; simp [Cadence.run, actualPassEvents]
+  | succ k ih =>
+      intro st
+      dsimp [Cadence.run, actualPassEvents]
+      split
+      · rename_i h
+        simp [h, Cadence.step_n_succ env B thetaBase (obs (st.n + 1)) st]
+      · rename_i h
+        have hstep := Cadence.step_n_succ env B thetaBase (obs (st.n + 1)) st
+        have hrec := ih (Cadence.step env B thetaBase (obs (st.n + 1)) st).1
+        simp only [List.length_cons]
+        omega
+
+/-- Direct actual-Cadence trace refinement to CausalEvent event structures and
+downset prefix cuts with maximal-frontier theorem. -/
+theorem actual_passEvents_trace_causal_refinement (env : Cadence.Env) (B : Nat)
+    (thetaBase : Int) (obs : Nat → Cadence.PassObs) (k : Nat) (st : Cadence.RState) :
+    let n := (actualPassEvents env B thetaBase obs k st).length
+    (actualPassEvents env B thetaBase obs k st).Pairwise
+        (fun a b => localPassPrec a b) ∧
+    (∀ m : Nat, (hm : m ≤ n) → ∃ C : CausalEvent.CausalCut (chainEventStructure n),
+      C = chainPrefixCut n m hm) ∧
+    (∀ m : Nat, (hmpos : 0 < m) → (hm : m ≤ n) →
+      CausalEvent.MaximalFrontier (chainEventStructure n) (chainPrefixCut n m hm) =
+        {e : Fin n | e.val = m - 1}) := by
+  intro n
+  refine ⟨actual_passEvents_pairwise_strict env B thetaBase obs k st, ?_, ?_⟩
+  · intro m hm; exact ⟨chainPrefixCut n m hm, rfl⟩
+  · intro m hmpos hm; exact chainPrefixCut_frontier n m hmpos hm
+
+/-- Commitment contract built directly on actual `Cadence.step`. -/
+def actualCadenceContract (env : Cadence.Env) (B : Nat) (thetaBase : Int)
+    (obs : Nat → Cadence.PassObs) : CausalCommitment.CommitmentContract where
+  LocalState := Cadence.RState
+  next := fun s => (Cadence.step env B thetaBase (obs (s.n + 1)) s).1
+  passCount := fun s => s.n
+  pass_succ := by
+    intro s
+    exact Cadence.step_n_succ env B thetaBase (obs (s.n + 1)) s
+
+theorem actual_cadence_contract_commitment_chain (env : Cadence.Env) (B : Nat)
+    (thetaBase : Int) (obs : Nat → Cadence.PassObs) (N : Nat) (st : Cadence.RState) :
+    ∀ i j : Fin (N + 1), i.val < j.val →
+      (actualCadenceContract env B thetaBase obs).passCount
+        (CausalCommitment.runN (actualCadenceContract env B thetaBase obs) st i.val) <
+      (actualCadenceContract env B thetaBase obs).passCount
+        (CausalCommitment.runN (actualCadenceContract env B thetaBase obs) st j.val) := by
+  intro i j hij
+  exact CausalCommitment.commitment_pass_strict (actualCadenceContract env B thetaBase obs) st hij
+
+def actualCadenceResidualEquiv (env : Cadence.Env) (B : Nat) (thetaBase : Int)
+    (obs : Nat → Cadence.PassObs) (s1 s2 : Cadence.RState) : Prop :=
+  CausalEvent.ResidualEquiv
+    (fun (s : Cadence.RState) (o : Cadence.PassObs) =>
+      Cadence.step env B thetaBase o s) s1 s2
+
+theorem actual_cadence_residual_equiv_refl (env : Cadence.Env) (B : Nat)
+    (thetaBase : Int) (obs : Nat → Cadence.PassObs) (s : Cadence.RState) :
+    actualCadenceResidualEquiv env B thetaBase obs s s :=
+  CausalEvent.residual_equiv_refl
+    (fun (s : Cadence.RState) (o : Cadence.PassObs) =>
+      Cadence.step env B thetaBase o s) s
+
+theorem actual_cadence_residual_equiv_symm (env : Cadence.Env) (B : Nat)
+    (thetaBase : Int) (obs : Nat → Cadence.PassObs) {s1 s2 : Cadence.RState}
+    (h : actualCadenceResidualEquiv env B thetaBase obs s1 s2) :
+    actualCadenceResidualEquiv env B thetaBase obs s2 s1 :=
+  CausalEvent.residual_equiv_symm
+    (fun (s : Cadence.RState) (o : Cadence.PassObs) =>
+      Cadence.step env B thetaBase o s) h
+
+theorem actual_cadence_residual_equiv_trans (env : Cadence.Env) (B : Nat)
+    (thetaBase : Int) (obs : Nat → Cadence.PassObs) {s1 s2 s3 : Cadence.RState}
+    (h12 : actualCadenceResidualEquiv env B thetaBase obs s1 s2)
+    (h23 : actualCadenceResidualEquiv env B thetaBase obs s2 s3) :
+    actualCadenceResidualEquiv env B thetaBase obs s1 s3 :=
+  CausalEvent.residual_equiv_trans
+    (fun (s : Cadence.RState) (o : Cadence.PassObs) =>
+      Cadence.step env B thetaBase o s) h12 h23
+
+/-! ## Direct kernel bridge to actual two-node message production and consumption -/
+
+/-- The actual `Cadence.Network.Node.commit` sender terminates within its
+own drawn bound and its pass count equals the length of the actual pass-event
+trace from the zero initial state. -/
+theorem actual_node_commit_terminates_and_trace (nd : Cadence.Network.Node)
+    (id : Bool) (B : Nat) (obs : Nat → Cadence.PassObs) (e620 : Int)
+    (h1 : 1 ≤ B) (h2 : B ≤ nd.env.bMax) :
+    (Cadence.run nd.env B nd.thetaBase obs B ⟨0, 0, 0⟩).2.isSome ∧
+    (Cadence.run nd.env B nd.thetaBase obs B ⟨0, 0, 0⟩).1.n =
+      (actualPassEvents nd.env B nd.thetaBase obs B ⟨0, 0, 0⟩).length := by
+  constructor
+  · exact Cadence.termination_within_bound nd.env nd.thetaBase obs B h1 h2
+  · simpa using actual_run_passCount_eq_passEvents nd.env B nd.thetaBase obs B ⟨0, 0, 0⟩
+
+/-- Actual sender commitment message is consumed by the actual schedule at
+the receiver pass, the receiver still terminates within its own drawn bound,
+and the receiver's pass count equals its actual pass-event trace length.  This
+is the kernel-checked bridge from Cadence's concrete message-flow semantics
+to `CausalEvent`/commitment event accounting. -/
+theorem actual_two_node_message_consumption_causal
+    (ndA ndB : Cadence.Network.Node) (idA : Bool) (BA BB p : Nat)
+    (obsA base : Nat → Cadence.PassObs)
+    (deliver : Cadence.Network.Delivery) (s : Cadence.Network.Schedule)
+    (e620 : Int) (hA1 : 1 ≤ BA) (hA2 : BA ≤ ndA.env.bMax)
+    (hB1 : 1 ≤ BB) (hB2 : BB ≤ ndB.env.bMax)
+    (hsch : s.arrives p =
+      some (Cadence.Network.Node.commit ndA idA BA obsA e620 hA1 hA2).msg) :
+    s.obs deliver base p =
+        deliver (Cadence.Network.Node.commit ndA idA BA obsA e620 hA1 hA2).msg p ∧
+      (Cadence.run ndB.env BB ndB.thetaBase (s.obs deliver base) BB ⟨0, 0, 0⟩).2.isSome ∧
+      (Cadence.run ndB.env BB ndB.thetaBase (s.obs deliver base) BB ⟨0, 0, 0⟩).1.n =
+        (actualPassEvents ndB.env BB ndB.thetaBase (s.obs deliver base) BB
+          ⟨0, 0, 0⟩).length := by
+  refine ⟨?_, ?_, ?_⟩
+  · exact Cadence.Network.Schedule.obs_at s deliver base hsch
+  · exact Cadence.termination_within_bound ndB.env ndB.thetaBase
+      (s.obs deliver base) BB hB1 hB2
+  · simpa using actual_run_passCount_eq_passEvents ndB.env BB ndB.thetaBase
+      (s.obs deliver base) BB ⟨0, 0, 0⟩
 
 end CausalCadenceOperational
 end Round25

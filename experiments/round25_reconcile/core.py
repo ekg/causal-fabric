@@ -1,6 +1,6 @@
 """Round-25 reconciliation: baseline e45ff97, Cadence operational snapshot, and D=1 errata."""
 from __future__ import annotations
-import hashlib, json, os, subprocess
+import hashlib, json, os, re, subprocess
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -12,6 +12,12 @@ CADENCE_FILES = [
     "Cadence/Basic.lean","Cadence/Recursion.lean","Cadence/Now.lean","Cadence/Arrow.lean",
     "Cadence/Network/TwoNode.lean","Cadence/Network/Authority.lean","Cadence/Network/Scope.lean",
 ]
+VENDOR_FILES = [
+    "Cadence/Basic.lean","Cadence/Bound.lean","Cadence/Chain.lean","Cadence/Recursion.lean",
+    "Cadence/Interrogation.lean","Cadence/Falsify.lean","Cadence/Spec/BoundDynamics.lean",
+    "Cadence/Network/TwoNode.lean",
+]
+VENDOR_ROOT = "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CadenceVendor"
 CAPS = {"baseline_commit": BASE_COMMIT[:7], "cadence_files": len(CADENCE_FILES)}
 
 def sha_bytes(b: bytes) -> str: return hashlib.sha256(b).hexdigest()
@@ -56,8 +62,24 @@ def cadence_snapshot():
       "now_def":"def now (st : RState) : Nat := st.n" in now,
       "arrow_strict":"theorem present_strictly_advances" in arrow,
     }
+    vend={}; vendor_root=ROOT/VENDOR_ROOT; vendor_ok=True
+    for rel in VENDOR_FILES:
+        srcp=root/rel; local_rel=rel[len("Cadence/"):] if rel.startswith("Cadence/") else rel
+        lp=vendor_root/local_rel
+        if not srcp.exists() or not lp.exists():
+            errs.append("missing_vendor:"+rel); vendor_ok=False; continue
+        src_bytes=srcp.read_bytes()
+        expected=re.sub(rb"(?m)^import Cadence\.", b"import NecessaryOrganizationMathlib.Round25.CadenceVendor.", src_bytes)
+        local_bytes=lp.read_bytes()
+        eq=local_bytes==expected
+        rev=local_bytes.replace(b"import NecessaryOrganizationMathlib.Round25.CadenceVendor.",b"import Cadence.")==src_bytes
+        vend[rel]={"source_sha256":sha_bytes(src_bytes),"local_path":str((Path(VENDOR_ROOT)/local_rel).as_posix()),
+                   "local_sha256":sha_bytes(local_bytes),"bytes":len(local_bytes),
+                   "only_imports_adapted":rev,"compiled_equivalence":eq}
+        if not (eq and rev): errs.append("vendor_mismatch:"+rel); vendor_ok=False
+    flags["vendored_actual_modules"]=vendor_ok
     return {"ok":not errs and all(flags.values()),"head":head,
-            "clean":status==[],"files":files,"flags":flags,"errors":errs}
+            "clean":status==[],"files":files,"vendored":vend,"flags":flags,"errors":errs}
 
 def d1_errata_check():
     """Correct Round-24 D=1 b=0 error and verify all constant b in F_q."""

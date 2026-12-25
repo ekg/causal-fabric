@@ -5,16 +5,19 @@
 ## Abstract
 
 For the finite deterministic source-indexed causal compatibility class, we prove
-that every encoder attaining the maximum stream count \(M_q(D)=(q+1)q^D\) must
-saturate every inequality in the collision converse.  Consequently each stream's
+that every encoder attaining the collision upper bound \(M_q(D)=(q+1)q^D\) at
+equality-attaining points (prime powers; for composite q equality can fail, e.g.
+q=6,D=0 has at most 3 streams by Tarry) must saturate every inequality in the
+collision converse.  Consequently each stream's
 length-\((D+1)\) output word is uniform under uniform source continuations, and
 any two continuations differing in their first source commitment collide on
 exactly one stream.  From these equality conditions we prove the exact joint
 state lower bound \(S\ge q^{2D}\), independently of linearity and allowing
 time-varying/nonlinear implementations under explicit state accounting.  The
-projective construction stores the last \(D\) source pairs and attains the bound,
-so at maximum-capacity operating points \(S_{\min}=q^{2D}\) and
-\(M=(q+1)\sqrt{S_{\min}}\).  We also correct the Round-24 \(D=1\) memory note:
+projective construction over a finite field stores the last \(D\) source pairs
+and attains the bound at equality-attaining prime-power points, so there
+\(S_{\min}=q^{2D}\) and \(M=(q+1)\sqrt{S_{\min}}\); composite-q equality
+is not claimed.  We also correct the Round-24 \(D=1\) memory note:
 the second projective class contains all \(q\) constant elements \(b\in F_q\),
 not only \(b=0\).  Exact finite-field checks calibrate saturation, decoder
 endpoints and small-case rigidity; suboptimal capacity-memory tradeoffs and
@@ -89,11 +92,13 @@ contain at least \(q^{2D}\) elements.
 The projective family over \(F_q[z]/(z^{D+1})\) consists of first-class streams
 \(Y_a(s)=A_s+\sum_{j=0}^D a_jB_{s-j}\) (degree \(\le D\)) and second-class
 streams \(Z_b(s)=B_s+\sum_{j=0}^{D-1} b_jA_{s-1-j}\) (degree \(<D\)).
-Storing the last \(D\) source pairs requires and uses \(q^{2D}\) states, so
+Over a finite field \(F_q\), storing the last \(D\) source pairs requires and
+uses \(q^{2D}\) states, so
 \[
 S_{\min}=q^{2D},\qquad M=(q+1)q^D=(q+1)\sqrt{S_{\min}}
 \]
-at maximum-capacity points of this class.  Storage bits are
+at equality-attaining prime-power points of this class (composite q is not
+claimed to attain equality).  Storage bits are
 \(\lceil 2D\log_2 q\rceil\).
 
 At \(D=1\) the second class is indexed by all \(q\) constants \(b\in F_q\), so

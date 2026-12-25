@@ -11,9 +11,10 @@ def strip_comments(t):
 def check():
  errs=[]; details={}
  files=sorted(LIB.glob('*.lean'))
+ vendor_files=sorted((LIB/'CadenceVendor').rglob('*.lean'))
  for m in EXPECTED:
   if not (LIB/f'{m}.lean').exists(): errs.append('missing_module:'+m)
- for p in files:
+ for p in files+vendor_files:
   src=strip_comments(p.read_text())
   for tok in FORBIDDEN:
    if tok in src: errs.append(f'forbidden:{p.name}:{tok}')
@@ -69,6 +70,10 @@ def check():
   'NecessaryOrganizationMathlib.Round25.CausalOperationalCollision.stream_bound':['m ≤','(q + 1) * q ^ D'],
   'NecessaryOrganizationMathlib.Round25.CausalOperationalCollision.saturation_of_stream_equality':['SaturatedD','Decodes','(q + 1) * q ^ D'],
   'NecessaryOrganizationMathlib.Round25.CausalOperationalCollision.operational_memory_lower_bound':['q ^ (2 * D) ≤ Fintype.card','Decodes','(q + 1) * q ^ D'],
+  'NecessaryOrganizationMathlib.Round25.CausalCadenceOperational.mirror_step_eq_actual_cadence':['Cadence.step','cadenceStateOfMirror'],
+  'NecessaryOrganizationMathlib.Round25.CausalCadenceOperational.actual_run_passCount_eq_passEvents':['Cadence.run','actualPassEvents'],
+  'NecessaryOrganizationMathlib.Round25.CausalCadenceOperational.actual_passEvents_trace_causal_refinement':['actualPassEvents','chainPrefixCut','MaximalFrontier'],
+  'NecessaryOrganizationMathlib.Round25.CausalCadenceOperational.actual_two_node_message_consumption_causal':['ndA.commit','s.obs','actualPassEvents'],
  }
  for th,toks in exp.items():
   blk_start=pout.find(th)

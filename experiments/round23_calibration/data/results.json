@@ -1,0 +1,288 @@
+{
+  "checks": {
+    "c5_scalar_vector_mais_shannon_calibration": {
+      "name": "c5_scalar_vector_mais_shannon_calibration",
+      "note": "Independent exact recomputation of C5 scalar 3-bit code, t=2 vector rate 5/2, MAIS 2, and Shannon certificate 2H(Y)-5t>=0.",
+      "passed": true,
+      "row": {
+        "block_bounds": {
+          "rate_C_inf": "5/2",
+          "subadditivity": "C_{t+s} <= C_t + C_s via product blocks",
+          "t1_upper": "3",
+          "t2_lower": "5",
+          "t2_upper": "5"
+        },
+        "mais": {
+          "mais": 2,
+          "max_sets": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        "ok": true,
+        "scalar": {
+          "classes": 8,
+          "ok": true,
+          "states": 32
+        },
+        "shannon": {
+          "coefficients": {
+            "32": "2"
+          },
+          "constant": "-5",
+          "decoding_equalities": [
+            [
+              50,
+              51
+            ],
+            [
+              37,
+              39
+            ],
+            [
+              42,
+              46
+            ],
+            [
+              52,
+              60
+            ],
+            [
+              41,
+              57
+            ]
+          ],
+          "ok": true,
+          "result": "2 H(Y) - 5t >= 0 -> H(Y) >= 5t/2",
+          "submod_pairs": [
+            [
+              9,
+              32
+            ],
+            [
+              18,
+              32
+            ],
+            [
+              21,
+              49
+            ],
+            [
+              39,
+              61
+            ],
+            [
+              46,
+              59
+            ],
+            [
+              51,
+              57
+            ],
+            [
+              53,
+              60
+            ]
+          ]
+        },
+        "vector": {
+          "bases": [
+            [
+              1,
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              12,
+              18
+            ],
+            [
+              10,
+              20
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "classes": 32,
+          "decoders": [
+            [
+              1,
+              30
+            ],
+            [
+              20,
+              10
+            ],
+            [
+              4,
+              16
+            ],
+            [
+              2,
+              16
+            ],
+            [
+              1,
+              18
+            ]
+          ],
+          "ok": true,
+          "rank": 5,
+          "states": 1024
+        }
+      }
+    },
+    "distributed_xor_and_directed_undirected_triangle": {
+      "name": "distributed_xor_and_directed_undirected_triangle",
+      "note": "Exact XOR 2t vs t and directed 3-cycle rate2 vs undirected K3 rate1 with entropy identity.",
+      "passed": true,
+      "triangle": {
+        "directed_classes": 4,
+        "entropy_identity": {
+          "12": 1,
+          "15": -1
+        },
+        "ok": true,
+        "rates": {
+          "directed": "2",
+          "undirected": "1"
+        },
+        "undirected_classes": 2
+      },
+      "xor": {
+        "exact_all_t": "distributed C_t=2t; common-source C_t=t (injectivity lower bound + identity/XOR upper)",
+        "ok": true,
+        "t1_common_classes": 2,
+        "t1_distributed_classes": 4,
+        "t2_common_classes": 4,
+        "t2_distributed_classes": 16
+      }
+    },
+    "locality_swap_cut_and_layout_conflict": {
+      "name": "locality_swap_cut_and_layout_conflict",
+      "note": "Exact 2tL bit-crossings for endpoint swaps across L cuts and exhaustive 24-permutation layout conflict gap2.",
+      "passed": true,
+      "row": {
+        "layout": {
+          "conflict_gap": 2,
+          "min_G1": 3,
+          "min_G2": 3,
+          "min_combined": 8,
+          "separate_sum": 6
+        },
+        "ok": true,
+        "swap_rows": [
+          {
+            "L": 2,
+            "equals_2L": true,
+            "per_copy_bit_distance": "4",
+            "t": 1,
+            "total_bit_crossings": 4
+          },
+          {
+            "L": 2,
+            "equals_2L": true,
+            "per_copy_bit_distance": "4",
+            "t": 2,
+            "total_bit_crossings": 8
+          },
+          {
+            "L": 2,
+            "equals_2L": true,
+            "per_copy_bit_distance": "4",
+            "t": 5,
+            "total_bit_crossings": 20
+          },
+          {
+            "L": 3,
+            "equals_2L": true,
+            "per_copy_bit_distance": "6",
+            "t": 1,
+            "total_bit_crossings": 6
+          },
+          {
+            "L": 3,
+            "equals_2L": true,
+            "per_copy_bit_distance": "6",
+            "t": 2,
+            "total_bit_crossings": 12
+          },
+          {
+            "L": 3,
+            "equals_2L": true,
+            "per_copy_bit_distance": "6",
+            "t": 5,
+            "total_bit_crossings": 30
+          },
+          {
+            "L": 4,
+            "equals_2L": true,
+            "per_copy_bit_distance": "8",
+            "t": 1,
+            "total_bit_crossings": 8
+          },
+          {
+            "L": 4,
+            "equals_2L": true,
+            "per_copy_bit_distance": "8",
+            "t": 2,
+            "total_bit_crossings": 16
+          },
+          {
+            "L": 4,
+            "equals_2L": true,
+            "per_copy_bit_distance": "8",
+            "t": 5,
+            "total_bit_crossings": 40
+          }
+        ]
+      }
+    },
+    "zhang_yeung_and_vamos_ingleton_calibration": {
+      "name": "zhang_yeung_and_vamos_ingleton_calibration",
+      "note": "4-variable Shannon polymatroid with ZY=-1 and V8 matroid with Ingleton defect -1; ZY cited to Zhang-Yeung 1998, Ingleton cited in source lane.",
+      "passed": true,
+      "row": {
+        "matroid_ok": true,
+        "ok": true,
+        "shannon_valid": true,
+        "vamos_ingleton_defect": -1,
+        "vamos_ingleton_lhs": 15,
+        "vamos_ingleton_rhs": 16,
+        "zy_functional": "-1"
+      }
+    }
+  },
+  "lane": "round23_calibration",
+  "owner": "round23-calibration",
+  "prefix": "R23CAL-",
+  "round": 23,
+  "summary": {
+    "check_count": 4,
+    "checks_passed": 4,
+    "failed_checks": []
+  }
+}

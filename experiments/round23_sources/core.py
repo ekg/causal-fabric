@@ -1,0 +1,162 @@
+"""Round-23 primary-source provenance records (stdlib hashes only)."""
+from __future__ import annotations
+import hashlib
+
+CAPS = {"ledger_records": 6, "quote_hash_algorithm": "sha256 of UTF-8 exact quote text"}
+
+def q(text):
+    return {"text": text, "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}
+
+FETCHED_FILES = {
+    "sun_jafar_pdf": {
+        "url": "https://arxiv.org/pdf/1303.7000.pdf",
+        "bytes": 1507065,
+        "sha256": "24466360bb365b82717c38f24c41a1a181bf08d3fb2a42977523d5c0052b48ff",
+        "caveat": "arXiv v1 PDF fetched 2026-12-25; theorem text cross-checked with arXiv source tar; figures read from PDF page image.",
+    },
+    "sun_jafar_source_tar": {
+        "url": "https://arxiv.org/e-print/1303.7000",
+        "bytes": 928661,
+        "sha256": "8278fb0c0c6e6750f7646d5c3b11dcbc2076103ff316a218182ec55e562ed015",
+        "caveat": "arXiv e-print source tar.gz fetched 2026-12-25.",
+    },
+    "sun_jafar_full_figure_pdf": {
+        "url": "extracted from sun_jafar_source_tar: full.pdf",
+        "bytes": None,
+        "sha256": "91b40b80a69a854ac583b05fdae56724256df7173ba9a6bef615eb94ead68110",
+        "caveat": "Figure 1 PDF extracted from e-print tar; interference list read from rendered page image.",
+    },
+    "sun_jafar_main_tex": {
+        "url": "extracted from sun_jafar_source_tar: non-overlapping_cycle.tex",
+        "bytes": None,
+        "sha256": "35618af4814c2575bc26ef93ca55ec2c0e52ae4782fbcc7b3537320cf6602ae0",
+        "caveat": "Main LaTeX source extracted from e-print tar; quoted theorem statements/hashes from this source.",
+    },
+    "zhang_yeung_1998_pdf": {
+        "url": "https://www.cs.cornell.edu/courses/cs783/2007fa/papers/ZYnonShannon.pdf",
+        "bytes": 623000,
+        "sha256": "4f61aae8b12c149ba1fabebb4fe9b6bb8765e861033264ea57c0092ce934f38a",
+        "caveat": "Fetched PDF hash matches Round-22 source ledger; PDF math glyph extraction garbled, so formula is cross-checked by exact violation arithmetic and secondary source.",
+    },
+    "dfz_2011_pdf": {
+        "url": "https://arxiv.org/pdf/1104.3602",
+        "bytes": 451575,
+        "sha256": "0e46a1700e59d99a6dafc6340d87ac85f9709ff91d1d539409f060ba39cd52b3",
+        "caveat": "arXiv preprint PDF fetched; no peer-reviewed version claimed.",
+    },
+    "boston_nan_2020_pdf": {
+        "url": "https://www.kybernetika.cz/content/2020/5/916/paper.pdf",
+        "bytes": 331762,
+        "sha256": "287d7286fe2712f493481db40eec68020e33d9c5c225dc8d3bc6ca556e03660c",
+        "caveat": "Secondary source on Ingleton inequality; fetched PDF hash matches Round-22 ledger.",
+    },
+    "vamos_wiki_secondary": {
+        "url": "https://en.wikipedia.org/wiki/V%C3%A1mos_matroid",
+        "bytes": 116672,
+        "sha256": "2323839ab220beab13e11402d4f5a1e18a29ff3733805c5dd1d3865cf53ed990",
+        "caveat": "Secondary page only; original Vamos 1968 unpublished and not retrieved.",
+    },
+}
+
+SOURCES = [
+    {
+        "id": "SUN_JAFAR_2015",
+        "authors": ["Hua Sun", "Syed Ali Jafar"],
+        "title": "Index Coding Capacity: How far can one go with only Shannon Inequalities?",
+        "year": 2015,
+        "venue": "arXiv:1303.7000v1 (2013); IEEE Transactions on Information Theory 61(6):3041-3063, June 2015",
+        "url": "https://arxiv.org/abs/1303.7000",
+        "fetch_status": "fetched_pdf_and_source_tar",
+        "fetched_files": ["sun_jafar_pdf", "sun_jafar_source_tar", "sun_jafar_main_tex", "sun_jafar_full_figure_pdf"],
+        "topics": ["index_coding", "non_shannon", "zhang_yeung", "11_message_instance"],
+        "theorem_labels": ["Theorem 1 (best Shannon outer bound 2/5, ZY tightened 11/28)", "Theorem 2 (linear capacity 5/13)", "Fig. 1(c) interference lists"],
+        "quotes": [
+            q("The simplest multiple unicast example has 7 edges in the alignment graph and 11 messages."),
+            q("For the index coding instance of Fig. \\ref{fig:full}, the best possible outer bound value on the symmetric capacity from only Shannon inequalities is $\\frac{2}{5}$, whereas  the Zhang-Yeung non-Shannon-type information inequality yields the tighter outer bound value of $\\frac{11}{28}$."),
+            q("For the index coding instance shown in Fig. \\ref{fig:group}, the best possible outer bound value on the symmetric capacity from only Shannon inequalities is $\\frac{2}{5}$, whereas  the Zhang-Yeung non-Shannon-type information inequality yields the tighter outer bound value of $\\frac{11}{28}$."),
+            q("The Vamos matroid has eight elements ($\\{2,2',3,3',4,4',5,5'\\}$) matroid with rank 4."),
+        ],
+        "theorem_summary": "Constructs the 11-message multiple-unicast index coding instance in Fig.1; proves T-polymatroid Shannon relaxation value 2/5 symmetric rate (broadcast rate 5/2), Zhang-Yeung conditional inequality gives symmetric rate 11/28 (broadcast rate 28/11), Ingleton gives linear rate 5/13 (broadcast rate 13/5); supplies explicit T function values in Section 4.1.",
+        "hypotheses": "Finite deterministic index coding with 11 independent messages, single broadcast bottleneck, multiple unicast side information.",
+        "caveats": "PDF is arXiv v1; journal version metadata not fetched in this lane. Figure 1(c) interference list was read from rendered full.pdf image (source tar) rather than OCR text. The 13/5 linear code is not claimed as independently verified in this lane; our explicit operational upper bound is 3-bit clique cover. ZY inequality validity cited from Zhang-Yeung; our exact certificate independently recombines algebra.",
+        "translation": "Supplies the explicit operational family and Shannon/T values for round23_separation; exact lower bound algebra is independently verified in that lane.",
+    },
+    {
+        "id": "ZHANG_YEUNG_1998",
+        "authors": ["Zhen Zhang", "Raymond W. Yeung"],
+        "title": "On Characterization of Entropy Function via Information Inequalities",
+        "year": 1998,
+        "venue": "IEEE Transactions on Information Theory 44(4):1440-1452, July 1998",
+        "url": "https://doi.org/10.1109/18.681320",
+        "doi": "10.1109/18.681320",
+        "fetch_status": "fetched_pdf",
+        "fetched_files": ["zhang_yeung_1998_pdf"],
+        "topics": ["non_shannon", "zhang_yeung_inequality"],
+        "theorem_labels": ["Theorem 3, inequality (21) main four-variable non-Shannon inequality"],
+        "quotes": [
+            q("IEEE TRANSACTIONS ON INFORMATION THEORY, VOL. 44, NO. 4, JULY 1998"),
+            q("On Characterization of Entropy Function via Information Inequalities"),
+        ],
+        "theorem_summary": "Classical four-variable non-Shannon entropy inequality used in the exact lower-bound certificate; our separation lane writes it as 3H(A,C)+3H(A,D)+3H(C,D)+H(B,C)+H(B,D) >= 2H(C)+2H(D)+H(A,B)+H(A)+H(B,C,D)+4H(A,C,D).",
+        "hypotheses": "Four finite discrete random variables; valid for every entropic vector.",
+        "caveats": "PDF math-font extraction is garbled; formula cross-checked via exact arithmetic in round22/round23 lanes and secondary DFZ source. No priority claim; theorem numbering follows Round-22 source audit.",
+        "translation": "Justifies the non-Shannon ZY inequalities used in round23_separation and the ZY witness in round23_calibration.",
+    },
+    {
+        "id": "DOUGHERTY_FREILING_ZEGER_2011",
+        "authors": ["Randall Dougherty", "Chris Freiling", "Kenneth Zeger"],
+        "title": "Non-Shannon Information Inequalities in Four Random Variables",
+        "year": 2011,
+        "venue": "arXiv:1104.3602v1 [cs.IT]",
+        "url": "https://arxiv.org/abs/1104.3602",
+        "fetch_status": "fetched_pdf",
+        "fetched_files": ["dfz_2011_pdf"],
+        "topics": ["non_shannon", "copy_lemma_context"],
+        "theorem_labels": ["Zhang-Yeung derived from one auxiliary variable", "new four-variable non-Shannon inequalities"],
+        "quotes": [
+            q("arXiv:1104.3602v1 [cs.IT] 18 Apr 2011"),
+            q("Non-Shannon Information Inequalities in Four Random Variables"),
+        ],
+        "theorem_summary": "Context for non-Shannon/copy-lemma hierarchy; not used as a quantitative input for our exact ZY certificate.",
+        "hypotheses": "Discrete random variables, auxiliary-variable constructions; preprint.",
+        "caveats": "arXiv v1 preprint only; no peer-reviewed journal version verified.",
+        "translation": "Supports the open non-Shannon/copy-lemma campaign frontier; no unsupported priority claim.",
+    },
+    {
+        "id": "INGLETON_1971_VAMOS_1968",
+        "authors": ["A. W. Ingleton", "Peter Vámos"],
+        "title": "Representation of matroids / On the representation of independence structures",
+        "year": 1971,
+        "venue": "Ingleton in Combinatorial Mathematics and Its Applications (1971); Vámos unpublished manuscript (1968)",
+        "url": "https://www.kybernetika.cz/content/2020/5/916/paper.pdf",
+        "fetch_status": "original_unretrieved_secondary_pdf_and_wiki",
+        "fetched_files": ["boston_nan_2020_pdf", "vamos_wiki_secondary"],
+        "topics": ["ingleton_inequality", "vamos_matroid", "representability"],
+        "theorem_labels": ["Ingleton necessary inequality for representable matroids", "V8 rank-4 non-representable matroid"],
+        "quotes": [
+            q("Violations of the Ingleton inequality and revising the four-atom conjecture"),
+            q("The Vámos matroid has eight elements"),
+        ],
+        "theorem_summary": "Classical Ingleton inequality for linearly representable matroids and the V8 matroid with five 4-element nonbases; our calibration lane independently verifies matroid rank axioms and Ingleton defect -1.",
+        "hypotheses": "Representable matroid/linear network code for Ingleton; V8 ground set 8 rank4.",
+        "caveats": "Original Ingleton 1971 chapter and unpublished Vámos 1968 not retrieved; secondary Boston-Nan PDF and Wikipedia page fetched/hashed. Exact V8 rank computation is self-contained in round23_calibration.",
+        "translation": "Supports calibration tier claim that V8 is non-representable over any field; no operational nonlinear separation is inferred from Ingleton alone.",
+    },
+    {
+        "id": "ROUND22_LOCAL_CONTEXT",
+        "authors": ["causal-fabric Round-22 integrated ledger"],
+        "title": "Round-22 constant-forbidden, hypergraph, persistent C5 and non-Shannon context",
+        "year": 2022,
+        "venue": "repository commit 512b0ec",
+        "url": "local repository commit 512b0ec",
+        "fetch_status": "local_audited_artifacts",
+        "fetched_files": [],
+        "topics": ["prior_round_preservation", "c5", "zy_context"],
+        "theorem_labels": ["R22CMP-03/04/05", "R22IC-02..08", "R22HG-02/03"],
+        "quotes": [],
+        "theorem_summary": "Prior exact C5, transmission, ZY/Vamos and hypergraph collapse context; Round-23 lanes reimplement calibrations without importing sibling lane code.",
+        "hypotheses": "Historical commits and manifests preserved unchanged.",
+        "caveats": "No theorem or hash in this record is used as a substitute for new independent verification; see round23_calibration and round23_separation.",
+        "translation": "Preserves Rounds 1–22 history and motivates new representative lanes.",
+    },
+]

@@ -1,0 +1,211 @@
+{
+  "checks": {
+    "common_source_3cycle_fractional_cover_collapse": {
+      "name": "common_source_3cycle_fractional_cover_collapse",
+      "note": "Fractional cover 3/2 is asymptotically attained; integral cut bound 2 fails; t=2 and t=3 explicit codes verified.",
+      "passed": true,
+      "row": {
+        "asymptotic_cost_rate": "3/2",
+        "fractional_cover_opt": "3/2",
+        "integral_cut_opt": 2,
+        "note": "Pairwise full recovery forces c_i+c_j>=t; min sum gives 3t/2 asymptotically; t=2 code attains3, t=3 rounded optimal5=ceil(9/2) by explicit code; integral cover2 fails asymptotically.",
+        "ok": true,
+        "t2_cost": 3,
+        "t2_feasible": true,
+        "t3_cost": 5,
+        "t3_feasible": true
+      }
+    },
+    "coordinate_feasibility_iff_coverage_exhaustive_small": {
+      "baseline_commit": "512b0ec",
+      "enumeration": {
+        "coverage_false": 133,
+        "coverage_true": 147,
+        "failures": [],
+        "instances_checked": 280,
+        "ok": true
+      },
+      "name": "coordinate_feasibility_iff_coverage_exhaustive_small",
+      "passed": true,
+      "theorem": "For coordinate-target demands, a finite deterministic zero-error realization exists iff every target coordinate not in side info is observed by at least one decoder observer; sufficiency is raw forwarding, necessity is the indistinguishable-coordinate pair."
+    },
+    "distributed_xor_exact_2t_vs_common_t": {
+      "name": "distributed_xor_exact_2t_vs_common_t",
+      "note": "Two observers each see one t-bit source; per-copy XOR costs 2t exactly (each map injective on its t-bit observation) vs common-source cost t.",
+      "passed": true,
+      "row": {
+        "exact_all_t": "distributed C_t=2t; common-source C_t=t; proof: each observer map must be injective on its t-bit observation",
+        "ok": true,
+        "t2_bad_map_feasible": false,
+        "t2_common_cost": 2,
+        "t2_common_feasible": true,
+        "t2_distributed_cost": 4,
+        "t2_distributed_feasible": true
+      }
+    },
+    "single_demand_disjoint_observations_exact_cost": {
+      "cases": [
+        {
+          "formula": {
+            "disjoint": false,
+            "missing": [
+              1
+            ]
+          },
+          "obs": [
+            0
+          ],
+          "ok": true,
+          "w": 1
+        },
+        {
+          "formula": {
+            "disjoint": false,
+            "missing": [
+              1
+            ]
+          },
+          "obs": [
+            0
+          ],
+          "ok": true,
+          "w": 2
+        },
+        {
+          "formula": {
+            "disjoint": false,
+            "missing": [
+              1
+            ]
+          },
+          "obs": [
+            0
+          ],
+          "ok": true,
+          "w": 3
+        },
+        {
+          "formula": {
+            "disjoint": false,
+            "missing": [
+              0
+            ]
+          },
+          "obs": [
+            1
+          ],
+          "ok": true,
+          "w": 1
+        },
+        {
+          "formula": {
+            "disjoint": false,
+            "missing": [
+              0
+            ]
+          },
+          "obs": [
+            1
+          ],
+          "ok": true,
+          "w": 2
+        },
+        {
+          "formula": {
+            "disjoint": false,
+            "missing": [
+              0
+            ]
+          },
+          "obs": [
+            1
+          ],
+          "ok": true,
+          "w": 3
+        },
+        {
+          "formula": {
+            "assignment": {
+              "0": "o0",
+              "1": "o0"
+            },
+            "disjoint": true,
+            "per_copy_cost": 2,
+            "t_cost": 4
+          },
+          "obs": [
+            0,
+            1
+          ],
+          "ok": true,
+          "w": 1
+        },
+        {
+          "formula": {
+            "assignment": {
+              "0": "o0",
+              "1": "o0"
+            },
+            "disjoint": true,
+            "per_copy_cost": 4,
+            "t_cost": 8
+          },
+          "obs": [
+            0,
+            1
+          ],
+          "ok": true,
+          "w": 2
+        },
+        {
+          "formula": {
+            "assignment": {
+              "0": "o0",
+              "1": "o0"
+            },
+            "disjoint": true,
+            "per_copy_cost": 6,
+            "t_cost": 12
+          },
+          "obs": [
+            0,
+            1
+          ],
+          "ok": true,
+          "w": 3
+        }
+      ],
+      "name": "single_demand_disjoint_observations_exact_cost",
+      "passed": true,
+      "split_case": {
+        "assignment": {
+          "0": "o0",
+          "1": "o1"
+        },
+        "disjoint": true,
+        "per_copy_cost": 5,
+        "t_cost": 10
+      },
+      "theorem": "If one coordinate demand has side info disjoint from target and every target coordinate is observed by a unique decoder observer, then C_t = t * sum_v w_v |T \u2229 O_v|."
+    }
+  },
+  "lane": "round23_characterization",
+  "open_frontier": {
+    "open": [
+      "general observation-demand cost characterization beyond declared coordinate common-source/disjoint classes",
+      "existence of asymptotically compatible local representations for arbitrary hypergraphs of observations and heterogeneous demands",
+      "exact nonlinear/linear capacity for the 11-message Shannon-surviving instance between 28/11 and 3",
+      "general non-Shannon/copy-lemma hierarchy and operational classification",
+      "arbitrary alphabet/capacity constraints, infinite alphabets, and vanishing-error variants"
+    ],
+    "scope": "Declared finite deterministic zero-error model; theorem claims are limited to named classes and explicit instances."
+  },
+  "owner": "round23-characterization",
+  "prefix": "R23CHR-",
+  "round": 23,
+  "summary": {
+    "check_count": 4,
+    "checks_passed": 4,
+    "failed_checks": []
+  }
+}

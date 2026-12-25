@@ -1,0 +1,365 @@
+{
+  "checks": {
+    "explicit_clique_code_and_asymptotic_gap": {
+      "bounds": {
+        "asymptotic_argument": "3-bit clique-cover code repeated on t independent blocks gives cost 3t and feasible decoders, so C_t <= 3t and C_infty <= 3. The exact entropy lower bound 11H(Y)>=28t holds for every t-block deterministic code, so C_t >= (28/11)t and C_infty >=28/11. The Shannon relaxation admits the explicit 12-variable entropy vector with H(Y)/H(W_i)=5/2. Thus every Shannon-only lower bound is at most 5/2 < 28/11 <= C_infty, with gap 1/22.",
+        "gap_exact": "28/11 - 5/2 = 1/22",
+        "gap_lower_minus_shannon": "1/22",
+        "ok": true,
+        "operational_explicit_upper_bound": "3",
+        "operational_lower_bound": "28/11",
+        "shannon_relaxation_value": "5/2"
+      },
+      "code": {
+        "broadcast_bits": 3,
+        "broadcast_classes": 8,
+        "clique_cover": [
+          [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          [
+            1,
+            2,
+            9,
+            10,
+            11
+          ],
+          [
+            3,
+            4,
+            5
+          ]
+        ],
+        "decode_fail": null,
+        "ok": true,
+        "states_checked": 2048,
+        "uniform_fiber_sizes": [
+          256
+        ]
+      },
+      "name": "explicit_clique_code_and_asymptotic_gap",
+      "note": "Explicit 3-bit XOR clique cover verified on all 2048 states; block repetition gives C_infty<=3; exact non-Shannon lower gives >=28/11>5/2 with gap 1/22.",
+      "passed": true
+    },
+    "operational_11_message_index_coding_instance": {
+      "baseline_commit": "512b0ec",
+      "caps": {
+        "clique_cover_bits": 3,
+        "messages": 11,
+        "operational_states_t1": 2048,
+        "scale_broadcast_entropy": 25,
+        "scale_message_entropy": 10,
+        "shannon_state_checks": 4096
+      },
+      "interference_sets": {
+        "1": [
+          4,
+          5
+        ],
+        "10": [
+          3,
+          5
+        ],
+        "11": [
+          4,
+          6
+        ],
+        "2": [
+          5
+        ],
+        "3": [],
+        "4": [],
+        "5": [
+          2
+        ],
+        "6": [
+          2,
+          3
+        ],
+        "7": [
+          1,
+          3
+        ],
+        "8": [
+          2,
+          4
+        ],
+        "9": [
+          3,
+          4
+        ]
+      },
+      "name": "operational_11_message_index_coding_instance",
+      "passed": true,
+      "source": "Sun-Jafar arXiv:1303.7000 Fig.1(c) / Theorem 1",
+      "specification": "one full-observation broadcast observer; receiver i knows SIDE_INFO[i] and demands W_i"
+    },
+    "shannon_relaxation_witness_5_over_2": {
+      "T_profile": {
+        "decoder_profile_difference_ok": true,
+        "monotonicity": true,
+        "ok": true,
+        "submod_checks": 2096128,
+        "submodularity": true
+      },
+      "name": "shannon_relaxation_witness_5_over_2",
+      "note": "Explicit normalized entropy vector satisfies source independence, determinism, all decoder equalities, monotonicity and all submodularity pairs with H(Y)/H(W_i)=5/2.",
+      "passed": true,
+      "shannon_vector": {
+        "H_Y_scaled": 25,
+        "H_message_scaled": 10,
+        "bad_pair": null,
+        "decoder_equalities": true,
+        "decoder_rows": [
+          {
+            "eq_ok": true,
+            "message": 1,
+            "side_info": [
+              2,
+              3,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "eq_ok": true,
+            "message": 2,
+            "side_info": [
+              1,
+              3,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "eq_ok": true,
+            "message": 3,
+            "side_info": [
+              1,
+              2,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "eq_ok": true,
+            "message": 4,
+            "side_info": [
+              1,
+              2,
+              3,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "eq_ok": true,
+            "message": 5,
+            "side_info": [
+              1,
+              3,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "eq_ok": true,
+            "message": 6,
+            "side_info": [
+              1,
+              4,
+              5,
+              7,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "eq_ok": true,
+            "message": 7,
+            "side_info": [
+              2,
+              4,
+              5,
+              6,
+              8,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "eq_ok": true,
+            "message": 8,
+            "side_info": [
+              1,
+              3,
+              5,
+              6,
+              7,
+              9,
+              10,
+              11
+            ]
+          },
+          {
+            "eq_ok": true,
+            "message": 9,
+            "side_info": [
+              1,
+              2,
+              5,
+              6,
+              7,
+              8,
+              10,
+              11
+            ]
+          },
+          {
+            "eq_ok": true,
+            "message": 10,
+            "side_info": [
+              1,
+              2,
+              4,
+              6,
+              7,
+              8,
+              9,
+              11
+            ]
+          },
+          {
+            "eq_ok": true,
+            "message": 11,
+            "side_info": [
+              1,
+              2,
+              3,
+              5,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        ],
+        "mono_checks": 24576,
+        "monotonicity": true,
+        "normalized_H_Y": "5/2",
+        "ok": true,
+        "raw_witness_values_sample": {
+          "h(W1)": 10,
+          "h(W_all)": 110,
+          "h(Y)": 25,
+          "h(Y,W_all)": 110
+        },
+        "source_independence": true,
+        "submod_checks": 8386560,
+        "submodularity": true,
+        "y_determinism": true
+      }
+    },
+    "zhang_yeung_exact_lower_bound_28_over_11": {
+      "certificate": {
+        "certificate_steps": 8,
+        "equality_atom_count": 11,
+        "final_eq_weights": {
+          "decoder_eq_10_20": "2",
+          "decoder_eq_11_40": "2",
+          "decoder_eq_1_24": "2",
+          "decoder_eq_2_0": "2",
+          "decoder_eq_3_0": "9/2",
+          "decoder_eq_4_0": "9/2",
+          "decoder_eq_5_2": "2",
+          "decoder_eq_6_6": "2",
+          "decoder_eq_7_5": "2",
+          "decoder_eq_8_10": "2",
+          "decoder_eq_9_12": "3"
+        },
+        "final_expression": [
+          {
+            "2047": "11"
+          },
+          "-28"
+        ],
+        "final_ineq_weights": {
+          "shannon_mono_1064_2047": "2",
+          "shannon_mono_138_2047": "2",
+          "shannon_mono_18_22": "1/2",
+          "shannon_mono_18_26": "1/2",
+          "shannon_mono_25_29": "2",
+          "shannon_mono_268_2047": "3",
+          "shannon_mono_38_46": "2",
+          "shannon_mono_532_2047": "2",
+          "shannon_mono_69_2047": "2",
+          "shannon_submod_40_14": "2",
+          "shannon_submod_5_28": "2",
+          "zy_original": "1/2",
+          "zy_switched_AB": "1/2"
+        },
+        "gap_over_shannon": "1/22",
+        "inequality_atom_count": 13,
+        "intrinsic_inequalities": {
+          "decoder_eq": 11,
+          "shannon_mono": 9,
+          "shannon_submod": 2,
+          "zhang_yeung": 2
+        },
+        "normalized_bound": "28/11",
+        "ok": true,
+        "shannon_witness_value": "5/2",
+        "target": [
+          {
+            "2047": "11"
+          },
+          "-28"
+        ]
+      },
+      "name": "zhang_yeung_exact_lower_bound_28_over_11",
+      "note": "Exact nonnegative linear combination of Shannon submodularity, monotonicity, decoder equalities and two Zhang-Yeung applications gives 11H(Y)-28H(W_i)>=0.",
+      "passed": true
+    }
+  },
+  "lane": "round23_separation",
+  "owner": "round23-separation",
+  "prefix": "R23SEP-",
+  "round": 23,
+  "summary": {
+    "check_count": 4,
+    "checks_passed": 4,
+    "failed_checks": []
+  }
+}

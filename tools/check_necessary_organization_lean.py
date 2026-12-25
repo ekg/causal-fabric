@@ -298,6 +298,24 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
     else:
         add("mathlib_backed_project", False, "missing tools/check_necessary_organization_mathlib_lean.py")
 
+    # 8. Round-23 lane suite check (if present in this checkout).
+    r23_checker = ROOT / "tools" / "check_round23_all.py"
+    if r23_checker.exists():
+        try:
+            rproc = subprocess.run(
+                [sys.executable, str(r23_checker), "--json"],
+                cwd=str(ROOT), capture_output=True, text=True, timeout=300,
+            )
+            rok = rproc.returncode == 0
+            rdetail = "Round-23 lane manifests/claims/tests/docs/historical preservation PASS"
+            if not rok:
+                rdetail = (rproc.stdout + rproc.stderr)[-1400:]
+            add("round23_lane_suite", rok, rdetail)
+        except Exception as exc:  # noqa: BLE001
+            add("round23_lane_suite", False, f"exception: {exc}")
+    else:
+        add("round23_lane_suite", False, "missing tools/check_round23_all.py")
+
     passed = all(bool(r["passed"]) for r in results)
     return passed, results, details
 

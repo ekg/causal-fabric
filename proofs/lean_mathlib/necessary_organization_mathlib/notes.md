@@ -70,6 +70,23 @@ Residual scope notes (not hidden):
   rescale to integer weights after clearing denominators, while the general
   below-threshold exact optimum remains open as recorded in R22CF-10.
 
+## Round-23 Lean extension (`Round23.lean`)
+
+Added after Round-22 post-audit approval:
+
+- `Round23.distributed_xor_card_lower`, `Round23.distributed_xor_cost_lower`,
+  `Round23.common_source_xor_upper`: unconditional all-`t` proof that two
+  separate observers recovering per-copy XOR need alphabet `>=2^t` each and
+  ceiling cost `>=2t`, while one common-source observer has `2^t` broadcast and
+  cost `t` (persistent distributed-observation incompatibility).
+- `Round23.zy_linear_certificate`: exact Lean verification of the
+  11-message Sun-Jafar conditional-entropy linear combination from Shannon
+  monotonicity/submodularity, operational decoder equalities and two explicit
+  Zhang-Yeung inequality hypotheses, yielding `11*T(full) >= 28*T(singleton)`.
+  The validity of the classical Zhang-Yeung inequality is exposed as the two
+  explicit hypotheses (cited source theorem), not hidden; all algebra, decoder
+  constraints and Shannon steps are Lean-checked with no `sorry`/custom axiom.
+
 Build/check commands:
 
 ```

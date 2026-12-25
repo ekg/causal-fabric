@@ -1,0 +1,105 @@
+{
+  "checks": {
+    "fetched_file_hashes_and_urls": {
+      "bad": [],
+      "fetched_file_count": 8,
+      "files": {
+        "boston_nan_2020_pdf": {
+          "bytes": 331762,
+          "caveat": "Secondary source on Ingleton inequality; fetched PDF hash matches Round-22 ledger.",
+          "sha256": "287d7286fe2712f493481db40eec68020e33d9c5c225dc8d3bc6ca556e03660c",
+          "url": "https://www.kybernetika.cz/content/2020/5/916/paper.pdf"
+        },
+        "dfz_2011_pdf": {
+          "bytes": 451575,
+          "caveat": "arXiv preprint PDF fetched; no peer-reviewed version claimed.",
+          "sha256": "0e46a1700e59d99a6dafc6340d87ac85f9709ff91d1d539409f060ba39cd52b3",
+          "url": "https://arxiv.org/pdf/1104.3602"
+        },
+        "sun_jafar_full_figure_pdf": {
+          "bytes": null,
+          "caveat": "Figure 1 PDF extracted from e-print tar; interference list read from rendered page image.",
+          "sha256": "91b40b80a69a854ac583b05fdae56724256df7173ba9a6bef615eb94ead68110",
+          "url": "extracted from sun_jafar_source_tar: full.pdf"
+        },
+        "sun_jafar_main_tex": {
+          "bytes": null,
+          "caveat": "Main LaTeX source extracted from e-print tar; quoted theorem statements/hashes from this source.",
+          "sha256": "35618af4814c2575bc26ef93ca55ec2c0e52ae4782fbcc7b3537320cf6602ae0",
+          "url": "extracted from sun_jafar_source_tar: non-overlapping_cycle.tex"
+        },
+        "sun_jafar_pdf": {
+          "bytes": 1507065,
+          "caveat": "arXiv v1 PDF fetched 2026-12-25; theorem text cross-checked with arXiv source tar; figures read from PDF page image.",
+          "sha256": "24466360bb365b82717c38f24c41a1a181bf08d3fb2a42977523d5c0052b48ff",
+          "url": "https://arxiv.org/pdf/1303.7000.pdf"
+        },
+        "sun_jafar_source_tar": {
+          "bytes": 928661,
+          "caveat": "arXiv e-print source tar.gz fetched 2026-12-25.",
+          "sha256": "8278fb0c0c6e6750f7646d5c3b11dcbc2076103ff316a218182ec55e562ed015",
+          "url": "https://arxiv.org/e-print/1303.7000"
+        },
+        "vamos_wiki_secondary": {
+          "bytes": 116672,
+          "caveat": "Secondary page only; original Vamos 1968 unpublished and not retrieved.",
+          "sha256": "2323839ab220beab13e11402d4f5a1e18a29ff3733805c5dd1d3865cf53ed990",
+          "url": "https://en.wikipedia.org/wiki/V%C3%A1mos_matroid"
+        },
+        "zhang_yeung_1998_pdf": {
+          "bytes": 623000,
+          "caveat": "Fetched PDF hash matches Round-22 source ledger; PDF math glyph extraction garbled, so formula is cross-checked by exact violation arithmetic and secondary source.",
+          "sha256": "4f61aae8b12c149ba1fabebb4fe9b6bb8765e861033264ea57c0092ce934f38a",
+          "url": "https://www.cs.cornell.edu/courses/cs783/2007fa/papers/ZYnonShannon.pdf"
+        }
+      },
+      "name": "fetched_file_hashes_and_urls",
+      "passed": true
+    },
+    "source_contract_and_access": {
+      "baseline_commit": "512b0ec",
+      "caps": {
+        "ledger_records": 6,
+        "quote_hash_algorithm": "sha256 of UTF-8 exact quote text"
+      },
+      "name": "source_contract_and_access",
+      "passed": true,
+      "scope": "primary/secondary ledger with URLs, exact fetched-file hashes, quote hashes and caveats; no priority claim"
+    },
+    "source_schema_quotes_and_caveats": {
+      "ids": [
+        "SUN_JAFAR_2015",
+        "ZHANG_YEUNG_1998",
+        "DOUGHERTY_FREILING_ZEGER_2011",
+        "INGLETON_1971_VAMOS_1968",
+        "ROUND22_LOCAL_CONTEXT"
+      ],
+      "issues": [],
+      "name": "source_schema_quotes_and_caveats",
+      "passed": true,
+      "quote_count": 10,
+      "source_count": 5
+    },
+    "sun_jafar_instance_provenance_alignment": {
+      "caveat_excerpt": "PDF is arXiv v1; journal version metadata not fetched in this lane. Figure 1(c) interference list was read from rendered full.pdf image (source tar) rather than OCR text. The 13/5 linear code is not claimed as independently verified in this lane; our explicit operational upper bound is 3-bit clique cover. ZY inequality validity cited from Zhang-Yeung; our exact certificate independently recombines algebra.",
+      "fetched_files": [
+        "sun_jafar_pdf",
+        "sun_jafar_source_tar",
+        "sun_jafar_main_tex",
+        "sun_jafar_full_figure_pdf"
+      ],
+      "name": "sun_jafar_instance_provenance_alignment",
+      "passed": true,
+      "source_id": "SUN_JAFAR_2015"
+    }
+  },
+  "lane": "round23_sources",
+  "owner": "round23-sources",
+  "prefix": "R23SRC-",
+  "round": 23,
+  "summary": {
+    "check_count": 4,
+    "checks_passed": 4,
+    "failed_checks": []
+  }
+}

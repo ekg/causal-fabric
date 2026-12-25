@@ -1,0 +1,726 @@
+{
+  "checks": {
+    "bounded_catalogue_CAT_01_10": {
+      "name": "bounded_catalogue_CAT_01_10",
+      "note": "10 bounded instances classified by cut/Shannon/operational values and strongest failed relaxation; explicit open statuses.",
+      "passed": true,
+      "row": {
+        "ok": true,
+        "rows": [
+          {
+            "cut_bound": "2",
+            "id": "CAT-01",
+            "instance": "C5 index coding",
+            "operational": "5/2",
+            "shannon": "5/2",
+            "status": "Shannon tight (R22/R23 calibration)",
+            "strongest_failed": "cardinality/cut/MAIS"
+          },
+          {
+            "cut_bound": "1",
+            "id": "CAT-02",
+            "instance": "undirected K3 index coding",
+            "operational": "1",
+            "shannon": "1",
+            "status": "cut/operational tight",
+            "strongest_failed": "none"
+          },
+          {
+            "cut_bound": "2",
+            "id": "CAT-03",
+            "instance": "directed 3-cycle index coding",
+            "operational": "2",
+            "shannon": "2",
+            "status": "cut/operational tight",
+            "strongest_failed": "none"
+          },
+          {
+            "cut_bound": "distributed observation constraint",
+            "id": "CAT-04",
+            "instance": "distributed XOR vs common source",
+            "operational": "distributed 2 vs common 1",
+            "shannon": "common-source 1 not applicable",
+            "status": "persistent observation gap",
+            "strongest_failed": "common-source/fractional-cover observation relaxation"
+          },
+          {
+            "cut_bound": "integral cover2",
+            "id": "CAT-05",
+            "instance": "3-cycle common-source hypergraph full recovery",
+            "operational": "3/2",
+            "shannon": "fractional cover3/2",
+            "status": "fractional-cover collapse",
+            "strongest_failed": "integral vertex-cover/cut relaxation"
+          },
+          {
+            "cut_bound": "exact weight sum",
+            "id": "CAT-06",
+            "instance": "single-demand disjoint observation",
+            "operational": "exact",
+            "shannon": "same",
+            "status": "exact formula class",
+            "strongest_failed": "none"
+          },
+          {
+            "cut_bound": "2? (not used)",
+            "id": "CAT-07",
+            "instance": "11-message Sun-Jafar index coding",
+            "operational": "[28/11,3]",
+            "shannon": "5/2",
+            "status": "Shannon-surviving gap 1/22",
+            "strongest_failed": "every Shannon inequality (ZY lower 28/11>5/2)"
+          },
+          {
+            "cut_bound": "n/a",
+            "id": "CAT-08",
+            "instance": "4-variable ZY polymatroid witness",
+            "operational": "ZY functional -1 (non-entropic)",
+            "shannon": "valid Shannon polymatroid",
+            "status": "tier separation witness",
+            "strongest_failed": "entropic/non-Shannon tier"
+          },
+          {
+            "cut_bound": "matroid rank4",
+            "id": "CAT-09",
+            "instance": "V8 matroid / Ingleton",
+            "operational": "linear representability obstructed",
+            "shannon": "Shannon-valid rank",
+            "status": "matroid obstruction",
+            "strongest_failed": "linear/Igleton relaxation"
+          },
+          {
+            "cut_bound": "2tL bit-distance",
+            "id": "CAT-10",
+            "instance": "endpoint swap/layout locality",
+            "operational": "per-copy 2L; layout gap2",
+            "shannon": "information alone omits distance",
+            "status": "spatial persistence",
+            "strongest_failed": "purely informational/local batching relaxation"
+          }
+        ]
+      }
+    },
+    "coverage_feasibility_negative_witnesses": {
+      "name": "coverage_feasibility_negative_witnesses",
+      "note": "Exact positive/negative coordinate feasibility cases with explicit indistinguishable state pair witnesses.",
+      "passed": true,
+      "row": {
+        "cases": [
+          {
+            "decoder_obs": [
+              0
+            ],
+            "expected": true,
+            "feasible": true,
+            "n_sources": 2,
+            "negative_witness": null,
+            "observers": {
+              "0": [
+                0
+              ],
+              "1": [
+                1
+              ]
+            },
+            "ok": true,
+            "side_info": [],
+            "target": [
+              0
+            ]
+          },
+          {
+            "decoder_obs": [
+              0,
+              1
+            ],
+            "expected": true,
+            "feasible": true,
+            "n_sources": 2,
+            "negative_witness": null,
+            "observers": {
+              "0": [
+                0
+              ],
+              "1": [
+                1
+              ]
+            },
+            "ok": true,
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ]
+          },
+          {
+            "decoder_obs": [
+              0
+            ],
+            "expected": false,
+            "feasible": false,
+            "n_sources": 2,
+            "negative_witness": {
+              "missing": 1,
+              "state_a": 0,
+              "state_b": 2
+            },
+            "observers": {
+              "0": [
+                0
+              ],
+              "1": [
+                1
+              ]
+            },
+            "ok": true,
+            "side_info": [],
+            "target": [
+              1
+            ]
+          },
+          {
+            "decoder_obs": [
+              0
+            ],
+            "expected": true,
+            "feasible": true,
+            "n_sources": 2,
+            "negative_witness": null,
+            "observers": {
+              "0": [
+                0,
+                1
+              ],
+              "1": [
+                1
+              ]
+            },
+            "ok": true,
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ]
+          },
+          {
+            "decoder_obs": [
+              0,
+              1
+            ],
+            "expected": true,
+            "feasible": true,
+            "n_sources": 2,
+            "negative_witness": null,
+            "observers": {
+              "0": [
+                0
+              ],
+              "1": [
+                1
+              ]
+            },
+            "ok": true,
+            "side_info": [
+              0
+            ],
+            "target": [
+              0,
+              1
+            ]
+          },
+          {
+            "decoder_obs": [
+              0
+            ],
+            "expected": false,
+            "feasible": false,
+            "n_sources": 2,
+            "negative_witness": {
+              "missing": 1,
+              "state_a": 0,
+              "state_b": 2
+            },
+            "observers": {
+              "0": [
+                0
+              ],
+              "1": [
+                1
+              ]
+            },
+            "ok": true,
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ]
+          }
+        ],
+        "count": 6,
+        "ok": true
+      }
+    },
+    "independent_primal_dual_lp_differential": {
+      "name": "independent_primal_dual_lp_differential",
+      "note": "Solver A primal active-set vertex enumeration and Solver B dual packing differential; 12 bounded cases with independently verified primal/dual witnesses and exact equality.",
+      "passed": true,
+      "row": {
+        "cases": [
+          {
+            "dual": "1",
+            "dual_witness": [
+              "1"
+            ],
+            "edges": [
+              [
+                0,
+                1
+              ]
+            ],
+            "n_vars": 2,
+            "name": "single_edge",
+            "ok": true,
+            "primal": "1",
+            "primal_witness": [
+              "0",
+              "1"
+            ],
+            "verified": true,
+            "weights": [
+              1,
+              1
+            ]
+          },
+          {
+            "dual": "3/2",
+            "dual_witness": [
+              "1/2",
+              "1/2",
+              "1/2"
+            ],
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "n_vars": 3,
+            "name": "triangle_pairs",
+            "ok": true,
+            "primal": "3/2",
+            "primal_witness": [
+              "1/2",
+              "1/2",
+              "1/2"
+            ],
+            "verified": true,
+            "weights": [
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "dual": "3",
+            "dual_witness": [
+              "1",
+              "2"
+            ],
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "n_vars": 3,
+            "name": "weighted_path",
+            "ok": true,
+            "primal": "3",
+            "primal_witness": [
+              "1",
+              "0",
+              "1"
+            ],
+            "verified": true,
+            "weights": [
+              1,
+              4,
+              2
+            ]
+          },
+          {
+            "dual": "2",
+            "dual_witness": [
+              "1",
+              "1"
+            ],
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "n_vars": 3,
+            "name": "weighted_star",
+            "ok": true,
+            "primal": "2",
+            "primal_witness": [
+              "0",
+              "1",
+              "1"
+            ],
+            "verified": true,
+            "weights": [
+              10,
+              1,
+              1
+            ]
+          },
+          {
+            "dual": "2",
+            "dual_witness": [
+              "0",
+              "1",
+              "1"
+            ],
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "n_vars": 3,
+            "name": "double_edges_dup",
+            "ok": true,
+            "primal": "2",
+            "primal_witness": [
+              "0",
+              "1",
+              "0"
+            ],
+            "verified": true,
+            "weights": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "dual": "2",
+            "dual_witness": [
+              "1",
+              "1"
+            ],
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "n_vars": 4,
+            "name": "isolated_vertex",
+            "ok": true,
+            "primal": "2",
+            "primal_witness": [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            "verified": true,
+            "weights": [
+              1,
+              2,
+              3,
+              7
+            ]
+          },
+          {
+            "dual": "2",
+            "dual_witness": [
+              "2"
+            ],
+            "edges": [
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "n_vars": 3,
+            "name": "hyperedge_triple",
+            "ok": true,
+            "primal": "2",
+            "primal_witness": [
+              "1",
+              "0",
+              "0"
+            ],
+            "verified": true,
+            "weights": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "dual": "3",
+            "dual_witness": [
+              "1",
+              "2",
+              "0",
+              "0"
+            ],
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                0,
+                3
+              ]
+            ],
+            "n_vars": 4,
+            "name": "weighted_cycle4",
+            "ok": true,
+            "primal": "3",
+            "primal_witness": [
+              "1",
+              "0",
+              "1",
+              "0"
+            ],
+            "verified": true,
+            "weights": [
+              1,
+              3,
+              2,
+              4
+            ]
+          },
+          {
+            "dual": "0",
+            "dual_witness": [
+              "0",
+              "0"
+            ],
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "n_vars": 3,
+            "name": "zero_weight_cover",
+            "ok": true,
+            "primal": "0",
+            "primal_witness": [
+              "1",
+              "0",
+              "1"
+            ],
+            "verified": true,
+            "weights": [
+              0,
+              2,
+              0
+            ]
+          },
+          {
+            "dual": "4",
+            "dual_witness": [
+              "1",
+              "3"
+            ],
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                2,
+                3
+              ]
+            ],
+            "n_vars": 4,
+            "name": "two_disjoint_edges",
+            "ok": true,
+            "primal": "4",
+            "primal_witness": [
+              "0",
+              "1",
+              "1",
+              "0"
+            ],
+            "verified": true,
+            "weights": [
+              2,
+              1,
+              3,
+              4
+            ]
+          },
+          {
+            "dual": "4",
+            "dual_witness": [
+              "0",
+              "2",
+              "2"
+            ],
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "n_vars": 3,
+            "name": "complete_pairs3",
+            "ok": true,
+            "primal": "4",
+            "primal_witness": [
+              "1",
+              "1",
+              "0"
+            ],
+            "verified": true,
+            "weights": [
+              2,
+              2,
+              5
+            ]
+          },
+          {
+            "dual": "1",
+            "dual_witness": [
+              "0",
+              "0",
+              "1"
+            ],
+            "edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "n_vars": 3,
+            "name": "redundant_edge",
+            "ok": true,
+            "primal": "1",
+            "primal_witness": [
+              "0",
+              "1",
+              "0"
+            ],
+            "verified": true,
+            "weights": [
+              3,
+              1,
+              2
+            ]
+          }
+        ],
+        "count": 12,
+        "ok": true
+      }
+    },
+    "metamorphic_lp_checks": {
+      "name": "metamorphic_lp_checks",
+      "note": "Relabel invariant, weight scaling linear, duplicate edge/isolated observer invariant, adding constraint monotone.",
+      "passed": true,
+      "row": {
+        "base_value": "3",
+        "checks": [
+          {
+            "name": "relabel_invariant",
+            "ok": true
+          },
+          {
+            "name": "scale_linear",
+            "ok": true
+          },
+          {
+            "name": "duplicate_edge_unchanged",
+            "ok": true
+          },
+          {
+            "name": "isolated_vertex_unchanged",
+            "ok": true
+          },
+          {
+            "name": "adding_constraint_monotone",
+            "ok": true
+          }
+        ],
+        "ok": true,
+        "strong_value": "3"
+      }
+    }
+  },
+  "lane": "round23_solvers",
+  "owner": "round23-solvers",
+  "prefix": "R23SOLV-",
+  "round": 23,
+  "summary": {
+    "check_count": 4,
+    "checks_passed": 4,
+    "failed_checks": []
+  }
+}

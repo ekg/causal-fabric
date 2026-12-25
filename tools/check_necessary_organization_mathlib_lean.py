@@ -42,7 +42,7 @@ NOTES = META / "notes.md"
 PINNED_REV = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
 EXPECTED_MODULES = [
     "Basic", "Projective", "HalfIntegral", "JointLaw", "DagEquivalence",
-    "MultiInterface", "MDS", "HypergraphMDS", "ConstantsForbiddenGeneral", "ProductForm",
+    "MultiInterface", "MDS", "HypergraphMDS", "ConstantsForbiddenGeneral", "ProductForm", "Round23",
 ]
 ALLOWED_STATUSES = {
     "proved", "independently reproduced", "numerically supported",
@@ -120,7 +120,7 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
     expected = [f"NecessaryOrganizationMathlib.{m}" for m in EXPECTED_MODULES]
     umb_ok = set(imports) == set(expected)
     add("umbrella_imports", umb_ok,
-        "umbrella imports all ten modules" if umb_ok else f"umbrella imports {imports}")
+        "umbrella imports all eleven modules" if umb_ok else f"umbrella imports {imports}")
 
     # 2. forbidden tokens and local import graph
     forbidden_hits: list[str] = []
@@ -184,6 +184,10 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
         "NecessaryOrganizationMathlib.ConstantsForbiddenGeneral.constants_forbidden_general",
         "NecessaryOrganizationMathlib.ConstantsForbiddenGeneral.constants_forbidden_uniform_threshold",
         "NecessaryOrganizationMathlib.ProductForm.joint_beats_coordinatewise_k4_t2",
+        "NecessaryOrganizationMathlib.Round23.distributed_xor_card_lower",
+        "NecessaryOrganizationMathlib.Round23.distributed_xor_cost_lower",
+        "NecessaryOrganizationMathlib.Round23.common_source_xor_upper",
+        "NecessaryOrganizationMathlib.Round23.zy_linear_certificate",
     }
     missing_core = sorted(expected_core - set(theorem_names))
     if build_ok:
@@ -257,7 +261,7 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
                     errs.append(f"{r['id']}:empty:{col}")
             if r["owner"].strip() != "necessary-organization-mathlib":
                 errs.append(f"{r['id']}:owner")
-            if r["round"].strip() != "22":
+            if r["round"].strip() not in {"22", "23"}:
                 errs.append(f"{r['id']}:round")
         claims_ok = not errs
         claims_detail = "claims.tsv schema/ids/statuses/owner/round valid" if claims_ok else "; ".join(errs[:8])

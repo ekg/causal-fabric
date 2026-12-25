@@ -1,0 +1,101 @@
+{
+  "checks": {
+    "round23_adversarial_audit": {
+      "name": "round23_adversarial_audit",
+      "note": "Independent hygiene/manifest scan, recomputation of C5/XOR/triangle/ZY/V8/clique witnesses, scope/cross-lane consistency, preserved 5612 root claims, and discrepancy ledger.",
+      "passed": true,
+      "row": {
+        "discrepancy_ledger": {
+          "blocking_open": [],
+          "entries": [
+            {
+              "finding": "Initial primal LP solver encoded x_v>=0 with wrong inequality sign (-x_v>=0); differential/metamorphic catches exposed it before integration.",
+              "id": "D-R23-01",
+              "kind": "audit_bug_resolved",
+              "remediation": "Changed nonnegativity row to +x_v>=0; 12/12 differential with primal/dual witnesses and 5/5 metamorphic checks pass.",
+              "status": "resolved"
+            },
+            {
+              "finding": "Initial calibration monotonicity predicate for the ZY polymer matroid was inverted (flagged when h[A]<h[B]).",
+              "id": "D-R23-02",
+              "kind": "audit_bug_resolved",
+              "remediation": "Corrected predicate to h[A]>h[B]; all Shannon inequalities + ZY=-1 pass and are independently audited.",
+              "status": "resolved"
+            },
+            {
+              "finding": "Sun-Jafar paper reports linear 13/5 capacity/upper via Ingleton; that linear code is not independently verified in Round-23 Python lanes.",
+              "id": "D-R23-03",
+              "kind": "scope_caveat",
+              "remediation": "Use explicit verified 3-bit clique-cover code for operational upper bound; 13/5 listed only as source context in notes; exact C_infty open [28/11,3].",
+              "status": "qualified"
+            },
+            {
+              "finding": "Lean zy_linear_certificate exposes the two Zhang-Yeung inequality instances as explicit hypotheses rather than proving ZY from primitive finite entropy; validity of ZY is classical cited source.",
+              "id": "D-R23-04",
+              "kind": "lean_scope",
+              "remediation": "Statement and notes explicitly name hzy1/hzy2 hypotheses; Lean verifies all Shannon/decoder/algebra and #print axioms; Python independently verifies exact ZY application algebra and 12-variable witness. Unconditional Lean distributed-XOR persistence theorem also proved.",
+              "status": "qualified"
+            },
+            {
+              "finding": "General observation-demand classification, exact C_infty of 11-message family, arbitrary alphabet/capacity/nonlinear entropic hierarchy, and copy-lemma generalizations remain open.",
+              "id": "D-R23-05",
+              "kind": "open_frontier",
+              "remediation": "Recorded in characterization/separation/calibration/solver notes and claims; no universal/exact-capacity/priority claim.",
+              "status": "open_preserved"
+            }
+          ],
+          "ok": true,
+          "preserved_historical_ledgers": "Rounds 1-22 untouched; D-R22-04 pre-remediation audit row preserved"
+        },
+        "hygiene_manifests": {
+          "checks_counted": 72,
+          "errors": [],
+          "hygiene_rule": "no floats/RNG/clock/third-party/sibling imports outside audit; manifests/hashes/claims consistent",
+          "lanes": [
+            "round23_foundations",
+            "round23_characterization",
+            "round23_separation",
+            "round23_separation_audit",
+            "round23_calibration",
+            "round23_sources",
+            "round23_solvers",
+            "round23_adversarial_audit"
+          ],
+          "ok": true
+        },
+        "independent_recomputations": {
+          "c5_classes": 8,
+          "c5_decode_ok": true,
+          "mais_alpha": 2,
+          "ok": true,
+          "separation_11_classes": 8,
+          "separation_11_decode_ok": true,
+          "separation_11_states": 2048,
+          "shannon_valid": true,
+          "vamos_ingleton_defect": -1,
+          "xor_t2_common_classes": 4,
+          "xor_t2_distributed_classes": 16,
+          "zy_functional": "-1"
+        },
+        "ok": true,
+        "scope_cross_lane": {
+          "errors": [],
+          "ok": true,
+          "root_claims_rows_preserved": 5612,
+          "scope_note": "exact C_infty remains open [28/11,3]; explicit ZY Lean certificate hypotheses disclosed; 13/5 linear code not claimed verified.",
+          "separation_gap": "1/22",
+          "separation_normalized_bound": "28/11"
+        }
+      }
+    }
+  },
+  "lane": "round23_adversarial_audit",
+  "owner": "round23-adversarial-audit",
+  "prefix": "R23ADV-",
+  "round": 23,
+  "summary": {
+    "check_count": 1,
+    "checks_passed": 1,
+    "failed_checks": []
+  }
+}

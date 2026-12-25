@@ -32,7 +32,7 @@ claims = 89; historical `claims.tsv` remains 5,655 rows).
 CausalEvent, CausalDelay, CausalGraph, CausalMemory, CausalSpatial,
 CausalRegularization, CausalCommitment, CausalCadenceBridge, CausalBinaryCode,
 CausalPriority, CausalProjective, CausalGraphDefs, CausalHigherOrder.
-`tools/check_round24_lean.py` builds all 13 targets, probes 65 public theorems
+`tools/check_round24_lean.py` builds all 13 targets, probes 66 public theorems
 with `#print axioms`, rejects forbidden tokens/imports, and verifies
 theorem-map/claim correspondence in
 `proofs/lean_mathlib/causal_organization_metadata/`. The old Round-22/23
@@ -42,7 +42,7 @@ Mathlib project and its checker remain byte-identical to `f92944e`.
 
 `REPRO_JOBS=16 bash tools/reproduce.sh --quick` passes with zero failures
 (4,770 tests across 414 files); old Mathlib-free checker 180 probes PASS; old
-Round-22/23 Mathlib checker 9/9 PASS; new Causal Lean checker 13 modules/65
+Round-22/23 Mathlib checker 9/9 PASS; new Causal Lean checker 13 modules/66
 theorems PASS; `tools/check_round24_all.py` PASS (14 lane manifests, 89 claims,
 root historical 5,655 rows byte-preserved); `tools/verify_round24_manifests.py`
 PASS; all historical manifests verified. Historical files/audit logic were

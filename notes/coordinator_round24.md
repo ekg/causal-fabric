@@ -15,7 +15,7 @@
 - Pinned Mathlib-backed CausalOrganization: 13 nested modules in
   `NecessaryOrganizationMathlib/CausalOrganization/`; metadata in
   `causal_organization_metadata/`; new `tools/check_round24_lean.py` builds all
-  targets, probes 65 public theorems, checks axioms/forbidden tokens/theorem map.
+  targets, probes 66 public theorems, checks axioms/forbidden tokens/theorem map.
 - New results: clock-free event/cut/frontier/residual/refinement semantics,
   `tau_U(F)` priority program with noncollapse/composition/memory distinctions,
   all-q collision upper bound and prime-power projective construction, weighted

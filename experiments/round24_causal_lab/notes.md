@@ -1,0 +1,27 @@
+# Round-24 exact causal-code laboratory
+
+Bounded exact tools and witnesses (no floats, randomness or timeouts):
+
+- **Finite-window residuals / transducer minimization.** For the two-state
+  parity Mealy machine, bounded residual classes stabilize at 2 by cap 1.  For
+  the two-tick delay machine `(a,b) |-> (b,x)`, output `a`, residual classes are
+  `1,2,4,4,4` for caps `0..4`, stabilizing at the exact 4-state realization by
+  cap 2.  This demonstrates exact bounded minimization and the distinction
+  between finite-window approximants and an exact finite-state residual theory;
+  it is calibration only and no asymptotic impossibility is inferred from a
+  bounded cap.
+- **Memoryless partition enumeration.** Among the 6 balanced binary output
+  functions on 4 states there are 15 orthogonal pairs, 8 ordered orthogonal
+  triples, and exactly 3 unordered partition classes; this is the finite
+  partition graph K3 behind the q=2,D=0 characterization.
+- **Collision profile.** The scalar C5 code has 32 states, 8 broadcast classes
+  and uniform fiber size 4, checked exactly.
+- **Transfer-matrix decoder.** Over GF(2), `M=[[1,z],[z,1+z^2]]` has `M*adj=I mod
+  z^4` with `adj=[[1+z^2,z],[z,1]]`; the causal adjugate identity is checked by exact truncated
+  convolution.
+
+The lab records open frontiers: exhaustive nonlinear causal encoder search
+beyond memoryless D=0/D=1 and small grids; finite-window-to-infinite existence
+requires a compactness argument (Kőnig's lemma for finitely branching trees)
+under finite alphabets; symbolic SAT/SMT scaling and global minimality remain
+open.  These are research frontiers, not blockers for the bounded certificates.

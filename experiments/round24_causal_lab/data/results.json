@@ -1,0 +1,199 @@
+{
+  "checks": {
+    "c5_collision_profile": {
+      "classes": 8,
+      "fibers": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "note": "Exact collision/fiber profile for the scalar C5 code; uniform 4-point fibers.",
+      "ok": true,
+      "states": 32
+    },
+    "finite_window_residual_minimization": {
+      "delay2_minimal_states": 4,
+      "delay2_rows": [
+        {
+          "cap": 0,
+          "class_sets": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "classes": 1
+        },
+        {
+          "cap": 1,
+          "class_sets": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "classes": 2
+        },
+        {
+          "cap": 2,
+          "class_sets": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "classes": 4
+        },
+        {
+          "cap": 3,
+          "class_sets": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "classes": 4
+        },
+        {
+          "cap": 4,
+          "class_sets": [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "classes": 4
+        }
+      ],
+      "note": "Bounded residual quotients stabilize at the exact delay-2 state count 4 by cap 2; finite window equivalence is calibration and does not replace infinite/compactness arguments.",
+      "ok": true,
+      "parity_minimal_states": 2,
+      "parity_rows": [
+        {
+          "cap": 0,
+          "classes": 1
+        },
+        {
+          "cap": 1,
+          "classes": 2
+        },
+        {
+          "cap": 2,
+          "classes": 2
+        },
+        {
+          "cap": 3,
+          "classes": 2
+        }
+      ]
+    },
+    "memoryless_partition_enumeration": {
+      "balanced_functions": 6,
+      "note": "# unordered partition triples = C(3,3)=1; the 8 ordered function triples correspond to orientations of 3 partitions.",
+      "ok": true,
+      "orthogonal_function_triples": 8,
+      "orthogonal_pairs": 12,
+      "partition_classes": 3
+    },
+    "transfer_matrix_decoder_lab": {
+      "adjugate": [
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      ],
+      "matrix": [
+        [
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      ],
+      "note": "GF(2) causal transfer-matrix identity M*adj=I mod z^4 for M=[[1,z],[z,1+z^2]] (det=1); base for decoder verification.",
+      "ok": true
+    }
+  },
+  "lane": "round24_causal_lab",
+  "open_frontier": {
+    "items": [
+      "Exhaustive nonlinear causal encoder search beyond memoryless D=0/D=1 and small finite grids remains open.",
+      "Compactness extension from all finite-window prefixes to infinite causal existence is proved by K\u0151nig's lemma under finitely branching finite-alphabet assumptions, but not machine-formalized here.",
+      "Finite-state minimality and symbolic SAT/SMT scaling for larger parameter grids remain open."
+    ],
+    "ok": true
+  },
+  "owner": "round24-causal-lab",
+  "prefix": "R24LAB-",
+  "round": 24,
+  "summary": {
+    "check_count": 4,
+    "checks_passed": 4,
+    "failed_checks": []
+  }
+}

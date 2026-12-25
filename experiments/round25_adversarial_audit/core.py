@@ -105,11 +105,12 @@ def clock_channel_scope():
     net=json.loads((ROOT/"experiments/round25_networks/data/results.json").read_text())["checks"]
     if not net["observable_channel_accounting"]["ok"]: errs.append("channel_charging")
     cad=json.loads((ROOT/"experiments/round25_cadence_refinement/data/results.json").read_text())
-    # Python source should not define event field time/clock in generated events
-    src=(ROOT/"experiments/round25_cadence_refinement/core.py").read_text()
-    if 'events.append({"id"' in src and '"time"' not in src and '"clock"' not in src:
-        pass
-    if not cad["checks"]["operational_step_run_trace_refinement"]["ok"]: errs.append("cadence_trace")
+    tr=cad["checks"]["operational_step_run_trace_refinement"]
+    if not tr["ok"]: errs.append("cadence_trace")
+    if not tr.get("no_time_or_clock_field") or any(k in ("time","clock") for k in tr.get("event_fields",[])): errs.append("cadence_clock_field")
+    # explicit requirement-status matrix presence
+    req=[ln.split("\t")[0] for ln in (ROOT/"experiments/round25_adversarial_audit/claims.tsv").read_text().splitlines() if ln.startswith("R25REQ-")]
+    if len(req)<10: errs.append("requirement_matrix_missing")
     return {"ok":not errs,"errors":errs,"note":"No global clock in operational refinement; observable order/scheduler channels explicitly charged."}
 
 def discrepancy_ledger():

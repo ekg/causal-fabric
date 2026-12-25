@@ -57,7 +57,67 @@
       },
       "refinement_preserves_primitive_reach": true
     },
+    "intrinsic_geometry_and_duration": {
+      "note": "Intrinsic duration is poset height (3), directed distance is shortest path (2), both invariant; simultaneity of incomparable events depends on chosen strict rank foliation (two valid layerings separate them), so simultaneity is not intrinsic without a declared foliation.",
+      "ok": true,
+      "rows": {
+        "height": 3,
+        "incomparable_pair": [
+          1,
+          2
+        ],
+        "layering_invariance": false,
+        "linear_extensions": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "rank_a_valid": true,
+        "rank_b_valid": true,
+        "rank_layering_a": {
+          "0": 0,
+          "1": 1,
+          "2": 1,
+          "3": 2
+        },
+        "rank_layering_b": {
+          "0": 0,
+          "1": 1,
+          "2": 2,
+          "3": 3
+        },
+        "shortest_distance_0_3": 2
+      }
+    },
     "no_common_source_network": {
+      "causal_trace_classes": 1,
+      "cuts": [
+        [],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
       "edges": [
         [
           0,
@@ -72,18 +132,37 @@
         {
           "id": 0,
           "local_pass": 0,
-          "node": "A"
+          "node": "A",
+          "value": 0
         },
         {
           "id": 1,
           "local_pass": 0,
-          "node": "B"
+          "node": "B",
+          "value": 1
         },
         {
           "id": 2,
           "local_pass": 0,
-          "node": "C"
+          "node": "C",
+          "value": null
         }
+      ],
+      "frontiers": [
+        [],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
       ],
       "linear_extensions": [
         [
@@ -97,8 +176,9 @@
           2
         ]
       ],
+      "local_pass_counts_derived": true,
       "no_common_source_chain": true,
-      "note": "Independently advancing nodes have local pass counts but no global source commitment index; asynchronous compatibility must be defined on causal cuts/residual traces, not a hidden global clock.",
+      "note": "Independently advancing nodes have derived local passes, downset/frontier structure and no common source chain; alternative linear extensions have the same causal trace behavior.",
       "ok": true
     },
     "observable_channel_accounting": {
@@ -110,14 +190,44 @@
       "scheduler_order_variants": 2,
       "source_states": 4,
       "trace_classes_if_order_observed": 8
+    },
+    "scalable_order_channel_family": {
+      "note": "k independent source commitments have k! linear extensions; if global arrival/order is observable without charging, log2(k!) scheduling information is free; charging requires observation alphabet factor k!.",
+      "ok": true,
+      "rows": [
+        {
+          "hidden_order_bits": 1,
+          "if_charged_order_symbol_count": 2,
+          "k_independent_nodes": 2,
+          "linear_extension_count": 2
+        },
+        {
+          "hidden_order_bits": 3,
+          "if_charged_order_symbol_count": 6,
+          "k_independent_nodes": 3,
+          "linear_extension_count": 6
+        },
+        {
+          "hidden_order_bits": 5,
+          "if_charged_order_symbol_count": 24,
+          "k_independent_nodes": 4,
+          "linear_extension_count": 24
+        },
+        {
+          "hidden_order_bits": 7,
+          "if_charged_order_symbol_count": 120,
+          "k_independent_nodes": 5,
+          "linear_extension_count": 120
+        }
+      ]
     }
   },
   "lane": "round25_networks",
   "open_frontier": {
     "items": [
       "General exact asynchronous capacity law without a common-source cut remains open.",
-      "Full characterization of intrinsic duration/geometry under arbitrary coarse-graining requires explicit primitive/refinement/resource structure; only exact commutation/refinement/charging results are claimed here.",
-      "Scalable synthesis/obstruction families for independently advancing networks remain open frontiers."
+      "Intrinsic duration (height) and shortest-path distance are poset invariants; simultaneity requires declared foliation; no universal physical-spacetime geometry claim.",
+      "Scalable order-channel family k! and charged alphabet verified; general intrinsic geometry under arbitrary coarse-graining remains open."
     ],
     "ok": true
   },
@@ -125,8 +235,8 @@
   "prefix": "R25NET-",
   "round": 25,
   "summary": {
-    "check_count": 4,
-    "checks_passed": 4,
+    "check_count": 6,
+    "checks_passed": 6,
     "failed_checks": []
   }
 }

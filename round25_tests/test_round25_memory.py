@@ -15,3 +15,11 @@ def test_constructive_synthesis():
     assert res["checks"]["constructive_synthesis_algorithm"]["ok"]
     row=res["checks"]["constructive_synthesis_algorithm"]["rows"][1]
     assert row["q"]==2 and row["D"]==1 and row["streams_synthesized"]==6 and row["encoder_states"]==4
+
+
+def test_hierarchy_and_suboptimal_families():
+    res=json.loads((LANE/"data/results.json").read_text())
+    assert res["checks"]["finite_prefix_and_state_hierarchy"]["ok"]
+    assert res["checks"]["suboptimal_resource_tradeoffs"]["ok"]
+    fam=res["checks"]["suboptimal_resource_tradeoffs"]["family_rows"]
+    assert any(r["family"]=="first_class_only" and r["q"]==2 and r["D"]==1 and r["streams"]==4 and r["memory_states"]==2 for r in fam)

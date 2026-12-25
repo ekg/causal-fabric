@@ -736,6 +736,44 @@
         }
       ]
     },
+    "finite_prefix_and_state_hierarchy": {
+      "delay_rows": [
+        {
+          "L": 0,
+          "cap": 1,
+          "infinite_periodic_realizable": true,
+          "prefix_finite_realizable": true,
+          "residual_classes": 2,
+          "state_count": 2
+        },
+        {
+          "L": 1,
+          "cap": 2,
+          "infinite_periodic_realizable": true,
+          "prefix_finite_realizable": true,
+          "residual_classes": 4,
+          "state_count": 4
+        },
+        {
+          "L": 2,
+          "cap": 3,
+          "infinite_periodic_realizable": true,
+          "prefix_finite_realizable": true,
+          "residual_classes": 8,
+          "state_count": 8
+        },
+        {
+          "L": 3,
+          "cap": 4,
+          "infinite_periodic_realizable": true,
+          "prefix_finite_realizable": true,
+          "residual_classes": 16,
+          "state_count": 16
+        }
+      ],
+      "note": "Finite-window signatures are exact on each cap; the shift register also gives a finite-state realization of the infinite periodic stream. Prefix extendibility alone is distinguished from finite-state minimality (state count grows with L).",
+      "ok": true
+    },
     "memory_state_construction_checks": {
       "ok": true,
       "rows": [
@@ -744,10 +782,12 @@
           "distinct_histories": 1,
           "emission_samples_checked": 4,
           "history_length": 0,
-          "note": "Projective encoder stores the last D source pairs: q^(2D) states; every stream output is a function of this state and current source pair.",
+          "note": "Projective encoder state is the last D source pairs; q^(2D) states verified, shift transition and state+current emission match the stream formulas on all samples.",
           "ok": true,
           "q": 2,
           "state_count_formula": 1,
+          "state_emission_ok": true,
+          "state_shift_transition_ok": true,
           "states_used": 1,
           "streams": 3
         },
@@ -756,34 +796,40 @@
           "distinct_histories": 4,
           "emission_samples_checked": 16,
           "history_length": 1,
-          "note": "Projective encoder stores the last D source pairs: q^(2D) states; every stream output is a function of this state and current source pair.",
+          "note": "Projective encoder state is the last D source pairs; q^(2D) states verified, shift transition and state+current emission match the stream formulas on all samples.",
           "ok": true,
           "q": 2,
           "state_count_formula": 4,
+          "state_emission_ok": true,
+          "state_shift_transition_ok": true,
           "states_used": 4,
           "streams": 6
         },
         {
           "D": 2,
           "distinct_histories": 16,
-          "emission_samples_checked": 32,
+          "emission_samples_checked": 64,
           "history_length": 2,
-          "note": "Projective encoder stores the last D source pairs: q^(2D) states; every stream output is a function of this state and current source pair.",
+          "note": "Projective encoder state is the last D source pairs; q^(2D) states verified, shift transition and state+current emission match the stream formulas on all samples.",
           "ok": true,
           "q": 2,
           "state_count_formula": 16,
+          "state_emission_ok": true,
+          "state_shift_transition_ok": true,
           "states_used": 16,
           "streams": 12
         },
         {
           "D": 3,
           "distinct_histories": 64,
-          "emission_samples_checked": 32,
+          "emission_samples_checked": 256,
           "history_length": 3,
-          "note": "Projective encoder stores the last D source pairs: q^(2D) states; every stream output is a function of this state and current source pair.",
+          "note": "Projective encoder state is the last D source pairs; q^(2D) states verified, shift transition and state+current emission match the stream formulas on all samples.",
           "ok": true,
           "q": 2,
           "state_count_formula": 64,
+          "state_emission_ok": true,
+          "state_shift_transition_ok": true,
           "states_used": 64,
           "streams": 24
         },
@@ -792,34 +838,40 @@
           "distinct_histories": 1,
           "emission_samples_checked": 9,
           "history_length": 0,
-          "note": "Projective encoder stores the last D source pairs: q^(2D) states; every stream output is a function of this state and current source pair.",
+          "note": "Projective encoder state is the last D source pairs; q^(2D) states verified, shift transition and state+current emission match the stream formulas on all samples.",
           "ok": true,
           "q": 3,
           "state_count_formula": 1,
+          "state_emission_ok": true,
+          "state_shift_transition_ok": true,
           "states_used": 1,
           "streams": 4
         },
         {
           "D": 1,
           "distinct_histories": 9,
-          "emission_samples_checked": 72,
+          "emission_samples_checked": 81,
           "history_length": 1,
-          "note": "Projective encoder stores the last D source pairs: q^(2D) states; every stream output is a function of this state and current source pair.",
+          "note": "Projective encoder state is the last D source pairs; q^(2D) states verified, shift transition and state+current emission match the stream formulas on all samples.",
           "ok": true,
           "q": 3,
           "state_count_formula": 9,
+          "state_emission_ok": true,
+          "state_shift_transition_ok": true,
           "states_used": 9,
           "streams": 12
         },
         {
           "D": 2,
           "distinct_histories": 81,
-          "emission_samples_checked": 72,
+          "emission_samples_checked": 729,
           "history_length": 2,
-          "note": "Projective encoder stores the last D source pairs: q^(2D) states; every stream output is a function of this state and current source pair.",
+          "note": "Projective encoder state is the last D source pairs; q^(2D) states verified, shift transition and state+current emission match the stream formulas on all samples.",
           "ok": true,
           "q": 3,
           "state_count_formula": 81,
+          "state_emission_ok": true,
+          "state_shift_transition_ok": true,
           "states_used": 81,
           "streams": 36
         }
@@ -1074,6 +1126,103 @@
           "uniform_fibers": true
         }
       ]
+    },
+    "suboptimal_resource_tradeoffs": {
+      "delay_capacity_rows": [
+        {
+          "D": 0,
+          "max_M": 3,
+          "memory_bits_at_equality": 0,
+          "memory_states_at_equality": 1,
+          "q": 2
+        },
+        {
+          "D": 1,
+          "max_M": 6,
+          "memory_bits_at_equality": 2,
+          "memory_states_at_equality": 4,
+          "q": 2
+        },
+        {
+          "D": 2,
+          "max_M": 12,
+          "memory_bits_at_equality": 4,
+          "memory_states_at_equality": 16,
+          "q": 2
+        },
+        {
+          "D": 3,
+          "max_M": 24,
+          "memory_bits_at_equality": 6,
+          "memory_states_at_equality": 64,
+          "q": 2
+        },
+        {
+          "D": 4,
+          "max_M": 48,
+          "memory_bits_at_equality": 8,
+          "memory_states_at_equality": 256,
+          "q": 2
+        }
+      ],
+      "family_rows": [
+        {
+          "D": 1,
+          "common_vs_private": "per-stream B history q^D; common buffer q^D",
+          "decoder_window_bound": 16,
+          "family": "first_class_only",
+          "memory_states": 2,
+          "q": 2,
+          "streams": 4
+        },
+        {
+          "D": 1,
+          "common_vs_private": "per-stream A history q^D; common buffer q^D",
+          "decoder_window_bound": 16,
+          "family": "second_class_only",
+          "memory_states": 2,
+          "q": 2,
+          "streams": 2
+        },
+        {
+          "D": 1,
+          "common_vs_private": "common A,B history q^(2D); decoder window q^(4D+2)",
+          "decoder_window_bound": 64,
+          "family": "full_projective",
+          "memory_states": 4,
+          "q": 2,
+          "streams": 6
+        },
+        {
+          "D": 1,
+          "common_vs_private": "per-stream B history q^D; common buffer q^D",
+          "decoder_window_bound": 81,
+          "family": "first_class_only",
+          "memory_states": 3,
+          "q": 3,
+          "streams": 9
+        },
+        {
+          "D": 1,
+          "common_vs_private": "per-stream A history q^D; common buffer q^D",
+          "decoder_window_bound": 81,
+          "family": "second_class_only",
+          "memory_states": 3,
+          "q": 3,
+          "streams": 3
+        },
+        {
+          "D": 1,
+          "common_vs_private": "common A,B history q^(2D); decoder window q^(4D+2)",
+          "decoder_window_bound": 729,
+          "family": "full_projective",
+          "memory_states": 9,
+          "q": 3,
+          "streams": 12
+        }
+      ],
+      "note": "Exact construction families below full capacity: first-class q^(D+1) streams on q^D B-history states; second-class q^D streams on q^D A-history states; full family q^(2D) states and q^(4D+2) decoder window. General suboptimal optimization remains open.",
+      "ok": true
     }
   },
   "lane": "round25_memory",
@@ -1081,8 +1230,8 @@
   "prefix": "R25MEM-",
   "round": 25,
   "summary": {
-    "check_count": 7,
-    "checks_passed": 7,
+    "check_count": 9,
+    "checks_passed": 9,
     "failed_checks": []
   }
 }

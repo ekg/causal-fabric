@@ -7,3 +7,12 @@ capacity from saturation equality and history-state injection; construction
 attains `q^(2D)`, giving `S_min=q^(2D)` and `M=(q+1)sqrt(S_min)`.  D=1 note
 error corrected by erratum.  Cadence operational trace refinement delivered;
 general asynchronous capacity and suboptimal resource region preserved as open.
+
+
+Updated audit remediation: all-D Lean general memory lower bound added in
+`CausalOperationalGeneral.lean` (from exact-one collision + output surjectivity),
+first-class/second-class resource families and finite-prefix hierarchy checks
+added, network intrinsic duration/distance/simultaneity and scalable k! order
+channel family added, new Shannon 1948 primary web retrieval plus DOI/version
+fields, requirement status matrix R25REQ-01..12, and non-vacuous Cadence
+clock-field/channel checks. Open/qualified rows are retained honestly.

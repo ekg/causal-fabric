@@ -14,8 +14,7 @@ Delivered five research experiment lanes and one adversarial audit lane:
   causal-cut calibration.
 - `round25_cadence_refinement`: actual Cadence step/run mirror and finite
   trace-to-event refinement; two-node message flow chain.
-- `round25_sources`: 18 content-validated primary files rechecked and 8-row
-  conservative Round-25 novelty matrix.
+- `round25_sources`: 19 content-validated primary files (including newly fetched Shannon 1948 PDF with DOI/version) and 8-row conservative Round-25 novelty matrix with URLs/theorem labels.
 - `round25_adversarial_audit`: baseline/manifests, independent recomputations,
   claim/evidence/source scope, manuscript hygiene and discrepancy ledger.
 
@@ -30,9 +29,10 @@ No priority, physical-spacetime, biological or agency claim is made.
 `REPRO_JOBS=16 bash tools/reproduce.sh --quick` passes with zero failures
 (4,784 pytest tests across 422 files); old Mathlib-free checker 180 probes PASS;
 Round-24 checkers/manifests PASS; Round-25 `check_all`, `verify_manifests`
-(44 hashes) and Lean checker (3 modules, 15 public theorems, 5 statement-token
+(44 hashes) and Lean checker (4 modules, 20 public theorems, 6 statement-token
 correspondences, allowed axioms only) PASS. The separate Round-25 claim ledger
-has 27 rows (24 experiment claims + 3 Lean metadata claims); root `claims.tsv`
+has 44 rows including 12 explicit requirement-status rows (R25REQ-01..12); all
+Lean metadata and experiment claims are included; root `claims.tsv`
 remains byte-identical to `e45ff97` (5,655 rows). Only test-runner discovery
 tooling (`tools/run_tests_parallel.py`) differs from the baseline; no historical
 Round 1-24 artifact is modified.

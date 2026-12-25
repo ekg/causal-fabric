@@ -1,11 +1,10 @@
 # Round-25 primary-source ledger and conservative novelty matrix
 
-The Round-25 source ledger reuses and revalidates the 18 primary records
-committed in Round 24 (17 fetched PDF/HTML files and the pinned cadence-lean
-SYNTHESIS snapshot), checking file hashes, normalized quote hashes/substrings
-and title-token content.  Eight Round-25 novelty rows record conservative
-search-bounded assessments of the memory theorem, saturation equality,
-D=1 erratum, Cadence operational refinement, general causal networks,
-observable-channel charging, decoder endpoint calibration and the open
-suboptimal resource region.  No priority claim is made; theorem-level novelty
-search remains bounded.
+The ledger contains 19 primary records: 18 inherited Round-24 primary PDF/HTML
+and Cadence snapshot records revalidated by file SHA-256, quote hash/substring
+and title-token content checks, plus the newly retrieved primary Shannon 1948
+PDF (`sources/round25/shannon_1948.pdf`, DOI 10.1002/j.1538-7305.1948.tb01338.x).
+All records carry explicit URL, version/identifier, theorem labels/caveats and
+DOI where assigned. The 8-row Round-25 novelty matrix includes URLs and
+theorem-label fields with conservative verdicts and contrary evidence; no
+priority claim is made.

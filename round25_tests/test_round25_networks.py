@@ -7,3 +7,11 @@ def test_network_checks():
  assert res['checks']['commutation_refinement_invariance']['ok']
  assert res['checks']['observable_channel_accounting']['ok']
  assert res['checks']['no_common_source_network']['ok']
+
+
+def test_geometry_and_scalable_order():
+    res=json.loads((LANE/"data/results.json").read_text())
+    assert res["checks"]["intrinsic_geometry_and_duration"]["ok"]
+    assert res["checks"]["scalable_order_channel_family"]["ok"]
+    row=res["checks"]["intrinsic_geometry_and_duration"]["rows"]
+    assert row["height"]==3 and row["shortest_distance_0_3"]==2 and not row["layering_invariance"]

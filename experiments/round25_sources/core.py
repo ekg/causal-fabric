@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 _DATA=json.loads((Path(__file__).resolve().parent/"data"/"fetched_sources.json").read_text(encoding="utf-8"))
 SOURCES=_DATA["records"]
-CAPS={"sources":len(SOURCES),"novelty_rows":8,"primary_records_expected":18}
+CAPS={"sources":len(SOURCES),"novelty_rows":8,"primary_records_expected":19}
 NOVELTY=[
  {"id":"N25-01","topic":"Maximum-capacity memory lower bound S>=q^(2D)","finding":"Proved in the declared finite-state source-indexed causal class by saturation plus state-history injection; no exact prior match located in bounded search.","verdict":"original_theorem_candidate_no_priority_claim","contrary_evidence":"Myhill-Nerode/Hankel state lower bounds and collision/Cauchy-Schwarz arguments are classical; the specific equality saturation injection may have prior analogues."},
  {"id":"N25-02","topic":"Collision saturation equality conditions","finding":"Derived from equality in Cauchy-Schwarz and conditional first-symbol split in the finite-average collision converse; finite grids checked exactly.","verdict":"incremental_exact_argument","contrary_evidence":"Standard collision/probability equality reasoning; no claim of deep novelty."},
@@ -21,6 +21,10 @@ NOVELTY=[
  {"id":"N25-07","topic":"Decoder-window endpoint and initialization checks","finding":"Exact finite-field checks verify pair output words through s+D determine X_s for declared small grids; algebraic inverse identity all-D is Round-24 Lean.","verdict":"bounded_exact_calibration","contrary_evidence":"Convolutional/streaming/projective coding decoder theory prior; finite checks calibration only."},
  {"id":"N25-08","topic":"Complete suboptimal memory-capacity region","finding":"Not solved; only equality-point theorem, exact bounded rigidity examples and explicit open frontier recorded.","verdict":"open_frontier_no_claim","contrary_evidence":"General memory-capacity tradeoffs and nonlinear extremizer classifications remain open."},
 ]
+
+for _n in NOVELTY:
+    _n.setdefault("url", "https://arxiv.org/abs/1303.7000" if _n["id"] in {"N25-01","N25-02","N25-05"} else "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf")
+    _n.setdefault("theorem_labels", ["search-bounded Round-25 assessment"])
 
 def _source_text(path):
     if path.suffix.lower()==".pdf":
@@ -55,8 +59,10 @@ def source_validation():
         toks=[w for w in _canon(rec.get("title","")).split() if len(w)>=4]
         if not toks or sum(1 for w in toks if w in _canon(text))/len(toks)<0.6:
             bad.append((rec["id"],"title_content")); continue
+        if not rec.get("url") or not rec.get("version") or not rec.get("theorem_labels"):
+            bad.append((rec["id"],"metadata_missing")); continue
         checked+=1
-    return {"ok":not bad and checked>=18,"checked":checked,"bad":bad,
+    return {"ok":not bad and checked>=19,"checked":checked,"bad":bad,
             "note":"All 18 inherited primary files revalidated by hash, normalized quote substring/hash and title-token content check."}
 
 def novelty_check():

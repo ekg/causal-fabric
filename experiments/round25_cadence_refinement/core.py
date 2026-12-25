@@ -90,10 +90,12 @@ def operational_trace_refinement():
         and all(events[i]["post_n"]==i+1 for i in range(len(events)))
         and all((i,j) in reach for i in range(len(events)) for j in range(i+1,len(events)))
         and term_seen==term and term is not None)
-    return {"ok":ok,"passes":passes,"events":len(events),"terminal":term,"final_state":final,
-            "pass_counts":pass_counts,"derived_pre_n":derived_n,
-            "causal_reach_size":len(reach),
-            "note":"The mirrored Cadence step/run trace is refined into a finite causal event structure whose local pass chain derives pass indices; no time field is present. Step equations match the pinned source."}
+    event_fields=sorted(events[0].keys()) if events else []
+    no_clock=all("time" not in k.lower() and "clock" not in k.lower() for k in event_fields)
+    return {"ok":ok and no_clock,"passes":passes,"events":len(events),"terminal":term,"final_state":final,
+            "pass_counts":pass_counts,"derived_pre_n":derived_n,"event_fields":event_fields,
+            "no_time_or_clock_field":no_clock,"causal_reach_size":len(reach),
+            "note":"The mirrored Cadence step/run trace is refined into a finite causal event structure whose local pass chain derives pass indices; no time or clock field is present. Step equations match the pinned source."}
 
 def two_node_flow_refinement():
     # Two-node safety fragment: send event locally precedes recv via a MessageFlow edge.

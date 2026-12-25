@@ -1,85 +1,85 @@
 {
-  "check_count": 36,
-  "check_failures": 0,
-  "claim_count": 20,
-  "claim_file": "claims.tsv",
-  "command": "python3 -m experiments.round16_spec_adv.run_all",
-  "evidence_type": "exact integer/Fraction/GF(2)/F_p/formal-radical arithmetic, independent re-derivation and SHA-256 over deterministic ASCII; read-only parsing of sibling JSON/TSV/Markdown/Lean as data only; no sibling-lane imports; no floating point, RNG or wall clock",
-  "failed_checks": [],
-  "lane": "round16_spec_adv",
-  "missing_source_files": [],
-  "owner": "round16-spec-adv",
-  "parameters": {
-    "audited_experimental_lanes": [
-      "round16_tensor_foundations",
-      "round16_euclidean_chart",
-      "round16_arithmetic_geom",
-      "round16_ca_lab",
-      "round16_invariants",
-      "round16_inverse",
-      "round16_separations",
-      "round16_competitive_discovery"
+ "check_count": 36,
+ "check_failures": 0,
+ "claim_count": 20,
+ "claim_file": "claims.tsv",
+ "command": "python3 -m experiments.round16_spec_adv.run_all",
+ "evidence_type": "exact integer/Fraction/GF(2)/F_p/formal-radical arithmetic, independent re-derivation and SHA-256 over deterministic ASCII; read-only parsing of sibling JSON/TSV/Markdown/Lean as data only; no sibling-lane imports; no floating point, RNG or wall clock",
+ "failed_checks": [],
+ "lane": "round16_spec_adv",
+ "missing_source_files": [],
+ "owner": "round16-spec-adv",
+ "parameters": {
+  "audited_experimental_lanes": [
+   "round16_tensor_foundations",
+   "round16_euclidean_chart",
+   "round16_arithmetic_geom",
+   "round16_ca_lab",
+   "round16_invariants",
+   "round16_inverse",
+   "round16_separations",
+   "round16_competitive_discovery"
+  ],
+  "audited_lanes": [
+   "round16_tensor_foundations",
+   "round16_euclidean_chart",
+   "round16_arithmetic_geom",
+   "round16_ca_lab",
+   "round16_invariants",
+   "round16_inverse",
+   "round16_separations",
+   "round16_competitive_discovery",
+   "lean_tensor_geometry",
+   "source_audit"
+  ],
+  "caps": {
+   "adelic_lambda_max": 4,
+   "audit_read_only": true,
+   "ca_linear_formula_caps": {
+    "N": [
+     3,
+     4
     ],
-    "audited_lanes": [
-      "round16_tensor_foundations",
-      "round16_euclidean_chart",
-      "round16_arithmetic_geom",
-      "round16_ca_lab",
-      "round16_invariants",
-      "round16_inverse",
-      "round16_separations",
-      "round16_competitive_discovery",
-      "lean_tensor_geometry",
-      "source_audit"
-    ],
-    "caps": {
-      "adelic_lambda_max": 4,
-      "audit_read_only": true,
-      "ca_linear_formula_caps": {
-        "N": [
-          3,
-          4
-        ],
-        "T": [
-          1,
-          2
-        ]
-      },
-      "code_enumeration_n": [
-        4,
-        5,
-        6
-      ],
-      "ecasnf_independent_batch": "ring N=3 t=1 all 256 rules x 31 cuts",
-      "fourier_abs_cos_n_max": 16,
-      "no_floating_point": true,
-      "no_rng": true,
-      "no_sibling_code_imports": true,
-      "quadratic_rank_primes": [
-        2,
-        3,
-        5,
-        7,
-        11
-      ]
-    },
-    "contract_violation_count": 0,
-    "convention_concept_rows": 14,
-    "hygiene_deviation_count": 4,
-    "reconciliation_items": 19,
-    "verdict_ledger_count": 50
+    "T": [
+     1,
+     2
+    ]
+   },
+   "code_enumeration_n": [
+    4,
+    5,
+    6
+   ],
+   "ecasnf_independent_batch": "ring N=3 t=1 all 256 rules x 31 cuts",
+   "fourier_abs_cos_n_max": 16,
+   "no_floating_point": true,
+   "no_rng": true,
+   "no_sibling_code_imports": true,
+   "quadratic_rank_primes": [
+    2,
+    3,
+    5,
+    7,
+    11
+   ]
   },
-  "results_bytes": 130858,
-  "results_file": "data/results.json",
-  "results_sha256": "4b7c45e5cc10701958f99bd5bb792df8658d44154d83da28c1a8f7e3f8064535",
-  "round": 16,
-  "source_sha256": {
-    "experiments/round16_spec_adv/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "experiments/round16_spec_adv/claims.tsv": "981c41bc16a2540b7b3f17d78964c576e56a699e1feff0b76bfe96f66eb38398",
-    "experiments/round16_spec_adv/core.py": "d65d65f2de4efd5e0ec1633985eb65efcaaf9a7c49d1e39bf3b8ad348d9003a2",
-    "experiments/round16_spec_adv/notes.md": "1f51c7dc402a1f3d593673b573bed480496b98df341e11541f468268f28a071e",
-    "experiments/round16_spec_adv/run_all.py": "28ebb299bbf31f50b706eb3c572a758885a7cd588fd3f6a1aa6517fad6075b07",
-    "tests/test_round16_spec_adv.py": "f5933808db55372e9c3177d065ebb51f8879df9e9689e9a07d787873fd2bf3ec"
-  },
-  "test_command": "python3 -m pytest -q tests/test_round16_spec_adv.py"
+  "contract_violation_count": 0,
+  "convention_concept_rows": 14,
+  "hygiene_deviation_count": 4,
+  "reconciliation_items": 19,
+  "verdict_ledger_count": 50
+ },
+ "results_bytes": 130858,
+ "results_file": "data/results.json",
+ "results_sha256": "73cb7aac9cf2c501c2c46893dddf9ea7ab27f47b6998f54f46ff1bae134a4c91",
+ "round": 16,
+ "source_sha256": {
+  "experiments/round16_spec_adv/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "experiments/round16_spec_adv/claims.tsv": "981c41bc16a2540b7b3f17d78964c576e56a699e1feff0b76bfe96f66eb38398",
+  "experiments/round16_spec_adv/core.py": "d65d65f2de4efd5e0ec1633985eb65efcaaf9a7c49d1e39bf3b8ad348d9003a2",
+  "experiments/round16_spec_adv/notes.md": "1f51c7dc402a1f3d593673b573bed480496b98df341e11541f468268f28a071e",
+  "experiments/round16_spec_adv/run_all.py": "28ebb299bbf31f50b706eb3c572a758885a7cd588fd3f6a1aa6517fad6075b07",
+  "tests/test_round16_spec_adv.py": "f5933808db55372e9c3177d065ebb51f8879df9e9689e9a07d787873fd2bf3ec"
+ },
+ "test_command": "python3 -m pytest -q tests/test_round16_spec_adv.py"
 }

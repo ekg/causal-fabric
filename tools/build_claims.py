@@ -824,9 +824,23 @@ LEDGERS = [
     "experiments/round23_sources/claims.tsv",
     "experiments/round23_solvers/claims.tsv",
     "experiments/round23_adversarial_audit/claims.tsv",
-    "proofs/lean_mathlib/necessary_organization_mathlib/claims_round24.tsv",
 ]
 
+ROUND24_LANE_LEDGERS = [
+    "experiments/round24_reconcile/claims.tsv",
+    "experiments/round24_foundations/claims.tsv",
+    "experiments/round24_flagship/claims.tsv",
+    "experiments/round24_graphs/claims.tsv",
+    "experiments/round24_higher_order/claims.tsv",
+    "experiments/round24_memory_rigidity/claims.tsv",
+    "experiments/round24_spatial_geometry/claims.tsv",
+    "experiments/round24_regularization_deadlines/claims.tsv",
+    "experiments/round24_cadence_bridge/claims.tsv",
+    "experiments/round24_nonshannon/claims.tsv",
+    "experiments/round24_causal_lab/claims.tsv",
+    "experiments/round24_sources/claims.tsv",
+    "experiments/round24_adversarial_audit/claims.tsv",
+]
 ROUND23_LANE_LEDGERS = [
     "experiments/round23_foundations/claims.tsv",
     "experiments/round23_characterization/claims.tsv",
@@ -836,8 +850,8 @@ ROUND23_LANE_LEDGERS = [
     "experiments/round23_sources/claims.tsv",
     "experiments/round23_solvers/claims.tsv",
     "experiments/round23_adversarial_audit/claims.tsv",
-    "proofs/lean_mathlib/necessary_organization_mathlib/claims_round24.tsv",
 ]
+LEDGERS = LEDGERS + ["proofs/lean_mathlib/necessary_organization_mathlib/claims_round24.tsv"] + ROUND24_LANE_LEDGERS
 
 
 def canonical_status(raw: str) -> str:
@@ -925,6 +939,20 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(r23_rows)
     print(f"wrote {out23} with {len(r23_rows)} claims")
+    r24_rows: list[dict[str, str]] = []
+    for rel in ROUND24_LANE_LEDGERS:
+        path = ROOT / rel
+        with path.open(newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f, delimiter="\t")
+            if reader.fieldnames != COLUMNS:
+                raise SystemExit(f"bad header in {rel}: {reader.fieldnames}")
+            for row in reader:
+                r24_rows.append({col: (row.get(col) or "").strip() for col in COLUMNS})
+    out24 = ROOT / "claims_round24.tsv"
+    with out24.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=COLUMNS, delimiter="\t", lineterminator="\n")
+        writer.writeheader(); writer.writerows(r24_rows)
+    print(f"wrote {out24} with {len(r24_rows)} claims")
     for rel in missing:
         print(f"missing ledger (skipped): {rel}")
 

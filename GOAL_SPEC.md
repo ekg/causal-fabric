@@ -332,3 +332,5 @@ manifest verification including Round23. Open: general observation-demand
 classification, exact 11-message C_infty, arbitrary alphabets/capacities,
 overlapping observations, full non-Shannon/copy-lemma hierarchy, and preserved
 Rounds 1–22 fronts. No priority/completed-theory claim.
+
+**Round-24 extension:** endogenous event/Cadence semantics,  prime-power exact/all-q upper, weighted fractional graph obstruction and KG(6,2) separation, higher-order converse/non-sharpness, memory bounds, spatial/Rule-150 checks, deadline regularization, verified 13/5 binary code and conditional 759/298 dual algebra; 13 lanes, 9 Causal Lean modules, claims 5,734 preserving 5,655 historical rows; full quick PASS; open frontiers explicit.

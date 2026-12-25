@@ -278,6 +278,7 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
             reader = csv.DictReader(f, delimiter="\t")
             fieldnames = reader.fieldnames
             rows = list(reader)
+        errs: list[str] = []
         if CLAIMS_ROUND24.exists():
             with CLAIMS_ROUND24.open(newline="", encoding="utf-8") as f:
                 r2 = csv.DictReader(f, delimiter="\t")

@@ -2,7 +2,7 @@
 import hashlib,importlib,json,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-LANES=['round25_reconcile','round25_memory','round25_networks','round25_cadence_refinement','round25_sources','round25_adversarial_audit']
+LANES=['round25_reconcile','round25_memory','round25_networks','round25_cadence_refinement','round25_crossdomain','round25_sources','round25_adversarial_audit']
 def _run(args):
  r=subprocess.run([sys.executable,*args],cwd=str(ROOT),capture_output=True,text=True)
  assert r.returncode==0,(args,r.stdout[-1500:],r.stderr[-1500:])

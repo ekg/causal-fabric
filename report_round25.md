@@ -3,7 +3,7 @@
 Starting baseline: clean approved Round-24 commit `e45ff97`, cadence-lean
 snapshot `1c12b0aac19ad75ce3cd03a8bea42ab77ff62640`.
 
-Delivered five research experiment lanes and one adversarial audit lane:
+Delivered six research experiment lanes and one adversarial audit lane:
 - `round25_reconcile`: baseline/history preservation, Cadence hashes/source
   alignment, D=1 errata (second class has all q constants b in F_q).
 - `round25_memory`: saturation equality checks, finite-state construction and
@@ -12,23 +12,27 @@ Delivered five research experiment lanes and one adversarial audit lane:
 - `round25_networks`: commutation/refinement invariance, observable channel
   charging (hidden order bit), no-common-source network example and conditional
   causal-cut calibration.
-- `round25_cadence_refinement`: vendored actual Cadence core modules (Basic, Bound, Chain, Recursion, Interrogation, Falsify, Spec.BoundDynamics, Network.TwoNode) compiled in-project; kernel-checked bridge from actual step/run, Node.commit and Schedule consumption to event/cut/frontier, commitment and residual semantics; finite trace-to-event checks.
-- `round25_sources`: 21 content-validated primary files (including newly fetched Shannon 1948 PDF and two Myhill-Nerode lecture-note PDFs with URLs/versions) and 8-row conservative Round-25 novelty matrix with URLs/theorem labels.
+- `round25_cadence_refinement`: vendored actual Cadence core modules (Basic, Bound, Chain, Recursion, Interrogation, Falsify, Spec.BoundDynamics, Network.TwoNode) compiled in-project; kernel-checked bridge from actual step/run, Node.commit and Schedule consumption to event/cut/frontier, commitment, residual and send-before-receive payload semantics; finite trace-to-event checks.
+- `round25_crossdomain`: exact linear-matroid rank connection, orthogonal-array tensor flattening ranks, distributed cut communication bound, causal regulation state lower bound, universal resource tradeoffs and symmetry-reduced partition search.
+- `round25_sources`: 26 content-validated primary records (including newly fetched Shannon 1948, two Myhill-Nerode notes, matroid notes, Latin-square/OA notes, tensor-rank survey, distributed functional-compression paper and delayed causal state-estimation paper) and 13-row conservative Round-25 novelty matrix with URLs/theorem labels/support scope.
 - `round25_adversarial_audit`: baseline/manifests, independent recomputations,
   claim/evidence/source scope, manuscript hygiene and discrepancy ledger.
 
-Open frontiers are explicit: time-varying Lean operational structure, separate Lake-package Cadence dependency and non-vendored Cadence network modules,
-suboptimal capacity-memory region, higher-D rigidity/stability, general
-asynchronous capacity without common-source cut and full intrinsic geometry.
+Open research directions are explicit: arbitrary nonlinear encoder
+classification beyond the declared projective class/grids, infinite-trace
+liveness/fairness, a separate Lake-package Cadence dependency and non-vendored
+Cadence network modules, and broader cross-domain/asymptotic questions.  The
+declared resource-region, network cut-residual, charged-observation, geometry,
+time-varying Lean and cross-domain deliverables are developed and checked.
 No priority, physical-spacetime, biological or agency claim is made.
 
 
 ## Verification snapshot
 
 `REPRO_JOBS=16 bash tools/reproduce.sh --quick` passes with zero failures
-(4,787 pytest tests across 422 files); old Mathlib-free checker 180 probes PASS;
+(4,788 pytest tests across 423 files); old Mathlib-free checker 180 probes PASS;
 Round-24 checkers/manifests PASS; Round-25 `check_all`, `verify_manifests`
-(52 hashes) and Lean checker (5 modules, 116 public declarations, 17 statement-token
+(59 hashes) and Lean checker (7 modules, 131 public declarations, 24 statement-token
 correspondences, vendored actual Cadence modules compiled, allowed axioms only) PASS. The separate Round-25 claim ledger
 includes explicit requirement-status rows R25REQ-01..12; all
 Lean metadata and experiment claims are included; root `claims.tsv`

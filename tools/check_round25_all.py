@@ -4,8 +4,8 @@ import argparse,csv,hashlib,json,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 BASE='e45ff97f39b4ff9ec834b7b3e86499b1cf9c1bc4'
-LANES=['round25_reconcile','round25_memory','round25_networks','round25_cadence_refinement','round25_sources','round25_adversarial_audit']
-MODS=['CausalOperational','CausalOperationalGeneral','CausalOperationalCollision','CausalCadenceOperational','CausalNetworkTrace']
+LANES=['round25_reconcile','round25_memory','round25_networks','round25_cadence_refinement','round25_crossdomain','round25_sources','round25_adversarial_audit']
+MODS=['CausalOperational','CausalOperationalGeneral','CausalOperationalCollision','CausalTimeVarying','CausalCadenceOperational','CausalNetworkTrace','CausalNetworkTradeoff']
 def sh(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def check():
  errs=[]; total_hashes=0; total_claims=0

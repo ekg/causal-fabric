@@ -5,8 +5,9 @@ is separate (`experiments/round25_*`, `round25_tests/`, `claims_round25.tsv`,
 Round-25 manuscripts).  Key result: memory lower bound `S>=q^(2D)` at maximum
 capacity from saturation equality and history-state injection; construction
 attains `q^(2D)`, giving `S_min=q^(2D)` and `M=(q+1)sqrt(S_min)`.  D=1 note
-error corrected by erratum.  Cadence operational trace refinement delivered;
-general asynchronous capacity and suboptimal resource region preserved as open.
+error corrected by erratum.  Cadence operational trace refinement delivered; general asynchronous capacity
+and suboptimal resource region were initially open and are resolved for the
+declared scopes in wave 10 (see below).
 
 
 Updated audit remediation: all-D Lean general memory lower bound and operational pair-decoder semantics added in
@@ -15,12 +16,15 @@ first-class/second-class resource families and finite-prefix hierarchy checks
 added, network intrinsic duration/distance/simultaneity and scalable k! order
 channel family added, new Shannon 1948 primary web retrieval plus DOI/version
 fields, requirement status matrix R25REQ-01..12, and non-vacuous Cadence
-clock-field/channel checks. Open/qualified rows are retained honestly.
+clock-field/channel checks. Historical open rows were retained during earlier waves; current status is
+recorded in `experiments/round25_adversarial_audit/claims.tsv` and wave 10 below.
 
 Cadence bridge further extended in wave 5: CausalEvent prefix cuts/frontiers, CausalCommitment contract chain and residual equivalence laws kernel-checked in CausalCadenceOperational, with run/passEvents correspondence and non-vacuous Python cut/residual checks.
 
 Source ledger expanded to 21 records with two additional fetched Myhill-Nerode lecture-note PDFs; cut-residual characterization and Lean state-injectivity theorem added.
 
-End-to-end Lean collision/saturation/decoder/memory theorem added in CausalOperationalCollision.lean (103 total declarations across 5 Round-25 modules); time-homogeneous fixed step/out model is formalized, time-varying remains qualified. Report counts corrected to 21 primary sources and 5 modules/103 declarations.
+[Historical wave 7; superseded] End-to-end Lean collision/saturation/decoder/memory theorem added in CausalOperationalCollision.lean (then 103 declarations/5 modules); time-varying then qualified. Report counts corrected at that time to 21 primary sources and 5 modules/103 declarations.
 
-Round-25 wave 8: vendored and compiled eight actual Cadence core Lean modules, added direct kernel bridge theorems for Cadence.step/run, Node.commit/Schedule message consumption, CausalEvent cuts/frontiers, CommitmentContract chains and residual equivalence; theorem count 116, statement correspondences 17, manifest hashes 52. Time-varying Lean structure remains qualified.
+[Historical wave 8; superseded] Vendored and compiled eight actual Cadence core Lean modules, added direct kernel bridge theorems; then 116 declarations, 17 statement correspondences, 52 manifest hashes. Time-varying then qualified.
+
+Round-25 wave 10: completed projective subfamily Pareto region, equality state-rigidity, private/local memory, scalable GF synthesis, nonlinear/time-varying labs, general geometry/charged observation/cut-residual network theory, crossdomain matroid/tensor/distributed/regulation/universal tradeoffs, phased time-varying Lean and actual Cadence send-before-receive payload partial-order theorem; 7 Lean modules, 131 declarations, 24 statement correspondences; 26 primary sources and 13-row novelty matrix.

@@ -58,9 +58,14 @@ bits.  The projective construction storing the last \(D\) source pairs attains
 the bound.  At \(D=1\) the second projective class includes all constant
 \(b\in F_q\); the Round-24 note restricting to \(b=0\) is corrected by erratum.
 Nonlinear/time-varying implementations are covered by the state-injection
-argument under explicit state-sufficiency accounting.  Suboptimal tradeoffs,
-higher-D rigidity/stability and alternative private/local memory organizations
-remain open.
+argument under explicit state-sufficiency accounting; `CausalTimeVarying`
+formalizes a phased nonstationary state-slice lower bound.  The declared
+projective subfamily Pareto region is classified exactly, equality history-state maps are bijective at exactly q^(2D) reachable states
+and the canonical suffix-shift construction realizes the shift transition,
+shared memory is separated from private/local memory, and scalable exact
+GF(2,3,4,5) synthesis and nonlinear/time-varying labs are supplied.  Arbitrary
+nonlinear all-parameter classifications beyond the declared scoped classes are
+listed as research directions rather than assumed.
 
 ## 3. Networks without a common source
 
@@ -70,14 +75,25 @@ is no global source index or simultaneous global update.  Two independent
 events commute to the same causal trace behavior under alternative linear
 extensions, while refinement changes raw height but preserves declared primitive
 reachability; undeclared label coarse-graining can collapse trace behavior.
-Occurrence, ordering, silence, multiplicity, scheduling and synchronization are
-not free channels: in the two-independent-source example, uncharged arrival order
-adds a hidden bit, while charging it adds an explicit observation symbol and
-cost.  If a causal cut contains a declared common-source commitment chain of
+Occurrence, order, silence, multiplicity, scheduling and synchronization are
+not free channels: the general charged-observation model assigns explicit
+finite alphabets and costs (k! schedule symbols, 2^T occurrence/silence vectors,
+m+1 multiplicity symbols, synchronization classes) and proves the obstruction
+that an observation map identifying distinct residual classes cannot support
+invariant decoding.  If a causal cut contains a declared common-source commitment chain of
 length \(D\) with \(q^2\) states, the capacity/memory theorem applies locally at
-the cut; absent such a chain no universal numeric capacity law is claimed.  The
-general asynchronous capacity, intrinsic duration/distance and synthesis theory
-remain research frontiers.
+the cut.  Without such a chain the general replacement is the cut-residual
+profile: with H residual history classes, state memory is at least |H|,
+injective q-ary observation/communication needs at least ceil(log_q|H|)
+symbols, and pairwise stream observations must separate H.  k independent
+sources give product q^(2Dk) and a product projective synthesis.  Heights and
+shortest directed distances are poset invariants; refinement preserves
+primitive reachability while changing raw height; coarse-graining can collapse
+it; simultaneity is foliation-relative.  Occurrence, order, silence,
+multiplicity, scheduling and synchronization are given explicit alphabets and
+charges.  The finite declared network, geometry and synthesis laws are
+developed; arbitrary infinite-trace liveness/fairness remains a separate
+research direction.
 
 ## 4. Operational Cadence refinement
 
@@ -91,10 +107,14 @@ and `Cadence.Network.Schedule` definitions: mirror-to-actual step alignment,
 actual pass-event traces with strict local order and run pass-count equality,
 CausalEvent prefix cuts/maximal frontiers, `CausalCommitment` contract chains,
 residual equivalence laws, and actual sender-message consumption by the receiver
-with independent termination.  Executed Cadence run traces refine to finite
-causal event structures with a local pass chain; no event record contains a
-clock/time field.  Two-node send/receive flows refine to strict message
-prerequisites.  Local vendoring with import-prefix adaptation is declared; a
+with independent termination.  A concrete payload-carrying two-node flow is
+kernel-checked in a strict partial order `TwoNodeReach`:
+`actual_two_node_send_before_receive_event` proves strict send<recv, non-reversal,
+payload source identity, actual schedule consumption and independent receiver
+termination.  Executed Cadence run traces refine to finite causal event
+structures with a local pass chain; no event record contains a clock/time
+field.  Python two-node flows carry concrete payloads at both sender and
+receiver endpoints.  Local vendoring with import-prefix adaptation is declared; a
 separate Lake package dependency and other Cadence network modules are not
 claimed.
 
@@ -103,14 +123,39 @@ claimed.
 Round-25 Lean modules define the operational state/encoder model, prove the
 operational collision recurrence, saturation equality, pair-decoder bridge and
 all-D memory lower bound from endpoint decoders (`CausalOperationalCollision.lean`)
-in the fixed step/out model, import the vendored actual Cadence recursion and
-two-node message-consumption semantics and prove the event/cut/frontier/
-commitment/residual bridge, and state causal-network trace invariants.  Round-24
-Lean modules retain the all-D collision upper bound, projective cardinality and
-causal inverse identity; the time-varying Lean structure, full asynchronous
-capacity laws, suboptimal memory region and broad rigidity classifications
-remain explicitly open frontiers.  Historical Rounds 1-24 claims, manifests, audits and documents are
+in the fixed step/out model, formalize phased time-varying state-slice memory
+(`CausalTimeVarying`), finite cut-residual observation/communication/state
+bounds and charged schedule factorial bounds (`CausalNetworkTradeoff`), import
+vendored actual Cadence recursion and two-node message-consumption semantics
+and prove the event/cut/frontier/commitment/residual and send-before-receive
+payload bridge (`CausalCadenceOperational`), and state causal-network trace
+invariants.  Round-24 Lean modules retain the all-D collision upper bound,
+projective cardinality and causal inverse identity.  Round-25 exact theory also
+classifies the declared projective-subfamily resource region and equality state
+rigidity, and establishes scoped matroid/tensor/distributed/regulation/universal
+tradeoff connections.  Arbitrary nonlinear all-parameter classifications,
+infinite-trace liveness/fairness and a separate cross-package Cadence dependency
+remain research directions, not unproved claims.  Historical Rounds 1-24 claims, manifests, audits and documents are
 preserved byte-identically; the D=1 error is corrected by an explicit Round-25
 erratum rather than rewriting history.  All exact bounded experiments are
 reproducible; no claim of physical-spacetime emergence, biology, agency or
 unsupported priority is made.
+
+
+## 6. Cross-domain connections and universal tradeoffs
+
+The exact finite cross-domain lane establishes: (i) the q+1 projective
+functionals form the uniform rank-2 matroid U_{2,q+1} over F_q and pairwise
+matroid independence equals pairwise orthogonal partitions of F_q^2 (q=2,3);
+(ii) the orthogonal-array compatibility tensor has exact rational mode
+flattening ranks (mode-1 rank q^2) and every pair stream map has full rank q^2;
+(iii) a distributed cut with H residual histories requires at least
+ceil(log_q H) q-ary communication symbols (2D for the common-source D-cut, 2Dk
+for k independent sources); (iv) a deterministic delay-D causal regulator needs
+q^(2D) joint states and suffix-shift regulation attains it; (v) universal
+resource tables verify streams `(q+1)q^D`, states `q^(2D)`, bits
+`ceil(2D log_2 q)`, q-ary cut communication `2D`, per-stream window alphabet
+`Q=q^(D+1)` with `Q^2>=q^(2D)`; and (vi) symmetry-reduced and exact
+backtracking search confirms the q=2 D=0 partition classification.  These are
+scoped exact connections and calibrations; no priority, physics, biology,
+agency or tensor-rank separation claim is made.

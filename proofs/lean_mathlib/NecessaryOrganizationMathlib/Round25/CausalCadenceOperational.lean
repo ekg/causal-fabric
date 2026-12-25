@@ -595,6 +595,91 @@ theorem actual_two_node_message_consumption_causal
   · simpa using actual_run_passCount_eq_passEvents ndB.env BB ndB.thetaBase
       (s.obs deliver base) BB ⟨0, 0, 0⟩
 
+
+/-! ## Kernel-checked send-before-receive causal event order with payload -/
+
+/-- Causal partial order for two node pass chains plus a single message edge
+from the send event to the receive event.  Local chains are strict and the
+message edge is transitive; no global clock is present. -/
+inductive TwoNodeReach (nS nR p : Nat) : Fin (nS + nR) → Fin (nS + nR) → Prop
+  | localS {a b : Fin (nS + nR)} : a.val < b.val → b.val < nS →
+      TwoNodeReach nS nR p a b
+  | localR {a b : Fin (nS + nR)} : nS ≤ a.val → a.val < b.val →
+      TwoNodeReach nS nR p a b
+  | message (hS : 0 < nS) (hp : p < nR) :
+      TwoNodeReach nS nR p ⟨nS - 1, by omega⟩ ⟨nS + p, by omega⟩
+  | trans {a b c : Fin (nS + nR)} :
+      TwoNodeReach nS nR p a b → TwoNodeReach nS nR p b c →
+      TwoNodeReach nS nR p a c
+
+theorem twoNodeReach_val_lt {nS nR p : Nat} {a b : Fin (nS + nR)}
+    (h : TwoNodeReach nS nR p a b) : a.val < b.val := by
+  induction h with
+  | localS h _ => exact h
+  | localR _ h => exact h
+  | message _ _ => simp; omega
+  | trans _ _ ih1 ih2 => exact Nat.lt_trans ih1 ih2
+
+def twoNodeEventStructure (nS nR p : Nat) (hS : 0 < nS) (hp : p < nR) :
+    CausalEvent.EventStructure where
+  Event := Fin (nS + nR)
+  prec := TwoNodeReach nS nR p
+  irrefl := by
+    intro e h
+    exact Nat.lt_irrefl e.val (twoNodeReach_val_lt h)
+  trans := by
+    intro a b c h1 h2
+    exact TwoNodeReach.trans h1 h2
+
+def twoNodeSendEvent (nS nR : Nat) (hS : 0 < nS) : Fin (nS + nR) :=
+  ⟨nS - 1, by omega⟩
+
+def twoNodeRecvEvent (nS nR p : Nat) (hp : p < nR) : Fin (nS + nR) :=
+  ⟨nS + p, by omega⟩
+
+/-- Direct actual-Cadence message flow into a causal event structure with
+kernel-checked strict send-before-receive order, non-reversal, payload source
+identity, and consumption by the actual schedule. -/
+theorem actual_two_node_send_before_receive_event
+    (ndA ndB : Cadence.Network.Node) (idA : Bool) (BA BB p : Nat)
+    (obsA base : Nat → Cadence.PassObs)
+    (deliver : Cadence.Network.Delivery) (s : Cadence.Network.Schedule)
+    (e620 : Int) (hA1 : 1 ≤ BA) (hA2 : BA ≤ ndA.env.bMax)
+    (hB1 : 1 ≤ BB) (hB2 : BB ≤ ndB.env.bMax)
+    (hsch : s.arrives (p + 1) =
+      some (Cadence.Network.Node.commit ndA idA BA obsA e620 hA1 hA2).msg)
+    (hS : 0 < (actualPassEvents ndA.env BA ndA.thetaBase obsA BA
+      ⟨0, 0, 0⟩).length)
+    (hp : p < (actualPassEvents ndB.env BB ndB.thetaBase
+      (s.obs deliver base) BB ⟨0, 0, 0⟩).length) :
+    let nS := (actualPassEvents ndA.env BA ndA.thetaBase obsA BA
+      ⟨0, 0, 0⟩).length
+    let nR := (actualPassEvents ndB.env BB ndB.thetaBase
+      (s.obs deliver base) BB ⟨0, 0, 0⟩).length
+    let STRUCT := twoNodeEventStructure nS nR p hS hp
+    let sendEv := twoNodeSendEvent nS nR hS
+    let recvEv := twoNodeRecvEvent nS nR p hp
+    STRUCT.prec sendEv recvEv ∧
+      ¬ STRUCT.prec recvEv sendEv ∧
+      (Cadence.Network.Node.commit ndA idA BA obsA e620 hA1 hA2).msg.src = idA ∧
+      s.obs deliver base (p + 1) =
+        deliver (Cadence.Network.Node.commit ndA idA BA obsA e620 hA1 hA2).msg (p + 1) ∧
+      (Cadence.run ndB.env BB ndB.thetaBase (s.obs deliver base) BB
+        ⟨0, 0, 0⟩).2.isSome := by
+  intro nS nR STRUCT sendEv recvEv
+  have hprec : STRUCT.prec sendEv recvEv := by
+    dsimp [STRUCT, sendEv, recvEv, twoNodeEventStructure,
+      twoNodeSendEvent, twoNodeRecvEvent]
+    exact TwoNodeReach.message hS hp
+  refine ⟨hprec, ?_, ?_, ?_, ?_⟩
+  · intro hrev
+    exact Nat.lt_irrefl _ (Nat.lt_trans (twoNodeReach_val_lt hprec)
+      (twoNodeReach_val_lt hrev))
+  · rfl
+  · exact Cadence.Network.Schedule.obs_at s deliver base hsch
+  · exact Cadence.termination_within_bound ndB.env ndB.thetaBase
+      (s.obs deliver base) BB hB1 hB2
+
 end CausalCadenceOperational
 end Round25
 end NecessaryOrganizationMathlib

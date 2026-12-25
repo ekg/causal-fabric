@@ -3,7 +3,7 @@
 import csv
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-LANES=['round25_reconcile','round25_memory','round25_networks','round25_cadence_refinement','round25_sources','round25_adversarial_audit']
+LANES=['round25_reconcile','round25_memory','round25_networks','round25_cadence_refinement','round25_crossdomain','round25_sources','round25_adversarial_audit']
 COLS=['id','claim','status','evidence','source','assumptions','strongest_objection','owner','round']
 def main():
  rows=[]

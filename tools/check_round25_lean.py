@@ -4,7 +4,7 @@ import argparse,csv,json,re,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; PROJ=ROOT/'proofs/lean_mathlib'
 LIB=PROJ/'NecessaryOrganizationMathlib/Round25'; META=PROJ/'round25_metadata'
-EXPECTED=['CausalOperational','CausalOperationalGeneral','CausalOperationalCollision','CausalCadenceOperational','CausalNetworkTrace']
+EXPECTED=['CausalOperational','CausalOperationalGeneral','CausalOperationalCollision','CausalTimeVarying','CausalCadenceOperational','CausalNetworkTrace','CausalNetworkTradeoff']
 ALLOWED={'propext','Classical.choice','Quot.sound'}; FORBIDDEN=['sorry','admit','native_decide','unsafe','axiom']
 def strip_comments(t):
  t=re.sub(r'/-.*?-/','',t,flags=re.S); return re.sub(r'--[^\n]*','',t)
@@ -74,10 +74,17 @@ def check():
   'NecessaryOrganizationMathlib.Round25.CausalCadenceOperational.actual_run_passCount_eq_passEvents':['Cadence.run','actualPassEvents'],
   'NecessaryOrganizationMathlib.Round25.CausalCadenceOperational.actual_passEvents_trace_causal_refinement':['actualPassEvents','chainPrefixCut','MaximalFrontier'],
   'NecessaryOrganizationMathlib.Round25.CausalCadenceOperational.actual_two_node_message_consumption_causal':['ndA.commit','s.obs','actualPassEvents'],
+  'NecessaryOrganizationMathlib.Round25.CausalCadenceOperational.actual_two_node_send_before_receive_event':['twoNodeEventStructure','STRUCT.prec','msg.src','s.obs deliver base (p + 1)'],
+  'NecessaryOrganizationMathlib.Round25.CausalTimeVarying.phased_memory_lower_bound':['q ^ (2 * D)','e.phase s = D','Decodes e.enc D'],
+  'NecessaryOrganizationMathlib.Round25.CausalTimeVarying.phase_applyList':['e.phase','applyList','l.length'],
+  'NecessaryOrganizationMathlib.Round25.CausalNetworkTradeoff.observed_message_injective_bound':['Fintype.card H','q ^ k'],
+  'NecessaryOrganizationMathlib.Round25.CausalNetworkTradeoff.cut_residual_memory_lower_bound':['CutResidualCompatible','Fintype.card H','Fintype.card S'],
+  'NecessaryOrganizationMathlib.Round25.CausalNetworkTradeoff.ordered_schedule_charge':['k.factorial','Fintype.card A'],
+  'NecessaryOrganizationMathlib.Round25.CausalNetworkTradeoff.phased_resource_tradeoff':['q ^ (2 * D)','e.phase s = D','Fintype.card e.enc.State','Decodes e.enc D'],
  }
  for th,toks in exp.items():
   blk_start=pout.find(th)
-  blk=pout[blk_start:blk_start+1200] if blk_start>=0 else ''
+  blk=pout[blk_start:blk_start+3000] if blk_start>=0 else ''
   for tok in toks:
    if tok not in blk: errs.append(f'statement_mismatch:{th}:{tok}')
  details['statement_correspondence_checked']=len(exp)

@@ -33,6 +33,137 @@
         }
       ]
     },
+    "charged_observation_program": {
+      "multiplicity_rows": [
+        {
+          "alphabet_size": 2,
+          "bits_ceiling": 1,
+          "max_multiplicity": 1,
+          "ok": true
+        },
+        {
+          "alphabet_size": 3,
+          "bits_ceiling": 2,
+          "max_multiplicity": 2,
+          "ok": true
+        },
+        {
+          "alphabet_size": 4,
+          "bits_ceiling": 2,
+          "max_multiplicity": 3,
+          "ok": true
+        },
+        {
+          "alphabet_size": 5,
+          "bits_ceiling": 3,
+          "max_multiplicity": 4,
+          "ok": true
+        },
+        {
+          "alphabet_size": 6,
+          "bits_ceiling": 3,
+          "max_multiplicity": 5,
+          "ok": true
+        }
+      ],
+      "note": "Occurrence, order, silence, multiplicity, scheduling and synchronization have explicit finite alphabets and charges; an observation map that identifies distinct residual classes is an obstruction to invariant decoding. Hidden order channels are charged as k! symbols or omitted at the cost of hidden information.",
+      "obstruction": {
+        "coarse_observed_symbols": 1,
+        "noninjective_obstruction": true,
+        "residual_classes": 2
+      },
+      "ok": true,
+      "order_rows": [
+        {
+          "charged_symbols": 2,
+          "collapsed_unobserved_order_words": 1,
+          "hidden_order_channel_size": 2,
+          "k_independent": 2,
+          "linear_extensions": 2,
+          "ok": true,
+          "rank_observed_words": 2,
+          "schedule_charge_bits": 1
+        },
+        {
+          "charged_symbols": 6,
+          "collapsed_unobserved_order_words": 1,
+          "hidden_order_channel_size": 6,
+          "k_independent": 3,
+          "linear_extensions": 6,
+          "ok": true,
+          "rank_observed_words": 6,
+          "schedule_charge_bits": 3
+        },
+        {
+          "charged_symbols": 24,
+          "collapsed_unobserved_order_words": 1,
+          "hidden_order_channel_size": 24,
+          "k_independent": 4,
+          "linear_extensions": 24,
+          "ok": true,
+          "rank_observed_words": 24,
+          "schedule_charge_bits": 5
+        },
+        {
+          "charged_symbols": 120,
+          "collapsed_unobserved_order_words": 1,
+          "hidden_order_channel_size": 120,
+          "k_independent": 5,
+          "linear_extensions": 120,
+          "ok": true,
+          "rank_observed_words": 120,
+          "schedule_charge_bits": 7
+        }
+      ],
+      "silence_rows": [
+        {
+          "bits_if_charged": 1,
+          "full_occurrence_silence_alphabet": 2,
+          "occurrence_only_observation_classes": 2,
+          "ok": true,
+          "silence_patterns_strictly_collapse": false,
+          "slots": 1
+        },
+        {
+          "bits_if_charged": 2,
+          "full_occurrence_silence_alphabet": 4,
+          "occurrence_only_observation_classes": 3,
+          "ok": true,
+          "silence_patterns_strictly_collapse": true,
+          "slots": 2
+        },
+        {
+          "bits_if_charged": 3,
+          "full_occurrence_silence_alphabet": 8,
+          "occurrence_only_observation_classes": 4,
+          "ok": true,
+          "silence_patterns_strictly_collapse": true,
+          "slots": 3
+        },
+        {
+          "bits_if_charged": 4,
+          "full_occurrence_silence_alphabet": 16,
+          "occurrence_only_observation_classes": 5,
+          "ok": true,
+          "silence_patterns_strictly_collapse": true,
+          "slots": 4
+        }
+      ],
+      "synchronization_rows": [
+        {
+          "k_nodes": 2,
+          "observed_alphabet": 2,
+          "ok": true,
+          "synchrony_bits": 1
+        },
+        {
+          "k_nodes": 3,
+          "observed_alphabet": 2,
+          "ok": true,
+          "synchrony_bits": 1
+        }
+      ]
+    },
     "commutation_refinement_invariance": {
       "coarse_grained_trace_classes": 1,
       "commutation_trace_behavior": [
@@ -71,6 +202,347 @@
       "ok": true,
       "residual_histories": 8,
       "state_factor_injective": true
+    },
+    "general_cut_residual_capacity": {
+      "common_source_rows": [
+        {
+          "D": 1,
+          "communication_qary_symbols_needed": 2,
+          "flagship_eq_common": true,
+          "flagship_streams_at_common_source": 6,
+          "memory_states_min": 4,
+          "ok": true,
+          "pair_capacity_ge_H": true,
+          "per_stream_window_alphabet": 4,
+          "q": 2,
+          "residual_histories": 4
+        },
+        {
+          "D": 2,
+          "communication_qary_symbols_needed": 4,
+          "flagship_eq_common": true,
+          "flagship_streams_at_common_source": 12,
+          "memory_states_min": 16,
+          "ok": true,
+          "pair_capacity_ge_H": true,
+          "per_stream_window_alphabet": 8,
+          "q": 2,
+          "residual_histories": 16
+        },
+        {
+          "D": 3,
+          "communication_qary_symbols_needed": 6,
+          "flagship_eq_common": true,
+          "flagship_streams_at_common_source": 24,
+          "memory_states_min": 64,
+          "ok": true,
+          "pair_capacity_ge_H": true,
+          "per_stream_window_alphabet": 16,
+          "q": 2,
+          "residual_histories": 64
+        },
+        {
+          "D": 1,
+          "communication_qary_symbols_needed": 2,
+          "flagship_eq_common": true,
+          "flagship_streams_at_common_source": 12,
+          "memory_states_min": 9,
+          "ok": true,
+          "pair_capacity_ge_H": true,
+          "per_stream_window_alphabet": 9,
+          "q": 3,
+          "residual_histories": 9
+        },
+        {
+          "D": 2,
+          "communication_qary_symbols_needed": 4,
+          "flagship_eq_common": true,
+          "flagship_streams_at_common_source": 36,
+          "memory_states_min": 81,
+          "ok": true,
+          "pair_capacity_ge_H": true,
+          "per_stream_window_alphabet": 27,
+          "q": 3,
+          "residual_histories": 81
+        }
+      ],
+      "eight_history_cut": {
+        "comm_symbols_q2": 3,
+        "communication_bits": 3,
+        "histories": 8,
+        "pairwise_separation": true,
+        "state_factor_injective": true,
+        "streams": 3
+      },
+      "independent_source_rows": [
+        {
+          "D": 1,
+          "communication_qary_symbols": 4,
+          "equals_product_of_components": true,
+          "equals_single_source_faithful": false,
+          "k_sources": 2,
+          "memory_states": 16,
+          "ok": true,
+          "q": 2,
+          "residual_histories": 16
+        },
+        {
+          "D": 2,
+          "communication_qary_symbols": 8,
+          "equals_product_of_components": true,
+          "equals_single_source_faithful": false,
+          "k_sources": 2,
+          "memory_states": 256,
+          "ok": true,
+          "q": 2,
+          "residual_histories": 256
+        },
+        {
+          "D": 1,
+          "communication_qary_symbols": 4,
+          "equals_product_of_components": true,
+          "equals_single_source_faithful": false,
+          "k_sources": 2,
+          "memory_states": 81,
+          "ok": true,
+          "q": 3,
+          "residual_histories": 81
+        },
+        {
+          "D": 1,
+          "communication_qary_symbols": 6,
+          "equals_product_of_components": true,
+          "equals_single_source_faithful": false,
+          "k_sources": 3,
+          "memory_states": 64,
+          "ok": true,
+          "q": 2,
+          "residual_histories": 64
+        },
+        {
+          "D": 2,
+          "communication_qary_symbols": 12,
+          "equals_product_of_components": true,
+          "equals_single_source_faithful": false,
+          "k_sources": 3,
+          "memory_states": 4096,
+          "ok": true,
+          "q": 2,
+          "residual_histories": 4096
+        },
+        {
+          "D": 1,
+          "communication_qary_symbols": 6,
+          "equals_product_of_components": true,
+          "equals_single_source_faithful": false,
+          "k_sources": 3,
+          "memory_states": 729,
+          "ok": true,
+          "q": 3,
+          "residual_histories": 729
+        }
+      ],
+      "note": "General cut-residual replacement law: at a declared cut, let H be residual history equivalence classes. Memory must be at least |H|, unique identification needs ceil(log_q |H|) q-ary communication symbols, and pairwise stream views must separate H. A common-source cut recovers q^(2D), k independent sources give q^(2Dk), and the product construction synthesizes k independent projective components. The flagship (q+1)q^D stream count is a common-source collision refinement, not a universal no-source law.",
+      "ok": true,
+      "scalable_product_synthesis": [
+        {
+          "D": 1,
+          "component_states": 4,
+          "component_streams": 6,
+          "k_components": 1,
+          "ok": true,
+          "product_states": 4,
+          "product_streams": 6,
+          "q": 2,
+          "residual_histories": 4
+        },
+        {
+          "D": 2,
+          "component_states": 16,
+          "component_streams": 12,
+          "k_components": 1,
+          "ok": true,
+          "product_states": 16,
+          "product_streams": 12,
+          "q": 2,
+          "residual_histories": 16
+        },
+        {
+          "D": 1,
+          "component_states": 9,
+          "component_streams": 12,
+          "k_components": 1,
+          "ok": true,
+          "product_states": 9,
+          "product_streams": 12,
+          "q": 3,
+          "residual_histories": 9
+        },
+        {
+          "D": 1,
+          "component_states": 4,
+          "component_streams": 6,
+          "k_components": 2,
+          "ok": true,
+          "product_states": 16,
+          "product_streams": 36,
+          "q": 2,
+          "residual_histories": 16
+        },
+        {
+          "D": 2,
+          "component_states": 16,
+          "component_streams": 12,
+          "k_components": 2,
+          "ok": true,
+          "product_states": 256,
+          "product_streams": 144,
+          "q": 2,
+          "residual_histories": 256
+        },
+        {
+          "D": 1,
+          "component_states": 9,
+          "component_streams": 12,
+          "k_components": 2,
+          "ok": true,
+          "product_states": 81,
+          "product_streams": 144,
+          "q": 3,
+          "residual_histories": 81
+        },
+        {
+          "D": 1,
+          "component_states": 4,
+          "component_streams": 6,
+          "k_components": 3,
+          "ok": true,
+          "product_states": 64,
+          "product_streams": 216,
+          "q": 2,
+          "residual_histories": 64
+        },
+        {
+          "D": 2,
+          "component_states": 16,
+          "component_streams": 12,
+          "k_components": 3,
+          "ok": true,
+          "product_states": 4096,
+          "product_streams": 1728,
+          "q": 2,
+          "residual_histories": 4096
+        },
+        {
+          "D": 1,
+          "component_states": 9,
+          "component_streams": 12,
+          "k_components": 3,
+          "ok": true,
+          "product_states": 729,
+          "product_streams": 1728,
+          "q": 3,
+          "residual_histories": 729
+        }
+      ]
+    },
+    "general_geometry_and_foliation": {
+      "coarse_graining": {
+        "chain_height": 4,
+        "quotient_height": 3
+      },
+      "diamond": {
+        "height": 3,
+        "linear_extensions": [
+          [
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            2,
+            1,
+            3
+          ]
+        ],
+        "rank_foliation": [
+          [
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "rank_valid": true,
+        "same_slice_1_2_rank_foliation": true,
+        "same_slice_1_2_strict_foliation": false,
+        "shortest_distance_0_to_3": 2,
+        "strict_foliation": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "strict_valid": true
+      },
+      "note": "Height and directed shortest-path distance are poset invariants; simultaneity is foliation-relative (incomparable events are simultaneous only in a declared slice); causal refinement preserves primitive reachability while changing raw event count/height; coarse-graining can collapse height.",
+      "ok": true,
+      "refinement": {
+        "event_count": 6,
+        "height": 4,
+        "primitive_reachability_preserved": true
+      },
+      "scalable_families": [
+        {
+          "antichain_height": 1,
+          "antichain_linear_extensions": 2,
+          "chain_height": 2,
+          "chain_linear_extensions": 1,
+          "k": 2
+        },
+        {
+          "antichain_height": 1,
+          "antichain_linear_extensions": 6,
+          "chain_height": 3,
+          "chain_linear_extensions": 1,
+          "k": 3
+        },
+        {
+          "antichain_height": 1,
+          "antichain_linear_extensions": 24,
+          "chain_height": 4,
+          "chain_linear_extensions": 1,
+          "k": 4
+        },
+        {
+          "antichain_height": 1,
+          "antichain_linear_extensions": 120,
+          "chain_height": 5,
+          "chain_linear_extensions": 1,
+          "k": 5
+        },
+        {
+          "antichain_height": 1,
+          "antichain_linear_extensions": 720,
+          "chain_height": 6,
+          "chain_linear_extensions": 1,
+          "k": 6
+        }
+      ]
     },
     "intrinsic_geometry_and_duration": {
       "note": "Intrinsic duration is poset height (3), directed distance is shortest path (2), both invariant; simultaneity of incomparable events depends on chosen strict rank foliation (two valid layerings separate them), so simultaneity is not intrinsic without a declared foliation.",
@@ -240,14 +712,64 @@
           "linear_extension_count": 120
         }
       ]
+    },
+    "send_before_receive_network": {
+      "cut": [
+        0,
+        2
+      ],
+      "frontier": [
+        0,
+        2
+      ],
+      "linear_extensions": [
+        [
+          0,
+          2,
+          1,
+          3
+        ],
+        [
+          0,
+          2,
+          3,
+          1
+        ],
+        [
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          2,
+          0,
+          3,
+          1
+        ]
+      ],
+      "nodes": [
+        "A0",
+        "A1",
+        "B0",
+        "B1"
+      ],
+      "note": "A two-node finite event DAG with distinct payloads verifies send-before-receive in every linear extension, frontier cut membership and payload identity; raw interleavings vary without reversing message order.",
+      "ok": true,
+      "payload_identity_preserved": true,
+      "payloads": {
+        "0": "p1_sender",
+        "2": "p2_sender"
+      },
+      "send_before_receive_all_linear_extensions": true
     }
   },
   "lane": "round25_networks",
   "open_frontier": {
     "items": [
-      "General exact asynchronous capacity law without a common-source cut remains open.",
-      "Intrinsic duration (height) and shortest-path distance are poset invariants; simultaneity requires declared foliation; no universal physical-spacetime geometry claim.",
-      "Scalable order-channel family k! and charged alphabet verified; general intrinsic geometry under arbitrary coarse-graining remains open."
+      "The general cut-residual profile law and independent-source product construction are proved/verified here; no universal numeric capacity formula without a declared source/cut/observation structure is claimed.",
+      "Height and shortest-path distance are poset invariants; simultaneity requires a declared foliation, and no physical-spacetime geometry claim is made.",
+      "Further arbitrary-network liveness/fairness and infinite-trace synthesis remain research directions beyond the finite exact theory."
     ],
     "ok": true
   },
@@ -255,8 +777,8 @@
   "prefix": "R25NET-",
   "round": 25,
   "summary": {
-    "check_count": 7,
-    "checks_passed": 7,
+    "check_count": 11,
+    "checks_passed": 11,
     "failed_checks": []
   }
 }

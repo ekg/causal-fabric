@@ -1,0 +1,354 @@
+{
+  "checks": {
+    "causal_regulation_connection": {
+      "note": "A causal delay-D regulator that tracks source pairs must retain q^(2D) joint states on reachable histories; the suffix-shift regulator attains it. Feedback/actions are functions of current input and state and cannot reduce this state requirement.",
+      "ok": true,
+      "rows": [
+        {
+          "D": 0,
+          "future_distinguishable": true,
+          "histories": 1,
+          "injective_histories": true,
+          "ok": true,
+          "q": 2,
+          "regulator_states": 1,
+          "state_equals_q2D": true
+        },
+        {
+          "D": 1,
+          "future_distinguishable": true,
+          "histories": 4,
+          "injective_histories": true,
+          "ok": true,
+          "q": 2,
+          "regulator_states": 4,
+          "state_equals_q2D": true
+        },
+        {
+          "D": 2,
+          "future_distinguishable": true,
+          "histories": 16,
+          "injective_histories": true,
+          "ok": true,
+          "q": 2,
+          "regulator_states": 16,
+          "state_equals_q2D": true
+        },
+        {
+          "D": 3,
+          "future_distinguishable": true,
+          "histories": 64,
+          "injective_histories": true,
+          "ok": true,
+          "q": 2,
+          "regulator_states": 64,
+          "state_equals_q2D": true
+        },
+        {
+          "D": 4,
+          "future_distinguishable": true,
+          "histories": 256,
+          "injective_histories": true,
+          "ok": true,
+          "q": 2,
+          "regulator_states": 256,
+          "state_equals_q2D": true
+        },
+        {
+          "D": 0,
+          "future_distinguishable": true,
+          "histories": 1,
+          "injective_histories": true,
+          "ok": true,
+          "q": 3,
+          "regulator_states": 1,
+          "state_equals_q2D": true
+        },
+        {
+          "D": 1,
+          "future_distinguishable": true,
+          "histories": 9,
+          "injective_histories": true,
+          "ok": true,
+          "q": 3,
+          "regulator_states": 9,
+          "state_equals_q2D": true
+        },
+        {
+          "D": 2,
+          "future_distinguishable": true,
+          "histories": 81,
+          "injective_histories": true,
+          "ok": true,
+          "q": 3,
+          "regulator_states": 81,
+          "state_equals_q2D": true
+        }
+      ]
+    },
+    "distributed_computation_connection": {
+      "common_source_rows": [
+        {
+          "D": 1,
+          "communication_bits": 2,
+          "communication_qary_symbols": 2,
+          "lower_bound_tight": true,
+          "matches_2D": true,
+          "ok": true,
+          "q": 2,
+          "residual_histories": 4
+        },
+        {
+          "D": 2,
+          "communication_bits": 4,
+          "communication_qary_symbols": 4,
+          "lower_bound_tight": true,
+          "matches_2D": true,
+          "ok": true,
+          "q": 2,
+          "residual_histories": 16
+        },
+        {
+          "D": 3,
+          "communication_bits": 6,
+          "communication_qary_symbols": 6,
+          "lower_bound_tight": true,
+          "matches_2D": true,
+          "ok": true,
+          "q": 2,
+          "residual_histories": 64
+        },
+        {
+          "D": 1,
+          "communication_bits": 4,
+          "communication_qary_symbols": 2,
+          "lower_bound_tight": true,
+          "matches_2D": true,
+          "ok": true,
+          "q": 3,
+          "residual_histories": 9
+        },
+        {
+          "D": 2,
+          "communication_bits": 7,
+          "communication_qary_symbols": 4,
+          "lower_bound_tight": true,
+          "matches_2D": true,
+          "ok": true,
+          "q": 3,
+          "residual_histories": 81
+        }
+      ],
+      "independent_source_rows": [
+        {
+          "D": 1,
+          "bits": 2,
+          "histories": 4,
+          "k_sources": 1,
+          "ok": true,
+          "q": 2,
+          "qary_messages": 2
+        },
+        {
+          "D": 2,
+          "bits": 4,
+          "histories": 16,
+          "k_sources": 1,
+          "ok": true,
+          "q": 2,
+          "qary_messages": 4
+        },
+        {
+          "D": 1,
+          "bits": 4,
+          "histories": 16,
+          "k_sources": 2,
+          "ok": true,
+          "q": 2,
+          "qary_messages": 4
+        },
+        {
+          "D": 2,
+          "bits": 8,
+          "histories": 256,
+          "k_sources": 2,
+          "ok": true,
+          "q": 2,
+          "qary_messages": 8
+        },
+        {
+          "D": 1,
+          "bits": 6,
+          "histories": 64,
+          "k_sources": 3,
+          "ok": true,
+          "q": 2,
+          "qary_messages": 6
+        },
+        {
+          "D": 2,
+          "bits": 12,
+          "histories": 4096,
+          "k_sources": 3,
+          "ok": true,
+          "q": 2,
+          "qary_messages": 12
+        }
+      ],
+      "note": "A distributed cut task with H distinguishable residual histories needs at least ceil(log_q H) q-ary message symbols; exact no-message-below-bound checked. For a common-source D-history cut this equals 2D symbols and for k independent sources 2Dk.",
+      "ok": true
+    },
+    "linear_matroid_connection": {
+      "note": "The q+1 projective functionals form the uniform rank-2 matroid U_{2,q+1} over F_q: all pairs independent (equivalent to pairwise orthogonal partitions of F_q^2), rank function monotone/submodular, circuits exactly triples; exact for q=2,3.",
+      "ok": true,
+      "partition_orthogonality_equals_pair_independence": true,
+      "rows": [
+        {
+          "all_pairs_independent": true,
+          "circuit_count": 1,
+          "ground_size": 3,
+          "matroid_rank_axioms": true,
+          "ok": true,
+          "q": 2,
+          "rank_full": 2,
+          "uniform_U_2_m": true
+        },
+        {
+          "all_pairs_independent": true,
+          "circuit_count": 4,
+          "ground_size": 4,
+          "matroid_rank_axioms": true,
+          "ok": true,
+          "q": 3,
+          "rank_full": 2,
+          "uniform_U_2_m": true
+        }
+      ]
+    },
+    "symmetry_reduced_partition_search": {
+      "balanced_functions": 6,
+      "compatible_subsets": 26,
+      "family_orbits_total": 3,
+      "max_family_orbits": 1,
+      "max_orthogonal_family": 3,
+      "note": "Symmetry reduction by simultaneous S4 source-state relabeling, per-stream output complementation and stream permutation; all compatible balanced binary families enumerated and maximum family size 3 independently confirmed.",
+      "ok": true
+    },
+    "tensor_geometry_connection": {
+      "note": "The orthogonal-array compatibility tensor has exact mode flattening ranks computed over Q for q=2,3; every stream pair's joint output map from q^2 source states has full rank q^2. This records the tensor-flattening/orthogonal-array geometry connection, without claiming a new tensor rank separation.",
+      "ok": true,
+      "rows": [
+        {
+          "mode1_rank": 4,
+          "mode2_rank": 3,
+          "mode3_rank": 2,
+          "ok": true,
+          "orthogonal_array_tensor": true,
+          "pair_output_map_full_rank_q2": true,
+          "q": 2,
+          "stream_slices": 3,
+          "tensor_shape": [
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "mode1_rank": 9,
+          "mode2_rank": 4,
+          "mode3_rank": 3,
+          "ok": true,
+          "orthogonal_array_tensor": true,
+          "pair_output_map_full_rank_q2": true,
+          "q": 3,
+          "stream_slices": 4,
+          "tensor_shape": [
+            9,
+            4,
+            3
+          ]
+        }
+      ]
+    },
+    "universal_resource_tradeoff": {
+      "note": "Universal resource table at equality-attaining common-source points: streams M=(q+1)q^D, states S=q^(2D), bits ceil(2D log2 q), q-ary cut communication 2D, observation window Q=q^(D+1) with Q^2>=H. The actual cut-residual profile is the general no-source replacement.",
+      "ok": true,
+      "rows": [
+        {
+          "D": 1,
+          "communication_qary_symbols": 2,
+          "max_streams": 6,
+          "min_states_equality": 4,
+          "ok": true,
+          "pair_space_ge_histories": true,
+          "pair_window_space": 16,
+          "per_stream_window_alphabet": 4,
+          "q": 2,
+          "residual_histories": 4,
+          "state_bits": 2
+        },
+        {
+          "D": 2,
+          "communication_qary_symbols": 4,
+          "max_streams": 12,
+          "min_states_equality": 16,
+          "ok": true,
+          "pair_space_ge_histories": true,
+          "pair_window_space": 64,
+          "per_stream_window_alphabet": 8,
+          "q": 2,
+          "residual_histories": 16,
+          "state_bits": 4
+        },
+        {
+          "D": 3,
+          "communication_qary_symbols": 6,
+          "max_streams": 24,
+          "min_states_equality": 64,
+          "ok": true,
+          "pair_space_ge_histories": true,
+          "pair_window_space": 256,
+          "per_stream_window_alphabet": 16,
+          "q": 2,
+          "residual_histories": 64,
+          "state_bits": 6
+        },
+        {
+          "D": 1,
+          "communication_qary_symbols": 2,
+          "max_streams": 12,
+          "min_states_equality": 9,
+          "ok": true,
+          "pair_space_ge_histories": true,
+          "pair_window_space": 81,
+          "per_stream_window_alphabet": 9,
+          "q": 3,
+          "residual_histories": 9,
+          "state_bits": 4
+        },
+        {
+          "D": 2,
+          "communication_qary_symbols": 4,
+          "max_streams": 36,
+          "min_states_equality": 81,
+          "ok": true,
+          "pair_space_ge_histories": true,
+          "pair_window_space": 729,
+          "per_stream_window_alphabet": 27,
+          "q": 3,
+          "residual_histories": 81,
+          "state_bits": 7
+        }
+      ]
+    }
+  },
+  "lane": "round25_crossdomain",
+  "owner": "round25-crossdomain",
+  "prefix": "R25XD-",
+  "round": 25,
+  "summary": {
+    "check_count": 6,
+    "checks_passed": 6,
+    "failed_checks": []
+  }
+}

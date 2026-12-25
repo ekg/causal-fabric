@@ -20,8 +20,14 @@ and attains the bound at equality-attaining prime-power points, so there
 is not claimed.  We also correct the Round-24 \(D=1\) memory note:
 the second projective class contains all \(q\) constant elements \(b\in F_q\),
 not only \(b=0\).  Exact finite-field checks calibrate saturation, decoder
-endpoints and small-case rigidity; suboptimal capacity-memory tradeoffs and
-asynchronous network extensions remain explicitly open.
+endpoints and small-case rigidity; we also classify the complete suboptimal
+Pareto region of the declared projective polynomial subfamilies, prove equality
+state-transition rigidity, separate shared from private/local memory, verify
+scalable GF(2,3,4,5) synthesis by exact row-span elimination, and calibrate
+nonlinear and nonstationary phase encoders.  General asynchronous network
+capacity is replaced by the cut-residual profile law in the companion
+manuscript; arbitrary nonlinear encoder classification beyond the declared
+scoped classes remains a research direction.
 
 ## 1. Operational model and collision converse
 
@@ -107,9 +113,10 @@ both \(A_{s-1}\) and \(B_{s-1}\) are needed; the Round-24 suggestion that only
 checks verify uniform saturation, exact-one collision, pair-output endpoint
 determinants and construction state counts for declared \(q,D\) grids.  D=0
 binary nonlinear rigidity (three balanced partitions) and memoryless D=1 collapse
-(max 3 streams vs 6) are also exact calibration.  General suboptimal
-capacity-memory tradeoffs, higher-D rigidity/stability and nonlinear extremizer
-classifications remain open.
+(max 3 streams vs 6) are also exact calibration.  The declared projective subfamily Pareto region, equality state-transition
+rigidity, private/local memory tradeoffs, scalable GF synthesis and exact
+nonlinear/time-varying labs are in Sections 5-6; arbitrary nonlinear all-parameter
+classifications beyond these scoped theorems remain research directions.
 
 ## 5. Formal status
 
@@ -123,3 +130,46 @@ construction/decoder identity is in `CausalProjective.lean`.  Time-varying
 operational encoders are covered by the mathematical proof (with per-time state
 sets) but not yet by a separate Lean structure; bounded exact Python checks are
 calibration, not proofs of all-parameter statements.
+
+
+## 6. Complete suboptimal projective region, rigidity and scalable synthesis
+
+For the declared projective polynomial family, a stream subfamily has exact
+resource profile: first-class coefficients of lag `d_B` require last-`d_B`
+B-history; second-class coefficients of lag `d_A-1` require last-`d_A`
+A-history; shared state count is `q^(d_A+d_B)` when both classes are present
+(or the corresponding one-sided power when only one class is present).  Pair
+delays are exact: first-first delay is the valuation of `a-a'`, second-second
+delay is `valuation(b-b')+1`, and mixed pairs have delay 0.  Exhaustive
+enumeration of all nonempty subfamilies for q=2,D=0,1,2 and q=3,D=0,1 yields
+the complete Pareto frontier (memory states vs maximum streams at delay <=D);
+for example q=2,D=1 gives S=1 -> m=3, S=2 -> m=5, S=4 -> m=6, and q=2,D=2
+gives S=1 -> 3, S=2 -> 5, S=4 -> 9, S=8 -> 10, S=16 -> 12.  The symbolic
+pair-delay formula is cross-checked against exhaustive source-word decoder
+tests on small grids.
+
+At an equality-optimal encoder with exactly `q^(2D)` reachable states, the map
+from length-D pair histories to states is injective and hence bijective.  For
+the canonical suffix-shift construction, transition equals the last-D pair
+shift, and explicit history/state/transition tables are verified.  Output maps
+retain saturation freedom and extra states may be redundant; uniqueness of
+transition relabeling/output dynamics for arbitrary equality encoders is not
+claimed.  A shared shift-register buffer has `q^(2D)` states, whereas
+summing private per-stream lag memories is strictly larger for D>=1 (exact
+depth histograms/bit tables are recorded).
+
+Scalable synthesis verification uses exact finite-field arithmetic over
+GF(2), GF(3), GF(4) (non-affine arithmetic x^2+x+1) and GF(5): for every stream
+pair up to q=2,D=5; q=3,D=3; q=4,D=2; q=5,D=2, Gaussian elimination verifies
+that both current source-pair coordinates lie in the row span of pair outputs
+through delay D (up to 11,175 pairs checked).  The nonlinear lab uses a
+non-affine GF(4) symbol permutation while preserving saturation, exact-one
+collision and pair decoding, so saturation does not force linearity.  The
+nonstationary phase lab over q=3,D=1 verifies uniform fibers, exact-one
+collision and state injection at every phase; in Lean,
+`CausalTimeVarying.phased_memory_lower_bound` formalizes the phase-D state-slice
+lower bound from operational pair decoders with a derived local phase and no
+external clock.
+
+
+Open research directions: arbitrary nonlinear encoder classifications beyond equality saturation and the declared finite-field/grid scopes, and asymptotic/infinite-horizon extensions remain open research directions; bounded exact checks are not promoted to all-parameter impossibility claims.

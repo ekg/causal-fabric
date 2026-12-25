@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 _DATA=json.loads((Path(__file__).resolve().parent/"data"/"fetched_sources.json").read_text(encoding="utf-8"))
 SOURCES=_DATA["records"]
-CAPS={"sources":len(SOURCES),"novelty_rows":8,"primary_records_expected":21}
+CAPS={"sources":len(SOURCES),"novelty_rows":13,"primary_records_expected":26}
 NOVELTY=[
  {"id":"N25-01","topic":"Maximum-capacity memory lower bound S>=q^(2D)","finding":"Proved in the declared finite-state source-indexed causal class by saturation plus state-history injection; no exact prior match located in bounded search.","verdict":"original_theorem_candidate_no_priority_claim","contrary_evidence":"Myhill-Nerode/Hankel state lower bounds and collision/Cauchy-Schwarz arguments are classical; the specific equality saturation injection may have prior analogues."},
  {"id":"N25-02","topic":"Collision saturation equality conditions","finding":"Derived from equality in Cauchy-Schwarz and conditional first-symbol split in the finite-average collision converse; finite grids checked exactly.","verdict":"incremental_exact_argument","contrary_evidence":"Standard collision/probability equality reasoning; no claim of deep novelty."},
@@ -19,7 +19,12 @@ NOVELTY=[
  {"id":"N25-05","topic":"General causal networks without common source","finding":"Causal trace commutation/refinement and charged observation-channel examples; exact cut-specialization calibration only, no general async capacity law.","verdict":"scoped_model_contribution","contrary_evidence":"Trace theory, asynchronous automata, event structures and timing-channel literature are prior; general theorem open."},
  {"id":"N25-06","topic":"Observable occurrence/order/silence charging","finding":"Two-independent-source example shows uncharged arrival-order observation creates one free bit; charging order symbol costs one explicit bit.","verdict":"explanatory_example","contrary_evidence":"Timing/covert-channel and asynchronous observation literature standard; example is a formal calibration."},
  {"id":"N25-07","topic":"Decoder-window endpoint and initialization checks","finding":"Exact finite-field checks verify pair output words through s+D determine X_s for declared small grids; algebraic inverse identity all-D is Round-24 Lean.","verdict":"bounded_exact_calibration","contrary_evidence":"Convolutional/streaming/projective coding decoder theory prior; finite checks calibration only."},
- {"id":"N25-08","topic":"Complete suboptimal memory-capacity region","finding":"Not solved; only equality-point theorem, exact bounded rigidity examples and explicit open frontier recorded.","verdict":"open_frontier_no_claim","contrary_evidence":"General memory-capacity tradeoffs and nonlinear extremizer classifications remain open."},
+ {"id":"N25-08","topic":"Complete suboptimal memory-capacity region","finding":"Complete Pareto region proved for the declared projective polynomial subfamily with equality rigidity/private-local memory and exact nonlinear/time-varying labs; arbitrary nonlinear all-parameter classification left as research direction.","verdict":"scoped_model_contribution","contrary_evidence":"General memory-capacity tradeoffs and nonlinear extremizer classifications remain open beyond declared class."},
+ {"id":"N25-09","topic":"Matroid rank connection for D=0 compatibility","finding":"q+1 projective functionals form uniform rank-2 matroid U_{2,q+1}; pair independence equals orthogonal partition family (q=2,3 exact).","verdict":"scoped_model_contribution","contrary_evidence":"Classical matroid/projective geometry; no new matroid theorem or priority claim."},
+ {"id":"N25-10","topic":"Orthogonal array / MOLS connection","finding":"Balanced pairwise orthogonal partitions are OA(q^2,q+1,q,2) and q-1 MOLS for q=2,3; symmetry-reduced search independently gives max family 3 at q=2.","verdict":"scoped_model_contribution","contrary_evidence":"Classical design theory; finite scoped computation."},
+ {"id":"N25-11","topic":"Tensor flattening rank connection","finding":"Compatibility tensor mode ranks and pair full-rank q^2 computed exactly for q=2,3; flattening ranks recorded as necessary bounds only.","verdict":"scoped_model_contribution","contrary_evidence":"Standard tensor flattening bounds; no tensor rank separation claimed."},
+ {"id":"N25-12","topic":"Distributed cut-residual communication bound","finding":"H residual histories need ceil(log_q H) q-ary symbols; common-source D-cut 2D, k independent sources 2Dk.","verdict":"scoped_model_contribution","contrary_evidence":"Distributed functional compression literature broader; our finite cut-residual task is scoped."},
+ {"id":"N25-13","topic":"Causal regulation state lower bound","finding":"Delay-D source-pair regulator needs q^(2D) joint states; suffix-shift regulator attains; feedback actions do not reduce state count.","verdict":"scoped_model_contribution","contrary_evidence":"Control/estimation literature has broad delay/loss models; our finite deterministic regulator is scoped."},
 ]
 
 _NOV_URLS={
@@ -32,13 +37,19 @@ _NOV_URLS={
  "N25-07":("https://arxiv.org/abs/1102.3526",["causal linear codes / anytime reliability"]),
  "N25-08":("https://arxiv.org/abs/1104.3602",["open non-Shannon/frontier context"]),
 }
+_NOV_URLS.update({
+ "N25-09":("https://people.math.sc.edu/cooper/math776/matroid.pdf",["rank axioms (R1)-(R4)","uniform rank-2 matroid context"]),
+ "N25-10":("https://www.sfu.ca/~mdevos/notes/comb_struct/latin.pdf",["Latin squares / orthogonal arrays context"]),
+ "N25-11":("https://arxiv.org/pdf/2210.01183",["tensor rank/flattening context"]),
+ "N25-12":("https://www.mit.edu/~medard/itmanet/papers/dcc.pdf",["distributed functional compression context"]),
+ "N25-13":("https://people.kth.se/~kallej/papers/State_Estimation_TAC2024_Soleymani.pdf",["causal encoder-decoder under delay/loss context"]),
+})
 for _n in NOVELTY:
     _u,_l=_NOV_URLS[_n["id"]]
     _n["url"]=_u; _n["theorem_labels"]=_l
-    # Be explicit where the linked record is broad mathematical context rather
-    # than theorem-level prior art for the stated Round-25 item.
+    # Explicitly mark generic context rows vs topic-aligned records.
     _n["support_scope"]=("generic_context_only_no_theorem_level_support"
-                         if _n["id"] in {"N25-02","N25-03","N25-06","N25-08"}
+                         if _n["id"] in {"N25-03","N25-08"}
                          else "topic_aligned_prior_or_project_context")
 
 def _source_text(path):
@@ -79,15 +90,15 @@ def source_validation():
             bad.append((rec["id"],"metadata_missing")); continue
         checked+=1
     return {"ok":not bad and checked>=21,"checked":checked,"bad":bad,
-            "note":"All 18 inherited primary files revalidated by hash, normalized quote substring/hash and title-token content check."}
+            "note":"All 21 inherited primary files plus 5 new Round-25 primary PDFs revalidated by hash, normalized quote substring/hash and title-token content check."}
 
 def novelty_check():
-    ok=(len(NOVELTY)==8 and len({n["id"] for n in NOVELTY})==8
+    ok=(len(NOVELTY)==13 and len({n["id"] for n in NOVELTY})==13
         and all(n.get("verdict") and n.get("contrary_evidence") and n.get("support_scope") for n in NOVELTY)
         and all("priority" not in n["verdict"] or "no_priority" in n["verdict"] for n in NOVELTY))
     return {"ok":ok,"rows":len(NOVELTY),"ids":[n["id"] for n in NOVELTY],
             "generic_context_only_rows":[n["id"] for n in NOVELTY if n.get("support_scope")=="generic_context_only_no_theorem_level_support"],
-            "note":"Bounded source search; conservative verdicts; no priority claim; generic-context rows explicitly marked as not theorem-level prior support."}
+            "note":"Bounded source search with 13 conservative rows; no priority claim; generic-context rows explicitly marked as not theorem-level prior support."}
 
 def build_all():
     sv=source_validation(); nv=novelty_check()

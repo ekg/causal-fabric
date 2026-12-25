@@ -30,3 +30,5 @@ at that cut (`q^(2D)` histories, stream bound `(q+1)q^D`).  Without such a cut
 there is no canonical `q,D` and no universal numeric capacity law; the general
 asynchronous problem is a research frontier, with cut residual equivalence and
 charged observation alphabets as the operational interface.
+
+Round-25 additionally gives general intrinsic geometry/foliation invariants, a complete charged-observation program, the cut-residual capacity replacement law with scalable independent-source product synthesis, and payload-carrying send-before-receive DAGs; details in core/general_theory.py and claims R25NET-08..11.

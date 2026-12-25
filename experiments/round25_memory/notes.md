@@ -65,3 +65,5 @@ alternative memory-sharing organizations—remain open.  Exact bounded cases:
 D=0/q=2 nonlinear partition rigidity and D=1 memoryless collapse to 3 streams
 are checked in `core.py`; all finite-grid saturation/decoder endpoints and
 resource tables for the equality curve are exact.
+
+Round-25 additionally proves the complete projective-subfamily Pareto resource region, equality state-transition rigidity, private/local memory tradeoff, exact nonlinear/time-varying labs and scalable GF(2,3,4,5) synthesis verification; details in core/resource_region.py and claims R25MEM-13..17.

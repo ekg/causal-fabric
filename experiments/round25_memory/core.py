@@ -8,6 +8,7 @@ from __future__ import annotations
 from fractions import Fraction
 from itertools import product
 import math
+from . import resource_region
 
 CAPS = {
     "saturation_grid": [(2,0),(2,1),(2,2),(3,0),(3,1)],
@@ -223,9 +224,26 @@ def finite_prefix_and_state_hierarchy_check():
             cur=((cur<<1)&mask)|period[(t+L+1)%2]
         expected=[period[t%2] for t in range(12)]
         periodic_ok=len(outputs)==12 and outputs==expected
-        # finite prefix realizability: all words of length<=cap are accepted by deterministic shift
-        finite_ok=all(sum(1 for w in words if len(w)==k)>0 for k in range(cap+1)) and len(sigs)>=1
-        rows.append({"L":L,"state_count":states,"cap":cap,"residual_classes":len(sigs),
+        # Non-vacuous finite-prefix realization: every enumerated word has a
+        # deterministic output signature, all 2^(L+1) states are separated by
+        # their signatures on words of length <= cap, and the period-2 stream
+        # prefix is realized by an explicit state.
+        def sig_for(st0, w):
+            cur=st0; out=[]
+            for x in w:
+                out.append((cur>>L)&1); cur=((cur<<1)&mask)|x
+            return tuple(out)
+        sigs_by_state=[tuple(sig_for(st0,w) for w in words) for st0 in range(states)]
+        prefix_period_word=tuple(period[t%2] for t in range(cap))
+        periodic_state=[st0 for st0 in range(states) if sig_for(st0,prefix_period_word)==prefix_period_word]
+        finite_ok=(len(words)==sum(2**k for k in range(cap+1))
+                   and len(set(sigs_by_state))==states
+                   and all(len(sig_for(st0,w))==len(w) for st0 in range(states) for w in words)
+                   and len(periodic_state)>=1
+                   and all(len(sigs_by_state[st0])==len(words) for st0 in range(states)))
+        rows.append({"L":L,"state_count":states,"cap":cap,"residual_classes":len(set(sigs_by_state)),
+                     "distinct_state_signatures":len(set(sigs_by_state)),
+                     "periodic_state_witnesses":len(periodic_state),
                      "prefix_finite_realizable":finite_ok,"infinite_periodic_realizable":periodic_ok,
                      "periodic_outputs":outputs})
     ok=all(r["state_count"]==2**(r["L"]+1) and r["residual_classes"]<=r["state_count"]
@@ -234,21 +252,34 @@ def finite_prefix_and_state_hierarchy_check():
     return {"ok":ok,"delay_rows":rows,
             "note":"Finite-window signatures are exact on each cap; the shift register also gives a finite-state realization of the infinite periodic stream. Prefix extendibility alone is distinguished from finite-state minimality (state count grows with L)."}
 
+def _pair_word_count(q,D,s1,s2):
+    seqs=list(product([(a,b) for a in range(q) for b in range(q)],repeat=D+1))
+    words={(output_word(q,D,s1,seq),output_word(q,D,s2,seq)) for seq in seqs}
+    return len(words)
+
 def suboptimal_resource_tradeoffs():
     """Exact construction examples below full capacity and memory/delay tradeoff table."""
     rows=[]
     for q,D in ((2,1),(3,1)):
         first_m=q**(D+1); second_m=q**D; full_m=(q+1)*q**D
-        # subset construction state requirements: first-class needs last D B coordinates q^D; second q^D; full q^(2D)
+        st0=streams(q,D)
+        first_cls=[s for s in st0 if s[0]=="first"]
+        second_cls=[s for s in st0 if s[0]=="second"]
+        def max_pair_words(fam):
+            return max(_pair_word_count(q,D,fam[i],fam[j])
+                       for i in range(len(fam)) for j in range(i+1,len(fam)))
         rows.append({"q":q,"D":D,"family":"first_class_only","streams":first_m,
-                     "memory_states":q**D,"decoder_window_bound":q**(2*D+2),
-                     "common_vs_private":"per-stream B history q^D; common buffer q^D"})
+                     "memory_states":q**D,"decoder_window_pair_words":max_pair_words(first_cls),
+                     "decoder_window_max_possible":q**(2*(D+1)),
+                     "common_vs_private":"standalone B history q^D; shared buffer q^D"})
         rows.append({"q":q,"D":D,"family":"second_class_only","streams":second_m,
-                     "memory_states":q**D,"decoder_window_bound":q**(2*D+2),
-                     "common_vs_private":"per-stream A history q^D; common buffer q^D"})
+                     "memory_states":q**D,"decoder_window_pair_words":max_pair_words(second_cls),
+                     "decoder_window_max_possible":q**(2*(D+1)),
+                     "common_vs_private":"standalone A history q^D; shared buffer q^D"})
         rows.append({"q":q,"D":D,"family":"full_projective","streams":full_m,
-                     "memory_states":q**(2*D),"decoder_window_bound":q**(4*D+2),
-                     "common_vs_private":"common A,B history q^(2D); decoder window q^(4D+2)"})
+                     "memory_states":q**(2*D),"decoder_window_pair_words":max_pair_words(st0),
+                     "decoder_window_max_possible":q**(2*(D+1)),
+                     "common_vs_private":"shared A,B history q^(2D); pair words measured exactly"})
     # q=2 delay/capacity curve and minimal delay for stream thresholds
     delay_rows=[]
     for D in range(0,5):
@@ -386,6 +417,7 @@ def build_all():
     dec=[decoder_endpoint_check(q,D) for q,D in CAPS["decoder_grid"]]
     st=[state_construction_check(q,D) for q,D in CAPS["state_grid"]]
     memless=memoryless_rigidity_q2(); rt=resource_region_table(); syn=synthesis_algorithm_check()
+    rr=resource_region.build_all()
     checks={
       "saturation_equality_checks":{"ok":all(x["ok"] for x in sat),"rows":sat},
       "decoder_endpoint_checks":{"ok":all(x["ok"] for x in dec),"rows":dec},
@@ -398,10 +430,14 @@ def build_all():
       "backtracking_partition_sat":backtracking_partition_sat_check(),
       "d0_partition_oamols":d0_partition_oamols_check(),
       "linear_projective_partition_connection":linear_projective_partition_connection(),
+      "projective_suboptimal_region":rr["projective_suboptimal_region"],
+      "private_local_memory":rr["private_local_memory"],
+      "state_transition_rigidity":rr["state_transition_rigidity"],
+      "scalable_synthesis_gf":rr["scalable_synthesis_gf"],
+      "nonlinear_and_time_varying":rr["nonlinear_and_time_varying"],
       "open_frontier":{"ok":True,"items":[
-        "Complete suboptimal capacity-memory tradeoff curve for 0<m<(q+1)q^D and arbitrary state bound S<q^(2D) remains open.",
-        "General rigidity/stability classifications and nonlinear extremizer classification for D>0 remain open; exact bounded D=0/q=2 and memoryless cases are recorded.",
-        "Asynchronous/network versions without a common source chain remain open frontiers; cut-specialization calibration is in round25_networks."
+        "Arbitrary nonlinear encoder classification beyond equality-saturation and declared small finite grids remains an open research direction; the complete suboptimal Pareto region is proved for the declared projective polynomial family, and equality state dynamics is rigid.",
+        "General asynchronous network capacity is formulated by cut-residual classes and finite trace charging in round25_networks and crossdomain; no universal numeric formula without a declared source/cut structure is claimed."
       ]},
     }
     passed=sum(1 for v in checks.values() if v["ok"])

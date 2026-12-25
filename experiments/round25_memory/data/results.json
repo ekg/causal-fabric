@@ -778,6 +778,7 @@
         {
           "L": 0,
           "cap": 1,
+          "distinct_state_signatures": 2,
           "infinite_periodic_realizable": true,
           "periodic_outputs": [
             1,
@@ -793,6 +794,7 @@
             1,
             0
           ],
+          "periodic_state_witnesses": 1,
           "prefix_finite_realizable": true,
           "residual_classes": 2,
           "state_count": 2
@@ -800,6 +802,7 @@
         {
           "L": 1,
           "cap": 2,
+          "distinct_state_signatures": 4,
           "infinite_periodic_realizable": true,
           "periodic_outputs": [
             1,
@@ -815,6 +818,7 @@
             1,
             0
           ],
+          "periodic_state_witnesses": 1,
           "prefix_finite_realizable": true,
           "residual_classes": 4,
           "state_count": 4
@@ -822,6 +826,7 @@
         {
           "L": 2,
           "cap": 3,
+          "distinct_state_signatures": 8,
           "infinite_periodic_realizable": true,
           "periodic_outputs": [
             1,
@@ -837,6 +842,7 @@
             1,
             0
           ],
+          "periodic_state_witnesses": 1,
           "prefix_finite_realizable": true,
           "residual_classes": 8,
           "state_count": 8
@@ -844,6 +850,7 @@
         {
           "L": 3,
           "cap": 4,
+          "distinct_state_signatures": 16,
           "infinite_periodic_realizable": true,
           "periodic_outputs": [
             1,
@@ -859,6 +866,7 @@
             1,
             0
           ],
+          "periodic_state_witnesses": 1,
           "prefix_finite_realizable": true,
           "residual_classes": 16,
           "state_count": 16
@@ -999,13 +1007,331 @@
         "partition_classes": 3
       }
     },
+    "nonlinear_and_time_varying": {
+      "note": "Nonlinear output relabeling over GF(4) preserves saturation/decoder structure while being non-affine; a nonstationary time-varying phase family over q=3,D=1 passes exact uniformity, exact-one collision and state injection at every phase. Finite-horizon tests calibrate, not replace, the general proofs.",
+      "ok": true,
+      "rows": [
+        {
+          "equality_preserved": true,
+          "exact_one_collision": true,
+          "family": "nonlinear_q4_D0_relabel",
+          "nonlinear_permutation_non_affine": true,
+          "ok": true,
+          "pair_first_decode_ok": true,
+          "uniform_first_fibers": true
+        },
+        {
+          "family": "time_varying_q3_D1_horizon3",
+          "ok": true,
+          "phase_rows": [
+            {
+              "distinct_phase_states": 9,
+              "exact_one": true,
+              "phase": 0,
+              "state_injection": true,
+              "uniform_fibers": true
+            },
+            {
+              "distinct_phase_states": 9,
+              "exact_one": true,
+              "phase": 1,
+              "state_injection": true,
+              "uniform_fibers": true
+            },
+            {
+              "distinct_phase_states": 9,
+              "exact_one": true,
+              "phase": 2,
+              "state_injection": true,
+              "uniform_fibers": true
+            }
+          ]
+        }
+      ]
+    },
     "open_frontier": {
       "items": [
-        "Complete suboptimal capacity-memory tradeoff curve for 0<m<(q+1)q^D and arbitrary state bound S<q^(2D) remains open.",
-        "General rigidity/stability classifications and nonlinear extremizer classification for D>0 remain open; exact bounded D=0/q=2 and memoryless cases are recorded.",
-        "Asynchronous/network versions without a common source chain remain open frontiers; cut-specialization calibration is in round25_networks."
+        "Arbitrary nonlinear encoder classification beyond equality-saturation and declared small finite grids remains an open research direction; the complete suboptimal Pareto region is proved for the declared projective polynomial family, and equality state dynamics is rigid.",
+        "General asynchronous network capacity is formulated by cut-residual classes and finite trace charging in round25_networks and crossdomain; no universal numeric formula without a declared source/cut structure is claimed."
       ],
       "ok": true
+    },
+    "private_local_memory": {
+      "note": "Common shift-register memory shares one A/B history across streams; private per-stream local memories sum the per-stream lag depths and strictly exceed shared memory for D>=1.",
+      "ok": true,
+      "rows": [
+        {
+          "D": 0,
+          "depth_histogram": {
+            "0": 3
+          },
+          "ok": true,
+          "private_local_bits_sum": 0,
+          "private_local_state_sum": 3,
+          "q": 2,
+          "shared_bits": 0,
+          "shared_state_count": 1,
+          "sharing_strictly_saves_states": true,
+          "streams": 3
+        },
+        {
+          "D": 1,
+          "depth_histogram": {
+            "0": 3,
+            "1": 3
+          },
+          "ok": true,
+          "private_local_bits_sum": 3,
+          "private_local_state_sum": 9,
+          "q": 2,
+          "shared_bits": 2,
+          "shared_state_count": 4,
+          "sharing_strictly_saves_states": true,
+          "streams": 6
+        },
+        {
+          "D": 2,
+          "depth_histogram": {
+            "0": 3,
+            "1": 3,
+            "2": 6
+          },
+          "ok": true,
+          "private_local_bits_sum": 15,
+          "private_local_state_sum": 33,
+          "q": 2,
+          "shared_bits": 4,
+          "shared_state_count": 16,
+          "sharing_strictly_saves_states": true,
+          "streams": 12
+        },
+        {
+          "D": 3,
+          "depth_histogram": {
+            "0": 3,
+            "1": 3,
+            "2": 6,
+            "3": 12
+          },
+          "ok": true,
+          "private_local_bits_sum": 51,
+          "private_local_state_sum": 129,
+          "q": 2,
+          "shared_bits": 6,
+          "shared_state_count": 64,
+          "sharing_strictly_saves_states": true,
+          "streams": 24
+        },
+        {
+          "D": 0,
+          "depth_histogram": {
+            "0": 4
+          },
+          "ok": true,
+          "private_local_bits_sum": 0,
+          "private_local_state_sum": 4,
+          "q": 3,
+          "shared_bits": 0,
+          "shared_state_count": 1,
+          "sharing_strictly_saves_states": true,
+          "streams": 4
+        },
+        {
+          "D": 1,
+          "depth_histogram": {
+            "0": 4,
+            "1": 8
+          },
+          "ok": true,
+          "private_local_bits_sum": 16,
+          "private_local_state_sum": 28,
+          "q": 3,
+          "shared_bits": 4,
+          "shared_state_count": 9,
+          "sharing_strictly_saves_states": true,
+          "streams": 12
+        },
+        {
+          "D": 2,
+          "depth_histogram": {
+            "0": 4,
+            "1": 8,
+            "2": 24
+          },
+          "ok": true,
+          "private_local_bits_sum": 112,
+          "private_local_state_sum": 244,
+          "q": 3,
+          "shared_bits": 7,
+          "shared_state_count": 81,
+          "sharing_strictly_saves_states": true,
+          "streams": 36
+        }
+      ]
+    },
+    "projective_suboptimal_region": {
+      "note": "Exhaustive subfamily enumeration of the declared projective polynomial family gives the complete suboptimal capacity-memory-delay Pareto region on the stated grids; symbolic pair-delay formula is cross-checked by exhaustive source-word decoder tests. This is not a classification of arbitrary nonlinear encoders.",
+      "ok": true,
+      "pair_delay_formula_brute_checks": 24,
+      "pair_delay_formula_matches_brute": true,
+      "rows": [
+        {
+          "D": 0,
+          "equality_full_family_ok": true,
+          "full_profile": {
+            "A_history_depth": 0,
+            "B_history_depth": 0,
+            "decoder_delay": 0,
+            "memory_states": 1,
+            "streams": 3
+          },
+          "max_streams_by_exact_delay": {
+            "0": 3
+          },
+          "min_memory_for_max_streams": 1,
+          "pareto_frontier": [
+            {
+              "max_streams_at_delay_le_D": 3,
+              "memory_states": 1
+            }
+          ],
+          "q": 2,
+          "stream_count_full": 3,
+          "subsets_enumerated": 7
+        },
+        {
+          "D": 1,
+          "equality_full_family_ok": true,
+          "full_profile": {
+            "A_history_depth": 1,
+            "B_history_depth": 1,
+            "decoder_delay": 1,
+            "memory_states": 4,
+            "streams": 6
+          },
+          "max_streams_by_exact_delay": {
+            "0": 3,
+            "1": 6
+          },
+          "min_memory_for_max_streams": 4,
+          "pareto_frontier": [
+            {
+              "max_streams_at_delay_le_D": 3,
+              "memory_states": 1
+            },
+            {
+              "max_streams_at_delay_le_D": 5,
+              "memory_states": 2
+            },
+            {
+              "max_streams_at_delay_le_D": 6,
+              "memory_states": 4
+            }
+          ],
+          "q": 2,
+          "stream_count_full": 6,
+          "subsets_enumerated": 63
+        },
+        {
+          "D": 2,
+          "equality_full_family_ok": true,
+          "full_profile": {
+            "A_history_depth": 2,
+            "B_history_depth": 2,
+            "decoder_delay": 2,
+            "memory_states": 16,
+            "streams": 12
+          },
+          "max_streams_by_exact_delay": {
+            "0": 3,
+            "1": 6,
+            "2": 12
+          },
+          "min_memory_for_max_streams": 16,
+          "pareto_frontier": [
+            {
+              "max_streams_at_delay_le_D": 3,
+              "memory_states": 1
+            },
+            {
+              "max_streams_at_delay_le_D": 5,
+              "memory_states": 2
+            },
+            {
+              "max_streams_at_delay_le_D": 9,
+              "memory_states": 4
+            },
+            {
+              "max_streams_at_delay_le_D": 10,
+              "memory_states": 8
+            },
+            {
+              "max_streams_at_delay_le_D": 12,
+              "memory_states": 16
+            }
+          ],
+          "q": 2,
+          "stream_count_full": 12,
+          "subsets_enumerated": 4095
+        },
+        {
+          "D": 0,
+          "equality_full_family_ok": true,
+          "full_profile": {
+            "A_history_depth": 0,
+            "B_history_depth": 0,
+            "decoder_delay": 0,
+            "memory_states": 1,
+            "streams": 4
+          },
+          "max_streams_by_exact_delay": {
+            "0": 4
+          },
+          "min_memory_for_max_streams": 1,
+          "pareto_frontier": [
+            {
+              "max_streams_at_delay_le_D": 4,
+              "memory_states": 1
+            }
+          ],
+          "q": 3,
+          "stream_count_full": 4,
+          "subsets_enumerated": 15
+        },
+        {
+          "D": 1,
+          "equality_full_family_ok": true,
+          "full_profile": {
+            "A_history_depth": 1,
+            "B_history_depth": 1,
+            "decoder_delay": 1,
+            "memory_states": 9,
+            "streams": 12
+          },
+          "max_streams_by_exact_delay": {
+            "0": 4,
+            "1": 12
+          },
+          "min_memory_for_max_streams": 9,
+          "pareto_frontier": [
+            {
+              "max_streams_at_delay_le_D": 4,
+              "memory_states": 1
+            },
+            {
+              "max_streams_at_delay_le_D": 10,
+              "memory_states": 3
+            },
+            {
+              "max_streams_at_delay_le_D": 12,
+              "memory_states": 9
+            }
+          ],
+          "q": 3,
+          "stream_count_full": 12,
+          "subsets_enumerated": 4095
+        }
+      ]
     },
     "resource_region_table": {
       "ok": true,
@@ -1251,6 +1577,226 @@
         }
       ]
     },
+    "scalable_synthesis_gf": {
+      "field4_ok": true,
+      "note": "Scalable exact finite-field synthesis check: for each declared q,D and every stream pair, Gaussian elimination verifies that X_0 coordinates lie in the row span of the pair outputs through s+D. No source-history enumeration is used; GF(2),GF(3),GF(4),GF(5) arithmetic is exact.",
+      "ok": true,
+      "rows": [
+        {
+          "D": 0,
+          "all_pairs_row_span_recover_X0": true,
+          "ok": true,
+          "pair_checks": 3,
+          "q": 2,
+          "state_states": 1,
+          "streams": 3
+        },
+        {
+          "D": 1,
+          "all_pairs_row_span_recover_X0": true,
+          "ok": true,
+          "pair_checks": 15,
+          "q": 2,
+          "state_states": 4,
+          "streams": 6
+        },
+        {
+          "D": 2,
+          "all_pairs_row_span_recover_X0": true,
+          "ok": true,
+          "pair_checks": 66,
+          "q": 2,
+          "state_states": 16,
+          "streams": 12
+        },
+        {
+          "D": 3,
+          "all_pairs_row_span_recover_X0": true,
+          "ok": true,
+          "pair_checks": 276,
+          "q": 2,
+          "state_states": 64,
+          "streams": 24
+        },
+        {
+          "D": 4,
+          "all_pairs_row_span_recover_X0": true,
+          "ok": true,
+          "pair_checks": 1128,
+          "q": 2,
+          "state_states": 256,
+          "streams": 48
+        },
+        {
+          "D": 5,
+          "all_pairs_row_span_recover_X0": true,
+          "ok": true,
+          "pair_checks": 4560,
+          "q": 2,
+          "state_states": 1024,
+          "streams": 96
+        },
+        {
+          "D": 0,
+          "all_pairs_row_span_recover_X0": true,
+          "ok": true,
+          "pair_checks": 6,
+          "q": 3,
+          "state_states": 1,
+          "streams": 4
+        },
+        {
+          "D": 1,
+          "all_pairs_row_span_recover_X0": true,
+          "ok": true,
+          "pair_checks": 66,
+          "q": 3,
+          "state_states": 9,
+          "streams": 12
+        },
+        {
+          "D": 2,
+          "all_pairs_row_span_recover_X0": true,
+          "ok": true,
+          "pair_checks": 630,
+          "q": 3,
+          "state_states": 81,
+          "streams": 36
+        },
+        {
+          "D": 3,
+          "all_pairs_row_span_recover_X0": true,
+          "ok": true,
+          "pair_checks": 5778,
+          "q": 3,
+          "state_states": 729,
+          "streams": 108
+        },
+        {
+          "D": 0,
+          "all_pairs_row_span_recover_X0": true,
+          "ok": true,
+          "pair_checks": 10,
+          "q": 4,
+          "state_states": 1,
+          "streams": 5
+        },
+        {
+          "D": 1,
+          "all_pairs_row_span_recover_X0": true,
+          "ok": true,
+          "pair_checks": 190,
+          "q": 4,
+          "state_states": 16,
+          "streams": 20
+        },
+        {
+          "D": 2,
+          "all_pairs_row_span_recover_X0": true,
+          "ok": true,
+          "pair_checks": 3160,
+          "q": 4,
+          "state_states": 256,
+          "streams": 80
+        },
+        {
+          "D": 0,
+          "all_pairs_row_span_recover_X0": true,
+          "ok": true,
+          "pair_checks": 15,
+          "q": 5,
+          "state_states": 1,
+          "streams": 6
+        },
+        {
+          "D": 1,
+          "all_pairs_row_span_recover_X0": true,
+          "ok": true,
+          "pair_checks": 435,
+          "q": 5,
+          "state_states": 25,
+          "streams": 30
+        },
+        {
+          "D": 2,
+          "all_pairs_row_span_recover_X0": true,
+          "ok": true,
+          "pair_checks": 11175,
+          "q": 5,
+          "state_states": 625,
+          "streams": 150
+        }
+      ]
+    },
+    "state_transition_rigidity": {
+      "note": "Equality-optimal encoders with exactly q^(2D) reachable states have a bijective history-to-state map; transition on that state set is conjugate to the last-D pair suffix shift. Output maps retain freedom subject to saturation/decoder constraints; arbitrary larger state spaces may add redundant states.",
+      "ok": true,
+      "rows": [
+        {
+          "D": 0,
+          "canonical_bijection": true,
+          "history_count": 1,
+          "q": 2,
+          "state_map_injective": true,
+          "states": 1,
+          "suffix_shift_commutes": true
+        },
+        {
+          "D": 1,
+          "canonical_bijection": true,
+          "history_count": 4,
+          "q": 2,
+          "state_map_injective": true,
+          "states": 4,
+          "suffix_shift_commutes": true
+        },
+        {
+          "D": 2,
+          "canonical_bijection": true,
+          "history_count": 16,
+          "q": 2,
+          "state_map_injective": true,
+          "states": 16,
+          "suffix_shift_commutes": true
+        },
+        {
+          "D": 3,
+          "canonical_bijection": true,
+          "history_count": 64,
+          "q": 2,
+          "state_map_injective": true,
+          "states": 64,
+          "suffix_shift_commutes": true
+        },
+        {
+          "D": 0,
+          "canonical_bijection": true,
+          "history_count": 1,
+          "q": 3,
+          "state_map_injective": true,
+          "states": 1,
+          "suffix_shift_commutes": true
+        },
+        {
+          "D": 1,
+          "canonical_bijection": true,
+          "history_count": 9,
+          "q": 3,
+          "state_map_injective": true,
+          "states": 9,
+          "suffix_shift_commutes": true
+        },
+        {
+          "D": 2,
+          "canonical_bijection": true,
+          "history_count": 81,
+          "q": 3,
+          "state_map_injective": true,
+          "states": 81,
+          "suffix_shift_commutes": true
+        }
+      ]
+    },
     "suboptimal_resource_tradeoffs": {
       "delay_capacity_rows": [
         {
@@ -1292,8 +1838,9 @@
       "family_rows": [
         {
           "D": 1,
-          "common_vs_private": "per-stream B history q^D; common buffer q^D",
-          "decoder_window_bound": 16,
+          "common_vs_private": "standalone B history q^D; shared buffer q^D",
+          "decoder_window_max_possible": 16,
+          "decoder_window_pair_words": 16,
           "family": "first_class_only",
           "memory_states": 2,
           "q": 2,
@@ -1301,8 +1848,9 @@
         },
         {
           "D": 1,
-          "common_vs_private": "per-stream A history q^D; common buffer q^D",
-          "decoder_window_bound": 16,
+          "common_vs_private": "standalone A history q^D; shared buffer q^D",
+          "decoder_window_max_possible": 16,
+          "decoder_window_pair_words": 8,
           "family": "second_class_only",
           "memory_states": 2,
           "q": 2,
@@ -1310,8 +1858,9 @@
         },
         {
           "D": 1,
-          "common_vs_private": "common A,B history q^(2D); decoder window q^(4D+2)",
-          "decoder_window_bound": 64,
+          "common_vs_private": "shared A,B history q^(2D); pair words measured exactly",
+          "decoder_window_max_possible": 16,
+          "decoder_window_pair_words": 16,
           "family": "full_projective",
           "memory_states": 4,
           "q": 2,
@@ -1319,8 +1868,9 @@
         },
         {
           "D": 1,
-          "common_vs_private": "per-stream B history q^D; common buffer q^D",
-          "decoder_window_bound": 81,
+          "common_vs_private": "standalone B history q^D; shared buffer q^D",
+          "decoder_window_max_possible": 81,
+          "decoder_window_pair_words": 81,
           "family": "first_class_only",
           "memory_states": 3,
           "q": 3,
@@ -1328,8 +1878,9 @@
         },
         {
           "D": 1,
-          "common_vs_private": "per-stream A history q^D; common buffer q^D",
-          "decoder_window_bound": 81,
+          "common_vs_private": "standalone A history q^D; shared buffer q^D",
+          "decoder_window_max_possible": 81,
+          "decoder_window_pair_words": 27,
           "family": "second_class_only",
           "memory_states": 3,
           "q": 3,
@@ -1337,8 +1888,9 @@
         },
         {
           "D": 1,
-          "common_vs_private": "common A,B history q^(2D); decoder window q^(4D+2)",
-          "decoder_window_bound": 729,
+          "common_vs_private": "shared A,B history q^(2D); pair words measured exactly",
+          "decoder_window_max_possible": 81,
+          "decoder_window_pair_words": 81,
           "family": "full_projective",
           "memory_states": 9,
           "q": 3,
@@ -1354,8 +1906,8 @@
   "prefix": "R25MEM-",
   "round": 25,
   "summary": {
-    "check_count": 12,
-    "checks_passed": 12,
+    "check_count": 17,
+    "checks_passed": 17,
     "failed_checks": []
   }
 }

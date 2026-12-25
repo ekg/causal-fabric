@@ -22,22 +22,22 @@
           "finding": "Memory lower bound applies to finite joint encoder state accounting for all accessible past history; decoder memory and hidden uncharged channels are outside that state count.",
           "id": "D-R25-01",
           "kind": "state_accounting_scope",
-          "remediation": "Explicitly stated in R25MEM-01..03 and manuscripts; decoder window bound remains separate.",
-          "status": "qualified"
+          "remediation": "Explicitly stated in R25MEM-01..03 and manuscripts; decoder window and private/local memory tables are separate and explicitly scoped.",
+          "status": "resolved"
         },
         {
-          "finding": "Direct compiled import of cadence-lean not performed due Lean v4.35.0-rc21 vs v4.37.1 mismatch.",
+          "finding": "Earlier mirror-only refinement did not import actual Cadence definitions.",
           "id": "D-R25-02",
           "kind": "cadence_toolchain",
-          "remediation": "Pinned source hashes and mirrored exact step/run equations; in-project Lean refinement module proves trace/event correspondence.",
-          "status": "qualified"
+          "remediation": "Eight actual Cadence core modules vendored byte-for-byte with import prefixes adapted, compiled in-project, hashed, and bridged by actual Cadence.step/run/Node.commit/Schedule theorems.",
+          "status": "resolved"
         },
         {
-          "finding": "General suboptimal capacity-memory tradeoff, higher-D rigidity/stability and asynchronous network capacity remain open.",
+          "finding": "Suboptimal resource region and general network/cross-domain theory were previously only partial.",
           "id": "D-R25-03",
-          "kind": "open_resource_region",
-          "remediation": "Recorded as conjectural/open items in R25MEM-06, R25NET-04 and R25SRC-03; no universal claim made.",
-          "status": "open_preserved"
+          "kind": "resource_network_crossdomain",
+          "remediation": "Complete projective subfamily Pareto region, equality state-rigidity, private/local memory, scalable finite-field synthesis, general cut-residual profile law, charged observation program, geometry/foliation invariants, matroid/tensor/distributed/regulation connections and exact symmetry-reduced/nonlinear/time-varying labs added.",
+          "status": "resolved"
         },
         {
           "finding": "Round-24 D=1 note incorrectly claimed second projective family has b=0.",
@@ -66,6 +66,7 @@
         "round25_memory",
         "round25_networks",
         "round25_cadence_refinement",
+        "round25_crossdomain",
         "round25_sources"
       ],
       "note": "All Round-25 lane manifests/result/source hashes and claim counts checked.",

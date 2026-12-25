@@ -2,6 +2,7 @@
 from __future__ import annotations
 from itertools import product
 from fractions import Fraction
+from . import general_theory
 
 CAPS={"max_events":5,"example_nodes":3,"observable_order_alphabet":2,"cut_calibration_grid":[(2,0),(2,1),(2,2)]}
 
@@ -208,13 +209,18 @@ def cut_residual_characterization_check():
 
 def build_all():
     c1=commutation_and_refinement(); c2=observable_channel_accounting(); c3=no_common_source_check(); c4=causal_cut_calibration()
+    gt=general_theory.build_all()
     checks={"commutation_refinement_invariance":c1,"observable_channel_accounting":c2,
             "no_common_source_network":c3,"causal_cut_calibration":c4,
             "intrinsic_geometry_and_duration":intrinsic_geometry_and_duration(),
             "scalable_order_channel_family":scalable_order_channel_family(),
-            "cut_residual_characterization":cut_residual_characterization_check()}
+            "cut_residual_characterization":cut_residual_characterization_check(),
+            "general_geometry_and_foliation":gt["geometry_and_foliation"],
+            "charged_observation_program":gt["charged_observation_program"],
+            "general_cut_residual_capacity":gt["general_cut_residual_capacity"],
+            "send_before_receive_network":gt["send_before_receive_network"]}
     return {"checks":checks,"summary":{"check_count":len(checks),"checks_passed":sum(1 for v in checks.values() if v["ok"]),"failed_checks":[k for k,v in checks.items() if not v["ok"]]},
             "open_frontier":{"ok":True,"items":[
-              "General exact asynchronous capacity law without a common-source cut remains open.",
-              "Intrinsic duration (height) and shortest-path distance are poset invariants; simultaneity requires declared foliation; no universal physical-spacetime geometry claim.",
-              "Scalable order-channel family k! and charged alphabet verified; general intrinsic geometry under arbitrary coarse-graining remains open."]}}
+              "The general cut-residual profile law and independent-source product construction are proved/verified here; no universal numeric capacity formula without a declared source/cut/observation structure is claimed.",
+              "Height and shortest-path distance are poset invariants; simultaneity requires a declared foliation, and no physical-spacetime geometry claim is made.",
+              "Further arbitrary-network liveness/fairness and infinite-trace synthesis remain research directions beyond the finite exact theory."]}}

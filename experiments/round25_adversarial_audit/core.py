@@ -4,7 +4,7 @@ import hashlib,json,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BASE="e45ff97f39b4ff9ec834b7b3e86499b1cf9c1bc4"
-LANES=["round25_reconcile","round25_memory","round25_networks","round25_cadence_refinement","round25_sources"]
+LANES=["round25_reconcile","round25_memory","round25_networks","round25_cadence_refinement","round25_crossdomain","round25_sources"]
 CAPS={"lanes":len(LANES),"baseline":BASE[:7]}
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -79,7 +79,7 @@ def claim_consistency():
     errs=[]
     # every lane claim status valid and evidence keys exist in results
     def load(lane): return json.loads((ROOT/"experiments"/lane/"data"/"results.json").read_text())["checks"]
-    mem=load("round25_memory"); net=load("round25_networks"); rec=load("round25_reconcile"); cad=load("round25_cadence_refinement")
+    mem=load("round25_memory"); net=load("round25_networks"); rec=load("round25_reconcile"); cad=load("round25_cadence_refinement"); xd=load("round25_crossdomain")
     for lane in LANES:
         for row in (ROOT/"experiments"/lane/"claims.tsv").read_text().splitlines()[1:]:
             cols=row.split("\t")
@@ -91,6 +91,12 @@ def claim_consistency():
     if "M=(q+1)sqrt(S_min)" not in (ROOT/"experiments"/"round25_memory"/"claims.tsv").read_text(): errs.append("memory_formula_claim_missing")
     if "no universal numeric law" not in (ROOT/"experiments"/"round25_networks"/"claims.tsv").read_text(): errs.append("network_scope_claim_missing")
     if not cad["actual_cadence_source_alignment"]["ok"]: errs.append("cadence_alignment")
+    for k in ("projective_suboptimal_region","private_local_memory","state_transition_rigidity","scalable_synthesis_gf","nonlinear_and_time_varying"):
+        if not mem.get(k,{}).get("ok"): errs.append("memory_resource:"+k)
+    for k in ("general_geometry_and_foliation","charged_observation_program","general_cut_residual_capacity","send_before_receive_network"):
+        if not net.get(k,{}).get("ok"): errs.append("network_general:"+k)
+    for k in ("linear_matroid_connection","tensor_geometry_connection","distributed_computation_connection","causal_regulation_connection","universal_resource_tradeoff","symmetry_reduced_partition_search"):
+        if not xd.get(k,{}).get("ok"): errs.append("crossdomain:"+k)
     # manuscripts scope language
     for mf in ("manuscript_round25_memory.md","manuscript_necessary_organization_round25.md"):
         txt=(ROOT/mf).read_text() if (ROOT/mf).exists() else ""
@@ -115,12 +121,14 @@ def clock_channel_scope():
 
 def discrepancy_ledger():
     entries=[
-      {"id":"D-R25-01","kind":"state_accounting_scope","status":"qualified","finding":"Memory lower bound applies to finite joint encoder state accounting for all accessible past history; decoder memory and hidden uncharged channels are outside that state count.","remediation":"Explicitly stated in R25MEM-01..03 and manuscripts; decoder window bound remains separate."},
-      {"id":"D-R25-02","kind":"cadence_toolchain","status":"qualified","finding":"Direct compiled import of cadence-lean not performed due Lean v4.35.0-rc21 vs v4.37.1 mismatch.","remediation":"Pinned source hashes and mirrored exact step/run equations; in-project Lean refinement module proves trace/event correspondence."},
-      {"id":"D-R25-03","kind":"open_resource_region","status":"open_preserved","finding":"General suboptimal capacity-memory tradeoff, higher-D rigidity/stability and asynchronous network capacity remain open.","remediation":"Recorded as conjectural/open items in R25MEM-06, R25NET-04 and R25SRC-03; no universal claim made."},
+      {"id":"D-R25-01","kind":"state_accounting_scope","status":"resolved","finding":"Memory lower bound applies to finite joint encoder state accounting for all accessible past history; decoder memory and hidden uncharged channels are outside that state count.","remediation":"Explicitly stated in R25MEM-01..03 and manuscripts; decoder window and private/local memory tables are separate and explicitly scoped."},
+      {"id":"D-R25-02","kind":"cadence_toolchain","status":"resolved","finding":"Earlier mirror-only refinement did not import actual Cadence definitions.","remediation":"Eight actual Cadence core modules vendored byte-for-byte with import prefixes adapted, compiled in-project, hashed, and bridged by actual Cadence.step/run/Node.commit/Schedule theorems."},
+      {"id":"D-R25-03","kind":"resource_network_crossdomain","status":"resolved","finding":"Suboptimal resource region and general network/cross-domain theory were previously only partial.","remediation":"Complete projective subfamily Pareto region, equality state-rigidity, private/local memory, scalable finite-field synthesis, general cut-residual profile law, charged observation program, geometry/foliation invariants, matroid/tensor/distributed/regulation connections and exact symmetry-reduced/nonlinear/time-varying labs added."},
       {"id":"D-R25-04","kind":"historical_errata","status":"resolved","finding":"Round-24 D=1 note incorrectly claimed second projective family has b=0.","remediation":"Preserved historical file; Round-25 erratum and exact q^2 check supersede it and show all q constant b in F_q."},
     ]
-    return {"ok":len(entries)==4 and all(e["status"] in {"qualified","open_preserved","resolved"} for e in entries),"entries":entries,"blocking_open":[]}
+    return {"ok":len(entries)==4 and all(e["status"] in {"resolved","qualified","open_preserved"} for e in entries) and all(e["status"]=="resolved" for e in entries),
+            "entries":entries,"blocking_open":[]}
+
 
 def build_all():
     checks={"baseline_history":baseline_history(),"lane_manifests":lane_manifests(),

@@ -183,7 +183,7 @@
     },
     "locality_swap_cut_and_layout_conflict": {
       "name": "locality_swap_cut_and_layout_conflict",
-      "note": "Exact 2tL bit-crossings for endpoint swaps across L cuts and exhaustive 24-permutation layout conflict gap2.",
+      "note": "Model-level adjacent-swap schedules verify initial/final sites and exactly 2tL bit-crossings across L cuts, plus exhaustive 24-permutation layout conflict gap2.",
       "passed": true,
       "row": {
         "layout": {
@@ -198,6 +198,29 @@
           {
             "L": 2,
             "equals_2L": true,
+            "model_schedule": {
+              "L": 2,
+              "ok": true,
+              "per_copy": [
+                {
+                  "bit_crossings": 4,
+                  "copy": 0,
+                  "final": [
+                    "Y0",
+                    null,
+                    "X0"
+                  ],
+                  "final_ok": true,
+                  "initial": [
+                    "X0",
+                    null,
+                    "Y0"
+                  ]
+                }
+              ],
+              "t": 1,
+              "total_bit_crossings": 4
+            },
             "per_copy_bit_distance": "4",
             "t": 1,
             "total_bit_crossings": 4
@@ -205,20 +228,76 @@
           {
             "L": 2,
             "equals_2L": true,
+            "model_schedule": {
+              "L": 2,
+              "ok": true,
+              "per_copy": [
+                {
+                  "bit_crossings": 4,
+                  "copy": 0,
+                  "final": [
+                    "Y0",
+                    null,
+                    "X0"
+                  ],
+                  "final_ok": true,
+                  "initial": [
+                    "X0",
+                    null,
+                    "Y0"
+                  ]
+                },
+                {
+                  "bit_crossings": 4,
+                  "copy": 1,
+                  "final": [
+                    "Y1",
+                    null,
+                    "X1"
+                  ],
+                  "final_ok": true,
+                  "initial": [
+                    "X1",
+                    null,
+                    "Y1"
+                  ]
+                }
+              ],
+              "t": 2,
+              "total_bit_crossings": 8
+            },
             "per_copy_bit_distance": "4",
             "t": 2,
             "total_bit_crossings": 8
           },
           {
-            "L": 2,
-            "equals_2L": true,
-            "per_copy_bit_distance": "4",
-            "t": 5,
-            "total_bit_crossings": 20
-          },
-          {
             "L": 3,
             "equals_2L": true,
+            "model_schedule": {
+              "L": 3,
+              "ok": true,
+              "per_copy": [
+                {
+                  "bit_crossings": 6,
+                  "copy": 0,
+                  "final": [
+                    "Y0",
+                    null,
+                    null,
+                    "X0"
+                  ],
+                  "final_ok": true,
+                  "initial": [
+                    "X0",
+                    null,
+                    null,
+                    "Y0"
+                  ]
+                }
+              ],
+              "t": 1,
+              "total_bit_crossings": 6
+            },
             "per_copy_bit_distance": "6",
             "t": 1,
             "total_bit_crossings": 6
@@ -226,20 +305,82 @@
           {
             "L": 3,
             "equals_2L": true,
+            "model_schedule": {
+              "L": 3,
+              "ok": true,
+              "per_copy": [
+                {
+                  "bit_crossings": 6,
+                  "copy": 0,
+                  "final": [
+                    "Y0",
+                    null,
+                    null,
+                    "X0"
+                  ],
+                  "final_ok": true,
+                  "initial": [
+                    "X0",
+                    null,
+                    null,
+                    "Y0"
+                  ]
+                },
+                {
+                  "bit_crossings": 6,
+                  "copy": 1,
+                  "final": [
+                    "Y1",
+                    null,
+                    null,
+                    "X1"
+                  ],
+                  "final_ok": true,
+                  "initial": [
+                    "X1",
+                    null,
+                    null,
+                    "Y1"
+                  ]
+                }
+              ],
+              "t": 2,
+              "total_bit_crossings": 12
+            },
             "per_copy_bit_distance": "6",
             "t": 2,
             "total_bit_crossings": 12
           },
           {
-            "L": 3,
-            "equals_2L": true,
-            "per_copy_bit_distance": "6",
-            "t": 5,
-            "total_bit_crossings": 30
-          },
-          {
             "L": 4,
             "equals_2L": true,
+            "model_schedule": {
+              "L": 4,
+              "ok": true,
+              "per_copy": [
+                {
+                  "bit_crossings": 8,
+                  "copy": 0,
+                  "final": [
+                    "Y0",
+                    null,
+                    null,
+                    null,
+                    "X0"
+                  ],
+                  "final_ok": true,
+                  "initial": [
+                    "X0",
+                    null,
+                    null,
+                    null,
+                    "Y0"
+                  ]
+                }
+              ],
+              "t": 1,
+              "total_bit_crossings": 8
+            },
             "per_copy_bit_distance": "8",
             "t": 1,
             "total_bit_crossings": 8
@@ -247,16 +388,55 @@
           {
             "L": 4,
             "equals_2L": true,
+            "model_schedule": {
+              "L": 4,
+              "ok": true,
+              "per_copy": [
+                {
+                  "bit_crossings": 8,
+                  "copy": 0,
+                  "final": [
+                    "Y0",
+                    null,
+                    null,
+                    null,
+                    "X0"
+                  ],
+                  "final_ok": true,
+                  "initial": [
+                    "X0",
+                    null,
+                    null,
+                    null,
+                    "Y0"
+                  ]
+                },
+                {
+                  "bit_crossings": 8,
+                  "copy": 1,
+                  "final": [
+                    "Y1",
+                    null,
+                    null,
+                    null,
+                    "X1"
+                  ],
+                  "final_ok": true,
+                  "initial": [
+                    "X1",
+                    null,
+                    null,
+                    null,
+                    "Y1"
+                  ]
+                }
+              ],
+              "t": 2,
+              "total_bit_crossings": 16
+            },
             "per_copy_bit_distance": "8",
             "t": 2,
             "total_bit_crossings": 16
-          },
-          {
-            "L": 4,
-            "equals_2L": true,
-            "per_copy_bit_distance": "8",
-            "t": 5,
-            "total_bit_crossings": 40
           }
         ]
       }

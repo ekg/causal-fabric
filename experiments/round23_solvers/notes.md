@@ -42,3 +42,22 @@ cut/Shannon/operational values and strongest failed relaxation:
 No completeness, minimality over all instances, polynomial-time, or priority
 claim is made.  Arbitrary-size LP/entropy/nonlinear solving, exact capacity of
 CAT-07, and general observation-demand characterization remain open.
+
+
+## Extended remediation checks (post-audit)
+
+- Solver A canonical-set-partition enumeration and Solver B exhaustive labeled-map
+  enumeration are differentially checked on 9 finite operational instances
+  (common/distributed XOR at t=1,2, both-recovery, side-info, two demands,
+  weighted, infeasible missing observation, fixed-alphabet/joint-block).
+- Exact entropic/polymatroid/matroid certificate solver checks the 4-variable
+  Shannon polymatroid witness (ZY functional -1) and V8 matroid (Ingleton
+  defect -1).
+- The n=2 coordinate feasibility family is systematically enumerated (260
+  cases) with explicit indistinguishable-state witnesses for every infeasible
+  case.
+- Catalogue rows have explicit `tier0_cut`, `tier1_shannon`,
+  `tier2_non_shannon`, `operational`, `upper`, `strongest_failed`,
+  `mechanically_checked`; CAT-05 correctly labels integral 2 as a failed model
+  rather than a valid lower bound, and CAT-07 records exact `C_infty` as open in
+  `[28/11,3]` with explicit upper 3.

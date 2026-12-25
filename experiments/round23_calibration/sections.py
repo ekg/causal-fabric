@@ -24,7 +24,7 @@ def check_locality():
     r = core.locality_calibration()
     return {"name": "locality_swap_cut_and_layout_conflict", "passed": bool(r["ok"]),
             "row": r,
-            "note": "Exact 2tL bit-crossings for endpoint swaps across L cuts and exhaustive 24-permutation layout conflict gap2."}
+            "note": "Model-level adjacent-swap schedules verify initial/final sites and exactly 2tL bit-crossings across L cuts, plus exhaustive 24-permutation layout conflict gap2."}
 
 def build_results():
     checks = [check_c5(), check_xor_triangle(), check_non_shannon_and_vamos(), check_locality()]

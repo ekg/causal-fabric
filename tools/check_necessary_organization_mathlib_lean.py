@@ -42,7 +42,7 @@ NOTES = META / "notes.md"
 PINNED_REV = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
 EXPECTED_MODULES = [
     "Basic", "Projective", "HalfIntegral", "JointLaw", "DagEquivalence",
-    "MultiInterface", "MDS", "HypergraphMDS", "ConstantsForbiddenGeneral", "ProductForm", "Round23",
+    "MultiInterface", "MDS", "HypergraphMDS", "ConstantsForbiddenGeneral", "ProductForm", "Round23", "Round23Model", "Round23Linear",
 ]
 ALLOWED_STATUSES = {
     "proved", "independently reproduced", "numerically supported",
@@ -120,7 +120,7 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
     expected = [f"NecessaryOrganizationMathlib.{m}" for m in EXPECTED_MODULES]
     umb_ok = set(imports) == set(expected)
     add("umbrella_imports", umb_ok,
-        "umbrella imports all eleven modules" if umb_ok else f"umbrella imports {imports}")
+        "umbrella imports all thirteen modules" if umb_ok else f"umbrella imports {imports}")
 
     # 2. forbidden tokens and local import graph
     forbidden_hits: list[str] = []
@@ -187,7 +187,12 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
         "NecessaryOrganizationMathlib.Round23.distributed_xor_card_lower",
         "NecessaryOrganizationMathlib.Round23.distributed_xor_cost_lower",
         "NecessaryOrganizationMathlib.Round23.common_source_xor_upper",
-        "NecessaryOrganizationMathlib.Round23.zy_linear_certificate",
+        "NecessaryOrganizationMathlib.Round23Model.coverage_iff",
+        "NecessaryOrganizationMathlib.Round23Model.single_demand_disjoint_lower",
+        "NecessaryOrganizationMathlib.Round23Model.single_demand_disjoint_upper",
+        "NecessaryOrganizationMathlib.Round23Linear.ingleton_subspaces",
+        "NecessaryOrganizationMathlib.Round23Linear.linear_separation_lower",
+        "NecessaryOrganizationMathlib.Round23Linear.linear_profile_reduction",
     }
     missing_core = sorted(expected_core - set(theorem_names))
     if build_ok:

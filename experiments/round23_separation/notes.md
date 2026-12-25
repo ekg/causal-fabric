@@ -76,8 +76,11 @@ Therefore `28/11 = 2.54545... <= C_infty <= 3`, while the best Shannon
 relaxation value is `5/2 = 2.5`; the strict surviving gap over every Shannon
 combination is `28/11 - 5/2 = 1/22`.
 
-The Sun–Jafar source also reports a linear-code outer/upper value `13/5` and
-Ingleton bound `13/5`; we do **not** rely on that unverified scheme here.  Exact
-`C_infty` for this instance remains open between `28/11` and `3` (and known
-linear constructions in the literature); no priority or exact-capacity claim is
-made.
+The Sun–Jafar source reports a linear-code value `13/5` via Ingleton.  The
+pinned Mathlib-backed Lean module `Round23Linear.lean` proves the unconditional
+matching linear lower bound `13t <= 5H` for every feasible linear t-block
+realization; the paper's explicit linear upper construction is not independently
+verified in the Python lanes, and our explicit general operational upper bound
+remains the 3-bit clique code.  Exact `C_infty` over arbitrary deterministic
+codes therefore remains open between `28/11` and `3` (with the proved linear
+subclass lower bound `13/5`); no priority or exact-capacity claim is made.

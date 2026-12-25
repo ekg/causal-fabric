@@ -5,7 +5,7 @@ BASELINE="512b0ec"; PREFIX="R23ADV-"
 def check_all():
     r=core.audit_all()
     return {"name":"round23_adversarial_audit","passed":bool(r["ok"]),"row":r,
-            "note":"Independent hygiene/manifest scan, recomputation of C5/XOR/triangle/ZY/V8/clique witnesses, scope/cross-lane consistency, preserved 5612 root claims, and discrepancy ledger."}
+            "note":"Independent hygiene/manifest scan, recomputation of C5/XOR/triangle/ZY/V8/clique witnesses, scope/cross-lane consistency, 5655 root claims (5612 historical rows preserved), and discrepancy ledger."}
 
 def build_results():
     checks=[check_all()]

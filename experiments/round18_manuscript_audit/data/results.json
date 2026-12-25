@@ -99,7 +99,7 @@
     "artifact_consistency": {
       "claims": {
         "claims_round18": 1140,
-        "claims_total": 5612,
+        "claims_total": 5655,
         "hash_entries": {
           "audited_target_sha256": 1307,
           "other": 55,
@@ -108,16 +108,16 @@
           "source_sha256": 462
         },
         "lanes": 85,
-        "static_test_functions": 4636,
-        "static_test_functions_including_this_lane": 4664,
+        "static_test_functions": 4653,
+        "static_test_functions_including_this_lane": 4681,
         "status_counts_round18": {
           "conjectural": 78,
           "independently reproduced": 216,
           "proved": 810,
           "refuted": 36
         },
-        "tests_files": 391,
-        "tests_files_including_this_lane": 392
+        "tests_files": 399,
+        "tests_files_including_this_lane": 400
       },
       "goal_spec_certificate_count_mismatches": [
         {
@@ -1166,7 +1166,7 @@
         "round18_claims_declared": 387,
         "round18_claims_matches": false,
         "static_test_functions_vs_declared": [
-          4636,
+          4653,
           3491
         ],
         "status_vector_declared": "255/98/22/12",
@@ -2404,7 +2404,7 @@
         "where": "GOAL_SPEC.md G14 Selected certificates"
       },
       {
-        "detail": "'3,491 tests across 282 files': the file count matches (391 test_*.py) but the static count of 'def test_' is 4636; the figure 3,491 equals the previous 3,196 snapshot plus the 295 static round-18 test functions, i.e. it mixes a collected count with a static count. No pytest run was made in this audit (per scope).",
+        "detail": "'3,491 tests across 282 files': the file count matches (399 test_*.py) but the static count of 'def test_' is 4653; the figure 3,491 equals the previous 3,196 snapshot plus the 295 static round-18 test functions, i.e. it mixes a collected count with a static count. No pytest run was made in this audit (per scope).",
         "id": "D05",
         "recommendation": "record the exact command and pytest-collected count in the snapshot, or state the static count",
         "severity": "low",
@@ -2744,7 +2744,7 @@
         "verdict": "confirmed"
       },
       {
-        "evidence": "85 round-18 lanes, 5612 total claims, 1140 round-18 claims with status vector {'proved': 810, 'independently reproduced': 216, 'conjectural': 78, 'refuted': 36}; all 27 lanes' manifest claim_count match their claims.tsv; GOAL_SPEC count mismatch [{'lane': 'wave2_audit', 'goal': 12, 'actual': 15}]; declared 3,491 tests vs 4636 static def test_ functions; 282 test files matches",
+        "evidence": "85 round-18 lanes, 5655 total claims, 1140 round-18 claims with status vector {'proved': 810, 'independently reproduced': 216, 'conjectural': 78, 'refuted': 36}; all 27 lanes' manifest claim_count match their claims.tsv; GOAL_SPEC count mismatch [{'lane': 'wave2_audit', 'goal': 12, 'actual': 15}]; declared 3,491 tests vs 4653 static def test_ functions; 282 test files matches",
         "id": "V16",
         "title": "claims / manifest / docs count consistency",
         "verdict": "qualified"

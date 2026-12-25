@@ -118,8 +118,11 @@ classes, uniform fiber 256, all 11 decoders; block repetition gives
 `C_infty <= 3`.  Therefore
 `28/11 = 2.54545... <= C_infty <= 3` while the Shannon relaxation value is
 `5/2 = 2.5`, so the strict gap `28/11-5/2 = 1/22` survives **all** Shannon
-inequalities.  Exact `C_infty` remains open in `[28/11,3]`; the paper's 13/5
-linear upper is source context only, not independently verified here. ∎
+inequalities.  Exact `C_infty` over arbitrary deterministic codes remains open in
+`[28/11,3]`; the paper's 13/5 linear upper construction is not independently
+verified here, while Lean `Round23Linear` proves the matching unconditional
+linear lower bound `13t<=5H` (rate `>=13/5>5/2`) for every feasible linear
+t-block realization. ∎
 
 ## 4. Calibrations, solvers and campaigns
 
@@ -135,15 +138,20 @@ linear upper is source context only, not independently verified here. ∎
   axioms with Ingleton defect `-1`.
 - **Solvers/catalogue:** independent primal active-set LP solver A and dual
   packing solver B agree on 12 bounded cases with exact Fraction witnesses and
-  strong-duality verification; 5 metamorphic checks; 6 coverage negative
-  witnesses; CAT-01..CAT-10 bounded catalogue classifies strongest failed
-  relaxation and operational status.
-- **Lean:** Mathlib-backed `Round23.lean` proves unconditional all-t distributed
-  XOR alphabet/cost lower and common-source upper (`2t vs t`), plus exact
-  `zy_linear_certificate` linear combination from explicit Shannon + decoder +
-  two Zhang–Yeung inequality hypotheses.  The ZY validity is classical cited
-  source; algebra/Shannon/decoder steps are Lean-checked with no forbidden
-  axioms.
+  strong-duality verification; an independent labeled-map operational solver
+  differential covers 10 finite cases; 5 metamorphic checks; 260 systematic
+  n=2 coverage cases with indistinguishable witnesses; CAT-01..CAT-10 catalogue
+  fields are mechanically cross-checked against local exact recomputations and
+  committed sibling evidence, with explicit tier columns and strongest failed
+  relaxation.
+- **Lean:** Mathlib-backed `Round23Model.lean` formalizes the full finite
+  observation/demand model, relaxation tiers, coverage iff theorem and disjoint
+  single-demand exact cost; `Round23.lean` proves unconditional all-t
+  distributed XOR `2t vs t`; `Round23Linear.lean` proves the 11-message linear
+  operational-to-conditional-rank profile reduction, Ingleton's subspace
+  inequality, and unconditional `13t<=5H` (rate `>=13/5>5/2`) with no unproved
+  inequality hypotheses.  Python lanes exact-certify the general arbitrary-code
+  Zhang–Yeung lower bound with classical ZY cited and independently audited.
 
 ## 5. Sources, audits, novelty and open frontier
 
@@ -153,7 +161,7 @@ source figure PDF.  Zhang–Yeung 1998, DFZ 2011, Boston–Nan 2020 and Vámos
 secondary records include hashes/caveats; originals Ingleton 1971/Vámos 1968
 unretrieved.  Adversarial audit recomputes critical witnesses, verifies
 manifests/hygiene/scope/cross-lane consistency and records discrepancy ledger
-D-R23-01..05 with no blocking unremediated discrepancy.  Rounds 1–22 root
+D-R23-01..07 with no blocking unremediated discrepancy.  Rounds 1–22 root
 claims/manifests/docs remain preserved unchanged.
 
 Novelty is conservative: C5, directed triangle, MDS/fractional cover, ZY,

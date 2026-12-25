@@ -2,102 +2,123 @@
   "checks": {
     "bounded_catalogue_CAT_01_10": {
       "name": "bounded_catalogue_CAT_01_10",
-      "note": "10 bounded instances classified by cut/Shannon/operational values and strongest failed relaxation; explicit open statuses.",
+      "note": "10 bounded instances with tiered cut/Shannon/non-Shannon/operational/upper columns; CAT-05 integral cut marked failed, CAT-07 exact C_infty open with explicit upper3; no '?' placeholders.",
       "passed": true,
       "row": {
         "ok": true,
         "rows": [
           {
-            "cut_bound": "2",
             "id": "CAT-01",
             "instance": "C5 index coding",
+            "mechanically_checked": true,
             "operational": "5/2",
-            "shannon": "5/2",
-            "status": "Shannon tight (R22/R23 calibration)",
-            "strongest_failed": "cardinality/cut/MAIS"
+            "strongest_failed": "cardinality/cut/MAIS",
+            "tier0_cut": "MAIS 2",
+            "tier1_shannon": "5/2",
+            "tier2_non_shannon": "5/2 tight (not needed)",
+            "upper": "5/2"
           },
           {
-            "cut_bound": "1",
             "id": "CAT-02",
             "instance": "undirected K3 index coding",
+            "mechanically_checked": true,
             "operational": "1",
-            "shannon": "1",
-            "status": "cut/operational tight",
-            "strongest_failed": "none"
+            "strongest_failed": "none",
+            "tier0_cut": "1",
+            "tier1_shannon": "1",
+            "tier2_non_shannon": "1",
+            "upper": "1"
           },
           {
-            "cut_bound": "2",
             "id": "CAT-03",
             "instance": "directed 3-cycle index coding",
+            "mechanically_checked": true,
             "operational": "2",
-            "shannon": "2",
-            "status": "cut/operational tight",
-            "strongest_failed": "none"
+            "strongest_failed": "none",
+            "tier0_cut": "2",
+            "tier1_shannon": "2",
+            "tier2_non_shannon": "2",
+            "upper": "2"
           },
           {
-            "cut_bound": "distributed observation constraint",
             "id": "CAT-04",
             "instance": "distributed XOR vs common source",
+            "mechanically_checked": true,
             "operational": "distributed 2 vs common 1",
-            "shannon": "common-source 1 not applicable",
-            "status": "persistent observation gap",
-            "strongest_failed": "common-source/fractional-cover observation relaxation"
+            "strongest_failed": "common-source/fractional-cover observation relaxation",
+            "tier0_cut": "coverage holds (naive COMMON model fails)",
+            "tier1_shannon": "common-source 1 inapplicable",
+            "tier2_non_shannon": "n/a",
+            "upper": "2"
           },
           {
-            "cut_bound": "integral cover2",
             "id": "CAT-05",
             "instance": "3-cycle common-source hypergraph full recovery",
+            "mechanically_checked": true,
             "operational": "3/2",
-            "shannon": "fractional cover3/2",
-            "status": "fractional-cover collapse",
-            "strongest_failed": "integral vertex-cover/cut relaxation"
+            "strongest_failed": "integral vertex-cover/cut relaxation",
+            "tier0_cut": "integral cover 2 is NOT a valid lower bound for fractional-rate operational optimum; integral-cut model fails",
+            "tier1_shannon": "fractional-cover LP 3/2",
+            "tier2_non_shannon": "n/a",
+            "upper": "3/2 (t even; ceil rounding odd)"
           },
           {
-            "cut_bound": "exact weight sum",
             "id": "CAT-06",
             "instance": "single-demand disjoint observation",
-            "operational": "exact",
-            "shannon": "same",
-            "status": "exact formula class",
-            "strongest_failed": "none"
+            "mechanically_checked": true,
+            "operational": "exact weighted sum",
+            "strongest_failed": "none",
+            "tier0_cut": "exact weighted sum",
+            "tier1_shannon": "exact weighted sum",
+            "tier2_non_shannon": "n/a",
+            "upper": "exact"
           },
           {
-            "cut_bound": "2? (not used)",
             "id": "CAT-07",
             "instance": "11-message Sun-Jafar index coding",
-            "operational": "[28/11,3]",
-            "shannon": "5/2",
-            "status": "Shannon-surviving gap 1/22",
-            "strongest_failed": "every Shannon inequality (ZY lower 28/11>5/2)"
+            "mechanically_checked": true,
+            "operational": "C_infty in [28/11,3] (exact open)",
+            "strongest_failed": "every Shannon inequality (gap 1/22)",
+            "tier0_cut": "cut tier not adequate (not used)",
+            "tier1_shannon": "5/2",
+            "tier2_non_shannon": "28/11 (ZY lower)",
+            "upper": "3 explicit clique code"
           },
           {
-            "cut_bound": "n/a",
             "id": "CAT-08",
             "instance": "4-variable ZY polymatroid witness",
-            "operational": "ZY functional -1 (non-entropic)",
-            "shannon": "valid Shannon polymatroid",
-            "status": "tier separation witness",
-            "strongest_failed": "entropic/non-Shannon tier"
+            "mechanically_checked": true,
+            "operational": "n/a",
+            "strongest_failed": "entropic/non-Shannon tier",
+            "tier0_cut": "n/a",
+            "tier1_shannon": "Shannon-valid polymatroid",
+            "tier2_non_shannon": "ZY functional -1 (not entropic)",
+            "upper": "n/a"
           },
           {
-            "cut_bound": "matroid rank4",
             "id": "CAT-09",
             "instance": "V8 matroid / Ingleton",
-            "operational": "linear representability obstructed",
-            "shannon": "Shannon-valid rank",
-            "status": "matroid obstruction",
-            "strongest_failed": "linear/Igleton relaxation"
+            "mechanically_checked": true,
+            "operational": "n/a",
+            "strongest_failed": "linear/Igleton relaxation",
+            "tier0_cut": "matroid rank4",
+            "tier1_shannon": "Shannon-valid matroid rank",
+            "tier2_non_shannon": "Ingleton defect -1 (not linear-representable)",
+            "upper": "n/a"
           },
           {
-            "cut_bound": "2tL bit-distance",
             "id": "CAT-10",
             "instance": "endpoint swap/layout locality",
+            "mechanically_checked": true,
             "operational": "per-copy 2L; layout gap2",
-            "shannon": "information alone omits distance",
-            "status": "spatial persistence",
-            "strongest_failed": "purely informational/local batching relaxation"
+            "strongest_failed": "purely informational/local batching relaxation",
+            "tier0_cut": "path-cut 2tL bit-crossings",
+            "tier1_shannon": "information alone omits distance",
+            "tier2_non_shannon": "n/a",
+            "upper": "2L schedule"
           }
-        ]
+        ],
+        "semantic_note": "Each row has explicit tier fields; CAT-05 integral 2 is marked failed model not lower bound; CAT-07 marks exact C_infty open and only explicit clique upper3."
       }
     },
     "coverage_feasibility_negative_witnesses": {
@@ -108,155 +129,6738 @@
         "cases": [
           {
             "decoder_obs": [
-              0
+              "o0"
             ],
-            "expected": true,
-            "feasible": true,
-            "n_sources": 2,
-            "negative_witness": null,
-            "observers": {
-              "0": [
-                0
-              ],
-              "1": [
-                1
-              ]
-            },
-            "ok": true,
-            "side_info": [],
-            "target": [
-              0
-            ]
-          },
-          {
-            "decoder_obs": [
-              0,
-              1
-            ],
-            "expected": true,
-            "feasible": true,
-            "n_sources": 2,
-            "negative_witness": null,
-            "observers": {
-              "0": [
-                0
-              ],
-              "1": [
-                1
-              ]
-            },
-            "ok": true,
-            "side_info": [],
-            "target": [
-              0,
-              1
-            ]
-          },
-          {
-            "decoder_obs": [
-              0
-            ],
-            "expected": false,
             "feasible": false,
-            "n_sources": 2,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": []
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": []
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
             "negative_witness": {
               "missing": 1,
+              "side_equal": true,
               "state_a": 0,
-              "state_b": 2
+              "state_b": 2,
+              "target_differs": true
             },
             "observers": {
-              "0": [
-                0
-              ],
-              "1": [
-                1
-              ]
+              "o0": []
             },
-            "ok": true,
             "side_info": [],
             "target": [
               1
-            ]
+            ],
+            "witness_ok": true
           },
           {
             "decoder_obs": [
-              0
+              "o0"
             ],
-            "expected": true,
-            "feasible": true,
-            "n_sources": 2,
-            "negative_witness": null,
-            "observers": {
-              "0": [
-                0,
-                1
-              ],
-              "1": [
-                1
-              ]
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
             },
-            "ok": true,
-            "side_info": [],
-            "target": [
-              0,
-              1
-            ]
-          },
-          {
-            "decoder_obs": [
-              0,
-              1
-            ],
-            "expected": true,
-            "feasible": true,
-            "n_sources": 2,
-            "negative_witness": null,
             "observers": {
-              "0": [
-                0
-              ],
-              "1": [
-                1
-              ]
+              "o0": []
             },
-            "ok": true,
             "side_info": [
               0
             ],
             "target": [
-              0,
               1
-            ]
+            ],
+            "witness_ok": true
           },
           {
             "decoder_obs": [
-              0
+              "o0"
             ],
-            "expected": false,
             "feasible": false,
-            "n_sources": 2,
             "negative_witness": {
-              "missing": 1,
+              "missing": 0,
+              "side_equal": true,
               "state_a": 0,
-              "state_b": 2
+              "state_b": 1,
+              "target_differs": true
             },
             "observers": {
-              "0": [
-                0
-              ],
-              "1": [
-                1
-              ]
+              "o0": []
             },
-            "ok": true,
             "side_info": [],
             "target": [
               0,
               1
-            ]
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": []
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": []
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": []
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": []
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": []
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": []
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": []
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": []
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": []
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": []
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": []
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": []
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": []
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 1,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 2,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": false,
+            "negative_witness": {
+              "missing": 0,
+              "side_equal": true,
+              "state_a": 0,
+              "state_b": 1,
+              "target_differs": true
+            },
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              1
+            ],
+            "target": [
+              0
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [
+              0
+            ],
+            "target": [
+              1
+            ],
+            "witness_ok": true
+          },
+          {
+            "decoder_obs": [
+              "o0",
+              "o1"
+            ],
+            "feasible": true,
+            "negative_witness": null,
+            "observers": {
+              "o0": [
+                0,
+                1
+              ],
+              "o1": [
+                0,
+                1
+              ]
+            },
+            "side_info": [],
+            "target": [
+              0,
+              1
+            ],
+            "witness_ok": true
           }
         ],
-        "count": 6,
+        "count": 260,
+        "note": "Systematic n=2 coordinate instances; every infeasible case carries explicit indistinguishable-state witness.",
+        "ok": true
+      }
+    },
+    "entropic_polymatroid_and_matroid_certificate_solver": {
+      "name": "entropic_polymatroid_and_matroid_certificate_solver",
+      "note": "Exact 4-variable Shannon polymatroid/ ZY=-1 and V8 matroid/Ingleton=-1 solver checks.",
+      "passed": true,
+      "row": {
+        "matroid_axioms": true,
+        "monotone": true,
+        "ok": true,
+        "shannon_polymatroid": true,
+        "v8_ingleton_defect": -1,
+        "zy_functional": "-1"
+      }
+    },
+    "finite_operational_solver_differential": {
+      "name": "finite_operational_solver_differential",
+      "note": "Solver A canonical partition enumeration vs Solver B labeled-map enumeration over XOR/side-info/two-demand/weighted/infeasible cases.",
+      "passed": true,
+      "row": {
+        "cases": [
+          {
+            "agree": true,
+            "dual_B": {
+              "feasible": true,
+              "message_tables": {
+                "b": [
+                  0,
+                  1,
+                  1,
+                  0
+                ]
+              },
+              "ok": true,
+              "solver": "labeled_maps_B",
+              "tested_labeled_combinations": 7,
+              "value": 1
+            },
+            "name": "xor_common_t1",
+            "ok": true,
+            "primal_A": {
+              "alphabet_sizes": {
+                "b": 2
+              },
+              "feasible": true,
+              "message_tables": {
+                "b": [
+                  0,
+                  1,
+                  1,
+                  0
+                ]
+              },
+              "ok": true,
+              "partition_choice": {
+                "b": [
+                  0,
+                  1,
+                  1,
+                  0
+                ]
+              },
+              "solver": "partitions_A",
+              "tested_partition_combinations": 15,
+              "value": 1
+            },
+            "t": 1
+          },
+          {
+            "agree": true,
+            "dual_B": {
+              "feasible": true,
+              "message_tables": {
+                "b": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "ok": true,
+              "solver": "labeled_maps_B",
+              "tested_labeled_combinations": 91,
+              "value": 2
+            },
+            "name": "single_source_t2",
+            "ok": true,
+            "primal_A": {
+              "alphabet_sizes": {
+                "b": 4
+              },
+              "feasible": true,
+              "message_tables": {
+                "b": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "ok": true,
+              "partition_choice": {
+                "b": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "solver": "partitions_A",
+              "tested_partition_combinations": 15,
+              "value": 2
+            },
+            "t": 2
+          },
+          {
+            "agree": true,
+            "dual_B": {
+              "feasible": true,
+              "message_tables": {
+                "o0": [
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                "o1": [
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              },
+              "ok": true,
+              "solver": "labeled_maps_B",
+              "tested_labeled_combinations": 18,
+              "value": 2
+            },
+            "name": "xor_distributed_t1",
+            "ok": true,
+            "primal_A": {
+              "alphabet_sizes": {
+                "o0": 2,
+                "o1": 2
+              },
+              "feasible": true,
+              "message_tables": {
+                "o0": [
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                "o1": [
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              },
+              "ok": true,
+              "partition_choice": {
+                "o0": [
+                  0,
+                  1
+                ],
+                "o1": [
+                  0,
+                  1
+                ]
+              },
+              "solver": "partitions_A",
+              "tested_partition_combinations": 4,
+              "value": 2
+            },
+            "t": 1
+          },
+          {
+            "agree": true,
+            "dual_B": {
+              "feasible": true,
+              "message_tables": {
+                "o0": [
+                  0,
+                  1,
+                  0,
+                  1,
+                  2,
+                  3,
+                  2,
+                  3,
+                  0,
+                  1,
+                  0,
+                  1,
+                  2,
+                  3,
+                  2,
+                  3
+                ],
+                "o1": [
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0,
+                  1,
+                  1,
+                  2,
+                  2,
+                  3,
+                  3,
+                  2,
+                  2,
+                  3,
+                  3
+                ]
+              },
+              "ok": true,
+              "solver": "labeled_maps_B",
+              "tested_labeled_combinations": 23131,
+              "value": 10
+            },
+            "name": "xor_distributed_t2",
+            "ok": true,
+            "primal_A": {
+              "alphabet_sizes": {
+                "o0": 4,
+                "o1": 4
+              },
+              "feasible": true,
+              "message_tables": {
+                "o0": [
+                  0,
+                  1,
+                  0,
+                  1,
+                  2,
+                  3,
+                  2,
+                  3,
+                  0,
+                  1,
+                  0,
+                  1,
+                  2,
+                  3,
+                  2,
+                  3
+                ],
+                "o1": [
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0,
+                  1,
+                  1,
+                  2,
+                  2,
+                  3,
+                  3,
+                  2,
+                  2,
+                  3,
+                  3
+                ]
+              },
+              "ok": true,
+              "partition_choice": {
+                "o0": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "o1": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "solver": "partitions_A",
+              "tested_partition_combinations": 225,
+              "value": 10
+            },
+            "t": 2
+          },
+          {
+            "agree": true,
+            "dual_B": {
+              "feasible": true,
+              "message_tables": {
+                "o0": [
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                "o1": [
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              },
+              "ok": true,
+              "solver": "labeled_maps_B",
+              "tested_labeled_combinations": 18,
+              "value": 2
+            },
+            "name": "both_recover_t1",
+            "ok": true,
+            "primal_A": {
+              "alphabet_sizes": {
+                "o0": 2,
+                "o1": 2
+              },
+              "feasible": true,
+              "message_tables": {
+                "o0": [
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                "o1": [
+                  0,
+                  0,
+                  1,
+                  1
+                ]
+              },
+              "ok": true,
+              "partition_choice": {
+                "o0": [
+                  0,
+                  1
+                ],
+                "o1": [
+                  0,
+                  1
+                ]
+              },
+              "solver": "partitions_A",
+              "tested_partition_combinations": 4,
+              "value": 2
+            },
+            "t": 1
+          },
+          {
+            "agree": true,
+            "dual_B": {
+              "feasible": true,
+              "message_tables": {
+                "o0": [
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                "o1": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ok": true,
+              "solver": "labeled_maps_B",
+              "tested_labeled_combinations": 17,
+              "value": 2
+            },
+            "name": "side_info_coord_t1",
+            "ok": true,
+            "primal_A": {
+              "alphabet_sizes": {
+                "o0": 2,
+                "o1": 1
+              },
+              "feasible": true,
+              "message_tables": {
+                "o0": [
+                  0,
+                  1,
+                  0,
+                  1
+                ],
+                "o1": [
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              "ok": true,
+              "partition_choice": {
+                "o0": [
+                  0,
+                  1
+                ],
+                "o1": [
+                  0,
+                  0
+                ]
+              },
+              "solver": "partitions_A",
+              "tested_partition_combinations": 4,
+              "value": 2
+            },
+            "t": 1
+          },
+          {
+            "agree": true,
+            "dual_B": {
+              "feasible": true,
+              "message_tables": {
+                "o": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "ok": true,
+              "solver": "labeled_maps_B",
+              "tested_labeled_combinations": 91,
+              "value": 2
+            },
+            "name": "two_demands_t1",
+            "ok": true,
+            "primal_A": {
+              "alphabet_sizes": {
+                "o": 4
+              },
+              "feasible": true,
+              "message_tables": {
+                "o": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "ok": true,
+              "partition_choice": {
+                "o": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "solver": "partitions_A",
+              "tested_partition_combinations": 15,
+              "value": 2
+            },
+            "t": 1
+          },
+          {
+            "agree": true,
+            "dual_B": {
+              "feasible": true,
+              "message_tables": {
+                "o": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "ok": true,
+              "solver": "labeled_maps_B",
+              "tested_labeled_combinations": 91,
+              "value": 6
+            },
+            "name": "two_demands_weighted_t1",
+            "ok": true,
+            "primal_A": {
+              "alphabet_sizes": {
+                "o": 4
+              },
+              "feasible": true,
+              "message_tables": {
+                "o": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "ok": true,
+              "partition_choice": {
+                "o": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "solver": "partitions_A",
+              "tested_partition_combinations": 15,
+              "value": 6
+            },
+            "t": 1
+          },
+          {
+            "agree": true,
+            "dual_B": {
+              "feasible": false,
+              "ok": true,
+              "tested_labeled_combinations": 16,
+              "value": null
+            },
+            "name": "infeasible_missing_obs_t1",
+            "ok": true,
+            "primal_A": {
+              "feasible": false,
+              "ok": true,
+              "tested_partition_combinations": 2,
+              "value": null
+            },
+            "t": 1
+          },
+          {
+            "agree": true,
+            "dual_B": {
+              "feasible": true,
+              "message_tables": {
+                "o0": [
+                  0,
+                  1,
+                  0,
+                  1,
+                  2,
+                  3,
+                  2,
+                  3,
+                  0,
+                  1,
+                  0,
+                  1,
+                  2,
+                  3,
+                  2,
+                  3
+                ],
+                "o1": [
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0,
+                  1,
+                  1,
+                  2,
+                  2,
+                  3,
+                  3,
+                  2,
+                  2,
+                  3,
+                  3
+                ]
+              },
+              "ok": true,
+              "solver": "labeled_maps_B",
+              "tested_labeled_combinations": 23131,
+              "value": 4
+            },
+            "name": "fixed_alphabet_xor_t2",
+            "ok": true,
+            "primal_A": {
+              "alphabet_sizes": {
+                "o0": 4,
+                "o1": 4
+              },
+              "feasible": true,
+              "message_tables": {
+                "o0": [
+                  0,
+                  1,
+                  0,
+                  1,
+                  2,
+                  3,
+                  2,
+                  3,
+                  0,
+                  1,
+                  0,
+                  1,
+                  2,
+                  3,
+                  2,
+                  3
+                ],
+                "o1": [
+                  0,
+                  0,
+                  1,
+                  1,
+                  0,
+                  0,
+                  1,
+                  1,
+                  2,
+                  2,
+                  3,
+                  3,
+                  2,
+                  2,
+                  3,
+                  3
+                ]
+              },
+              "ok": true,
+              "partition_choice": {
+                "o0": [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                "o1": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "solver": "partitions_A",
+              "tested_partition_combinations": 225,
+              "value": 4
+            },
+            "t": 2
+          }
+        ],
+        "count": 10,
         "ok": true
       }
     },
@@ -719,8 +7323,8 @@
   "prefix": "R23SOLV-",
   "round": 23,
   "summary": {
-    "check_count": 4,
-    "checks_passed": 4,
+    "check_count": 6,
+    "checks_passed": 6,
     "failed_checks": []
   }
 }

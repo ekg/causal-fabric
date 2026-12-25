@@ -24,7 +24,7 @@
         "duplicate_ids": [],
         "lane_row_total": 1140,
         "r18_claims": 1140,
-        "total_claims": 5612
+        "total_claims": 5655
       },
       "name": "claims_ledger_integrity",
       "ok": true
@@ -34,10 +34,10 @@
       "kind": "invariant",
       "metrics": {
         "all_status_vector": {
-          "conjectural": 429,
+          "conjectural": 434,
           "independently reproduced": 700,
           "numerically supported": 51,
-          "proved": 4159,
+          "proved": 4197,
           "refuted": 273
         },
         "r18_status_vector": {
@@ -47,7 +47,7 @@
           "refuted": 36
         },
         "r18_total": 1140,
-        "total": 5612
+        "total": 5655
       },
       "name": "claims_status_vector",
       "ok": true
@@ -68,8 +68,8 @@
       "metrics": {
         "audited_target_sha256": {
           "entries": 1294,
-          "match": 1227,
-          "mismatches": 67,
+          "match": 1252,
+          "mismatches": 42,
           "non_path_keyed": 0
         },
         "cited_text_sha256": {
@@ -137,7 +137,7 @@
       "detail": "recomputed committed-tree snapshot versus the documented snapshot",
       "kind": "register",
       "metrics": {
-        "claims_total": 5612,
+        "claims_total": 5655,
         "documented_snapshot": {
           "claims_total": 4397,
           "lanes": 27,
@@ -742,7 +742,7 @@
           },
           {
             "current_status": "expected drift (documented)",
-            "evidence": "67 of 1294 audited_target_sha256 entries differ from post-remediation targets; snapshot hashes are pinned to the audited head commit recorded in each audit manifest",
+            "evidence": "42 of 1294 audited_target_sha256 entries differ from post-remediation targets; snapshot hashes are pinned to the audited head commit recorded in each audit manifest",
             "id": "D07",
             "prior_severity": "informational"
           },
@@ -1110,8 +1110,8 @@
       "category": "manifest_integrity",
       "id": "D26",
       "key": "manifest_audited_target_snapshot_drift",
-      "location": "67 entries across audit-lane manifests",
-      "observation": "67 of 1294 audited_target_sha256 entries differ from the committed targets: expected post-remediation snapshot drift (each audit manifest pins the audited head commit); not a live contradiction but the hashes are not re-verifiable",
+      "location": "42 entries across audit-lane manifests",
+      "observation": "42 of 1294 audited_target_sha256 entries differ from the committed targets: expected post-remediation snapshot drift (each audit manifest pins the audited head commit); not a live contradiction but the hashes are not re-verifiable",
       "recommendation": "re-run the affected lane runner (python3 -m experiments.<lane>.run_all) so its manifest self-hashes match the remediated claims/notes",
       "severity": "informational"
     },
@@ -1174,7 +1174,7 @@
       "id": "D33",
       "key": "stale_snapshot_token_r18_hashes",
       "location": "manuscript_round18.md:2306",
-      "observation": "stale snapshot token for r18_hashes retained in 1 document location(s); committed tree counts: lanes=85, claims=5612, r18_claims=1140, test_files=400, static_tests=4672, r18_manifests=85, source_sha256+results_sha256=547",
+      "observation": "stale snapshot token for r18_hashes retained in 1 document location(s); committed tree counts: lanes=85, claims=5655, r18_claims=1140, test_files=400, static_tests=4672, r18_manifests=85, source_sha256+results_sha256=547",
       "recommendation": "recompute the snapshot from the committed tree (lanes, claims, status vector, test files and static test count, manifest hash entries with the counting rule stated) in GOAL_SPEC G14 / STATUS Round-18 / README Round-18 / report section 4 in the same commit as the next integration",
       "severity": "low"
     },
@@ -3201,7 +3201,7 @@
       "ok": true,
       "r18_claims": 1140,
       "root_equals_lane_rows": true,
-      "total_claims": 5612,
+      "total_claims": 5655,
       "unclassified_statuses": [],
       "unregistered_r18_lanes": []
     },
@@ -3210,7 +3210,7 @@
       "hash_groups": {
         "audited_target_sha256": {
           "entries": 1294,
-          "match": 1227,
+          "match": 1252,
           "mismatch": [
             "round18_ca_bridge_audit:experiments/round17_ca_level5/data/results.json",
             "round18_ca_bridge_audit:experiments/round17_ca_level5/manifest.json",
@@ -3249,36 +3249,11 @@
             "round18_heterodox5:experiments/round18_wave1_audit/manifest.json",
             "round18_heterodox5:experiments/round18_wave2_audit/data/results.json",
             "round18_heterodox5:experiments/round18_wave2_audit/manifest.json",
-            "round18_heterodox6:ASSUMPTIONS.md",
-            "round18_heterodox6:COUNTEREXAMPLES.md",
-            "round18_heterodox6:GOAL_SPEC.md",
-            "round18_heterodox6:README.md",
-            "round18_heterodox6:REFINEMENT.md",
-            "round18_heterodox6:STATUS.md",
             "round18_heterodox6:claims.tsv",
-            "round18_heterodox6:experiments/round18_ca_spacetime/data/results.json",
-            "round18_heterodox6:experiments/round18_ca_spacetime/manifest.json",
-            "round18_heterodox6:experiments/round18_heterodox/data/results.json",
-            "round18_heterodox6:experiments/round18_heterodox/manifest.json",
-            "round18_heterodox6:experiments/round18_heterodox4/data/results.json",
-            "round18_heterodox6:experiments/round18_heterodox4/manifest.json",
-            "round18_heterodox6:experiments/round18_heterodox7/data/results.json",
-            "round18_heterodox6:experiments/round18_heterodox7/manifest.json",
-            "round18_heterodox6:experiments/round18_heterodox8/data/results.json",
-            "round18_heterodox6:experiments/round18_heterodox8/manifest.json",
-            "round18_heterodox6:experiments/round18_heterodox9/core.py",
-            "round18_heterodox6:experiments/round18_heterodox9/data/results.json",
-            "round18_heterodox6:experiments/round18_heterodox9/manifest.json",
-            "round18_heterodox6:experiments/round18_manuscript_audit/data/results.json",
-            "round18_heterodox6:experiments/round18_manuscript_audit/manifest.json",
             "round18_heterodox6:experiments/round18_source_novelty2/data/results.json",
             "round18_heterodox6:experiments/round18_source_novelty2/manifest.json",
             "round18_heterodox6:experiments/round18_wave1_audit/data/results.json",
-            "round18_heterodox6:experiments/round18_wave1_audit/manifest.json",
-            "round18_heterodox6:experiments/round18_wave2_audit/data/results.json",
-            "round18_heterodox6:experiments/round18_wave2_audit/manifest.json",
-            "round18_heterodox6:tools/build_claims.py",
-            "round18_heterodox6:tools/reproduce.sh"
+            "round18_heterodox6:experiments/round18_wave1_audit/manifest.json"
           ],
           "non_path_keyed": 0,
           "self_referential_excluded": 13
@@ -4117,7 +4092,7 @@
       ]
     },
     "snapshot_counts": {
-      "claims_total": 5612,
+      "claims_total": 5655,
       "documented_snapshot": {
         "claims_total": 4397,
         "lanes": 27,
@@ -4161,10 +4136,10 @@
     "status_mapping_row_count": 190,
     "status_vector": {
       "all_status_vector": {
-        "conjectural": 429,
+        "conjectural": 434,
         "independently reproduced": 700,
         "numerically supported": 51,
-        "proved": 4159,
+        "proved": 4197,
         "refuted": 273
       },
       "r18_status_vector": {
@@ -4174,7 +4149,7 @@
         "refuted": 36
       },
       "r18_total": 1140,
-      "total": 5612
+      "total": 5655
     },
     "tools_registration": {
       "audit_lane_row": {
@@ -4255,21 +4230,21 @@
     },
     "contract": "committed files read only as text/JSON/TSV; no sibling lane, tool or doc imported or edited; exact int/Fraction arithmetic only; bounded recomputations certify finite facts only",
     "read_only_targets": {
-      "claims_sha256": "3377e5a46cde283e9040e5cbadccf9ee064df90128b0203c6d0502806d79e409",
+      "claims_sha256": "8b775ec8ce2205017a375b031a3c78eab91c618978382a813a3745b40668d4e3",
       "documents_sha256": {
-        "ASSUMPTIONS.md": "feadaddda73101f2cad47204b713c783cb0ea20777ef61be64721bda44ea6043",
-        "COUNTEREXAMPLES.md": "5fd29924404a781dd70828fd7f88b14511f9fdc60d87bdd373c4fc5855ccde1b",
-        "GOAL_SPEC.md": "df33dc4f97ceca6588095ccdb3bec9c5aa2f892280fe1bb6ce5b9cc712060491",
-        "README.md": "4066f4658107fe5e686f84320996df3ffa1fc30c37bd86422596aa074b765c42",
+        "ASSUMPTIONS.md": "6e1575f634587eea49a2b644960dc1f3d760ba453e07978a3fddf8298fbd3eb9",
+        "COUNTEREXAMPLES.md": "2915ed6e7528656a13af732d44da389e63b7449873645a85a13b8eeece0e87ba",
+        "GOAL_SPEC.md": "3cad73a012edf440c9343356016bb3d7669a332b13211c79ff478d7b58c359f0",
+        "README.md": "2e1c5635a22c50e52b0a16684c549d1f96617f0f6b15d294d6d289f6cca9c0d5",
         "REFINEMENT.md": "2e8ee42c0d6ea377cbdf6c8b8834edaa98f3cf3530d50a31218f2f3a57397cbb",
-        "STATUS.md": "442c9ab2332c9545261f098ea5ee838bc1440aaec6fe5900c428e013cb3dfa3c",
+        "STATUS.md": "e221521d15ae518224e56e1128af1a6eb93670d653b91b9a8b6178547feb0343",
         "manuscript_round18.md": "8767d9a56f8419be45052d36ea5f7ceecb9c9778f2f9be567c5b7dfcd5932c5f",
         "report_round18.md": "df214991c91e0cc6a8823be280f6a0a21a90c128386f7c1c5eeb5b2d02a891c5"
       },
       "tools_sha256": {
-        "tools/build_claims.py": "7806c6a1f27a16f5a10cd8874dd67243e55a7c508a92381dbf15fd2f17526325",
+        "tools/build_claims.py": "5e59ab96a2b31dcbeb23d75902f73b2ab9cc5cef6d6e4fa740f02fb1b2b29f62",
         "tools/reproduce.sh": "8ccb1980f387413bd1061f272a37fe955d383bc061ac801ce80add5d83751737",
-        "tools/verify_manifests.py": "8d38f58fbca8e276520bf08ee438aa2d47eff65098311efdc99a95012803aeab"
+        "tools/verify_manifests.py": "442bec5da35bb7bc54bf6979a11111f3aabcbcb349ed82e9f95df328f0d35427"
       }
     }
   },
@@ -4313,7 +4288,7 @@
     },
     {
       "current_status": "expected drift (documented)",
-      "evidence": "67 of 1294 audited_target_sha256 entries differ from post-remediation targets; snapshot hashes are pinned to the audited head commit recorded in each audit manifest",
+      "evidence": "42 of 1294 audited_target_sha256 entries differ from post-remediation targets; snapshot hashes are pinned to the audited head commit recorded in each audit manifest",
       "id": "D07",
       "prior_severity": "informational"
     },

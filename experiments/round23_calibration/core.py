@@ -265,15 +265,57 @@ def zy_witness_and_vamos():
             "vamos_ingleton_defect": defect, "matroid_ok": matroid_ok}
 
 
+def swap_schedule_certificate(L, t):
+    """Concrete bit-moving schedule swapping X,Y across a path of L edges.
+
+    Sites 0..L hold tokens: X at 0, Y at L, blanks in between (per copy).
+    Move X right to L-1 by L-1 adjacent moves; swap X,Y across edge L-1/L
+    (2 bit-crossings); move Y left to 0 by L-1 adjacent moves.  Count exact
+    bit-crossings and verify initial/final site occupancy for each copy.
+    """
+    per_copy = []
+    for copy in range(t):
+        sites = [None] * (L + 1)
+        sites[0] = f"X{copy}"; sites[L] = f"Y{copy}"
+        start = list(sites)
+        crossings = 0
+        # move X right from 0 to L-1
+        for i in range(L - 1):
+            assert sites[i] == f"X{copy}" and sites[i + 1] is None
+            sites[i], sites[i + 1] = sites[i + 1], sites[i]
+            crossings += 1
+        # adjacent swap X,Y at edge L-1 -- L: each token moves one edge => 2 bit-crossings
+        assert sites[L - 1] == f"X{copy}" and sites[L] == f"Y{copy}"
+        sites[L - 1], sites[L] = sites[L], sites[L - 1]
+        crossings += 2
+        # move Y left from L-1 to 0
+        for i in range(L - 1, 0, -1):
+            assert sites[i] == f"Y{copy}" and sites[i - 1] is None
+            sites[i], sites[i - 1] = sites[i - 1], sites[i]
+            crossings += 1
+        final_ok = (sites[0] == f"Y{copy}" and sites[L] == f"X{copy}"
+                    and all(sites[i] is None for i in range(1, L)))
+        per_copy.append({"copy": copy, "initial": start, "final": sites,
+                         "final_ok": final_ok, "bit_crossings": crossings})
+    total = sum(x["bit_crossings"] for x in per_copy)
+    return {"ok": all(x["final_ok"] and x["bit_crossings"] == 2 * L for x in per_copy)
+                  and total == 2 * L * t,
+            "L": L, "t": t, "total_bit_crossings": total,
+            "per_copy": per_copy}
+
+
 def locality_calibration():
-    # swap cut: L cuts each carry t bits each way -> per-cut 2t, total 2tL
+    # Swap schedule model-level certificates + cut dependency counts
     swap_rows = []
     for L in (2, 3, 4):
-        for t in (1, 2, 5):
-            total = L * 2 * t
-            swap_rows.append({"L": L, "t": t, "total_bit_crossings": total,
-                              "per_copy_bit_distance": str(Fraction(total, t)),
-                              "equals_2L": Fraction(total, t) == 2 * L})
+        for t in (1, 2):
+            sch = swap_schedule_certificate(L, t)
+            swap_rows.append({"L": L, "t": t, "total_bit_crossings": sch["total_bit_crossings"],
+                              "per_copy_bit_distance": str(Fraction(sch["total_bit_crossings"], t)),
+                              "equals_2L": sch["ok"],
+                              "model_schedule": sch})
+            # Each of L cuts separates endpoints; each independent copy needs both
+            # X and Y bits across every cut (dependency counts t+t = 2t per cut).
     # conflicting layouts G1 path 0-1-2-3, G2 path 0-2-1-3; exhaustive 24 permutations
     def layout(perm, edges):
         pos = {v: i for i, v in enumerate(perm)}
@@ -289,3 +331,4 @@ def locality_calibration():
             "layout": {"min_G1": min1, "min_G2": min2,
                        "min_combined": min_both, "separate_sum": min1 + min2,
                        "conflict_gap": min_both - (min1 + min2)}}
+

@@ -70,22 +70,25 @@ Residual scope notes (not hidden):
   rescale to integer weights after clearing denominators, while the general
   below-threshold exact optimum remains open as recorded in R22CF-10.
 
-## Round-23 Lean extension (`Round23.lean`)
+## Round-23 Lean extension (`Round23Model.lean`, `Round23Linear.lean`, `Round23.lean`)
 
-Added after Round-22 post-audit approval:
-
-- `Round23.distributed_xor_card_lower`, `Round23.distributed_xor_cost_lower`,
-  `Round23.common_source_xor_upper`: unconditional all-`t` proof that two
-  separate observers recovering per-copy XOR need alphabet `>=2^t` each and
-  ceiling cost `>=2t`, while one common-source observer has `2^t` broadcast and
-  cost `t` (persistent distributed-observation incompatibility).
-- `Round23.zy_linear_certificate`: exact Lean verification of the
-  11-message Sun-Jafar conditional-entropy linear combination from Shannon
-  monotonicity/submodularity, operational decoder equalities and two explicit
-  Zhang-Yeung inequality hypotheses, yielding `11*T(full) >= 28*T(singleton)`.
-  The validity of the classical Zhang-Yeung inequality is exposed as the two
-  explicit hypotheses (cited source theorem), not hidden; all algebra, decoder
-  constraints and Shannon steps are Lean-checked with no `sorry`/custom axiom.
+- `Round23Model`: finite distributed observation/demand operational model, local
+  observation-only encoders, heterogeneous demands/side-info/decoder sets,
+  zero-error `Realization`, weighted ceiling cost, `CtCeil`, `Cinfty`, relaxation
+  tiers; proves coordinate `coverage_iff` (necessary/sufficient, all t>0) and
+  `single_demand_disjoint_lower`/`upper` exact cost theorem for the disjoint
+  single-demand class.
+- `Round23`: unconditional all-t distributed XOR alphabet/cost lower `2t` and
+  common-source upper `t`.
+- `Round23Linear`: 11-message linear operational model over `ZMod 2`;
+  `linear_profile_reduction` proves its conditional rank/entropy profile has
+  monotonicity, submodularity, decoder equalities, alignment-edge bounds and
+  profile Ingleton inequality; `ingleton_subspaces` proves Ingleton's subspace
+  inequality by dimension identities; `linear_separation_lower` derives
+  unconditional `13*t <= 5*H` (rate >=13/5 >5/2), a non-Shannon linear separation
+  with no unproved inequality hypotheses.  General nonlinear deterministic ZY
+  separation remains exact-certified in the Python audit lanes with classical ZY
+  cited rather than assumed in Lean.
 
 Build/check commands:
 

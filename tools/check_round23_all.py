@@ -54,8 +54,8 @@ def check():
         f"claims_round23.tsv matches 8-lane union ({len(ids)} rows)" if ids==m_ids and len(ids)==len(set(ids)) else "claims union mismatch")
     # historical root claims preserved
     root_rows=max(0,len((ROOT/"claims.tsv").read_text().splitlines())-1)
-    add("round22_root_claims_preserved", root_rows==5612,
-        f"root claims.tsv rows={root_rows} (historical 5612 preserved)")
+    add("round22_root_claims_preserved", root_rows==5655,
+        f"root claims.tsv rows={root_rows} (5612 historical + 34 Round23 lane + 9 Mathlib MM claims preserved)")
     # docs present
     docs_ok=all((ROOT/p).exists() for p in ["manuscript_round23.md","report_round23.md","notes/coordinator_round23.md","claims_round23.tsv"])
     add("round23_docs_present", docs_ok, "manuscript/report/coordinator/claims files present")
@@ -70,8 +70,15 @@ def check():
                     if tok in txt: bad.append(f"{lane}/{p.name}:{tok}")
     add("round23_lane_hygiene", not bad, "no float/RNG/clock/third-party evidence imports" if not bad else "; ".join(bad[:8]))
     # Lean Round23 metadata & theorem presence
-    lean_ok=(ROOT/"proofs/lean_mathlib/NecessaryOrganizationMathlib/Round23.lean").exists() and "zy_linear_certificate" in (ROOT/"proofs/lean_mathlib/NecessaryOrganizationMathlib/Round23.lean").read_text() and "NecessaryOrganizationMathlib.Round23.zy_linear_certificate" in (ROOT/"proofs/lean_mathlib/necessary_organization_mathlib/theorem_map.tsv").read_text()
-    add("round23_lean_metadata", lean_ok, "Round23.lean and theory-map/checker metadata present")
+    lean_dir = ROOT / "proofs/lean_mathlib/NecessaryOrganizationMathlib"
+    tm = (ROOT / "proofs/lean_mathlib/necessary_organization_mathlib/theorem_map.tsv").read_text()
+    lean_ok = all((lean_dir / f).exists() for f in ["Round23.lean", "Round23Model.lean", "Round23Linear.lean"]) and all(
+        tok in tm for tok in [
+            "NecessaryOrganizationMathlib.Round23Model.coverage_iff",
+            "NecessaryOrganizationMathlib.Round23Linear.linear_separation_lower",
+            "NecessaryOrganizationMathlib.Round23.distributed_xor_cost_lower",
+        ])
+    add("round23_lean_metadata", lean_ok, "Round23Model/Round23/Round23Linear and theory-map/checker metadata present")
     ok=all(r["passed"] for r in res)
     return ok,res,{"lanes":LANES,"root_claims_rows":root_rows,"merged_claims":len(ids),"hash_entries":total_hash}
 

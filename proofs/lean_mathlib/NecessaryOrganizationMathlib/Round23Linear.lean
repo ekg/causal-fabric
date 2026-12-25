@@ -1,0 +1,544 @@
+import Mathlib
+import NecessaryOrganization.Network
+import NecessaryOrganization.HypergraphCollapse
+
+/-!
+# Round-23 linear-code operational class and Ingleton lower bound
+
+This module connects the Round-23 operational model to the linear/rank
+conditional-entropy tier on the 11-message multiple-unicast family:
+
+* `LinearRealization` defines a finite-field linear broadcast/decoder system on
+  the 11-message Side-information instance (`I11`, `sideInfo11`);
+* `blockSubspace i` is the broadcast column/signal subspace of message `i`;
+* `profile E` is the conditional entropy profile `dim(sum_{i∈E} V_i)` for linear
+  random variables (over `F2`, dimension equals entropy in bits), and satisfies
+  submodularity/monotonicity, decoder equalities, alignment-edge upper bounds,
+  and Ingleton's linear rank inequality (proved here by subspace dimension
+  identities);
+* combining these yields the unconditional non-Shannon (Ingleton) separation
+  lower bound `5*H(Y) >= 13*t`, i.e. rate `>= 13/5 > 5/2` for every feasible
+  linear t-block realization of the 11-message instance.  (The full arbitrary
+  deterministic ZY separation is verified symbolically in the Python lane; this
+  Lean theorem is the unconditional linear/non-Shannon-surviving central
+  theorem.)
+-/
+
+namespace NecessaryOrganizationMathlib
+namespace Round23Linear
+
+open NecessaryOrganization Network HypergraphCollapse
+open scoped BigOperators
+
+noncomputable section
+
+instance factPrime2 : Fact (Nat.Prime 2) := ⟨by norm_num⟩
+abbrev F2 := ZMod 2
+
+/-- Interference sets for the 11-message Sun-Jafar instance (zero-based). -/
+def I11 (i : Fin 11) : Finset (Fin 11) :=
+  match i.val with
+  | 0 => {3, 4}
+  | 1 => {4}
+  | 2 => ∅
+  | 3 => ∅
+  | 4 => {1}
+  | 5 => {1, 2}
+  | 6 => {0, 2}
+  | 7 => {1, 3}
+  | 8 => {2, 3}
+  | 9 => {2, 4}
+  | 10 => {3, 5}
+  | _ => ∅
+
+/-- Receiver side information: all messages except the demanded message and its
+interference set. -/
+def sideInfo11 (i : Fin 11) : Finset (Fin 11) :=
+  Finset.univ \ insert i (I11 i)
+
+private theorem mem_I11_irrefl : ∀ i : Fin 11, i ∉ I11 i := by
+  decide
+
+/-- Linear zero-error implementation on the 11-message family over `F2`. -/
+structure LinearRealization (t : Nat) (W : Type) [AddCommGroup W] [Module F2 W] where
+  M : Fin 11 → (Fin t → F2) →ₗ[F2] W
+  D : Fin 11 → W →ₗ[F2] (Fin t → F2)
+  sideDec : ∀ i : Fin 11,
+    ((j : {j : Fin 11 // j ∈ sideInfo11 i}) → (Fin t → F2)) →ₗ[F2] (Fin t → F2)
+  decode_ok : ∀ (i : Fin 11) (x : Fin 11 → Fin t → F2),
+    D i (∑ j : Fin 11, M j (x j)) +
+      sideDec i (fun j => x j.1) = x i
+
+variable {t : Nat} {W : Type} [AddCommGroup W] [Module F2 W] [FiniteDimensional F2 W]
+
+private theorem block_id (C : LinearRealization t W) (i : Fin 11) (v : Fin t → F2) :
+    C.D i (C.M i v) = v := by
+  classical
+  let x : Fin 11 → Fin t → F2 := fun j => if j = i then v else 0
+  have hsum : (∑ j : Fin 11, C.M j (x j)) = C.M i v := by
+    rw [Finset.sum_eq_single i]
+    · simp [x]
+    · intro j hj hji
+      simp [x, hji]
+    · intro hi
+      exfalso
+      exact hi (Finset.mem_univ i)
+  have hside : (fun j : {j : Fin 11 // j ∈ sideInfo11 i} => x j.1) = 0 := by
+    funext j
+    have hji : j.1 ≠ i := by
+      intro h
+      have hmem : j.1 ∈ insert i (I11 i) := by
+        rw [h]; exact Finset.mem_insert_self _ _
+      have hnot := (Finset.mem_sdiff.mp j.2).2
+      exact hnot hmem
+    simp [x, hji]
+  have h := C.decode_ok i x
+  rw [hsum, hside, map_zero, add_zero] at h
+  simpa [x] using h
+
+private theorem kill_interference (C : LinearRealization t W) (i j : Fin 11)
+    (hj : j ∈ I11 i) (v : Fin t → F2) : C.D i (C.M j v) = 0 := by
+  classical
+  have hji : j ≠ i := by
+    intro h
+    exact mem_I11_irrefl i (by simpa [h] using hj)
+  let x : Fin 11 → Fin t → F2 := fun k => if k = j then v else 0
+  have hsum : (∑ k : Fin 11, C.M k (x k)) = C.M j v := by
+    rw [Finset.sum_eq_single j]
+    · simp [x]
+    · intro k hk hkj
+      simp [x, hkj]
+    · intro hj'
+      exfalso
+      exact hj' (Finset.mem_univ j)
+  have hside : (fun k : {k : Fin 11 // k ∈ sideInfo11 i} => x k.1) = 0 := by
+    funext k
+    have hkj : k.1 ≠ j := by
+      intro h
+      have hnot : k.1 ∉ sideInfo11 i := by
+        simp [sideInfo11, h, hj]
+      exact hnot k.2
+    simp [x, hkj]
+  have h := C.decode_ok i x
+  rw [hsum, hside, map_zero, add_zero] at h
+  have hij : i ≠ j := fun h' => hji h'.symm
+  simpa [x, hij] using h
+
+private theorem M_injective (C : LinearRealization t W) (i : Fin 11) :
+    Function.Injective (C.M i) := by
+  intro v w h
+  have hv := congrArg (C.D i) h
+  simpa [block_id C i v, block_id C i w] using hv
+
+/-- Signal subspace of message `i`. -/
+def blockSubspace (C : LinearRealization t W) (i : Fin 11) : Submodule F2 W :=
+  LinearMap.range (C.M i)
+
+private theorem block_finrank (C : LinearRealization t W) (i : Fin 11) :
+    Module.finrank F2 (blockSubspace C i) = t := by
+  unfold blockSubspace
+  have h := LinearMap.finrank_range_of_inj (M_injective C i)
+  rw [h]
+  exact Module.finrank_fin_fun F2
+
+
+/-- Signal subspace generated by messages in `S`. -/
+def U (C : LinearRealization t W) (S : Finset (Fin 11)) : Submodule F2 W :=
+  S.sup (blockSubspace C)
+
+/-- Conditional entropy profile of a linear t-block realization in bits
+(finrank over `F2`). -/
+def profile (C : LinearRealization t W) (E : Finset (Fin 11)) : ℤ :=
+  (Module.finrank F2 (U C E) : ℤ)
+
+private theorem U_empty (C : LinearRealization t W) : U C ∅ = ⊥ := by
+  simp [U]
+
+private theorem U_insert (C : LinearRealization t W) (i : Fin 11)
+    (S : Finset (Fin 11)) : U C (insert i S) = blockSubspace C i ⊔ U C S := by
+  simp [U, Finset.sup_insert]
+
+private theorem U_union (C : LinearRealization t W) (A B : Finset (Fin 11)) :
+    U C (A ∪ B) = U C A ⊔ U C B := by
+  apply le_antisymm
+  · rw [U, Finset.sup_le_iff]
+    intro i hi
+    rw [Finset.mem_union] at hi
+    rcases hi with hA | hB
+    · exact le_trans (Finset.le_sup (f := blockSubspace C) hA) le_sup_left
+    · exact le_trans (Finset.le_sup (f := blockSubspace C) hB) le_sup_right
+  · apply sup_le
+    · rw [U, Finset.sup_le_iff]
+      intro i hi
+      exact Finset.le_sup (f := blockSubspace C) (Finset.mem_union.mpr (Or.inl hi))
+    · rw [U, Finset.sup_le_iff]
+      intro i hi
+      exact Finset.le_sup (f := blockSubspace C) (Finset.mem_union.mpr (Or.inr hi))
+
+private theorem U_mono (C : LinearRealization t W) {A B : Finset (Fin 11)} (h : A ⊆ B) :
+    U C A ≤ U C B := by
+  rw [U, Finset.sup_le_iff]
+  intro i hi
+  exact Finset.le_sup (f := blockSubspace C) (h hi)
+
+private theorem profile_empty (C : LinearRealization t W) : profile C ∅ = 0 := by
+  unfold profile
+  rw [U_empty]
+  simp
+
+private theorem profile_mono (C : LinearRealization t W) {A B : Finset (Fin 11)}
+    (h : A ⊆ B) : profile C A ≤ profile C B := by
+  unfold profile
+  exact Int.ofNat_le.mpr (Submodule.finrank_mono (U_mono C h))
+
+/-- Submodularity of the linear conditional profile. -/
+private theorem profile_submod (C : LinearRealization t W) (A B : Finset (Fin 11)) :
+    profile C (A ∪ B) + profile C (A ∩ B) ≤ profile C A + profile C B := by
+  classical
+  have hmod := Submodule.finrank_sup_add_finrank_inf_eq (U C A) (U C B)
+  have hmono : Module.finrank F2 ↥(U C (A ∩ B)) ≤ Module.finrank F2 ↥(U C A ⊓ U C B) := by
+    apply Submodule.finrank_mono
+    apply le_inf
+    · exact U_mono C Finset.inter_subset_left
+    · exact U_mono C Finset.inter_subset_right
+  have hunion : Module.finrank F2 ↥(U C (A ∪ B)) =
+      Module.finrank F2 ↥(U C A ⊔ U C B) := by rw [U_union]
+  have hnat : Module.finrank F2 ↥(U C (A ∪ B)) + Module.finrank F2 ↥(U C (A ∩ B)) ≤
+      Module.finrank F2 (U C A) + Module.finrank F2 (U C B) := by
+    rw [hunion]
+    omega
+  unfold profile
+  omega
+
+/-- Decoder equality for linear profile: `profile (insert i E) = profile E + t`
+for `E ⊆ I_i`. -/
+private theorem profile_decoder (C : LinearRealization t W) (i : Fin 11)
+    (E : Finset (Fin 11)) (hE : E ⊆ I11 i) :
+    profile C (insert i E) = profile C E + (t : ℤ) := by
+  classical
+  have hker : U C E ≤ LinearMap.ker (C.D i) := by
+    rw [U, Finset.sup_le_iff]
+    intro j hj
+    intro w hw
+    rcases (LinearMap.mem_range.mp hw) with ⟨v, rfl⟩
+    exact kill_interference C i j (hE hj) v
+  have hdisj : U C E ⊓ blockSubspace C i = ⊥ := by
+    rw [Submodule.eq_bot_iff]
+    intro w hw
+    rcases Submodule.mem_inf.mp hw with ⟨hwE, hwi⟩
+    rcases (LinearMap.mem_range.mp hwi) with ⟨v, rfl⟩
+    have hD0 : C.D i (C.M i v) = 0 := hker hwE
+    have hv : v = 0 := by simpa [block_id C i v] using hD0
+    simp [hv]
+  have hrange : Module.finrank F2 (blockSubspace C i) = t := block_finrank C i
+  have hmod := Submodule.finrank_sup_add_finrank_inf_eq (U C E) (blockSubspace C i)
+  have hinf : Module.finrank F2 ↥(U C E ⊓ blockSubspace C i) = 0 := by rw [hdisj]; simp
+  have hsup : Module.finrank F2 ↥(blockSubspace C i ⊔ U C E) =
+      Module.finrank F2 (U C E) + t := by
+    have hmod' : Module.finrank F2 ↥(blockSubspace C i ⊔ U C E) =
+        Module.finrank F2 (U C E) + Module.finrank F2 (blockSubspace C i) := by
+      rw [sup_comm]
+      omega
+    omega
+  unfold profile
+  rw [U_insert, hsup]
+  push_cast
+  ring
+
+/-- Alignment-edge upper bound: if pair `{i,j}` is an interference pair at
+receiver `k`, then `profile {i,j} + t ≤ profile univ`. -/
+private theorem profile_edge_bound (C : LinearRealization t W) (k i j : Fin 11)
+    (hi : i ∈ I11 k) (hj : j ∈ I11 k) :
+    profile C ({i, j} : Finset (Fin 11)) + (t : ℤ) ≤ profile C Finset.univ := by
+  classical
+  have hdisj : U C ({i, j} : Finset (Fin 11)) ⊓ blockSubspace C k = ⊥ := by
+    rw [Submodule.eq_bot_iff]
+    intro w hw
+    rcases Submodule.mem_inf.mp hw with ⟨hwE, hwk⟩
+    rcases (LinearMap.mem_range.mp hwk) with ⟨v, rfl⟩
+    -- D k vanishes on U {i,j} because both are interference messages
+    have hker : U C ({i, j} : Finset (Fin 11)) ≤ LinearMap.ker (C.D k) := by
+      rw [U, Finset.sup_le_iff]
+      intro m hm
+      have hmij : m = i ∨ m = j := by
+        simpa using hm
+      rcases hmij with rfl | rfl
+      · intro z hz; rcases LinearMap.mem_range.mp hz with ⟨u, rfl⟩
+        exact kill_interference C k m hi u
+      · intro z hz; rcases LinearMap.mem_range.mp hz with ⟨u, rfl⟩
+        exact kill_interference C k m hj u
+    have hD0 : C.D k (C.M k v) = 0 := hker hwE
+    have hv : v = 0 := by simpa [block_id C k v] using hD0
+    simp [hv]
+  have hrange : Module.finrank F2 (blockSubspace C k) = t := block_finrank C k
+  have hmod := Submodule.finrank_sup_add_finrank_inf_eq (U C ({i, j} : Finset (Fin 11))) (blockSubspace C k)
+  have hinf : Module.finrank F2 ↥(U C ({i, j} : Finset (Fin 11)) ⊓ blockSubspace C k) = 0 := by
+    rw [hdisj]; simp
+  have hle : Module.finrank F2 ↥(U C ({i, j} : Finset (Fin 11)) ⊔ blockSubspace C k) ≤
+      Module.finrank F2 (U C Finset.univ) := by
+    apply Submodule.finrank_mono
+    apply sup_le
+    · exact U_mono C (Finset.subset_univ _)
+    · exact Finset.le_sup (f := blockSubspace C) (Finset.mem_univ k)
+  have hsum : Module.finrank F2 ↥(U C ({i, j} : Finset (Fin 11)) ⊔ blockSubspace C k) =
+      Module.finrank F2 (U C ({i, j} : Finset (Fin 11))) + t := by
+    have hmod' : Module.finrank F2 ↥(U C ({i, j} : Finset (Fin 11)) ⊔ blockSubspace C k) =
+        Module.finrank F2 (U C ({i, j} : Finset (Fin 11))) + Module.finrank F2 (blockSubspace C k) := by
+      omega
+    omega
+  unfold profile
+  have hsumZ : ((Module.finrank F2 ↥(U C ({i, j} : Finset (Fin 11)) ⊔ blockSubspace C k) : ℤ)) =
+      ((Module.finrank F2 ↥(U C ({i, j} : Finset (Fin 11)))) : ℤ) + (t : ℤ) := by
+    exact_mod_cast hsum
+  rw [← hsumZ]
+  exact_mod_cast hle
+
+
+/-- Dimension of a subspace cast to `ℤ`. -/
+private def dR (X : Submodule F2 W) : ℤ := (Module.finrank F2 X : ℤ)
+
+/-- Ingleton's inequality for four finite-dimensional subspaces of a vector
+space over `F2`:
+`d(A+B)+d(A+C)+d(A+D)+d(B+C)+d(B+D) ≥ d(A)+d(B)+d(C+D)+d(A+B+C)+d(A+B+D)`. -/
+theorem ingleton_subspaces (A B C D : Submodule F2 W) :
+    dR (A ⊔ B) + dR (A ⊔ C) + dR (A ⊔ D) + dR (B ⊔ C) + dR (B ⊔ D) ≥
+      dR A + dR B + dR (C ⊔ D) + dR (A ⊔ B ⊔ C) + dR (A ⊔ B ⊔ D) := by
+  classical
+  let S : Submodule F2 W := A ⊓ B
+  let UC : Submodule F2 W := (A ⊔ C) ⊓ (B ⊔ C)
+  let UD : Submodule F2 W := (A ⊔ D) ⊓ (B ⊔ D)
+  have hUC_le : dR (S ⊔ C) ≤ dR UC := by
+    apply Int.ofNat_le.mpr
+    apply Submodule.finrank_mono
+    apply le_inf
+    · apply sup_le
+      · exact le_trans inf_le_left le_sup_left
+      · exact le_sup_right
+    · apply sup_le
+      · exact le_trans inf_le_right le_sup_left
+      · exact le_sup_right
+  have hmodSC : dR (S ⊔ C) + dR (S ⊓ C) = dR S + dR C := by
+    dsimp [dR]
+    exact_mod_cast (Submodule.finrank_sup_add_finrank_inf_eq S C)
+  have hI_C : dR S - dR (S ⊓ C) ≤ dR UC - dR C := by linarith
+  have hUD_le : dR (S ⊔ D) ≤ dR UD := by
+    apply Int.ofNat_le.mpr
+    apply Submodule.finrank_mono
+    apply le_inf
+    · apply sup_le
+      · exact le_trans inf_le_left le_sup_left
+      · exact le_sup_right
+    · apply sup_le
+      · exact le_trans inf_le_right le_sup_left
+      · exact le_sup_right
+  have hmodSD : dR (S ⊔ D) + dR (S ⊓ D) = dR S + dR D := by
+    dsimp [dR]
+    exact_mod_cast (Submodule.finrank_sup_add_finrank_inf_eq S D)
+  have hI_D : dR S - dR (S ⊓ D) ≤ dR UD - dR D := by linarith
+  have hXY : dR (S ⊓ C) + dR (S ⊓ D) ≤ dR S + dR (C ⊓ D) := by
+    let X := S ⊓ C
+    let Y := S ⊓ D
+    have hmod := Submodule.finrank_sup_add_finrank_inf_eq X Y
+    have hXsup : dR (X ⊔ Y) ≤ dR S := by
+      apply Int.ofNat_le.mpr
+      apply Submodule.finrank_mono
+      exact sup_le inf_le_left inf_le_left
+    have hXinf : dR (X ⊓ Y) ≤ dR (C ⊓ D) := by
+      apply Int.ofNat_le.mpr
+      apply Submodule.finrank_mono
+      apply le_inf
+      · calc X ⊓ Y ≤ X := inf_le_left
+          _ ≤ C := inf_le_right
+      · calc X ⊓ Y ≤ Y := inf_le_right
+          _ ≤ D := inf_le_right
+    have hmodZ : dR (X ⊔ Y) + dR (X ⊓ Y) = dR X + dR Y := by
+      dsimp [dR, X, Y]
+      exact_mod_cast hmod
+    linarith
+  have hI_sum : dR S ≤ (dR UC - dR C) + (dR UD - dR D) + dR (C ⊓ D) := by linarith
+  have hCD : dR (C ⊔ D) + dR (C ⊓ D) = dR C + dR D := by
+    dsimp [dR]
+    exact_mod_cast (Submodule.finrank_sup_add_finrank_inf_eq C D)
+  have hAB : dR (A ⊔ B) + dR S = dR A + dR B := by
+    dsimp [dR, S]
+    exact_mod_cast (Submodule.finrank_sup_add_finrank_inf_eq A B)
+  have hUAC : dR UC = dR (A ⊔ C) + dR (B ⊔ C) - dR (A ⊔ B ⊔ C) := by
+    have hmod := Submodule.finrank_sup_add_finrank_inf_eq (A ⊔ C) (B ⊔ C)
+    have hunion : (A ⊔ C) ⊔ (B ⊔ C) = A ⊔ B ⊔ C := by
+      ac_rfl
+    have hmodZ : dR ((A ⊔ C) ⊔ (B ⊔ C)) + dR UC = dR (A ⊔ C) + dR (B ⊔ C) := by
+      dsimp [dR, UC]
+      exact_mod_cast hmod
+    rw [hunion] at hmodZ
+    linarith
+  have hUAD : dR UD = dR (A ⊔ D) + dR (B ⊔ D) - dR (A ⊔ B ⊔ D) := by
+    have hmod := Submodule.finrank_sup_add_finrank_inf_eq (A ⊔ D) (B ⊔ D)
+    have hunion : (A ⊔ D) ⊔ (B ⊔ D) = A ⊔ B ⊔ D := by
+      ac_rfl
+    have hmodZ : dR ((A ⊔ D) ⊔ (B ⊔ D)) + dR UD = dR (A ⊔ D) + dR (B ⊔ D) := by
+      dsimp [dR, UD]
+      exact_mod_cast hmod
+    rw [hunion] at hmodZ
+    linarith
+  linarith
+
+private theorem U_singleton (C : LinearRealization t W) (i : Fin 11) :
+    U C {i} = blockSubspace C i := by
+  simp [U]
+
+private theorem U_pair (C : LinearRealization t W) (i j : Fin 11) :
+    U C {i, j} = blockSubspace C i ⊔ blockSubspace C j := by
+  simp [U, Finset.sup_insert]
+
+private theorem U_triple (C : LinearRealization t W) (i j k : Fin 11) :
+    U C {i, j, k} = blockSubspace C i ⊔ blockSubspace C j ⊔ blockSubspace C k := by
+  simp [U, Finset.sup_insert]
+  ac_rfl
+
+/-- Linear Ingleton inequality in conditional-profile form for the 11-message
+instance. -/
+private theorem profile_ingleton (C : LinearRealization t W) :
+    profile C {2, 3} + profile C {1, 2} + profile C {2, 4} +
+      profile C {1, 3} + profile C {3, 4} ≥
+      profile C {2} + profile C {3} + profile C {1, 4} +
+      profile C {1, 2, 3} + profile C {2, 3, 4} := by
+  classical
+  have h := ingleton_subspaces (blockSubspace C 2) (blockSubspace C 3)
+    (blockSubspace C 1) (blockSubspace C 4)
+  -- h expands to dims of (V2+V3),(V2+V1),(V2+V4),(V3+V1),(V3+V4) vs ...
+  have hU23 : U C {2, 3} = blockSubspace C 2 ⊔ blockSubspace C 3 := U_pair C 2 3
+  have hU12 : U C {1, 2} = blockSubspace C 2 ⊔ blockSubspace C 1 := by
+    rw [U_pair C 1 2, sup_comm]
+  have hU24 : U C {2, 4} = blockSubspace C 2 ⊔ blockSubspace C 4 := U_pair C 2 4
+  have hU13 : U C {1, 3} = blockSubspace C 3 ⊔ blockSubspace C 1 := by
+    rw [U_pair C 1 3, sup_comm]
+  have hU34 : U C {3, 4} = blockSubspace C 3 ⊔ blockSubspace C 4 := U_pair C 3 4
+  have hU2 : U C {2} = blockSubspace C 2 := U_singleton C 2
+  have hU3 : U C {3} = blockSubspace C 3 := U_singleton C 3
+  have hU14 : U C {1, 4} = blockSubspace C 1 ⊔ blockSubspace C 4 := U_pair C 1 4
+  have hU123 : U C {1, 2, 3} = blockSubspace C 2 ⊔ blockSubspace C 3 ⊔ blockSubspace C 1 := by
+    rw [U_triple C 1 2 3]
+    ac_rfl
+  have hU234 : U C {2, 3, 4} = blockSubspace C 2 ⊔ blockSubspace C 3 ⊔ blockSubspace C 4 := U_triple C 2 3 4
+  unfold profile
+  rw [hU23, hU12, hU24, hU13, hU34, hU2, hU3, hU14, hU123, hU234]
+  -- unfold dR in h
+  simpa [dR, hU23, hU12, hU24, hU13, hU34, hU2, hU3, hU14, hU123, hU234] using h
+
+
+/-- Unconditional linear-code non-Shannon separation lower bound for the
+11-message instance: any feasible linear t-block realization over `F2` has
+`5*H >= 13*t`, i.e. broadcast rate at least `13/5 > 5/2`. -/
+theorem linear_separation_lower (C : LinearRealization t W) :
+    13 * (t : ℤ) ≤ 5 * profile C Finset.univ := by
+  classical
+  -- Chain 1: H + T234 - T34 - 3t >= 0.
+  have p1 : 0 ≤ profile C Finset.univ + profile C {2, 3, 4}
+      - profile C {3, 4} - 3 * (t : ℤ) := by
+    have hsub := profile_submod C ({0, 2} : Finset (Fin 11)) ({2, 3, 4} : Finset (Fin 11))
+    have hmono := profile_mono C (by decide : ({0, 3, 4} : Finset (Fin 11)) ⊆ {0, 2, 3, 4})
+    have hdec0 : profile C {0, 3, 4} = profile C {3, 4} + (t : ℤ) := by
+      have h := profile_decoder C 0 {3, 4} (by decide)
+      simpa using h
+    have hdec2 : profile C {2} = (t : ℤ) := by
+      have h := profile_decoder C 2 ∅ (by decide)
+      simpa [profile_empty] using h
+    have hedge := profile_edge_bound C 6 0 2 (by decide) (by decide)
+    have hunion : (({0, 2} : Finset (Fin 11)) ∪ {2, 3, 4}) = {0, 2, 3, 4} := by decide
+    have hinter : (({0, 2} : Finset (Fin 11)) ∩ {2, 3, 4}) = {2} := by decide
+    have hsub' : profile C {0, 2, 3, 4} + profile C {2} ≤
+        profile C {0, 2} + profile C {2, 3, 4} := by
+      simpa [hunion, hinter] using hsub
+    have hmono' : profile C {0, 3, 4} ≤ profile C {0, 2, 3, 4} := by simpa using hmono
+    have hedge' : profile C {0, 2} + (t : ℤ) ≤ profile C Finset.univ := by
+      simpa using hedge
+    linarith
+  -- Chain 2: H + T123 - T12 - 3t >= 0.
+  have p2 : 0 ≤ profile C Finset.univ + profile C {1, 2, 3}
+      - profile C {1, 2} - 3 * (t : ℤ) := by
+    have hsub := profile_submod C ({3, 5} : Finset (Fin 11)) ({1, 2, 3} : Finset (Fin 11))
+    have hmono := profile_mono C (by decide : ({1, 2, 5} : Finset (Fin 11)) ⊆ {1, 2, 3, 5})
+    have hdec5 : profile C {1, 2, 5} = profile C {1, 2} + (t : ℤ) := by
+      have h := profile_decoder C 5 {1, 2} (by decide)
+      have hins : (insert 5 ({1, 2} : Finset (Fin 11))) = {1, 2, 5} := by decide
+      rw [hins] at h
+      exact h
+    have hdec3 : profile C {3} = (t : ℤ) := by
+      have h := profile_decoder C 3 ∅ (by decide)
+      simpa [profile_empty] using h
+    have hedge := profile_edge_bound C 10 3 5 (by decide) (by decide)
+    have hunion : (({3, 5} : Finset (Fin 11)) ∪ {1, 2, 3}) = {1, 2, 3, 5} := by decide
+    have hinter : (({3, 5} : Finset (Fin 11)) ∩ {1, 2, 3}) = {3} := by decide
+    have hsub' : profile C {1, 2, 3, 5} + profile C {3} ≤
+        profile C {3, 5} + profile C {1, 2, 3} := by
+      simpa [hunion, hinter] using hsub
+    have hmono' : profile C {1, 2, 5} ≤ profile C {1, 2, 3, 5} := by simpa using hmono
+    have hedge' : profile C {3, 5} + (t : ℤ) ≤ profile C Finset.univ := by simpa using hedge
+    linarith
+  -- The Shannon/decoder part P22.
+  have p22 : 0 ≤ 2 * profile C Finset.univ + profile C {1, 2, 3} +
+      profile C {2, 3, 4} - profile C {1, 2} - profile C {3, 4} - 6 * (t : ℤ) := by
+    linarith
+  -- Ingleton gives T123+T234 upper bound.
+  have hing := profile_ingleton C
+  have h13 := profile_edge_bound C 7 1 3 (by decide) (by decide)
+  have h23 := profile_edge_bound C 8 2 3 (by decide) (by decide)
+  have h24 := profile_edge_bound C 9 2 4 (by decide) (by decide)
+  have h2 : profile C {2} = (t : ℤ) := by
+    have h := profile_decoder C 2 ∅ (by decide)
+    simpa [profile_empty] using h
+  have h3 : profile C {3} = (t : ℤ) := by
+    have h := profile_decoder C 3 ∅ (by decide)
+    simpa [profile_empty] using h
+  have h1 : profile C {1} = (t : ℤ) := by
+    have h := profile_decoder C 1 ∅ (by decide)
+    simpa [profile_empty] using h
+  have h14 : profile C {1, 4} = 2 * (t : ℤ) := by
+    have h := profile_decoder C 4 {1} (by decide)
+    have hins : (insert 4 ({1} : Finset (Fin 11))) = {1, 4} := by decide
+    rw [hins] at h
+    linarith
+  have hIng' : profile C {2, 3} + profile C {1, 2} + profile C {2, 4} +
+      profile C {1, 3} + profile C {3, 4} ≥
+      profile C {2} + profile C {3} + profile C {1, 4} +
+      profile C {1, 2, 3} + profile C {2, 3, 4} := by simpa using hing
+  -- edge bounds for 13,23,24 are ≤ H - t
+  have h13' : profile C {1, 3} ≤ profile C Finset.univ - (t : ℤ) := by linarith
+  have h23' : profile C {2, 3} ≤ profile C Finset.univ - (t : ℤ) := by linarith
+  have h24' : profile C {2, 4} ≤ profile C Finset.univ - (t : ℤ) := by linarith
+  have hupper : profile C {1, 2, 3} + profile C {2, 3, 4} ≤
+      profile C {1, 2} + profile C {3, 4} + 3 * profile C Finset.univ - 7 * (t : ℤ) := by
+    linarith
+  have hlower : profile C {1, 2} + profile C {3, 4} + 6 * (t : ℤ) -
+      2 * profile C Finset.univ ≤ profile C {1, 2, 3} + profile C {2, 3, 4} := by
+    linarith
+  linarith
+
+/-- Operational-to-conditional-profile reduction for the 11-message linear
+class: every `LinearRealization` induces a profile `profile C : Finset (Fin 11)
+→ ℤ` which is normalized, monotone, submodular, satisfies all decoder
+equalities `profile (insert i E) = profile E + t` for `E ⊆ I11 i`, all
+alignment-edge bounds `profile {i,j} + t ≤ profile univ`, and Ingleton's
+linear rank inequality.  This is the Lean conditional-entropy/rank reduction
+for the operational linear family. -/
+theorem linear_profile_reduction (C : LinearRealization t W) :
+    profile C ∅ = 0 ∧
+    (∀ A B : Finset (Fin 11), A ⊆ B → profile C A ≤ profile C B) ∧
+    (∀ A B : Finset (Fin 11),
+      profile C (A ∪ B) + profile C (A ∩ B) ≤ profile C A + profile C B) ∧
+    (∀ (i : Fin 11) (E : Finset (Fin 11)), E ⊆ I11 i →
+      profile C (insert i E) = profile C E + (t : ℤ)) ∧
+    (∀ (k i j : Fin 11), i ∈ I11 k → j ∈ I11 k →
+      profile C {i, j} + (t : ℤ) ≤ profile C Finset.univ) ∧
+    (profile C {2, 3} + profile C {1, 2} + profile C {2, 4} +
+      profile C {1, 3} + profile C {3, 4} ≥
+      profile C {2} + profile C {3} + profile C {1, 4} +
+      profile C {1, 2, 3} + profile C {2, 3, 4}) := by
+  refine ⟨profile_empty C, ?_, profile_submod C, profile_decoder C,
+    profile_edge_bound C, profile_ingleton C⟩
+  intro A B h
+  exact profile_mono C h
+
+end
+end Round23Linear
+end NecessaryOrganizationMathlib

@@ -18,11 +18,22 @@ def check_metamorphic():
             "note":"Relabel invariant, weight scaling linear, duplicate edge/isolated observer invariant, adding constraint monotone."}
 
 def check_catalogue():
-    r=core.catalogue()
+    r=core.catalogue_extended()
     return {"name":"bounded_catalogue_CAT_01_10","passed":bool(r["ok"]),"row":r,
-            "note":"10 bounded instances classified by cut/Shannon/operational values and strongest failed relaxation; explicit open statuses."}
+            "note":"10 bounded instances with tiered cut/Shannon/non-Shannon/operational/upper columns; CAT-05 integral cut marked failed, CAT-07 exact C_infty open with explicit upper3; no '?' placeholders."}
+
+def check_finite_operational_differential():
+    r=core.finite_operational_cases()
+    return {"name":"finite_operational_solver_differential","passed":bool(r["ok"]),"row":r,
+            "note":"Solver A canonical partition enumeration vs Solver B labeled-map enumeration over XOR/side-info/two-demand/weighted/infeasible cases."}
+
+def check_polymatroid_matroid():
+    r=core.polymatroid_and_matroid_solver()
+    return {"name":"entropic_polymatroid_and_matroid_certificate_solver","passed":bool(r["ok"]),"row":r,
+            "note":"Exact 4-variable Shannon polymatroid/ ZY=-1 and V8 matroid/Ingleton=-1 solver checks."}
 
 def build_results():
-    checks=[check_differential(),check_negative(),check_metamorphic(),check_catalogue()]
+    checks=[check_differential(),check_negative(),check_metamorphic(),check_catalogue(),
+            check_finite_operational_differential(),check_polymatroid_matroid()]
     passed=sum(1 for c in checks if c["passed"])
     return {"checks":{c["name"]:c for c in checks},"summary":{"check_count":len(checks),"checks_passed":passed,"failed_checks":[c["name"] for c in checks if not c["passed"]]}}

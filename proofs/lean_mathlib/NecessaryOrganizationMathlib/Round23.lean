@@ -3,26 +3,18 @@ import NecessaryOrganization.Network
 import NecessaryOrganization.HypergraphCollapse
 
 /-!
-# Round-23 formalization: persistent distributed observation gap and
-Zhang-Yeung separation certificate
+# Round-23 formalization: persistent distributed observation gap
 
-Two substantive theorems are supplied.
+`distributed_xor_cost_lower` proves unconditionally for every `t ≥ 0` that any
+two separate local observers whose messages allow recovery of the per-copy XOR
+`(Fin t -> Bool)` must each have message alphabet at least `2^t`; hence the sum
+of ceiling-bit costs is at least `2t`.  A common-source observer has a
+`2^t`-alphabet XOR message, cost `t`; this is the persistent
+distributed-observation incompatibility example.
 
-1. `distributed_xor_cost_lower` proves unconditionally for every `t ≥ 0` that
-   any two separate local observers whose messages allow recovery of the
-   per-copy XOR `(Fin t → Bool)` must each have message alphabet at least `2^t`;
-   hence the sum of ceiling-bit costs is at least `2t`.  A common-source observer
-   has a `2^t`-alphabet XOR message, cost `t`; this is the persistent
-   distributed-observation incompatibility example.
-
-2. `zy_linear_certificate` verifies the exact Sun-Jafar/ Zhang-Yeung linear
-   combination: for any conditional-entropy profile `T` satisfying Shannon
-   monotonicity/submodularity, the operational decoder equalities for the
-   11-message instance, and the two Zhang-Yeung inequality instances, one gets
-   `28 ≤ 11 * T(full)` (normalized message entropy 1), i.e. `28/11` lower bound.
-   The classical validity of the Zhang-Yeung inequality is exposed as the
-   explicit `hzy1`/`hzy2` hypotheses (source-recorded classical theorem), while
-   all algebra, decoder constraints and Shannon axioms are checked in Lean.
+The general finite observation/demand model and coverage characterization live
+in `Round23Model.lean`; the unconditional operational linear-code profile
+reduction and Ingleton lower bound live in `Round23Linear.lean`.
 -/
 
 namespace NecessaryOrganizationMathlib
@@ -137,126 +129,6 @@ theorem common_source_xor_upper (t : Nat) :
   intro x y
   exact e.apply_symm_apply (xorVec t x y)
 
-/-- Decoder interference masks for the 11-message Sun-Jafar instance (bits
-0..10 correspond to W1..W11; interference sets I_i). -/
-def interferenceMask (k : Nat) : Nat :=
-  match k with
-  | 0 => 24   -- W1: {W4,W5} = bits 3,4
-  | 1 => 16   -- W2: {W5}
-  | 2 => 0    -- W3: empty
-  | 3 => 0    -- W4: empty
-  | 4 => 2    -- W5: {W2}
-  | 5 => 6    -- W6: {W2,W3}
-  | 6 => 5    -- W7: {W1,W3}
-  | 7 => 10   -- W8: {W2,W4}
-  | 8 => 12   -- W9: {W3,W4}
-  | 9 => 20   -- W10: {W3,W5}
-  | 10 => 40  -- W11: {W4,W6}
-  | _ => 0
-
-/-- The two Zhang-Yeung conditional-entropy inequalities in mask form. -/
-def zy1 (T : Nat → ℝ) : ℝ :=
-  3 * T 24 + 3 * T 10 + 3 * T 12 + T 6 + T 20
-    - (2 * T 14 + 2 * T 28 + T 18 + T 26 + T 4 + 4 * T 8)
-
-def zy2 (T : Nat → ℝ) : ℝ :=
-  3 * T 6 + 3 * T 20 + 3 * T 12 + T 10 + T 24
-    - (2 * T 14 + 2 * T 28 + T 18 + T 22 + T 8 + 4 * T 4)
-
-/-- Exact conditional-entropy linear-combination certificate for the
-11-message separation lower bound `11 H(Y) >= 28 H(W_i)`.
-
-The hypotheses `hsub`/`hmono` are the Shannon submodularity/monotonicity laws
-for the conditional profile `T(E)=H(Y | W_{E^c})`; `hdec` are exact zero-error
-decoder equalities `T(E∪{k})=T(E)+1` for `E ⊆ I_k`; `hzy1`/`hzy2` are the two
-applications of the classical Zhang-Yeung non-Shannon inequality (source
-recorded in `round23_sources`).  No other assumptions are used. -/
-theorem zy_linear_certificate (T : Nat → ℝ)
-    (hzero : T 0 = 0)
-    (hsub : ∀ A B : Nat, T A + T B ≥ T (A ||| B) + T (A &&& B))
-    (hmono : ∀ A B : Nat, A &&& B = A → T A ≤ T B)
-    (hdec : ∀ k E : Nat, k < 11 → E &&& interferenceMask k = E →
-      T (E ||| (1 <<< k)) = T E + 1)
-    (hzy1 : 0 ≤ zy1 T) (hzy2 : 0 ≤ zy2 T) :
-    28 ≤ 11 * T 2047 := by
-  have d25 : T 25 = T 24 + 1 := by
-    simpa using hdec 0 24 (by decide) (by decide)
-  have d4 : T 4 = 1 := by
-    have h := hdec 2 0 (by decide) (by decide)
-    simpa [hzero] using h
-  have d8 : T 8 = 1 := by
-    have h := hdec 3 0 (by decide) (by decide)
-    simpa [hzero] using h
-  have d2 : T 2 = 1 := by
-    have h := hdec 1 0 (by decide) (by decide)
-    simpa [hzero] using h
-  have d38 : T 38 = T 6 + 1 := by
-    simpa using hdec 5 6 (by decide) (by decide)
-  have d18 : T 18 = 2 := by
-    have h := hdec 4 2 (by decide) (by decide)
-    norm_num at h
-    linarith
-  have d1064 : T 1064 = T 40 + 1 := by
-    simpa using hdec 10 40 (by decide) (by decide)
-  have d138 : T 138 = T 10 + 1 := by
-    simpa using hdec 7 10 (by decide) (by decide)
-  have d268 : T 268 = T 12 + 1 := by
-    simpa using hdec 8 12 (by decide) (by decide)
-  have d532 : T 532 = T 20 + 1 := by
-    simpa using hdec 9 20 (by decide) (by decide)
-  have inf13 : 0 ≤ T 2047 - T 5 - 1 := by
-    have d69 : T 69 = T 5 + 1 := by
-      simpa using hdec 6 5 (by decide) (by decide)
-    have m69 : T 69 ≤ T 2047 := hmono 69 2047 (by decide)
-    linarith
-  have inf40 : 0 ≤ T 2047 - T 40 - 1 := by
-    have m1064 : T 1064 ≤ T 2047 := hmono 1064 2047 (by decide)
-    linarith
-  have inf10 : 0 ≤ T 2047 - T 10 - 1 := by
-    have m138 : T 138 ≤ T 2047 := hmono 138 2047 (by decide)
-    linarith
-  have inf12 : 0 ≤ T 2047 - T 12 - 1 := by
-    have m268 : T 268 ≤ T 2047 := hmono 268 2047 (by decide)
-    linarith
-  have inf20 : 0 ≤ T 2047 - T 20 - 1 := by
-    have m532 : T 532 ≤ T 2047 := hmono 532 2047 (by decide)
-    linarith
-  -- First alignment chain: H + T28 - T24 - 3 >= 0.
-  have p1 : 0 ≤ T 2047 + T 28 - T 24 - 3 := by
-    have s1 : T 5 + T 28 ≥ T 29 + T 4 := by
-      have h := hsub 5 28
-      norm_num at h
-      exact h
-    have m1 : T 25 ≤ T 29 := hmono 25 29 (by decide)
-    linarith
-  -- Symmetric chain: H + T14 - T6 - 3 >= 0.
-  have p2 : 0 ≤ T 2047 + T 14 - T 6 - 3 := by
-    have s2 : T 40 + T 14 ≥ T 46 + T 8 := by
-      have h := hsub 40 14
-      norm_num at h
-      exact h
-    have m2 : T 38 ≤ T 46 := hmono 38 46 (by decide)
-    linarith
-  have p22 : 0 ≤ 2 * T 2047 + T 14 + T 28 - T 6 - T 24 - 6 := by linarith
-  -- ZY part 1: 7H - 16 + 3T24 + T6 - 2T14 - 2T28 >= 0.
-  have p29 : 0 ≤ 7 * T 2047 - 16 + 3 * T 24 + T 6 - 2 * T 14 - 2 * T 28 := by
-    have m18 : T 18 ≤ T 26 := hmono 18 26 (by decide)
-    have eq25 : T 18 - 2 = 0 := by linarith
-    have eq3 : T 4 - 1 = 0 := by linarith
-    have eq4 : T 8 - 1 = 0 := by linarith
-    unfold zy1 at hzy1
-    linarith
-  -- ZY part 2 (swapped A,B): 7H - 16 + T24 + 3T6 - 2T14 - 2T28 >= 0.
-  have p30 : 0 ≤ 7 * T 2047 - 16 + T 24 + 3 * T 6 - 2 * T 14 - 2 * T 28 := by
-    have m18b : T 18 ≤ T 22 := hmono 18 22 (by decide)
-    have eq25 : T 18 - 2 = 0 := by linarith
-    have eq3 : T 4 - 1 = 0 := by linarith
-    have eq4 : T 8 - 1 = 0 := by linarith
-    unfold zy2 at hzy2
-    linarith
-  have p31 : 0 ≤ 7 * T 2047 - 16 + 2 * T 24 + 2 * T 6 - 2 * T 14 - 2 * T 28 := by
-    linarith
-  linarith
 
 end
 end Round23

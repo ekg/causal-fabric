@@ -78,7 +78,7 @@ SOURCES = [
         ],
         "theorem_summary": "Constructs the 11-message multiple-unicast index coding instance in Fig.1; proves T-polymatroid Shannon relaxation value 2/5 symmetric rate (broadcast rate 5/2), Zhang-Yeung conditional inequality gives symmetric rate 11/28 (broadcast rate 28/11), Ingleton gives linear rate 5/13 (broadcast rate 13/5); supplies explicit T function values in Section 4.1.",
         "hypotheses": "Finite deterministic index coding with 11 independent messages, single broadcast bottleneck, multiple unicast side information.",
-        "caveats": "PDF is arXiv v1; journal version metadata not fetched in this lane. Figure 1(c) interference list was read from rendered full.pdf image (source tar) rather than OCR text. The 13/5 linear code is not claimed as independently verified in this lane; our explicit operational upper bound is 3-bit clique cover. ZY inequality validity cited from Zhang-Yeung; our exact certificate independently recombines algebra.",
+        "caveats": "PDF is arXiv v1; journal version metadata not fetched in this lane. Figure 1(c) interference list was read from rendered full.pdf image (source tar) rather than OCR text. The paper's 13/5 linear upper construction is not claimed as independently verified in this lane; Lean Round23Linear proves the matching unconditional linear lower bound 13/5 via Ingleton; our explicit operational upper bound is 3-bit clique cover. ZY inequality validity cited from Zhang-Yeung; our exact certificate independently recombines algebra.",
         "translation": "Supplies the explicit operational family and Shannon/T values for round23_separation; exact lower bound algebra is independently verified in that lane.",
     },
     {
@@ -117,7 +117,7 @@ SOURCES = [
             q("arXiv:1104.3602v1 [cs.IT] 18 Apr 2011"),
             q("Non-Shannon Information Inequalities in Four Random Variables"),
         ],
-        "theorem_summary": "Context for non-Shannon/copy-lemma hierarchy; not used as a quantitative input for our exact ZY certificate.",
+        "theorem_summary": "Context for the non-Shannon/copy-lemma hierarchy and auxiliary-variable derivations; not used as a quantitative input for our exact ZY certificate, which cites Zhang-Yeung and recombines its algebra exactly.",
         "hypotheses": "Discrete random variables, auxiliary-variable constructions; preprint.",
         "caveats": "arXiv v1 preprint only; no peer-reviewed journal version verified.",
         "translation": "Supports the open non-Shannon/copy-lemma campaign frontier; no unsupported priority claim.",

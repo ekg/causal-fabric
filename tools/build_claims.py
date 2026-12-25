@@ -815,6 +815,15 @@ LEDGERS = [
     "experiments/round22_sources/claims.tsv",
     "experiments/round22_solvers/claims.tsv",
     "experiments/round22_adversarial_audit/claims.tsv",
+    "proofs/lean_mathlib/necessary_organization_mathlib/claims.tsv",
+    "experiments/round23_foundations/claims.tsv",
+    "experiments/round23_characterization/claims.tsv",
+    "experiments/round23_separation/claims.tsv",
+    "experiments/round23_separation_audit/claims.tsv",
+    "experiments/round23_calibration/claims.tsv",
+    "experiments/round23_sources/claims.tsv",
+    "experiments/round23_solvers/claims.tsv",
+    "experiments/round23_adversarial_audit/claims.tsv",
 ]
 
 

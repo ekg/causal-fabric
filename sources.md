@@ -110,3 +110,11 @@ Full entries: `sources/round7_findings.md`, `sources/round7_sources.md`, `source
 - **Alder-Strassen bound:** corrected to `2 dim A - t(A)` (`2n^2-1` for M_n); Round-1 geometry notes used the wrong `2n^2-n` for exact rank (that expression belongs to a border-rank discussion).
 - **N=9,t=3 witness:** connected in the original cell dependency graph, but algebraically decomposes under local Clifford/invertible equivalence into bounded t=1 factors; arbitrary port rebundling can collapse/reverse the gap. It is not an extensive irreducible family.
 - **OpenAI 9/4 and tripod contact:** conditional/unverified as detailed above; all numerical `9t/4` statements must remain parameterized by `omega` or explicitly labeled conditional.
+
+## Round-23 sources (added post-audit)
+
+- **Sun & Jafar**, *Index Coding Capacity: How far can one go with only Shannon Inequalities?*, arXiv:1303.7000v1 / IEEE TIT 61(6):3041–3063 (2015): fetched PDF sha256 `24466360...`, e-print tar sha256 `8278fb0c...`, main tex `35618af4...`, figure PDF `91b40b80...`; Fig.1(c) interference list read from rendered image; Theorem 1 Shannon 2/5 and ZY 11/28 symmetric-rate bounds; paper's 13/5 linear upper construction not independently verified, while Lean Round23Linear proves the matching unconditional linear lower bound 13/5 via Ingleton; explicit operational upper is 3-bit clique cover; PDF is arXiv v1.
+- **Zhang & Yeung 1998**, IEEE TIT 44(4):1440–1452, DOI `10.1109/18.681320`, PDF sha256 `4f61aae8...`; non-Shannon Theorem 3/eq (21), math glyph extraction caveat; exact polymatroid violation and conditional algebra independently checked.
+- **Dougherty, Freiling & Zeger 2011**, arXiv:1104.3602v1 PDF `0e46a170...`; auxiliary-variable/copy-lemma context for the non-Shannon tier, preprint only; Round-23 uses ZY as a classical cited inequality and does not claim a new copy-lemma derivation.
+- **Ingleton 1971 / Vámos 1968**: originals unretrieved; secondary Boston–Nan 2020 Kybernetika PDF `287d7286...` and Vámos secondary page `2323839a...`; exact V8 rank/Ingleton defect -1 computed in lane.
+- Round-22 commit `512b0ec` artifacts referenced as preserved context, not substituted for new verification. Full records/caveats: `experiments/round23_sources/`.

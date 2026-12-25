@@ -299,3 +299,36 @@ Ablation/counterexample obligations: alternative output conventions (next-edge, 
 ## G26 — Round-22 irreducible organization under arbitrary joint encoding
 
 **Guarantee (integrated and verified).** Starting from `0883122`, proved the thresholded weighted/ceiling constants-forbidden law `C_{t,+}^w=C_{t,+}^{w,ceil}=W+(2t-2)tau_f^w` for `t>=max(1,T_dir,T_aff)` with V1-empty convention `T_aff=1`, explicit projective/coset construction and universal threshold `ceil(log2(n+2))`; exact t1 K4 gap, star `2t+k-1`, constants-allowed difference `[0,W]`, bit-cap feasibility and uniform K_m mandatory-rank LP calibration; refuted the naive odd prime-power same-formula law (`p=3,t=1` star20 vs18) preserving rounding gap `O(p^{-2t})`. Proved finite common-source hypergraph collapse `C_t/t -> tau_f` via fractional cover + Vandermonde MDS with explicit denominator/scale/field/block accounting, block+remainder convergence for all t, vector resource-region scaling and fixed-alphabet impossibility; exact small LP/MDS/rank and t=1,2 rounding checks. Defined operational instances/C_infinity via subadditive concatenation, proved C5 `C_infinity=5/2` (MAIS=2 fails; exact 7-submodularity+5-decoding Shannon certificate; scalar3/t2 rank5 vector code; gap t/2) and all-t distributed observation gap `2t vs t`; directed vs undirected triangle, Vamos Ingleton -1, Zhang–Yeung Shannon polymatroid -1; hierarchy/kernel/Pareto/spectral/layout/lightcone/Rule150 exact scoped results. Added two independent exact solvers with 25-case differential, verifiable witnesses/negative certificates, metamorphic checks and bounded CAT-01..CAT-10 catalogue; 8-record source ledger with fetched hashes/caveats; independent and adversarial audits with preserved ledger (D-R22-01 resolved; D-R22-02/03 refuted-preserved; D-R22-04 open Lean general-R21 certificate-scope gap; D-R22-05..08 source/scope). Lean `NecessaryOrganization` 18 modules/180 probes/checker PASS, NO-19..NO-23 unconditional fragments (star constants-forbidden all t,k; hypergraph edge lower+single edge; distributed modular-sum gap; executable local tables; shared-interface tables), general weighted R21 still certificate-scope (explicitly not hidden). Focused manuscript `manuscript_round22.md` and manuscript §14/report/source/audit ledgers record tiers, proof/QED, novelty matrix, formal correspondence and open frontier. Open: general R21 LP/projective and hypergraph MDS Lean statements, below-threshold non-clique costs, non-prime-power ceilings/designs, arbitrary capacities/r_v/non-projective cliques, general persistent classification/catalysis/CA depths and preserved Rounds 1–21 open problems. No priority/completed-theory claim.
+
+## G26 — Round-23 distributed observations, heterogeneous demands, and Shannon-surviving incompatibility
+
+**Guarantee (post-audit remediation, starting clean `512b0ec`).** Added the finite
+observation/demand operational model (`Round23Model` in Mathlib-backed Lean and
+Python foundation lane): t independent source copies, observation-dependent
+local encoders, heterogeneous demands/side-info/decoder sets, weighted
+ceiling-bit cost, subadditive `C_infty`, and five relaxation tiers. Proved
+coordinate coverage necessary/sufficient iff finite feasibility (exhaustive
+`n=2` calibration; Lean `coverage_iff`), exact single-demand disjoint-observation
+cost equality (`single_demand_disjoint_lower/upper` and Python), 3-cycle
+common-source fractional-cover collapse (`3/2` vs integral cut `2`), and exact
+distributed-XOR `2t` vs common-source `t` gap (Lean unconditional all-t).  Built
+the explicit 11-message Sun–Jafar operational family with verified Shannon
+relaxation witness `5/2`, exact Zhang–Yeung linear-combination lower bound
+`28/11` for arbitrary deterministic nonlinear zero-error codes, explicit 3-bit
+clique-cover code upper `3`, and exact surviving gap `1/22` (exact `C_infty`
+open in `[28/11,3]`).  Recalibrated C5, directed/undirected triangle, ZY
+polymatroid, V8/Ingleton and `2tL` locality/layout; independent exact LP and
+finite operational solvers plus mechanically checked CAT-01..10; source records
+with hashes/caveats; no-sibling audit and adversarial audit D-R23-01..07.
+`Round23Linear` proves the linear operational-to-conditional-rank profile
+reduction, Ingleton subspace inequality, and unconditional `13t<=5H` lower bound
+(`rate>=13/5>5/2`).  Claims: 34 Round-23 lane claims + 9 Mathlib MM claims merged
+into root `claims.tsv` (5,612 historical rows preserved); `verify_manifests.py`
+adds `verify_round23`; README/STATUS/GOAL_SPEC/ASSUMPTIONS/COUNTEREXAMPLES/
+sources/manuscript_necessary_organization §15 updated. Verification:
+`REPRO_JOBS=16 bash tools/reproduce.sh --quick` 0 failures (4,736 tests/400
+files), Mathlib-free checker 180 probes, Mathlib checker 28 probes, 13 modules,
+manifest verification including Round23. Open: general observation-demand
+classification, exact 11-message C_infty, arbitrary alphabets/capacities,
+overlapping observations, full non-Shannon/copy-lemma hierarchy, and preserved
+Rounds 1–22 fronts. No priority/completed-theory claim.

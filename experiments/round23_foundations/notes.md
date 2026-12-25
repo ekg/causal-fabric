@@ -53,9 +53,12 @@ asymptotic gap.
 3. **Stronger non-Shannon/copy-lemma tier.**  Add valid universal entropic
    inequalities (Zhang–Yeung first; Ingleton for linear codes separately) or
    copy/auxiliary-variable arguments.  Validity of Zhang–Yeung is classical cited
-   theorem; the separation lane independently constructs a Shannon-feasible
-   entropy vector and a non-Shannon lower-bound certificate for a concrete
-   11-message operational instance.
+   theorem; DFZ 2011 records auxiliary-variable/copy-lemma derivations in this
+   tier, while Round-23 uses the classical Zhang–Yeung inequality directly and
+   the separation lane independently constructs a Shannon-feasible entropy
+   vector and a non-Shannon lower-bound certificate for a concrete 11-message
+   operational instance.  Copy-lemma generalization remains an explicit open
+   frontier rather than being claimed formalized here.
 4. **Operational compatibility tier.**  Actual finite deterministic maps and
    decoders for a specified t-block are tested by exhaustive ambiguity checks.
 5. **Asymptotic compatible organization tier.**  Limit/bounds via constructions

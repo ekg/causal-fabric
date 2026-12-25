@@ -9,3 +9,5 @@ import NecessaryOrganizationMathlib.HypergraphMDS
 import NecessaryOrganizationMathlib.ConstantsForbiddenGeneral
 import NecessaryOrganizationMathlib.ProductForm
 import NecessaryOrganizationMathlib.Round23
+import NecessaryOrganizationMathlib.Round23Model
+import NecessaryOrganizationMathlib.Round23Linear

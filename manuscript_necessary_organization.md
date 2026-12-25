@@ -1318,3 +1318,81 @@ classification; non-Shannon/copy-lemma separations beyond C5; catalytic/non-addi
 optimal local CA depths/multidimensional locality; structural collapse-vs-persistent
 classification and undecidability frontiers; preserved Rounds 1–21 open tensor/geometric/CA/
 control fronts. No priority or completed-theory claim is made. ∎
+
+## §15 Round 23 — distributed observations, heterogeneous demands, and a Shannon-surviving separation
+
+**Setting. [Tier 2/3]** Round 23 starts from clean Round-22 post-audit commit
+`512b0ec` and extends the partition model to finite distributed
+observation/demand instances: `t` independent copies of `n` binary source
+coordinates, observers sending arbitrary deterministic functions of declared
+observed coordinate subsets, demands with target coordinates (or GF(2)-linear
+masks such as per-copy XOR), receiver side-information sets, and decoder
+observer sets; zero-error feasibility, weighted ceiling-bit cost
+`sum_v w_v ceil(log2 q_v)`, `C_t`, subadditive block concatenation and
+`C_infty` via eventual linear-rate infimum; and a five-level relaxation
+hierarchy (cardinality/cut, Shannon polymatroid, non-Shannon/copy-lemma,
+operational, asymptotic).
+
+**Theorem 15.1 (characterization classes; R23FND/R23CHR, Lean
+`Round23Model`). [Tier 2, proved]** (i) For coordinate-target demands, a
+finite deterministic zero-error realization exists iff every target coordinate
+not in side information is observed by at least one decoder observer; sufficiency
+is raw forwarding and necessity is the indistinguishable coordinate pair.
+Exhaustive `n=2` calibration checks all one/two-observer configurations. (ii) For
+a single coordinate demand with side information disjoint from target and
+pairwise-disjoint decoder observations on target, exact weighted ceiling cost is
+`t * sum_v w_v |T ∩ O_v|` (Lean `single_demand_disjoint_lower/upper`). (iii) For
+common-source full-recovery hypergraphs, the 3-cycle has fractional-cover value
+`3/2`, integral-cut optimum `2`, explicit `t=2` cost 3 and `t=3` cost 5 codes
+with asymptotic rate `3/2`; integral cuts fail while fractional-cover collapse
+holds. (iv) Two disjoint observers recovering per-copy XOR need exactly `2t`
+(each local map injective on `2^t` observations), while one common-source
+observer needs `t`; normalized gap 1 vs 2 persists for all `t`. ∎
+
+**Theorem 15.2 (explicit operational family surviving every Shannon inequality;
+R23SEP/R23SEPA). [Tier 2/3, proved]** The 11-message multiple-unicast family of
+Sun–Jafar (arXiv:1303.7000 Fig.1(c), Theorem 1; fetched PDF/source hashes in
+round23_sources) has Shannon relaxation value `5/2`: the explicit 12-variable
+vector `h(W_A)=10|A|`, `h(Y,W_A)=10|A|+25 T(A^c)` satisfies monotonicity, all
+`8,386,560` unordered submodularity pairs, source independence, determinism and
+11 decoder equalities (`T` = Sun–Jafar T-polymatroid).  Two Zhang–Yeung
+applications plus Shannon/decoder inequalities produce, by exact
+nonnegative linear combination, `11 H(Y)-28 H(W_i) >= 0` for every deterministic
+nonlinear zero-error t-block code, giving `C_t/t >=28/11` and
+`C_infty >=28/11`.  The explicit 3-bit clique-cover XOR code
+`{6,7,8,9,10}`, `{1,2,9,10,11}`, `{3,4,5}` decodes all 11 messages over all 2048
+states (8 classes, uniform fiber 256), so block repetition gives `C_infty<=3`.
+Hence `28/11 >5/2` with exact gap `1/22`, surviving every combination of
+Shannon inequalities; exact `C_infty` remains open in `[28/11,3]`. ∎
+
+**Proposition 15.3 (calibrations, solvers and Lean; R23CAL/R23SRC/R23SOLV/
+R23ADV/MM-00..MM-08). [Tier 2]** Round-23 recalibrates C5 (`C_infty=5/2` vs
+MAIS 2, exact 7+5 Shannon certificate and t=2 rank-5 code), directed 3-cycle
+rate 2 vs undirected K3 rate 1, XXOR 2t vs t, Zhang–Yeung polymatroid functional
+`-1`, Vámos V8 Ingleton defect `-1`, and locality swap cut `2tL` with a
+model-level adjacent-swap schedule plus exhaustive 24-permutation layout gap 2.
+Independent exact primal active-set and dual packing LP solvers agree on 12
+bounded hypergraph cases with verified strong-duality witnesses; a second
+differential compares canonical partition vs labeled-map finite operational
+solvers on 9 distributed-demand cases; 260 systematic coordinate feasibility
+cases carry negative indistinguishable-state witnesses; CAT-01..CAT-10 has
+mechanically checked tier columns (CAT-05 marks integral 2 as a failed model, not
+a lower bound; CAT-07 marks exact `C_infty` open with explicit upper 3).  The
+Mathlib-backed Lean project (`Round23Model`, `Round23`, `Round23Linear`) proves
+unconditionally the finite observation/demand model and coverage/disjoint
+characterizations, all-t distributed XOR 2t vs t, the linear 11-message
+operational-to-conditional-rank profile reduction, Ingleton's subspace
+inequality and the consequent linear lower bound `13t <= 5H` (`C_infty>=13/5 >
+5/2`) with no unproved inequality hypotheses.  An adversarial audit
+recomputes critical witnesses, manifests, source hashes, scope and discrepancy
+ledger D-R23-01..07 with no blocking unremediated finding; root
+`claims.tsv` integrates 34 Round-23 lane claims plus 9 Mathlib MM claims while
+preserving all 5,612 Rounds 1–22 rows. ∎
+
+**Open frontier (Round 23).** General observation-demand asymptotic
+classification; exact `C_infty` of the 11-message family; arbitrary
+alphabets/capacities and overlapping-observation weighted polymatroids; full
+non-Shannon/copy-lemma hierarchy and nonlinear-vs-linear hierarchies beyond
+the proved Ingleton linear subclass; exact nonmultiple hypergraph optima; and
+all preserved Rounds 1–22 open tensor/geometric/CA/control fronts.  No priority
+or completed-theory claim is made. ∎

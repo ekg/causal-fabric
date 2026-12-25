@@ -149,3 +149,12 @@ path causal orders as `EventStructure` instances, with reachability iff order
 index `<=`.  It provides the abstract spatial layer used with the exact layout,
 propagation, burst and Rule-150 checks in the Python spatial lane, without
 claiming physical-spacetime emergence.
+
+## Round-24 regularization with deadlines (`CausalRegularization.lean`)
+
+`NecessaryOrganizationMathlib.CausalRegularization` proves the burst-header
+rate law `r+e/(D+1)`, monotonicity/bounds, epsilon-convergence to `r`, and the
+fixed-state-cap persistent gap `e/(S+1)>0`.  Together with the Python C5
+deadline collapse, polynomial overhead tables and identical-asymptotics /
+different-`T_epsilon` family, this formalizes the declared block-window
+regularization hierarchy.

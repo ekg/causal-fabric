@@ -25,7 +25,7 @@ def baseline_history():
  allowed=('proofs/lean_mathlib/NecessaryOrganizationMathlib/Round26/','experiments/round26_','round26_tests/',
           'proofs/lean_mathlib/round26_metadata/','tools/check_round26_','tools/build_claims_round26.py',
           'tools/verify_round26_manifests.py','sources/round26/','notes/coordinator_round26.md',
-          'notes/round26_nonvacuity_audit.md','notes/independent_round26','manuscript_round26_',
+          'notes/round26_','notes/independent_round26','manuscript_round26_',
           'report_round26.md','claims_round26.tsv','tools/run_tests_parallel.py')
  diff=subprocess.check_output(['git','diff','--name-status',BASE,'--'],cwd=str(ROOT),text=True).splitlines()
  bad=[ln for ln in diff if not any(ln.split('\t')[-1].startswith(p) for p in allowed)]

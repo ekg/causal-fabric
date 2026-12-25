@@ -37,6 +37,7 @@ MANIFEST = PROJECT / "lake-manifest.json"
 TOOLCHAIN = PROJECT / "lean-toolchain"
 META = PROJECT / "necessary_organization_mathlib"
 CLAIMS = META / "claims.tsv"
+CLAIMS_ROUND24 = META / "claims_round24.tsv"
 THEOREM_MAP = META / "theorem_map.tsv"
 NOTES = META / "notes.md"
 PINNED_REV = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
@@ -277,8 +278,13 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
             reader = csv.DictReader(f, delimiter="\t")
             fieldnames = reader.fieldnames
             rows = list(reader)
+        if CLAIMS_ROUND24.exists():
+            with CLAIMS_ROUND24.open(newline="", encoding="utf-8") as f:
+                r2 = csv.DictReader(f, delimiter="\t")
+                if r2.fieldnames != fieldnames:
+                    errs.append("round24_headermismatch")
+                rows.extend(list(r2))
         ids = [r["id"].strip() for r in rows]
-        errs: list[str] = []
         if fieldnames != CLAIM_COLUMNS:
             errs.append(f"columns={fieldnames}")
         if len(ids) != len(set(ids)):
@@ -303,6 +309,9 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
         tm_by_id = {r.get("assignment", "").strip(): r for r in tm_rows}
         with CLAIMS.open(newline="", encoding="utf-8") as f:
             c_rows = list(csv.DictReader(f, delimiter="\t"))
+        if CLAIMS_ROUND24.exists():
+            with CLAIMS_ROUND24.open(newline="", encoding="utf-8") as f:
+                c_rows.extend(list(csv.DictReader(f, delimiter="\t")))
         for r in c_rows:
             cid = r.get("id", "").strip()
             tr = tm_by_id.get(cid)

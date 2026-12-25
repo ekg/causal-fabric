@@ -824,6 +824,7 @@ LEDGERS = [
     "experiments/round23_sources/claims.tsv",
     "experiments/round23_solvers/claims.tsv",
     "experiments/round23_adversarial_audit/claims.tsv",
+    "proofs/lean_mathlib/necessary_organization_mathlib/claims_round24.tsv",
 ]
 
 ROUND23_LANE_LEDGERS = [
@@ -835,6 +836,7 @@ ROUND23_LANE_LEDGERS = [
     "experiments/round23_sources/claims.tsv",
     "experiments/round23_solvers/claims.tsv",
     "experiments/round23_adversarial_audit/claims.tsv",
+    "proofs/lean_mathlib/necessary_organization_mathlib/claims_round24.tsv",
 ]
 
 

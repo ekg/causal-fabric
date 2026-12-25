@@ -99,3 +99,15 @@ cd ../..
 python3 tools/check_necessary_organization_mathlib_lean.py --json
 # also invoked automatically from tools/check_necessary_organization_lean.py
 ```
+
+## Round-24 endogenous causal foundations (`CausalEvent.lean`)
+
+`NecessaryOrganizationMathlib.CausalEvent` adds the clock-free event layer:
+`EventStructure` (strict partial order with no time field), `CausalCut`
+downsets with union/intersection, `MaximalFrontier` antichain theorem,
+`boundary_sources_not_antichain_example` (a concrete three-event causal order
+showing crossing boundary sources need not be an antichain), `LocalExecution`
+with derived pass counts, `Refinement` reachability preservation, `Layering`
+(an explicit synchronous foliation), and finite deterministic
+`ResidualEquiv` equivalence.  All 14 public theorems are probed by the
+Mathlib checker; no forbidden proof tokens or unproved axioms are used.

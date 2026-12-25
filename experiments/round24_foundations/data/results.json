@@ -1,0 +1,483 @@
+{
+  "checks": {
+    "causal_cut_frontier_exhaustive": {
+      "boundary_sources_not_antichain_witnesses": [
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "cut": [
+            0,
+            1
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "n": 3
+        },
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "cut": [
+            0,
+            1
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "n": 4
+        },
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "cut": [
+            0,
+            1,
+            3
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "n": 4
+        },
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "cut": [
+            0,
+            1
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "n": 4
+        },
+        {
+          "boundary": [
+            0,
+            1
+          ],
+          "cut": [
+            0,
+            1
+          ],
+          "edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "n": 4
+        }
+      ],
+      "caps": {
+        "all_labelled_dags_up_to_4": 75,
+        "dags_on_4_events": 64,
+        "max_refinement_chain": 4,
+        "relations_distinguished": 6,
+        "residual_continuation_cap": 3
+      },
+      "chain_posets_checked": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "checked_dags": 75,
+      "failures": [],
+      "law_note": "maximal frontier of any downset is an antichain; general causal-cut crossing boundary sources need not be an antichain, so interfaces must record boundary edges/traces rather than only maximal events; on total chains the two coincide.",
+      "ok": true
+    },
+    "local_pass_counts_derived_no_clock": {
+      "ok": true,
+      "row": {
+        "nodes": {
+          "A": [
+            0,
+            1
+          ],
+          "B": [
+            2,
+            3
+          ]
+        },
+        "ok": true,
+        "pass_count": {
+          "0": 0,
+          "1": 1,
+          "2": 0,
+          "3": 1
+        }
+      }
+    },
+    "refinement_invariance_and_noninvariance": {
+      "base_height": 4,
+      "note": "Raw height/event count is not refinement-invariant; causal reachability among declared primitive events and interface residuals are the invariant objects.",
+      "ok": true,
+      "rows": [
+        {
+          "k": 2,
+          "new_event_count": 5,
+          "new_height": 5,
+          "old_height": 4,
+          "preserves_original_reachability": true
+        },
+        {
+          "k": 3,
+          "new_event_count": 6,
+          "new_height": 6,
+          "old_height": 4,
+          "preserves_original_reachability": true
+        },
+        {
+          "k": 4,
+          "new_event_count": 7,
+          "new_height": 7,
+          "old_height": 4,
+          "preserves_original_reachability": true
+        }
+      ]
+    },
+    "relation_distinction_witness": {
+      "causal_reach": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "counts": {
+        "actual": 3,
+        "counterfactual": 3,
+        "observed": 4,
+        "potential": 10,
+        "prerequisite": 5,
+        "transmission": 1
+      },
+      "events": [
+        {
+          "id": 0,
+          "kind": "transform",
+          "node": "A",
+          "outputs": "a"
+        },
+        {
+          "id": 1,
+          "kind": "transform",
+          "node": "B",
+          "outputs": "b"
+        },
+        {
+          "id": 2,
+          "kind": "send",
+          "node": "B",
+          "outputs": "m"
+        },
+        {
+          "id": 3,
+          "kind": "recv",
+          "node": "A",
+          "outputs": "r"
+        },
+        {
+          "id": 4,
+          "kind": "transform",
+          "node": "A",
+          "outputs": "c"
+        }
+      ],
+      "note": "A declared causal edge (0,1) is potential/prerequisite but not actual because event 1's table is constant in input a; event 3 is actually dependent on message 2; linear extension is a presentation artifact.",
+      "ok": true,
+      "relations": {
+        "actual_functional_dependence": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "counterfactual_influence": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "logical_prerequisite": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "observed_order_one_extension": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "potential_causal_reach": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "transmission": [
+          [
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    "residual_interface_quotient": {
+      "ok": true,
+      "region_note": "Histories ending in hidden states 0 and 1 have identical bounded observable behavior through boundary outputs; state 2 differs; residual quotient is the interface object.",
+      "residual": {
+        "class_count": 2,
+        "classes": [
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "extension_congruence": true,
+        "ok": true,
+        "reflexive": true,
+        "states": [
+          0,
+          1,
+          2
+        ],
+        "symmetric": true,
+        "transitive": true,
+        "words_checked": 15
+      }
+    },
+    "synchronous_layered_recovery": {
+      "incomparable_events": [
+        [
+          1,
+          2
+        ]
+      ],
+      "layers": {
+        "0": [
+          0
+        ],
+        "1": [
+          1,
+          2
+        ],
+        "2": [
+          3
+        ]
+      },
+      "linear_extensions": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          1,
+          3
+        ]
+      ],
+      "note": "The layer index is a chosen rank/foliation; incomparable events share a layer without acquiring causal order.",
+      "ok": true,
+      "strict_layering": true,
+      "synchronous_presentation_valid": true
+    }
+  },
+  "lane": "round24_foundations",
+  "owner": "round24-foundations",
+  "prefix": "R24FND-",
+  "round": 24,
+  "summary": {
+    "check_count": 6,
+    "checks_passed": 6,
+    "failed_checks": []
+  }
+}

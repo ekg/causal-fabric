@@ -100,6 +100,8 @@ def main(argv: list[str] | None = None) -> int:
             str(p.relative_to(ROOT)) for p in (ROOT / "round24_tests").glob("test_*.py")
         ) + sorted(
             str(p.relative_to(ROOT)) for p in (ROOT / "round25_tests").glob("test_*.py")
+        ) + sorted(
+            str(p.relative_to(ROOT)) for p in (ROOT / "round26_tests").glob("test_*.py")
         )
     if not files:
         print("no test files found", file=sys.stderr)
@@ -131,7 +133,8 @@ def main(argv: list[str] | None = None) -> int:
     stage2_audits = [f for f in round17_audit_files if _audit_name(f) in late2]
     stage3_audits = [f for f in round17_audit_files if _audit_name(f) in late3]
 
-    grouped = set(lean_files) | set(round16_files)
+    round26_files = [f for f in files if Path(f).parent.name == "round26_tests"]
+    grouped = set(lean_files) | set(round16_files) | set(round26_files)
     other_files = [f for f in files if f not in grouped and f not in round17_files]
 
     # Dependency-aware scheduling: start every independent test file (and the

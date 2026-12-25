@@ -1,0 +1,1068 @@
+{
+  "checks": {
+    "causal_geometry_profile": {
+      "note": "Causal interval volume/height and residual-memory growth are exact derived quantities; two valid representations of the same boundary interaction (diamond vs chain refinement) have different heights, so representation choice must be declared. No physical-spacetime geometry claim is made.",
+      "ok": true,
+      "rows": {
+        "diamond_height": 3,
+        "interval_volumes_chain": [
+          0,
+          1
+        ],
+        "interval_volumes_diamond": [
+          0,
+          1
+        ],
+        "refined_chain_height": 4,
+        "representation_ambiguous": true,
+        "residual_memory_growth": [
+          {
+            "D": 0,
+            "residual_classes": 1,
+            "state_bits": 0
+          },
+          {
+            "D": 1,
+            "residual_classes": 4,
+            "state_bits": 2
+          },
+          {
+            "D": 2,
+            "residual_classes": 16,
+            "state_bits": 4
+          },
+          {
+            "D": 3,
+            "residual_classes": 64,
+            "state_bits": 6
+          },
+          {
+            "D": 4,
+            "residual_classes": 256,
+            "state_bits": 8
+          }
+        ]
+      }
+    },
+    "causal_interval_transfer": {
+      "note": "Finite causal-interval transfer relations compose by matrix multiplication; two independent D=1 binary source chains produce 4*4=16 residual boundary classes and require ceil(log2 16)=4 communication bits, replacing a single common-source q^(2D) law by a boundary-product profile. No external global clock is used.",
+      "ok": true,
+      "rows": [
+        {
+          "A_two_step_entries": 4,
+          "D": 1,
+          "boundary_states": 4,
+          "composition_ok": true,
+          "ok": true,
+          "q": 2,
+          "target_formula": 4
+        },
+        {
+          "D": 2,
+          "boundary_states": 16,
+          "composition_ok": true,
+          "ok": true,
+          "q": 2,
+          "target_formula": "q^(2D) residual classes"
+        },
+        {
+          "A_two_step_entries": 9,
+          "D": 1,
+          "boundary_states": 9,
+          "composition_ok": true,
+          "ok": true,
+          "q": 3,
+          "target_formula": 9
+        },
+        {
+          "D": 1,
+          "communication_bits_ceiling": 4,
+          "family": "two_independent_chains",
+          "ok": true,
+          "product_classes": 16,
+          "q": 2,
+          "single_boundary_classes": 4
+        }
+      ]
+    },
+    "cumulative_recoding": {
+      "note": "Exact cumulative-transform operational recoding over binary pairs: state count q^(2D), transition matrix still satisfies A^D=J, every pair decoder recovers original x0 for every state and source word, no fixed-input state conjugacy to the shift register exists, but state-dependent input-edge relabeling exists; shift register is one-step synchronizing while the cumulative recoding is not synchronizing.",
+      "ok": true,
+      "rows": [
+        {
+          "D": 1,
+          "ok": true,
+          "operational_pair_decoder_recovers_original_x0": true,
+          "pairs": 60,
+          "q": 2,
+          "source_words_checked": 960,
+          "state_count_equals_q2D": true,
+          "states": 4,
+          "streams": 6,
+          "transition_matrix_pow_D_is_J": true
+        },
+        {
+          "D": 2,
+          "ok": true,
+          "operational_pair_decoder_recovers_original_x0": true,
+          "pairs": 1056,
+          "q": 2,
+          "source_words_checked": 67584,
+          "state_count_equals_q2D": true,
+          "states": 16,
+          "streams": 12,
+          "transition_matrix_pow_D_is_J": true
+        },
+        {
+          "cumulative_synchronizing_up_to_len4": false,
+          "family": "cumulative_D1_binary_recoding",
+          "fixed_input_conjugacy_witness": null,
+          "ok": true,
+          "shift_register_one_step_reset": true,
+          "state_dependent_input_edge_equivalence": true,
+          "states": 4,
+          "streams": 6
+        }
+      ]
+    },
+    "inverse_reconstruction": {
+      "note": "Inverse reconstruction hierarchy on D=1 binary encoders: state count and transition incidence/path counts are forced by extremal behavior (A^1=J_4), while the labeled transition system is not unique up to fixed state conjugacy; the cumulative recoding gives a minimal counterexample, and state-dependent input-edge relabeling is needed to express the equivalence.",
+      "ok": true,
+      "rows": [
+        {
+          "determined": true,
+          "level": "state_count",
+          "observable": "extremal resource boundary",
+          "ok": true,
+          "value": 4
+        },
+        {
+          "all_entries_one": true,
+          "determined": true,
+          "level": "transition_incidence_matrix",
+          "observable": "length-D path counts",
+          "ok": true
+        },
+        {
+          "counterexample": "cumulative transform retains initial state under zero inputs",
+          "determined_up_to_fixed_state_conjugacy": false,
+          "level": "labeled_transition_system",
+          "observable": "original input/output behavior",
+          "ok": true,
+          "shift_vs_cumulative_conjugate": false
+        },
+        {
+          "all_states_distinct": true,
+          "level": "residual_partition",
+          "observable": "future output behavior",
+          "ok": true
+        },
+        {
+          "counterexample": "state-dependent input relabeling preserves profile and unlabeled incidence",
+          "determined": false,
+          "level": "causal_dependency_order",
+          "observable": "boundary experiments/resource profile",
+          "ok": true
+        }
+      ]
+    },
+    "lean_nonvacuity_audit": {
+      "forbidden_tokens_round26": [],
+      "historical_phased_encoder_defect_detected": true,
+      "note": "The historical Round25 finite-state phase structure is recorded as impossible; Round26 proves impossibility, supplies an inhabited ReachableSliceEncoder with finite phase slices, an explicit saturated instance and a genuine memory lower bound; Round26 Lean files contain no forbidden proof tokens.",
+      "ok": true,
+      "round25_affected_declarations": [
+        "Round25.CausalTimeVarying.phased_memory_lower_bound (vacuous; empty structure)",
+        "Round25.CausalTimeVarying.phase_slice_le_total (vacuous; empty structure)",
+        "Round25.CausalNetworkTradeoff.phased_resource_tradeoff (vacuous; uses empty structure)"
+      ],
+      "round25_affected_files": [
+        "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CausalNetworkTradeoff.lean",
+        "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CausalTimeVarying.lean"
+      ],
+      "round26_impossibility_theorem": true,
+      "round26_inhabited_example": true,
+      "round26_inhabited_reachable_slice_model": true,
+      "round26_memory_lower_bound": true,
+      "round26_saturated_example": true
+    },
+    "prefix_law": {
+      "note": "Exact prefix collision law K_r(u,v)=q^(D+1-r) verified for the projective family on declared grids by complete nonzero-difference sweep (linear difference law) plus exhaustive ordered prefix pairs on small grids and zero/nonzero shared prior histories; not promoted to an all-nonlinear theorem.",
+      "ok": true,
+      "rows": [
+        {
+          "D": 1,
+          "expected": 2,
+          "observed_counts": [
+            2
+          ],
+          "ok": true,
+          "prefix_pairs_tested": 30,
+          "q": 2,
+          "r": 1
+        },
+        {
+          "D": 1,
+          "expected": 1,
+          "observed_counts": [
+            1
+          ],
+          "ok": true,
+          "prefix_pairs_tested": 408,
+          "q": 2,
+          "r": 2
+        },
+        {
+          "D": 2,
+          "expected": 4,
+          "observed_counts": [
+            4
+          ],
+          "ok": true,
+          "prefix_pairs_tested": 30,
+          "q": 2,
+          "r": 1
+        },
+        {
+          "D": 2,
+          "expected": 2,
+          "observed_counts": [
+            2
+          ],
+          "ok": true,
+          "prefix_pairs_tested": 408,
+          "q": 2,
+          "r": 2
+        },
+        {
+          "D": 2,
+          "expected": 1,
+          "observed_counts": [
+            1
+          ],
+          "ok": true,
+          "prefix_pairs_tested": 6240,
+          "q": 2,
+          "r": 3
+        },
+        {
+          "D": 3,
+          "expected": 8,
+          "observed_counts": [
+            8
+          ],
+          "ok": true,
+          "prefix_pairs_tested": 30,
+          "q": 2,
+          "r": 1
+        },
+        {
+          "D": 3,
+          "expected": 4,
+          "observed_counts": [
+            4
+          ],
+          "ok": true,
+          "prefix_pairs_tested": 408,
+          "q": 2,
+          "r": 2
+        },
+        {
+          "D": 3,
+          "expected": 2,
+          "observed_counts": [
+            2
+          ],
+          "ok": true,
+          "prefix_pairs_tested": 6240,
+          "q": 2,
+          "r": 3
+        },
+        {
+          "D": 3,
+          "expected": 1,
+          "observed_counts": [
+            1
+          ],
+          "ok": true,
+          "prefix_pairs_tested": 384,
+          "q": 2,
+          "r": 4
+        },
+        {
+          "D": 1,
+          "expected": 3,
+          "observed_counts": [
+            3
+          ],
+          "ok": true,
+          "prefix_pairs_tested": 160,
+          "q": 3,
+          "r": 1
+        },
+        {
+          "D": 1,
+          "expected": 1,
+          "observed_counts": [
+            1
+          ],
+          "ok": true,
+          "prefix_pairs_tested": 11808,
+          "q": 3,
+          "r": 2
+        },
+        {
+          "D": 2,
+          "expected": 9,
+          "observed_counts": [
+            9
+          ],
+          "ok": true,
+          "prefix_pairs_tested": 160,
+          "q": 3,
+          "r": 1
+        },
+        {
+          "D": 2,
+          "expected": 3,
+          "observed_counts": [
+            3
+          ],
+          "ok": true,
+          "prefix_pairs_tested": 11808,
+          "q": 3,
+          "r": 2
+        },
+        {
+          "D": 2,
+          "expected": 1,
+          "observed_counts": [
+            1
+          ],
+          "ok": true,
+          "prefix_pairs_tested": 1296,
+          "q": 3,
+          "r": 3
+        }
+      ]
+    },
+    "resource_counterexample": {
+      "note": "The candidate universal bound M_q(D,S) <= (q+1)sqrt(S) is refuted by exact projective encoders: q=2,D=1 has S=2 with M=5 (25>18), and larger D grids show further violations. The resource frontier is exact for the declared projective subfamily; the arbitrary-nonlinear optimum remains an open research direction.",
+      "ok": true,
+      "rows": [
+        {
+          "D": 1,
+          "candidate_bound_holds": false,
+          "exact_square_violation": true,
+          "frontier": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "ok": true,
+          "q": 2
+        },
+        {
+          "D": 2,
+          "candidate_bound_holds": false,
+          "exact_square_violation": true,
+          "frontier": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              4,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              16,
+              12
+            ]
+          ],
+          "ok": true,
+          "q": 2
+        }
+      ]
+    },
+    "rigidity_matrix": {
+      "note": "Exact transition adjacency matrices of the canonical projective state/input encoder: A^D=J_N, row/column sums Q=q^2, A is 0-1 for D>=1, every length-D history map is bijective from every state, and P^D=(1/N)J. Matrices and exact ranks are recorded on declared grids.",
+      "ok": true,
+      "rows": [
+        {
+          "A": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "A_pow_D_is_J": true,
+          "A_zero_one": true,
+          "D": 1,
+          "P_pow_D_uniform": true,
+          "Q": 4,
+          "col_sum_Q": true,
+          "col_sums": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "every_state_history_map_bijective": true,
+          "ok": true,
+          "path_counts_exact_one": true,
+          "q": 2,
+          "rank_A": 1,
+          "rank_A_pow_D": 1,
+          "row_sum_Q": true,
+          "row_sums": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "states": 4
+        },
+        {
+          "A": [
+            [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "A_pow_D_is_J": true,
+          "A_zero_one": true,
+          "D": 2,
+          "P_pow_D_uniform": true,
+          "Q": 4,
+          "col_sum_Q": true,
+          "col_sums": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "every_state_history_map_bijective": true,
+          "ok": true,
+          "path_counts_exact_one": true,
+          "q": 2,
+          "rank_A": 4,
+          "rank_A_pow_D": 1,
+          "row_sum_Q": true,
+          "row_sums": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "states": 16
+        },
+        {
+          "A": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "A_pow_D_is_J": true,
+          "A_zero_one": true,
+          "D": 1,
+          "P_pow_D_uniform": true,
+          "Q": 9,
+          "col_sum_Q": true,
+          "col_sums": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "every_state_history_map_bijective": true,
+          "ok": true,
+          "path_counts_exact_one": true,
+          "q": 3,
+          "rank_A": 1,
+          "rank_A_pow_D": 1,
+          "row_sum_Q": true,
+          "row_sums": [
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "states": 9
+        },
+        {
+          "A": null,
+          "A_pow_D_is_J": true,
+          "A_zero_one": true,
+          "D": 3,
+          "P_pow_D_uniform": true,
+          "Q": 4,
+          "col_sum_Q": true,
+          "col_sums": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "every_state_history_map_bijective": true,
+          "ok": true,
+          "path_counts_exact_one": true,
+          "q": 2,
+          "rank_A": 16,
+          "rank_A_pow_D": 1,
+          "row_sum_Q": true,
+          "row_sums": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "states": 64
+        }
+      ]
+    },
+    "transition_graph_enumeration": {
+      "note": "Exhaustive binary matrix enumeration A^2=J_N for N=2,3,4: no solutions for N<4; N=4 has 12 labeled solutions in one isomorphism orbit (the 2-ary order-2 de Bruijn transition graph). Larger N classification is not inferred from this bounded search.",
+      "ok": true,
+      "rows": [
+        {
+          "N": 2,
+          "binary_solutions_A2_J": 0,
+          "isomorphism_orbits": 0,
+          "ok": true,
+          "orbit_sizes": [],
+          "representatives": []
+        },
+        {
+          "N": 3,
+          "binary_solutions_A2_J": 0,
+          "isomorphism_orbits": 0,
+          "ok": true,
+          "orbit_sizes": [],
+          "representatives": []
+        },
+        {
+          "N": 4,
+          "binary_solutions_A2_J": 12,
+          "isomorphism_orbits": 1,
+          "ok": true,
+          "orbit_sizes": [
+            12
+          ],
+          "representatives": [
+            [
+              [
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                0,
+                0
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "lane": "round26_lab",
+  "owner": "round26-lab",
+  "prefix": "R26LAB-",
+  "round": 26,
+  "summary": {
+    "check_count": 9,
+    "checks_passed": 9,
+    "failed_checks": []
+  }
+}

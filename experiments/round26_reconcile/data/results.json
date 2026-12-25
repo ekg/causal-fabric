@@ -1,0 +1,76 @@
+{
+  "checks": {
+    "baseline_and_history": {
+      "base": "d025a7bd7d15ce5ed11d2f71bb25efc9901465da",
+      "base_is_ancestor": true,
+      "errors": [],
+      "note": "Round-25 commit d025a7b and root claims.tsv preserved byte-identically; only new Round-26 material and the disclosed test-runner discovery extension differ from baseline.",
+      "ok": true,
+      "root_claims_byte_preserved": true
+    },
+    "cadence_snapshot": {
+      "errors": [],
+      "files": {
+        "Cadence/Arrow.lean": {
+          "bytes": 4365,
+          "sha256": "2cd1d12637438cf07adf316805ca904ec766cd9bfea7cf1626b2bbeb62b61705"
+        },
+        "Cadence/Basic.lean": {
+          "bytes": 1136,
+          "sha256": "ec64250878454ca15cdb9db73ac0417ef00e53e3c5234186d805f787fec7240b"
+        },
+        "Cadence/Network/TwoNode.lean": {
+          "bytes": 11695,
+          "sha256": "91da580749a9310f522cf1a6cd55099d47428b89d68f5af93b6300bf8403ca2b"
+        },
+        "Cadence/Now.lean": {
+          "bytes": 13704,
+          "sha256": "88b37256a28b757e0e51f2d72434432648054e11f1125405dfea289840661a70"
+        },
+        "Cadence/Recursion.lean": {
+          "bytes": 14485,
+          "sha256": "4e873fd5b5d5f315345ef2d611b66b8e44a898953c91d6159af6461d9109adcc"
+        }
+      },
+      "head": "1c12b0aac19ad75ce3cd03a8bea42ab77ff62640",
+      "note": "Pinned cadence-lean commit remains clean and source-hashed.",
+      "ok": true
+    },
+    "vacuity_and_remediation": {
+      "affected_round25_declarations": [
+        "Round25.CausalTimeVarying.phased_memory_lower_bound",
+        "Round25.CausalTimeVarying.phase_slice_le_total",
+        "Round25.CausalNetworkTradeoff.phased_resource_tradeoff"
+      ],
+      "checks": {
+        "historical_defect_detected": true,
+        "historical_structure_present": true,
+        "impossibility_theorem": true,
+        "inhabited_example": true,
+        "nonstationary_memory_bound": true,
+        "projective_d1_memory_bound": true,
+        "projective_d1_saturated_example": true,
+        "reachable_slice_model": true,
+        "saturated_example": true,
+        "vacuous_record_theorem": true
+      },
+      "errors": [],
+      "historical_file_preserved": true,
+      "note": "Historical empty PhasedCausalEncoder and its vacuous consequences are preserved as a counterexample/retraction; Round-26 supplies the impossibility theorem, inhabited ReachableSliceEncoder, saturated concrete instances and genuine slice memory lower bound.",
+      "ok": true,
+      "round25_affected_files": [
+        "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CausalNetworkTradeoff.lean",
+        "proofs/lean_mathlib/NecessaryOrganizationMathlib/Round25/CausalTimeVarying.lean"
+      ]
+    }
+  },
+  "lane": "round26_reconcile",
+  "owner": "round26-reconcile",
+  "prefix": "R26REC-",
+  "round": 26,
+  "summary": {
+    "check_count": 3,
+    "checks_passed": 3,
+    "failed_checks": []
+  }
+}

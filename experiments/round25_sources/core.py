@@ -1,0 +1,75 @@
+"""Round-25 primary-source verification and conservative novelty matrix.
+
+Reuses the 18 content-validated primary PDF/HTML/local-snapshot files committed
+in Round 24, re-validates their hashes, quotes and titles, and records a
+search-bounded Round-25 novelty matrix with no priority claims.
+"""
+from __future__ import annotations
+import hashlib,json,re,html
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[2]
+_DATA=json.loads((Path(__file__).resolve().parent/"data"/"fetched_sources.json").read_text(encoding="utf-8"))
+SOURCES=_DATA["records"]
+CAPS={"sources":len(SOURCES),"novelty_rows":8,"primary_records_expected":18}
+NOVELTY=[
+ {"id":"N25-01","topic":"Maximum-capacity memory lower bound S>=q^(2D)","finding":"Proved in the declared finite-state source-indexed causal class by saturation plus state-history injection; no exact prior match located in bounded search.","verdict":"original_theorem_candidate_no_priority_claim","contrary_evidence":"Myhill-Nerode/Hankel state lower bounds and collision/Cauchy-Schwarz arguments are classical; the specific equality saturation injection may have prior analogues."},
+ {"id":"N25-02","topic":"Collision saturation equality conditions","finding":"Derived from equality in Cauchy-Schwarz and conditional first-symbol split in the finite-average collision converse; finite grids checked exactly.","verdict":"incremental_exact_argument","contrary_evidence":"Standard collision/probability equality reasoning; no claim of deep novelty."},
+ {"id":"N25-03","topic":"D=1 projective-family erratum","finding":"Corrected Round-24 note: second class at D=1 has all q constant b in F_q, not only b=0; common memory q^2 remains necessary/attained.","verdict":"erratum_verified","contrary_evidence":"Classical projective line over F_q[z]/z^2; direct calculation."},
+ {"id":"N25-04","topic":"Cadence operational run-to-event refinement","finding":"Mirrored pinned Recursion.lean step/run equations and proved finite trace refinement into local pass-chain event structures; no compiled cross-toolchain import.","verdict":"original_formal_synthesis_candidate","contrary_evidence":"Lamport/event structures/Kahn/Petri and Cadence local recursion prior art; no claim of first endogenous time."},
+ {"id":"N25-05","topic":"General causal networks without common source","finding":"Causal trace commutation/refinement and charged observation-channel examples; exact cut-specialization calibration only, no general async capacity law.","verdict":"scoped_model_contribution","contrary_evidence":"Trace theory, asynchronous automata, event structures and timing-channel literature are prior; general theorem open."},
+ {"id":"N25-06","topic":"Observable occurrence/order/silence charging","finding":"Two-independent-source example shows uncharged arrival-order observation creates one free bit; charging order symbol costs one explicit bit.","verdict":"explanatory_example","contrary_evidence":"Timing/covert-channel and asynchronous observation literature standard; example is a formal calibration."},
+ {"id":"N25-07","topic":"Decoder-window endpoint and initialization checks","finding":"Exact finite-field checks verify pair output words through s+D determine X_s for declared small grids; algebraic inverse identity all-D is Round-24 Lean.","verdict":"bounded_exact_calibration","contrary_evidence":"Convolutional/streaming/projective coding decoder theory prior; finite checks calibration only."},
+ {"id":"N25-08","topic":"Complete suboptimal memory-capacity region","finding":"Not solved; only equality-point theorem, exact bounded rigidity examples and explicit open frontier recorded.","verdict":"open_frontier_no_claim","contrary_evidence":"General memory-capacity tradeoffs and nonlinear extremizer classifications remain open."},
+]
+
+def _source_text(path):
+    if path.suffix.lower()==".pdf":
+        from pypdf import PdfReader
+        r=PdfReader(str(path)); return "\n".join((p.extract_text() or "") for p in r.pages[:3])
+    if path.suffix.lower() in (".html",".htm"):
+        s=path.read_text(encoding="utf-8",errors="ignore")
+        s=re.sub(r"<script.*?</script>|<style.*?</style>"," ",s,flags=re.S|re.I)
+        s=re.sub(r"<[^>]+>"," ",s); return html.unescape(s)
+    return path.read_text(encoding="utf-8",errors="ignore")
+def _norm(s):
+    s="".join(ch if (ch.isprintable() or ch in "\n\t") else " " for ch in s)
+    return " ".join(s.split())
+def _canon(s):
+    import unicodedata
+    s=unicodedata.normalize("NFKD",s).encode("ascii","ignore").decode().lower()
+    return " ".join(re.findall(r"[a-z0-9]+",s))
+def source_validation():
+    bad=[]; checked=0
+    for rec in SOURCES:
+        if "fetched_primary" not in rec.get("fetch_status",""): bad.append((rec["id"],"not_fetched")); continue
+        p=ROOT/rec["file"]
+        if not p.exists(): bad.append((rec["id"],"missing")); continue
+        raw=p.read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=rec["sha256"]: bad.append((rec["id"],"sha")); continue
+        text=_norm(_source_text(p)); qt=[]
+        for q in rec.get("quotes",[]):
+            qn=_norm(q.get("text",""))
+            if hashlib.sha256(q.get("text","").encode()).hexdigest()!=q.get("sha256"): bad.append((rec["id"],"quote_hash")); break
+            if len(qn)<40 or qn not in text: bad.append((rec["id"],"quote_content")); break
+            qt.append(qn)
+        toks=[w for w in _canon(rec.get("title","")).split() if len(w)>=4]
+        if not toks or sum(1 for w in toks if w in _canon(text))/len(toks)<0.6:
+            bad.append((rec["id"],"title_content")); continue
+        checked+=1
+    return {"ok":not bad and checked>=18,"checked":checked,"bad":bad,
+            "note":"All 18 inherited primary files revalidated by hash, normalized quote substring/hash and title-token content check."}
+
+def novelty_check():
+    ok=(len(NOVELTY)==8 and len({n["id"] for n in NOVELTY})==8
+        and all(n.get("verdict") and n.get("contrary_evidence") for n in NOVELTY)
+        and all("priority" not in n["verdict"] or "no_priority" in n["verdict"] for n in NOVELTY))
+    return {"ok":ok,"rows":len(NOVELTY),"ids":[n["id"] for n in NOVELTY],
+            "note":"Bounded source search; conservative verdicts; no priority claim."}
+
+def build_all():
+    sv=source_validation(); nv=novelty_check()
+    checks={"primary_source_content_validation":sv,"novelty_matrix_conservative":nv,
+            "no_priority_claim":{"ok":all("no_priority" in n["verdict"] or n["verdict"] in {"incremental_exact_argument","erratum_verified","explanatory_example","bounded_exact_calibration","scoped_model_contribution","original_formal_synthesis_candidate","original_theorem_candidate_no_priority_claim","open_frontier_no_claim"} for n in NOVELTY)}}
+    return {"checks":checks,"sources":SOURCES,"novelty_matrix":NOVELTY,
+            "summary":{"check_count":len(checks),"checks_passed":sum(1 for v in checks.values() if v["ok"]),"failed_checks":[k for k,v in checks.items() if not v["ok"]]},
+            "open_frontier":{"ok":True,"items":["Deeper theorem-level priority search for the memory theorem and causal-network generalization remains bounded/open; no priority claim is made."]}}

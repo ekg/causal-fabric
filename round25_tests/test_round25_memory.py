@@ -1,0 +1,10 @@
+import json
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]; LANE=ROOT/'experiments/round25_memory'
+def test_memory_checks():
+ res=json.loads((LANE/'data/results.json').read_text())
+ assert res['summary']['failed_checks']==[] and res['checks']['saturation_equality_checks']['ok']
+ assert res['checks']['resource_region_table']['ok']
+ # q=2,D=1: 6 streams, 4 states, M=6
+ row=[r for r in res['checks']['resource_region_table']['rows'] if r['q']==2 and r['D']==1][0]
+ assert row['S_min_claimed']==4 and row['M_max']==6

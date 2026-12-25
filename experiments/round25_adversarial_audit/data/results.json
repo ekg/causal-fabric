@@ -1,0 +1,84 @@
+{
+  "checks": {
+    "baseline_history": {
+      "errors": [],
+      "note": "Root claims.tsv byte-preserved; only allowed test-runner discovery tool may differ from e45ff97.",
+      "ok": true
+    },
+    "claim_consistency": {
+      "errors": [],
+      "note": "Claim schema/evidence consistency, D=1 errata, memory equality scope, network no-universal-law scope, Cadence alignment and manuscript hygiene checked.",
+      "ok": true
+    },
+    "clock_channel_scope": {
+      "errors": [],
+      "note": "No global clock in operational refinement; observable order/scheduler channels explicitly charged.",
+      "ok": true
+    },
+    "discrepancy_ledger": {
+      "blocking_open": [],
+      "entries": [
+        {
+          "finding": "Memory lower bound applies to finite joint encoder state accounting for all accessible past history; decoder memory and hidden uncharged channels are outside that state count.",
+          "id": "D-R25-01",
+          "kind": "state_accounting_scope",
+          "remediation": "Explicitly stated in R25MEM-01..03 and manuscripts; decoder window bound remains separate.",
+          "status": "qualified"
+        },
+        {
+          "finding": "Direct compiled import of cadence-lean not performed due Lean v4.35.0-rc21 vs v4.37.1 mismatch.",
+          "id": "D-R25-02",
+          "kind": "cadence_toolchain",
+          "remediation": "Pinned source hashes and mirrored exact step/run equations; in-project Lean refinement module proves trace/event correspondence.",
+          "status": "qualified"
+        },
+        {
+          "finding": "General suboptimal capacity-memory tradeoff, higher-D rigidity/stability and asynchronous network capacity remain open.",
+          "id": "D-R25-03",
+          "kind": "open_resource_region",
+          "remediation": "Recorded as conjectural/open items in R25MEM-06, R25NET-04 and R25SRC-03; no universal claim made.",
+          "status": "open_preserved"
+        },
+        {
+          "finding": "Round-24 D=1 note incorrectly claimed second projective family has b=0.",
+          "id": "D-R25-04",
+          "kind": "historical_errata",
+          "remediation": "Preserved historical file; Round-25 erratum and exact q^2 check supersede it and show all q constant b in F_q.",
+          "status": "resolved"
+        }
+      ],
+      "ok": true
+    },
+    "independent_recomputations": {
+      "D": 1,
+      "exact_one_collision": true,
+      "ok": true,
+      "q": 2,
+      "required_states": 4,
+      "second_class_count": 2,
+      "streams": 6,
+      "uniform": true
+    },
+    "lane_manifests": {
+      "errors": [],
+      "lanes": [
+        "round25_reconcile",
+        "round25_memory",
+        "round25_networks",
+        "round25_cadence_refinement",
+        "round25_sources"
+      ],
+      "note": "All Round-25 lane manifests/result/source hashes and claim counts checked.",
+      "ok": true
+    }
+  },
+  "lane": "round25_adversarial_audit",
+  "owner": "round25-adversarial-audit",
+  "prefix": "R25ADV-",
+  "round": 25,
+  "summary": {
+    "check_count": 6,
+    "checks_passed": 6,
+    "failed_checks": []
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "checks": {
+    "causal_cut_calibration": {
+      "note": "When a causal cut contains a declared common-source commitment chain of length D with q^2 independent states, the source-indexed capacity/memory theorem applies at that cut; absent such a chain no universal numeric law is claimed.",
+      "ok": true,
+      "rows": [
+        {
+          "D": 0,
+          "cut_source_histories": 1,
+          "max_compatible_streams_upper": 3,
+          "memory_lower_states": 1,
+          "q": 2,
+          "q_pow_2D": 1
+        },
+        {
+          "D": 1,
+          "cut_source_histories": 4,
+          "max_compatible_streams_upper": 6,
+          "memory_lower_states": 4,
+          "q": 2,
+          "q_pow_2D": 4
+        },
+        {
+          "D": 2,
+          "cut_source_histories": 16,
+          "max_compatible_streams_upper": 12,
+          "memory_lower_states": 16,
+          "q": 2,
+          "q_pow_2D": 16
+        }
+      ]
+    },
+    "commutation_refinement_invariance": {
+      "coarse_grained_trace_classes": 1,
+      "commutation_trace_behavior": [
+        "abr",
+        "bar"
+      ],
+      "concurrent_order_variants": 2,
+      "linear_extensions": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          2
+        ]
+      ],
+      "note": "Independent events commute (same causal trace behavior) while raw event count/height changes on refinement; collapsing labels can reduce trace behavior; observing which independent event first adds a separate scheduling bit that must be charged.",
+      "ok": true,
+      "raw_heights": {
+        "base": 3,
+        "refined_chain": 4
+      },
+      "refinement_preserves_primitive_reach": true
+    },
+    "no_common_source_network": {
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "events": [
+        {
+          "id": 0,
+          "local_pass": 0,
+          "node": "A"
+        },
+        {
+          "id": 1,
+          "local_pass": 0,
+          "node": "B"
+        },
+        {
+          "id": 2,
+          "local_pass": 0,
+          "node": "C"
+        }
+      ],
+      "linear_extensions": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          2
+        ]
+      ],
+      "no_common_source_chain": true,
+      "note": "Independently advancing nodes have local pass counts but no global source commitment index; asynchronous compatibility must be defined on causal cuts/residual traces, not a hidden global clock.",
+      "ok": true
+    },
+    "observable_channel_accounting": {
+      "charged_observation_bits": 3,
+      "free_information_if_order_uncharged_bits": 1,
+      "note": "If occurrence/order/silence/scheduling is observable it must be an explicit symbol of the observation alphabet and charged; otherwise an independent arrival-order bit is hidden free channel.",
+      "ok": true,
+      "payload_bits": 2,
+      "scheduler_order_variants": 2,
+      "source_states": 4,
+      "trace_classes_if_order_observed": 8
+    }
+  },
+  "lane": "round25_networks",
+  "open_frontier": {
+    "items": [
+      "General exact asynchronous capacity law without a common-source cut remains open.",
+      "Full characterization of intrinsic duration/geometry under arbitrary coarse-graining requires explicit primitive/refinement/resource structure; only exact commutation/refinement/charging results are claimed here.",
+      "Scalable synthesis/obstruction families for independently advancing networks remain open frontiers."
+    ],
+    "ok": true
+  },
+  "owner": "round25-networks",
+  "prefix": "R25NET-",
+  "round": 25,
+  "summary": {
+    "check_count": 4,
+    "checks_passed": 4,
+    "failed_checks": []
+  }
+}

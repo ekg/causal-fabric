@@ -1,0 +1,9 @@
+# Round-25 coordination notes
+
+Baseline `e45ff97` and all Rounds 1-24 artifacts preserved.  Round-25 material
+is separate (`experiments/round25_*`, `round25_tests/`, `claims_round25.tsv`,
+Round-25 manuscripts).  Key result: memory lower bound `S>=q^(2D)` at maximum
+capacity from saturation equality and history-state injection; construction
+attains `q^(2D)`, giving `S_min=q^(2D)` and `M=(q+1)sqrt(S_min)`.  D=1 note
+error corrected by erratum.  Cadence operational trace refinement delivered;
+general asynchronous capacity and suboptimal resource region preserved as open.

@@ -1,0 +1,138 @@
+{
+  "checks": {
+    "baseline_and_history": {
+      "base_claims_rows": 5655,
+      "base_commit": "e45ff97f39b4ff9ec834b7b3e86499b1cf9c1bc4",
+      "head": "e45ff97f39b4ff9ec834b7b3e86499b1cf9c1bc4",
+      "note": "Round-24 approved baseline e45ff97 preserved; Round-25 adds separate claims/manifests.",
+      "ok": true,
+      "root_claims_byte_preserved": true
+    },
+    "cadence_operational_snapshot": {
+      "clean": true,
+      "errors": [],
+      "files": {
+        "APPROACH.md": {
+          "bytes": 10920,
+          "sha256": "64d387356ed9cb02696b81fa7e20950983b42edbd176d0cfb2899d4f2c1d62ea"
+        },
+        "ASSUMPTIONS.md": {
+          "bytes": 11167,
+          "sha256": "67fe9895a661780834b7ec6e6dfb6a4832fed3e36ab3116b379cf40fa42a36ce"
+        },
+        "CLAIMS.md": {
+          "bytes": 94467,
+          "sha256": "15afc2993108b1c2165cbfb9f588b5d039f712817419eb612b86051e066957f8"
+        },
+        "Cadence/Arrow.lean": {
+          "bytes": 4365,
+          "sha256": "2cd1d12637438cf07adf316805ca904ec766cd9bfea7cf1626b2bbeb62b61705"
+        },
+        "Cadence/Basic.lean": {
+          "bytes": 1136,
+          "sha256": "ec64250878454ca15cdb9db73ac0417ef00e53e3c5234186d805f787fec7240b"
+        },
+        "Cadence/Network/Authority.lean": {
+          "bytes": 4756,
+          "sha256": "cd271cd745072ae8a87b7d3677e5414d83ae0ebed239cd0cfce4499a031afac6"
+        },
+        "Cadence/Network/Scope.lean": {
+          "bytes": 10000,
+          "sha256": "5598b1b6e83409578b9f810200bb85a8ec0f05ac5c6ad67efe0f66a345d75f3e"
+        },
+        "Cadence/Network/TwoNode.lean": {
+          "bytes": 11695,
+          "sha256": "91da580749a9310f522cf1a6cd55099d47428b89d68f5af93b6300bf8403ca2b"
+        },
+        "Cadence/Now.lean": {
+          "bytes": 13704,
+          "sha256": "88b37256a28b757e0e51f2d72434432648054e11f1125405dfea289840661a70"
+        },
+        "Cadence/Recursion.lean": {
+          "bytes": 14485,
+          "sha256": "4e873fd5b5d5f315345ef2d611b66b8e44a898953c91d6159af6461d9109adcc"
+        },
+        "REFINEMENT.md": {
+          "bytes": 8670,
+          "sha256": "b1e4a6a173b480c998fd8d9b9797be3886edddf40eb4a0c32fb70a807df9cbd9"
+        },
+        "SYNTHESIS.md": {
+          "bytes": 18430,
+          "sha256": "9172d7ad2cc1f6c3eb05328e2fcfd03e19e98aee04db957e587e2c9936502be3"
+        }
+      },
+      "flags": {
+        "arrow_strict": true,
+        "clean": true,
+        "head_pinned": true,
+        "now_def": true,
+        "now_no_clock": true,
+        "recursion_defines_run": true,
+        "recursion_defines_step": true,
+        "recursion_step_n_succ": true
+      },
+      "head": "1c12b0aac19ad75ce3cd03a8bea42ab77ff62640",
+      "ok": true,
+      "root": "/home/erikg/cadence-lean"
+    },
+    "d1_memory_errata": {
+      "correct_statement": "For D=1 the second projective family is indexed by all q constant coefficients b in F_q: Z_b(s)=B_s+b A_{s-1}; common memory remains q^(2D)=q^2 states.",
+      "errata_file": "experiments/round25_reconcile/errata.md",
+      "historical_line": "`D=1` the second class has `b=0`, so the actual common state can be smaller).",
+      "historical_note_contains_erroneous_line": true,
+      "ok": true,
+      "rows": [
+        {
+          "all_distinct_pairs_have_valuation_1": true,
+          "b_values": [
+            0,
+            1
+          ],
+          "common_memory_states_q2D": 4,
+          "need_last_A_and_B": true,
+          "pair_count": 2,
+          "q": 2,
+          "second_class_count": 2
+        },
+        {
+          "all_distinct_pairs_have_valuation_1": true,
+          "b_values": [
+            0,
+            1,
+            2
+          ],
+          "common_memory_states_q2D": 9,
+          "need_last_A_and_B": true,
+          "pair_count": 6,
+          "q": 3,
+          "second_class_count": 3
+        },
+        {
+          "all_distinct_pairs_have_valuation_1": true,
+          "b_values": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "common_memory_states_q2D": 25,
+          "need_last_A_and_B": true,
+          "pair_count": 20,
+          "q": 5,
+          "second_class_count": 5
+        }
+      ]
+    }
+  },
+  "lane": "round25_reconcile",
+  "note": "Round-25 baseline reconciliation and D=1 errata; no Round-24 historical file modified.",
+  "owner": "round25-reconcile",
+  "prefix": "R25REC-",
+  "round": 25,
+  "summary": {
+    "check_count": 3,
+    "checks_passed": 3,
+    "failed_checks": []
+  }
+}

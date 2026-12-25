@@ -1,0 +1,106 @@
+{
+  "checks": {
+    "actual_cadence_source_alignment": {
+      "alignment": {
+        "arrow_strict": true,
+        "commit_pinned": true,
+        "now_pass_count": true,
+        "recursion_has_run": true,
+        "recursion_has_step": true,
+        "recursion_run_checks_step": true
+      },
+      "errors": [],
+      "files": {
+        "Cadence/Arrow.lean": {
+          "bytes": 4365,
+          "sha256": "2cd1d12637438cf07adf316805ca904ec766cd9bfea7cf1626b2bbeb62b61705"
+        },
+        "Cadence/Basic.lean": {
+          "bytes": 1136,
+          "sha256": "ec64250878454ca15cdb9db73ac0417ef00e53e3c5234186d805f787fec7240b"
+        },
+        "Cadence/Network/TwoNode.lean": {
+          "bytes": 11695,
+          "sha256": "91da580749a9310f522cf1a6cd55099d47428b89d68f5af93b6300bf8403ca2b"
+        },
+        "Cadence/Now.lean": {
+          "bytes": 13704,
+          "sha256": "88b37256a28b757e0e51f2d72434432648054e11f1125405dfea289840661a70"
+        },
+        "Cadence/Recursion.lean": {
+          "bytes": 14485,
+          "sha256": "4e873fd5b5d5f315345ef2d611b66b8e44a898953c91d6159af6461d9109adcc"
+        }
+      },
+      "head": "1c12b0aac19ad75ce3cd03a8bea42ab77ff62640",
+      "note": "Pinned Cadence operational step/run formulas and local pass semantics verified from actual source files.",
+      "ok": true
+    },
+    "operational_step_run_trace_refinement": {
+      "causal_reach_size": 0,
+      "derived_pre_n": [
+        0
+      ],
+      "events": 1,
+      "final_state": {
+        "I": 1,
+        "n": 1,
+        "riseLow": 1
+      },
+      "note": "The mirrored Cadence step/run trace is refined into a finite causal event structure whose local pass chain derives pass indices; no time field is present. Step equations match the pinned source.",
+      "ok": true,
+      "pass_counts": [
+        0
+      ],
+      "passes": 1,
+      "terminal": "RSL"
+    },
+    "two_node_flow_refinement": {
+      "events": [
+        {
+          "id": 0,
+          "kind": "send",
+          "node": "A",
+          "pass": 0
+        },
+        {
+          "id": 1,
+          "kind": "recv",
+          "node": "B",
+          "pass": 0
+        }
+      ],
+      "flows": [
+        {
+          "msg": "m",
+          "recv": 1,
+          "send": 0
+        }
+      ],
+      "note": "Two-node message flow refinement: send strictly precedes receive; asynchronous compatibility is a family of such flows over one event structure.",
+      "ok": true,
+      "reach": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  "lane": "round25_cadence_refinement",
+  "open_frontier": {
+    "items": [
+      "The full Cadence multi-node liveness/fairness/viability theory remains outside the finite operational refinement; fairness/liveness must be declared explicitly.",
+      "Direct compiled cross-toolchain import is not performed (Cadence toolchain v4.35.0-rc21 vs this project v4.37.1); the Round-25 Lean module mirrors the pinned operational step/run equations with source hashes and proves the event refinement in-project."
+    ],
+    "ok": true
+  },
+  "owner": "round25-cadence-refinement",
+  "prefix": "R25CAD-",
+  "round": 25,
+  "summary": {
+    "check_count": 3,
+    "checks_passed": 3,
+    "failed_checks": []
+  }
+}

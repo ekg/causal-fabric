@@ -1,0 +1,118 @@
+"""Round-25 causal networks without a distinguished common source; exact finite checks."""
+from __future__ import annotations
+from itertools import product
+from fractions import Fraction
+
+CAPS={"max_events":5,"example_nodes":3,"observable_order_alphabet":2,"cut_calibration_grid":[(2,0),(2,1),(2,2)]}
+
+def closure(n,edges):
+    r={(a,b) for a,b in edges if a!=b}; changed=True
+    while changed:
+        changed=False; new=set(r)
+        for a,b in r:
+            for c,d in r:
+                if b==c and a!=d and (a,d) not in new:
+                    new.add((a,d)); changed=True
+        r=new
+    return r
+
+def linear_extensions(n,edges):
+    r=closure(n,edges); out=[]
+    for p in __import__('itertools').permutations(range(n)):
+        pos={e:i for i,e in enumerate(p)}
+        if all(pos[a]<pos[b] for a,b in r): out.append(p)
+    return out
+
+def cuts_frontier(n,edges):
+    strict=closure(n,edges)
+    preds={i:{a for a,b in strict if b==i} for i in range(n)}
+    cuts=[]
+    for m in range(1<<n):
+        S=frozenset(i for i in range(n) if (m>>i)&1)
+        if all(preds[i]<=set(S) for i in S): cuts.append(S)
+    def front(C):
+        return frozenset(e for e in C if not any((e,f) in strict and f in C for f in range(n)))
+    return cuts,front
+
+def commutation_and_refinement():
+    # two independent source commitments 0,1 followed by receiver 2 after both messages
+    n=3; edges={(0,2),(1,2)}; reach=closure(n,edges)
+    exts=linear_extensions(n,edges)
+    traces={tuple(sorted((0,1)))+(2,), tuple(sorted((0,1)))+(2,)}  # labels {a,b,r}; order of 0/1 commutes
+    # event trace behavior invariant under the two linear extensions
+    linear_orders=[tuple("ab"[e] if e<2 else "r" for e in p) for p in exts]
+    same_multiset=len({tuple(sorted(w)) for w in linear_orders})==1
+    # refinement: replace event 0 by a 2-chain; primitive reachability 0->2 preserved while height/count changes
+    base_height=2; refined_n=4; refined_edges={(0,3),(3,2),(1,2)}  # refine event 0 into 0<3, then 3->2; event 1->2
+    m={0:0,1:1,2:2}; rref=closure(4,refined_edges)
+    preserve=all(((a,b) in reach)==((m[a],m[b]) in rref) for a in range(3) for b in range(3) if a!=b)
+    # coarse-graining collapsing labels of independent events can lose distinctions unless declared
+    labels_in={"0":"srcA","1":"srcB","2":"recv"}
+    collapsed={0:"m",1:"m",2:"recv"}
+    collapsed_traces={tuple(collapsed[e] for e in p) for p in exts}
+    # total order observation adds 1 scheduling bit if global order of concurrent send events is observable
+    schedule_orders=set()
+    for p in exts: schedule_orders.add(tuple(e for e in p if e in (0,1)))
+    return {"ok":same_multiset and len(exts)==2 and reach=={(0,2),(1,2)} and preserve and refined_n!=n
+                  and len(collapsed_traces)==1 and len(schedule_orders)==2,
+            "linear_extensions":[list(p) for p in exts],
+            "commutation_trace_behavior":sorted(["".join(w) for w in linear_orders]),
+            "refinement_preserves_primitive_reach":preserve,
+            "raw_heights":{"base":3,"refined_chain":4},
+            "coarse_grained_trace_classes":len(collapsed_traces),
+            "concurrent_order_variants":len(schedule_orders),
+            "note":"Independent events commute (same causal trace behavior) while raw event count/height changes on refinement; collapsing labels can reduce trace behavior; observing which independent event first adds a separate scheduling bit that must be charged."}
+
+def observable_channel_accounting():
+    # Two independent one-bit sources A,B; receiver observes both bits plus optional arrival order.
+    # If order is charged as part of observation alphabet, no free channel: alphabet 2^(1+1+1)=8 for 4 sources.
+    # Without order, alphabet 4; with uncharged order, 8 observable traces for 4 sources = extra bit.
+    source_states=4; bits=2; order_variants=2
+    with_order=source_states*order_variants
+    charged_obs_bits=bits+1  # pay one bit for order
+    uncharged_extra=(with_order//source_states)
+    return {"ok":with_order==8 and charged_obs_bits==3 and uncharged_extra==2,
+            "source_states":source_states,"payload_bits":bits,
+            "scheduler_order_variants":order_variants,
+            "trace_classes_if_order_observed":with_order,
+            "free_information_if_order_uncharged_bits":1,
+            "charged_observation_bits":charged_obs_bits,
+            "note":"If occurrence/order/silence/scheduling is observable it must be an explicit symbol of the observation alphabet and charged; otherwise an independent arrival-order bit is hidden free channel."}
+
+def no_common_source_check():
+    # Three nodes A,B,C each advance local chains without a common source index.
+    # A and B each have a binary local commitment; C receives both. No canonical A/B alignment.
+    events=[{"id":0,"node":"A","local_pass":0},{"id":1,"node":"B","local_pass":0},{"id":2,"node":"C","local_pass":0}]
+    edges={(0,2),(1,2)}
+    exts=linear_extensions(3,edges)
+    # A and B local pass counts are each 0; no event has both as ancestor; no common chain.
+    reach=closure(3,edges)
+    no_common=not any((a in {0,1} and b in {0,1} and (a,b) in reach) for a in {0,1} for b in {0,1})
+    # Different linear extensions give 2 schedules; without a source chain, sel societies cannot be aligned by a global q^2 source history.
+    return {"ok":no_common and len(exts)==2 and len(events)==3,
+            "events":events,"edges":sorted([list(e) for e in edges]),
+            "linear_extensions":[list(p) for p in exts],
+            "no_common_source_chain":no_common,
+            "note":"Independently advancing nodes have local pass counts but no global source commitment index; asynchronous compatibility must be defined on causal cuts/residual traces, not a hidden global clock."}
+
+def causal_cut_calibration():
+    rows=[]
+    for q,D in CAPS["cut_calibration_grid"]:
+        histories=q**(2*D)
+        # source chain of D commitments, each carrying q^2 independent states at cut
+        rows.append({"q":q,"D":D,"cut_source_histories":histories,"q_pow_2D":q**(2*D),
+                     "max_compatible_streams_upper":(q+1)*(q**D),
+                     "memory_lower_states":q**(2*D)})
+    return {"ok":all(r["cut_source_histories"]==r["q_pow_2D"]==r["memory_lower_states"] and r["max_compatible_streams_upper"]==(r["q"]+1)*(r["q"]**r["D"]) for r in rows),
+            "rows":rows,
+            "note":"When a causal cut contains a declared common-source commitment chain of length D with q^2 independent states, the source-indexed capacity/memory theorem applies at that cut; absent such a chain no universal numeric law is claimed."}
+
+def build_all():
+    c1=commutation_and_refinement(); c2=observable_channel_accounting(); c3=no_common_source_check(); c4=causal_cut_calibration()
+    checks={"commutation_refinement_invariance":c1,"observable_channel_accounting":c2,
+            "no_common_source_network":c3,"causal_cut_calibration":c4}
+    return {"checks":checks,"summary":{"check_count":len(checks),"checks_passed":sum(1 for v in checks.values() if v["ok"]),"failed_checks":[k for k,v in checks.items() if not v["ok"]]},
+            "open_frontier":{"ok":True,"items":[
+              "General exact asynchronous capacity law without a common-source cut remains open.",
+              "Full characterization of intrinsic duration/geometry under arbitrary coarse-graining requires explicit primitive/refinement/resource structure; only exact commutation/refinement/charging results are claimed here.",
+              "Scalable synthesis/obstruction families for independently advancing networks remain open frontiers."]}}

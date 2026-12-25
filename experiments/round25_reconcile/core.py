@@ -27,10 +27,12 @@ def baseline_check():
         return {"ok":False,"error":str(e)}
     cur=(ROOT/"claims.tsv").read_bytes()
     head=subprocess.check_output(["git","rev-parse","HEAD"],cwd=str(ROOT),text=True).strip()
-    return {"ok":cur==base and len(base.splitlines())-1==5655 and head==BASE_COMMIT,
-            "base_commit":BASE_COMMIT,"head":head,"base_claims_rows":len(base.splitlines())-1,
+    ancestor=subprocess.run(["git","merge-base","--is-ancestor",BASE_COMMIT,"HEAD"],cwd=str(ROOT)).returncode==0
+    return {"ok":cur==base and len(base.splitlines())-1==5655 and ancestor,
+            "base_commit":BASE_COMMIT,"head":head,"base_is_ancestor":ancestor,
+            "base_claims_rows":len(base.splitlines())-1,
             "root_claims_byte_preserved":cur==base,
-            "note":"Round-24 approved baseline e45ff97 preserved; Round-25 adds separate claims/manifests."}
+            "note":"Round-24 approved baseline e45ff97 preserved as ancestor; Round-25 adds separate claims/manifests."}
 
 def cadence_snapshot():
     root=cadence_root(); files={}; errs=[]

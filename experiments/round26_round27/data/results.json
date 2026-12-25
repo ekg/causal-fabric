@@ -1,0 +1,615 @@
+{
+  "checks": {
+    "async_causal_network": {
+      "downsets": 12,
+      "events": 6,
+      "linear_extensions": 12,
+      "max_distinguishing_length": 1,
+      "minimal_causal_cut_predictor_states": 12,
+      "non_downset_cut_rejected": true,
+      "note": "Round-27 asynchronous causal network calibration: two local three-event chains with two cross message edges; order is the causal poset only, cuts are predecessor-closed downsets, linear extensions are causal executions (no global clock). Under the observation protocol where next event label/firing availability is observable and charged, all 12 downsets are pairwise residual-distinguishable, giving 12 predictor classes/4 bits while the local physical state has only 2 bits (4 values): the extra classes are historical execution position, not free analyst coordinates. Restricting observation (not implemented here) removes this historical contribution.",
+      "ok": true,
+      "physical_bits": 2,
+      "physical_local_bit_states": 4,
+      "predictor_bits": 4
+    },
+    "composition_nonmonotonicity": {
+      "component_minimal": [
+        2,
+        1
+      ],
+      "composition_minimal": 1,
+      "note": "Adversarial H4 certificate: budgets are upward-closed for a fixed total behavior but nonmonotone under composition (constant after parity collapses to 1 state) and parallel product (two parities require 4 states). No universal monotone composition/embedding law is claimed.",
+      "ok": true,
+      "parallel_product_minimal": 4
+    },
+    "experiment_alphabet": {
+      "full_alphabet_classes": 3,
+      "note": "Adversarial H5 certificate: contextual residual classes are relative to the declared experiment input alphabet. Under {0,1} the machine has 3 residual classes; restricting to inputs {1} makes all initial behavior constant 0 with 1 class. Contextual class counts and ceil-log2 memory are not machine-alone invariants.",
+      "ok": true,
+      "restricted_input1_classes": 1,
+      "word0_separates_0_1": true
+    },
+    "fixed_state_uniqueness": {
+      "automorphisms": [
+        [
+          0,
+          1
+        ]
+      ],
+      "behavior_equal": true,
+      "fixed_state_isomorphisms": [],
+      "isomorphisms": [
+        [
+          1,
+          0
+        ]
+      ],
+      "note": "Adversarial H1 certificate: echo E and precharged E' have identical total behavior and minimal 2 states; the unique isomorphism swaps states and moves the initial state. Thus minimal realization is unique up to (unique) initial-state-preserving isomorphism, not up to fixed-state identity.",
+      "ok": true
+    },
+    "generated_prediction": {
+      "all_minimal_states_match": true,
+      "machines": 12,
+      "note": "Withheld generated benchmark: 12 reproducible random finite causal transducers (seed 2701) hidden behind behavior-tree queries; exact synthesis reconstructs their minimal residual quotient and matches all held-out predictions, with no claim that finite observation alone guarantees generalization without a state/horizon bound.",
+      "ok": true,
+      "rows": [
+        {
+          "base_depth": 1,
+          "heldout_words": 255,
+          "hidden_states": 3,
+          "index": 0,
+          "minimal_states": 3,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 21,
+          "reconstructed_states": 3,
+          "suffix_depth": 1
+        },
+        {
+          "base_depth": 1,
+          "heldout_words": 255,
+          "hidden_states": 3,
+          "index": 1,
+          "minimal_states": 3,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 21,
+          "reconstructed_states": 3,
+          "suffix_depth": 1
+        },
+        {
+          "base_depth": 1,
+          "heldout_words": 127,
+          "hidden_states": 3,
+          "index": 2,
+          "minimal_states": 2,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 7,
+          "reconstructed_states": 2,
+          "suffix_depth": 0
+        },
+        {
+          "base_depth": 1,
+          "heldout_words": 127,
+          "hidden_states": 3,
+          "index": 3,
+          "minimal_states": 2,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 7,
+          "reconstructed_states": 2,
+          "suffix_depth": 0
+        },
+        {
+          "base_depth": 1,
+          "heldout_words": 255,
+          "hidden_states": 3,
+          "index": 4,
+          "minimal_states": 3,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 21,
+          "reconstructed_states": 3,
+          "suffix_depth": 1
+        },
+        {
+          "base_depth": 1,
+          "heldout_words": 255,
+          "hidden_states": 3,
+          "index": 5,
+          "minimal_states": 3,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 21,
+          "reconstructed_states": 3,
+          "suffix_depth": 1
+        },
+        {
+          "base_depth": 2,
+          "heldout_words": 511,
+          "hidden_states": 3,
+          "index": 6,
+          "minimal_states": 3,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 45,
+          "reconstructed_states": 3,
+          "suffix_depth": 1
+        },
+        {
+          "base_depth": 1,
+          "heldout_words": 127,
+          "hidden_states": 3,
+          "index": 7,
+          "minimal_states": 2,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 7,
+          "reconstructed_states": 2,
+          "suffix_depth": 0
+        },
+        {
+          "base_depth": 2,
+          "heldout_words": 511,
+          "hidden_states": 3,
+          "index": 8,
+          "minimal_states": 3,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 45,
+          "reconstructed_states": 3,
+          "suffix_depth": 1
+        },
+        {
+          "base_depth": 1,
+          "heldout_words": 127,
+          "hidden_states": 3,
+          "index": 9,
+          "minimal_states": 2,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 7,
+          "reconstructed_states": 2,
+          "suffix_depth": 0
+        },
+        {
+          "base_depth": 1,
+          "heldout_words": 255,
+          "hidden_states": 3,
+          "index": 10,
+          "minimal_states": 3,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 21,
+          "reconstructed_states": 3,
+          "suffix_depth": 1
+        },
+        {
+          "base_depth": 2,
+          "heldout_words": 511,
+          "hidden_states": 3,
+          "index": 11,
+          "minimal_states": 3,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 45,
+          "reconstructed_states": 3,
+          "suffix_depth": 1
+        }
+      ]
+    },
+    "hankel_rank_gap": {
+      "dfa_states": 3,
+      "gf2_hankel_rank": 2,
+      "nonlinear_quotient_states": 3,
+      "note": "Adversarial H3 certificate: unary 3-state residual DFA has GF(2) Hankel rank 2 but rational rank 3; finite-field linear rank is a lower bound. The 3-class nonlinear quotient cannot be realized by any F2-linear state vector because observable linear quotient class counts are powers of 2, while a nonlinear 3-state (2-bit) realization exists.",
+      "ok": true,
+      "power_of_two": false,
+      "rational_hankel_rank": 3,
+      "unary_quotient_states": 3
+    },
+    "linear_hankel_tensor": {
+      "note": "For the declared observable/controllable linear systems over F2,F3, exact finite-field Hankel rank equals linear state dimension and equals log_p of the minimal behavioral quotient state count in this declared linear class; Markov parameters are reproduced exactly. This does NOT claim Hankel rank equals state count for arbitrary nonlinear machines (see hankel_rank_gap). Common-source D=1 binary cut has 4 residual classes/2 bits.",
+      "ok": true,
+      "rows": [
+        {
+          "hankel_rank": 1,
+          "hankel_size": 3,
+          "linear_dim": 1,
+          "markov_reproduced": true,
+          "max_distinguishing_length": 0,
+          "minimal_quotient_states": 2,
+          "ok": true,
+          "p": 2,
+          "state_count": 2
+        },
+        {
+          "hankel_rank": 2,
+          "hankel_size": 5,
+          "linear_dim": 2,
+          "markov_reproduced": true,
+          "max_distinguishing_length": 1,
+          "minimal_quotient_states": 4,
+          "ok": true,
+          "p": 2,
+          "state_count": 4
+        },
+        {
+          "hankel_rank": 3,
+          "hankel_size": 7,
+          "linear_dim": 3,
+          "markov_reproduced": true,
+          "max_distinguishing_length": 2,
+          "minimal_quotient_states": 8,
+          "ok": true,
+          "p": 2,
+          "state_count": 8
+        },
+        {
+          "hankel_rank": 1,
+          "hankel_size": 3,
+          "linear_dim": 1,
+          "markov_reproduced": true,
+          "max_distinguishing_length": 0,
+          "minimal_quotient_states": 3,
+          "ok": true,
+          "p": 3,
+          "state_count": 3
+        },
+        {
+          "hankel_rank": 2,
+          "hankel_size": 5,
+          "linear_dim": 2,
+          "markov_reproduced": true,
+          "max_distinguishing_length": 1,
+          "minimal_quotient_states": 9,
+          "ok": true,
+          "p": 3,
+          "state_count": 9
+        },
+        {
+          "hankel_rank": 3,
+          "hankel_size": 7,
+          "linear_dim": 3,
+          "markov_reproduced": true,
+          "max_distinguishing_length": 2,
+          "minimal_quotient_states": 27,
+          "ok": true,
+          "p": 3,
+          "state_count": 27
+        },
+        {
+          "family": "common_source_cut_q2_D1",
+          "minimal_states": 4,
+          "ok": true,
+          "residual_classes": 4,
+          "state_bits": 2
+        }
+      ]
+    },
+    "partial_identifiability": {
+      "agree_through_depth": 1,
+      "first_mismatch_length": 2,
+      "first_mismatch_word": [
+        1,
+        1
+      ],
+      "note": "Partial observation counterexample: two finite machines agree on all behavior through depth 1 but differ at depth 2, so no predictor can be exact from insufficient observation horizon; full residual minimization on sufficient horizon identifies each exactly.",
+      "ok": true,
+      "traces": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ]
+      ]
+    },
+    "recoding_equivalence": {
+      "note": "Finite causal recoding hierarchy on shift vs cumulative D=1 binary transition machines: fixed-state and global I/O conjugacy fail; state-dependent input-edge relabeling, causal invertible recoding and same state/resource profile hold; labeled-input state-output behavior is not equal, and cumulative is not synchronizing. This is the transition-system recoding relation of Round 26, not an equivalence of unlabeled input-output traces.",
+      "ok": true,
+      "rows": [
+        {
+          "holds": false,
+          "ok": true,
+          "relation": "fixed_input_preserving_conjugacy"
+        },
+        {
+          "holds": false,
+          "ok": true,
+          "relation": "global_input_output_relabeling"
+        },
+        {
+          "holds": true,
+          "ok": true,
+          "relation": "state_dependent_input_edge_relabeling"
+        },
+        {
+          "holds": true,
+          "ok": true,
+          "relation": "causal_invertible_recoding"
+        },
+        {
+          "holds": true,
+          "ok": true,
+          "relation": "bounded_memory_resource_profile",
+          "state_count": 4
+        },
+        {
+          "holds": false,
+          "ok": true,
+          "relation": "labeled_input_behavioral_equivalence"
+        }
+      ]
+    },
+    "resource_synthesis": {
+      "note": "Exact state-budget realizability: every pair of distinct residual classes has an explicit distinguishing-word certificate (lower bound N) and bisimulation holds; budget N is realized by the quotient; an accessible behaviorally equivalent N+1-state expansion is constructed by duplicating any edge-target state and re-minimizes to N for every test machine.",
+      "ok": true,
+      "rows": [
+        {
+          "budget_N_feasible": true,
+          "certificate_ok": true,
+          "expanded_duplicate_accessible": true,
+          "expanded_equivalent": true,
+          "expanded_extra_states": 1,
+          "expanded_quotient_states": 2,
+          "expanded_states": 3,
+          "machine": [
+            "quotient",
+            [
+              "toggle"
+            ]
+          ],
+          "minimal_states": 2,
+          "ok": true,
+          "residual_lower_bound_certificates": 1,
+          "state_bits": 1
+        },
+        {
+          "budget_N_feasible": true,
+          "certificate_ok": true,
+          "expanded_duplicate_accessible": true,
+          "expanded_equivalent": true,
+          "expanded_extra_states": 1,
+          "expanded_quotient_states": 4,
+          "expanded_states": 5,
+          "machine": [
+            "quotient",
+            [
+              "cumulative_D1"
+            ]
+          ],
+          "minimal_states": 4,
+          "ok": true,
+          "residual_lower_bound_certificates": 6,
+          "state_bits": 2
+        },
+        {
+          "budget_N_feasible": true,
+          "certificate_ok": true,
+          "expanded_duplicate_accessible": true,
+          "expanded_equivalent": true,
+          "expanded_extra_states": 1,
+          "expanded_quotient_states": 3,
+          "expanded_states": 4,
+          "machine": [
+            "quotient",
+            [
+              "nonlinear3"
+            ]
+          ],
+          "minimal_states": 3,
+          "ok": true,
+          "residual_lower_bound_certificates": 3,
+          "state_bits": 2
+        },
+        {
+          "budget_N_feasible": true,
+          "certificate_ok": true,
+          "expanded_duplicate_accessible": true,
+          "expanded_equivalent": true,
+          "expanded_extra_states": 1,
+          "expanded_quotient_states": 3,
+          "expanded_states": 4,
+          "machine": [
+            "quotient",
+            [
+              "redundant4"
+            ]
+          ],
+          "minimal_states": 3,
+          "ok": true,
+          "residual_lower_bound_certificates": 3,
+          "state_bits": 2
+        },
+        {
+          "budget_N_feasible": true,
+          "certificate_ok": true,
+          "expanded_duplicate_accessible": true,
+          "expanded_equivalent": true,
+          "expanded_extra_states": 1,
+          "expanded_quotient_states": 4,
+          "expanded_states": 5,
+          "machine": [
+            "quotient",
+            [
+              "linear_F2_dim2"
+            ]
+          ],
+          "minimal_states": 4,
+          "ok": true,
+          "residual_lower_bound_certificates": 6,
+          "state_bits": 2
+        },
+        {
+          "budget_N_feasible": true,
+          "certificate_ok": true,
+          "expanded_duplicate_accessible": true,
+          "expanded_equivalent": true,
+          "expanded_extra_states": 1,
+          "expanded_quotient_states": 3,
+          "expanded_states": 4,
+          "machine": [
+            "quotient",
+            [
+              "ternary3"
+            ]
+          ],
+          "minimal_states": 3,
+          "ok": true,
+          "residual_lower_bound_certificates": 3,
+          "state_bits": 2
+        }
+      ]
+    },
+    "synthesis_prediction": {
+      "note": "Exact residual minimization and inverse synthesis from finite behavior trees on six withheld finite causal transducers (including cumulative recoding, redundant states, nonlinear 3-state and linear F2 transducers); each synthesized realization is behaviorally equivalent via exhaustive product BFS and predicts held-out words.",
+      "ok": true,
+      "rows": [
+        {
+          "base_depth": 1,
+          "certificate": {
+            "bisim_ok": true,
+            "distinguishable_ok": true
+          },
+          "distinguishing_horizon": 0,
+          "heldout_words": 127,
+          "hidden_states": 2,
+          "machine": [
+            "toggle"
+          ],
+          "minimal_states": 2,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 7,
+          "reconstructed_states": 2,
+          "suffix_depth": 0
+        },
+        {
+          "base_depth": 1,
+          "certificate": {
+            "bisim_ok": true,
+            "distinguishable_ok": true
+          },
+          "distinguishing_horizon": 0,
+          "heldout_words": 5461,
+          "hidden_states": 4,
+          "machine": [
+            "cumulative_D1"
+          ],
+          "minimal_states": 4,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 21,
+          "reconstructed_states": 4,
+          "suffix_depth": 0
+        },
+        {
+          "base_depth": 1,
+          "certificate": {
+            "bisim_ok": true,
+            "distinguishable_ok": true
+          },
+          "distinguishing_horizon": 1,
+          "heldout_words": 255,
+          "hidden_states": 3,
+          "machine": [
+            "nonlinear3"
+          ],
+          "minimal_states": 3,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 21,
+          "reconstructed_states": 3,
+          "suffix_depth": 1
+        },
+        {
+          "base_depth": 1,
+          "certificate": {
+            "bisim_ok": true,
+            "distinguishable_ok": true
+          },
+          "distinguishing_horizon": 1,
+          "heldout_words": 255,
+          "hidden_states": 4,
+          "machine": [
+            "redundant4"
+          ],
+          "minimal_states": 3,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 21,
+          "reconstructed_states": 3,
+          "suffix_depth": 1
+        },
+        {
+          "base_depth": 2,
+          "certificate": {
+            "bisim_ok": true,
+            "distinguishable_ok": true
+          },
+          "distinguishing_horizon": 1,
+          "heldout_words": 511,
+          "hidden_states": 4,
+          "machine": [
+            "linear_F2_dim2"
+          ],
+          "minimal_states": 4,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 45,
+          "reconstructed_states": 4,
+          "suffix_depth": 1
+        },
+        {
+          "base_depth": 1,
+          "certificate": {
+            "bisim_ok": true,
+            "distinguishable_ok": true
+          },
+          "distinguishing_horizon": 1,
+          "heldout_words": 3280,
+          "hidden_states": 3,
+          "machine": [
+            "ternary3"
+          ],
+          "minimal_states": 3,
+          "ok": true,
+          "predictions_match": true,
+          "queries": 52,
+          "reconstructed_states": 3,
+          "suffix_depth": 1
+        }
+      ]
+    }
+  },
+  "lane": "round26_round27",
+  "owner": "round27-inverse",
+  "parameters": {
+    "alt_budget_extra": 2,
+    "hidden_horizon": 12,
+    "linear_dim_grid": [
+      1,
+      2,
+      3
+    ],
+    "linear_p_grid": [
+      2,
+      3
+    ],
+    "tree_suite_machines": 6
+  },
+  "prefix": "R27INV",
+  "round": 27,
+  "summary": {
+    "check_count": 11,
+    "checks_passed": 11,
+    "failed_checks": []
+  }
+}

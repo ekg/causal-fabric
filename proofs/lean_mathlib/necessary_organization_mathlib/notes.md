@@ -111,3 +111,13 @@ with derived pass counts, `Refinement` reachability preservation, `Layering`
 (an explicit synchronous foliation), and finite deterministic
 `ResidualEquiv` equivalence.  All 14 public theorems are probed by the
 Mathlib checker; no forbidden proof tokens or unproved axioms are used.
+
+## Round-24 causal delay (`CausalDelay.lean`)
+
+`NecessaryOrganizationMathlib.CausalDelay` formalizes over finite history lists
+the exact finite-average collision recurrence, the finite-horizon iterated
+bound, the elementary `q^L >= L` inequality for `q>=2`, the limiting bound
+`C <= (q+1)/q` when `b=1/q`, and the immediate consequence
+`m <= (q+1)q^D`.  The module uses no measure-theoretic probability, global
+clock or supremum attainment; all 9 public theorems are probed by the Mathlib
+checker.

@@ -41,7 +41,7 @@ Mathlib project and its checker remain byte-identical to `f92944e`.
 ## Verification snapshot
 
 `REPRO_JOBS=16 bash tools/reproduce.sh --quick` passes with zero failures
-(4,768 tests across 413 files); old Mathlib-free checker 180 probes PASS; old
+(4,770 tests across 414 files); old Mathlib-free checker 180 probes PASS; old
 Round-22/23 Mathlib checker 9/9 PASS; new Causal Lean checker 13 modules/65
 theorems PASS; `tools/check_round24_all.py` PASS (14 lane manifests, 89 claims,
 root historical 5,655 rows byte-preserved); `tools/verify_round24_manifests.py`

@@ -140,3 +140,12 @@ distinguishable histories require at least N states, and `few_states_collide`
 gives the contrapositive.  This is the formal Myhill–Nerode/Hankel lower-bound
 principle behind the `q^D` encoder/decoder state bounds and memoryless-delay
 collapse recorded in the Python memory lane.
+
+## Round-24 spatial causal geometry (`CausalSpatial.lean`)
+
+`NecessaryOrganizationMathlib.CausalSpatial` proves the integer interaction-line
+metric axioms (including `lineDist_triangle`) and constructs finite directed
+path causal orders as `EventStructure` instances, with reachability iff order
+index `<=`.  It provides the abstract spatial layer used with the exact layout,
+propagation, burst and Rule-150 checks in the Python spatial lane, without
+claiming physical-spacetime emergence.

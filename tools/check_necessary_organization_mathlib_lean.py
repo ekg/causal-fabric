@@ -42,7 +42,7 @@ NOTES = META / "notes.md"
 PINNED_REV = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
 EXPECTED_MODULES = [
     "Basic", "Projective", "HalfIntegral", "JointLaw", "DagEquivalence",
-    "MultiInterface", "MDS", "HypergraphMDS", "ConstantsForbiddenGeneral", "ProductForm", "Round23", "Round23Model", "Round23Linear", "CausalEvent", "CausalDelay", "CausalGraph", "CausalMemory",
+    "MultiInterface", "MDS", "HypergraphMDS", "ConstantsForbiddenGeneral", "ProductForm", "Round23", "Round23Model", "Round23Linear", "CausalEvent", "CausalDelay", "CausalGraph", "CausalMemory", "CausalSpatial",
 ]
 ALLOWED_STATUSES = {
     "proved", "independently reproduced", "numerically supported",
@@ -120,7 +120,7 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
     expected = [f"NecessaryOrganizationMathlib.{m}" for m in EXPECTED_MODULES]
     umb_ok = set(imports) == set(expected)
     add("umbrella_imports", umb_ok,
-        "umbrella imports all seventeen modules" if umb_ok else f"umbrella imports {imports}")
+        "umbrella imports all eighteen modules" if umb_ok else f"umbrella imports {imports}")
 
     # 2. forbidden tokens and local import graph
     forbidden_hits: list[str] = []
@@ -206,6 +206,8 @@ def check() -> tuple[bool, list[dict[str, object]], dict[str, object]]:
         "NecessaryOrganizationMathlib.CausalGraph.fractional_chromatic_necessary_bound",
         "NecessaryOrganizationMathlib.CausalMemory.distinct_residuals_need_states",
         "NecessaryOrganizationMathlib.CausalMemory.few_states_collide",
+        "NecessaryOrganizationMathlib.CausalSpatial.lineDist_triangle",
+        "NecessaryOrganizationMathlib.CausalSpatial.path_order_reach_iff",
     }
     missing_core = sorted(expected_core - set(theorem_names))
     if build_ok:

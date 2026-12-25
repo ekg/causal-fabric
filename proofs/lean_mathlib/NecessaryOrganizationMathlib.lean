@@ -15,3 +15,4 @@ import NecessaryOrganizationMathlib.CausalEvent
 import NecessaryOrganizationMathlib.CausalDelay
 import NecessaryOrganizationMathlib.CausalGraph
 import NecessaryOrganizationMathlib.CausalMemory
+import NecessaryOrganizationMathlib.CausalSpatial

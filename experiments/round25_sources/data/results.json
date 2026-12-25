@@ -4,6 +4,12 @@
       "ok": true
     },
     "novelty_matrix_conservative": {
+      "generic_context_only_rows": [
+        "N25-02",
+        "N25-03",
+        "N25-06",
+        "N25-08"
+      ],
       "ids": [
         "N25-01",
         "N25-02",
@@ -14,7 +20,7 @@
         "N25-07",
         "N25-08"
       ],
-      "note": "Bounded source search; conservative verdicts; no priority claim.",
+      "note": "Bounded source search; conservative verdicts; no priority claim; generic-context rows explicitly marked as not theorem-level prior support.",
       "ok": true,
       "rows": 8
     },
@@ -31,6 +37,7 @@
       "contrary_evidence": "Myhill-Nerode/Hankel state lower bounds and collision/Cauchy-Schwarz arguments are classical; the specific equality saturation injection may have prior analogues.",
       "finding": "Proved in the declared finite-state source-indexed causal class by saturation plus state-history injection; no exact prior match located in bounded search.",
       "id": "N25-01",
+      "support_scope": "topic_aligned_prior_or_project_context",
       "theorem_labels": [
         "Myhill-Nerode distinguishable-prefix/state lower-bound context"
       ],
@@ -42,6 +49,7 @@
       "contrary_evidence": "Standard collision/probability equality reasoning; no claim of deep novelty.",
       "finding": "Derived from equality in Cauchy-Schwarz and conditional first-symbol split in the finite-average collision converse; finite grids checked exactly.",
       "id": "N25-02",
+      "support_scope": "generic_context_only_no_theorem_level_support",
       "theorem_labels": [
         "four-variable non-Shannon inequalities context"
       ],
@@ -53,6 +61,7 @@
       "contrary_evidence": "Classical projective line over F_q[z]/z^2; direct calculation.",
       "finding": "Corrected Round-24 note: second class at D=1 has all q constant b in F_q, not only b=0; common memory q^2 remains necessary/attained.",
       "id": "N25-03",
+      "support_scope": "generic_context_only_no_theorem_level_support",
       "theorem_labels": [
         "copy lemma / projective background context"
       ],
@@ -62,8 +71,9 @@
     },
     {
       "contrary_evidence": "Lamport/event structures/Kahn/Petri and Cadence local recursion prior art; no claim of first endogenous time.",
-      "finding": "Mirrored pinned Recursion.lean step/run equations and proved finite trace refinement into local pass-chain event structures; no compiled cross-toolchain import.",
+      "finding": "Vendored and compiled actual pinned Cadence Recursion/TwoNode core modules (only import prefixes adapted) and proved kernel-checked bridge theorems from actual Cadence.step/run and Node.commit/Schedule consumption to event cuts/frontiers, commitments and residual equivalence; local vendoring disclosed.",
       "id": "N25-04",
+      "support_scope": "topic_aligned_prior_or_project_context",
       "theorem_labels": [
         "Cadence Recursion.lean step/run; Now.lean local present"
       ],
@@ -75,6 +85,7 @@
       "contrary_evidence": "Trace theory, asynchronous automata, event structures and timing-channel literature are prior; general theorem open.",
       "finding": "Causal trace commutation/refinement and charged observation-channel examples; exact cut-specialization calibration only, no general async capacity law.",
       "id": "N25-05",
+      "support_scope": "topic_aligned_prior_or_project_context",
       "theorem_labels": [
         "event structures / causal order"
       ],
@@ -86,6 +97,7 @@
       "contrary_evidence": "Timing/covert-channel and asynchronous observation literature standard; example is a formal calibration.",
       "finding": "Two-independent-source example shows uncharged arrival-order observation creates one free bit; charging order symbol costs one explicit bit.",
       "id": "N25-06",
+      "support_scope": "generic_context_only_no_theorem_level_support",
       "theorem_labels": [
         "Shannon entropy/coding foundations; observation channels context"
       ],
@@ -97,6 +109,7 @@
       "contrary_evidence": "Convolutional/streaming/projective coding decoder theory prior; finite checks calibration only.",
       "finding": "Exact finite-field checks verify pair output words through s+D determine X_s for declared small grids; algebraic inverse identity all-D is Round-24 Lean.",
       "id": "N25-07",
+      "support_scope": "topic_aligned_prior_or_project_context",
       "theorem_labels": [
         "causal linear codes / anytime reliability"
       ],
@@ -108,6 +121,7 @@
       "contrary_evidence": "General memory-capacity tradeoffs and nonlinear extremizer classifications remain open.",
       "finding": "Not solved; only equality-point theorem, exact bounded rigidity examples and explicit open frontier recorded.",
       "id": "N25-08",
+      "support_scope": "generic_context_only_no_theorem_level_support",
       "theorem_labels": [
         "open non-Shannon/frontier context"
       ],

@@ -15,7 +15,7 @@ NOVELTY=[
  {"id":"N25-01","topic":"Maximum-capacity memory lower bound S>=q^(2D)","finding":"Proved in the declared finite-state source-indexed causal class by saturation plus state-history injection; no exact prior match located in bounded search.","verdict":"original_theorem_candidate_no_priority_claim","contrary_evidence":"Myhill-Nerode/Hankel state lower bounds and collision/Cauchy-Schwarz arguments are classical; the specific equality saturation injection may have prior analogues."},
  {"id":"N25-02","topic":"Collision saturation equality conditions","finding":"Derived from equality in Cauchy-Schwarz and conditional first-symbol split in the finite-average collision converse; finite grids checked exactly.","verdict":"incremental_exact_argument","contrary_evidence":"Standard collision/probability equality reasoning; no claim of deep novelty."},
  {"id":"N25-03","topic":"D=1 projective-family erratum","finding":"Corrected Round-24 note: second class at D=1 has all q constant b in F_q, not only b=0; common memory q^2 remains necessary/attained.","verdict":"erratum_verified","contrary_evidence":"Classical projective line over F_q[z]/z^2; direct calculation."},
- {"id":"N25-04","topic":"Cadence operational run-to-event refinement","finding":"Mirrored pinned Recursion.lean step/run equations and proved finite trace refinement into local pass-chain event structures; no compiled cross-toolchain import.","verdict":"original_formal_synthesis_candidate","contrary_evidence":"Lamport/event structures/Kahn/Petri and Cadence local recursion prior art; no claim of first endogenous time."},
+ {"id":"N25-04","topic":"Cadence operational run-to-event refinement","finding":"Vendored and compiled actual pinned Cadence Recursion/TwoNode core modules (only import prefixes adapted) and proved kernel-checked bridge theorems from actual Cadence.step/run and Node.commit/Schedule consumption to event cuts/frontiers, commitments and residual equivalence; local vendoring disclosed.","verdict":"original_formal_synthesis_candidate","contrary_evidence":"Lamport/event structures/Kahn/Petri and Cadence local recursion prior art; no claim of first endogenous time."},
  {"id":"N25-05","topic":"General causal networks without common source","finding":"Causal trace commutation/refinement and charged observation-channel examples; exact cut-specialization calibration only, no general async capacity law.","verdict":"scoped_model_contribution","contrary_evidence":"Trace theory, asynchronous automata, event structures and timing-channel literature are prior; general theorem open."},
  {"id":"N25-06","topic":"Observable occurrence/order/silence charging","finding":"Two-independent-source example shows uncharged arrival-order observation creates one free bit; charging order symbol costs one explicit bit.","verdict":"explanatory_example","contrary_evidence":"Timing/covert-channel and asynchronous observation literature standard; example is a formal calibration."},
  {"id":"N25-07","topic":"Decoder-window endpoint and initialization checks","finding":"Exact finite-field checks verify pair output words through s+D determine X_s for declared small grids; algebraic inverse identity all-D is Round-24 Lean.","verdict":"bounded_exact_calibration","contrary_evidence":"Convolutional/streaming/projective coding decoder theory prior; finite checks calibration only."},
@@ -35,6 +35,11 @@ _NOV_URLS={
 for _n in NOVELTY:
     _u,_l=_NOV_URLS[_n["id"]]
     _n["url"]=_u; _n["theorem_labels"]=_l
+    # Be explicit where the linked record is broad mathematical context rather
+    # than theorem-level prior art for the stated Round-25 item.
+    _n["support_scope"]=("generic_context_only_no_theorem_level_support"
+                         if _n["id"] in {"N25-02","N25-03","N25-06","N25-08"}
+                         else "topic_aligned_prior_or_project_context")
 
 def _source_text(path):
     if path.suffix.lower()==".pdf":
@@ -78,10 +83,11 @@ def source_validation():
 
 def novelty_check():
     ok=(len(NOVELTY)==8 and len({n["id"] for n in NOVELTY})==8
-        and all(n.get("verdict") and n.get("contrary_evidence") for n in NOVELTY)
+        and all(n.get("verdict") and n.get("contrary_evidence") and n.get("support_scope") for n in NOVELTY)
         and all("priority" not in n["verdict"] or "no_priority" in n["verdict"] for n in NOVELTY))
     return {"ok":ok,"rows":len(NOVELTY),"ids":[n["id"] for n in NOVELTY],
-            "note":"Bounded source search; conservative verdicts; no priority claim."}
+            "generic_context_only_rows":[n["id"] for n in NOVELTY if n.get("support_scope")=="generic_context_only_no_theorem_level_support"],
+            "note":"Bounded source search; conservative verdicts; no priority claim; generic-context rows explicitly marked as not theorem-level prior support."}
 
 def build_all():
     sv=source_validation(); nv=novelty_check()

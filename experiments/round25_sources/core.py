@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 _DATA=json.loads((Path(__file__).resolve().parent/"data"/"fetched_sources.json").read_text(encoding="utf-8"))
 SOURCES=_DATA["records"]
-CAPS={"sources":len(SOURCES),"novelty_rows":8,"primary_records_expected":19}
+CAPS={"sources":len(SOURCES),"novelty_rows":8,"primary_records_expected":21}
 NOVELTY=[
  {"id":"N25-01","topic":"Maximum-capacity memory lower bound S>=q^(2D)","finding":"Proved in the declared finite-state source-indexed causal class by saturation plus state-history injection; no exact prior match located in bounded search.","verdict":"original_theorem_candidate_no_priority_claim","contrary_evidence":"Myhill-Nerode/Hankel state lower bounds and collision/Cauchy-Schwarz arguments are classical; the specific equality saturation injection may have prior analogues."},
  {"id":"N25-02","topic":"Collision saturation equality conditions","finding":"Derived from equality in Cauchy-Schwarz and conditional first-symbol split in the finite-average collision converse; finite grids checked exactly.","verdict":"incremental_exact_argument","contrary_evidence":"Standard collision/probability equality reasoning; no claim of deep novelty."},
@@ -23,7 +23,7 @@ NOVELTY=[
 ]
 
 _NOV_URLS={
- "N25-01":("https://arxiv.org/abs/1303.7000",["index-coding capacity / Shannon inequalities context"]),
+ "N25-01":("https://www.cs.columbia.edu/~tal/3261/fall24/Handouts/3_Myhill_Nerode.pdf",["Myhill-Nerode distinguishable-prefix/state lower-bound context"]),
  "N25-02":("https://arxiv.org/abs/1104.3602",["four-variable non-Shannon inequalities context"]),
  "N25-03":("https://arxiv.org/abs/1901.07476",["copy lemma / projective background context"]),
  "N25-04":("https://github.com/ekg/cadence-lean",["Cadence Recursion.lean step/run; Now.lean local present"]),
@@ -73,7 +73,7 @@ def source_validation():
         if not rec.get("url") or not rec.get("version") or not rec.get("theorem_labels"):
             bad.append((rec["id"],"metadata_missing")); continue
         checked+=1
-    return {"ok":not bad and checked>=19,"checked":checked,"bad":bad,
+    return {"ok":not bad and checked>=21,"checked":checked,"bad":bad,
             "note":"All 18 inherited primary files revalidated by hash, normalized quote substring/hash and title-token content check."}
 
 def novelty_check():

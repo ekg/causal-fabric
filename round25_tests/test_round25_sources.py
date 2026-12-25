@@ -5,4 +5,4 @@ def test_sources():
  res=json.loads((LANE/'data/results.json').read_text())
  assert res['summary']['failed_checks']==[]
  assert res['checks']['primary_source_content_validation']['ok']
- assert len(res["sources"])==19 and len(res['novelty_matrix'])==8
+ assert len(res["sources"])==21 and len(res['novelty_matrix'])==8

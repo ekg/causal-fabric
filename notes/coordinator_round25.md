@@ -18,3 +18,5 @@ fields, requirement status matrix R25REQ-01..12, and non-vacuous Cadence
 clock-field/channel checks. Open/qualified rows are retained honestly.
 
 Cadence bridge further extended in wave 5: CausalEvent prefix cuts/frontiers, CausalCommitment contract chain and residual equivalence laws kernel-checked in CausalCadenceOperational, with run/passEvents correspondence and non-vacuous Python cut/residual checks.
+
+Source ledger expanded to 21 records with two additional fetched Myhill-Nerode lecture-note PDFs; cut-residual characterization and Lean state-injectivity theorem added.

@@ -145,6 +145,8 @@ def main(argv: list[str] | None = None) -> int:
     tasks: dict[str, tuple[list[str], set[str]]] = {}
     if lean_files:
         tasks["group:lean"] = (lean_files, set())
+    if round26_files:
+        tasks["group:round26"] = (round26_files, set())
     for f in round16_prod_files + round17_prod_files + other_files:
         tasks[f] = ([f], set())
     for f in round16_audit_files:

@@ -246,7 +246,7 @@ DSATUR nonlinear coloring on the exact 2048-state confusion graph (4-color
 search completed with no coloring found) and exhaustive 13-coordinate deletion
 checks. Exact unrestricted nonlinear capacity remains open in
 `[759/298,13/5]` (conditional on source copy lemmas) and individual gap blocks
-`t=3,6,7,9,11` remain open search targets; no asymptotic claim is inferred from
+`t=3,4,7,8,9,12` remain open search targets; no asymptotic claim is inferred from
 capped searches.
 
 ## 7. Status and verification map

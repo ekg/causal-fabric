@@ -169,52 +169,118 @@ def binary_d0_analysis() -> dict:
     }
 
 
-# GF(4) small arithmetic for the k=3,D=1 block code lower bound
-def gf4_add(a,b): return a ^ b
-def gf4_mul(a,b):
-    if a == 0 or b == 0: return 0
-    a0,a1=a&1,(a>>1)&1; b0,b1=b&1,(b>>1)&1
-    p0=a0*b0; p1=a0*b1 ^ a1*b0; p2=a1*b1
-    r0=p0 ^ p2; r1=p1 ^ p2
-    return r0 | (r1<<1)
-def gf4_inv(a):
-    return {1:1,2:3,3:2}[a]
-def gf4_rank(rows, ncols):
-    a=[[rows[r][c] for c in range(ncols)] for r in range(len(rows))]
-    rank=0
-    for c in range(ncols):
-        piv=None
-        for r in range(rank,len(a)):
-            if a[r][c]!=0: piv=r; break
-        if piv is None: continue
-        a[rank],a[piv]=a[piv],a[rank]
-        inv=gf4_inv(a[rank][c])
-        a[rank]=[gf4_mul(x,inv) for x in a[rank]]
-        for r in range(len(a)):
-            if r!=rank and a[r][c]!=0:
-                f=a[r][c]
-                a[r]=[gf4_add(a[r][j],gf4_mul(f,a[rank][j])) for j in range(ncols)]
-        rank+=1
-    return rank
+# Exact GF(2)[z] memory-1 construction for the k=3,D=1 lower bound
+def _padd(a,b):
+    n=max(len(a),len(b)); out=[0]*n
+    for i in range(n): out[i]=((a[i] if i<len(a) else 0)^(b[i] if i<len(b) else 0))
+    while out and out[-1]==0: out.pop()
+    return out
 
+def _pmul(a,b):
+    if not a or not b: return []
+    out=[0]*(len(a)+len(b)-1)
+    for i,x in enumerate(a):
+        if x:
+            for j,y in enumerate(b):
+                if y: out[i+j]^=1
+    while out and out[-1]==0: out.pop()
+    return out
 
-def f4_mds_k3_lower_bound() -> dict:
-    """[5,3] MDS columns over GF(4) give 5 streams at k=3,D=1 via 2-tick block."""
+def _pdet3(M):
+    # 3x3 determinant over F2[z] (signs vanish in char 2)
+    perms=[((0,1,2),1),((0,2,1),-1),((1,0,2),-1),((1,2,0),1),((2,0,1),1),((2,1,0),-1)]
+    total=[]
+    for p,_ in perms:
+        term=[1]
+        for i in range(3): term=_pmul(term,M[i][p[i]])
+        total=_padd(total,term)
+    return total
+
+def _pcofactor2(M,ri,cj):
+    rows=[r for r in range(3) if r!=ri]
+    cols=[c for c in range(3) if c!=cj]
+    a=M[rows[0]][cols[0]]; b=M[rows[0]][cols[1]]
+    c=M[rows[1]][cols[0]]; d=M[rows[1]][cols[1]]
+    return _padd(_pmul(a,d),_pmul(b,c))
+
+def _pinv_series(u,N):
+    # u[0] must be 1 (or field nonzero); over F2 inverse recurrence
+    assert u and u[0]==1
+    v=[0]*N; v[0]=1
+    for n in range(1,N):
+        s=0
+        for i in range(1,n+1):
+            if i<len(u): s^=u[i]&v[n-i]
+        v[n]=s
+    return v
+
+def _ptrunc(a,N):
+    out=list(a[:N]) + [0]*max(0,N-len(a))
+    while out and out[-1]==0: out.pop()
+    return out
+
+def _pmul_trunc(a,b,N):
+    return _ptrunc(_pmul(a,b),N)
+
+def k3_binary_D1_memory1_lower_bound() -> dict:
+    """Explicit 5-stream memory-1 F2[z] causal code for k=3,D=1.
+
+    Every stream output is a causal F2[z] combination of the three source
+    streams with polynomial degree <=1 (one previous source symbol of memory).
+    For each of the 10 three-stream subsets, the 3x3 transfer determinant has
+    valuation k<=1 and the adjugate times the unit-series inverse gives the
+    causal inverse identity C*M = z^k I (verified modulo z^5).  Combined with
+    the candidate converse m<=floor(28/3)=9 this proves 5<=M_{2,3}(1)<=9.
+    """
     from itertools import combinations
-    cols=[[1,t,gf4_mul(t,t)] for t in range(4)] + [[0,1,0]]
-    # verify any 3 columns independent over F4
-    ok=True; checked=0
-    for sub in combinations(range(5), 3):
-        mat=[[cols[sub[j]][r] for j in range(3)] for r in range(3)]
+    z=[0,1]; one=[1]; zero=[]
+    rows=[
+        (zero, zero, one),
+        (zero, one, zero),
+        (one, zero, zero),
+        (one, one, one),
+        (one, z, _padd(one,z)),
+    ]
+    N=5; checked=0; rows_out=[]; ok=True
+    for sub in combinations(range(5),3):
         checked+=1
-        if gf4_rank(mat,3)!=3: ok=False
-    # candidate upper at q=2,k=3,D=1 is floor(28/3)=9
+        M=[[rows[i][j] for j in range(3)] for i in sub]
+        det=_pdet3(M)
+        k=next((i for i,x in enumerate(det) if x), None)
+        good=(det!=[] and k is not None and k<=1)
+        if good:
+            u=det[k:]
+            if not u or u[0]!=1: good=False
+            else:
+                uinv=_pinv_series(u,N)
+                adj=[[None]*3 for _ in range(3)]
+                for i in range(3):
+                    for j in range(3):
+                        adj[j][i]=_pcofactor2(M,i,j)
+                # C = uinv * adj, truncated mod z^N
+                C=[[None]*3 for _ in range(3)]
+                for i in range(3):
+                    for j in range(3):
+                        C[i][j]=_pmul_trunc(uinv,adj[i][j],N)
+                # check C*M = z^k I mod z^N
+                for i in range(3):
+                    for j in range(3):
+                        acc=[]
+                        for t in range(3):
+                            acc=_padd(acc,_pmul_trunc(C[i][t],M[t][j],N))
+                        expected=[0]*k+[1] if i==j else []
+                        expected=_ptrunc(expected,N)
+                        if acc!=expected: good=False
+        ok=ok and good
+        rows_out.append({"triple":[i+1 for i in sub],"det_coeffs":det,"valuation":k,
+                         "delay_le_1":k is not None and k<=1,"causal_inverse_mod_z5":good})
     ub=higher_order_bound_fraction(2,3,1)
     ub_floor=ub.numerator//ub.denominator
-    return {"ok": ok and checked==10 and ub_floor==9, "columns": cols,
-            "triples_checked": checked, "lower_m":5, "upper_m":ub_floor,
-            "note": "Group two consecutive binary ticks into three GF(4) source symbols; a [5,3] MDS code gives 5 streams with delay D=1. Exact M_{2,3}(1) remains between 5 and 9."}
-
+    return {"ok":ok and checked==10 and ub_floor==9, "rows":rows_out,
+            "streams":5,"memory":1,"field":"F2[z]","triples_checked":checked,
+            "lower_m":5,"upper_m":ub_floor,
+            "columns_polynomial_rows":[[[int(c) for c in e] for e in row] for row in rows],
+            "note":"Memory-1 F2[z] rows (degree<=1): any three streams have determinant valuation <=1; adjugate/unit-inverse identity C*M=z^k I verified modulo z^5 for all 10 triples. Gives 5<=M_{2,3}(1)<=9 via candidate converse; exact value open."}
 
 def smith_vs_det_examples() -> dict:
     """Exact determinantal-ideal valuations vs determinant valuation for 2x2 and 3x3."""
@@ -319,7 +385,7 @@ def build_all():
     checks={
         "higher_order_collision_converse": higher_order_converse_checks(),
         "binary_D0_MDS_analysis": binary_d0_analysis(),
-        "k3_binary_D1_F4_MDS_bounds": f4_mds_k3_lower_bound(),
+        "k3_binary_D1_memory1_lower_bound": k3_binary_D1_memory1_lower_bound(),
         "det_vs_invariant_factor_delay": smith_vs_det_examples(),
         "chain_ring_projective_line": chain_ring_projective_check(),
     }
@@ -327,7 +393,7 @@ def build_all():
     return {"checks":checks,
             "open_frontier": {
                 "general_k_D": "Exact M_{q,k}(D) beyond D=0 and binary k=3/4 small cases remains open; candidate converse can be non-sharp.",
-                "k3_binary_D1": "5 <= M_{2,3}(1) <= 9 (F4 [5,3] block construction vs candidate converse); exact value open.",
+                "k3_binary_D1": "5 <= M_{2,3}(1) <= 9 (memory-1 F2[z] causal construction vs candidate converse); exact value open.",
                 "minor_valuation_constructions": "Largest invariant-factor valuation, not determinant valuation, controls inverse pole/decoder delay; constructing optimal higher-order causal codes via Smith forms/minors remains open.",
             },
             "summary":{"check_count":len(checks),"checks_passed":passed,

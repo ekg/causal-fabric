@@ -15,6 +15,9 @@ attribute [instance] PriorityUniverse.instFintype PriorityUniverse.instDecEq
 
 variable {α : Type u} (U : PriorityUniverse α)
 
+/-- Minimum height of an admissible realization of `F`.  Returns the explicit
+sentinel `0` when `HasRealization U F` is false; theorems characterizing tau
+assume a realization exists. -/
 noncomputable def tau [DecidableEq (List α)] (F : Finset (List α)) : Nat := by
   classical
   let S : Finset Nat :=
@@ -43,6 +46,17 @@ theorem tau_composition_le_of_witness [DecidableEq (List α)] {C : Finset (List 
   have hle := tau_le_of_witness U hadmT hbehT
   omega
 
+
+theorem tau_eq_zero_of_not_hasRealization [DecidableEq (List α)] {F : Finset (List α)}
+    (h : ¬ HasRealization U F) : tau U F = 0 := by
+  classical
+  unfold tau
+  have hS : ¬ ((Finset.univ.filter (fun r : U.R => U.admissible r ∧ U.behavior r = F)).image U.height).Nonempty := by
+    intro hne
+    rcases hne with ⟨n, hn⟩
+    rcases Finset.mem_image.mp hn with ⟨r, hr, _⟩
+    exact h ⟨r, (Finset.mem_filter.mp hr).2.1, (Finset.mem_filter.mp hr).2.2⟩
+  simp [hS]
 
 theorem tau_witness [DecidableEq (List α)] {F : Finset (List α)}
     (h : HasRealization U F) :

@@ -50,11 +50,15 @@ candidate bound not universally sharp:
   Any `m>6` MDS code would contain a 6-coordinate subcode with the same
   contradiction.
 
-For `k=3,q=2,D=1`, a two-tick block over `GF(4)` (three `GF(4)` source symbols
-and a `[5,3]` MDS column set from the normal rational curve plus infinity) gives
-5 streams; the candidate converse gives at most `floor(28/3)=9`, so
-`5<=M_{2,3}(1)<=9` and exactness remains open.  No general `k>=3,D>0` exact law
-is claimed.
+For `k=3,q=2,D=1`, an explicit five-row memory-1 transfer matrix over `F2[z]`
+with row polynomials of degree at most one has the property that every three
+rows have nonzero determinant of valuation at most one; exact adjugate/unit-
+inverse checks modulo `z^5` verify `C*M=z^k I` for all ten triples, giving
+`5<=M_{2,3}(1)`. The candidate converse gives at most `floor(28/3)=9`, so
+`5<=M_{2,3}(1)<=9` and exactness remains open. The earlier GF(4) two-tick block
+claim is refuted: a memoryless two-tick block with first-tick causality would
+require a binary `(5,8,3)` code, impossible since exact `A_2(5,3)=4`. No
+general `k>=3,D>0` exact law is claimed.
 
 ## Projective chain ring and determinant vs invariant factors
 

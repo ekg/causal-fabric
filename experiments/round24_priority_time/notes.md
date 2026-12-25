@@ -7,8 +7,10 @@ events and a label in an admitted primitive repertoire.  A declared emission map
 `label -> external trace word` induces a behavior `B(P)`: the set of concatenated
 emission words over all linear extensions of `P`.  `height(P)` is the maximum
 cardinality of a chain.  For a declared universe `U` of admissible realizations,
-`tau_U(F) = min { height(P) : P in U and B(P)=F }` (undefined if no admissible
-realization exists; never silently set to 0).  The weighted variant
+`tau_U(F) = min { height(P) : P in U and B(P)=F }`, with the explicitly declared
+sentinel 0 when no admissible realization exists; all theorem statements about
+tau restrict to `HasRealization U F`, so the sentinel is never silently
+identified with a realized height.  The weighted variant
 `tau_U^w(F)` minimizes `sum_{e in E} w(label(e))` over admissible realizations.
 
 ## Proved scope and non-collapse

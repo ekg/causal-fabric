@@ -4,8 +4,8 @@ Starting snapshot: clean `f92944e`; audited `cadence-lean` snapshot
 `1c12b0aac19ad75ce3cd03a8bea42ab77ff62640`. All historical Rounds 1–23 files
 (claims, manifests, Round-23 adversarial audit, Round-17 spec snapshot, old
 manuscripts/docs) remain byte-identical to `f92944e`; Round-24 claims are a
-separate top-level ledger `claims_round24.tsv` (14 lanes: 81 claims + 12 MM
-claims = 93; historical `claims.tsv` remains 5,655 rows).
+separate top-level ledger `claims_round24.tsv` (14 lanes: 85 claims + 12 MM
+claims = 97; historical `claims.tsv` remains 5,655 rows).
 
 ## Delivered lanes and key outputs
 
@@ -15,7 +15,7 @@ claims = 93; historical `claims.tsv` remains 5,655 rows).
 | round24_foundations | event orders, cuts/frontiers/boundary witness, relation distinctions, residuals, refinement, layering | 6 / 6 |
 | round24_flagship | M_q(D)=(q+1)q^D prime-power exact + all-q collision upper, finite/infinite checks, q=6 scope, memoryless embedding | 4 / 6 |
 | round24_graphs | weighted/fractional bound, exact D=0 Orth_q, KG(6,2) chi_f=3 vs chi=4 | 6 / 7 |
-| round24_higher_order | generalized converse, binary MDS exact/non-sharpness, GF(4) bounds, Smith delay, chain-ring | 5 / 7 |
+| round24_higher_order | generalized converse, binary MDS exact/non-sharpness, memory-1 F2[z] bounds (GF4 block claim refuted), Smith delay, chain-ring | 5 / 7 |
 | round24_memory_rigidity | q^D/q^(2D)/q^(4D+2) bounds, residual q^D lower bounds, memoryless collapse, D=0 rigidity | 7 / 6 |
 | round24_spatial_geometry | layout gap2, path burst counterexample, relay additivity, causal metric, Rule-150 | 5 / 7 |
 | round24_regularization_deadlines | C5 collapse, burst/T_epsilon tables, identical asymptotics different T_epsilon, fixed-state gap | 5 / 6 |
@@ -32,7 +32,7 @@ claims = 93; historical `claims.tsv` remains 5,655 rows).
 CausalEvent, CausalDelay, CausalGraph, CausalMemory, CausalSpatial,
 CausalRegularization, CausalCommitment, CausalCadenceBridge, CausalBinaryCode,
 CausalPriority, CausalProjective, CausalGraphDefs, CausalHigherOrder.
-`tools/check_round24_lean.py` builds all 13 targets, probes 77 public theorems
+`tools/check_round24_lean.py` builds all 13 targets, probes 78 public theorems
 with `#print axioms`, rejects forbidden tokens/imports, and verifies
 theorem-map/claim correspondence in
 `proofs/lean_mathlib/causal_organization_metadata/`. The old Round-22/23
@@ -43,7 +43,7 @@ Mathlib project and its checker remain byte-identical to `f92944e`.
 `REPRO_JOBS=16 bash tools/reproduce.sh --quick` passes with zero failures
 (4,771 tests across 415 files); old Mathlib-free checker 180 probes PASS; old
 Round-22/23 Mathlib checker 9/9 PASS; new Causal Lean checker 13 modules/77
-theorems PASS; `tools/check_round24_all.py` PASS (14 lane manifests, 93 claims,
+theorems PASS; `tools/check_round24_all.py` PASS (14 lane manifests, 97 claims,
 root historical 5,655 rows byte-preserved); `tools/verify_round24_manifests.py`
 PASS; all historical manifests verified. Historical files/audit logic were
 restored from `f92944e`; no historical audit semantic rule was rewritten.

@@ -64,8 +64,8 @@ the classical Copy Lemma.
 A systematic bounded t=1..12 integer frontier compares the source-certified
 lower `ceil(759t/298)` with the explicit block upper
 `13 floor(t/5)+3(t mod 5)` (verified 5-copy 13/5 block plus scalar 3-bit clique
-code).  Lower equals upper at t=1,2,4,5,8,10,12 (t=1 scalar optimum exactly 3);
-possible gap blocks t=3,6,7,9,11 are recorded as open search targets rather than
+code).  Lower equals upper at t=1,2,5,6,10,11 (t=1 scalar optimum exactly 3);
+possible gap blocks t=3,4,7,8,9,12 are recorded as open search targets rather than
 improvements.  No heuristic bounded search is promoted to an asymptotic or
 unrestricted nonlinear optimum claim.
 

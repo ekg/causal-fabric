@@ -396,37 +396,196 @@
         }
       ]
     },
-    "k3_binary_D1_F4_MDS_bounds": {
-      "columns": [
+    "k3_binary_D1_memory1_lower_bound": {
+      "columns_polynomial_rows": [
         [
-          1,
-          0,
-          0
+          [],
+          [],
+          [
+            1
+          ]
         ],
         [
-          1,
-          1,
-          1
+          [],
+          [
+            1
+          ],
+          []
         ],
         [
-          1,
-          2,
-          3
+          [
+            1
+          ],
+          [],
+          []
         ],
         [
-          1,
-          3,
-          2
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
         ],
         [
-          0,
-          1,
-          0
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
         ]
       ],
+      "field": "F2[z]",
       "lower_m": 5,
-      "note": "Group two consecutive binary ticks into three GF(4) source symbols; a [5,3] MDS code gives 5 streams with delay D=1. Exact M_{2,3}(1) remains between 5 and 9.",
+      "memory": 1,
+      "note": "Memory-1 F2[z] rows (degree<=1): any three streams have determinant valuation <=1; adjugate/unit-inverse identity C*M=z^k I verified modulo z^5 for all 10 triples. Gives 5<=M_{2,3}(1)<=9 via candidate converse; exact value open.",
       "ok": true,
+      "rows": [
+        {
+          "causal_inverse_mod_z5": true,
+          "delay_le_1": true,
+          "det_coeffs": [
+            1
+          ],
+          "triple": [
+            1,
+            2,
+            3
+          ],
+          "valuation": 0
+        },
+        {
+          "causal_inverse_mod_z5": true,
+          "delay_le_1": true,
+          "det_coeffs": [
+            1
+          ],
+          "triple": [
+            1,
+            2,
+            4
+          ],
+          "valuation": 0
+        },
+        {
+          "causal_inverse_mod_z5": true,
+          "delay_le_1": true,
+          "det_coeffs": [
+            1
+          ],
+          "triple": [
+            1,
+            2,
+            5
+          ],
+          "valuation": 0
+        },
+        {
+          "causal_inverse_mod_z5": true,
+          "delay_le_1": true,
+          "det_coeffs": [
+            1
+          ],
+          "triple": [
+            1,
+            3,
+            4
+          ],
+          "valuation": 0
+        },
+        {
+          "causal_inverse_mod_z5": true,
+          "delay_le_1": true,
+          "det_coeffs": [
+            0,
+            1
+          ],
+          "triple": [
+            1,
+            3,
+            5
+          ],
+          "valuation": 1
+        },
+        {
+          "causal_inverse_mod_z5": true,
+          "delay_le_1": true,
+          "det_coeffs": [
+            1,
+            1
+          ],
+          "triple": [
+            1,
+            4,
+            5
+          ],
+          "valuation": 0
+        },
+        {
+          "causal_inverse_mod_z5": true,
+          "delay_le_1": true,
+          "det_coeffs": [
+            1
+          ],
+          "triple": [
+            2,
+            3,
+            4
+          ],
+          "valuation": 0
+        },
+        {
+          "causal_inverse_mod_z5": true,
+          "delay_le_1": true,
+          "det_coeffs": [
+            1,
+            1
+          ],
+          "triple": [
+            2,
+            3,
+            5
+          ],
+          "valuation": 0
+        },
+        {
+          "causal_inverse_mod_z5": true,
+          "delay_le_1": true,
+          "det_coeffs": [
+            0,
+            1
+          ],
+          "triple": [
+            2,
+            4,
+            5
+          ],
+          "valuation": 1
+        },
+        {
+          "causal_inverse_mod_z5": true,
+          "delay_le_1": true,
+          "det_coeffs": [
+            1
+          ],
+          "triple": [
+            3,
+            4,
+            5
+          ],
+          "valuation": 0
+        }
+      ],
+      "streams": 5,
       "triples_checked": 10,
       "upper_m": 9
     }
@@ -434,7 +593,7 @@
   "lane": "round24_higher_order",
   "open_frontier": {
     "general_k_D": "Exact M_{q,k}(D) beyond D=0 and binary k=3/4 small cases remains open; candidate converse can be non-sharp.",
-    "k3_binary_D1": "5 <= M_{2,3}(1) <= 9 (F4 [5,3] block construction vs candidate converse); exact value open.",
+    "k3_binary_D1": "5 <= M_{2,3}(1) <= 9 (memory-1 F2[z] causal construction vs candidate converse); exact value open.",
     "minor_valuation_constructions": "Largest invariant-factor valuation, not determinant valuation, controls inverse pole/decoder delay; constructing optimal higher-order causal codes via Smith forms/minors remains open."
   },
   "owner": "round24-higher-order",

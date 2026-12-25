@@ -31,8 +31,10 @@ def test_converse_and_binary_exact_cases():
 
 def test_f4_bounds_chain_ring_and_smith():
     res = json.loads((LANE / "data" / "results.json").read_text())
-    f4 = res["checks"]["k3_binary_D1_F4_MDS_bounds"]
-    assert f4["ok"] and f4["lower_m"] == 5 and f4["upper_m"] == 9
+    m1 = res["checks"]["k3_binary_D1_memory1_lower_bound"]
+    assert m1["ok"] and m1["lower_m"] == 5 and m1["upper_m"] == 9
+    assert m1["triples_checked"] == 10 and m1["memory"] == 1
+    assert all(r["causal_inverse_mod_z5"] and r["delay_le_1"] for r in m1["rows"])
     ring = res["checks"]["chain_ring_projective_line"]
     assert ring["ok"]
     assert [r["P1_size"] for r in ring["rows"]] == [6, 12, 24]

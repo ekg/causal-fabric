@@ -296,6 +296,74 @@ def weighted_recurrence_checks() -> dict:
             "note": "For all q>=2, alpha>=0, W/q^(D+1) <= (1+1/q)alpha iff W <= (q+1)q^D alpha; weights are arbitrary nonnegative (linearity of collision sum)."}
 
 
+
+def grotzsch_and_w5_separations() -> dict:
+    """Exact fractional/chromatic checks for the 11-vertex Grötzsch graph and
+    the 6-vertex odd wheel W_5.
+
+    Grötzsch (Mycielski of C5) is 4-chromatic but has exact fractional
+    chromatic number 29/10 < 3, giving a smaller separation than KG(6,2).
+    W_5 has exact fractional chromatic 7/2 (join K1 + C5); its uniform ratio
+    |V|/alpha = 3 is only a lower bound, not chi_f, so W_5 is not a separation
+    for the q=2,D=0 threshold 3.
+    """
+    def solve_primal_dual(n,edges,primal,dual):
+        inds=independent_sets(n,edges)
+        is_ind=set(inds)
+        # primal: all masks independent; weights sum = total; every vertex covered >=1
+        coverage=[Fraction(0)]*n; total=Fraction(0)
+        ok=True
+        for mask,w in primal:
+            if mask not in is_ind or w<0: ok=False
+            total+=w
+            for v in range(n):
+                if (mask>>v)&1: coverage[v]+=w
+        if any(c<1 for c in coverage): ok=False
+        # dual: nonnegative weights; every independent set has weight <=1; sum = total
+        if any(y<0 for y in dual): ok=False
+        max_w=Fraction(0)
+        for m in inds:
+            ww=sum(dual[v] for v in range(n) if (m>>v)&1)
+            if ww>max_w: max_w=ww
+        if max_w>1: ok=False
+        if sum(dual)!=total: ok=False
+        return {"ok":ok,"primal_total":str(total),"coverage":[str(x) for x in coverage],
+                "dual_sum":str(sum(dual)),"dual_max_independent_weight":str(max_w),
+                "independent_sets":len(inds)}
+    # Groetzsch: 0..4 rim C5, 5..9 copies, 10 apex
+    ge=set()
+    for i in range(5):
+        j=(i+1)%5
+        ge.add(tuple(sorted((i,j))))
+        ge.add(tuple(sorted((i,5+j))))
+        ge.add(tuple(sorted((j,5+i))))
+        ge.add((5+i,10))
+    g=norm_edges(11,ge)
+    g_primal=[(165,Fraction(3,10)),(297,Fraction(3,10)),(330,Fraction(3,10)),
+              (594,Fraction(3,10)),(660,Fraction(3,10)),(992,Fraction(2,5)),
+              (1029,Fraction(1,5)),(1033,Fraction(1,5)),(1034,Fraction(1,5)),
+              (1042,Fraction(1,5)),(1044,Fraction(1,5))]
+    g_dual=[Fraction(3,10)]*5+[Fraction(1,5)]*5+[Fraction(2,5)]
+    gs=solve_primal_dual(11,g,g_primal,g_dual)
+    g3=three_colorable(11,g); g4=k_colorable(11,g,4)
+    gs.update({"chi_f":str(Fraction(29,10)),"chi":4 if (not g3 and g4) else None,
+               "3_colorable":g3,"4_colorable":g4})
+    gs["ok"]=gs["ok"] and (not g3) and g4
+    # Odd wheel W5: 0..4 rim C5, hub 5
+    we=set((5,i) for i in range(5))|{tuple(sorted((i,(i+1)%5))) for i in range(5)}
+    w=norm_edges(6,we)
+    # W5 join K1+C5: chi_f = 1 + 5/2 = 7/2; primal hub1 + five rim pairs each 1/2
+    w_primal=[(1<<5,Fraction(1))]+[(sum(1<<i for i in pair),Fraction(1,2)) for pair in [(0,2),(1,3),(2,4),(3,0),(4,1)]]
+    w_dual=[Fraction(1,2)]*5+[Fraction(1)]
+    ws=solve_primal_dual(6,w,w_primal,w_dual)
+    w3=three_colorable(6,w); w4=k_colorable(6,w,4)
+    ws.update({"chi_f":"7/2","uniform_n_over_alpha":"3","chi":4 if (not w3 and w4) else None,
+               "3_colorable":w3,"4_colorable":w4,
+               "note":"W5 has chi_f=7/2, not 3; uniform ratio n/alpha=3 is only a lower bound, so W5 is not a separation for threshold 3."})
+    ws["ok"]=ws["ok"] and (not w3) and w4
+    return {"ok":gs["ok"] and ws["ok"],"grotzsch_11_vertex":gs,"odd_wheel_w5":ws,
+            "note":"Explicit 11-vertex Groetzsch graph separates chi_f=29/10<3 from chi=4 at q=2,D=0; W5 is checked and corrected (chi_f=7/2)."}
+
 def build_all():
     c2=d0_partition_graph_2()
     d0=d0_exhaustive_q2()
@@ -303,6 +371,7 @@ def build_all():
     kg=kg62_separation()
     named=named_graph_checks()
     wr=weighted_recurrence_checks()
+    gs=grotzsch_and_w5_separations()
     checks={
         "d0_partition_graph_q2": {
             "ok": c2["ok"], "row": c2,
@@ -312,6 +381,7 @@ def build_all():
         "kg62_fractional_vs_chromatic_separation": kg,
         "named_graph_checks": named,
         "weighted_fractional_chromatic_bound_algebra": wr,
+        "grotzsch_and_w5_separations": gs,
     }
     passed=sum(1 for v in checks.values() if v["ok"])
     return {"checks":checks,

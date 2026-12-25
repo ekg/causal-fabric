@@ -4,11 +4,12 @@ import NecessaryOrganizationMathlib.CausalOrganization.CausalDelay
 /-!
 # Causal projective / truncated-power-series construction
 
-Defines the D=0 projective-line stream family over any finite field and proves
-every distinct pair is recoverable at zero delay; defines the general truncation
-coefficient space and proves its cardinality `q^(D+1)+q^D`.  The all-D causal
-inverse algebra is verified in the Python flagship lane; here the exact D=0
-equality construction and general projective-line cardinality are formalized.
+Defines the D=0 projective-line stream family over any finite field, the general
+truncated coefficient space, and the formal-power-series transfer matrix of any
+projective pair.  Lean proves D=0 exact pair recovery, the general cardinality
+`q^(D+1)+q^D=(q+1)q^D`, nonzero truncated transfer determinants, and the all-D
+causal inverse identity `C(z) M(z) = z^k I` with `k<=D`; the Python flagship
+lane independently calibrates finite-field coefficient decoders for declared caps.
 -/
 
 namespace NecessaryOrganizationMathlib

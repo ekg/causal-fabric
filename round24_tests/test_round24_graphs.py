@@ -11,7 +11,7 @@ def test_results_manifest_checks():
     res = json.loads((LANE / "data" / "results.json").read_text())
     man = json.loads((LANE / "manifest.json").read_text())
     assert res["summary"]["failed_checks"] == []
-    assert res["summary"]["check_count"] == 6
+    assert res["summary"]["check_count"] == 7
     data = (LANE / "data" / "results.json").read_bytes()
     assert hashlib.sha256(data).hexdigest() == man["results_sha256"]
     assert len(data) == man["results_bytes"]
@@ -38,3 +38,11 @@ def test_kg62_and_weighted_bound():
     assert named["ok"] and named["C5"]["chi_f"] == "5/2"
     wr = res["checks"]["weighted_fractional_chromatic_bound_algebra"]
     assert wr["ok"] and len(wr["rows"]) == 12
+
+
+def test_grotzsch_and_w5_fractional_separations():
+    res=json.loads((LANE/"data"/"results.json").read_text())
+    g=res["checks"]["grotzsch_and_w5_separations"]
+    assert g["ok"]
+    assert g["grotzsch_11_vertex"]["chi_f"]=="29/10" and g["grotzsch_11_vertex"]["chi"]==4
+    assert g["odd_wheel_w5"]["chi_f"]=="7/2" and g["odd_wheel_w5"]["chi"]==4

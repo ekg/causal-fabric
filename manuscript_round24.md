@@ -45,7 +45,7 @@ behaviors `B(P)`, and heights `height(P)` (longest chain), define
 
 `tau_U(F) = min { height(P) : P admissible and B(P)=F }`
 
-(undefined if the admissible family is empty; never silently set to zero).
+(with the explicitly declared sentinel value 0 when the admissible family is empty; all realization-order theorems assume `HasRealization U F`, so this sentinel is never silently identified with a realized height).
 The weighted variant minimizes `sum_e w(label(e))`.
 
 Proved principles (exact finite checks in `round24_priority_time`; Lean
@@ -151,8 +151,10 @@ collision recurrence yields
 At D=0 this reduces to q-ary MDS codes. Binary exact cases: `M_{2,3}(0)=4`
 (parity columns; candidate floor 14/3=4) and `M_{2,4}(0)=5` (parity columns;
 candidate floor 45/7=6 is non-sharp because exact maximum
-`A_2(6,3)=8<16` rules out m=6). GF(4) [5,3] columns give
-`5<=M_{2,3}(1)<=9`. Smith invariant-factor valuations control inverse
+`A_2(6,3)=8<16` rules out m=6). An explicit five-row memory-1 F2[z] code
+(degree<=1 transfer rows) gives `5<=M_{2,3}(1)<=9`, while the memoryless GF(4)
+two-tick block claim is refuted (it would require A_2(5,3)>=8 whereas exact
+A_2(5,3)=4). Smith invariant-factor valuations control inverse
 pole/decoder delay more sharply than determinant valuation: for `F2[z]`,
 `M2=[[z,z],[0,z^2]]` has det val 3 but invariant vals (1,2) and max inverse
 pole 2; `zI_3` has det val 3 but max pole 1. Lean `CausalHigherOrder` proves
@@ -217,19 +219,21 @@ the 759/298 step is conditional on the cited classical Copy Lemma, while 28/11
 is the Round-23 ZY lower and 13/5 is the verified binary linear/operational
 upper. Exact unrestricted nonlinear capacity remains open. A systematic bounded
 integer frontier for t=1..12 compares `ceil(759t/298)` with the explicit block
-upper `13 floor(t/5)+3(t mod 5)`: t=1,2,4,5,8,10,12 match (t=1 scalar optimum
-3), while t=3,6,7,9,11 are recorded open search targets, not claimed
+upper `13 floor(t/5)+3(t mod 5)`: t=1,2,5,6,10,11 match (t=1 scalar optimum
+3), while t=3,4,7,8,9,12 are recorded open search targets, not claimed
 improvements.
 
 ## 6. Sources, novelty, status ledger and open frontier
 
-The source ledger has 18 records: 7 fetched primary PDF/HTML files with byte
-SHA-256, quote/abstract hashes and theorem labels (AIRR, Sun–Jafar, DFZ,
-Csirmaz, Lamport, Gürpınar–Romashchenko, Capacity Atlas), and metadata/search-
-bounded records with explicit caveats for Matúš, Winskel event structures,
-Kahn networks, Murata Petri nets, vector clocks, trace theory, causal sets, MDP
-convolutional/superregular codes, chain-ring projective geometry,
-streaming/tree codes and the pinned Cadence snapshot. The conservative 10-row
+The source ledger has 18 independently fetched primary records (17 PDF/HTML
+files plus the pinned Cadence SYNTHESIS snapshot), each with byte SHA-256,
+content-validated quote/title checks, theorem labels and caveats: AIRR,
+Sun–Jafar, Zhang–Yeung, DFZ, Csirmaz, Lamport, Gürpınar–Romashchenko, Capacity
+Atlas, Winskel event structures, Kahn networks, Murata Petri nets, Fidge
+vector timestamps, Droste–Gastin–Kuske pomsets/asynchronous automata, Bombelli
+causal sets, Hutchinson–Smarandache–Trumpf MDP convolutional codes, Havlicek
+projective/finite-ring geometry, Sukhavasi–Hassibi anytime codes and the
+Cadence snapshot. No synthetic metadata-only quote remains. The conservative 10-row
 novelty matrix records contrary evidence and no priority claims; 13/5 assignment
 is verified reconstruction, weighted/residual methods are incremental, and
 D=0 KG separation, higher-order non-sharpness, Cadence event bridge and
@@ -271,7 +275,7 @@ regularization formulas are candidate contributions with caveats.
 5. F. Matúš, *Infinitely many information inequalities*, IEEE ISIT 2007.
 6. E. Gürpınar, A. Romashchenko, *How to use undiscovered information
    inequalities: Direct applications of the copy lemma*, IEEE ISIT 2019,
-   arXiv:1901.09833.
+   arXiv:1901.07476.
 7. L. Eriksson, *A 4-Variable Non-Shannon Inequality from a 9-Variable Copy
    Program, Binary Vector-Linear Codes, and Tighter Capacity Bounds for
    Sun-Jafar Index Coding*, AIRR ARR-2026-2S971N6HCZ8ZRSK1 v1 (2026),
@@ -281,5 +285,5 @@ regularization formulas are candidate contributions with caveats.
    system*, CACM 21(7):558–565 (1978).
 10. G. Winskel, *Event structures*, LNCS 255 (1987); G. Kahn, *The semantics of
     a simple language for parallel programming*, IFIP 1974; T. Murata, *Petri
-    nets*, Proc. IEEE 77(4):541–580 (1989); and metadata/search-bounded
-    references recorded in `experiments/round24_sources/data/fetched_sources.json`.
+    nets*, Proc. IEEE 77(4):541–580 (1989); and the remaining primary records in
+    `experiments/round24_sources/data/fetched_sources.json`.

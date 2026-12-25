@@ -9,13 +9,13 @@
 - 14 Round-24 lanes: reconcile, foundations, flagship, graphs, higher_order,
   memory_rigidity, spatial_geometry, regularization_deadlines, cadence_bridge,
   nonshannon, causal_lab, sources, priority_time, adversarial_audit.
-- Round-24 separate ledger: `claims_round24.tsv` 93 rows (81 lane claims + 12
+- Round-24 separate ledger: `claims_round24.tsv` 97 rows (85 lane claims + 12
   MM claims); `tools/build_claims_round24.py` regenerates it; top-level root
   historical ledger untouched.
 - Pinned Mathlib-backed CausalOrganization: 13 nested modules in
   `NecessaryOrganizationMathlib/CausalOrganization/`; metadata in
   `causal_organization_metadata/`; new `tools/check_round24_lean.py` builds all
-  targets, probes 77 public theorems, checks axioms/forbidden tokens/theorem map.
+  targets, probes 78 public theorems, checks axioms/forbidden tokens/theorem map.
 - New results: clock-free event/cut/frontier/residual/refinement semantics,
   `tau_U(F)` priority program with noncollapse/composition/memory distinctions,
   all-q collision upper bound and prime-power projective construction, weighted

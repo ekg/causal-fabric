@@ -12,9 +12,11 @@ source pair `x` gives `phase (step s x) = M + 1 > M`, contradicting maximality.
 `IsEmpty (PhasedCausalEncoder q m)` for `0 < q`; the historical Round-25 file is
 left byte-identical as a recorded counterexample/retraction.  The affected
 Round-25 declarations are explicitly reclassified as vacuous:
+`Round25.CausalTimeVarying.phase_applyList`,
+`Round25.CausalTimeVarying.phase_after_ofFn`,
 `Round25.CausalTimeVarying.phased_memory_lower_bound`,
 `Round25.CausalTimeVarying.phase_slice_le_total`, and
-`Round25.CausalNetworkTradeoff.phased_resource_tradeoff`.
+`Round25.CausalNetworkTradeoff.phased_resource_tradeoff` (the first two are helper lemmas quantified over the empty structure, the next two phase-slice results, and the last a dependent network-tradeoff theorem).
 
 ## Inhabited replacement and genuine nonstationary bound
 

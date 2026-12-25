@@ -38,7 +38,7 @@ than overclaimed.
 `REPRO_JOBS=16 bash tools/reproduce.sh --quick` passes with zero failures
 (4,796 pytest tests across 425 files, including round26_tests contract rebuilds
 and assertions); Round-24/25 historical checkers/manifests pass; Round-26
-`check_round26_all` PASS (four lanes, 27 manifest hashes, 30 claims),
+`check_round26_all` PASS (four lanes, 29 manifest hashes, 30 claims),
 `verify_round26_manifests` PASS, and `check_round26_lean` PASS (3 modules,
 34 public declarations, 10 statement-token correspondences, allowed axioms
 only, historical Round-25 file byte-preserved and nonvacuity markers checked).

@@ -103,6 +103,8 @@ def vacuity_remediation_check():
     return {'ok':not errs,'errors':errs,'checks':checks,'historical_file_preserved':hist_preserved,
             'round25_affected_files':affected,
             'affected_round25_declarations':[
+              'Round25.CausalTimeVarying.phase_applyList',
+              'Round25.CausalTimeVarying.phase_after_ofFn',
               'Round25.CausalTimeVarying.phased_memory_lower_bound',
               'Round25.CausalTimeVarying.phase_slice_le_total',
               'Round25.CausalNetworkTradeoff.phased_resource_tradeoff'],

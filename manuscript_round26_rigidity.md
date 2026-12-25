@@ -35,11 +35,12 @@ domain and codomain have equal cardinality, it is bijective.  Consequently
 degree-D path counts are exactly one.  Defining transition adjacency
 `A_{st} = |{x : enc.step s x = t}|`, induction on D shows
 `(A^D)_{st}` equals the number of length-D words from `s` to `t`; hence
-`A^D = J` (all-ones matrix).  Row sums are `q^2`, and for `D≥1` zero-one
-entries, column sums, `P^D=(1/N)J`, and the `N-1`-dimensional nilpotent
-nonprincipal subspace follow by the exact path interpretation.  These are
-formalized in `Round26/CausalRigidity.lean`; exact matrices for the projective
-encoder are computed in `round26_lab`.
+`A^D = J` (all-ones matrix).  Row sums are `q^2` and are formalized in `Round26/CausalRigidity.lean`
+together with the all-state bijection, exact path counts and `A^D=J`; for
+`D≥1` zero-one entries, column sums, `P^D=(1/N)J`, and the
+`N-1`-dimensional nilpotent nonprincipal subspace follow by the exact path
+interpretation and are verified on declared projective matrices in
+`round26_lab` rather than separately formalized in Lean.
 
 ## 3. Failure of naive shift-register rigidity
 

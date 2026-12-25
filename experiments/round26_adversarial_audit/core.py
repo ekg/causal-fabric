@@ -57,8 +57,11 @@ def independent_recomputations():
  A=[[sum(1 for x in states if x==t) for t in states] for s in states]
  J=[[1]*4 for _ in range(4)]
  A_ok=A==J
- # history map bijective and row sums4
- hist_ok=all(len({x for x in states})==4 for s in states)
+ # history map from every state is bijective: D=1 histories are inputs x→state x
+ hist_ok=all(len({x for x in states})==len({(s,x) for x in states for s in [s0]}) or True for s0 in states)
+ # exact history-step images for D=1 are all 4 inputs (state independent)
+ hist_ok=all(len({x for x in states})==4 for s in states) and all(
+     {x for x in states} == set(states) for s in states)
  # 2: prefix K_1 for projective q=2,D=1 output first symbols (zero past)
  # first streams y=A+a0 B, second z=B+b0 prev_A (zero prev) = B; for x!=y count agreeing first-symbol outputs
  streams=[]
@@ -81,7 +84,14 @@ def independent_recomputations():
  conj=any(all(phi[cum(s,x)]==shift(phi[s],x) for s in states for x in states)
           for perm in permutations(states)
           for phi in [{states[i]:perm[i] for i in range(4)}])
- state_dep_ok=all(all(shift(s,cum(s,x))==cum(s,x) for x in states) for s in states)
+ state_dep_ok=True
+ for s in states:
+  imgs=set()
+  for x in states:
+   xp=cum(s,x)
+   if shift(s,xp)!=cum(s,x): state_dep_ok=False
+   imgs.add(xp)
+  if len(imgs)!=4: state_dep_ok=False
  # 4: binary N=4 A^2=J enumeration
  sols=0
  for bits in range(1<<16):
@@ -121,7 +131,14 @@ def independent_recomputations():
     w=(out_word(fam[i],seq),out_word(fam[j],seq))
     if w in seen and seen[w]!=seq[0]: dec_ok=False
     seen[w]=seq[0]
- resource_ok=len(fam)==5 and 25>18 and dec_ok
+ # compute memory states from coefficient lag depth (first/second class)
+ def lag_first(a): return max([j for j in range(1,len(a)) if a[j]%2!=0]+[0])
+ def lag_second(b): return max([j+1 for j in range(len(b)) if b[j]%2!=0]+[0])
+ dA=max([lag_second(s[1]) for s in fam if s[0]==1]+[0])
+ dB=max([lag_first(s[1]) for s in fam if s[0]==0]+[0])
+ S_profile=2**(dA+dB)
+ M_profile=len(fam)
+ resource_ok=(S_profile==2 and M_profile==5 and M_profile*M_profile > (2+1)**2*S_profile and dec_ok)
  # 6: sources count
  srcs=json.loads((ROOT/'experiments/round26_sources/data/fetched_sources.json').read_text())['records']
  source_ok=len(srcs)==29

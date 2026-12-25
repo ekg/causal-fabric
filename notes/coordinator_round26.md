@@ -23,4 +23,4 @@ Key outcomes:
 - Independent freshest audit is recorded in `notes/independent_round26_audit.md`
   after the final clean commit; all current checks and quick verification pass.
 
-Final Round-26 verification snapshot: quick suite 4,796 tests/425 files; Round-26 checkers PASS (27 hashes, 30 claims, 3 Lean modules/34 declarations/10 statement correspondences); root claims preserved from d025a7b; fresh independent reviewer audit recorded in notes/independent_round26_audit.md.
+Final Round-26 verification snapshot: quick suite 4,796 tests/425 files; Round-26 checkers PASS (29 hashes, 30 claims, 3 Lean modules/34 declarations/10 statement correspondences); root claims preserved from d025a7b; fresh independent reviewer audit recorded in notes/independent_round26_audit.md.

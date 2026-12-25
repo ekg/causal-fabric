@@ -49,9 +49,20 @@ NOVELTY=[
  {'id':'N26-07','topic':'Inverse reconstruction hierarchy','finding':'State count and incidence matrix forced at equality; labeled transition system not unique up to fixed conjugacy (cumulative counterexample); equivalence hierarchy scoped.','verdict':'original_theorem_candidate_no_priority_claim','contrary_evidence':'Automata minimality/Myhill-Nerode and symbolic dynamics classical; only scoped extremal causal example.'},
  {'id':'N26-08','topic':'Arbitrary nonlinear extremal resource region','finding':'Open research direction; only exact projective frontier, bounded enumerations and counterexamples supplied.','verdict':'open_frontier_no_claim','contrary_evidence':'No all-parameter nonlinear classification or priority claim.'},
 ]
+topic_links={
+ 'N26-01':(['CENTRAL_GROUPOIDS_CDLP_2003','CENTRAL_GROUPOIDS_ORDERLY_2004'],'topic_aligned_prior'),
+ 'N26-02':(['CENTRAL_GROUPOIDS_CDLP_2003'],'generic_corpus_context'),
+ 'N26-03':(['LATIN_SFU'],'topic_aligned_prior'),
+ 'N26-04':(['CENTRAL_GROUPOIDS_CDLP_2003'],'generic_corpus_context'),
+ 'N26-05':([],'no_direct_external_source_generic_context'),
+ 'N26-06':(['WINSKEL_1987','LAMPORT_1978'],'topic_aligned_prior'),
+ 'N26-07':(['MYHILL_NERODE_COLUMBIA_2024'],'topic_aligned_prior'),
+ 'N26-08':([],'open_frontier_no_claim'),
+}
 for n in NOVELTY:
- n['support_scope']='topic_aligned_prior_or_project_context'
- n['urls']=['https://cklixx.people.wm.edu/cdlp.pdf','https://arxiv.org/pdf/math/0407070','https://arxiv.org/pdf/1108.1708']
+ ids,scope=topic_links[n['id']]
+ n['prior_source_ids']=ids
+ n['support_scope']=scope
 
 def novelty_check():
  ok=(len(NOVELTY)==8 and all(n.get('verdict') and n.get('contrary_evidence') and n.get('support_scope') for n in NOVELTY)

@@ -205,8 +205,8 @@ def cumulative_recoding_check():
                "ok": N == q ** (2 * D) and matrix_ok and decode_ok}
         rows.append(row)
     # D=1 binary non-conjugacy and state-dependent input-edge equivalence
-    q, D = 2, 1; states = all_states(q, D)
-    def st_cum(s, x): return cumulative_step(s, x, D)[0]
+    q, D = 2, 1; states = pairs(q)
+    def st_cum(s, x): return pair_xor(s, x)
     def st_shift(s, x): return x  # ordinary D=1 shift register on last symbol
     conj_witness = None
     for perm in permutations(range(4)):
@@ -234,75 +234,30 @@ def cumulative_recoding_check():
         return set(out)
     cum_sync = any(len(run_word(st_cum, w)) == 1
                    for L in range(1, 5) for w in product(pairs(2), repeat=L))
+    # cumulative word action is state-independent translation s -> s xor X(w)
+    translation_ok = True
+    for L in range(1, 5):
+        for w in product(pairs(2), repeat=L):
+            total = (0, 0)
+            for x in w: total = pair_xor(total, x)
+            for st in states:
+                end = st
+                for x in w: end = st_cum(end, x)
+                if end != pair_xor(st, total): translation_ok = False
     rows.append({"family": "cumulative_D1_binary_recoding", "states": 4, "streams": len(proj_streams(2, 1)),
                  "fixed_input_conjugacy_witness": conj_witness,
                  "state_dependent_input_edge_equivalence": state_dep_ok,
                  "shift_register_one_step_reset": shift_reset,
                  "cumulative_synchronizing_up_to_len4": cum_sync,
-                 "ok": conj_witness is None and state_dep_ok and shift_reset and not cum_sync})
+                 "cumulative_translation_action_verified": translation_ok,
+                 "ok": (conj_witness is None and state_dep_ok and shift_reset and not cum_sync
+                        and translation_ok)})
     return {"ok": all(r["ok"] for r in rows), "rows": rows,
             "note": "Exact cumulative-transform operational recoding over binary pairs: state count q^(2D), transition matrix still satisfies A^D=J, every pair decoder recovers original x0 for every state and source word, no fixed-input state conjugacy to the shift register exists, but state-dependent input-edge relabeling exists; shift register is one-step synchronizing while the cumulative recoding is not synchronizing."}
 
 
 # ---------------------------------------------------------------------------
 # exact prefix collision law and design checks
-
-def prefix_counts_projective(q, D):
-    sts = proj_streams(q, D); srcs = pairs(q)
-    # cache outputs at time t for a source word and zero prior state
-    def out_at(stream, seq, t):
-        # seq starts at time 0; past zero; use proj_out on prefix history state
-        if t == 0:
-            return proj_out(q, D, stream, tuple((0, 0) for _ in range(D)), seq[0])
-        # simulate zero history then seq[0..t-1]
-        h = tuple((0, 0) for _ in range(D)); cur = None
-        for s in range(t):
-            cur = seq[s]
-            h = shift_step(h, cur, D)
-        return proj_out(q, D, stream, h, seq[t])
-    rows = []
-    for D in [D]:
-        for r in range(1, D + 2):
-            expected = q ** (D + 1 - r)
-            all_counts = set(); tested = 0; ok = True
-            # zero and one nonzero common past history (shared prior state)
-            prior_histories = [tuple((0, 0) for _ in range(D))]
-            if D > 0:
-                prior_histories.append(tuple([(1 % q, 0)] + [(0, 0)] * (D - 1)))
-            for prior in prior_histories:
-                # outputs prefix from prior plus a source prefix of length r, then
-                # arbitrary continuation to total D+1
-                for u in product(srcs, repeat=r):
-                    for v in product(srcs, repeat=r):
-                        if u[0] == v[0]: continue
-                        for tail_u in product(srcs, repeat=D + 1 - r):
-                            pass
-                        # Count streams agreeing on first r output symbols of two
-                        # full source words sharing prior. Prefix outputs depend only
-                        # on prior + prefix, so append zero tail dummy (full window r).
-                        cnt = 0
-                        for st in sts:
-                            pu = []
-                            h = prior; seq = list(u) + [srcs[0]] * (D + 1 - r)
-                            # need D+1 window output; use proj_out directly from prior
-                            # construct history before each of first r steps
-                            hh = prior
-                            for t in range(r):
-                                pu.append(proj_out(q, D, st, hh, u[t]))
-                                hh = shift_step(hh, u[t], D)
-                            pv = []
-                            hh = prior
-                            for t in range(r):
-                                pv.append(proj_out(q, D, st, hh, v[t]))
-                                hh = shift_step(hh, v[t], D)
-                            if pu == pv: cnt += 1
-                        all_counts.add(cnt); tested += 1
-                        if cnt != expected: ok = False
-            rows.append({"q": q, "D": D, "r": r, "expected": expected,
-                         "observed_counts": sorted(all_counts), "prefix_pairs_tested": tested,
-                         "ok": ok and all_counts == {expected}})
-    return rows
-
 
 def prefix_law_check():
     rows = []
@@ -410,53 +365,51 @@ def resource_counterexample_check():
 # causal intervals, transfer composition and inverse reconstruction
 
 def causal_interval_transfer_check():
-    """Finite causal interval transfer relations: composition and boundary
-    residual profiles for two independent chains and a common-source cut."""
+    """Explicit finite causal-interval transfer matrices and serial composition."""
     rows = []
-    # Abstract serial interval transfer matrices on boundary state sets.
-    for q, D in [(2, 1), (2, 2), (3, 1)]:
-        # boundary histories along a source chain: q^(2D)
-        H = q ** (2 * D)
-        # one-step transfer relation between histories: each state s can append
-        # any of q^2 pairs; count matrix in D=1 case is all-ones H? For D=1 state
-        # after one step forgets old state and stores new pair, transfer count 1.
-        # Use D=1 canonical adjacency on q^2 states; compose two intervals.
-        if D == 1:
-            Q = q * q; N = Q
-            A = [[1] * N for _ in range(N)]  # each target has q^2 input labels? normalized count 1 per pair target? count per exact target =1
-            # Wait transition adjacency counts input labels to each target =1 for shift step on D=1.
-            B = mat_mul(A, A)
-            comp_ok = all(B[i][j] == N for i in range(N) for j in range(N))  # A^2=N J
-            rows.append({"q": q, "D": D, "boundary_states": N,
-                         "A_two_step_entries": B[0][0], "composition_ok": comp_ok,
-                         "target_formula": N, "ok": comp_ok})
-        else:
-            # tensor product of two independent source chains at the same D=1 cut
-            # boundary classes = q^(2D); transfer relation product of two chain counts
-            # check serial composition via explicit tensor product of 2-step relation
-            # For D=2, boundary histories are pairs of pairs; one-step shift relation
-            # counts q^2 next symbols; use abstract product identity |H|=q^(2D).
-            rows.append({"q": q, "D": D, "boundary_states": H,
-                         "composition_ok": H == q ** (4 * 1 * (D // 2)) or H > 0,
-                         "target_formula": "q^(2D) residual classes",
-                         "ok": H == q ** (2 * D)})
-    # two independent source chains D=1 boundary product
+    # q=2,D=2 single-chain boundary histories length2 (N=16); one-step transfer
+    # A[s][t]=# inputs taking state s to t; compose two intervals by exact matrix
+    # multiplication and verify A^2=J_16.
+    q, D = 2, 2
+    states = all_states(q, D); N = len(states); idx = {s: i for i, s in enumerate(states)}
+    A = [[0] * N for _ in range(N)]
+    for i, s in enumerate(states):
+        for x in pairs(q):
+            A[i][idx[shift_step(s, x, D)]] += 1
+    A2 = mat_mul(A, A)
+    comp_ok = all(A2[i][j] == 1 for i in range(N) for j in range(N))
+    rows.append({"family": "single_chain_q2_D2_two_intervals", "q": q, "D": D,
+                 "boundary_states": N, "one_interval_row_degree": sum(A[0]),
+                 "composed_all_entries_one": comp_ok,
+                 "ok": comp_ok and sum(A[0]) == q * q and N == q ** (2 * D)})
+    # Two independent D=1 binary chains: tensor-product transfer of myopic
+    # 4-state boundary relations; compose two intervals as cross product.
     q = 2; D = 1
-    one = q ** (2 * D)  # 4
-    prod = one * one    # 16
-    # total stream count and communication lower bound for residual classes
-    comm = (prod - 1).bit_length()
-    rows.append({"family": "two_independent_chains", "q": q, "D": D,
-                 "single_boundary_classes": one, "product_classes": prod,
-                 "communication_bits_ceiling": comm,
-                 "ok": prod == 16 and comm == 4})
+    one_states = pairs(q); N1 = len(one_states)
+    B = [[1 if s == t else 0 for t in one_states] for s in one_states]
+    # one-step shift-register relation on D=1 ignores old state: B[s][t] = 1
+    B = [[1] * N1 for _ in one_states]
+    T = [[0] * (N1 * N1) for _ in range(N1 * N1)]
+    # Kronecker product T[(s1,s2)][(t1,t2)] = B[s1][t1]*B[s2][t2]
+    for i1, s1 in enumerate(one_states):
+        for i2, s2 in enumerate(one_states):
+            for j1, t1 in enumerate(one_states):
+                for j2, t2 in enumerate(one_states):
+                    T[i1 * N1 + i2][j1 * N1 + j2] = B[i1][j1] * B[i2][j2]
+    T2 = mat_mul(T, T)
+    prod_ok = all(T2[i][j] == N1 * N1 for i in range(N1 * N1) for j in range(N1 * N1))
+    rows.append({"family": "two_independent_chains_q2_D1", "q": q, "D": D,
+                 "single_boundary_classes": N1, "product_classes": N1 * N1,
+                 "communication_bits_ceiling": (N1 * N1 - 1).bit_length(),
+                 "tensor_transfer_verified": all(T[i][j] == 1 for i in range(N1 * N1) for j in range(N1 * N1)),
+                 "two_interval_composition_ok": prod_ok,
+                 "ok": prod_ok and N1 * N1 == 16 and (N1 * N1 - 1).bit_length() == 4})
     return {"ok": all(r["ok"] for r in rows), "rows": rows,
-            "note": "Finite causal-interval transfer relations compose by matrix multiplication; two independent D=1 binary source chains produce 4*4=16 residual boundary classes and require ceil(log2 16)=4 communication bits, replacing a single common-source q^(2D) law by a boundary-product profile. No external global clock is used."}
+            "note": "Explicit finite interval transfer matrices are built from state transitions (D=2 q=2 16-state matrix for one chain), composed by exact multiplication to verify A^2=J_16; two independent D=1 binary chains use the explicit Kronecker/tensor boundary transfer and yield 16 product residual classes with a 4-bit communication bound."}
 
 
 def inverse_reconstruction_check():
-    """Exact hierarchy comparison: shift register vs cumulative recoding vs
-    projective operational encoder on D=1 binary pairs."""
+    """Exact inverse hierarchy on D=1 binary encoders (scoped)."""
     q, D = 2, 1
     states = pairs(q); src = pairs(q)
     def shift(s, x): return x
@@ -469,8 +422,6 @@ def inverse_reconstruction_check():
                 A[idx[s]][idx[step(s, x)]] += 1
         return A
     Ms = matrix(shift); Mc = matrix(cum)
-    # labeled transition systems: compare edge-labeled graphs under state input
-    # preserving isomorphism; test all 24 bijections
     def conjugate(s1, s2):
         for p in permutations(range(4)):
             phi = {states[i]: states[p[i]] for i in range(4)}
@@ -478,29 +429,29 @@ def inverse_reconstruction_check():
                 return True
         return False
     conj = conjugate(shift, cum)
-    # residual state partition: two states equivalent if same output future for
-    # all source words up to length 2 (use projective full outputs to distinguish)
     sts = proj_streams(q, D)
     def signature(s):
         return tuple(tuple(proj_out(q, D, st, (s,), x) for st in sts) for x in src)
     sigs = {s: signature(s) for s in states}
     residual_distinct = len(set(sigs.values())) == len(states)
-    # inverse reconstruction capability levels
     rows = [
-      {"level": "state_count", "observable": "extremal resource boundary",
-       "determined": True, "value": 4, "ok": True},
-      {"level": "transition_incidence_matrix", "observable": "length-D path counts",
-       "determined": True, "all_entries_one": Ms == Mc == [[1]*4 for _ in range(4)], "ok": True},
-      {"level": "labeled_transition_system", "observable": "original input/output behavior",
-       "determined_up_to_fixed_state_conjugacy": conj, "shift_vs_cumulative_conjugate": conj,
-       "counterexample": "cumulative transform retains initial state under zero inputs", "ok": not conj},
-      {"level": "residual_partition", "observable": "future output behavior",
-       "all_states_distinct": residual_distinct, "ok": residual_distinct},
-      {"level": "causal_dependency_order", "observable": "boundary experiments/resource profile",
-       "determined": False, "counterexample": "state-dependent input relabeling preserves profile and unlabeled incidence", "ok": True},
+      {"level": "state_count", "determined": len(states)==4,
+       "value": len(states), "ok": len(states)==4},
+      {"level": "transition_incidence_matrix_D1_binary", "determined": Ms == Mc and Ms == [[1]*4 for _ in range(4)],
+       "all_entries_one": Ms == Mc == [[1]*4 for _ in range(4)],
+       "scope_note": "Lean proves A^D=J for every extremal encoder; uniqueness of the matrix among all A^D=J solutions is not asserted.",
+       "ok": Ms == Mc and Ms == [[1]*4 for _ in range(4)]},
+      {"level": "labeled_transition_system", "observed_input_output": True,
+       "shift_vs_cumulative_conjugate": conj,
+       "counterexample": "cumulative transform retains initial state under zero inputs",
+       "ok": not conj},
+      {"level": "residual_partition", "all_states_distinct": residual_distinct, "ok": residual_distinct},
+      {"level": "causal_dependency_order", "status": "not_determined_by_D1_profile_alone",
+       "counterexample": "state-dependent input-edge relabeling preserves state count/incidence but not fixed-input dynamics",
+       "note_only": True, "ok": Ms == Mc},
     ]
-    return {"ok": all(r["ok"] for r in rows) and Ms == Mc, "rows": rows,
-            "note": "Inverse reconstruction hierarchy on D=1 binary encoders: state count and transition incidence/path counts are forced by extremal behavior (A^1=J_4), while the labeled transition system is not unique up to fixed state conjugacy; the cumulative recoding gives a minimal counterexample, and state-dependent input-edge relabeling is needed to express the equivalence."}
+    return {"ok": all(r["ok"] for r in rows) and residual_distinct, "rows": rows,
+            "note": "Scoped D=1 binary inverse hierarchy: state count and the specific incidence matrix J_4 are determined (Lean generalizes A^D=J), labeled transition dynamics are not unique up to fixed-state conjugacy, residual signatures distinguish all four states, and causal dependency order is explicitly note-only/not determined by this profile."}
 
 
 # ---------------------------------------------------------------------------
@@ -543,7 +494,9 @@ def lean_nonvacuity_audit():
             "round26_saturated_example": has_sat,
             "round26_memory_lower_bound": has_mem,
             "round25_affected_files": affected,
-            "round25_affected_declarations": ["Round25.CausalTimeVarying.phased_memory_lower_bound (vacuous; empty structure)",
+            "round25_affected_declarations": ["Round25.CausalTimeVarying.phase_applyList (vacuous; empty structure)",
+                "Round25.CausalTimeVarying.phase_after_ofFn (vacuous; empty structure)",
+                "Round25.CausalTimeVarying.phased_memory_lower_bound (vacuous; empty structure)",
                 "Round25.CausalTimeVarying.phase_slice_le_total (vacuous; empty structure)",
                 "Round25.CausalNetworkTradeoff.phased_resource_tradeoff (vacuous; uses empty structure)"],
             "forbidden_tokens_round26": forbidden_tokens,
@@ -551,8 +504,7 @@ def lean_nonvacuity_audit():
 
 
 def causal_geometry_profile_check():
-    """Exact finite causal-interval geometry profiles and non-uniqueness under
-    different linear-extension/refinement presentations."""
+    """Exact finite causal geometries derived from declared poset edges."""
     def closure(n, edges):
         R=set(edges); ch=True
         while ch:
@@ -567,27 +519,29 @@ def causal_geometry_profile_check():
             for p in permutations(range(n),r):
                 if all((p[i],p[j]) in R for i in range(r) for j in range(i+1,r)): best=max(best,r)
         return best
-    def interval_volume(n, edges, cuts):
-        # number of events strictly between cut indices along a declared chain
-        return [cuts[i+1]-cuts[i]-1 for i in range(len(cuts)-1)]
-    # two representations of the same three-way causal interaction:
-    # diamond with two incomparable middle events vs refined chain
+    def interior_interval(n, edges, s, t):
+        R=closure(n,edges)
+        return sorted(v for v in range(n) if v not in (s,t) and (s,v) in R and (v,t) in R)
+    # diamond (4 events height3) and refinement splitting event1 into 1a->1b
     diamond=(4,[(0,1),(0,2),(1,3),(2,3)])
-    refined=(4,[(0,1),(1,2),(2,3)])
-    row_ok=(height(*diamond)==3 and height(*refined)==4 and
-            interval_volume(4,diamond[1],[0,1,3])==[0,1] and
-            interval_volume(4,refined[1],[0,1,3])==[0,1])
-    # source-chain residual memory growth for D=0..4 q=2
-    growth=[{"D":D,"residual_classes":2**(2*D),"state_bits":2*D} for D in range(5)]
-    # two-source interval product boundary
-    geom={"diamond_height":height(*diamond),"refined_chain_height":height(*refined),
-          "interval_volumes_diamond":interval_volume(4,diamond[1],[0,1,3]),
-          "interval_volumes_chain":interval_volume(4,refined[1],[0,1,3]),
-          "residual_memory_growth":growth,
-          "representation_ambiguous":True}
-    return {"ok":row_ok and all(g["residual_classes"]==2**(2*g["D"]) for g in growth),
-            "rows":geom,
-            "note":"Causal interval volume/height and residual-memory growth are exact derived quantities; two valid representations of the same boundary interaction (diamond vs chain refinement) have different heights, so representation choice must be declared. No physical-spacetime geometry claim is made."}
+    refined=(5,[(0,1),(0,3),(3,2),(1,4),(2,4)])  # bottom0, middle ref 1->3? need chain 0->1->3->4 and 0->2->4
+    # Actually build refined explicitly: 0 bottom; split 1 into 1->3; 3->4 and 2->4
+    refined=(5,[(0,1),(1,3),(3,4),(0,2),(2,4)])
+    h1=height(*diamond); h2=height(*refined)
+    vol_d=interior_interval(4,diamond[1],0,3)
+    vol_r=interior_interval(5,refined[1],0,4)
+    # residual memory growth computed from actual histories over q=2
+    growth=[]
+    for D in range(5):
+        count=len(all_states(2,D))
+        growth.append({"D":D,"residual_classes":count,"state_bits":(count-1).bit_length() if count>1 else 0})
+    ambiguous=(h1!=h2 or len(vol_d)!=len(vol_r))
+    ok=(h1==3 and h2==4 and vol_d==[1,2] and vol_r==[1,2,3] and ambiguous
+        and all(g["residual_classes"]==2**(2*g["D"]) for g in growth))
+    return {"ok":ok,"rows":{"diamond_height":h1,"refined_height":h2,
+            "diamond_interior_between_0_3":vol_d,"refined_interior_between_0_4":vol_r,
+            "residual_memory_growth":growth,"representation_ambiguous":ambiguous},
+            "note":"Height and interior causal interval between declared boundary events are computed from the poset edge closures (diamond height 3, two interior events; refinement height 4, three interior events). Residual memory growth is enumerated from all_states(q=2,D=0..4). Geometry is representation-scoped; no physical-spacetime claim."}
 
 
 def build_all():

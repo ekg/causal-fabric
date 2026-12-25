@@ -1,19 +1,20 @@
 {
   "checks": {
     "causal_geometry_profile": {
-      "note": "Causal interval volume/height and residual-memory growth are exact derived quantities; two valid representations of the same boundary interaction (diamond vs chain refinement) have different heights, so representation choice must be declared. No physical-spacetime geometry claim is made.",
+      "note": "Height and interior causal interval between declared boundary events are computed from the poset edge closures (diamond height 3, two interior events; refinement height 4, three interior events). Residual memory growth is enumerated from all_states(q=2,D=0..4). Geometry is representation-scoped; no physical-spacetime claim.",
       "ok": true,
       "rows": {
         "diamond_height": 3,
-        "interval_volumes_chain": [
-          0,
-          1
+        "diamond_interior_between_0_3": [
+          1,
+          2
         ],
-        "interval_volumes_diamond": [
-          0,
-          1
+        "refined_height": 4,
+        "refined_interior_between_0_4": [
+          1,
+          2,
+          3
         ],
-        "refined_chain_height": 4,
         "representation_ambiguous": true,
         "residual_memory_growth": [
           {
@@ -45,43 +46,28 @@
       }
     },
     "causal_interval_transfer": {
-      "note": "Finite causal-interval transfer relations compose by matrix multiplication; two independent D=1 binary source chains produce 4*4=16 residual boundary classes and require ceil(log2 16)=4 communication bits, replacing a single common-source q^(2D) law by a boundary-product profile. No external global clock is used.",
+      "note": "Explicit finite interval transfer matrices are built from state transitions (D=2 q=2 16-state matrix for one chain), composed by exact multiplication to verify A^2=J_16; two independent D=1 binary chains use the explicit Kronecker/tensor boundary transfer and yield 16 product residual classes with a 4-bit communication bound.",
       "ok": true,
       "rows": [
         {
-          "A_two_step_entries": 4,
-          "D": 1,
-          "boundary_states": 4,
-          "composition_ok": true,
-          "ok": true,
-          "q": 2,
-          "target_formula": 4
-        },
-        {
           "D": 2,
           "boundary_states": 16,
-          "composition_ok": true,
+          "composed_all_entries_one": true,
+          "family": "single_chain_q2_D2_two_intervals",
           "ok": true,
-          "q": 2,
-          "target_formula": "q^(2D) residual classes"
-        },
-        {
-          "A_two_step_entries": 9,
-          "D": 1,
-          "boundary_states": 9,
-          "composition_ok": true,
-          "ok": true,
-          "q": 3,
-          "target_formula": 9
+          "one_interval_row_degree": 4,
+          "q": 2
         },
         {
           "D": 1,
           "communication_bits_ceiling": 4,
-          "family": "two_independent_chains",
+          "family": "two_independent_chains_q2_D1",
           "ok": true,
           "product_classes": 16,
           "q": 2,
-          "single_boundary_classes": 4
+          "single_boundary_classes": 4,
+          "tensor_transfer_verified": true,
+          "two_interval_composition_ok": true
         }
       ]
     },
@@ -115,6 +101,7 @@
         },
         {
           "cumulative_synchronizing_up_to_len4": false,
+          "cumulative_translation_action_verified": true,
           "family": "cumulative_D1_binary_recoding",
           "fixed_input_conjugacy_witness": null,
           "ok": true,
@@ -126,43 +113,40 @@
       ]
     },
     "inverse_reconstruction": {
-      "note": "Inverse reconstruction hierarchy on D=1 binary encoders: state count and transition incidence/path counts are forced by extremal behavior (A^1=J_4), while the labeled transition system is not unique up to fixed state conjugacy; the cumulative recoding gives a minimal counterexample, and state-dependent input-edge relabeling is needed to express the equivalence.",
+      "note": "Scoped D=1 binary inverse hierarchy: state count and the specific incidence matrix J_4 are determined (Lean generalizes A^D=J), labeled transition dynamics are not unique up to fixed-state conjugacy, residual signatures distinguish all four states, and causal dependency order is explicitly note-only/not determined by this profile.",
       "ok": true,
       "rows": [
         {
           "determined": true,
           "level": "state_count",
-          "observable": "extremal resource boundary",
           "ok": true,
           "value": 4
         },
         {
           "all_entries_one": true,
           "determined": true,
-          "level": "transition_incidence_matrix",
-          "observable": "length-D path counts",
-          "ok": true
+          "level": "transition_incidence_matrix_D1_binary",
+          "ok": true,
+          "scope_note": "Lean proves A^D=J for every extremal encoder; uniqueness of the matrix among all A^D=J solutions is not asserted."
         },
         {
           "counterexample": "cumulative transform retains initial state under zero inputs",
-          "determined_up_to_fixed_state_conjugacy": false,
           "level": "labeled_transition_system",
-          "observable": "original input/output behavior",
+          "observed_input_output": true,
           "ok": true,
           "shift_vs_cumulative_conjugate": false
         },
         {
           "all_states_distinct": true,
           "level": "residual_partition",
-          "observable": "future output behavior",
           "ok": true
         },
         {
-          "counterexample": "state-dependent input relabeling preserves profile and unlabeled incidence",
-          "determined": false,
+          "counterexample": "state-dependent input-edge relabeling preserves state count/incidence but not fixed-input dynamics",
           "level": "causal_dependency_order",
-          "observable": "boundary experiments/resource profile",
-          "ok": true
+          "note_only": true,
+          "ok": true,
+          "status": "not_determined_by_D1_profile_alone"
         }
       ]
     },
@@ -172,6 +156,8 @@
       "note": "The historical Round25 finite-state phase structure is recorded as impossible; Round26 proves impossibility, supplies an inhabited ReachableSliceEncoder with finite phase slices, an explicit saturated instance and a genuine memory lower bound; Round26 Lean files contain no forbidden proof tokens.",
       "ok": true,
       "round25_affected_declarations": [
+        "Round25.CausalTimeVarying.phase_applyList (vacuous; empty structure)",
+        "Round25.CausalTimeVarying.phase_after_ofFn (vacuous; empty structure)",
         "Round25.CausalTimeVarying.phased_memory_lower_bound (vacuous; empty structure)",
         "Round25.CausalTimeVarying.phase_slice_le_total (vacuous; empty structure)",
         "Round25.CausalNetworkTradeoff.phased_resource_tradeoff (vacuous; uses empty structure)"

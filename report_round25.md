@@ -29,7 +29,7 @@ No priority, physical-spacetime, biological or agency claim is made.
 `REPRO_JOBS=16 bash tools/reproduce.sh --quick` passes with zero failures
 (4,786 pytest tests across 422 files); old Mathlib-free checker 180 probes PASS;
 Round-24 checkers/manifests PASS; Round-25 `check_all`, `verify_manifests`
-(44 hashes) and Lean checker (4 modules, 30 public declarations, 7 statement-token
+(44 hashes) and Lean checker (4 modules, 37 public declarations, 8 statement-token
 correspondences, allowed axioms only) PASS. The separate Round-25 claim ledger
 includes explicit requirement-status rows R25REQ-01..12; all
 Lean metadata and experiment claims are included; root `claims.tsv`

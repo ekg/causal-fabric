@@ -16,3 +16,5 @@ added, network intrinsic duration/distance/simultaneity and scalable k! order
 channel family added, new Shannon 1948 primary web retrieval plus DOI/version
 fields, requirement status matrix R25REQ-01..12, and non-vacuous Cadence
 clock-field/channel checks. Open/qualified rows are retained honestly.
+
+Cadence bridge further extended in wave 5: CausalEvent prefix cuts/frontiers, CausalCommitment contract chain and residual equivalence laws kernel-checked in CausalCadenceOperational, with run/passEvents correspondence and non-vacuous Python cut/residual checks.

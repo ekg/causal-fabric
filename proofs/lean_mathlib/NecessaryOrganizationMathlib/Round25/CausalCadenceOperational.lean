@@ -1,4 +1,6 @@
 import Mathlib
+import NecessaryOrganizationMathlib.CausalOrganization.CausalEvent
+import NecessaryOrganizationMathlib.CausalOrganization.CausalCommitment
 
 /-!
 # Round-25 operational Cadence mirror and finite-event refinement
@@ -209,6 +211,133 @@ theorem run_trace_local_chain_refines (env : Env) (B : Nat) (thetaBase : Int)
       (passEvents env B thetaBase obs k st).length ≤ k :=
   ⟨passEvents_pairwise_strict env B thetaBase obs k st,
    passEvents_length_le env B thetaBase obs k st⟩
+
+
+/-! ## Kernel-checked bridge to CausalEvent cuts/frontiers/residuals and commitment contracts -/
+
+/-- Finite prefix event structure on `Fin n` with strict local pass order. -/
+def chainEventStructure (n : Nat) : CausalEvent.EventStructure where
+  Event := Fin n
+  prec i j := i.val < j.val
+  irrefl := by intro i h; exact Nat.lt_irrefl i.val h
+  trans := by intro a b c h1 h2; exact Nat.lt_trans h1 h2
+
+/-- Downset prefix cut of the chain event structure. -/
+def chainPrefixCut (n m : Nat) (hm : m ≤ n) : CausalEvent.CausalCut (chainEventStructure n) where
+  carrier := {e : Fin n | e.val < m}
+  down_closed := by
+    intro a b hab hb
+    exact Nat.lt_trans hab hb
+
+/-- Maximal frontier of a nonempty prefix cut is the last event of the prefix. -/
+theorem chainPrefixCut_frontier (n m : Nat) (hmpos : 0 < m) (hm : m ≤ n) :
+    CausalEvent.MaximalFrontier (chainEventStructure n) (chainPrefixCut n m hm) =
+      {e : Fin n | e.val = m - 1} := by
+  ext e
+  constructor
+  · intro he
+    have hlt : e.val < m := he.1
+    have hmax := he.2
+    change e.val = m - 1
+    by_contra hne
+    have hle1 : e.val + 1 ≤ m := Nat.succ_le_of_lt hlt
+    have hne_succ : e.val + 1 ≠ m := by
+      intro h
+      apply hne
+      have := congrArg (fun z => z - 1) h
+      simpa using this
+    have hle : e.val + 1 < m := lt_of_le_of_ne hle1 hne_succ
+    have hnext : e.val + 1 < n := lt_of_lt_of_le hle hm
+    let f : Fin n := ⟨e.val + 1, hnext⟩
+    have hprec : (chainEventStructure n).prec e f := by simp [chainEventStructure, f]
+    have hfcut : f ∈ (chainPrefixCut n m hm).carrier := by
+      simp [chainPrefixCut, f]; exact hle
+    exact hmax f hfcut hprec
+  · intro he
+    refine ⟨?_, ?_⟩
+    · change e.val < m
+      rw [he]
+      exact Nat.sub_lt hmpos (by decide)
+    · intro f hf hprec
+      have hf' : f.val < m := hf
+      have hp : e.val < f.val := hprec
+      have he' : e.val = m - 1 := he
+      omega
+
+/-- The actual pass-event list produced by `step`/`run` has length equal to the
+run pass-count increment. -/
+theorem run_events_commitment_contract (env : Env) (B : Nat) (thetaBase : Int)
+    (obs : Nat → PassObs) (k : Nat) (st : RState) :
+    (run env B thetaBase obs k st).1.passCount =
+      st.passCount + (passEvents env B thetaBase obs k st).length ∧
+    (passEvents env B thetaBase obs k st).length ≤ k :=
+  ⟨run_passCount_eq_passEvents env B thetaBase obs k st,
+   passEvents_length_le env B thetaBase obs k st⟩
+
+/-- The pass-event trace induces a CausalEvent event structure with downset
+prefix cuts and maximal frontier antichains. -/
+theorem passEvents_trace_causal_refinement (env : Env) (B : Nat) (thetaBase : Int)
+    (obs : Nat → PassObs) (k : Nat) (st : RState) :
+    let n := (passEvents env B thetaBase obs k st).length
+    (∀ m : Nat, (hm : m ≤ n) → ∃ C : CausalEvent.CausalCut (chainEventStructure n),
+      C = chainPrefixCut n m hm) ∧
+    (∀ m : Nat, (hmpos : 0 < m) → (hm : m ≤ n) →
+      CausalEvent.MaximalFrontier (chainEventStructure n) (chainPrefixCut n m hm) =
+        {e : Fin n | e.val = m - 1}) := by
+  intro n
+  constructor
+  · intro m hm
+    exact ⟨chainPrefixCut n m hm, rfl⟩
+  · intro m hmpos hm
+    exact chainPrefixCut_frontier n m hmpos hm
+
+/-- Fixed observation stream makes the mirrored Cadence `step` a commitment
+contract with strict derived pass advance. -/
+def cadenceContract (env : Env) (B : Nat) (thetaBase : Int)
+    (obs : Nat → PassObs) : CausalCommitment.CommitmentContract where
+  LocalState := RState
+  next := fun s => (step env B thetaBase (obs (s.passCount + 1)) s).1
+  passCount := fun s => s.passCount
+  pass_succ := by
+    intro s
+    exact step_pass_succ env B thetaBase (obs (s.passCount + 1)) s
+
+theorem cadence_contract_commitment_chain (env : Env) (B : Nat) (thetaBase : Int)
+    (obs : Nat → PassObs) (N : Nat) (st : RState) :
+    ∀ i j : Fin (N + 1), i.val < j.val →
+      (cadenceContract env B thetaBase obs).passCount
+        (CausalCommitment.runN (cadenceContract env B thetaBase obs) st i.val) <
+      (cadenceContract env B thetaBase obs).passCount
+        (CausalCommitment.runN (cadenceContract env B thetaBase obs) st j.val) := by
+  intro i j hij
+  exact CausalCommitment.commitment_pass_strict (cadenceContract env B thetaBase obs) st hij
+
+/-- Residual equivalence of the operational Cadence step is the CausalEvent
+transducer residual equivalence for the fixed observation stream. -/
+def cadenceResidualEquiv (env : Env) (B : Nat) (thetaBase : Int)
+    (obs : Nat → PassObs) (s1 s2 : RState) : Prop :=
+  CausalEvent.ResidualEquiv
+    (fun (s : RState) (o : PassObs) => step env B thetaBase o s) s1 s2
+
+theorem cadence_residual_equiv_refl (env : Env) (B : Nat) (thetaBase : Int)
+    (obs : Nat → PassObs) (s : RState) : cadenceResidualEquiv env B thetaBase obs s s :=
+  CausalEvent.residual_equiv_refl
+    (fun (s : RState) (o : PassObs) => step env B thetaBase o s) s
+
+theorem cadence_residual_equiv_symm (env : Env) (B : Nat) (thetaBase : Int)
+    (obs : Nat → PassObs) {s1 s2 : RState}
+    (h : cadenceResidualEquiv env B thetaBase obs s1 s2) :
+    cadenceResidualEquiv env B thetaBase obs s2 s1 :=
+  CausalEvent.residual_equiv_symm
+    (fun (s : RState) (o : PassObs) => step env B thetaBase o s) h
+
+theorem cadence_residual_equiv_trans (env : Env) (B : Nat) (thetaBase : Int)
+    (obs : Nat → PassObs) {s1 s2 s3 : RState}
+    (h12 : cadenceResidualEquiv env B thetaBase obs s1 s2)
+    (h23 : cadenceResidualEquiv env B thetaBase obs s2 s3) :
+    cadenceResidualEquiv env B thetaBase obs s1 s3 :=
+  CausalEvent.residual_equiv_trans
+    (fun (s : RState) (o : PassObs) => step env B thetaBase o s) h12 h23
 
 end CausalCadenceOperational
 end Round25

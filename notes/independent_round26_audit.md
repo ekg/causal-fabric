@@ -133,3 +133,8 @@ fix.
 ### Final P2 cleanup
 
 After this fresh audit, the coordinator refreshed the stale coordinator snapshot counts, clarified the report count label to 35 lane rows plus 4 metadata rows, computed the isomorphism-orbit count in `deep.py` instead of hardcoding it, removed the dead adversarial conditional, and softened the manuscript nilpotency wording.  No mandatory blockers remain; final quick verification and clean pushed tree follow.
+
+
+## Erratum on causal-cut counts (post-final audit correction)
+
+The audit text above preserved a historical interim result reporting 256 downsets and 25 boundary states; that came from a tautological downset test (`j in C` instead of `i in C`) in `deep.py`.  The predicate is corrected to `all(i in C for j in C ...)`; recomputation on the actual 8-event Cadence DAG gives exactly 19 order-ideal downsets and 19 realizable boundary states, with an explicit non-downset witness rejected and frontier-cover checks.  The manuscript, claims, tests and results were updated accordingly; the old audit report is preserved for provenance but its 256/25 figure is superseded.

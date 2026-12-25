@@ -98,3 +98,8 @@ added here) and P2 evidence-quality/wording issues; all were addressed:
 - Dead `prefix_counts_projective` code removed.
 - Re-ran all Round-26 lane builders, checkers, manifests, source validation and
   tests; results updated under the final verification commit.
+
+
+## Erratum on causal-cut counts (post-final audit correction)
+
+The audit text above preserved a historical interim result reporting 256 downsets and 25 boundary states; that came from a tautological downset test (`j in C` instead of `i in C`) in `deep.py`.  The predicate is corrected to `all(i in C for j in C ...)`; recomputation on the actual 8-event Cadence DAG gives exactly 19 order-ideal downsets and 19 realizable boundary states, with an explicit non-downset witness rejected and frontier-cover checks.  The manuscript, claims, tests and results were updated accordingly; the old audit report is preserved for provenance but its 256/25 figure is superseded.

@@ -114,9 +114,11 @@ multiplication are recorded by `causal_interval_transfer` in the Round-26 lab.
 actual Round-25 mirrored Cadence `step`/`run` two-node traces with delivered
 payloads, the induced global causal DAG has 8 events (two local chains and two
 message edges).  It has 40 linear extensions, one commutation trace class under
-adjacent swaps of incomparable events, 256 downsets (all frontier antichains),
-25 distinct local boundary pass-count states, and 40 interval path counts from
-empty to full.  Decomposing the path count at cuts of fixed size 3 reproduces
+adjacent swaps of incomparable events, 19 order-ideal downsets (computed by
+the predecessor-closed cutoff test), 19 realizable boundary pass-count states,
+and 40 interval path counts from empty to full.  Every frontier is checked to
+be an antichain covering its cut, and an explicit non-downset cut {5} is
+rejected.  Decomposing the path count at cuts of fixed size 3 reproduces
 40 exactly; message send-before-receive holds in every extension with causal
 distances `[1,1]`; splitting the first event into a two-event chain preserves
 primitive reachability among original events while increasing poset height

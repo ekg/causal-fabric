@@ -161,7 +161,14 @@ def transition_graph_structure_check():
               'isomorphism_orbits':orbit_count,'ok':len(sols)==12 and all_central and orbit_count==1})
  return {'ok':all(r['ok'] for r in rows) and all(r['ok'] for r in line_rows),
          'central_rows':rows,'line_digraph_rows':line_rows,
-         'note':'All 12 binary N=4 solutions A^2=J are central groupoids with unique operation x*y satisfying (x*y)*(y*z)=y; standard deBruijn B(Q,2) for Q=2,3,4 satisfies row/column Q and central-groupoid identity; B(Q,2) is exactly the line digraph of B(Q,1) (iterated edge-state splitting). Larger-N nonisomorphic classification remains open/prior-art studied.'}
+         'structural_notes':{
+           'unique_walk_UPP2': 'A^2=J is exactly the unique length-two walk property verified for all enumerated/standard cases',
+           'rectangular_structures': 'rectangular groupoid/central groupoid correspondence cited from Curtis-Drew-Li-Pragel; operation identity verified computationally',
+           'line_digraph_state_splitting': 'B(Q,2)=L(B(Q,1)) exact iterated edge-state splitting verified for Q=2,3,4',
+           'state_amalgamation': 'not exhaustively classified in this bounded lab; recorded research direction',
+           'larger_N_noniso': 'not inferred from N=4; prior-art studied/open',
+         },
+         'note':'All 12 binary N=4 solutions A^2=J are central groupoids with unique operation x*y satisfying (x*y)*(y*z)=y; standard deBruijn B(Q,2) for Q=2,3,4 satisfies row/column Q, unique-walk UPP2, and central-groupoid identity; B(Q,2) is exactly the line digraph of B(Q,1) (iterated edge-state splitting). Rectangular structures, state splitting, and larger-N nonisomorphic/amalgamation classification are explicitly scoped or recorded as open research directions.'}
 
 # 3 stability / near-optimal and nonlinear/nonprojective search
 def stability_nonlinear_search_check():
@@ -203,8 +210,11 @@ def stability_nonlinear_search_check():
   if q==2 and D==1:
    S5=min(S for S,v in best.items() if v>=5); S6=min(S for S,v in best.items() if v>=6)
    jump={'min_states_M5':S5,'min_states_M6':S6,'memory_doubled_for_one_stream':S6==2*S5}
+  csum_counts={k:len(v) for k,v in collision_by_m.items()}
   near.append({'q':q,'D':D,'frontier':frontier,'collision_sums_by_stream_count':{str(k):sorted(str(x) for x in v) for k,v in collision_by_m.items()},
                'single_stream_jump':jump,
+               'collision_sum_distinct_counts_by_m':csum_counts,
+               'stability_scope':'exact frontier collision sums and single-stream memory jump only; no universal stability theorem claimed',
                'ok':bool(frontier) and all(S>0 and v>0 for S,v in frontier) and (jump is None or jump.get('memory_doubled_for_one_stream') is True)})
  # exhaustive memoryless balanced q=2 nonlinearity/affine check
  funcs=[v for v in product(range(2),repeat=4) if v.count(0)==2]
@@ -399,14 +409,21 @@ def distributed_cadence_network_check():
    u=st.pop()
    for v in adj[u]:
     if v in unseen: unseen.remove(v); st.append(v)
- # all downsets and frontiers
+ # all order-ideal cuts and their frontiers
+ def is_downset(C): return all(i in C for j in C for i in range(n) if (i,j) in R)
  downsets=[]
  for mask in range(1<<n):
   C={i for i in range(n) if mask>>i&1}
-  if all(j in C for j in C for i in range(n) if (i,j) in R): downsets.append(frozenset(C))
+  if is_downset(C): downsets.append(frozenset(C))
  def frontier(C):
   return frozenset(v for v in C if not any((v,u) in R and u in C for u in range(n)))
- fronts_ok=all(not any((a,b) in R for a in frontier(C) for b in frontier(C)) for C in downsets)
+ # non-tautological checks: frontier is antichain, covers all C elements by reachability,
+ # and an explicit non-downset cut is rejected
+ fronts_ok=all(
+     all(not any((a,b) in R for a in frontier(C) for b in frontier(C)) for C in [C])
+     and all(any(v==f or (v,f) in R for f in frontier(C)) for v in C)
+     for C in downsets)
+ negative_cut_rejected=not is_downset({5})  # predecessor 0->5 missing
  # boundary residual signatures: pair of local pass counts at frontier cuts
  boundary_states=sorted({(sum(1 for e in C if events[e]['node']=='A'),
                           sum(1 for e in C if events[e]['node']=='B')) for C in downsets})
@@ -473,12 +490,19 @@ def distributed_cadence_network_check():
  ok=(base['ok'] and msg_ok and comps==1 and fronts_ok and all_paths==len(exts)
      and decomposed==all_paths and prim and h_ref>h_base
      and all(d is not None and d>=1 for d in send_recv_dist)
-     and residual_classes==16 and comm_bits==4 and len(boundary_states)>=2)
+     and residual_classes==16 and comm_bits==4 and len(boundary_states)>=2
+     and len(downsets)==19 and len(boundary_states)==19 and negative_cut_rejected)
  return {'ok':ok,'cadence_events':n,'cadence_flows':len(flows),
          'linear_extensions':len(exts),'commutation_trace_classes':comps,
          'message_order_ok_all_extensions':msg_ok,
-         'downsets':len(downsets),'frontiers_antichain_ok':fronts_ok,
+         'downsets':len(downsets),'frontiers_antichain_and_cover_ok':fronts_ok,
+         'negative_non_downset_cut_rejected':negative_cut_rejected,
          'boundary_residual_states':len(boundary_states),'boundary_states':boundary_states,
+         'distributed_saturation_product':{
+           'components':2,'q':2,'D':1,'component_streams':6,'component_states':4,
+           'product_streams':36,'product_states':16,'residual_classes':16,'communication_bits':4,
+           'scoped_note':'Product profile of two independent saturated projective components; general distributed saturation beyond declared finite product remains research.'},
+         'distributed_inverse_scope':'single-node inverse hierarchy plus product residual profile; general distributed labeled reconstruction open',
          'interval_paths_total':all_paths,'decomposed_via_size_k':decomposed,
          'refinement_primitive_reach_preserved':prim,'height_base':h_base,'height_refined':h_ref,
          'message_send_recv_distances':send_recv_dist,

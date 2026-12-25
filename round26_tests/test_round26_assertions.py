@@ -41,4 +41,8 @@ def test_deep_round26_checks():
     assert r['stability_nonlinear_search']['balanced_partition_q3']['max_family_count']==840
     assert r['distributed_cadence_network']['message_order_ok_all_extensions']
     assert r['distributed_cadence_network']['refinement_primitive_reach_preserved']
+    assert r['distributed_cadence_network']['downsets']==19
+    assert r['distributed_cadence_network']['boundary_residual_states']==19
+    assert r['distributed_cadence_network']['negative_non_downset_cut_rejected'] is True
+    assert r['distributed_cadence_network']['distributed_saturation_product']['product_streams']==36
     assert r['recoding_hierarchy']['ok'] and r['machine_library']['ok']

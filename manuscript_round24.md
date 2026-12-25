@@ -15,10 +15,21 @@ Local pass counts are derived as positions in local chains
 is a downset; cuts are closed under finite union/intersection, maximal frontiers
 are antichains, and an explicit three-event witness shows crossing boundary
 sources need not be an antichain, so an interface must retain boundary
-traces/edges rather than maximal events alone. A finite deterministic transducer
-defines a bounded residual quotient (`ResidualEquiv`), and event subdivision
-preserves causal reachability among primitive events while changing raw event
-count/height.
+traces/edges rather than maximal events alone; cuts/frontier laws are checked on
+all 572 labelled DAGs on up to four events. We explicitly separate six causal
+relations: potential causal reachability, actual functional dependence (direct
+local-table sensitivity to each declared parent), message transmission, logical
+prerequisite, adjacent observed order in one linear extension, and
+counterfactual influence (total interventional propagation after overriding one
+event's output and recomputing descendants). In the finite witness
+`b=1-a, m=b, r=m xor a, c=a`, event 3 locally depends on both `m` and `a`, but
+an intervention on event 0 cancels at event 3 (`(0,3)` is actual but not
+counterfactual), while `(0,2)` and `(1,3)` are counterfactual but not direct
+actual dependence and `(3,4)` is prerequisite/potential but neither actual nor
+counterfactual; all six relation sets are pairwise distinct. A finite
+deterministic transducer defines a bounded residual quotient (`ResidualEquiv`),
+and event subdivision preserves causal reachability among primitive events
+while changing raw event count/height.
 
 **Admissible realization.** Fix a finite primitive repertoire `U` (labels or
 operations), an emission map `em : U -> List A`, and a finite height bound `N`.

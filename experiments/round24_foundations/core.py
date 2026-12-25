@@ -14,8 +14,9 @@ from typing import Dict, Iterable, List, Sequence, Set, Tuple
 CAPS = {
     "max_refinement_chain": 4,
     "residual_continuation_cap": 3,
-    "dags_on_4_events": 64,
-    "all_labelled_dags_up_to_4": 75,
+    "dags_on_4_events_natural_order": 64,
+    "natural_order_dag_representatives_up_to_4": 75,
+    "all_labelled_dags_up_to_4": 572,
     "relations_distinguished": 6,
 }
 
@@ -81,18 +82,18 @@ def boundary_sources(n: int, direct_edges: Iterable[Tuple[int, int]], cut: froze
 
 
 def cut_checks_exhaustive(max_n: int = 4) -> dict:
-    """Check cut/maximal-frontier/boundary laws on all labelled ordered DAGs up to n=4."""
+    """Check cut/maximal-frontier/boundary laws on all labelled DAGs up to n=4."""
     checked = 0
     failures = []
     boundary_antichain_failures = []
     chain_checks = []
     for n in range(1, max_n + 1):
-        possible = [(i, j) for i in range(n) for j in range(i + 1, n)]
+        possible = [(i, j) for i in range(n) for j in range(n) if i != j]
         for bits in range(1 << len(possible)):
             edges = [possible[k] for k in range(len(possible)) if (bits >> k) & 1]
             val = validate_poset(n, edges)
             if not val["ok"]:
-                failures.append({"n": n, "edges": edges, "reason": "not_poset"})
+                # non-DAG directed subgraphs are skipped; only labelled DAGs are counted
                 continue
             reach = val["reach"]
             cuts = causal_downsets(n, edges)
@@ -176,78 +177,113 @@ def derive_local_pass_counts(events: Sequence[dict], local_successor: Set[Tuple[
 
 
 def relation_distinction_witness() -> dict:
-    """A finite two-node event system separating six causal notions.
+    """Finite two-node event/table system separating six causal notions.
 
-    Events:
-      0 A.local0: produces bit a
-      1 B.local0: outputs f_B(a, b_dummy); declared edge A.local0 -> B.local0,
-        but function ignores a (potential influence without actual dependence)
-      2 B.send: sends message m = B.local0
-      3 A.recv: receives m; local successor of A.local0; output = m xor a
-      4 A.local2: local successor of A.recv; output = a (ignores m counterfactually)
+    Local deterministic functions on the DAG with direct edges
+      0->1, 1->2, 2->3, 0->3, 3->4, 0->4:
+      0: source a = x
+      1: b = 1-a                 (depends on a)
+      2: send m = b              (message output)
+      3: r = m xor a             (locally depends on both m and a)
+      4: c = a                   (locally depends on a, ignores r)
+    Actual functional dependence is direct local table sensitivity of a child
+    to each declared parent.  Counterfactual influence is total interventional
+    propagation: override one event's output and recompute descendants.  The
+    xor at event 3 makes event 0 counterfactually cancel out of event 3 even
+    though event 3's local table depends on a and on m; event 0 still changes
+    event 2 indirectly.  All six relation sets are pairwise distinct.
     """
     events = [
-        {"id": 0, "node": "A", "kind": "transform", "outputs": "a"},
-        {"id": 1, "node": "B", "kind": "transform", "outputs": "b"},
-        {"id": 2, "node": "B", "kind": "send", "outputs": "m"},
-        {"id": 3, "node": "A", "kind": "recv", "outputs": "r"},
-        {"id": 4, "node": "A", "kind": "transform", "outputs": "c"},
+        {"id": 0, "node": "A", "kind": "transform", "outputs": "a=x"},
+        {"id": 1, "node": "B", "kind": "transform", "outputs": "b=1-a"},
+        {"id": 2, "node": "B", "kind": "send", "outputs": "m=b"},
+        {"id": 3, "node": "A", "kind": "recv", "outputs": "r=m xor a"},
+        {"id": 4, "node": "A", "kind": "transform", "outputs": "c=a"},
     ]
-    # declared potential/causal dependency edges (direct)
-    declared_edges = {(0, 1), (1, 2), (2, 3), (3, 4), (0, 3)}
-    # local successor edges (derived from same-node chains; local order is not a clock)
-    local_edges = {(0, 3), (3, 4), (1, 2)}
-    causal_edges = declared_edges | local_edges
-    reach = transitive_closure(len(events), causal_edges)
-    # finite local functions (exact tables over boolean inputs)
-    # event 0 output = input bit x
-    # event 1 output = constant 0 (ignores input x despite declared dependency 0->1)
-    # event 2 sends event-1 output
-    # event 3 receives m and reads local a; output = m xor a
-    # event 4 outputs local a only
-    def out0(x): return x
-    def out1(x): return 0
-    def out3(m, a): return m ^ a
-    def out4(a, m): return a
-    # actual functional dependence by toggle test (with other input fixed)
+    parents = {0: [], 1: [0], 2: [1], 3: [2, 0], 4: [0, 3]}
+    declared_edges = {(u, v) for v in range(5) for u in parents[v]}
+    # direct local tables (exact, all boolean inputs)
+    def table1(a): return 1 - a
+    def table2(b): return b
+    def table3(m, a): return m ^ a
+    def table4(a, r): return a
+    tables = {1: table1, 2: table2, 3: table3, 4: table4}
+    causal_edges = set(declared_edges)
+    reach = transitive_closure(5, causal_edges)
+    # actual functional dependence: exists a parent assignment where toggling u changes v
     actual = set()
-    # event 1 depends on event 0 if out1 differs when input x toggles
-    if out1(0) != out1(1): actual.add((0, 1))
-    if out3(0, 0) != out3(1, 0) or out3(0, 1) != out3(1, 1): actual.add((2, 3))
-    if out3(0, 0) != out3(0, 1) or out3(1, 0) != out3(1, 1): actual.add((0, 3))
-    if out4(0, 0) != out4(0, 1) or out4(1, 0) != out4(1, 1): actual.add((2, 4))
-    if out4(0, 0) != out4(1, 0) or out4(0, 1) != out4(1, 1): actual.add((0, 4))
-    # transmission edges: send->recv only
+    for v in range(1, 5):
+        ps = parents[v]
+        for idx, u in enumerate(ps):
+            other = [p for p in ps if p != u]
+            import itertools
+            dep = False
+            for vals in itertools.product((0, 1), repeat=len(other)):
+                base = dict(zip(other, vals))
+                outs = []
+                for uv in (0, 1):
+                    args = []
+                    for p in ps:
+                        args.append(uv if p == u else base[p])
+                    outs.append(tables[v](*args))
+                if outs[0] != outs[1]:
+                    dep = True
+                    break
+            if dep:
+                actual.add((u, v))
+    # baseline evaluation for source x and counterfactual intervention on one node
+    def evaluate(x, override=None, override_val=None):
+        vals = {}
+        vals[0] = override_val if override == 0 else x
+        vals[1] = table1(vals[0])
+        vals[2] = table2(vals[1])
+        vals[3] = table3(vals[2], vals[0])
+        vals[4] = table4(vals[0], vals[3])
+        if override is not None and override != 0:
+            vals[override] = override_val
+            # recompute descendants in topological order, respecting overridden node
+            vals[1] = table1(vals[0]) if override != 1 else vals[1]
+            vals[2] = table2(vals[1]) if override != 2 else vals[2]
+            vals[3] = table3(vals[2], vals[0]) if override != 3 else vals[3]
+            vals[4] = table4(vals[0], vals[3]) if override != 4 else vals[4]
+        return vals
+    counterfactual = set()
+    for x in (0, 1):
+        base = evaluate(x)
+        for u in range(5):
+            v0 = base[u]
+            changed = evaluate(x, override=u, override_val=1 - v0)
+            for v in range(5):
+                if v != u and changed[v] != base[v]:
+                    counterfactual.add((u, v))
     transmission = {(2, 3)}
-    # logical prerequisite: declared dependency edges
     prerequisite = set(declared_edges)
-    # observed order: a chosen linear extension / trace order (not semantic total clock)
-    linear_extension = [(0, 1), (1, 2), (2, 3), (3, 4)]
-    observed_order = set(linear_extension)
-    # counterfactual influence = actual functional dependence transitively? keep direct
-    counterfactual = set(actual)
+    linear_extension = [0, 1, 2, 3, 4]
+    observed_order = {(linear_extension[i], linear_extension[i + 1]) for i in range(4)}
+    sets = {
+        "potential_causal_reachability": reach,
+        "actual_functional_dependence": actual,
+        "message_transmission": transmission,
+        "logical_prerequisite": prerequisite,
+        "observed_order_adjacent_in_one_extension": observed_order,
+        "counterfactual_influence": counterfactual,
+    }
+    distinct = len({frozenset(v) for v in sets.values()}) == 6
+    ok = (distinct and (0, 1) in prerequisite and (0, 1) not in transmission
+          and (2, 3) in transmission and (2, 3) in actual and (2, 3) in counterfactual
+          and (3, 4) in prerequisite and (3, 4) not in actual and (3, 4) not in counterfactual
+          and (0, 3) in actual and (0, 3) not in counterfactual
+          and (0, 2) in counterfactual and (0, 2) not in actual
+          and observed_order != reach)
     return {
-        "ok": ((0, 1) in prerequisite and (0, 1) not in actual and
-               (2, 3) in transmission and (2, 3) in actual and
-               (3, 4) in causal_edges and (3, 4) in prerequisite and
-               (2, 4) not in causal_edges and (2, 4) not in actual and
-               (3, 4) in observed_order and observed_order != reach),
+        "ok": ok,
         "events": events,
+        "direct_parents": {str(k): v for k, v in parents.items()},
         "causal_reach": sorted([list(e) for e in reach]),
-        "relations": {
-            "potential_causal_reach": sorted([list(e) for e in reach]),
-            "actual_functional_dependence": sorted([list(e) for e in actual]),
-            "transmission": sorted([list(e) for e in transmission]),
-            "logical_prerequisite": sorted([list(e) for e in prerequisite]),
-            "observed_order_one_extension": sorted([list(e) for e in observed_order]),
-            "counterfactual_influence": sorted([list(e) for e in counterfactual]),
-        },
-        "counts": {
-            "potential": len(reach), "actual": len(actual),
-            "transmission": len(transmission), "prerequisite": len(prerequisite),
-            "observed": len(observed_order), "counterfactual": len(counterfactual),
-        },
-        "note": "A declared causal edge (0,1) is potential/prerequisite but not actual because event 1's table is constant in input a; event 3 is actually dependent on message 2; linear extension is a presentation artifact.",
+        "relations": {k: sorted([list(e) for e in v]) for k, v in sets.items()},
+        "counts": {k: len(v) for k, v in sets.items()},
+        "pairwise_distinct_relation_sets": distinct,
+        "note": "Actual functional dependence is direct local-table sensitivity. Counterfactual influence is total interventional propagation after overriding one event output: event 0 changes events 1,2,4 but cancels at event 3 via xor with local a, so (0,3) is actual but not counterfactual while (0,2)/(1,3) are counterfactual but not direct actual; event 4 ignores received r, so (3,4) is prerequisite/potential but neither actual nor counterfactual. Observed order is the adjacent trace order of one linear extension, not the causal partial order.",
     }
 
 

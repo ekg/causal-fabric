@@ -39,53 +39,52 @@
           "edges": [
             [
               0,
-              1
+              2
             ],
             [
-              0,
-              2
+              1,
+              0
             ],
             [
               1,
               2
             ]
           ],
-          "n": 4
+          "n": 3
         },
         {
           "boundary": [
-            0,
-            1
-          ],
-          "cut": [
-            0,
             1,
-            3
+            2
+          ],
+          "cut": [
+            1,
+            2
           ],
           "edges": [
             [
-              0,
-              1
-            ],
-            [
-              0,
-              2
+              1,
+              0
             ],
             [
               1,
               2
+            ],
+            [
+              2,
+              0
             ]
           ],
-          "n": 4
+          "n": 3
         },
         {
           "boundary": [
             0,
-            1
+            2
           ],
           "cut": [
             0,
-            1
+            2
           ],
           "edges": [
             [
@@ -94,23 +93,23 @@
             ],
             [
               0,
-              3
+              2
             ],
             [
-              1,
-              2
+              2,
+              1
             ]
           ],
-          "n": 4
+          "n": 3
         },
         {
           "boundary": [
             0,
-            1
+            2
           ],
           "cut": [
             0,
-            1
+            2
           ],
           "edges": [
             [
@@ -118,25 +117,22 @@
               1
             ],
             [
-              0,
-              2
+              2,
+              0
             ],
             [
-              0,
-              3
-            ],
-            [
-              1,
-              2
+              2,
+              1
             ]
           ],
-          "n": 4
+          "n": 3
         }
       ],
       "caps": {
-        "all_labelled_dags_up_to_4": 75,
-        "dags_on_4_events": 64,
+        "all_labelled_dags_up_to_4": 572,
+        "dags_on_4_events_natural_order": 64,
         "max_refinement_chain": 4,
+        "natural_order_dag_representatives_up_to_4": 75,
         "relations_distinguished": 6,
         "residual_continuation_cap": 3
       },
@@ -146,7 +142,7 @@
         3,
         4
       ],
-      "checked_dags": 75,
+      "checked_dags": 572,
       "failures": [],
       "law_note": "maximal frontier of any downset is an antichain; general causal-cut crossing boundary sources need not be an antichain, so interfaces must record boundary edges/traces rather than only maximal events; on total chains the two coincide.",
       "ok": true
@@ -245,49 +241,71 @@
         ]
       ],
       "counts": {
-        "actual": 3,
-        "counterfactual": 3,
-        "observed": 4,
-        "potential": 10,
-        "prerequisite": 5,
-        "transmission": 1
+        "actual_functional_dependence": 5,
+        "counterfactual_influence": 6,
+        "logical_prerequisite": 6,
+        "message_transmission": 1,
+        "observed_order_adjacent_in_one_extension": 4,
+        "potential_causal_reachability": 10
+      },
+      "direct_parents": {
+        "0": [],
+        "1": [
+          0
+        ],
+        "2": [
+          1
+        ],
+        "3": [
+          2,
+          0
+        ],
+        "4": [
+          0,
+          3
+        ]
       },
       "events": [
         {
           "id": 0,
           "kind": "transform",
           "node": "A",
-          "outputs": "a"
+          "outputs": "a=x"
         },
         {
           "id": 1,
           "kind": "transform",
           "node": "B",
-          "outputs": "b"
+          "outputs": "b=1-a"
         },
         {
           "id": 2,
           "kind": "send",
           "node": "B",
-          "outputs": "m"
+          "outputs": "m=b"
         },
         {
           "id": 3,
           "kind": "recv",
           "node": "A",
-          "outputs": "r"
+          "outputs": "r=m xor a"
         },
         {
           "id": 4,
           "kind": "transform",
           "node": "A",
-          "outputs": "c"
+          "outputs": "c=a"
         }
       ],
-      "note": "A declared causal edge (0,1) is potential/prerequisite but not actual because event 1's table is constant in input a; event 3 is actually dependent on message 2; linear extension is a presentation artifact.",
+      "note": "Actual functional dependence is direct local-table sensitivity. Counterfactual influence is total interventional propagation after overriding one event output: event 0 changes events 1,2,4 but cancels at event 3 via xor with local a, so (0,3) is actual but not counterfactual while (0,2)/(1,3) are counterfactual but not direct actual; event 4 ignores received r, so (3,4) is prerequisite/potential but neither actual nor counterfactual. Observed order is the adjacent trace order of one linear extension, not the causal partial order.",
       "ok": true,
+      "pairwise_distinct_relation_sets": true,
       "relations": {
         "actual_functional_dependence": [
+          [
+            0,
+            1
+          ],
           [
             0,
             3
@@ -295,6 +313,10 @@
           [
             0,
             4
+          ],
+          [
+            1,
+            2
           ],
           [
             2,
@@ -304,11 +326,23 @@
         "counterfactual_influence": [
           [
             0,
-            3
+            1
+          ],
+          [
+            0,
+            2
           ],
           [
             0,
             4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
           ],
           [
             2,
@@ -325,6 +359,10 @@
             3
           ],
           [
+            0,
+            4
+          ],
+          [
             1,
             2
           ],
@@ -337,7 +375,13 @@
             4
           ]
         ],
-        "observed_order_one_extension": [
+        "message_transmission": [
+          [
+            2,
+            3
+          ]
+        ],
+        "observed_order_adjacent_in_one_extension": [
           [
             0,
             1
@@ -355,7 +399,7 @@
             4
           ]
         ],
-        "potential_causal_reach": [
+        "potential_causal_reachability": [
           [
             0,
             1
@@ -395,12 +439,6 @@
           [
             3,
             4
-          ]
-        ],
-        "transmission": [
-          [
-            2,
-            3
           ]
         ]
       }

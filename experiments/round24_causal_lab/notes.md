@@ -36,7 +36,7 @@ The lab now has eight checks: original transducer residuals, memoryless partitio
 C5 collision profile and transfer-matrix decoder, plus an exact finite-field
 projective decoder grid (q=2,3; D=0,1,2; rows q=2 (streams,pairs)=(3,3),(6,15),(12,66), q=3=(4,6),(12,66),(36,630)), graph/higher-order
 checks (C5 chromatic/fractional values and binary k=3 all-source/all-omission
-parity recovery), SAT-style negative-certificate/backtracking checks, and an
+parity recovery), SAT-style negative-certificate/plain-backtracking checks, and an
 explicit realizability-hierarchy check distinguishing finite-window signatures,
 arbitrarily extendible prefixes, infinite causal existence and finite-state
 realizability.  The delay-L residual-state count grows as 2^(L+1) for L=0..3,

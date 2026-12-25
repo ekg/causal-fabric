@@ -74,11 +74,17 @@ events alone. Event subdivision preserves reachability among primitive events
 while changing raw event count/height; hence count is controlled by explicit
 refinement/resource valuations.
 
-We distinguish potential influence (poset reachability), actual functional
-dependence, physical/declared message transmission, logical prerequisite,
-observed order and counterfactual influence. Refinement is an explicitly
-declared order-preserving map between primitive repertoires; unconstrained
-subdivision is not identified with behavior preservation. A finite deterministic
+We explicitly distinguish six causal relations by definitions and an exact
+finite witness: potential causal reachability, actual functional dependence
+(direct local-table sensitivity), message transmission, logical prerequisite,
+adjacent observed order in one linear extension, and counterfactual influence
+(total interventional propagation after overriding an event output). In the
+witness `b=1-a, m=b, r=m xor a, c=a`, event 0 cancels at event 3 so `(0,3)` is
+actual but not counterfactual, while `(0,2)/(1,3)` are counterfactual but not
+direct actual and `(3,4)` is prerequisite/potential but neither actual nor
+counterfactual; all six relation sets are pairwise distinct. Refinement is an
+explicitly declared order-preserving map between primitive repertoires;
+unconstrained subdivision is not identified with behavior preservation. A finite deterministic
 transducer defines a bounded residual quotient; two histories are equivalent
 when all future continuations produce equal observations. Layering by a strict
 rank function recovers synchronous update only as a special foliation, not as a

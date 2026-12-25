@@ -17,7 +17,7 @@ links. There is no `time` field and no primitive global current instant.
   arbitrary multi-node event structures.
 - **Causal cut / frontier**: a cut is a downset of the causal order; its maximal
   frontier consists of maximal events in the cut (an antichain). Exhaustive exact
-  checking covers all 75 labelled DAGs on up to four events in natural order:
+  checking covers all 572 labelled DAGs on up to four events (1+3+25+543):
   cuts are closed downward, closed under finite union/intersection, and their
   complements are upward in causal reachability. A separate exact witness shows
   that the *crossing boundary sources* (events in the cut with a direct edge
@@ -26,12 +26,18 @@ links. There is no `time` field and no primitive global current instant.
   (only consecutive successor edges), maximal frontier and crossing boundary
   sources coincide on every nonempty proper cut; transitive shortcut edges can
   enlarge the crossing boundary without changing the maximal frontier.
-- **Relation distinction**: an explicit finite event system separates (i)
-  potential causal reachability, (ii) actual functional dependence by exact
-  table toggling, (iii) message transmission, (iv) logical prerequisite,
-  (v) observed order in one linear extension, and (vi) counterfactual influence.
-  A declared edge can fail actual dependence when the local table ignores its
-  input; a linear extension is a presentation artifact, not a global clock.
+- **Relation distinction**: an explicit finite event/table witness separates
+  six pairwise-distinct relations: (i) potential causal reachability, (ii)
+  actual functional dependence (direct local-table sensitivity to each parent),
+  (iii) message transmission, (iv) logical prerequisite, (v) adjacent observed
+  order in one linear extension, and (vi) counterfactual influence (total
+  interventional propagation after overriding one event output). The witness
+  uses `b=1-a`, `m=b`, `r=m xor a`, `c=a`: event 3's table depends on both `m`
+  and `a`, yet an intervention on event 0 cancels at event 3, so `(0,3)` is
+  actual but not counterfactual while `(0,2)` and `(1,3)` are counterfactual
+  but not direct actual dependence; event 4 ignores `r`, so `(3,4)` is
+  prerequisite but neither actual nor counterfactual. A linear extension is a
+  presentation artifact, not a global clock.
 - **Residual interface**: a finite transducer gives exact bounded
   Myhill–Nerode residuals; histories with identical residuals form the
   interface quotient. The example has two classes; extension congruence and

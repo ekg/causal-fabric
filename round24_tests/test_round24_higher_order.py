@@ -28,6 +28,7 @@ def test_converse_and_binary_exact_cases():
     assert b["construction_k3_m4"]["k_subsets_checked"] == 24
     assert b["construction_k4_m5"]["k_subsets_checked"] == 120
     assert b["A_6_3_exact"]["A"] == 8 and b["A_6_3_exact"]["ok"]
+    assert b["A_5_3_exact"]["A"] == 4 and b["A_5_3_exact"]["ok"]
 
 def test_f4_bounds_chain_ring_and_smith():
     res = json.loads((LANE / "data" / "results.json").read_text())

@@ -24,7 +24,7 @@ claims = 97; historical `claims.tsv` remains 5,655 rows).
 | round24_causal_lab | residual minimization, partition enumeration, collision profile, transfer matrix, projective decoder grid, graph/higher-order, SAT certificates, realizability hierarchy | 8 / 8 |
 | round24_sources | 18 fetched primary PDF/HTML/local-snapshot records with content-validated quotes/titles and 10-row conservative novelty matrix | 4 / 3 |
 | round24_priority_time | tau_U(F) definition, atomic/decomposed noncollapse, composition/regularization, refinement/memory distinctions | 4 / 4 |
-| round24_adversarial_audit | manifest/root-prefix hygiene, independent recomputations, clock/source scope, source/historical content audit, contract/lab/search audit, Lean/manuscript audit, third/fourth-audit consistency, D-R24-01..07 ledger | 9 / 6 |
+| round24_adversarial_audit | manifest/root-prefix hygiene, independent recomputations, clock/source scope, source/historical content audit, contract/lab/search audit, Lean/manuscript audit, third–fifth-audit consistency, D-R24-01..08 ledger | 10 / 6 |
 
 ## Formal correspondence (pinned Mathlib-backed CausalOrganization)
 

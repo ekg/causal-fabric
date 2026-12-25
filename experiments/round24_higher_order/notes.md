@@ -57,7 +57,7 @@ inverse checks modulo `z^5` verify `C*M=z^k I` for all ten triples, giving
 `5<=M_{2,3}(1)`. The candidate converse gives at most `floor(28/3)=9`, so
 `5<=M_{2,3}(1)<=9` and exactness remains open. The earlier GF(4) two-tick block
 claim is refuted: a memoryless two-tick block with first-tick causality would
-require a binary `(5,8,3)` code, impossible since exact `A_2(5,3)=4`. No
+require a binary `(5,8,3)` code, impossible since exact `A_2(5,3)=4` (computed in `checks.binary_D0_MDS_analysis.A_5_3_exact` by the branch-and-bound distance>=3 clique routine). No
 general `k>=3,D>0` exact law is claimed.
 
 ## Projective chain ring and determinant vs invariant factors

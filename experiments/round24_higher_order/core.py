@@ -147,8 +147,10 @@ def binary_d0_analysis() -> dict:
     c3 = mds_binary_construction(3, 4)
     c4 = mds_binary_construction(4, 5)
     clq = max_clique_binary_distance_ge3(6)
+    clq5 = max_clique_binary_distance_ge3(5)
     # no 16-word binary length-6 min-distance>=3 code, because max clique is 8.
     no6 = clq["A"] < 16 and clq["ok"]
+    no53 = clq5["A"] == 4 and clq5["ok"]
     b3 = higher_order_bound_fraction(2, 3, 0)
     b4 = higher_order_bound_fraction(2, 4, 0)
     floor3 = b3.numerator // b3.denominator
@@ -156,10 +158,11 @@ def binary_d0_analysis() -> dict:
     # k=3,D=0: upper floor=4 and construction m=4 => exact M_{2,3}(0)=4
     # k=4,D=0: upper floor=6, construction m=5, no m=6 (and larger would contain 6 coordinate subset) => exact 5
     return {
-        "ok": c3["ok"] and c4["ok"] and no6 and floor3 == 4 and floor4 == 6,
+        "ok": c3["ok"] and c4["ok"] and no6 and no53 and floor3 == 4 and floor4 == 6,
         "construction_k3_m4": c3,
         "construction_k4_m5": c4,
         "A_6_3_exact": clq,
+        "A_5_3_exact": clq5,
         "candidate_floor_k3_D0": floor3,
         "candidate_floor_k4_D0": floor4,
         "exact_M_2_3_0": 4 if c3["ok"] and floor3 == 4 else None,

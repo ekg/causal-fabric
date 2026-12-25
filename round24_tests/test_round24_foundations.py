@@ -22,16 +22,22 @@ def test_results_manifest_and_checks():
 def test_cuts_frontiers_and_relations():
     res = json.loads((LANE / "data" / "results.json").read_text())
     cut = res["checks"]["causal_cut_frontier_exhaustive"]
-    assert cut["ok"] and cut["checked_dags"] == 75 and cut["failures"] == []
+    assert cut["ok"] and cut["checked_dags"] == 572 and cut["failures"] == []
     assert cut["boundary_sources_not_antichain_witnesses"]
     assert "maximal frontier" in cut["law_note"]
     assert cut["chain_posets_checked"] == [1, 2, 3, 4]
     rel = res["checks"]["relation_distinction_witness"]
     assert rel["ok"]
     r = rel["relations"]
-    assert [0, 1] in r["logical_prerequisite"] and [0, 1] not in r["actual_functional_dependence"]
-    assert [2, 3] in r["transmission"] and [2, 3] in r["actual_functional_dependence"]
-    assert r["observed_order_one_extension"] != r["potential_causal_reach"]
+    assert [0, 1] in r["logical_prerequisite"] and [0, 1] in r["actual_functional_dependence"]
+    assert [0, 1] not in r["message_transmission"]
+    assert [2, 3] in r["message_transmission"] and [2, 3] in r["actual_functional_dependence"]
+    assert r["observed_order_adjacent_in_one_extension"] != r["potential_causal_reachability"]
+    assert rel["pairwise_distinct_relation_sets"]
+    assert r["actual_functional_dependence"] != r["counterfactual_influence"]
+    assert [0, 3] in r["actual_functional_dependence"] and [0, 3] not in r["counterfactual_influence"]
+    assert [0, 2] in r["counterfactual_influence"] and [0, 2] not in r["actual_functional_dependence"]
+    assert len({tuple(map(tuple, v)) for v in r.values()}) == 6
 
 def test_local_pass_residual_refinement_synchronous():
     res = json.loads((LANE / "data" / "results.json").read_text())

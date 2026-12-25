@@ -55,10 +55,22 @@
           "finding": "Fourth audit found LAB-02 smoke counts, LAB-04 wrong transfer-matrix claim, LAB-06 wrong grid counts, priority Python tau contradiction, and stale report/count/disclosure documentation.",
           "id": "D-R24-07",
           "kind": "fourth_post_audit_remediation_resolved",
-          "remediation": "Corrected LAB-02 to 12/15 orthogonal pairs, 8 unordered/48 ordered triples; LAB-04 to M=[[1,z],[z,1+z^2]] and adj=[[1+z^2,z],[z,1]]; LAB-06 to six exact rows (q=2: 3/3,6/15,12/66; q=3:4/6,12/66,36/630); unified priority Python core/results/claims on sentinel 0 with realized flag; updated report counts to 4,773 tests, 78 theorems and actual per-lane check/claim counts; disclosed tools/run_tests_parallel.py as sole modified test-runner tooling; added fourth-audit coherence check and tests.",
+          "remediation": "Corrected LAB-02 to 12/15 orthogonal pairs, 8 unordered/48 ordered triples; LAB-04 to M=[[1,z],[z,1+z^2]] and adj=[[1+z^2,z],[z,1]]; LAB-06 to six exact rows (q=2: 3/3,6/15,12/66; q=3:4/6,12/66,36/630); unified priority Python core/results/claims on sentinel 0 with realized flag; updated report counts to 4,775 tests, 78 theorems and actual per-lane check/claim counts; disclosed tools/run_tests_parallel.py as sole modified test-runner tooling; added fourth-audit coherence check and tests.",
+          "status": "resolved"
+        },
+        {
+          "finding": "Fifth audit found R24FND-03 counterfactual equal to actual functional dependence, R24FND-02 overstated labelled-DAG coverage, LAB-08 symmetry-reduction wording, HOR-08 uncited A_2(5,3) computation, minor stale D-R24-07 count/matrix comment and MM-16 decoder-identity omission.",
+          "id": "D-R24-08",
+          "kind": "fifth_post_audit_remediation_resolved",
+          "remediation": "Replaced foundations witness with genuine local-sensitivity versus interventional-propagation witness (six pairwise-distinct sets, cancellation (0,3) actual-not-counterfactual, indirect (0,2)/(1,3) counterfactual-not-direct), enumerated all 572 labelled DAGs up to 4 events, changed LAB-08 to plain backtracking wording and removed stale matrix comment, added exact A_2(5,3)=4 branch-and-bound computation to binary_D0_MDS_analysis, corrected D-R24-07 to 4,775 tests, added MM-16 decoder identity metadata, updated manuscripts, and added fifth-audit consistency check.",
           "status": "resolved"
         }
       ],
+      "ok": true
+    },
+    "fifth_audit_consistency": {
+      "errors": [],
+      "note": "Checks six pairwise-distinct foundations relations with real cancellation witness and 572-DAG count; LAB-08 plain-backtracking wording/no stale matrix comment; HOR-08 exact A_2(5,3) computation; D-R24-07 4,775 count; MM-16 decoder identities; manuscript relation-distinction definitions.",
       "ok": true
     },
     "fourth_audit_consistency": {
@@ -143,8 +155,8 @@
   "prefix": "R24ADV-",
   "round": 24,
   "summary": {
-    "check_count": 9,
-    "checks_passed": 9,
+    "check_count": 10,
+    "checks_passed": 10,
     "failed_checks": []
   }
 }

@@ -81,8 +81,7 @@ def c5_collision_profile():
             "note":"Exact collision/fiber profile for the scalar C5 code; uniform 4-point fibers."}
 
 def transfer_matrix_lab():
-    # GF(2) transfer matrix M=[[1,z],[z,1+z^2]]; det=1 is a unit; adj=[[1+z^2,z],[z,1]]
-    # M = [[1, z],[z, 1]], det = 1+z^2 = 1 unit; adj=[[1,z],[z,1]]; inverse series mod z^4
+    # GF(2) transfer matrix M=[[1,z],[z,1+z^2]] (det=1 unit); adj=[[1+z^2,z],[z,1]]
     # verify C*M=1 mod z^4 over F2
     def mul(a,b,cap=4):
         out=[0]*min(cap,len(a)+len(b)-1)
@@ -241,7 +240,7 @@ def sat_feasibility_lab():
                 color[v]=1-color[u]; q.append(v)
             elif color[v]==color[u]:
                 conflict=(u,v); break
-    # symmetry-reduced backtracking K3 coloring count/feasible
+    # deterministic plain backtracking K3 coloring count (no symmetry reduction)
     def color_count(n,colors):
         adj2={i:[j for j in range(n) if j!=i] for i in range(n)}; col=[-1]*n; nodes=0
         def dfs(v):

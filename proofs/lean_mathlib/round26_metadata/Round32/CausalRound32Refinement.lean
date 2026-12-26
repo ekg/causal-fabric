@@ -56,9 +56,8 @@ theorem pairwise_projection_not_sufficient :
   intro x0 x1 x2 h01 h02 h12
   cases x0 <;> cases x1 <;> cases x2 <;> simp [pair01, pair02, pair12] at h01 h02 h12
 
-/-- Cutoff arithmetic tightness witness: at `R=3`, the `2^R=8` state budget is
-attained and exceeds `R`; the multiset profile `(8,1)` is realized by the
-committed Round-32 cutoff witness certificate. -/
+/-- Arithmetic witness only: `R=3`, `2^R=8 > R`. The Round-32 cutoff-tightness
+claim is RETRACTED; this theorem is not used as a tightness claim. -/
 theorem cutoff_arithmetic_tight :
     ∃ R n : Nat, R = 3 ∧ n = 2 ^ R ∧ n = 8 ∧ n > R := by
   exact ⟨3, 8, rfl, rfl, rfl, by decide⟩

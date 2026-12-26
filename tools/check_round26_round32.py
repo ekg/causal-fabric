@@ -59,7 +59,7 @@ def check():
  gap=ct.get('complexity_gap',{})
  if not gap.get('ok') or not gap.get('cutoff_2R',{}).get('cutoff_tightness_established') is False or not gap.get('candidate_count_lower_bound',{}).get('verified') or not gap.get('n_le_R',{}).get('feasible_distinct_profile_refuted') or gap.get('n_le_R',{}).get('frontier_claim') is not False: errs.append('complexity_gap')
  cv=ch.get('certificate_verifier',{})
- if not cv.get('ok') or cv.get('rejection_count')!=35 or len(cv.get('rejections',{}))!=35 or not all(cv.get('rejections',{}).values()): errs.append('certificate_verifier')
+ if not cv.get('ok') or cv.get('rejection_count')!=36 or len(cv.get('rejections',{}))!=36 or not all(cv.get('rejections',{}).values()): errs.append('certificate_verifier')
  wd=json.loads(wp.read_text())
  if wd.get('exhaustive_r2_counts')!=ex: errs.append('worker_exhaustive')
  sp=wd.get('independent_spot_check',{})

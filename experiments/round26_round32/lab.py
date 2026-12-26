@@ -143,6 +143,9 @@ def certificate_verifier_check():
     bad = copy.deepcopy(cert3); bad['pair_gc']['0,1']['witness']['support_masks'] = [[0,0],[0,0]]
     ok, _ = verifier.verify_k3_certificate(k3_witness_spec_orig(), k3_witness_parts(), bad, RSpos.orig, RSpos.parts)
     rej['k3_nested_pair_witness'] = bool(not ok)
+    bad = copy.deepcopy(cert3); bad['positive']['network'] = None
+    ok, _ = verifier.verify_k3_certificate(k3_witness_spec_orig(), k3_witness_parts(), bad, RSpos.orig, RSpos.parts)
+    rej['k3_positive_network'] = bool(not ok)
     # cutoff certificate
     c = core.cutoff_tightness_check()
     certc = {'R': c['R'], 'A': c['A'], 'cutoff_per_component': c['cutoff_per_component'],

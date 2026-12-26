@@ -47,6 +47,7 @@ def check():
  if res.get('round')!=33 or res.get('prefix')!='R33LOSS' or res.get('lane')!='round26_round32.round33': errs.append('lane_meta')
  d=res.get('projection_loss_detail',{}); s=d.get('summary',{}); tam=d.get('tamper_tests',{})
  if s.get('counterexample_loss')!=1 or s.get('counterexample_lossless') is not False or s.get('bipartite_relations')!=592 or s.get('k3_relations')!=256 or s.get('memory_ok') is not True: errs.append('core_summary')
+ if s.get('cost_accounting')!={'external_interface_bits_per_step':0,'internal_channel_bits_per_step':0,'output_bits_per_step':0,'state_bits':2,'state_count':8,'synchronization_clock_bits':0,'table_bits':210,'table_entries':56} or s.get('profile_budget_forced') is not True or s.get('intermediate_obstruction_rows')!=6 or s.get('causal_parity_ok') is not True: errs.append('extended_memory_hierarchy')
  pk=s.get('parity_k3',{})
  if pk.get('E_size')!=4 or pk.get('J1_size')!=8 or pk.get('J2_size')!=8 or pk.get('J1_loss')!=4 or pk.get('J2_loss')!=4 or pk.get('r1_decomp') is not False or pk.get('r2_decomp') is not False: errs.append('parity_k3')
  rows=d.get('checks',{}).get('projection_loss',{}).get('bipartite_exhaustive',{}).get('rows',[])
@@ -55,7 +56,7 @@ def check():
  if d.get('checks',{}).get('correlation_memory',{}).get('replicated',{}).get('additional_memory_upper_bound_states_per_component')!=4: errs.append('memory_bound')
  diag=d.get('checks',{}).get('correlation_memory',{}).get('diagonal_family',{}).get('rows',[])
  if len(diag)!=5 or [r['loss_count'] for r in diag]!=[2,6,12,20,30] or not all(r['ok'] for r in diag): errs.append('diagonal_rows')
- if not tam.get('all_rejected') or tam.get('count')!=13: errs.append('tamper_tests')
+ if not tam.get('all_rejected') or tam.get('count')!=16: errs.append('tamper_tests')
  # certificate self consistency / independent verifier
  try:
   sys.path.insert(0,str(ROOT))
@@ -78,7 +79,7 @@ def check():
  if not union.exists() or union.read_bytes()!=(LANE/'claims.tsv').read_bytes(): errs.append('claims_union')
  # sources
  sd=json.loads((ROOT/'sources/round26/round32/round33/source_validation.json').read_text())
- if len(sd.get('records',[]))!=9 or len(sd.get('novelty_matrix',[]))!=6: errs.append('sources_meta')
+ if len(sd.get('records',[]))!=11 or len(sd.get('novelty_matrix',[]))!=8: errs.append('sources_meta')
  # Lean
  lp=ROOT/LEAN
  if not lp.exists(): errs.append('lean_missing')
@@ -122,7 +123,7 @@ def check():
   if not any(p.startswith(a) for a in ALLOWED): errs.append('disallowed_path:'+p)
  root_claims=subprocess.run(['git','show',BASE+':claims.tsv'],cwd=str(ROOT),capture_output=True).stdout
  if root_claims!=(ROOT/'claims.tsv').read_bytes(): errs.append('root_claims_changed')
- det.update({'claims':10,'sources':9,'novelty_rows':6,'diff_paths':len([p for p in paths if '__pycache__' not in p]),'untracked_paths':len([p for p in unt if '__pycache__' not in p])})
+ det.update({'claims':10,'sources':11,'novelty_rows':8,'diff_paths':len([p for p in paths if '__pycache__' not in p]),'untracked_paths':len([p for p in unt if '__pycache__' not in p])})
  return {'overall':'PASS' if not errs else 'FAIL','errors':errs,'details':det}
 if __name__=='__main__':
  ap=argparse.ArgumentParser(); ap.add_argument('--json',action='store_true'); a=ap.parse_args()

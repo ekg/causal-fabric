@@ -81,6 +81,18 @@ def verify_package(pkg):
     if pkg.get('invariants', {}).get('ok') is not True: errs.append('invariant_check')
     if pkg.get('memory', {}).get('ok') is not True: errs.append('memory_check')
     if pkg.get('diagonal_family', {}).get('ok') is not True: errs.append('diagonal_family')
+    # cost-separation / budget / parity / obstruction checks
+    mem = pkg.get('memory', {})
+    delta = mem.get('cost_accounting', {}).get('delta_replicated_minus_correlated', {})
+    if delta.get('state_count') != 8 or delta.get('state_bits') != 2 or delta.get('table_entries') != 56 or delta.get('table_bits') != 210 or delta.get('output_bits_per_step') != 0 or delta.get('external_interface_bits_per_step') != 0 or delta.get('synchronization_clock_bits') != 0:
+        errs.append('cost_accounting_mismatch')
+    pb = pkg.get('profile_budget', {})
+    if not (pb.get('ok') is True and pb.get('correlation_forced_by_this_profile_budget') is True and len(pb.get('feasible', [])) == 1 and pb['feasible'][0].get('profile') == [3, 3] and pb['feasible'][0].get('lossless_layout_count') == 0):
+        errs.append('profile_budget_mismatch')
+    io = pkg.get('intermediate_obstructions', {})
+    if io.get('ok') is not True or len(io.get('rows', [])) < 5: errs.append('intermediate_obstructions_missing')
+    cp = pkg.get('causal_parity_family', {})
+    if cp.get('ok') is not True or len(cp.get('rows', [])) != 3: errs.append('causal_parity_family_missing')
     return not errs, {'errors': errs}
 
 def verify_tamper_set(pkg):
@@ -108,5 +120,11 @@ def verify_tamper_set(pkg):
     bad['hierarchy']['parity_samples'][-1]['levels']['1']['loss_count'] = 0
     ok, _ = verify_package(bad)
     tests.append({'field': 'hierarchy.parity_samples', 'rejected': bool(not ok)})
+    bad = copy.deepcopy(pkg); bad['memory']['cost_accounting']['delta_replicated_minus_correlated']['table_bits'] = 0
+    ok, _ = verify_package(bad); tests.append({'field': 'memory.cost_accounting.table_bits', 'rejected': bool(not ok)})
+    bad = copy.deepcopy(pkg); bad['profile_budget']['correlation_forced_by_this_profile_budget'] = False
+    ok, _ = verify_package(bad); tests.append({'field': 'profile_budget.forced', 'rejected': bool(not ok)})
+    bad = copy.deepcopy(pkg); bad['causal_parity_family']['ok'] = False
+    ok, _ = verify_package(bad); tests.append({'field': 'causal_parity_family.ok', 'rejected': bool(not ok)})
     return {'all_rejected': all(t['rejected'] for t in tests), 'tests': tests,
             'count': len(tests)}

@@ -27,9 +27,12 @@ def build_certificate():
             'counterexample': ce,
             'bipartite_exhaustive': core.exhaustive_bipartite_checks(),
             'hierarchy': hier,
+            'intermediate_obstructions': core.intermediate_obstruction_certificate(),
             'invariants': core.invariant_checks(),
             'memory': core.memory_examples(),
-            'diagonal_family': core.diagonal_family_check()}
+            'profile_budget': core.profile_budget_analysis(),
+            'diagonal_family': core.diagonal_family_check(),
+            'causal_parity_family': core.causal_parity_family_check()}
 
 def run_checks():
     cert = build_certificate()
@@ -48,6 +51,10 @@ def run_checks():
                 'parity_k3': cert['hierarchy']['parity_relation_3'],
                 'diagonal_rows': len(cert['diagonal_family']['rows']),
                 'memory_ok': cert['memory']['ok'],
+                'cost_accounting': cert['memory']['cost_accounting']['delta_replicated_minus_correlated'],
+                'profile_budget_forced': cert['profile_budget']['correlation_forced_by_this_profile_budget'],
+                'intermediate_obstruction_rows': len(cert['intermediate_obstructions']['rows']),
+                'causal_parity_ok': cert['causal_parity_family']['ok'],
             },
             'checks': {
                 'projection_loss': {
@@ -57,14 +64,16 @@ def run_checks():
                     'invariants': cert['invariants'],
                 },
                 'projection_hierarchy': {
-                    'ok': bool(cert['hierarchy']['k3_nesting_ok'] and cert['hierarchy']['parity_ok'] and cert['hierarchy']['parity_relation_3']['r1_decomp'] is False and cert['hierarchy']['parity_relation_3']['r2_decomp'] is False),
+                    'ok': bool(cert['hierarchy']['k3_nesting_ok'] and cert['hierarchy']['parity_ok'] and cert['hierarchy']['parity_relation_3']['r1_decomp'] is False and cert['hierarchy']['parity_relation_3']['r2_decomp'] is False and cert['intermediate_obstructions']['ok']),
                     'k3': {'nesting_ok': cert['hierarchy']['k3_nesting_ok'], 'relations': cert['hierarchy']['k3_relations'], 'parity_relation': cert['hierarchy']['parity_relation_3']},
                     'parity_samples': cert['hierarchy']['parity_samples'],
                 },
                 'correlation_memory': {
-                    'ok': bool(cert['memory']['ok'] and cert['diagonal_family']['ok']),
+                    'ok': bool(cert['memory']['ok'] and cert['diagonal_family']['ok'] and cert['profile_budget']['ok'] and cert['causal_parity_family']['ok']),
                     'replicated': cert['memory'],
                     'diagonal_family': cert['diagonal_family'],
+                    'profile_budget': cert['profile_budget'],
+                    'causal_parity_family': cert['causal_parity_family'],
                 },
                 'certificate_verifier': {
                     'ok': bool(rok and tam['all_rejected']),

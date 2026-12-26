@@ -37,6 +37,42 @@
       }
     ]
   },
+  "causal_parity_family": {
+    "note": "Finite causal networks realize parity fiber E_k with local states 2 each and loss 2^(k-1); profile is nonminimal for constant Q, so scope is causal realization loss, not budget-forced correlation.",
+    "ok": true,
+    "rows": [
+      {
+        "E_size": 4,
+        "action_count": 2,
+        "box_size": 8,
+        "formula_2_pow_k_minus_1": 4,
+        "k": 3,
+        "loss_count": 4,
+        "network_verified": true,
+        "ok": true
+      },
+      {
+        "E_size": 8,
+        "action_count": 3,
+        "box_size": 16,
+        "formula_2_pow_k_minus_1": 8,
+        "k": 4,
+        "loss_count": 8,
+        "network_verified": true,
+        "ok": true
+      },
+      {
+        "E_size": 16,
+        "action_count": 4,
+        "box_size": 32,
+        "formula_2_pow_k_minus_1": 16,
+        "k": 5,
+        "loss_count": 16,
+        "network_verified": true,
+        "ok": true
+      }
+    ]
+  },
   "counterexample": {
     "corner_witness": {
       "edge_left": [
@@ -326,6 +362,243 @@
       }
     ]
   },
+  "intermediate_obstructions": {
+    "ok": true,
+    "rows": [
+      {
+        "instance": "round32_counterexample",
+        "loss_count": 1,
+        "q": "5",
+        "r": 1,
+        "witnesses": [
+          {
+            "r": 1,
+            "tuple": [
+              2,
+              2
+            ],
+            "witnesses_by_projection": {
+              "0": [
+                2,
+                1
+              ],
+              "1": [
+                1,
+                2
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "decomposable_level": 3,
+        "instance": "parity_k3",
+        "loss_count": 4,
+        "q": "0",
+        "r": 1,
+        "sample_witness": {
+          "r": 1,
+          "tuple": [
+            0,
+            0,
+            1
+          ],
+          "witnesses_by_projection": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "1": [
+              0,
+              0,
+              0
+            ],
+            "2": [
+              0,
+              1,
+              1
+            ]
+          }
+        },
+        "witness_count": 4
+      },
+      {
+        "decomposable_level": 3,
+        "instance": "parity_k3",
+        "loss_count": 4,
+        "q": "0",
+        "r": 2,
+        "sample_witness": {
+          "r": 2,
+          "tuple": [
+            0,
+            0,
+            1
+          ],
+          "witnesses_by_projection": {
+            "0,1": [
+              0,
+              0,
+              0
+            ],
+            "0,2": [
+              0,
+              1,
+              1
+            ],
+            "1,2": [
+              1,
+              0,
+              1
+            ]
+          }
+        },
+        "witness_count": 4
+      },
+      {
+        "decomposable_level": 4,
+        "instance": "parity_k4",
+        "loss_count": 8,
+        "q": "0",
+        "r": 1,
+        "sample_witness": {
+          "r": 1,
+          "tuple": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "witnesses_by_projection": {
+            "0": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "1": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "2": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "3": [
+              0,
+              0,
+              1,
+              1
+            ]
+          }
+        },
+        "witness_count": 8
+      },
+      {
+        "decomposable_level": 4,
+        "instance": "parity_k4",
+        "loss_count": 8,
+        "q": "0",
+        "r": 2,
+        "sample_witness": {
+          "r": 2,
+          "tuple": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "witnesses_by_projection": {
+            "0,1": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "0,2": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "0,3": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "1,2": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "1,3": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "2,3": [
+              0,
+              1,
+              0,
+              1
+            ]
+          }
+        },
+        "witness_count": 8
+      },
+      {
+        "decomposable_level": 4,
+        "instance": "parity_k4",
+        "loss_count": 8,
+        "q": "0",
+        "r": 3,
+        "sample_witness": {
+          "r": 3,
+          "tuple": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "witnesses_by_projection": {
+            "0,1,2": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "0,1,3": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "0,2,3": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "1,2,3": [
+              1,
+              0,
+              0,
+              1
+            ]
+          }
+        },
+        "witness_count": 8
+      }
+    ]
+  },
   "invariants": {
     "base": {
       "all_lossless_level1": false,
@@ -354,6 +627,128 @@
   },
   "memory": {
     "additional_memory_upper_bound_states_per_component": 4,
+    "cost_accounting": {
+      "correlated_3_3": {
+        "conventions": {
+          "external_interface_bits_per_step": "ceil(log2(A+1)) action command + output bits",
+          "internal_channel_bits_per_step": "0 for all-shared replicated/all-shared specs; hidden channels not free generally and are declared 0 here only for this accounting convention",
+          "output_bits_per_step": "sum_i ceil(log2(max(2, distinct output values_i)))",
+          "state_bits": "ceil(log2(state_count))",
+          "synchronization_clock_bits": "0: time remains endogenous local action order; no primitive clock/global tick",
+          "table_bits": "sum_i table_entries_i * ceil(log2(n_i+1)) including disabled code",
+          "table_entries": "sum_i n_i * participating_actions_i"
+        },
+        "per_component": [
+          {
+            "component": 0,
+            "output_bits_per_step": 1,
+            "participating_actions": 7,
+            "state_bits": 2,
+            "state_count": 3,
+            "table_bits": 42,
+            "table_entries": 21,
+            "table_entry_code_bits": 2
+          },
+          {
+            "component": 1,
+            "output_bits_per_step": 1,
+            "participating_actions": 7,
+            "state_bits": 2,
+            "state_count": 3,
+            "table_bits": 42,
+            "table_entries": 21,
+            "table_entry_code_bits": 2
+          }
+        ],
+        "profile": [
+          3,
+          3
+        ],
+        "totals": {
+          "external_interface_bits_per_step": 5,
+          "internal_channel_bits_per_step": 0,
+          "output_bits_per_step": 2,
+          "state_bits": 4,
+          "state_count": 6,
+          "synchronization_clock_bits": 0,
+          "table_bits": 84,
+          "table_entries": 42
+        }
+      },
+      "delta_replicated_minus_correlated": {
+        "external_interface_bits_per_step": 0,
+        "internal_channel_bits_per_step": 0,
+        "output_bits_per_step": 0,
+        "state_bits": 2,
+        "state_count": 8,
+        "synchronization_clock_bits": 0,
+        "table_bits": 210,
+        "table_entries": 56
+      },
+      "per_component_delta": [
+        {
+          "output_bits_per_step": 0,
+          "state_bits": 1,
+          "state_count": 4,
+          "table_bits": 105,
+          "table_entries": 28
+        },
+        {
+          "output_bits_per_step": 0,
+          "state_bits": 1,
+          "state_count": 4,
+          "table_bits": 105,
+          "table_entries": 28
+        }
+      ],
+      "replicated_7_7": {
+        "conventions": {
+          "external_interface_bits_per_step": "ceil(log2(A+1)) action command + output bits",
+          "internal_channel_bits_per_step": "0 for all-shared replicated/all-shared specs; hidden channels not free generally and are declared 0 here only for this accounting convention",
+          "output_bits_per_step": "sum_i ceil(log2(max(2, distinct output values_i)))",
+          "state_bits": "ceil(log2(state_count))",
+          "synchronization_clock_bits": "0: time remains endogenous local action order; no primitive clock/global tick",
+          "table_bits": "sum_i table_entries_i * ceil(log2(n_i+1)) including disabled code",
+          "table_entries": "sum_i n_i * participating_actions_i"
+        },
+        "per_component": [
+          {
+            "component": 0,
+            "output_bits_per_step": 1,
+            "participating_actions": 7,
+            "state_bits": 3,
+            "state_count": 7,
+            "table_bits": 147,
+            "table_entries": 49,
+            "table_entry_code_bits": 3
+          },
+          {
+            "component": 1,
+            "output_bits_per_step": 1,
+            "participating_actions": 7,
+            "state_bits": 3,
+            "state_count": 7,
+            "table_bits": 147,
+            "table_entries": 49,
+            "table_entry_code_bits": 3
+          }
+        ],
+        "profile": [
+          7,
+          7
+        ],
+        "totals": {
+          "external_interface_bits_per_step": 5,
+          "internal_channel_bits_per_step": 0,
+          "output_bits_per_step": 2,
+          "state_bits": 6,
+          "state_count": 14,
+          "synchronization_clock_bits": 0,
+          "table_bits": 294,
+          "table_entries": 98
+        }
+      }
+    },
     "counterexample_profile_3_3": {
       "all_lossless_level1": false,
       "total_loss_count": 1,
@@ -372,6 +767,35 @@
     },
     "scope_negative_error": "observation_mismatch",
     "scope_negative_private_action_fails": true
+  },
+  "profile_budget": {
+    "correlation_forced_by_this_profile_budget": true,
+    "criterion": "For a finite declared profile budget P, correlations are forced iff at least one realization exists in P and every feasible layout/witness in P has some non-box fiber (loss>0). This is an exact finite decision criterion given exhaustive layout enumeration; the certificate lists all feasible profiles/layouts and loss counts.",
+    "feasible": [
+      {
+        "feasible_layout_count": 1,
+        "layouts": [
+          {
+            "layout_indices": [
+              0,
+              0
+            ],
+            "loss_count": 1,
+            "lossless": false,
+            "verified": true
+          }
+        ],
+        "lossless_layout_count": 0,
+        "profile": [
+          3,
+          3
+        ]
+      }
+    ],
+    "lower_bound_consequence": "For the certified counterexample, every profile with both components <=3 is infeasible or lossy; a lossless realization therefore requires at least one component with >=4 local states. Replicated (7,7) gives upper bound 7 per component.",
+    "max_profile": 3,
+    "ok": true,
+    "profiles_enumerated": 9
   },
   "schema": "round26_round33_projection_v1"
 }

@@ -86,7 +86,9 @@ def analyze_fiber(E, sizes):
                                     'edge_match_right': [ap, b]})
     loss_count = len(losses)
     box_size = len(J1)
+    decomposable_level = min((int(r) for r, v in levels.items() if v['decomposable']), default=k)
     return {'E_size': len(E), 'box_size': box_size, 'loss_count': loss_count,
+            'decomposable_level': decomposable_level,
             'loss_ratio_of_box': None if box_size == 0 else str(Fraction(loss_count, box_size)),
             'lossless': loss_count == 0,
             'projections': {str(i): sorted([x[0] for x in projection_set(E, (i,))]) for i in range(k)},
@@ -107,6 +109,94 @@ def analyze_instance(sizes, fibers):
             'worst_fiber_loss': worst, 'per_residual': per,
             'decomposable_level_all_fibers': max((r for r in range(1, len(sizes)+1) if all(v['levels'][str(r)]['decomposable'] for v in per.values())), default=0),
             'note': 'Level-1 lossless iff every residual fiber E_q equals its Cartesian box/product closure; level r iff every r-wise projection condition holds.'}
+
+
+def r_loss_witnesses(E, sizes, r):
+    """Exact finite r-obstruction certificate: for every s in J_r \ E, list
+    one witness tuple per r-projecting coordinate subset I."""
+    E = {tuple(s) for s in E}
+    J = r_closure(E, sizes, r)
+    out = []
+    for s in sorted(J - E):
+        inds = list(combinations(range(len(sizes)), r))
+        by_I = {}
+        complete = True
+        for I in inds:
+            target = tuple(s[i] for i in I)
+            wit = next((tuple(t) for t in sorted(E) if tuple(t[i] for i in I) == target), None)
+            if wit is None:
+                complete = False; break
+            by_I[','.join(map(str, I))] = list(wit)
+        if complete:
+            out.append({'tuple': list(s), 'r': r, 'witnesses_by_projection': by_I})
+    return out
+
+def intermediate_obstruction_certificate():
+    rows = []
+    # certified k=2 counterexample: all r-levels and obstruction witnesses
+    sizes, fibers = round32_counterexample_instance(); ana = analyze_instance(sizes, fibers)
+    for q, E in sorted(fibers.items()):
+        for r in range(1, len(sizes)+1):
+            w = r_loss_witnesses(E, sizes, r)
+            if w:
+                rows.append({'instance': 'round32_counterexample', 'q': str(q), 'r': r,
+                             'loss_count': len(w), 'witnesses': w})
+    # parity k=3 and k=4: all r<k obstructions
+    for k in (3, 4):
+        sizes, fibers = parity_instance(k); E = fibers[0]
+        for r in range(1, k):
+            w = r_loss_witnesses(E, sizes, r)
+            rows.append({'instance': f'parity_k{k}', 'q': '0', 'r': r,
+                         'loss_count': len(w), 'witness_count': len(w),
+                         'decomposable_level': analyze_fiber(E, sizes)['decomposable_level'],
+                         'sample_witness': w[0] if w else None})
+    return {'rows': rows, 'ok': bool(rows)}
+
+def ceil_log2(n):
+    b = 0; x = 1
+    while x < n:
+        x <<= 1; b += 1
+    return b
+
+def local_cost_accounting(RS, profile):
+    """Declared separate memory cost vector.
+    Conventions:
+      state_count_i = profile[i]
+      state_bits_i = ceil(log2(state_count_i)) bits to encode a local state
+      table_entries_i = state_count_i * d_i (one next-state/disabled entry per participating action/state)
+      table_bits_i = table_entries_i * ceil(log2(state_count_i+1)) (target code includes disabled code)
+      output_bits_per_step = sum_i ceil(log2(max(2, distinct outputs of comp i)))
+      external_interface_bits_per_step = ceil(log2(A+1)) action command + output_bits
+      synchronization_bits = 0 (endogenous local action order; no clock/global sync field)
+    """
+    k = RS.k; A = RS.A; per = []
+    out_bits = 0
+    for i in range(k):
+        n = int(profile[i]); d = len([a for a in range(A) if i in RS.parts[a]])
+        vals = {RS.outputs[q][i] for q in range(RS.R)}
+        ob = ceil_log2(max(2, len(vals)))
+        out_bits += ob
+        per.append({'component': i, 'state_count': n, 'state_bits': ceil_log2(max(1,n)),
+                    'participating_actions': d, 'table_entries': n * d,
+                    'table_entry_code_bits': ceil_log2(n + 1),
+                    'table_bits': n * d * ceil_log2(n + 1),
+                    'output_bits_per_step': ob})
+    totals = {'state_count': sum(x['state_count'] for x in per),
+              'state_bits': sum(x['state_bits'] for x in per),
+              'table_entries': sum(x['table_entries'] for x in per),
+              'table_bits': sum(x['table_bits'] for x in per),
+              'output_bits_per_step': out_bits,
+              'external_interface_bits_per_step': ceil_log2(A + 1) + out_bits,
+              'internal_channel_bits_per_step': 0,
+              'synchronization_clock_bits': 0}
+    return {'profile': [int(x) for x in profile], 'per_component': per, 'totals': totals,
+            'conventions': {'state_bits': 'ceil(log2(state_count))',
+                            'table_entries': 'sum_i n_i * participating_actions_i',
+                            'table_bits': 'sum_i table_entries_i * ceil(log2(n_i+1)) including disabled code',
+                            'output_bits_per_step': 'sum_i ceil(log2(max(2, distinct output values_i)))',
+                            'external_interface_bits_per_step': 'ceil(log2(A+1)) action command + output bits',
+                            'internal_channel_bits_per_step': '0 for all-shared replicated/all-shared specs; hidden channels not free generally and are declared 0 here only for this accounting convention',
+                            'synchronization_clock_bits': '0: time remains endogenous local action order; no primitive clock/global tick'}}
 
 # ---------------- concrete instances ----------------
 def round32_counterexample_instance():
@@ -302,8 +392,19 @@ def memory_examples():
     from experiments.round26_round30.core import chain_spec
     RS2 = chain_spec(2, 3); N2 = replicated_network(RS2)
     ok2, a2, _ = relation_from_network_verify(RS2, N2, [RS2.R] * RS2.k)
+    cost_corr = local_cost_accounting(RS, (3,3))
+    cost_rep = local_cost_accounting(RS, (RS.R, RS.R))
+    delta = {k: cost_rep['totals'][k] - cost_corr['totals'][k] for k in cost_corr['totals']}
+    per_comp_delta = []
+    for x, y in zip(cost_corr['per_component'], cost_rep['per_component']):
+        per_comp_delta.append({k: y[k] - x[k] for k in ('state_count','state_bits','table_entries','table_bits','output_bits_per_step')})
     return {'ok': bool(a['total_loss_count'] == 1 and not a['all_lossless_level1'] and
-                        okrep and arep['all_lossless_level1'] and okce and not ace['all_lossless_level1'] and ok2 and a2['all_lossless_level1'] and not okneg),
+                        okrep and arep['all_lossless_level1'] and okce and not ace['all_lossless_level1'] and ok2 and a2['all_lossless_level1'] and not okneg and
+                        cost_corr['totals']['state_count']==6 and cost_rep['totals']['state_count']==14 and
+                        delta['state_count']==8 and delta['state_bits']==2 and delta['table_entries']==56 and delta['table_bits']==210),
+            'cost_accounting': {'correlated_3_3': cost_corr, 'replicated_7_7': cost_rep,
+                                'delta_replicated_minus_correlated': delta,
+                                'per_component_delta': per_comp_delta},
             'scope_negative_private_action_fails': bool(not okneg),
             'scope_negative_error': infoneg.get('error'),
             'counterexample_profile_3_3': {'verified': bool(okce), 'total_loss_count': a['total_loss_count'],
@@ -314,3 +415,96 @@ def memory_examples():
             'replicated_chain_L3_profile_R_R': {'verified': bool(ok2), 'all_lossless_level1': a2['all_lossless_level1']},
             'additional_memory_upper_bound_states_per_component': RS.R - 3,
             'note': 'Scope: for finite availability specs whose every action has the full component set as participants and disabled actions stutter, the replicated residual realization (R states/component) realizes Q and is projection-lossless (counterexample spec verified); it gives profile (7,7) vs correlated (3,3), upper bound of 4 extra states/component. It fails for specs with private/proper-subset-participant actions (negative test recorded); general spec memory remains open.'}
+
+def profile_budget_analysis(max_profile=3):
+    """Exact profile-budget correlation-independence criterion check on the
+    certified counterexample: enumerate every profile <= max_profile and every
+    feasible local-layout pair, computing loss for each realizing witness."""
+    from experiments.round26_round30.core import build_context, local_family_options, joint_profile_feasible
+    from experiments.round26_round32.counterexample import counterexample_spec
+    RS = counterexample_spec(); vr = v30.residual_from_spec(RS.orig, RS.parts)
+    feasible = []
+    for p in product(range(1, max_profile+1), repeat=RS.k):
+        base = build_context(RS)
+        opts = [local_family_options(base, i, p[i], distinct_only=True) for i in range(RS.k)]
+        layout_feasible = []
+        for idx in product(*[range(len(o)) for o in opts]):
+            ctx = build_context(RS)
+            for i in range(RS.k):
+                ctx._options[("opt", i, p[i], True)] = [opts[i][idx[i]]]
+            j = joint_profile_feasible(ctx, tuple(p), distinct_only=True)
+            if not j.get('feasible'):
+                continue
+            w = j['witness']
+            ok, info = v30.verify_network_realization(vr, w['network'], expected_profile=list(p))
+            if not ok:
+                continue
+            fibers = {q: set() for q in range(RS.R)}
+            for st, q in info.get('state_to_q', []):
+                fibers[int(q)].add(tuple(int(x) for x in st))
+            ana = analyze_instance(tuple(p), fibers)
+            layout_feasible.append({'layout_indices': list(idx), 'loss_count': ana['total_loss_count'],
+                                    'lossless': ana['all_lossless_level1'], 'verified': True})
+        if layout_feasible:
+            feasible.append({'profile': list(p), 'feasible_layout_count': len(layout_feasible),
+                             'lossless_layout_count': sum(1 for x in layout_feasible if x['lossless']),
+                             'layouts': layout_feasible})
+    any_feasible = bool(feasible)
+    any_lossless = any(x['lossless_layout_count'] > 0 for x in feasible)
+    forced = bool(any_feasible and not any_lossless)
+    return {'ok': bool(forced and len(feasible) == 1 and feasible[0]['profile'] == [3,3]
+                       and feasible[0]['feasible_layout_count'] == 1
+                       and feasible[0]['lossless_layout_count'] == 0
+                       and feasible[0]['layouts'][0]['loss_count'] == 1),
+            'max_profile': max_profile, 'profiles_enumerated': (max_profile**2),
+            'feasible': feasible,
+            'correlation_forced_by_this_profile_budget': forced,
+            'lower_bound_consequence': 'For the certified counterexample, every profile with both components <=3 is infeasible or lossy; a lossless realization therefore requires at least one component with >=4 local states. Replicated (7,7) gives upper bound 7 per component.',
+            'criterion': 'For a finite declared profile budget P, correlations are forced iff at least one realization exists in P and every feasible layout/witness in P has some non-box fiber (loss>0). This is an exact finite decision criterion given exhaustive layout enumeration; the certificate lists all feasible profiles/layouts and loss counts.'}
+
+def causal_parity_family_check(ks=(3,4,5)):
+    """Explicit finite causal network family realizing the even-parity fiber:
+    local states 0/1 per component; actions toggle component 0 and one other
+    coordinate; all actions shared. Q has R=1 constant observation; reachable
+    relation is even parity, box is full cube, loss=2^(k-1). Nonminimal profile
+    (constant Q admits lossless (1,...,1)), so this is an infinite family of
+    causal realizations with unbounded projection loss, not a frontier lower bound."""
+    from experiments.round26_round28.core import spec_from_model, Signature, LocalChoice, Network, network_to_json
+    rows = []
+    for k in ks:
+        A = k - 1
+        parts = tuple(frozenset(range(k)) for _ in range(A))
+        mask = (1 << A) - 1
+        S = spec_from_model(A, 1, 0, [[0] * A], [((0,) * k, mask)])
+        RS = from_availability_spec(k, parts, S)
+        sig = Signature(k, tuple(0 for _ in range(A)), parts)
+        locals_ = []
+        for i in range(k):
+            outs = (0, 0)
+            acts = sig.participating_actions(i)
+            tabs = []
+            for a in acts:
+                idx = a + 1  # action a toggles comp 0 and comp idx
+                row = []
+                for s in (0, 1):
+                    if i == 0 or i == idx:
+                        row.append(1 - s)
+                    else:
+                        row.append(s)
+                tabs.append(tuple(row))
+            locals_.append(LocalChoice(2, outs, tuple(tabs)))
+        N = Network(sig, tuple(locals_))
+        vr = v30.residual_from_spec(RS.orig, RS.parts)
+        oknet, info = v30.verify_network_realization(vr, network_to_json(N), expected_profile=[2]*k)
+        fibers = {q: set() for q in range(RS.R)}
+        if oknet:
+            for st, q in info.get('state_to_q', []):
+                fibers[int(q)].add(tuple(int(x) for x in st))
+        E = fibers.get(0, set())
+        box = box_closure(E, (2,)*k)
+        rows.append({'k': k, 'action_count': A, 'network_verified': bool(oknet),
+                     'E_size': len(E), 'box_size': len(box), 'loss_count': len(box - E),
+                     'formula_2_pow_k_minus_1': 1 << (k-1),
+                     'ok': bool(oknet and len(E) == (1 << (k-1)) and len(box) == (1 << k) and len(box-E) == (1 << (k-1)))})
+    return {'ok': all(r['ok'] for r in rows), 'rows': rows,
+            'note': 'Finite causal networks realize parity fiber E_k with local states 2 each and loss 2^(k-1); profile is nonminimal for constant Q, so scope is causal realization loss, not budget-forced correlation.'}

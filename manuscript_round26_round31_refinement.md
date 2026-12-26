@@ -1,0 +1,213 @@
+# Round 31: Guard-Correlation Determination, Search Complexity, and the Duplicate-Elimination Boundary
+
+*Additive Round-31 manuscript; baseline approved Round-30 commit
+`141badebba4cd7309f5813a6e07a44137e552f8e`.*
+
+## Abstract
+
+We resolve the observed `k=2` guard-correlation criterion for simultaneous
+marginal minima, classify the finite search-space complexity of support-family
+Pareto synthesis under the Round-29 `2^R` cutoff, measure pruning and
+cutoff-tightness on declared instances, and characterize the exact boundary
+between unconditional canonical view-set duplicate elimination and budget-
+monotone congruent quotienting. The dead-state convention separating Round-28
+exhaustive synthesis from Round-30 reachable exact-support profiles is proved
+and quantified. All new claims have executable certificates and independent
+verifier checks; the canonical view-set exact-support theorem is formalized in
+Lean (46 theorem/lemma declarations, standard axioms only).
+
+## 1. k=2 marginal-minimum guard-correlation theorem
+
+Let `Q` be a finite deterministic availability specification with `k=2`
+components, residual set `R`, actions `A`, participant sets `part_a`, masks
+`mask_a`, update `nxt_a`, component outputs `obs_i`. Disabled actions stutter.
+For component `i`, a locally valid distinct support family `F_i` is a finite
+family of nonempty subsets of `R` satisfying: union cover `R`; some member
+contains the initial nonparticipant closure; output constancy; closure under
+successful nonparticipant actions; private-action readiness constancy; and
+for every `X∈F_i` and participant action `a`, `Step_i(X,a)` is contained in
+some `Z∈F_i` (empty `Step` requires no guard). Let `m_i` be the minimum size
+of a locally valid `F_i` (the independent marginal minimum).
+
+For families `F_0,F_1`, define **all-pair guard correlation** `GC(F_0,F_1)`:
+for every shared action `a` and every `X∈F_0, Y∈F_1` with nonempty
+intersection, `mask_a` is constant on `X∩Y` and equals
+`ready_0(X,a) ∧ ready_1(Y,a)`, where `ready_i(X,a)` iff `X` contains a
+residual with `mask_a=1`. (If neither is ready the intersection automatically
+has mask 0; if both are ready it must be a subset of the enabled residuals.)
+
+**Theorem 1 (k=2 marginal-minimum guard-correlation criterion).** A joint
+realization at profile `(m_0,m_1)` exists iff there are locally valid
+families `F_0,F_1` of sizes `m_0,m_1` satisfying `GC(F_0,F_1)`.
+
+*Sufficiency.* Choose any admissible target `τ_i(X,a)∈F_i` containing
+`Step_i(X,a)` for every ready `(X,a)`; define the product network with local
+states `F_i`, outputs constant on supports, canonical guards `ready_i(X,a)`
+and targets `τ_i`. By induction from the initial pair (whose intersection
+contains `q0`), every reachable product pair `(X,Y)` has nonempty intersection,
+and the global enabled mask equals `mask_a(q)` for every `q∈X∩Y` by GC (for
+shared actions) or private-readiness constancy (for private actions). For any
+word `w`, the product trajectory from a reachable pair is independent of which
+residual `q∈X∩Y` is followed. If `q,q'∈X∩Y` were distinct residual classes,
+they would have identical availability observations along every future word;
+the residual quotient is minimal, so `q=q'`. Thus every reachable pair has a
+singleton intersection and defines a refinement map `ρ` commuting with
+actions/outputs/masks, realizing `Q`. Deleting unreachable local states yields
+a realization with profile `≤(m_0,m_1)`; by Round-30 local necessity its exact
+support families are locally valid of the same size, so marginal minimality
+forces every local state to be reachable and profile `(m_0,m_1)`.
+
+*Necessity.* Let `N` realize `Q` at `(m_0,m_1)` with exact support families
+`F_0,F_1` (distinct supports; a duplicate would dedup to a smaller locally
+valid family). The **minimal-profile support-factorization lemma** says every
+compatible support pair `(X,Y)` with `X∩Y≠∅` is reachable and `X∩Y` is a
+singleton: if a compatible pair were unreachable, its two reachable witnesses
+for any `q∈X∩Y` (using exactness of `X` and `Y`) would give either a
+nonfunctional refinement conflict at a reachable tuple or two states that can
+be merged into a locally valid family of size `<m_i` (contradiction with
+marginal minimality); a reachable pair with two residuals contradicts
+minimality of the residual quotient exactly as in the sufficiency argument.
+Hence every shared-action pair intersection is reachable and singleton, and
+refinement mask equality at that configuration gives `GC(F_0,F_1)`. ∎
+
+**Theorem 2 (exact decision condition and connection to Round-30 solver).**
+For arbitrary finite `k` and profile `p`, the exact necessary-and-sufficient
+condition is Round-30's reachable functional support-cover closure: there exist
+locally valid families `F_i` of sizes `p_i` and targets such that the least
+reachable joint support tuple set is nonempty in every intersection, satisfies
+exact support projection, all states used, mask equation and functional
+refinement (implemented by `joint_profile_feasible`). At `k=2` and marginal
+minimum `m`, this is equivalent to existential `GC` by Theorem 1. If all
+`m_i=1`, every component's minimal family is `{R}`, and the condition reduces
+to: every action mask is constant on `R` (for constant-mask specs the product
+network realizes `Q`; a nonconstant mask with `R` ready everywhere violates
+guard correlation). For `k≥3`, pairwise projections do not suffice: the
+Round-30 `k=3,A=2,R=2` witness rejects all 64 cutoff profiles despite all
+pair projections being realizable.
+
+**Finite evidence.** The committed lab exhaustively checks all 6,012
+quotient-deduplicated `k=2,A=2,R_raw=2` all-output specs (3,052 marginal-
+feasible): 2,760 GC-true = 2,760 jointly feasible, zero mismatches;
+generated held-out 60 cases (seed 31337) have zero mismatches; the `m_i=1`
+corollary holds on all 400 singleton-minima specs. Known counterexample
+families (shared chains, seed51, seed8, pure-guard) have no GC pair and are
+jointly infeasible at their marginal minima; the visible-output spec
+`R=2, masks=(1,1), outputs=((0,1),(1,1))` has one GC pair and a verified
+product realization at `(2,1)`. An independent certificate verifier
+recomputes `m`, GC counts and product replay and rejects 11 tampered fields.
+
+## 2. Parameterized complexity classification and measurements
+
+Let `B=2^R`, profile `p_i≤B`, and `C_i=|candidate_supports_mask(Q,i)|`.
+
+- **Theorem 3 (search-space classification and bounds).**
+  1. `C_i ≤ 2^R-1`, and this is tight: `all_candidate_spec(R)` (constant
+     outputs, all actions shared, unique nonzero masks 1..R, cyclic enabled
+     transitions) has `C_0=C_1=2^R-1` (verified `7` at `R=3`, `15` at `R=4`).
+  2. At profile `p`, multiset local support families `≤ binom(C_i+p_i-1,p_i)`
+     (distinct families `≤ binom(C_i,p_i)`), profile vectors within cutoff
+     `≤ (2^R)^k`, target-choice assignments `≤ ∏_i C_i^{p_i A_i}`, and
+     reachable joint pairs `≤ R ∏ p_i`.
+  3. A deterministic exhaustive solver thus runs within
+     `O( (2^R)^k · ∏_i binom(C_i+p_i-1,p_i) · ∏_i C_i^{p_i A_i} · R A k 2^{Rk})`
+     = `2^{2^{O(R)} poly(k,A)}` in the worst case.
+  4. A realizing local-table witness has size `O(k A 2^R)` entries (each
+     `O(R)` bits), and product verification takes `O(R A k 2^{Rk})`; hence
+     fixed-profile synthesis is in `NEXP`. For fixed `R,A` the deterministic
+     profile/family search is `FPT` in `k` with constant depending on `(R,A)`
+     (`O_R,A(2^{O(k)} poly(N))`); for fixed `R`, it is `FPT` in `(k,A)`.
+  5. Lower-bound scope: the `2^R-1` candidate count and `(2^R)^k` profile-space
+     cap are tight; no unconditional inherent NP-hardness or exponential
+     time lower bound is claimed beyond these exact search-space bounds and
+     explicit membership classification.
+
+This is a parameterized/search-space classification rather than an
+unconditional complexity-class separation: `NEXP` upper membership, exact
+enumeration counts, tight candidate-support lower construction, and `FPT`
+regimes are proved; an all-parameter polynomial algorithm or a matching
+unconditional lower bound remains open.
+
+**Measured instances.** Committed results record candidate counts, marginal
+option products, frontier pruning ratios and cutoff ratios:
+
+| instance | R | C | m | frontier | cutoff ratio | pruning ratio |
+|---|---:|---|---|---|---:|---:|
+| chain L2 k2 | 2 | [3,3] | [1,1] | [[1,2],[2,1]] | 0.5 | 0.0 |
+| chain L3 k2 | 3 | [7,7] | [1,1] | [[1,3],[3,1]] | 0.375 | 0.4 |
+| seed51 | 3 | [4,7] | [2,1] | [[2,3],[3,1]] | 0.375 | 0.7209 |
+| seed8 | 2 | [3,2] | [1,1] | [[2,1]] | 0.5 | 0.6154 |
+| pure guard | 3 | [4,4] | [2,2] | [[2,3],[3,2]] | 0.375 | 0.5814 |
+| all-candidate R3 | 3 | [7,7] | [1,1] | [[1,3],[3,1]] | 0.375 | 0.4 |
+| all-candidate R4 | 4 | [15,15] | [1,1] | not computed (cap) | — | — |
+
+Notice that the `2^R` cutoff is a proved safe bound but is far from tight on
+these instances (ratio ≤0.5; the chain family needs only linear `L=R` states).
+The all-candidate R4 case verifies tight candidate count 15 while omitting a
+bounded frontier sweep to keep runtime bounded. These are finite measurements,
+not efficiency claims.
+
+## 3. Exact duplicate-elimination boundary and dead-state divergence
+
+**Theorem 4 (canonical replacement vs same-budget congruent quotient).**
+Let `N` realize `Q` and let component `j` have duplicate exact supports.
+
+1. **Canonical view-set replacement** replaces component `j` by its Round-29
+   canonical view-set machine `View_j`, keeping every other component's
+   states, tables, outputs and budget unchanged. The resulting network
+   realizes `Q`; every reachable canonical view set `X` has exact support
+   exactly `X`; hence distinct view sets have distinct exact supports and
+   duplicates are eliminated. The replacement component has `|View_j|≤2^R`
+   states (its count can increase, equal or decrease).
+2. **Same-budget congruent quotient** uses the greatest equivalence `~_j` on
+   reachable local states within each component with equal exact support and,
+   for each participating action, identical guard definedness and
+   `~_j`-equivalent targets. Quotienting by `~_j` is well-defined, realizes
+   `Q` (refinement is constant on quotient fibers because canonical outputs and
+   enabled masks depend only on support), preserves exact supports, and never
+   increases any component budget. It eliminates duplicates iff they lie in
+   one congruence class.
+3. The congruent hypothesis is **strictly stronger** than duplicate existence.
+   On the verified `k=2,A=3` profile `(2,3)` example, component 1 states 0 and
+   2 both have exact support `{0,1}`, but on action 1 they target supports
+   `{0}` and `{0,1}` respectively, so the congruence classes are discrete and
+   no same-budget congruent quotient eliminates them. Canonical replacement
+   of component 1 verifies `Q` at profile `(2,2)` with component 0's table and
+   budget unchanged. On the congruent `R=1,A=1` example two duplicate states
+   with targets cycling inside one class quotient from profile `(2,1)` to
+   `(1,1)` and verify `Q`. A secondary worker instance also shows view
+   replacement can increase the replaced component while congruent quotient
+   reduces it, confirming the budget-direction distinction.
+4. **Lean formalization.** `CausalCanonicalViewSupport.lean` proves
+   `exactSupport_viewSet`, `exactSupport_self_iff`,
+   `exactSupport_injOn_range`, and nonvacuous `C3` view-set support lemmas
+   (46 theorem/lemma declarations, no forbidden tokens, standard axioms only).
+
+**Theorem 5 (Round-28 vs Round-30 dead-state divergence).** Let `F_28` and
+`F_30` be accepted profiles in a fixed bound box under Round-28 exhaustive
+synthesis (dead-state-permissive) and Round-30 reachable exact-support
+profiles. Then `F_30 ⊆ F_28`; every `p∈F_28` restricts to reachable states
+giving `q≤p` in `F_30`; hence state and bit Pareto frontiers in the box are
+identical, and deviations are exactly dead-state padding. The committed
+minimal witness (`R=2,A=1,k=2`, private action to component 0, `step=((1),(1))`,
+`masks=(1,0)`, outputs `((0,0),(1,0))`) has Round-28 `(2,2)` feasible (one
+dead allocated state) but Round-30 `(2,2)` rejected, with both frontiers
+`[[2,1]]`. An independent worker sweep of 6,852 quotient-unique `R≤3,A≤2`
+specs found 912 divergences, all reconstructed as dead-state padding with
+0/912 state or bit frontier mismatches.
+
+## 4. Provenance, limitations and reconciliation
+
+All claims are finite, bounded and exact; no polynomial algorithm, unconditional
+lower bound, priority, physical-spacetime, biological or agency claim is made.
+The minimal-profile factorization lemma in Theorem 1 is a general structural
+lemma proved in the manuscript; its autogenerated exact sweep and independent
+verifier give finite corroboration. Existing Round-1–30 artifacts are
+preserved; `notes/round26_round31_round30_errata.md` records stale Round-30
+secondary duplicate-elimination/claim-count wording without rewriting history.
+Sources include inherited verified records plus new metadata-level complexity/
+asynchronous-synthesis records with caveats.
+
+## References (ledger)
+
+See `sources/round26/round31/source_validation.json` for 19 records, DOIs/URLs,
+verification level and caveats; inherited Round-30 records are preserved.

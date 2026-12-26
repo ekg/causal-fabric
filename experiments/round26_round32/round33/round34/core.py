@@ -72,6 +72,133 @@ def _relation_from_info(info):
         fib[int(q)].add(tuple(int(x) for x in st))
     return fib
 
+
+def _build_network_and_check(RS, ctx, profile, F0, F1, trans):
+    from experiments.round26_round28.core import Signature, LocalChoice, Network, network_to_json
+    sig = Signature(2, tuple(min(p) for p in RS.parts), tuple(RS.parts))
+    locals_ = []
+    for i, supps in enumerate((F0, F1)):
+        outs = []
+        for X in supps:
+            qs = [q for q in range(RS.R) if (X >> q) & 1]
+            outs.append(RS.outputs[qs[0]][i])
+        acts = sig.participating_actions(i)
+        tabs = []
+        for a in acts:
+            row = []
+            for s, X in enumerate(supps):
+                Y = ctx.step(i, X, a)
+                if Y:
+                    key = (i, s, a)
+                    if key not in trans:
+                        return None, None, {'reason':'missing_transition'}
+                    row.append(trans[key])
+                else:
+                    row.append(-1)
+            tabs.append(tuple(row))
+        locals_.append(LocalChoice(len(supps), tuple(outs), tuple(tabs)))
+    return Network(sig, tuple(locals_)), network_to_json(Network(sig, tuple(locals_))), None
+
+def complete_lossless_search_for(RS, ctx, profile, F0, F1):
+    """Sound and complete lazy-transition search for a fixed filter-passing
+    layout. Enumerates all allowed target choices for every required component
+    state/action key; at terminal closures checks exact supports, functional
+    refinement and every fiber box equality. Returns witness or None."""
+    from collections import deque
+    allowed = {}; ready = {}
+    for i, supps in enumerate((F0, F1)):
+        for s, X in enumerate(supps):
+            for a in range(RS.A):
+                if i not in RS.parts[a]:
+                    continue
+                Y = ctx.step(i, X, a)
+                r = bool(Y)
+                ready[(i, s, a)] = r
+                if r:
+                    al = tuple(t for t, Z in enumerate(supps) if (Y & ~Z) == 0)
+                    if not al:
+                        return None, {'reason': 'no_allowed_target', 'component': i, 'state': s, 'action': a}
+                    allowed[(i, s, a)] = al
+    def analyze(trans):
+        start = (RS.q0, (0, 0))
+        seen = {start}; qmap = {(0, 0): RS.q0}
+        dq = deque([start])
+        while dq:
+            q, st = dq.popleft(); s0, s1 = st
+            if not ((F0[s0] >> q) & 1) or not ((F1[s1] >> q) & 1):
+                return ('fail', {'reason': 'support_containment', 'q': q, 'state': list(st)})
+            for a in range(RS.A):
+                m = RS.en(q, a)
+                r0 = ready.get((0, s0, a), False); r1 = ready.get((1, s1, a), False)
+                if m != (r0 and r1):
+                    return ('fail', {'reason': 'guard_correlation', 'q': q, 'state': list(st), 'action': a})
+                if not m:
+                    continue
+                k0 = (0, s0, a); k1 = (1, s1, a)
+                if k0 not in trans:
+                    return ('branch', (k0, allowed[k0]))
+                if k1 not in trans:
+                    return ('branch', (k1, allowed[k1]))
+                ns = (trans[k0], trans[k1])
+                q2 = RS.step[q][a]
+                if ns in qmap and qmap[ns] != q2:
+                    return ('fail', {'reason': 'nonfunctional_refinement', 'state': list(ns)})
+                if (q2, ns) not in seen:
+                    seen.add((q2, ns)); qmap[ns] = q2; dq.append((q2, ns))
+        # exact support projection
+        for i, supps in enumerate((F0, F1)):
+            for s, X in enumerate(supps):
+                qm = 0
+                for q, st in seen:
+                    if st[i] == s: qm |= 1 << q
+                if qm != X:
+                    return ('fail', {'reason': 'support_not_exact', 'component': i, 'state': s})
+        # lossless box check for each residual fiber
+        byq = {}
+        for q, st in seen:
+            byq.setdefault(q, set()).add(tuple(st))
+        for q, E in byq.items():
+            A = {x[0] for x in E}; B = {x[1] for x in E}
+            box = {(x, y) for x in A for y in B}
+            if E != box:
+                return ('fail', {'reason': 'lossy_fiber', 'q': q,
+                                 'E': sorted(E), 'box': sorted(box)})
+        return ('ok', trans, seen, qmap)
+    attempts = {'branches': 0}
+    def dfs(trans):
+        attempts['branches'] += 1
+        res = analyze(trans)
+        if res[0] == 'ok':
+            return res[1], res[2], res[3], None
+        if res[0] == 'fail':
+            return None, None, None, res[1]
+        _, (key, opts) = res
+        last = None
+        for t in opts:
+            nt = dict(trans); nt[key] = t
+            tr, seen, qmap, fail = dfs(nt)
+            if tr is not None:
+                return tr, seen, qmap, None
+            last = fail
+        return None, None, None, last
+    tr, seen, qmap, fail = dfs({})
+    if tr is None:
+        return None, {'reason': 'exhausted_transition_assignments', 'last_failure': fail, 'branches': attempts['branches']}
+    N, njson, err = _build_network_and_check(RS, ctx, profile, F0, F1, tr)
+    if err:
+        return None, err
+    ok, info = v30.verify_network_realization(v30.residual_from_spec(RS.orig, RS.parts), njson, expected_profile=list(profile))
+    if not ok:
+        return None, {'reason': 'network_verification_failed', 'detail': info}
+    fib = {q: set() for q in range(RS.R)}
+    for st, q in info.get('state_to_q', []): fib[int(q)].add(tuple(int(x) for x in st))
+    ana = analyze_instance(tuple(profile), fib)
+    if not ana['all_lossless_level1']:
+        return None, {'reason': 'built_network_not_lossless'}
+    return {'profile': list(profile), 'network': njson, 'supports': info.get('supports'), 'transitions': {f'{i},{s},{a}': t for (i,s,a), t in sorted(tr.items())},
+            'seen': sorted([list(q) + list(st) for q, st in seen]) if False else len(seen),
+            'branches': attempts['branches'], 'loss_count': 0}, None
+
 def synthesize_profile(profile, lossless=False):
     """Exact profile synthesis. For lossless=True, all layouts are filtered by
     the necessary lossless conditions (enumerated exhaustively over local option
@@ -92,25 +219,17 @@ def synthesize_profile(profile, lossless=False):
         filtered = [(a,b,o0[1],o1[1]) for a,o0 in enumerate(opts[0]) for b,o1 in enumerate(opts[1]) if necessary_lossless_filter(o0[1],o1[1])]
         for a, b, F0, F1 in filtered:
             ctx = build_context(RS)
-            ctx._options[("opt", 0, profile[0], True)] = [opts[0][a]]
-            ctx._options[("opt", 1, profile[1], True)] = [opts[1][b]]
-            j = joint_profile_feasible(ctx, tuple(profile), distinct_only=True)
-            if not j.get('feasible'):
-                continue
-            w = j['witness']
-            ok, info = v30.verify_network_realization(VR, w['network'], expected_profile=list(profile))
-            if not ok:
-                continue
-            ana = analyze_instance(tuple(profile), _relation_from_info(info))
-            if ana['all_lossless_level1']:
+            w, err = complete_lossless_search_for(RS, ctx, tuple(profile), F0, F1)
+            if w is not None:
                 return {'profile': list(profile), 'lossless': True, 'feasible': True,
-                        'layout_indices': [a, b], 'supports': info.get('supports'),
-                        'network': w['network'], 'reachable_configs': len(info.get('state_to_q', [])),
-                        'loss_count': ana['total_loss_count'], 'verified': True,
+                        'layout_indices': [a, b], 'supports': w.get('supports'),
+                        'network': w['network'], 'reachable_configs': w.get('seen'),
+                        'loss_count': w.get('loss_count', 0), 'verified': True,
+                        'branches': w.get('branches'), 'transitions': w.get('transitions'),
                         'local_option_counts': filt['local_option_counts'],
                         'total_layouts': filt['total_layouts'], 'filtered_count': filt['filtered_count'],
                         'filtered_layout_indices': filt['filtered_layout_indices']}
-            candidates.append({'layout_indices':[a,b], 'loss_count':ana['total_loss_count']})
+            candidates.append({'layout_indices':[a,b], 'failure':err})
         return {'profile': list(profile), 'lossless': True, 'feasible': False,
                 'reason': 'all_filtered_layouts_infeasible_or_lossy',
                 'candidates_checked': candidates,
@@ -147,6 +266,33 @@ def exclude_lossless_region():
             'all_small_zero': all(x['option_count']==0 for x in local),
             'ok': all(r['filtered_count']==0 for r in rows) and all(x['option_count']==0 for x in local),
             'note': 'Any lossless realization must pass the necessary filter (initial singleton, pairwise intersection <=1, all-pair GC); zero filtered layouts over all profiles <=(5,5) proves no lossless realization with both budgets <=5. Together with lossless witnesses at (6,3) and (3,6), lossless feasibility is exactly ((b1>=6,b2>=3) or (b1>=3,b2>=6)).'}
+
+
+def complete_search_regression():
+    """Regression for auditor counterexample where first feasible witness on a
+    filter-passing layout is lossy but an alternative lossless transition
+    assignment exists (R=3,A=3 all-shared)."""
+    from experiments.round26_round28.core import spec_from_model
+    from experiments.round26_round29.core import from_availability_spec
+    from experiments.round26_round30.core import build_context, joint_profile_feasible
+    R=3; A=3; parts=(frozenset({0,1}),)*A
+    masks=[7,1,4]; outs=((0,0),(0,1),(1,0)); step=((1,0,2),(0,1,1),(2,2,0))
+    S=spec_from_model(A,R,0,step,[(outs[q],masks[q]) for q in range(R)])
+    RSx=from_availability_spec(2,parts,S); ctx=build_context(RSx)
+    F0=(1,4,3); F1=(1,2,5)
+    filt=necessary_lossless_filter(F0,F1,RSx.q0)
+    w,err=complete_lossless_search_for(RSx,ctx,(3,3),F0,F1)
+    okv=False; info={}
+    if w is not None:
+        okv,info=v30.verify_network_realization(v30.residual_from_spec(RSx.orig,RSx.parts),w['network'],expected_profile=[3,3])
+    return {'ok': bool(filt and w is not None and okv and w.get('loss_count')==0),
+            'spec': {'R':R,'A':A,'parts':[sorted(p) for p in parts],'masks':masks,
+                     'outputs':[list(o) for o in outs],'step':[list(r) for r in step]},
+            'layout': {'F0':list(F0),'F1':list(F1)},
+            'filter_passed':bool(filt),'complete_search_found_lossless':bool(w is not None),
+            'found_branches': (w or {}).get('branches'),'found_seen':(w or {}).get('seen'),
+            'network_verified':bool(okv),'failure':err,
+            'note':'First-witness-only search can miss alternative transition assignments on a filter-passing layout; complete lazy DFS enumerates all allowed local target choices and finds the lossless assignment.'}
 
 def budget_classification(max_sum=14):
     # exact optimal/unrestricted witnesses
@@ -202,7 +348,7 @@ def budget_classification(max_sum=14):
                   'peak_lower_bound_checked_up_to_5':all(r['filtered_count']==0 for r in ex['profiles'] if max(r['profile'])<=5),
                   'total_lower_bound_checked_up_to_8':all(r['filtered_count']==0 for r in ex['profiles'] if sum(r['profile'])<=8),
                   'argument':'Any realization with peak <=7 has total <=14, and any realization with total <=14 lies in the classified region. The verified (7,7) lossless realization attains peak 7 and total 14, so both scalar optima are <=7/<=14; exhaustive exclusion of all lossless profiles with max<=5 (peak lower gap) and all with sum<=8 (total lower gap) plus witnesses (6,3)/(3,6) closes peak=6,total=9. Lossless filter-zero exclusion covers all profiles with both components<=5; unrestricted lower bound n>=3 comes from zero local options n<=2.'}
-    return {'ok': bool(w_u['feasible'] and w_l63['feasible'] and w_l36['feasible'] and w_l77['feasible'] and ex['ok'] and okr and
+    return {'ok': bool(w_u['feasible'] and w_l63['feasible'] and w_l36['feasible'] and w_l77['feasible'] and ex['ok'] and okr and complete_search_regression()['ok'] and
                         all(r['unrestricted_feasible']==(r['budget'][0]>=3 and r['budget'][1]>=3) for r in rows) and
                         all(r['lossless_feasible']==((r['budget'][0]>=6 and r['budget'][1]>=3) or (r['budget'][0]>=3 and r['budget'][1]>=6)) for r in rows)),
             'max_sum':max_sum,'budget_rows':rows,'budget_row_count':len(rows),
@@ -214,5 +360,6 @@ def budget_classification(max_sum=14):
                                                 'peak_ratio':f'{l_peak}/{u_peak}','total_ratio':f'{l_total}/{u_total}'},
             'excluded_lossless_certificate':ex,
             'separated_cost_reports':cost_profiles,
+            'complete_search_regression': complete_search_regression(),
             'region_sufficiency_proof':region_proof,
             'scope_note':'All budgets interpreted as componentwise upper bounds; private/proper-subset-action specs are outside the all-shared operational theorem (Round33 negative test retained). No unrestricted Pareto frontier beyond the stated exact budget criterion is claimed.'}

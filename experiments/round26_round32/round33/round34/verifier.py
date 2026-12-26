@@ -148,6 +148,9 @@ def verify_package(pkg):
     for key,p in [('unrestricted_3_3',(3,3)),('lossless_6_3',(6,3)),('lossless_3_6',(3,6)),('replicated_7_7',(7,7))]:
         _,tot=independent_cost(RS,p)
         if costs.get(key,{}).get('totals')!=tot: errs.append('cost_'+key)
+    reg=pkg.get('complete_search_regression',{})
+    if not (reg.get('ok') is True and reg.get('filter_passed') is True and reg.get('complete_search_found_lossless') is True and reg.get('network_verified') is True and reg.get('found_seen')==6):
+        errs.append('complete_search_regression')
     return not errs, {'errors':errs}
 
 def verify_tamper_set(pkg):

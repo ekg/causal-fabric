@@ -6,3 +6,5 @@
 
 
 Independent adversarial reviewer `notes/round26_round32_round33_round34_adversarial_worker.md` verdict OK with P2 hardening; all P2 fixes applied: checker checks Lean statement tokens, verifier checks witness profile <= budget and excluded profiles exactly {3,4,5}^2, q0 read from RS, replicated actual_lossless derived, tamper suite extended to 14 fields.
+
+- Auditor first-witness completeness counterexample fixed by complete lazy transition DFS; regression R=3,A=3 passes necessary filter, searches 28 branches, finds lossless 6-config witness. Final independent adversarial report persisted at notes/round26_round32_round33_round34_adversarial_worker_final.md.

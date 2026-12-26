@@ -12,6 +12,7 @@ def test_round34_classification():
  assert c['unrestricted']['componentwise_minimal_budgets']==[[3,3]] and c['lossless']['componentwise_minimal_budgets']==[[6,3],[3,6]]
  assert c['unrestricted']['min_peak']==3 and c['unrestricted']['min_total']==6 and c['lossless']['min_peak']==6 and c['lossless']['min_total']==9
  assert c['correlation_elimination_premium']['peak_states']==3 and c['correlation_elimination_premium']['total_states']==3
+ assert c['complete_search_regression']['ok'] and c['complete_search_regression']['found_seen']==6 and c['complete_search_regression']['found_branches']==28
  assert c['excluded_lossless_certificate']['ok'] and len(c['excluded_lossless_certificate']['profiles'])==9
  assert c['lossless']['witness_6_3']['loss_count']==0 and c['lossless']['witness_3_6']['loss_count']==0 and c['lossless']['witness_7_7']['verified']
  t=r['checks']['certificate_verifier']['tamper_tests']; assert t['all_rejected'] and t['count']==14

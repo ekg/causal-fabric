@@ -42,6 +42,7 @@ def check():
  if cert.get('unrestricted',{}).get('componentwise_minimal_budgets')!=[[3,3]] or cert.get('lossless',{}).get('componentwise_minimal_budgets')!=[[6,3],[3,6]]: errs.append('min_budgets')
  if [cert['unrestricted'].get('min_peak'),cert['unrestricted'].get('min_total'),cert['lossless'].get('min_peak'),cert['lossless'].get('min_total')]!=[3,6,6,9]: errs.append('scalar_optima')
  if cert.get('correlation_elimination_premium',{}).get('peak_states')!=3 or cert.get('correlation_elimination_premium',{}).get('total_states')!=3: errs.append('premium')
+ if cert.get('complete_search_regression',{}).get('ok') is not True or cert.get('complete_search_regression',{}).get('found_branches')!=28 or cert.get('complete_search_regression',{}).get('found_seen')!=6: errs.append('complete_search_regression')
  ex=cert.get('excluded_lossless_certificate',{})
  if ex.get('ok') is not True or len(ex.get('profiles',[]))!=9 or any(r.get('filtered_count')!=0 for r in ex.get('profiles',[])): errs.append('excluded_profiles')
  exp_net={'unrestricted_3_3':(6,4,42,84),'lossless_6_3':(9,5,63,168),'lossless_3_6':(9,5,63,168),'replicated_7_7':(14,6,98,294)}

@@ -178,7 +178,13 @@ def n_gt_R_feasible_spec():
     return from_availability_spec(2, (frozenset({0, 1}), frozenset({0, 1})), S)
 
 def complexity_gap_check():
-    """Re-evaluated cutoff/universal-bound checks after external audit.
+    """Re-evaluated cutoff/universal-bound checks after external audit plus an
+    explicit enumeration lower bound: on all_candidate_spec(R), every proper
+    nonempty subset X yields a valid size-2 local family {R, X} (initial R,
+    target closure trivial inside R), hence at least 2^R-2 valid size-2
+    layouts on top of the 2^R-1 candidate supports.  This is a provable
+    worst-case lower bound on explicit support-family enumeration/search space
+    (not a complexity-class hardness claim).
 
     - 2^R cutoff is *not* attained as a tight marginal/Pareto bound: duplicate
       supports cannot be essential for local-family validity (dedup preserves
@@ -208,8 +214,17 @@ def complexity_gap_check():
     net_ok = False
     if okn:
         net_ok = bool(v30.verify_network_realization(vr, jn['witness']['network'], expected_profile=[2, 3])[0])
+    # explicit lower bound verification for all_candidate_spec(R), R=3/4
+    lb_rows = {}
+    for R in (3, 4):
+        RS = c31.all_candidate_spec(R); ctxx = build_context(RS)
+        o2 = [len(local_family_options(ctxx, i, 2, distinct_only=True)) for i in range(2)]
+        lb = (1 << R) - 2
+        lb_rows[str(R)] = {'valid_size2_options': o2, 'constructed_lower_bound_2R_minus_2': lb,
+                           'ok': bool(all(x >= lb for x in o2))}
+        tight = tight and all(x >= lb for x in o2)
     return {
-        'ok': bool(c_m.get('feasible') and c_d.get('feasible') and tight and okn and n_gt and net_ok),
+        'ok': bool(c_m.get('feasible') and c_d.get('feasible') and tight and okn and n_gt and net_ok and all(v['ok'] for v in lb_rows.values())),
         'cutoff_2R': {
             'multiset_profile_8_1_feasible': bool(c_m.get('feasible')),
             'distinct_profile_3_1_feasible': bool(c_d.get('feasible')),
@@ -220,6 +235,10 @@ def complexity_gap_check():
             'all_candidate_R3': cand_counts['3'], 'all_candidate_R4': cand_counts['4'],
             'expected_2R_minus_1': True, 'verified': bool(tight),
             'note': '2^R-1 nonempty candidate supports are attained by all_candidate_spec; duplicate local supports are removable for local-family validity, so minimal state count is <= 2^R-1 and 2^R is not a tight minimal-profile bound.'
+        },
+        'explicit_enumeration_lower_bound': {
+            'rows': lb_rows,
+            'argument': 'all_candidate_spec(R) has 2^R-1 candidate supports; every proper nonempty X gives valid size-2 family {R,X}, so >=2^R-2 valid size-2 layouts and worst-case explicit enumeration cost is Omega(2^R) (not a complexity-class hardness claim).',
         },
         'n_le_R': {
             'feasible_distinct_profile_refuted': bool(okn and 3 > RSn.R),

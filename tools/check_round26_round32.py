@@ -57,7 +57,7 @@ def check():
  if cert.get('cutoff_attained') is not False or cert.get('cutoff_tightness_established') is not False or cert.get('dominated_by_distinct') is not True or cert.get('n_le_R_refuted_multiset') is not False or cert.get('n_le_R_refuted_distinct') is not False: errs.append('cutoff_flags')
  if cert.get('multiset_reachable_count')!=8 or cert.get('distinct_reachable')!=3 or cert.get('candidate_counts')!=[4,3]: errs.append('cutoff_counts')
  gap=ct.get('complexity_gap',{})
- if not gap.get('ok') or not gap.get('cutoff_2R',{}).get('cutoff_tightness_established') is False or not gap.get('candidate_count_lower_bound',{}).get('verified') or not gap.get('n_le_R',{}).get('feasible_distinct_profile_refuted') or gap.get('n_le_R',{}).get('frontier_claim') is not False: errs.append('complexity_gap')
+ if not gap.get('ok') or not gap.get('cutoff_2R',{}).get('cutoff_tightness_established') is False or not gap.get('candidate_count_lower_bound',{}).get('verified') or not all(gap.get('explicit_enumeration_lower_bound',{}).get('rows',{}).get(r,{}).get('ok') for r in ('3','4')) or not gap.get('n_le_R',{}).get('feasible_distinct_profile_refuted') or gap.get('n_le_R',{}).get('frontier_claim') is not False: errs.append('complexity_gap')
  cv=ch.get('certificate_verifier',{})
  if not cv.get('ok') or cv.get('rejection_count')!=36 or len(cv.get('rejections',{}))!=36 or not all(cv.get('rejections',{}).values()): errs.append('certificate_verifier')
  wd=json.loads(wp.read_text())

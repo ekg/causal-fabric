@@ -20,3 +20,7 @@ Changed files: none in `/home/erikg/causal-fabric`; temporary scripts written un
 Validation: all listed scripts ran to completion without finding a discrepancy.
 Open risks/questions: no counterexample and no proof; duplicate-support eliminability remains conjectural for the general class.
 Recommended next step: decide whether the Round-30 audit should record this as “no small counterexample found; theorem still open,” or commission a focused proof/counterexample attempt outside the bounded search.
+
+## Post-audit resolution addendum
+
+Duplicate-support elimination without changing other component budgets is proved in `manuscript_round26_round30_joint_cover.md` Theorem 4 via Round-29 canonical view-set replacement of the chosen component (other budgets/tables unchanged; canonical states have distinct exact supports; the replacement component count is bounded by 2^R). The earlier exploratory "open/conjectural" statements in this worker record are superseded for that quantifier.

@@ -100,18 +100,18 @@ def check():
  rc=ch.get('round28_crosscheck',{})
  if not rc.get('ok') or rc.get('generated_cases')!=6 or len(rc.get('rows',[]))!=10 or any(r.get('mismatches') or not r.get('ok') for r in rc.get('rows',[])): errs.append('round28_crosscheck')
  cv=ch.get('certificate_verifier',{})
- if not cv.get('ok') or cv.get('frontier_ok') is not True or cv.get('completeness_certificate_verified') is not True or len(cv.get('rejections',{}))!=17 or not all(cv.get('rejections',{}).values()): errs.append('certificate_verifier')
+ if not cv.get('ok') or cv.get('frontier_ok') is not True or cv.get('completeness_certificate_verified') is not True or len(cv.get('rejections',{}))!=18 or not all(cv.get('rejections',{}).values()): errs.append('certificate_verifier')
  dsc=ch.get('duplicate_support_scope',{})
  if not dsc.get('ok') or len(dsc.get('calibration',[]))!=7 or not all(x.get('ok') for x in dsc.get('calibration',[])): errs.append('duplicate_support_calibration')
  r2=dsc.get('exhaustive_r2_all_outputs',{})
  if (r2.get('result')!='no_essential_duplicate_found' or r2.get('unique_quotient_specs')!=6012 or r2.get('quotient_R_counts')!={'1':108,'2':5904} or r2.get('profiles_checked')!=63296 or r2.get('specs_with_duplicate_local_options')!=144 or r2.get('multiset_only_profiles_observed')!=0 or r2.get('status_counts')!={'ok':6012,'found':0,'cap':0} or r2.get('counterexamples') or r2.get('layout_caps')): errs.append('duplicate_support_r2')
  # claims
  cp=LANE/'claims.tsv'; rows=list(csv.DictReader(cp.open(newline='',encoding='utf-8'),delimiter='\t'))
- if len(rows)!=11 or man.get('claim_count')!=11 or sha(cp)!=man.get('claim_sha256'): errs.append('claims_meta')
- if [r['id'] for r in rows]!=[f'R30JNT-{i:02d}' for i in range(1,12)]: errs.append('claims_ids')
+ if len(rows)!=12 or man.get('claim_count')!=12 or sha(cp)!=man.get('claim_sha256'): errs.append('claims_meta')
+ if [r['id'] for r in rows]!=[f'R30JNT-{i:02d}' for i in range(1,13)]: errs.append('claims_ids')
  if any(r.get('owner')!='round30-joint-cover' or r.get('round')!='30' for r in rows): errs.append('claims_owner_round')
  if any(r.get('status') not in {'proved','conjectural'} for r in rows): errs.append('claims_status_vocab')
- if rows[3].get('status')!='conjectural' or 'duplicate_support_scope' not in rows[3].get('evidence',''): errs.append('dup_claim_scope')
+ if rows[3].get('status')!='proved' or 'duplicate_support_scope' not in rows[3].get('evidence','') or 'Theorem 4' not in rows[3].get('claim',''): errs.append('dup_claim_scope')
  union=ROOT/'notes/round26_round30_claims_union.tsv'
  if not union.exists() or union.read_bytes()!=cp.read_bytes(): errs.append('claims_union')
  # Lean

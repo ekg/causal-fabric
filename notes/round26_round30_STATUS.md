@@ -11,7 +11,7 @@
   duplicate-support scope check).
 - Verifier: reconstructs from original spec, validates well-formedness/stutter/
   arity/owner, verifies cover certificate all fields and frontier completeness;
-  rejects 17 tampered certificate categories.
+  rejects 18 tampered certificate categories.
 - Lean: `proofs/lean_mathlib/round26_metadata/Round30/CausalJointCover.lean`,
   31 theorem/lemma declarations, direct compile rc=0, standard axioms only.
 - Claims: `R30JNT-01..11`, root historical `claims.tsv` untouched.
@@ -19,7 +19,7 @@
   `4808 passed across 430 files`, Lake builds 105/41 jobs,
   `theorem_count=180 overall=PASS`, manifests verified; log at
   `notes/round26_round30_quick_gate.txt`.
-- Open scoped item: universal duplicate-support elimination remains explicitly
-  open/conjectural beyond proved congruent case and finite domains; see
-  `notes/round26_round30_adversarial.md` and
-  `notes/round26_round30_duplicate_worker.md`.
+- Duplicate-support determination: Theorem 4 proves duplicate states in any
+  chosen component can be eliminated without changing other budgets via
+  canonical view-set replacement; same-budget congruent quotient also proved.
+  Finite duplicate search remains as exact supporting evidence.

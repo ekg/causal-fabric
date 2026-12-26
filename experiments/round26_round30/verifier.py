@@ -450,6 +450,9 @@ def verify_frontier_summary(RS, frontier_state_profiles, profile_witnesses, infe
         B = cutoff_per_component; T = completeness_total_weight
         if not isinstance(B, int) or B < 1 or not isinstance(T, int) or T < k or T > k * B:
             return False, {'error': 'invalid_completeness_parameters'}
+        derived_cutoff = 2 ** RS['R']
+        if B != derived_cutoff:
+            return False, {'error': 'cutoff_mismatch', 'expected': derived_cutoff, 'supplied': B}
         if any(max(ft) > B for ft in frontier_set):
             return False, {'error': 'frontier_exceeds_cutoff'}
         details.update({'completeness_verified': True, 'cutoff_per_component': B,

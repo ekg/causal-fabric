@@ -35,7 +35,7 @@ def test_round30_joint_cover_values_and_verifier():
  assert all(x['ok'] and x['mismatches']==[] for x in rc['rows'])
  held=[x['description'] for x in rc['rows'] if x['name'].startswith('heldout')]
  assert len(held)==6 and len({json.dumps(h,sort_keys=True) for h in held})==6
- cv=c['certificate_verifier']; assert cv['ok'] and cv['frontier_ok'] and cv['completeness_certificate_verified'] and len(cv['rejections'])==17 and all(cv['rejections'].values())
+ cv=c['certificate_verifier']; assert cv['ok'] and cv['frontier_ok'] and cv['completeness_certificate_verified'] and len(cv['rejections'])==18 and all(cv['rejections'].values())
  pc=c['parametric_chain']; assert pc['ok'] and len(pc['rows'])==4 and all(x['ok'] and x['marginal_component_min']==1 for x in pc['rows'])
  dsc=c['duplicate_support_scope']; assert dsc['ok'] and len(dsc['calibration'])==7 and all(x['ok'] for x in dsc['calibration'])
  r2=dsc['exhaustive_r2_all_outputs']
@@ -69,4 +69,4 @@ def test_round30_checker():
  d=json.loads(_run(['tools/check_round26_round30.py','--json']).stdout)
  assert d['overall']=='PASS',d
  assert d['details']['lean_theorems']==31 and d['details']['lean_statement_checks']==31
- assert d['details']['claims']==11 and d['details']['sources']==13
+ assert d['details']['claims']==12 and d['details']['sources']==13

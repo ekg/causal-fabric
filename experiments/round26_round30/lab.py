@@ -350,6 +350,9 @@ def certificate_verifier_check():
     # corruption 17: owner mismatch rejected
     bad_owner = copy.deepcopy(wits[0]); bad_owner['network']['owners'][0] = 1
     ok_bad17, _ = verifier.verify_network_realization(vrs, bad_owner['network'], expected_profile=[1,2])
+    # corruption 18: solver-supplied cutoff must equal independently derived 2^R
+    ok_bad18, _ = verifier.verify_frontier_summary(vrs, [list(x) for x in front], wits, infeasible,
+                                                    cutoff_per_component=2, completeness_total_weight=3)
     rejects = {
         'tampered_network_table': not ok_bad1,
         'wrong_profile': not ok_bad2,
@@ -368,12 +371,13 @@ def certificate_verifier_check():
         'invalid_profile_arity': not ok_bad15,
         'disabled_nonstutter_spec': bad_stutter_rejected,
         'owner_mismatch': not ok_bad17,
+        'tampered_cutoff': not ok_bad18,
     }
     ok = ok1 and all(rejects.values())
     return {'ok': bool(ok), 'frontier_ok': bool(ok1),
             'completeness_certificate_verified': bool(info1.get('completeness_verified')),
             'frontier_detail': info1, 'rejections': rejects,
-            'note': 'Verifier reconstructs candidates/initial closures/step obligations/joint closure from original spec, validates stutter/arity/owner well-formedness, independently checks frontier completeness down-set and cutoff/layer coverage, and rejects all 17 tampered certificate categories.'}
+            'note': 'Verifier reconstructs candidates/initial closures/step obligations/joint closure from original spec, validates stutter/arity/owner well-formedness, independently checks frontier completeness down-set and cutoff/layer coverage, and rejects all 18 tampered certificate categories.'}
 
 # ---------------------------------------------------------------------------
 def parametric_chain_check():
@@ -427,7 +431,7 @@ def duplicate_support_scope_check():
              r2.get('status_counts', {}).get('ok') == 6012)
     return {'ok': bool(all_ok and r2_ok), 'calibration': rows,
             'exhaustive_r2_all_outputs': r2,
-            'note': 'Scoped finite evidence only: multiset and distinct-only Pareto frontiers agree on calibration specs; exhaustive quotient-dedup R=2,A=2,k=2 all-output domain has 6012 specs and zero essential duplicate supports. Universal duplicate elimination remains open (see manuscript/congruent-elimination theorem and R30JNT-04).'}
+            'note': 'Duplicate elimination without changing other budgets is given by manuscript Theorem 4 (canonical view-set replacement); this check adds finite evidence: multiset and distinct-only Pareto frontiers agree on calibration specs, and the exhaustive quotient-dedup R=2,A=2,k=2 all-output domain has 6012 specs and zero fixed-profile essential duplicate supports.'}
 
 # ---------------------------------------------------------------------------
 def build_all():

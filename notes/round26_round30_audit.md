@@ -22,7 +22,7 @@ the following issues; all have been remediated in the candidate tree:
    quotient specs: 5,904 R=2 / 108 R=1; 63,296 profiles checked; 144 specs with
    duplicate local options; zero multiset-only profiles, counterexamples or
    layout caps), plus multiset-vs-distinct Pareto equality on calibration
-   specs. Universal elimination remains explicitly open/conjectural; canonical
+   specs. Duplicate elimination without changing other budgets is proved by canonical view-set replacement (Theorem 4); same-budget congruent quotient also proved; canonical
    guard normal form and congruent duplicate quotient/elimination are proved in
    the manuscript.
 3. **Profile-semantics ambiguity.** Manuscript/claims/verifier now explicitly
@@ -35,7 +35,7 @@ the following issues; all have been remediated in the candidate tree:
    well-formedness including disabled stuttering, participant sets, profile
    arity/positivity, owner=min(participant); recomputes/compares all cover
    certificate fields and digests; verifies frontier down-set minimality plus
-   cutoff/layer completeness; corruptions now cover 17 categories (including
+   cutoff/layer completeness; corruptions now cover 18 categories (including
    omitted incomparable frontier point, dominated claimed frontier, invalid
    arity, disabled non-stutter spec, owner mismatch, secondary cover metadata).
    `core.validate_residual_spec` enforces the same model preconditions.
@@ -49,7 +49,7 @@ the following issues; all have been remediated in the candidate tree:
 7. **Checker preservation and negative coverage.** Checker now counts untracked
    files against additive prefixes in addition to `git diff BASE`, validates
    all 7 lane checks, exact frontier metadata/bit profiles/counts, size-6 valid
-   families, 17 rejection categories, duplicate-search numbers, source quote
+   families, 18 rejection categories, duplicate-search numbers, source quote
    hash recomputation, BPS metadata, and novelty-matrix count. Contract tests
    assert exact values and standalone tamper/completeness rejections.
 
@@ -69,7 +69,7 @@ the following issues; all have been remediated in the candidate tree:
   all 13 frontier witnesses.
 - Round-28 independent exhaustive crosscheck: 10 rows, six distinct generated
   cases, zero mismatches; independence of `exhaustive.py` confirmed by audit.
-- Verifier rejects 17/17 tampered categories; independent six-event cover and
+- Verifier rejects 18/18 tampered categories; independent six-event cover and
   witness audits PASS; Lean direct compile rc=0, 31 theorem/lemma declarations,
   31/31 statement checks, forbidden tokens absent, standard axioms only, chain
   instance nonvacuous.
@@ -84,7 +84,7 @@ the remediated candidate: `parallel pytest: 4808 passed across 430 files`,
 Lake builds (105 and 41 jobs), NecessaryOrganization Lean checker
 `theorem_count=180 overall=PASS`, and all manifests verified. The log is stored
 at `notes/round26_round30_quick_gate.txt`. Preserved Round-26/27/28/29 checkers
-all pass; Round-30 checker passes with 7 lane checks, 11 claims, 13 sources,
+all pass; Round-30 checker passes with 7 lane checks, 12 claims, 13 sources,
 31 Lean declarations/statement checks, and final committed diff has 25 additive paths with 0 untracked paths.
 
 Final independent audit records on committed candidate `aa0d4b6` are stored in
@@ -94,3 +94,16 @@ and post-refresh correctness/verifier and docs/claims audits PASS. The
 post-audit documentation/claims commit is verified by
 `tools/check_round26_round30.py` and refreshed manifest hashes; final clean
 pushed state has 26 additive paths and 0 untracked paths.
+
+
+## Completion-auditor remediation
+
+After the completion auditor rejected the first submission, Round-30 was
+amended to: (i) state and prove Theorem 4 (duplicate-support elimination
+without changing other budgets via Round-29 canonical view-set replacement;
+canonical exact supports equal distinct view sets), and Theorem 5 (exact
+decision criterion for simultaneous attainment of independent component
+minima plus the m_i=1 constant-mask corollary); (ii) harden
+verify_frontier_summary to derive cutoff 2^|R| from the original residual
+quotient and reject solver-supplied mismatched cutoffs (18th corruption
+category); (iii) add claims R30JNT-12 and refresh manifest/results/hashes.

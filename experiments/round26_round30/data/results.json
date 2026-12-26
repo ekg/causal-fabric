@@ -35,7 +35,7 @@
         ]
       },
       "frontier_ok": true,
-      "note": "Verifier reconstructs candidates/initial closures/step obligations/joint closure from original spec, validates stutter/arity/owner well-formedness, independently checks frontier completeness down-set and cutoff/layer coverage, and rejects all 17 tampered certificate categories.",
+      "note": "Verifier reconstructs candidates/initial closures/step obligations/joint closure from original spec, validates stutter/arity/owner well-formedness, independently checks frontier completeness down-set and cutoff/layer coverage, and rejects all 18 tampered certificate categories.",
       "ok": true,
       "rejections": {
         "disabled_nonstutter_spec": true,
@@ -47,6 +47,7 @@
         "owner_mismatch": true,
         "tampered_candidate_mask": true,
         "tampered_candidate_subsets": true,
+        "tampered_cutoff": true,
         "tampered_enumeration_digest": true,
         "tampered_example_families": true,
         "tampered_family_count": true,
@@ -259,7 +260,7 @@
         },
         "unique_quotient_specs": 6012
       },
-      "note": "Scoped finite evidence only: multiset and distinct-only Pareto frontiers agree on calibration specs; exhaustive quotient-dedup R=2,A=2,k=2 all-output domain has 6012 specs and zero essential duplicate supports. Universal duplicate elimination remains open (see manuscript/congruent-elimination theorem and R30JNT-04).",
+      "note": "Duplicate elimination without changing other budgets is given by manuscript Theorem 4 (canonical view-set replacement); this check adds finite evidence: multiset and distinct-only Pareto frontiers agree on calibration specs, and the exhaustive quotient-dedup R=2,A=2,k=2 all-output domain has 6012 specs and zero fixed-profile essential duplicate supports.",
       "ok": true
     },
     "parametric_chain": {

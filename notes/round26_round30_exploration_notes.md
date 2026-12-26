@@ -141,3 +141,8 @@ unreachable). The worker reported:
 
 This reinforces that reachable joint correlation is strictly finer than
 marginal support/config projections even when supports are exact.
+
+
+## Post-audit resolution addendum
+
+Duplicate-support elimination without changing other component budgets is proved in `manuscript_round26_round30_joint_cover.md` Theorem 4 via Round-29 canonical view-set replacement of the chosen component (other budgets/tables unchanged; canonical states have distinct exact supports; the replacement component count is bounded by 2^R). The earlier exploratory "open/conjectural" statements in this worker record are superseded for that quantifier.

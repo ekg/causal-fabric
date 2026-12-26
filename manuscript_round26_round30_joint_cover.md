@@ -187,6 +187,29 @@ For the shared single-action chain `chain_spec(k,L)`: residuals
   `[(2,3),(3,2)]`. These profiles are verified by exact solver witnesses and
   independent verifier replay.
 
+## 3.1 Simultaneous independent component minima
+
+For each component `i`, let `m_i` be the minimum size of a locally valid
+support family for component `i` satisfying output consistency, I-closure,
+private-readiness constancy, initial-closure containment and `Step_i`
+target-support containment (the independent marginal minimum). Then:
+
+**Theorem 5 (exact simultaneous-minima criterion).** A realization with profile
+`(m_1,…,m_k)` exists if and only if there are locally valid families `F_i` of
+size `m_i` and local target choices satisfying the exact joint-cover criterion
+of §2: reachable functional refinement closure, exact guard/mask correlation
+`mask_a(q) = ∧_{i∈parts(a)} ready_i(s_i,a)`, and every local state occurring in
+some reachable pair. Equivalently, the deterministic exact solver's
+`joint_profile_feasible((m_1,…,m_k))` with exact reachable supports is true.
+This is a complete decision procedure for simultaneous attainability of the
+independent component minima. A simple closed-form corollary is: if all
+`m_i=1`, then simultaneous attainment holds iff every action mask is constant
+on `R` (a singleton support `R` is ready for every action enabled somewhere, so
+a nonconstant mask violates guard correlation); shared chains `k≥2,L≥2`,
+`seed51`, `seed8` and the pure-guard `R=3,A=1` example show that `(m_i)` can
+fail in general, while `(1,1)` is attained for trivial constant-mask specs.
+No claim of a simpler closed-form characterization for arbitrary `k,R` is made.
+
 ## 4. Duplicate-support states
 
 The exact characterization and solver retain **multiplicities** in local
@@ -217,16 +240,24 @@ it descends and the quotient realizes the specification. Thus congruent
 same-support duplicate states are always eliminable without increasing other
 budgets.
 
-**Open obstruction.** Canonical guards depend only on support, so duplicate
-states with equal support have identical guard definitions. They can,
-however, choose transition targets with different support sets (both containing
-`Step_i(X,a)`), or two reachable configurations `(s,b)` and `(s',b)` with the
-same complement tuple `b` can carry distinct residuals `q ≠ q'` (a
-nonfunctional-refinement fiber conflict; since `R` is the reachable Moore
-quotient, such residuals share immediate observations and differ only on a
-future distinguishing word). Neither a target-selection lemma nor a global
-re-encoding theorem is known for that non-congruent case. Universal duplicate
-elimination is therefore **open/conjectural**, not assumed.
+**Theorem 4 (duplicate-support elimination without changing other
+budgets).** Let `N` realize a finite availability specification `Q`, and let
+component `j` have two local states with the same exact support. Replace
+component `j` by the canonical view-set machine `View_j` of Round-29 Theorem 3,
+leaving every other component's local states, table, outputs and budget
+unchanged. Then the combined network realizes `Q`; every canonical view-set
+state `X` has exact support equal to `X`. Indeed, `X` is a closure under
+successful nonparticipant actions of a residual reachable with that view state
+(or of the initial residual), so every `q ∈ X` is reached with local state
+`X`, while the compatible-set criterion gives exact support `⊆ X`. Distinct
+view sets therefore have distinct exact supports. Hence duplicate-support
+states in any chosen component can always be eliminated without changing any
+other component's state budget; the replacement component has `|View_j| ≤ 2^r`
+states (its own count may increase or decrease relative to the original, bounded
+by `2^r`). If the component's transitions were already congruent on duplicate
+supports and the refinement is constant on quotient fibers, the earlier
+same-budget congruent quotient applies with no state-count increase at all.
+
 
 **Exact finite evidence.** The solver keeps multiplicities and has an explicit
 `distinct_only` switch. A reproducible bounded search
@@ -302,7 +333,7 @@ random-domain differences were audited to be only dead-state artifacts (see
 `notes/round26_round30_adversarial.md`). The hardened verifier validates
 well-formedness (including disabled stuttering, profile arity/positivity,
 participant sets and owner convention), reconstructs all candidates/obligations
-from the original specification, and rejects 17 corrupted certificate
+from the original specification, and rejects 18 corrupted certificate
 categories while replaying valid witnesses.
 
 ## 7. Lean formalization

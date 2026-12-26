@@ -12,8 +12,8 @@ Baseline: clean approved Round-29 commit
   exact guard/refusal correlation. Reachable joint configurations are kept
   separate from Cartesian marginal combinations; support families are separate
   from canonical-block partitions. Canonical-guard normal form and congruent
-  duplicate-support quotienting/elimination are proved; non-congruent universal
-  elimination remains explicitly open.
+  duplicate elimination without changing other budgets is proved by canonical
+  view-set replacement (Theorem 4); same-budget congruent quotient also proved.
 - **Exact core** (`experiments/round26_round30/core.py`): bitmask residual
   context validated for disabled-action stuttering and finite availability
   shapes; candidate supports, local options, marginal/joint feasibility with
@@ -30,7 +30,7 @@ Baseline: clean approved Round-29 commit
 - **Lab + runner** (`lab.py`, `run_all.py`, `data/results.json`): seven checks
   (`support_characterization`, `unrestricted_frontier`, `six_event_optimum`,
   `round28_crosscheck`, `certificate_verifier`, `parametric_chain`,
-  `duplicate_support_scope`), **7/7 passed**; 17 tampered certificate categories
+  `duplicate_support_scope`), **7/7 passed**; 18 tampered certificate categories
   rejected.
 - **Duplicate-support bounded search** (`duplicate_search.py`): exhaustive
   quotient-dedup `k=2,A=2`, raw `R=2`, all participant patterns and all 16
@@ -79,8 +79,9 @@ Baseline: clean approved Round-29 commit
 
 ## Scoped open items
 
-- General all-parameter duplicate-support elimination classification
-  (non-congruent duplicates; congruent case proved).
+- Duplicate elimination is proved without changing other component budgets
+  (Theorem 4; replacement component bounded by 2^R); same-budget congruent
+  quotient proved. All-budget-simultaneous state reduction is not claimed.
 - Asymptotic/polynomial complexity and overlapping-set Pareto structure beyond
   declared finite cases; full algorithmic completeness theorem not formalized
   in Lean (Lean covers load-bearing support/refusal/closure/realization

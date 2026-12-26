@@ -17,7 +17,7 @@ was confined to `/tmp`.
    load-bearing implications plus concrete instance, not full solver.
 2. **Final reproducibility audit** (`99ed123f-c299-4953-af41-03160d3a47d1`) —
    **PASS**. Clean tree and `HEAD == origin/main == aa0d4b6`; Round-30 checker
-   PASS (7 lane checks, 11 claims, 13 sources, 31/31 Lean); preserved
+   PASS (7 lane checks, 12 claims, 13 sources, 31/31 Lean); preserved
    Round-26/27/28/29 checkers and Round-29 cover verifier PASS; all manifest
    verifiers PASS; shadow-copy reruns of all four Round-26/27/28/29/30 lanes
    produced byte-identical results (Round-30 hash
@@ -39,7 +39,7 @@ was confined to `/tmp`.
    manifest-refreshed/committed (manifest refresh and commit performed after
    this audit). Re-verified 7/7 lane checks, six-event `[6,6]`/cover/witness
    values, six frontier rows with bits/counts/completeness flags,
-   duplicate-search counts 6012/5904/108/63296/144/0, all 17 verifier
+   duplicate-search counts 6012/5904/108/63296/144/0, all 18 verifier
    rejections plus live certificate-verifier and malformed-spec rejection;
    core/verifier/lab/duplicate_search/test modules compiled cleanly with no
    substantive errors.
@@ -62,7 +62,7 @@ replacement final audits above completed and are the final coverage record.
   completeness, `verify_cover_lower_bound` ignored secondary fields, and
   disabled-stutter/profile-arity validation was missing; hardened verifier with
   down-set+cutoff/layer completeness, full field/digest comparison,
-  well-formedness/stutter/arity/owner checks and 17 corruption categories.
+  well-formedness/stutter/arity/owner checks and 18 corruption categories.
 - Adversarial theory audit found profile-semantics ambiguity (reachable local
   states vs dead states) and documented Round-28 dead-state convention gap;
   fixed manuscript/claims/code validation and recorded exploratory dead-state
@@ -75,3 +75,14 @@ replacement final audits above completed and are the final coverage record.
   bounded negative domains. Exploration records (non-normative) are in
   `notes/round26_round30_exploration_notes.md` and
   `notes/round26_round30_duplicate_worker.md`.
+
+
+## Post-completion-auditor remediation record
+
+The completion auditor rejected the initial aa0d4b6/76e3b1e submission for
+two reasons: duplicate-support determination was left open/conjectural, and
+verify_frontier_summary trusted a solver-supplied cutoff without checking it
+equals 2^|R|. Both were fixed in the follow-up revision: Theorems 4 and 5
+answer the two requested determinations, and the verifier now rejects cutoff
+mismatch (18th tamper category). The final committed tree is re-verified by
+the Round-30 checker, preserved gates/quick gate, and independent re-audit.

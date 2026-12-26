@@ -27,7 +27,7 @@ an oversized component can be replaced by its canonical compatible-set machine
 without increasing any other component's budget (validated 8-state -> 2-state
 replacement keeping other component at 2).
 
-## Exact lab (6/6 checks pass)
+## Exact lab (8/8 checks pass)
 
 `python3 -m experiments.round26_round29.run_all` ->
 `experiments/round26_round29/data/results.json`
@@ -38,10 +38,11 @@ replacement keeping other component at 2).
 2. `six_event_exact_pareto`: canonical blocks partition R (7 per component); all Bell(7)=877 canonical-block
    partitions per component checked (sizes 6/7; feasible profiles
    `[[6,6],[6,7],[7,6],[7,7]]`; Pareto `[6,6]`, bits `[3,3]`; witness verified).
-   Independent audit stronger searches (1040 base-class-refining residual
-   partitions and 26 closed output/private-readiness-consistent subsets) confirm
-   no <=5-state family and min 6. Round-28 `[7,7]` is dominated; certification is
-   scoped to these exhaustive searches, not a general union-of-blocks theorem.
+   General `local_cover_lower_bound` independently enumerates all 26 I-closed
+   output/private-readiness-consistent subsets and exhaustively checks all
+   families up to size 5 (26+325+2600+14950+65780=83681 per component, zero
+   valid; 5 valid size6; digests recorded), certifying min 6 per component
+   without any union-of-blocks assumption. Round-28 `[7,7]` is dominated.
 3. `availability_bounded_crosscheck`: criterion agrees with Round-28 independent
    exhaustive bounded synthesis on E5 shared-toggle availability-lift (2,2),
    E4 deadlock (infeasible), two-private-flip availability (2,2).
@@ -50,7 +51,11 @@ replacement keeping other component at 2).
    mask-dependent proof steps (disabled stutter, collective refusal, ready guard).
 5. `component_replacement`: 8-state oversized parity component replaced by 2
    canonical states while other stays 2; both realize; cutoff 2^2=4.
-6. `parametric_parity`: private parity law (residual2, each state >=2, reachable
+6. `generated_availability_crosscheck`: fixed 3-residual shared-action case with
+   A locally ready at mask0 residual while B collectively refuses, plus six
+   generated held-out availability networks (seed 2901, Q>=2), all agreeing
+   with independent bounded exhaustive synthesis.
+7. `parametric_parity`: private parity law (residual2, each state >=2, reachable
    >=2^k) and C2 period-3 reversal (residual3/min product3 vs P2 residual2/product4);
    scalar parity examples protocol-qualified, not claimed as availability checks.
 

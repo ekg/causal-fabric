@@ -26,10 +26,7 @@ forced; canonical machine maps participant action a to step_i(X,a), and realizes
 spec with <=2^r local states. Any oversized local component can be replaced by
 its canonical compatible-set machine without increasing other budgets; exact
 check replaces an 8-state component by 2 states while another remains 2.
-Lean `CausalAvailabilityRealization.lean` formalizes arbitrary-k compatible-set
-range cardinality <=2^|R|, guard equivalence, output consistency, membership and
-successful update, plus nonvacuous E5 shared-action instance (8 declarations,
-standard axioms only).
+Lean `CausalAvailabilityRealization.lean` constructs successful commitment histories, projected viewSet subsets, and proves `netRun_view` and `viewCriterion_realizes` from ViewCriterion (stutter, output consistency, ready equivalence, view updates) plus shared-action C3 local-ready/collective-refusal instance (7 declarations, standard axioms only).
 
 ## 3. Exact six-event Pareto profile
 

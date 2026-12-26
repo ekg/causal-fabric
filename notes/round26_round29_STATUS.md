@@ -1,4 +1,4 @@
 # Round 29 Status
 
 - Baseline: clean approved Round-28 `29b4bd08b512757b45bec5749a9828008a99b7d5`.
-- Current stage: Round-29 availability criterion, local cover lower bound, generated/shared-action cross-checks, exact six-event Pareto [6,6], 8-state replacement, coarser protocol test, parametric k=2/3 qualification, Lean 7 declarations with ViewCriterion realization; independent audit PASS (P2 addressed); final quick gate and commit/push run on final tree.
+- Stage-3 revision after independent audit: 8/8 lane checks; 9 claims; general 26-subset cover lower bound with family digests; generated/shared-action crosschecks; 8-reachable-state replacement 8->2 with other table unchanged; six-event exact Pareto [6,6]/[3,3]; Lean 7 declarations successful-history viewSet + ViewCriterion realization + shared C3 refusal; preserved gates pass; final quick passed and clean pushed tree.

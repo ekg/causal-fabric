@@ -13,7 +13,7 @@ Read-only independent workers on `lunaroute/deepseek-4.1-flash` (scratch under
   instance, and exhaustive Round28/Round30 divergence sweep: 6,852
   quotient-unique specs, 912 divergences, all dead-state padding, 0
   state/bit frontier mismatches; all 912 witnesses reconstructed and checked.
-- **Lean**: designed and compiled `Round31CanonicalViewSupport.lean` (46
+- **Lean**: designed and compiled `CausalCanonicalViewSupport.lean` (46
   theorem/lemma declarations, standard axioms only, nonvacuous C3 instance).
 - **Sources**: DOIs/metadata for asynchronous synthesis and bicriterion/Pareto
   complexity prior art, with metadata-level caveats.

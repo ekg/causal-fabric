@@ -25,9 +25,9 @@ Baseline: clean approved Round-30 commit
   Round30 rejected with equal frontiers. Independent worker sweep: 6,852
   quotient-unique specs, 912 divergences, all dead-state padding, 0 state/bit
   frontier mismatches, all 912 witnesses verified.
-- Lean `CausalCanonicalViewSupport.lean`: 46 theorem/lemma declarations,
+- Lean `CausalCanonicalViewSupport.lean`: 47 theorem/lemma declarations,
   direct compile rc=0, no forbidden tokens/custom axioms, standard axioms only,
-  theorem map 46/46, nonvacuous C3 exact-support instance.
+  theorem map 47/47, nonvacuous C3 exact-support instance.
 - Verifier: reconstructs residual quotient/candidates/marginal options from
   original Spec; valid guard/complexity/boundary certificates pass and 11
   deliberately corrupted fields are rejected.
@@ -42,10 +42,10 @@ Baseline: clean approved Round-30 commit
   Lean.
 
 Final verification gates: Round-31 checker PASS (4 checks, 9 claims, 19
-sources, 46/46 Lean declarations/statement checks, 0 untracked after commit);
+sources, 47/47 Lean declarations/statement checks, 0 untracked after commit);
 preserved Round-26/27/28/29/30 checkers PASS; Round-31 contract pytest PASS;
-`REPRO_JOBS=16 bash tools/reproduce.sh --quick` exit 0 (parallel pytest 4808
-passed across 430 files, Lake builds, theorem_count=180 overall=PASS,
+`REPRO_JOBS=16 bash tools/reproduce.sh --quick` exit 0 (parallel pytest 4810
+passed across 431 files, Lake builds, theorem_count=180 overall=PASS,
 manifests verified; log `notes/round26_round31_quick_gate.txt`); clean pushed
 tree recorded at final commit. Independent worker coverage is documented in
 `notes/round26_round31_workers.md`.

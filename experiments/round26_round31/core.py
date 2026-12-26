@@ -280,7 +280,7 @@ def complexity_measurements():
                 'deterministic_worst_case': '2^{O(A*k*R*2^R)} poly(R,A,k) for support-family enumeration; current space O(2^{2B+o(B)}kR + R B^k + A k B) bits with B=2^R',
                 'parameter_regimes': 'fixed k,A and R growing: NTIME(2^{O(R)}), solver 2^{O(R2^R)}; fixed R,A and k growing: verification 2^{O(k)}, solver 2^{O(k)}; fixed R,k and A growing: PROFILE_cutoff in NP, solver 2^{O(A)}',
                 'fixed_profile_bounds': 'C_i<=2^R-1; initial candidates q_i<=2^{R-1}; multiset families <= q_i*binom(C_i+n_i-2,n_i-1); distinct <= q_i*binom(C_i-1,n_i-1); DFS leaves <= prod n_i^{n_i d_i} <= 2^{A*k*R*2^R}',
-                'lower_bound_construction': 'all_candidate_spec(R) attains C_i=2^R-1; passive_distinct_spec attains 2^{Theta(2^R)} option order; chain L=R attains max coordinate R',
+                'lower_bound_construction': 'all_candidate_spec(R) attains C_i=2^R-1 for R=3,4; chain L=R attains max frontier coordinate R; no uncommitted construction is claimed for the family/DFS bounds',
                 'complexity_class_lower_bound_caveat': 'No NP-hardness/ETH/NEXP-hardness reduction established; lower bounds are algorithmic/search-space bounds, not complexity-class separations.',
                 'cutoff_tightness': '2^R is the only proved cutoff; all computed frontier rows have max coordinate = R (ratio R/2^R); universal n_i<=R is open; no exponential cutoff-tightness claim.'
             },

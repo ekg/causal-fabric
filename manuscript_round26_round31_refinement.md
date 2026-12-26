@@ -14,7 +14,7 @@ monotone congruent quotienting. The dead-state convention separating Round-28
 exhaustive synthesis from Round-30 reachable exact-support profiles is proved
 and quantified. All new claims have executable certificates and independent
 verifier checks; the canonical view-set exact-support theorem is formalized in
-Lean (46 theorem/lemma declarations, standard axioms only).
+Lean (47 theorem/lemma declarations, standard axioms only).
 
 ## 1. k=2 marginal-minimum guard-correlation theorem
 
@@ -36,9 +36,16 @@ intersection, `mask_a` is constant on `X∩Y` and equals
 residual with `mask_a=1`. (If neither is ready the intersection automatically
 has mask 0; if both are ready it must be a subset of the enabled residuals.)
 
-**Theorem 1 (k=2 marginal-minimum guard-correlation criterion).** A joint
-realization at profile `(m_0,m_1)` exists iff there are locally valid
-families `F_0,F_1` of sizes `m_0,m_1` satisfying `GC(F_0,F_1)`.
+**Theorem 1 (k=2 marginal-minimum guard-correlation sufficiency and qualified
+criterion).** If there are locally valid families `F_0,F_1` of sizes
+`m_0,m_1` satisfying all-pair `GC(F_0,F_1)`, then a joint realization at
+`(m_0,m_1)` exists (the product construction below proves sufficiency). The
+converse—every joint realization at `(m_0,m_1)` admits a GC minimal family—is
+confirmed on all declared exhaustive/generated domains but is **conjectural in
+general**; its proof depends on the minimal-profile support-factorization
+lemma, for which only a proof sketch is currently available. The exact
+necessary-and-sufficient condition is the Round-30 joint reachable
+functional support-cover criterion (Theorem 2).
 
 *Sufficiency.* Choose any admissible target `τ_i(X,a)∈F_i` containing
 `Step_i(X,a)` for every ready `(X,a)`; define the product network with local
@@ -57,9 +64,9 @@ a realization with profile `≤(m_0,m_1)`; by Round-30 local necessity its exact
 support families are locally valid of the same size, so marginal minimality
 forces every local state to be reachable and profile `(m_0,m_1)`.
 
-*Necessity.* Let `N` realize `Q` at `(m_0,m_1)` with exact support families
+*Conditional necessity / open gap.* If one assumes the minimal-profile support-factorization lemma below, let `N` realize `Q` at `(m_0,m_1)` with exact support families
 `F_0,F_1` (distinct supports; a duplicate would dedup to a smaller locally
-valid family). The **minimal-profile support-factorization lemma** says every
+valid family). The **minimal-profile support-factorization lemma** (conjectural, proof sketch only) would say every
 compatible support pair `(X,Y)` with `X∩Y≠∅` is reachable and `X∩Y` is a
 singleton: if a compatible pair were unreachable, its two reachable witnesses
 for any `q∈X∩Y` (using exactness of `X` and `Y`) would give either a
@@ -94,7 +101,7 @@ families (shared chains, seed51, seed8, pure-guard) have no GC pair and are
 jointly infeasible at their marginal minima; the visible-output spec
 `R=2, masks=(1,1), outputs=((0,1),(1,1))` has one GC pair and a verified
 product realization at `(2,1)`. An independent certificate verifier
-recomputes `m`, GC counts and product replay and rejects 11 tampered fields.
+recomputes `m`, GC counts and product replay and rejects 16 tampered fields.
 
 ## 2. Parameterized complexity classification and corrected bounds
 
@@ -110,8 +117,7 @@ supports `q_i` (candidate supports containing the initial closure X0_i), and
 2. Because the implemented solver distinguishes initial state 0:
    at `n_i=1` there is at most one local option; for `n_i>=2`,
    multiset options `<= q_i * binom(C_i+n_i-2,n_i-1)` and distinct options
-   `<= q_i * binom(C_i-1,n_i-1)` (a passive-driver construction attains
-   `2^{Theta(2^R)}` option order). The profile box has `B^k=2^{Rk}` vectors.
+   `<= q_i * binom(C_i-1,n_i-1)`. The profile box has `B^k=2^{Rk}` vectors.
 3. For a fixed layout, target-choice DFS has ready-key depth
    `D=sum_i n_i d_i <= A k B`; each key has at most `n_i` targets, so leaves
    `<= prod_i n_i^{n_i d_i} <= B^D <= 2^{A k R 2^R}`, nodes
@@ -130,19 +136,13 @@ supports `q_i` (candidate supports containing the initial closure X0_i), and
    reduction is established**, and the lower constructions are algorithmic/
    search-space order bounds, not complexity-class separations.
 
-**Cutoff and adversarial measurements.** Every computed frontier row has
+**Cutoff and measurements.** Every computed committed frontier row has
 maximum coordinate equal to `R` (so `max/2^R = R/2^R`: 0.5 at R=2, 0.375 at
-R=3), and `chain L=R` attains coordinate R, so no universal cutoff below R is
-observed and `n_i<=R` is a candidate tight bound, but it is **not proved**;
-`2^R` remains the proved safe bound and is exponentially loose on canonical
-view-set constructions (R=4 has canonical views (8,4) with minimal profile
-[1,4]). Independent measurements: chain R=4,(3,3) exhausts 128,881 layouts /
-1,237,918 DFS nodes (~16.1s); passive-driver R=5,n=8 170,544 layouts /
-1,534,896 DFS nodes (~35.5s); DFS-heavy profile (3,4) 1,424 layouts /
-1,378,330 DFS nodes (~39.1s); six-event R=12 B=4096 has known [6,6] while
-profile (1,11) has combinatorial option upper bound `2*binom(35,10)=
-367,158,792`. These measurements show search-size/pruning/cutoff variation,
-not universal efficiency or lower-bound claims.
+R=3), and the chain family `L=R` attains coordinate R, so no universal cutoff
+below R is observed and `n_i<=R` is a candidate tight bound, but it is **not
+proved**; `2^R` remains the proved safe bound. The committed measurements are
+limited to the seven rows below; no uncommitted worker constructions are used
+as claims.
 
 Measured committed rows:
 
@@ -189,8 +189,10 @@ Let `N` realize `Q` and let component `j` have duplicate exact supports.
    reduces it, confirming the budget-direction distinction.
 4. **Lean formalization.** `CausalCanonicalViewSupport.lean` proves
    `exactSupport_viewSet`, `exactSupport_self_iff`,
-   `exactSupport_injOn_range`, and nonvacuous `C3` view-set support lemmas
-   (46 theorem/lemma declarations, no forbidden tokens, standard axioms only).
+   `exactSupport_injOn_range`, the Pareto-frontier dominance theorem
+   `pareto_frontier_eq_of_dominated_subset` for Theorem 5, nonvacuous `C3`
+   view-set support lemmas, and single-configuration corollaries
+   (47 theorem/lemma declarations, no forbidden tokens, standard axioms only).
 
 **Theorem 5 (Round-28 vs Round-30 dead-state divergence).** Let `F_28` and
 `F_30` be accepted profiles in a fixed bound box under Round-28 exhaustive

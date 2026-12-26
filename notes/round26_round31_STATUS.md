@@ -6,12 +6,12 @@
   `complexity_measurements`, `duplicate_boundary`, `certificate_verifier`).
 - Claims: `R31REF-01..09`; root historical claims and all Round-30 artifacts
   untouched; additive Round-30 secondary errata recorded.
-- Lean: `CausalCanonicalViewSupport.lean`, 46 theorem/lemma declarations, compile
-  rc=0, standard axioms only, theorem map 46/46.
+- Lean: `CausalCanonicalViewSupport.lean`, 47 theorem/lemma declarations, compile
+  rc=0, standard axioms only, theorem map 47/47.
 - Independent workers: guard exhaustive/held-out study, complexity/boundary
   witness verification, Lean module design, source metadata sweep and
   adversarial audits recorded in `notes/round26_round31_workers.md`.
-- Gates: checker PASS (4 lane checks, 9 claims, 19 sources, 46/46 Lean,
+- Gates: checker PASS (4 lane checks, 9 claims, 19 sources, 47/47 Lean,
   additive untracked paths allowed); pytest Round-31 contract PASS; preserved
   Round-26/27/28/29/30 checkers PASS; REPRO_JOBS=16 quick gate exit 0
   (parallel pytest 4810 passed across 431 files; Lake builds; theorem_count=180

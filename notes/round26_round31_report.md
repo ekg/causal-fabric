@@ -26,12 +26,12 @@ Baseline: clean approved Round-30 commit
      unchanged, dead-state divergence minimal witness (Round28 (2,2) vs
      Round30 reject, equal frontiers).
   4. `certificate_verifier`: valid guard/complexity/boundary certificates pass;
-     11 tampered fields rejected.
+     16 tampered fields rejected.
 - **Lean** `proofs/lean_mathlib/round26_metadata/Round31/CausalCanonicalViewSupport.lean`:
-  46 theorem/lemma declarations proving canonical view-set exact support equals
+  47 theorem/lemma declarations proving canonical view-set exact support equals
   view set, injection/no duplicate supports, C3 nonvacuous instance and
   single-configuration collapse corollaries; direct compile rc=0, no forbidden
-  tokens, standard axioms only; theorem map 46/46.
+  tokens, standard axioms only; theorem map 47/47.
 - **Sources/novelty**: 19-record ledger (preserved inherited Round30 verified
   records plus new metadata-level complexity/asynchronous synthesis records
   with caveats), conservative novelty matrix, no priority claims.

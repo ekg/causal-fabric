@@ -540,6 +540,32 @@ theorem two_residuals_force_two_configurations
   rintro rfl
   exact hne rfl
 
+/-- **Round-31 dead-state/Pareto dominance theorem.** For any finite down-set
+comparison in a partial order, if every element of `F28` is dominated by some
+element of `F30 ⊆ F28`, then the componentwise-minimal (Pareto) elements of
+`F28` and `F30` coincide.  This is the load-bearing order-theoretic content of
+the Round-28/Round-30 dead-state convention reconciliation. -/
+theorem pareto_frontier_eq_of_dominated_subset
+    {α : Type*} [PartialOrder α] (F30 F28 : Finset α)
+    (hsub : F30 ⊆ F28)
+    (hdom : ∀ p ∈ F28, ∃ q ∈ F30, q ≤ p) (p : α) :
+    (p ∈ F28 ∧ ∀ q ∈ F28, q ≤ p → q = p) ↔
+      (p ∈ F30 ∧ ∀ q ∈ F30, q ≤ p → q = p) := by
+  constructor
+  · rintro ⟨hp28, hmin28⟩
+    obtain ⟨q, hq30, hqp⟩ := hdom p hp28
+    have hq_eq_p : q = p := hmin28 q (hsub hq30) hqp
+    refine ⟨hq_eq_p ▸ hq30, ?_⟩
+    intro r hr30 hrle
+    exact hmin28 r (hsub hr30) hrle
+  · rintro ⟨hp30, hmin30⟩
+    refine ⟨hsub hp30, ?_⟩
+    intro r hr28 hrle
+    obtain ⟨q, hq30, hqr⟩ := hdom r hr28
+    have hq_eq_p : q = p := hmin30 q hq30 (le_trans hqr hrle)
+    have hpr : p ≤ r := by simpa [hq_eq_p] using hqr
+    exact le_antisymm hrle hpr
+
 end CanonicalViewSupport
 end Round31
 end NecessaryOrganizationMathlib
@@ -550,3 +576,4 @@ end NecessaryOrganizationMathlib
 #print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.C3_exactSupport_nontrivial
 #print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.singleConfiguration_collapse
 #print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.two_residuals_force_two_configurations
+#print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.pareto_frontier_eq_of_dominated_subset

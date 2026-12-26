@@ -15,6 +15,7 @@ KEY={
  P+'C3_exactSupport_nontrivial':['exactSupport','C3 false','St.q0} =','St.q1,','St.q2}'],
  P+'singleConfiguration_collapse':["∀ (q q' : R), q = q'"],
  P+'two_residuals_force_two_configurations':["q ≠ q' →",'∃ c c\', c ∈ reach ∧ c\' ∈ reach ∧ c ≠ c\''],
+ P+'pareto_frontier_eq_of_dominated_subset':['F30 ⊆ F28','∀ p ∈ F28, ∃ q ∈ F30, q ≤ p'],
 }
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def strip(t):
@@ -70,11 +71,11 @@ def check():
   for tok in FORBIDDEN:
    if re.search(r'\b'+tok+r'\b',clean): errs.append('forbidden:'+tok)
   ns=names(src); det['lean_theorems']=len(ns)
-  if len(ns)!=46: errs.append('lean_count:'+str(len(ns)))
+  if len(ns)!=47: errs.append('lean_count:'+str(len(ns)))
   tm_rows=list(csv.DictReader((ROOT/'notes/round26_round31_theorem_map.tsv').open(newline='',encoding='utf-8'),delimiter='\t'))
   tm=set(r['theorem'] for r in tm_rows)
-  if any(n not in tm for n in ns) or len(tm)!=46: errs.append('theorem_map_missing')
-  if len(KEY)!=6 or not set(KEY)<=set(ns): errs.append('key_map_mismatch')
+  if any(n not in tm for n in ns) or len(tm)!=47: errs.append('theorem_map_missing')
+  if len(KEY)!=7 or not set(KEY)<=set(ns): errs.append('key_map_mismatch')
   for tok in ['structure Ctx','def viewSet','def exactSupport','def C3','theorem exactSupport_viewSet']:
    if tok not in src: errs.append('lean_note:'+tok)
   rb=subprocess.run(['lake','env','lean',str(lp)],cwd=str(PROJ),capture_output=True,text=True)
@@ -98,7 +99,7 @@ def check():
     if ' '.join(t.split()) not in nb: good=False; errs.append(f'stmt:{n}:{t}')
    if good: okc+=1
   det['lean_statement_checks']=okc
-  if okc!=6: errs.append('statement_check_count:'+str(okc)+'/6')
+  if okc!=7: errs.append('statement_check_count:'+str(okc)+'/7')
  sp=ROOT/'sources/round26/round31/source_validation.json'; sd=json.loads(sp.read_text()); recs=sd.get('records',[])
  if len(recs)!=19: errs.append('source_count')
  if not {'R31-HANSEN-1980','R31-DIAKONIKOLAS-YANNAKAKIS-2009','R31-BAUDRU-MORIN-2006','R31-GASTIN-SZNAJDER-2013','R31-MUSCHOLL-2015','R31-SCHEWE-FINKBEINER'}<=set(r.get('id') for r in recs): errs.append('source_new_ids')

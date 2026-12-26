@@ -8,7 +8,7 @@ BASE='29b4bd08b512757b45bec5749a9828008a99b7d5'
 ALLOWED_AXIOMS={'propext','Classical.choice','Quot.sound'}
 FORBIDDEN=['sorry','admit','native_decide','unsafe','axiom']
 P='NecessaryOrganizationMathlib.Round29.CausalAvailabilityRealization.'
-KEY={P+'local_state_space_card':['Fintype.card (Finset R)','2 ^ Fintype.card R'],P+'successful_mem_viewSet':['Successful','viewSet'],P+'viewCriterion_realizes':['netObs','specObs'],P+'netRun_view':['netRun','viewSet'],P+'shared_mask0_collective_refusal':['C3.mask','ready']}
+KEY={P+'viewSet_subset':['viewSet','Finset.univ'],P+'local_state_space_card':['Fintype.card (Finset R)','2 ^ Fintype.card R'],P+'successful_mem_viewSet':['Successful','viewSet'],P+'outLocal_view':['outLocal','C.obs'],P+'viewCriterion_realizes':['netObs','specObs'],P+'netRun_view':['netRun','viewSet'],P+'shared_mask0_collective_refusal':['C3.mask','ready']}
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def strip(t):
@@ -72,6 +72,7 @@ def check():
     if ' '.join(t.split()) not in nb: good=False; errs.append(f'stmt:{n}:{t}')
    if good: okc+=1
   det['lean_statement_checks']=okc
+  if okc!=len(ns): errs.append('statement_check_count:'+str(okc)+'/'+str(len(ns)))
  sp=ROOT/'sources/round26/round29/source_validation.json'; sd=json.loads(sp.read_text())
  if len(sd.get('records',[]))!=12: errs.append('source_count')
  if not any(r.get('id')=='R29-L28-S4' and r.get('quote_sha256') for r in sd.get('records',[])): errs.append('source_quote')

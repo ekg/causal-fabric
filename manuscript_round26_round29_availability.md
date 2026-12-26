@@ -261,7 +261,7 @@ protocol accesses the cut.
 
 ## 6. Parametric private parity law and protocol qualification
 
-**Theorem 6 (private-owner parity law).** Let `k≥2`. Suppose action `a_i` is
+**Theorem 4 (private-owner parity law).** Let `k≥2`. Suppose action `a_i` is
 private to component `i`, local outputs are binary and the observation is the
 xor/parity of local outputs (scalar parity protocol). For a specification with
 two residual classes (parity toggled by every `a_i`), any realization has

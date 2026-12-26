@@ -857,6 +857,104 @@
           }
         }
       },
+      "general_pareto_calibration": {
+        "R": 1,
+        "cutoff_per_component": 2,
+        "executed": true,
+        "k": 2,
+        "output_alphabets": [
+          1,
+          1
+        ],
+        "procedure": "Enumerate every profile n_i in 1..B; all local outputs/tables over n_i states; exact availability behavior check by product BFS; collect feasible/Pareto profiles.",
+        "proved_complete_by": "manuscript cutoff/replacement Theorem 2-3 and Section 4; Lean local_state_space_card/viewCriterion_realizes",
+        "small_run": {
+          "feasible_profiles": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "pareto_bits": [
+            [
+              0,
+              0
+            ]
+          ],
+          "pareto_state": [
+            [
+              1,
+              1
+            ]
+          ],
+          "profiles": [
+            {
+              "bits": [
+                0,
+                0
+              ],
+              "candidate_count": 4,
+              "checked": 1,
+              "feasible": true,
+              "profile": [
+                1,
+                1
+              ]
+            },
+            {
+              "bits": [
+                0,
+                1
+              ],
+              "candidate_count": 18,
+              "checked": 1,
+              "feasible": true,
+              "profile": [
+                1,
+                2
+              ]
+            },
+            {
+              "bits": [
+                1,
+                0
+              ],
+              "candidate_count": 18,
+              "checked": 1,
+              "feasible": true,
+              "profile": [
+                2,
+                1
+              ]
+            },
+            {
+              "bits": [
+                1,
+                1
+              ],
+              "candidate_count": 81,
+              "checked": 1,
+              "feasible": true,
+              "profile": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      },
       "note": "General local-state lower bound independent of canonical-block partitions: all I-closed output/private-readiness-consistent subsets enumerated (26 per component); all families up to size 5 exhaustively checked with zero valid; size-6 families exist (5 valid per component); proves no finite realization of six-event spec can use <=5 states in either component.",
       "ok": true
     },

@@ -500,24 +500,29 @@ def local_cover_lower_bound(RS:ResidualSpec, max_m=6):
     return {'ok':bool(ok),'components':out,
             'note':'General local-state lower bound with self-contained certificate_data (candidate residual masks, initial closure mask, action step masks); all I-closed output/private-readiness-consistent subsets enumerated (26 each for six-event); families up to 5 exhaustively checked with zero valid; size-6 families exist. Standalone verifier tools/check_round26_round29_cover.py checks the certificate without importing this lane.'}
 
-def general_pareto_by_cutoff(RS:ResidualSpec, run_small=False):
+def general_pareto_by_cutoff(RS:ResidualSpec, execute=False):
     """General exact finite Pareto procedure for arbitrary finite k: by the
-    cutoff+component-replacement theorem every Pareto-minimal local state count
-    is at most B=2^|R| per component.  Enumerating all local machines within
-    bounds (B,...,B) via the independent Round-28 exact bounded synthesis
-    decides all profiles and returns the Pareto frontier.  For large R the
-    search is finite but exponential; run_small executes only when the declared
-    local candidate space is small (used for a tiny calibration)."""
+    proved 2^|R| cutoff and component-replacement theorem every Pareto-minimal
+    local state count is at most B=2^|R| per component.  Executing this
+    procedure enumerates all local machines within bounds (B,...,B) through the
+    Round-28 exact bounded synthesis engine and returns the complete Pareto
+    frontier; it is finite for every finite spec but exponential in R/actions.
+    execute=True actually runs the exhaustive enumeration (used for the small
+    R=1 calibration); execute=False returns the procedure descriptor."""
     from experiments.round26_round28.core import Signature as S8, synthesize_profiles
     B=2**RS.R
     sig=S8(RS.k,tuple(min(p) for p in RS.parts),RS.parts)
     out_sizes=tuple(max((RS.outputs[q][i] for q in range(RS.R)),default=0)+1 for i in range(RS.k))
     result={'R':RS.R,'k':RS.k,'cutoff_per_component':B,'output_alphabets':list(out_sizes),
-            'procedure':'Enumerate every local state-count profile n_i in 1..B; enumerate all local output functions and partial tables over n_i states; check availability behavior by product BFS; collect feasible profiles and componentwise-minimal (state and bit) Pareto profiles.',
-            'proved_complete_by':'2^r compatible-set cutoff and single-component replacement theorem (manuscript Theorem 4; Lean local_state_space_card and viewCriterion_realizes); no supplied budgets required.'}
-    if run_small and B**(RS.k) <= 64 and all(out_sizes)==[1]:
+            'procedure':'Enumerate every profile n_i in 1..B; all local outputs/tables over n_i states; exact availability behavior check by product BFS; collect feasible/Pareto profiles.',
+            'proved_complete_by':'manuscript cutoff/replacement Theorem 2-3 and Section 4; Lean local_state_space_card/viewCriterion_realizes'}
+    if execute:
         res=synthesize_profiles(RS.orig,sig,tuple([B]*RS.k),out_sizes,'availability')
+        result['executed']=True
         result['small_run']={'pareto_state':[x['profile'] for x in res['pareto_minimal_state_profiles']],
                              'pareto_bits':[x['bits'] for x in res['pareto_minimal_bit_profiles']],
+                             'feasible_profiles':[x['profile'] for x in res['feasible_profiles']],
                              'profiles':res['profiles']}
+    else:
+        result['executed']=False
     return result

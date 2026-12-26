@@ -7,7 +7,8 @@ from .core import (from_availability_spec, availability_criterion, canonical_net
                    verify_witness, partition_search_two_components, replacement_check,
                    coarser_protocol_check, availability_bounded_crosscheck,
                    parametric_parity_check, compute_local_sets, output_consistency,
-                   local_cover_lower_bound)
+                   local_cover_lower_bound, general_pareto_by_cutoff)
+from experiments.round26_round28.core import Signature
 
 def six_event_RS():
     n=6; edges={(0,1),(1,2),(3,4),(4,5),(1,5),(4,2)}; R=set(edges); ch=True
@@ -66,7 +67,17 @@ def check_six_event_exact_pareto():
 
 def check_six_event_cover_lower_bound():
     RS,ds=six_event_RS(); r=local_cover_lower_bound(RS)
-    return {'ok':bool(r['ok']),'components':r['components'],
+    # executable general Pareto procedure calibration on tiny R=1 availability spec
+    from experiments.round26_round28.core import spec_from_model
+    tiny_parts=(frozenset({0,1}),)
+    tiny_sig=Signature(2,(0,),(frozenset({0,1}),))
+    tiny_S=spec_from_model(1,1,0,[[0]],[((0,0),0)])
+    tiny_RS=from_availability_spec(2,tiny_parts,tiny_S)
+    gen=general_pareto_by_cutoff(tiny_RS,execute=True)
+    gen_ok=(gen.get('executed') and gen['small_run']['pareto_state']==[[1,1]] and
+            gen['small_run']['pareto_bits']==[[0,0]] and
+            gen['cutoff_per_component']==2)
+    return {'ok':bool(r['ok'] and gen_ok),'components':r['components'],'general_pareto_calibration':gen,
             'note':'General local-state lower bound independent of canonical-block partitions: all I-closed output/private-readiness-consistent subsets enumerated (26 per component); all families up to size 5 exhaustively checked with zero valid; size-6 families exist (5 valid per component); proves no finite realization of six-event spec can use <=5 states in either component.'}
 
 def generated_availability_crosscheck():

@@ -18,7 +18,7 @@ described in `notes/round26_round32_claims_corrected.tsv`.
 - Raw outputs: `[[1,1],[0,1],[0,1],[1,0],[1,0],[0,0],[0,0]]`.
 - Raw step table and supplied 3x3 local network/rho are committed in
   `experiments/round26_round32/counterexample.py` and checked by
-  `tools/verify_round32_counterexample.py`.
+  `tools/check_round26_round32_counterexample.py`.
 - Result: all 9 local-state pairs reachable; `rho` replays all 9x7
   configuration/action pairs (outputs, availability masks, transitions) and
   passes the independent Round-30 network verifier.
@@ -37,7 +37,7 @@ described in `notes/round26_round32_claims_corrected.tsv`.
 
 Standalone certificate:
 `experiments/round26_round32/data/counterexample_certificate.json` with
-`ok=true` and no errors, produced by `tools/verify_round32_counterexample.py`.
+`ok=true` and no errors, produced by `tools/check_round26_round32_counterexample.py`.
 
 ## Mathematical audit
 

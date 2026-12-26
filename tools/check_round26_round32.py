@@ -8,7 +8,7 @@ ALLOWED=('experiments/round26_round32/','manuscript_round26_round32_refinement.m
  'proofs/lean_mathlib/round26_metadata/Round32/','notes/round26_round32_',
  'sources/round26/round32/','round26_tests/test_round32_contract.py',
  'round26_tests/test_round32_counterexample.py','tools/check_round26_round32.py',
- 'tools/verify_round32_counterexample.py')
+ 'tools/check_round26_round32_counterexample.py')
 LEAN='proofs/lean_mathlib/round26_metadata/Round32/CausalRound32Refinement.lean'
 P='NecessaryOrganizationMathlib.Round32.Refinement.'
 KEY={P+'gc_of_reachable_singletons':['PairGC E F0 F1','Reach X Y','ready E X'],
@@ -104,7 +104,7 @@ def check():
    else: okc+=1
   det['lean_statement_checks']=okc
   if okc!=3: errs.append('statement_check_count:'+str(okc)+'/3')
- docs=['manuscript_round26_round32_refinement.md','notes/round26_round32_report.md','notes/round26_round32_STATUS.md','notes/round26_round32_workers.md','notes/round26_round32_audit.md','notes/round26_round32_round31_errata.md','notes/round26_round32_counterexample_errata.md','notes/round26_round32_diagnostic_audit.md','notes/round26_round32_claims_corrected.tsv','notes/round26_round32_next_objective.md','notes/round26_round32_theorem_map.tsv','notes/round26_round32_claims_union.tsv','sources/round26/round32/source_validation.json','round26_tests/test_round32_contract.py','round26_tests/test_round32_counterexample.py','tools/check_round26_round32.py','tools/verify_round32_counterexample.py']
+ docs=['manuscript_round26_round32_refinement.md','notes/round26_round32_report.md','notes/round26_round32_STATUS.md','notes/round26_round32_workers.md','notes/round26_round32_audit.md','notes/round26_round32_round31_errata.md','notes/round26_round32_counterexample_errata.md','notes/round26_round32_diagnostic_audit.md','notes/round26_round32_claims_corrected.tsv','notes/round26_round32_next_objective.md','notes/round26_round32_theorem_map.tsv','notes/round26_round32_claims_union.tsv','sources/round26/round32/source_validation.json','round26_tests/test_round32_contract.py','round26_tests/test_round32_counterexample.py','tools/check_round26_round32.py','tools/check_round26_round32_counterexample.py']
  dh=man.get('docs_sha256',{})
  for d in docs:
   if not (ROOT/d).exists(): errs.append('doc_missing:'+d)

@@ -12,6 +12,25 @@ for comp in ['0','1']:
     cd=C[comp]['certificate_data']; masks=cd['candidate_masks']; allm=cd['all_mask']; init=cd['initial_mask']
     acts=cd['participating_actions']; steps=cd['step_targets']
     assert len(masks)==C[comp]['candidate_subsets']==26
+    # Re-derive all candidate I-closed output/private-readiness-consistent subsets from spec data.
+    sd=cd['spec_data']; R=cd['R']; maskss=sd['masks']; nxt=sd['nxt']; outputs=sd['outputs']; parts=[set(p) for p in sd['parts']]
+    ci=int(comp)
+    derived=[]
+    for m in range(1,1<<R):
+        qs=[q for q in range(R) if (m>>q)&1]
+        ok=True
+        for q in qs:
+            for a in range(len(parts)):
+                if ci not in parts[a] and ((maskss[q]>>a)&1) and nxt[q][a] not in qs:
+                    ok=False; break
+            if not ok: break
+        if not ok: continue
+        if len({outputs[q] for q in qs})>1: continue
+        for a in range(len(parts)):
+            if ci in parts[a] and len(parts[a])==1 and len({((maskss[q]>>a)&1) for q in qs})>1:
+                ok=False; break
+        if ok: derived.append(m)
+    assert sorted(derived)==sorted(masks)
     valid_counts={}
     for m in range(1,7):
         valid=0; cnt=0

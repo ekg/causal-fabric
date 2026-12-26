@@ -479,7 +479,7 @@ def local_cover_lower_bound(RS:ResidualSpec, max_m=6):
                     if good: valid+=1
             counts[m]=cnt; validcounts[m]=valid
             if valid and min_m is None: min_m=m; break
-        # self-contained certificate data (candidate residuals, initial closure, action step masks)
+        # self-contained certificate data (candidate residuals, initial closure, action step masks, spec transition data)
         R=RS.R; allmask=(1<<R)-1
         def bm(X): return sum(1<<q for q in X)
         cand_masks=[bm(X) for X in cand]
@@ -495,7 +495,10 @@ def local_cover_lower_bound(RS:ResidualSpec, max_m=6):
                    'families_checked_by_size':counts,'valid_families_by_size':validcounts,
                    'min_family_size':min_m,'checked_digest':search_digest.hexdigest(),
                    'certificate_data':{'R':R,'all_mask':allmask,'candidate_masks':cand_masks,
-                     'initial_mask':bm(X0),'participating_actions':actlist,'step_targets':step_targets}}
+                     'initial_mask':bm(X0),'participating_actions':actlist,'step_targets':step_targets,
+                     'spec_data':{'masks':list(RS.masks),'nxt':[list(r) for r in RS.step],
+                                  'outputs':[RS.outputs[q][comp] for q in range(RS.R)],
+                                  'parts':[sorted(p) for p in RS.parts]}}}
     ok=all(out[c]['min_family_size']==6 for c in range(2))
     return {'ok':bool(ok),'components':out,
             'note':'General local-state lower bound with self-contained certificate_data (candidate residual masks, initial closure mask, action step masks); all I-closed output/private-readiness-consistent subsets enumerated (26 each for six-event); families up to 5 exhaustively checked with zero valid; size-6 families exist. Standalone verifier tools/check_round26_round29_cover.py checks the certificate without importing this lane.'}

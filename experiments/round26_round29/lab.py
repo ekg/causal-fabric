@@ -63,7 +63,7 @@ def check_six_event_exact_pareto():
             'witness_network':res['witness_network'],
             'witness_verification':res['witness_verification'],
             'lower_bound_certificate':lb,
-            'note':'Exact unrestricted local-state Pareto search for six-event availability spec under fixed declared A/B parts/outputs: local compatible sets partition R into 7 blocks per component; all Bell(7)=877 partitions per component checked, only local sizes 6 or 7 valid; pair search yields feasible profiles [[6,6],[6,7],[7,6],[7,7]], Pareto state profile [6,6], bits [3,3], improving Round-28 [7,7]. Witness network persisted and product-BFS/criterion verified. Reduction depends on each local state compatible set being a union of canonical view blocks (true for this spec whose canonical blocks partition R); no claim beyond this declared reduction.'}
+            'note':'Exact six-event availability Pareto result under fixed declared A/B parts/outputs: general local_cover_lower_bound enumerates all 26 I-closed output/private-readiness-consistent subsets per component and all families through size5 (zero valid) proving min>=6; persisted 6x6 witness verified by product BFS/refinement criterion gives exact Pareto state [6,6], bits [3,3]. Canonical-block Bell(7)=877 partition search is a secondary witness enumeration yielding feasible [[6,6],[6,7],[7,6],[7,7]]; no union-of-blocks assumption is used for the exact lower bound.'}
 
 def check_six_event_cover_lower_bound():
     RS,ds=six_event_RS(); r=local_cover_lower_bound(RS)

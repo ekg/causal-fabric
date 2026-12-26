@@ -30,3 +30,11 @@ Actual coverage limitation: one independent shell-enabled worker was used for
 Round 29; separate parallel proof/refutation workers were not launched at this
 stage, so refutation coverage consists of that worker's audit plus committed
 self-contained cover certificates and independent exhaustive controls.
+
+
+Final revision: second independent shell-enabled worker `051dd761` audited
+commit `fdff421572d23276c2b3579fbf876f6c144df662` and returned PASS (no P0/P1;
+4 P2 addressed); output committed as
+`notes/round26_round29_final_audit_worker.md`. Thus final deliverables have an
+independent adversarial/implementation/audit worker covering the remediation;
+Round-28 scout remains literature provenance.

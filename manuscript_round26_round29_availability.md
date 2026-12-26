@@ -317,8 +317,7 @@ to each view set); `local_state_space_card` (`Finset R` has `2^|R|` states);
 `viewCriterion_realizes` (actual availability trace realization from
 `ViewCriterion`: stutter, run_mem, output consistency, ready equivalence,
 part/nonpart/disabled view-update laws); and
-`shared_mask0_collective_refusal` for C3, a 3-residual shared-action instance
-where A is locally ready at mask0 residual q1 while B refuses. The module
+`shared_mask0_collective_refusal` for C3, a 3-residual shared-action explicit-witness instance (`VS` is an explicit local-set witness matching the true `viewSet` at mask0 residual q1; the q2 value in `VS` is an explicit witness set, not claimed as the full derived view set) where A is locally ready at mask0 residual q1 while B refuses. The module
 compiles directly; no `sorry/admit/native_decide/unsafe/axiom`; only standard
 axioms `propext`, `Classical.choice`, `Quot.sound`. Its scope is explicitly
 sufficiency from ViewCriterion plus concrete instance/cutoff/view-set lemmas;

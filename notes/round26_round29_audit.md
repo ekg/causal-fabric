@@ -21,3 +21,19 @@ An independent shell-enabled worker audited candidate `706f99c` before this reme
 - Replacement check now uses genuinely 8-reachable-state oversized component (8-cycle parity+pad) and keeps other component LocalChoice bit-for-bit unchanged; reduction 8->2.
 - Parametric check reads committed Round-28 k=2 and k=3 mask111 values plus C2; no hardcoded ok.
 - Report/manuscript/status expanded; final quick gate and clean pushed tree recorded below.
+
+
+## Final-revision independent audit worker
+
+A fresh shell-enabled independent worker audited final candidate commit
+`fdff421572d23276c2b3579fbf876f6c144df662` read-only and returned PASS with no
+P0/P1 blockers; output is committed verbatim as
+`notes/round26_round29_final_audit_worker.md`. It independently reproduced
+26-candidate/cover counts, 6x6 witness, k=4 witness, replacement 8->2 with
+other LocalChoice unchanged, all generated/shared/k3 controls, executable
+general Pareto R=1 calibration, Lean 7/7 statement/axiom checks, source
+hashes and preservation. Its four P2s were addressed: stale union-of-blocks
+notes removed, C3 `VS` witness scope clarified, certificate_data extended
+with spec transition masks/nxt/outputs/parts and standalone verifier
+re-derives the 26 candidates before family enumeration, and final worker
+artifact committed separately from archived candidate-706f99c output.

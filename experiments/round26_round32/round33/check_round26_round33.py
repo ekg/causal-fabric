@@ -14,6 +14,7 @@ KEY={P+'lossless_box_iff':['boxClosure E = E ↔','∀ i','t i = s i'],
      P+'rClosure_full_eq':['rClosure (Fintype.card ι) E = E'],
      P+'k2_box_iff_no_corner':['box2 E = E ↔','∃ a a\' b b\''],
      P+'parity_general_not_lossless':['boxClosure','parityEven k ≠ parityEven k'],
+     P+'rClosure_parityEven_eq_univ':['rClosure r (S :=','parityEven k) = Finset.univ'],
      P+'diag2_loss_count':['m * m - m'],
      P+'constant_fiber_lossless':['boxClosure','{fun _ : ι => q}'],
 }
@@ -86,10 +87,10 @@ def check():
   for tok in ['sorry','admit','native_decide','unsafe','axiom']:
    if re.search(r'\b'+tok+r'\b',clean): errs.append('forbidden:'+tok)
   ns=names(src); det['lean_theorems']=len(ns)
-  if len(ns)!=19: errs.append('lean_count:'+str(len(ns)))
+  if len(ns)!=21: errs.append('lean_count:'+str(len(ns)))
   tm_rows=list(csv.DictReader((ROOT/'notes/round26_round32_round33_theorem_map.tsv').open(newline='',encoding='utf-8'),delimiter='\t'))
   tm=set(r['theorem'] for r in tm_rows)
-  if len(tm)!=10 or any(n not in tm for n in ns if any(n.endswith(x) for x in ['lossless_box_iff','projection_loss_witness_iff','rClosure_antitone','rClosure_full_eq','k2_box_iff_no_corner','parity3_not_lossless','parity_general_not_lossless','diag2_loss_count','constant_fiber_lossless','rClosure_one_eq_boxClosure'])): errs.append('theorem_map')
+  if len(tm)!=12 or any(n not in tm for n in ns if any(n.endswith(x) for x in ['lossless_box_iff','projection_loss_witness_iff','rClosure_antitone','rClosure_full_eq','k2_box_iff_no_corner','parity3_not_lossless','parity_general_not_lossless','rClosure_parityEven_eq_univ','diag2_loss_count','constant_fiber_lossless','rClosure_one_eq_boxClosure'])): errs.append('theorem_map')
   rb=subprocess.run(['lake','env','lean',str(lp)],cwd=str(ROOT/'proofs/lean_mathlib'),capture_output=True,text=True)
   out=rb.stdout+rb.stderr
   if rb.returncode!=0 or 'error:' in out: errs.append('lean_compile')

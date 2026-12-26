@@ -313,6 +313,57 @@ theorem diag2_loss_count (m : Nat) :
   rw [diag2_box_eq_univ, diag2_card, Finset.card_univ, Fintype.card_fun, Fintype.card_fin]
   simp [pow_two]
 
+
+theorem zmod2_add_self (a : ZMod 2) : a + a = 0 := by
+  fin_cases a <;> decide
+
+/-- Every r<k projection closure of the even-parity fiber is the full cube;
+this makes the infinite parity separating family fully Lean-checked. -/
+theorem rClosure_parityEven_eq_univ (k r : Nat) (hrk : r < k) :
+    rClosure r (S := fun _ : Fin k => ZMod 2) (parityEven k) = Finset.univ := by
+  apply Finset.eq_univ_of_forall
+  intro s
+  rw [mem_rClosure_iff]
+  intro I hI
+  have hproper : I ⊂ (Finset.univ : Finset (Fin k)) := by
+    rw [Finset.ssubset_iff_subset_ne]
+    constructor
+    · exact Finset.subset_univ I
+    · intro h; rw [h, Finset.card_univ, Fintype.card_fin] at hI; omega
+  obtain ⟨j, hjmem, hjI⟩ := Finset.exists_of_ssubset hproper
+  let a : ZMod 2 := ∑ i ∈ I, s i
+  let t : Fin k → ZMod 2 := (∑ i ∈ I, Pi.single i (s i)) + Pi.single j a
+  have hzero : a + a = 0 := zmod2_add_self a
+  refine ⟨t, ?_, ?_⟩
+  · simp only [parityEven, Finset.mem_filter, Finset.mem_univ, true_and]
+    have hsum1 : (∑ i : Fin k, (∑ i' ∈ I, Pi.single i' (s i')) i) = a := by
+      simp only [Finset.sum_apply]
+      calc
+        (∑ i : Fin k, ∑ i' ∈ I, Pi.single i' (s i') i) = ∑ i' ∈ I, ∑ i : Fin k, Pi.single i' (s i') i := by
+          rw [Finset.sum_comm]
+        _ = ∑ i' ∈ I, s i' := by
+          apply Finset.sum_congr rfl
+          intro i' hi'
+          simp
+        _ = a := rfl
+    have hsum2 : (∑ i : Fin k, (Pi.single j a : Fin k → ZMod 2) i) = a := by
+      simp
+    have hsum : (∑ i : Fin k, t i) = a + a := by
+      simp only [t, Pi.add_apply]
+      rw [Finset.sum_add_distrib, hsum1, hsum2]
+    rw [hsum]; exact hzero
+  · intro i hiI
+    have hij : i ≠ j := fun h => hjI (h ▸ hiI)
+    simp only [t, Pi.add_apply]
+    have hsingle1 : (∑ i' ∈ I, Pi.single i' (s i')) i = s i := by
+      rw [Finset.sum_apply]
+      rw [Finset.sum_eq_single i]
+      · simp
+      · intro b hb hbi; simp [hbi]
+      · intro hni; exact False.elim (hni hiI)
+    have hsingle2 : (Pi.single j a : Fin k → ZMod 2) i = 0 := by simp [hij]
+    simp [hsingle1, hsingle2]
+
 end ProjectionLoss
 end Round33
 end NecessaryOrganizationMathlib
@@ -325,4 +376,5 @@ end NecessaryOrganizationMathlib
 #print axioms NecessaryOrganizationMathlib.Round33.ProjectionLoss.k2_box_iff_no_corner
 #print axioms NecessaryOrganizationMathlib.Round33.ProjectionLoss.parity3_not_lossless
 #print axioms NecessaryOrganizationMathlib.Round33.ProjectionLoss.parity_general_not_lossless
+#print axioms NecessaryOrganizationMathlib.Round33.ProjectionLoss.rClosure_parityEven_eq_univ
 #print axioms NecessaryOrganizationMathlib.Round33.ProjectionLoss.diag2_loss_count

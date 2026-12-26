@@ -8,6 +8,6 @@
 
 The saved independent reviewer report (`notes/round26_round32_round33_adversarial_worker.md`) raised one P1 and six P2 items; all are addressed:
 - P1 scope of replicated residual realization restricted to all-shared-action specs; negative private-action spec test recorded and fails as expected; general-spec memory left open.
-- P2 parity attribution narrowed (Lean proves level-1 all-k non-losslessness + closure monotonicity/full closure; r<k full-cube claim proved in prose and verified k=2..6 in Python).
+- P2 parity attribution strengthened: Lean now proves level-1 all-k non-losslessness plus every r<k closure is the full cube (`parity_general_not_lossless`, `rClosure_parityEven_eq_univ`); Python verifies k=2..6.
 - Verifier scope wording aligned; now independently checks counterexample fibers against Round-32 RHO, parity k<=6, minimal star size; tamper suite extended to 13 fields (all rejected); certificate includes minimal_star_size/star_witness/q5 levels.
 - Invariant wording aligned and richer signature (level closure sizes/stars) checked; vacuous decomposable field corrected; stale path references fixed; quick-gate log and adversarial report committed; theorem map/source/docs/manifests reconciled.

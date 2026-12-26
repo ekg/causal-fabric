@@ -19,6 +19,6 @@ def test_round33_lane_and_certificates():
 def test_round33_checker_and_projection():
  d=json.loads(_run(['experiments/round26_round32/round33/check_round26_round33.py','--json']).stdout)
  assert d['overall']=='PASS',d
- assert d['details']['lean_theorems']==19 and d['details']['claims']==10 and d['details']['sources']==9
+ assert d['details']['lean_theorems']==21 and d['details']['claims']==10 and d['details']['sources']==9
  p=json.loads(_run(['experiments/round26_round32/round33/check_round26_round33_projection.py']).stdout)
  assert p['ok'] is True

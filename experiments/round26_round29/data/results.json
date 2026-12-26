@@ -1,0 +1,517 @@
+{
+  "checks": {
+    "availability_bounded_crosscheck": {
+      "note": "Round29 unbounded availability criterion agrees with independent bounded exhaustive synthesis on E5 (availability-lift constant mask), E4 deadlock, and two-private-flip availability; canonical witness sizes within cutoff.",
+      "ok": true,
+      "rows": [
+        {
+          "bounded_feasible_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "canonical_profile": [
+            2,
+            2
+          ],
+          "canonical_verified": true,
+          "criterion_ok": true,
+          "exhaustive_candidates": {
+            "(1, 1)": 16,
+            "(1, 2)": 144,
+            "(2, 1)": 144,
+            "(2, 2)": 1296
+          },
+          "name": "E5_shared_toggle_availability",
+          "ok": true
+        },
+        {
+          "bounded_feasible_profiles": [],
+          "canonical_profile": [
+            2,
+            2
+          ],
+          "canonical_verified": false,
+          "criterion_ok": false,
+          "exhaustive_candidates": {
+            "(1, 1)": 16,
+            "(1, 2)": 144,
+            "(2, 1)": 144,
+            "(2, 2)": 1296
+          },
+          "name": "E4_deadlock_availability",
+          "ok": true
+        },
+        {
+          "bounded_feasible_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "canonical_profile": [
+            2,
+            2
+          ],
+          "canonical_verified": true,
+          "criterion_ok": true,
+          "exhaustive_candidates": {
+            "(1, 1)": 16,
+            "(1, 2)": 144,
+            "(2, 1)": 144,
+            "(2, 2)": 1296
+          },
+          "name": "two_private_flips_availability",
+          "ok": true
+        }
+      ]
+    },
+    "coarser_protocol": {
+      "availability_E4_criterion_ok": false,
+      "availability_dependent_steps": [
+        "disabled-action stutter when mask=0",
+        "collective refusal AND-guard equation from observed mask",
+        "canonical ready guard = compatible set contains a mask-1 residual"
+      ],
+      "availability_failure_kinds": [
+        "disabled_not_stutter"
+      ],
+      "mask_stutter_required": true,
+      "note": "Dropping enabledness from observation collapses E4 to constant output/1 residual and a (1,1) trivial realization; availability mask is essential to the stutter/collective-refusal proof steps.",
+      "ok": true,
+      "outputs_only_E4_residual_classes": 1,
+      "outputs_only_trivial_profile": [
+        1,
+        1
+      ],
+      "outputs_only_trivial_realization": true
+    },
+    "component_replacement": {
+      "R": 4,
+      "big_network_realizes": true,
+      "component_count": 2,
+      "criterion_ok": true,
+      "cutoff_2_pow_R": 16,
+      "ok": true,
+      "others_unchanged": true,
+      "oversized_before": [
+        8,
+        2
+      ],
+      "replaced_after": [
+        2,
+        2
+      ],
+      "replaced_network_realizes": true
+    },
+    "parametric_parity": {
+      "note": "Values read from committed Round-28 results; no hardcoded ok.",
+      "ok": true,
+      "parametric_law": "For k>=2 private one-action components with binary local outputs and parity observation, any realization has |S_i|>=2 for every i, at least 2^k reachable configs, and centralized residual count 2; minimal profile=(2,...,2), minimal product=2^k. For period-3 private spec C2, the cycling component needs >=3 states independent of others, residual count 3, minimal product 3. Thus centralized residual count (2 vs3) does not order distributed product (4 vs3).",
+      "round28_c2": {
+        "profile_2_2_candidates": 1296,
+        "profile_2_2_checked": 1296,
+        "profile_2_2_feasible": false,
+        "profile_3_1_feasible": true,
+        "residual_classes": 3
+      },
+      "round28_p2": {
+        "min_product": 4,
+        "profile": [
+          2,
+          2
+        ],
+        "reachable_configs": 4,
+        "residual_classes": 2
+      },
+      "scope": "analytic law for declared private-parity/C2 families; scalar parity examples protocol-qualified relative to availability observation."
+    },
+    "six_event_characterization": {
+      "canonical_profile": [
+        7,
+        7
+      ],
+      "canonical_verified": true,
+      "criterion_failures": [],
+      "criterion_ok": true,
+      "cutoff_2_pow_R": 4096,
+      "cutoff_holds": true,
+      "downsets": 12,
+      "local_bits": {
+        "0": 3,
+        "1": 3
+      },
+      "local_set_counts": {
+        "0": 7,
+        "1": 7
+      },
+      "note": "Exact availability criterion on six-event downset residual system (R=12) with declared two-component A/B participant architecture and parity outputs. Canonical compatible-set local states are 7 each (3 bits), within 2^12 cutoff; reachable residual/local-state tuples 12; behavior/criterion verified.",
+      "ok": true,
+      "reachable_tuple_states": 12,
+      "residual_classes": 12,
+      "successful_action_edges": 16
+    },
+    "six_event_exact_pareto": {
+      "canonical_block_counts": [
+        7,
+        7
+      ],
+      "feasible_profiles": [
+        [
+          6,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "lower_bound_certificate": {
+        "all_partitions_checked_per_component": [
+          877,
+          877
+        ],
+        "local_partitions_below_6": [
+          0,
+          0
+        ],
+        "no_local_partition_below": {
+          "0": 6,
+          "1": 6
+        }
+      },
+      "min_profile": [
+        6,
+        6
+      ],
+      "note": "Exact unrestricted local-state Pareto search for six-event availability spec under fixed declared A/B parts/outputs: local compatible sets partition R into 7 blocks per component; all Bell(7)=877 partitions per component checked, only local sizes 6 or 7 valid; pair search yields feasible profiles [[6,6],[6,7],[7,6],[7,7]], Pareto state profile [6,6], bits [3,3], improving Round-28 [7,7]. Witness network persisted and product-BFS/criterion verified. Reduction depends on each local state compatible set being a union of canonical view blocks (true for this spec whose canonical blocks partition R); no claim beyond this declared reduction.",
+      "ok": true,
+      "pairs_checked": 9,
+      "pareto_bit_profiles": [
+        [
+          3,
+          3
+        ]
+      ],
+      "pareto_state_profiles": [
+        [
+          6,
+          6
+        ]
+      ],
+      "partition_stats": [
+        {
+          "all_partitions": 877,
+          "component": 0,
+          "local_sizes": [
+            6,
+            7
+          ],
+          "locally_valid": 3
+        },
+        {
+          "all_partitions": 877,
+          "component": 1,
+          "local_sizes": [
+            6,
+            7
+          ],
+          "locally_valid": 3
+        }
+      ],
+      "residual_classes": 12,
+      "witness_network": {
+        "k": 2,
+        "local_outputs": [
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "local_states": [
+          6,
+          6
+        ],
+        "local_tables": [
+          [
+            [
+              3,
+              2,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -1,
+              5,
+              4,
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              2
+            ],
+            [
+              1,
+              -1,
+              -1,
+              2,
+              5,
+              -1
+            ]
+          ],
+          [
+            [
+              1,
+              -1,
+              -1,
+              2,
+              5,
+              -1
+            ],
+            [
+              3,
+              2,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -1,
+              5,
+              4,
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              2
+            ]
+          ]
+        ],
+        "owners": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "parts": [
+          [
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "witness_verification": {
+        "certificate": {
+          "criterion_passed": true,
+          "reachable_config_list": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "reachable_configs": 12,
+          "refines_residual_classes": false,
+          "rho": [
+            [
+              [
+                0,
+                0
+              ],
+              0
+            ],
+            [
+              [
+                3,
+                0
+              ],
+              1
+            ],
+            [
+              [
+                0,
+                3
+              ],
+              2
+            ],
+            [
+              [
+                4,
+                1
+              ],
+              3
+            ],
+            [
+              [
+                3,
+                3
+              ],
+              4
+            ],
+            [
+              [
+                1,
+                4
+              ],
+              5
+            ],
+            [
+              [
+                4,
+                2
+              ],
+              6
+            ],
+            [
+              [
+                2,
+                4
+              ],
+              7
+            ],
+            [
+              [
+                5,
+                5
+              ],
+              8
+            ],
+            [
+              [
+                2,
+                5
+              ],
+              9
+            ],
+            [
+              [
+                5,
+                2
+              ],
+              10
+            ],
+            [
+              [
+                2,
+                2
+              ],
+              11
+            ]
+          ],
+          "rho_image_size": 12,
+          "rho_injective": true,
+          "spec_residual_classes": 12
+        },
+        "criterion": true,
+        "product_bfs_equal": true,
+        "witness_word": null
+      }
+    }
+  },
+  "lane": "round26_round29",
+  "owner": "round29-availability",
+  "prefix": "R29AVL",
+  "round": 29,
+  "summary": {
+    "check_count": 6,
+    "checks_passed": 6,
+    "failed_checks": []
+  }
+}

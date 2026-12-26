@@ -4,5 +4,5 @@
 - Lane checks: 4/4 (`projection_loss`, `projection_hierarchy`, `correlation_memory`, `certificate_verifier`).
 - Claims: `R33LOSS-01..10`; sources: 9 metadata-verified records; novelty matrix 6 rows.
 - Lean: `CausalProjectionLoss.lean`, all theorem declarations compile directly, standard axioms only; theorem map reconciled.
-- Verifier: standalone `check_round26_round33_projection.py`; 12/12 tampered fields rejected; worker harness committed.
+- Verifier: standalone `check_round26_round33_projection.py`; 13/13 tampered fields rejected; worker harness committed.
 - Gates: Round33 checker, contract test, preserved Round26–32 checkers, quick gate PASS; clean committed/pushed tree.

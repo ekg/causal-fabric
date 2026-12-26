@@ -5,7 +5,7 @@
       "ok": true,
       "tamper_tests": {
         "all_rejected": true,
-        "count": 12,
+        "count": 13,
         "tests": [
           {
             "field": "counterexample.loss_count",
@@ -53,6 +53,10 @@
           },
           {
             "field": "bipartite_exhaustive.ok",
+            "rejected": true
+          },
+          {
+            "field": "hierarchy.parity_samples",
             "rejected": true
           }
         ]
@@ -118,7 +122,7 @@
           "total_loss_count": 1,
           "verified": true
         },
-        "note": "Replicated residual realization (R states/component) always realizes Q and is projection-lossless; for the certified counterexample it gives profile (7,7) vs correlated (3,3), an upper bound of 4 extra states/component to eliminate correlation dependence.",
+        "note": "Scope: for finite availability specs whose every action has the full component set as participants and disabled actions stutter, the replicated residual realization (R states/component) realizes Q and is projection-lossless (counterexample spec verified); it gives profile (7,7) vs correlated (3,3), upper bound of 4 extra states/component. It fails for specs with private/proper-subset-participant actions (negative test recorded); general spec memory remains open.",
         "ok": true,
         "replicated_chain_L3_profile_R_R": {
           "all_lossless_level1": true,
@@ -128,7 +132,9 @@
           "all_lossless_level1": true,
           "total_loss_count": 0,
           "verified": true
-        }
+        },
+        "scope_negative_error": "observation_mismatch",
+        "scope_negative_private_action_fails": true
       }
     },
     "projection_hierarchy": {
@@ -305,6 +311,7 @@
           "total_loss_count": 1,
           "worst_fiber_loss": 1
         },
+        "level_and_star_signature_invariance": true,
         "ok": true,
         "perms": [
           [
@@ -440,10 +447,40 @@
         },
         "loss_count": 1,
         "lossless": false,
+        "minimal_star_size": 2,
+        "q5_levels": {
+          "1": {
+            "closure_size": 4,
+            "decomposable": false,
+            "loss_count": 1,
+            "loss_tuples": [
+              [
+                2,
+                2
+              ]
+            ]
+          },
+          "2": {
+            "closure_size": 3,
+            "decomposable": true,
+            "loss_count": 0,
+            "loss_tuples": []
+          }
+        },
         "sizes": [
           3,
           3
         ],
+        "star_witness": {
+          "0": [
+            2,
+            1
+          ],
+          "1": [
+            1,
+            2
+          ]
+        },
         "worst_loss": 1
       },
       "diagonal_family": {
@@ -635,6 +672,7 @@
           "total_loss_count": 1,
           "worst_fiber_loss": 1
         },
+        "level_and_star_signature_invariance": true,
         "ok": true,
         "perms": [
           [
@@ -661,7 +699,7 @@
           "total_loss_count": 1,
           "verified": true
         },
-        "note": "Replicated residual realization (R states/component) always realizes Q and is projection-lossless; for the certified counterexample it gives profile (7,7) vs correlated (3,3), an upper bound of 4 extra states/component to eliminate correlation dependence.",
+        "note": "Scope: for finite availability specs whose every action has the full component set as participants and disabled actions stutter, the replicated residual realization (R states/component) realizes Q and is projection-lossless (counterexample spec verified); it gives profile (7,7) vs correlated (3,3), upper bound of 4 extra states/component. It fails for specs with private/proper-subset-participant actions (negative test recorded); general spec memory remains open.",
         "ok": true,
         "replicated_chain_L3_profile_R_R": {
           "all_lossless_level1": true,
@@ -671,7 +709,9 @@
           "all_lossless_level1": true,
           "total_loss_count": 0,
           "verified": true
-        }
+        },
+        "scope_negative_error": "observation_mismatch",
+        "scope_negative_private_action_fails": true
       },
       "schema": "round26_round33_projection_v1"
     },
@@ -682,7 +722,7 @@
         "ok": true,
         "tamper_tests": {
           "all_rejected": true,
-          "count": 12,
+          "count": 13,
           "tests": [
             {
               "field": "counterexample.loss_count",
@@ -730,6 +770,10 @@
             },
             {
               "field": "bipartite_exhaustive.ok",
+              "rejected": true
+            },
+            {
+              "field": "hierarchy.parity_samples",
               "rejected": true
             }
           ]
@@ -795,7 +839,7 @@
             "total_loss_count": 1,
             "verified": true
           },
-          "note": "Replicated residual realization (R states/component) always realizes Q and is projection-lossless; for the certified counterexample it gives profile (7,7) vs correlated (3,3), an upper bound of 4 extra states/component to eliminate correlation dependence.",
+          "note": "Scope: for finite availability specs whose every action has the full component set as participants and disabled actions stutter, the replicated residual realization (R states/component) realizes Q and is projection-lossless (counterexample spec verified); it gives profile (7,7) vs correlated (3,3), upper bound of 4 extra states/component. It fails for specs with private/proper-subset-participant actions (negative test recorded); general spec memory remains open.",
           "ok": true,
           "replicated_chain_L3_profile_R_R": {
             "all_lossless_level1": true,
@@ -805,7 +849,9 @@
             "all_lossless_level1": true,
             "total_loss_count": 0,
             "verified": true
-          }
+          },
+          "scope_negative_error": "observation_mismatch",
+          "scope_negative_private_action_fails": true
         }
       },
       "projection_hierarchy": {
@@ -982,6 +1028,7 @@
             "total_loss_count": 1,
             "worst_fiber_loss": 1
           },
+          "level_and_star_signature_invariance": true,
           "ok": true,
           "perms": [
             [
@@ -1024,7 +1071,7 @@
     },
     "tamper_tests": {
       "all_rejected": true,
-      "count": 12,
+      "count": 13,
       "tests": [
         {
           "field": "counterexample.loss_count",
@@ -1072,6 +1119,10 @@
         },
         {
           "field": "bipartite_exhaustive.ok",
+          "rejected": true
+        },
+        {
+          "field": "hierarchy.parity_samples",
           "rejected": true
         }
       ]

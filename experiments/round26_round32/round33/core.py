@@ -105,7 +105,7 @@ def analyze_instance(sizes, fibers):
     return {'k': len(sizes), 'sizes': list(sizes), 'residual_count': len(norm),
             'all_lossless_level1': bool(all_lossless), 'total_loss_count': total_loss,
             'worst_fiber_loss': worst, 'per_residual': per,
-            'decomposable_level_all_fibers': max_level,
+            'decomposable_level_all_fibers': max((r for r in range(1, len(sizes)+1) if all(v['levels'][str(r)]['decomposable'] for v in per.values())), default=0),
             'note': 'Level-1 lossless iff every residual fiber E_q equals its Cartesian box/product closure; level r iff every r-wise projection condition holds.'}
 
 # ---------------- concrete instances ----------------
@@ -214,10 +214,14 @@ def invariant_checks():
     rel = analyze_instance(sizes, rf)
     keys = ('all_lossless_level1', 'total_loss_count', 'worst_fiber_loss')
     ok = all(base[k] == rel[k] for k in keys)
-    # also compare sorted per-residual loss counts and level closures
-    ok = ok and sorted(v['loss_count'] for v in base['per_residual'].values()) == sorted(v['loss_count'] for v in rel['per_residual'].values())
+    # compare per-residual loss counts, all level closure sizes/losses, and minimal star sizes
+    def sig(a):
+        return sorted((v['loss_count'], tuple((v['levels'][r]['closure_size'], v['levels'][r]['loss_count']) for r in sorted(v['levels'], key=int)),
+                       tuple(w['minimal_star_size'] for w in v['witnesses'])) for v in a['per_residual'].values())
+    ok = ok and sig(base) == sig(rel)
     return {'ok': bool(ok), 'base': {k: base[k] for k in keys},
-            'relabeled': {k: rel[k] for k in keys}, 'perms': [list(p) for p in perms]}
+            'relabeled': {k: rel[k] for k in keys}, 'perms': [list(p) for p in perms],
+            'level_and_star_signature_invariance': bool(sig(base)==sig(rel))}
 
 # ---------------- availability realization / memory ----------------
 def replicated_network(RS):
@@ -277,6 +281,14 @@ def diagonal_family_check(ms=(2, 3, 4, 5, 6)):
             'note': 'Infinite diagonal realization family with R=1: loss=m^2-m unbounded; profile (m,m) is nonminimal (constant spec has lossless profile (1,1)); relation-level scaling, not minimal-profile tightness.'}
 
 def memory_examples():
+    # Negative scope test: replicated construction requires every action's participant set = all components.
+    from experiments.round26_round28.core import spec_from_model, network_to_json
+    from experiments.round26_round29.core import from_availability_spec
+    Sneg = spec_from_model(2, 2, 0, [[1, 1], [1, 1]], [((0, 0), 3), ((0, 0), 0)])
+    RSneg = from_availability_spec(2, (frozenset({0}), frozenset({1})), Sneg)
+    okneg, infoneg = v30.verify_network_realization(
+        v30.residual_from_spec(RSneg.orig, RSneg.parts),
+        network_to_json(replicated_network(RSneg)), expected_profile=[RSneg.R] * RSneg.k)
     # Round32 counterexample: correlated minimal profile (3,3) has loss 1; replicated (7,7) lossless.
     from experiments.round26_round32.counterexample import counterexample_spec, counterexample_network
     RS = counterexample_spec()
@@ -291,7 +303,9 @@ def memory_examples():
     RS2 = chain_spec(2, 3); N2 = replicated_network(RS2)
     ok2, a2, _ = relation_from_network_verify(RS2, N2, [RS2.R] * RS2.k)
     return {'ok': bool(a['total_loss_count'] == 1 and not a['all_lossless_level1'] and
-                        okrep and arep['all_lossless_level1'] and okce and not ace['all_lossless_level1'] and ok2 and a2['all_lossless_level1']),
+                        okrep and arep['all_lossless_level1'] and okce and not ace['all_lossless_level1'] and ok2 and a2['all_lossless_level1'] and not okneg),
+            'scope_negative_private_action_fails': bool(not okneg),
+            'scope_negative_error': infoneg.get('error'),
             'counterexample_profile_3_3': {'verified': bool(okce), 'total_loss_count': a['total_loss_count'],
                                            'all_lossless_level1': a['all_lossless_level1']},
             'replicated_counterexample_profile_7_7': {'verified': bool(okrep),
@@ -299,4 +313,4 @@ def memory_examples():
                                                        'all_lossless_level1': arep['all_lossless_level1']},
             'replicated_chain_L3_profile_R_R': {'verified': bool(ok2), 'all_lossless_level1': a2['all_lossless_level1']},
             'additional_memory_upper_bound_states_per_component': RS.R - 3,
-            'note': 'Replicated residual realization (R states/component) always realizes Q and is projection-lossless; for the certified counterexample it gives profile (7,7) vs correlated (3,3), an upper bound of 4 extra states/component to eliminate correlation dependence.'}
+            'note': 'Scope: for finite availability specs whose every action has the full component set as participants and disabled actions stutter, the replicated residual realization (R states/component) realizes Q and is projection-lossless (counterexample spec verified); it gives profile (7,7) vs correlated (3,3), upper bound of 4 extra states/component. It fails for specs with private/proper-subset-participant actions (negative test recorded); general spec memory remains open.'}

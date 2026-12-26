@@ -12,6 +12,9 @@ def build_certificate():
           'fibers': {str(q): [list(t) for t in sorted(E)] for q, E in sorted(fibers.items())},
           'loss_count': ana['total_loss_count'], 'worst_loss': ana['worst_fiber_loss'],
           'lossless': ana['all_lossless_level1'],
+          'minimal_star_size': q5['witnesses'][0]['minimal_star_size'] if q5['witnesses'] else None,
+          'star_witness': q5['witnesses'][0]['star_witness_by_coordinate'] if q5['witnesses'] else None,
+          'q5_levels': q5['levels'],
           'corner_witness': (None if corner is None else {
               'q': '5', 'missing': corner['missing'],
               'edge_left': corner['edge_match_left'], 'edge_right': corner['edge_match_right']})}

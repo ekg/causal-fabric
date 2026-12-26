@@ -39,6 +39,7 @@ def verify_counterexample(cert):
                 corners.extend([a, b, bs[0] if bs else None, as_[0] if as_ else None])
     if total != 1 or worst != 1: return False, {'error':'recomputed_loss_mismatch'}
     if cert.get('corner_witness') is None: return False, {'error':'corner_missing'}
+    if cert.get('minimal_star_size') != 2: return False, {'error':'minimal_star_size_mismatch'}
     # box criterion on the unique loss fiber: missing (2,2), witnesses (2,1)/(1,2)
     c = cert['corner_witness']
     if c.get('q') != '5' or c.get('missing') != [2, 2] or sorted([c.get('edge_left'), c.get('edge_right')]) != [[1,2],[2,1]]:
@@ -50,6 +51,12 @@ def verify_package(pkg):
     ce = pkg.get('counterexample', {})
     ok, info = verify_counterexample(ce)
     if not ok: errs.append('counterexample:' + info.get('error','bad'))
+    # compare raw counterexample fibers with Round32 RHO independently
+    from experiments.round26_round32.counterexample import RHO
+    exp = {str(q): [] for q in range(7)}
+    for i,j in product(range(3),repeat=2): exp[str(RHO[i][j])].append([i,j])
+    if {q:[list(x) for x in sorted(map(tuple,E))] for q,E in ce.get('fibers',{}).items()} != {q:sorted(E) for q,E in exp.items()}:
+        errs.append('counterexample_fibers_vs_rho_mismatch')
     # hierarchy certificates
     h = pkg.get('hierarchy', {})
     if h.get('k3_nesting_ok') is not True or h.get('k3_relations') != 256: errs.append('k3_hierarchy_meta')
@@ -59,7 +66,7 @@ def verify_package(pkg):
     # recompute parity samples independently for k=2..5 small
     for row in h.get('parity_samples', []):
         k = row['k']
-        if k > 5: continue
+        if k > 6: continue
         E = {s for s in product(range(2), repeat=k) if sum(s) % 2 == 0}
         for r, lev in row['levels'].items():
             J = _independent_closure(E, (2,)*k, int(r))
@@ -96,5 +103,10 @@ def verify_tamper_set(pkg):
         cur[parts[-1]] = val
         ok, _ = verify_package(bad)
         tests.append({'field': key, 'rejected': bool(not ok)})
+    # corrupt a parity sample row (k=6 is independently recomputed after cutoff change)
+    bad = copy.deepcopy(pkg)
+    bad['hierarchy']['parity_samples'][-1]['levels']['1']['loss_count'] = 0
+    ok, _ = verify_package(bad)
+    tests.append({'field': 'hierarchy.parity_samples', 'rejected': bool(not ok)})
     return {'all_rejected': all(t['rejected'] for t in tests), 'tests': tests,
             'count': len(tests)}

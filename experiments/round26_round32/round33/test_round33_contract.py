@@ -11,7 +11,7 @@ def test_round33_lane_and_certificates():
  d=r['projection_loss_detail']; assert d['ok'] and d['certificate_verifier']
  s=d['summary']; assert s['counterexample_loss']==1 and s['counterexample_lossless'] is False and s['bipartite_relations']==592 and s['k3_relations']==256 and s['memory_ok']
  assert s['parity_k3']['E_size']==4 and s['parity_k3']['J1_size']==8 and s['parity_k3']['J2_size']==8 and s['parity_k3']['J1_loss']==4 and s['parity_k3']['r1_decomp'] is False and s['parity_k3']['r2_decomp'] is False
- assert d['tamper_tests']['all_rejected'] and d['tamper_tests']['count']==12
+ assert d['tamper_tests']['all_rejected'] and d['tamper_tests']['count']==13
  assert d['checks']['projection_loss']['bipartite_exhaustive']['ok']
  assert d['checks']['projection_hierarchy']['ok'] and d['checks']['correlation_memory']['ok'] and d['checks']['certificate_verifier']['ok']
  w=json.loads((ROOT/'experiments/round26_round32/round33/data/worker_results.json').read_text())

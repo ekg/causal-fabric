@@ -54,7 +54,7 @@ def check():
  if d.get('checks',{}).get('correlation_memory',{}).get('replicated',{}).get('additional_memory_upper_bound_states_per_component')!=4: errs.append('memory_bound')
  diag=d.get('checks',{}).get('correlation_memory',{}).get('diagonal_family',{}).get('rows',[])
  if len(diag)!=5 or [r['loss_count'] for r in diag]!=[2,6,12,20,30] or not all(r['ok'] for r in diag): errs.append('diagonal_rows')
- if not tam.get('all_rejected') or tam.get('count')!=12: errs.append('tamper_tests')
+ if not tam.get('all_rejected') or tam.get('count')!=13: errs.append('tamper_tests')
  # certificate self consistency / independent verifier
  try:
   sys.path.insert(0,str(ROOT))
@@ -102,7 +102,7 @@ def check():
    if n not in ns: errs.append('key_missing:'+n)
   det['lean_statement_checks']=len(KEY)
  # docs hashes
- docs=['notes/round26_round32_round33_manuscript.md','notes/round26_round32_round33_report.md','notes/round26_round32_round33_STATUS.md','notes/round26_round32_round33_workers.md','notes/round26_round32_round33_audit.md','notes/round26_round32_round33_claims_union.tsv','notes/round26_round32_round33_theorem_map.tsv','sources/round26/round32/round33/source_validation.json','experiments/round26_round32/round33/check_round26_round33.py','experiments/round26_round32/round33/check_round26_round33_projection.py','experiments/round26_round32/round33/test_round33_contract.py']
+ docs=['notes/round26_round32_round33_manuscript.md','notes/round26_round32_round33_report.md','notes/round26_round32_round33_STATUS.md','notes/round26_round32_round33_workers.md','notes/round26_round32_round33_audit.md','notes/round26_round32_round33_adversarial_worker.md','notes/round26_round32_round33_claims_union.tsv','notes/round26_round32_round33_theorem_map.tsv','sources/round26/round32/round33/source_validation.json','experiments/round26_round32/round33/check_round26_round33.py','experiments/round26_round32/round33/check_round26_round33_projection.py','experiments/round26_round32/round33/test_round33_contract.py']
  dh=man.get('docs_sha256',{})
  for doc in docs:
   if not (ROOT/doc).exists(): errs.append('doc_missing:'+doc)

@@ -125,10 +125,10 @@ def k3_projection_check():
             'positive': {'name': 'chain_L2_k3', 'profile': list(ppos),
                          'feasible': pos_ok, 'network': jpos.get('witness', {}).get('network'),
                          'reachable_joint': jpos.get('witness', {}).get('reachable_joint')},
-            'hierarchy': ['r=1: each component has a locally valid support family;',
-                          'r=2: all pair projections admit pairwise GC support families;',
-                          'r=k: full reachable support-tuple closure with tuple guard correlation and exact supports',
-                          'only r=k is exact; r=2 is necessary-not-sufficient (witness above).']}
+            'hierarchy': ['r=1: each component has a locally valid support family (necessary);',
+                          'r=2 existential pairwise GC: neither necessary nor sufficient in general; negative witness shows not sufficient at (2,2,2); positive chain_L2_k3 (1,1,2) is jointly feasible while pair (0,1) has no pair-GC family, showing not necessary;',
+                          'r=k: full reachable support-tuple closure with tuple guard correlation, exact supports and functional refinement is the exact criterion/decision procedure (Round30 joint_profile_feasible);',
+                          'intermediate r<k existential projection GC levels are in general neither necessary nor sufficient; projection-then-intersection loses conditional joint correlation information.']}
 
 # ---------------- cutoff tightness and n_i<=R refutation ----------------
 def cutoff_tight_spec():

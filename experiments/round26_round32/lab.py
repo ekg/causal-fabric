@@ -159,7 +159,7 @@ def certificate_verifier_check():
     RSc = core.cutoff_tight_spec()
     for key, val in [('cutoff_per_component', 7), ('multiset_profile', [7, 1]),
                      ('distinct_profile', [2, 1]), ('multiset_reachable_count', 7),
-                     ('distinct_reachable', 2), ('cutoff_attained', True),
+                     ('distinct_reachable', 2), ('multiset_profile_hits_2R', False), ('cutoff_attained', True),
                      ('cutoff_tightness_established', True), ('dominated_by_distinct', False),
                      ('n_le_R_refuted_multiset', True), ('n_le_R_refuted_distinct', True),
                      ('candidate_counts', [99, 99]), ('R', 2), ('A', 3),

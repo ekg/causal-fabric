@@ -119,7 +119,7 @@ def verify_cutoff_certificate(spec, parts, cert):
     if RS['R'] != cert.get('R') or RS['A'] != cert.get('A'):
         return False, {'error': 'dimension_mismatch'}
     if cert.get('cutoff_per_component') != B: return False, {'error': 'cutoff_mismatch', 'expected': B}
-    if B != 8 or cert.get('cutoff_attained') is not False or cert.get('cutoff_tightness_established') is not False or cert.get('dominated_by_distinct') is not True:
+    if B != 8 or cert.get('multiset_profile_hits_2R') is not True or cert.get('cutoff_attained') is not False or cert.get('cutoff_tightness_established') is not False or cert.get('dominated_by_distinct') is not True:
         return False, {'error': 'cutoff_retraction_flags_mismatch'}
     pm = tuple(cert.get('multiset_profile', [])); pd = tuple(cert.get('distinct_profile', []))
     if pm != (8, 1) or pd != (3, 1): return False, {'error': 'profile_mismatch'}

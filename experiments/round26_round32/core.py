@@ -22,8 +22,14 @@ def factorization_diagnostics(RS):
     cert = {'marginal': True, 'm': list(ms), 'marginal_option_counts': [len(o) for o in opts],
             'pair_count': g['pair_count'], 'gc_pairs': g['gc_pairs'],
             'joint': bool(j.get('feasible')), 'order_ok': bool((g['gc_pairs'] > 0) == bool(j.get('feasible')))}
-    if not j.get('feasible') or g['families'] is None:
+    if not j.get('feasible'):
         cert['factorization_ok'] = True
+        return cert
+    if g['families'] is None:
+        # Jointly feasible at marginal minima but no guard-compatible family:
+        # this is exactly a counterexample to the factorization criterion.
+        cert['factorization_ok'] = False
+        cert['reason'] = 'joint_feasible_without_gc_family'
         return cert
     F0, F1 = g['families']
     w = j['witness']

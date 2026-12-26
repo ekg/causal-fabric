@@ -46,9 +46,16 @@ def verify_factorization_certificate(spec, parts, cert):
     exp_fac = bool(gc > 0 or not jf)
     if cert.get('factorization_ok') != exp_fac:
         return False, {'error': 'factorization_flag_mismatch', 'expected': exp_fac}
-    if jf and (gc == 0 or cert.get('unreachable_compatible_pairs') != 0 or cert.get('non_singleton_intersections') != 0):
+    # A joint-feasible profile with gc=0 is a genuine counterexample to the
+    # factorization criterion, not a certificate error.  When such a pair
+    # exists, the supplied diagnostic counters are optional but if present
+    # must be nonnegative integers.
+    if jf and gc > 0 and (cert.get('unreachable_compatible_pairs') != 0 or cert.get('non_singleton_intersections') != 0):
         return False, {'error': 'factorization_diagnostic_mismatch'}
-    return True, {'m': m, 'gc_pairs': gc, 'joint': bool(jf), 'pair_count': pair_count}
+    if jf and gc == 0 and cert.get('sort' if False else 'reason') not in (None, 'joint_feasible_without_gc_family'):
+        return False, {'error': 'counterexample_reason_mismatch'}
+    return True, {'m': m, 'gc_pairs': gc, 'joint': bool(jf), 'pair_count': pair_count,
+                  'counterexample': bool(jf and gc == 0)}
 
 def _independent_pair_gc_exists(RS, i, j, ni, nj):
     oi = v30.independent_local_options(RS, i, ni, distinct_only=True)

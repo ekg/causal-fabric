@@ -25,19 +25,22 @@ def factorization_diagnostics(RS):
     if not j.get('feasible'):
         cert['factorization_ok'] = True
         return cert
-    if g['families'] is None:
-        # Jointly feasible at marginal minima but no guard-compatible family:
-        # this is exactly a counterexample to the factorization criterion.
-        cert['factorization_ok'] = False
-        cert['reason'] = 'joint_feasible_without_gc_family'
-        return cert
-    F0, F1 = g['families']
     w = j['witness']
     sm0, sm1 = w['support_masks'][0], w['support_masks'][1]
     reach = {tuple(st) for q, st in w['reachable_joint']}
     compat = [(i, k) for i in range(len(sm0)) for k in range(len(sm1)) if sm0[i] & sm1[k]]
     unreach = [(i, k) for i, k in compat if (i, k) not in reach]
     multi = [(i, k, (sm0[i] & sm1[k]).bit_count()) for i, k in compat if (sm0[i] & sm1[k]).bit_count() != 1]
+    if g['families'] is None:
+        # Jointly feasible at marginal minima but no guard-compatible family:
+        # this is exactly a counterexample to the factorization criterion.
+        cert.update({'gc_pair_families': False, 'compatible_pairs': len(compat),
+                     'reachable_pairs': len(reach), 'unreachable_compatible_pairs': len(unreach),
+                     'non_singleton_intersections': len(multi),
+                     'factorization_ok': False,
+                     'reason': 'joint_feasible_without_gc_family'})
+        return cert
+    F0, F1 = g['families']
     gc = c31.gc_pair(ctx, F0, F1)
     cert.update({'gc_pair_families': bool(gc), 'compatible_pairs': len(compat),
                  'reachable_pairs': len(reach), 'unreachable_compatible_pairs': len(unreach),

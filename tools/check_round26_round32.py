@@ -6,7 +6,9 @@ LANE=ROOT/'experiments/round26_round32'
 BASE='f9b69d03939bfda0c1faed57b4fc21f2844bb084'
 ALLOWED=('experiments/round26_round32/','manuscript_round26_round32_refinement.md',
  'proofs/lean_mathlib/round26_metadata/Round32/','notes/round26_round32_',
- 'sources/round26/round32/','round26_tests/test_round32_contract.py','tools/check_round26_round32.py')
+ 'sources/round26/round32/','round26_tests/test_round32_contract.py',
+ 'round26_tests/test_round32_counterexample.py','tools/check_round26_round32.py',
+ 'tools/verify_round32_counterexample.py')
 LEAN='proofs/lean_mathlib/round26_metadata/Round32/CausalRound32Refinement.lean'
 P='NecessaryOrganizationMathlib.Round32.Refinement.'
 KEY={P+'gc_of_reachable_singletons':['PairGC E F0 F1','Reach X Y','ready E X'],
@@ -35,6 +37,11 @@ def check():
  man=json.loads(mp.read_text()); rp=LANE/'data/results.json'; wp=LANE/'data/worker_results.json'
  if not rp.exists() or sha(rp)!=man.get('results_sha256') or rp.stat().st_size!=man.get('results_bytes'): errs.append('results_hash')
  if not wp.exists() or sha(wp)!=man.get('worker_results_sha256'): errs.append('worker_hash')
+ cep=LANE/'data/counterexample_certificate.json'
+ if not cep.exists() or sha(cep)!=man.get('counterexample_certificate_sha256'): errs.append('counterexample_certificate_hash')
+ else:
+  ce=json.loads(cep.read_text())
+  if not (ce.get('ok') is True and ce.get('errors')==[] and ce.get('R')==7 and ce.get('A')==7 and ce.get('marginal_minima')==[3,3] and ce.get('marginal_option_counts')==[2,2] and ce.get('pair_count')==4 and ce.get('gc_pairs')==0 and ce.get('joint_feasible') is True and ce.get('order_ok') is False and ce.get('factorization_ok') is False and ce.get('reason')=='joint_feasible_without_gc_family' and ce.get('reachable_configs')==9 and ce.get('network_verifier_ok') and ce.get('direct_verifier_ok')): errs.append('counterexample_certificate_values')
  res=json.loads(rp.read_text()); ch=res.get('checks',{}); summ=res.get('summary',{})
  if summ.get('failed_checks') or summ.get('check_count')!=4 or summ.get('checks_passed')!=4 or len(ch)!=4 or man.get('check_count')!=4: errs.append('lane_checks')
  if res.get('round')!=32 or res.get('prefix')!='R32REF' or res.get('lane')!='round26_round32' or res.get('owner')!='round32-refinement': errs.append('lane_meta')
@@ -97,13 +104,32 @@ def check():
    else: okc+=1
   det['lean_statement_checks']=okc
   if okc!=3: errs.append('statement_check_count:'+str(okc)+'/3')
- docs=['manuscript_round26_round32_refinement.md','notes/round26_round32_report.md','notes/round26_round32_STATUS.md','notes/round26_round32_workers.md','notes/round26_round32_audit.md','notes/round26_round32_round31_errata.md','notes/round26_round32_theorem_map.tsv','notes/round26_round32_claims_union.tsv','sources/round26/round32/source_validation.json','round26_tests/test_round32_contract.py','tools/check_round26_round32.py']
+ docs=['manuscript_round26_round32_refinement.md','notes/round26_round32_report.md','notes/round26_round32_STATUS.md','notes/round26_round32_workers.md','notes/round26_round32_audit.md','notes/round26_round32_round31_errata.md','notes/round26_round32_counterexample_errata.md','notes/round26_round32_diagnostic_audit.md','notes/round26_round32_claims_corrected.tsv','notes/round26_round32_next_objective.md','notes/round26_round32_theorem_map.tsv','notes/round26_round32_claims_union.tsv','sources/round26/round32/source_validation.json','round26_tests/test_round32_contract.py','round26_tests/test_round32_counterexample.py','tools/check_round26_round32.py','tools/verify_round32_counterexample.py']
  dh=man.get('docs_sha256',{})
  for d in docs:
   if not (ROOT/d).exists(): errs.append('doc_missing:'+d)
   elif d not in dh or sha(ROOT/d)!=dh[d]: errs.append('doc_hash:'+d)
  for rel,want in man.get('source_sha256',{}).items():
   if not (ROOT/rel).exists() or sha(ROOT/rel)!=want: errs.append('source_hash:'+rel)
+ # Round32 counterexample Lean formalization
+ celp=ROOT/'proofs/lean_mathlib/round26_metadata/Round32/CausalCounterexample.lean'
+ if not celp.exists(): errs.append('counterexample_lean_missing')
+ else:
+  csrc=celp.read_text(); cclean=strip(csrc)
+  for tok in ['sorry','admit','native_decide','unsafe','axiom']:
+   if re.search(r'\b'+tok+r'\b',cclean): errs.append('counterexample_forbidden:'+tok)
+  for n in ['no_small_comp0','no_small_comp1','marginal_options_exact','no_gc_at_marginal_minima','network_realizes_spec','all_nine_reachable','complete_separation']:
+   if ('theorem '+n) not in csrc: errs.append('counterexample_lean_missing:'+n)
+  crb=subprocess.run(['lake','env','lean',str(celp)],cwd=str(ROOT/'proofs/lean_mathlib'),capture_output=True,text=True)
+  cout=crb.stdout+crb.stderr
+  if crb.returncode!=0 or 'error:' in cout: errs.append('counterexample_lean_compile')
+  if 'sorryAx' in cout: errs.append('counterexample_lean_axioms')
+  for m in re.finditer(r"'([^']+)' depends on axioms:\s*\[(.*?)\]",cout,flags=re.S):
+   used={x.strip() for x in m.group(2).split(',') if x.strip()}
+   if used-{'propext','Classical.choice','Quot.sound'}: errs.append('counterexample_bad_axioms')
+  det['counterexample_lean_ok']=bool(crb.returncode==0 and 'sorryAx' not in cout)
+ ccl=ROOT/'notes/round26_round32_claims_corrected.tsv'
+ if not ccl.exists(): errs.append('corrected_claims_missing')
  # additive preservation
  r=subprocess.run(['git','diff','--name-status',BASE,'--'],cwd=str(ROOT),capture_output=True,text=True)
  unt=subprocess.run(['git','ls-files','--others','--exclude-standard'],cwd=str(ROOT),capture_output=True,text=True).stdout.splitlines()

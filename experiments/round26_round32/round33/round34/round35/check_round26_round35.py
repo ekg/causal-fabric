@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import argparse, csv, hashlib, json, re, subprocess, sys
 from pathlib import Path
-ROOT = Path(__file__).resolve().parents[6]
+ROOT = Path(__file__).resolve().parents[5]
 LANE = ROOT / 'experiments/round26_round32/round33/round34/round35'
 BASE = subprocess.check_output(['git', 'rev-parse', '99ff65a'], cwd=str(ROOT), text=True).strip()
 ALLOWED = ('experiments/round26_round32/round33/round34/round35/',

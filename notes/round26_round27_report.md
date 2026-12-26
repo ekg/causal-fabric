@@ -29,7 +29,7 @@ executes a finite causal inverse/realization core:
 Module:
 `proofs/lean_mathlib/round26_metadata/Round27/CausalInverseRealization.lean`
 
-* Compiled directly with `lake env lean proofs/lean_mathlib/round26_metadata/Round27/CausalInverseRealization.lean` under the Lake/Mathlib environment. It is stored in the permitted Round-26 metadata prefix rather than inside `NecessaryOrganizationMathlib/Round26/` so that the preserved Round-26 recursive nonvacuity module scan stays byte-reproducible at its historical module count.
+* Compiled directly with `lake env lean proofs/lean_mathlib/round26_metadata/Round27/CausalInverseRealization.lean` under the Lake/Mathlib environment. It is stored in the permitted Round-26 metadata prefix rather than inside `NecessaryOrganizationMathlib/Round26/` so that the preserved Round-26 recursive nonvacuity module scan and its historical module count stay byte-reproducible.
 * Contains **56 theorem/lemma declarations**; all checked with `#print axioms`.
 * No `sorry`, `admit`, `native_decide`, `unsafe`, or custom mathematical
   axioms. Only standard axioms `propext`, `Classical.choice`, `Quot.sound`.
@@ -52,7 +52,7 @@ Output: `experiments/round26_round27/data/results.json`
 Result: **11/11 check groups pass**, zero failures.
 
 1. `synthesis_prediction` — six explicit withheld transducers (2–4 states,
-   including cumulative recoding, nonlinear 3-state, redundant 4→3 state,
+   including cumulative recoding, nonlinear 3-state, unreachable-fourth-state 4→3,
    linear $\mathbb F_2$, ternary 3-state); all synthesized realizations
    exhaustively behavior-equivalent and all held-out predictions match.
 2. `generated_prediction` — twelve generated random 3-state Boolean
@@ -93,8 +93,11 @@ Result: **11/11 check groups pass**, zero failures.
 
 ### Adversarial/dialectical outcomes
 
-Independent adversarial challenge produced exact counterexamples H1–H6. The
-approved Round-27 claims incorporate the corrections:
+The independent adversarial challenge (summarized in
+`notes/round26_round27_adversarial.md`) produced exact counterexamples H1–H6.
+The lane checks recompute H1–H5 and the approved claims incorporate those
+corrections; H6 is retained as a bounded follow-up design observation, not
+promoted to a central claim:
 
 * H1: minimal realization uniqueness is up to initial-state-preserving
   isomorphism, not fixed-state identity (check `fixed_state_uniqueness`).
@@ -107,11 +110,12 @@ approved Round-27 claims incorporate the corrections:
   (check `composition_nonmonotonicity`).
 * H5: contextual residual class counts depend on the declared experiment
   alphabet (check `experiment_alphabet`).
-* H6: reachable-set/profile counts are scope-bound and do not determine a
-  unique global rule; non-monotone layer profiles require declared
-  observation/alphabet initial sets. Only the scoped finite certificates above
-  are used in Round-27 claims; the broader CA/profile adversarial scans are
-  retained as follow-up research directions rather than silently promoted.
+* H6 (not promoted): reachable-set/profile counts are scope-bound and do not
+  determine a unique global rule; non-monotone layer profiles require declared
+  observation/alphabet initial sets. Only the finite certificates H1–H5 in
+  the stored lane checks are used in Round-27 claims; the broader CA/profile
+  scans are retained in `notes/round26_round27_adversarial.md` as follow-up
+  research directions rather than silently promoted.
 
 ## Source and novelty audit
 
@@ -126,6 +130,17 @@ collapse is explicit: residual minimization, reduced machines, Hankel-rank
 realization, tensor-train flattening rank, and causal-state prediction are
 classical. No priority claim is made; search-based absence is not novelty
 proof.
+
+## Independent audit
+
+A fresh read-only independent reviewer audited candidate commit `d6f7940`:
+static line-by-line recomputation matched all load-bearing numeric results and
+the 56 Lean declaration/theorem-map names, with no P0/P1 blockers. Eight P2
+precision/documentation findings were addressed (H6 summary artifact,
+unreachable-fourth-state wording, hashed docs, computed seven-row recoding
+table, explicit disabled-event self-loop protocol, caveats, hygiene, source
+provenance); the full audit record is `notes/round26_round27_audit.md`. The
+supervisor re-ran executable gates after the fixes.
 
 ## Verification commands
 

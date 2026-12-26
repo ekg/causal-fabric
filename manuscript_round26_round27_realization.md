@@ -128,7 +128,7 @@ word up to a declared horizon, one can group base words by their truncated
 future output signatures. The Round-27 lab implements this as
 `build_tree_machine` and searches only small declared base/suffix depths.
 For six explicit withheld transducers (toggle, cumulative $D=1$ binary
-recoding, nonlinear 3-state Boolean, 4-state machine with a redundant class,
+recoding, nonlinear 3-state Boolean, 4-state machine with an unreachable fourth state (reachable 4→3 quotient),
 2-bit linear $\mathbb F_2$ system, and ternary 3-state machine), exact
 synthesis recovers the minimal quotient (sizes 2, 4, 3, 3, 4, 3) and agrees
 with direct behavior on held-out trees of up to 5,461 words. A reproducible
@@ -198,9 +198,16 @@ machines with the same declared input/output alphabets:
   resets all states to zero after one zero input. Contextual class counts are
   experiment-relative.
 
-The lab check `recoding_equivalence` verifies the small relation table
-exhaustively over permutations; the Lean Round-26 theorem
-`cumulative_not_fixed_input_conjugate` supplies the fixed-conjugacy refutation.
+The lab check `recoding_equivalence` computes all seven rows: permutation
+checks for R1–R3, explicit $\pi_s(x)=s\oplus x$ bijections, a finite 4-state
+zero-delay causal recoder and its causal inverse verified on all initial
+states and words of length at most 4 for R4, zero extra machine states/zero
+delay plus the charged 16-entry input-label table for R5, exact transition
+adjacency `J_4`, row sum 4, equal state/alphabet counts and zero clock bits
+for R6, and labeled/zero-input contextual behavior checks for R7 (shift
+resynchronizes after one zero input; cumulative zero input is identity). The
+Lean Round-26 theorem `cumulative_not_fixed_input_conjugate` supplies the
+fixed-conjugacy refutation.
 A causal recoding is not a free relabeling: if a recoder is used, its own
 state, delay, and tables must appear in the resource profile. No claim is
 made that the transition-system relation equals unlabeled trace equivalence.

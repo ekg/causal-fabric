@@ -1,13 +1,14 @@
 {
   "checks": {
     "async_causal_network": {
+      "disabled_event_self_loop_convention": true,
       "downsets": 12,
       "events": 6,
       "linear_extensions": 12,
       "max_distinguishing_length": 1,
       "minimal_causal_cut_predictor_states": 12,
       "non_downset_cut_rejected": true,
-      "note": "Round-27 asynchronous causal network calibration: two local three-event chains with two cross message edges; order is the causal poset only, cuts are predecessor-closed downsets, linear extensions are causal executions (no global clock). Under the observation protocol where next event label/firing availability is observable and charged, all 12 downsets are pairwise residual-distinguishable, giving 12 predictor classes/4 bits while the local physical state has only 2 bits (4 values): the extra classes are historical execution position, not free analyst coordinates. Restricting observation (not implemented here) removes this historical contribution.",
+      "note": "Round-27 asynchronous causal network calibration: two local three-event chains with two cross message edges; order is the causal poset only, cuts are predecessor-closed downsets, linear extensions are causal executions (no global clock). Observation protocol: next event label is an input and firing availability is observed/queried by the declared convention that firing a disabled event is a self-loop; event order/scheduling observation and availability queries are charged. Under this protocol all 12 downsets are pairwise residual-distinguishable, giving 12 predictor classes/4 bits while the local physical state has only 2 bits (4 values): the extra classes are historical execution position, not free analyst coordinates. Under a partial-transition legitimate-schedule-only protocol or a coarser observation, some historical classes collapse (not asserted as universally 12).",
       "ok": true,
       "physical_bits": 2,
       "physical_local_bit_states": 4,
@@ -312,39 +313,69 @@
       ]
     },
     "recoding_equivalence": {
-      "note": "Finite causal recoding hierarchy on shift vs cumulative D=1 binary transition machines: fixed-state and global I/O conjugacy fail; state-dependent input-edge relabeling, causal invertible recoding and same state/resource profile hold; labeled-input state-output behavior is not equal, and cumulative is not synchronizing. This is the transition-system recoding relation of Round 26, not an equivalence of unlabeled input-output traces.",
+      "note": "Seven-level finite transition-system recoding hierarchy on shift vs cumulative D=1 binary machines. R1 fixed-state and R2 global I/O relabeling fail. R3 holds with explicit per-state input permutation pi_s(x)=s xor x; R4 holds with a finite 4-state, zero-delay causal recoder and its causal inverse verified on all initial states and words length<=4. R5 zero extra machine states/zero delay with a charged 16-entry input-label table; R6 state/alphabet/incidence profile (J4, row sum4, zero clock bits) holds; R7 original labeled behavior and zero-input context differ (shift resynchronizes in one zero input, cumulative is identity on zero). This is transition-system recoding, not equality of unlabeled traces.",
       "ok": true,
       "rows": [
         {
           "holds": false,
+          "level": "R1",
           "ok": true,
-          "relation": "fixed_input_preserving_conjugacy"
+          "relation": "fixed_state_input_preserving_conjugacy"
         },
         {
           "holds": false,
+          "level": "R2",
           "ok": true,
           "relation": "global_input_output_relabeling"
         },
         {
+          "explicit_pi_bijection_for_all_states": true,
           "holds": true,
+          "level": "R3",
           "ok": true,
           "relation": "state_dependent_input_edge_relabeling"
         },
         {
           "holds": true,
+          "inverse_delay": 0,
+          "inverse_states": 4,
+          "level": "R4",
           "ok": true,
-          "relation": "causal_invertible_recoding"
+          "recoder_delay": 0,
+          "recoder_states": 4,
+          "relation": "causal_invertible_recoding",
+          "words_checked": 1364
         },
         {
+          "charged_input_label_table_entries": 16,
+          "conversion_delay": 0,
+          "extra_machine_states": 0,
           "holds": true,
+          "level": "R5",
           "ok": true,
-          "relation": "bounded_memory_resource_profile",
-          "state_count": 4
+          "relation": "bounded_memory_conversion"
         },
         {
-          "holds": false,
+          "clock_bits": 0,
+          "holds": true,
+          "input_alphabet": 4,
+          "level": "R6",
           "ok": true,
-          "relation": "labeled_input_behavioral_equivalence"
+          "one_step_row_sum": 4,
+          "output_alphabet": 4,
+          "relation": "resource_profile_equivalence",
+          "state_count": 4,
+          "transition_incidence_J4": true
+        },
+        {
+          "cumulative_zero_is_identity": true,
+          "holds": false,
+          "labeled_behavior_equal": false,
+          "level": "R7",
+          "ok": true,
+          "relation": "labeled_input_and_zero_context_equivalence",
+          "shift_zero_resynchronizes": true,
+          "zero_input_context_equal": false
         }
       ]
     },

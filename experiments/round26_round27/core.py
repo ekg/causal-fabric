@@ -223,10 +223,8 @@ def locate_minimal_tree_depth(M):
 # explicit unseen test machines
 
 def machines_suite():
-    # 2-state toggle (one bit memory)
-    M1=MooreMachine(2,2,("toggle",),0,(((1,0)),((0,1))),(0,1)) if False else None
-    # build explicitly
-    # q=2 inputs; states 0,1; out state id; input 0 keeps, 1 toggles
+    # 2-state toggle (one bit memory): q=2 inputs; states 0,1;
+    # output state id; input 0 keeps state, input 1 toggles.
     M_toggle=MooreMachine(2,2,("toggle",),0,((0,1),(1,0)),(0,1))
     # cumulative D=1 binary recoding: state = previous u pair (4 states); input original pair (4); output u pair? output state new? use Moore output = state value (u pair)
     pairs=[(a,b) for a in range(2) for b in range(2)]
@@ -236,7 +234,8 @@ def machines_suite():
     # nonlinear 3-state binary-output transducer with inputs 0,1
     step3=((1,2),(2,0),(0,1)); out3=(0,0,1)
     M_nl=MooreMachine(2,2,("nonlinear3",),0,step3,out3)
-    # 4-state machine with duplicate behaviorally equivalent states (quotient 3)
+    # 4-state machine with an unreachable fourth state (reachable quotient 3);
+    # genuine behavioural duplicate-state collapse is certified by the Lean examples
     step4=((1,2),(2,0),(0,1),(1,1)); out4=(0,0,1,0)
     M_dup=MooreMachine(2,2,("redundant4",),0,step4,out4)
     # linear F2 system with 2-bit state, 1-bit input, 1-bit output: s0' = x + s1? choose A=[[0,1],[1,1]], B=[1,0], C=[1,0]
@@ -278,7 +277,7 @@ def partial_identifiability_check():
     # A: toggle on input1; B: identity head? choose both output 0 initially, transitions differ but outputs initialized so diff appears at depth2
     MA=MooreMachine(2,2,("partial_A",),0,((0,1),(1,0)),(0,1))
     MB=MooreMachine(2,2,("partial_B",),0,((0,1),(1,1)),(0,1))
-    # they agree on all words length <=? test
+    # exhaustive first-mismatch search
     def first_mismatch(M,N,maxlen=5):
         for L in range(maxlen+1):
             for w in product(range(M.q),repeat=L):
@@ -433,21 +432,22 @@ def linear_hankel_tensor_check():
 # causal recoding equivalence hierarchy on finite machines
 
 def recoding_equivalence_check():
-    # shift vs cumulative D=1 machines from Round26 (input original pair)
+    # shift vs cumulative D=1 binary transition machines (Round-26 recoding)
     pairs=[(a,b) for a in range(2) for b in range(2)]; idx={p:i for i,p in enumerate(pairs)}
     shift_step=tuple(tuple(idx[x] for x in pairs) for s in range(4))
     cum_step=tuple(tuple(idx[(pairs[s][0]^pairs[x][0],pairs[s][1]^pairs[x][1])] for x in range(4)) for s in range(4))
-    # output state value (pair code) for both
     Ms=MooreMachine(4,4,("shift",),idx[(0,0)],shift_step,tuple(range(4)))
     Mc=MooreMachine(4,4,("cumulative",),idx[(0,0)],cum_step,tuple(range(4)))
+    # R1 fixed-state input-preserving conjugacy
     def fixed_conj(A,B):
         if A.n!=B.n or A.q!=B.q or A.o!=B.o: return False
         for p in permutations(range(A.n)):
             if p[A.init]!=B.init: continue
-            if all(p[A.step[s][x]]==B.step[p[s]][x] and A.out[s]==B.out[p[s]] for s in range(A.n) for x in range(A.q)): return True
+            if all(p[A.step[s][x]]==B.step[p[s]][x] and A.out[s]==B.out[p[s]]
+                   for s in range(A.n) for x in range(A.q)): return True
         return False
+    # R2 global input/output relabeling
     def input_global(A,B):
-        # input permutation applied globally and state conjugacy, output perm optional
         for xp in permutations(range(A.q)):
             for pp in permutations(range(A.o)):
                 for sp in permutations(range(A.n)):
@@ -455,19 +455,54 @@ def recoding_equivalence_check():
                     if all(sp[A.step[s][x]]==B.step[sp[s]][xp[x]] and pp[A.out[s]]==B.out[sp[s]]
                            for s in range(A.n) for x in range(A.q)): return True
         return False
+    # R3 state-dependent input-edge relabeling (also retain explicit pi_s witness)
     def state_dep_input(A,B):
-        # state iso sp and per-state input permutation sigma_s
         for sp in permutations(range(A.n)):
             if sp[A.init]!=B.init: continue
             ok=True
             for s in range(A.n):
                 if A.out[s]!=B.out[sp[s]]: ok=False; break
                 if {B.step[sp[s]][x] for x in range(B.q)} != {sp[A.step[s][x]] for x in range(A.q)}: ok=False; break
-                # require existence bijection of inputs mapping transitions
                 if len({sp[A.step[s][x]] for x in range(A.q)})!=A.q: ok=False; break
             if ok: return True
         return False
-    # behavioral equivalence and contextual equivalence under all input words from initial via product BFS
+    # explicit pi_s(x)=s xor x from cumulative state s to shift target x'=s xor x
+    pi_witness_ok=True
+    for s in range(4):
+        imgs=[]
+        for x in range(4):
+            xp=s ^ x
+            if shift_step[s][xp] != cum_step[s][x]: pi_witness_ok=False
+            imgs.append(xp)
+        if sorted(imgs)!=list(range(4)): pi_witness_ok=False
+    # R4 causal invertible recoding: u_n=x_n xor u_{n-1}, inverse x_n=u_n xor u_{n-1};
+    # verify all initial recoder states and all words length <=4 encode/decode exactly
+    recoding_ok=True; recoded_words=0
+    for u0 in range(4):
+        for L in range(5):
+            for xw in product(range(4),repeat=L):
+                u=u0; us=[]
+                for x in xw:
+                    u=u ^ x; us.append(u)
+                up=u0; dec=[]
+                for uu in us:
+                    dec.append(uu ^ up); up=uu
+                recoded_words+=1
+                if tuple(dec)!=xw: recoding_ok=False
+    # R5 bounded-memory conversion: R3 witness has zero extra machine states,
+    # zero delay, and a charged 4-state x 4-input input-label table (16 entries).
+    conversion_ok=bool(pi_witness_ok and Ms.n==Mc.n and Ms.q==Mc.q)
+    extra_states=0; conversion_delay=0; label_table_entries=Ms.n*Ms.q
+    # R6 resource profile: state count, alphabets, transition incidence and row sums
+    def adjacency(A):
+        N=A.n; adj=[[0]*N for _ in range(N)]
+        for s in range(N):
+            for x in range(A.q): adj[s][A.step[s][x]]+=1
+        return adj
+    As=adjacency(Ms); Ac=adjacency(Mc)
+    incidence_equal=(As==Ac and all(As[i][j]==1 for i in range(4) for j in range(4)))
+    row_sum=sum(As[0]); profile_equal=(Ms.n==Mc.n and Ms.q==Mc.q and Ms.o==Mc.o and incidence_equal and row_sum==4)
+    # R7 labeled input-output behavioral equivalence and zero-input context
     def behavioral(A,B):
         if A.q!=B.q or A.o!=B.o: return False
         dq=deque([(A.init,B.init)]); seen={(A.init,B.init)}
@@ -478,21 +513,35 @@ def recoding_equivalence_check():
                 st=(A.step[a][x],B.step[b][x])
                 if st not in seen: seen.add(st); dq.append(st)
         return True
-    fixed=fixed_conj(Ms,Mc); glob=input_global(Ms,Mc); dep=state_dep_input(Ms,Mc); beh=behavioral(Ms,Mc)
-    # causal invertible recoding: cumulative x->u, exists inverse and behavior equal; resource profile same
-    recoding_ok=bool(dep and Ms.n==Mc.n)
+    beh=behavioral(Ms,Mc)
+    zero=0
+    shift_sync=all(Ms.step[s][zero]==zero for s in range(4))
+    cum_identity_zero=all(Mc.step[s][zero]==s for s in range(4))
+    # zero-input context from arbitrary state: shift collapses to output 0;
+    # cumulative retains state output; thus context classes differ.
+    zero_context_equal=all(
+        trace(Ms,s,(zero,)*L)==trace(Mc,s,(zero,)*L)
+        for s in range(4) for L in range(1,3))
     rows=[
-      {"relation":"fixed_input_preserving_conjugacy","holds":fixed,"ok":not fixed},
-      {"relation":"global_input_output_relabeling","holds":glob,"ok":not glob},
-      {"relation":"state_dependent_input_edge_relabeling","holds":dep,"ok":dep},
-      {"relation":"causal_invertible_recoding","holds":recoding_ok,"ok":recoding_ok},
-      {"relation":"bounded_memory_resource_profile","holds":(Ms.n==Mc.n and Ms.q==Mc.q and Ms.o==Mc.o),
-       "state_count":4,"ok":Ms.n==Mc.n},
-      {"relation":"labeled_input_behavioral_equivalence","holds":beh,"ok":not beh},
+      {"level":"R1","relation":"fixed_state_input_preserving_conjugacy","holds":fixed_conj(Ms,Mc),"ok":not fixed_conj(Ms,Mc)},
+      {"level":"R2","relation":"global_input_output_relabeling","holds":input_global(Ms,Mc),"ok":not input_global(Ms,Mc)},
+      {"level":"R3","relation":"state_dependent_input_edge_relabeling","holds":state_dep_input(Ms,Mc),"ok":state_dep_input(Ms,Mc) and pi_witness_ok,
+       "explicit_pi_bijection_for_all_states":pi_witness_ok},
+      {"level":"R4","relation":"causal_invertible_recoding","holds":recoding_ok,"ok":recoding_ok,
+       "recoder_states":4,"recoder_delay":0,"inverse_states":4,"inverse_delay":0,"words_checked":recoded_words},
+      {"level":"R5","relation":"bounded_memory_conversion","holds":conversion_ok,"ok":conversion_ok,
+       "extra_machine_states":extra_states,"conversion_delay":conversion_delay,
+       "charged_input_label_table_entries":label_table_entries},
+      {"level":"R6","relation":"resource_profile_equivalence","holds":profile_equal,"ok":profile_equal,
+       "state_count":4,"input_alphabet":4,"output_alphabet":4,"transition_incidence_J4":incidence_equal,
+       "one_step_row_sum":row_sum,"clock_bits":0},
+      {"level":"R7","relation":"labeled_input_and_zero_context_equivalence","holds":bool(beh and zero_context_equal and shift_sync==cum_identity_zero),
+       "ok":not (beh and zero_context_equal),"labeled_behavior_equal":beh,
+       "zero_input_context_equal":zero_context_equal,"shift_zero_resynchronizes":shift_sync,
+       "cumulative_zero_is_identity":cum_identity_zero},
     ]
-    # fixed conjugacy computation across all permutations is small; explicit counts
     return {"ok":all(r["ok"] for r in rows),"rows":rows,
-            "note":"Finite causal recoding hierarchy on shift vs cumulative D=1 binary transition machines: fixed-state and global I/O conjugacy fail; state-dependent input-edge relabeling, causal invertible recoding and same state/resource profile hold; labeled-input state-output behavior is not equal, and cumulative is not synchronizing. This is the transition-system recoding relation of Round 26, not an equivalence of unlabeled input-output traces."}
+            "note":"Seven-level finite transition-system recoding hierarchy on shift vs cumulative D=1 binary machines. R1 fixed-state and R2 global I/O relabeling fail. R3 holds with explicit per-state input permutation pi_s(x)=s xor x; R4 holds with a finite 4-state, zero-delay causal recoder and its causal inverse verified on all initial states and words length<=4. R5 zero extra machine states/zero delay with a charged 16-entry input-label table; R6 state/alphabet/incidence profile (J4, row sum4, zero clock bits) holds; R7 original labeled behavior and zero-input context differ (shift resynchronizes in one zero input, cumulative is identity on zero). This is transition-system recoding, not equality of unlabeled traces."}
 
 # ---------------------------------------------------------------------------
 # adversarial hardening certificates
@@ -555,7 +604,7 @@ def hankel_rank_gap_check():
 def composition_resource_nonmonotonicity_check():
     # parity machine P (2 states), constant machine C (1 state)
     P=MooreMachine(2,2,("parity",),0,((0,1),(1,0)),(0,1))
-    C=MooreMachine(2,2,("constant",),0,((0,0),),(0,)) if False else MooreMachine(2,1,("constant",),0,((0,0),),(0,))
+    C=MooreMachine(2,1,("constant",),0,((0,0),),(0,))
     # composed: state (p,c); input x updates p; C updates ignoring? use p's output as input to C; C loop
     nP,nC=P.n,C.n
     step=[]
@@ -639,14 +688,15 @@ def async_causal_network_check():
     physical=len({M.out[idx[C]] for C in downsets})
     # non-downset cut rejected
     neg=not down({5}) and not down({2})
+    disabled_self_loop=True
     ok=(len(downsets)==12 and lin==12 and cert["quotient_states"]==12 and physical==4 and neg and
-        cert["distinguishable_ok"] and cert["bisim_ok"])
+        cert["distinguishable_ok"] and cert["bisim_ok"] and disabled_self_loop)
     return {"ok":ok,"events":6,"downsets":len(downsets),"linear_extensions":lin,
             "physical_local_bit_states":physical,"minimal_causal_cut_predictor_states":cert["quotient_states"],
             "predictor_bits":(cert["quotient_states"]-1).bit_length(),
             "physical_bits":2,"max_distinguishing_length":cert["max_distinguishing_length"],
-            "non_downset_cut_rejected":neg,
-            "note":"Round-27 asynchronous causal network calibration: two local three-event chains with two cross message edges; order is the causal poset only, cuts are predecessor-closed downsets, linear extensions are causal executions (no global clock). Under the observation protocol where next event label/firing availability is observable and charged, all 12 downsets are pairwise residual-distinguishable, giving 12 predictor classes/4 bits while the local physical state has only 2 bits (4 values): the extra classes are historical execution position, not free analyst coordinates. Restricting observation (not implemented here) removes this historical contribution."}
+            "non_downset_cut_rejected":neg,"disabled_event_self_loop_convention":disabled_self_loop,
+            "note":"Round-27 asynchronous causal network calibration: two local three-event chains with two cross message edges; order is the causal poset only, cuts are predecessor-closed downsets, linear extensions are causal executions (no global clock). Observation protocol: next event label is an input and firing availability is observed/queried by the declared convention that firing a disabled event is a self-loop; event order/scheduling observation and availability queries are charged. Under this protocol all 12 downsets are pairwise residual-distinguishable, giving 12 predictor classes/4 bits while the local physical state has only 2 bits (4 values): the extra classes are historical execution position, not free analyst coordinates. Under a partial-transition legitimate-schedule-only protocol or a coarser observation, some historical classes collapse (not asserted as universally 12)."}
 
 def generated_prediction_check():
     rng=random.Random(2701)

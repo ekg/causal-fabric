@@ -195,11 +195,22 @@ def check_preservation(errs:list, details:dict)->None:
 def check_docs(errs:list, details:dict)->None:
     docs=['manuscript_round26_round27_realization.md','manuscript_round26_round27_inverse.md',
           'notes/round26_round27_report.md','notes/round26_round27_sources.md',
-          'notes/round26_round27_STATUS.md','notes/round26_round27_theorem_map.tsv',
+          'notes/round26_round27_STATUS.md','notes/round26_round27_adversarial.md',
+          'notes/round26_round27_theorem_map.tsv',
           'notes/round26_round27_claims_union.tsv','sources/round26/round27/source_validation.json',
           'round26_tests/test_round27_contract.py']
     missing=[d for d in docs if not (ROOT/d).exists()]
     if missing: errs.append('docs_missing:'+','.join(missing))
+    mm=LANE/'manifest.json'
+    if mm.exists():
+        man=json.loads(mm.read_text())
+        dh=man.get('docs_sha256',{})
+        if not dh: errs.append('docs_sha256_missing')
+        for rel,want in dh.items():
+            p=ROOT/rel
+            if not p.exists() or sha(p)!=want: errs.append('docs_hash:'+rel)
+        for d in docs:
+            if d not in dh: errs.append('docs_not_hashed:'+d)
     details['docs_checked']=len(docs)
 
 def check():

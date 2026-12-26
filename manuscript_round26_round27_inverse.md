@@ -138,10 +138,12 @@ additional eight classes are historical execution position, not free
 analyst coordinates. Because event occurrence/order/scheduling is observed
 and charged in this protocol, this is a legitimate predictor-memory count.
 If the experiment does not observe event availability/order (a coarser
-protocol), the residual quotient is computed relative to that coarser
-protocol and may collapse. The result is therefore a scoped illustration of
-endogenous causal-cut prediction, not a universal claim that number of
-downsets equals implementation memory.
+protocol), or uses a partial-transition legitimate-schedule-only semantics
+without the declared disabled-event self-loop availability query, the
+residual quotient is computed relative to that protocol and some of the
+historical classes may collapse. The result is therefore a scoped
+illustration of endogenous causal-cut prediction, not a universal claim that
+number of downsets equals implementation memory.
 
 The calibration is consistent with the Round-26 saturation facts: a
 two-component product of binary $D=1$ saturated encoders has

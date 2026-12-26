@@ -14,7 +14,7 @@ monotone congruent quotienting. The dead-state convention separating Round-28
 exhaustive synthesis from Round-30 reachable exact-support profiles is proved
 and quantified. All new claims have executable certificates and independent
 verifier checks; the canonical view-set exact-support theorem is formalized in
-Lean (48 theorem/lemma declarations, standard axioms only).
+Lean (49 theorem/lemma declarations, standard axioms only).
 
 ## 1. k=2 marginal-minimum guard-correlation theorem
 
@@ -84,7 +84,7 @@ locally valid families `F_i` of sizes `p_i` and targets such that the least
 reachable joint support tuple set is nonempty in every intersection, satisfies
 exact support projection, all states used, mask equation and functional
 refinement (implemented by `joint_profile_feasible`). At `k=2` and marginal
-minimum `m`, this is equivalent to existential `GC` by Theorem 1. If all
+minimum `m`, existential `GC` is a proved sufficient condition (Theorem 1); the general converse is qualified conjectural in R31REF-01. If all
 `m_i=1`, every component's minimal family is `{R}`, and the condition reduces
 to: every action mask is constant on `R` (for constant-mask specs the product
 network realizes `Q`; a nonconstant mask with `R` ready everywhere violates
@@ -106,8 +106,10 @@ recomputes `m`, GC counts and product replay and rejects 16 tampered fields.
 ## 2. Parameterized complexity classification and corrected bounds
 
 Let `B=2^R`, profile `p_i≤B`, candidate supports `C_i`, initial candidate
-supports `q_i` (candidate supports containing the initial closure X0_i), and
-`d_i` participating actions of component `i`.
+supports `q_i` (candidate supports containing the initial closure X0_i), `d_i`
+participating actions of component `i`, and `n_{i,v}` the number of residuals
+with component-i output value `v`. Write `L_i(p_i)` for the profile option
+count (distinct from marginal minimum `m_i`).
 
 **Theorem 3 (corrected search-space classification and bounds).**
 1. `C_i <= sum_v (2^{n_{i,v}}-1) <= 2^R-1`; the second bound is tight via
@@ -116,14 +118,14 @@ supports `q_i` (candidate supports containing the initial closure X0_i), and
    `q_i <= 2^{R-|X0_i|} <= 2^{R-1}` (tight on chain).
 2. Because the implemented solver distinguishes initial state 0:
    at `n_i=1` there is at most one local option; for `n_i>=2`,
-   multiset options `<= q_i * binom(C_i+n_i-2,n_i-1)` and distinct options
-   `<= q_i * binom(C_i-1,n_i-1)`. The profile box has `B^k=2^{Rk}` vectors.
+   multiset options `L_i(p_i) <= q_i * binom(C_i+p_i-2,p_i-1)` and distinct options
+   `<= q_i * binom(C_i-1,p_i-1)`. The profile box has `B^k=2^{Rk}` vectors.
 3. For a fixed layout, target-choice DFS has ready-key depth
    `D=sum_i n_i d_i <= A k B`; each key has at most `n_i` targets, so leaves
    `<= prod_i n_i^{n_i d_i} <= B^D <= 2^{A k R 2^R}`, nodes
    `<= (B^{D+1}-1)/(B-1)`. One analysis BFS visits at most `R prod_i n_i <=
    R B^k` pairs with `O(R A k prod_i n_i)` work. Thus
-   `T_profile(n) <= [prod_i m_i(n_i)] * O((B^{D+1}/(B-1)) * R A k prod_i n_i)`
+   `T_profile(p) <= [prod_i L_i(p_i)] * O((B^{D+1}/(B-1)) * R A k prod_i p_i)`
    and whole synthesis `<= 2^{O(A k R 2^R)} poly(R,A,k)`; current
    option-list memory is `O(2^{2B+o(B)} k R + R B^k + A k B)` bits.
 4. `PROFILE_cutoff(Q,n)` is in `NEXP` (witness local tables `O(k A B R)` bits;
@@ -144,7 +146,7 @@ proved**; `2^R` remains the proved safe bound. The committed measurements are
 limited to the seven rows below; no uncommitted worker constructions are used
 as claims.
 
-A deterministic held-out complexity suite of 12 generated R=2 quotient specs records candidate counts, marginal option counts, pruning ratios and cutoff ratios with independent complexity-certificate verification (`results.json checks.complexity_measurements.heldout_suite`). Measured committed fixed/adversarial rows:
+A deterministic held-out complexity suite of 16 generated diverse quotient specs (10 R=2 from the all-output universe + 6 R=3 seed 43131, 16 distinct specs, 12 distinct metric signatures, max candidate count 4, max cutoff ratio 0.5, mean pruning ratio 0.60165) records spec IDs/full descriptors, candidate/option counts, pruning/cutoff ratios with independent complexity-certificate verification (`results.json checks.complexity_measurements.heldout_suite`). Measured committed fixed/adversarial rows:
 
 | instance | R | C | m | frontier | cutoff ratio | pruning ratio |
 |---|---:|---|---|---|---:|---:|
@@ -188,9 +190,9 @@ Let `N` realize `Q` and let component `j` have duplicate exact supports.
 4. **Lean formalization.** `CausalCanonicalViewSupport.lean` proves
    `exactSupport_viewSet`, `exactSupport_self_iff`,
    `exactSupport_injOn_range`, the Pareto-frontier dominance theorem
-   `pareto_frontier_eq_of_dominated_subset` for Theorem 5, candidate-support cardinal bound `candidate_support_card_bound` for Theorem 3, nonvacuous `C3`
+   `pareto_frontier_eq_of_dominated_subset` for Theorem 5, candidate-support cardinal bound `candidate_support_card_bound` for Theorem 3, m_i=1 mask constancy `singleConfiguration_mask_constant`, nonvacuous `C3`
    view-set support lemmas, and single-configuration corollaries
-   (48 theorem/lemma declarations, no forbidden tokens, standard axioms only).
+   (49 theorem/lemma declarations, no forbidden tokens, standard axioms only).
 
 **Theorem 5 (Round-28 vs Round-30 dead-state divergence).** Let `F_28` and
 `F_30` be accepted profiles in a fixed bound box under Round-28 exhaustive
@@ -199,11 +201,9 @@ profiles. Then `F_30 ⊆ F_28`; every `p∈F_28` restricts to reachable states
 giving `q≤p` in `F_30`; hence state and bit Pareto frontiers in the box are
 identical, and deviations are exactly dead-state padding. The committed
 minimal witness (`R=2,A=1,k=2`, private action to component 0, `step=((1),(1))`,
-`masks=(1,0)`, outputs `((0,0),(1,0))`) has Round-28 `(2,2)` feasible (one
+`masks=(1,0)`, outputs `((0,1),(1,1))`) has Round-28 `(2,2)` feasible (one
 dead allocated state) but Round-30 `(2,2)` rejected, with both frontiers
-`[[2,1]]`. An independent worker sweep of 6,852 quotient-unique `R≤3,A≤2`
-specs found 912 divergences, all reconstructed as dead-state padding with
-0/912 state or bit frontier mismatches.
+`[[2,1]]`.
 
 ## 4. Provenance, limitations and reconciliation
 
@@ -217,6 +217,8 @@ preserved; `notes/round26_round31_round30_errata.md` records stale Round-30
 secondary duplicate-elimination/claim-count wording without rewriting history.
 Sources include inherited verified records plus new metadata-level complexity/
 asynchronous-synthesis records with caveats.
+
+Lean scope is deliberately delimited: the Lean-checked load-bearing general theorems are canonical view-set exact support/injection (Theorem 4), Pareto-frontier dominance plus m_i=1 collapse and mask constancy (Theorem 5), and candidate-support cardinal bound (Theorem 3). Theorem 1 general necessity is qualified conjectural (sufficiency is verified by the independent product-network verifier), Theorem 2 exact decision is the executable `joint_profile_feasible` criterion, and finite search-space upper bounds are exact arithmetic certificates verified by the independent complexity verifier rather than additional Lean theorems.
 
 ## References (ledger)
 

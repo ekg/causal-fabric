@@ -22,12 +22,10 @@ Baseline: clean approved Round-30 commit
 - Boundary: congruent quotient instance (2,1)->(1,1); strict noncongruent
   duplicate instance (2,3) with view replacement profile (2,2) and other
   component unchanged; dead-state minimal witness Round28 (2,2) accepted vs
-  Round30 rejected with equal frontiers. Independent worker sweep: 6,852
-  quotient-unique specs, 912 divergences, all dead-state padding, 0 state/bit
-  frontier mismatches, all 912 witnesses verified.
-- Lean `CausalCanonicalViewSupport.lean`: 48 theorem/lemma declarations,
+  Round30 rejected with equal frontiers. Exploratory worker divergence checks are not committed claim evidence; the committed minimal witness and dominance proof are used.
+- Lean `CausalCanonicalViewSupport.lean`: 49 theorem/lemma declarations,
   direct compile rc=0, no forbidden tokens/custom axioms, standard axioms only,
-  theorem map 48/48, nonvacuous C3 exact-support instance.
+  theorem map 49/49, nonvacuous C3 exact-support instance.
 - Verifier: reconstructs residual quotient/candidates/marginal options from
   original Spec; valid guard/complexity/boundary certificates pass and 11
   deliberately corrupted fields are rejected.
@@ -42,7 +40,7 @@ Baseline: clean approved Round-30 commit
   Lean.
 
 Final verification gates: Round-31 checker PASS (4 checks, 9 claims, 19
-sources, 48/48 Lean declarations/statement checks, 0 untracked after commit);
+sources, 49/49 Lean declarations/statement checks, 0 untracked after commit);
 preserved Round-26/27/28/29/30 checkers PASS; Round-31 contract pytest PASS;
 `REPRO_JOBS=16 bash tools/reproduce.sh --quick` exit 0 (parallel pytest 4810
 passed across 431 files, Lake builds, theorem_count=180 overall=PASS,

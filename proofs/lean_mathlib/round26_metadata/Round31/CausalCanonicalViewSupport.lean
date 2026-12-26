@@ -575,6 +575,18 @@ theorem candidate_support_card_bound (R : Type*) [Fintype R] [DecidableEq R] :
     Fintype.card (Finset R) = 2 ^ Fintype.card R := by
   exact Fintype.card_finset
 
+/-- **m_i = 1 mask-constancy corollary.** If a realization has at most one
+reachable joint configuration and covers every residual, then every action mask
+is constant across all residuals (the abstract content of the Round-30 §3.1
+`m_i = 1` corollary). -/
+theorem singleConfiguration_mask_constant
+    {S : ι → Type} (reach : Set (∀ i : ι, S i)) (ρ : (∀ i : ι, S i) → R)
+    (hcover : ∀ q : R, ∃ c, c ∈ reach ∧ ρ c = q)
+    (hsingle : ∀ c c' : ∀ i : ι, S i, c ∈ reach → c' ∈ reach → c = c')
+    (mask : A → R → Bool) (a : A) (q q' : R) : mask a q = mask a q' := by
+  have h : q = q' := singleConfiguration_collapse reach ρ hcover hsingle q q'
+  rw [h]
+
 end CanonicalViewSupport
 end Round31
 end NecessaryOrganizationMathlib
@@ -587,3 +599,4 @@ end NecessaryOrganizationMathlib
 #print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.two_residuals_force_two_configurations
 #print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.pareto_frontier_eq_of_dominated_subset
 #print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.candidate_support_card_bound
+#print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.singleConfiguration_mask_constant

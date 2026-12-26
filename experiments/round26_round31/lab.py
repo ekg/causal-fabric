@@ -163,28 +163,32 @@ def complexity_measurements_check():
         tight['R%d' % R] = {'candidate_counts': [len(ctx.cands[i]) for i in range(2)],
                             'expected': (1 << R) - 1}
         all_ok = all_ok and all(len(ctx.cands[i]) == (1 << R) - 1 for i in range(2))
-    # Deterministic held-out complexity suite: 12 quotient specs from the
-    # R=2,A=2 all-output universe, with candidate/option/pruning/cutoff metrics.
-    heldout = []
-    for RS in enumerate_r2_all_specs():
-        if len(heldout) >= 12:
-            break
-        if RS.R != 2:
-            continue
+    # Deterministic held-out complexity suite: diverse specs with identifiers,
+    # full descriptors, and candidate/option/pruning/cutoff metrics.
+    def _spec_desc(RS):
+        return {'R': RS.R, 'A': RS.A, 'parts': [sorted(p) for p in RS.parts],
+                'masks': list(RS.masks), 'step': [list(r) for r in RS.step],
+                'outputs': [list(o) for o in RS.outputs]}
+    def _spec_id(desc):
+        import hashlib
+        return hashlib.sha256(json.dumps(desc, sort_keys=True, separators=(',', ':')).encode()).hexdigest()[:16]
+    def _measure_heldout(RS):
         ctx = build_context(RS); ms, opts = core.marginal_minima(ctx)
         if ms is None:
-            continue
+            return None
         bounds = core.complexity_upper_bounds(ctx, ms)
-        cert = {'profile': list(ms), 'candidate_counts': [len(ctx.cands[i]) for i in range(2)],
+        cert = {'profile': list(ms), 'candidate_counts': [len(ctx.cands[i]) for i in range(RS.k)],
                 'initial_candidate_counts': bounds['initial_candidate_counts'],
                 'observed_distinct_layout_counts': [len(o) for o in opts],
                 'bounds': bounds, 'cutoff_per_component': 1 << RS.R}
-        vok, vinfo = verifier.verify_complexity_certificate(RS.orig, RS.parts, cert)
-        fr = unrestricted_pareto(ctx, max_profile_searches=100)
+        vok, _ = verifier.verify_complexity_certificate(RS.orig, RS.parts, cert)
+        fr = unrestricted_pareto(ctx, max_profile_searches=80)
         front = fr.get('frontier_state_profiles', []) if fr.get('ok') else []
         maxst = max((max(p) for p in front), default=None)
         checked = fr.get('profiles_checked', 0); skipped = fr.get('dominated_skipped', 0)
-        row = {'R': RS.R, 'A': RS.A, 'candidate_counts': cert['candidate_counts'],
+        desc = _spec_desc(RS)
+        row = {'spec_id': _spec_id(desc), 'spec': desc,
+               'R': RS.R, 'A': RS.A, 'candidate_counts': cert['candidate_counts'],
                'marginal_minima': list(ms), 'marginal_option_counts': [len(o) for o in opts],
                'cutoff_per_component': 1 << RS.R,
                'frontier_state_profiles': front,
@@ -193,11 +197,72 @@ def complexity_measurements_check():
                'pruning_ratio': (skipped / (checked + skipped)) if (checked + skipped) else 0.0,
                'complexity_certificate_verified': bool(vok),
                'ok': bool(vok and fr.get('ok'))}
-        heldout.append(row)
-        all_ok = all_ok and row['ok']
+        row['metric_signature'] = [row['R'], row['A'], row['candidate_counts'],
+                                   row['marginal_minima'], row['frontier_state_profiles'],
+                                   row['profiles_checked'], row['dominated_skipped']]
+        return row
+    heldout = []; seen_ids = set(); seen_metrics = set()
+    # First pass over R=2 all-output quotient specs: choose distinct metric
+    # signatures, then distinct specs, up to 8 diverse cases.
+    r2_specs = [RS for RS in enumerate_r2_all_specs() if RS.R == 2]
+    r2_measured = []
+    for RS in r2_specs:
+        row = _measure_heldout(RS)
+        if row is None:
+            continue
+        r2_measured.append(row)
+    for row in r2_measured:
+        sig = json.dumps(row['metric_signature'], sort_keys=True)
+        if row['spec_id'] in seen_ids or sig in seen_metrics:
+            continue
+        seen_ids.add(row['spec_id']); seen_metrics.add(sig); heldout.append(row)
+        if len(heldout) >= 8:
+            break
+    for row in r2_measured:
+        if len(heldout) >= 10:
+            break
+        if row['spec_id'] in seen_ids:
+            continue
+        seen_ids.add(row['spec_id']); seen_metrics.add(json.dumps(row['metric_signature'], sort_keys=True)); heldout.append(row)
+    # Add 6 generated R=3 held-out specs from admissibility-filtered seed 43131.
+    rng2 = random.Random(43131); tries2 = 0; added3 = 0
+    while added3 < 6 and tries2 < 2000:
+        tries2 += 1
+        A = rng2.choice([1, 2]); R = 3
+        parts = tuple(rng2.choice([frozenset({0}), frozenset({1}), frozenset({0, 1})]) for _ in range(A))
+        masks = [sum(1 << a for a in range(A) if rng2.randrange(2)) for _ in range(R)]
+        step = []
+        for q in range(R):
+            row = []
+            for a in range(A):
+                if (masks[q] >> a) & 1:
+                    nq = rng2.randrange(R - 1); nq += int(nq >= q)
+                    row.append(nq)
+                else:
+                    row.append(q)
+            step.append(tuple(row))
+        outs = [(rng2.randrange(2), rng2.randrange(2)) for _ in range(R)]
+        try:
+            RS3 = from_availability_spec(2, parts, spec_from_model(A, R, 0, step, [(outs[q], masks[q]) for q in range(R)]))
+            if RS3.R != 3: continue
+            ctx3 = build_context(RS3)
+            if any(len(ctx3.cands[i]) == 0 or len(ctx3.cands[i]) > 7 for i in range(2)): continue
+            row = _measure_heldout(RS3)
+            if row is None or row['spec_id'] in seen_ids: continue
+            seen_ids.add(row['spec_id']); seen_metrics.add(json.dumps(row['metric_signature'], sort_keys=True)); heldout.append(row); added3 += 1
+        except Exception:
+            continue
+    # Guarantee at least 14 cases by filling distinct R=2 specs if needed.
+    for row in r2_measured:
+        if len(heldout) >= 14: break
+        if row['spec_id'] in seen_ids: continue
+        seen_ids.add(row['spec_id']); seen_metrics.add(json.dumps(row['metric_signature'], sort_keys=True)); heldout.append(row)
+    all_ok = all_ok and bool(heldout and all(r['ok'] for r in heldout))
     return {'ok': bool(all_ok), 'measurements': meas['rows'],
             'candidate_tightness': tight,
             'heldout_suite': {'cases': len(heldout), 'rows': heldout,
+                              'distinct_specs': len({r['spec_id'] for r in heldout}),
+                              'distinct_metric_signatures': len({json.dumps(r['metric_signature'], sort_keys=True) for r in heldout}),
                               'max_candidate_count': max((max(r['candidate_counts']) for r in heldout), default=0),
                               'max_cutoff_ratio': max((r['cutoff_ratio'] or 0.0 for r in heldout), default=0.0),
                               'mean_pruning_ratio': (sum(r['pruning_ratio'] for r in heldout) / len(heldout)) if heldout else 0.0,

@@ -17,6 +17,7 @@ KEY={
  P+'two_residuals_force_two_configurations':["q ≠ q' →",'∃ c c\', c ∈ reach ∧ c\' ∈ reach ∧ c ≠ c\''],
  P+'pareto_frontier_eq_of_dominated_subset':['F30 ⊆ F28','∀ p ∈ F28, ∃ q ∈ F30, q ≤ p'],
  P+'candidate_support_card_bound':['Fintype.card (Finset R) = 2 ^ Fintype.card R'],
+ P+'singleConfiguration_mask_constant':['mask a q = mask a q\''],
 }
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def strip(t):
@@ -51,7 +52,8 @@ def check():
  cm=ch.get('complexity_measurements',{})
  if not cm.get('ok') or cm.get('candidate_tightness',{}).get('R3',{}).get('candidate_counts')!=[7,7] or cm.get('candidate_tightness',{}).get('R4',{}).get('candidate_counts')!=[15,15]: errs.append('complexity_tight')
  if len(cm.get('measurements',[]))!=7 or not all(x.get('ok') for x in cm.get('verifier_rows',[])): errs.append('complexity_rows')
- if cm.get('heldout_suite',{}).get('cases')!=12 or not cm.get('heldout_suite',{}).get('all_verified'): errs.append('complexity_heldout')
+ hs=cm.get('heldout_suite',{})
+ if hs.get('cases')!=16 or hs.get('distinct_specs')!=16 or hs.get('distinct_metric_signatures',0)<12 or hs.get('max_candidate_count',0)<4 or not hs.get('all_verified'): errs.append('complexity_heldout')
  bd=ch.get('duplicate_boundary',{})
  if not bd.get('ok'): errs.append('boundary_ok')
  sb=bd.get('strict_boundary_case',{}); cg=bd.get('congruent_case',{}); dd=bd.get('dead_state_divergence',{})
@@ -73,11 +75,11 @@ def check():
   for tok in FORBIDDEN:
    if re.search(r'\b'+tok+r'\b',clean): errs.append('forbidden:'+tok)
   ns=names(src); det['lean_theorems']=len(ns)
-  if len(ns)!=48: errs.append('lean_count:'+str(len(ns)))
+  if len(ns)!=49: errs.append('lean_count:'+str(len(ns)))
   tm_rows=list(csv.DictReader((ROOT/'notes/round26_round31_theorem_map.tsv').open(newline='',encoding='utf-8'),delimiter='\t'))
   tm=set(r['theorem'] for r in tm_rows)
-  if any(n not in tm for n in ns) or len(tm)!=48: errs.append('theorem_map_missing')
-  if len(KEY)!=8 or not set(KEY)<=set(ns): errs.append('key_map_mismatch')
+  if any(n not in tm for n in ns) or len(tm)!=49: errs.append('theorem_map_missing')
+  if len(KEY)!=9 or not set(KEY)<=set(ns): errs.append('key_map_mismatch')
   for tok in ['structure Ctx','def viewSet','def exactSupport','def C3','theorem exactSupport_viewSet']:
    if tok not in src: errs.append('lean_note:'+tok)
   rb=subprocess.run(['lake','env','lean',str(lp)],cwd=str(PROJ),capture_output=True,text=True)
@@ -101,7 +103,7 @@ def check():
     if ' '.join(t.split()) not in nb: good=False; errs.append(f'stmt:{n}:{t}')
    if good: okc+=1
   det['lean_statement_checks']=okc
-  if okc!=8: errs.append('statement_check_count:'+str(okc)+'/8')
+  if okc!=9: errs.append('statement_check_count:'+str(okc)+'/9')
  sp=ROOT/'sources/round26/round31/source_validation.json'; sd=json.loads(sp.read_text()); recs=sd.get('records',[])
  if len(recs)!=19: errs.append('source_count')
  if not {'R31-HANSEN-1980','R31-DIAKONIKOLAS-YANNAKAKIS-2009','R31-BAUDRU-MORIN-2006','R31-GASTIN-SZNAJDER-2013','R31-MUSCHOLL-2015','R31-SCHEWE-FINKBEINER'}<=set(r.get('id') for r in recs): errs.append('source_new_ids')

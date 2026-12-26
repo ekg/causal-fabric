@@ -75,7 +75,7 @@ def check():
  sp=ROOT/'sources/round26/round29/source_validation.json'; sd=json.loads(sp.read_text())
  if len(sd.get('records',[]))!=12: errs.append('source_count')
  if not any(r.get('id')=='R29-L28-S4' and r.get('quote_sha256') for r in sd.get('records',[])): errs.append('source_quote')
- docs=['manuscript_round26_round29_availability.md','notes/round26_round29_report.md','notes/round26_round29_sources.md','notes/round26_round29_STATUS.md','notes/round26_round29_audit.md','notes/round26_round29_theorem_map.tsv','notes/round26_round29_claims_union.tsv','sources/round26/round29/source_validation.json','round26_tests/test_round29_contract.py']
+ docs=['manuscript_round26_round29_availability.md','notes/round26_round29_report.md','notes/round26_round29_sources.md','notes/round26_round29_STATUS.md','notes/round26_round29_audit.md','notes/round26_round29_audit_worker.md','notes/round26_round29_workers.md','notes/round26_round29_theorem_map.tsv','notes/round26_round29_claims_union.tsv','sources/round26/round29/source_validation.json','round26_tests/test_round29_contract.py']
  dh=man.get('docs_sha256',{})
  for d in docs:
   if not (ROOT/d).exists(): errs.append('doc_missing:'+d)

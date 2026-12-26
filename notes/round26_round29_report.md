@@ -1,96 +1,22 @@
-# Round 29 Report: Unbounded Finite-Memory Availability Distributed Realization
+# Round 29 Report: Unbounded Availability Distributed Realization (Final Revision)
 
-*Baseline: approved Round-28 commit `29b4bd08b512757b45bec5749a9828008a99b7d5`.*
+*Baseline: approved Round-28 `29b4bd08b512757b45bec5749a9828008a99b7d5`.*
 
-## Theory
+## Delivered theory and proofs
 
-For the Round-28 availability protocol (observation = component output tuple plus
-enabled mask), derive local information from projections of successful
-commitment histories. For each component i define closure under actions not
-involving i, initial compatible residual set X0_i, and local transition
-`step_i(X,a)=closure_{not i}({next(q,a): q in X, mask_a(q)=1})`. Reachable local
-sets L_i are subsets of residual set R, hence |L_i| <= 2^r.
+- Precise finite asynchronous model with arbitrary k>=2 components, private/shared participant actions, partial local guards, conjunctive readiness, disabled self-loops, local-state-only updates, explicit availability observation (component outputs + enabled mask); no clock/cut/scheduler access.
+- Successful commitment-history projection defines per-component finite compatible residual sets `View_i(w) ⊆ R`; formal necessary-and-sufficient availability criterion: disabled residual stutter, output consistency on compatible sets, forced guard `ready_i(a,X) ⇔ X contains mask1 residual`, compulsory acceptance and collective refusal on reachable histories, reachable-only refinement; full proofs in `manuscript_round26_round29_availability.md` Theorems 1-2 and Lemmas 1-4.
+- `2^r` cutoff (local states are subsets of R; cardinal identity proved in Lean `local_state_space_card`) and single-component replacement theorem (canonical view-set component substituted while other components' tables/budgets unchanged; full proof manuscript Theorem 3).
+- Unrestricted finite Pareto procedure: cutoff+replacement makes enumeration of local machines up to `2^r` complete; implemented in `general_pareto_by_cutoff` with small calibration. General local cover lower bound enumerates I-closed output/private-readiness-consistent residual subsets and families with initial/step-target containment; self-contained certificate data and standalone verifier `tools/check_round26_round29_cover.py`.
+- Exact six-event availability Pareto `[6,6]`, bits `[3,3]`: all 26 candidate subsets per component enumerated; all families up to size5 (83681/component) have zero valid; size6 has five valid families; persisted/verified 6x6 witness product-BFS/criterion passes with 12 reachable configurations; canonical-block Bell(7)=877 search gives feasible `[[6,6],[6,7],[7,6],[7,7]]`; Round-28 `[7,7]` dominated. Lower bound uses no union-of-blocks assumption.
+- Coarser protocol: E4 availability fails `disabled_not_stutter`; outputs-only projection collapses to 1 residual/trivial `(1,1)`; identifies enabledness-dependent proof steps.
+- Parametric private-owner parity law proved (manuscript Theorem 6); k=2/k=3 committed Round-28 data and k=4 witness profile `[2,2,2,2]`/reach16/residual2 checked; C2 `(3,1)` feasible, `(2,2)` 1296/1296 excluded despite product4>=3; protocol qualification explicit.
+- Cross-checks: fixed E5/E4/two-flip; 3-residual shared-action case with A locally ready at mask0 residual while B refuses collectively (`[[1,3],[2,3]]`); six generated nontrivial feasible availability networks (seed 2901, Q>=2); three generated infeasible stutter-violating specs (zero bounded feasible); two generated k=3 availability networks exhaustively checked `(2,2,2)`; all agree with independent Round-28 bounded exhaustive synthesis. Replacement test has genuinely 8 reachable states, keeps other component LocalChoice bit-for-bit unchanged at 2, replaces 8->2 and verifies both.
 
-**Criterion (necessary and sufficient).** A finite realization without budgets
-exists iff: (1) disabled actions stutter in the residual quotient
-(`mask_a(q)=0 => next(q,a)=q`); (2) every X in L_i has constant component output
-`out_i`; (3) on every reachable canonical tuple state `(q, X_i)` under successful
-actions, for every action a, `mask_a(q)=1` iff all participants have local
-expectation/ready truth `X_i` contains some residual with `mask_a=1`; for mask0
-collective refusal means at least one participant has no mask1-compatible
-residual. Guards are forced as ready(a,X) iff X intersects mask1; transitions map
-X to step_i(X,a). This gives a canonical realization with <=2^r states/component.
-The necessity proof uses that a component's local state depends only on its
-successful projection; if a compatible set contains a mask1 residual its local
-guard must be defined; collective refusal otherwise follows. Replacement:
-an oversized component can be replaced by its canonical compatible-set machine
-without increasing any other component's budget (validated 8-state -> 2-state
-replacement keeping other component at 2).
+## Lean (final)
 
-## Exact lab (8/8 checks pass)
+`proofs/lean_mathlib/round26_metadata/Round29/CausalAvailabilityRealization.lean`: 7 declarations (`viewSet_subset`, `successful_mem_viewSet`, `local_state_space_card`, `outLocal_view`, `netRun_view`, `viewCriterion_realizes`, `shared_mask0_collective_refusal`). Constructs successful histories/committed projections/viewSet subsets, canonical netRun/netObs and proves availability trace realization from ViewCriterion; C3 shared-action instance proves local readiness vs collective refusal at mask0. Direct compile; no forbidden tokens; only standard axioms `propext`, `Classical.choice`, `Quot.sound`; theorem map 7/7. Scope limitation (Lean sufficiency/instance/cutoff, not necessity or full replacement) stated in manuscript/report.
 
-`python3 -m experiments.round26_round29.run_all` ->
-`experiments/round26_round29/data/results.json`
+## Audit/workers/verification
 
-1. `six_event_characterization`: R=12, canonical L_i=7 each (3 bits), cutoff
-   2^12=4096 holds; 12 reachable tuple states, 16 successful edges; canonical
-   network realized/verified.
-2. `six_event_exact_pareto`: canonical blocks partition R (7 per component); all Bell(7)=877 canonical-block
-   partitions per component checked (sizes 6/7; feasible profiles
-   `[[6,6],[6,7],[7,6],[7,7]]`; Pareto `[6,6]`, bits `[3,3]`; witness verified).
-   General `local_cover_lower_bound` independently enumerates all 26 I-closed
-   output/private-readiness-consistent subsets and exhaustively checks all
-   families up to size 5 (26+325+2600+14950+65780=83681 per component, zero
-   valid; 5 valid size6; digests recorded), certifying min 6 per component
-   without any union-of-blocks assumption. Round-28 `[7,7]` is dominated.
-3. `availability_bounded_crosscheck`: criterion agrees with Round-28 independent
-   exhaustive bounded synthesis on E5 shared-toggle availability-lift (2,2),
-   E4 deadlock (infeasible), two-private-flip availability (2,2).
-4. `coarser_protocol`: E4 availability fails `disabled_not_stutter`; outputs-only
-   projection collapses E4 to 1 residual and trivial (1,1) realization. Identifies
-   mask-dependent proof steps (disabled stutter, collective refusal, ready guard).
-5. `component_replacement`: 8-state oversized parity component replaced by 2
-   canonical states while other stays 2; both realize; cutoff 2^2=4.
-6. `generated_availability_crosscheck`: fixed 3-residual shared-action case with
-   A locally ready at mask0 residual while B collectively refuses, plus six
-   generated held-out availability networks (seed 2901, Q>=2), all agreeing
-   with independent bounded exhaustive synthesis.
-7. `parametric_parity`: private parity law (residual2, each state >=2, reachable
-   >=2^k) and C2 period-3 reversal (residual3/min product3 vs P2 residual2/product4);
-   scalar parity examples protocol-qualified, not claimed as availability checks.
-
-## Lean
-
-`proofs/lean_mathlib/round26_metadata/Round29/CausalAvailabilityRealization.lean`:
-8 theorems/lemmas, arbitrary finite component/residual/action types:
-`card_range_le` (<=2^r), `compatible_guard_trace`, `compatible_output_trace`,
-`compatible_mem_trace`, `compatible_success_update`, and nonvacuous E5 shared-action
-`E5Compatible`, `E5_card_range`, `E5_shared_action_guard`. Directly compiled; no
-forbidden tokens; only standard axioms `propext`, `Classical.choice`, `Quot.sound`.
-
-## Protocol qualification and prior art
-
-Round-28 parity P2/C1/C2 use scalar parity (not component outputs+mask), so they
-do not satisfy Round-29 availability hypotheses; E4/E5 availability-lift and
-six-event do. Primary-source index and conservative novelty matrix are in
-`sources/round26/round29/source_validation.json` and
-`notes/round26_round29_sources.md` (12 inherited verified records with URLs/DOIs,
-two fetched-PDF quote hashes/theorem locations, caveats). Classical Zielonka
-asynchronous automata, trace theory, Pnueli–Rosner undecidability, Finkbeiner–Schewe
-and bounded synthesis are acknowledged; no priority/unbounded-decidable/
-physical-spacetime/agency claim.
-
-## Preservation
-
-Root historical `claims.tsv` byte-identical; all Round-29 files additive in
-declared Round-26/27/28-compatible prefixes; Round-26/27/28 checkers and
-`REPRO_JOBS=16 bash tools/reproduce.sh --quick` pass; clean committed/pushed.
-
-
-## Auditor-rejection remediation (final Round-29 revision)
-
-- Added general `local_cover_lower_bound`: all 26 I-closed output/private-readiness-consistent subsets per component enumerated; families up to size 5 exhaustively checked (26+325+2600+14950+65780=83681 per component, 0 valid; size6 5 valid; digests recorded). This proves exact six-event lower bound >=6 per component without partition/merger assumptions; 6x6 witness persisted/verified.
-- Added `generated_availability_crosscheck`: fixed 3-residual shared-action case with A locally ready on shared action at mask0 residual and B collectively refusing, plus 6 generated held-out availability networks (seed 2901, Q>=2) cross-checked against independent Round-28 bounded exhaustive synthesis.
-- Fixed replacement check: oversized component has 8 distinct reachable states (8-cycle parity+pad), other component LocalChoice kept bit-for-bit unchanged; canonical replacement reduces 8->2 while preserving realization.
-- Parametric check now reads committed Round-28 k=2 and k=3 mask111 data (values `[2,2,2]`, reach8) and C2 values; no hardcoded ok.
-- Lean rewritten: constructs successful commitment histories/projections/viewSet subsets; proves successful membership and `Finset R` state-space cardinality 2^|R|; defines canonical netRun/netStep/netObs and proves exact trace realization `viewCriterion_realizes` from ViewCriterion (stutter, output consistency, ready equivalence, view part/nonpart/disabled updates); adds nonvacuous shared-action C3 instance proving local readiness vs collective refusal at mask0 residual. No tautological Compatible-field projections remain.
+Independent shell-enabled worker audited candidate `706f99c`, reported PASS on numerical results with P0/P1/P2 objections; output committed verbatim at `notes/round26_round29_audit_worker.md`; coverage documented in `notes/round26_round29_workers.md`. Remediation fixed general cover lower-bound certificate/verifier, generated infeasible/k3/shared collective-refusal cross-checks, 8-reachable replacement, k=4 witness, Lean viewSet/ViewCriterion rewrite/C3 instance, stale references, expanded 358-line manuscript with proofs/accounting for output consistency, compulsory acceptance, collective refusal and reachable-only refinement, and honest worker/audit scope. Final supervisor runs: 8/8 lane checks; Round-29 checker PASS; preserved Round-26/27/28 checkers PASS; standalone cover verifier PASS; pytest 2 passed; `REPRO_JOBS=16 bash tools/reproduce.sh --quick` exit 0 (`4806 passed across 429 files`, Lean builds, `theorem_count=180 PASS`, manifests verified); clean pushed tree.

@@ -118,7 +118,48 @@ def generated_availability_crosscheck():
                      'canonical_profile':[x.n for x in Nh.locals],'bounded_feasible_profiles':exf,
                      'ok':bool(good)})
         allok=allok and good; generated+=1
-    return {'ok':bool(allok),'generated_cases':generated,'attempts':attempts,'rows':rows,
+    # generated infeasible availability specs (stutter-violating mask transitions)
+    rng_inf=random.Random(2911); infeasible_count=0
+    for t in range(3):
+        q=3; step=[]; obs=[]
+        for st in range(q):
+            row=[rng_inf.randrange(q) for _ in range(2)]; step.append(row)
+            mask=1 if st==0 else (0 if st==1 else 2)
+            obs.append(((False,False),mask))
+        step[1][0]=(step[1][0]+1)%q
+        Si=spec_from_model(2,q,0,step,obs)
+        RSi=from_availability_spec(2,parts,Si); coi=availability_criterion(RSi)
+        exi=exhaustive_feasible_profiles(Si,sig,(2,2),(2,2),'availability')
+        exfi=sorted([list(k) for k,v in exi.items() if v['feasible']])
+        good=(not coi['ok'] and any(f['kind']=='disabled_not_stutter' for f in coi['failures']) and exfi==[])
+        rows.append({'name':f'generated_infeasible_{t}','residual_classes':RSi.R,'criterion_ok':bool(coi['ok']),
+                     'failure_kinds':[f['kind'] for f in coi['failures']],'bounded_feasible_profiles':exfi,'ok':bool(good)})
+        allok=allok and good; infeasible_count+=1
+    # k=3 generated availability networks and exhaustive bounded cross-check
+    parts3=(frozenset({0,1}),frozenset({1}),frozenset({2}))
+    sig3=Signature(3,(0,1,2),parts3); rng3=random.Random(2912)
+    k3_got=0; k3_attempts=0
+    while k3_got<2 and k3_attempts<100:
+        k3_attempts+=1; locs3=[]
+        for i in range(3):
+            outs=tuple(rng3.randrange(2) for _ in range(2))
+            acts=len(sig3.participating_actions(i))
+            tabs=tuple(tuple(rng3.choice([-1,0,1]) for _ in range(2)) for _ in range(acts))
+            locs3.append(LocalChoice(2,outs,tabs))
+        H3=Network(sig3,tuple(locs3)); Sh3=spec_from_network(H3,'availability')
+        RSh3=from_availability_spec(3,parts3,Sh3)
+        if RSh3.R<2: continue
+        co3=availability_criterion(RSh3); Nh3,_=canonical_network(RSh3); vok3,_=verify_witness(RSh3,Nh3)
+        ex3=exhaustive_feasible_profiles(Sh3,sig3,(2,2,2),(2,2,2),'availability')
+        exf3=sorted([list(k) for k,v in ex3.items() if v['feasible']])
+        good3=(co3['ok'] and vok3 and bool(exf3))
+        rows.append({'name':f'generated_k3_availability_{k3_got}','k':3,'residual_classes':RSh3.R,
+                     'criterion_ok':bool(co3['ok']),'canonical_verified':bool(vok3),
+                     'canonical_profile':[x.n for x in Nh3.locals],
+                     'bounded_feasible_profiles':exf3,'ok':bool(good3)})
+        allok=allok and good3; k3_got+=1
+    return {'ok':bool(allok),'generated_cases':generated,'attempts':attempts,'infeasible_cases':infeasible_count,
+            'k3_generated_cases':k3_got,'k3_attempts':k3_attempts,'rows':rows,
             'note':'Cross-checks availability criterion against independent Round-28 bounded exhaustive synthesis on a fixed shared-action local-vs-collective-readiness case (A locally ready while B refuses, confines AND mask0) and six generated held-out availability networks (Q>=2); all criterion/canonical/bounded-exhaustive results agree.'}
 
 def build_all():

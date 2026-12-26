@@ -105,6 +105,9 @@
     "generated_availability_crosscheck": {
       "attempts": 20,
       "generated_cases": 6,
+      "infeasible_cases": 3,
+      "k3_attempts": 2,
+      "k3_generated_cases": 2,
       "note": "Cross-checks availability criterion against independent Round-28 bounded exhaustive synthesis on a fixed shared-action local-vs-collective-readiness case (A locally ready while B refuses, confines AND mask0) and six generated held-out availability networks (Q>=2); all criterion/canonical/bounded-exhaustive results agree.",
       "ok": true,
       "rows": [
@@ -255,6 +258,96 @@
           "name": "generated_availability_5",
           "ok": true,
           "residual_classes": 2
+        },
+        {
+          "bounded_feasible_profiles": [],
+          "criterion_ok": false,
+          "failure_kinds": [
+            "disabled_not_stutter"
+          ],
+          "name": "generated_infeasible_0",
+          "ok": true,
+          "residual_classes": 3
+        },
+        {
+          "bounded_feasible_profiles": [],
+          "criterion_ok": false,
+          "failure_kinds": [
+            "disabled_not_stutter"
+          ],
+          "name": "generated_infeasible_1",
+          "ok": true,
+          "residual_classes": 3
+        },
+        {
+          "bounded_feasible_profiles": [],
+          "criterion_ok": false,
+          "failure_kinds": [
+            "disabled_not_stutter"
+          ],
+          "name": "generated_infeasible_2",
+          "ok": true,
+          "residual_classes": 2
+        },
+        {
+          "bounded_feasible_profiles": [
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          "canonical_profile": [
+            2,
+            2,
+            2
+          ],
+          "canonical_verified": true,
+          "criterion_ok": true,
+          "k": 3,
+          "name": "generated_k3_availability_0",
+          "ok": true,
+          "residual_classes": 4
+        },
+        {
+          "bounded_feasible_profiles": [
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              1
+            ],
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          "canonical_profile": [
+            2,
+            2,
+            1
+          ],
+          "canonical_verified": true,
+          "criterion_ok": true,
+          "k": 3,
+          "name": "generated_k3_availability_1",
+          "ok": true,
+          "residual_classes": 2
         }
       ]
     },
@@ -275,6 +368,17 @@
           2
         ],
         "observed_reachable": 8
+      },
+      "round28_k4_witness": {
+        "product_bfs_equal": true,
+        "profile": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "reachable_configs": 16,
+        "residual_classes": 2
       },
       "round28_p2": {
         "product": 4,
@@ -317,6 +421,203 @@
         "0": {
           "candidate_digest": "fbb088dbaaead974989f0852029dfb923e68343d6ae2015e2666f5434eaf7f71",
           "candidate_subsets": 26,
+          "certificate_data": {
+            "R": 12,
+            "all_mask": 4095,
+            "candidate_masks": [
+              4,
+              16,
+              32,
+              64,
+              128,
+              1024,
+              2048,
+              5,
+              18,
+              36,
+              72,
+              144,
+              2064,
+              2176,
+              1280,
+              2560,
+              37,
+              146,
+              2066,
+              2192,
+              2576,
+              2688,
+              2194,
+              2578,
+              2704,
+              2706
+            ],
+            "initial_mask": 5,
+            "participating_actions": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "step_targets": [
+              {
+                "0": 16,
+                "1": 0,
+                "2": 0,
+                "4": 32
+              },
+              {
+                "0": 0,
+                "1": 64,
+                "2": 0,
+                "4": 128
+              },
+              {
+                "0": 128,
+                "1": 0,
+                "2": 0,
+                "4": 0
+              },
+              {
+                "0": 0,
+                "1": 0,
+                "2": 0,
+                "4": 1280
+              },
+              {
+                "0": 0,
+                "1": 1280,
+                "2": 0,
+                "4": 0
+              },
+              {
+                "0": 0,
+                "1": 0,
+                "2": 2048,
+                "4": 0
+              },
+              {
+                "0": 0,
+                "1": 0,
+                "2": 0,
+                "4": 0
+              },
+              {
+                "0": 18,
+                "1": 0,
+                "2": 0,
+                "4": 32
+              },
+              {
+                "0": 0,
+                "1": 72,
+                "2": 0,
+                "4": 128
+              },
+              {
+                "0": 144,
+                "1": 0,
+                "2": 0,
+                "4": 32
+              },
+              {
+                "0": 0,
+                "1": 0,
+                "2": 0,
+                "4": 1280
+              },
+              {
+                "0": 0,
+                "1": 1344,
+                "2": 0,
+                "4": 128
+              },
+              {
+                "0": 0,
+                "1": 64,
+                "2": 0,
+                "4": 128
+              },
+              {
+                "0": 0,
+                "1": 1280,
+                "2": 0,
+                "4": 0
+              },
+              {
+                "0": 0,
+                "1": 0,
+                "2": 2560,
+                "4": 0
+              },
+              {
+                "0": 0,
+                "1": 0,
+                "2": 0,
+                "4": 0
+              },
+              {
+                "0": 146,
+                "1": 0,
+                "2": 0,
+                "4": 32
+              },
+              {
+                "0": 0,
+                "1": 1352,
+                "2": 0,
+                "4": 128
+              },
+              {
+                "0": 0,
+                "1": 72,
+                "2": 0,
+                "4": 128
+              },
+              {
+                "0": 0,
+                "1": 1344,
+                "2": 0,
+                "4": 128
+              },
+              {
+                "0": 0,
+                "1": 64,
+                "2": 0,
+                "4": 128
+              },
+              {
+                "0": 0,
+                "1": 1280,
+                "2": 0,
+                "4": 0
+              },
+              {
+                "0": 0,
+                "1": 1352,
+                "2": 0,
+                "4": 128
+              },
+              {
+                "0": 0,
+                "1": 72,
+                "2": 0,
+                "4": 128
+              },
+              {
+                "0": 0,
+                "1": 1344,
+                "2": 0,
+                "4": 128
+              },
+              {
+                "0": 0,
+                "1": 1352,
+                "2": 0,
+                "4": 128
+              }
+            ]
+          },
           "checked_digest": "1a6fee3f11e60cf7a4a41c1b3ef7f37620187f501ba38841bf91668cd2392445",
           "families_checked_by_size": {
             "1": 26,
@@ -339,6 +640,203 @@
         "1": {
           "candidate_digest": "a78c39373c5045b76eb711c2842b37071f869af02b23c712f56c9239ca6ab9b8",
           "candidate_subsets": 26,
+          "certificate_data": {
+            "R": 12,
+            "all_mask": 4095,
+            "candidate_masks": [
+              2,
+              8,
+              16,
+              64,
+              128,
+              512,
+              2048,
+              3,
+              10,
+              20,
+              80,
+              2064,
+              160,
+              2112,
+              768,
+              3072,
+              11,
+              84,
+              2068,
+              2128,
+              3088,
+              3136,
+              2132,
+              3092,
+              3152,
+              3156
+            ],
+            "initial_mask": 3,
+            "participating_actions": [
+              1,
+              3,
+              4,
+              5
+            ],
+            "step_targets": [
+              {
+                "1": 8,
+                "3": 16,
+                "4": 0,
+                "5": 0
+              },
+              {
+                "1": 0,
+                "3": 64,
+                "4": 0,
+                "5": 0
+              },
+              {
+                "1": 64,
+                "3": 0,
+                "4": 128,
+                "5": 0
+              },
+              {
+                "1": 0,
+                "3": 0,
+                "4": 768,
+                "5": 0
+              },
+              {
+                "1": 768,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              {
+                "1": 0,
+                "3": 0,
+                "4": 0,
+                "5": 2048
+              },
+              {
+                "1": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              {
+                "1": 8,
+                "3": 20,
+                "4": 0,
+                "5": 0
+              },
+              {
+                "1": 8,
+                "3": 80,
+                "4": 0,
+                "5": 0
+              },
+              {
+                "1": 64,
+                "3": 0,
+                "4": 160,
+                "5": 0
+              },
+              {
+                "1": 64,
+                "3": 0,
+                "4": 896,
+                "5": 0
+              },
+              {
+                "1": 64,
+                "3": 0,
+                "4": 128,
+                "5": 0
+              },
+              {
+                "1": 768,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              {
+                "1": 0,
+                "3": 0,
+                "4": 768,
+                "5": 0
+              },
+              {
+                "1": 0,
+                "3": 0,
+                "4": 0,
+                "5": 3072
+              },
+              {
+                "1": 0,
+                "3": 0,
+                "4": 0,
+                "5": 0
+              },
+              {
+                "1": 8,
+                "3": 84,
+                "4": 0,
+                "5": 0
+              },
+              {
+                "1": 64,
+                "3": 0,
+                "4": 928,
+                "5": 0
+              },
+              {
+                "1": 64,
+                "3": 0,
+                "4": 160,
+                "5": 0
+              },
+              {
+                "1": 64,
+                "3": 0,
+                "4": 896,
+                "5": 0
+              },
+              {
+                "1": 64,
+                "3": 0,
+                "4": 128,
+                "5": 0
+              },
+              {
+                "1": 0,
+                "3": 0,
+                "4": 768,
+                "5": 0
+              },
+              {
+                "1": 64,
+                "3": 0,
+                "4": 928,
+                "5": 0
+              },
+              {
+                "1": 64,
+                "3": 0,
+                "4": 160,
+                "5": 0
+              },
+              {
+                "1": 64,
+                "3": 0,
+                "4": 896,
+                "5": 0
+              },
+              {
+                "1": 64,
+                "3": 0,
+                "4": 928,
+                "5": 0
+              }
+            ]
+          },
           "checked_digest": "2691274212eae04bace362e6e06f5cd825ed0f41ae6479fe3f1c71c3b59b4bb5",
           "families_checked_by_size": {
             "1": 26,

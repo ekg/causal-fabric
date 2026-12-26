@@ -15,10 +15,11 @@ def test_round29_values_and_criterion():
  cp=c['coarser_protocol']; assert cp['ok'] and cp['availability_failure_kinds']==['disabled_not_stutter'] and cp['outputs_only_E4_residual_classes']==1 and cp['outputs_only_trivial_profile']==[1,1]
  cr=c['component_replacement']; assert cr['ok'] and cr['oversized_reachable_state_count']==8 and cr['replaced_component_states']==2 and cr['other_component_before_states']==2 and cr['other_component_after_states']==2 and cr['other_component_table_unchanged']
  cl=c['six_event_cover_lower_bound']; assert cl['ok'] and all(cl['components'][k]['candidate_subsets']==26 and cl['components'][k]['min_family_size']==6 and cl['components'][k]['valid_families_by_size']['5']==0 for k in ['0','1'])
- gc=c['generated_availability_crosscheck']; assert gc['ok'] and gc['generated_cases']==6 and len(gc['rows'])==7
+ gc=c['generated_availability_crosscheck']; assert gc['ok'] and gc['generated_cases']==6 and gc['infeasible_cases']==3 and gc['k3_generated_cases']==2 and len(gc['rows'])==12
  assert gc['rows'][0]['A_ready_at_mask0_residual1'] and not gc['rows'][0]['B_ready_at_mask0_residual1']
  assert cr['oversized_reachable_state_count']==8
  assert c['parametric_parity']['ok']
 def test_round29_checker_and_preserved_gates():
+ _run(['tools/check_round26_round29_cover.py'])
  d=json.loads(_run(['tools/check_round26_round29.py','--json']).stdout); assert d['overall']=='PASS',d
  _run(['tools/check_round26_round28.py']); _run(['tools/check_round26_round27.py']); _run(['tools/check_round26_all.py']); _run(['tools/check_round26_lean.py'])

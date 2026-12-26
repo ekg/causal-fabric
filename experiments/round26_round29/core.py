@@ -407,7 +407,21 @@ def parametric_parity_check():
         k3['observed_profile']==[2,2,2] and k3['observed_reachable_configs']==8 and k3['match'] and
         c2['residual_classes']==3 and c2_31['feasible'] and (not c2_22['feasible']) and
         c2_22['checked']==c2_22['candidate_count']==1296 and c2_22['candidate_count']>3)
+    # k=4 parity witness construction and verification
+    from experiments.round26_round28.core import Signature as S8, LocalChoice as L8, Network as N8, product_behavior_check, spec_from_model
+    sig4=S8(4,(0,1,2,3),tuple(frozenset({i}) for i in range(4)))
+    S4=spec_from_model(4,2,0,[[1,1,1,1],[0,0,0,0]],[0,1])
+    locs4=[]
+    for i in range(4):
+        locs4.append(L8(2,(0,1),((1,0),))) # own action target toggles 0->1,1->0
+    # build tables: participating action is own action only, so one table row tuple [1,0]
+    H4=N8(sig4,tuple(locs4))
+    eq4,wit4=product_behavior_check(S4,H4,'parity')
+    seen4,_=H4.reachable()
+    k4_ok=bool(eq4 and len(seen4)==16)
+    ok=ok and k4_ok
     return {'ok':bool(ok),
+            'round28_k4_witness':{'profile':[2,2,2,2],'reachable_configs':len(seen4),'residual_classes':2,'product_bfs_equal':bool(eq4)},
             'parametric_law':'For k>=2 private one-action components with binary local outputs and parity observation, every realization has |S_i|>=2 for each i and at least 2^k reachable configurations while centralized residual count is 2; minimal profile (2,...,2), product 2^k. Checked in committed Round-28 data for k=2 (profile [2,2], reach4, residual2) and k=3 (mask111 profile [2,2,2], reach8, residual2); C2 residual3/min product3 and (2,2) product4 infeasible show residual count does not order distributed product.',
             'scope':'analytic private-owner-path theorem for declared parity family; scalar parity examples protocol-qualified relative to availability observation.',
             'round28_p2':{'residual_classes':p2_res,'profile':p2_profile,'product':p2_profile[0]*p2_profile[1],'reachable':p2_reach},
@@ -465,9 +479,45 @@ def local_cover_lower_bound(RS:ResidualSpec, max_m=6):
                     if good: valid+=1
             counts[m]=cnt; validcounts[m]=valid
             if valid and min_m is None: min_m=m; break
+        # self-contained certificate data (candidate residuals, initial closure, action step masks)
+        R=RS.R; allmask=(1<<R)-1
+        def bm(X): return sum(1<<q for q in X)
+        cand_masks=[bm(X) for X in cand]
+        actlist=[a for a in range(RS.A) if comp in RS.parts[a]]
+        step_targets=[]
+        for X in cand:
+            row={}
+            for a in actlist:
+                Y=step_local(RS,comp,X,a)
+                row[str(a)]=bm(Y)
+            step_targets.append(row)
         out[comp]={'candidate_subsets':len(cand),'candidate_digest':cand_digest,
                    'families_checked_by_size':counts,'valid_families_by_size':validcounts,
-                   'min_family_size':min_m,'checked_digest':search_digest.hexdigest()}
+                   'min_family_size':min_m,'checked_digest':search_digest.hexdigest(),
+                   'certificate_data':{'R':R,'all_mask':allmask,'candidate_masks':cand_masks,
+                     'initial_mask':bm(X0),'participating_actions':actlist,'step_targets':step_targets}}
     ok=all(out[c]['min_family_size']==6 for c in range(2))
     return {'ok':bool(ok),'components':out,
-            'note':'General local-state lower bound: all I-closed output/private-readiness-consistent subsets enumerated (26 each for six-event); families up to 5 exhaustively checked with zero valid; size-6 families exist. No matrix-merger assumption; applies to arbitrary finite local encodings under declared availability semantics.'}
+            'note':'General local-state lower bound with self-contained certificate_data (candidate residual masks, initial closure mask, action step masks); all I-closed output/private-readiness-consistent subsets enumerated (26 each for six-event); families up to 5 exhaustively checked with zero valid; size-6 families exist. Standalone verifier tools/check_round26_round29_cover.py checks the certificate without importing this lane.'}
+
+def general_pareto_by_cutoff(RS:ResidualSpec, run_small=False):
+    """General exact finite Pareto procedure for arbitrary finite k: by the
+    cutoff+component-replacement theorem every Pareto-minimal local state count
+    is at most B=2^|R| per component.  Enumerating all local machines within
+    bounds (B,...,B) via the independent Round-28 exact bounded synthesis
+    decides all profiles and returns the Pareto frontier.  For large R the
+    search is finite but exponential; run_small executes only when the declared
+    local candidate space is small (used for a tiny calibration)."""
+    from experiments.round26_round28.core import Signature as S8, synthesize_profiles
+    B=2**RS.R
+    sig=S8(RS.k,tuple(min(p) for p in RS.parts),RS.parts)
+    out_sizes=tuple(max((RS.outputs[q][i] for q in range(RS.R)),default=0)+1 for i in range(RS.k))
+    result={'R':RS.R,'k':RS.k,'cutoff_per_component':B,'output_alphabets':list(out_sizes),
+            'procedure':'Enumerate every local state-count profile n_i in 1..B; enumerate all local output functions and partial tables over n_i states; check availability behavior by product BFS; collect feasible profiles and componentwise-minimal (state and bit) Pareto profiles.',
+            'proved_complete_by':'2^r compatible-set cutoff and single-component replacement theorem (manuscript Theorem 4; Lean local_state_space_card and viewCriterion_realizes); no supplied budgets required.'}
+    if run_small and B**(RS.k) <= 64 and all(out_sizes)==[1]:
+        res=synthesize_profiles(RS.orig,sig,tuple([B]*RS.k),out_sizes,'availability')
+        result['small_run']={'pareto_state':[x['profile'] for x in res['pareto_minimal_state_profiles']],
+                             'pareto_bits':[x['bits'] for x in res['pareto_minimal_bit_profiles']],
+                             'profiles':res['profiles']}
+    return result

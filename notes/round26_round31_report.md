@@ -45,9 +45,12 @@ Baseline: clean approved Round-30 commit
 - Unconditional inherent complexity lower bounds beyond exact search-space
   bounds/tight candidate construction and parameter-regime NEXP membership classification (no FPT claim).
 - Cutoff 2^R tightness/asymptotics; no efficiency/asymptotic claim.
-- Full algorithmic completeness theorem in Lean (Lean covers canonical
-  view-set exact-support boundary and nonvacuous instance; Python verifier and
-  exact lab cover algorithms).
+- Full algorithmic completeness theorem in Lean beyond checked components: Lean
+  covers canonical view-set exact support, Pareto dominance/m_i=1, product
+  realization (`gc_product_realization`) and DFS leaf bound (`dfs_leaf_bound`);
+  the exact Python verifier/lab covers algorithms, while binomial/BFS
+  accounting and full solver correctness remain prose plus exact finite
+  arithmetic certificates.
 
 
 ## Post-worker complexity correction

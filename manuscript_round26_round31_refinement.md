@@ -218,7 +218,7 @@ secondary duplicate-elimination/claim-count wording without rewriting history.
 Sources include inherited verified records plus new metadata-level complexity/
 asynchronous-synthesis records with caveats.
 
-Lean scope is deliberately delimited: the Lean-checked load-bearing general theorems are canonical view-set exact support/injection (Theorem 4), Pareto-frontier dominance plus m_i=1 collapse and mask constancy (Theorem 5), and candidate-support cardinal bound (Theorem 3). Theorem 1 general necessity is qualified conjectural (sufficiency is verified by the independent product-network verifier), Theorem 2 exact decision is the executable `joint_profile_feasible` criterion, and finite search-space upper bounds are exact arithmetic certificates verified by the independent complexity verifier rather than additional Lean theorems.
+Lean scope is deliberately delimited: the Lean-checked load-bearing general theorems are canonical view-set exact support/injection (Theorem 4), Pareto-frontier dominance plus m_i=1 collapse and mask constancy (Theorem 5), candidate-support cardinal bound and general DFS leaf-count bound `dfs_leaf_bound` (Theorem 3), and the full product realization theorem `gc_product_realization` for Theorem 1 sufficiency (with `sameTrace`, residual-intersection/singleton, product mask and action-commutation lemmas). Theorem 1 general necessity is qualified conjectural; Theorem 2 exact decision is the executable `joint_profile_feasible` criterion; remaining binomial/BFS accounting quantities and parameter-regime membership statements are exact arithmetic certificates and algorithmic accounting, not separately Lean-formalized.
 
 ## References (ledger)
 

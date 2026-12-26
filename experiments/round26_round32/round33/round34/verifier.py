@@ -132,7 +132,9 @@ def verify_package(pkg):
             if not c: errs.append('missing_l_cert')
             elif b[0]>=3 and b[1]>=3:
                 cov=c.get('profiles_covered',[])
-                if not cov or any(r.get('profile',[99,99])[0]>b[0] or r.get('profile',[99,99])[1]>b[1] for r in cov): errs.append('l_cert_cover_bad:'+str(b))
+                want={(a,d) for a in (3,4,5) for d in (3,4,5) if a<=b[0] and d<=b[1]}
+                got={tuple(r.get('profile',[])) for r in cov}
+                if got!=want or any(r.get('filtered_count')!=0 for r in cov): errs.append('l_cert_cover_bad:'+str(b))
         else:
             lp=row.get('lossless_witness_profile')
             if lp not in ([6,3],[3,6]) or not all(a<=bb for a,bb in zip(lp,b)): errs.append('l_witness_bad')
@@ -176,6 +178,9 @@ def verify_tamper_set(pkg):
     bad=copy.deepcopy(pkg)
     row=next(r for r in bad['budget_rows'] if r['budget']==[6,3]); row['lossless_witness_profile']=[3,6]
     ok,_=verify_package(bad); tests.append({'field':'budget_row.witness_outside_budget','rejected':bool(not ok)})
+    bad=copy.deepcopy(pkg)
+    row=next(r for r in bad['budget_rows'] if r['budget']==[5,5]); row['lossless_certificate']['profiles_covered']=row['lossless_certificate']['profiles_covered'][:1]
+    ok,_=verify_package(bad); tests.append({'field':'budget_row.incomplete_profile_coverage','rejected':bool(not ok)})
     bad=copy.deepcopy(pkg); bad['lossless']['witness_6_3']['network']=None
     ok,_=verify_package(bad); tests.append({'field':'lossless_witness.network','rejected':bool(not ok)})
     bad=copy.deepcopy(pkg); bad['budget_rows']=bad['budget_rows'][:-1]

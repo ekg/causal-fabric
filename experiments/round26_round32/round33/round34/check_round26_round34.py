@@ -58,7 +58,7 @@ def check():
   ok,info=verifier.verify_package(cert)
   if not ok: errs.append('verifier:'+','.join(info.get('errors',[])))
   tam=verifier.verify_tamper_set(cert)
-  if not (tam['all_rejected'] and tam['count']==14): errs.append('tamper')
+  if not (tam['all_rejected'] and tam['count']==15): errs.append('tamper')
   if json.loads(wp.read_text())!=json.loads(json.dumps(worker_harness.build_worker_results(),sort_keys=True)): errs.append('worker_repro')
  except Exception as e: errs.append('verifier_error:'+str(e))
  # claims/sources
@@ -102,7 +102,7 @@ def check():
    used={x.strip() for x in m.group(2).split(',') if x.strip()}
    if used-{'propext','Classical.choice','Quot.sound'}: errs.append('bad_axioms')
  # docs/source hashes
- docs=['notes/round26_round32_round33_round34_manuscript.md','notes/round26_round32_round33_round34_report.md','notes/round26_round32_round33_round34_STATUS.md','notes/round26_round32_round33_round34_workers.md','notes/round26_round32_round33_round34_audit.md','notes/round26_round32_round33_round34_adversarial_worker.md','notes/round26_round32_round33_round34_round33_errata.md','notes/round26_round32_round33_round34_claims_union.tsv','notes/round26_round32_round33_round34_theorem_map.tsv','sources/round26/round32/round33/round34/source_validation.json','experiments/round26_round32/round33/round34/check_round26_round34.py','experiments/round26_round32/round33/round34/test_round34_contract.py']
+ docs=['notes/round26_round32_round33_round34_manuscript.md','notes/round26_round32_round33_round34_report.md','notes/round26_round32_round33_round34_STATUS.md','notes/round26_round32_round33_round34_workers.md','notes/round26_round32_round33_round34_audit.md','notes/round26_round32_round33_round34_adversarial_worker.md','notes/round26_round32_round33_round34_adversarial_worker_final.md','notes/round26_round32_round33_round34_round33_errata.md','notes/round26_round32_round33_round34_claims_union.tsv','notes/round26_round32_round33_round34_theorem_map.tsv','sources/round26/round32/round33/round34/source_validation.json','experiments/round26_round32/round33/round34/check_round26_round34.py','experiments/round26_round32/round33/round34/test_round34_contract.py']
  dh=man.get('docs_sha256',{})
  for d in docs:
   if not (ROOT/d).exists(): errs.append('doc_missing:'+d)

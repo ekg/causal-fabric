@@ -24,43 +24,50 @@ def profile_options(profile):
     return [local_family_options(BASE_CTX, i, profile[i], distinct_only=True) for i in range(2)]
 
 _READY_CACHE = {}
-def _ready_vec(X):
-    v = _READY_CACHE.get(X)
+def _ready_vec(X, rs=None, ctx=None):
+    rs = RS if rs is None else rs
+    ctx = BASE_CTX if ctx is None else ctx
+    key = (id(rs), id(ctx), X)
+    v = _READY_CACHE.get(key)
     if v is None:
         v = 0
-        for a, en in enumerate(BASE_CTX.en_masks):
+        for a, en in enumerate(ctx.en_masks):
             if X & en:
                 v |= 1 << a
-        _READY_CACHE[X] = v
+        _READY_CACHE[key] = v
     return v
 
-def necessary_lossless_filter(F0, F1, q0=None):
+def necessary_lossless_filter(F0, F1, q0=None, rs=None, ctx=None):
     """Necessary conditions for a lossless all-shared two-component layout:
     initial support intersection exactly {q0}; every cross-support intersection
     size <=1 (functional refinement + box fibers); and all-pair guard
     correlation (all compatible pairs are reachable in lossless mode)."""
-    q0 = RS.q0 if q0 is None else q0
+    rs = RS if rs is None else rs
+    ctx = BASE_CTX if ctx is None else ctx
+    q0 = rs.q0 if q0 is None else q0
     if (F0[0] & F1[0]) != (1 << q0):
         return False
     for X in F0:
-        rx = _ready_vec(X)
+        rx = _ready_vec(X, rs, ctx)
         for Y in F1:
             I = X & Y
             if I:
                 if I.bit_count() != 1:
                     return False
                 q = (I & -I).bit_length() - 1
-                if (rx & _ready_vec(Y)) != RS.masks[q]:
+                if (rx & _ready_vec(Y, rs, ctx)) != rs.masks[q]:
                     return False
     return True
 
-def enumerate_filtered_layouts(profile):
-    opts = profile_options(profile)
+def enumerate_filtered_layouts(profile, rs=None, ctx=None):
+    rs = RS if rs is None else rs
+    ctx = BASE_CTX if ctx is None else ctx
+    opts = [local_family_options(ctx, i, profile[i], distinct_only=True) for i in range(2)]
     total = len(opts[0]) * len(opts[1])
     filtered = []
     for a, o0 in enumerate(opts[0]):
         for b, o1 in enumerate(opts[1]):
-            if necessary_lossless_filter(o0[1], o1[1]):
+            if necessary_lossless_filter(o0[1], o1[1], rs.q0, rs, ctx):
                 filtered.append((a, b, o0[1], o1[1]))
     return {'profile': list(profile), 'local_option_counts': [len(o) for o in opts],
             'total_layouts': total, 'filtered_count': len(filtered),
@@ -105,6 +112,7 @@ def complete_lossless_search_for(RS, ctx, profile, F0, F1):
     state/action key; at terminal closures checks exact supports, functional
     refinement and every fiber box equality. Returns witness or None."""
     from collections import deque
+    assert all(p == frozenset({0, 1}) for p in RS.parts), 'complete_lossless_search_for scope requires all-shared actions on two components'
     allowed = {}; ready = {}
     for i, supps in enumerate((F0, F1)):
         for s, X in enumerate(supps):
@@ -196,7 +204,7 @@ def complete_lossless_search_for(RS, ctx, profile, F0, F1):
     if not ana['all_lossless_level1']:
         return None, {'reason': 'built_network_not_lossless'}
     return {'profile': list(profile), 'network': njson, 'supports': info.get('supports'), 'transitions': {f'{i},{s},{a}': t for (i,s,a), t in sorted(tr.items())},
-            'seen': sorted([list(q) + list(st) for q, st in seen]) if False else len(seen),
+            'seen': len(seen),
             'branches': attempts['branches'], 'loss_count': 0}, None
 
 def synthesize_profile(profile, lossless=False):
@@ -280,7 +288,7 @@ def complete_search_regression():
     S=spec_from_model(A,R,0,step,[(outs[q],masks[q]) for q in range(R)])
     RSx=from_availability_spec(2,parts,S); ctx=build_context(RSx)
     F0=(1,4,3); F1=(1,2,5)
-    filt=necessary_lossless_filter(F0,F1,RSx.q0)
+    filt=necessary_lossless_filter(F0,F1,RSx.q0,RSx,ctx)
     w,err=complete_lossless_search_for(RSx,ctx,(3,3),F0,F1)
     okv=False; info={}
     if w is not None:
@@ -334,7 +342,7 @@ def budget_classification(max_sum=14):
                     covered = [r for r in ex['profiles'] if r['profile'][0] <= b1 and r['profile'][1] <= b2]
                     l_cert = {'reason':'no_profile_passes_lossless_necessary_filters','budget':[b1,b2],
                               'profiles_covered':covered,'small_local_options':ex['local_small_options']}
-            rows.append({'budget':[b1,b2],'sum':s,'unrestricted_feasible':bool(u_ok),'restricted_left':True,
+            rows.append({'budget':[b1,b2],'sum':s,'unrestricted_feasible':bool(u_ok),
                          'lossless_feasible':bool(l_ok),'unrestricted_witness_profile':u_witness,
                          'lossless_witness_profile':l_witness,'unrestricted_certificate':u_cert,
                          'lossless_certificate':l_cert})

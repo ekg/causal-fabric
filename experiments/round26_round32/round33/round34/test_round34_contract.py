@@ -15,9 +15,9 @@ def test_round34_classification():
  assert c['complete_search_regression']['ok'] and c['complete_search_regression']['found_seen']==6 and c['complete_search_regression']['found_branches']==28
  assert c['excluded_lossless_certificate']['ok'] and len(c['excluded_lossless_certificate']['profiles'])==9
  assert c['lossless']['witness_6_3']['loss_count']==0 and c['lossless']['witness_3_6']['loss_count']==0 and c['lossless']['witness_7_7']['verified']
- t=r['checks']['certificate_verifier']['tamper_tests']; assert t['all_rejected'] and t['count']==14
+ t=r['checks']['certificate_verifier']['tamper_tests']; assert t['all_rejected'] and t['count']==15
  w=json.loads((ROOT/'experiments/round26_round32/round33/round34/data/worker_results.json').read_text())
- assert w['classification_ok'] and w['verifier_ok'] and w['tamper_all_rejected'] and w['tamper_count']==14
+ assert w['classification_ok'] and w['verifier_ok'] and w['tamper_all_rejected'] and w['tamper_count']==15
 def test_round34_checker():
  d=json.loads(_run(['experiments/round26_round32/round33/round34/check_round26_round34.py','--json']).stdout)
  assert d['overall']=='PASS',d

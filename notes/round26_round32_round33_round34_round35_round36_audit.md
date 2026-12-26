@@ -5,3 +5,5 @@
 - Lean `CausalBoundedConsistency.lean` compiles directly rc=0 with five public theorems and only propext/Classical.choice/Quot.sound axioms; no placeholders.
 - Filtering source audit confirms `decision_filter.py` has none of the forbidden complete-search/label tokens; complete search only post-hoc witness/exclusion evidence.
 - Independent adversarial audit findings and resolution, final gate log and manifest hashes recorded after final review in this note.
+
+- Final independent adversarial audit `notes/round26_round32_round33_round34_round35_round36_adversarial_worker_final.md` (target `e32590d`) verdict OK with P2 notes; no P0/P1 substantive defect. Resolved P2s: manuscript w1-example branch count 9 -> 15; verifier witness support check now derives projections from replayed `state_to_q` and optionally checks stored supports; extension detail domains compared to true domains; full-elimination round counts compared to independent iteration counts; absence flags derived/checkable; tamper `bad_subassignment_detail` targets an actual subassignment event. Both adversarial reports plus quick-gate log will be hashed in manifest docs after the final gate run.

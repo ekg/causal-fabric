@@ -365,6 +365,8 @@ def _verify_full_trace(trace, ind_full, width):
                     assigned = {tuple(k) for k, v in assn}
                     if tuple(d) in assigned or d not in raw_domains_map:
                         errs.append('trace_bad_extension_decision'); continue
+                    if _norm(dom) != _norm(list(raw_domains_map[d])):
+                        errs.append('trace_bad_extension_domain'); continue
                     if not all(_insert(assn, d, v) not in prev for v in raw_domains_map[d]):
                         errs.append('trace_bad_extension_justification')
                 else:
@@ -372,8 +374,9 @@ def _verify_full_trace(trace, ind_full, width):
                 if assn not in prev:
                     errs.append('trace_elim_without_member')
                 eliminated.add(assn)
-            if len(eliminated) != rnd.get('eliminated_count', len(eliminated)):
-                pass
+            ridx = rnd.get('round', 0) - 1
+            if ridx < 0 or ridx >= len(ind_full['iterations']) or len(eliminated) != ind_full['iterations'][ridx]['eliminated_count']:
+                errs.append('trace_full_round_count')
             prev -= eliminated
         if prev != exp_final:
             errs.append('trace_final_not_replayed')
@@ -611,6 +614,14 @@ def verify_package(pkg):
                 else:
                     exp_supp = [[[q for q in range(RS.R) if (X >> q) & 1] for X in f0],
                                 [[q for q in range(RS.R) if (X >> q) & 1] for X in f1]]
+                    replay_supp = [
+                        [sorted({int(q) for st, q in info.get('state_to_q', []) if int(st[0]) == s})
+                         for s in range(prof[0])],
+                        [sorted({int(q) for st, q in info.get('state_to_q', []) if int(st[1]) == s})
+                         for s in range(prof[1])],
+                    ]
+                    if _norm(replay_supp) != _norm(exp_supp):
+                        errs.append('sep_witness_replay_supports:' + name)
                     if _norm(w.get('supports')) != _norm(exp_supp):
                         errs.append('sep_witness_supports:' + name)
                     fib = {q: set() for q in range(RS.R)}

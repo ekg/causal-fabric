@@ -79,6 +79,7 @@ def _compact_stats(res):
         'initial_viable_by_size': res.get('initial_viable_by_size'),
         'initial_survivors_by_size': res.get('initial_survivors_by_size'),
         'initial_nonviable_count': res.get('initial_nonviable_count'),
+        'initial_nonviable_by_size': res.get('initial_nonviable_by_size'),
         'initial_nonviable_by_reason': res.get('initial_nonviable_by_reason'),
         'elimination_round_count': res.get('elimination_round_count'),
         'fixed_point_checks': res.get('fixed_point_checks'),
@@ -268,10 +269,12 @@ def evaluate_all():
     absence = {
         'lossless_pruned_by_width1': {
             'count': sum(1 for r in rows if r['ground_truth_class'] == 'lossless' and not r['width']['w1']),
-            'scope': 'all 825 lossless layouts among 1182', 'certified_exhaustive_absence': True},
+            'scope': 'all 825 lossless layouts among 1182',
+            'certified_exhaustive_absence': sum(1 for r in rows if r['ground_truth_class'] == 'lossless' and not r['width']['w1']) == 0},
         'lossless_pruned_by_width2': {
             'count': sum(1 for r in rows if r['ground_truth_class'] == 'lossless' and not r['width']['w2']),
-            'scope': 'all 825 lossless layouts among 1182', 'certified_exhaustive_absence': True},
+            'scope': 'all 825 lossless layouts among 1182',
+            'certified_exhaustive_absence': sum(1 for r in rows if r['ground_truth_class'] == 'lossless' and not r['width']['w2']) == 0},
         'operational_impossible_surviving_width2': {
             'count': len(rem_imp),
             'scope': 'all 321 operationally impossible static-passing layouts',
@@ -285,11 +288,13 @@ def evaluate_all():
         'width1_pruned_non_expected_classes': {
             'count': sum(1 for r in rows if r['width']['w0'] and not r['width']['w1']
                          and r['ground_truth_class'] not in ('operational_impossible', 'unrestricted_only')),
-            'certified_exhaustive_absence': True},
+            'certified_exhaustive_absence': sum(1 for r in rows if r['width']['w0'] and not r['width']['w1']
+                         and r['ground_truth_class'] not in ('operational_impossible', 'unrestricted_only')) == 0},
         'width2_pruned_non_expected_classes': {
             'count': sum(1 for r in rows if r['width']['w1'] and not r['width']['w2']
                          and r['ground_truth_class'] not in ('operational_impossible', 'unrestricted_only')),
-            'certified_exhaustive_absence': True},
+            'certified_exhaustive_absence': sum(1 for r in rows if r['width']['w1'] and not r['width']['w2']
+                         and r['ground_truth_class'] not in ('operational_impossible', 'unrestricted_only')) == 0},
     }
     # source audit confirming filtering module has no complete-search calls
     src = (Path(__file__).parent / 'decision_filter.py').read_text()

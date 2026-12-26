@@ -306,7 +306,11 @@ def _verify_full_trace(trace, ind_full, width):
         errs.append('trace_unused_slots')
     if trace.get('candidate_count') != ind_full['candidate_count']:
         errs.append('trace_candidate_count')
-    if _norm(trace.get('initial_nonviable_by_reason')) != _norm(ind_full['initial_nonviable_by_reason']):
+    for fld in ('candidate_by_size', 'initial_viable_by_size', 'initial_nonviable_by_size',
+                'initial_nonviable_by_reason', 'final_survivors_by_size', 'eliminated_by_rounds_reason'):
+        if _norm(trace.get(fld)) != _norm(ind_full.get(fld)):
+            errs.append('trace_' + fld)
+    if _norm(trace.get('initial_nonviable_by_size')) != _norm(ind_full['initial_nonviable_by_size']):
         errs.append('trace_initial_nonviable')
     if trace.get('elimination_round_count') != ind_full['elimination_round_count']:
         errs.append('trace_round_count')
@@ -348,6 +352,9 @@ def _verify_full_trace(trace, ind_full, width):
                         errs.append('trace_bad_detail'); continue
                     if beta in prev or beta == assn:
                         errs.append('trace_bad_subassignment_justification')
+                    elif len(assn) != len(beta) + 1 or not any(
+                            beta == assn[:i] + assn[i + 1:] for i in range(len(assn))):
+                        errs.append('trace_bad_subassignment_detail')
                 elif ev.get('reason') == 'no_extension':
                     det = ev.get('detail') or {}
                     try:
@@ -442,9 +449,15 @@ def verify_package(pkg):
                     errs.append(wkey + '_passed')
                 if iw.get('width', 1) >= 1 and 'candidate_count' in iw:
                     for fld, ival in [('candidate_count', iw['candidate_count']),
+                                      ('candidate_by_size', iw['candidate_by_size']),
+                                      ('initial_viable_by_size', iw['initial_viable_by_size']),
                                       ('initial_nonviable_count', sum(iw['initial_nonviable_by_size'].values())),
+                                      ('initial_nonviable_by_size', iw['initial_nonviable_by_size']),
                                       ('initial_nonviable_by_reason', iw['initial_nonviable_by_reason']),
                                       ('elimination_round_count', iw['elimination_round_count']),
+                                      ('iterations', iw['iterations']),
+                                      ('eliminated_by_subassignment', iw['eliminated_by_rounds_reason'].get('subassignment', 0)),
+                                      ('eliminated_no_extension', iw['eliminated_by_rounds_reason'].get('no_extension', 0)),
                                       ('final_survivor_count', iw['final_survivor_count']),
                                       ('final_survivors_by_size', iw['final_survivors_by_size']),
                                       ('empty_survivor', iw['empty_survivor'])]:
@@ -503,8 +516,25 @@ def verify_package(pkg):
         errs.append('absence_lossless_w2')
     if ab.get('operational_impossible_surviving_width2', {}).get('count') != sum(1 for r in impossible if r['width']['w2']):
         errs.append('absence_impossible_w2')
-    if ab.get('width2_survivor_failure_classes', {}).get('unrestricted_only') != sum(1 for r in unres_only if r['width']['w2']):
-        errs.append('absence_w2_unres_only')
+    exp_non1 = sum(1 for r in ref_rows if r['width']['w0'] and not r['width']['w1']
+                   and r['ground_truth_class'] not in ('operational_impossible', 'unrestricted_only'))
+    exp_non2 = sum(1 for r in ref_rows if r['width']['w1'] and not r['width']['w2']
+                   and r['ground_truth_class'] not in ('operational_impossible', 'unrestricted_only'))
+    if ab.get('width1_pruned_non_expected_classes', {}).get('count') != exp_non1 or ab.get('width1_pruned_non_expected_classes', {}).get('certified_exhaustive_absence') != (exp_non1 == 0):
+        errs.append('absence_non_expected_w1')
+    if ab.get('width2_pruned_non_expected_classes', {}).get('count') != exp_non2 or ab.get('width2_pruned_non_expected_classes', {}).get('certified_exhaustive_absence') != (exp_non2 == 0):
+        errs.append('absence_non_expected_w2')
+    if ab.get('lossless_pruned_by_width1', {}).get('certified_exhaustive_absence') != (sum(1 for r in loss if not r['width']['w1']) == 0):
+        errs.append('absence_flag_lossless_w1')
+    if ab.get('lossless_pruned_by_width2', {}).get('certified_exhaustive_absence') != (sum(1 for r in loss if not r['width']['w2']) == 0):
+        errs.append('absence_flag_lossless_w2')
+    if ab.get('operational_impossible_surviving_width2', {}).get('certified_exhaustive_absence') != (sum(1 for r in impossible if r['width']['w2']) == 0):
+        errs.append('absence_flag_impossible_w2')
+    fc = ab.get('width2_survivor_failure_classes', {})
+    if fc.get('unrestricted_only') != sum(1 for r in unres_only if r['width']['w2']) or \
+       fc.get('operational_impossible') != sum(1 for r in impossible if r['width']['w2']) or \
+       fc.get('lossless') != sum(1 for r in loss if r['width']['w2']):
+        errs.append('absence_w2_classes')
     # convergence stats recompute from reference
     conv = pkg.get('convergence_statistics', {})
     for wk, w in [('w1', 1), ('w2', 2)]:
@@ -579,6 +609,10 @@ def verify_package(pkg):
                 if not ok:
                     errs.append('sep_witness_replay:' + name)
                 else:
+                    exp_supp = [[[q for q in range(RS.R) if (X >> q) & 1] for X in f0],
+                                [[q for q in range(RS.R) if (X >> q) & 1] for X in f1]]
+                    if _norm(w.get('supports')) != _norm(exp_supp):
+                        errs.append('sep_witness_supports:' + name)
                     fib = {q: set() for q in range(RS.R)}
                     for st, q in info.get('state_to_q', []):
                         fib[int(q)].add(tuple(int(x) for x in st))
@@ -594,6 +628,20 @@ def verify_package(pkg):
                 errs.append('sep_unres_should_fail:' + name)
             if (sp.get('lossless_search') or {}).get('found') is not False:
                 errs.append('sep_loss_should_fail:' + name)
+        # independent replay of complete search evidence using preserved Round-35 search
+        ur_replay = r35.complete_search_for(RS, ctx, prof, f0, f1, False)
+        lr_replay = r35.complete_search_for(RS, ctx, prof, f0, f1, True)
+        us = sp.get('unrestricted_search') or {}
+        ls = sp.get('lossless_search') or {}
+        if bool(us.get('found')) != bool(ur_replay.get('found')):
+            errs.append('sep_unres_replay_found:' + name)
+        if not lr_replay.get('found'):
+            if (sp.get('lossless_exclusion') or {}).get('found') is not False:
+                errs.append('sep_lossless_exclusion_replay:' + name)
+            if ls.get('found') is not False or _norm(ls.get('branches')) != _norm(lr_replay.get('branches')) or _norm(ls.get('failure_reasons')) != _norm(lr_replay.get('failure_reasons')):
+                errs.append('sep_lossless_replay_fields:' + name)
+        else:
+            errs.append('unexpected_lossless_witness:' + name)
     return not errs, {'errors': errs, 'layouts': len(ref_rows)}
 
 
@@ -624,7 +672,11 @@ def verify_tamper_set(pkg):
     add('invalid_decision_key', lambda p: p['separations']['w2_strict_improvement']['traces']['w2']['decision_keys'].append(
         [9, 9, 9]))
     add('bad_extension_justification', lambda p: p['separations']['w2_strict_improvement']['traces']['w2']['full_elimination_rounds'][0]['eliminated'][0].__setitem__('reason', 'subassignment'))
-    add('bad_subassignment_detail', lambda p: p['separations']['w1_strict_improvement']['traces']['w1']['full_elimination_rounds'][0]['eliminated'][0].__setitem__('detail', []))
+    def _bad_subassignment(p):
+        rounds = p['separations']['w1_strict_improvement']['traces']['w1']['full_elimination_rounds']
+        ev = next(e for r in rounds for e in r['eliminated'] if e.get('reason') == 'subassignment')
+        ev['detail'] = [[[9, 9, 9], 0]]
+    add('bad_subassignment_detail', _bad_subassignment)
     # incomplete closure / trace
     add('remove_final_survivor', lambda p: p['separations']['remaining_failure_width2_unrestricted_only']['traces']['w2']['final_surviving_assignments'].pop())
     add('remove_empty_survivor', lambda p: p['separations']['remaining_failure_width2_unrestricted_only']['traces']['w2']['final_surviving_assignments'].__setitem__(

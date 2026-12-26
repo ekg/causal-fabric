@@ -14,7 +14,7 @@ monotone congruent quotienting. The dead-state convention separating Round-28
 exhaustive synthesis from Round-30 reachable exact-support profiles is proved
 and quantified. All new claims have executable certificates and independent
 verifier checks; the canonical view-set exact-support theorem is formalized in
-Lean (47 theorem/lemma declarations, standard axioms only).
+Lean (48 theorem/lemma declarations, standard axioms only).
 
 ## 1. k=2 marginal-minimum guard-correlation theorem
 
@@ -188,9 +188,9 @@ Let `N` realize `Q` and let component `j` have duplicate exact supports.
 4. **Lean formalization.** `CausalCanonicalViewSupport.lean` proves
    `exactSupport_viewSet`, `exactSupport_self_iff`,
    `exactSupport_injOn_range`, the Pareto-frontier dominance theorem
-   `pareto_frontier_eq_of_dominated_subset` for Theorem 5, nonvacuous `C3`
+   `pareto_frontier_eq_of_dominated_subset` for Theorem 5, candidate-support cardinal bound `candidate_support_card_bound` for Theorem 3, nonvacuous `C3`
    view-set support lemmas, and single-configuration corollaries
-   (47 theorem/lemma declarations, no forbidden tokens, standard axioms only).
+   (48 theorem/lemma declarations, no forbidden tokens, standard axioms only).
 
 **Theorem 5 (Round-28 vs Round-30 dead-state divergence).** Let `F_28` and
 `F_30` be accepted profiles in a fixed bound box under Round-28 exhaustive

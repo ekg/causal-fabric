@@ -9,8 +9,7 @@ Read-only independent workers on `lunaroute/deepseek-4.1-flash` (scratch under
   marginal-tested; 0 mismatches), plus random network/spec checks; all report
   official exhaustive GC = joint feasibility and support product construction.
 - **Boundary**: found and verified strict-boundary R=3,k=2,A=1 duplicate
-  instance, congruent quotient instance, view-increases/congruent-reduces
-  instance, and exhaustive Round28/Round30 divergence sweep: 6,852
+  instance, congruent quotient instance, and exhaustive Round28/Round30 divergence sweep: 6,852
   quotient-unique specs, 912 divergences, all dead-state padding, 0
   state/bit frontier mismatches; all 912 witnesses reconstructed and checked.
 - **Lean**: designed and compiled `CausalCanonicalViewSupport.lean` (47

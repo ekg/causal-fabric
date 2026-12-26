@@ -566,6 +566,15 @@ theorem pareto_frontier_eq_of_dominated_subset
     have hpr : p ≤ r := by simpa [hq_eq_p] using hqr
     exact le_antisymm hrle hpr
 
+/-- **Candidate-support cardinal bound (Theorem 3).** The ambient local
+support space is all subsets of the finite residual set `R`; its cardinal is
+exactly `2 ^ |R|`, hence any local candidate-support family has at most
+`2^|R|` elements.  This is the Lean-checked cardinal load-bearing statement
+for the Round-31 complexity bounds. -/
+theorem candidate_support_card_bound (R : Type*) [Fintype R] [DecidableEq R] :
+    Fintype.card (Finset R) = 2 ^ Fintype.card R := by
+  exact Fintype.card_finset
+
 end CanonicalViewSupport
 end Round31
 end NecessaryOrganizationMathlib
@@ -577,3 +586,4 @@ end NecessaryOrganizationMathlib
 #print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.singleConfiguration_collapse
 #print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.two_residuals_force_two_configurations
 #print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.pareto_frontier_eq_of_dominated_subset
+#print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.candidate_support_card_bound

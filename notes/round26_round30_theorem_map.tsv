@@ -1,0 +1,32 @@
+theorem	kind	statement_correspondence	scope
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Ctx.run_nil	theorem_or_lemma	specification run on empty word returns start residual	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Ctx.run_cons	theorem_or_lemma	specification run on cons equals tail run from transitioned residual	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.localNext_eq_of_some	theorem_or_lemma	local partial guard step = some t forces localNext = t	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.fire_of_enabled	theorem_or_lemma	enabled action updates participating components by localNext and leaves nonparticipants unchanged	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.fire_of_not_enabled	theorem_or_lemma	disabled action stutters global configuration exactly	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.fire_apply_enabled_part	theorem_or_lemma	enabled participant component takes localNext	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.fire_apply_not_part	theorem_or_lemma	nonparticipant component stays unchanged on enabled fire	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.run_nil	theorem_or_lemma	network run on empty word returns configuration	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.run_cons	theorem_or_lemma	network run on cons equals tail run after fire	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.run_append	theorem_or_lemma	network run splits over word append	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.init_reach	theorem_or_lemma	initial configuration is reachable	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.fire_reach	theorem_or_lemma	reachable closed under one fire step	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.run_reach	theorem_or_lemma	all finite action words lead from init to reachable configuration	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.mem_supp_iff	theorem_or_lemma	q is in exact local support iff some reachable config with same local state has residual q	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.mem_supp_of_reach	theorem_or_lemma	reachable configuration residual belongs to exact local support of each component	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.support_output_const	theorem_or_lemma	states with same local support have identical component outputs (output consistency on exact supports)	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.support_refusal_iff	theorem_or_lemma	availability mask equals conjunctive local readiness: mask true iff every participant support contains a mask1 residual (exact collective refusal link)	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.support_transition_containment	theorem_or_lemma	for participant action, every mask1 residual in support maps under nxt into support of local guard transition target	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.support_nonparticipant_closure	theorem_or_lemma	for nonparticipant action, support is closed under successful nonparticipant moves (I-closure)	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.run_rho_from	theorem_or_lemma	refinement map carries runs from any reachable config to spec runs	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.run_rho_eq	theorem_or_lemma	refinement map carries network runs to specification runs for every finite action word	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.Network.realizes_availability	theorem_or_lemma	refinement map commutation implies exact trace output and availability mask equality for every finite action word	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.chainStep_false_false	theorem_or_lemma	chain false/action transitions to true when action available	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.chainStep_false_true	theorem_or_lemma	chain false/action has no guard at refusing state	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.chainStep_true	theorem_or_lemma	chain true component ignores action and stays false	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.chain_enabled_iff	theorem_or_lemma	chain network enabledness is exactly absence of mask0 refusal state	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.chain_refines	theorem_or_lemma	nonvacuous shared-action chain instance satisfies refinement commutation	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.chain_fire_preserves_true_false	theorem_or_lemma	chain fire keeps true component fixed at false	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.chain_run_true_false_from	theorem_or_lemma	chain runs starting with true=false keep true=false	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.chain_run_true_false	theorem_or_lemma	chain runs from init always have true=false	Round-30 CausalJointCover
+NecessaryOrganizationMathlib.Round30.CausalJointCover.chain_collective_refusal	theorem_or_lemma	at q1 component false refuses shared action while component true remains locally ready (exact collective refusal)	Round-30 CausalJointCover

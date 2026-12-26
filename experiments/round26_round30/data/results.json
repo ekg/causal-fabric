@@ -1,0 +1,2438 @@
+{
+  "checks": {
+    "certificate_verifier": {
+      "completeness_certificate_verified": true,
+      "frontier_detail": {
+        "completeness_total_weight": 3,
+        "completeness_verified": true,
+        "cutoff_per_component": 4,
+        "downset_profiles_checked": 0,
+        "infeasible": [
+          {
+            "layouts_checked": 1,
+            "profile": [
+              1,
+              1
+            ]
+          }
+        ],
+        "profiles_below_cutoff_checked": 0,
+        "witnesses": [
+          {
+            "profile": [
+              1,
+              2
+            ],
+            "reachable_configs": 2
+          },
+          {
+            "profile": [
+              2,
+              1
+            ],
+            "reachable_configs": 2
+          }
+        ]
+      },
+      "frontier_ok": true,
+      "note": "Verifier reconstructs candidates/initial closures/step obligations/joint closure from original spec, validates stutter/arity/owner well-formedness, independently checks frontier completeness down-set and cutoff/layer coverage, and rejects all 17 tampered certificate categories.",
+      "ok": true,
+      "rejections": {
+        "disabled_nonstutter_spec": true,
+        "dominated_claimed_frontier": true,
+        "empty_frontier": true,
+        "feasible_claimed_infeasible": true,
+        "invalid_profile_arity": true,
+        "omitted_incomparable_frontier": true,
+        "owner_mismatch": true,
+        "tampered_candidate_mask": true,
+        "tampered_candidate_subsets": true,
+        "tampered_enumeration_digest": true,
+        "tampered_example_families": true,
+        "tampered_family_count": true,
+        "tampered_initial_closure": true,
+        "tampered_min_size": true,
+        "tampered_network_table": true,
+        "tampered_note": true,
+        "wrong_profile": true
+      }
+    },
+    "duplicate_support_scope": {
+      "calibration": [
+        {
+          "distinct_frontier": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "multiset_frontier": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "name": "chain_L2_k2",
+          "ok": true
+        },
+        {
+          "distinct_frontier": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "multiset_frontier": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "name": "chain_L3_k2",
+          "ok": true
+        },
+        {
+          "distinct_frontier": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ]
+          ],
+          "multiset_frontier": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ]
+          ],
+          "name": "chain_L2_k3",
+          "ok": true
+        },
+        {
+          "distinct_frontier": [
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              1
+            ]
+          ],
+          "multiset_frontier": [
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              1
+            ]
+          ],
+          "name": "chain_L3_k3",
+          "ok": true
+        },
+        {
+          "distinct_frontier": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "multiset_frontier": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "name": "seed51",
+          "ok": true
+        },
+        {
+          "distinct_frontier": [
+            [
+              2,
+              1
+            ]
+          ],
+          "multiset_frontier": [
+            [
+              2,
+              1
+            ]
+          ],
+          "name": "seed8",
+          "ok": true
+        },
+        {
+          "distinct_frontier": [
+            [
+              1,
+              3
+            ]
+          ],
+          "multiset_frontier": [
+            [
+              1,
+              3
+            ]
+          ],
+          "name": "collective_C3",
+          "ok": true
+        }
+      ],
+      "exhaustive_r2_all_outputs": {
+        "counterexamples": [],
+        "domain": "k=2,A=2,raw_R=2,all nonempty participant patterns,all 16 binary output patterns,reachable models,quotient-dedup",
+        "layout_caps": [],
+        "multiset_only_profiles_observed": 0,
+        "profiles_checked": 63296,
+        "quotient_R_counts": {
+          "1": 108,
+          "2": 5904
+        },
+        "result": "no_essential_duplicate_found",
+        "specs_with_duplicate_local_options": 144,
+        "status_counts": {
+          "cap": 0,
+          "found": 0,
+          "ok": 6012
+        },
+        "unique_quotient_specs": 6012
+      },
+      "note": "Scoped finite evidence only: multiset and distinct-only Pareto frontiers agree on calibration specs; exhaustive quotient-dedup R=2,A=2,k=2 all-output domain has 6012 specs and zero essential duplicate supports. Universal duplicate elimination remains open (see manuscript/congruent-elimination theorem and R30JNT-04).",
+      "ok": true
+    },
+    "parametric_chain": {
+      "law": "For k>=2 components and shared single-action chain of length L>=2 (q0->...->q_{L-1}; action enabled until q_{L-1}; constant outputs), each component has marginal local minimum 1, but any realization needs some component with >=L states (fresh refusing state at q_{L-1} along deterministic orbit), and exact-support bounds n_i<=L; the Pareto frontier is exactly the k unit profiles with L in one coordinate and 1 elsewhere. Thus marginal reasoning fails, component minima are not simultaneously attainable, and k mutually incomparable Pareto tradeoff profiles arise for all k,L. Verified computationally for (k,L) in declared grid.",
+      "ok": true,
+      "rows": [
+        {
+          "L": 2,
+          "R": 2,
+          "bit_frontier": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "frontier": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "k": 2,
+          "marginal_component_min": 1,
+          "ok": true,
+          "profiles_checked": 3
+        },
+        {
+          "L": 3,
+          "R": 3,
+          "bit_frontier": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "frontier": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "k": 2,
+          "marginal_component_min": 1,
+          "ok": true,
+          "profiles_checked": 6
+        },
+        {
+          "L": 2,
+          "R": 2,
+          "bit_frontier": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ]
+          ],
+          "frontier": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ]
+          ],
+          "k": 3,
+          "marginal_component_min": 1,
+          "ok": true,
+          "profiles_checked": 4
+        },
+        {
+          "L": 3,
+          "R": 3,
+          "bit_frontier": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ],
+          "expected": [
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              1
+            ]
+          ],
+          "frontier": [
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              1
+            ]
+          ],
+          "k": 3,
+          "marginal_component_min": 1,
+          "ok": true,
+          "profiles_checked": 11
+        }
+      ]
+    },
+    "round28_crosscheck": {
+      "generated_cases": 6,
+      "note": "Joint-cover solver compared with independent Round-28 exhaustive local-table synthesis over declared bounded grids, including k=3 shared-action and held-out generated specs.",
+      "ok": true,
+      "rows": [
+        {
+          "bounds": [
+            2,
+            2
+          ],
+          "mismatches": [],
+          "name": "chain_L2_k2",
+          "ok": true,
+          "profiles": 4
+        },
+        {
+          "bounds": [
+            2,
+            2
+          ],
+          "mismatches": [],
+          "name": "seed8",
+          "ok": true,
+          "profiles": 4
+        },
+        {
+          "bounds": [
+            2,
+            3
+          ],
+          "mismatches": [],
+          "name": "collective_C3",
+          "ok": true,
+          "profiles": 6
+        },
+        {
+          "bounds": [
+            2,
+            2,
+            2
+          ],
+          "mismatches": [],
+          "name": "chain_L2_k3",
+          "ok": true,
+          "profiles": 8
+        },
+        {
+          "bounds": [
+            2,
+            2
+          ],
+          "description": {
+            "A": 1,
+            "R": 2,
+            "k": 2,
+            "masks": [
+              1,
+              0
+            ],
+            "outputs": [
+              [
+                1,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "parts": [
+              [
+                0,
+                1
+              ]
+            ],
+            "seed_case": 0,
+            "step": [
+              [
+                1
+              ],
+              [
+                1
+              ]
+            ]
+          },
+          "mismatches": [],
+          "name": "heldout_0",
+          "ok": true
+        },
+        {
+          "bounds": [
+            2,
+            2
+          ],
+          "description": {
+            "A": 2,
+            "R": 2,
+            "k": 2,
+            "masks": [
+              1,
+              1
+            ],
+            "outputs": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "parts": [
+              [
+                0,
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "seed_case": 1,
+            "step": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          },
+          "mismatches": [],
+          "name": "heldout_1",
+          "ok": true
+        },
+        {
+          "bounds": [
+            2,
+            2
+          ],
+          "description": {
+            "A": 1,
+            "R": 2,
+            "k": 2,
+            "masks": [
+              1,
+              0
+            ],
+            "outputs": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "parts": [
+              [
+                0,
+                1
+              ]
+            ],
+            "seed_case": 2,
+            "step": [
+              [
+                1
+              ],
+              [
+                1
+              ]
+            ]
+          },
+          "mismatches": [],
+          "name": "heldout_2",
+          "ok": true
+        },
+        {
+          "bounds": [
+            2,
+            2
+          ],
+          "description": {
+            "A": 2,
+            "R": 2,
+            "k": 2,
+            "masks": [
+              1,
+              3
+            ],
+            "outputs": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "parts": [
+              [
+                0,
+                1
+              ],
+              [
+                1
+              ]
+            ],
+            "seed_case": 3,
+            "step": [
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          },
+          "mismatches": [],
+          "name": "heldout_3",
+          "ok": true
+        },
+        {
+          "bounds": [
+            2,
+            2
+          ],
+          "description": {
+            "A": 1,
+            "R": 2,
+            "k": 2,
+            "masks": [
+              1,
+              0
+            ],
+            "outputs": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "parts": [
+              [
+                0,
+                1
+              ]
+            ],
+            "seed_case": 4,
+            "step": [
+              [
+                1
+              ],
+              [
+                1
+              ]
+            ]
+          },
+          "mismatches": [],
+          "name": "heldout_4",
+          "ok": true
+        },
+        {
+          "bounds": [
+            2,
+            2
+          ],
+          "description": {
+            "A": 2,
+            "R": 2,
+            "k": 2,
+            "masks": [
+              3,
+              0
+            ],
+            "outputs": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "parts": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "seed_case": 5,
+            "step": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ]
+          },
+          "mismatches": [],
+          "name": "heldout_5",
+          "ok": true
+        }
+      ]
+    },
+    "six_event_optimum": {
+      "R": 12,
+      "candidate_support_counts": [
+        26,
+        26
+      ],
+      "cover_lower_bound": [
+        {
+          "candidate_count": 26,
+          "candidate_masks": [
+            4,
+            16,
+            32,
+            64,
+            128,
+            1024,
+            2048,
+            5,
+            18,
+            36,
+            72,
+            144,
+            1280,
+            2064,
+            2176,
+            2560,
+            37,
+            146,
+            2066,
+            2192,
+            2576,
+            2688,
+            2194,
+            2578,
+            2704,
+            2706
+          ],
+          "candidate_subsets": [
+            [
+              2
+            ],
+            [
+              4
+            ],
+            [
+              5
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              10
+            ],
+            [
+              11
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              0,
+              2,
+              5
+            ],
+            [
+              1,
+              4,
+              7
+            ],
+            [
+              1,
+              4,
+              11
+            ],
+            [
+              4,
+              7,
+              11
+            ],
+            [
+              4,
+              9,
+              11
+            ],
+            [
+              7,
+              9,
+              11
+            ],
+            [
+              1,
+              4,
+              7,
+              11
+            ],
+            [
+              1,
+              4,
+              9,
+              11
+            ],
+            [
+              4,
+              7,
+              9,
+              11
+            ],
+            [
+              1,
+              4,
+              7,
+              9,
+              11
+            ]
+          ],
+          "component": 0,
+          "enumeration_digest": "8b5968a51547e73c7e0ce2da12d7089c35987eb8825093b58526632f06d6daaa",
+          "example_family_masks_by_size": {
+            "6": [
+              32,
+              128,
+              5,
+              72,
+              1280,
+              2578
+            ]
+          },
+          "families_checked_by_size": {
+            "1": 26,
+            "2": 325,
+            "3": 2600,
+            "4": 14950,
+            "5": 65780,
+            "6": 230230
+          },
+          "initial_closure": [
+            0,
+            2
+          ],
+          "initial_closure_mask": 5,
+          "min_local_family_size": 6,
+          "note": "Exhaustive distinct support subsets; any multiset family with <=sz states has a distinct-support subset whose local cover/initial/step-target conditions also hold, so min_local_family_size lower-bounds any local encoding.",
+          "valid_families_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 5
+          }
+        },
+        {
+          "candidate_count": 26,
+          "candidate_masks": [
+            2,
+            8,
+            16,
+            64,
+            128,
+            512,
+            2048,
+            3,
+            10,
+            20,
+            80,
+            160,
+            768,
+            2064,
+            2112,
+            3072,
+            11,
+            84,
+            2068,
+            2128,
+            3088,
+            3136,
+            2132,
+            3092,
+            3152,
+            3156
+          ],
+          "candidate_subsets": [
+            [
+              1
+            ],
+            [
+              3
+            ],
+            [
+              4
+            ],
+            [
+              6
+            ],
+            [
+              7
+            ],
+            [
+              9
+            ],
+            [
+              11
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              4,
+              11
+            ],
+            [
+              6,
+              11
+            ],
+            [
+              10,
+              11
+            ],
+            [
+              0,
+              1,
+              3
+            ],
+            [
+              2,
+              4,
+              6
+            ],
+            [
+              2,
+              4,
+              11
+            ],
+            [
+              4,
+              6,
+              11
+            ],
+            [
+              4,
+              10,
+              11
+            ],
+            [
+              6,
+              10,
+              11
+            ],
+            [
+              2,
+              4,
+              6,
+              11
+            ],
+            [
+              2,
+              4,
+              10,
+              11
+            ],
+            [
+              4,
+              6,
+              10,
+              11
+            ],
+            [
+              2,
+              4,
+              6,
+              10,
+              11
+            ]
+          ],
+          "component": 1,
+          "enumeration_digest": "9b667fd1a91c439552f2dbfc998e5e0ddb86b72c9dbeda48dbbb8315319d5ccd",
+          "example_family_masks_by_size": {
+            "6": [
+              8,
+              64,
+              3,
+              160,
+              768,
+              3092
+            ]
+          },
+          "families_checked_by_size": {
+            "1": 26,
+            "2": 325,
+            "3": 2600,
+            "4": 14950,
+            "5": 65780,
+            "6": 230230
+          },
+          "initial_closure": [
+            0,
+            1
+          ],
+          "initial_closure_mask": 3,
+          "min_local_family_size": 6,
+          "note": "Exhaustive distinct support subsets; any multiset family with <=sz states has a distinct-support subset whose local cover/initial/step-target conditions also hold, so min_local_family_size lower-bounds any local encoding.",
+          "valid_families_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 5
+          }
+        }
+      ],
+      "independent_cover_verification": [
+        true,
+        true
+      ],
+      "note": "Independent local cover lower bound gives n_i >= 6 for both components (exhaustive candidate families; multiplicities add no coverage/transition power beyond distinct support subsets); persisted Round-29 6x6 network independently replayed and verified by verifier.py; hence exact six-event Pareto optimum is [6,6].",
+      "ok": true,
+      "round29_stored_frontier": [
+        [
+          6,
+          6
+        ]
+      ],
+      "round29_witness_verified": true,
+      "witness_profile": [
+        6,
+        6
+      ],
+      "witness_reachable_configs": 12,
+      "witness_supports": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            5
+          ],
+          [
+            7,
+            9,
+            11
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            8,
+            10
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            3
+          ],
+          [
+            6,
+            10,
+            11
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            8,
+            9
+          ]
+        ]
+      ]
+    },
+    "support_characterization": {
+      "cases": {
+        "collective_C3_shared_private": {
+          "A": 2,
+          "R": 3,
+          "ok": true,
+          "parts": [
+            [
+              0,
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "rows": [
+            {
+              "dfs_nodes": 5,
+              "independent_verification": true,
+              "joint_feasible": true,
+              "layouts_checked": 1,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                1,
+                1
+              ],
+              "profile": [
+                1,
+                3
+              ],
+              "reachable_configs": 3
+            },
+            {
+              "dfs_nodes": 6,
+              "independent_verification": true,
+              "joint_feasible": true,
+              "layouts_checked": 1,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                9,
+                1
+              ],
+              "profile": [
+                2,
+                3
+              ],
+              "reachable_configs": 3
+            },
+            {
+              "dfs_nodes": 0,
+              "joint_feasible": false,
+              "layouts_checked": 0,
+              "marginal_feasible": false,
+              "marginal_option_counts": [
+                33,
+                0
+              ],
+              "profile": [
+                3,
+                1
+              ]
+            }
+          ]
+        },
+        "pure_guard_R3_A1": {
+          "A": 1,
+          "R": 3,
+          "ok": true,
+          "parts": [
+            [
+              0,
+              1
+            ]
+          ],
+          "rows": [
+            {
+              "dfs_nodes": 0,
+              "joint_feasible": false,
+              "layouts_checked": 0,
+              "marginal_feasible": false,
+              "marginal_option_counts": [
+                0,
+                0
+              ],
+              "profile": [
+                1,
+                1
+              ]
+            },
+            {
+              "dfs_nodes": 5,
+              "joint_feasible": false,
+              "layouts_checked": 1,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                1,
+                1
+              ],
+              "profile": [
+                2,
+                2
+              ]
+            },
+            {
+              "dfs_nodes": 10,
+              "independent_verification": true,
+              "joint_feasible": true,
+              "layouts_checked": 2,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                1,
+                5
+              ],
+              "profile": [
+                2,
+                3
+              ],
+              "reachable_configs": 3
+            },
+            {
+              "dfs_nodes": 5,
+              "independent_verification": true,
+              "joint_feasible": true,
+              "layouts_checked": 1,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                6,
+                1
+              ],
+              "profile": [
+                3,
+                2
+              ],
+              "reachable_configs": 3
+            }
+          ]
+        },
+        "seed51_shared_L3": {
+          "A": 1,
+          "R": 3,
+          "ok": true,
+          "parts": [
+            [
+              0,
+              1
+            ]
+          ],
+          "rows": [
+            {
+              "dfs_nodes": 4,
+              "joint_feasible": false,
+              "layouts_checked": 1,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                1,
+                1
+              ],
+              "profile": [
+                2,
+                1
+              ]
+            },
+            {
+              "dfs_nodes": 8,
+              "independent_verification": true,
+              "joint_feasible": true,
+              "layouts_checked": 2,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                5,
+                1
+              ],
+              "profile": [
+                3,
+                1
+              ],
+              "reachable_configs": 3
+            },
+            {
+              "dfs_nodes": 15,
+              "independent_verification": true,
+              "joint_feasible": true,
+              "layouts_checked": 3,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                1,
+                73
+              ],
+              "profile": [
+                2,
+                3
+              ],
+              "reachable_configs": 3
+            },
+            {
+              "dfs_nodes": 72,
+              "joint_feasible": false,
+              "layouts_checked": 14,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                1,
+                14
+              ],
+              "profile": [
+                2,
+                2
+              ]
+            },
+            {
+              "dfs_nodes": 77,
+              "independent_verification": true,
+              "joint_feasible": true,
+              "layouts_checked": 15,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                5,
+                14
+              ],
+              "profile": [
+                3,
+                2
+              ],
+              "reachable_configs": 3
+            }
+          ]
+        },
+        "seed8_private_shared": {
+          "A": 2,
+          "R": 2,
+          "ok": true,
+          "parts": [
+            [
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "rows": [
+            {
+              "dfs_nodes": 2,
+              "joint_feasible": false,
+              "layouts_checked": 1,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                1,
+                1
+              ],
+              "profile": [
+                1,
+                1
+              ]
+            },
+            {
+              "dfs_nodes": 5,
+              "independent_verification": true,
+              "joint_feasible": true,
+              "layouts_checked": 1,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                5,
+                1
+              ],
+              "profile": [
+                2,
+                1
+              ],
+              "reachable_configs": 2
+            },
+            {
+              "dfs_nodes": 4,
+              "joint_feasible": false,
+              "layouts_checked": 2,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                1,
+                2
+              ],
+              "profile": [
+                1,
+                2
+              ]
+            },
+            {
+              "dfs_nodes": 7,
+              "independent_verification": true,
+              "joint_feasible": true,
+              "layouts_checked": 1,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                5,
+                2
+              ],
+              "profile": [
+                2,
+                2
+              ],
+              "reachable_configs": 3
+            }
+          ]
+        },
+        "shared_chain_L2_k2": {
+          "A": 1,
+          "R": 2,
+          "ok": true,
+          "parts": [
+            [
+              0,
+              1
+            ]
+          ],
+          "rows": [
+            {
+              "dfs_nodes": 3,
+              "joint_feasible": false,
+              "layouts_checked": 1,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                1,
+                1
+              ],
+              "profile": [
+                1,
+                1
+              ]
+            },
+            {
+              "dfs_nodes": 3,
+              "independent_verification": true,
+              "joint_feasible": true,
+              "layouts_checked": 1,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                1,
+                5
+              ],
+              "profile": [
+                1,
+                2
+              ],
+              "reachable_configs": 2
+            },
+            {
+              "dfs_nodes": 3,
+              "independent_verification": true,
+              "joint_feasible": true,
+              "layouts_checked": 1,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                5,
+                1
+              ],
+              "profile": [
+                2,
+                1
+              ],
+              "reachable_configs": 2
+            },
+            {
+              "dfs_nodes": 3,
+              "independent_verification": true,
+              "joint_feasible": true,
+              "layouts_checked": 1,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                5,
+                5
+              ],
+              "profile": [
+                2,
+                2
+              ],
+              "reachable_configs": 2
+            }
+          ]
+        },
+        "shared_chain_L3_k2": {
+          "A": 1,
+          "R": 3,
+          "ok": true,
+          "parts": [
+            [
+              0,
+              1
+            ]
+          ],
+          "rows": [
+            {
+              "dfs_nodes": 3,
+              "joint_feasible": false,
+              "layouts_checked": 1,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                1,
+                1
+              ],
+              "profile": [
+                1,
+                1
+              ]
+            },
+            {
+              "dfs_nodes": 56,
+              "joint_feasible": false,
+              "layouts_checked": 14,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                1,
+                14
+              ],
+              "profile": [
+                1,
+                2
+              ]
+            },
+            {
+              "dfs_nodes": 58,
+              "joint_feasible": false,
+              "layouts_checked": 14,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                14,
+                1
+              ],
+              "profile": [
+                2,
+                1
+              ]
+            },
+            {
+              "dfs_nodes": 1096,
+              "joint_feasible": false,
+              "layouts_checked": 196,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                14,
+                14
+              ],
+              "profile": [
+                2,
+                2
+              ]
+            },
+            {
+              "dfs_nodes": 12,
+              "independent_verification": true,
+              "joint_feasible": true,
+              "layouts_checked": 3,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                1,
+                73
+              ],
+              "profile": [
+                1,
+                3
+              ],
+              "reachable_configs": 3
+            },
+            {
+              "dfs_nodes": 12,
+              "independent_verification": true,
+              "joint_feasible": true,
+              "layouts_checked": 3,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                73,
+                1
+              ],
+              "profile": [
+                3,
+                1
+              ],
+              "reachable_configs": 3
+            },
+            {
+              "dfs_nodes": 15,
+              "independent_verification": true,
+              "joint_feasible": true,
+              "layouts_checked": 3,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                14,
+                73
+              ],
+              "profile": [
+                2,
+                3
+              ],
+              "reachable_configs": 3
+            },
+            {
+              "dfs_nodes": 149,
+              "independent_verification": true,
+              "joint_feasible": true,
+              "layouts_checked": 29,
+              "marginal_feasible": true,
+              "marginal_option_counts": [
+                73,
+                14
+              ],
+              "profile": [
+                3,
+                2
+              ],
+              "reachable_configs": 3
+            }
+          ]
+        }
+      },
+      "marginal_failure_statement": "Marginal local support conditions are necessary but not sufficient: shared_chain_L2_k2, shared_chain_L3_k2, seed51_shared_L3, seed8_private_shared and pure_guard_R3_A1 each admit local families at a marginal profile with no joint realization; independent component minima cannot always be attained simultaneously.",
+      "note": "Exact support-family solver plus independent network verifier on counterexample and calibration specs. Marginal conditions omit reachable joint guard/correlation information.",
+      "ok": true
+    },
+    "unrestricted_frontier": {
+      "note": "Unrestricted Pareto computation within the proved Round-29 2^r cutoff; weight-layer dominance termination; frontier witnesses independently rechecked.",
+      "ok": true,
+      "rows": [
+        {
+          "A": 1,
+          "R": 2,
+          "cutoff_per_component": 4,
+          "dominated_skipped": 0,
+          "expected_frontier": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "frontier_bit_profiles": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "frontier_state_profiles": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "independent_frontier_verification": true,
+          "k": 2,
+          "name": "chain_L2_k2",
+          "ok": true,
+          "profiles_checked": 3,
+          "stopped_at_total_weight": 3,
+          "verifier_detail": {
+            "completeness_total_weight": 3,
+            "completeness_verified": true,
+            "cutoff_per_component": 4,
+            "downset_profiles_checked": 0,
+            "infeasible": [
+              {
+                "layouts_checked": 1,
+                "profile": [
+                  1,
+                  1
+                ]
+              }
+            ],
+            "profiles_below_cutoff_checked": 0,
+            "witnesses": [
+              {
+                "profile": [
+                  1,
+                  2
+                ],
+                "reachable_configs": 2
+              },
+              {
+                "profile": [
+                  2,
+                  1
+                ],
+                "reachable_configs": 2
+              }
+            ]
+          }
+        },
+        {
+          "A": 1,
+          "R": 3,
+          "cutoff_per_component": 8,
+          "dominated_skipped": 4,
+          "expected_frontier": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "frontier_bit_profiles": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "frontier_state_profiles": [
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "independent_frontier_verification": true,
+          "k": 2,
+          "name": "chain_L3_k2",
+          "ok": true,
+          "profiles_checked": 6,
+          "stopped_at_total_weight": 5,
+          "verifier_detail": {
+            "completeness_total_weight": 5,
+            "completeness_verified": true,
+            "cutoff_per_component": 8,
+            "downset_profiles_checked": 0,
+            "infeasible": [
+              {
+                "layouts_checked": 1,
+                "profile": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "layouts_checked": 14,
+                "profile": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "layouts_checked": 14,
+                "profile": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "layouts_checked": 196,
+                "profile": [
+                  2,
+                  2
+                ]
+              }
+            ],
+            "profiles_below_cutoff_checked": 0,
+            "witnesses": [
+              {
+                "profile": [
+                  1,
+                  3
+                ],
+                "reachable_configs": 3
+              },
+              {
+                "profile": [
+                  3,
+                  1
+                ],
+                "reachable_configs": 3
+              }
+            ]
+          }
+        },
+        {
+          "A": 1,
+          "R": 2,
+          "cutoff_per_component": 4,
+          "dominated_skipped": 0,
+          "expected_frontier": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ]
+          ],
+          "frontier_bit_profiles": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ]
+          ],
+          "frontier_state_profiles": [
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              1
+            ]
+          ],
+          "independent_frontier_verification": true,
+          "k": 3,
+          "name": "chain_L2_k3",
+          "ok": true,
+          "profiles_checked": 4,
+          "stopped_at_total_weight": 4,
+          "verifier_detail": {
+            "completeness_total_weight": 4,
+            "completeness_verified": true,
+            "cutoff_per_component": 4,
+            "downset_profiles_checked": 0,
+            "infeasible": [
+              {
+                "layouts_checked": 1,
+                "profile": [
+                  1,
+                  1,
+                  1
+                ]
+              }
+            ],
+            "profiles_below_cutoff_checked": 0,
+            "witnesses": [
+              {
+                "profile": [
+                  1,
+                  1,
+                  2
+                ],
+                "reachable_configs": 2
+              },
+              {
+                "profile": [
+                  1,
+                  2,
+                  1
+                ],
+                "reachable_configs": 2
+              },
+              {
+                "profile": [
+                  2,
+                  1,
+                  1
+                ],
+                "reachable_configs": 2
+              }
+            ]
+          }
+        },
+        {
+          "A": 1,
+          "R": 3,
+          "cutoff_per_component": 8,
+          "dominated_skipped": 24,
+          "expected_frontier": [
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              1
+            ]
+          ],
+          "frontier_bit_profiles": [
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ],
+          "frontier_state_profiles": [
+            [
+              1,
+              1,
+              3
+            ],
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              1
+            ]
+          ],
+          "independent_frontier_verification": true,
+          "k": 3,
+          "name": "chain_L3_k3",
+          "ok": true,
+          "profiles_checked": 11,
+          "stopped_at_total_weight": 7,
+          "verifier_detail": {
+            "completeness_total_weight": 7,
+            "completeness_verified": true,
+            "cutoff_per_component": 8,
+            "downset_profiles_checked": 0,
+            "infeasible": [
+              {
+                "layouts_checked": 1,
+                "profile": [
+                  1,
+                  1,
+                  1
+                ]
+              },
+              {
+                "layouts_checked": 14,
+                "profile": [
+                  1,
+                  1,
+                  2
+                ]
+              },
+              {
+                "layouts_checked": 14,
+                "profile": [
+                  1,
+                  2,
+                  1
+                ]
+              },
+              {
+                "layouts_checked": 14,
+                "profile": [
+                  2,
+                  1,
+                  1
+                ]
+              },
+              {
+                "layouts_checked": 196,
+                "profile": [
+                  1,
+                  2,
+                  2
+                ]
+              },
+              {
+                "layouts_checked": 196,
+                "profile": [
+                  2,
+                  1,
+                  2
+                ]
+              },
+              {
+                "layouts_checked": 196,
+                "profile": [
+                  2,
+                  2,
+                  1
+                ]
+              },
+              {
+                "layouts_checked": 2744,
+                "profile": [
+                  2,
+                  2,
+                  2
+                ]
+              }
+            ],
+            "profiles_below_cutoff_checked": 0,
+            "witnesses": [
+              {
+                "profile": [
+                  1,
+                  1,
+                  3
+                ],
+                "reachable_configs": 3
+              },
+              {
+                "profile": [
+                  1,
+                  3,
+                  1
+                ],
+                "reachable_configs": 3
+              },
+              {
+                "profile": [
+                  3,
+                  1,
+                  1
+                ],
+                "reachable_configs": 3
+              }
+            ]
+          }
+        },
+        {
+          "A": 1,
+          "R": 3,
+          "cutoff_per_component": 8,
+          "dominated_skipped": 31,
+          "expected_frontier": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "frontier_bit_profiles": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "frontier_state_profiles": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "independent_frontier_verification": true,
+          "k": 2,
+          "name": "seed51",
+          "ok": true,
+          "profiles_checked": 12,
+          "stopped_at_total_weight": 10,
+          "verifier_detail": {
+            "completeness_total_weight": 10,
+            "completeness_verified": true,
+            "cutoff_per_component": 8,
+            "downset_profiles_checked": 0,
+            "infeasible": [
+              {
+                "layouts_checked": 0,
+                "profile": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "layouts_checked": 0,
+                "profile": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "layouts_checked": 1,
+                "profile": [
+                  2,
+                  1
+                ]
+              },
+              {
+                "layouts_checked": 0,
+                "profile": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "layouts_checked": 14,
+                "profile": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "layouts_checked": 0,
+                "profile": [
+                  1,
+                  4
+                ]
+              },
+              {
+                "layouts_checked": 0,
+                "profile": [
+                  1,
+                  5
+                ]
+              },
+              {
+                "layouts_checked": 0,
+                "profile": [
+                  1,
+                  6
+                ]
+              },
+              {
+                "layouts_checked": 0,
+                "profile": [
+                  1,
+                  7
+                ]
+              },
+              {
+                "layouts_checked": 0,
+                "profile": [
+                  1,
+                  8
+                ]
+              }
+            ],
+            "profiles_below_cutoff_checked": 0,
+            "witnesses": [
+              {
+                "profile": [
+                  2,
+                  3
+                ],
+                "reachable_configs": 3
+              },
+              {
+                "profile": [
+                  3,
+                  1
+                ],
+                "reachable_configs": 3
+              }
+            ]
+          }
+        },
+        {
+          "A": 2,
+          "R": 2,
+          "cutoff_per_component": 4,
+          "dominated_skipped": 8,
+          "expected_frontier": [
+            [
+              2,
+              1
+            ]
+          ],
+          "frontier_bit_profiles": [
+            [
+              1,
+              0
+            ]
+          ],
+          "frontier_state_profiles": [
+            [
+              2,
+              1
+            ]
+          ],
+          "independent_frontier_verification": true,
+          "k": 2,
+          "name": "seed8",
+          "ok": true,
+          "profiles_checked": 5,
+          "stopped_at_total_weight": 6,
+          "verifier_detail": {
+            "completeness_total_weight": 6,
+            "completeness_verified": true,
+            "cutoff_per_component": 4,
+            "downset_profiles_checked": 0,
+            "infeasible": [
+              {
+                "layouts_checked": 1,
+                "profile": [
+                  1,
+                  1
+                ]
+              },
+              {
+                "layouts_checked": 2,
+                "profile": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "layouts_checked": 3,
+                "profile": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "layouts_checked": 4,
+                "profile": [
+                  1,
+                  4
+                ]
+              }
+            ],
+            "profiles_below_cutoff_checked": 0,
+            "witnesses": [
+              {
+                "profile": [
+                  2,
+                  1
+                ],
+                "reachable_configs": 2
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "lane": "round26_round30",
+  "owner": "round30-joint-cover",
+  "parameters": {
+    "exhaustive_compare_profiles": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "generated_cases": 6,
+    "six_event_cover_max_m": 6,
+    "tiny_chain_profiles": {
+      "k2_L2": true,
+      "k2_L3": true,
+      "k3_L2": true,
+      "k3_L3": true
+    },
+    "unrestricted_max_searches": 24
+  },
+  "prefix": "R30JNT",
+  "round": 30,
+  "summary": {
+    "check_count": 7,
+    "checks_passed": 7,
+    "failed_checks": []
+  }
+}

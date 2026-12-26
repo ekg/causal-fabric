@@ -34,7 +34,7 @@ def independent_filtered_count(profile):
     total = len(opts[0]) * len(opts[1]); filt = 0
     for _, F0 in opts[0]:
         for _, F1 in opts[1]:
-            if (F0[0] & F1[0]) != 1: continue
+            if (F0[0] & F1[0]) != (1 << RS['q0']): continue
             ok = True
             rv0=[_rvec(RS,X) for X in F0]
             rv1=[_rvec(RS,Y) for Y in F1]
@@ -97,7 +97,7 @@ def verify_package(pkg):
     ex=pkg.get('excluded_lossless_certificate',{})
     if ex.get('ok') is not True: errs.append('excluded_ok')
     profs=ex.get('profiles',[])
-    if len(profs)!=9: errs.append('excluded_profile_count')
+    if len(profs)!=9 or {tuple(r.get('profile',[])) for r in profs} != {(a,b) for a in (3,4,5) for b in (3,4,5)}: errs.append('excluded_profile_count')
     for r in profs:
         p=tuple(r.get('profile',[]))
         if len(p)!=2: errs.append('excluded_profile_arity'); continue
@@ -134,7 +134,10 @@ def verify_package(pkg):
                 cov=c.get('profiles_covered',[])
                 if not cov or any(r.get('profile',[99,99])[0]>b[0] or r.get('profile',[99,99])[1]>b[1] for r in cov): errs.append('l_cert_cover_bad:'+str(b))
         else:
-            if row.get('lossless_witness_profile') not in ([6,3],[3,6]): errs.append('l_witness_bad')
+            lp=row.get('lossless_witness_profile')
+            if lp not in ([6,3],[3,6]) or not all(a<=bb for a,bb in zip(lp,b)): errs.append('l_witness_bad')
+            up=row.get('unrestricted_witness_profile')
+            if up != [3,3] or not all(a<=bb for a,bb in zip(up,b)): errs.append('u_witness_bad')
     if len(seen)!=91: errs.append('budget_pairs_missing')
     # minima/premia/cost
     if un.get('componentwise_minimal_budgets')!=[[3,3]] or ls.get('componentwise_minimal_budgets')!=[[6,3],[3,6]]: errs.append('minimal_budgets')
@@ -167,6 +170,9 @@ def verify_tamper_set(pkg):
     ok,_=verify_package(bad); tests.append({'field':'excluded_profile.filtered_count','rejected':bool(not ok)})
     bad=copy.deepcopy(pkg); bad['lossless']['witness_6_3']['profile']=[5,5]
     ok,_=verify_package(bad); tests.append({'field':'lossless_witness.profile','rejected':bool(not ok)})
+    bad=copy.deepcopy(pkg)
+    row=next(r for r in bad['budget_rows'] if r['budget']==[6,3]); row['lossless_witness_profile']=[3,6]
+    ok,_=verify_package(bad); tests.append({'field':'budget_row.witness_outside_budget','rejected':bool(not ok)})
     bad=copy.deepcopy(pkg); bad['lossless']['witness_6_3']['network']=None
     ok,_=verify_package(bad); tests.append({'field':'lossless_witness.network','rejected':bool(not ok)})
     bad=copy.deepcopy(pkg); bad['budget_rows']=bad['budget_rows'][:-1]

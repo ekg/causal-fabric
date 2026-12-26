@@ -34,11 +34,12 @@ def _ready_vec(X):
         _READY_CACHE[X] = v
     return v
 
-def necessary_lossless_filter(F0, F1, q0=0):
+def necessary_lossless_filter(F0, F1, q0=None):
     """Necessary conditions for a lossless all-shared two-component layout:
     initial support intersection exactly {q0}; every cross-support intersection
     size <=1 (functional refinement + box fibers); and all-pair guard
     correlation (all compatible pairs are reachable in lossless mode)."""
+    q0 = RS.q0 if q0 is None else q0
     if (F0[0] & F1[0]) != (1 << q0):
         return False
     for X in F0:
@@ -154,8 +155,13 @@ def budget_classification(max_sum=14):
     w_l36 = synthesize_profile((3,6), lossless=True)
     Nrep = replicated_network(RS)
     okr, infor = v30.verify_network_realization(VR, network_to_json(Nrep), expected_profile=[7,7])
+    fib77 = {q: set() for q in range(RS.R)}
+    if okr:
+        for st, q in infor.get('state_to_q', []): fib77[int(q)].add(tuple(int(x) for x in st))
+    ana77 = analyze_instance((7, 7), fib77) if okr else None
     w_l77 = {'profile':[7,7],'lossless':True,'feasible':bool(okr),'network':network_to_json(Nrep),
-             'supports':infor.get('supports'),'verified':bool(okr),'actual_lossless':True}
+             'supports':infor.get('supports'),'verified':bool(okr),
+             'actual_lossless': bool(ana77 and ana77['all_lossless_level1'])}
     ex = exclude_lossless_region()
     rows=[]
     for s in range(2, max_sum+1):

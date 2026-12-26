@@ -57,7 +57,7 @@ def check():
   ok,info=verifier.verify_package(cert)
   if not ok: errs.append('verifier:'+','.join(info.get('errors',[])))
   tam=verifier.verify_tamper_set(cert)
-  if not (tam['all_rejected'] and tam['count']==13): errs.append('tamper')
+  if not (tam['all_rejected'] and tam['count']==14): errs.append('tamper')
   if json.loads(wp.read_text())!=json.loads(json.dumps(worker_harness.build_worker_results(),sort_keys=True)): errs.append('worker_repro')
  except Exception as e: errs.append('verifier_error:'+str(e))
  # claims/sources
@@ -82,6 +82,17 @@ def check():
   tm=set(r['theorem'] for r in tm_rows)
   if any(n not in tm for n in ns) or len(tm)!=3: errs.append('theorem_map')
   if set(KEY)!=set(ns): errs.append('key_map')
+  okc=0
+  norm=lambda s:' '.join(s.split())
+  src_norm=norm(strip(src))
+  for n,toks in KEY.items():
+   pos=src_norm.find(n.split('.')[-1])
+   if pos<0: errs.append('lean_stmt_name:'+n); continue
+   # check each token appears anywhere in cleaned source
+   if all(norm(t) in src_norm for t in toks): okc += 1
+   else: errs.append('lean_stmt_tokens:'+n)
+  det['lean_statement_checks']=okc
+  if okc!=3: errs.append('lean_statement_check_count:'+str(okc))
   rb=subprocess.run(['lake','env','lean',str(lp)],cwd=str(ROOT/'proofs/lean_mathlib'),capture_output=True,text=True)
   out=rb.stdout+rb.stderr
   if rb.returncode!=0 or 'error:' in out: errs.append('lean_compile')
@@ -89,9 +100,8 @@ def check():
   for m in re.finditer(r"'([^']+)' depends on axioms:\s*\[(.*?)\]",out,flags=re.S):
    used={x.strip() for x in m.group(2).split(',') if x.strip()}
    if used-{'propext','Classical.choice','Quot.sound'}: errs.append('bad_axioms')
-  det['lean_statement_checks']=len(KEY)
  # docs/source hashes
- docs=['notes/round26_round32_round33_round34_manuscript.md','notes/round26_round32_round33_round34_report.md','notes/round26_round32_round33_round34_STATUS.md','notes/round26_round32_round33_round34_workers.md','notes/round26_round32_round33_round34_audit.md','notes/round26_round32_round33_round34_round33_errata.md','notes/round26_round32_round33_round34_claims_union.tsv','notes/round26_round32_round33_round34_theorem_map.tsv','sources/round26/round32/round33/round34/source_validation.json','experiments/round26_round32/round33/round34/check_round26_round34.py','experiments/round26_round32/round33/round34/test_round34_contract.py']
+ docs=['notes/round26_round32_round33_round34_manuscript.md','notes/round26_round32_round33_round34_report.md','notes/round26_round32_round33_round34_STATUS.md','notes/round26_round32_round33_round34_workers.md','notes/round26_round32_round33_round34_audit.md','notes/round26_round32_round33_round34_adversarial_worker.md','notes/round26_round32_round33_round34_round33_errata.md','notes/round26_round32_round33_round34_claims_union.tsv','notes/round26_round32_round33_round34_theorem_map.tsv','sources/round26/round32/round33/round34/source_validation.json','experiments/round26_round32/round33/round34/check_round26_round34.py','experiments/round26_round32/round33/round34/test_round34_contract.py']
  dh=man.get('docs_sha256',{})
  for d in docs:
   if not (ROOT/d).exists(): errs.append('doc_missing:'+d)

@@ -1,5 +1,8 @@
 # Round 34 Audit Summary
 
-- 4/4 lane checks; 91/91 budget rows independently verified; 13/13 tamper fields rejected; witness networks (3,3),(6,3),(3,6),(7,7) replayed through Round30 verifier; lossless boxes verified; costs recomputed independently.
+- 4/4 lane checks; 91/91 budget rows independently verified; 14/14 tamper fields rejected; witness networks (3,3),(6,3),(3,6),(7,7) replayed through Round30 verifier; lossless boxes verified; costs recomputed independently.
 - Lean `CausalLosslessMemory.lean` compiles directly rc=0, no forbidden tokens/custom axioms, standard axioms only; 3 theorem declarations matched in theorem map.
 - Scope: all-shared-action Round32 spec; private-action limitation retained; static fiber obstruction vs operational feasibility distinguished; historical Round33 count discrepancy handled additively.
+
+
+Independent adversarial reviewer `notes/round26_round32_round33_round34_adversarial_worker.md` verdict OK with P2 hardening; all P2 fixes applied: checker checks Lean statement tokens, verifier checks witness profile <= budget and excluded profiles exactly {3,4,5}^2, q0 read from RS, replicated actual_lossless derived, tamper suite extended to 14 fields.

@@ -5,7 +5,7 @@
 - Scope: all-shared-action Round32 spec; private-action limitation retained; static fiber obstruction vs operational feasibility distinguished; historical Round33 count discrepancy handled additively.
 
 
-Independent adversarial reviewer `notes/round26_round32_round33_round34_adversarial_worker.md` verdict OK with P2 hardening; all P2 fixes applied: checker checks Lean statement tokens, verifier checks witness profile <= budget and excluded profiles exactly {3,4,5}^2, q0 read from RS, replicated actual_lossless derived, tamper suite extended to 15 fields.
+Independent adversarial reviewer `notes/round26_round32_round33_round34_adversarial_worker_final2.md` covers the final implementation; earlier reviews persisted in `adversarial_worker.md` and `adversarial_worker_final.md`; all P2 fixes applied: checker checks Lean statement tokens, verifier checks witness profile <= budget and excluded profiles exactly {3,4,5}^2, q0 read from RS, replicated actual_lossless derived, tamper suite extended to 15 fields.
 
 - Auditor first-witness completeness counterexample fixed by complete lazy transition DFS; regression R=3,A=3 passes necessary filter, searches 28 branches, finds lossless 6-config witness. Final independent adversarial report persisted at notes/round26_round32_round33_round34_adversarial_worker_final.md.
 

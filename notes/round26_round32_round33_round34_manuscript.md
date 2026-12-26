@@ -27,7 +27,7 @@ All 91 positive budget pairs `b1+b2≤14` are classified in `synthesis_certifica
 | lossless (6,3)/(3,6) | 9 | 5 | 63 | 168 | 2 / 5 / 0 / 0 |
 | replicated (7,7) | 14 | 6 | 98 | 294 | 2 / 5 / 0 / 0 |
 
-Delta lossless optimal vs unrestricted: `+3` state count total (`+2+1`), `+1` state bit, `+21` table entries, `+84` table bits, zero output/interface/internal/synchronization. Endogenous local action ordering retained; no global clock/tick/free synchronization.
+Delta lossless optimal vs unrestricted: `+3` state count total—componentwise `(+3,0)` for `(6,3)` vs `(3,3)` and `(0,+3)` for `(3,6)` vs `(3,3)`—plus `+1` state bit, `+21` table entries, `+84` table bits, zero output/interface/internal/synchronization. Endogenous local action ordering retained; no global clock/tick/free synchronization.
 
 ## 4. Lean, verifier and scope
 

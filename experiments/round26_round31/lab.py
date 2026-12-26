@@ -163,11 +163,48 @@ def complexity_measurements_check():
         tight['R%d' % R] = {'candidate_counts': [len(ctx.cands[i]) for i in range(2)],
                             'expected': (1 << R) - 1}
         all_ok = all_ok and all(len(ctx.cands[i]) == (1 << R) - 1 for i in range(2))
+    # Deterministic held-out complexity suite: 12 quotient specs from the
+    # R=2,A=2 all-output universe, with candidate/option/pruning/cutoff metrics.
+    heldout = []
+    for RS in enumerate_r2_all_specs():
+        if len(heldout) >= 12:
+            break
+        if RS.R != 2:
+            continue
+        ctx = build_context(RS); ms, opts = core.marginal_minima(ctx)
+        if ms is None:
+            continue
+        bounds = core.complexity_upper_bounds(ctx, ms)
+        cert = {'profile': list(ms), 'candidate_counts': [len(ctx.cands[i]) for i in range(2)],
+                'initial_candidate_counts': bounds['initial_candidate_counts'],
+                'observed_distinct_layout_counts': [len(o) for o in opts],
+                'bounds': bounds, 'cutoff_per_component': 1 << RS.R}
+        vok, vinfo = verifier.verify_complexity_certificate(RS.orig, RS.parts, cert)
+        fr = unrestricted_pareto(ctx, max_profile_searches=100)
+        front = fr.get('frontier_state_profiles', []) if fr.get('ok') else []
+        maxst = max((max(p) for p in front), default=None)
+        checked = fr.get('profiles_checked', 0); skipped = fr.get('dominated_skipped', 0)
+        row = {'R': RS.R, 'A': RS.A, 'candidate_counts': cert['candidate_counts'],
+               'marginal_minima': list(ms), 'marginal_option_counts': [len(o) for o in opts],
+               'cutoff_per_component': 1 << RS.R,
+               'frontier_state_profiles': front,
+               'cutoff_ratio': (maxst / (1 << RS.R)) if maxst is not None else None,
+               'profiles_checked': checked, 'dominated_skipped': skipped,
+               'pruning_ratio': (skipped / (checked + skipped)) if (checked + skipped) else 0.0,
+               'complexity_certificate_verified': bool(vok),
+               'ok': bool(vok and fr.get('ok'))}
+        heldout.append(row)
+        all_ok = all_ok and row['ok']
     return {'ok': bool(all_ok), 'measurements': meas['rows'],
             'candidate_tightness': tight,
+            'heldout_suite': {'cases': len(heldout), 'rows': heldout,
+                              'max_candidate_count': max((max(r['candidate_counts']) for r in heldout), default=0),
+                              'max_cutoff_ratio': max((r['cutoff_ratio'] or 0.0 for r in heldout), default=0.0),
+                              'mean_pruning_ratio': (sum(r['pruning_ratio'] for r in heldout) / len(heldout)) if heldout else 0.0,
+                              'all_verified': bool(heldout and all(r['ok'] for r in heldout))},
             'parameterized_classification': meas['parameterized_classification'],
             'verifier_rows': verifier_rows,
-            'note': 'Exact candidate/layout/target search-space bounds, parameterized classification, pruning ratios and cutoff slack measurements; no unconditional inherent lower bound or polynomial efficiency claim.'}
+            'note': 'Corrected search-space complexity classification and measurements (fixed adversarial rows plus generated held-out suite) only; no unconditional inherent problem lower bound, hardness reduction or polynomial algorithm is claimed.'}
 
 def boundary_check():
     c = core.congruent_quotient_instance(); s = core.strict_boundary_instance(); d = core.dead_state_divergence_instance()

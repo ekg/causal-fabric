@@ -43,7 +43,7 @@ Baseline: clean approved Round-30 commit
 - General k≥3 closed-form guard condition (exact solver criterion is the
   general decision procedure; pairwise projections do not suffice).
 - Unconditional inherent complexity lower bounds beyond exact search-space
-  bounds/tight candidate construction and NEXP membership/FPT classification.
+  bounds/tight candidate construction and parameter-regime NEXP membership classification (no FPT claim).
 - Cutoff 2^R tightness/asymptotics; no efficiency/asymptotic claim.
 - Full algorithmic completeness theorem in Lean (Lean covers canonical
   view-set exact-support boundary and nonvacuous instance; Python verifier and
@@ -52,4 +52,4 @@ Baseline: clean approved Round-30 commit
 
 ## Post-worker complexity correction
 
-An independent complexity worker audit corrected the Round-31 search bounds: initial-state-distinguished option counts use q_i*binom(C_i+n_i-2,n_i-1) (multiset) and q_i*binom(C_i-1,n_i-1) (distinct), target DFS branches by n_i (not C_i) with depth D=sum n_i d_i and leaves prod n_i^{n_i d_i}, and FPT wording was replaced by explicit parameter regimes because input length includes R,k,A. The corrected bounds are implemented in core/verifier and claims R31REF-03/04; 2^R stays the only proved cutoff and all computed frontier rows have max coordinate R.
+An independent complexity worker audit corrected the Round-31 search bounds: initial-state-distinguished option counts use q_i*binom(C_i+n_i-2,n_i-1) (multiset) and q_i*binom(C_i-1,n_i-1) (distinct), target DFS branches by n_i (not C_i) with depth D=sum n_i d_i and leaves prod n_i^{n_i d_i}, and fixed-parameter wording was removed in favor of explicit parameter regimes because input length includes R,k,A. The corrected bounds are implemented in core/verifier and claims R31REF-03/04; 2^R stays the only proved cutoff and all computed frontier rows have max coordinate R.

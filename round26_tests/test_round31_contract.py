@@ -16,6 +16,7 @@ def test_round31_values_and_verifier():
  assert g['positive_certificate_verified'] and all(v['ok'] for v in g['known_cases'].values())
  cm=r['checks']['complexity_measurements']; assert cm['ok'] and cm['candidate_tightness']['R3']['candidate_counts']==[7,7] and cm['candidate_tightness']['R4']['candidate_counts']==[15,15]
  assert len(cm['measurements'])==7 and all(x['ok'] for x in cm['verifier_rows'])
+ assert cm['heldout_suite']['cases']==12 and cm['heldout_suite']['all_verified']
  bd=r['checks']['duplicate_boundary']; assert bd['ok']
  assert bd['strict_boundary_case']['original_profile']==[2,3] and bd['strict_boundary_case']['view_profile']==[2,2] and bd['strict_boundary_case']['congruent_hypothesis_fails'] and bd['strict_boundary_case']['other_budget_unchanged']
  assert bd['congruent_case']['original_profile']==[2,1] and bd['congruent_case']['quotient_profile']==[1,1]

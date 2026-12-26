@@ -50,6 +50,7 @@ def check():
  cm=ch.get('complexity_measurements',{})
  if not cm.get('ok') or cm.get('candidate_tightness',{}).get('R3',{}).get('candidate_counts')!=[7,7] or cm.get('candidate_tightness',{}).get('R4',{}).get('candidate_counts')!=[15,15]: errs.append('complexity_tight')
  if len(cm.get('measurements',[]))!=7 or not all(x.get('ok') for x in cm.get('verifier_rows',[])): errs.append('complexity_rows')
+ if cm.get('heldout_suite',{}).get('cases')!=12 or not cm.get('heldout_suite',{}).get('all_verified'): errs.append('complexity_heldout')
  bd=ch.get('duplicate_boundary',{})
  if not bd.get('ok'): errs.append('boundary_ok')
  sb=bd.get('strict_boundary_case',{}); cg=bd.get('congruent_case',{}); dd=bd.get('dead_state_divergence',{})

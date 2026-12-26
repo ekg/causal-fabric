@@ -1,20 +1,18 @@
-# Reported Round-32 counterexample (external note, pending witness)
+# Reported Round-32 counterexample (verified and superseded by errata)
 
-An external report describes a counterexample to Round-32 Theorem 1 with:
-- k=2 components, R=7 observable residual states, A=7 actions,
-- marginal minima m=(3,3), 4 candidate minimal-family combinations,
-- 0 combinations satisfying all-pair guard correlation,
-- joint realization at (3,3) present.
+An external report described a counterexample to Round-32 Theorem 1 with
+k=2, R=7, A=7, marginal minima (3,3), 4 candidate minimal-family pairs,
+gc_pairs=0, and joint feasible.
 
-The reported solver output was `gc_pairs: 0`, `joint: True`, `order_ok: False`,
-`factorization_ok: True`. The last value was caused by a diagnostic early return
-in `experiments/round26_round32/core.py` when `gc_pairs == 0` and `joint == True`;
-that branch is fixed in the working tree so `factorization_ok` is `False`.
+The complete witness was subsequently supplied, independently reproduced and
+certified in:
+- experiments/round26_round32/counterexample.py
+- experiments/round26_round32/data/counterexample_certificate.json
+- tools/check_round26_round32_counterexample.py
+- proofs/lean_mathlib/round26_metadata/Round32/CausalCounterexample.lean
 
-The explicit controller/step/output/network fields for this witness have not yet
-been provided or independently reproduced here. Until they are committed and
-verified, Round-32 Theorem 1's general necessity claim must be treated as
-**refuted by external report / provisional** rather than proved; the Lean
-`gc_of_reachable_singletons` theorem only proves the conditional reduction from
-reachable-singleton cover to GC, not the disputed minimality-to-reachability
-step.
+Round-32 Theorem 1 necessity is definitively refuted; see
+notes/round26_round32_counterexample_errata.md and the corrected claims ledger.
+The diagnostic early-return bug (factorization_ok True when joint=True and
+gc_pairs=0) was fixed in commit c80727a and audited in
+notes/round26_round32_diagnostic_audit.md.

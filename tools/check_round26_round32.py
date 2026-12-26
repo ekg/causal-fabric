@@ -66,7 +66,7 @@ def check():
  cp=LANE/'claims.tsv'; rows=list(csv.DictReader(cp.open(newline='',encoding='utf-8'),delimiter='\t'))
  if len(rows)!=9 or man.get('claim_count')!=9 or sha(cp)!=man.get('claim_sha256'): errs.append('claims_meta')
  if [r['id'] for r in rows]!=[f'R32REF-{i:02d}' for i in range(1,10)]: errs.append('claims_ids')
- if any(r.get('owner')!='round32-refinement' or r.get('round')!='32' or r.get('status') not in {'proved','qualified'} for r in rows): errs.append('claims_rows')
+ if any(r.get('owner')!='round32-refinement' or r.get('round')!='32' or r.get('status') not in {'proved','qualified','refuted'} for r in rows): errs.append('claims_rows')
  union=ROOT/'notes/round26_round32_claims_union.tsv'
  if not union.exists() or union.read_bytes()!=cp.read_bytes(): errs.append('claims_union')
  sd=json.loads((ROOT/'sources/round26/round32/source_validation.json').read_text())
@@ -81,7 +81,7 @@ def check():
   if len(ns)!=3: errs.append('lean_count:'+str(len(ns)))
   tm_rows=list(csv.DictReader((ROOT/'notes/round26_round32_theorem_map.tsv').open(newline='',encoding='utf-8'),delimiter='\t'))
   tm=set(r['theorem'] for r in tm_rows)
-  if any(n not in tm for n in ns) or len(tm)!=3: errs.append('theorem_map_missing')
+  if any(n not in tm for n in ns) or len(tm)!=10: errs.append('theorem_map_missing')
   if len(KEY)!=3 or not set(KEY)<=set(ns): errs.append('key_map_mismatch')
   rb=subprocess.run(['lake','env','lean',str(lp)],cwd=str(ROOT/'proofs/lean_mathlib'),capture_output=True,text=True)
   if rb.returncode!=0 or 'error:' in rb.stdout+rb.stderr: errs.append('lean_compile')

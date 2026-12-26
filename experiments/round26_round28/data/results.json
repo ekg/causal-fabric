@@ -1,0 +1,2529 @@
+{
+  "checks": {
+    "adversarial_counterexamples": {
+      "note": "Adversarial worker C1/C2/E4/E5 are recomputed here as exact finite checks; E1/E2/E3 are resolved in criterion hypotheses (all-action commutation, full declared observation matching, reachable-only noninjective rho).",
+      "ok": true,
+      "other_hypotheses_resolution": [
+        {
+          "id": "E1",
+          "resolved": true,
+          "status": "unsound; criterion requires action commutation for all actions, including declared disabled self-loops",
+          "variant": "commutation required only on enabled actions"
+        },
+        {
+          "id": "E2",
+          "resolved": true,
+          "status": "unsound; criterion checks protocol observation equality at every reachable config",
+          "variant": "drop availability mask from observation matching"
+        },
+        {
+          "id": "E3",
+          "resolved": true,
+          "status": "incomplete; parity witness requires noninjective reachable map and E5 unreachable product states have observations outside quotient image",
+          "variant": "require injective rho or rho defined on all product states"
+        }
+      ],
+      "rows": [
+        {
+          "analytic_obstruction": "D_a and D_b commute for disjoint participant sets, but spec requires different outputs after ab and ba",
+          "claim": "private actions commute on disjoint coordinates so 2-state noncommuting parity spec is unrealizable for every finite budget despite residual count 2",
+          "feasible_profiles": [],
+          "id": "C1",
+          "infeasible_exclusions": [
+            {
+              "candidate_count": 16,
+              "checked": 16,
+              "digest": "8b0d3a343abf477097b7f4358ee98ba74b2e98f6689dd271ec16dea6f08b3f30",
+              "profile": [
+                1,
+                1
+              ]
+            },
+            {
+              "candidate_count": 144,
+              "checked": 144,
+              "digest": "fb2dee86f62924a59d8ccdae9e29e21364b4bf8cae860c3a4db0ef0bfbb8ad93",
+              "profile": [
+                1,
+                2
+              ]
+            },
+            {
+              "candidate_count": 144,
+              "checked": 144,
+              "digest": "54da13fc9d1c8b4e538c512745da936ed5910b631f7cac55e3063ee0e4611ec8",
+              "profile": [
+                2,
+                1
+              ]
+            },
+            {
+              "candidate_count": 1296,
+              "checked": 1296,
+              "digest": "1bd31ffb851db11c12da4de4d367bacf929460547730a7ddfb1606fb16b0271f",
+              "profile": [
+                2,
+                2
+              ]
+            }
+          ],
+          "ok": true,
+          "residual_classes": 2,
+          "trace_ab": [
+            0,
+            1,
+            1
+          ],
+          "trace_ba": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "analytic_obstruction": "component 1 unchanged on a; parity sequence 0,0,1 along aa forces three distinct output states on owner component",
+          "claim": "period-3 local parity memory: profile (3,1) feasible, (2,2) infeasible despite product 4 >= residual count 3; analytic bound |S0|>=3 independent of other component",
+          "id": "C2",
+          "ok": true,
+          "profile_2_2": {
+            "candidate_count": 1296,
+            "checked": 1296,
+            "digest": "1bd31ffb851db11c12da4de4d367bacf929460547730a7ddfb1606fb16b0271f",
+            "feasible": false
+          },
+          "profile_3_1": {
+            "candidate_count": 2048,
+            "checked": 2048,
+            "feasible": true,
+            "witness": {
+              "k": 2,
+              "local_outputs": [
+                [
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0
+                ]
+              ],
+              "local_states": [
+                3,
+                1
+              ],
+              "local_tables": [
+                [
+                  [
+                    1,
+                    2,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    -1
+                  ]
+                ]
+              ],
+              "owners": [
+                0,
+                1
+              ],
+              "parts": [
+                [
+                  0
+                ],
+                [
+                  1
+                ]
+              ]
+            }
+          },
+          "residual_classes": 3,
+          "trace_aa": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "claim": "availability spec with mask-0 state that later demands mask-1 is unrealizable at every finite budget because disabled shared action self-loops forever",
+          "feasible_profiles": [],
+          "id": "E4",
+          "infeasible_exclusions": [
+            {
+              "candidate_count": 16,
+              "checked": 16,
+              "digest": "8b0d3a343abf477097b7f4358ee98ba74b2e98f6689dd271ec16dea6f08b3f30",
+              "profile": [
+                1,
+                1
+              ]
+            },
+            {
+              "candidate_count": 144,
+              "checked": 144,
+              "digest": "fb2dee86f62924a59d8ccdae9e29e21364b4bf8cae860c3a4db0ef0bfbb8ad93",
+              "profile": [
+                1,
+                2
+              ]
+            },
+            {
+              "candidate_count": 144,
+              "checked": 144,
+              "digest": "54da13fc9d1c8b4e538c512745da936ed5910b631f7cac55e3063ee0e4611ec8",
+              "profile": [
+                2,
+                1
+              ]
+            },
+            {
+              "candidate_count": 1296,
+              "checked": 1296,
+              "digest": "1bd31ffb851db11c12da4de4d367bacf929460547730a7ddfb1606fb16b0271f",
+              "profile": [
+                2,
+                2
+              ]
+            }
+          ],
+          "necessary_condition_violated": "mask_c=0 implies quotient must stutter on c",
+          "ok": true,
+          "residual_classes": 2
+        },
+        {
+          "claim": "shared toggle hypothesis: reachable configurations 2 < product 4 = residual quotient 2; unreachable product configurations have observations outside quotient image, so refinement criterion must be restricted to reachable configs",
+          "id": "E5",
+          "ok": true,
+          "pareto_profile": [
+            2,
+            2
+          ],
+          "product_states": 4,
+          "reachable_configs": 2,
+          "residual_classes": 2,
+          "rho_injective": true
+        }
+      ]
+    },
+    "heldout_prediction": {
+      "generated_all_ok": true,
+      "generated_attempts": 17,
+      "generated_cases": 6,
+      "generated_rows": [
+        {
+          "case": 0,
+          "hidden_network_realizes_spec": true,
+          "hidden_outputs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "hidden_tables": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          "independent_agreement": true,
+          "independent_feasible_profiles": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "main_feasible_profiles": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "ok": true,
+          "pareto_bits": [
+            [
+              1,
+              0
+            ]
+          ],
+          "pareto_profiles": [
+            [
+              2,
+              1
+            ]
+          ],
+          "protocol": "parity",
+          "spec_max_distinguishing_length": 0,
+          "spec_residual_classes": 2
+        },
+        {
+          "case": 1,
+          "hidden_network_realizes_spec": true,
+          "hidden_outputs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "hidden_tables": [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "independent_agreement": true,
+          "independent_feasible_profiles": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "main_feasible_profiles": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "ok": true,
+          "pareto_bits": [
+            [
+              1,
+              0
+            ]
+          ],
+          "pareto_profiles": [
+            [
+              2,
+              1
+            ]
+          ],
+          "protocol": "outputs",
+          "spec_max_distinguishing_length": 0,
+          "spec_residual_classes": 2
+        },
+        {
+          "case": 2,
+          "hidden_network_realizes_spec": true,
+          "hidden_outputs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "hidden_tables": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "independent_agreement": true,
+          "independent_feasible_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "main_feasible_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "ok": true,
+          "pareto_bits": [
+            [
+              1,
+              1
+            ]
+          ],
+          "pareto_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "protocol": "parity",
+          "spec_max_distinguishing_length": 0,
+          "spec_residual_classes": 2
+        },
+        {
+          "case": 3,
+          "hidden_network_realizes_spec": true,
+          "hidden_outputs": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "hidden_tables": [
+            [
+              1,
+              1
+            ],
+            [
+              -1,
+              -1
+            ]
+          ],
+          "independent_agreement": true,
+          "independent_feasible_profiles": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "main_feasible_profiles": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "ok": true,
+          "pareto_bits": [
+            [
+              1,
+              0
+            ]
+          ],
+          "pareto_profiles": [
+            [
+              2,
+              1
+            ]
+          ],
+          "protocol": "outputs",
+          "spec_max_distinguishing_length": 0,
+          "spec_residual_classes": 2
+        },
+        {
+          "case": 4,
+          "hidden_network_realizes_spec": true,
+          "hidden_outputs": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "hidden_tables": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              -1
+            ]
+          ],
+          "independent_agreement": true,
+          "independent_feasible_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "main_feasible_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "ok": true,
+          "pareto_bits": [
+            [
+              1,
+              1
+            ]
+          ],
+          "pareto_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "protocol": "parity",
+          "spec_max_distinguishing_length": 1,
+          "spec_residual_classes": 4
+        },
+        {
+          "case": 5,
+          "hidden_network_realizes_spec": true,
+          "hidden_outputs": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "hidden_tables": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "independent_agreement": true,
+          "independent_feasible_profiles": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "main_feasible_profiles": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "ok": true,
+          "pareto_bits": [
+            [
+              0,
+              1
+            ]
+          ],
+          "pareto_profiles": [
+            [
+              1,
+              2
+            ]
+          ],
+          "protocol": "outputs",
+          "spec_max_distinguishing_length": 0,
+          "spec_residual_classes": 2
+        }
+      ],
+      "heldout_all_match": true,
+      "heldout_cases": 4,
+      "heldout_prediction_rows": [
+        {
+          "all_pareto_profiles": [
+            [
+              2,
+              1,
+              1
+            ]
+          ],
+          "mask": [
+            1,
+            0,
+            0
+          ],
+          "match": true,
+          "observed_bits": [
+            1,
+            0,
+            0
+          ],
+          "observed_profile": [
+            2,
+            1,
+            1
+          ],
+          "observed_reachable_configs": 2,
+          "observed_refines_residuals": false,
+          "predicted_bits": [
+            1,
+            0,
+            0
+          ],
+          "predicted_profile": [
+            2,
+            1,
+            1
+          ],
+          "predicted_reachable_configs": 2,
+          "predicted_refines_residuals": false,
+          "spec_residual_classes": 2
+        },
+        {
+          "all_pareto_profiles": [
+            [
+              2,
+              2,
+              1
+            ]
+          ],
+          "mask": [
+            1,
+            1,
+            0
+          ],
+          "match": true,
+          "observed_bits": [
+            1,
+            1,
+            0
+          ],
+          "observed_profile": [
+            2,
+            2,
+            1
+          ],
+          "observed_reachable_configs": 4,
+          "observed_refines_residuals": true,
+          "predicted_bits": [
+            1,
+            1,
+            0
+          ],
+          "predicted_profile": [
+            2,
+            2,
+            1
+          ],
+          "predicted_reachable_configs": 4,
+          "predicted_refines_residuals": true,
+          "spec_residual_classes": 2
+        },
+        {
+          "all_pareto_profiles": [
+            [
+              2,
+              2,
+              2
+            ]
+          ],
+          "mask": [
+            1,
+            1,
+            1
+          ],
+          "match": true,
+          "observed_bits": [
+            1,
+            1,
+            1
+          ],
+          "observed_profile": [
+            2,
+            2,
+            2
+          ],
+          "observed_reachable_configs": 8,
+          "observed_refines_residuals": true,
+          "predicted_bits": [
+            1,
+            1,
+            1
+          ],
+          "predicted_profile": [
+            2,
+            2,
+            2
+          ],
+          "predicted_reachable_configs": 8,
+          "predicted_refines_residuals": true,
+          "spec_residual_classes": 2
+        },
+        {
+          "all_pareto_profiles": [
+            [
+              1,
+              2,
+              2
+            ]
+          ],
+          "mask": [
+            0,
+            1,
+            1
+          ],
+          "match": true,
+          "observed_bits": [
+            0,
+            1,
+            1
+          ],
+          "observed_profile": [
+            1,
+            2,
+            2
+          ],
+          "observed_reachable_configs": 4,
+          "observed_refines_residuals": true,
+          "predicted_bits": [
+            0,
+            1,
+            1
+          ],
+          "predicted_profile": [
+            1,
+            2,
+            2
+          ],
+          "predicted_reachable_configs": 4,
+          "predicted_refines_residuals": true,
+          "spec_residual_classes": 2
+        }
+      ],
+      "note": "Six generated hidden-network behaviors (seed 2801, alternating parity/outputs protocols) are held out from criterion design and cross-checked against independent exhaustive enumeration. Four k=3 parity cases test a quantitative local-memory/reachability prediction; all observed profiles, bits, reachable counts and refinement flags match predictions.",
+      "ok": true,
+      "prediction_rule": "For k=3 private one-action-per-component components with binary local outputs and parity observation, a 2-state parity spec toggled exactly on mask bits has minimal local state profile (2 if mask_i else 1), minimal bit profile (1 if mask_i else 0), reachable configuration count 2^{sum(mask)}, and requires refinement iff sum(mask)>1. This rule is derived from private-owner parity-change necessity + independent toggle construction; tested on held-out masks generated after the rule."
+    },
+    "independent_crosscheck": {
+      "criterion_candidate_control": {
+        "candidates": 1296,
+        "criterion_matches_direct_bfs": true,
+        "direct_bfs_candidates": 1296,
+        "examples": [],
+        "mismatches": 0
+      },
+      "crosscheck_rows": [
+        {
+          "agreement": true,
+          "independent_counts": {
+            "[1, 1]": [
+              16,
+              16
+            ],
+            "[1, 2]": [
+              144,
+              144
+            ],
+            "[2, 1]": [
+              144,
+              144
+            ],
+            "[2, 2]": [
+              445,
+              1296
+            ]
+          },
+          "independent_feasible": [
+            [
+              2,
+              2
+            ]
+          ],
+          "main_feasible": [
+            [
+              2,
+              2
+            ]
+          ],
+          "name": "parity_two_flip",
+          "ok": true
+        },
+        {
+          "agreement": true,
+          "independent_counts": {
+            "[1, 1]": [
+              16,
+              16
+            ],
+            "[1, 2]": [
+              144,
+              144
+            ],
+            "[2, 1]": [
+              144,
+              144
+            ],
+            "[2, 2]": [
+              445,
+              1296
+            ]
+          },
+          "independent_feasible": [
+            [
+              2,
+              2
+            ]
+          ],
+          "main_feasible": [
+            [
+              2,
+              2
+            ]
+          ],
+          "name": "outputs_two_flip",
+          "ok": true
+        },
+        {
+          "agreement": true,
+          "independent_counts": {
+            "[1, 1]": [
+              16,
+              16
+            ],
+            "[1, 2]": [
+              144,
+              144
+            ],
+            "[2, 1]": [
+              144,
+              144
+            ],
+            "[2, 2]": [
+              445,
+              1296
+            ]
+          },
+          "independent_feasible": [
+            [
+              2,
+              2
+            ]
+          ],
+          "main_feasible": [
+            [
+              2,
+              2
+            ]
+          ],
+          "name": "availability_two_flip",
+          "ok": true
+        },
+        {
+          "agreement": true,
+          "independent_counts": {
+            "[1, 1]": [
+              16,
+              16
+            ],
+            "[1, 2]": [
+              13,
+              144
+            ],
+            "[2, 1]": [
+              49,
+              144
+            ],
+            "[2, 2]": [
+              13,
+              1296
+            ]
+          },
+          "independent_feasible": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "main_feasible": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "name": "shared_toggle_parity",
+          "ok": true
+        }
+      ],
+      "note": "Main solver uses the refinement-map criterion; the independent module enumerates local tables and checks direct product-BFS trace equivalence without the criterion. On four declared instances the feasible profile sets agree exactly. On all 1296 candidates of the 2x2 parity domain, criterion and direct BFS agree on every candidate (0 mismatches).",
+      "ok": true
+    },
+    "locality_family": {
+      "note": "Locality/coordination family: private two-bit toggles, shared toggles, private coordination impossibility, and shared-action repair. All profiles in declared bounds n_i in {1,2}, binary local outputs, initial state 0 are exhaustively classified; infeasible profiles carry full enumeration counts and digests; Pareto-minimal state and bit profiles are complete within the declared search region.",
+      "ok": true,
+      "rows": [
+        {
+          "feasible_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "infeasible_exclusions": [
+            {
+              "candidate_count": 16,
+              "checked": 16,
+              "digest": "8b0d3a343abf477097b7f4358ee98ba74b2e98f6689dd271ec16dea6f08b3f30",
+              "profile": [
+                1,
+                1
+              ]
+            },
+            {
+              "candidate_count": 144,
+              "checked": 144,
+              "digest": "fb2dee86f62924a59d8ccdae9e29e21364b4bf8cae860c3a4db0ef0bfbb8ad93",
+              "profile": [
+                1,
+                2
+              ]
+            },
+            {
+              "candidate_count": 144,
+              "checked": 144,
+              "digest": "54da13fc9d1c8b4e538c512745da936ed5910b631f7cac55e3063ee0e4611ec8",
+              "profile": [
+                2,
+                1
+              ]
+            }
+          ],
+          "k": 2,
+          "name": "PrivateToggleBits",
+          "ok": true,
+          "owners": [
+            0,
+            1
+          ],
+          "pareto_bit_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "pareto_bits": [
+            [
+              1,
+              1
+            ]
+          ],
+          "pareto_state_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "parts": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "protocol": "outputs",
+          "signature_private_actions": 2,
+          "signature_shared_actions": 0,
+          "spec_residual_classes": 4,
+          "witness_machines": [
+            {
+              "network": {
+                "k": 2,
+                "local_outputs": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "local_states": [
+                  2,
+                  2
+                ],
+                "local_tables": [
+                  [
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                ],
+                "owners": [
+                  0,
+                  1
+                ],
+                "parts": [
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ]
+                ]
+              },
+              "profile": [
+                2,
+                2
+              ]
+            }
+          ],
+          "witnesses": [
+            {
+              "bits": [
+                1,
+                1
+              ],
+              "profile": [
+                2,
+                2
+              ],
+              "reachable_configs": 4,
+              "refines": false,
+              "rho_injective": true
+            }
+          ]
+        },
+        {
+          "feasible_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "infeasible_exclusions": [
+            {
+              "candidate_count": 16,
+              "checked": 16,
+              "digest": "8b0d3a343abf477097b7f4358ee98ba74b2e98f6689dd271ec16dea6f08b3f30",
+              "profile": [
+                1,
+                1
+              ]
+            },
+            {
+              "candidate_count": 144,
+              "checked": 144,
+              "digest": "fb2dee86f62924a59d8ccdae9e29e21364b4bf8cae860c3a4db0ef0bfbb8ad93",
+              "profile": [
+                1,
+                2
+              ]
+            },
+            {
+              "candidate_count": 144,
+              "checked": 144,
+              "digest": "54da13fc9d1c8b4e538c512745da936ed5910b631f7cac55e3063ee0e4611ec8",
+              "profile": [
+                2,
+                1
+              ]
+            }
+          ],
+          "k": 2,
+          "name": "PrivateToggleParity",
+          "ok": true,
+          "owners": [
+            0,
+            1
+          ],
+          "pareto_bit_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "pareto_bits": [
+            [
+              1,
+              1
+            ]
+          ],
+          "pareto_state_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "parts": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "protocol": "parity",
+          "signature_private_actions": 2,
+          "signature_shared_actions": 0,
+          "spec_residual_classes": 2,
+          "witness_machines": [
+            {
+              "network": {
+                "k": 2,
+                "local_outputs": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "local_states": [
+                  2,
+                  2
+                ],
+                "local_tables": [
+                  [
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                ],
+                "owners": [
+                  0,
+                  1
+                ],
+                "parts": [
+                  [
+                    0
+                  ],
+                  [
+                    1
+                  ]
+                ]
+              },
+              "profile": [
+                2,
+                2
+              ]
+            }
+          ],
+          "witnesses": [
+            {
+              "bits": [
+                1,
+                1
+              ],
+              "profile": [
+                2,
+                2
+              ],
+              "reachable_configs": 4,
+              "refines": true,
+              "rho_injective": false
+            }
+          ]
+        },
+        {
+          "feasible_profiles": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "infeasible_exclusions": [
+            {
+              "candidate_count": 16,
+              "checked": 16,
+              "digest": "8b0d3a343abf477097b7f4358ee98ba74b2e98f6689dd271ec16dea6f08b3f30",
+              "profile": [
+                1,
+                1
+              ]
+            }
+          ],
+          "k": 2,
+          "name": "SharedToggleParity",
+          "ok": true,
+          "owners": [
+            0
+          ],
+          "pareto_bit_profiles": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "pareto_bits": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "pareto_state_profiles": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "parts": [
+            [
+              0,
+              1
+            ]
+          ],
+          "protocol": "parity",
+          "signature_private_actions": 0,
+          "signature_shared_actions": 1,
+          "spec_residual_classes": 2,
+          "witness_machines": [
+            {
+              "network": {
+                "k": 2,
+                "local_outputs": [
+                  [
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "local_states": [
+                  1,
+                  2
+                ],
+                "local_tables": [
+                  [
+                    [
+                      0
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                ],
+                "owners": [
+                  0
+                ],
+                "parts": [
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "profile": [
+                1,
+                2
+              ]
+            },
+            {
+              "network": {
+                "k": 2,
+                "local_outputs": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0
+                  ]
+                ],
+                "local_states": [
+                  2,
+                  1
+                ],
+                "local_tables": [
+                  [
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  [
+                    [
+                      0
+                    ]
+                  ]
+                ],
+                "owners": [
+                  0
+                ],
+                "parts": [
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "profile": [
+                2,
+                1
+              ]
+            }
+          ],
+          "witnesses": [
+            {
+              "bits": [
+                0,
+                1
+              ],
+              "profile": [
+                1,
+                2
+              ],
+              "reachable_configs": 2,
+              "refines": false,
+              "rho_injective": true
+            },
+            {
+              "bits": [
+                1,
+                0
+              ],
+              "profile": [
+                2,
+                1
+              ],
+              "reachable_configs": 2,
+              "refines": false,
+              "rho_injective": true
+            }
+          ]
+        },
+        {
+          "feasible_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "infeasible_exclusions": [
+            {
+              "candidate_count": 16,
+              "checked": 16,
+              "digest": "8b0d3a343abf477097b7f4358ee98ba74b2e98f6689dd271ec16dea6f08b3f30",
+              "profile": [
+                1,
+                1
+              ]
+            },
+            {
+              "candidate_count": 144,
+              "checked": 144,
+              "digest": "fb2dee86f62924a59d8ccdae9e29e21364b4bf8cae860c3a4db0ef0bfbb8ad93",
+              "profile": [
+                1,
+                2
+              ]
+            },
+            {
+              "candidate_count": 144,
+              "checked": 144,
+              "digest": "54da13fc9d1c8b4e538c512745da936ed5910b631f7cac55e3063ee0e4611ec8",
+              "profile": [
+                2,
+                1
+              ]
+            }
+          ],
+          "k": 2,
+          "name": "SharedToggleBits",
+          "ok": true,
+          "owners": [
+            0
+          ],
+          "pareto_bit_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "pareto_bits": [
+            [
+              1,
+              1
+            ]
+          ],
+          "pareto_state_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "parts": [
+            [
+              0,
+              1
+            ]
+          ],
+          "protocol": "outputs",
+          "signature_private_actions": 0,
+          "signature_shared_actions": 1,
+          "spec_residual_classes": 2,
+          "witness_machines": [
+            {
+              "network": {
+                "k": 2,
+                "local_outputs": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "local_states": [
+                  2,
+                  2
+                ],
+                "local_tables": [
+                  [
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      0
+                    ]
+                  ]
+                ],
+                "owners": [
+                  0
+                ],
+                "parts": [
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "profile": [
+                2,
+                2
+              ]
+            }
+          ],
+          "witnesses": [
+            {
+              "bits": [
+                1,
+                1
+              ],
+              "profile": [
+                2,
+                2
+              ],
+              "reachable_configs": 2,
+              "refines": false,
+              "rho_injective": true
+            }
+          ]
+        },
+        {
+          "feasible_profiles": [],
+          "infeasible_exclusions": [
+            {
+              "candidate_count": 16,
+              "checked": 16,
+              "digest": "8b0d3a343abf477097b7f4358ee98ba74b2e98f6689dd271ec16dea6f08b3f30",
+              "profile": [
+                1,
+                1
+              ]
+            },
+            {
+              "candidate_count": 144,
+              "checked": 144,
+              "digest": "fb2dee86f62924a59d8ccdae9e29e21364b4bf8cae860c3a4db0ef0bfbb8ad93",
+              "profile": [
+                1,
+                2
+              ]
+            },
+            {
+              "candidate_count": 144,
+              "checked": 144,
+              "digest": "54da13fc9d1c8b4e538c512745da936ed5910b631f7cac55e3063ee0e4611ec8",
+              "profile": [
+                2,
+                1
+              ]
+            },
+            {
+              "candidate_count": 1296,
+              "checked": 1296,
+              "digest": "1bd31ffb851db11c12da4de4d367bacf929460547730a7ddfb1606fb16b0271f",
+              "profile": [
+                2,
+                2
+              ]
+            }
+          ],
+          "k": 2,
+          "name": "PrivateCoordImpossible",
+          "ok": true,
+          "owners": [
+            0,
+            1
+          ],
+          "pareto_bit_profiles": [],
+          "pareto_bits": [],
+          "pareto_state_profiles": [],
+          "parts": [
+            [
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "protocol": "outputs",
+          "signature_private_actions": 2,
+          "signature_shared_actions": 0,
+          "spec_residual_classes": 2,
+          "witness_machines": [],
+          "witnesses": []
+        },
+        {
+          "feasible_profiles": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "infeasible_exclusions": [
+            {
+              "candidate_count": 32,
+              "checked": 32,
+              "digest": "f7c56f99134327f8556bcc3aa1244cf146bbc26b1b7052812788c967c82393bb",
+              "profile": [
+                1,
+                1
+              ]
+            },
+            {
+              "candidate_count": 288,
+              "checked": 288,
+              "digest": "7d0e93e6a4638ced15b358a2193cd402b243c6846930d107738b5ee8179c4f4e",
+              "profile": [
+                1,
+                2
+              ]
+            }
+          ],
+          "k": 2,
+          "name": "SharedCoordFeasible",
+          "ok": true,
+          "owners": [
+            0,
+            1
+          ],
+          "pareto_bit_profiles": [
+            [
+              2,
+              1
+            ]
+          ],
+          "pareto_bits": [
+            [
+              1,
+              0
+            ]
+          ],
+          "pareto_state_profiles": [
+            [
+              2,
+              1
+            ]
+          ],
+          "parts": [
+            [
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "protocol": "outputs",
+          "signature_private_actions": 1,
+          "signature_shared_actions": 1,
+          "spec_residual_classes": 2,
+          "witness_machines": [
+            {
+              "network": {
+                "k": 2,
+                "local_outputs": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0
+                  ]
+                ],
+                "local_states": [
+                  2,
+                  1
+                ],
+                "local_tables": [
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      0
+                    ]
+                  ],
+                  [
+                    [
+                      0
+                    ]
+                  ]
+                ],
+                "owners": [
+                  0,
+                  1
+                ],
+                "parts": [
+                  [
+                    0
+                  ],
+                  [
+                    0,
+                    1
+                  ]
+                ]
+              },
+              "profile": [
+                2,
+                1
+              ]
+            }
+          ],
+          "witnesses": [
+            {
+              "bits": [
+                1,
+                0
+              ],
+              "profile": [
+                2,
+                1
+              ],
+              "reachable_configs": 2,
+              "refines": false,
+              "rho_injective": true
+            }
+          ]
+        }
+      ]
+    },
+    "parity_separation": {
+      "all_candidates_profile_2_2": {
+        "candidate_count": 1296,
+        "direct_example": null,
+        "direct_quotient_candidates": 0,
+        "feasible_candidates": 2,
+        "max_reachable_configs": 4,
+        "min_reachable_configs": 4,
+        "profile": [
+          2,
+          2
+        ],
+        "refinement_candidates": 2
+      },
+      "analytic_proof_certificate": {
+        "action_a_private_owner": 0,
+        "action_b_private_owner": 1,
+        "central_residual_classes": 2,
+        "consequence_local_state_card_ge": [
+          2,
+          2
+        ],
+        "direct_quotient_reachable_count_possible": false,
+        "parity_toggle_a_forces_owner0_output_change": true,
+        "parity_toggle_b_forces_owner1_output_change": true,
+        "product_bound_counterexample_budgets": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "product_count": 2,
+        "reachable_ge": 4
+      },
+      "exact_hypotheses": "k=2; actions a,b private to components 0,1; binary local outputs; parity observation xor of local outputs; 2-state parity spec toggled by both actions; total action semantics with disabled self-loop.",
+      "exclusion_certificates": [
+        {
+          "candidate_count": 16,
+          "checked": 16,
+          "digest": "8b0d3a343abf477097b7f4358ee98ba74b2e98f6689dd271ec16dea6f08b3f30",
+          "profile": [
+            1,
+            1
+          ]
+        },
+        {
+          "candidate_count": 144,
+          "checked": 144,
+          "digest": "fb2dee86f62924a59d8ccdae9e29e21364b4bf8cae860c3a4db0ef0bfbb8ad93",
+          "profile": [
+            1,
+            2
+          ]
+        },
+        {
+          "candidate_count": 144,
+          "checked": 144,
+          "digest": "54da13fc9d1c8b4e538c512745da936ed5910b631f7cac55e3063ee0e4611ec8",
+          "profile": [
+            2,
+            1
+          ]
+        }
+      ],
+      "ok": true,
+      "pareto_bit_profiles": [
+        [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "pareto_state_profiles": [
+        [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "profiles": [
+        {
+          "bits": [
+            0,
+            0
+          ],
+          "candidate_count": 16,
+          "checked": 16,
+          "exclusion_digest": "8b0d3a343abf477097b7f4358ee98ba74b2e98f6689dd271ec16dea6f08b3f30",
+          "feasible": false,
+          "profile": [
+            1,
+            1
+          ]
+        },
+        {
+          "bits": [
+            0,
+            1
+          ],
+          "candidate_count": 144,
+          "checked": 144,
+          "exclusion_digest": "fb2dee86f62924a59d8ccdae9e29e21364b4bf8cae860c3a4db0ef0bfbb8ad93",
+          "feasible": false,
+          "profile": [
+            1,
+            2
+          ]
+        },
+        {
+          "bits": [
+            1,
+            0
+          ],
+          "candidate_count": 144,
+          "checked": 144,
+          "exclusion_digest": "54da13fc9d1c8b4e538c512745da936ed5910b631f7cac55e3063ee0e4611ec8",
+          "feasible": false,
+          "profile": [
+            2,
+            1
+          ]
+        },
+        {
+          "bits": [
+            1,
+            1
+          ],
+          "candidate_count": 1296,
+          "checked": 593,
+          "feasible": true,
+          "profile": [
+            2,
+            2
+          ]
+        }
+      ],
+      "separation_statement": "Two private-flip components under parity observation: central residual count R=2 is necessary but not sufficient for a given local budget; budgets (1,2)/(2,1) have product 2>=R yet are infeasible; every realization in declared bounds has both local state counts >=2 and >=4 reachable global configs, so no direct quotient with reachable count R=2 exists. Reachable implementations refine the two residual classes (each has two configs).",
+      "witness_bits": [
+        1,
+        1
+      ],
+      "witness_certificate": {
+        "criterion_passed": true,
+        "reachable_config_list": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "reachable_configs": 4,
+        "refines_residual_classes": true,
+        "rho": [
+          [
+            [
+              0,
+              0
+            ],
+            0
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            1
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            1
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            0
+          ]
+        ],
+        "rho_image_size": 2,
+        "rho_injective": false,
+        "spec_residual_classes": 2
+      },
+      "witness_network": {
+        "k": 2,
+        "local_outputs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "local_states": [
+          2,
+          2
+        ],
+        "local_tables": [
+          [
+            [
+              1,
+              0
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        "owners": [
+          0,
+          1
+        ],
+        "parts": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "witness_profile": [
+        2,
+        2
+      ]
+    },
+    "protocol_comparison": {
+      "comparison": "Availability and output-tuple protocols have 4 residual classes and a direct 4-config quotient; parity coarsens to 2 residual classes but the local-memory minimum remains 2 bits (profile (2,2)) because both private actions must change their owner output, and realization now requires 4 reachable configs refining the 2 residuals; silent coarsens to 1 class and drops minimum local memory to (1,1) with 1 reachable config.",
+      "no_silent_cut_access": "availability explicitly observes (local outputs, enabled-action bitmask); outputs observes local outputs only; parity observes XOR of local outputs only; silent observes constant 0. Coarser protocols never query the execution cut or hidden enabledness; the enabled mask appears only in the explicitly declared availability observation.",
+      "ok": true,
+      "variants": [
+        {
+          "feasible_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "pareto_bits": [
+            1,
+            1
+          ],
+          "pareto_state_profile": [
+            2,
+            2
+          ],
+          "protocol": "availability",
+          "spec_residual_classes": 4,
+          "witness_network": {
+            "k": 2,
+            "local_outputs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "local_states": [
+              2,
+              2
+            ],
+            "local_tables": [
+              [
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ]
+            ],
+            "owners": [
+              0,
+              1
+            ],
+            "parts": [
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ]
+          },
+          "witness_profile": [
+            2,
+            2
+          ],
+          "witness_reachable_configs": 4,
+          "witness_refines_residuals": false,
+          "witness_rho_injective": true
+        },
+        {
+          "feasible_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "pareto_bits": [
+            1,
+            1
+          ],
+          "pareto_state_profile": [
+            2,
+            2
+          ],
+          "protocol": "outputs",
+          "spec_residual_classes": 4,
+          "witness_network": {
+            "k": 2,
+            "local_outputs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "local_states": [
+              2,
+              2
+            ],
+            "local_tables": [
+              [
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ]
+            ],
+            "owners": [
+              0,
+              1
+            ],
+            "parts": [
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ]
+          },
+          "witness_profile": [
+            2,
+            2
+          ],
+          "witness_reachable_configs": 4,
+          "witness_refines_residuals": false,
+          "witness_rho_injective": true
+        },
+        {
+          "feasible_profiles": [
+            [
+              2,
+              2
+            ]
+          ],
+          "pareto_bits": [
+            1,
+            1
+          ],
+          "pareto_state_profile": [
+            2,
+            2
+          ],
+          "protocol": "parity",
+          "spec_residual_classes": 2,
+          "witness_network": {
+            "k": 2,
+            "local_outputs": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "local_states": [
+              2,
+              2
+            ],
+            "local_tables": [
+              [
+                [
+                  1,
+                  0
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ]
+              ]
+            ],
+            "owners": [
+              0,
+              1
+            ],
+            "parts": [
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ]
+          },
+          "witness_profile": [
+            2,
+            2
+          ],
+          "witness_reachable_configs": 4,
+          "witness_refines_residuals": true,
+          "witness_rho_injective": false
+        },
+        {
+          "feasible_profiles": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "pareto_bits": [
+            0,
+            0
+          ],
+          "pareto_state_profile": [
+            1,
+            1
+          ],
+          "protocol": "silent",
+          "spec_residual_classes": 1,
+          "witness_network": {
+            "k": 2,
+            "local_outputs": [
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ],
+            "local_states": [
+              1,
+              1
+            ],
+            "local_tables": [
+              [
+                [
+                  -1
+                ]
+              ],
+              [
+                [
+                  -1
+                ]
+              ]
+            ],
+            "owners": [
+              0,
+              1
+            ],
+            "parts": [
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ]
+          },
+          "witness_profile": [
+            1,
+            1
+          ],
+          "witness_reachable_configs": 1,
+          "witness_refines_residuals": false,
+          "witness_rho_injective": true
+        }
+      ]
+    },
+    "round27_composition_crosscheck": {
+      "note": "Round-27 composition nonmonotonicity is recovered in the Round-28 distributed model: constant-after-parity collapses to local profile (1,1)/1 residual class; independent private parity actions require local profile (2,2) and 4 reachable configurations but only 2 centralized parity residual classes (refinement).",
+      "ok": true,
+      "round27_values": {
+        "component_minimal": [
+          2,
+          1
+        ],
+        "composition_minimal": 1,
+        "parallel_product_minimal": 4
+      },
+      "round28_constant_parity_composition": {
+        "bits": [
+          0,
+          0
+        ],
+        "pareto_profile": [
+          1,
+          1
+        ],
+        "residual_classes": 1
+      },
+      "round28_parallel_parity_product": {
+        "bits": [
+          1,
+          1
+        ],
+        "pareto_profile": [
+          2,
+          2
+        ],
+        "reachable_configs": 4,
+        "refines_residuals": true,
+        "spec_residual_classes": 2
+      }
+    },
+    "six_event_crosscheck": {
+      "behavior_equivalent_to_downset_spec": true,
+      "criterion_certificate_summary": {
+        "reachable_configs": 12,
+        "refines": false,
+        "rho_injective": true,
+        "spec_residual_classes": 12
+      },
+      "criterion_passed": true,
+      "downsets": 12,
+      "events": 6,
+      "local_bits": [
+        3,
+        3
+      ],
+      "local_profile": [
+        7,
+        7
+      ],
+      "local_witness_network": {
+        "k": 2,
+        "local_outputs": [
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        "local_states": [
+          7,
+          7
+        ],
+        "local_tables": [
+          [
+            [
+              2,
+              3,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -1,
+              4,
+              5,
+              -1,
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              6,
+              -1
+            ],
+            [
+              1,
+              1,
+              3,
+              3,
+              5,
+              5,
+              6
+            ]
+          ],
+          [
+            [
+              1,
+              1,
+              3,
+              3,
+              5,
+              5,
+              6
+            ],
+            [
+              2,
+              3,
+              -1,
+              -1,
+              -1,
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -1,
+              4,
+              5,
+              -1,
+              -1,
+              -1
+            ],
+            [
+              -1,
+              -1,
+              -1,
+              -1,
+              -1,
+              6,
+              -1
+            ]
+          ]
+        ],
+        "owners": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "parts": [
+          [
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "no_action_output_language_classes": 12,
+      "note": "The six-event causal poset (two local chains plus cross-message dependencies) is encoded as a two-component local-guard network: A1/B1 are shared communication/commitment actions updating receiver flags, private A0/A2/B0/B2 and shared A1/B1 have local guards. Reachable configurations biject to the 12 downsets; local state sets reduce to 7 each (3 bits); behavior equals the downset availability spec. Coarser protocol recomputation: action-labeled availability/outputs/parity all have 12 classes (action inputs still distinguish cuts), no-action output trace language also 12 classes on this poset, silent observation collapses to 1 class and profile (1,1); no coarser computation reads a hidden cut or enabledness.",
+      "ok": true,
+      "private_actions": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "protocol_residual_classes": {
+        "availability": 12,
+        "outputs": 12,
+        "parity": 12,
+        "silent": 1
+      },
+      "reachable_global_configs": 12,
+      "round27_async_downsets": 12,
+      "round27_async_linear_extensions": 12,
+      "round27_crosscheck_values": {
+        "downsets": 12,
+        "linear_extensions": 12
+      },
+      "shared_actions": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "silent_protocol_pareto_profile": [
+        1,
+        1
+      ]
+    }
+  },
+  "lane": "round26_round28",
+  "owner": "round28-distributed",
+  "parameters": {
+    "generated_k3_cases": 4,
+    "generated_seed": 2801,
+    "k3_bounds": [
+      2,
+      2,
+      2
+    ],
+    "protocols": [
+      "availability",
+      "outputs",
+      "parity",
+      "silent"
+    ],
+    "search_region_note": "Canonical local state sets 0..n_i-1 with initial state 0 (state relabeling WLOG), binary local outputs where declared, all local partial tables over participating actions; bounds declared per instance.",
+    "small_bounds": [
+      2,
+      2
+    ]
+  },
+  "prefix": "R28DST",
+  "round": 28,
+  "summary": {
+    "check_count": 8,
+    "checks_passed": 8,
+    "failed_checks": []
+  }
+}

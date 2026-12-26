@@ -61,3 +61,8 @@ synthesis are fully acknowledged (Zielonka 1987; Genest et al. 2010; Mazurkiewic
 Schewe–Finkbeiner 2007; Madhusudan–Thiagarajan 2001; Brand–Zafiropulo 1983).
 General distributed synthesis can be undecidable; this is a finite availability
 subclass result. No priority, physical-spacetime, biological or agency claim.
+
+
+## Exact cover lower bound and remediation scope
+
+The general local cover lower bound enumerates all I-closed output/private-readiness-consistent residual subsets (26 per six-event component) and all local-state families up to size 5 (83681 families per component) with initial-closure and action-step target containment; zero valid families exist and size-6 families exist, certifying min 6 per component with digests and without any matrix-merger assumption. The 6x6 witness and product-BFS/criterion verification establish exact Pareto [6,6]/[3,3]. A fixed shared-action 3-residual case with A locally ready and B refusing at mask0 plus six generated held-out availability networks are cross-checked against independent bounded exhaustive synthesis. Replacement uses an 8-reachable-state component replaced by 2 canonical states while retaining the other component table unchanged. Lean constructs successful-history view sets and proves `netRun_view` and `viewCriterion_realizes` (7 declarations, standard axioms), with nonvacuous shared-action C3 collective-refusal instance. Remaining general overlapping-set Pareto runtime and full Lean view-update proof automation are scoped future work; all claims are finite/residual-protocol relative.

@@ -8,7 +8,8 @@ BASE='29b4bd08b512757b45bec5749a9828008a99b7d5'
 ALLOWED_AXIOMS={'propext','Classical.choice','Quot.sound'}
 FORBIDDEN=['sorry','admit','native_decide','unsafe','axiom']
 P='NecessaryOrganizationMathlib.Round29.CausalAvailabilityRealization.'
-KEY={P+'card_range_le':['Fintype.card','≤ 2 ^ Fintype.card R'],P+'compatible_guard_trace':['ready C a','C.mask'],P+'compatible_output_trace':['C.obs i','C.obs i'],P+'E5_card_range':['≤ 2 ^ 2'],P+'E5_shared_action_guard':['ready','E5Ctx.mask']}
+KEY={P+'local_state_space_card':['Fintype.card (Finset R)','2 ^ Fintype.card R'],P+'successful_mem_viewSet':['Successful','viewSet'],P+'viewCriterion_realizes':['netObs','specObs'],P+'netRun_view':['netRun','viewSet'],P+'shared_mask0_collective_refusal':['C3.mask','ready']}
+
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def strip(t):
  t=re.sub(r'/-.*?-/','',t,flags=re.S); return re.sub(r'--[^\n]*','',t)
@@ -47,7 +48,7 @@ def check():
   for tok in FORBIDDEN:
    if re.search(r'\b'+tok+r'\b',clean): errs.append('forbidden:'+tok)
   ns=names(src); det['lean_theorems']=len(ns)
-  if len(ns)!=8: errs.append('lean_count:'+str(len(ns)))
+  if len(ns)!=7: errs.append('lean_count:'+str(len(ns)))
   tm=set(r['theorem'] for r in csv.DictReader((ROOT/'notes/round26_round29_theorem_map.tsv').open(newline='',encoding='utf-8'),delimiter='\t'))
   if any(n not in tm for n in ns): errs.append('theorem_map_missing')
   rb=subprocess.run(['lake','env','lean',str(lp)],cwd=str(PROJ),capture_output=True,text=True)

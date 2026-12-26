@@ -80,3 +80,12 @@ physical-spacetime/agency claim.
 Root historical `claims.tsv` byte-identical; all Round-29 files additive in
 declared Round-26/27/28-compatible prefixes; Round-26/27/28 checkers and
 `REPRO_JOBS=16 bash tools/reproduce.sh --quick` pass; clean committed/pushed.
+
+
+## Auditor-rejection remediation (final Round-29 revision)
+
+- Added general `local_cover_lower_bound`: all 26 I-closed output/private-readiness-consistent subsets per component enumerated; families up to size 5 exhaustively checked (26+325+2600+14950+65780=83681 per component, 0 valid; size6 5 valid; digests recorded). This proves exact six-event lower bound >=6 per component without partition/merger assumptions; 6x6 witness persisted/verified.
+- Added `generated_availability_crosscheck`: fixed 3-residual shared-action case with A locally ready on shared action at mask0 residual and B collectively refusing, plus 6 generated held-out availability networks (seed 2901, Q>=2) cross-checked against independent Round-28 bounded exhaustive synthesis.
+- Fixed replacement check: oversized component has 8 distinct reachable states (8-cycle parity+pad), other component LocalChoice kept bit-for-bit unchanged; canonical replacement reduces 8->2 while preserving realization.
+- Parametric check now reads committed Round-28 k=2 and k=3 mask111 data (values `[2,2,2]`, reach8) and C2 values; no hardcoded ok.
+- Lean rewritten: constructs successful commitment histories/projections/viewSet subsets; proves successful membership and `Finset R` state-space cardinality 2^|R|; defines canonical netRun/netStep/netObs and proves exact trace realization `viewCriterion_realizes` from ViewCriterion (stutter, output consistency, ready equivalence, view part/nonpart/disabled updates); adds nonvacuous shared-action C3 instance proving local readiness vs collective refusal at mask0 residual. No tautological Compatible-field projections remain.

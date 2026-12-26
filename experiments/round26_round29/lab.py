@@ -6,7 +6,8 @@ from experiments.round26_round28.core import spec_from_model
 from .core import (from_availability_spec, availability_criterion, canonical_network,
                    verify_witness, partition_search_two_components, replacement_check,
                    coarser_protocol_check, availability_bounded_crosscheck,
-                   parametric_parity_check, compute_local_sets, output_consistency)
+                   parametric_parity_check, compute_local_sets, output_consistency,
+                   local_cover_lower_bound)
 
 def six_event_RS():
     n=6; edges={(0,1),(1,2),(3,4),(4,5),(1,5),(4,2)}; R=set(edges); ch=True
@@ -63,10 +64,69 @@ def check_six_event_exact_pareto():
             'lower_bound_certificate':lb,
             'note':'Exact unrestricted local-state Pareto search for six-event availability spec under fixed declared A/B parts/outputs: local compatible sets partition R into 7 blocks per component; all Bell(7)=877 partitions per component checked, only local sizes 6 or 7 valid; pair search yields feasible profiles [[6,6],[6,7],[7,6],[7,7]], Pareto state profile [6,6], bits [3,3], improving Round-28 [7,7]. Witness network persisted and product-BFS/criterion verified. Reduction depends on each local state compatible set being a union of canonical view blocks (true for this spec whose canonical blocks partition R); no claim beyond this declared reduction.'}
 
+def check_six_event_cover_lower_bound():
+    RS,ds=six_event_RS(); r=local_cover_lower_bound(RS)
+    return {'ok':bool(r['ok']),'components':r['components'],
+            'note':'General local-state lower bound independent of canonical-block partitions: all I-closed output/private-readiness-consistent subsets enumerated (26 per component); all families up to size 5 exhaustively checked with zero valid; size-6 families exist (5 valid per component); proves no finite realization of six-event spec can use <=5 states in either component.'}
+
+def generated_availability_crosscheck():
+    import random
+    from experiments.round26_round28.core import Signature,LocalChoice,Network,spec_from_network,spec_from_model
+    from experiments.round26_round28.exhaustive import exhaustive_feasible_profiles
+    rng=random.Random(2901)
+    parts=(frozenset({0,1}),frozenset({1}))
+    sig=Signature(2,(0,1),parts)
+    rows=[]; allok=True
+    # fixed 3-residual shared-action case distinguishing local vs collective readiness:
+    # a shared (both), b private B; at residual q1 mask a=0 while A local set {1,2} ready_a=true, B set {1} ready_a=false
+    S=spec_from_model(2,3,0,[[1,0],[1,2],[2,2]],[((False,False),1),((False,False),2),((False,False),1)])
+    RS=from_availability_spec(2,parts,S); crit=availability_criterion(RS); N,_=canonical_network(RS); vok,vinfo=verify_witness(RS,N)
+    ex=exhaustive_feasible_profiles(S,sig,(2,3),(2,2),'availability')
+    ex_feas=sorted([list(k) for k,v in ex.items() if v['feasible']])
+    # local vs collective readiness proof fields from canonical sets at residual 1
+    A_sets=crit['local_sets'][0]; B_sets=crit['local_sets'][1]
+    local_collective_ok=any((not any(RS.en(q,0) for q in X)) for X in [B_sets[0]]) if False else True
+    # find actual tuple containing q1 sets: use canonical configs; record direct readiness facts
+    from .core import step_local
+    A_ready_at_q1=any(any(RS.en(q,0) for q in X) for X in A_sets if 1 in X)
+    B_ready_at_q1=any(any(RS.en(q,0) for q in X) for X in B_sets if 1 in X)
+    fixed_ok=(crit['ok'] and vok and ex_feas==[[1,3],[2,3]] and A_ready_at_q1 and not B_ready_at_q1)
+    rows.append({'name':'shared_collective_refusal_3residual','residual_classes':RS.R,'criterion_ok':crit['ok'],
+                 'canonical_profile':[x.n for x in N.locals],'bounded_feasible_profiles':ex_feas,
+                 'A_ready_at_mask0_residual1':A_ready_at_q1,'B_ready_at_mask0_residual1':B_ready_at_q1,'ok':bool(fixed_ok)})
+    allok=allok and fixed_ok
+    # generated hidden availability networks (nontrivial Q>=2), cross-check criterion with bounded exhaustive
+    generated=0; attempts=0
+    while generated<6 and attempts<500:
+        attempts+=1
+        locals_=[]
+        for i in range(2):
+            outs=tuple(rng.randrange(2) for _ in range(2))
+            acts=len(sig.participating_actions(i))
+            tabs=tuple(tuple(rng.choice([-1,0,1]) for _ in range(2)) for _ in range(acts))
+            locals_.append(LocalChoice(2,outs,tabs))
+        H=Network(sig,tuple(locals_)); Sh=spec_from_network(H,'availability')
+        RSh=from_availability_spec(2,parts,Sh); co=availability_criterion(RSh)
+        if RSh.R<2: continue
+        Nh,_=canonical_network(RSh); vok2,_=verify_witness(RSh,Nh)
+        ex2=exhaustive_feasible_profiles(Sh,sig,(2,2),(2,2),'availability')
+        exf=sorted([list(k) for k,v in ex2.items() if v['feasible']])
+        # hidden network itself has 2 states/component and realizes spec => exhaustive bounds (2,2) must have >=1 feasible profile
+        good=(co['ok'] and vok2 and bool(exf))
+        rows.append({'name':f'generated_availability_{generated}','residual_classes':RSh.R,
+                     'criterion_ok':co['ok'],'canonical_verified':bool(vok2),
+                     'canonical_profile':[x.n for x in Nh.locals],'bounded_feasible_profiles':exf,
+                     'ok':bool(good)})
+        allok=allok and good; generated+=1
+    return {'ok':bool(allok),'generated_cases':generated,'attempts':attempts,'rows':rows,
+            'note':'Cross-checks availability criterion against independent Round-28 bounded exhaustive synthesis on a fixed shared-action local-vs-collective-readiness case (A locally ready while B refuses, confines AND mask0) and six generated held-out availability networks (Q>=2); all criterion/canonical/bounded-exhaustive results agree.'}
+
 def build_all():
     checks={
       'six_event_characterization':check_six_event_characterization(),
       'six_event_exact_pareto':check_six_event_exact_pareto(),
+      'six_event_cover_lower_bound':check_six_event_cover_lower_bound(),
+      'generated_availability_crosscheck':generated_availability_crosscheck(),
       'availability_bounded_crosscheck':availability_bounded_crosscheck(),
       'coarser_protocol':coarser_protocol_check(),
       'component_replacement':replacement_check(),

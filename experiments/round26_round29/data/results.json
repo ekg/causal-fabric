@@ -94,38 +94,198 @@
       "criterion_ok": true,
       "cutoff_2_pow_R": 16,
       "ok": true,
-      "others_unchanged": true,
-      "oversized_before": [
-        8,
-        2
-      ],
-      "replaced_after": [
-        2,
-        2
-      ],
+      "other_component_after_states": 2,
+      "other_component_before_states": 2,
+      "other_component_table_unchanged": true,
+      "oversized_component_state_count": 8,
+      "oversized_reachable_state_count": 8,
+      "replaced_component_states": 2,
       "replaced_network_realizes": true
     },
-    "parametric_parity": {
-      "note": "Values read from committed Round-28 results; no hardcoded ok.",
+    "generated_availability_crosscheck": {
+      "attempts": 20,
+      "generated_cases": 6,
+      "note": "Cross-checks availability criterion against independent Round-28 bounded exhaustive synthesis on a fixed shared-action local-vs-collective-readiness case (A locally ready while B refuses, confines AND mask0) and six generated held-out availability networks (Q>=2); all criterion/canonical/bounded-exhaustive results agree.",
       "ok": true,
-      "parametric_law": "For k>=2 private one-action components with binary local outputs and parity observation, any realization has |S_i|>=2 for every i, at least 2^k reachable configs, and centralized residual count 2; minimal profile=(2,...,2), minimal product=2^k. For period-3 private spec C2, the cycling component needs >=3 states independent of others, residual count 3, minimal product 3. Thus centralized residual count (2 vs3) does not order distributed product (4 vs3).",
+      "rows": [
+        {
+          "A_ready_at_mask0_residual1": true,
+          "B_ready_at_mask0_residual1": false,
+          "bounded_feasible_profiles": [
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "canonical_profile": [
+            3,
+            3
+          ],
+          "criterion_ok": true,
+          "name": "shared_collective_refusal_3residual",
+          "ok": true,
+          "residual_classes": 3
+        },
+        {
+          "bounded_feasible_profiles": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "canonical_profile": [
+            1,
+            2
+          ],
+          "canonical_verified": true,
+          "criterion_ok": true,
+          "name": "generated_availability_0",
+          "ok": true,
+          "residual_classes": 2
+        },
+        {
+          "bounded_feasible_profiles": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "canonical_profile": [
+            1,
+            2
+          ],
+          "canonical_verified": true,
+          "criterion_ok": true,
+          "name": "generated_availability_1",
+          "ok": true,
+          "residual_classes": 2
+        },
+        {
+          "bounded_feasible_profiles": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "canonical_profile": [
+            2,
+            2
+          ],
+          "canonical_verified": true,
+          "criterion_ok": true,
+          "name": "generated_availability_2",
+          "ok": true,
+          "residual_classes": 2
+        },
+        {
+          "bounded_feasible_profiles": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "canonical_profile": [
+            2,
+            2
+          ],
+          "canonical_verified": true,
+          "criterion_ok": true,
+          "name": "generated_availability_3",
+          "ok": true,
+          "residual_classes": 2
+        },
+        {
+          "bounded_feasible_profiles": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "canonical_profile": [
+            1,
+            2
+          ],
+          "canonical_verified": true,
+          "criterion_ok": true,
+          "name": "generated_availability_4",
+          "ok": true,
+          "residual_classes": 2
+        },
+        {
+          "bounded_feasible_profiles": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "canonical_profile": [
+            1,
+            2
+          ],
+          "canonical_verified": true,
+          "criterion_ok": true,
+          "name": "generated_availability_5",
+          "ok": true,
+          "residual_classes": 2
+        }
+      ]
+    },
+    "parametric_parity": {
+      "note": "All numeric values read from committed Round-28 results; analytic law proof given in manuscript; no hardcoded ok.",
+      "ok": true,
+      "parametric_law": "For k>=2 private one-action components with binary local outputs and parity observation, every realization has |S_i|>=2 for each i and at least 2^k reachable configurations while centralized residual count is 2; minimal profile (2,...,2), product 2^k. Checked in committed Round-28 data for k=2 (profile [2,2], reach4, residual2) and k=3 (mask111 profile [2,2,2], reach8, residual2); C2 residual3/min product3 and (2,2) product4 infeasible show residual count does not order distributed product.",
       "round28_c2": {
-        "profile_2_2_candidates": 1296,
         "profile_2_2_checked": 1296,
         "profile_2_2_feasible": false,
         "profile_3_1_feasible": true,
         "residual_classes": 3
       },
+      "round28_k3_mask111": {
+        "observed_profile": [
+          2,
+          2,
+          2
+        ],
+        "observed_reachable": 8
+      },
       "round28_p2": {
-        "min_product": 4,
+        "product": 4,
         "profile": [
           2,
           2
         ],
-        "reachable_configs": 4,
+        "reachable": 4,
         "residual_classes": 2
       },
-      "scope": "analytic law for declared private-parity/C2 families; scalar parity examples protocol-qualified relative to availability observation."
+      "scope": "analytic private-owner-path theorem for declared parity family; scalar parity examples protocol-qualified relative to availability observation."
     },
     "six_event_characterization": {
       "canonical_profile": [
@@ -151,6 +311,56 @@
       "reachable_tuple_states": 12,
       "residual_classes": 12,
       "successful_action_edges": 16
+    },
+    "six_event_cover_lower_bound": {
+      "components": {
+        "0": {
+          "candidate_digest": "fbb088dbaaead974989f0852029dfb923e68343d6ae2015e2666f5434eaf7f71",
+          "candidate_subsets": 26,
+          "checked_digest": "1a6fee3f11e60cf7a4a41c1b3ef7f37620187f501ba38841bf91668cd2392445",
+          "families_checked_by_size": {
+            "1": 26,
+            "2": 325,
+            "3": 2600,
+            "4": 14950,
+            "5": 65780,
+            "6": 230230
+          },
+          "min_family_size": 6,
+          "valid_families_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 5
+          }
+        },
+        "1": {
+          "candidate_digest": "a78c39373c5045b76eb711c2842b37071f869af02b23c712f56c9239ca6ab9b8",
+          "candidate_subsets": 26,
+          "checked_digest": "2691274212eae04bace362e6e06f5cd825ed0f41ae6479fe3f1c71c3b59b4bb5",
+          "families_checked_by_size": {
+            "1": 26,
+            "2": 325,
+            "3": 2600,
+            "4": 14950,
+            "5": 65780,
+            "6": 230230
+          },
+          "min_family_size": 6,
+          "valid_families_by_size": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 5
+          }
+        }
+      },
+      "note": "General local-state lower bound independent of canonical-block partitions: all I-closed output/private-readiness-consistent subsets enumerated (26 per component); all families up to size 5 exhaustively checked with zero valid; size-6 families exist (5 valid per component); proves no finite realization of six-event spec can use <=5 states in either component.",
+      "ok": true
     },
     "six_event_exact_pareto": {
       "canonical_block_counts": [
@@ -510,8 +720,8 @@
   "prefix": "R29AVL",
   "round": 29,
   "summary": {
-    "check_count": 6,
-    "checks_passed": 6,
+    "check_count": 8,
+    "checks_passed": 8,
     "failed_checks": []
   }
 }

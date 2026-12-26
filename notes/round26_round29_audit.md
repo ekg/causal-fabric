@@ -1,6 +1,6 @@
 # Round 29 Independent Verification Record
 
-This note records the supervisor's independently re-run deterministic gates and cross-checks for the Round-29 availability criterion and certificates. Pending the independent worker audit result (if completed) this record is updated; no unsupported claim is made beyond executed artifacts.
+This note records the supervisor's independently re-run deterministic gates and cross-checks for the Round-29 availability criterion and certificates. Independent shell-enabled worker audit completed with PASS and P2 findings; P2 fixes are incorporated: cover lower bound replaces matrix-partition assumption for exact six-event certification, generated/shared collective-refusal cross-checks added, 8-state component has 8 reachable states keeping other table unchanged, parametric k=3 data read from committed Round-28, Lean rewritten with successful-history viewSet construction and ViewCriterion realization plus nonvacuous shared-action C3 collective refusal, status updated.
 
 - `python3 -m experiments.round26_round29.run_all`: 6/6 passing, deterministic results.
 - Six-event canonical characterization: R=12, 7+7 local compatible sets, cutoff 4096, 12 reachable tuple states, 16 successful edges; witness verified by product BFS + refinement criterion.

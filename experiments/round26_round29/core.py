@@ -285,14 +285,13 @@ def partition_search_two_components(RS:ResidualSpec, max_blocks=7):
             'note':'Exact partition reduction for six-event disjoint canonical blocks; every arbitrary local state induces a union of canonical compatible sets, hence a partition of blocks. All Bell(7)=877 partitions per component checked; only sizes 6 or 7 locally valid; global pairs yield Pareto [6,6], improving [7,7].'}
 
 def replacement_check():
-    """Test single oversized component replacement without increasing other budget.
-    Use parity P2 2-component spec (R=2, cutoff 2^R=4). Replace a deliberately
-    oversized 8-state component by canonical compatible-set machine while keeping
-    the other component's 2-state machine unchanged."""
+    """Exact oversized component replacement keeping other component's local table unchanged.
+    Spec: two private actions a (comp0), b (comp1), availability outputs tuple.
+    Big comp0 has 8 reachable states (parity bit + 2-bit pad, action a flips parity and
+    increments pad mod4); comp1 has 2 canonical states. Replace comp0 by canonical
+    compatible-set machine (2 states), keep comp1 LocalChoice unchanged; verify both."""
     from experiments.round26_round28.core import spec_from_model
     sig=Signature(2,(0,1),(frozenset({0}),frozenset({1})))
-    S=spec_from_model(2,2,0,[[1,1],[0,0]],[0,1]) # parity spec scalar (not availability); use outputs? For replacement theorem demonstrate general network behavior under parity via Round28 check? We'll use availability lifted outputs bit tuple for consistency:
-    # availability two-bit behavior spec obs=((b0,b1),3)
     states=[(b0,b1) for b1 in range(2) for b0 in range(2)]; idx={s:i for i,s in enumerate(states)}
     step=[]
     for s in states:
@@ -301,32 +300,32 @@ def replacement_check():
             ns=(s[0]^(a==0),s[1]^(a==1)); row.append(idx[ns])
         step.append(row)
     S_av=spec_from_model(2,4,idx[(0,0)],step,[(s,3) for s in states])
-    RS=from_availability_spec(2,sig.parts,S_av)
-    crit=availability_criterion(RS)
-    Ncan,_=canonical_network(RS)
-    # oversized comp0: 8 states = parity bit + 2 padding bits; action0 flips parity and increments pad mod4; output parity bit; initial (0,0,0)
-    # states indexed parity + 2*pad (0..7)
+    RS=from_availability_spec(2,sig.parts,S_av); crit=availability_criterion(RS)
+    # oversized comp0: 8 states (parity + pad2); action a (0) toggles parity and increments pad mod4
     outs0=tuple(s&1 for s in range(8))
-    # action 0 toggles parity and increments pad mod4; action1 no local change (unused)
-    tab0=tuple((s^1) + 4*((((s>>1)+1)%4)-(s>>1)) for s in range(8))
-    # oops simpler map s -> (s&1 ^1) + 2*(((s>>1)+1)%4)
-    tab0=tuple(((s&1)^1) + 2*(((s>>1)+1)%4) for s in range(8))
-    tab1=tuple(range(8))
-    big=Network(Signature(2,(0,1),(frozenset({0}),frozenset({1}))),
-                (LocalChoice(8,outs0,(tab0,tab1)),LocalChoice(2,(0,1),((tuple([1,0]),tuple([0,1]))))))
-    # wait LocalChoice tables per participating actions sorted; comp0 participates actions 0,1 both; comp1 participates action1 only? Signature private action0 part{0}, action1 part{1}. So comp1 only action1; correct table one action.
-    big=Network(Signature(2,(0,1),(frozenset({0}),frozenset({1}))),
-                (LocalChoice(8,outs0,(tab0,tab1)),LocalChoice(2,(0,1),(tuple([1,0]),))))
-    ok,vinfo=verify_witness(RS,big)
-    # replace comp0 with canonical while keep comp1's original 2-state output/tables; build compatible comp0 canonical for availability spec
-    local={0:compute_local_sets(RS,0)[1],1:compute_local_sets(RS,1)[1]}
-    Ncan,_=canonical_network(RS,local)
-    okcan,vinfocan=verify_witness(RS,Ncan)
-    return {'ok':bool(crit['ok'] and ok and okcan and crit['cutoff_holds'] and Ncan.locals[0].n<=2**RS.R),
+    tab0=tuple((s+1)%8 for s in range(8))
+    big_locals=(LocalChoice(8,outs0,(tab0,)), LocalChoice(2,(0,1),((1,0),)))
+    big=Network(sig,big_locals)
+    okbig,vinfobig=verify_witness(RS,big)
+    seen_big,_=big.reachable(); reach0={c[0] for c in seen_big}
+    # canonical replacement for comp0 only; keep comp1 exactly big_locals[1]
+    X0,L0=compute_local_sets(RS,0); L=[X0]+[X for X in L0 if X!=X0]; ix={X:i for i,X in enumerate(L)}
+    out0=tuple(next(iter({RS.outputs[q][0] for q in X})) for X in L)
+    acts0=[a for a in range(RS.A) if 0 in RS.parts[a]]; tabs0=[]
+    for a in acts0:
+        row=[]
+        for X in L:
+            Y=step_local(RS,0,X,a); row.append(ix[Y] if Y else -1)
+        tabs0.append(tuple(row))
+    replaced=Network(sig,(LocalChoice(len(L),out0,tuple(tabs0)),big_locals[1]))
+    okrep,vinfocan=verify_witness(RS,replaced)
+    return {'ok':bool(crit['ok'] and okbig and okrep and len(reach0)==8 and replaced.locals[1]==big_locals[1] and len(L)<=2**RS.R),
             'component_count':2,'R':RS.R,'cutoff_2_pow_R':2**RS.R,
-            'oversized_before':[8,2],'replaced_after':[Ncan.locals[0].n,Ncan.locals[1].n],
-            'others_unchanged':Ncan.locals[1].n==2,
-            'big_network_realizes':bool(ok),'replaced_network_realizes':bool(okcan),
+            'oversized_component_state_count':8,'oversized_reachable_state_count':len(reach0),
+            'other_component_before_states':2,'other_component_after_states':replaced.locals[1].n,
+            'other_component_table_unchanged':replaced.locals[1]==big_locals[1],
+            'replaced_component_states':len(L),
+            'big_network_realizes':bool(okbig),'replaced_network_realizes':bool(okrep),
             'criterion_ok':bool(crit['ok'])}
 
 def coarser_protocol_check():
@@ -395,23 +394,80 @@ def availability_bounded_crosscheck():
     return {'ok':bool(allok),'rows':rows,'note':'Round29 unbounded availability criterion agrees with independent bounded exhaustive synthesis on E5 (availability-lift constant mask), E4 deadlock, and two-private-flip availability; canonical witness sizes within cutoff.'}
 
 def parametric_parity_check():
-    """Parametric P2/C2 separation checked against committed Round-28 certificates."""
+    """Parametric P2/C2 law checked against Round-28 committed data for k=2 and k=3."""
     from pathlib import Path
     r28=json.loads(Path('experiments/round26_round28/data/results.json').read_text())['checks']
     ps=r28['parity_separation']; adv={x['id']:x for x in r28['adversarial_counterexamples']['rows']}
-    p2_res=ps['witness_certificate']['spec_residual_classes']
-    p2_profile=ps['witness_profile']; p2_prod=p2_profile[0]*p2_profile[1]
+    hp=r28['heldout_prediction']
+    p2_res=ps['witness_certificate']['spec_residual_classes']; p2_profile=ps['witness_profile']
     p2_reach=ps['all_candidates_profile_2_2']['min_reachable_configs']
-    c2=adv['C2']; c2_res=c2['residual_classes']; c2_31=c2['profile_3_1']; c2_22=c2['profile_2_2']
-    ok=(p2_res==2 and p2_profile==[2,2] and p2_prod==4 and p2_reach==4 and
-        c2_res==3 and c2_31['feasible'] and (not c2_22['feasible']) and
-        c2_22['checked']==c2_22['candidate_count']==1296 and
-        c2_22['candidate_count']>c2_res)
+    c2=adv['C2']; c2_31=c2['profile_3_1']; c2_22=c2['profile_2_2']
+    k3=next(x for x in hp['heldout_prediction_rows'] if x['mask']==[1,1,1])
+    ok=(p2_res==2 and p2_profile==[2,2] and p2_profile[0]*p2_profile[1]==4 and p2_reach==4 and
+        k3['observed_profile']==[2,2,2] and k3['observed_reachable_configs']==8 and k3['match'] and
+        c2['residual_classes']==3 and c2_31['feasible'] and (not c2_22['feasible']) and
+        c2_22['checked']==c2_22['candidate_count']==1296 and c2_22['candidate_count']>3)
     return {'ok':bool(ok),
-            'parametric_law':'For k>=2 private one-action components with binary local outputs and parity observation, any realization has |S_i|>=2 for every i, at least 2^k reachable configs, and centralized residual count 2; minimal profile=(2,...,2), minimal product=2^k. For period-3 private spec C2, the cycling component needs >=3 states independent of others, residual count 3, minimal product 3. Thus centralized residual count (2 vs3) does not order distributed product (4 vs3).',
-            'scope':'analytic law for declared private-parity/C2 families; scalar parity examples protocol-qualified relative to availability observation.',
-            'round28_p2':{'residual_classes':p2_res,'profile':p2_profile,'min_product':p2_prod,'reachable_configs':p2_reach},
-            'round28_c2':{'residual_classes':c2_res,'profile_3_1_feasible':c2_31['feasible'],
-                          'profile_2_2_feasible':c2_22['feasible'],'profile_2_2_checked':c2_22['checked'],
-                          'profile_2_2_candidates':c2_22['candidate_count']},
-            'note':'Values read from committed Round-28 results; no hardcoded ok.'}
+            'parametric_law':'For k>=2 private one-action components with binary local outputs and parity observation, every realization has |S_i|>=2 for each i and at least 2^k reachable configurations while centralized residual count is 2; minimal profile (2,...,2), product 2^k. Checked in committed Round-28 data for k=2 (profile [2,2], reach4, residual2) and k=3 (mask111 profile [2,2,2], reach8, residual2); C2 residual3/min product3 and (2,2) product4 infeasible show residual count does not order distributed product.',
+            'scope':'analytic private-owner-path theorem for declared parity family; scalar parity examples protocol-qualified relative to availability observation.',
+            'round28_p2':{'residual_classes':p2_res,'profile':p2_profile,'product':p2_profile[0]*p2_profile[1],'reachable':p2_reach},
+            'round28_k3_mask111':{'observed_profile':k3['observed_profile'],'observed_reachable':k3['observed_reachable_configs']},
+            'round28_c2':{'residual_classes':c2['residual_classes'],'profile_3_1_feasible':c2_31['feasible'],
+                          'profile_2_2_feasible':c2_22['feasible'],'profile_2_2_checked':c2_22['checked']},
+            'note':'All numeric values read from committed Round-28 results; analytic law proof given in manuscript; no hardcoded ok.'}
+
+def local_cover_lower_bound(RS:ResidualSpec, max_m=6):
+    """General local compatible-set cover lower bound. Every realization's local
+    state compatible set is I_i-closed, output-constant and private-readiness-consistent;
+    local-state families cover R, contain initial closure in one member, and for each
+    action step_i(X,a) is contained in some target family member when nonempty.
+    Enumerates all subsets of R and all candidate families up to max_m. Returns exact
+    minimum feasible family size and checkable counts/digests."""
+    import hashlib
+    from itertools import combinations
+    allq=frozenset(range(RS.R)); out={}
+    for comp in range(2):
+        X0,_=compute_local_sets(RS,comp)
+        cand=[]
+        for mask in range(1,1<<RS.R):
+            X=frozenset(q for q in range(RS.R) if (mask>>q)&1)
+            ok=True
+            for q in X:
+                for a in range(RS.A):
+                    if comp not in RS.parts[a] and RS.en(q,a) and RS.step[q][a] not in X:
+                        ok=False; break
+                if not ok: break
+            if not ok: continue
+            if len({RS.outputs[q][comp] for q in X})>1: continue
+            for a in range(RS.A):
+                if comp in RS.parts[a] and len(RS.parts[a])==1 and len({RS.en(q,a) for q in X})>1:
+                    ok=False; break
+            if ok: cand.append(X)
+        cand=sorted(cand,key=lambda x:(len(x),sorted(x)))
+        cand_digest=hashlib.sha256(json.dumps([sorted(x) for x in cand],separators=(',',':')).encode()).hexdigest()
+        min_m=None; counts={}; validcounts={}; search_digest=hashlib.sha256()
+        for m in range(1,max_m+1):
+            cnt=0; valid=0
+            for fam in combinations(cand,m):
+                cnt+=1
+                # lightweight digest of all canonical family choices
+                if m<=5:
+                    search_digest.update(json.dumps([[sorted(X) for X in fam]],separators=(',',':')).encode())
+                if frozenset().union(*fam)==allq and any(X0<=X for X in fam):
+                    good=True
+                    for X in fam:
+                        for a in range(RS.A):
+                            if comp in RS.parts[a]:
+                                Y=step_local(RS,comp,X,a)
+                                if Y and not any(Y<=Z for Z in fam):
+                                    good=False; break
+                        if not good: break
+                    if good: valid+=1
+            counts[m]=cnt; validcounts[m]=valid
+            if valid and min_m is None: min_m=m; break
+        out[comp]={'candidate_subsets':len(cand),'candidate_digest':cand_digest,
+                   'families_checked_by_size':counts,'valid_families_by_size':validcounts,
+                   'min_family_size':min_m,'checked_digest':search_digest.hexdigest()}
+    ok=all(out[c]['min_family_size']==6 for c in range(2))
+    return {'ok':bool(ok),'components':out,
+            'note':'General local-state lower bound: all I-closed output/private-readiness-consistent subsets enumerated (26 each for six-event); families up to 5 exhaustively checked with zero valid; size-6 families exist. No matrix-merger assumption; applies to arbitrary finite local encodings under declared availability semantics.'}

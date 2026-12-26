@@ -502,6 +502,8 @@ def verify_package(pkg):
                     errs.append('budget_count_mismatch')
             if pr.get('static_feasible') != (ir['static'] > 0):
                 errs.append('budget_static_feasible')
+            if pr.get('refined_feasible') != (ir['refined'] > 0):
+                errs.append('budget_refined_feasible')
             if pr.get('lossless_feasible') != (ir['lossless'] > 0):
                 errs.append('budget_lossless_feasible')
             if pr.get('unrestricted_feasible') != (ir['unrestricted'] > 0):
@@ -555,6 +557,13 @@ def verify_package(pkg):
                       ('layouts_lossless', 'lossless')]:
             if pr.get(f) != sum(1 for r in rows if r[ik]):
                 errs.append('exact_' + f)
+        specs_at = {r['spec_index'] for r in rows}
+        no_loss_specs = {si for si in specs_at if not any(
+            r['lossless'] for r in rows if r['spec_index'] == si)}
+        if pr.get('specs_static') != len(specs_at):
+            errs.append('exact_specs_static')
+        if pr.get('specs_no_lossless_at_profile') != len(no_loss_specs):
+            errs.append('exact_specs_no_lossless')
     # separation examples minimality and outcomes
     seps = pkg.get('separations', {})
     pred = {

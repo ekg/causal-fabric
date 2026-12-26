@@ -1,0 +1,53 @@
+## Review
+
+**Target:** commit `5845ed7` (working tree clean per `watchdog_diff`; no working-tree delta vs HEAD).
+**Mode:** inspection only. No shell was available, so I did **not** execute Python, pytest, `lake env lean`, SHA-256 hashing, or `git` commands. Findings below are from static source/data inspection; suggested commands for the supervisor are at the end.
+
+### Correct (verified by inspection)
+
+- **243 → 150 enumeration/coverage/no symmetry reduction**: `core.enumerate_family` (`core.py:66`) enumerates `3^5 = 243` assignments over `R35_POSITIONS` derived from masks `(7,1,4)` and requires all three raw residuals reachable. The reachability count is consistent by hand enumeration (`z=2`: 57, `z=1`: 57, `z=0`: 36 → 150). `duplicates=0`, `unique_canonical_specs=150`, `reindexed_specs=75`, `base_in_family=true`, `no_symmetry_reduction=true`; certificate `family` block matches `verifier.independent_family`.
+- **Layout outcomes 1182/1182/937/861/825**: `data/certificate.json` `layout_totals` and `worker_results.json` match. Arithmetic is internally consistent: `1182−937=245=321−76`; `861=825+36`; `937−861=76`; `1182−861=321`.
+- **Separation counts and minimal examples**: certificate separation blocks match `claims.tsv` R35TRN-02/03/04:
+  - 321: spec 12, raw step `[[0,1,2],[0,1,1],[2,2,0]]`, profile `(2,3)`, `F0=(3,4)`, `F1=(5,2,4)`, 9 branches, `support_not_exact:1`.
+  - 245: same spec 12 example, refined fails `overapprox_support_not_exact`.
+  - 76: spec 25, raw step `[[0,2,1],[0,1,1],[2,2,1]]`, canonical step `[[0,1,2],[1,1,2],[0,2,2]]`, profile `(2,3)`, `F0=(5,2)`, `F1=(3,2,4)`, 15 branches, `support_not_exact:2`.
+  - 36: spec 17, raw/canonical step `[[0,1,2],[1,1,1],[2,2,2]]`, profile `(3,3)`, `F0=(1,4,3)`, `F1=(1,2,5)`, unrestricted witness `reachable_configs=5`, `loss_count=1`, lossless exhausted 60 branches (`support_not_exact:4`, `lossy_fiber:2`). Witness network and `reachable_pairs` are present and replayed in `verifier.py`.
+  - `minimal_under_ordering=true` with explicit key `(sum(profile), profile[0], profile[1], raw_step, sorted(F0), sorted(F1), layout_indices)`; `verifier.py` independently recomputes the minimum qualifying row.
+- **Budget absence 0 over 150×9**: `budget_rows_by_spec` has 150 entries × 9 budgets = 1350 rows; `absence_certificates.budget_static_without_lossless_at_any_permitted_profile.count=0`; `family_budget_summary` matches claim R35TRN-05 for `(2,2)=31/31`, `(2,3)`/`(3,2)=191 layouts/67 specs/162 lossless`, `(3,3)=1182/150/825/861`.
+- **Refined filter soundness vs insufficiency**: `core.refined_filter` (`core.py:189`) over-approximates allowed transitions exactly as Lean `OverReach`/`EnabledTargetsExist`/`SupportCoverage` expect; static filter supplies guard correlation and support containment. Combined with support exactness, box losslessness (`analyze_instance`/`_box_ok`) implies `E q = boxAt X Y q`, matching the Lean hypothesis. The 76 refined-pass/unrestricted-impossible layouts and the 36 unrestricted/lossless separation demonstrate non-sufficiency; `refined_false_unrestricted_true=0` is correctly described as empirical benchmark absence, not a general necessity claim.
+- **Regression**: certificate `regression_replay` shows first-completion 5 configs / loss 1 / `all_lossless=false`, complete lossless 6 configs / branches 28 / loss 0; `verifier.independent_first` and `independent_complete` reproduce and compare these.
+- **Round-34 witness bindings**: `round34_bindings.py` is read-only against `experiments/.../round34/data/synthesis_certificate.json`, binds 4 witness keys to profiles `[3,3]`, `[6,3]`, `[3,6]`, `[7,7]`, checks network arity/supports/metadata, replays through Round-30 verifier, and its 10 tamper mutations are designed to be rejected. `validate_package` checks budget row count 91, minimal budgets, scalar optima and premium.
+- **Lean statements (apart from count finding)**: the three key theorems have roles matching the theorem map and claims; no `sorry`/`admit`/`axiom`/`native_decide` appear; only the three key theorems are printed for axioms.
+- **Preserved files**: inspection shows Round-35 modules only read Round-34 artifacts; `check_round26_round35.py` enforces additive path allow-list and root `claims.tsv` byte-equality. I could not verify git status/hashes without a shell.
+
+### Blockers
+
+- **P0 — Lean theorem count breaks the committed checker and theorem map.** `proofs/lean_mathlib/round26_metadata/Round32/Round33/Round34/Round35/CausalTransitionFilter.lean` declares **four** non-private theorems: `genuineReach_subset_overapprox` (line 50), `overapprox_cell_supports` (line 64), `overapprox_cell_is_genuine_of_lossless` (line 75), and `lossless_implies_transition_filter` (line 106). `check_round26_round35.py:121` requires `len(ns) == 3`, `:124` requires every theorem in `theorem_map.tsv` (which has only 3 rows), and `:125` requires `set(KEY) == set(ns)` (`KEY` has 3 entries at `:13`). Static evaluation of `names(src)` therefore yields `lean_count:4`, `theorem_map`, and `key_map` errors; `check_round26_round35.py` cannot return PASS at `5845ed7`. This also contradicts `claims.tsv` R35TRN-06 (three named theorems), `report.md` ("3 theorems"), `STATUS.md`, and `manuscript.md`.
+  - *Smallest fix:* mark `overapprox_cell_supports` as `private theorem` (the `names()` parser skips `private ` lines), or add it to `KEY` and `theorem_map.tsv` and update the count/docs/claims; then rerun the Lean compile and checker.
+
+- **P0 — Manifest is missing the adversarial-worker doc hash; the checker's DOCS list includes it.** `check_round26_round35.py:19-31` requires `notes/round26_round32_round33_round34_round35_adversarial_worker.md` to exist and to have a matching entry in `manifest.json` `docs_sha256`. At `5845ed7` that file is absent (`find` shows no Round-35 adversarial worker note), and `manifest.json` `docs_sha256` has no key for it. The checker will report `doc_missing`/`doc_hash`. `STATUS.md` itself says "awaiting final independent adversarial audit persistence and final gate log hashing", and no `notes/round26_round32_round33_round34_round35_quick_gate.txt` exists. Claim R35TRN-08 nonetheless states the adversarial audit is persisted and the new checker/quick gate pass.
+  - *Smallest fix:* after this report is persisted to the configured path, add its SHA-256 to `manifest.json` `docs_sha256` (and update any checker/doc references), persist the quick-gate output, rerun `check_round26_round35.py`, and update `STATUS.md`/claim R35TRN-08.
+
+### P1
+
+- **P1 — Claims/report overstate verification status at this commit.** `claims.tsv` R35TRN-08 (`status=proved`) and `report.md` assert "new checker, preserved gates and quick gate pass" and persisted adversarial audit; at `5845ed7` the two P0 defects above prevent the checker from passing and the adversarial note is absent. `data/results.json` contains only the four `lab.run_checks` checks, not `check_round26_round35.py` output, so there is no persisted evidence of a passing new checker. *Smallest fix:* rerun after P0 fixes, persist the checker/quick-gate output, and adjust claim/status wording to the actual gate result.
+
+### P2
+
+- **P2 — Certificate ordering metadata lists the wrong key.** `core.py:35-36` defines `R35_ORDER = ('profile_sum','profile_0','profile_1','step','F0','F1','budget_sum','budget_0','budget_1','layout_indices')`, and certificate `ordering.layout_key` repeats it. The actual ordering used by `_layout_order_key` (`core.py:495`) and stated in `ordering.description` is `(sum(profile), profile[0], profile[1], raw_step, sorted(F0), sorted(F1), layout_indices)`, with no budget terms and with `raw_step` rather than canonical `step`. The verifier checks only that the description contains "lexicographic", so this inconsistency survives. *Fix:* set `R35_ORDER` / `ordering.layout_key` to the actual key fields, e.g. `('profile_sum','profile_0','profile_1','raw_step','F0','F1','layout_indices')`.
+- **P2 — Exact-profile failure wording is imprecise.** `claims.tsv` R35TRN-05 and manuscript §5 say exact-profile failures occur at `(2,3),(3,2),(3,3)` and are rescued by "another permitted profile within the same upper-bound budget". Certificate `exact_profile_summary` has `specs_no_lossless_at_profile=0` at every profile; the failures are layout-level only (`160−131=29` at `(2,3)`, `29` at `(3,2)`, `831−568=263` at `(3,3)`), and at `(2,3)` every spec with static layouts already has a lossless layout at that same profile. *Fix:* say "layout-level exact-profile failures" and explain the budget aggregate (`specs_static_no_lossless=0`) without claiming another profile is always the rescue.
+- **P2 — Verifier coverage gaps (hardening only).** `verifier.verify_package` (`verifier.py:415`) does not compare `refined_feasible` in `budget_rows_by_spec`, and does not check `specs_static` or `specs_no_lossless_at_profile` in `exact_profile_summary` (only layout counts at `:546-554`). No current data inconsistency was found, but these fields are outside the independent comparison.
+
+### Execution vs inspection
+
+- Performed: static inspection of all named Round-35 files, certificate/results/worker JSON, manifest, notes, theorem map, Round-34 binding target metadata, and `CausalTransitionFilter.lean`; `watchdog_diff` confirmed no working-tree delta against `5845ed7`.
+- Not performed (no shell): Python/pytest execution, Lean compilation, SHA-256 verification, git preservation/diff check.
+- Suggested supervisor commands:
+  1. `cd /home/erikg/causal-fabric && python3 experiments/round26_round32/round33/round34/round35/check_round26_round35.py --json` — expected to FAIL at `5845ed7` on `lean_count:4`, `theorem_map`, `key_map`, and missing adversarial-worker doc hash.
+  2. `cd /home/erikg/causal-fabric && python3 -m pytest experiments/round26_round32/round33/round34/round35/test_round35_contract.py -q` — expected PASS (it does not assert Lean theorem count or manifest doc hashes), but execute to confirm.
+  3. `cd /home/erikg/causal-fabric/proofs/lean_mathlib && lake env lean round26_metadata/Round32/Round33/Round34/Round35/CausalTransitionFilter.lean` — expected rc=0 and four theorems.
+  4. Recompute manifest SHA-256 entries and rerun `git diff --name-status 99ff65a` plus `git ls-files --others --exclude-standard` after fixes.
+
+### Merge verdict
+
+**BLOCK** — substantive finite-benchmark numbers, separations, filters, regression, and Round-34 bindings are consistent by inspection, but the committed Lean theorem count violates the checker/theorem-map contract and the manifest/checker/claims are missing the adversarial-worker artifact and proof of a passing gate at `5845ed7`.

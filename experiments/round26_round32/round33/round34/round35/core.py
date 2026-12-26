@@ -32,8 +32,7 @@ R35_BASE_STEP = ((1, 0, 2), (0, 1, 1), (2, 2, 0))
 R35_POSITIONS = ((0, 0), (0, 1), (0, 2), (1, 0), (2, 2))
 assert R35_POSITIONS == tuple((q, a) for q in range(R35_R) for a in range(R35_A)
                                if (R35_MASKS[q] >> a) & 1)
-R35_ORDER = ('profile_sum', 'profile_0', 'profile_1', 'step', 'F0', 'F1',
-             'budget_sum', 'budget_0', 'budget_1', 'layout_indices')
+R35_ORDER = ('profile_sum', 'profile_0', 'profile_1', 'raw_step', 'F0', 'F1', 'layout_indices')
 R35_SPEC_ORDER = ('raw_step',)
 
 

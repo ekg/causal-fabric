@@ -61,7 +61,7 @@ theorem genuineReach_subset_overapprox
   | step hcell hen hx hy ih =>
       exact OverReach.step ih hen (hf0 _ _) (hf1 _ _) hx hy
 
-theorem overapprox_cell_supports
+private theorem overapprox_cell_supports
     (nextR : R → A → R) (en : R → A → Prop)
     (allow0 : S0 → A → Finset S0) (allow1 : S1 → A → Finset S1)
     (X : S0 → Finset R) (Y : S1 → Finset R) (q0 : R) (s0 : S0) (t0 : S1)

@@ -1,0 +1,488 @@
+{
+  "checks": {
+    "certificate_verifier": {
+      "all_rejected": true,
+      "ok": true,
+      "rejection_count": 20,
+      "rejections": {
+        "cutoff_candidate_counts": true,
+        "cutoff_cutoff_attained": true,
+        "cutoff_cutoff_per_component": true,
+        "cutoff_distinct_profile": true,
+        "cutoff_distinct_reachable": true,
+        "cutoff_multiset_profile": true,
+        "cutoff_multiset_reachable_count": true,
+        "cutoff_n_le_R_refuted_distinct": true,
+        "cutoff_n_le_R_refuted_multiset": true,
+        "k2_factorization_ok": true,
+        "k2_gc_pairs": true,
+        "k2_joint": true,
+        "k2_m": true,
+        "k2_marginal_option_counts": true,
+        "k2_order_ok": true,
+        "k2_pair_count": true,
+        "k3_full_feasible": true,
+        "k3_pair_gc": true,
+        "k3_positive": true,
+        "k3_profile": true
+      }
+    },
+    "cutoff_tightness": {
+      "certificate": {
+        "A": 2,
+        "R": 3,
+        "candidate_counts": [
+          4,
+          3
+        ],
+        "cutoff_attained": true,
+        "cutoff_per_component": 8,
+        "distinct_network": {
+          "k": 2,
+          "local_outputs": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "local_states": [
+            3,
+            1
+          ],
+          "local_tables": [
+            [
+              [
+                1,
+                0,
+                -1
+              ],
+              [
+                -1,
+                2,
+                -1
+              ]
+            ],
+            [
+              [
+                0
+              ]
+            ]
+          ],
+          "owners": [
+            0,
+            0
+          ],
+          "parts": [
+            [
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "distinct_profile": [
+          3,
+          1
+        ],
+        "distinct_reachable": 3,
+        "multiset_network": {
+          "k": 2,
+          "local_outputs": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1
+            ]
+          ],
+          "local_states": [
+            8,
+            1
+          ],
+          "local_tables": [
+            [
+              [
+                4,
+                5,
+                6,
+                4,
+                1,
+                2,
+                3,
+                -1
+              ],
+              [
+                -1,
+                -1,
+                -1,
+                -1,
+                7,
+                7,
+                7,
+                -1
+              ]
+            ],
+            [
+              [
+                0
+              ]
+            ]
+          ],
+          "owners": [
+            0,
+            0
+          ],
+          "parts": [
+            [
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "multiset_profile": [
+          8,
+          1
+        ],
+        "multiset_reachable_count": 8,
+        "n_le_R_refuted_distinct": false,
+        "n_le_R_refuted_multiset": true
+      },
+      "note": "2^R cutoff attained in multiset/local-state exact-support profile convention with 8 reachable local states (3 distinct support masks, duplicates allowed), refuting n_i<=R there; distinct-only profile (3,1) is feasible but does not exceed R on this witness (no distinct-only n_i>R found on tested domain).",
+      "ok": true,
+      "parameterized_scope": {
+        "REALIZE_membership": "demoted to qualified prose (not a proved claim)",
+        "binomial_BFS_accounting": "demoted to qualified arithmetic prose; DFS leaf bound remains Lean-checked in Round31"
+      },
+      "spec": {
+        "masks": [
+          1,
+          3,
+          0
+        ],
+        "outputs": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "parts": [
+          [
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "step": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "verifier_detail": {
+        "B": 8,
+        "R": 3,
+        "distinct_profile": [
+          3,
+          1
+        ],
+        "multiset_profile": [
+          8,
+          1
+        ]
+      }
+    },
+    "factorization": {
+      "exhaustive_r2": {
+        "factorization_checked": 2760,
+        "factorization_violations": 0,
+        "gc_true": 2760,
+        "joint_true": 2760,
+        "marginal_specs": 3052,
+        "mismatch_count": 0,
+        "spec_count": 6012
+      },
+      "generated_heldout": {
+        "cases": 120,
+        "factorization_violations": 0,
+        "gc_true": 99,
+        "joint_true": 99,
+        "mismatch_count": 0,
+        "seed": 3232
+      },
+      "note": "Minimal-profile factorization diagnostics on all 2,760 jointly feasible exhaustive R=2 marginal specs and 120 generated specs: every compatible support pair reachable, every reachable intersection singleton, all-pair GC holds; zero counterexamples found.",
+      "ok": true,
+      "positive_certificate": {
+        "factorization_ok": true,
+        "gc_pairs": 1,
+        "joint": true,
+        "m": [
+          2,
+          1
+        ],
+        "marginal": true,
+        "marginal_option_counts": [
+          1,
+          1
+        ],
+        "non_singleton_intersections": 0,
+        "order_ok": true,
+        "pair_count": 1,
+        "unreachable_compatible_pairs": 0
+      },
+      "positive_verifier": true,
+      "positive_verifier_detail": {
+        "gc_pairs": 1,
+        "joint": true,
+        "m": [
+          2,
+          1
+        ],
+        "pair_count": 1
+      }
+    },
+    "projection_hierarchy": {
+      "certificate_verifier": true,
+      "hierarchy": [
+        "r=1: each component has a locally valid support family;",
+        "r=2: all pair projections admit pairwise GC support families;",
+        "r=k: full reachable support-tuple closure with tuple guard correlation and exact supports",
+        "only r=k is exact; r=2 is necessary-not-sufficient (witness above)."
+      ],
+      "negative": {
+        "A": 2,
+        "R": 2,
+        "full_feasible": false,
+        "full_reason": "exhausted",
+        "full_stats": {
+          "candidate_support_counts": [
+            2,
+            2,
+            2
+          ],
+          "dfs_nodes": 6,
+          "distinct_only": true,
+          "exact_supports": true,
+          "infeasible_reasons": [
+            "support_not_exact"
+          ],
+          "initial_candidate_counts": [
+            1,
+            1,
+            1
+          ],
+          "layout_digest": "675f4b4a9bca61251d470e1f07b45d341eda0e1a6249fc27cc6df066d8ba9c4b",
+          "layouts_checked": 1,
+          "local_option_counts": [
+            1,
+            1,
+            1
+          ]
+        },
+        "masks": [
+          2,
+          1
+        ],
+        "outputs": [
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "pair_gc": {
+          "0,1": {
+            "ok": true,
+            "witness": {
+              "support_masks": [
+                [
+                  3,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ]
+            }
+          },
+          "0,2": {
+            "ok": true,
+            "witness": {
+              "support_masks": [
+                [
+                  3,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ]
+            }
+          },
+          "1,2": {
+            "ok": true,
+            "witness": {
+              "support_masks": [
+                [
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2
+                ]
+              ]
+            }
+          }
+        },
+        "profile": [
+          2,
+          2,
+          2
+        ],
+        "step": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      "ok": true,
+      "positive": {
+        "feasible": true,
+        "name": "chain_L2_k3",
+        "network": {
+          "k": 3,
+          "local_outputs": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "local_states": [
+            1,
+            1,
+            2
+          ],
+          "local_tables": [
+            [
+              [
+                0
+              ]
+            ],
+            [
+              [
+                0
+              ]
+            ],
+            [
+              [
+                1,
+                -1
+              ]
+            ]
+          ],
+          "owners": [
+            0
+          ],
+          "parts": [
+            [
+              0,
+              1,
+              2
+            ]
+          ]
+        },
+        "profile": [
+          1,
+          1,
+          2
+        ],
+        "reachable_joint": [
+          [
+            0,
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            1,
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        ]
+      },
+      "verifier_detail": {
+        "A": 2,
+        "R": 2,
+        "full_feasible": false,
+        "pair_ok": true
+      }
+    }
+  },
+  "lane": "round26_round32",
+  "owner": "round32-refinement",
+  "prefix": "R32REF",
+  "round": 32,
+  "summary": {
+    "check_count": 4,
+    "checks_passed": 4,
+    "failed_checks": []
+  }
+}

@@ -166,7 +166,7 @@ def check():
  if not any('10.1007/bfb0035857' in (r.get('doi','')+r.get('citation','')) for r in recs): errs.append('source_doi')
  if len(sd.get('novelty_matrix',[]))!=6: errs.append('novelty_matrix')
  # docs hashes
- docs=['manuscript_round26_round30_joint_cover.md','notes/round26_round30_report.md','notes/round26_round30_sources.md','notes/round26_round30_STATUS.md','notes/round26_round30_adversarial.md','notes/round26_round30_audit.md','notes/round26_round30_round29_errata.md','notes/round26_round30_theorem_map.tsv','notes/round26_round30_claims_union.tsv','notes/round26_round30_duplicate_worker.md','notes/round26_round30_exploration_notes.md','sources/round26/round30/source_validation.json','round26_tests/test_round30_contract.py','tools/check_round26_round30.py']
+ docs=['manuscript_round26_round30_joint_cover.md','notes/round26_round30_report.md','notes/round26_round30_sources.md','notes/round26_round30_STATUS.md','notes/round26_round30_adversarial.md','notes/round26_round30_audit.md','notes/round26_round30_round29_errata.md','notes/round26_round30_theorem_map.tsv','notes/round26_round30_claims_union.tsv','notes/round26_round30_duplicate_worker.md','notes/round26_round30_exploration_notes.md','notes/round26_round30_final_audit_worker.md','sources/round26/round30/source_validation.json','round26_tests/test_round30_contract.py','tools/check_round26_round30.py']
  dh=man.get('docs_sha256',{})
  for d in docs:
   if not (ROOT/d).exists(): errs.append('doc_missing:'+d)

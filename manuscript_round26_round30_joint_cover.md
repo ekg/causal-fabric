@@ -217,17 +217,16 @@ it descends and the quotient realizes the specification. Thus congruent
 same-support duplicate states are always eliminable without increasing other
 budgets.
 
-**Open obstruction.** For non-congruent duplicates, same-support states can
-have different canonical-guard definitions? No: canonical guards depend only
-on support. They can, however, choose transition targets with different
-support sets (both containing `Step_i(X,a)`), or two reachable configurations
-`(s,b)` and `(s',b)` with the same complement tuple `b` can carry distinct
-residuals `q ≠ q'` (a nonfunctional-refinement fiber conflict; since `R` is
-the reachable Moore quotient, such residuals share immediate observations and
-differ only on a future distinguishing word). Neither a target-selection lemma
-nor a global re-encoding theorem is known for that non-congruent case.
-Universal duplicate elimination is therefore **open/conjectural**, not
-assumed.
+**Open obstruction.** Canonical guards depend only on support, so duplicate
+states with equal support have identical guard definitions. They can,
+however, choose transition targets with different support sets (both containing
+`Step_i(X,a)`), or two reachable configurations `(s,b)` and `(s',b)` with the
+same complement tuple `b` can carry distinct residuals `q ≠ q'` (a
+nonfunctional-refinement fiber conflict; since `R` is the reachable Moore
+quotient, such residuals share immediate observations and differ only on a
+future distinguishing word). Neither a target-selection lemma nor a global
+re-encoding theorem is known for that non-congruent case. Universal duplicate
+elimination is therefore **open/conjectural**, not assumed.
 
 **Exact finite evidence.** The solver keeps multiplicities and has an explicit
 `distinct_only` switch. A reproducible bounded search

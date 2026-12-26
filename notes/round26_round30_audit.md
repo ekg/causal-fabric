@@ -85,8 +85,12 @@ Lake builds (105 and 41 jobs), NecessaryOrganization Lean checker
 `theorem_count=180 overall=PASS`, and all manifests verified. The log is stored
 at `notes/round26_round30_quick_gate.txt`. Preserved Round-26/27/28/29 checkers
 all pass; Round-30 checker passes with 7 lane checks, 11 claims, 13 sources,
-31 Lean declarations/statement checks, and 24 additive untracked paths allowed.
+31 Lean declarations/statement checks, and final committed diff has 25 additive paths with 0 untracked paths.
 
-Pending: final independent audit record on the committed candidate and clean
-commit/push (`HEAD == origin/main`). No completion approval is claimed in this
-local note until those gates are recorded.
+Final independent audit records on committed candidate `aa0d4b6` are stored in
+`notes/round26_round30_final_audit_worker.md`: Lean PASS, reproducibility PASS,
+source/docs/claims audit found only three documentation items (all remediated),
+and post-refresh correctness/verifier and docs/claims audits PASS. The
+post-audit documentation/claims commit is verified by
+`tools/check_round26_round30.py` and refreshed manifest hashes; final clean
+pushed state has 26 additive paths and 0 untracked paths.

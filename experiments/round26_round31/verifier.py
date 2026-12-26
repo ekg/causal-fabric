@@ -7,7 +7,8 @@ from math import comb
 import json
 from experiments.round26_round30 import verifier as v30
 from experiments.round26_round30.core import build_context, joint_profile_feasible
-from experiments.round26_round28.core import network_from_json, spec_from_model
+from experiments.round26_round28.core import network_from_json, spec_from_model, Signature
+from experiments.round26_round28.exhaustive import exhaustive_feasible_profiles
 from experiments.round26_round29.core import from_availability_spec
 
 
@@ -102,58 +103,68 @@ def verify_guard_certificate(spec, parts, cert):
 
 
 def verify_complexity_certificate(spec, parts, cert):
-    """Verify measured candidate counts, local option counts and exact
-    search-space upper inequalities for a fixed profile.  Also verifies the
-    all-candidate tight construction if cert has tight_candidate_count."""
-    RS = _rs(spec, parts)
-    B = 1 << RS['R']
-    C = [len(v30.independent_candidates(RS, i)) for i in range(RS['k'])]
+    """Verify corrected candidate/initial-candidate/layout/target/DFS bounds
+    and tight all-candidate count from the original Spec."""
+    RS = _rs(spec, parts); B = 1 << RS['R']; k = RS['k']
+    C = [len(v30.independent_candidates(RS, i)) for i in range(k)]
     if cert.get('candidate_counts') != C:
         return False, {'error': 'candidate_counts_mismatch', 'expected': C,
                        'supplied': cert.get('candidate_counts')}
-    if any(c > B - 1 for c in C):
-        return False, {'error': 'candidate_bound_violation'}
+    if any(c > B - 1 for c in C): return False, {'error': 'candidate_bound_violation'}
+    X0 = [v30.independent_initial_closure(RS, i) for i in range(k)]
+    ci = [sum(1 for X in v30.independent_candidates(RS, i) if (X & X0[i]) == X0[i]) for i in range(k)]
+    if cert.get('initial_candidate_counts') != ci:
+        return False, {'error': 'initial_candidate_counts_mismatch', 'expected': ci,
+                       'supplied': cert.get('initial_candidate_counts')}
+    if any(q > (1 << max(RS['R'] - 1, 0)) for q in ci): return False, {'error': 'initial_bound_violation'}
     profile = cert.get('profile')
-    if not (isinstance(profile, list) and len(profile) == RS['k'] and
+    if not (isinstance(profile, list) and len(profile) == k and
             all(isinstance(x, int) and 1 <= x <= B for x in profile)):
         return False, {'error': 'bad_profile'}
-    opts = [v30.independent_local_options(RS, i, profile[i], distinct_only=True)
-            for i in range(RS['k'])]
+    opts = [v30.independent_local_options(RS, i, profile[i], distinct_only=True) for i in range(k)]
     if cert.get('observed_distinct_layout_counts') != [len(o) for o in opts]:
         return False, {'error': 'distinct_layout_count_mismatch',
                        'expected': [len(o) for o in opts],
                        'supplied': cert.get('observed_distinct_layout_counts')}
     bounds = cert.get('bounds')
-    if not isinstance(bounds, dict):
-        return False, {'error': 'bounds_missing'}
-    fam_distinct = []
-    fam_multiset = []
-    target_bounds = []
-    for i in range(RS['k']):
-        n = profile[i]; c = C[i]
-        fd = comb(c, n) if n <= c else 0
-        fm = comb(c + n - 1, n)
-        ai = len([a for a in range(RS['A']) if i in RS['parts'][a]])
-        fam_distinct.append(fd); fam_multiset.append(fm)
-        target_bounds.append(c ** (n * ai))
-        if len(opts[i]) > fd:
-            return False, {'error': 'layout_exceeds_distinct_bound', 'component': i}
-    if bounds.get('local_family_distinct_bounds') != fam_distinct:
-        return False, {'error': 'distinct_bound_mismatch'}
-    if bounds.get('local_family_multiset_bounds') != fam_multiset:
-        return False, {'error': 'multiset_bound_mismatch'}
-    if bounds.get('target_choice_bound') != (lambda vals: __import__('functools').reduce(lambda x, y: x * y, vals, 1))(target_bounds):
-        return False, {'error': 'target_bound_mismatch'}
-    if bounds.get('profile_space_bound') != B ** RS['k']:
-        return False, {'error': 'profile_space_mismatch'}
-    if cert.get('cutoff_per_component') != B:
-        return False, {'error': 'cutoff_mismatch', 'expected': B,
-                       'supplied': cert.get('cutoff_per_component')}
-    if 'tight_candidate_count' in cert and cert['tight_candidate_count'] != B - 1:
-        return False, {'error': 'tight_candidate_count_mismatch'}
-    return True, {'candidate_counts': C, 'observed_distinct_layout_counts': [len(o) for o in opts],
+    if not isinstance(bounds, dict): return False, {'error': 'bounds_missing'}
+    fam_distinct = []; fam_multiset = []; target_choices = []; dfs_depth = 0; dfs_leaves = 1
+    for i in range(k):
+        n = profile[i]; c = C[i]; q = ci[i]
+        if n == 1:
+            fm = 1 if c else 0; fd = 1 if c else 0
+        else:
+            fm = q * comb(c + n - 2, n - 1)
+            fd = q * comb(c - 1, n - 1) if c >= 1 else 0
+        fam_multiset.append(fm); fam_distinct.append(fd)
+        di = len([a for a in range(RS['A']) if i in RS['parts'][a]])
+        dfs_depth += n * di
+        dfs_leaves *= n ** (n * di)
+        target_choices.append(n ** (n * di))
+        if len(opts[i]) > fd: return False, {'error': 'layout_exceeds_distinct_bound', 'component': i}
+    if bounds.get('local_family_distinct_bounds') != fam_distinct: return False, {'error': 'distinct_bound_mismatch'}
+    if bounds.get('local_family_multiset_bounds') != fam_multiset: return False, {'error': 'multiset_bound_mismatch'}
+    if bounds.get('target_choice_bound') != __import__('functools').reduce(lambda x, y: x * y, target_choices, 1): return False, {'error': 'target_bound_mismatch'}
+    if bounds.get('dfs_leaves_bound') != dfs_leaves: return False, {'error': 'dfs_leaves_bound_mismatch'}
+    if bounds.get('dfs_ready_key_depth_bound') != dfs_depth: return False, {'error': 'dfs_depth_bound_mismatch'}
+    dfs_nodes_bound = 1 if B <= 1 else (B ** (dfs_depth + 1) - 1) // (B - 1)
+    if bounds.get('dfs_nodes_bound') != dfs_nodes_bound: return False, {'error': 'dfs_nodes_bound_mismatch'}
+    if bounds.get('profile_space_bound') != B ** k: return False, {'error': 'profile_space_mismatch'}
+    if bounds.get('candidate_count_bound') != B - 1: return False, {'error': 'candidate_count_bound_mismatch'}
+    lm = 1; ld = 1
+    for v in fam_multiset: lm *= v
+    for v in fam_distinct: ld *= v
+    if bounds.get('layout_multiset_bound') != lm: return False, {'error': 'layout_multiset_bound_mismatch'}
+    if bounds.get('layout_distinct_bound') != ld: return False, {'error': 'layout_distinct_bound_mismatch'}
+    rp = RS['R']
+    for n in profile: rp *= n
+    if bounds.get('reachable_pair_bound') != rp: return False, {'error': 'reachable_pair_bound_mismatch'}
+    if bounds.get('analysis_step_bound') != RS['R'] * RS['A'] * k * (rp + 1): return False, {'error': 'analysis_step_bound_mismatch'}
+    if cert.get('cutoff_per_component') != B: return False, {'error': 'cutoff_mismatch', 'expected': B, 'supplied': cert.get('cutoff_per_component')}
+    if 'tight_candidate_count' in cert and cert['tight_candidate_count'] != B - 1: return False, {'error': 'tight_candidate_count_mismatch'}
+    return True, {'candidate_counts': C, 'initial_candidate_counts': ci,
+                  'observed_distinct_layout_counts': [len(o) for o in opts],
                   'cutoff': B, 'profile': profile}
-
 
 def verify_boundary_package(spec, parts, package):
     """Verify boundary package: network realization (original/view quotient),
@@ -167,19 +178,29 @@ def verify_boundary_package(spec, parts, package):
             out[key] = {'ok': bool(ok), 'detail': info}
             if not ok:
                 return False, {'error': key + '_failed', 'detail': info}
-    if 'dead_state_round28' in package and 'dead_state_round30' in package:
-        # Independent recomputation of dead-state spec verdict at (2,2).
-        grid = package.get('dead_state_grid')
-        if not (isinstance(grid, list) and grid and len(grid[0]) == 2):
-            return False, {'error': 'dead_state_grid_missing'}
-        matches = True
-        for p in grid:
-            p = [int(p[0]), int(p[1])]
-            # Round30 independent exact support convention
-            ok30, _ = v30.independent_joint_feasible(RS, tuple(p), distinct_only=False)
-            ex = package.get('round28_expect', {}).get(','.join(map(str, p)))
-            if ex is not None and bool(ex) != bool(ok30):
-                # mismatch is allowed only for dead-state profile; verify record
-                pass
-        out['dead_state_checked'] = True
+    if package.get('check_dead_state'):
+        okd, infod = verify_dead_state_witness(spec, parts)
+        out['dead_state'] = {'ok': bool(okd), 'detail': infod}
+        if not okd:
+            return False, {'error': 'dead_state_witness_failed', 'detail': infod}
     return True, out
+
+
+def verify_dead_state_witness(spec, parts):
+    """Independently verify the minimal Round-28 dead-state divergence:
+    Round-28 exhaustive accepts (2,2) while Round-30 reachable exact-support
+    convention rejects it, with equal box Pareto frontiers."""
+    RS = _rs(spec, parts)
+    sig = Signature(2, (0,), parts)
+    ex = exhaustive_feasible_profiles(spec, sig, (2, 2), tuple(2 for _ in range(2)), 'availability')
+    grid = list(product(range(1, 3), repeat=2))
+    ok28 = {tuple(p): bool(ex[p]['feasible']) for p in grid}
+    ok30 = {}
+    for p in grid:
+        ok30[tuple(p)] = bool(v30.independent_joint_feasible(RS, tuple(p), distinct_only=False)[0])
+    f28 = sorted([p for p in grid if ok28[p] and not any(q != p and all(a <= b for a, b in zip(q, p)) for q in grid if ok28[q])])
+    f30 = sorted([p for p in grid if ok30[p] and not any(q != p and all(a <= b for a, b in zip(q, p)) for q in grid if ok30[q])])
+    ok = bool(ok28[(2, 2)] and not ok30[(2, 2)] and f28 == f30)
+    return ok, {'round28_2_2': ok28[(2, 2)], 'round30_2_2': ok30[(2, 2)],
+                'round28_frontier': [list(p) for p in f28],
+                'round30_frontier': [list(p) for p in f30], 'frontiers_equal': f28 == f30}

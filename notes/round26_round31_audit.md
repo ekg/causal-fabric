@@ -15,7 +15,7 @@ Baseline: clean approved Round-30 commit
   certificate independently verified. Independent workers additionally swept
   R=3,A=2 all-output (130,292 marginal tested, 0 mismatches), R=4,A=1 (3,552
   specs, 0), R=5,A=1 (17,268 specs, 6,388 tested, 0).
-- Complexity: exact bounds and parameterized classification; tight
+- Complexity: corrected exact bounds and parameterized classification; tight
   all-candidate constructions R3=7, R4=15; measured candidate counts,
   option products, pruning ratios and cutoff ratios recorded; no unsupported
   efficiency/asymptotic/inherent lower-bound claim.

@@ -56,7 +56,7 @@ def check():
  if cg.get('original_profile')!=[2,1] or cg.get('quotient_profile')!=[1,1]: errs.append('congruent_boundary')
  if not dd.get('frontiers_equal') or len(dd.get('mismatches',[]))!=1 or dd['mismatches'][0].get('profile')!=[2,2] or dd['mismatches'][0].get('round28') is not True or dd['mismatches'][0].get('round30') is not False: errs.append('dead_state')
  cv=ch.get('certificate_verifier',{})
- if not cv.get('ok') or not cv.get('guard_ok') or not cv.get('complexity_ok') or not cv.get('boundary_ok') or len(cv.get('rejections',{}))!=11 or not all(cv.get('rejections',{}).values()): errs.append('certificate_verifier')
+ if not cv.get('ok') or not cv.get('guard_ok') or not cv.get('complexity_ok') or not cv.get('boundary_ok') or len(cv.get('rejections',{}))!=16 or not all(cv.get('rejections',{}).values()): errs.append('certificate_verifier')
  cp=LANE/'claims.tsv'; rows=list(csv.DictReader(cp.open(newline='',encoding='utf-8'),delimiter='\t'))
  if len(rows)!=9 or man.get('claim_count')!=9 or sha(cp)!=man.get('claim_sha256'): errs.append('claims_meta')
  if [r['id'] for r in rows]!=[f'R31REF-{i:02d}' for i in range(1,10)]: errs.append('claims_ids')

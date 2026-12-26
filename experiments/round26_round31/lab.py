@@ -148,6 +148,7 @@ def complexity_measurements_check():
         opts = [local_family_options(ctx, i, profile[i], distinct_only=True) for i in range(ctx.RS.k)]
         bounds = core.complexity_upper_bounds(ctx, profile)
         cert = {'profile': profile, 'candidate_counts': row['candidate_counts'],
+                'initial_candidate_counts': bounds['initial_candidate_counts'],
                 'observed_distinct_layout_counts': [len(o) for o in opts],
                 'bounds': bounds, 'cutoff_per_component': row['cutoff_per_component']}
         if name in ('all_candidate_R3', 'all_candidate_R4'):
@@ -184,9 +185,13 @@ def boundary_check():
     dd_ok = bool(d['frontiers_equal'] and len(d['mismatches']) == 1 and
                  d['mismatches'][0]['profile'] == [2, 2] and
                  d['mismatches'][0]['round28'] is True and d['mismatches'][0]['round30'] is False)
+    Sdead = spec_from_model(d['A'], d['R'], 0, d['step'],
+                            [(tuple(d['outputs'][q]), d['masks'][q]) for q in range(d['R'])])
+    vd_ok, vd_info = verifier.verify_boundary_package(Sdead, (frozenset({0}),), {'check_dead_state': True})
     return {'ok': bool(c['original_ok'] and c['quotient_ok'] and s['original_ok'] and s['view_ok'] and
                        s['congruent_hypothesis_fails'] and s['other_budget_unchanged'] and
-                       d['frontiers_equal'] and dd_ok and vc_ok and vs_ok),
+                       d['frontiers_equal'] and dd_ok and vc_ok and vs_ok and vd_ok),
+            'dead_state_verifier': {'ok': bool(vd_ok), 'detail': vd_info},
             'congruent_case': {k: c[k] for k in ['original_ok','original_profile','original_supports','quotient_ok','quotient_profile','congruent_groups','note']},
             'strict_boundary_case': {k: s[k] for k in ['original_ok','original_profile','original_reachable','supports','duplicate_support_groups','view_ok','view_profile','view_supports','view_state_count_component1','other_budget_unchanged','other_table_unchanged','congruent_hypothesis_fails','note']},
             'dead_state_divergence': d,
@@ -218,9 +223,11 @@ def certificate_verifier_check():
     # Complexity certificate tamper tests.
     RS3 = core.all_candidate_spec(3); ctx3 = build_context(RS3); ms3, _ = core.marginal_minima(ctx3)
     opts3 = [local_family_options(ctx3, i, ms3[i], distinct_only=True) for i in range(2)]
+    bounds3 = core.complexity_upper_bounds(ctx3, ms3)
     cert_c = {'profile': list(ms3), 'candidate_counts': [len(ctx3.cands[i]) for i in range(2)],
+              'initial_candidate_counts': bounds3['initial_candidate_counts'],
               'observed_distinct_layout_counts': [len(o) for o in opts3],
-              'bounds': core.complexity_upper_bounds(ctx3, ms3), 'cutoff_per_component': 8,
+              'bounds': bounds3, 'cutoff_per_component': 8,
               'tight_candidate_count': 7}
     okc, _ = verifier.verify_complexity_certificate(RS3.orig, RS3.parts, cert_c)
     def bad_comp(field, value):
@@ -233,6 +240,11 @@ def certificate_verifier_check():
         'tampered_cutoff': bad_comp('cutoff_per_component', 4),
         'tampered_tight_count': bad_comp('tight_candidate_count', 6),
         'tampered_profile': bad_comp('profile', [2, 2]),
+        'tampered_candidate_bound': (lambda cc: (cc['bounds'].__setitem__('candidate_count_bound', 3), not verifier.verify_complexity_certificate(RS3.orig, RS3.parts, cc)[0])[1])(copy.deepcopy(cert_c)),
+        'tampered_layout_multiset_bound': (lambda cc: (cc['bounds'].__setitem__('layout_multiset_bound', 0), not verifier.verify_complexity_certificate(RS3.orig, RS3.parts, cc)[0])[1])(copy.deepcopy(cert_c)),
+        'tampered_layout_distinct_bound': (lambda cc: (cc['bounds'].__setitem__('layout_distinct_bound', 0), not verifier.verify_complexity_certificate(RS3.orig, RS3.parts, cc)[0])[1])(copy.deepcopy(cert_c)),
+        'tampered_reachable_pair_bound': (lambda cc: (cc['bounds'].__setitem__('reachable_pair_bound', 0), not verifier.verify_complexity_certificate(RS3.orig, RS3.parts, cc)[0])[1])(copy.deepcopy(cert_c)),
+        'tampered_analysis_step_bound': (lambda cc: (cc['bounds'].__setitem__('analysis_step_bound', 0), not verifier.verify_complexity_certificate(RS3.orig, RS3.parts, cc)[0])[1])(copy.deepcopy(cert_c)),
     }
     # Boundary package tamper.
     s = core.strict_boundary_instance()

@@ -170,48 +170,55 @@ def all_candidate_spec(R):
 
 
 def complexity_upper_bounds(ctx, profile):
-    """Exact worst-case deterministic search-space bounds for a fixed profile.
-    These are counts of enumerated objects, not a polynomial-time claim."""
-    RS = ctx.RS
-    k = RS.k
-    B = 1 << RS.R
+    """Corrected exact search-space upper bounds for the implemented solver.
+    The initial state is distinguished in local_family_options, so initial
+    candidate supports q_i bound the first factor; target DFS branching is
+    bounded by component state counts n_i (not candidate count C_i)."""
+    RS = ctx.RS; k = RS.k; B = 1 << RS.R
     C = [len(ctx.cands[i]) for i in range(k)]
-    fam_multiset = []
-    fam_distinct = []
-    target_choices = []
+    qinit = [len(ctx.init_indices[i]) for i in range(k)]
+    fam_multiset = []; fam_distinct = []
+    target_choices = []; dfs_depth = 0; dfs_leaves = 1
     for i in range(k):
-        n = int(profile[i])
-        fam_multiset.append(comb(C[i] + n - 1, n))
-        fam_distinct.append(comb(C[i], n) if n <= C[i] else 0)
-        ai = len([a for a in range(RS.A) if i in RS.parts[a]])
-        target_choices.append(C[i] ** (n * ai))
-    layouts_multiset = 1
-    layouts_distinct = 1
-    tchoices = 1
-    for v in fam_multiset:
-        layouts_multiset *= v
-    for v in fam_distinct:
-        layouts_distinct *= v
-    for v in target_choices:
-        tchoices *= v
+        n = int(profile[i]); c = C[i]; q = qinit[i]
+        if n == 1:
+            fm = 1 if c else 0
+            fd = 1 if c else 0
+        else:
+            fm = q * comb(c + n - 2, n - 1)
+            fd = q * comb(c - 1, n - 1) if c >= 1 else 0
+        fam_multiset.append(fm); fam_distinct.append(fd)
+        di = len([a for a in range(RS.A) if i in RS.parts[a]])
+        dfs_depth += n * di
+        target_choices.append(n ** (n * di))
+        dfs_leaves *= n ** (n * di)
+    layouts_multiset = 1; layouts_distinct = 1; tchoices = 1
+    for v in fam_multiset: layouts_multiset *= v
+    for v in fam_distinct: layouts_distinct *= v
+    for v in target_choices: tchoices *= v
     reachable_pairs_bound = RS.R
-    for n in profile:
-        reachable_pairs_bound *= int(n)
+    for n in profile: reachable_pairs_bound *= int(n)
+    # Number of nodes in a depth-D DFS tree with branching at most B:
+    dfs_nodes_bound = 1 if B <= 1 else (B ** (dfs_depth + 1) - 1) // (B - 1)
     return {
         'R': RS.R, 'k': k, 'A': RS.A, 'cutoff_per_component': B,
         'candidate_counts': C,
         'candidate_count_bound': B - 1,
         'candidate_bound_tight': all(c == B - 1 for c in C),
+        'initial_candidate_counts': qinit,
+        'initial_candidate_bound': 1 << max(RS.R - 1, 0),
         'profile_space_bound': B ** k,
         'local_family_multiset_bounds': fam_multiset,
         'local_family_distinct_bounds': fam_distinct,
         'layout_multiset_bound': layouts_multiset,
         'layout_distinct_bound': layouts_distinct,
         'target_choice_bound': tchoices,
+        'dfs_ready_key_depth_bound': dfs_depth,
+        'dfs_leaves_bound': dfs_leaves,
+        'dfs_nodes_bound': dfs_nodes_bound,
         'reachable_pair_bound': reachable_pairs_bound,
         'analysis_step_bound': RS.R * RS.A * k * (reachable_pairs_bound + 1),
     }
-
 
 def complexity_measurements():
     specs = [
@@ -252,6 +259,7 @@ def complexity_measurements():
                     row['frontier_max_state'] = maxst
                     row['cutoff_ratio'] = maxst / B
                     row['cutoff_slack'] = B - maxst
+                    row['frontier_max_equals_R'] = bool(maxst == RS.R)
                     row['profiles_checked'] = checked
                     row['dominated_skipped'] = skipped
                     row['pruning_ratio'] = skipped / (checked + skipped) if (checked + skipped) else 0.0
@@ -268,14 +276,15 @@ def complexity_measurements():
             'candidate_tightness': {'all_nonempty_subsets_R3': 7, 'all_nonempty_subsets_R4': 15,
                                     'verified': bool(tight_ok)},
             'parameterized_classification': {
-                'decision_membership': 'NEXP (witness profile/table length O(A*k*2^R); product closure O(R*k*2^(R*k)))',
-                'deterministic_worst_case': '2^{2^{O(R)} poly(k,A)} by enumerating profiles, multiset support families and target choices',
-                'fixed_R_A': 'FPT in k: profiles and local support families per component are constant for fixed R; product reachability O(2^{Rk})',
-                'fixed_profile_bounds': 'candidate supports <= 2^R-1; local families <= C(C_i+p_i-1,p_i); targets <= C_i^{sum_i p_i A_i}',
-                'lower_bound_construction': 'all_candidate_spec(R) attains C_i=2^R-1 for both components, so candidate bound is tight',
-                'cutoff_slack_caveat': '2^R cutoff is a proved upper bound but not observed tight on tested frontiers; chain family needs only linear L=R states, so no exponential cutoff-tightness claim.'
+                'decision_membership': 'NEXP for PROFILE_cutoff (witness local tables O(k*A*B*R) bits; product BFS 2^{O(R*k)}); view-tuple realization in PSPACE cap EXPTIME',
+                'deterministic_worst_case': '2^{O(A*k*R*2^R)} poly(R,A,k) for support-family enumeration; current space O(2^{2B+o(B)}kR + R B^k + A k B) bits with B=2^R',
+                'parameter_regimes': 'fixed k,A and R growing: NTIME(2^{O(R)}), solver 2^{O(R2^R)}; fixed R,A and k growing: verification 2^{O(k)}, solver 2^{O(k)}; fixed R,k and A growing: PROFILE_cutoff in NP, solver 2^{O(A)}',
+                'fixed_profile_bounds': 'C_i<=2^R-1; initial candidates q_i<=2^{R-1}; multiset families <= q_i*binom(C_i+n_i-2,n_i-1); distinct <= q_i*binom(C_i-1,n_i-1); DFS leaves <= prod n_i^{n_i d_i} <= 2^{A*k*R*2^R}',
+                'lower_bound_construction': 'all_candidate_spec(R) attains C_i=2^R-1; passive_distinct_spec attains 2^{Theta(2^R)} option order; chain L=R attains max coordinate R',
+                'complexity_class_lower_bound_caveat': 'No NP-hardness/ETH/NEXP-hardness reduction established; lower bounds are algorithmic/search-space bounds, not complexity-class separations.',
+                'cutoff_tightness': '2^R is the only proved cutoff; all computed frontier rows have max coordinate = R (ratio R/2^R); universal n_i<=R is open; no exponential cutoff-tightness claim.'
             },
-            'note': 'Search-space complexity classification and measurements only; no unconditional inherent problem lower bound or polynomial algorithm is claimed.'}
+            'note': 'Corrected search-space complexity classification and measurements only; no unconditional inherent problem lower bound, hardness reduction or polynomial algorithm is claimed.'}
 
 
 # ---------------------------------------------------------------------------
@@ -332,23 +341,22 @@ def strict_boundary_instance():
     supp = info0.get('supports')
     # Find duplicate comp1 states and target-support congruence violation.
     dup_states = []
-    for a in range(2):
-        groups = {}
-        for s in range(3):
-            X = frozenset(supp[1][s])
-            groups.setdefault(X, []).append(s)
-        for X, grp in groups.items():
-            if len(grp) > 1:
-                mism = []
-                for act in range(3):
-                    targs = {}
-                    for s in grp:
-                        t = N.local_trans(1, act, s)
-                        if t >= 0:
-                            targs[s] = sorted(supp[1][t])
-                    if len({str(v) for v in targs.values()}) > 1:
-                        mism.append({'action': act, 'targets_by_state': {str(k): v for k, v in targs.items()}})
-                dup_states.append({'support': sorted(X), 'states': grp, 'noncongruent_actions': mism})
+    groups = {}
+    for s in range(3):
+        X = frozenset(supp[1][s])
+        groups.setdefault(X, []).append(s)
+    for X, grp in groups.items():
+        if len(grp) > 1:
+            mism = []
+            for act in range(3):
+                targs = {}
+                for s in grp:
+                    t = N.local_trans(1, act, s)
+                    if t >= 0:
+                        targs[s] = sorted(supp[1][t])
+                if len({str(v) for v in targs.values()}) > 1:
+                    mism.append({'action': act, 'targets_by_state': {str(k): v for k, v in targs.items()}})
+            dup_states.append({'support': sorted(X), 'states': grp, 'noncongruent_actions': mism})
     # Canonical view-set replacement for comp1, keeping comp0 locals unchanged.
     X0, L = compute_local_sets(RS, 1)
     order = [X0] + [X for X in L if X != X0]

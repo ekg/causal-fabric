@@ -20,7 +20,7 @@ def test_round31_values_and_verifier():
  assert bd['strict_boundary_case']['original_profile']==[2,3] and bd['strict_boundary_case']['view_profile']==[2,2] and bd['strict_boundary_case']['congruent_hypothesis_fails'] and bd['strict_boundary_case']['other_budget_unchanged']
  assert bd['congruent_case']['original_profile']==[2,1] and bd['congruent_case']['quotient_profile']==[1,1]
  dd=bd['dead_state_divergence']; assert dd['frontiers_equal'] and len(dd['mismatches'])==1 and dd['mismatches'][0]['profile']==[2,2]
- cv=r['checks']['certificate_verifier']; assert cv['ok'] and cv['guard_ok'] and cv['complexity_ok'] and cv['boundary_ok'] and len(cv['rejections'])==11 and all(cv['rejections'].values())
+ cv=r['checks']['certificate_verifier']; assert cv['ok'] and cv['guard_ok'] and cv['complexity_ok'] and cv['boundary_ok'] and len(cv['rejections'])==16 and all(cv['rejections'].values())
  # independent verifier tamper recheck
  from experiments.round26_round31 import core, verifier
  from experiments.round26_round30.core import build_context

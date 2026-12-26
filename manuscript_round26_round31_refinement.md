@@ -96,55 +96,65 @@ jointly infeasible at their marginal minima; the visible-output spec
 product realization at `(2,1)`. An independent certificate verifier
 recomputes `m`, GC counts and product replay and rejects 11 tampered fields.
 
-## 2. Parameterized complexity classification and measurements
+## 2. Parameterized complexity classification and corrected bounds
 
-Let `B=2^R`, profile `p_i≤B`, and `C_i=|candidate_supports_mask(Q,i)|`.
+Let `B=2^R`, profile `p_i≤B`, candidate supports `C_i`, initial candidate
+supports `q_i` (candidate supports containing the initial closure X0_i), and
+`d_i` participating actions of component `i`.
 
-- **Theorem 3 (search-space classification and bounds).**
-  1. `C_i ≤ 2^R-1`, and this is tight: `all_candidate_spec(R)` (constant
-     outputs, all actions shared, unique nonzero masks 1..R, cyclic enabled
-     transitions) has `C_0=C_1=2^R-1` (verified `7` at `R=3`, `15` at `R=4`).
-  2. At profile `p`, multiset local support families `≤ binom(C_i+p_i-1,p_i)`
-     (distinct families `≤ binom(C_i,p_i)`), profile vectors within cutoff
-     `≤ (2^R)^k`, target-choice assignments `≤ ∏_i C_i^{p_i A_i}`, and
-     reachable joint pairs `≤ R ∏ p_i`.
-  3. A deterministic exhaustive solver thus runs within
-     `O( (2^R)^k · ∏_i binom(C_i+p_i-1,p_i) · ∏_i C_i^{p_i A_i} · R A k 2^{Rk})`
-     = `2^{2^{O(R)} poly(k,A)}` in the worst case.
-  4. A realizing local-table witness has size `O(k A 2^R)` entries (each
-     `O(R)` bits), and product verification takes `O(R A k 2^{Rk})`; hence
-     fixed-profile synthesis is in `NEXP`. For fixed `R,A` the deterministic
-     profile/family search is `FPT` in `k` with constant depending on `(R,A)`
-     (`O_R,A(2^{O(k)} poly(N))`); for fixed `R`, it is `FPT` in `(k,A)`.
-  5. Lower-bound scope: the `2^R-1` candidate count and `(2^R)^k` profile-space
-     cap are tight; no unconditional inherent NP-hardness or exponential
-     time lower bound is claimed beyond these exact search-space bounds and
-     explicit membership classification.
+**Theorem 3 (corrected search-space classification and bounds).**
+1. `C_i <= sum_v (2^{n_{i,v}}-1) <= 2^R-1`; the second bound is tight via
+   `all_candidate_spec(R)` (verified 7 at R=3, 15 at R=4), while `chain L=R`
+   gives 3,7,15,31 at R=2..5. Initial candidates satisfy
+   `q_i <= 2^{R-|X0_i|} <= 2^{R-1}` (tight on chain).
+2. Because the implemented solver distinguishes initial state 0:
+   at `n_i=1` there is at most one local option; for `n_i>=2`,
+   multiset options `<= q_i * binom(C_i+n_i-2,n_i-1)` and distinct options
+   `<= q_i * binom(C_i-1,n_i-1)` (a passive-driver construction attains
+   `2^{Theta(2^R)}` option order). The profile box has `B^k=2^{Rk}` vectors.
+3. For a fixed layout, target-choice DFS has ready-key depth
+   `D=sum_i n_i d_i <= A k B`; each key has at most `n_i` targets, so leaves
+   `<= prod_i n_i^{n_i d_i} <= B^D <= 2^{A k R 2^R}`, nodes
+   `<= (B^{D+1}-1)/(B-1)`. One analysis BFS visits at most `R prod_i n_i <=
+   R B^k` pairs with `O(R A k prod_i n_i)` work. Thus
+   `T_profile(n) <= [prod_i m_i(n_i)] * O((B^{D+1}/(B-1)) * R A k prod_i n_i)`
+   and whole synthesis `<= 2^{O(A k R 2^R)} poly(R,A,k)`; current
+   option-list memory is `O(2^{2B+o(B)} k R + R B^k + A k B)` bits.
+4. `PROFILE_cutoff(Q,n)` is in `NEXP` (witness local tables `O(k A B R)` bits;
+   product BFS `2^{O(Rk)}`), while `REALIZE(Q)` via view-tuple BFS is in
+   `PSPACE` capped by `EXPTIME`. Parameter regimes: fixed `k,A` with `R`
+   growing gives `NTIME(2^{O(R)})` and solver `2^{O(R2^R)}`; fixed `R,A` with
+   `k` growing gives verification/solver `2^{O(k)}`; fixed `R,k` with `A`
+   growing gives `PROFILE_cutoff in NP` and solver `2^{O(A)}`. These are
+   parameter/search-space classifications; **no NP-hardness/ETH/NEXP-hardness
+   reduction is established**, and the lower constructions are algorithmic/
+   search-space order bounds, not complexity-class separations.
 
-This is a parameterized/search-space classification rather than an
-unconditional complexity-class separation: `NEXP` upper membership, exact
-enumeration counts, tight candidate-support lower construction, and `FPT`
-regimes are proved; an all-parameter polynomial algorithm or a matching
-unconditional lower bound remains open.
+**Cutoff and adversarial measurements.** Every computed frontier row has
+maximum coordinate equal to `R` (so `max/2^R = R/2^R`: 0.5 at R=2, 0.375 at
+R=3), and `chain L=R` attains coordinate R, so no universal cutoff below R is
+observed and `n_i<=R` is a candidate tight bound, but it is **not proved**;
+`2^R` remains the proved safe bound and is exponentially loose on canonical
+view-set constructions (R=4 has canonical views (8,4) with minimal profile
+[1,4]). Independent measurements: chain R=4,(3,3) exhausts 128,881 layouts /
+1,237,918 DFS nodes (~16.1s); passive-driver R=5,n=8 170,544 layouts /
+1,534,896 DFS nodes (~35.5s); DFS-heavy profile (3,4) 1,424 layouts /
+1,378,330 DFS nodes (~39.1s); six-event R=12 B=4096 has known [6,6] while
+profile (1,11) has combinatorial option upper bound `2*binom(35,10)=
+367,158,792`. These measurements show search-size/pruning/cutoff variation,
+not universal efficiency or lower-bound claims.
 
-**Measured instances.** Committed results record candidate counts, marginal
-option products, frontier pruning ratios and cutoff ratios:
+Measured committed rows:
 
 | instance | R | C | m | frontier | cutoff ratio | pruning ratio |
 |---|---:|---|---|---|---:|---:|
 | chain L2 k2 | 2 | [3,3] | [1,1] | [[1,2],[2,1]] | 0.5 | 0.0 |
 | chain L3 k2 | 3 | [7,7] | [1,1] | [[1,3],[3,1]] | 0.375 | 0.4 |
-| seed51 | 3 | [4,7] | [2,1] | [[2,3],[3,1]] | 0.375 | 0.7209 |
-| seed8 | 2 | [3,2] | [1,1] | [[2,1]] | 0.5 | 0.6154 |
-| pure guard | 3 | [4,4] | [2,2] | [[2,3],[3,2]] | 0.375 | 0.5814 |
+| seed51 | 3 | [4,7] | [2,1] | [[2,3],[3,1]] | 0.375 | 0.72093 |
+| seed8 | 2 | [3,2] | [1,1] | [[2,1]] | 0.5 | 0.61538 |
+| pure guard | 3 | [4,4] | [2,2] | [[2,3],[3,2]] | 0.375 | 0.58140 |
 | all-candidate R3 | 3 | [7,7] | [1,1] | [[1,3],[3,1]] | 0.375 | 0.4 |
-| all-candidate R4 | 4 | [15,15] | [1,1] | not computed (cap) | — | — |
-
-Notice that the `2^R` cutoff is a proved safe bound but is far from tight on
-these instances (ratio ≤0.5; the chain family needs only linear `L=R` states).
-The all-candidate R4 case verifies tight candidate count 15 while omitting a
-bounded frontier sweep to keep runtime bounded. These are finite measurements,
-not efficiency claims.
+| all-candidate R4 | 4 | [15,15] | [1,1] | omitted from bounded frontier sweep (candidate tightness measured) | — | — |
 
 ## 3. Exact duplicate-elimination boundary and dead-state divergence
 

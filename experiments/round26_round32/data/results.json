@@ -3,13 +3,19 @@
     "certificate_verifier": {
       "all_rejected": true,
       "ok": true,
-      "rejection_count": 20,
+      "rejection_count": 30,
       "rejections": {
+        "cutoff_A": true,
+        "cutoff_R": true,
         "cutoff_candidate_counts": true,
         "cutoff_cutoff_attained": true,
         "cutoff_cutoff_per_component": true,
+        "cutoff_cutoff_tightness_established": true,
+        "cutoff_distinct_network": true,
         "cutoff_distinct_profile": true,
         "cutoff_distinct_reachable": true,
+        "cutoff_dominated_by_distinct": true,
+        "cutoff_multiset_network": true,
         "cutoff_multiset_profile": true,
         "cutoff_multiset_reachable_count": true,
         "cutoff_n_le_R_refuted_distinct": true,
@@ -18,9 +24,13 @@
         "k2_gc_pairs": true,
         "k2_joint": true,
         "k2_m": true,
+        "k2_marginal": true,
         "k2_marginal_option_counts": true,
+        "k2_non_singleton_intersections": true,
         "k2_order_ok": true,
         "k2_pair_count": true,
+        "k2_reason": true,
+        "k2_unreachable_compatible_pairs": true,
         "k3_full_feasible": true,
         "k3_pair_gc": true,
         "k3_positive": true,
@@ -35,8 +45,9 @@
           4,
           3
         ],
-        "cutoff_attained": true,
+        "cutoff_attained": false,
         "cutoff_per_component": 8,
+        "cutoff_tightness_established": false,
         "distinct_network": {
           "k": 2,
           "local_outputs": [
@@ -91,6 +102,7 @@
           1
         ],
         "distinct_reachable": 3,
+        "dominated_by_distinct": true,
         "multiset_network": {
           "k": 2,
           "local_outputs": [
@@ -159,11 +171,46 @@
           8,
           1
         ],
+        "multiset_profile_hits_2R": true,
         "multiset_reachable_count": 8,
         "n_le_R_refuted_distinct": false,
-        "n_le_R_refuted_multiset": true
+        "n_le_R_refuted_multiset": false
       },
-      "note": "2^R cutoff attained in multiset/local-state exact-support profile convention with 8 reachable local states (3 distinct support masks, duplicates allowed), refuting n_i<=R there; distinct-only profile (3,1) is feasible but does not exceed R on this witness (no distinct-only n_i>R found on tested domain).",
+      "complexity_gap": {
+        "candidate_count_lower_bound": {
+          "all_candidate_R3": [
+            7,
+            7
+          ],
+          "all_candidate_R4": [
+            15,
+            15
+          ],
+          "expected_2R_minus_1": true,
+          "note": "2^R-1 nonempty candidate supports are attained by all_candidate_spec; duplicate local supports are removable for local-family validity, so minimal state count is <= 2^R-1 and 2^R is not a tight minimal-profile bound.",
+          "verified": true
+        },
+        "cutoff_2R": {
+          "cutoff_tightness_established": false,
+          "distinct_profile_3_1_feasible": true,
+          "dominated_by_distinct": true,
+          "multiset_profile_8_1_feasible": true
+        },
+        "n_le_R": {
+          "R": 2,
+          "dominating_profile_2_1_feasible": true,
+          "feasible_distinct_profile_refuted": true,
+          "frontier_claim": false,
+          "network_verified": true,
+          "note": "Feasible distinct-only profile n_1=3 > R=2 refutes the universal feasible-profile n_i<=R bound; it is dominated by (2,1), so no Pareto frontier >R is claimed.",
+          "profile": [
+            2,
+            3
+          ]
+        },
+        "ok": true
+      },
+      "note": "The (8,1) multiset profile hits the 2^R box edge but is dominated by feasible distinct-only (3,1) (and (4,1),(5,1),(6,1)); cutoff tightness is RETRACTED. n_i<=R is refuted only on feasible distinct-only profiles by a separate R=2 (2,3) witness, not on the Pareto frontier.",
       "ok": true,
       "parameterized_scope": {
         "REALIZE_membership": "demoted to qualified prose (not a proved claim)",

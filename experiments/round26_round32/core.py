@@ -161,8 +161,71 @@ def cutoff_tightness_check():
             'distinct_profile': list(pd), 'distinct_feasible': okd,
             'distinct_network': wd['network'] if wd else None,
             'distinct_reachable': len(wd['reachable_joint']) if wd else 0,
-            'cutoff_attained': bool(okm and pm[0] == B),
-            'n_le_R_refuted_multiset': bool(okm and pm[0] > RS.R),
-            'n_le_R_refuted_distinct': bool(okd and pd[0] > RS.R),
+            'multiset_profile_hits_2R': bool(okm and pm[0] == B),
+            'cutoff_attained': False,
+            'cutoff_tightness_established': False,
+            'dominated_by_distinct': bool(okm and okd),
+            'n_le_R_refuted_multiset': False,
+            'n_le_R_refuted_distinct': False,
             'candidate_counts': [len(ctx.cands[i]) for i in range(2)],
-            'note': '2^R cutoff attained in multiset/local-state exact-support profile convention with 8 reachable local states (3 distinct support masks, duplicates allowed), refuting n_i<=R there; distinct-only profile (3,1) is feasible but does not exceed R on this witness (no distinct-only n_i>R found on tested domain).'}
+            'note': 'The (8,1) multiset profile hits the 2^R box edge but is dominated by feasible distinct-only (3,1) (and (4,1),(5,1),(6,1)); cutoff tightness is RETRACTED. n_i<=R is refuted only on feasible distinct-only profiles by a separate R=2 (2,3) witness, not on the Pareto frontier.'}
+
+# ---------------- corrected complexity-gap checks ----------------
+def n_gt_R_feasible_spec():
+    """R=2 spec with a distinct-only feasible profile (2,3), so n_1=3>R=2."""
+    S = spec_from_model(2, 2, 0, [[0, 1], [0, 0]],
+                        [((1, 0), 2), ((0, 0), 3)])
+    return from_availability_spec(2, (frozenset({0, 1}), frozenset({0, 1})), S)
+
+def complexity_gap_check():
+    """Re-evaluated cutoff/universal-bound checks after external audit.
+
+    - 2^R cutoff is *not* attained as a tight marginal/Pareto bound: duplicate
+      supports cannot be essential for local-family validity (dedup preserves
+      cover/initial/target obligations), so minimal distinct families have size
+      <= 2^R-1; all_candidate_spec attains 2^R-1 candidate supports.
+    - Universal n_i<=R is refuted on feasible distinct-only profiles by an
+      R=2 spec with profile (2,3) (n=3>2); this profile is dominated by (2,1),
+      so no Pareto-frontier >R claim is made.
+    - The R=3 (8,1) multiset witness is dominated by distinct (3,1), so it is
+      not a cutoff-tightness witness.
+    """
+    RSc = cutoff_tight_spec(); cc = build_context(RSc)
+    c_m = joint_profile_feasible(cc, (8, 1), distinct_only=False)
+    c_d = joint_profile_feasible(cc, (3, 1), distinct_only=True)
+    tight = True
+    cand_counts = {}
+    for R in (3, 4):
+        RS = c31.all_candidate_spec(R); ctx = build_context(RS)
+        cand_counts[str(R)] = [len(ctx.cands[0]), len(ctx.cands[1])]
+        tight = tight and all(len(ctx.cands[i]) == (1 << R) - 1 for i in range(2))
+    RSn = n_gt_R_feasible_spec(); cn = build_context(RSn)
+    n_gt = joint_profile_feasible(cn, (2, 1), distinct_only=True).get('feasible', False)
+    ndom = joint_profile_feasible(cn, (2, 3), distinct_only=True).get('feasible', False)
+    vr = v30.residual_from_spec(RSn.orig, RSn.parts)
+    jn = joint_profile_feasible(cn, (2, 3), distinct_only=True)
+    okn = bool(jn.get('feasible'))
+    net_ok = False
+    if okn:
+        net_ok = bool(v30.verify_network_realization(vr, jn['witness']['network'], expected_profile=[2, 3])[0])
+    return {
+        'ok': bool(c_m.get('feasible') and c_d.get('feasible') and tight and okn and n_gt and net_ok),
+        'cutoff_2R': {
+            'multiset_profile_8_1_feasible': bool(c_m.get('feasible')),
+            'distinct_profile_3_1_feasible': bool(c_d.get('feasible')),
+            'dominated_by_distinct': bool(c_m.get('feasible') and c_d.get('feasible')),
+            'cutoff_tightness_established': False,
+        },
+        'candidate_count_lower_bound': {
+            'all_candidate_R3': cand_counts['3'], 'all_candidate_R4': cand_counts['4'],
+            'expected_2R_minus_1': True, 'verified': bool(tight),
+            'note': '2^R-1 nonempty candidate supports are attained by all_candidate_spec; duplicate local supports are removable for local-family validity, so minimal state count is <= 2^R-1 and 2^R is not a tight minimal-profile bound.'
+        },
+        'n_le_R': {
+            'feasible_distinct_profile_refuted': bool(okn and 3 > RSn.R),
+            'R': RSn.R, 'profile': [2, 3], 'dominating_profile_2_1_feasible': bool(n_gt),
+            'network_verified': bool(net_ok),
+            'frontier_claim': False,
+            'note': 'Feasible distinct-only profile n_1=3 > R=2 refutes the universal feasible-profile n_i<=R bound; it is dominated by (2,1), so no Pareto frontier >R is claimed.'
+        },
+    }

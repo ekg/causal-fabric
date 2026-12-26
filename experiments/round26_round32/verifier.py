@@ -30,6 +30,8 @@ def verify_factorization_certificate(spec, parts, cert):
     m, opts = v31.independent_marginal_minima(RS)
     if m is None:
         return cert.get('marginal') is False, {'marginal': False}
+    if cert.get('marginal') is not True:
+        return False, {'error': 'marginal_flag_mismatch'}
     if cert.get('m') != m: return False, {'error': 'm_mismatch', 'expected': m, 'supplied': cert.get('m')}
     if cert.get('marginal_option_counts') != [len(o) for o in opts]:
         return False, {'error': 'option_counts_mismatch'}
@@ -52,8 +54,12 @@ def verify_factorization_certificate(spec, parts, cert):
     # must be nonnegative integers.
     if jf and gc > 0 and (cert.get('unreachable_compatible_pairs') != 0 or cert.get('non_singleton_intersections') != 0):
         return False, {'error': 'factorization_diagnostic_mismatch'}
-    if jf and gc == 0 and cert.get('sort' if False else 'reason') not in (None, 'joint_feasible_without_gc_family'):
-        return False, {'error': 'counterexample_reason_mismatch'}
+    reason = cert.get('reason')
+    if reason is not None:
+        if not (jf and gc == 0 and reason == 'joint_feasible_without_gc_family'):
+            return False, {'error': 'unexpected_reason', 'supplied': reason}
+    if jf and gc == 0 and reason is None:
+        return False, {'error': 'counterexample_reason_missing'}
     return True, {'m': m, 'gc_pairs': gc, 'joint': bool(jf), 'pair_count': pair_count,
                   'counterexample': bool(jf and gc == 0)}
 
@@ -99,8 +105,8 @@ def verify_cutoff_certificate(spec, parts, cert):
     if RS['R'] != cert.get('R') or RS['A'] != cert.get('A'):
         return False, {'error': 'dimension_mismatch'}
     if cert.get('cutoff_per_component') != B: return False, {'error': 'cutoff_mismatch', 'expected': B}
-    if B != 8 or cert.get('cutoff_attained') is not True:
-        return False, {'error': 'cutoff_not_attained'}
+    if B != 8 or cert.get('cutoff_attained') is not False or cert.get('cutoff_tightness_established') is not False or cert.get('dominated_by_distinct') is not True:
+        return False, {'error': 'cutoff_retraction_flags_mismatch'}
     pm = tuple(cert.get('multiset_profile', [])); pd = tuple(cert.get('distinct_profile', []))
     if pm != (8, 1) or pd != (3, 1): return False, {'error': 'profile_mismatch'}
     okm, im = v30.verify_network_realization(RS, cert.get('multiset_network'), expected_profile=list(pm))
@@ -109,8 +115,8 @@ def verify_cutoff_certificate(spec, parts, cert):
     if not okd: return False, {'error': 'distinct_network_failed', 'detail': idt}
     if cert.get('multiset_reachable_count') != 8: return False, {'error': 'reachable_count_mismatch'}
     if cert.get('distinct_reachable') != 3: return False, {'error': 'distinct_reachable_mismatch'}
-    if not (cert.get('n_le_R_refuted_multiset') and pm[0] > RS['R']): return False, {'error': 'multiset_n_refutation_mismatch'}
-    if cert.get('n_le_R_refuted_distinct') is not False: return False, {'error': 'distinct_n_refutation_mismatch'}
+    if cert.get('n_le_R_refuted_multiset') is not False or cert.get('n_le_R_refuted_distinct') is not False:
+        return False, {'error': 'n_refutation_retraction_mismatch'}
     if cert.get('candidate_counts') != [len(v30.independent_candidates(RS, i)) for i in range(2)]:
         return False, {'error': 'candidate_counts_mismatch'}
     return True, {'B': B, 'multiset_profile': list(pm), 'distinct_profile': list(pd), 'R': RS['R']}

@@ -1,6 +1,6 @@
 # Round 32 Audit Summary
 
 - Checker reconstructs and verifies results, checks, claims, Lean theorem map/statements, source/novelty ledger, manifest hashes and additive preservation.
-- 4/4 lane checks pass; 20/20 corrupted certificate fields rejected with explicit mismatch errors; worker harness reproduced.
+- 4/4 lane checks pass; 30/30 corrupted certificate fields rejected including all new fields; independent worker harness reproduced; certified counterexample and Lean CausalCounterexample.complete_separation verified.
 - Lean `CausalRound32Refinement.lean`: 3 theorem declarations, direct compile rc=0, standard axioms only (`gc_of_reachable_singletons`, `pairwise_projection_not_sufficient`, `cutoff_arithmetic_tight`).
-- Open/qualified scope: minimal-profile factorization printed proof is prose outside Lean; Lean formalizes the singleton-reachability reduction; binomial/BFS accounting and REALIZE membership explicitly demoted; distinct-only n_i>R remains untested/open; no hardness/asymptotic claim.
+- Corrected scope: Theorem 1 necessity REFUTED by certified counterexample (Lean CausalCounterexample.lean); Round31 sufficiency retained; complexity: cutoff-tightness retracted, dedup bound 2^R-1 and candidate tightness 7/15 verified, feasible-profile n_i>R refuted by R=2 (2,3) dominated profile, frontier claim open; binomial/BFS/REALIZE demoted; verifier corruption coverage 30/30.

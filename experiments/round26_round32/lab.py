@@ -80,18 +80,23 @@ def k3_witness_spec_orig():
 
 def cutoff_check():
     c = core.cutoff_tightness_check()
+    gap = core.complexity_gap_check()
     cert = {'R': c['R'], 'A': c['A'], 'cutoff_per_component': c['cutoff_per_component'],
             'multiset_profile': c['multiset_profile'], 'distinct_profile': c['distinct_profile'],
             'multiset_network': c['multiset_network'], 'distinct_network': c['distinct_network'],
             'multiset_reachable_count': c['multiset_reachable_count'],
-            'distinct_reachable': c['distinct_reachable'], 'cutoff_attained': c['cutoff_attained'],
+            'distinct_reachable': c['distinct_reachable'],
+            'multiset_profile_hits_2R': c['multiset_profile_hits_2R'],
+            'cutoff_attained': c['cutoff_attained'],
+            'cutoff_tightness_established': c['cutoff_tightness_established'],
+            'dominated_by_distinct': c['dominated_by_distinct'],
             'n_le_R_refuted_multiset': c['n_le_R_refuted_multiset'],
             'n_le_R_refuted_distinct': c['n_le_R_refuted_distinct'],
             'candidate_counts': c['candidate_counts']}
     RS = core.cutoff_tight_spec()
     okv, info = verifier.verify_cutoff_certificate(RS.orig, RS.parts, cert)
-    return {'ok': bool(c['ok'] and okv), 'spec': c['spec'], 'certificate': cert,
-            'verifier_detail': info, 'note': c['note'],
+    return {'ok': bool(c['ok'] and okv and gap.get('ok')), 'spec': c['spec'], 'certificate': cert,
+            'verifier_detail': info, 'note': c['note'], 'complexity_gap': gap,
             'parameterized_scope': {'REALIZE_membership': 'demoted to qualified prose (not a proved claim)',
                                     'binomial_BFS_accounting': 'demoted to qualified arithmetic prose; DFS leaf bound remains Lean-checked in Round31'}}
 
@@ -106,7 +111,9 @@ def certificate_verifier_check():
     rej = {}
     for key, val in [('m', [9, 9]), ('marginal_option_counts', [99]), ('pair_count', -1),
                      ('gc_pairs', -1), ('joint', not d['joint']), ('order_ok', not d['order_ok']),
-                     ('factorization_ok', not d['factorization_ok'])]:
+                     ('factorization_ok', not d['factorization_ok']),
+                     ('marginal', False), ('reason', 'garbage'),
+                     ('unreachable_compatible_pairs', 1), ('non_singleton_intersections', 1)]:
         bad = copy.deepcopy(cert2); bad[key] = val
         ok, _ = verifier.verify_factorization_certificate(RS2.orig, RS2.parts, bad)
         rej['k2_' + key] = bool(not ok)
@@ -133,9 +140,11 @@ def certificate_verifier_check():
     RSc = core.cutoff_tight_spec()
     for key, val in [('cutoff_per_component', 7), ('multiset_profile', [7, 1]),
                      ('distinct_profile', [2, 1]), ('multiset_reachable_count', 7),
-                     ('distinct_reachable', 2), ('cutoff_attained', False),
-                     ('n_le_R_refuted_multiset', False), ('n_le_R_refuted_distinct', True),
-                     ('candidate_counts', [99, 99])]:
+                     ('distinct_reachable', 2), ('cutoff_attained', True),
+                     ('cutoff_tightness_established', True), ('dominated_by_distinct', False),
+                     ('n_le_R_refuted_multiset', True), ('n_le_R_refuted_distinct', True),
+                     ('candidate_counts', [99, 99]), ('R', 2), ('A', 3),
+                     ('multiset_network', None), ('distinct_network', None)]:
         bad = copy.deepcopy(certc); bad[key] = val
         ok, _ = verifier.verify_cutoff_certificate(RSc.orig, RSc.parts, bad)
         rej['cutoff_' + key] = bool(not ok)

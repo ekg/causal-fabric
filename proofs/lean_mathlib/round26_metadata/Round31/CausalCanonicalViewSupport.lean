@@ -587,6 +587,107 @@ theorem singleConfiguration_mask_constant
   have h : q = q' := singleConfiguration_collapse reach ρ hcover hsingle q q'
   rw [h]
 
+/-- Conjunctive participation readiness for a two-component support family pair. -/
+def enabledPair (C : Ctx Bool R A) (X Y : Finset R) (a : A) : Prop :=
+  (C.part a false = true → ∃ q ∈ X, C.mask a q = true) ∧
+  (C.part a true = true → ∃ q ∈ Y, C.mask a q = true)
+
+/-- Data for the k=2 product construction: two finite support families,
+initial supports, per-action target functions, and the local validity/guard
+correlation hypotheses used in Round-31 Theorem 1. -/
+structure Fam2 (C : Ctx Bool R A) where
+  F0 : Finset (Finset R)
+  F1 : Finset (Finset R)
+  X0 : Finset R
+  X1 : Finset R
+  hX0 : X0 ∈ F0
+  hX1 : X1 ∈ F1
+  hq0_false : C.q0 ∈ X0
+  hq0_true : C.q0 ∈ X1
+  tau0 : Finset R → A → Finset R
+  tau1 : Finset R → A → Finset R
+  htau0 : ∀ X ∈ F0, ∀ a, tau0 X a ∈ F0
+  htau1 : ∀ X ∈ F1, ∀ a, tau1 X a ∈ F1
+  hstep0 : ∀ X ∈ F0, ∀ a q, q ∈ X → C.part a false = true →
+    C.mask a q = true → C.nxt a q ∈ tau0 X a
+  hstep1 : ∀ Y ∈ F1, ∀ a q, q ∈ Y → C.part a true = true →
+    C.mask a q = true → C.nxt a q ∈ tau1 Y a
+  hnon0 : ∀ X ∈ F0, ∀ a q, q ∈ X → C.part a false = false →
+    C.mask a q = true → C.nxt a q ∈ X
+  hnon1 : ∀ Y ∈ F1, ∀ a q, q ∈ Y → C.part a true = false →
+    C.mask a q = true → C.nxt a q ∈ Y
+  hgc : ∀ (a : A) (X : Finset R), X ∈ F0 → ∀ (Y : Finset R), Y ∈ F1 →
+    ∀ (q : R), q ∈ X → q ∈ Y →
+    (C.mask a q = true ↔ enabledPair C X Y a)
+
+/-- One deterministic product transition on support pairs (stuttering when
+some participant is not ready). -/
+noncomputable def nextPair (C : Ctx Bool R A) (F : Fam2 C)
+    (p : Finset R × Finset R) (a : A) : Finset R × Finset R :=
+  if enabledPair C p.1 p.2 a then
+    (if C.part a false = true then F.tau0 p.1 a else p.1,
+     if C.part a true = true then F.tau1 p.2 a else p.2)
+  else p
+
+/-- Run a word in the product support-pair machine. -/
+noncomputable def runPair (C : Ctx Bool R A) (F : Fam2 C) :
+    Finset R × Finset R → List A → Finset R × Finset R
+  | p, [] => p
+  | p, a :: l => runPair C F (nextPair C F p a) l
+
+/-- One deterministic product step preserves membership in both declared
+support families. -/
+lemma nextPair_mem (C : Ctx Bool R A) (F : Fam2 C) (p : Finset R × Finset R)
+    (h1 : p.1 ∈ F.F0) (h2 : p.2 ∈ F.F1) (a : A) :
+    (nextPair C F p a).1 ∈ F.F0 ∧ (nextPair C F p a).2 ∈ F.F1 := by
+  unfold nextPair
+  by_cases h : enabledPair C p.1 p.2 a
+  · simp only [h, if_true]
+    constructor
+    · by_cases hp : C.part a false = true
+      · simp [hp, F.htau0 p.1 h1 a]
+      · simp [hp, h1]
+    · by_cases hp : C.part a true = true
+      · simp [hp, F.htau1 p.2 h2 a]
+      · simp [hp, h2]
+  · simp [h, h1, h2]
+
+/-- Both components of every reachable product pair remain in their declared
+support families. -/
+lemma runPair_mem_from (C : Ctx Bool R A) (F : Fam2 C) :
+    ∀ (w : List A) (p : Finset R × Finset R), p.1 ∈ F.F0 → p.2 ∈ F.F1 →
+      (runPair C F p w).1 ∈ F.F0 ∧ (runPair C F p w).2 ∈ F.F1 := by
+  intro w
+  induction w with
+  | nil => intro p h1 h2; exact ⟨h1, h2⟩
+  | cons a w ih =>
+      intro p h1 h2
+      simp only [runPair]
+      exact ih (nextPair C F p a) (nextPair_mem C F p h1 h2 a).1
+        (nextPair_mem C F p h1 h2 a).2
+
+lemma runPair_mem (C : Ctx Bool R A) (F : Fam2 C) (w : List A) :
+    (runPair C F (F.X0, F.X1) w).1 ∈ F.F0 ∧
+      (runPair C F (F.X0, F.X1) w).2 ∈ F.F1 := by
+  exact runPair_mem_from C F w (F.X0, F.X1) F.hX0 F.hX1
+
+/-- **Round-31 guard-correlation/product mask theorem (Theorem 1 core).**
+If two local support families satisfy all-pair guard correlation, then along
+every reachable product support pair the specification's observable mask is
+exactly conjunctive participant readiness.  This is the load-bearing
+product-construction mask-equivalence step behind Theorem 1's sufficiency
+proof (the residual refinement/uniqueness step is handled separately in the
+exact decision criterion). -/
+theorem gc_product_mask_correct (C : Ctx Bool R A) (F : Fam2 C)
+    (w : List A) (a : A) (q : R)
+    (hq0 : q ∈ (runPair C F (F.X0, F.X1) w).1)
+    (hq1 : q ∈ (runPair C F (F.X0, F.X1) w).2) :
+    (C.mask a q = true ↔ enabledPair C
+      (runPair C F (F.X0, F.X1) w).1
+      (runPair C F (F.X0, F.X1) w).2 a) := by
+  have hmem := runPair_mem C F w
+  exact F.hgc a _ hmem.1 _ hmem.2 q hq0 hq1
+
 end CanonicalViewSupport
 end Round31
 end NecessaryOrganizationMathlib
@@ -600,3 +701,4 @@ end NecessaryOrganizationMathlib
 #print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.pareto_frontier_eq_of_dominated_subset
 #print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.candidate_support_card_bound
 #print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.singleConfiguration_mask_constant
+#print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.gc_product_mask_correct

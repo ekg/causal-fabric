@@ -604,6 +604,10 @@ structure Fam2 (C : Ctx Bool R A) where
   hX1 : X1 ∈ F1
   hq0_false : C.q0 ∈ X0
   hq0_true : C.q0 ∈ X1
+  out0 : Finset R → Bool
+  out1 : Finset R → Bool
+  hout0 : ∀ X ∈ F0, ∀ q ∈ X, out0 X = C.obs false q
+  hout1 : ∀ Y ∈ F1, ∀ q ∈ Y, out1 Y = C.obs true q
   tau0 : Finset R → A → Finset R
   tau1 : Finset R → A → Finset R
   htau0 : ∀ X ∈ F0, ∀ a, tau0 X a ∈ F0
@@ -688,6 +692,259 @@ theorem gc_product_mask_correct (C : Ctx Bool R A) (F : Fam2 C)
   have hmem := runPair_mem C F w
   exact F.hgc a _ hmem.1 _ hmem.2 q hq0 hq1
 
+/-- Availability trace equivalence of two residuals (both component outputs
+and every action mask along all finite words). -/
+def sameTrace (C : Ctx Bool R A) (q q' : R) : Prop :=
+  ∀ w : List A,
+    (C.obs false (C.run q w) = C.obs false (C.run q' w) ∧
+      C.obs true (C.run q w) = C.obs true (C.run q' w)) ∧
+    (∀ a : A, C.mask a (C.run q w) = C.mask a (C.run q' w))
+
+/-- One product step maps a residual in the support intersection into the
+target support intersection. -/
+lemma nextPair_residual_mem (C : Ctx Bool R A) (F : Fam2 C)
+    (p : Finset R × Finset R) (h1 : p.1 ∈ F.F0) (h2 : p.2 ∈ F.F1)
+    (a : A) (q : R) (hq1 : q ∈ p.1) (hq2 : q ∈ p.2) :
+    C.nxt a q ∈ (nextPair C F p a).1 ∧ C.nxt a q ∈ (nextPair C F p a).2 := by
+  have hgc := F.hgc a p.1 h1 p.2 h2 q hq1 hq2
+  by_cases hm : C.mask a q = true
+  · have hen : enabledPair C p.1 p.2 a := hgc.mp hm
+    unfold nextPair
+    simp only [hen, if_true]
+    constructor
+    · by_cases hp : C.part a false = true
+      · simp [hp, F.hstep0 p.1 h1 a q hq1 hp hm]
+      · have hf : C.part a false = false := by
+          cases h : C.part a false
+          · rfl
+          · exact False.elim (hp h)
+        simp [hp, F.hnon0 p.1 h1 a q hq1 hf hm]
+    · by_cases hp : C.part a true = true
+      · simp [hp, F.hstep1 p.2 h2 a q hq2 hp hm]
+      · have hf : C.part a true = false := by
+          cases h : C.part a true
+          · rfl
+          · exact False.elim (hp h)
+        simp [hp, F.hnon1 p.2 h2 a q hq2 hf hm]
+  · have hmf : C.mask a q = false := by
+      cases h : C.mask a q
+      · rfl
+      · exact False.elim (hm h)
+    have hnot : ¬ enabledPair C p.1 p.2 a := fun h => hm (hgc.mpr h)
+    have hst : C.nxt a q = q := C.stutter a q hmf
+    simp [nextPair, hnot, hst, hq1, hq2]
+
+/-- Running any word from a residual in the support intersection keeps the
+residual in the reachable pair intersection. -/
+lemma runPair_residual_mem_from (C : Ctx Bool R A) (F : Fam2 C) :
+    ∀ (w : List A) (p : Finset R × Finset R), p.1 ∈ F.F0 → p.2 ∈ F.F1 →
+      ∀ q : R, q ∈ p.1 → q ∈ p.2 →
+        C.run q w ∈ (runPair C F p w).1 ∧ C.run q w ∈ (runPair C F p w).2 := by
+  intro w
+  induction w with
+  | nil => intro p h1 h2 q hq1 hq2; exact ⟨hq1, hq2⟩
+  | cons a w ih =>
+      intro p h1 h2 q hq1 hq2
+      simp only [Ctx.run, runPair]
+      have hpm := nextPair_mem C F p h1 h2 a
+      have hres := nextPair_residual_mem C F p h1 h2 a q hq1 hq2
+      exact ih (nextPair C F p a) hpm.1 hpm.2 (C.nxt a q) hres.1 hres.2
+
+lemma runPair_residual_mem (C : Ctx Bool R A) (F : Fam2 C) (w : List A) :
+    C.run C.q0 w ∈ (runPair C F (F.X0, F.X1) w).1 ∧
+      C.run C.q0 w ∈ (runPair C F (F.X0, F.X1) w).2 := by
+  exact runPair_residual_mem_from C F w (F.X0, F.X1) F.hX0 F.hX1 C.q0
+    F.hq0_false F.hq0_true
+
+/-- Residuals co-occurring in a reachable pair have identical availability
+traces, using output constancy, all-pair GC and residual intersection closure. -/
+lemma sameTrace_from_pair (C : Ctx Bool R A) (F : Fam2 C)
+    (p : Finset R × Finset R) (h1 : p.1 ∈ F.F0) (h2 : p.2 ∈ F.F1) :
+    ∀ q q', q ∈ p.1 → q ∈ p.2 → q' ∈ p.1 → q' ∈ p.2 → sameTrace C q q' := by
+  intro q q' hq1 hq2 hq1' hq2' w
+  induction w generalizing p q q' with
+  | nil =>
+      constructor
+      · constructor
+        · exact (F.hout0 p.1 h1 q hq1).symm.trans (F.hout0 p.1 h1 q' hq1')
+        · exact (F.hout1 p.2 h2 q hq2).symm.trans (F.hout1 p.2 h2 q' hq2')
+      · intro a
+        have h1gc := F.hgc a p.1 h1 p.2 h2 q hq1 hq2
+        have h2gc := F.hgc a p.1 h1 p.2 h2 q' hq1' hq2'
+        cases hm : C.mask a q <;> cases hm' : C.mask a q' <;> simp_all
+  | cons a w ih =>
+      have h1gc := F.hgc a p.1 h1 p.2 h2 q hq1 hq2
+      have h2gc := F.hgc a p.1 h1 p.2 h2 q' hq1' hq2'
+      by_cases hm : C.mask a q = true
+      · have hen : enabledPair C p.1 p.2 a := h1gc.mp hm
+        have hm' : C.mask a q' = true := h2gc.mpr hen
+        have hpm := nextPair_mem C F p h1 h2 a
+        have hr := nextPair_residual_mem C F p h1 h2 a q hq1 hq2
+        have hr' := nextPair_residual_mem C F p h1 h2 a q' hq1' hq2'
+        exact ih (nextPair C F p a) hpm.1 hpm.2 (C.nxt a q) (C.nxt a q')
+          hr.1 hr.2 hr'.1 hr'.2
+      · have hmf : C.mask a q = false := by
+          cases h : C.mask a q
+          · rfl
+          · exact False.elim (hm h)
+        have hnot : ¬ enabledPair C p.1 p.2 a := fun h => hm (h1gc.mpr h)
+        have hm' : C.mask a q' = false := by
+          have hnt : ¬ C.mask a q' = true := fun h => hnot (h2gc.mp h)
+          cases h : C.mask a q'
+          · rfl
+          · exact False.elim (hnt h)
+        have hst : C.nxt a q = q := C.stutter a q hmf
+        have hst' : C.nxt a q' = q' := C.stutter a q' hm'
+        have hpq : nextPair C F p a = p := by simp [nextPair, hnot]
+        simpa [Ctx.run, hst, hst', hpq] using ih p h1 h2 q q' hq1 hq2 hq1' hq2'
+
+/-- If the residual quotient is observable/minimal (distinct residuals have
+distinct availability traces), every reachable product support-pair
+intersection is a singleton. -/
+lemma gc_product_intersection_singleton (C : Ctx Bool R A) (F : Fam2 C)
+    (hsep : ∀ q q', sameTrace C q q' → q = q') (w : List A) :
+    ∀ q q', q ∈ (runPair C F (F.X0, F.X1) w).1 →
+      q ∈ (runPair C F (F.X0, F.X1) w).2 →
+      q' ∈ (runPair C F (F.X0, F.X1) w).1 →
+      q' ∈ (runPair C F (F.X0, F.X1) w).2 → q = q' := by
+  intro q q' hq1 hq2 hq1' hq2'
+  have hpm := runPair_mem C F w
+  exact hsep q q' (sameTrace_from_pair C F _ hpm.1 hpm.2 q q' hq1 hq2 hq1' hq2')
+
+/-- Append composition for product runs. -/
+theorem runPair_append (C : Ctx Bool R A) (F : Fam2 C) :
+    ∀ (p : Finset R × Finset R) (w l : List A),
+      runPair C F p (w ++ l) = runPair C F (runPair C F p w) l := by
+  intro p w
+  induction w generalizing p with
+  | nil => intro l; simp [runPair]
+  | cons a w ih =>
+      intro l
+      simp [runPair, ih]
+
+noncomputable def productRho (C : Ctx Bool R A) (F : Fam2 C)
+    (p : Finset R × Finset R) : R :=
+  if h : ∃ q : R, q ∈ p.1 ∧ q ∈ p.2 then Classical.choose h else C.q0
+
+lemma productRho_mem (C : Ctx Bool R A) (F : Fam2 C)
+    (p : Finset R × Finset R) (hex : ∃ q : R, q ∈ p.1 ∧ q ∈ p.2) :
+    productRho C F p ∈ p.1 ∧ productRho C F p ∈ p.2 := by
+  unfold productRho
+  rw [dif_pos hex]
+  exact Classical.choose_spec hex
+
+lemma productRho_eq_of_mem (C : Ctx Bool R A) (F : Fam2 C)
+    (hsep : ∀ q q', sameTrace C q q' → q = q')
+    (p : Finset R × Finset R) (h1 : p.1 ∈ F.F0) (h2 : p.2 ∈ F.F1)
+    (hex : ∃ q : R, q ∈ p.1 ∧ q ∈ p.2) (q : R)
+    (hq1 : q ∈ p.1) (hq2 : q ∈ p.2) : productRho C F p = q := by
+  have hch := productRho_mem C F p hex
+  exact hsep _ _ (sameTrace_from_pair C F p h1 h2
+    (productRho C F p) q hch.1 hch.2 hq1 hq2)
+
+/-- **Round-31 full product realization theorem (Theorem 1 sufficiency).**
+Under observable residual quotient and the two-family local validity/GC
+hypotheses, the deterministic product support machine has a well-defined
+refinement map `rho` from reachable support pairs to residual classes, satisfying
+initialization, component-output equality, exact mask/refusal correlation and
+action commutation with `C`.  This formalizes the full product-realization
+content of Theorem 1 sufficiency. -/
+theorem gc_product_realization (C : Ctx Bool R A) (F : Fam2 C)
+    (hsep : ∀ q q', sameTrace C q q' → q = q') :
+    ∃ rho : Finset R × Finset R → R,
+      rho (F.X0, F.X1) = C.q0 ∧
+      (∀ w, rho (runPair C F (F.X0, F.X1) w) = C.run C.q0 w) ∧
+      (∀ w, C.obs false (rho (runPair C F (F.X0, F.X1) w)) =
+          F.out0 (runPair C F (F.X0, F.X1) w).1 ∧
+        C.obs true (rho (runPair C F (F.X0, F.X1) w)) =
+          F.out1 (runPair C F (F.X0, F.X1) w).2) ∧
+      (∀ w a, C.mask a (rho (runPair C F (F.X0, F.X1) w)) = true ↔
+          enabledPair C (runPair C F (F.X0, F.X1) w).1
+            (runPair C F (F.X0, F.X1) w).2 a) ∧
+      (∀ w a, rho (runPair C F (F.X0, F.X1) (w ++ [a])) =
+          C.nxt a (rho (runPair C F (F.X0, F.X1) w))) := by
+  refine ⟨productRho C F, ?_, ?_, ?_, ?_, ?_⟩
+  · -- initialization
+    have hex : ∃ q : R, q ∈ F.X0 ∧ q ∈ F.X1 := ⟨C.q0, F.hq0_false, F.hq0_true⟩
+    exact productRho_eq_of_mem C F hsep (F.X0, F.X1) F.hX0 F.hX1 hex C.q0
+      F.hq0_false F.hq0_true
+  · -- residual simulation
+    intro w
+    have hres := runPair_residual_mem C F w
+    have hpm := runPair_mem C F w
+    exact productRho_eq_of_mem C F hsep (runPair C F (F.X0, F.X1) w)
+      hpm.1 hpm.2 ⟨C.run C.q0 w, hres.1, hres.2⟩ (C.run C.q0 w) hres.1 hres.2
+  · -- output equality
+    intro w
+    have hres := runPair_residual_mem C F w
+    have hpm := runPair_mem C F w
+    have hrho : productRho C F (runPair C F (F.X0, F.X1) w) = C.run C.q0 w :=
+      productRho_eq_of_mem C F hsep (runPair C F (F.X0, F.X1) w)
+        hpm.1 hpm.2 ⟨C.run C.q0 w, hres.1, hres.2⟩ (C.run C.q0 w) hres.1 hres.2
+    constructor
+    · rw [hrho]
+      exact (F.hout0 _ hpm.1 _ hres.1).symm
+    · rw [hrho]
+      exact (F.hout1 _ hpm.2 _ hres.2).symm
+  · -- mask/refusal correlation
+    intro w a
+    have hpm := runPair_mem C F w
+    have hres := runPair_residual_mem C F w
+    have hrhoMem := productRho_mem C F (runPair C F (F.X0, F.X1) w)
+      ⟨C.run C.q0 w, hres.1, hres.2⟩
+    exact gc_product_mask_correct C F w a _ hrhoMem.1 hrhoMem.2
+  · -- action commutation
+    intro w a
+    have hpm := runPair_mem C F w
+    have hres := runPair_residual_mem C F w
+    have hrhoMem := productRho_mem C F (runPair C F (F.X0, F.X1) w)
+      ⟨C.run C.q0 w, hres.1, hres.2⟩
+    have hresStep := nextPair_residual_mem C F (runPair C F (F.X0, F.X1) w)
+      hpm.1 hpm.2 a (productRho C F (runPair C F (F.X0, F.X1) w))
+      hrhoMem.1 hrhoMem.2
+    have hpmStep := nextPair_mem C F (runPair C F (F.X0, F.X1) w) hpm.1 hpm.2 a
+    have hrunA : runPair C F (runPair C F (F.X0, F.X1) w) [a] =
+        nextPair C F (runPair C F (F.X0, F.X1) w) a := by simp [runPair]
+    rw [runPair_append, hrunA]
+    exact productRho_eq_of_mem C F hsep
+      (nextPair C F (runPair C F (F.X0, F.X1) w) a)
+      hpmStep.1 hpmStep.2 ⟨C.nxt a (productRho C F (runPair C F (F.X0, F.X1) w)),
+        hresStep.1, hresStep.2⟩
+      (C.nxt a (productRho C F (runPair C F (F.X0, F.X1) w)))
+      hresStep.1 hresStep.2
+
+/-- **Round-31 DFS leaf-bound theorem (Theorem 3 accounting core).** If each
+component has profile coordinate `p_i ≤ 2^R` and participating-action count
+`d_i ≤ A`, then the target-choice product leaf count
+`∏ p_i^(p_i*d_i)` is at most `2^(A*k*R*2^R)`.  This is a genuine general
+arithmetic bound for the exponential `2^R`-cutoff solver analysis, beyond the
+ambient `Finset R` cardinality identity. -/
+theorem dfs_leaf_bound (k A R : Nat) (p d : Fin k → Nat)
+    (hp : ∀ i, p i ≤ 2 ^ R) (hd : ∀ i, d i ≤ A) :
+    (Finset.univ.prod fun i : Fin k => p i ^ (p i * d i)) ≤
+      2 ^ (A * k * R * 2 ^ R) := by
+  have hfact : ∀ i : Fin k, p i ^ (p i * d i) ≤ 2 ^ (A * R * 2 ^ R) := by
+    intro i
+    calc
+      p i ^ (p i * d i) ≤ (2 ^ R) ^ (p i * d i) :=
+        Nat.pow_le_pow_left (hp i) _
+      _ ≤ (2 ^ R) ^ ((2 ^ R) * A) :=
+        Nat.pow_le_pow_right (by positivity) (by nlinarith [hp i, hd i])
+      _ = 2 ^ (R * ((2 ^ R) * A)) := by rw [← pow_mul]
+      _ = 2 ^ (A * R * 2 ^ R) := by
+        congr 1
+        ring
+  calc
+    (Finset.univ.prod fun i : Fin k => p i ^ (p i * d i))
+        ≤ (2 ^ (A * R * 2 ^ R)) ^ k := by
+      have hprod := Finset.prod_le_prod (s := Finset.univ)
+        (fun i _ => hfact i)
+      simpa using hprod
+    _ = 2 ^ (A * k * R * 2 ^ R) := by
+      rw [← pow_mul]
+      congr 1
+      ring
+
 end CanonicalViewSupport
 end Round31
 end NecessaryOrganizationMathlib
@@ -702,3 +959,5 @@ end NecessaryOrganizationMathlib
 #print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.candidate_support_card_bound
 #print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.singleConfiguration_mask_constant
 #print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.gc_product_mask_correct
+#print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.gc_product_realization
+#print axioms NecessaryOrganizationMathlib.Round31.CanonicalViewSupport.dfs_leaf_bound

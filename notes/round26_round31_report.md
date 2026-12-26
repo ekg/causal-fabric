@@ -28,10 +28,10 @@ Baseline: clean approved Round-30 commit
   4. `certificate_verifier`: valid guard/complexity/boundary certificates pass;
      16 tampered fields rejected.
 - **Lean** `proofs/lean_mathlib/round26_metadata/Round31/CausalCanonicalViewSupport.lean`:
-  53 theorem/lemma declarations proving canonical view-set exact support equals
+  63 theorem/lemma declarations proving canonical view-set exact support equals
   view set, injection/no duplicate supports, C3 nonvacuous instance and
-  single-configuration collapse corollaries; direct compile rc=0, no forbidden
-  tokens, standard axioms only; theorem map 53/53.
+  single-configuration collapse corollaries, full product realization theorem `gc_product_realization`, and DFS leaf bound `dfs_leaf_bound`; direct compile rc=0, no forbidden
+  tokens, standard axioms only; theorem map 63/63.
 - **Sources/novelty**: 19-record ledger (preserved inherited Round30 verified
   records plus new metadata-level complexity/asynchronous synthesis records
   with caveats), conservative novelty matrix, no priority claims.

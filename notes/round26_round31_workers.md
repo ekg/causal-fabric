@@ -9,7 +9,7 @@ Read-only independent workers on `lunaroute/deepseek-4.1-flash` (scratch under
   marginal-tested; 0 mismatches), plus random network/spec checks; all report
   official exhaustive GC = joint feasibility and support product construction.
 - **Boundary**: explored and verified strict/congruent examples and a worker-side Round28/Round30 divergence sweep; the committed claims use only the committed minimal witness and dominance proof, not uncommitted sweep counts.
-- **Lean**: designed and compiled `CausalCanonicalViewSupport.lean` (48
+- **Lean**: designed and compiled `CausalCanonicalViewSupport.lean` (63
   theorem/lemma declarations, standard axioms only, nonvacuous C3 instance).
 - **Sources**: DOIs/metadata for asynchronous synthesis and bicriterion/Pareto
   complexity prior art, with metadata-level caveats.

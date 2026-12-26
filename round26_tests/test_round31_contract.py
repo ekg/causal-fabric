@@ -35,5 +35,5 @@ def test_round31_values_and_verifier():
 def test_round31_checker():
  d=json.loads(_run(['tools/check_round26_round31.py','--json']).stdout)
  assert d['overall']=='PASS',d
- assert d['details']['lean_theorems']==53 and d['details']['lean_statement_checks']==13
+ assert d['details']['lean_theorems']==63 and d['details']['lean_statement_checks']==15
  assert d['details']['claims']==9 and d['details']['sources']==19

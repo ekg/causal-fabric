@@ -117,6 +117,19 @@ def certificate_verifier_check():
         bad = copy.deepcopy(cert2); bad[key] = val
         ok, _ = verifier.verify_factorization_certificate(RS2.orig, RS2.parts, bad)
         rej['k2_' + key] = bool(not ok)
+    # k2 counterexample-only diagnostic fields
+    from .counterexample import counterexample_spec
+    RSCe = counterexample_spec(); dce = core.factorization_diagnostics(RSCe)
+    cerce = {'marginal': True, 'm': dce['m'], 'marginal_option_counts': dce['marginal_option_counts'],
+             'pair_count': dce['pair_count'], 'gc_pairs': dce['gc_pairs'], 'joint': dce['joint'],
+             'order_ok': dce['order_ok'], 'factorization_ok': dce['factorization_ok'],
+             'reason': dce.get('reason'), 'compatible_pairs': dce.get('compatible_pairs'),
+             'non_singleton_intersections': dce.get('non_singleton_intersections')}
+    for key, val in [('compatible_pairs', 99), ('non_singleton_intersections', 99),
+                     ('reason', 'garbage'), ('reachable_pairs', 0)]:
+        bad = copy.deepcopy(cerce); bad[key] = val
+        ok, _ = verifier.verify_factorization_certificate(RSCe.orig, RSCe.parts, bad)
+        rej['k2ce_' + key] = bool(not ok)
     # k3 certificate
     k3 = core.k3_projection_check(); neg = k3['negative']; pos = k3['positive']
     cert3 = {'profile': neg['profile'], 'pair_gc': neg['pair_gc'], 'full_feasible': neg['full_feasible'],
@@ -127,6 +140,9 @@ def certificate_verifier_check():
         bad = copy.deepcopy(cert3); bad[key] = val
         ok, _ = verifier.verify_k3_certificate(k3_witness_spec_orig(), k3_witness_parts(), bad, RSpos.orig, RSpos.parts)
         rej['k3_' + key] = bool(not ok)
+    bad = copy.deepcopy(cert3); bad['pair_gc']['0,1']['witness']['support_masks'] = [[0,0],[0,0]]
+    ok, _ = verifier.verify_k3_certificate(k3_witness_spec_orig(), k3_witness_parts(), bad, RSpos.orig, RSpos.parts)
+    rej['k3_nested_pair_witness'] = bool(not ok)
     # cutoff certificate
     c = core.cutoff_tightness_check()
     certc = {'R': c['R'], 'A': c['A'], 'cutoff_per_component': c['cutoff_per_component'],

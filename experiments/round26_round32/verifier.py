@@ -60,6 +60,20 @@ def verify_factorization_certificate(spec, parts, cert):
             return False, {'error': 'unexpected_reason', 'supplied': reason}
     if jf and gc == 0 and reason is None:
         return False, {'error': 'counterexample_reason_missing'}
+    # If diagnostic counters are supplied, independently recompute the
+    # support-intersection counts from the independent witness layout.
+    if (jf and cert.get('compatible_pairs') is not None) or cert.get('non_singleton_intersections') is not None:
+        wl = jinfo.get('witness_layout')
+        if wl is None: return False, {'error': 'witness_layout_missing'}
+        sm0, sm1 = wl[0], wl[1]
+        compat = sum(1 for X in sm0 for Y in sm1 if (X & Y) != 0)
+        multi = sum(1 for X in sm0 for Y in sm1 if (X & Y).bit_count() > 1)
+        if cert.get('compatible_pairs') is not None and cert.get('compatible_pairs') != compat: return False, {'error': 'compatible_pairs_mismatch', 'expected': compat}
+        if cert.get('non_singleton_intersections') is not None and cert.get('non_singleton_intersections') != multi: return False, {'error': 'non_singleton_mismatch', 'expected': multi}
+        if cert.get('reachable_pairs') is not None:
+            rp = cert.get('reachable_pairs'); up = cert.get('unreachable_compatible_pairs', 0)
+            if not isinstance(rp, int) or not isinstance(up, int) or rp < 0 or up < 0 or rp + up != compat:
+                return False, {'error': 'reachable_unreachable_partition_mismatch', 'compatible_pairs': compat}
     return True, {'m': m, 'gc_pairs': gc, 'joint': bool(jf), 'pair_count': pair_count,
                   'counterexample': bool(jf and gc == 0)}
 

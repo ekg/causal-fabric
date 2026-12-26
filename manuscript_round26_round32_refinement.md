@@ -26,7 +26,7 @@ Round-32 cutoff-tightness claims are **retracted**: the R=3 multiset `(8,1)` rea
 
 ## 4. Verifier, certificates and worker harness
 
-Standalone verifier `tools/check_round26_round32_counterexample.py` writes `experiments/round26_round32/data/counterexample_certificate.json` (`ok=true`). Diagnostic early-return bug fixed and audited (`notes/round26_round32_diagnostic_audit.md`): joint-feasible/gc=0 now reports `factorization_ok=False`; factorization verifier accepts valid counterexample certificates; 30/30 corrupted fields rejected including every new k=2/k=3/cutoff field. Committed worker harness reproduces exhaustive R=2 counts (6012/3052/2760=2760/0 mismatches/0 violations), 80-case spot check (73=73, 0 mismatches), k=3 and cutoff witnesses.
+Standalone verifier `tools/check_round26_round32_counterexample.py` writes `experiments/round26_round32/data/counterexample_certificate.json` (`ok=true`). Diagnostic early-return bug fixed and audited (`notes/round26_round32_diagnostic_audit.md`): joint-feasible/gc=0 now reports `factorization_ok=False`; factorization verifier accepts valid counterexample certificates; 35/35 corrupted fields rejected including every new k=2/k=3/cutoff field. Committed worker harness reproduces exhaustive R=2 counts (6012/3052/2760=2760/0 mismatches/0 violations), 80-case spot check (73=73, 0 mismatches), k=3 and cutoff witnesses.
 
 ## 5. Provenance and next objective
 

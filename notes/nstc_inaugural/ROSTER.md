@@ -76,3 +76,12 @@ All historical wave-2 items are explicitly closed or retired for stage 2: partia
 | Independent adversarial audit | DeepSeek reviewer + rework note | `notes/nstc_inaugural/stage2/stage3/audit/{adversarial_review_stage3.md,rework_after_auditor_rejection.md}` | APPROVE; auditor-rejection rework addressed derived Lean, mixed-model memos, verifier 27/27 |
 
 Stage-3 lane is nested under the stage-2 allowed prefix to keep both earlier checkers passing without modifying approved artifacts. Stage-2 errata recorded additively in Stage-3 manuscript section 6 and `notes/nstc_inaugural/stage2/stage3/audit/stage2_errata.md`; approved Stage-2 data/Lean unchanged.
+
+## Stage 4 — deadline routing and metadata tradeoffs
+
+| Lane | Model / team | Deliverable | Status |
+|---|---|---|---|
+| Deadline/encoding exact lab | stage-4 synthesis | `experiments/nstc_inaugural/stage2/stage3/stage4/{core.py,verifier.py,run_all.py,data/results.json,check_stage4.py,test_stage4_contract.py}` | completed: 7 deadline executions/14 schedules; 19 encoding executions; VC 4/explicit 14/tie1 |
+| Stage-4 Lean | stage-4 formalization | `experiments/.../stage4/Stage4DistributedObservers.lean` | completed: general repair/schedule invariance/partial-delivery/cost tradeoff; rc0 standard axioms |
+| Mixed-model challenge/prior art | GLM-5.3 + Ergo | `notes/.../stage4/approaches/deadline_metadata_challenge_glm.md`, `prior_art/deadline_vectorclock_prior_art.md` | completed independent memos |
+| Independent audit | reviewer | `notes/.../stage4/audit/` | persisted before final commit |

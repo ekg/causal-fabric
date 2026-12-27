@@ -1,0 +1,3634 @@
+{
+  "approved_baseline": "b5d2fb4",
+  "deadline_slice": {
+    "all_executions_fully_checked": true,
+    "all_records_complete_at_wait": true,
+    "correctness_condition_equiv_all": true,
+    "execution_count": 7,
+    "executions": [
+      {
+        "all_schedules_checked": true,
+        "all_visible_a_origins": [
+          "1:0",
+          "1:1"
+        ],
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "condition_holds_at_b": true,
+        "condition_holds_at_wait": true,
+        "cover_origins": [
+          "1:1"
+        ],
+        "covers_delivered_at_b": true,
+        "covers_delivered_at_wait": true,
+        "deadline_event": 2,
+        "delivered_at_b_count": 2,
+        "delivered_at_wait_count": 2,
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": "b",
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": null,
+            "local": 3,
+            "proc": 0
+          },
+          {
+            "id": 4,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 5,
+            "label": "a",
+            "local": 1,
+            "proc": 1
+          }
+        ],
+        "kind": "stage4_deadline",
+        "m": 2,
+        "matches_reference_at_b": true,
+        "matches_reference_at_wait": true,
+        "message_edges": [
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 5,
+            "from_local": 1,
+            "from_proc": 1,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 3,
+            "to_local": 3,
+            "to_proc": 0
+          }
+        ],
+        "missing_visible_a_at_b": [],
+        "missing_visible_a_at_wait": [],
+        "monitor_records_at_b": {
+          "1:0": [],
+          "1:1": [
+            "1:0"
+          ]
+        },
+        "monitor_records_at_wait": {
+          "1:0": [],
+          "1:1": [
+            "1:0"
+          ]
+        },
+        "name": "late_dominated_chain_m2",
+        "note": "chain a0<a1<b; cover record a1 delivered before b, dominated a0 record late; repair at b should still be 1",
+        "payload_counts_per_record_edge": [
+          2,
+          1
+        ],
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "record_edges": [
+          {
+            "from": 5,
+            "from_local": 1,
+            "from_proc": 1,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 3,
+            "to_local": 3,
+            "to_proc": 0
+          }
+        ],
+        "record_payload_mode": "known",
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            5
+          ],
+          "language_words": [
+            "aab"
+          ],
+          "visible_a_count": 2,
+          "visible_causal_pairs": [
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "visible_event_count": 3,
+          "visible_event_ids": [
+            2,
+            4,
+            5
+          ]
+        },
+        "repair_at_b": 1,
+        "repair_at_wait": 1,
+        "schedule_count": 2,
+        "schedule_invariant": true,
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0,
+              3
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              "b",
+              null
+            ],
+            [
+              "a",
+              "a"
+            ]
+          ]
+        },
+        "wait_event": 3
+      },
+      {
+        "all_schedules_checked": true,
+        "all_visible_a_origins": [
+          "1:0",
+          "1:1",
+          "1:2"
+        ],
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ]
+        ],
+        "condition_holds_at_b": true,
+        "condition_holds_at_wait": true,
+        "cover_origins": [
+          "1:2"
+        ],
+        "covers_delivered_at_b": true,
+        "covers_delivered_at_wait": true,
+        "deadline_event": 1,
+        "delivered_at_b_count": 3,
+        "delivered_at_wait_count": 3,
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": "b",
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": null,
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 4,
+            "label": "a",
+            "local": 1,
+            "proc": 1
+          },
+          {
+            "id": 5,
+            "label": "a",
+            "local": 2,
+            "proc": 1
+          }
+        ],
+        "kind": "stage4_deadline",
+        "m": 3,
+        "matches_reference_at_b": true,
+        "matches_reference_at_wait": true,
+        "message_edges": [
+          {
+            "from": 5,
+            "from_local": 2,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          },
+          {
+            "from": 4,
+            "from_local": 1,
+            "from_proc": 1,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          }
+        ],
+        "missing_visible_a_at_b": [],
+        "missing_visible_a_at_wait": [],
+        "monitor_records_at_b": {
+          "1:0": [],
+          "1:1": [
+            "1:0"
+          ],
+          "1:2": [
+            "1:0",
+            "1:1"
+          ]
+        },
+        "monitor_records_at_wait": {
+          "1:0": [],
+          "1:1": [
+            "1:0"
+          ],
+          "1:2": [
+            "1:0",
+            "1:1"
+          ]
+        },
+        "name": "late_dominated_chain_m3",
+        "note": "chain a0<a1<a2<b; only a2 cover record before b; a2 record past contains a0,a1; repair should be 1",
+        "payload_counts_per_record_edge": [
+          3,
+          1,
+          2
+        ],
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "record_edges": [
+          {
+            "from": 5,
+            "from_local": 2,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          },
+          {
+            "from": 4,
+            "from_local": 1,
+            "from_proc": 1,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          }
+        ],
+        "record_payload_mode": "known",
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            5
+          ],
+          "language_words": [
+            "aaab"
+          ],
+          "visible_a_count": 3,
+          "visible_causal_pairs": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "visible_event_count": 4,
+          "visible_event_ids": [
+            1,
+            3,
+            4,
+            5
+          ]
+        },
+        "repair_at_b": 1,
+        "repair_at_wait": 1,
+        "schedule_count": 1,
+        "schedule_invariant": true,
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              2,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              0,
+              2
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              "b",
+              null
+            ],
+            [
+              "a",
+              "a",
+              "a"
+            ]
+          ]
+        },
+        "wait_event": 2
+      },
+      {
+        "all_schedules_checked": true,
+        "all_visible_a_origins": [
+          "1:0",
+          "2:0"
+        ],
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "condition_holds_at_b": true,
+        "condition_holds_at_wait": true,
+        "cover_origins": [
+          "2:0"
+        ],
+        "covers_delivered_at_b": true,
+        "covers_delivered_at_wait": true,
+        "deadline_event": 1,
+        "delivered_at_b_count": 1,
+        "delivered_at_wait_count": 2,
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": "b",
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": null,
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 4,
+            "label": "a",
+            "local": 0,
+            "proc": 2
+          }
+        ],
+        "kind": "stage4_deadline",
+        "m": 2,
+        "matches_reference_at_b": true,
+        "matches_reference_at_wait": true,
+        "message_edges": [
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 4,
+            "to_local": 0,
+            "to_proc": 2
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          }
+        ],
+        "missing_visible_a_at_b": [
+          "1:0"
+        ],
+        "missing_visible_a_at_wait": [],
+        "monitor_records_at_b": {
+          "2:0": [
+            "1:0"
+          ]
+        },
+        "monitor_records_at_wait": {
+          "1:0": [],
+          "2:0": [
+            "1:0"
+          ]
+        },
+        "name": "late_dominated_past_only_m2",
+        "note": "chain a0<a1<b; a1 cover record with past{a0} delivered before b; a0 record only arrives at post; dominated record missing at b tolerated, repair 1",
+        "payload_counts_per_record_edge": [
+          1,
+          1,
+          1
+        ],
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "record_edges": [
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 4,
+            "to_local": 0,
+            "to_proc": 2
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          }
+        ],
+        "record_payload_mode": "own",
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            4
+          ],
+          "language_words": [
+            "aab"
+          ],
+          "visible_a_count": 2,
+          "visible_causal_pairs": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "visible_event_count": 3,
+          "visible_event_ids": [
+            1,
+            3,
+            4
+          ]
+        },
+        "repair_at_b": 1,
+        "repair_at_wait": 1,
+        "schedule_count": 1,
+        "schedule_invariant": true,
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              2
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              "b",
+              null
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        },
+        "wait_event": 2
+      },
+      {
+        "all_schedules_checked": true,
+        "all_visible_a_origins": [
+          "1:0",
+          "2:0"
+        ],
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "condition_holds_at_b": false,
+        "condition_holds_at_wait": true,
+        "cover_origins": [
+          "1:0",
+          "2:0"
+        ],
+        "covers_delivered_at_b": false,
+        "covers_delivered_at_wait": true,
+        "deadline_event": 2,
+        "delivered_at_b_count": 1,
+        "delivered_at_wait_count": 2,
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": "b",
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": null,
+            "local": 3,
+            "proc": 0
+          },
+          {
+            "id": 4,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 5,
+            "label": "a",
+            "local": 0,
+            "proc": 2
+          }
+        ],
+        "kind": "stage4_deadline",
+        "m": 2,
+        "matches_reference_at_b": false,
+        "matches_reference_at_wait": true,
+        "message_edges": [
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          },
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 3,
+            "to_local": 3,
+            "to_proc": 0
+          }
+        ],
+        "missing_visible_a_at_b": [
+          "2:0"
+        ],
+        "missing_visible_a_at_wait": [],
+        "monitor_records_at_b": {
+          "1:0": []
+        },
+        "monitor_records_at_wait": {
+          "1:0": [],
+          "2:0": []
+        },
+        "name": "late_maximal_fork_m2",
+        "note": "fork a0,a1<b; cover a1 record delayed to post; at b only a0 record -> repair 1 vs reference 2; wait gives 2",
+        "payload_counts_per_record_edge": [
+          1,
+          1
+        ],
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "record_edges": [
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 3,
+            "to_local": 3,
+            "to_proc": 0
+          }
+        ],
+        "record_payload_mode": "known",
+        "reference": {
+          "capped_visible_predecessors": 2,
+          "cover_count": 2,
+          "cover_ids": [
+            4,
+            5
+          ],
+          "language_words": [
+            "aab"
+          ],
+          "visible_a_count": 2,
+          "visible_causal_pairs": [
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "visible_event_count": 3,
+          "visible_event_ids": [
+            2,
+            4,
+            5
+          ]
+        },
+        "repair_at_b": 1,
+        "repair_at_wait": 2,
+        "schedule_count": 3,
+        "schedule_invariant": true,
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              0,
+              3
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              "b",
+              null
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        },
+        "wait_event": 3
+      },
+      {
+        "all_schedules_checked": true,
+        "all_visible_a_origins": [
+          "1:0",
+          "2:0"
+        ],
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "condition_holds_at_b": false,
+        "condition_holds_at_wait": true,
+        "cover_origins": [
+          "1:0",
+          "2:0"
+        ],
+        "covers_delivered_at_b": false,
+        "covers_delivered_at_wait": true,
+        "deadline_event": 1,
+        "delivered_at_b_count": 0,
+        "delivered_at_wait_count": 2,
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": "b",
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": null,
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 4,
+            "label": "a",
+            "local": 0,
+            "proc": 2
+          }
+        ],
+        "kind": "stage4_deadline",
+        "m": 2,
+        "matches_reference_at_b": false,
+        "matches_reference_at_wait": true,
+        "message_edges": [
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          }
+        ],
+        "missing_visible_a_at_b": [
+          "1:0",
+          "2:0"
+        ],
+        "missing_visible_a_at_wait": [],
+        "monitor_records_at_b": {},
+        "monitor_records_at_wait": {
+          "1:0": [],
+          "2:0": []
+        },
+        "name": "late_both_fork_m2",
+        "note": "fork a0,a1<b; both records to post after b; at b empty ->0 vs2; wait sees both ->2",
+        "payload_counts_per_record_edge": [
+          1,
+          1
+        ],
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "record_edges": [
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          }
+        ],
+        "record_payload_mode": "known",
+        "reference": {
+          "capped_visible_predecessors": 2,
+          "cover_count": 2,
+          "cover_ids": [
+            3,
+            4
+          ],
+          "language_words": [
+            "aab"
+          ],
+          "visible_a_count": 2,
+          "visible_causal_pairs": [
+            [
+              3,
+              1
+            ],
+            [
+              4,
+              1
+            ]
+          ],
+          "visible_event_count": 3,
+          "visible_event_ids": [
+            1,
+            3,
+            4
+          ]
+        },
+        "repair_at_b": 0,
+        "repair_at_wait": 2,
+        "schedule_count": 2,
+        "schedule_invariant": true,
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              2
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              2
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              "b",
+              null
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        },
+        "wait_event": 2
+      },
+      {
+        "all_schedules_checked": true,
+        "all_visible_a_origins": [
+          "1:0"
+        ],
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ]
+        ],
+        "condition_holds_at_b": false,
+        "condition_holds_at_wait": true,
+        "cover_origins": [
+          "1:0"
+        ],
+        "covers_delivered_at_b": false,
+        "covers_delivered_at_wait": true,
+        "deadline_event": 1,
+        "delivered_at_b_count": 0,
+        "delivered_at_wait_count": 1,
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": "b",
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": null,
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 4,
+            "label": null,
+            "local": 0,
+            "proc": 2
+          },
+          {
+            "id": 5,
+            "label": null,
+            "local": 0,
+            "proc": 3
+          }
+        ],
+        "kind": "stage4_deadline",
+        "m": 1,
+        "matches_reference_at_b": false,
+        "matches_reference_at_wait": true,
+        "message_edges": [
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 4,
+            "to_local": 0,
+            "to_proc": 2
+          },
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 5,
+            "to_local": 0,
+            "to_proc": 3
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 3,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          }
+        ],
+        "missing_visible_a_at_b": [
+          "1:0"
+        ],
+        "missing_visible_a_at_wait": [],
+        "monitor_records_at_b": {},
+        "monitor_records_at_wait": {
+          "1:0": []
+        },
+        "name": "late_source_two_relays",
+        "note": "one visible a via two silent relays to b; record only arrives post; b outputs 0 vs reference 1; wait recovers 1",
+        "payload_counts_per_record_edge": [
+          1
+        ],
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "record_edges": [
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          }
+        ],
+        "record_payload_mode": "known",
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            3
+          ],
+          "language_words": [
+            "ab"
+          ],
+          "visible_a_count": 1,
+          "visible_causal_pairs": [
+            [
+              3,
+              1
+            ]
+          ],
+          "visible_event_count": 2,
+          "visible_event_ids": [
+            1,
+            3
+          ]
+        },
+        "repair_at_b": 0,
+        "repair_at_wait": 1,
+        "schedule_count": 2,
+        "schedule_invariant": true,
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              3,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              2
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              "b",
+              null
+            ],
+            [
+              "a"
+            ],
+            [
+              null
+            ],
+            [
+              null
+            ]
+          ]
+        },
+        "wait_event": 2
+      },
+      {
+        "all_schedules_checked": true,
+        "all_visible_a_origins": [
+          "1:0"
+        ],
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ]
+        ],
+        "condition_holds_at_b": true,
+        "condition_holds_at_wait": true,
+        "cover_origins": [
+          "1:0"
+        ],
+        "covers_delivered_at_b": true,
+        "covers_delivered_at_wait": true,
+        "deadline_event": 2,
+        "delivered_at_b_count": 1,
+        "delivered_at_wait_count": 1,
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": "b",
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 4,
+            "label": null,
+            "local": 0,
+            "proc": 2
+          },
+          {
+            "id": 5,
+            "label": null,
+            "local": 0,
+            "proc": 3
+          }
+        ],
+        "kind": "stage4_deadline",
+        "m": 1,
+        "matches_reference_at_b": true,
+        "matches_reference_at_wait": true,
+        "message_edges": [
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 4,
+            "to_local": 0,
+            "to_proc": 2
+          },
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 5,
+            "to_local": 0,
+            "to_proc": 3
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 3,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          }
+        ],
+        "missing_visible_a_at_b": [],
+        "missing_visible_a_at_wait": [],
+        "monitor_records_at_b": {
+          "1:0": []
+        },
+        "monitor_records_at_wait": {
+          "1:0": []
+        },
+        "name": "control_relays_all_before_b",
+        "note": "one visible a via two silent relays; both record routes arrive before b; dedup ->1 correct",
+        "payload_counts_per_record_edge": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "record_edges": [
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 4,
+            "to_local": 0,
+            "to_proc": 2
+          },
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 5,
+            "to_local": 0,
+            "to_proc": 3
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 3,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          }
+        ],
+        "record_payload_mode": "known",
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            3
+          ],
+          "language_words": [
+            "ab"
+          ],
+          "visible_a_count": 1,
+          "visible_causal_pairs": [
+            [
+              3,
+              2
+            ]
+          ],
+          "visible_event_count": 2,
+          "visible_event_ids": [
+            2,
+            3
+          ]
+        },
+        "repair_at_b": 1,
+        "repair_at_wait": 1,
+        "schedule_count": 3,
+        "schedule_invariant": true,
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              3,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              1
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              null
+            ],
+            [
+              null
+            ]
+          ]
+        },
+        "wait_event": 2
+      }
+    ],
+    "total_schedules_checked": 14
+  },
+  "encoding_comparison": {
+    "analytic_chain_fork": [
+      {
+        "chain": {
+          "P": 2,
+          "e_max": 2,
+          "n": 5,
+          "past_bits": 5,
+          "vc_bits": 4,
+          "vc_cheaper": true
+        },
+        "fork": {
+          "P": 3,
+          "e_max": 3,
+          "n": 5,
+          "past_bits": 5,
+          "vc_bits": 6,
+          "vc_cheaper": false
+        },
+        "m": 2
+      },
+      {
+        "chain": {
+          "P": 2,
+          "e_max": 3,
+          "n": 7,
+          "past_bits": 7,
+          "vc_bits": 4,
+          "vc_cheaper": true
+        },
+        "fork": {
+          "P": 4,
+          "e_max": 4,
+          "n": 7,
+          "past_bits": 7,
+          "vc_bits": 12,
+          "vc_cheaper": false
+        },
+        "m": 3
+      },
+      {
+        "chain": {
+          "P": 2,
+          "e_max": 4,
+          "n": 9,
+          "past_bits": 9,
+          "vc_bits": 6,
+          "vc_cheaper": true
+        },
+        "fork": {
+          "P": 5,
+          "e_max": 5,
+          "n": 9,
+          "past_bits": 9,
+          "vc_bits": 15,
+          "vc_cheaper": false
+        },
+        "m": 4
+      },
+      {
+        "chain": {
+          "P": 2,
+          "e_max": 5,
+          "n": 11,
+          "past_bits": 11,
+          "vc_bits": 6,
+          "vc_cheaper": true
+        },
+        "fork": {
+          "P": 6,
+          "e_max": 6,
+          "n": 11,
+          "past_bits": 11,
+          "vc_bits": 18,
+          "vc_cheaper": false
+        },
+        "m": 5
+      },
+      {
+        "chain": {
+          "P": 2,
+          "e_max": 6,
+          "n": 13,
+          "past_bits": 13,
+          "vc_bits": 6,
+          "vc_cheaper": true
+        },
+        "fork": {
+          "P": 7,
+          "e_max": 7,
+          "n": 13,
+          "past_bits": 13,
+          "vc_bits": 21,
+          "vc_cheaper": false
+        },
+        "m": 6
+      },
+      {
+        "chain": {
+          "P": 2,
+          "e_max": 7,
+          "n": 15,
+          "past_bits": 15,
+          "vc_bits": 6,
+          "vc_cheaper": true
+        },
+        "fork": {
+          "P": 8,
+          "e_max": 8,
+          "n": 15,
+          "past_bits": 15,
+          "vc_bits": 32,
+          "vc_cheaper": false
+        },
+        "m": 7
+      },
+      {
+        "chain": {
+          "P": 2,
+          "e_max": 8,
+          "n": 17,
+          "past_bits": 17,
+          "vc_bits": 8,
+          "vc_cheaper": true
+        },
+        "fork": {
+          "P": 9,
+          "e_max": 9,
+          "n": 17,
+          "past_bits": 17,
+          "vc_bits": 36,
+          "vc_cheaper": false
+        },
+        "m": 8
+      }
+    ],
+    "entries": [
+      {
+        "delta_formula_check": 3,
+        "delta_total_vc_minus_explicit": 3,
+        "event_count": 3,
+        "explicit_cheaper": true,
+        "explicit_pastset_total_bits": 38,
+        "max_events_per_process": 2,
+        "maximal_origins": [
+          "1:0"
+        ],
+        "metadata_delta_vc_minus_bitset": 1,
+        "monitor_unique_records": 1,
+        "name": "chain_m1",
+        "origin_id_bits": 3,
+        "past_bitset_bits": 3,
+        "payload_record_occurrences": 1,
+        "process_count": 2,
+        "record_storage_occurrences": 2,
+        "reference_capped": 1,
+        "relay_unique_records": 1,
+        "schedules": {
+          "all_checked": true,
+          "count": 1
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 4,
+        "vc_cheaper": false,
+        "vc_coordinate_bits": 2,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 1,
+        "vector_clock_total_bits": 41
+      },
+      {
+        "delta_formula_check": -7,
+        "delta_total_vc_minus_explicit": -7,
+        "event_count": 5,
+        "explicit_cheaper": false,
+        "explicit_pastset_total_bits": 86,
+        "max_events_per_process": 3,
+        "maximal_origins": [
+          "1:1"
+        ],
+        "metadata_delta_vc_minus_bitset": -1,
+        "monitor_unique_records": 2,
+        "name": "chain_m2",
+        "origin_id_bits": 3,
+        "past_bitset_bits": 5,
+        "payload_record_occurrences": 3,
+        "process_count": 2,
+        "record_storage_occurrences": 4,
+        "reference_capped": 1,
+        "relay_unique_records": 2,
+        "schedules": {
+          "all_checked": true,
+          "count": 2
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a",
+              "a"
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 4,
+        "vc_cheaper": true,
+        "vc_coordinate_bits": 2,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 1,
+        "vector_clock_total_bits": 79
+      },
+      {
+        "delta_formula_check": -12,
+        "delta_total_vc_minus_explicit": -12,
+        "event_count": 7,
+        "explicit_cheaper": false,
+        "explicit_pastset_total_bits": 173,
+        "max_events_per_process": 4,
+        "maximal_origins": [
+          "1:2"
+        ],
+        "metadata_delta_vc_minus_bitset": -1,
+        "monitor_unique_records": 3,
+        "name": "chain_m3",
+        "origin_id_bits": 4,
+        "past_bitset_bits": 7,
+        "payload_record_occurrences": 6,
+        "process_count": 2,
+        "record_storage_occurrences": 6,
+        "reference_capped": 1,
+        "relay_unique_records": 3,
+        "schedules": {
+          "all_checked": true,
+          "count": 5
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              0,
+              2
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a",
+              "a",
+              "a"
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 6,
+        "vc_cheaper": true,
+        "vc_coordinate_bits": 3,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 1,
+        "vector_clock_total_bits": 161
+      },
+      {
+        "delta_formula_check": -54,
+        "delta_total_vc_minus_explicit": -54,
+        "event_count": 9,
+        "explicit_cheaper": false,
+        "explicit_pastset_total_bits": 288,
+        "max_events_per_process": 5,
+        "maximal_origins": [
+          "1:3"
+        ],
+        "metadata_delta_vc_minus_bitset": -3,
+        "monitor_unique_records": 4,
+        "name": "chain_m4",
+        "origin_id_bits": 4,
+        "past_bitset_bits": 9,
+        "payload_record_occurrences": 10,
+        "process_count": 2,
+        "record_storage_occurrences": 8,
+        "reference_capped": 1,
+        "relay_unique_records": 4,
+        "schedules": {
+          "all_checked": true,
+          "count": 14
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              0,
+              2
+            ],
+            [
+              1,
+              3,
+              0,
+              3
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a",
+              "a",
+              "a",
+              "a"
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 6,
+        "vc_cheaper": true,
+        "vc_coordinate_bits": 3,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 1,
+        "vector_clock_total_bits": 234
+      },
+      {
+        "delta_formula_check": -125,
+        "delta_total_vc_minus_explicit": -125,
+        "event_count": 11,
+        "explicit_cheaper": false,
+        "explicit_pastset_total_bits": 439,
+        "max_events_per_process": 6,
+        "maximal_origins": [
+          "1:4"
+        ],
+        "metadata_delta_vc_minus_bitset": -5,
+        "monitor_unique_records": 5,
+        "name": "chain_m5",
+        "origin_id_bits": 4,
+        "past_bitset_bits": 11,
+        "payload_record_occurrences": 15,
+        "process_count": 2,
+        "record_storage_occurrences": 10,
+        "reference_capped": 1,
+        "relay_unique_records": 5,
+        "schedules": {
+          "all_checked": true,
+          "count": 42
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              0,
+              2
+            ],
+            [
+              1,
+              3,
+              0,
+              3
+            ],
+            [
+              1,
+              4,
+              0,
+              4
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a",
+              "a",
+              "a",
+              "a",
+              "a"
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 6,
+        "vc_cheaper": true,
+        "vc_coordinate_bits": 3,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 1,
+        "vector_clock_total_bits": 314
+      },
+      {
+        "delta_formula_check": 3,
+        "delta_total_vc_minus_explicit": 3,
+        "event_count": 3,
+        "explicit_cheaper": true,
+        "explicit_pastset_total_bits": 38,
+        "max_events_per_process": 2,
+        "maximal_origins": [
+          "1:0"
+        ],
+        "metadata_delta_vc_minus_bitset": 1,
+        "monitor_unique_records": 1,
+        "name": "fork_m1",
+        "origin_id_bits": 3,
+        "past_bitset_bits": 3,
+        "payload_record_occurrences": 1,
+        "process_count": 2,
+        "record_storage_occurrences": 2,
+        "reference_capped": 1,
+        "relay_unique_records": 1,
+        "schedules": {
+          "all_checked": true,
+          "count": 1
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 4,
+        "vc_cheaper": false,
+        "vc_coordinate_bits": 2,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 1,
+        "vector_clock_total_bits": 41
+      },
+      {
+        "delta_formula_check": 6,
+        "delta_total_vc_minus_explicit": 6,
+        "event_count": 5,
+        "explicit_cheaper": true,
+        "explicit_pastset_total_bits": 95,
+        "max_events_per_process": 3,
+        "maximal_origins": [
+          "1:0",
+          "2:0"
+        ],
+        "metadata_delta_vc_minus_bitset": 1,
+        "monitor_unique_records": 2,
+        "name": "fork_m2",
+        "origin_id_bits": 4,
+        "past_bitset_bits": 5,
+        "payload_record_occurrences": 2,
+        "process_count": 3,
+        "record_storage_occurrences": 4,
+        "reference_capped": 2,
+        "relay_unique_records": 2,
+        "schedules": {
+          "all_checked": true,
+          "count": 3
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 6,
+        "vc_cheaper": false,
+        "vc_coordinate_bits": 2,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 2,
+        "vector_clock_total_bits": 101
+      },
+      {
+        "delta_formula_check": 45,
+        "delta_total_vc_minus_explicit": 45,
+        "event_count": 7,
+        "explicit_cheaper": true,
+        "explicit_pastset_total_bits": 175,
+        "max_events_per_process": 4,
+        "maximal_origins": [
+          "1:0",
+          "2:0",
+          "3:0"
+        ],
+        "metadata_delta_vc_minus_bitset": 5,
+        "monitor_unique_records": 3,
+        "name": "fork_m3",
+        "origin_id_bits": 5,
+        "past_bitset_bits": 7,
+        "payload_record_occurrences": 3,
+        "process_count": 4,
+        "record_storage_occurrences": 6,
+        "reference_capped": 2,
+        "relay_unique_records": 3,
+        "schedules": {
+          "all_checked": true,
+          "count": 15
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              0,
+              2
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 12,
+        "vc_cheaper": false,
+        "vc_coordinate_bits": 3,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 2,
+        "vector_clock_total_bits": 220
+      },
+      {
+        "delta_formula_check": 72,
+        "delta_total_vc_minus_explicit": 72,
+        "event_count": 9,
+        "explicit_cheaper": true,
+        "explicit_pastset_total_bits": 283,
+        "max_events_per_process": 5,
+        "maximal_origins": [
+          "1:0",
+          "2:0",
+          "3:0",
+          "4:0"
+        ],
+        "metadata_delta_vc_minus_bitset": 6,
+        "monitor_unique_records": 4,
+        "name": "fork_m4",
+        "origin_id_bits": 6,
+        "past_bitset_bits": 9,
+        "payload_record_occurrences": 4,
+        "process_count": 5,
+        "record_storage_occurrences": 8,
+        "reference_capped": 2,
+        "relay_unique_records": 4,
+        "schedules": {
+          "all_checked": true,
+          "count": 105
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              0,
+              2
+            ],
+            [
+              4,
+              0,
+              0,
+              3
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 15,
+        "vc_cheaper": false,
+        "vc_coordinate_bits": 3,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 2,
+        "vector_clock_total_bits": 355
+      },
+      {
+        "delta_formula_check": 105,
+        "delta_total_vc_minus_explicit": 105,
+        "event_count": 11,
+        "explicit_cheaper": true,
+        "explicit_pastset_total_bits": 391,
+        "max_events_per_process": 6,
+        "maximal_origins": [
+          "1:0",
+          "2:0",
+          "3:0",
+          "4:0",
+          "5:0"
+        ],
+        "metadata_delta_vc_minus_bitset": 7,
+        "monitor_unique_records": 5,
+        "name": "fork_m5",
+        "origin_id_bits": 6,
+        "past_bitset_bits": 11,
+        "payload_record_occurrences": 5,
+        "process_count": 6,
+        "record_storage_occurrences": 10,
+        "reference_capped": 2,
+        "relay_unique_records": 5,
+        "schedules": {
+          "all_checked": true,
+          "count": 945
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              0,
+              2
+            ],
+            [
+              4,
+              0,
+              0,
+              3
+            ],
+            [
+              5,
+              0,
+              0,
+              4
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 18,
+        "vc_cheaper": false,
+        "vc_coordinate_bits": 3,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 2,
+        "vector_clock_total_bits": 496
+      },
+      {
+        "delta_formula_check": 75,
+        "delta_total_vc_minus_explicit": 75,
+        "event_count": 7,
+        "explicit_cheaper": true,
+        "explicit_pastset_total_bits": 253,
+        "max_events_per_process": 4,
+        "maximal_origins": [
+          "2:0",
+          "3:0"
+        ],
+        "metadata_delta_vc_minus_bitset": 5,
+        "monitor_unique_records": 3,
+        "name": "converging_branches_m3",
+        "origin_id_bits": 5,
+        "past_bitset_bits": 7,
+        "payload_record_occurrences": 7,
+        "process_count": 4,
+        "record_storage_occurrences": 8,
+        "reference_capped": 2,
+        "relay_unique_records": 5,
+        "schedules": {
+          "all_checked": true,
+          "count": 8
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              0,
+              2
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 12,
+        "vc_cheaper": false,
+        "vc_coordinate_bits": 3,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 2,
+        "vector_clock_total_bits": 328
+      },
+      {
+        "delta_formula_check": 60,
+        "delta_total_vc_minus_explicit": 60,
+        "event_count": 9,
+        "explicit_cheaper": true,
+        "explicit_pastset_total_bits": 372,
+        "max_events_per_process": 5,
+        "maximal_origins": [
+          "2:0",
+          "3:1"
+        ],
+        "metadata_delta_vc_minus_bitset": 3,
+        "monitor_unique_records": 4,
+        "name": "converging_branches_m4",
+        "origin_id_bits": 5,
+        "past_bitset_bits": 9,
+        "payload_record_occurrences": 10,
+        "process_count": 4,
+        "record_storage_occurrences": 10,
+        "reference_capped": 2,
+        "relay_unique_records": 6,
+        "schedules": {
+          "all_checked": true,
+          "count": 28
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              0,
+              2
+            ],
+            [
+              3,
+              1,
+              0,
+              3
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a",
+              "a"
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 12,
+        "vc_cheaper": false,
+        "vc_coordinate_bits": 3,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 2,
+        "vector_clock_total_bits": 432
+      },
+      {
+        "delta_formula_check": 25,
+        "delta_total_vc_minus_explicit": 25,
+        "event_count": 11,
+        "explicit_cheaper": true,
+        "explicit_pastset_total_bits": 506,
+        "max_events_per_process": 6,
+        "maximal_origins": [
+          "2:1",
+          "3:1"
+        ],
+        "metadata_delta_vc_minus_bitset": 1,
+        "monitor_unique_records": 5,
+        "name": "converging_branches_m5",
+        "origin_id_bits": 5,
+        "past_bitset_bits": 11,
+        "payload_record_occurrences": 13,
+        "process_count": 4,
+        "record_storage_occurrences": 12,
+        "reference_capped": 2,
+        "relay_unique_records": 7,
+        "schedules": {
+          "all_checked": true,
+          "count": 135
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              2
+            ],
+            [
+              3,
+              0,
+              0,
+              3
+            ],
+            [
+              3,
+              1,
+              0,
+              4
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a",
+              "a"
+            ],
+            [
+              "a",
+              "a"
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 12,
+        "vc_cheaper": false,
+        "vc_coordinate_bits": 3,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 2,
+        "vector_clock_total_bits": 531
+      },
+      {
+        "delta_formula_check": 0,
+        "delta_total_vc_minus_explicit": 0,
+        "event_count": 6,
+        "explicit_cheaper": false,
+        "explicit_pastset_total_bits": 151,
+        "max_events_per_process": 3,
+        "maximal_origins": [
+          "2:1"
+        ],
+        "metadata_delta_vc_minus_bitset": 0,
+        "monitor_unique_records": 2,
+        "name": "silent_chain_m2",
+        "origin_id_bits": 4,
+        "past_bitset_bits": 6,
+        "payload_record_occurrences": 5,
+        "process_count": 3,
+        "record_storage_occurrences": 5,
+        "reference_capped": 1,
+        "relay_unique_records": 3,
+        "schedules": {
+          "all_checked": true,
+          "count": 3
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              1
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ]
+          ]
+        },
+        "tie": true,
+        "vc_bits": 6,
+        "vc_cheaper": false,
+        "vc_coordinate_bits": 2,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 1,
+        "vector_clock_total_bits": 151
+      },
+      {
+        "delta_formula_check": 63,
+        "delta_total_vc_minus_explicit": 63,
+        "event_count": 9,
+        "explicit_cheaper": true,
+        "explicit_pastset_total_bits": 390,
+        "max_events_per_process": 4,
+        "maximal_origins": [
+          "3:1"
+        ],
+        "metadata_delta_vc_minus_bitset": 3,
+        "monitor_unique_records": 3,
+        "name": "silent_chain_m3",
+        "origin_id_bits": 5,
+        "past_bitset_bits": 9,
+        "payload_record_occurrences": 12,
+        "process_count": 4,
+        "record_storage_occurrences": 9,
+        "reference_capped": 1,
+        "relay_unique_records": 6,
+        "schedules": {
+          "all_checked": true,
+          "count": 12
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              3,
+              0
+            ],
+            [
+              3,
+              0,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              2
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 12,
+        "vc_cheaper": false,
+        "vc_coordinate_bits": 3,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 1,
+        "vector_clock_total_bits": 453
+      },
+      {
+        "delta_formula_check": 108,
+        "delta_total_vc_minus_explicit": 108,
+        "event_count": 12,
+        "explicit_cheaper": true,
+        "explicit_pastset_total_bits": 793,
+        "max_events_per_process": 5,
+        "maximal_origins": [
+          "4:1"
+        ],
+        "metadata_delta_vc_minus_bitset": 3,
+        "monitor_unique_records": 4,
+        "name": "silent_chain_m4",
+        "origin_id_bits": 6,
+        "past_bitset_bits": 12,
+        "payload_record_occurrences": 22,
+        "process_count": 5,
+        "record_storage_occurrences": 14,
+        "reference_capped": 1,
+        "relay_unique_records": 10,
+        "schedules": {
+          "all_checked": true,
+          "count": 55
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              3,
+              0
+            ],
+            [
+              3,
+              0,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              2
+            ],
+            [
+              3,
+              1,
+              4,
+              0
+            ],
+            [
+              4,
+              0,
+              4,
+              1
+            ],
+            [
+              4,
+              1,
+              0,
+              3
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 15,
+        "vc_cheaper": false,
+        "vc_coordinate_bits": 3,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 1,
+        "vector_clock_total_bits": 901
+      },
+      {
+        "delta_formula_check": 165,
+        "delta_total_vc_minus_explicit": 165,
+        "event_count": 15,
+        "explicit_cheaper": true,
+        "explicit_pastset_total_bits": 1351,
+        "max_events_per_process": 6,
+        "maximal_origins": [
+          "5:1"
+        ],
+        "metadata_delta_vc_minus_bitset": 3,
+        "monitor_unique_records": 5,
+        "name": "silent_chain_m5",
+        "origin_id_bits": 6,
+        "past_bitset_bits": 15,
+        "payload_record_occurrences": 35,
+        "process_count": 6,
+        "record_storage_occurrences": 20,
+        "reference_capped": 1,
+        "relay_unique_records": 15,
+        "schedules": {
+          "all_checked": true,
+          "count": 273
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              3,
+              0
+            ],
+            [
+              3,
+              0,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              2
+            ],
+            [
+              3,
+              1,
+              4,
+              0
+            ],
+            [
+              4,
+              0,
+              4,
+              1
+            ],
+            [
+              4,
+              1,
+              0,
+              3
+            ],
+            [
+              4,
+              1,
+              5,
+              0
+            ],
+            [
+              5,
+              0,
+              5,
+              1
+            ],
+            [
+              5,
+              1,
+              0,
+              4
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 18,
+        "vc_cheaper": false,
+        "vc_coordinate_bits": 3,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 1,
+        "vector_clock_total_bits": 1516
+      },
+      {
+        "delta_formula_check": 16,
+        "delta_total_vc_minus_explicit": 16,
+        "event_count": 6,
+        "explicit_cheaper": true,
+        "explicit_pastset_total_bits": 141,
+        "max_events_per_process": 3,
+        "maximal_origins": [
+          "1:0"
+        ],
+        "metadata_delta_vc_minus_bitset": 2,
+        "monitor_unique_records": 1,
+        "name": "single_source_two_silent_relays",
+        "origin_id_bits": 4,
+        "past_bitset_bits": 6,
+        "payload_record_occurrences": 4,
+        "process_count": 4,
+        "record_storage_occurrences": 4,
+        "reference_capped": 1,
+        "relay_unique_records": 3,
+        "schedules": {
+          "all_checked": true,
+          "count": 3
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              3,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              1
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              null
+            ],
+            [
+              null
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 8,
+        "vc_cheaper": false,
+        "vc_coordinate_bits": 2,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 1,
+        "vector_clock_total_bits": 157
+      },
+      {
+        "delta_formula_check": 22,
+        "delta_total_vc_minus_explicit": 22,
+        "event_count": 6,
+        "explicit_cheaper": true,
+        "explicit_pastset_total_bits": 171,
+        "max_events_per_process": 3,
+        "maximal_origins": [
+          "2:0"
+        ],
+        "metadata_delta_vc_minus_bitset": 2,
+        "monitor_unique_records": 2,
+        "name": "redundant_silent_path_2",
+        "origin_id_bits": 4,
+        "past_bitset_bits": 6,
+        "payload_record_occurrences": 5,
+        "process_count": 4,
+        "record_storage_occurrences": 6,
+        "reference_capped": 1,
+        "relay_unique_records": 4,
+        "schedules": {
+          "all_checked": true,
+          "count": 3
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              3,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              null
+            ]
+          ]
+        },
+        "tie": false,
+        "vc_bits": 8,
+        "vc_cheaper": false,
+        "vc_coordinate_bits": 2,
+        "vc_exact_causality": true,
+        "vc_repair_matches_reference": true,
+        "vc_repair_output": 1,
+        "vector_clock_total_bits": 193
+      }
+    ],
+    "scope": "Exact comparison of two declared exact metadata encodings (explicit n-bit past bitset vs P*ceil(log2(e_max+1))-bit vector clock) with identical routing/protocol resource conventions; per-coordinate/integer bit lower bounds within each encoding. No universal minimal-encoding theorem over arbitrary encodings/digests is claimed.",
+    "summary": {
+      "all_vc_exact_causality": true,
+      "all_vc_repair_correct": true,
+      "delta_formula_all_match": true,
+      "exact_total_difference_formula": "delta_total = (payload_occurrences + unique_monitor_records + relay_records) * (vc_bits - n_bitset); when positive VC costs more, when negative VC saves exactly that many bits",
+      "execution_count": 19,
+      "explicit_cheaper_count": 14,
+      "tie_count": 1,
+      "vc_cheaper_count": 4
+    }
+  },
+  "lab": "nstc_stage4_deadline_metadata",
+  "model": {
+    "correctness_condition": "for ancestor-complete past records and causal relation transitive/irreflexive with all visible a events below b, repair at a deadline is correct iff every visible cover of b has its record delivered by that deadline; missing dominated records are tolerated because each such origin appears in the past of a delivered maximal/cover record; a missing cover record undercounts at least that origin",
+    "cost_tradeoff_formula": "same routing/init/origin/length/readout conventions; explicit past bitset uses n bits/record metadata while vector clock uses P*ceil(log2(e_max+1)) bits; total difference = (payload_occ + monitor_unique_records + relay_records)*(vc_bits - n)",
+    "deadline_model": "finite async event graph (Stage-3 causality) plus declared subset record_edges carrying provenance records; deadline event b on monitor process; decision can be taken at b or deferred to final monitor wait event; late record messages may target post-deadline events; causal graph includes token/causal edges even without record payloads",
+    "vector_clock_encoding": "each visible a record carries origin process/local id plus P-coordinate vector clock vc[e][p]=max(local+1 over p-events equal to or causally preceding e); dominance x<y iff vc(x)<=vc(y) componentwise and x!=y; repair dedups origins, removes VC-dominated origins, caps at 2"
+  },
+  "ok": true,
+  "scope_and_limits": "Declared finite deadline slice and two exact metadata encodings; no global clock/oracle; wait policy in slice is post-deadline static event, not general termination detector; arbitrary digests/compression and fault/loss models open.",
+  "stage": 4,
+  "theoretical_results": {
+    "deadline_partial_delivery": "At deadline b, provenance repair is correct exactly when all cover records are delivered (under exact ancestor-complete pasts, transitive causal order, all visible a below b); dominated missing records are tolerated, missing cover records cause undercount. Waiting until all record routes deliver restores correctness in the finite slice but assumes a known wait/receipt frontier; general termination detection is scoped open.",
+    "metadata_tradeoff": "For identical protocols/routing, the exact total bit difference between vector-clock and explicit-past encodings is (payload_occ+storage_records)*(vc_bits-n). For chain_m (P=2, e_max=m) VC can be much cheaper; for fork_m (P=m+1, e_max=m+1) explicit bitset is cheaper; exact finite table and analytic family formula reported. Lower bounds are within each encoding; no universal compression/digest minimality claim."
+  }
+}

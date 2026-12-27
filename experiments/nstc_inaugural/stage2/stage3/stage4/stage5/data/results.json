@@ -1526,6 +1526,11 @@
       "P0#1",
       "P1#1"
     ],
+    "A_roster": [
+      "P0",
+      "P1",
+      "P2"
+    ],
     "B_delayed_records": [
       {
         "kind": "record",
@@ -1540,6 +1545,11 @@
     "B_reference_maximal_set": [
       "P2#1"
     ],
+    "B_roster": [
+      "P0",
+      "P1",
+      "P2"
+    ],
     "common_record_only_prefix": [
       {
         "kind": "record",
@@ -1552,11 +1562,12 @@
         "past": []
       }
     ],
-    "execution_A": "fork_two_complete",
+    "execution_A": "fork_two_with_empty_third",
     "execution_B": "fork_two_extend_p2",
     "fair_extension_exists": true,
     "full_causal_replay": "Under full causal replay the observer sees all events/causal order/record totals and can know the complete frontier directly; the prefix argument relies specifically on online arbitrary-delay record-only observation with no record totals/wait frontier/global graph.",
     "record_only_state_equal": true,
+    "same_known_roster": true,
     "theorem": "No deterministic record-only online observer satisfies safety (certified exact reference maximal set equal) and liveness (eventual certification on every fair delivery) without supplied totals/wait frontier/global graph: if it certifies at a finite record prefix of A (required eventually since no more records), same prefix state occurs in fair B before delayed P2#1, causing same output on different reference sets/capped answers; if it never certifies in A liveness fails. Full causal replay or supplied totals/frontier changes local information and breaks prefix indistinguishability."
   },
   "scope_and_limits": "Declared finite producer-chain/eligible-epoch family and exact schedule/prefix permutations; no universal optimality/encoding lower bound, no faults/loss/churn/multi-observer claims; closure report generation assumes faithful local epoch boundary; general termination under all fault models scoped open.",

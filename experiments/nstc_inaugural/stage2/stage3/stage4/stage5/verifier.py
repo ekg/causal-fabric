@@ -109,16 +109,40 @@ def verify_package(pkg):
         for k,val in pairs:
             if cl.get(k)!=val: errs.append('cost:'+n+':'+k)
     imp=pkg['record_only_impossibility']
-    A=refs['fork_two_complete']; B=refs['fork_two_extend_p2']
-    if not imp.get('record_only_state_equal'): errs.append('imp_state')
-    if imp.get('A_reference_maximal_set')!=A['valid']['reference'] or imp.get('B_reference_maximal_set')!=B['valid']['reference']: errs.append('imp_ref')
-    if imp.get('A_delivered_capped')!=A['valid']['capped'] or imp.get('B_delivered_capped')!=B['valid']['capped']: errs.append('imp_cap')
-    if not imp.get('fair_extension_exists'): errs.append('imp_extend')
-    if A['valid']['reference']==B['valid']['reference'] or A['valid']['capped']==B['valid']['capped']: errs.append('imp_diff')
-    if not imp.get('theorem') or not imp.get('full_causal_replay'): errs.append('imp_text')
+    ents_by={e['name']:e for e in ents}
+    if imp.get('execution_A')!='fork_two_with_empty_third' or imp.get('execution_B')!='fork_two_extend_p2': errs.append('imp_names')
+    A=refs.get(imp.get('execution_A','')); B=refs.get(imp.get('execution_B',''))
+    if A is None or B is None: errs.append('imp_missing')
+    else:
+        if ents_by[imp['execution_A']].get('roster')!=ents_by[imp['execution_B']].get('roster'): errs.append('imp_roster_diff')
+        if imp.get('same_known_roster') is not True or imp.get('A_roster')!=ents_by[imp['execution_A']].get('roster') or imp.get('B_roster')!=ents_by[imp['execution_B']].get('roster'): errs.append('imp_roster')
+        # independently rebuild record-only prefix states from raw record messages and same roster
+        pre=[m for m in ents_by[imp['execution_A']]['messages'] if m['kind']=='record']
+        if imp.get('common_record_only_prefix')!=pre: errs.append('imp_prefix')
+        def _rec_state(msgs):
+            st={}
+            for m in msgs:
+                if m['kind']=='record': st[m['origin']]=tuple(m['past'])
+            return st
+        stA=_rec_state(pre); stB=_rec_state([m for m in ents_by[imp['execution_B']]['messages'] if m['kind']=='record'][:len(pre)])
+        same=(ents_by[imp['execution_A']]['roster']==ents_by[imp['execution_B']]['roster'] and stA==stB)
+        if imp.get('record_only_state_equal')!=same or not same: errs.append('imp_state')
+        if imp.get('A_reference_maximal_set')!=A['valid']['reference'] or imp.get('B_reference_maximal_set')!=B['valid']['reference']: errs.append('imp_ref')
+        if imp.get('A_delivered_capped')!=A['valid']['capped'] or imp.get('B_delivered_capped')!=B['valid']['capped']: errs.append('imp_cap')
+        if not imp.get('fair_extension_exists'): errs.append('imp_extend')
+        if A['valid']['reference']==B['valid']['reference'] or A['valid']['capped']==B['valid']['capped']: errs.append('imp_diff')
+        if not imp.get('theorem') or not imp.get('full_causal_replay'): errs.append('imp_text')
     mask=pkg['capped_insufficiency']
     fm=refs['fork_three_capmask']['valid']
-    if mask.get('reference_exact')!=fm['reference'] or mask.get('exact_recovered')!=['P0#1','P1#1'] or mask.get('stop_condition_holds') is not False or mask.get('capped_equality_holds') is not True or mask.get('exact_equality_holds') is not False: errs.append('masking')
+    # independently simulate reported masking prefix raw messages
+    st={'r':{},'c':{}}
+    for m in mask.get('prefix_messages',[]):
+        if m.get('kind')=='record': st['r'][m.get('origin')]=tuple(m.get('past',[]))
+        elif m.get('kind')=='closure': st['c'][m.get('producer')]=m.get('final')
+        else: errs.append('mask_msg_kind')
+    md=_decide(st,ents_by['fork_three_capmask']['roster'])
+    if (mask.get('stop_condition_holds')!=md['cond'] or mask.get('reference_exact')!=fm['reference'] or mask.get('exact_recovered')!=(md['exact'] if md['exact'] is not None else sorted(f for f in (st['c'].values()) if f is not None and f in st['r'] and not any(f in ps for ps in st['r'].values()))) or mask.get('capped_equality_holds')!=((md['cap'] if md['stop'] else min(2,len([f for f in st['c'].values() if f is not None and f in st['r'] and not any(f in ps for ps in st['r'].values())])))==fm['capped']) or mask.get('exact_equality_holds')!=(sorted([f for f in st['c'].values() if f is not None and f in st['r'] and not any(f in ps for ps in st['r'].values())])==fm['reference'])):
+        errs.append('masking')
     sm=pkg['summary']
     exp_perm=sum(r['perms'] for r in refs.values()); exp_cf=sum(r['cfirst'] for r in refs.values())
     if sm.get('execution_count')!=10 or sm.get('permutations_checked')!=exp_perm or sm.get('all_fair_schedules_stop') is not True or sm.get('all_safety_clear') is not True or sm.get('all_stop_outputs_correct') is not True or sm.get('closure_before_data_total_schedules')!=exp_cf: errs.append('summary_stop')

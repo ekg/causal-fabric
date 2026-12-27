@@ -221,7 +221,7 @@ def build_results():
     exs=build_family(); entries=[evaluate_execution(ex) for ex in exs]
     by={e['name']:e for e in entries}
     # record-only impossibility prefix pair
-    A=by['fork_two_complete']; B=by['fork_two_extend_p2']
+    A=by['fork_two_with_empty_third']; B=by['fork_two_extend_p2']
     prefix_recs=[m for m in A['messages'] if m['kind']=='record']
     stA={'records':{},'reports':{}}; stB={'records':{},'reports':{}}
     for m in prefix_recs:
@@ -229,8 +229,9 @@ def build_results():
     pending=[m for m in B['messages'] if m['kind']=='record' and m not in prefix_recs]
     imp={
         'execution_A':A['name'],'execution_B':B['name'],
+        'A_roster':A['roster'],'B_roster':B['roster'],'same_known_roster':A['roster']==B['roster'],
         'common_record_only_prefix':prefix_recs,
-        'record_only_state_equal':stA['records']==stB['records'],
+        'record_only_state_equal':(A['roster']==B['roster'] and stA['records']==stB['records']),
         'A_reference_maximal_set':A['reference_maximal_set'],'A_delivered_capped':A['reference_capped'],
         'B_reference_maximal_set':B['reference_maximal_set'],'B_delivered_capped':B['reference_capped'],
         'B_delayed_records':pending,

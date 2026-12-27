@@ -65,6 +65,7 @@ def width_filter(RS, ctx, F0, F1, width, full_trace=False, viability_cache=None)
         return {'width': width, 'passed': False, 'reason': 'no_decision_space'}
     keys = ds['keys']; domains = ds['domains']; req = ds['required_cells']
     unused_slots = ds['unused_slots']
+    _, exercised_empty = df.compatible_overapprox(RS, F0, F1, domains, {})
     detail = {
         'width0_refined_passed': bool(base['passed']),
         'width0_reason': base.get('reason', 'ok' if base['passed'] else 'failed'),
@@ -75,6 +76,8 @@ def width_filter(RS, ctx, F0, F1, width, full_trace=False, viability_cache=None)
         'required_cells': [list(x) for x in sorted(req)],
         'decision_keys': [list(k) for k in keys],
         'domains': {str(list(k)): list(v) for k, v in domains.items()},
+        'exercised_decisions_empty': [list(k) for k in sorted(exercised_empty)],
+        'unused_decisions_empty': [list(k) for k in keys if k not in exercised_empty],
         'full_width': len(keys),
         'domain_product_size': 1,
     }

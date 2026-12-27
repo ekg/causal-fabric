@@ -34,7 +34,6 @@ DOCS = ['notes/round26_round32_round33_round34_round35_round36_round37_manuscrip
         'notes/round26_round32_round33_round34_round35_round36_round37_audit.md',
         'notes/round26_round32_round33_round34_round35_round36_round37_adversarial_worker.md',
         'notes/round26_round32_round33_round34_round35_round36_round37_adversarial_worker_final.md',
-        'notes/round26_round32_round33_round34_round35_round36_round37_adversarial_worker_final2.md',
         'notes/round26_round32_round33_round34_round35_round36_round37_quick_gate.txt',
         'notes/round26_round32_round33_round34_round35_round36_round37_claims_union.tsv',
         'notes/round26_round32_round33_round34_round35_round36_round37_theorem_map.tsv',
@@ -156,7 +155,7 @@ def check():
     paths = []
     for line in r.stdout.splitlines():
         parts = line.split('\t')
-        if len(parts) >= 2: paths.append(parts[-1])
+        if len(parts) >= 2: paths.extend(parts[1:])
     for p in paths + unt:
         if '__pycache__' in p or p.endswith('.pyc'): continue
         if not any(p.startswith(a) for a in ALLOWED): errs.append('disallowed_path:' + p)

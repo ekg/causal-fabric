@@ -111,6 +111,9 @@ def ind_width_generic(RS, ctx, F0, F1, width, full=False, vcache=None):
     S = {a for a in cand if vcache[a]['ok']}
     initial_bad = {a: vcache[a] for a in cand if not vcache[a]['ok']}
     init_set = set(S)
+    initial_survivors_by_size = dict(sorted(Counter(len(a) for a in S).items()))
+    eliminated_by_rounds_reason = Counter()
+    eliminated_by_rounds_size = Counter()
     iterations = []
     full_rounds = []
     while True:
@@ -136,6 +139,8 @@ def ind_width_generic(RS, ctx, F0, F1, width, full=False, vcache=None):
             break
         for a, (r, det) in removed.items():
             S.remove(a)
+            eliminated_by_rounds_reason[r] += 1
+            eliminated_by_rounds_size[len(a)] += 1
         iterations.append({
             'round': len(iterations) + 1,
             'eliminated_count': len(removed),
@@ -157,12 +162,16 @@ def ind_width_generic(RS, ctx, F0, F1, width, full=False, vcache=None):
         'candidate_count': len(cand),
         'candidate_by_size': dict(sorted(Counter(len(a) for a in cand).items())),
         'initial_viable_by_size': dict(sorted(Counter(len(a) for a in init_set).items())),
+        'initial_survivors_by_size': initial_survivors_by_size,
         'initial_nonviable_count': len(initial_bad),
         'initial_nonviable_by_size': dict(sorted(Counter(len(a) for a in initial_bad).items())),
         'initial_nonviable_by_reason': dict(sorted(Counter(v['reason'] for v in initial_bad.values()).items())),
         'iterations': iterations,
         'elimination_round_count': len(iterations),
         'fixed_point_checks': len(iterations) + 1,
+        'eliminated_by_rounds_reason': dict(sorted(eliminated_by_rounds_reason.items())),
+        'eliminated_by_rounds_size': dict(sorted(eliminated_by_rounds_size.items())),
+        'final_survivors_by_size': dict(sorted(Counter(len(a) for a in S).items())),
         'final_set': S,
         'final_survivor_count': len(S),
         'empty_survivor': () in S,
@@ -234,6 +243,7 @@ def independent_reference():
     wcounts = {'w0': 0, 'w1': 0, 'w2': 0}
     digest_rows = []
     eight_candidates = []
+    baseline_mismatches = []
     for row in layouts:
         ident = (row['spec_index'], tuple(row['profile']), tuple(row['layout_indices']),
                  tuple(row['F0']), tuple(row['F1']))
@@ -247,6 +257,8 @@ def independent_reference():
         for w, val in [('w0', w0), ('w1', w1), ('w2', w2)]:
             if val:
                 wcounts[w] += 1
+        if [w0, w1, w2] != [g['width']['w0'], g['width']['w1'], g['width']['w2']]:
+            baseline_mismatches.append([ident[0], list(ident[1]), list(ident[2])])
         digest_rows.append([row['spec_index'], row['profile'], row['layout_indices'],
                             row['F0'], row['F1'], w0, w1, w2])
         if w2 and g['ground_truth_class'] == 'unrestricted_only':
@@ -255,7 +267,7 @@ def independent_reference():
     digest = hashlib.sha256(json.dumps(digest_rows, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
     _REF_CACHE = {'cert': cert, 'specs': specs, 'layouts': layouts, 'gt': gt,
                   'rs_cache': rs_cache, 'wcounts': wcounts, 'digest': digest,
-                  'eight': eight_candidates}
+                  'eight': eight_candidates, 'baseline_mismatches': baseline_mismatches}
     return _REF_CACHE
 
 
@@ -418,6 +430,8 @@ def verify_package(pkg):
         errs.append('baseline_reproduction_counts')
     if br.get('outcome_digest') != ref['digest']:
         errs.append('baseline_digest')
+    if ref.get('baseline_mismatches') != []:
+        errs.append('independent_baseline_mismatches')
     if br.get('expected') != {'layouts': 1182, 'w0': 937, 'w1': 835, 'w2': 833}:
         errs.append('baseline_expected')
     # eight serial
@@ -479,6 +493,14 @@ def verify_package(pkg):
                 errs.append('survival_detail_domains:' + wkey)
             if _norm(cert.get('iterations')) != _norm(iw['iterations']):
                 errs.append('survival_iterations:' + wkey)
+            for fld in ('candidate_by_size', 'initial_viable_by_size', 'initial_survivors_by_size',
+                        'initial_nonviable_count', 'initial_nonviable_by_size', 'initial_nonviable_by_reason',
+                        'elimination_round_count', 'fixed_point_checks', 'eliminated_by_rounds_reason',
+                        'eliminated_by_rounds_size', 'final_survivors_by_size'):
+                if _norm(cert.get(fld)) != _norm(iw.get(fld)):
+                    errs.append('survival_field:' + wkey + ':' + fld)
+            if _norm(cert.get('full_elimination_rounds')) != _norm(iw['full_rounds']):
+                errs.append('survival_full_rounds:' + wkey)
             try:
                 cset = {ind_parse_alpha(a) for a in cert.get('final_surviving_assignments', [])}
             except Exception:
@@ -562,6 +584,14 @@ def verify_package(pkg):
             errs.append('full_width_network_hash')
         if rec.get('operational_exclusion_evidence') is not None:
             errs.append('full_width_exclusion_should_be_null')
+        if rec.get('decision_count') != len(space['keys']) or rec.get('full_width') != len(space['keys']) or rec.get('required_cell_count') != len(space['required_cells']):
+            errs.append('full_width_counts')
+        for b in ('required_cells_covered', 'allowed_values_in_domains', 'full_width_criterion_holds',
+                  'operational_network_verified', 'lossless_boxes_verified'):
+            if rec.get(b) is not True:
+                errs.append('full_width_flag:' + b)
+        if rec.get('reachable_configs') != len(info.get('state_to_q', [])):
+            errs.append('full_width_reachable')
     # benchmark sufficiency and absence
     bs = pkg.get('benchmark_sufficiency', {})
     if _norm(bs.get('width_survivors')) != _norm({'0': 937, '1': 835, '2': 833, '3': 833, '4': 825}):
@@ -605,7 +635,7 @@ def verify_tamper_set(pkg):
     add('remove_w3_final_survivor', lambda p: p['eight_serial']['layouts'][0]['preceding_survival_certificates']['width3']['final_surviving_assignments'].pop())
     add('add_invalid_w3_survivor', lambda p: p['eight_serial']['layouts'][0]['preceding_survival_certificates']['width3']['final_surviving_assignments'].append(
         [[[[9, 9, 9], 0]]]))
-    add('invalid_extension_domain', lambda p: p['eight_serial']['layouts'][0]['preceding_survival_certificates']['width3'].__setitem__('domains', {'bad': []}))
+    add('invalid_extension_domain', lambda p: p['eight_serial']['layouts'][0]['preceding_survival_certificates']['width3']['detail']['domains'].__setitem__('bad', []))
     add('rejection_tree_node_removed', lambda p: p['eight_serial']['layouts'][0]['rejection_trace_width4']['rejection_certificate']['nodes'].pop(
         next(iter(p['eight_serial']['layouts'][0]['rejection_trace_width4']['rejection_certificate']['nodes']))))
     add('rejection_tree_missing_cells', lambda p: next(n for n in p['eight_serial']['layouts'][0]['rejection_trace_width4']['rejection_certificate']['nodes'].values()

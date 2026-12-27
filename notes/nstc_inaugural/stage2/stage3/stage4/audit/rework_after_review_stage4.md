@@ -8,3 +8,5 @@ Reviewer `adversarial_review_stage4.md` (DeepSeek, read-only) returned BLOCK wit
 4. **P2-2 dead helper return removed:** `encoding_costs` no longer returns the always-false placeholder `vc_repair_matches_reference`; `encoding_campaign` sets the actual boolean from reference comparison. Verifier mutation set extended to 22/22 (added `capped_masked_count`, `uncapped_identity`) and checker/tests updated.
 
 Residual scope: general termination detection at b, arbitrary digest/compression lower bounds, and broad fault models remain explicitly open; Stage-3 findings/errata preserved.
+
+5. **Residual one-line manuscript formula fixed:** Stage-4 addendum `chain_m` VC formula corrected to `2*ceil log2(m+2)` (e_max=m+1) per `adversarial_review_stage4_final2.md`; manifest hash refreshed and checker rerun PASS. Historical BLOCK reviews preserved; all listed items now fixed.

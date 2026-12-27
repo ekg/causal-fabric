@@ -62,7 +62,7 @@ def check():
     rows=list(csv.DictReader((NOTES/'claims.tsv').open(encoding='utf-8'),delimiter='\t'))
     if len(rows)!=10 or [r['id'] for r in rows]!=[f'NSTC3-{i:02d}' for i in range(1,11)]: errs.append('claims_meta')
     if any(r.get('owner')!='stage3-observers' or r.get('stage')!='3' for r in rows): errs.append('claims_rows')
-    reqdocs=['manuscript_necessary_spacetime.md','notes/nstc_inaugural/ROSTER.md','notes/nstc_inaugural/stage2/stage3/STATUS.md','notes/nstc_inaugural/stage2/stage3/ASSUMPTIONS.md','notes/nstc_inaugural/stage2/stage3/report.md']
+    reqdocs=['manuscript_necessary_spacetime.md','notes/nstc_inaugural/ROSTER.md','notes/nstc_inaugural/stage2/stage3/STATUS.md','notes/nstc_inaugural/stage2/stage3/ASSUMPTIONS.md','notes/nstc_inaugural/stage2/stage3/report.md','notes/nstc_inaugural/stage2/stage3/audit/adversarial_review_stage3.md']
     for r in reqdocs:
         if not (ROOT/r).exists(): errs.append('missing:'+r)
     r=subprocess.run(['git','diff','--name-status',BASE,'--'],cwd=str(ROOT),capture_output=True,text=True)

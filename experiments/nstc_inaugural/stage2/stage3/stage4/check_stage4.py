@@ -24,9 +24,9 @@ def check():
     res=json.loads(rp.read_text())
     if res.get('ok') is not True or res.get('stage')!=4: errs.append('results_header')
     ds=res.get('deadline_slice',{})
-    if ds.get('execution_count')!=7 or ds.get('total_schedules_checked')!=14 or ds.get('correctness_condition_equiv_all') is not True or ds.get('all_records_complete_at_wait') is not True: errs.append('deadline_meta')
+    if ds.get('execution_count')!=8 or ds.get('total_schedules_checked')!=29 or ds.get('correctness_condition_equiv_all') is not True or ds.get('uncapped_identity_condition_equiv_all') is not True or ds.get('capped_equivalence_for_cover_count_le_2') is not True or ds.get('capped_equivalence_all_including_masked') is not False or ds.get('capped_masked_witness_count')!=1 or ds.get('all_records_complete_at_wait') is not True: errs.append('deadline_meta')
     names={e['name'] for e in ds.get('executions',[])}
-    if names!={'late_dominated_chain_m2','late_dominated_chain_m3','late_dominated_past_only_m2','late_maximal_fork_m2','late_both_fork_m2','late_source_two_relays','control_relays_all_before_b'}: errs.append('deadline_names')
+    if names!={'late_dominated_chain_m2','late_dominated_chain_m3','late_dominated_past_only_m2','late_maximal_fork_m2','late_both_fork_m2','late_source_two_relays','control_relays_all_before_b','late_fork_m3_one_cover_missing'}: errs.append('deadline_names')
     enc=res.get('encoding_comparison',{}); sm=enc.get('summary',{})
     if sm.get('execution_count')!=19 or sm.get('all_vc_exact_causality') is not True or sm.get('all_vc_repair_correct') is not True or sm.get('vc_cheaper_count')!=4 or sm.get('explicit_cheaper_count')!=14 or sm.get('tie_count')!=1 or sm.get('delta_formula_all_match') is not True: errs.append('enc_summary')
     try:
@@ -35,7 +35,7 @@ def check():
         ok,info=verifier.verify_package(res)
         if not ok: errs.append('verifier:'+','.join(info.get('errors',[])))
         tam=verifier.verify_tamper_set(res)
-        if not (tam.get('all_rejected') and tam.get('count')==20): errs.append('tamper')
+        if not (tam.get('all_rejected') and tam.get('count')==22): errs.append('tamper')
     except Exception as e: errs.append('verifier_err:'+str(e))
     if not LEAN.exists(): errs.append('lean_missing')
     else:
@@ -54,7 +54,7 @@ def check():
     rows=list(csv.DictReader((NOTES/'claims.tsv').open(encoding='utf-8'),delimiter='\t'))
     if len(rows)!=10 or [r['id'] for r in rows]!=[f'NSTC4-{i:02d}' for i in range(1,11)]: errs.append('claims_meta')
     if any(r.get('owner')!='stage4-observers' or r.get('stage')!='4' for r in rows): errs.append('claims_rows')
-    for r in ['manuscript_necessary_spacetime.md','notes/nstc_inaugural/ROSTER.md','notes/nstc_inaugural/stage2/stage3/stage4/STATUS.md','notes/nstc_inaugural/stage2/stage3/stage4/ASSUMPTIONS.md','notes/nstc_inaugural/stage2/stage3/stage4/report.md']:
+    for r in ['manuscript_necessary_spacetime.md','notes/nstc_inaugural/ROSTER.md','notes/nstc_inaugural/stage2/stage3/stage4/STATUS.md','notes/nstc_inaugural/stage2/stage3/stage4/ASSUMPTIONS.md','notes/nstc_inaugural/stage2/stage3/stage4/report.md','notes/nstc_inaugural/stage2/stage3/stage4/audit/adversarial_review_stage4.md','notes/nstc_inaugural/stage2/stage3/stage4/audit/rework_after_review_stage4.md']:
         if not (ROOT/r).exists(): errs.append('missing:'+r)
     r=subprocess.run(['git','diff','--name-status',BASE,'--'],cwd=str(ROOT),capture_output=True,text=True)
     unt=subprocess.run(['git','ls-files','--others','--exclude-standard'],cwd=str(ROOT),capture_output=True,text=True).stdout.splitlines()
@@ -66,7 +66,7 @@ def check():
         if not any(p.startswith(a) or p==a for a in ALLOWED): errs.append('disallowed_path:'+p)
     root_claims=subprocess.run(['git','show',BASE+':claims.tsv'],cwd=str(ROOT),capture_output=True).stdout
     if root_claims!=(ROOT/'claims.tsv').read_bytes(): errs.append('root_claims_changed')
-    det.update({'executions':7,'schedules':14,'enc_executions':19,'claims':len(rows),'diff_paths':len(paths)})
+    det.update({'executions':8,'schedules':29,'enc_executions':19,'claims':len(rows),'diff_paths':len(paths)})
     return {'overall':'PASS' if not errs else 'FAIL','errors':errs,'details':det}
 if __name__=='__main__':
     ap=argparse.ArgumentParser(); ap.add_argument('--json',action='store_true'); a=ap.parse_args(); d=check()

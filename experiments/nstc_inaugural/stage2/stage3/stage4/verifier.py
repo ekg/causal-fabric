@@ -142,10 +142,10 @@ def verify_package(pkg):
     errs=[]; refs=independent_reference(pkg)
     if pkg.get('ok') is not True or pkg.get('stage')!=4: errs.append('header')
     ds=pkg['deadline_slice']; ents=ds['executions']
-    if ds.get('execution_count')!=len(ents) or len(ents)!=7: errs.append('deadline_count')
+    if ds.get('execution_count')!=len(ents) or len(ents)!=8: errs.append('deadline_count')
     if ds.get('total_schedules_checked')!=sum(refs[e['name']]['sched_count'] for e in ents): errs.append('deadline_schedules')
     if ds.get('all_executions_fully_checked') is not True or not all(refs[e['name']]['inv'] for e in ents): errs.append('deadline_invariance')
-    total=0; cond_eq=True; wait_complete=True
+    total=0; uncapped_eq=True; capped_all=True; capped_le2=True; masked_count=0; wait_complete=True
     for e in ents:
         r=refs[e['name']]; total+=r['sched_count']; s=r['sims'][0]
         if e.get('schedule_count')!=r['sched_count'] or e.get('all_schedules_checked') is not True or e.get('schedule_invariant') is not True: errs.append('deadline_sched:'+e['name'])
@@ -157,9 +157,20 @@ def verify_package(pkg):
         cb=all(o in r['delivered_b'] for o in r['covers']); cw=all(o in r['delivered_w'] for o in r['covers'])
         if e.get('covers_delivered_at_b')!=cb or e.get('covers_delivered_at_wait')!=cw or e.get('condition_holds_at_b')!=cb or e.get('condition_holds_at_wait')!=cw: errs.append('deadline_condition:'+e['name'])
         if e.get('missing_visible_a_at_b')!=sorted(r['origins_a']-r['delivered_b']) or e.get('missing_visible_a_at_wait')!=sorted(r['origins_a']-r['delivered_w']): errs.append('deadline_missing:'+e['name'])
-        if cb!=(s['repair_at_b']==r['ref']['stat']) or cw!=(s['repair_at_wait']==r['ref']['stat']): cond_eq=False
+        if e.get('maximal_origins_at_b')!=s['maximal_b'] or e.get('maximal_origins_at_wait')!=s['maximal_wait']: errs.append('deadline_maximal:'+e['name'])
+        ub=(s['maximal_b']==r['covers']); uw=(s['maximal_wait']==r['covers'])
+        if e.get('uncapped_identity_matches_at_b')!=ub or e.get('uncapped_identity_matches_at_wait')!=uw: errs.append('deadline_uncapped:'+e['name'])
+        if e.get('cover_count')!=len(r['covers']) or e.get('capped_output_at_b')!=s['repair_at_b'] or e.get('capped_masked_at_b')!=((not cb) and (s['repair_at_b']==r['ref']['stat'])): errs.append('deadline_masked:'+e['name'])
+        if cb!=ub or cw!=uw: uncapped_eq=False
+        if cb!=(s['repair_at_b']==r['ref']['stat']) or cw!=(s['repair_at_wait']==r['ref']['stat']):
+            capped_all=False
+            if len(r['covers'])<=2: capped_le2=False
+        if (not cb) and s['repair_at_b']==r['ref']['stat']: masked_count+=1
         wait_complete = wait_complete and (r['origins_a']==r['delivered_w'])
-    if ds.get('correctness_condition_equiv_all') is not True or not cond_eq: errs.append('condition_equiv')
+    if ds.get('correctness_condition_equiv_all') is not True or not uncapped_eq or ds.get('uncapped_identity_condition_equiv_all') is not True: errs.append('condition_equiv')
+    if ds.get('capped_equivalence_for_cover_count_le_2') is not True or not capped_le2: errs.append('capped_le2_equiv')
+    if ds.get('capped_equivalence_all_including_masked')!=capped_all: errs.append('capped_all_flag')
+    if ds.get('capped_masked_witness_count')!=masked_count: errs.append('masked_count')
     if ds.get('all_records_complete_at_wait') is not True or not wait_complete: errs.append('wait_complete')
     # encoding comparison entries contain specs
     enc=pkg.get('encoding_comparison',{}); ee=enc.get('entries',[])
@@ -212,8 +223,8 @@ def verify_package(pkg):
     anc=enc.get('analytic_chain_fork',[])
     if len(anc)!=7: errs.append('analytic_len')
     for row in anc:
-        m=row['m']; vc_c=2*_ceil_log2(m+1); vc_f=(m+1)*_ceil_log2(m+2)
-        if row['chain']['vc_bits']!=vc_c or row['chain']['past_bits']!=2*m+1 or row['fork']['vc_bits']!=vc_f or row['fork']['past_bits']!=2*m+1: errs.append('analytic:'+str(m))
+        m=row['m']; vc_c=2*_ceil_log2(m+2); vc_f=(m+1)*_ceil_log2(m+2)
+        if row['chain']['vc_bits']!=vc_c or row['chain']['past_bits']!=2*m+1 or row['fork']['vc_bits']!=vc_f or row['fork']['past_bits']!=2*m+1 or row['chain'].get('e_max')!=m+1 or row['fork'].get('e_max')!=m+1: errs.append('analytic:'+str(m))
         if row['chain']['vc_cheaper']!=(vc_c<2*m+1) or row['fork']['vc_cheaper']!=(vc_f<2*m+1): errs.append('analytic_flag:'+str(m))
     return not errs, {'errors':errs}
 
@@ -243,4 +254,6 @@ def verify_tamper_set(pkg):
     add('enc_summary',lambda p:p['encoding_comparison']['summary'].__setitem__('vc_cheaper_count',999))
     add('analytic_formula',lambda p:p['encoding_comparison']['analytic_chain_fork'][0]['chain'].__setitem__('vc_bits',0))
     add('header_stage',lambda p:p.__setitem__('stage',3))
+    add('capped_masked_count',lambda p:p['deadline_slice'].__setitem__('capped_masked_witness_count',0))
+    add('uncapped_identity',lambda p:ent('late_fork_m3_one_cover_missing')(p).__setitem__('uncapped_identity_matches_at_b',True))
     return {'count':len(tests),'all_rejected':all(t['rejected'] for t in tests),'tests':tests}

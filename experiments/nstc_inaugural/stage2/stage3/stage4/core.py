@@ -77,10 +77,11 @@ def simulate_records(execution, schedule):
             inbox[to].append({k:frozenset(v) for k,v in send_map.items()})
             payload[mi]+=len(send_map)
     if at_b is None or at_wait is None: raise RuntimeError('deadline/wait event not fired')
-    out_b,_=s3.repair_decide(at_b); out_w,_=s3.repair_decide(at_wait)
+    out_b,max_b=s3.repair_decide(at_b); out_w,max_w=s3.repair_decide(at_wait)
     return {'records_at_b':{k:sorted(v) for k,v in sorted(at_b.items())},
             'records_at_wait':{k:sorted(v) for k,v in sorted(at_wait.items())},
             'repair_at_b':out_b,'repair_at_wait':out_w,
+            'maximal_origins_at_b':max_b,'maximal_origins_at_wait':max_w,
             'payload_counts_per_record_edge':payload}
 
 def evaluate_deadline_execution(ex):
@@ -115,6 +116,10 @@ def evaluate_deadline_execution(ex):
         'monitor_records_at_wait':sim['records_at_wait'],
         'repair_at_b':sim['repair_at_b'],
         'repair_at_wait':sim['repair_at_wait'],
+        'maximal_origins_at_b':sim['maximal_origins_at_b'],
+        'maximal_origins_at_wait':sim['maximal_origins_at_wait'],
+        'uncapped_identity_matches_at_b':sim['maximal_origins_at_b']==cover_origins,
+        'uncapped_identity_matches_at_wait':sim['maximal_origins_at_wait']==cover_origins,
         'matches_reference_at_b':sim['repair_at_b']==ref['capped_visible_predecessors'],
         'matches_reference_at_wait':sim['repair_at_wait']==ref['capped_visible_predecessors'],
         'cover_origins':cover_origins,
@@ -128,6 +133,9 @@ def evaluate_deadline_execution(ex):
         'payload_counts_per_record_edge':sim['payload_counts_per_record_edge'],
         'condition_holds_at_b':all(o in delivered_b for o in cover_origins),
         'condition_holds_at_wait':all(o in delivered_w for o in cover_origins),
+        'cover_count':len(cover_origins),
+        'capped_output_at_b':sim['repair_at_b'],
+        'capped_masked_at_b':(not all(o in delivered_b for o in cover_origins)) and (sim['repair_at_b']==ref['capped_visible_predecessors']),
     }
 
 def build_deadline_slice():
@@ -174,6 +182,12 @@ def build_deadline_slice():
     rec=[(1,0,2,0),(1,0,3,0),(2,0,0,0),(3,0,0,1)]
     exs.append(make_deadline_execution('control_relays_all_before_b',1,pl,causal,rec,
         'one visible a via two silent relays; both record routes arrive before b; dedup ->1 correct'))
+    # capped-readout masking witness: fork m3, one of 3 covers missing at b but capped output still 2
+    pl=[[None,None,None,'b',None],['a'],['a'],['a']]
+    causal=[(1,0,0,0),(2,0,0,1),(3,0,0,2),(3,0,0,4)]
+    rec=[(1,0,0,0),(2,0,0,1),(3,0,0,4)]
+    exs.append(make_deadline_execution('late_fork_m3_one_cover_missing',3,pl,causal,rec,
+        'fork a0,a1,a2<b; cover a2 record delayed to post; at b uncapped identity misses a2 but capped output 2 equals cap reference 2'))
     return exs
 
 # ---------------- vector-clock metadata alternative ----------------
@@ -251,7 +265,6 @@ def encoding_costs(execution, ts, vc_repair):
             'delta_total_vc_minus_explicit':new-old,
             'delta_formula_check':(payload_occ+unique_mon+relay_recs)*(vc_bits-past_bits),
             'vc_cheaper':new<old,'explicit_cheaper':old<new,'tie':new==old,
-            'vc_repair_matches_reference':vc_repair['repair_output']==None, # filled by caller
             }
 
 def encoding_campaign():
@@ -271,7 +284,7 @@ def encoding_campaign():
     analytic=[]
     for m in range(2,9):
         # chain_m: P=2 (monitor m+1 events, producer m events), n=2m+1? stage3 chain_m events: monitor m receives+b = m+1; producer m = total 2m+1
-        n_chain=2*m+1; em_chain=m; Pc=2; vc_c=Pc*_ceil_log2(em_chain+1); old_c=n_chain
+        n_chain=2*m+1; em_chain=m+1; Pc=2; vc_c=Pc*_ceil_log2(em_chain+1); old_c=n_chain
         # fork_m: P=m+1 (monitor m+1, m producers 1), n=2m+1, em=max(m+1,1)=m+1
         n_fork=2*m+1; em_fork=m+1; Pf=m+1; vc_f=Pf*_ceil_log2(em_fork+1); old_f=n_fork
         analytic.append({'m':m,'chain':{'P':Pc,'n':n_chain,'e_max':em_chain,'vc_bits':vc_c,'past_bits':old_c,'vc_cheaper':vc_c<old_c},
@@ -296,12 +309,12 @@ def build_results():
     deadline_exs=[]
     for ex in build_deadline_slice():
         deadline_exs.append(evaluate_deadline_execution(ex))
-    cond_equiv=all(e['condition_holds_at_b']==e['matches_reference_at_b'] and e['condition_holds_at_wait']==e['matches_reference_at_wait'] for e in deadline_exs)
+    uncapped_equiv=all(e['condition_holds_at_b']==e['uncapped_identity_matches_at_b'] and e['condition_holds_at_wait']==e['uncapped_identity_matches_at_wait'] for e in deadline_exs)
+    capped_equiv_all=all(e['condition_holds_at_b']==e['matches_reference_at_b'] and e['condition_holds_at_wait']==e['matches_reference_at_wait'] for e in deadline_exs)
+    capped_equiv_le2=all(e['condition_holds_at_b']==e['matches_reference_at_b'] and e['condition_holds_at_wait']==e['matches_reference_at_wait'] for e in deadline_exs if e['cover_count']<=2)
+    masked_count=sum(1 for e in deadline_exs if e['capped_masked_at_b'])
     # check all covers delivered at wait and all records complete at wait
     wait_complete=all(set(e['all_visible_a_origins'])==set(e['monitor_records_at_wait'].keys()) for e in deadline_exs)
-    for e in deadline_exs:
-        # normalize record_edges to list of dicts for verifier reconstruction
-        pass
     enc=encoding_campaign()
     return {
         'lab':'nstc_stage4_deadline_metadata','stage':4,'ok':True,'approved_baseline':'b5d2fb4',
@@ -315,7 +328,11 @@ def build_results():
             'execution_count':len(deadline_exs),
             'total_schedules_checked':sum(e['schedule_count'] for e in deadline_exs),
             'all_executions_fully_checked':all(e['all_schedules_checked'] and e['schedule_invariant'] for e in deadline_exs),
-            'correctness_condition_equiv_all':cond_equiv,
+            'correctness_condition_equiv_all':uncapped_equiv,
+            'uncapped_identity_condition_equiv_all':uncapped_equiv,
+            'capped_equivalence_all_including_masked':capped_equiv_all,
+            'capped_equivalence_for_cover_count_le_2':capped_equiv_le2,
+            'capped_masked_witness_count':masked_count,
             'all_records_complete_at_wait':wait_complete,
             'executions':deadline_exs,
         },

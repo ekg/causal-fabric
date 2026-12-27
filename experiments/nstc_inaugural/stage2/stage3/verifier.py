@@ -191,6 +191,13 @@ def verify_package(pkg):
         if s.get('monitor_trace') != ref['trace']: errs.append('trace:' + name)
         if s.get('schedule_count') != ref['sched_count'] or s.get('all_schedules_checked') is not True or s.get('schedule_invariant') is not True:
             errs.append('schedules:' + name)
+        if s.get('monitor_records') != ref['sim0']['records'] or s.get('maximal_origins') != ref['sim0']['maximal'] or s.get('payload_counts_per_message') != ref['sim0']['payload']:
+            errs.append('schedule_ancillary:' + name)
+        if {str(k): v for k, v in s.get('process_record_counts', {}).items()} != {str(i): v for i, v in enumerate(ref['sim0']['proc_counts'])}:
+            errs.append('process_record_counts:' + name)
+        exp_vis_ids = sorted(e['id'] for e in ref['recon']['events'] if e['label'] in ('a','b'))
+        if r.get('visible_event_count') != ref['ref']['visible_count'] or r.get('visible_a_count') != ref['ref']['visible_a_count'] or sorted(r.get('visible_event_ids', [])) != exp_vis_ids:
+            errs.append('reference_ancillary:' + name)
         if ref['output_set'] != [ref['ref']['stat']] or ref['record_set_count'] != 1 or ref['payload_set_count'] != 1:
             errs.append('schedule_dependence:' + name)
         rp = ent['repair_protocol']
@@ -207,6 +214,8 @@ def verify_package(pkg):
         if ap.get('communication_messages_to_monitor') != ref['res']['incoming'] or ap.get('communication_bits') != ref['res']['incoming']:
             errs.append('anon_comm:' + name)
         if ap.get('total_charged_bits') != ref['res']['anon_total']: errs.append('anon_total:' + name)
+        if (ap.get('memory_bits_retained_tokens'), ap.get('initialization_bits'), ap.get('causal_metadata_bits'), ap.get('synchronization_bits'), ap.get('readout_bits'), ap.get('canonical_naive_count_capped2')) != (ref['trace'].count('a'), 1, 0, 0, 2, min(2, ref['trace'].count('a'))):
+            errs.append('anon_ancillary:' + name)
         # repair resource fields
         ra = rp.get('resource_accounting', {}); rr = ref['res']
         if ra.get('origin_id_bits_per_record') != rr['oid'] or ra.get('past_metadata_bits_per_record') != rr['past_bits'] or ra.get('record_bits') != rr['rec_bits']:
@@ -239,6 +248,20 @@ def verify_package(pkg):
     if refs['redundant_silent_path_2']['ref']['language'] != ['aab']: errs.append('redundant_language')
     if refs['single_source_two_silent_relays']['ref']['language'] != ['ab']: errs.append('silent_source_language')
     if pkg['finite_slice']['repair_matches_reference_all'] is not True: errs.append('repair_meta')
+    # recompute single-execution trace groups and full-language groups on slice
+    from collections import defaultdict
+    tg=defaultdict(list); lg=defaultdict(list)
+    for ent in entries:
+        nm=ent['name']; tg[refs[nm]['trace']].append(nm); lg[tuple(refs[nm]['ref']['language'])].append(nm)
+    def _exp_group(groups):
+        out=[]
+        for k,names in sorted(groups.items(), key=lambda kv: str(kv[0])):
+            out.append({'key': list(k) if isinstance(k,tuple) else k, 'members': sorted(names),
+                        'possible_capped_stats': sorted({refs[n]['ref']['stat'] for n in names})})
+        return sorted(out, key=lambda x: json.dumps(x, sort_keys=True))
+    sev=pkg.get('single_execution_vs_full_language', {})
+    if sorted(sev.get('single_execution_trace_groups', []), key=lambda x: json.dumps(x, sort_keys=True)) != _exp_group(tg): errs.append('single_trace_groups')
+    if sorted(sev.get('full_language_groups_on_slice', []), key=lambda x: json.dumps(x, sort_keys=True)) != _exp_group(lg): errs.append('full_language_groups')
     err = pkg.get('stage2_errata', {})
     if not err.get('count_bit_prose') or not err.get('nstc2_08_evidence_reference'): errs.append('errata_missing')
     return not errs, {'errors': errs}
@@ -276,4 +299,6 @@ def verify_tamper_set(pkg):
     add('witness_language', lambda p: p['indistinguishability_witnesses']['witnesses'][-1].__setitem__('same_full_language', True))
     add('silent_source_stat', lambda p: ent('single_source_two_silent_relays')(p)['reference'].__setitem__('capped_visible_predecessors', 2))
     add('errata_missing', lambda p: p.__setitem__('stage2_errata', {}))
+    add('single_trace_group_stat', lambda p: p['single_execution_vs_full_language']['single_execution_trace_groups'][0]['possible_capped_stats'].__setitem__(0, 99))
+    add('stored_schedule_records', lambda p: ent('fork_m2')(p)['schedules'].__setitem__('monitor_records', {}))
     return {'count': len(tests), 'all_rejected': all(t['rejected'] for t in tests), 'tests': tests}

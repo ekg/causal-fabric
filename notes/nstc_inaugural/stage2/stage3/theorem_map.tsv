@@ -1,9 +1,11 @@
 lean_declaration	python_or_manuscript_counterpart	semantic_correspondence	nonvacuity_check
-NecessarySpacetime.Stage3.chainRel	core.build_slice redundant_silent_path_2 causal five-event relation	same visible chain a0<a1<b; a0 redundant token path to monitor	capStat chainRel=1 decide
-NecessarySpacetime.Stage3.forkRel	core.build_slice fork_m2 causal relation	two concurrent a events precede b; each token arrives	capStat forkRel=2 decide
-NecessarySpacetime.Stage3.langOf	core.reference_evaluation language_words over visible perms	visible words from six permutations dedup; both [[0,0,1]] in Lean / ['aab'] Python	chain_fork_same_visible_language decide
-NecessarySpacetime.Stage3.capStat	core.reference_evaluation capped_visible_predecessors	min(2, maximal visible covers of b)	chain_cap_stat/fork_cap_stat decide
-NecessarySpacetime.Stage3.monitorTrace	core.monitor_local_trace anonymous trace	aab in both witnesses; identity-free local tokens	chain_fork_anonymous_obstruction decide
-NecessarySpacetime.Stage3.anonymous_monitor_impossible	operational indistinguishability theorem in report/manuscript	any deterministic function of equal traces cannot output distinct values	general theorem axiom-free
-NecessarySpacetime.Stage3.repairMax	core.repair_decide	dedup origins, remove past-dominated, cap2; duplicate records ignored	repair_chain_witness/repair_fork_witness decide
-NecessarySpacetime.Stage3.provenance_repair_correct_witnesses	core.provenance_simulate repair output witnesses	records at b include origins/past; repaired stat matches reference 1/2	concrete decide
+NecessarySpacetime.Stage3.chainExec	core.build_slice chain_m2 execution spec	process/local labels + msg edges [(0,2),(1,3)]; causalEdges closure derived by closeStep	chain_cap_stat/monitorTrace decide
+NecessarySpacetime.Stage3.forkExec	core.build_slice fork_m2 execution spec	two concurrent a processes + same monitor message edges; causal closure derived	fork_cap_stat/monitorTrace decide
+NecessarySpacetime.Stage3.causalEdges	core causal reach closure from proc_edges+message_edges	transitive closure computation over direct process/message edges	reaches used in capStat/lang/trace decide
+NecessarySpacetime.Stage3.capStat	core.reference_evaluation capped_visible_predecessors	min(2, maximal visible covers of b computed from causalEdges)	chain_cap_stat=1/fork_cap_stat=2 decide
+NecessarySpacetime.Stage3.langOf	core.reference_evaluation language_words over visible perms	visible words from six perms dedup; both [[0,0,1]] in Lean / ['aab'] Python	chain_fork_same_visible_language decide
+NecessarySpacetime.Stage3.monitorEvents/monitorTrace	core.monitor_local_trace derived from Execution proc/loc/msgs	monitor local events sorted by local index; incoming msgs deliver token 0; b emits 1; both derive [0,0,1]	chain_monitor_trace/fork_monitor_trace/chain_fork_same_trace decide
+NecessarySpacetime.Stage3.protocolRecords	core.provenance_simulate metadata-complete record union	records derived from causal ancestors of visible a events with origin proc*10+loc	repairMax(protocolRecords chain/fork) decide
+NecessarySpacetime.Stage3.anonymous_monitor_impossible	operational indistinguishability theorem in report/manuscript	deterministic function of equal derived traces cannot output distinct values	general theorem axiom-free
+NecessarySpacetime.Stage3.maximal_eq_covers/repairMaxRel_eq_cap_covers	general provenance repair correctness (unbounded m)	maximal visible predecessors under R equal covers of b when S below b and R irreflexive; capped repair equals capped covers	general Finset theorem standard axioms
+NecessarySpacetime.Stage3.repairMax/provenance_repair_correct_witnesses	core.repair_decide/provenance repair output	dedup origins, remove past-dominated, cap2; derived records match reference 1/2	concrete decide

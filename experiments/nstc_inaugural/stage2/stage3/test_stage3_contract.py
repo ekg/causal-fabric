@@ -23,7 +23,7 @@ def test_stage3_results_and_witnesses():
 
 def test_stage3_tamper_and_core_rebuild():
     r=json.loads(Path('experiments/nstc_inaugural/stage2/stage3/data/results.json').read_text())
-    t=verifier.verify_tamper_set(r); assert t['all_rejected'] and t['count']==25
+    t=verifier.verify_tamper_set(r); assert t['all_rejected'] and t['count']==27
     rebuilt=core.build_results()
     assert rebuilt['finite_slice']['total_schedules_checked']==1653
     assert rebuilt['finite_slice']['repair_matches_reference_all'] is True

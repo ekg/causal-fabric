@@ -81,7 +81,16 @@ Stage-3 lane is nested under the stage-2 allowed prefix to keep both earlier che
 
 | Lane | Model / team | Deliverable | Status |
 |---|---|---|---|
-| Deadline/encoding exact lab | stage-4 synthesis | `experiments/nstc_inaugural/stage2/stage3/stage4/{core.py,verifier.py,run_all.py,data/results.json,check_stage4.py,test_stage4_contract.py}` | completed: 7 deadline executions/14 schedules; 19 encoding executions; VC 4/explicit 14/tie1 |
+| Deadline/encoding exact lab | stage-4 synthesis | `experiments/nstc_inaugural/stage2/stage3/stage4/{core.py,verifier.py,run_all.py,data/results.json,check_stage4.py,test_stage4_contract.py}` | completed: 8 deadline executions/29 schedules (audited correction from stale 7/14); 19 encoding executions; VC 4/explicit 14/tie1 |
 | Stage-4 Lean | stage-4 formalization | `experiments/.../stage4/Stage4DistributedObservers.lean` | completed: general repair/schedule invariance/partial-delivery/cost tradeoff; rc0 standard axioms |
 | Mixed-model challenge/prior art | GLM-5.3 + Ergo | `notes/.../stage4/approaches/deadline_metadata_challenge_glm.md`, `prior_art/deadline_vectorclock_prior_art.md` | completed independent memos |
 | Independent audit | reviewer | `notes/.../stage4/audit/` | persisted before final commit |
+
+
+## Stage 5 — online completeness certification
+
+| Lane | Model / team | Deliverable | Status |
+|---|---|---|---|
+| Online closure exact lab | stage-5 synthesis | `experiments/nstc_inaugural/stage2/stage3/stage4/stage5/{core.py,verifier.py,run_all.py,data/results.json,check_stage5.py,test_stage5_contract.py}` | completed: 10 executions/42,171 permutations; all stop/safe; closure-before-data 704; costs/delays |
+| Stage-5 Lean | stage-5 formalization | `experiments/.../stage5/Stage5OnlineClosure.lean` | completed: general partial-delivery iff, closure safety, capped insufficiency, record-only no-go; rc0 standard axioms |
+| Stage-4 erratum | living docs record | manuscript Stage-5 addendum + this roster | audited correction: 8 deadline executions/29 schedules (was stale 7/14); approved Stage-4 data unchanged |

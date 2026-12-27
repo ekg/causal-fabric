@@ -1,0 +1,1582 @@
+{
+  "adversarial_family": {
+    "execution_count": 10,
+    "executions": [
+      {
+        "all_fair_schedules_stop": true,
+        "all_stop_outputs": [
+          "[[], 0]"
+        ],
+        "all_stop_outputs_correct": true,
+        "capped_masking_prefix": null,
+        "closure_before_data_example": null,
+        "closure_before_data_schedule_count": 0,
+        "closure_count": 1,
+        "closure_reports": {
+          "P0": null
+        },
+        "cost_ledger": {
+          "K": 1,
+          "R": 0,
+          "baseline_wait_all_records_bits": 3,
+          "closure_communication_bits": 1,
+          "closure_communication_messages": 1,
+          "closure_report_bits_each": 1,
+          "delta_closure_minus_wait_all_bits": 3,
+          "max_events_per_producer": 0,
+          "monitor_closure_table_bits": 1,
+          "note": "baseline charges waiting for all R records (one record message each) with no closure reports; closure protocol charges roster/init, K closure reports, producer/monitor closure state, exact-set readout; no free clock/synchronization",
+          "origin_id_bits": 0,
+          "producer_closure_state_bits": 1,
+          "producer_id_bits": 0,
+          "readout_capped_bits": 2,
+          "readout_exact_bits": 1,
+          "roster_initialization_bits": 2,
+          "synchronization_bits": 0,
+          "total_closure_protocol_bits": 6
+        },
+        "delay_vs_wait_all_records": {
+          "definition": "all_records_prefix_position - first_stop_prefix_position (positive means closure protocol stops earlier than waiting for all records)",
+          "histogram": {
+            "-1": 1
+          },
+          "max": -1,
+          "min": -1,
+          "negative_late_stop_schedules": 1,
+          "positive_early_stop_schedules": 0,
+          "sum": -1,
+          "zero_schedules": 0
+        },
+        "events": [],
+        "message_count": 1,
+        "messages": [
+          {
+            "final": null,
+            "kind": "closure",
+            "producer": "P0"
+          }
+        ],
+        "name": "empty_single_producer",
+        "note": "K=1 no eligible events; empty closure report only",
+        "permutation_count": 1,
+        "record_count": 0,
+        "reference_capped": 0,
+        "reference_maximal_set": [],
+        "roster": [
+          "P0"
+        ],
+        "safety_failures": 0,
+        "stop_closure_reports_at_stop": [
+          1
+        ],
+        "stop_records_delivered_histogram": {
+          "0": 1
+        }
+      },
+      {
+        "all_fair_schedules_stop": true,
+        "all_stop_outputs": [
+          "[[], 0]"
+        ],
+        "all_stop_outputs_correct": true,
+        "capped_masking_prefix": null,
+        "closure_before_data_example": null,
+        "closure_before_data_schedule_count": 0,
+        "closure_count": 2,
+        "closure_reports": {
+          "P0": null,
+          "P1": null
+        },
+        "cost_ledger": {
+          "K": 2,
+          "R": 0,
+          "baseline_wait_all_records_bits": 7,
+          "closure_communication_bits": 6,
+          "closure_communication_messages": 2,
+          "closure_report_bits_each": 3,
+          "delta_closure_minus_wait_all_bits": 14,
+          "max_events_per_producer": 0,
+          "monitor_closure_table_bits": 4,
+          "note": "baseline charges waiting for all R records (one record message each) with no closure reports; closure protocol charges roster/init, K closure reports, producer/monitor closure state, exact-set readout; no free clock/synchronization",
+          "origin_id_bits": 1,
+          "producer_closure_state_bits": 4,
+          "producer_id_bits": 1,
+          "readout_capped_bits": 2,
+          "readout_exact_bits": 2,
+          "roster_initialization_bits": 5,
+          "synchronization_bits": 0,
+          "total_closure_protocol_bits": 21
+        },
+        "delay_vs_wait_all_records": {
+          "definition": "all_records_prefix_position - first_stop_prefix_position (positive means closure protocol stops earlier than waiting for all records)",
+          "histogram": {
+            "-2": 2
+          },
+          "max": -2,
+          "min": -2,
+          "negative_late_stop_schedules": 2,
+          "positive_early_stop_schedules": 0,
+          "sum": -4,
+          "zero_schedules": 0
+        },
+        "events": [],
+        "message_count": 2,
+        "messages": [
+          {
+            "final": null,
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": null,
+            "kind": "closure",
+            "producer": "P1"
+          }
+        ],
+        "name": "empty_all_two_producers",
+        "note": "K=2 all producers empty; reports both explicit empty",
+        "permutation_count": 2,
+        "record_count": 0,
+        "reference_capped": 0,
+        "reference_maximal_set": [],
+        "roster": [
+          "P0",
+          "P1"
+        ],
+        "safety_failures": 0,
+        "stop_closure_reports_at_stop": [
+          2
+        ],
+        "stop_records_delivered_histogram": {
+          "0": 2
+        }
+      },
+      {
+        "all_fair_schedules_stop": true,
+        "all_stop_outputs": [
+          "[[\"P0#2\"], 1]"
+        ],
+        "all_stop_outputs_correct": true,
+        "capped_masking_prefix": null,
+        "closure_before_data_example": [
+          {
+            "final": "P0#2",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": null,
+            "kind": "closure",
+            "producer": "P1"
+          },
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P0#2",
+            "past": [
+              "P0#1"
+            ]
+          }
+        ],
+        "closure_before_data_schedule_count": 4,
+        "closure_count": 2,
+        "closure_reports": {
+          "P0": "P0#2",
+          "P1": null
+        },
+        "cost_ledger": {
+          "K": 2,
+          "R": 2,
+          "baseline_wait_all_records_bits": 38,
+          "closure_communication_bits": 10,
+          "closure_communication_messages": 2,
+          "closure_report_bits_each": 5,
+          "delta_closure_minus_wait_all_bits": -2,
+          "max_events_per_producer": 2,
+          "monitor_closure_table_bits": 8,
+          "note": "baseline charges waiting for all R records (one record message each) with no closure reports; closure protocol charges roster/init, K closure reports, producer/monitor closure state, exact-set readout; no free clock/synchronization",
+          "origin_id_bits": 3,
+          "producer_closure_state_bits": 8,
+          "producer_id_bits": 1,
+          "readout_capped_bits": 2,
+          "readout_exact_bits": 5,
+          "roster_initialization_bits": 5,
+          "synchronization_bits": 0,
+          "total_closure_protocol_bits": 36
+        },
+        "delay_vs_wait_all_records": {
+          "definition": "all_records_prefix_position - first_stop_prefix_position (positive means closure protocol stops earlier than waiting for all records)",
+          "histogram": {
+            "-1": 8,
+            "-2": 4,
+            "0": 6,
+            "1": 6
+          },
+          "max": 1,
+          "min": -2,
+          "negative_late_stop_schedules": 12,
+          "positive_early_stop_schedules": 6,
+          "sum": -10,
+          "zero_schedules": 6
+        },
+        "events": [
+          {
+            "origin": "P0#1",
+            "past": [],
+            "producer": "P0",
+            "seq": 1
+          },
+          {
+            "origin": "P0#2",
+            "past": [
+              "P0#1"
+            ],
+            "producer": "P0",
+            "seq": 2
+          }
+        ],
+        "message_count": 4,
+        "messages": [
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P0#2",
+            "past": [
+              "P0#1"
+            ]
+          },
+          {
+            "final": "P0#2",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": null,
+            "kind": "closure",
+            "producer": "P1"
+          }
+        ],
+        "name": "chain_with_empty_producer",
+        "note": "P0 chain two eligible events, P1 empty; dominated P0#1 past-only in P0#2 record",
+        "permutation_count": 24,
+        "record_count": 2,
+        "reference_capped": 1,
+        "reference_maximal_set": [
+          "P0#2"
+        ],
+        "roster": [
+          "P0",
+          "P1"
+        ],
+        "safety_failures": 0,
+        "stop_closure_reports_at_stop": [
+          2
+        ],
+        "stop_records_delivered_histogram": {
+          "1": 6,
+          "2": 18
+        }
+      },
+      {
+        "all_fair_schedules_stop": true,
+        "all_stop_outputs": [
+          "[[\"P1#2\"], 1]"
+        ],
+        "all_stop_outputs_correct": true,
+        "capped_masking_prefix": null,
+        "closure_before_data_example": [
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#2",
+            "kind": "closure",
+            "producer": "P1"
+          },
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": [
+              "P0#1"
+            ]
+          },
+          {
+            "kind": "record",
+            "origin": "P1#2",
+            "past": [
+              "P0#1",
+              "P1#1"
+            ]
+          }
+        ],
+        "closure_before_data_schedule_count": 12,
+        "closure_count": 2,
+        "closure_reports": {
+          "P0": "P0#1",
+          "P1": "P1#2"
+        },
+        "cost_ledger": {
+          "K": 2,
+          "R": 3,
+          "baseline_wait_all_records_bits": 58,
+          "closure_communication_bits": 10,
+          "closure_communication_messages": 2,
+          "closure_report_bits_each": 5,
+          "delta_closure_minus_wait_all_bits": -22,
+          "max_events_per_producer": 2,
+          "monitor_closure_table_bits": 8,
+          "note": "baseline charges waiting for all R records (one record message each) with no closure reports; closure protocol charges roster/init, K closure reports, producer/monitor closure state, exact-set readout; no free clock/synchronization",
+          "origin_id_bits": 3,
+          "producer_closure_state_bits": 8,
+          "producer_id_bits": 1,
+          "readout_capped_bits": 2,
+          "readout_exact_bits": 5,
+          "roster_initialization_bits": 5,
+          "synchronization_bits": 0,
+          "total_closure_protocol_bits": 36
+        },
+        "delay_vs_wait_all_records": {
+          "definition": "all_records_prefix_position - first_stop_prefix_position (positive means closure protocol stops earlier than waiting for all records)",
+          "histogram": {
+            "-1": 36,
+            "-2": 12,
+            "0": 24,
+            "1": 36,
+            "2": 12
+          },
+          "max": 2,
+          "min": -2,
+          "negative_late_stop_schedules": 48,
+          "positive_early_stop_schedules": 48,
+          "sum": 0,
+          "zero_schedules": 24
+        },
+        "events": [
+          {
+            "origin": "P0#1",
+            "past": [],
+            "producer": "P0",
+            "seq": 1
+          },
+          {
+            "origin": "P1#1",
+            "past": [
+              "P0#1"
+            ],
+            "producer": "P1",
+            "seq": 1
+          },
+          {
+            "origin": "P1#2",
+            "past": [
+              "P0#1",
+              "P1#1"
+            ],
+            "producer": "P1",
+            "seq": 2
+          }
+        ],
+        "message_count": 5,
+        "messages": [
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": [
+              "P0#1"
+            ]
+          },
+          {
+            "kind": "record",
+            "origin": "P1#2",
+            "past": [
+              "P0#1",
+              "P1#1"
+            ]
+          },
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#2",
+            "kind": "closure",
+            "producer": "P1"
+          }
+        ],
+        "name": "cross_chain_two_producers",
+        "note": "cross-producer chain; P1#2 record past contains P0#1,P1#1; dominated records can be missing at stop",
+        "permutation_count": 120,
+        "record_count": 3,
+        "reference_capped": 1,
+        "reference_maximal_set": [
+          "P1#2"
+        ],
+        "roster": [
+          "P0",
+          "P1"
+        ],
+        "safety_failures": 0,
+        "stop_closure_reports_at_stop": [
+          2
+        ],
+        "stop_records_delivered_histogram": {
+          "1": 12,
+          "2": 36,
+          "3": 72
+        }
+      },
+      {
+        "all_fair_schedules_stop": true,
+        "all_stop_outputs": [
+          "[[\"P0#1\", \"P1#1\"], 2]"
+        ],
+        "all_stop_outputs_correct": true,
+        "capped_masking_prefix": null,
+        "closure_before_data_example": [
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#1",
+            "kind": "closure",
+            "producer": "P1"
+          },
+          {
+            "final": null,
+            "kind": "closure",
+            "producer": "P2"
+          },
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": []
+          }
+        ],
+        "closure_before_data_schedule_count": 12,
+        "closure_count": 3,
+        "closure_reports": {
+          "P0": "P0#1",
+          "P1": "P1#1",
+          "P2": null
+        },
+        "cost_ledger": {
+          "K": 3,
+          "R": 2,
+          "baseline_wait_all_records_bits": 43,
+          "closure_communication_bits": 18,
+          "closure_communication_messages": 3,
+          "closure_report_bits_each": 6,
+          "delta_closure_minus_wait_all_bits": 16,
+          "max_events_per_producer": 1,
+          "monitor_closure_table_bits": 12,
+          "note": "baseline charges waiting for all R records (one record message each) with no closure reports; closure protocol charges roster/init, K closure reports, producer/monitor closure state, exact-set readout; no free clock/synchronization",
+          "origin_id_bits": 3,
+          "producer_closure_state_bits": 12,
+          "producer_id_bits": 2,
+          "readout_capped_bits": 2,
+          "readout_exact_bits": 8,
+          "roster_initialization_bits": 9,
+          "synchronization_bits": 0,
+          "total_closure_protocol_bits": 59
+        },
+        "delay_vs_wait_all_records": {
+          "definition": "all_records_prefix_position - first_stop_prefix_position (positive means closure protocol stops earlier than waiting for all records)",
+          "histogram": {
+            "-1": 36,
+            "-2": 24,
+            "-3": 12,
+            "0": 48
+          },
+          "max": 0,
+          "min": -3,
+          "negative_late_stop_schedules": 72,
+          "positive_early_stop_schedules": 0,
+          "sum": -120,
+          "zero_schedules": 48
+        },
+        "events": [
+          {
+            "origin": "P0#1",
+            "past": [],
+            "producer": "P0",
+            "seq": 1
+          },
+          {
+            "origin": "P1#1",
+            "past": [],
+            "producer": "P1",
+            "seq": 1
+          }
+        ],
+        "message_count": 5,
+        "messages": [
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": []
+          },
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#1",
+            "kind": "closure",
+            "producer": "P1"
+          },
+          {
+            "final": null,
+            "kind": "closure",
+            "producer": "P2"
+          }
+        ],
+        "name": "fork_two_with_empty_third",
+        "note": "two concurrent maxima and one empty producer",
+        "permutation_count": 120,
+        "record_count": 2,
+        "reference_capped": 2,
+        "reference_maximal_set": [
+          "P0#1",
+          "P1#1"
+        ],
+        "roster": [
+          "P0",
+          "P1",
+          "P2"
+        ],
+        "safety_failures": 0,
+        "stop_closure_reports_at_stop": [
+          3
+        ],
+        "stop_records_delivered_histogram": {
+          "2": 120
+        }
+      },
+      {
+        "all_fair_schedules_stop": true,
+        "all_stop_outputs": [
+          "[[\"P0#1\", \"P1#1\"], 2]"
+        ],
+        "all_stop_outputs_correct": true,
+        "capped_masking_prefix": null,
+        "closure_before_data_example": [
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#1",
+            "kind": "closure",
+            "producer": "P1"
+          },
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": []
+          }
+        ],
+        "closure_before_data_schedule_count": 4,
+        "closure_count": 2,
+        "closure_reports": {
+          "P0": "P0#1",
+          "P1": "P1#1"
+        },
+        "cost_ledger": {
+          "K": 2,
+          "R": 2,
+          "baseline_wait_all_records_bits": 35,
+          "closure_communication_bits": 8,
+          "closure_communication_messages": 2,
+          "closure_report_bits_each": 4,
+          "delta_closure_minus_wait_all_bits": -4,
+          "max_events_per_producer": 1,
+          "monitor_closure_table_bits": 6,
+          "note": "baseline charges waiting for all R records (one record message each) with no closure reports; closure protocol charges roster/init, K closure reports, producer/monitor closure state, exact-set readout; no free clock/synchronization",
+          "origin_id_bits": 2,
+          "producer_closure_state_bits": 6,
+          "producer_id_bits": 1,
+          "readout_capped_bits": 2,
+          "readout_exact_bits": 6,
+          "roster_initialization_bits": 5,
+          "synchronization_bits": 0,
+          "total_closure_protocol_bits": 31
+        },
+        "delay_vs_wait_all_records": {
+          "definition": "all_records_prefix_position - first_stop_prefix_position (positive means closure protocol stops earlier than waiting for all records)",
+          "histogram": {
+            "-1": 8,
+            "-2": 4,
+            "0": 12
+          },
+          "max": 0,
+          "min": -2,
+          "negative_late_stop_schedules": 12,
+          "positive_early_stop_schedules": 0,
+          "sum": -16,
+          "zero_schedules": 12
+        },
+        "events": [
+          {
+            "origin": "P0#1",
+            "past": [],
+            "producer": "P0",
+            "seq": 1
+          },
+          {
+            "origin": "P1#1",
+            "past": [],
+            "producer": "P1",
+            "seq": 1
+          }
+        ],
+        "message_count": 4,
+        "messages": [
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": []
+          },
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#1",
+            "kind": "closure",
+            "producer": "P1"
+          }
+        ],
+        "name": "fork_two_complete",
+        "note": "record-only impossibility complete execution A; no delayed records exist",
+        "permutation_count": 24,
+        "record_count": 2,
+        "reference_capped": 2,
+        "reference_maximal_set": [
+          "P0#1",
+          "P1#1"
+        ],
+        "roster": [
+          "P0",
+          "P1"
+        ],
+        "safety_failures": 0,
+        "stop_closure_reports_at_stop": [
+          2
+        ],
+        "stop_records_delivered_histogram": {
+          "2": 24
+        }
+      },
+      {
+        "all_fair_schedules_stop": true,
+        "all_stop_outputs": [
+          "[[\"P2#1\"], 1]"
+        ],
+        "all_stop_outputs_correct": true,
+        "capped_masking_prefix": null,
+        "closure_before_data_example": [
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#1",
+            "kind": "closure",
+            "producer": "P1"
+          },
+          {
+            "final": "P2#1",
+            "kind": "closure",
+            "producer": "P2"
+          },
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P2#1",
+            "past": [
+              "P0#1",
+              "P1#1"
+            ]
+          }
+        ],
+        "closure_before_data_schedule_count": 36,
+        "closure_count": 3,
+        "closure_reports": {
+          "P0": "P0#1",
+          "P1": "P1#1",
+          "P2": "P2#1"
+        },
+        "cost_ledger": {
+          "K": 3,
+          "R": 3,
+          "baseline_wait_all_records_bits": 60,
+          "closure_communication_bits": 18,
+          "closure_communication_messages": 3,
+          "closure_report_bits_each": 6,
+          "delta_closure_minus_wait_all_bits": -4,
+          "max_events_per_producer": 1,
+          "monitor_closure_table_bits": 12,
+          "note": "baseline charges waiting for all R records (one record message each) with no closure reports; closure protocol charges roster/init, K closure reports, producer/monitor closure state, exact-set readout; no free clock/synchronization",
+          "origin_id_bits": 3,
+          "producer_closure_state_bits": 12,
+          "producer_id_bits": 2,
+          "readout_capped_bits": 2,
+          "readout_exact_bits": 5,
+          "roster_initialization_bits": 9,
+          "synchronization_bits": 0,
+          "total_closure_protocol_bits": 56
+        },
+        "delay_vs_wait_all_records": {
+          "definition": "all_records_prefix_position - first_stop_prefix_position (positive means closure protocol stops earlier than waiting for all records)",
+          "histogram": {
+            "-1": 216,
+            "-2": 108,
+            "-3": 36,
+            "0": 120,
+            "1": 192,
+            "2": 48
+          },
+          "max": 2,
+          "min": -3,
+          "negative_late_stop_schedules": 360,
+          "positive_early_stop_schedules": 240,
+          "sum": -252,
+          "zero_schedules": 120
+        },
+        "events": [
+          {
+            "origin": "P0#1",
+            "past": [],
+            "producer": "P0",
+            "seq": 1
+          },
+          {
+            "origin": "P1#1",
+            "past": [],
+            "producer": "P1",
+            "seq": 1
+          },
+          {
+            "origin": "P2#1",
+            "past": [
+              "P0#1",
+              "P1#1"
+            ],
+            "producer": "P2",
+            "seq": 1
+          }
+        ],
+        "message_count": 6,
+        "messages": [
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P2#1",
+            "past": [
+              "P0#1",
+              "P1#1"
+            ]
+          },
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#1",
+            "kind": "closure",
+            "producer": "P1"
+          },
+          {
+            "final": "P2#1",
+            "kind": "closure",
+            "producer": "P2"
+          }
+        ],
+        "name": "fork_two_extend_p2",
+        "note": "record-only impossibility extension B; same initial record prefix as A, delayed P2#1 dominates both",
+        "permutation_count": 720,
+        "record_count": 3,
+        "reference_capped": 1,
+        "reference_maximal_set": [
+          "P2#1"
+        ],
+        "roster": [
+          "P0",
+          "P1",
+          "P2"
+        ],
+        "safety_failures": 0,
+        "stop_closure_reports_at_stop": [
+          3
+        ],
+        "stop_records_delivered_histogram": {
+          "1": 48,
+          "2": 192,
+          "3": 480
+        }
+      },
+      {
+        "all_fair_schedules_stop": true,
+        "all_stop_outputs": [
+          "[[\"P0#1\", \"P1#1\", \"P2#1\"], 2]"
+        ],
+        "all_stop_outputs_correct": true,
+        "capped_masking_prefix": {
+          "capped_equality_holds": true,
+          "exact_capped": 2,
+          "exact_equality_holds": false,
+          "exact_recovered": [
+            "P0#1",
+            "P1#1"
+          ],
+          "prefix_messages": [
+            {
+              "final": "P0#1",
+              "kind": "closure",
+              "producer": "P0"
+            },
+            {
+              "final": "P1#1",
+              "kind": "closure",
+              "producer": "P1"
+            },
+            {
+              "final": "P2#1",
+              "kind": "closure",
+              "producer": "P2"
+            },
+            {
+              "kind": "record",
+              "origin": "P0#1",
+              "past": []
+            },
+            {
+              "kind": "record",
+              "origin": "P1#1",
+              "past": []
+            }
+          ],
+          "reference_capped": 2,
+          "reference_exact": [
+            "P0#1",
+            "P1#1",
+            "P2#1"
+          ],
+          "stop_condition_holds": false,
+          "why": "capped count equals reference 2 after 2 of 3 concurrent maxima delivered, but identity P2#1 is missing and S0 not satisfied"
+        },
+        "closure_before_data_example": [
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#1",
+            "kind": "closure",
+            "producer": "P1"
+          },
+          {
+            "final": "P2#1",
+            "kind": "closure",
+            "producer": "P2"
+          },
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P2#1",
+            "past": []
+          }
+        ],
+        "closure_before_data_schedule_count": 36,
+        "closure_count": 3,
+        "closure_reports": {
+          "P0": "P0#1",
+          "P1": "P1#1",
+          "P2": "P2#1"
+        },
+        "cost_ledger": {
+          "K": 3,
+          "R": 3,
+          "baseline_wait_all_records_bits": 66,
+          "closure_communication_bits": 18,
+          "closure_communication_messages": 3,
+          "closure_report_bits_each": 6,
+          "delta_closure_minus_wait_all_bits": -4,
+          "max_events_per_producer": 1,
+          "monitor_closure_table_bits": 12,
+          "note": "baseline charges waiting for all R records (one record message each) with no closure reports; closure protocol charges roster/init, K closure reports, producer/monitor closure state, exact-set readout; no free clock/synchronization",
+          "origin_id_bits": 3,
+          "producer_closure_state_bits": 12,
+          "producer_id_bits": 2,
+          "readout_capped_bits": 2,
+          "readout_exact_bits": 11,
+          "roster_initialization_bits": 9,
+          "synchronization_bits": 0,
+          "total_closure_protocol_bits": 62
+        },
+        "delay_vs_wait_all_records": {
+          "definition": "all_records_prefix_position - first_stop_prefix_position (positive means closure protocol stops earlier than waiting for all records)",
+          "histogram": {
+            "-1": 216,
+            "-2": 108,
+            "-3": 36,
+            "0": 360
+          },
+          "max": 0,
+          "min": -3,
+          "negative_late_stop_schedules": 360,
+          "positive_early_stop_schedules": 0,
+          "sum": -540,
+          "zero_schedules": 360
+        },
+        "events": [
+          {
+            "origin": "P0#1",
+            "past": [],
+            "producer": "P0",
+            "seq": 1
+          },
+          {
+            "origin": "P1#1",
+            "past": [],
+            "producer": "P1",
+            "seq": 1
+          },
+          {
+            "origin": "P2#1",
+            "past": [],
+            "producer": "P2",
+            "seq": 1
+          }
+        ],
+        "message_count": 6,
+        "messages": [
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P2#1",
+            "past": []
+          },
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#1",
+            "kind": "closure",
+            "producer": "P1"
+          },
+          {
+            "final": "P2#1",
+            "kind": "closure",
+            "producer": "P2"
+          }
+        ],
+        "name": "fork_three_capmask",
+        "note": "three concurrent maxima; capped answer 2 masks missing third identity",
+        "permutation_count": 720,
+        "record_count": 3,
+        "reference_capped": 2,
+        "reference_maximal_set": [
+          "P0#1",
+          "P1#1",
+          "P2#1"
+        ],
+        "roster": [
+          "P0",
+          "P1",
+          "P2"
+        ],
+        "safety_failures": 0,
+        "stop_closure_reports_at_stop": [
+          3
+        ],
+        "stop_records_delivered_histogram": {
+          "3": 720
+        }
+      },
+      {
+        "all_fair_schedules_stop": true,
+        "all_stop_outputs": [
+          "[[\"P0#4\"], 1]"
+        ],
+        "all_stop_outputs_correct": true,
+        "capped_masking_prefix": null,
+        "closure_before_data_example": [
+          {
+            "final": "P0#4",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P0#2",
+            "past": [
+              "P0#1"
+            ]
+          },
+          {
+            "kind": "record",
+            "origin": "P0#3",
+            "past": [
+              "P0#1",
+              "P0#2"
+            ]
+          },
+          {
+            "kind": "record",
+            "origin": "P0#4",
+            "past": [
+              "P0#1",
+              "P0#2",
+              "P0#3"
+            ]
+          }
+        ],
+        "closure_before_data_schedule_count": 24,
+        "closure_count": 1,
+        "closure_reports": {
+          "P0": "P0#4"
+        },
+        "cost_ledger": {
+          "K": 1,
+          "R": 4,
+          "baseline_wait_all_records_bits": 82,
+          "closure_communication_bits": 4,
+          "closure_communication_messages": 1,
+          "closure_report_bits_each": 4,
+          "delta_closure_minus_wait_all_bits": -64,
+          "max_events_per_producer": 4,
+          "monitor_closure_table_bits": 4,
+          "note": "baseline charges waiting for all R records (one record message each) with no closure reports; closure protocol charges roster/init, K closure reports, producer/monitor closure state, exact-set readout; no free clock/synchronization",
+          "origin_id_bits": 3,
+          "producer_closure_state_bits": 4,
+          "producer_id_bits": 0,
+          "readout_capped_bits": 2,
+          "readout_exact_bits": 4,
+          "roster_initialization_bits": 2,
+          "synchronization_bits": 0,
+          "total_closure_protocol_bits": 18
+        },
+        "delay_vs_wait_all_records": {
+          "definition": "all_records_prefix_position - first_stop_prefix_position (positive means closure protocol stops earlier than waiting for all records)",
+          "histogram": {
+            "-1": 24,
+            "0": 24,
+            "1": 36,
+            "2": 24,
+            "3": 12
+          },
+          "max": 3,
+          "min": -1,
+          "negative_late_stop_schedules": 24,
+          "positive_early_stop_schedules": 72,
+          "sum": 96,
+          "zero_schedules": 24
+        },
+        "events": [
+          {
+            "origin": "P0#1",
+            "past": [],
+            "producer": "P0",
+            "seq": 1
+          },
+          {
+            "origin": "P0#2",
+            "past": [
+              "P0#1"
+            ],
+            "producer": "P0",
+            "seq": 2
+          },
+          {
+            "origin": "P0#3",
+            "past": [
+              "P0#1",
+              "P0#2"
+            ],
+            "producer": "P0",
+            "seq": 3
+          },
+          {
+            "origin": "P0#4",
+            "past": [
+              "P0#1",
+              "P0#2",
+              "P0#3"
+            ],
+            "producer": "P0",
+            "seq": 4
+          }
+        ],
+        "message_count": 5,
+        "messages": [
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P0#2",
+            "past": [
+              "P0#1"
+            ]
+          },
+          {
+            "kind": "record",
+            "origin": "P0#3",
+            "past": [
+              "P0#1",
+              "P0#2"
+            ]
+          },
+          {
+            "kind": "record",
+            "origin": "P0#4",
+            "past": [
+              "P0#1",
+              "P0#2",
+              "P0#3"
+            ]
+          },
+          {
+            "final": "P0#4",
+            "kind": "closure",
+            "producer": "P0"
+          }
+        ],
+        "name": "single_chain_four",
+        "note": "single producer four sequential eligible events; maxima P0#4",
+        "permutation_count": 120,
+        "record_count": 4,
+        "reference_capped": 1,
+        "reference_maximal_set": [
+          "P0#4"
+        ],
+        "roster": [
+          "P0"
+        ],
+        "safety_failures": 0,
+        "stop_closure_reports_at_stop": [
+          1
+        ],
+        "stop_records_delivered_histogram": {
+          "1": 12,
+          "2": 24,
+          "3": 36,
+          "4": 48
+        }
+      },
+      {
+        "all_fair_schedules_stop": true,
+        "all_stop_outputs": [
+          "[[\"P2#1\", \"P3#1\"], 2]"
+        ],
+        "all_stop_outputs_correct": true,
+        "capped_masking_prefix": null,
+        "closure_before_data_example": [
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#1",
+            "kind": "closure",
+            "producer": "P1"
+          },
+          {
+            "final": "P2#1",
+            "kind": "closure",
+            "producer": "P2"
+          },
+          {
+            "final": "P3#1",
+            "kind": "closure",
+            "producer": "P3"
+          },
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P2#1",
+            "past": [
+              "P0#1"
+            ]
+          },
+          {
+            "kind": "record",
+            "origin": "P3#1",
+            "past": [
+              "P0#1",
+              "P1#1"
+            ]
+          }
+        ],
+        "closure_before_data_schedule_count": 576,
+        "closure_count": 4,
+        "closure_reports": {
+          "P0": "P0#1",
+          "P1": "P1#1",
+          "P2": "P2#1",
+          "P3": "P3#1"
+        },
+        "cost_ledger": {
+          "K": 4,
+          "R": 4,
+          "baseline_wait_all_records_bits": 98,
+          "closure_communication_bits": 24,
+          "closure_communication_messages": 4,
+          "closure_report_bits_each": 6,
+          "delta_closure_minus_wait_all_bits": -21,
+          "max_events_per_producer": 1,
+          "monitor_closure_table_bits": 16,
+          "note": "baseline charges waiting for all R records (one record message each) with no closure reports; closure protocol charges roster/init, K closure reports, producer/monitor closure state, exact-set readout; no free clock/synchronization",
+          "origin_id_bits": 3,
+          "producer_closure_state_bits": 16,
+          "producer_id_bits": 2,
+          "readout_capped_bits": 2,
+          "readout_exact_bits": 9,
+          "roster_initialization_bits": 12,
+          "synchronization_bits": 0,
+          "total_closure_protocol_bits": 77
+        },
+        "delay_vs_wait_all_records": {
+          "definition": "all_records_prefix_position - first_stop_prefix_position (positive means closure protocol stops earlier than waiting for all records)",
+          "histogram": {
+            "-1": 11520,
+            "-2": 5760,
+            "-3": 2304,
+            "-4": 576,
+            "0": 10080,
+            "1": 8640,
+            "2": 1440
+          },
+          "max": 2,
+          "min": -4,
+          "negative_late_stop_schedules": 20160,
+          "positive_early_stop_schedules": 10080,
+          "sum": -20736,
+          "zero_schedules": 10080
+        },
+        "events": [
+          {
+            "origin": "P0#1",
+            "past": [],
+            "producer": "P0",
+            "seq": 1
+          },
+          {
+            "origin": "P1#1",
+            "past": [],
+            "producer": "P1",
+            "seq": 1
+          },
+          {
+            "origin": "P2#1",
+            "past": [
+              "P0#1"
+            ],
+            "producer": "P2",
+            "seq": 1
+          },
+          {
+            "origin": "P3#1",
+            "past": [
+              "P0#1",
+              "P1#1"
+            ],
+            "producer": "P3",
+            "seq": 1
+          }
+        ],
+        "message_count": 8,
+        "messages": [
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P2#1",
+            "past": [
+              "P0#1"
+            ]
+          },
+          {
+            "kind": "record",
+            "origin": "P3#1",
+            "past": [
+              "P0#1",
+              "P1#1"
+            ]
+          },
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#1",
+            "kind": "closure",
+            "producer": "P1"
+          },
+          {
+            "final": "P2#1",
+            "kind": "closure",
+            "producer": "P2"
+          },
+          {
+            "final": "P3#1",
+            "kind": "closure",
+            "producer": "P3"
+          }
+        ],
+        "name": "diamond_four_producers",
+        "note": "four-producer diamond-like order; maxima P2#1,P3#1",
+        "permutation_count": 40320,
+        "record_count": 4,
+        "reference_capped": 2,
+        "reference_maximal_set": [
+          "P2#1",
+          "P3#1"
+        ],
+        "roster": [
+          "P0",
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "safety_failures": 0,
+        "stop_closure_reports_at_stop": [
+          4
+        ],
+        "stop_records_delivered_histogram": {
+          "2": 1440,
+          "3": 8640,
+          "4": 30240
+        }
+      }
+    ]
+  },
+  "approved_baseline": "d6134de",
+  "capped_insufficiency": {
+    "capped_equality_holds": true,
+    "exact_capped": 2,
+    "exact_equality_holds": false,
+    "exact_recovered": [
+      "P0#1",
+      "P1#1"
+    ],
+    "prefix_messages": [
+      {
+        "final": "P0#1",
+        "kind": "closure",
+        "producer": "P0"
+      },
+      {
+        "final": "P1#1",
+        "kind": "closure",
+        "producer": "P1"
+      },
+      {
+        "final": "P2#1",
+        "kind": "closure",
+        "producer": "P2"
+      },
+      {
+        "kind": "record",
+        "origin": "P0#1",
+        "past": []
+      },
+      {
+        "kind": "record",
+        "origin": "P1#1",
+        "past": []
+      }
+    ],
+    "reference_capped": 2,
+    "reference_exact": [
+      "P0#1",
+      "P1#1",
+      "P2#1"
+    ],
+    "stop_condition_holds": false,
+    "why": "capped count equals reference 2 after 2 of 3 concurrent maxima delivered, but identity P2#1 is missing and S0 not satisfied"
+  },
+  "lab": "nstc_stage5_online_closure",
+  "model": {
+    "capped_insufficiency": "capped equality alone is insufficient: after 2 of 3 fork maxima delivered capped output=2 equals reference capped2 while exact maximal identity misses third origin and S0 is not satisfied",
+    "closure_generation": "each producer locally emits exactly one closure report at its own epoch-close event: its final eligible origin or explicit empty marker; never inferred by monitor silence or timeout; reports reliable and arbitrarily delayed",
+    "delivery": "records and closure messages form finite reliable message set; online schedule is any permutation of all messages; fair execution eventually delivers every message; prefixes may delay arbitrary subsets (including closure-before-data); no supplied record totals, wait frontier, or global graph to observer; roster only is known/charged",
+    "proposed_stopping_rule": "S0: all K closure reports arrived and every non-empty reported final origin occurs among delivered record origins or their exact causal pasts; output recovered exact set = reported finals that are delivered origins and not in any delivered past (F\u2229D\\P), capped min(2,|.|)",
+    "record_only_impossibility": "deterministic observer sees only sequence of delivered record messages (no closure reports, totals, frontier, global graph); no such observer satisfies safety+liveness",
+    "rosters": "known finite producer roster of K producer ids; sequential visible events per producer with seq 1..n (empty allowed); all listed events belong to fixed eligible epoch below unique b; exact transitive causal past sets on each event"
+  },
+  "ok": true,
+  "record_only_impossibility": {
+    "A_delivered_capped": 2,
+    "A_reference_maximal_set": [
+      "P0#1",
+      "P1#1"
+    ],
+    "B_delayed_records": [
+      {
+        "kind": "record",
+        "origin": "P2#1",
+        "past": [
+          "P0#1",
+          "P1#1"
+        ]
+      }
+    ],
+    "B_delivered_capped": 1,
+    "B_reference_maximal_set": [
+      "P2#1"
+    ],
+    "common_record_only_prefix": [
+      {
+        "kind": "record",
+        "origin": "P0#1",
+        "past": []
+      },
+      {
+        "kind": "record",
+        "origin": "P1#1",
+        "past": []
+      }
+    ],
+    "execution_A": "fork_two_complete",
+    "execution_B": "fork_two_extend_p2",
+    "fair_extension_exists": true,
+    "full_causal_replay": "Under full causal replay the observer sees all events/causal order/record totals and can know the complete frontier directly; the prefix argument relies specifically on online arbitrary-delay record-only observation with no record totals/wait frontier/global graph.",
+    "record_only_state_equal": true,
+    "theorem": "No deterministic record-only online observer satisfies safety (certified exact reference maximal set equal) and liveness (eventual certification on every fair delivery) without supplied totals/wait frontier/global graph: if it certifies at a finite record prefix of A (required eventually since no more records), same prefix state occurs in fair B before delayed P2#1, causing same output on different reference sets/capped answers; if it never certifies in A liveness fails. Full causal replay or supplied totals/frontier changes local information and breaks prefix indistinguishability."
+  },
+  "scope_and_limits": "Declared finite producer-chain/eligible-epoch family and exact schedule/prefix permutations; no universal optimality/encoding lower bound, no faults/loss/churn/multi-observer claims; closure report generation assumes faithful local epoch boundary; general termination under all fault models scoped open.",
+  "stage": 5,
+  "summary": {
+    "all_fair_schedules_stop": true,
+    "all_safety_clear": true,
+    "all_stop_outputs_correct": true,
+    "closure_before_data_total_schedules": 704,
+    "execution_count": 10,
+    "permutations_checked": 42171,
+    "total_closure_bits": 402,
+    "total_delay_sum": -21583,
+    "total_delta_bits": -88,
+    "total_wait_all_bits": 490
+  },
+  "theoretical_results": {
+    "closure_liveness": "Under conditional liveness assumptions (all K closure reports locally generated faithfully once, reliable fair delivery of all reports and all eligible records, no churn or post-epoch new eligible events), every fair execution eventually delivers all reports and needed final records/pasts, so S0 triggers and certifies; empty producers terminate on their explicit empty reports; closure-before-data schedules simply wait for required data.",
+    "closure_safety": "Under sequential visible events per producer, exact transitive ancestry records, delivered records restricted to fixed eligible epoch, faithful locally generated closure reports (final or explicit empty per known roster producer), and S0 stopping condition: recovered set F\u2229D\\P equals reference maximal-origin set. Proof: any final f in delivered pasts P is dominated by a producer final above that delivered record; any non-maximal final has a maximal final above it whose delivered record exact past forces it into P; any maximal final cannot be in P and S0 forces its own record into D.",
+    "cost_and_delay": "Closure protocol adds roster/init, K closure reports, producer/monitor closure state, exact-set readout; baseline waits for all R records. Exhaustive permutations report exact stopping-prefix delay vs waiting all records (positive = earlier); costs and delays reproducible in per-execution ledgers.",
+    "record_only_no_go": "No deterministic record-only observer without supplied totals/frontier/global graph can satisfy both safety and liveness (indistinguishable prefix extension witness); full causal replay defeats the prefix argument by supplying complete frontier."
+  }
+}

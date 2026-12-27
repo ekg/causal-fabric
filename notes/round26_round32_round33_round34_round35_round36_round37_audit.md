@@ -8,3 +8,5 @@
 - Final adversarial audit findings and resolution, final quick gate log and manifest hashes recorded after review in this note.
 
 - Final2 adversarial report `notes/round26_round32_round33_round34_round35_round36_round37_adversarial_worker_final2.md` (target 1196e4a) verdict OK with P2 notes; all resolved: 27-mutation count consistency across notes/claims, stage-5 discoveries populated, memory bound includes cached decision lists O(N_k(k+|D|+Rbox)+|D|d_max), rejection children-only tamper added and resource_stats actual new viability evaluations computed/checked. Final quick-gate log at final code commit and manifest hashes finalized after post-fix audit.
+
+- Final3 audit `notes/round26_round32_round33_round34_round35_round36_round37_adversarial_worker_final3.md` (target c70ffbe) verdict OK with notes: all final2 P2s verified resolved; no P0/P1; only report-only dead tree_bad_extension_domain branch (node detail enforcement already catches tampering), left unchanged to preserve audited final code. Quick-gate log at c70ffbe persisted; final3 report and quick-gate log hashed in manifest docs_sha256; checker PASS.

@@ -1,0 +1,10 @@
+# Stage 6 Report: Optimized Closure Encoding, Online Faults, and Fair-Stream Liveness
+
+From approved Stage-5 commit `1e55cbf`; additive nested Stage-6 lane; root claims/Stage-1–5 artifacts preserved.
+
+- **Optimized encoding:** per-producer declared bound B_p + slot value (empty/local seq) removes redundant global origin id/empty bit and charges bound table/roster init; v1 402 bits -> v2 291 bits (delta -111 over 10 family executions); independent-slot payload lower bound sum ceil(log2(B_p+1))=22 bits, v2 slot-optimal all; joint/universal coding open.
+- **Faults/loss:** 10 executions, 518 omission subsets: 0 unsafe stops; 27 stop subsets, 491 no-stop subsets; minimal liveness-failure omission sets enumerated (missing roster/maximal evidence); safety preserved for all stopping subsets; crash-vs-slow prefix indistinguishable, so S0 cannot terminate on permanent loss/crash without failure detector/charged reset; conditional liveness explicit.
+- **Duplication/reordering:** 4 selected executions with duplicated messages, all 46,081 permutations checked; all stop and all exact/capped correct; Lean proves duplicate idempotence and insertion-order commutativity.
+- **Churn/epochs:** same roster epoch1 vs epoch2 stale report counterexample: stale epoch1 messages certify {P0#1,P1#1} under epoch2 reference {P0#2,P1#2}; costed repair adds epoch tag (2 bits/report for 2 epochs, 4 bits total K=2); dynamic roster/churn open.
+- **Lean:** `Stage6OnlineFairness.lean` rc=0 standard axioms only, no placeholders: finite-fair-stream eventual coverage, S0 eventual stopping condition over infinite fair streams, duplicate idempotence, order commutativity; Stage5 closure safety supplies condition safety. theorem map persisted.
+- **Verification:** independent verifier recomputes all optimized costs/lower bounds, omission subsets, duplicate permutations, crash/churn fields and rejects 24/24 corruptions; Stage-6 tests/checker plus Stage-1–5 checkers pass. Scope separates established finite results from open universal optimality/digests, general faults/churn, multi-observer/partial failure.

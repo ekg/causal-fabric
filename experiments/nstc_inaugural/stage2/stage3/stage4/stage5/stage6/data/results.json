@@ -1,0 +1,1950 @@
+{
+  "approved_baseline": "1e55cbf",
+  "fault_campaign": {
+    "churn_epoch": {
+      "epoch_tag_bits_per_report": 2,
+      "new_epoch_reference": [
+        "P0#2",
+        "P1#2"
+      ],
+      "old_epoch_messages": [
+        {
+          "kind": "record",
+          "origin": "P0#1",
+          "past": []
+        },
+        {
+          "kind": "record",
+          "origin": "P1#1",
+          "past": []
+        },
+        {
+          "final": "P0#1",
+          "kind": "closure",
+          "producer": "P0"
+        },
+        {
+          "final": "P1#1",
+          "kind": "closure",
+          "producer": "P1"
+        }
+      ],
+      "old_epoch_reference": [
+        "P0#1",
+        "P1#1"
+      ],
+      "old_messages_certify_under_new_epoch": true,
+      "output_if_uncautious": [
+        "P0#1",
+        "P1#1"
+      ],
+      "repair": "tag closure reports with epoch/roster version and reject stale-epoch reports; charge epoch_tag bits per report (e.g., 2 epochs -> 2 bits each)",
+      "scope": "dynamic roster/churn remains open beyond fixed epoch-tag costed repair",
+      "total_epoch_tag_bits_K2": 4,
+      "unsafe_same_roster_new_epoch": true
+    },
+    "crash_vs_slow": {
+      "delivered_prefix": [
+        {
+          "final": "P0#1",
+          "kind": "closure",
+          "producer": "P0"
+        },
+        {
+          "final": "P1#1",
+          "kind": "closure",
+          "producer": "P1"
+        }
+      ],
+      "execution": "fork_two_with_empty_third",
+      "slow_vs_crash_indistinguishable": true,
+      "statement": "A permanently missing/crashed producer report and an arbitrarily delayed but reliable report produce the same finite observer state; no asynchronous timeout/failure detector exists in the model, so S0 cannot terminate on crashed runs while remaining safe on delayed runs. Conditional liveness requires no permanent loss/crash or an explicitly charged failure detector/epoch reset.",
+      "stop_condition_holds": false
+    },
+    "duplication_reordering": {
+      "all_safe": true,
+      "all_stop": true,
+      "case_count": 4,
+      "cases": [
+        {
+          "all_stop": true,
+          "duplicated_message_count": 1,
+          "duplicated_specs": [],
+          "name": "empty_single_producer",
+          "original_message_count": 1,
+          "outputs": [
+            "[[], 0]"
+          ],
+          "permutations_checked": 1,
+          "reference_capped": 0,
+          "reference_maximal_set": [],
+          "safety_failures": 0
+        },
+        {
+          "all_stop": true,
+          "duplicated_message_count": 6,
+          "duplicated_specs": [
+            [
+              "record",
+              "P0#1"
+            ],
+            [
+              "closure",
+              "P1"
+            ]
+          ],
+          "name": "chain_with_empty_producer",
+          "original_message_count": 4,
+          "outputs": [
+            "[[\"P0#2\"], 1]"
+          ],
+          "permutations_checked": 720,
+          "reference_capped": 1,
+          "reference_maximal_set": [
+            "P0#2"
+          ],
+          "safety_failures": 0
+        },
+        {
+          "all_stop": true,
+          "duplicated_message_count": 7,
+          "duplicated_specs": [
+            [
+              "record",
+              "P0#1"
+            ],
+            [
+              "closure",
+              "P2"
+            ]
+          ],
+          "name": "fork_two_with_empty_third",
+          "original_message_count": 5,
+          "outputs": [
+            "[[\"P0#1\", \"P1#1\"], 2]"
+          ],
+          "permutations_checked": 5040,
+          "reference_capped": 2,
+          "reference_maximal_set": [
+            "P0#1",
+            "P1#1"
+          ],
+          "safety_failures": 0
+        },
+        {
+          "all_stop": true,
+          "duplicated_message_count": 8,
+          "duplicated_specs": [
+            [
+              "record",
+              "P2#1"
+            ],
+            [
+              "closure",
+              "P2"
+            ]
+          ],
+          "name": "fork_two_extend_p2",
+          "original_message_count": 6,
+          "outputs": [
+            "[[\"P2#1\"], 1]"
+          ],
+          "permutations_checked": 40320,
+          "reference_capped": 1,
+          "reference_maximal_set": [
+            "P2#1"
+          ],
+          "safety_failures": 0
+        }
+      ],
+      "total_permutations": 46081
+    },
+    "omission": {
+      "entries": [
+        {
+          "events": [],
+          "messages": [
+            {
+              "final": null,
+              "kind": "closure",
+              "producer": "P0"
+            }
+          ],
+          "minimal_liveness_failure_omissions": [
+            [
+              {
+                "final": null,
+                "kind": "closure",
+                "origin": null,
+                "producer": "P0"
+              }
+            ]
+          ],
+          "name": "empty_single_producer",
+          "no_stop_subsets": 1,
+          "omission_subsets_checked": 2,
+          "reference_capped": 0,
+          "reference_maximal_set": [],
+          "roster": [
+            "P0"
+          ],
+          "safety_failures": 0,
+          "stop_subsets": 1
+        },
+        {
+          "events": [],
+          "messages": [
+            {
+              "final": null,
+              "kind": "closure",
+              "producer": "P0"
+            },
+            {
+              "final": null,
+              "kind": "closure",
+              "producer": "P1"
+            }
+          ],
+          "minimal_liveness_failure_omissions": [
+            [
+              {
+                "final": null,
+                "kind": "closure",
+                "origin": null,
+                "producer": "P0"
+              }
+            ],
+            [
+              {
+                "final": null,
+                "kind": "closure",
+                "origin": null,
+                "producer": "P1"
+              }
+            ]
+          ],
+          "name": "empty_all_two_producers",
+          "no_stop_subsets": 3,
+          "omission_subsets_checked": 4,
+          "reference_capped": 0,
+          "reference_maximal_set": [],
+          "roster": [
+            "P0",
+            "P1"
+          ],
+          "safety_failures": 0,
+          "stop_subsets": 1
+        },
+        {
+          "events": [
+            {
+              "origin": "P0#1",
+              "past": [],
+              "producer": "P0",
+              "seq": 1
+            },
+            {
+              "origin": "P0#2",
+              "past": [
+                "P0#1"
+              ],
+              "producer": "P0",
+              "seq": 2
+            }
+          ],
+          "messages": [
+            {
+              "kind": "record",
+              "origin": "P0#1",
+              "past": []
+            },
+            {
+              "kind": "record",
+              "origin": "P0#2",
+              "past": [
+                "P0#1"
+              ]
+            },
+            {
+              "final": "P0#2",
+              "kind": "closure",
+              "producer": "P0"
+            },
+            {
+              "final": null,
+              "kind": "closure",
+              "producer": "P1"
+            }
+          ],
+          "minimal_liveness_failure_omissions": [
+            [
+              {
+                "final": null,
+                "kind": "record",
+                "origin": "P0#2",
+                "producer": null
+              }
+            ],
+            [
+              {
+                "final": "P0#2",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P0"
+              }
+            ],
+            [
+              {
+                "final": null,
+                "kind": "closure",
+                "origin": null,
+                "producer": "P1"
+              }
+            ]
+          ],
+          "name": "chain_with_empty_producer",
+          "no_stop_subsets": 14,
+          "omission_subsets_checked": 16,
+          "reference_capped": 1,
+          "reference_maximal_set": [
+            "P0#2"
+          ],
+          "roster": [
+            "P0",
+            "P1"
+          ],
+          "safety_failures": 0,
+          "stop_subsets": 2
+        },
+        {
+          "events": [
+            {
+              "origin": "P0#1",
+              "past": [],
+              "producer": "P0",
+              "seq": 1
+            },
+            {
+              "origin": "P1#1",
+              "past": [
+                "P0#1"
+              ],
+              "producer": "P1",
+              "seq": 1
+            },
+            {
+              "origin": "P1#2",
+              "past": [
+                "P0#1",
+                "P1#1"
+              ],
+              "producer": "P1",
+              "seq": 2
+            }
+          ],
+          "messages": [
+            {
+              "kind": "record",
+              "origin": "P0#1",
+              "past": []
+            },
+            {
+              "kind": "record",
+              "origin": "P1#1",
+              "past": [
+                "P0#1"
+              ]
+            },
+            {
+              "kind": "record",
+              "origin": "P1#2",
+              "past": [
+                "P0#1",
+                "P1#1"
+              ]
+            },
+            {
+              "final": "P0#1",
+              "kind": "closure",
+              "producer": "P0"
+            },
+            {
+              "final": "P1#2",
+              "kind": "closure",
+              "producer": "P1"
+            }
+          ],
+          "minimal_liveness_failure_omissions": [
+            [
+              {
+                "final": null,
+                "kind": "record",
+                "origin": "P1#2",
+                "producer": null
+              }
+            ],
+            [
+              {
+                "final": "P0#1",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P0"
+              }
+            ],
+            [
+              {
+                "final": "P1#2",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P1"
+              }
+            ]
+          ],
+          "name": "cross_chain_two_producers",
+          "no_stop_subsets": 28,
+          "omission_subsets_checked": 32,
+          "reference_capped": 1,
+          "reference_maximal_set": [
+            "P1#2"
+          ],
+          "roster": [
+            "P0",
+            "P1"
+          ],
+          "safety_failures": 0,
+          "stop_subsets": 4
+        },
+        {
+          "events": [
+            {
+              "origin": "P0#1",
+              "past": [],
+              "producer": "P0",
+              "seq": 1
+            },
+            {
+              "origin": "P1#1",
+              "past": [],
+              "producer": "P1",
+              "seq": 1
+            }
+          ],
+          "messages": [
+            {
+              "kind": "record",
+              "origin": "P0#1",
+              "past": []
+            },
+            {
+              "kind": "record",
+              "origin": "P1#1",
+              "past": []
+            },
+            {
+              "final": "P0#1",
+              "kind": "closure",
+              "producer": "P0"
+            },
+            {
+              "final": "P1#1",
+              "kind": "closure",
+              "producer": "P1"
+            },
+            {
+              "final": null,
+              "kind": "closure",
+              "producer": "P2"
+            }
+          ],
+          "minimal_liveness_failure_omissions": [
+            [
+              {
+                "final": null,
+                "kind": "record",
+                "origin": "P0#1",
+                "producer": null
+              }
+            ],
+            [
+              {
+                "final": null,
+                "kind": "record",
+                "origin": "P1#1",
+                "producer": null
+              }
+            ],
+            [
+              {
+                "final": "P0#1",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P0"
+              }
+            ],
+            [
+              {
+                "final": "P1#1",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P1"
+              }
+            ],
+            [
+              {
+                "final": null,
+                "kind": "closure",
+                "origin": null,
+                "producer": "P2"
+              }
+            ]
+          ],
+          "name": "fork_two_with_empty_third",
+          "no_stop_subsets": 31,
+          "omission_subsets_checked": 32,
+          "reference_capped": 2,
+          "reference_maximal_set": [
+            "P0#1",
+            "P1#1"
+          ],
+          "roster": [
+            "P0",
+            "P1",
+            "P2"
+          ],
+          "safety_failures": 0,
+          "stop_subsets": 1
+        },
+        {
+          "events": [
+            {
+              "origin": "P0#1",
+              "past": [],
+              "producer": "P0",
+              "seq": 1
+            },
+            {
+              "origin": "P1#1",
+              "past": [],
+              "producer": "P1",
+              "seq": 1
+            }
+          ],
+          "messages": [
+            {
+              "kind": "record",
+              "origin": "P0#1",
+              "past": []
+            },
+            {
+              "kind": "record",
+              "origin": "P1#1",
+              "past": []
+            },
+            {
+              "final": "P0#1",
+              "kind": "closure",
+              "producer": "P0"
+            },
+            {
+              "final": "P1#1",
+              "kind": "closure",
+              "producer": "P1"
+            }
+          ],
+          "minimal_liveness_failure_omissions": [
+            [
+              {
+                "final": null,
+                "kind": "record",
+                "origin": "P0#1",
+                "producer": null
+              }
+            ],
+            [
+              {
+                "final": null,
+                "kind": "record",
+                "origin": "P1#1",
+                "producer": null
+              }
+            ],
+            [
+              {
+                "final": "P0#1",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P0"
+              }
+            ],
+            [
+              {
+                "final": "P1#1",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P1"
+              }
+            ]
+          ],
+          "name": "fork_two_complete",
+          "no_stop_subsets": 15,
+          "omission_subsets_checked": 16,
+          "reference_capped": 2,
+          "reference_maximal_set": [
+            "P0#1",
+            "P1#1"
+          ],
+          "roster": [
+            "P0",
+            "P1"
+          ],
+          "safety_failures": 0,
+          "stop_subsets": 1
+        },
+        {
+          "events": [
+            {
+              "origin": "P0#1",
+              "past": [],
+              "producer": "P0",
+              "seq": 1
+            },
+            {
+              "origin": "P1#1",
+              "past": [],
+              "producer": "P1",
+              "seq": 1
+            },
+            {
+              "origin": "P2#1",
+              "past": [
+                "P0#1",
+                "P1#1"
+              ],
+              "producer": "P2",
+              "seq": 1
+            }
+          ],
+          "messages": [
+            {
+              "kind": "record",
+              "origin": "P0#1",
+              "past": []
+            },
+            {
+              "kind": "record",
+              "origin": "P1#1",
+              "past": []
+            },
+            {
+              "kind": "record",
+              "origin": "P2#1",
+              "past": [
+                "P0#1",
+                "P1#1"
+              ]
+            },
+            {
+              "final": "P0#1",
+              "kind": "closure",
+              "producer": "P0"
+            },
+            {
+              "final": "P1#1",
+              "kind": "closure",
+              "producer": "P1"
+            },
+            {
+              "final": "P2#1",
+              "kind": "closure",
+              "producer": "P2"
+            }
+          ],
+          "minimal_liveness_failure_omissions": [
+            [
+              {
+                "final": null,
+                "kind": "record",
+                "origin": "P2#1",
+                "producer": null
+              }
+            ],
+            [
+              {
+                "final": "P0#1",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P0"
+              }
+            ],
+            [
+              {
+                "final": "P1#1",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P1"
+              }
+            ],
+            [
+              {
+                "final": "P2#1",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P2"
+              }
+            ]
+          ],
+          "name": "fork_two_extend_p2",
+          "no_stop_subsets": 60,
+          "omission_subsets_checked": 64,
+          "reference_capped": 1,
+          "reference_maximal_set": [
+            "P2#1"
+          ],
+          "roster": [
+            "P0",
+            "P1",
+            "P2"
+          ],
+          "safety_failures": 0,
+          "stop_subsets": 4
+        },
+        {
+          "events": [
+            {
+              "origin": "P0#1",
+              "past": [],
+              "producer": "P0",
+              "seq": 1
+            },
+            {
+              "origin": "P1#1",
+              "past": [],
+              "producer": "P1",
+              "seq": 1
+            },
+            {
+              "origin": "P2#1",
+              "past": [],
+              "producer": "P2",
+              "seq": 1
+            }
+          ],
+          "messages": [
+            {
+              "kind": "record",
+              "origin": "P0#1",
+              "past": []
+            },
+            {
+              "kind": "record",
+              "origin": "P1#1",
+              "past": []
+            },
+            {
+              "kind": "record",
+              "origin": "P2#1",
+              "past": []
+            },
+            {
+              "final": "P0#1",
+              "kind": "closure",
+              "producer": "P0"
+            },
+            {
+              "final": "P1#1",
+              "kind": "closure",
+              "producer": "P1"
+            },
+            {
+              "final": "P2#1",
+              "kind": "closure",
+              "producer": "P2"
+            }
+          ],
+          "minimal_liveness_failure_omissions": [
+            [
+              {
+                "final": null,
+                "kind": "record",
+                "origin": "P0#1",
+                "producer": null
+              }
+            ],
+            [
+              {
+                "final": null,
+                "kind": "record",
+                "origin": "P1#1",
+                "producer": null
+              }
+            ],
+            [
+              {
+                "final": null,
+                "kind": "record",
+                "origin": "P2#1",
+                "producer": null
+              }
+            ],
+            [
+              {
+                "final": "P0#1",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P0"
+              }
+            ],
+            [
+              {
+                "final": "P1#1",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P1"
+              }
+            ],
+            [
+              {
+                "final": "P2#1",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P2"
+              }
+            ]
+          ],
+          "name": "fork_three_capmask",
+          "no_stop_subsets": 63,
+          "omission_subsets_checked": 64,
+          "reference_capped": 2,
+          "reference_maximal_set": [
+            "P0#1",
+            "P1#1",
+            "P2#1"
+          ],
+          "roster": [
+            "P0",
+            "P1",
+            "P2"
+          ],
+          "safety_failures": 0,
+          "stop_subsets": 1
+        },
+        {
+          "events": [
+            {
+              "origin": "P0#1",
+              "past": [],
+              "producer": "P0",
+              "seq": 1
+            },
+            {
+              "origin": "P0#2",
+              "past": [
+                "P0#1"
+              ],
+              "producer": "P0",
+              "seq": 2
+            },
+            {
+              "origin": "P0#3",
+              "past": [
+                "P0#1",
+                "P0#2"
+              ],
+              "producer": "P0",
+              "seq": 3
+            },
+            {
+              "origin": "P0#4",
+              "past": [
+                "P0#1",
+                "P0#2",
+                "P0#3"
+              ],
+              "producer": "P0",
+              "seq": 4
+            }
+          ],
+          "messages": [
+            {
+              "kind": "record",
+              "origin": "P0#1",
+              "past": []
+            },
+            {
+              "kind": "record",
+              "origin": "P0#2",
+              "past": [
+                "P0#1"
+              ]
+            },
+            {
+              "kind": "record",
+              "origin": "P0#3",
+              "past": [
+                "P0#1",
+                "P0#2"
+              ]
+            },
+            {
+              "kind": "record",
+              "origin": "P0#4",
+              "past": [
+                "P0#1",
+                "P0#2",
+                "P0#3"
+              ]
+            },
+            {
+              "final": "P0#4",
+              "kind": "closure",
+              "producer": "P0"
+            }
+          ],
+          "minimal_liveness_failure_omissions": [
+            [
+              {
+                "final": null,
+                "kind": "record",
+                "origin": "P0#4",
+                "producer": null
+              }
+            ],
+            [
+              {
+                "final": "P0#4",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P0"
+              }
+            ]
+          ],
+          "name": "single_chain_four",
+          "no_stop_subsets": 24,
+          "omission_subsets_checked": 32,
+          "reference_capped": 1,
+          "reference_maximal_set": [
+            "P0#4"
+          ],
+          "roster": [
+            "P0"
+          ],
+          "safety_failures": 0,
+          "stop_subsets": 8
+        },
+        {
+          "events": [
+            {
+              "origin": "P0#1",
+              "past": [],
+              "producer": "P0",
+              "seq": 1
+            },
+            {
+              "origin": "P1#1",
+              "past": [],
+              "producer": "P1",
+              "seq": 1
+            },
+            {
+              "origin": "P2#1",
+              "past": [
+                "P0#1"
+              ],
+              "producer": "P2",
+              "seq": 1
+            },
+            {
+              "origin": "P3#1",
+              "past": [
+                "P0#1",
+                "P1#1"
+              ],
+              "producer": "P3",
+              "seq": 1
+            }
+          ],
+          "messages": [
+            {
+              "kind": "record",
+              "origin": "P0#1",
+              "past": []
+            },
+            {
+              "kind": "record",
+              "origin": "P1#1",
+              "past": []
+            },
+            {
+              "kind": "record",
+              "origin": "P2#1",
+              "past": [
+                "P0#1"
+              ]
+            },
+            {
+              "kind": "record",
+              "origin": "P3#1",
+              "past": [
+                "P0#1",
+                "P1#1"
+              ]
+            },
+            {
+              "final": "P0#1",
+              "kind": "closure",
+              "producer": "P0"
+            },
+            {
+              "final": "P1#1",
+              "kind": "closure",
+              "producer": "P1"
+            },
+            {
+              "final": "P2#1",
+              "kind": "closure",
+              "producer": "P2"
+            },
+            {
+              "final": "P3#1",
+              "kind": "closure",
+              "producer": "P3"
+            }
+          ],
+          "minimal_liveness_failure_omissions": [
+            [
+              {
+                "final": null,
+                "kind": "record",
+                "origin": "P2#1",
+                "producer": null
+              }
+            ],
+            [
+              {
+                "final": null,
+                "kind": "record",
+                "origin": "P3#1",
+                "producer": null
+              }
+            ],
+            [
+              {
+                "final": "P0#1",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P0"
+              }
+            ],
+            [
+              {
+                "final": "P1#1",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P1"
+              }
+            ],
+            [
+              {
+                "final": "P2#1",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P2"
+              }
+            ],
+            [
+              {
+                "final": "P3#1",
+                "kind": "closure",
+                "origin": null,
+                "producer": "P3"
+              }
+            ]
+          ],
+          "name": "diamond_four_producers",
+          "no_stop_subsets": 252,
+          "omission_subsets_checked": 256,
+          "reference_capped": 2,
+          "reference_maximal_set": [
+            "P2#1",
+            "P3#1"
+          ],
+          "roster": [
+            "P0",
+            "P1",
+            "P2",
+            "P3"
+          ],
+          "safety_failures": 0,
+          "stop_subsets": 4
+        }
+      ],
+      "execution_count": 10,
+      "minimal_liveness_failure_count": 36,
+      "no_stop_subsets": 491,
+      "safety_failures": 0,
+      "stop_subsets": 27,
+      "total_subsets_checked": 518
+    }
+  },
+  "lab": "nstc_stage6_optimization_faults_fairness",
+  "model": {
+    "churn_epoch": "same roster new epoch with different origins; stale old closure reports would certify wrong origin set if reports carry no epoch/roster tag; repair adds epoch tag bits per report; dynamic roster/churn future open",
+    "crash_vs_slow": "permanent omission/crash vs arbitrarily delayed reliable message indistinguishable in finite prefix; no timeout/failure detector in model; conditional liveness requires no permanent failure or explicit charged detector",
+    "duplication_reordering": "selected executions with duplicate closure/record messages; all permutations of multiset instances checked; set/dedup observer semantics preserve safety and liveness",
+    "omission_loss_model": "any subset of Stage5 messages may be permanently omitted; closure protocol safety preserved for any subset (stop implies correct), liveness fails when required reports/maximal evidence omitted; minimal liveness-failure omissions enumerated",
+    "optimized_report_encoding": "declared known roster includes per-producer local event bounds B_p; roster bound table charged; closure report per producer carries producer id + empty/local-seq symbol (0=empty,1..B_p=final seq), fixed slot no global origin id/empty bit; lower bound within independently decodable per-producer report slots ceil(log2(B_p+1)) payload bits per producer",
+    "universal_optimality_scope": "Stage6 lower bound is exact only within declared independent-slot report encoding class; joint coding/arbitrary metadata/digests and universal minimal bits remain open; Stage4 VC-vs-bitset tradeoff retained under fault-free full-delivery scope only"
+  },
+  "ok": true,
+  "optimized_encoding": {
+    "entries": [
+      {
+        "Bmax": 0,
+        "bound_table_bits": 0,
+        "declared_bounds": {
+          "P0": 0
+        },
+        "delta_v2_minus_v1_bits": -1,
+        "events": [],
+        "independent_slot_payload_lower_bound_bits": 0,
+        "independent_slot_report_bits": 0,
+        "joint_report_vector_lower_bound_bits": 0,
+        "messages": [
+          {
+            "final": null,
+            "kind": "closure",
+            "producer": "P0"
+          }
+        ],
+        "monitor_table_v2_bits": 1,
+        "name": "empty_single_producer",
+        "note": "v2 uses declared per-producer local event bounds (bound table charged), producer-id+local-seq/empty symbol per report (no global origin id/empty bit), slot state; joint coding/universal lower bound left open",
+        "producer_id_bits": 0,
+        "producer_local_counts": {
+          "P0": 0
+        },
+        "producer_state_v2_bits": 1,
+        "readout_exact_bits": 1,
+        "reference_capped": 0,
+        "reference_maximal_set": [],
+        "roster": [
+          "P0"
+        ],
+        "roster_initialization_v2_bits": 2,
+        "slot_optimal_within_declared_class": true,
+        "stage5_v1_total_bits": 6,
+        "synchronization_bits": 0,
+        "total_closure_v2_bits": 5
+      },
+      {
+        "Bmax": 0,
+        "bound_table_bits": 0,
+        "declared_bounds": {
+          "P0": 0,
+          "P1": 0
+        },
+        "delta_v2_minus_v1_bits": -8,
+        "events": [],
+        "independent_slot_payload_lower_bound_bits": 0,
+        "independent_slot_report_bits": 2,
+        "joint_report_vector_lower_bound_bits": 0,
+        "messages": [
+          {
+            "final": null,
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": null,
+            "kind": "closure",
+            "producer": "P1"
+          }
+        ],
+        "monitor_table_v2_bits": 2,
+        "name": "empty_all_two_producers",
+        "note": "v2 uses declared per-producer local event bounds (bound table charged), producer-id+local-seq/empty symbol per report (no global origin id/empty bit), slot state; joint coding/universal lower bound left open",
+        "producer_id_bits": 1,
+        "producer_local_counts": {
+          "P0": 0,
+          "P1": 0
+        },
+        "producer_state_v2_bits": 2,
+        "readout_exact_bits": 2,
+        "reference_capped": 0,
+        "reference_maximal_set": [],
+        "roster": [
+          "P0",
+          "P1"
+        ],
+        "roster_initialization_v2_bits": 5,
+        "slot_optimal_within_declared_class": true,
+        "stage5_v1_total_bits": 21,
+        "synchronization_bits": 0,
+        "total_closure_v2_bits": 13
+      },
+      {
+        "Bmax": 2,
+        "bound_table_bits": 4,
+        "declared_bounds": {
+          "P0": 2,
+          "P1": 0
+        },
+        "delta_v2_minus_v1_bits": -10,
+        "events": [
+          {
+            "origin": "P0#1",
+            "past": [],
+            "producer": "P0",
+            "seq": 1
+          },
+          {
+            "origin": "P0#2",
+            "past": [
+              "P0#1"
+            ],
+            "producer": "P0",
+            "seq": 2
+          }
+        ],
+        "independent_slot_payload_lower_bound_bits": 2,
+        "independent_slot_report_bits": 4,
+        "joint_report_vector_lower_bound_bits": 2,
+        "messages": [
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P0#2",
+            "past": [
+              "P0#1"
+            ]
+          },
+          {
+            "final": "P0#2",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": null,
+            "kind": "closure",
+            "producer": "P1"
+          }
+        ],
+        "monitor_table_v2_bits": 4,
+        "name": "chain_with_empty_producer",
+        "note": "v2 uses declared per-producer local event bounds (bound table charged), producer-id+local-seq/empty symbol per report (no global origin id/empty bit), slot state; joint coding/universal lower bound left open",
+        "producer_id_bits": 1,
+        "producer_local_counts": {
+          "P0": 2,
+          "P1": 0
+        },
+        "producer_state_v2_bits": 4,
+        "readout_exact_bits": 5,
+        "reference_capped": 1,
+        "reference_maximal_set": [
+          "P0#2"
+        ],
+        "roster": [
+          "P0",
+          "P1"
+        ],
+        "roster_initialization_v2_bits": 9,
+        "slot_optimal_within_declared_class": true,
+        "stage5_v1_total_bits": 36,
+        "synchronization_bits": 0,
+        "total_closure_v2_bits": 26
+      },
+      {
+        "Bmax": 2,
+        "bound_table_bits": 4,
+        "declared_bounds": {
+          "P0": 1,
+          "P1": 2
+        },
+        "delta_v2_minus_v1_bits": -7,
+        "events": [
+          {
+            "origin": "P0#1",
+            "past": [],
+            "producer": "P0",
+            "seq": 1
+          },
+          {
+            "origin": "P1#1",
+            "past": [
+              "P0#1"
+            ],
+            "producer": "P1",
+            "seq": 1
+          },
+          {
+            "origin": "P1#2",
+            "past": [
+              "P0#1",
+              "P1#1"
+            ],
+            "producer": "P1",
+            "seq": 2
+          }
+        ],
+        "independent_slot_payload_lower_bound_bits": 3,
+        "independent_slot_report_bits": 5,
+        "joint_report_vector_lower_bound_bits": 3,
+        "messages": [
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": [
+              "P0#1"
+            ]
+          },
+          {
+            "kind": "record",
+            "origin": "P1#2",
+            "past": [
+              "P0#1",
+              "P1#1"
+            ]
+          },
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#2",
+            "kind": "closure",
+            "producer": "P1"
+          }
+        ],
+        "monitor_table_v2_bits": 5,
+        "name": "cross_chain_two_producers",
+        "note": "v2 uses declared per-producer local event bounds (bound table charged), producer-id+local-seq/empty symbol per report (no global origin id/empty bit), slot state; joint coding/universal lower bound left open",
+        "producer_id_bits": 1,
+        "producer_local_counts": {
+          "P0": 1,
+          "P1": 2
+        },
+        "producer_state_v2_bits": 5,
+        "readout_exact_bits": 5,
+        "reference_capped": 1,
+        "reference_maximal_set": [
+          "P1#2"
+        ],
+        "roster": [
+          "P0",
+          "P1"
+        ],
+        "roster_initialization_v2_bits": 9,
+        "slot_optimal_within_declared_class": true,
+        "stage5_v1_total_bits": 36,
+        "synchronization_bits": 0,
+        "total_closure_v2_bits": 29
+      },
+      {
+        "Bmax": 1,
+        "bound_table_bits": 3,
+        "declared_bounds": {
+          "P0": 1,
+          "P1": 1,
+          "P2": 0
+        },
+        "delta_v2_minus_v1_bits": -21,
+        "events": [
+          {
+            "origin": "P0#1",
+            "past": [],
+            "producer": "P0",
+            "seq": 1
+          },
+          {
+            "origin": "P1#1",
+            "past": [],
+            "producer": "P1",
+            "seq": 1
+          }
+        ],
+        "independent_slot_payload_lower_bound_bits": 2,
+        "independent_slot_report_bits": 8,
+        "joint_report_vector_lower_bound_bits": 2,
+        "messages": [
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": []
+          },
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#1",
+            "kind": "closure",
+            "producer": "P1"
+          },
+          {
+            "final": null,
+            "kind": "closure",
+            "producer": "P2"
+          }
+        ],
+        "monitor_table_v2_bits": 5,
+        "name": "fork_two_with_empty_third",
+        "note": "v2 uses declared per-producer local event bounds (bound table charged), producer-id+local-seq/empty symbol per report (no global origin id/empty bit), slot state; joint coding/universal lower bound left open",
+        "producer_id_bits": 2,
+        "producer_local_counts": {
+          "P0": 1,
+          "P1": 1,
+          "P2": 0
+        },
+        "producer_state_v2_bits": 5,
+        "readout_exact_bits": 8,
+        "reference_capped": 2,
+        "reference_maximal_set": [
+          "P0#1",
+          "P1#1"
+        ],
+        "roster": [
+          "P0",
+          "P1",
+          "P2"
+        ],
+        "roster_initialization_v2_bits": 12,
+        "slot_optimal_within_declared_class": true,
+        "stage5_v1_total_bits": 59,
+        "synchronization_bits": 0,
+        "total_closure_v2_bits": 38
+      },
+      {
+        "Bmax": 1,
+        "bound_table_bits": 2,
+        "declared_bounds": {
+          "P0": 1,
+          "P1": 1
+        },
+        "delta_v2_minus_v1_bits": -6,
+        "events": [
+          {
+            "origin": "P0#1",
+            "past": [],
+            "producer": "P0",
+            "seq": 1
+          },
+          {
+            "origin": "P1#1",
+            "past": [],
+            "producer": "P1",
+            "seq": 1
+          }
+        ],
+        "independent_slot_payload_lower_bound_bits": 2,
+        "independent_slot_report_bits": 4,
+        "joint_report_vector_lower_bound_bits": 2,
+        "messages": [
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": []
+          },
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#1",
+            "kind": "closure",
+            "producer": "P1"
+          }
+        ],
+        "monitor_table_v2_bits": 4,
+        "name": "fork_two_complete",
+        "note": "v2 uses declared per-producer local event bounds (bound table charged), producer-id+local-seq/empty symbol per report (no global origin id/empty bit), slot state; joint coding/universal lower bound left open",
+        "producer_id_bits": 1,
+        "producer_local_counts": {
+          "P0": 1,
+          "P1": 1
+        },
+        "producer_state_v2_bits": 4,
+        "readout_exact_bits": 6,
+        "reference_capped": 2,
+        "reference_maximal_set": [
+          "P0#1",
+          "P1#1"
+        ],
+        "roster": [
+          "P0",
+          "P1"
+        ],
+        "roster_initialization_v2_bits": 7,
+        "slot_optimal_within_declared_class": true,
+        "stage5_v1_total_bits": 31,
+        "synchronization_bits": 0,
+        "total_closure_v2_bits": 25
+      },
+      {
+        "Bmax": 1,
+        "bound_table_bits": 3,
+        "declared_bounds": {
+          "P0": 1,
+          "P1": 1,
+          "P2": 1
+        },
+        "delta_v2_minus_v1_bits": -18,
+        "events": [
+          {
+            "origin": "P0#1",
+            "past": [],
+            "producer": "P0",
+            "seq": 1
+          },
+          {
+            "origin": "P1#1",
+            "past": [],
+            "producer": "P1",
+            "seq": 1
+          },
+          {
+            "origin": "P2#1",
+            "past": [
+              "P0#1",
+              "P1#1"
+            ],
+            "producer": "P2",
+            "seq": 1
+          }
+        ],
+        "independent_slot_payload_lower_bound_bits": 3,
+        "independent_slot_report_bits": 9,
+        "joint_report_vector_lower_bound_bits": 3,
+        "messages": [
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P2#1",
+            "past": [
+              "P0#1",
+              "P1#1"
+            ]
+          },
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#1",
+            "kind": "closure",
+            "producer": "P1"
+          },
+          {
+            "final": "P2#1",
+            "kind": "closure",
+            "producer": "P2"
+          }
+        ],
+        "monitor_table_v2_bits": 6,
+        "name": "fork_two_extend_p2",
+        "note": "v2 uses declared per-producer local event bounds (bound table charged), producer-id+local-seq/empty symbol per report (no global origin id/empty bit), slot state; joint coding/universal lower bound left open",
+        "producer_id_bits": 2,
+        "producer_local_counts": {
+          "P0": 1,
+          "P1": 1,
+          "P2": 1
+        },
+        "producer_state_v2_bits": 6,
+        "readout_exact_bits": 5,
+        "reference_capped": 1,
+        "reference_maximal_set": [
+          "P2#1"
+        ],
+        "roster": [
+          "P0",
+          "P1",
+          "P2"
+        ],
+        "roster_initialization_v2_bits": 12,
+        "slot_optimal_within_declared_class": true,
+        "stage5_v1_total_bits": 56,
+        "synchronization_bits": 0,
+        "total_closure_v2_bits": 38
+      },
+      {
+        "Bmax": 1,
+        "bound_table_bits": 3,
+        "declared_bounds": {
+          "P0": 1,
+          "P1": 1,
+          "P2": 1
+        },
+        "delta_v2_minus_v1_bits": -18,
+        "events": [
+          {
+            "origin": "P0#1",
+            "past": [],
+            "producer": "P0",
+            "seq": 1
+          },
+          {
+            "origin": "P1#1",
+            "past": [],
+            "producer": "P1",
+            "seq": 1
+          },
+          {
+            "origin": "P2#1",
+            "past": [],
+            "producer": "P2",
+            "seq": 1
+          }
+        ],
+        "independent_slot_payload_lower_bound_bits": 3,
+        "independent_slot_report_bits": 9,
+        "joint_report_vector_lower_bound_bits": 3,
+        "messages": [
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P2#1",
+            "past": []
+          },
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#1",
+            "kind": "closure",
+            "producer": "P1"
+          },
+          {
+            "final": "P2#1",
+            "kind": "closure",
+            "producer": "P2"
+          }
+        ],
+        "monitor_table_v2_bits": 6,
+        "name": "fork_three_capmask",
+        "note": "v2 uses declared per-producer local event bounds (bound table charged), producer-id+local-seq/empty symbol per report (no global origin id/empty bit), slot state; joint coding/universal lower bound left open",
+        "producer_id_bits": 2,
+        "producer_local_counts": {
+          "P0": 1,
+          "P1": 1,
+          "P2": 1
+        },
+        "producer_state_v2_bits": 6,
+        "readout_exact_bits": 11,
+        "reference_capped": 2,
+        "reference_maximal_set": [
+          "P0#1",
+          "P1#1",
+          "P2#1"
+        ],
+        "roster": [
+          "P0",
+          "P1",
+          "P2"
+        ],
+        "roster_initialization_v2_bits": 12,
+        "slot_optimal_within_declared_class": true,
+        "stage5_v1_total_bits": 62,
+        "synchronization_bits": 0,
+        "total_closure_v2_bits": 44
+      },
+      {
+        "Bmax": 4,
+        "bound_table_bits": 3,
+        "declared_bounds": {
+          "P0": 4
+        },
+        "delta_v2_minus_v1_bits": 2,
+        "events": [
+          {
+            "origin": "P0#1",
+            "past": [],
+            "producer": "P0",
+            "seq": 1
+          },
+          {
+            "origin": "P0#2",
+            "past": [
+              "P0#1"
+            ],
+            "producer": "P0",
+            "seq": 2
+          },
+          {
+            "origin": "P0#3",
+            "past": [
+              "P0#1",
+              "P0#2"
+            ],
+            "producer": "P0",
+            "seq": 3
+          },
+          {
+            "origin": "P0#4",
+            "past": [
+              "P0#1",
+              "P0#2",
+              "P0#3"
+            ],
+            "producer": "P0",
+            "seq": 4
+          }
+        ],
+        "independent_slot_payload_lower_bound_bits": 3,
+        "independent_slot_report_bits": 3,
+        "joint_report_vector_lower_bound_bits": 3,
+        "messages": [
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P0#2",
+            "past": [
+              "P0#1"
+            ]
+          },
+          {
+            "kind": "record",
+            "origin": "P0#3",
+            "past": [
+              "P0#1",
+              "P0#2"
+            ]
+          },
+          {
+            "kind": "record",
+            "origin": "P0#4",
+            "past": [
+              "P0#1",
+              "P0#2",
+              "P0#3"
+            ]
+          },
+          {
+            "final": "P0#4",
+            "kind": "closure",
+            "producer": "P0"
+          }
+        ],
+        "monitor_table_v2_bits": 4,
+        "name": "single_chain_four",
+        "note": "v2 uses declared per-producer local event bounds (bound table charged), producer-id+local-seq/empty symbol per report (no global origin id/empty bit), slot state; joint coding/universal lower bound left open",
+        "producer_id_bits": 0,
+        "producer_local_counts": {
+          "P0": 4
+        },
+        "producer_state_v2_bits": 4,
+        "readout_exact_bits": 4,
+        "reference_capped": 1,
+        "reference_maximal_set": [
+          "P0#4"
+        ],
+        "roster": [
+          "P0"
+        ],
+        "roster_initialization_v2_bits": 5,
+        "slot_optimal_within_declared_class": true,
+        "stage5_v1_total_bits": 18,
+        "synchronization_bits": 0,
+        "total_closure_v2_bits": 20
+      },
+      {
+        "Bmax": 1,
+        "bound_table_bits": 4,
+        "declared_bounds": {
+          "P0": 1,
+          "P1": 1,
+          "P2": 1,
+          "P3": 1
+        },
+        "delta_v2_minus_v1_bits": -24,
+        "events": [
+          {
+            "origin": "P0#1",
+            "past": [],
+            "producer": "P0",
+            "seq": 1
+          },
+          {
+            "origin": "P1#1",
+            "past": [],
+            "producer": "P1",
+            "seq": 1
+          },
+          {
+            "origin": "P2#1",
+            "past": [
+              "P0#1"
+            ],
+            "producer": "P2",
+            "seq": 1
+          },
+          {
+            "origin": "P3#1",
+            "past": [
+              "P0#1",
+              "P1#1"
+            ],
+            "producer": "P3",
+            "seq": 1
+          }
+        ],
+        "independent_slot_payload_lower_bound_bits": 4,
+        "independent_slot_report_bits": 12,
+        "joint_report_vector_lower_bound_bits": 4,
+        "messages": [
+          {
+            "kind": "record",
+            "origin": "P0#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P1#1",
+            "past": []
+          },
+          {
+            "kind": "record",
+            "origin": "P2#1",
+            "past": [
+              "P0#1"
+            ]
+          },
+          {
+            "kind": "record",
+            "origin": "P3#1",
+            "past": [
+              "P0#1",
+              "P1#1"
+            ]
+          },
+          {
+            "final": "P0#1",
+            "kind": "closure",
+            "producer": "P0"
+          },
+          {
+            "final": "P1#1",
+            "kind": "closure",
+            "producer": "P1"
+          },
+          {
+            "final": "P2#1",
+            "kind": "closure",
+            "producer": "P2"
+          },
+          {
+            "final": "P3#1",
+            "kind": "closure",
+            "producer": "P3"
+          }
+        ],
+        "monitor_table_v2_bits": 8,
+        "name": "diamond_four_producers",
+        "note": "v2 uses declared per-producer local event bounds (bound table charged), producer-id+local-seq/empty symbol per report (no global origin id/empty bit), slot state; joint coding/universal lower bound left open",
+        "producer_id_bits": 2,
+        "producer_local_counts": {
+          "P0": 1,
+          "P1": 1,
+          "P2": 1,
+          "P3": 1
+        },
+        "producer_state_v2_bits": 8,
+        "readout_exact_bits": 9,
+        "reference_capped": 2,
+        "reference_maximal_set": [
+          "P2#1",
+          "P3#1"
+        ],
+        "roster": [
+          "P0",
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "roster_initialization_v2_bits": 16,
+        "slot_optimal_within_declared_class": true,
+        "stage5_v1_total_bits": 77,
+        "synchronization_bits": 0,
+        "total_closure_v2_bits": 53
+      }
+    ],
+    "execution_count": 10,
+    "summary": {
+      "all_slot_optimal_within_declared_class": true,
+      "execution_count": 10,
+      "total_delta_v2_minus_v1_bits": -111,
+      "total_independent_slot_payload_lower_bound_bits": 22,
+      "total_v1_bits": 402,
+      "total_v2_bits": 291
+    }
+  },
+  "scope_and_limits": "Finite declared family and declared independent-slot encoding/fault scenarios; no universal optimality/minimal bits over arbitrary coding/digests; no fault-tolerant live protocol under loss/crash/churn or multi-observer claim; conditional liveness/safety assumptions remain explicit.",
+  "stage": 6,
+  "summary": {
+    "all_slot_optimal_within_declared_class": true,
+    "churn_unsafe_without_epoch_tag": true,
+    "duplication_all_safe": true,
+    "duplication_all_stop": true,
+    "duplication_permutations": 46081,
+    "execution_count": 10,
+    "omission_no_stop_subsets": 491,
+    "omission_safety_failures": 0,
+    "omission_stop_subsets": 27,
+    "omission_subsets_checked": 518,
+    "total_delta_v2_minus_v1_bits": -111,
+    "total_independent_slot_payload_lower_bound_bits": 22,
+    "total_v1_bits": 402,
+    "total_v2_bits": 291
+  },
+  "theoretical_results": {
+    "churn": "Fixed-epoch/roster assumption is essential: unattributed stale closure reports from an earlier epoch can certify wrong maxima in a new epoch; epoch/roster-version tagging with explicit bits is a costed repair, while arbitrary dynamic roster/churn remains open.",
+    "fair_stream_liveness": "Lean Stage6 formalizes finite-message fair-stream eventual delivery and S0 stop condition over arbitrary reordered/duplicated streams; Stage5 Lean closure_rule_safety supplies condition safety.",
+    "omission_faults": "S0 safety is preserved under arbitrary message omission/duplication/reordering because stopping still certifies exact set from available exact messages; liveness under permanent omission fails if any roster report or required maximal evidence is missing; crash-vs-slow prefix indistinguishability prevents safe live timeout without failure detector.",
+    "slot_lower_bound": "For fixed known roster and per-producer declared local bounds B_p, a decodable report slot for producer p must distinguish B_p+1 outcomes (empty or final seq 1..B_p), requiring at least ceil(log2(B_p+1)) payload bits; v2 attains this per slot, plus producer-id bits for sliding/wire routing. Universal coding over joint variable-length/digest schemes is not claimed."
+  }
+}

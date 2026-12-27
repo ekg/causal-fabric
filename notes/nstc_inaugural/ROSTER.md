@@ -94,3 +94,12 @@ Stage-3 lane is nested under the stage-2 allowed prefix to keep both earlier che
 | Online closure exact lab | stage-5 synthesis | `experiments/nstc_inaugural/stage2/stage3/stage4/stage5/{core.py,verifier.py,run_all.py,data/results.json,check_stage5.py,test_stage5_contract.py}` | completed: 10 executions/42,171 permutations; all stop/safe; closure-before-data 704; costs/delays |
 | Stage-5 Lean | stage-5 formalization | `experiments/.../stage5/Stage5OnlineClosure.lean` | completed: general partial-delivery iff, closure safety, capped insufficiency, record-only no-go; rc0 standard axioms |
 | Stage-4 erratum | living docs record | manuscript Stage-5 addendum + this roster | audited correction: 8 deadline executions/29 schedules (was stale 7/14); approved Stage-4 data unchanged |
+
+
+## Stage 6 — optimized encoding, faults, churn, fair-stream Lean
+
+| Lane | Model / team | Deliverable | Status |
+|---|---|---|---|
+| Stage-6 optimization/fault lab | stage-6 synthesis | `experiments/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/{core.py,verifier.py,run_all.py,data/results.json,check_stage6.py,test_stage6_contract.py}` | completed: v1 402->v2 291 bits (delta -111), slot lower 22; 518 omissions (safety0), 46,081 duplicate perms; churn/crash boundaries |
+| Stage-6 Lean fairness | stage-6 formalization | `experiments/.../stage6/Stage6OnlineFairness.lean` | completed: finite-fair infinite-stream liveness, duplicate idempotence, order commutativity; standard axioms |
+| Stage-6 scope/evidence | stage-6 synthesis | `notes/.../stage6/{claims.tsv,ASSUMPTIONS.md,report.md,STATUS.md,theorem_map.tsv}`; manuscript Stage-6 addendum | completed; universal optimality/fault/churn/multi-observer gaps explicitly scoped |

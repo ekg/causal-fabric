@@ -71,7 +71,7 @@ def check():
     if len(rows)!=10 or [r['id'] for r in rows]!=[f'NSTC2-{i:02d}' for i in range(1,11)]: errs.append('claims_meta')
     if any(r.get('owner')!='stage2-observers' or r.get('stage')!='2' for r in rows): errs.append('claims_rows')
     # required docs/audit
-    req=['manuscript_necessary_spacetime.md','notes/nstc_inaugural/stage2/STATUS.md','notes/nstc_inaugural/stage2/ASSUMPTIONS.md','notes/nstc_inaugural/stage2/report.md','notes/nstc_inaugural/stage2/audit/adversarial_review.md','notes/nstc_inaugural/stage2/audit/adversarial_review_final.md']
+    req=['manuscript_necessary_spacetime.md','notes/nstc_inaugural/stage2/STATUS.md','notes/nstc_inaugural/stage2/ASSUMPTIONS.md','notes/nstc_inaugural/stage2/report.md','notes/nstc_inaugural/stage2/audit/adversarial_review.md','notes/nstc_inaugural/stage2/audit/adversarial_review_final.md','notes/nstc_inaugural/stage2/audit/adversarial_review_final2.md']
     for r in req:
         if not (ROOT/r).exists(): errs.append('missing:'+r)
     # additive preservation

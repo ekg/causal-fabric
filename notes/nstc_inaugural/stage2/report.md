@@ -15,3 +15,5 @@
 - Complete equivalence partitions with 167 replayable member world records per observer and forced-true/forced-false/forced-other/ambiguous per-class counts/histograms are stored in `results.json` and verified.
 - Independent full novelty/inherited-assumption audit persisted (265 lines); every queued stage-1/stage-2 scaffold and research lane explicitly closed or retired in `audit/stage2_closeout_decisions.md`; no unfinished stage-2 lane remains queued.
 - Verifier rejects 22/22 mutations; final independent re-review `audit/adversarial_review_final2.md` covers this final substantive tree.
+
+Final post-closeout independent review (`audit/adversarial_review_final2.md`) verdict APPROVE on substantive tree at 9077cca; no P1 remaining. P2 report-only notes: verifier checks chain/fork replay protocol metadata plus independent covers-based output rather than byte-comparing every replay log entry; two legal firing schedules are exercised (deterministic replacement argument covers all schedules); runtime checker/pytest/Lean commands were run by supervisor after review.

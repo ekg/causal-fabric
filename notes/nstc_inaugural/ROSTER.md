@@ -71,8 +71,8 @@ All historical wave-2 items are explicitly closed or retired for stage 2: partia
 |---|---|---|---|
 | Executable embedded observer lab | stage-3 synthesis | `experiments/nstc_inaugural/stage2/stage3/{core.py,verifier.py,run_all.py,data/results.json,check_stage3.py,test_stage3_contract.py}` | completed: 19 executions, 1,653 schedules, max 6 visible; repair matches reference all |
 | Stage-3 Lean operational theorem | stage-3 formalization | `experiments/nstc_inaugural/stage2/stage3/Stage3DistributedObservers.lean` | completed: direct compile rc0 standard axioms; anonymous obstruction axiom-free |
-| Distributed-causality prior art | ergo/nstc-researcher | `notes/nstc_inaugural/stage2/stage3/prior_art/{distributed_causality.md,source_validation.json}` | completed/closed with source validation |
-| Independent theory challenge/refutation | glm/nstc-researcher | `notes/nstc_inaugural/stage2/stage3/approaches/embedded_monitor_challenge.md` | completed/closed memo |
-| Independent adversarial audit | independent reviewer | `notes/nstc_inaugural/stage2/stage3/audit/` | completed/required before final commit |
+| Distributed-causality prior art | stage-3 synthesis (ergo worker paused, not counted) | `notes/nstc_inaugural/stage2/stage3/prior_art/{distributed_causality.md,source_validation.json}` | completed source-checked memo; worker paused/not counted |
+| Theory challenge/refutation synthesis | stage-3 synthesis (glm worker paused, not counted) | `notes/nstc_inaugural/stage2/stage3/approaches/embedded_monitor_challenge.md` | completed memo; worker paused/not counted |
+| Independent adversarial audit | deepseek reviewer | `notes/nstc_inaugural/stage2/stage3/audit/adversarial_review_stage3.md` | completed APPROVE, P2 notes addressed by scope wording |
 
 Stage-3 lane is nested under the stage-2 allowed prefix to keep both earlier checkers passing without modifying approved artifacts. Stage-2 errata recorded additively in Stage-3 manuscript section 6 and `notes/nstc_inaugural/stage2/stage3/audit/stage2_errata.md`; approved Stage-2 data/Lean unchanged.

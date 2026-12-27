@@ -9,7 +9,7 @@ def test_stage5_results():
     assert s['all_fair_schedules_stop'] and s['all_safety_clear'] and s['all_stop_outputs_correct']
     assert s['closure_before_data_total_schedules']==704
     assert (s['total_closure_bits'],s['total_wait_all_bits'],s['total_delta_bits'],s['total_delay_sum'])==(402,490,-88,-21583)
-    imp=r['record_only_impossibility']; assert imp['record_only_state_equal'] and imp['A_reference_maximal_set']!=imp['B_reference_maximal_set']
+    imp=r['record_only_impossibility']; assert imp['record_only_state_equal'] and imp['same_known_roster'] is True and imp['A_roster']==imp['B_roster'] and imp['A_reference_maximal_set']!=imp['B_reference_maximal_set']
     m=r['capped_insufficiency']; assert not m['stop_condition_holds'] and m['capped_equality_holds'] and not m['exact_equality_holds']
     ok,info=verifier.verify_package(r); assert ok,info
 def test_stage5_tamper_rebuild():

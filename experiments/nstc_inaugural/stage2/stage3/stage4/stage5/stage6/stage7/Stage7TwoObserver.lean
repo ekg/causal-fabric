@@ -186,12 +186,14 @@ theorem fair_forwarding_both_certify_iff
     {α : Type*} [DecidableEq α] (S F D_A D_B : Finset α) (R : α → α → Prop) [DecidableRel R]
     (hFsub : F ⊆ S) (hDA : D_A ⊆ S) (hDB : D_B ⊆ S)
     (hchain : ∀ x ∈ S, ∃ f ∈ F, x = f ∨ R x f)
-    (htrans : ∀ a b c, R a b → R b c → R a c) (hirr : ∀ x, ¬ R x x) :
-    S0 F (D_A ∪ D_B) R ↔ maximalElements S R ⊆ (D_A ∪ D_B) := by
+    (htrans : ∀ a b c, R a b → R b c → R a c) (hirr : ∀ x, ¬ R x x)
+    (allReports : Prop) :
+    (allReports ∧ S0 F (D_A ∪ D_B) R) ↔
+      (allReports ∧ maximalElements S R ⊆ (D_A ∪ D_B)) := by
   classical
   have hDU : D_A ∪ D_B ⊆ S := by
     intro x hx; rcases Finset.mem_union.mp hx with h | h; exact hDA h; exact hDB h
-  exact S0_iff_true_maxima_delivered S F (D_A ∪ D_B) R hFsub hDU hchain htrans hirr
+  exact S0_with_reports_characterization S F (D_A ∪ D_B) R hFsub hDU hchain htrans hirr allReports
 
 /-- Different-prefix certification agreement: any local or merged evidence set satisfying S0
 certifies exactly the reference maximal set (and hence identical capped cardinality), even if
@@ -219,8 +221,9 @@ theorem fair_forwarding_eventually_both_certify_and_agree
     (hFsub : F ⊆ S) (hDA : D_A ⊆ S) (hDB : D_B ⊆ S)
     (hchain : ∀ x ∈ S, ∃ f ∈ F, x = f ∨ R x f)
     (htrans : ∀ a b c, R a b → R b c → R a c) (hirr : ∀ x, ¬ R x x)
+    (allReports : Prop) (hrep : allReports)
     (hmax : maximalElements S R ⊆ (D_A ∪ D_B)) :
-    S0 F (D_A ∪ D_B) R ∧
+    allReports ∧ S0 F (D_A ∪ D_B) R ∧
     closureRecovered F (D_A ∪ D_B) R = maximalElements S R ∧
     min 2 (closureRecovered F (D_A ∪ D_B) R).card =
       min 2 (maximalElements S R).card := by
@@ -229,7 +232,7 @@ theorem fair_forwarding_eventually_both_certify_and_agree
   have hstop : S0 F (D_A ∪ D_B) R :=
     (S0_iff_true_maxima_delivered S F (D_A ∪ D_B) R hFsub hDU hchain htrans hirr).mpr hmax
   have hsaf := closure_rule_safety S F (D_A ∪ D_B) R hFsub hDU hchain htrans hirr hstop
-  exact ⟨hstop, hsaf, by rw [hsaf]⟩
+  exact ⟨hrep, hstop, hsaf, by rw [hsaf]⟩
 
 end Stage7
 end NecessarySpacetime

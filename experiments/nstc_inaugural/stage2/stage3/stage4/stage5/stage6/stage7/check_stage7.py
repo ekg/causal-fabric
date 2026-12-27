@@ -34,7 +34,7 @@ def check():
         ok,info=verifier.verify_package(res)
         if not ok: errs.append('verifier:'+','.join(info.get('errors',[])))
         tam=verifier.verify_tamper_set(res)
-        if not (tam.get('all_rejected') and tam.get('count')==24): errs.append('tamper')
+        if not (tam.get('all_rejected') and tam.get('count')==28): errs.append('tamper')
     except Exception as e: errs.append('verifier_err:'+str(e))
     if not LEAN.exists(): errs.append('lean_missing')
     else:

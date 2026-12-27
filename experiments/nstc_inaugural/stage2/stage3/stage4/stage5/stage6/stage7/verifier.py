@@ -62,7 +62,12 @@ def independent_reference(pkg):
                 diag_total+=1
                 if su: diag_stop+=1
                 else: diag_non+=1
-        out[ex['name']]={'ok':ok,'mx':mx,'cap':cap,'reports':reps,'counts':c,'diag':{'subsets':diag_total,'stops':diag_stop,'non_stops':diag_non}}
+        expected=[]
+        for ev in ex['events']:
+            expected.append({'kind':'record','origin':ev['origin'],'past':sorted(ev['past'])})
+        for p in ex['roster']:
+            expected.append({'kind':'closure','producer':p,'final':reps[p]})
+        out[ex['name']]={'ok':ok,'mx':mx,'cap':cap,'reports':reps,'counts':c,'diag':{'subsets':diag_total,'stops':diag_stop,'non_stops':diag_non},'expected_messages':expected}
     return out
 def verify_package(pkg):
     errs=[]; refs=independent_reference(pkg)
@@ -73,6 +78,8 @@ def verify_package(pkg):
         n=e['name']; r=refs.get(n)
         if not r or not r['ok']: errs.append('invalid:'+n); continue
         if e.get('reference_maximal_set')!=r['mx'] or e.get('reference_capped')!=r['cap'] or e.get('closure_reports')!=r['reports']: errs.append('ref:'+n)
+        if e.get('message_count')!=len(e.get('messages',[])): errs.append('message_count:'+n)
+        if e.get('messages')!=r['expected_messages']: errs.append('messages_reconstructed:'+n)
         for k,val in r['counts'].items():
             if e.get('counts',{}).get(k)!=val: errs.append('count:'+n+':'+k)
         if e.get('diagonal_subset_checks')!=r['diag']: errs.append('diag:'+n)
@@ -86,6 +93,18 @@ def verify_package(pkg):
             A=[e['messages'][i] for i,x in enumerate(codes) if x in (1,3)]; B=[e['messages'][i] for i,x in enumerate(codes) if x in (2,3)]; U=[e['messages'][i] for i,x in enumerate(codes) if x in (1,2,3)]
             dA=_s0(A,e['roster']); dB=_s0(B,e['roster']); dU=_s0(U,e['roster'])
             if (w.get('local_A_stop'),w.get('local_B_stop'),w.get('merged_stop'))!=(dA['stop'],dB['stop'],dU['stop']): errs.append('witness_flags:'+n+':'+wk)
+            if w.get('A_exact')!=dA['exact'] or w.get('B_exact')!=dB['exact'] or w.get('merged_exact')!=dU['exact']: errs.append('witness_outputs:'+n+':'+wk)
+            def _mset(lst):
+                return [m['kind']+':'+str(m.get('origin') or m.get('producer')) for m in lst]
+            if w.get('A_set')!=_mset(A) or w.get('B_set')!=_mset(B) or w.get('U_set')!=_mset(U): errs.append('witness_sets:'+n+':'+wk)
+            if w.get('reference_maximal_set')!=r['mx'] or w.get('reference_capped')!=r['cap']: errs.append('witness_ref:'+n+':'+wk)
+            if wk=='complementary' and not (dU['stop'] and not (dA['stop'] and dB['stop'])): errs.append('witness_cat:'+n+':'+wk)
+            if wk=='no_forward_progress' and not (dU['stop'] and not dA['stop'] and not dB['stop']): errs.append('witness_cat:'+n+':'+wk)
+            if wk=='certify_forward_after' and not (dU['stop'] and dA['stop'] and not dB['stop']): errs.append('witness_cat:'+n+':'+wk)
+            if wk=='different_prefix_both_local' and not (dA['stop'] and dB['stop'] and set(_mset(A))!=set(_mset(B))): errs.append('witness_cat:'+n+':'+wk)
+            if wk=='globally_missing_essential':
+                missing=[e['messages'][i] for i,x in enumerate(codes) if x==0]
+                if dU['stop'] or w.get('missing_messages')!=missing or (_reports_present(U,e['roster']) and _max_records_present(U,r['mx'])): errs.append('witness_cat:'+n+':'+wk)
     s=pkg['summary']
     exp={k:sum(r['counts'][k] for r in refs.values()) for k in next(iter(refs.values()))['counts']}
     exp['merged_only_no_forward']=exp.pop('merged_only')
@@ -124,4 +143,8 @@ def verify_tamper_set(pkg):
     add('witness_flags',lambda p:ent('chain_with_empty_producer')(p)['witnesses']['complementary'].__setitem__('merged_stop',False))
     add('summary_total',lambda p:p['summary'].__setitem__('total_assignments',0))
     add('summary_unsafe',lambda p:p['summary'].__setitem__('unsafe_certifications',1))
+    add('record_past',lambda p:next(m for m in ent('chain_with_empty_producer')(p)['messages'] if m['kind']=='record' and m['origin']=='P0#2').__setitem__('past',[]))
+    add('closure_payload',lambda p:next(m for m in ent('chain_with_empty_producer')(p)['messages'] if m['kind']=='closure' and m['producer']=='P0').__setitem__('final','P0#1'))
+    add('message_count_mismatch',lambda p:ent('fork_two_complete')(p).__setitem__('message_count',99))
+    add('witness_exact',lambda p:ent('fork_two_complete')(p)['witnesses']['complementary'].__setitem__('merged_exact',['WRONG']))
     return {'count':len(tests),'all_rejected':all(t['rejected'] for t in tests),'tests':tests}

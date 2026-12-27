@@ -274,3 +274,27 @@ Stage 5 costed closure reports with producer IDs plus global origin IDs and an e
 `Stage6OnlineFairness.lean` compiles direct rc=0 with standard axioms only, no placeholders: `fair_stream_eventually_covers` (finite fairness on an infinite stream eventually includes every finite message set in a prefix), `duplicate_delivery_idempotent`, `delivery_set_order_commutative`, and `fair_stream_eventually_stopCondition`/`fair_stream_s0_live` (infinite fair closed streams with all roster reports and own final records eventually reach S0; combined with Stage-5 `closure_rule_safety` this gives conditional safety+liveness over quantified infinite fair runs). Independent verifier reconstructs v1/v2 bits and slot lower bounds, all omission subsets, duplicate permutations, crash/churn fields, and rejects **24/24** targeted corruptions; Stage-6 tests/checker and Stage-1 through Stage-5 checkers pass.
 
 **Explicit dispositions:** established are finite optimized slot lower bounds/encodings, omission safety + liveness failures/minimal causes, duplicate/reorder invariance, crash-vs-slow boundary, stale-epoch counterexample/costed epoch tag, and Lean infinite fair-stream liveness. Remaining open: universal optimality/minimal bits over arbitrary encodings/digests, vector-clock/digest behavior under churn/faults, general fault-tolerant live termination, arbitrary dynamic roster/churn, and multi-observer/partial-failure settings. No physical clock/geometry/priority claim.
+
+---
+
+# Stage 7 Addendum: Two Observers, S0 Characterization, and Fair-Forwarding Agreement
+
+*Added in dialectic stage 7 from approved Stage-6 commit `9b94c15`. Stage-1–6 text preserved.*
+
+## 1. Two-observer delivery model and S0 characterization
+
+Fixed trusted epoch, known finite roster, sequential producer events, finite strict causal order, exact transitive ancestry records, one final-origin/empty report per producer. Each source message reaches neither observer, A only, B only, or both (`4^m` assignments); evidence sets deduplicate by message identity; fair forwarding continues after local certification so both eventually receive `U = A ∪ B`. Operational S0 requires all roster reports and every reported nonempty final in `D ∪ P` (`D` delivered origins, `P` union of exact pasts), output `D\P` capped at 2; true maxima appear only in proofs/reference, never in S0.
+
+Lean `S0_iff_true_maxima_delivered` proves (under finite strict causal order, producer-chain finals, exact transitive pasts) S0 on partial evidence holds iff every true maximal event's own record is delivered; `S0_with_reports_characterization` includes all-reports prerequisite. Thus on partial evidence with all reports, S0 ⇔ every true maximal record present.
+
+## 2. Fair forwarding, agreement, and witnesses
+
+`fair_forwarding_both_certify_iff` proves merged S0 on `U` iff all true maximal records are in `U`; `different_prefix_certifications_agree` proves any local/merged S0-certified output equals the exact reference maximal set and capped value, so certifications at different prefixes agree; `fair_forwarding_eventually_both_certify_and_agree` packages eventual both-certify and exact/capped agreement. Complementary split evidence recovers after forwarding; globally missing essential evidence prevents certification even with forwarding; merged-only assignments require forwarding for progress.
+
+Independent regeneration of the ten approved inputs and exhaustive 4^m campaign: **77,332** assignments; **0** unsafe certifications, **0** agreement failures, **0** characterization mismatches. Per-execution/local and merged counts in `results.json`; totals: local A/B stops 1,814 each, both local 121, either local 3,507, merged stops 15,141, no merged 62,191, complementary recovery 15,020, merged-only/no-forward 11,634. Identical-delivery diagonal reproduces Stage-6 **518 subsets / 27 stops / 491 non-stops**. Witness assignments/messages/outputs stored per applicable execution (complementary, globally missing essential, no-forward progress, certify-then-forward, different-prefix local).
+
+## 3. Verification, erratum, and explicit scope
+
+`Stage7TwoObserver.lean` compiles direct rc=0 standard axioms only, no placeholders; `check_stage7.py --json` checks manifests/claims/results, independent verifier replay/tamper 24/24, Lean compile/axioms, Stage-1–6 regression checkers and root claims preservation; Stage-7 tests pass. Stage-local erratum `audit/erratum_epoch_tag.md`: corrected two-epoch tag cost is `ceil(log2 2)=1` bit/report, **2 bits total K=2** (not `ceil(log2 3)`; explicit legacy sentinel adds one bit); approved Stage-6 data unchanged.
+
+Established: S0 partial-evidence iff characterization, fair-forwarding iff/composition and different-prefix exact/capped agreement, exhaustive 4^m statistics plus diagonal reproduction and witnesses. Explicitly open/scoped: dynamic membership/churn, stale evidence beyond epoch tags, universal encoding optimality/minimal bits/digests, unmodelled faults/loss/crash/multi-observer partial failure. No physical clock/geometry/priority claim.

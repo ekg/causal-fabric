@@ -1,0 +1,3 @@
+# Stage-Local Erratum: Epoch-Tag Cost (Approved Stage-6 Data Unchanged)
+
+Stage-6 reviewer/rework established that two numbered epochs require `ceil(log2 2) = 1` bit per closure report (`2` bits total for K=2), not `ceil(log2 3) = 2` bits/report. An explicit legacy/unknown sentinel value would add one bit per report. Final Stage-6 results/claims/manuscript use 1 bit/report (2 bits K=2); this Stage-7 erratum records the corrected formula locally without changing approved Stage-6 artifacts. Dynamic membership, stale evidence beyond epoch tags, universal encoding optimality/minimal bits/digests, and unmodelled faults/loss/crash/multi-observer partial failure remain explicitly scoped open.

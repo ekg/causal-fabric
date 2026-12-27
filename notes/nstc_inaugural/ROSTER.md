@@ -103,3 +103,12 @@ Stage-3 lane is nested under the stage-2 allowed prefix to keep both earlier che
 | Stage-6 optimization/fault lab | stage-6 synthesis | `experiments/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/{core.py,verifier.py,run_all.py,data/results.json,check_stage6.py,test_stage6_contract.py}` | completed: v1 402->v2 291 bits (delta -111), slot lower 22; 518 omissions (safety0), 46,081 duplicate perms; churn/crash boundaries |
 | Stage-6 Lean fairness | stage-6 formalization | `experiments/.../stage6/Stage6OnlineFairness.lean` | completed: finite-fair infinite-stream liveness, duplicate idempotence, order commutativity; standard axioms |
 | Stage-6 scope/evidence | stage-6 synthesis | `notes/.../stage6/{claims.tsv,ASSUMPTIONS.md,report.md,STATUS.md,theorem_map.tsv}`; manuscript Stage-6 addendum | completed; universal optimality/fault/churn/multi-observer gaps explicitly scoped |
+
+
+## Stage 7 — two observers, S0 characterization, fair forwarding
+
+| Lane | Model / team | Deliverable | Status |
+|---|---|---|---|
+| Two-observer exact lab | stage-7 synthesis | `experiments/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/{core.py,verifier.py,run_all.py,data/results.json,check_stage7.py,test_stage7_contract.py}` | completed: 10 regenerated inputs, 77,332 4^m assignments; 0 unsafe/agreement/characterization mismatches; diagonal 518/27/491 |
+| Stage-7 Lean | stage-7 formalization | `experiments/.../stage7/Stage7TwoObserver.lean` | completed: S0 iff true maxima, fair-forward iff, different-prefix agreement; rc0 standard axioms |
+| Stage-7 erratum/scope | stage-7 synthesis | `notes/.../stage7/{claims.tsv,ASSUMPTIONS.md,report.md,STATUS.md,theorem_map.tsv,audit/erratum_epoch_tag.md}`; manuscript Stage-7 addendum | completed; epoch-tag cost erratum and open scopes recorded |

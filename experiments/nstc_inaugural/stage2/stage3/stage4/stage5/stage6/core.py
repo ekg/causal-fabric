@@ -137,15 +137,15 @@ def fault_campaign(family):
         {'origin':'P0#2','producer':'P0','seq':1,'past':[]},{'origin':'P1#2','producer':'P1','seq':1,'past':[]} ]}
     e1=s5.make_execution('epoch1',epoch1['roster'],epoch1['events']); e2=s5.make_execution('epoch2',epoch2['roster'],epoch2['events'])
     old_msgs=list(e1['messages']); dec_old_on_new=_decide_messages(old_msgs,e2['roster'])
-    epoch_bits=_ceil_log2(2+1)  # 2 epochs + tag value; reported per closure message/tag
+    epoch_bits=_ceil_log2(2)  # two numbered epochs 0/1 require 1 bit/report; legacy unknown sentinel would add 1 bit
     churn={
         'old_epoch_messages':old_msgs,'old_epoch_reference':e1['reference_maximal_set'],
         'new_epoch_reference':e2['reference_maximal_set'],
         'old_messages_certify_under_new_epoch':dec_old_on_new['stopped'],
         'output_if_uncautious':dec_old_on_new['output_exact'],
         'unsafe_same_roster_new_epoch':dec_old_on_new['output_exact']!=e2['reference_maximal_set'],
-        'epoch_tag_bits_per_report':epoch_bits,'total_epoch_tag_bits_K2':2*epoch_bits,
-        'repair':'tag closure reports with epoch/roster version and reject stale-epoch reports; charge epoch_tag bits per report (e.g., 2 epochs -> 2 bits each)',
+        'epoch_tag_bits_per_report':epoch_bits,'total_epoch_tag_bits_K2':2*epoch_bits,'epochs_covered':2,
+        'repair':'tag closure reports with epoch/roster version and reject stale-epoch reports; charge ceil_log2(num_epochs) bits per report (2 numbered epochs -> 1 bit each, 2 bits total K=2; an explicit legacy/unknown sentinel would require 2 bits)',
         'scope':'dynamic roster/churn remains open beyond fixed epoch-tag costed repair'
     }
     return {

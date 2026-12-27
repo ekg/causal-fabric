@@ -28,7 +28,7 @@ def check():
     if es.get('execution_count')!=10 or es.get('total_v1_bits')!=402 or es.get('total_v2_bits')!=291 or es.get('total_delta_v2_minus_v1_bits')!=-111 or es.get('total_independent_slot_payload_lower_bound_bits')!=22 or es.get('all_slot_optimal_within_declared_class') is not True: errs.append('enc_summary')
     if sm.get('omission_subsets_checked')!=518 or sm.get('omission_safety_failures')!=0 or sm.get('omission_stop_subsets')!=27 or sm.get('omission_no_stop_subsets')!=491 or sm.get('duplication_permutations')!=46081 or sm.get('duplication_all_stop') is not True or sm.get('duplication_all_safe') is not True or sm.get('churn_unsafe_without_epoch_tag') is not True: errs.append('summary')
     ch=res['fault_campaign']['churn_epoch']
-    if ch.get('unsafe_same_roster_new_epoch') is not True or ch.get('epoch_tag_bits_per_report')!=2 or ch.get('total_epoch_tag_bits_K2')!=4: errs.append('churn')
+    if ch.get('unsafe_same_roster_new_epoch') is not True or ch.get('epoch_tag_bits_per_report')!=1 or ch.get('total_epoch_tag_bits_K2')!=2: errs.append('churn')
     crash=res['fault_campaign']['crash_vs_slow']
     if crash.get('stop_condition_holds') is not False or crash.get('slow_vs_crash_indistinguishable') is not True: errs.append('crash')
     try:

@@ -2,7 +2,8 @@
   "approved_baseline": "1e55cbf",
   "fault_campaign": {
     "churn_epoch": {
-      "epoch_tag_bits_per_report": 2,
+      "epoch_tag_bits_per_report": 1,
+      "epochs_covered": 2,
       "new_epoch_reference": [
         "P0#2",
         "P1#2"
@@ -38,9 +39,9 @@
         "P0#1",
         "P1#1"
       ],
-      "repair": "tag closure reports with epoch/roster version and reject stale-epoch reports; charge epoch_tag bits per report (e.g., 2 epochs -> 2 bits each)",
+      "repair": "tag closure reports with epoch/roster version and reject stale-epoch reports; charge ceil_log2(num_epochs) bits per report (2 numbered epochs -> 1 bit each, 2 bits total K=2; an explicit legacy/unknown sentinel would require 2 bits)",
       "scope": "dynamic roster/churn remains open beyond fixed epoch-tag costed repair",
-      "total_epoch_tag_bits_K2": 4,
+      "total_epoch_tag_bits_K2": 2,
       "unsafe_same_roster_new_epoch": true
     },
     "crash_vs_slow": {

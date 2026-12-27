@@ -141,7 +141,7 @@ def verify_package(pkg):
     # old messages should be Stage5 epoch1 messages; reference new epoch expected fields
     if ch.get('old_epoch_reference')!=['P0#1','P1#1'] or ch.get('new_epoch_reference')!=['P0#2','P1#2']: errs.append('churn_refs')
     d=_dec(old,['P0','P1'])
-    if ch.get('old_messages_certify_under_new_epoch')!=d['stop'] or ch.get('output_if_uncautious')!=d['exact'] or ch.get('unsafe_same_roster_new_epoch')!=(d['exact']!=ch.get('new_epoch_reference')) or ch.get('epoch_tag_bits_per_report')!=_ceil_log2(3) or ch.get('total_epoch_tag_bits_K2')!=2*_ceil_log2(3): errs.append('churn')
+    if ch.get('old_messages_certify_under_new_epoch')!=d['stop'] or ch.get('output_if_uncautious')!=d['exact'] or ch.get('unsafe_same_roster_new_epoch')!=(d['exact']!=ch.get('new_epoch_reference')) or ch.get('epoch_tag_bits_per_report')!=_ceil_log2(2) or ch.get('total_epoch_tag_bits_K2')!=2*_ceil_log2(2): errs.append('churn')
     # summary
     exp_sum={'execution_count':10,'total_v1_bits':exp_enc['total_v1_bits'],'total_v2_bits':exp_enc['total_v2_bits'],'total_delta_v2_minus_v1_bits':exp_enc['total_delta_v2_minus_v1_bits'],'total_independent_slot_payload_lower_bound_bits':exp_enc['total_independent_slot_payload_lower_bound_bits'],'all_slot_optimal_within_declared_class':exp_enc['all_slot_optimal_within_declared_class'],'omission_subsets_checked':om['total_subsets_checked'],'omission_safety_failures':0,'omission_stop_subsets':om['stop_subsets'],'omission_no_stop_subsets':om['no_stop_subsets'],'duplication_permutations':exp_dup_total,'duplication_all_stop':True,'duplication_all_safe':True,'churn_unsafe_without_epoch_tag':True}
     for k,val in exp_sum.items():

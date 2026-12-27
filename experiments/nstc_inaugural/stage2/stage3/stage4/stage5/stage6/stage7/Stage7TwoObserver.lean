@@ -213,7 +213,7 @@ theorem different_prefix_certifications_agree
     closure_rule_safety S F D_B R hFsub hDB hchain htrans hirr hstopB
   exact ⟨hA, hB, by rw [hA, hB]⟩
 
-/-- Fair forwarding eventual both-certify + agreement composite: if the union contains all
+/-- Fair forwarding eventual both-certify + agreement composite: if the union contains all roster reports and all
 true maximal records, merged S0 holds, both eventually certify on U, and all certified outputs
 agree with the exact reference maximal set and capped value. -/
 theorem fair_forwarding_eventually_both_certify_and_agree

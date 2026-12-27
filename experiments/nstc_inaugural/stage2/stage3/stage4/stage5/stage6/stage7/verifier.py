@@ -116,8 +116,11 @@ def verify_package(pkg):
     return not errs, {'errors':errs}
 def verify_tamper_set(pkg):
     tests=[]
-    def add(name,fn):
-        bad=copy.deepcopy(pkg); fn(bad); ok,info=verify_package(bad); tests.append({'mutation':name,'rejected':not ok,'reason':info.get('errors',[])[:2]})
+    def add(name,fn,must_contain=None):
+        bad=copy.deepcopy(pkg); fn(bad); ok,info=verify_package(bad)
+        errlist=info.get('errors',[])
+        good=(not ok) and (must_contain is None or any(must_contain in e for e in errlist))
+        tests.append({'mutation':name,'rejected':good,'reason':errlist[:2]})
     def ent(n): return lambda p: next(e for e in p['executions'] if e['name']==n)
     add('header',lambda p:p.__setitem__('ok',False))
     add('family_count',lambda p:p['summary'].__setitem__('execution_count',9))
@@ -143,8 +146,8 @@ def verify_tamper_set(pkg):
     add('witness_flags',lambda p:ent('chain_with_empty_producer')(p)['witnesses']['complementary'].__setitem__('merged_stop',False))
     add('summary_total',lambda p:p['summary'].__setitem__('total_assignments',0))
     add('summary_unsafe',lambda p:p['summary'].__setitem__('unsafe_certifications',1))
-    add('record_past',lambda p:next(m for m in ent('chain_with_empty_producer')(p)['messages'] if m['kind']=='record' and m['origin']=='P0#2').__setitem__('past',[]))
-    add('closure_payload',lambda p:next(m for m in ent('chain_with_empty_producer')(p)['messages'] if m['kind']=='closure' and m['producer']=='P0').__setitem__('final','P0#1'))
+    add('record_past',lambda p:next(m for m in ent('chain_with_empty_producer')(p)['messages'] if m['kind']=='record' and m['origin']=='P0#2').__setitem__('past',[]),must_contain='messages_reconstructed')
+    add('closure_payload',lambda p:next(m for m in ent('chain_with_empty_producer')(p)['messages'] if m['kind']=='closure' and m['producer']=='P0').__setitem__('final','P0#1'),must_contain='messages_reconstructed')
     add('message_count_mismatch',lambda p:ent('fork_two_complete')(p).__setitem__('message_count',99))
     add('witness_exact',lambda p:ent('fork_two_complete')(p)['witnesses']['complementary'].__setitem__('merged_exact',['WRONG']))
     return {'count':len(tests),'all_rejected':all(t['rejected'] for t in tests),'tests':tests}

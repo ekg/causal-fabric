@@ -1,0 +1,4 @@
+# Additive Stage-2 Errata (approved results unchanged)
+
+1. **Count-bit prose discrepancy:** approved Stage-2 `core.py`, `verifier.py`, and `results.json` use the `target_events > 1` guard for `collector_aggregation_bits` and the observation-output count term. Stage-2 manuscript §1 and stage2/ASSUMPTIONS prose summary omitted the guard. Correction for the record: `collector_aggregation_bits = target_events * (ceil log2(target_events+1) if target_events>1 else 0)`; observation output count term is likewise `ceil log2(target_events+1)` if `target_events>1` else 0. For single-target witnesses this is a 2-bit prose-only difference. No approved Stage-2 file/data/Lean/checker is changed.
+2. **Evidence-reference discrepancy:** NSTC2-08 evidence mentions a `NecessarySpacetime/README` update that was not made. The Stage-2 Lean file and README were unchanged from approval. Recorded without altering approved Stage-2 claims or data.

@@ -1,0 +1,8228 @@
+{
+  "approved_baseline": "ecc6ff6",
+  "finite_slice": {
+    "all_execution_schedules_checked": true,
+    "description": "documented slice extending beyond three visible events: chain/fork m=1..5, converging visible branches m=3..5, silent-relay chains m=2..5, single visible source via two silent relays, redundant silent path with two visible chain events; includes original chain/fork m=2 witness",
+    "execution_count": 19,
+    "executions": [
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 1,
+          "causal_metadata_bits": 0,
+          "communication_bits": 1,
+          "communication_messages_to_monitor": 1,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 1,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 5
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": "b",
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          }
+        ],
+        "kind": "chain",
+        "m": 1,
+        "message_edges": [
+          {
+            "from": 2,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          }
+        ],
+        "name": "chain_m1",
+        "note": "total visible chain a1<...<am<b; every a sends a token; reference capped covers=1",
+        "proc_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            2
+          ],
+          "language_words": [
+            "ab"
+          ],
+          "visible_a_count": 1,
+          "visible_causal_pairs": [
+            [
+              2,
+              1
+            ]
+          ],
+          "visible_event_count": 2,
+          "visible_event_ids": [
+            1,
+            2
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "1:0"
+          ],
+          "records_at_b": {
+            "1:0": []
+          },
+          "repaired_capped_predecessors": 1,
+          "resource_accounting": {
+            "causal_metadata_bits": 3,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 8,
+            "id_namespace_bits": 3,
+            "identity_bits_declaration": 6,
+            "initialization_bits": 10,
+            "memory_bits": 18,
+            "message_count": 1,
+            "message_length_prefix_bits": 2,
+            "monitor_memory_bits": 9,
+            "origin_id_bits_per_record": 3,
+            "origin_identity_comm_bits": 3,
+            "past_metadata_bits_per_record": 3,
+            "payload_record_occurrences": 1,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 6,
+            "relay_memory_bits": 9,
+            "synchronization_bits": 0,
+            "total_charged_bits": 38
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            2,
+            0,
+            1
+          ],
+          "last_schedule": [
+            2,
+            0,
+            1
+          ],
+          "maximal_origins": [
+            "1:0"
+          ],
+          "monitor_records": {
+            "1:0": []
+          },
+          "monitor_trace": "ab",
+          "payload_counts_per_message": [
+            1
+          ],
+          "process_record_counts": {
+            "0": 1,
+            "1": 1
+          },
+          "repair_output": 1,
+          "schedule_count": 1,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 2,
+          "communication_messages_to_monitor": 2,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 2,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 7
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": "b",
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 4,
+            "label": "a",
+            "local": 1,
+            "proc": 1
+          }
+        ],
+        "kind": "chain",
+        "m": 2,
+        "message_edges": [
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 4,
+            "from_local": 1,
+            "from_proc": 1,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          }
+        ],
+        "name": "chain_m2",
+        "note": "total visible chain a1<...<am<b; every a sends a token; reference capped covers=1",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            4
+          ],
+          "language_words": [
+            "aab"
+          ],
+          "visible_a_count": 2,
+          "visible_causal_pairs": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "visible_event_count": 3,
+          "visible_event_ids": [
+            2,
+            3,
+            4
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "1:1"
+          ],
+          "records_at_b": {
+            "1:0": [],
+            "1:1": [
+              "1:0"
+            ]
+          },
+          "repaired_capped_predecessors": 1,
+          "resource_accounting": {
+            "causal_metadata_bits": 15,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 30,
+            "id_namespace_bits": 5,
+            "identity_bits_declaration": 6,
+            "initialization_bits": 12,
+            "memory_bits": 42,
+            "message_count": 2,
+            "message_length_prefix_bits": 6,
+            "monitor_memory_bits": 21,
+            "origin_id_bits_per_record": 3,
+            "origin_identity_comm_bits": 9,
+            "past_metadata_bits_per_record": 5,
+            "payload_record_occurrences": 3,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 8,
+            "relay_memory_bits": 21,
+            "synchronization_bits": 0,
+            "total_charged_bits": 86
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            3,
+            0,
+            4,
+            1,
+            2
+          ],
+          "last_schedule": [
+            3,
+            4,
+            0,
+            1,
+            2
+          ],
+          "maximal_origins": [
+            "1:1"
+          ],
+          "monitor_records": {
+            "1:0": [],
+            "1:1": [
+              "1:0"
+            ]
+          },
+          "monitor_trace": "aab",
+          "payload_counts_per_message": [
+            1,
+            2
+          ],
+          "process_record_counts": {
+            "0": 2,
+            "1": 2
+          },
+          "repair_output": 1,
+          "schedule_count": 2,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a",
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 3,
+          "communication_messages_to_monitor": 3,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 3,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 9
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": null,
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": "b",
+            "local": 3,
+            "proc": 0
+          },
+          {
+            "id": 4,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 5,
+            "label": "a",
+            "local": 1,
+            "proc": 1
+          },
+          {
+            "id": 6,
+            "label": "a",
+            "local": 2,
+            "proc": 1
+          }
+        ],
+        "kind": "chain",
+        "m": 3,
+        "message_edges": [
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 5,
+            "from_local": 1,
+            "from_proc": 1,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          },
+          {
+            "from": 6,
+            "from_local": 2,
+            "from_proc": 1,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          }
+        ],
+        "name": "chain_m3",
+        "note": "total visible chain a1<...<am<b; every a sends a token; reference capped covers=1",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            6
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            6
+          ],
+          "language_words": [
+            "aaab"
+          ],
+          "visible_a_count": 3,
+          "visible_causal_pairs": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              3
+            ]
+          ],
+          "visible_event_count": 4,
+          "visible_event_ids": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "1:2"
+          ],
+          "records_at_b": {
+            "1:0": [],
+            "1:1": [
+              "1:0"
+            ],
+            "1:2": [
+              "1:0",
+              "1:1"
+            ]
+          },
+          "repaired_capped_predecessors": 1,
+          "resource_accounting": {
+            "causal_metadata_bits": 42,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 75,
+            "id_namespace_bits": 7,
+            "identity_bits_declaration": 8,
+            "initialization_bits": 16,
+            "memory_bits": 80,
+            "message_count": 3,
+            "message_length_prefix_bits": 9,
+            "monitor_memory_bits": 40,
+            "origin_id_bits_per_record": 4,
+            "origin_identity_comm_bits": 24,
+            "past_metadata_bits_per_record": 7,
+            "payload_record_occurrences": 6,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 11,
+            "relay_memory_bits": 40,
+            "synchronization_bits": 0,
+            "total_charged_bits": 173
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            4,
+            0,
+            5,
+            1,
+            6,
+            2,
+            3
+          ],
+          "last_schedule": [
+            4,
+            5,
+            6,
+            0,
+            1,
+            2,
+            3
+          ],
+          "maximal_origins": [
+            "1:2"
+          ],
+          "monitor_records": {
+            "1:0": [],
+            "1:1": [
+              "1:0"
+            ],
+            "1:2": [
+              "1:0",
+              "1:1"
+            ]
+          },
+          "monitor_trace": "aaab",
+          "payload_counts_per_message": [
+            1,
+            2,
+            3
+          ],
+          "process_record_counts": {
+            "0": 3,
+            "1": 3
+          },
+          "repair_output": 1,
+          "schedule_count": 5,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              0,
+              2
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a",
+              "a",
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 4,
+          "communication_messages_to_monitor": 4,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 4,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 11
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            8,
+            4
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": null,
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": null,
+            "local": 3,
+            "proc": 0
+          },
+          {
+            "id": 4,
+            "label": "b",
+            "local": 4,
+            "proc": 0
+          },
+          {
+            "id": 5,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 6,
+            "label": "a",
+            "local": 1,
+            "proc": 1
+          },
+          {
+            "id": 7,
+            "label": "a",
+            "local": 2,
+            "proc": 1
+          },
+          {
+            "id": 8,
+            "label": "a",
+            "local": 3,
+            "proc": 1
+          }
+        ],
+        "kind": "chain",
+        "m": 4,
+        "message_edges": [
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 6,
+            "from_local": 1,
+            "from_proc": 1,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          },
+          {
+            "from": 7,
+            "from_local": 2,
+            "from_proc": 1,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          },
+          {
+            "from": 8,
+            "from_local": 3,
+            "from_proc": 1,
+            "to": 3,
+            "to_local": 3,
+            "to_proc": 0
+          }
+        ],
+        "name": "chain_m4",
+        "note": "total visible chain a1<...<am<b; every a sends a token; reference capped covers=1",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            8
+          ],
+          "language_words": [
+            "aaaab"
+          ],
+          "visible_a_count": 4,
+          "visible_causal_pairs": [
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              8,
+              4
+            ]
+          ],
+          "visible_event_count": 5,
+          "visible_event_ids": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "1:3"
+          ],
+          "records_at_b": {
+            "1:0": [],
+            "1:1": [
+              "1:0"
+            ],
+            "1:2": [
+              "1:0",
+              "1:1"
+            ],
+            "1:3": [
+              "1:0",
+              "1:1",
+              "1:2"
+            ]
+          },
+          "repaired_capped_predecessors": 1,
+          "resource_accounting": {
+            "causal_metadata_bits": 90,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 146,
+            "id_namespace_bits": 9,
+            "identity_bits_declaration": 8,
+            "initialization_bits": 18,
+            "memory_bits": 122,
+            "message_count": 4,
+            "message_length_prefix_bits": 16,
+            "monitor_memory_bits": 61,
+            "origin_id_bits_per_record": 4,
+            "origin_identity_comm_bits": 40,
+            "past_metadata_bits_per_record": 9,
+            "payload_record_occurrences": 10,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 13,
+            "relay_memory_bits": 61,
+            "synchronization_bits": 0,
+            "total_charged_bits": 288
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            5,
+            0,
+            6,
+            1,
+            7,
+            2,
+            8,
+            3,
+            4
+          ],
+          "last_schedule": [
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "maximal_origins": [
+            "1:3"
+          ],
+          "monitor_records": {
+            "1:0": [],
+            "1:1": [
+              "1:0"
+            ],
+            "1:2": [
+              "1:0",
+              "1:1"
+            ],
+            "1:3": [
+              "1:0",
+              "1:1",
+              "1:2"
+            ]
+          },
+          "monitor_trace": "aaaab",
+          "payload_counts_per_message": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "process_record_counts": {
+            "0": 4,
+            "1": 4
+          },
+          "repair_output": 1,
+          "schedule_count": 14,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              0,
+              2
+            ],
+            [
+              1,
+              3,
+              0,
+              3
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a",
+              "a",
+              "a",
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 5,
+          "communication_messages_to_monitor": 5,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 5,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 13
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            5
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": null,
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": null,
+            "local": 3,
+            "proc": 0
+          },
+          {
+            "id": 4,
+            "label": null,
+            "local": 4,
+            "proc": 0
+          },
+          {
+            "id": 5,
+            "label": "b",
+            "local": 5,
+            "proc": 0
+          },
+          {
+            "id": 6,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 7,
+            "label": "a",
+            "local": 1,
+            "proc": 1
+          },
+          {
+            "id": 8,
+            "label": "a",
+            "local": 2,
+            "proc": 1
+          },
+          {
+            "id": 9,
+            "label": "a",
+            "local": 3,
+            "proc": 1
+          },
+          {
+            "id": 10,
+            "label": "a",
+            "local": 4,
+            "proc": 1
+          }
+        ],
+        "kind": "chain",
+        "m": 5,
+        "message_edges": [
+          {
+            "from": 6,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 7,
+            "from_local": 1,
+            "from_proc": 1,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          },
+          {
+            "from": 8,
+            "from_local": 2,
+            "from_proc": 1,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          },
+          {
+            "from": 9,
+            "from_local": 3,
+            "from_proc": 1,
+            "to": 3,
+            "to_local": 3,
+            "to_proc": 0
+          },
+          {
+            "from": 10,
+            "from_local": 4,
+            "from_proc": 1,
+            "to": 4,
+            "to_local": 4,
+            "to_proc": 0
+          }
+        ],
+        "name": "chain_m5",
+        "note": "total visible chain a1<...<am<b; every a sends a token; reference capped covers=1",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            10
+          ],
+          "language_words": [
+            "aaaaab"
+          ],
+          "visible_a_count": 5,
+          "visible_causal_pairs": [
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              10
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              10,
+              5
+            ]
+          ],
+          "visible_event_count": 6,
+          "visible_event_ids": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "1:4"
+          ],
+          "records_at_b": {
+            "1:0": [],
+            "1:1": [
+              "1:0"
+            ],
+            "1:2": [
+              "1:0",
+              "1:1"
+            ],
+            "1:3": [
+              "1:0",
+              "1:1",
+              "1:2"
+            ],
+            "1:4": [
+              "1:0",
+              "1:1",
+              "1:2",
+              "1:3"
+            ]
+          },
+          "repaired_capped_predecessors": 1,
+          "resource_accounting": {
+            "causal_metadata_bits": 165,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 245,
+            "id_namespace_bits": 11,
+            "identity_bits_declaration": 8,
+            "initialization_bits": 20,
+            "memory_bits": 172,
+            "message_count": 5,
+            "message_length_prefix_bits": 20,
+            "monitor_memory_bits": 86,
+            "origin_id_bits_per_record": 4,
+            "origin_identity_comm_bits": 60,
+            "past_metadata_bits_per_record": 11,
+            "payload_record_occurrences": 15,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 15,
+            "relay_memory_bits": 86,
+            "synchronization_bits": 0,
+            "total_charged_bits": 439
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            6,
+            0,
+            7,
+            1,
+            8,
+            2,
+            9,
+            3,
+            10,
+            4,
+            5
+          ],
+          "last_schedule": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "maximal_origins": [
+            "1:4"
+          ],
+          "monitor_records": {
+            "1:0": [],
+            "1:1": [
+              "1:0"
+            ],
+            "1:2": [
+              "1:0",
+              "1:1"
+            ],
+            "1:3": [
+              "1:0",
+              "1:1",
+              "1:2"
+            ],
+            "1:4": [
+              "1:0",
+              "1:1",
+              "1:2",
+              "1:3"
+            ]
+          },
+          "monitor_trace": "aaaaab",
+          "payload_counts_per_message": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "process_record_counts": {
+            "0": 5,
+            "1": 5
+          },
+          "repair_output": 1,
+          "schedule_count": 42,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              0,
+              2
+            ],
+            [
+              1,
+              3,
+              0,
+              3
+            ],
+            [
+              1,
+              4,
+              0,
+              4
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a",
+              "a",
+              "a",
+              "a",
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 1,
+          "causal_metadata_bits": 0,
+          "communication_bits": 1,
+          "communication_messages_to_monitor": 1,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 1,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 5
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": "b",
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          }
+        ],
+        "kind": "fork",
+        "m": 1,
+        "message_edges": [
+          {
+            "from": 2,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          }
+        ],
+        "name": "fork_m1",
+        "note": "m concurrent visible a events all precede b; reference capped covers=min(2,m)",
+        "proc_edges": [
+          [
+            0,
+            1
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            2
+          ],
+          "language_words": [
+            "ab"
+          ],
+          "visible_a_count": 1,
+          "visible_causal_pairs": [
+            [
+              2,
+              1
+            ]
+          ],
+          "visible_event_count": 2,
+          "visible_event_ids": [
+            1,
+            2
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "1:0"
+          ],
+          "records_at_b": {
+            "1:0": []
+          },
+          "repaired_capped_predecessors": 1,
+          "resource_accounting": {
+            "causal_metadata_bits": 3,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 8,
+            "id_namespace_bits": 3,
+            "identity_bits_declaration": 6,
+            "initialization_bits": 10,
+            "memory_bits": 18,
+            "message_count": 1,
+            "message_length_prefix_bits": 2,
+            "monitor_memory_bits": 9,
+            "origin_id_bits_per_record": 3,
+            "origin_identity_comm_bits": 3,
+            "past_metadata_bits_per_record": 3,
+            "payload_record_occurrences": 1,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 6,
+            "relay_memory_bits": 9,
+            "synchronization_bits": 0,
+            "total_charged_bits": 38
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            2,
+            0,
+            1
+          ],
+          "last_schedule": [
+            2,
+            0,
+            1
+          ],
+          "maximal_origins": [
+            "1:0"
+          ],
+          "monitor_records": {
+            "1:0": []
+          },
+          "monitor_trace": "ab",
+          "payload_counts_per_message": [
+            1
+          ],
+          "process_record_counts": {
+            "0": 1,
+            "1": 1
+          },
+          "repair_output": 1,
+          "schedule_count": 1,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 2,
+          "communication_messages_to_monitor": 2,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 2,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 7
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": "b",
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 4,
+            "label": "a",
+            "local": 0,
+            "proc": 2
+          }
+        ],
+        "kind": "fork",
+        "m": 2,
+        "message_edges": [
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          }
+        ],
+        "name": "fork_m2",
+        "note": "m concurrent visible a events all precede b; reference capped covers=min(2,m)",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 2,
+          "cover_count": 2,
+          "cover_ids": [
+            3,
+            4
+          ],
+          "language_words": [
+            "aab"
+          ],
+          "visible_a_count": 2,
+          "visible_causal_pairs": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "visible_event_count": 3,
+          "visible_event_ids": [
+            2,
+            3,
+            4
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "1:0",
+            "2:0"
+          ],
+          "records_at_b": {
+            "1:0": [],
+            "2:0": []
+          },
+          "repaired_capped_predecessors": 2,
+          "resource_accounting": {
+            "causal_metadata_bits": 10,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 24,
+            "id_namespace_bits": 5,
+            "identity_bits_declaration": 12,
+            "initialization_bits": 18,
+            "memory_bits": 51,
+            "message_count": 2,
+            "message_length_prefix_bits": 6,
+            "monitor_memory_bits": 23,
+            "origin_id_bits_per_record": 4,
+            "origin_identity_comm_bits": 8,
+            "past_metadata_bits_per_record": 5,
+            "payload_record_occurrences": 2,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 9,
+            "relay_memory_bits": 28,
+            "synchronization_bits": 0,
+            "total_charged_bits": 95
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            3,
+            0,
+            4,
+            1,
+            2
+          ],
+          "last_schedule": [
+            4,
+            3,
+            0,
+            1,
+            2
+          ],
+          "maximal_origins": [
+            "1:0",
+            "2:0"
+          ],
+          "monitor_records": {
+            "1:0": [],
+            "2:0": []
+          },
+          "monitor_trace": "aab",
+          "payload_counts_per_message": [
+            1,
+            1
+          ],
+          "process_record_counts": {
+            "0": 2,
+            "1": 1,
+            "2": 1
+          },
+          "repair_output": 2,
+          "schedule_count": 3,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 3,
+          "communication_messages_to_monitor": 3,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 3,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 9
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": null,
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": "b",
+            "local": 3,
+            "proc": 0
+          },
+          {
+            "id": 4,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 5,
+            "label": "a",
+            "local": 0,
+            "proc": 2
+          },
+          {
+            "id": 6,
+            "label": "a",
+            "local": 0,
+            "proc": 3
+          }
+        ],
+        "kind": "fork",
+        "m": 3,
+        "message_edges": [
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          },
+          {
+            "from": 6,
+            "from_local": 0,
+            "from_proc": 3,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          }
+        ],
+        "name": "fork_m3",
+        "note": "m concurrent visible a events all precede b; reference capped covers=min(2,m)",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 2,
+          "cover_count": 3,
+          "cover_ids": [
+            4,
+            5,
+            6
+          ],
+          "language_words": [
+            "aaab"
+          ],
+          "visible_a_count": 3,
+          "visible_causal_pairs": [
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              6,
+              3
+            ]
+          ],
+          "visible_event_count": 4,
+          "visible_event_ids": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "1:0",
+            "2:0",
+            "3:0"
+          ],
+          "records_at_b": {
+            "1:0": [],
+            "2:0": [],
+            "3:0": []
+          },
+          "repaired_capped_predecessors": 2,
+          "resource_accounting": {
+            "causal_metadata_bits": 21,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 45,
+            "id_namespace_bits": 7,
+            "identity_bits_declaration": 20,
+            "initialization_bits": 28,
+            "memory_bits": 100,
+            "message_count": 3,
+            "message_length_prefix_bits": 9,
+            "monitor_memory_bits": 43,
+            "origin_id_bits_per_record": 5,
+            "origin_identity_comm_bits": 15,
+            "past_metadata_bits_per_record": 7,
+            "payload_record_occurrences": 3,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 12,
+            "relay_memory_bits": 57,
+            "synchronization_bits": 0,
+            "total_charged_bits": 175
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            4,
+            0,
+            5,
+            1,
+            6,
+            2,
+            3
+          ],
+          "last_schedule": [
+            6,
+            5,
+            4,
+            0,
+            1,
+            2,
+            3
+          ],
+          "maximal_origins": [
+            "1:0",
+            "2:0",
+            "3:0"
+          ],
+          "monitor_records": {
+            "1:0": [],
+            "2:0": [],
+            "3:0": []
+          },
+          "monitor_trace": "aaab",
+          "payload_counts_per_message": [
+            1,
+            1,
+            1
+          ],
+          "process_record_counts": {
+            "0": 3,
+            "1": 1,
+            "2": 1,
+            "3": 1
+          },
+          "repair_output": 2,
+          "schedule_count": 15,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              0,
+              2
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 4,
+          "communication_messages_to_monitor": 4,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 4,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 11
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            8,
+            4
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": null,
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": null,
+            "local": 3,
+            "proc": 0
+          },
+          {
+            "id": 4,
+            "label": "b",
+            "local": 4,
+            "proc": 0
+          },
+          {
+            "id": 5,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 6,
+            "label": "a",
+            "local": 0,
+            "proc": 2
+          },
+          {
+            "id": 7,
+            "label": "a",
+            "local": 0,
+            "proc": 3
+          },
+          {
+            "id": 8,
+            "label": "a",
+            "local": 0,
+            "proc": 4
+          }
+        ],
+        "kind": "fork",
+        "m": 4,
+        "message_edges": [
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 6,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          },
+          {
+            "from": 7,
+            "from_local": 0,
+            "from_proc": 3,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          },
+          {
+            "from": 8,
+            "from_local": 0,
+            "from_proc": 4,
+            "to": 3,
+            "to_local": 3,
+            "to_proc": 0
+          }
+        ],
+        "name": "fork_m4",
+        "note": "m concurrent visible a events all precede b; reference capped covers=min(2,m)",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 2,
+          "cover_count": 4,
+          "cover_ids": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "language_words": [
+            "aaaab"
+          ],
+          "visible_a_count": 4,
+          "visible_causal_pairs": [
+            [
+              5,
+              4
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              8,
+              4
+            ]
+          ],
+          "visible_event_count": 5,
+          "visible_event_ids": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "1:0",
+            "2:0",
+            "3:0",
+            "4:0"
+          ],
+          "records_at_b": {
+            "1:0": [],
+            "2:0": [],
+            "3:0": [],
+            "4:0": []
+          },
+          "repaired_capped_predecessors": 2,
+          "resource_accounting": {
+            "causal_metadata_bits": 36,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 76,
+            "id_namespace_bits": 9,
+            "identity_bits_declaration": 30,
+            "initialization_bits": 40,
+            "memory_bits": 165,
+            "message_count": 4,
+            "message_length_prefix_bits": 16,
+            "monitor_memory_bits": 69,
+            "origin_id_bits_per_record": 6,
+            "origin_identity_comm_bits": 24,
+            "past_metadata_bits_per_record": 9,
+            "payload_record_occurrences": 4,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 15,
+            "relay_memory_bits": 96,
+            "synchronization_bits": 0,
+            "total_charged_bits": 283
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            5,
+            0,
+            6,
+            1,
+            7,
+            2,
+            8,
+            3,
+            4
+          ],
+          "last_schedule": [
+            8,
+            7,
+            6,
+            5,
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "maximal_origins": [
+            "1:0",
+            "2:0",
+            "3:0",
+            "4:0"
+          ],
+          "monitor_records": {
+            "1:0": [],
+            "2:0": [],
+            "3:0": [],
+            "4:0": []
+          },
+          "monitor_trace": "aaaab",
+          "payload_counts_per_message": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "process_record_counts": {
+            "0": 4,
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 1
+          },
+          "repair_output": 2,
+          "schedule_count": 105,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              0,
+              2
+            ],
+            [
+              4,
+              0,
+              0,
+              3
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 5,
+          "communication_messages_to_monitor": 5,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 5,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 13
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            5
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": null,
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": null,
+            "local": 3,
+            "proc": 0
+          },
+          {
+            "id": 4,
+            "label": null,
+            "local": 4,
+            "proc": 0
+          },
+          {
+            "id": 5,
+            "label": "b",
+            "local": 5,
+            "proc": 0
+          },
+          {
+            "id": 6,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 7,
+            "label": "a",
+            "local": 0,
+            "proc": 2
+          },
+          {
+            "id": 8,
+            "label": "a",
+            "local": 0,
+            "proc": 3
+          },
+          {
+            "id": 9,
+            "label": "a",
+            "local": 0,
+            "proc": 4
+          },
+          {
+            "id": 10,
+            "label": "a",
+            "local": 0,
+            "proc": 5
+          }
+        ],
+        "kind": "fork",
+        "m": 5,
+        "message_edges": [
+          {
+            "from": 6,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 7,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          },
+          {
+            "from": 8,
+            "from_local": 0,
+            "from_proc": 3,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          },
+          {
+            "from": 9,
+            "from_local": 0,
+            "from_proc": 4,
+            "to": 3,
+            "to_local": 3,
+            "to_proc": 0
+          },
+          {
+            "from": 10,
+            "from_local": 0,
+            "from_proc": 5,
+            "to": 4,
+            "to_local": 4,
+            "to_proc": 0
+          }
+        ],
+        "name": "fork_m5",
+        "note": "m concurrent visible a events all precede b; reference capped covers=min(2,m)",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 2,
+          "cover_count": 5,
+          "cover_ids": [
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "language_words": [
+            "aaaaab"
+          ],
+          "visible_a_count": 5,
+          "visible_causal_pairs": [
+            [
+              6,
+              5
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              10,
+              5
+            ]
+          ],
+          "visible_event_count": 6,
+          "visible_event_ids": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "1:0",
+            "2:0",
+            "3:0",
+            "4:0",
+            "5:0"
+          ],
+          "records_at_b": {
+            "1:0": [],
+            "2:0": [],
+            "3:0": [],
+            "4:0": [],
+            "5:0": []
+          },
+          "repaired_capped_predecessors": 2,
+          "resource_accounting": {
+            "causal_metadata_bits": 55,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 105,
+            "id_namespace_bits": 11,
+            "identity_bits_declaration": 36,
+            "initialization_bits": 48,
+            "memory_bits": 236,
+            "message_count": 5,
+            "message_length_prefix_bits": 20,
+            "monitor_memory_bits": 96,
+            "origin_id_bits_per_record": 6,
+            "origin_identity_comm_bits": 30,
+            "past_metadata_bits_per_record": 11,
+            "payload_record_occurrences": 5,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 17,
+            "relay_memory_bits": 140,
+            "synchronization_bits": 0,
+            "total_charged_bits": 391
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            6,
+            0,
+            7,
+            1,
+            8,
+            2,
+            9,
+            3,
+            10,
+            4,
+            5
+          ],
+          "last_schedule": [
+            10,
+            9,
+            8,
+            7,
+            6,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "maximal_origins": [
+            "1:0",
+            "2:0",
+            "3:0",
+            "4:0",
+            "5:0"
+          ],
+          "monitor_records": {
+            "1:0": [],
+            "2:0": [],
+            "3:0": [],
+            "4:0": [],
+            "5:0": []
+          },
+          "monitor_trace": "aaaaab",
+          "payload_counts_per_message": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "process_record_counts": {
+            "0": 5,
+            "1": 1,
+            "2": 1,
+            "3": 1,
+            "4": 1,
+            "5": 1
+          },
+          "repair_output": 2,
+          "schedule_count": 945,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              0,
+              2
+            ],
+            [
+              4,
+              0,
+              0,
+              3
+            ],
+            [
+              5,
+              0,
+              0,
+              4
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 3,
+          "communication_messages_to_monitor": 3,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 3,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 9
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": null,
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": "b",
+            "local": 3,
+            "proc": 0
+          },
+          {
+            "id": 4,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 5,
+            "label": "a",
+            "local": 0,
+            "proc": 2
+          },
+          {
+            "id": 6,
+            "label": "a",
+            "local": 0,
+            "proc": 3
+          }
+        ],
+        "kind": "converging_visible_branches",
+        "m": 3,
+        "message_edges": [
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 5,
+            "to_local": 0,
+            "to_proc": 2
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 6,
+            "to_local": 0,
+            "to_proc": 3
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          },
+          {
+            "from": 6,
+            "from_local": 0,
+            "from_proc": 3,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          }
+        ],
+        "name": "converging_branches_m3",
+        "note": "one visible source branches into two chains; two maximal visible leaves cover b",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 2,
+          "cover_count": 2,
+          "cover_ids": [
+            5,
+            6
+          ],
+          "language_words": [
+            "aaab"
+          ],
+          "visible_a_count": 3,
+          "visible_causal_pairs": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              6,
+              3
+            ]
+          ],
+          "visible_event_count": 4,
+          "visible_event_ids": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "2:0",
+            "3:0"
+          ],
+          "records_at_b": {
+            "1:0": [],
+            "2:0": [
+              "1:0"
+            ],
+            "3:0": [
+              "1:0"
+            ]
+          },
+          "repaired_capped_predecessors": 2,
+          "resource_accounting": {
+            "causal_metadata_bits": 49,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 99,
+            "id_namespace_bits": 7,
+            "identity_bits_declaration": 20,
+            "initialization_bits": 28,
+            "memory_bits": 124,
+            "message_count": 5,
+            "message_length_prefix_bits": 15,
+            "monitor_memory_bits": 43,
+            "origin_id_bits_per_record": 5,
+            "origin_identity_comm_bits": 35,
+            "past_metadata_bits_per_record": 7,
+            "payload_record_occurrences": 7,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 12,
+            "relay_memory_bits": 81,
+            "synchronization_bits": 0,
+            "total_charged_bits": 253
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            4,
+            0,
+            5,
+            1,
+            6,
+            2,
+            3
+          ],
+          "last_schedule": [
+            4,
+            6,
+            5,
+            0,
+            1,
+            2,
+            3
+          ],
+          "maximal_origins": [
+            "2:0",
+            "3:0"
+          ],
+          "monitor_records": {
+            "1:0": [],
+            "2:0": [
+              "1:0"
+            ],
+            "3:0": [
+              "1:0"
+            ]
+          },
+          "monitor_trace": "aaab",
+          "payload_counts_per_message": [
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "process_record_counts": {
+            "0": 3,
+            "1": 1,
+            "2": 2,
+            "3": 2
+          },
+          "repair_output": 2,
+          "schedule_count": 8,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              0,
+              2
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 4,
+          "communication_messages_to_monitor": 4,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 4,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 11
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            8,
+            4
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": null,
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": null,
+            "local": 3,
+            "proc": 0
+          },
+          {
+            "id": 4,
+            "label": "b",
+            "local": 4,
+            "proc": 0
+          },
+          {
+            "id": 5,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 6,
+            "label": "a",
+            "local": 0,
+            "proc": 2
+          },
+          {
+            "id": 7,
+            "label": "a",
+            "local": 0,
+            "proc": 3
+          },
+          {
+            "id": 8,
+            "label": "a",
+            "local": 1,
+            "proc": 3
+          }
+        ],
+        "kind": "converging_visible_branches",
+        "m": 4,
+        "message_edges": [
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 6,
+            "to_local": 0,
+            "to_proc": 2
+          },
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 7,
+            "to_local": 0,
+            "to_proc": 3
+          },
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 6,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          },
+          {
+            "from": 7,
+            "from_local": 0,
+            "from_proc": 3,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          },
+          {
+            "from": 8,
+            "from_local": 1,
+            "from_proc": 3,
+            "to": 3,
+            "to_local": 3,
+            "to_proc": 0
+          }
+        ],
+        "name": "converging_branches_m4",
+        "note": "one visible source branches into two chains; two maximal visible leaves cover b",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 2,
+          "cover_count": 2,
+          "cover_ids": [
+            6,
+            8
+          ],
+          "language_words": [
+            "aaaab"
+          ],
+          "visible_a_count": 4,
+          "visible_causal_pairs": [
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              6
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              8,
+              4
+            ]
+          ],
+          "visible_event_count": 5,
+          "visible_event_ids": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "2:0",
+            "3:1"
+          ],
+          "records_at_b": {
+            "1:0": [],
+            "2:0": [
+              "1:0"
+            ],
+            "3:0": [
+              "1:0"
+            ],
+            "3:1": [
+              "1:0",
+              "3:0"
+            ]
+          },
+          "repaired_capped_predecessors": 2,
+          "resource_accounting": {
+            "causal_metadata_bits": 90,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 164,
+            "id_namespace_bits": 9,
+            "identity_bits_declaration": 20,
+            "initialization_bits": 30,
+            "memory_bits": 176,
+            "message_count": 6,
+            "message_length_prefix_bits": 24,
+            "monitor_memory_bits": 65,
+            "origin_id_bits_per_record": 5,
+            "origin_identity_comm_bits": 50,
+            "past_metadata_bits_per_record": 9,
+            "payload_record_occurrences": 10,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 14,
+            "relay_memory_bits": 111,
+            "synchronization_bits": 0,
+            "total_charged_bits": 372
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            5,
+            0,
+            6,
+            1,
+            7,
+            2,
+            8,
+            3,
+            4
+          ],
+          "last_schedule": [
+            5,
+            7,
+            8,
+            6,
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "maximal_origins": [
+            "2:0",
+            "3:1"
+          ],
+          "monitor_records": {
+            "1:0": [],
+            "2:0": [
+              "1:0"
+            ],
+            "3:0": [
+              "1:0"
+            ],
+            "3:1": [
+              "1:0",
+              "3:0"
+            ]
+          },
+          "monitor_trace": "aaaab",
+          "payload_counts_per_message": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            3
+          ],
+          "process_record_counts": {
+            "0": 4,
+            "1": 1,
+            "2": 2,
+            "3": 3
+          },
+          "repair_output": 2,
+          "schedule_count": 28,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              0,
+              2
+            ],
+            [
+              3,
+              1,
+              0,
+              3
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a",
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 5,
+          "communication_messages_to_monitor": 5,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 5,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 13
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            5
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": null,
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": null,
+            "local": 3,
+            "proc": 0
+          },
+          {
+            "id": 4,
+            "label": null,
+            "local": 4,
+            "proc": 0
+          },
+          {
+            "id": 5,
+            "label": "b",
+            "local": 5,
+            "proc": 0
+          },
+          {
+            "id": 6,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 7,
+            "label": "a",
+            "local": 0,
+            "proc": 2
+          },
+          {
+            "id": 8,
+            "label": "a",
+            "local": 1,
+            "proc": 2
+          },
+          {
+            "id": 9,
+            "label": "a",
+            "local": 0,
+            "proc": 3
+          },
+          {
+            "id": 10,
+            "label": "a",
+            "local": 1,
+            "proc": 3
+          }
+        ],
+        "kind": "converging_visible_branches",
+        "m": 5,
+        "message_edges": [
+          {
+            "from": 6,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 7,
+            "to_local": 0,
+            "to_proc": 2
+          },
+          {
+            "from": 6,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 9,
+            "to_local": 0,
+            "to_proc": 3
+          },
+          {
+            "from": 6,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 7,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          },
+          {
+            "from": 8,
+            "from_local": 1,
+            "from_proc": 2,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          },
+          {
+            "from": 9,
+            "from_local": 0,
+            "from_proc": 3,
+            "to": 3,
+            "to_local": 3,
+            "to_proc": 0
+          },
+          {
+            "from": 10,
+            "from_local": 1,
+            "from_proc": 3,
+            "to": 4,
+            "to_local": 4,
+            "to_proc": 0
+          }
+        ],
+        "name": "converging_branches_m5",
+        "note": "one visible source branches into two chains; two maximal visible leaves cover b",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            9,
+            10
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 2,
+          "cover_count": 2,
+          "cover_ids": [
+            8,
+            10
+          ],
+          "language_words": [
+            "aaaaab"
+          ],
+          "visible_a_count": 5,
+          "visible_causal_pairs": [
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              7
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              9
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              8
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              10
+            ],
+            [
+              10,
+              5
+            ]
+          ],
+          "visible_event_count": 6,
+          "visible_event_ids": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "2:1",
+            "3:1"
+          ],
+          "records_at_b": {
+            "1:0": [],
+            "2:0": [
+              "1:0"
+            ],
+            "2:1": [
+              "1:0",
+              "2:0"
+            ],
+            "3:0": [
+              "1:0"
+            ],
+            "3:1": [
+              "1:0",
+              "3:0"
+            ]
+          },
+          "repaired_capped_predecessors": 2,
+          "resource_accounting": {
+            "causal_metadata_bits": 143,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 236,
+            "id_namespace_bits": 11,
+            "identity_bits_declaration": 20,
+            "initialization_bits": 32,
+            "memory_bits": 236,
+            "message_count": 7,
+            "message_length_prefix_bits": 28,
+            "monitor_memory_bits": 91,
+            "origin_id_bits_per_record": 5,
+            "origin_identity_comm_bits": 65,
+            "past_metadata_bits_per_record": 11,
+            "payload_record_occurrences": 13,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 16,
+            "relay_memory_bits": 145,
+            "synchronization_bits": 0,
+            "total_charged_bits": 506
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            6,
+            0,
+            7,
+            1,
+            8,
+            2,
+            9,
+            3,
+            10,
+            4,
+            5
+          ],
+          "last_schedule": [
+            6,
+            9,
+            10,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "maximal_origins": [
+            "2:1",
+            "3:1"
+          ],
+          "monitor_records": {
+            "1:0": [],
+            "2:0": [
+              "1:0"
+            ],
+            "2:1": [
+              "1:0",
+              "2:0"
+            ],
+            "3:0": [
+              "1:0"
+            ],
+            "3:1": [
+              "1:0",
+              "3:0"
+            ]
+          },
+          "monitor_trace": "aaaaab",
+          "payload_counts_per_message": [
+            1,
+            1,
+            1,
+            2,
+            3,
+            2,
+            3
+          ],
+          "process_record_counts": {
+            "0": 5,
+            "1": 1,
+            "2": 3,
+            "3": 3
+          },
+          "repair_output": 2,
+          "schedule_count": 135,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              2
+            ],
+            [
+              3,
+              0,
+              0,
+              3
+            ],
+            [
+              3,
+              1,
+              0,
+              4
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a",
+              "a"
+            ],
+            [
+              "a",
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 2,
+          "communication_messages_to_monitor": 2,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 2,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 7
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": "b",
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 4,
+            "label": null,
+            "local": 0,
+            "proc": 2
+          },
+          {
+            "id": 5,
+            "label": "a",
+            "local": 1,
+            "proc": 2
+          }
+        ],
+        "kind": "silent_chain",
+        "m": 2,
+        "message_edges": [
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 4,
+            "to_local": 0,
+            "to_proc": 2
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 5,
+            "to_local": 1,
+            "to_proc": 2
+          },
+          {
+            "from": 5,
+            "from_local": 1,
+            "from_proc": 2,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          }
+        ],
+        "name": "silent_chain_m2",
+        "note": "chain a events separated by silent relay processes; each visible a sends token; reference covers=1",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            5
+          ],
+          "language_words": [
+            "aab"
+          ],
+          "visible_a_count": 2,
+          "visible_causal_pairs": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "visible_event_count": 3,
+          "visible_event_ids": [
+            2,
+            3,
+            5
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "2:1"
+          ],
+          "records_at_b": {
+            "1:0": [],
+            "2:1": [
+              "1:0"
+            ]
+          },
+          "repaired_capped_predecessors": 1,
+          "resource_accounting": {
+            "causal_metadata_bits": 30,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 62,
+            "id_namespace_bits": 6,
+            "identity_bits_declaration": 12,
+            "initialization_bits": 19,
+            "memory_bits": 68,
+            "message_count": 4,
+            "message_length_prefix_bits": 12,
+            "monitor_memory_bits": 26,
+            "origin_id_bits_per_record": 4,
+            "origin_identity_comm_bits": 20,
+            "past_metadata_bits_per_record": 6,
+            "payload_record_occurrences": 5,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 10,
+            "relay_memory_bits": 42,
+            "synchronization_bits": 0,
+            "total_charged_bits": 151
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            3,
+            0,
+            4,
+            5,
+            1,
+            2
+          ],
+          "last_schedule": [
+            3,
+            4,
+            5,
+            0,
+            1,
+            2
+          ],
+          "maximal_origins": [
+            "2:1"
+          ],
+          "monitor_records": {
+            "1:0": [],
+            "2:1": [
+              "1:0"
+            ]
+          },
+          "monitor_trace": "aab",
+          "payload_counts_per_message": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "process_record_counts": {
+            "0": 2,
+            "1": 1,
+            "2": 2
+          },
+          "repair_output": 1,
+          "schedule_count": 3,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              1
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 3,
+          "communication_messages_to_monitor": 3,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 3,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 9
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            3
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": null,
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": "b",
+            "local": 3,
+            "proc": 0
+          },
+          {
+            "id": 4,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 5,
+            "label": null,
+            "local": 0,
+            "proc": 2
+          },
+          {
+            "id": 6,
+            "label": "a",
+            "local": 1,
+            "proc": 2
+          },
+          {
+            "id": 7,
+            "label": null,
+            "local": 0,
+            "proc": 3
+          },
+          {
+            "id": 8,
+            "label": "a",
+            "local": 1,
+            "proc": 3
+          }
+        ],
+        "kind": "silent_chain",
+        "m": 3,
+        "message_edges": [
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 5,
+            "to_local": 0,
+            "to_proc": 2
+          },
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 6,
+            "to_local": 1,
+            "to_proc": 2
+          },
+          {
+            "from": 6,
+            "from_local": 1,
+            "from_proc": 2,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          },
+          {
+            "from": 6,
+            "from_local": 1,
+            "from_proc": 2,
+            "to": 7,
+            "to_local": 0,
+            "to_proc": 3
+          },
+          {
+            "from": 7,
+            "from_local": 0,
+            "from_proc": 3,
+            "to": 8,
+            "to_local": 1,
+            "to_proc": 3
+          },
+          {
+            "from": 8,
+            "from_local": 1,
+            "from_proc": 3,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          }
+        ],
+        "name": "silent_chain_m3",
+        "note": "chain a events separated by silent relay processes; each visible a sends token; reference covers=1",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            8
+          ],
+          "language_words": [
+            "aaab"
+          ],
+          "visible_a_count": 3,
+          "visible_causal_pairs": [
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              8,
+              3
+            ]
+          ],
+          "visible_event_count": 4,
+          "visible_event_ids": [
+            3,
+            4,
+            6,
+            8
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "3:1"
+          ],
+          "records_at_b": {
+            "1:0": [],
+            "2:1": [
+              "1:0"
+            ],
+            "3:1": [
+              "1:0",
+              "2:1"
+            ]
+          },
+          "repaired_capped_predecessors": 1,
+          "resource_accounting": {
+            "causal_metadata_bits": 108,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 196,
+            "id_namespace_bits": 9,
+            "identity_bits_declaration": 20,
+            "initialization_bits": 30,
+            "memory_bits": 162,
+            "message_count": 7,
+            "message_length_prefix_bits": 28,
+            "monitor_memory_bits": 51,
+            "origin_id_bits_per_record": 5,
+            "origin_identity_comm_bits": 60,
+            "past_metadata_bits_per_record": 9,
+            "payload_record_occurrences": 12,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 14,
+            "relay_memory_bits": 111,
+            "synchronization_bits": 0,
+            "total_charged_bits": 390
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            4,
+            0,
+            5,
+            6,
+            1,
+            7,
+            8,
+            2,
+            3
+          ],
+          "last_schedule": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3
+          ],
+          "maximal_origins": [
+            "3:1"
+          ],
+          "monitor_records": {
+            "1:0": [],
+            "2:1": [
+              "1:0"
+            ],
+            "3:1": [
+              "1:0",
+              "2:1"
+            ]
+          },
+          "monitor_trace": "aaab",
+          "payload_counts_per_message": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3
+          ],
+          "process_record_counts": {
+            "0": 3,
+            "1": 1,
+            "2": 2,
+            "3": 3
+          },
+          "repair_output": 1,
+          "schedule_count": 12,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              3,
+              0
+            ],
+            [
+              3,
+              0,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              2
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 4,
+          "communication_messages_to_monitor": 4,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 4,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 11
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            5,
+            8
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            10
+          ],
+          [
+            5,
+            11
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            11,
+            4
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": null,
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": null,
+            "local": 3,
+            "proc": 0
+          },
+          {
+            "id": 4,
+            "label": "b",
+            "local": 4,
+            "proc": 0
+          },
+          {
+            "id": 5,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 6,
+            "label": null,
+            "local": 0,
+            "proc": 2
+          },
+          {
+            "id": 7,
+            "label": "a",
+            "local": 1,
+            "proc": 2
+          },
+          {
+            "id": 8,
+            "label": null,
+            "local": 0,
+            "proc": 3
+          },
+          {
+            "id": 9,
+            "label": "a",
+            "local": 1,
+            "proc": 3
+          },
+          {
+            "id": 10,
+            "label": null,
+            "local": 0,
+            "proc": 4
+          },
+          {
+            "id": 11,
+            "label": "a",
+            "local": 1,
+            "proc": 4
+          }
+        ],
+        "kind": "silent_chain",
+        "m": 4,
+        "message_edges": [
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 6,
+            "to_local": 0,
+            "to_proc": 2
+          },
+          {
+            "from": 6,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 7,
+            "to_local": 1,
+            "to_proc": 2
+          },
+          {
+            "from": 7,
+            "from_local": 1,
+            "from_proc": 2,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          },
+          {
+            "from": 7,
+            "from_local": 1,
+            "from_proc": 2,
+            "to": 8,
+            "to_local": 0,
+            "to_proc": 3
+          },
+          {
+            "from": 8,
+            "from_local": 0,
+            "from_proc": 3,
+            "to": 9,
+            "to_local": 1,
+            "to_proc": 3
+          },
+          {
+            "from": 9,
+            "from_local": 1,
+            "from_proc": 3,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          },
+          {
+            "from": 9,
+            "from_local": 1,
+            "from_proc": 3,
+            "to": 10,
+            "to_local": 0,
+            "to_proc": 4
+          },
+          {
+            "from": 10,
+            "from_local": 0,
+            "from_proc": 4,
+            "to": 11,
+            "to_local": 1,
+            "to_proc": 4
+          },
+          {
+            "from": 11,
+            "from_local": 1,
+            "from_proc": 4,
+            "to": 3,
+            "to_local": 3,
+            "to_proc": 0
+          }
+        ],
+        "name": "silent_chain_m4",
+        "note": "chain a events separated by silent relay processes; each visible a sends token; reference covers=1",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            10,
+            11
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            11
+          ],
+          "language_words": [
+            "aaaab"
+          ],
+          "visible_a_count": 4,
+          "visible_causal_pairs": [
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              7
+            ],
+            [
+              5,
+              9
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              7,
+              4
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              11
+            ],
+            [
+              9,
+              4
+            ],
+            [
+              9,
+              11
+            ],
+            [
+              11,
+              4
+            ]
+          ],
+          "visible_event_count": 5,
+          "visible_event_ids": [
+            4,
+            5,
+            7,
+            9,
+            11
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "4:1"
+          ],
+          "records_at_b": {
+            "1:0": [],
+            "2:1": [
+              "1:0"
+            ],
+            "3:1": [
+              "1:0",
+              "2:1"
+            ],
+            "4:1": [
+              "1:0",
+              "2:1",
+              "3:1"
+            ]
+          },
+          "repaired_capped_predecessors": 1,
+          "resource_accounting": {
+            "causal_metadata_bits": 264,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 436,
+            "id_namespace_bits": 12,
+            "identity_bits_declaration": 30,
+            "initialization_bits": 43,
+            "memory_bits": 312,
+            "message_count": 10,
+            "message_length_prefix_bits": 40,
+            "monitor_memory_bits": 84,
+            "origin_id_bits_per_record": 6,
+            "origin_identity_comm_bits": 132,
+            "past_metadata_bits_per_record": 12,
+            "payload_record_occurrences": 22,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 18,
+            "relay_memory_bits": 228,
+            "synchronization_bits": 0,
+            "total_charged_bits": 793
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            5,
+            0,
+            6,
+            7,
+            1,
+            8,
+            9,
+            2,
+            10,
+            11,
+            3,
+            4
+          ],
+          "last_schedule": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "maximal_origins": [
+            "4:1"
+          ],
+          "monitor_records": {
+            "1:0": [],
+            "2:1": [
+              "1:0"
+            ],
+            "3:1": [
+              "1:0",
+              "2:1"
+            ],
+            "4:1": [
+              "1:0",
+              "2:1",
+              "3:1"
+            ]
+          },
+          "monitor_trace": "aaaab",
+          "payload_counts_per_message": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4
+          ],
+          "process_record_counts": {
+            "0": 4,
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 4
+          },
+          "repair_output": 1,
+          "schedule_count": 55,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              3,
+              0
+            ],
+            [
+              3,
+              0,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              2
+            ],
+            [
+              3,
+              1,
+              4,
+              0
+            ],
+            [
+              4,
+              0,
+              4,
+              1
+            ],
+            [
+              4,
+              1,
+              0,
+              3
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 5,
+          "communication_messages_to_monitor": 5,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 5,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 13
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            6,
+            8
+          ],
+          [
+            6,
+            9
+          ],
+          [
+            6,
+            10
+          ],
+          [
+            6,
+            11
+          ],
+          [
+            6,
+            12
+          ],
+          [
+            6,
+            13
+          ],
+          [
+            6,
+            14
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            7,
+            9
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            7,
+            11
+          ],
+          [
+            7,
+            12
+          ],
+          [
+            7,
+            13
+          ],
+          [
+            7,
+            14
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            8,
+            14
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            5
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            9,
+            11
+          ],
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            9,
+            14
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            5
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            10,
+            12
+          ],
+          [
+            10,
+            13
+          ],
+          [
+            10,
+            14
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            11,
+            4
+          ],
+          [
+            11,
+            5
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            11,
+            13
+          ],
+          [
+            11,
+            14
+          ],
+          [
+            12,
+            3
+          ],
+          [
+            12,
+            4
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            12,
+            14
+          ],
+          [
+            13,
+            4
+          ],
+          [
+            13,
+            5
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            14,
+            4
+          ],
+          [
+            14,
+            5
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": null,
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": null,
+            "local": 3,
+            "proc": 0
+          },
+          {
+            "id": 4,
+            "label": null,
+            "local": 4,
+            "proc": 0
+          },
+          {
+            "id": 5,
+            "label": "b",
+            "local": 5,
+            "proc": 0
+          },
+          {
+            "id": 6,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 7,
+            "label": null,
+            "local": 0,
+            "proc": 2
+          },
+          {
+            "id": 8,
+            "label": "a",
+            "local": 1,
+            "proc": 2
+          },
+          {
+            "id": 9,
+            "label": null,
+            "local": 0,
+            "proc": 3
+          },
+          {
+            "id": 10,
+            "label": "a",
+            "local": 1,
+            "proc": 3
+          },
+          {
+            "id": 11,
+            "label": null,
+            "local": 0,
+            "proc": 4
+          },
+          {
+            "id": 12,
+            "label": "a",
+            "local": 1,
+            "proc": 4
+          },
+          {
+            "id": 13,
+            "label": null,
+            "local": 0,
+            "proc": 5
+          },
+          {
+            "id": 14,
+            "label": "a",
+            "local": 1,
+            "proc": 5
+          }
+        ],
+        "kind": "silent_chain",
+        "m": 5,
+        "message_edges": [
+          {
+            "from": 6,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 6,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 7,
+            "to_local": 0,
+            "to_proc": 2
+          },
+          {
+            "from": 7,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 8,
+            "to_local": 1,
+            "to_proc": 2
+          },
+          {
+            "from": 8,
+            "from_local": 1,
+            "from_proc": 2,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          },
+          {
+            "from": 8,
+            "from_local": 1,
+            "from_proc": 2,
+            "to": 9,
+            "to_local": 0,
+            "to_proc": 3
+          },
+          {
+            "from": 9,
+            "from_local": 0,
+            "from_proc": 3,
+            "to": 10,
+            "to_local": 1,
+            "to_proc": 3
+          },
+          {
+            "from": 10,
+            "from_local": 1,
+            "from_proc": 3,
+            "to": 2,
+            "to_local": 2,
+            "to_proc": 0
+          },
+          {
+            "from": 10,
+            "from_local": 1,
+            "from_proc": 3,
+            "to": 11,
+            "to_local": 0,
+            "to_proc": 4
+          },
+          {
+            "from": 11,
+            "from_local": 0,
+            "from_proc": 4,
+            "to": 12,
+            "to_local": 1,
+            "to_proc": 4
+          },
+          {
+            "from": 12,
+            "from_local": 1,
+            "from_proc": 4,
+            "to": 3,
+            "to_local": 3,
+            "to_proc": 0
+          },
+          {
+            "from": 12,
+            "from_local": 1,
+            "from_proc": 4,
+            "to": 13,
+            "to_local": 0,
+            "to_proc": 5
+          },
+          {
+            "from": 13,
+            "from_local": 0,
+            "from_proc": 5,
+            "to": 14,
+            "to_local": 1,
+            "to_proc": 5
+          },
+          {
+            "from": 14,
+            "from_local": 1,
+            "from_proc": 5,
+            "to": 4,
+            "to_local": 4,
+            "to_proc": 0
+          }
+        ],
+        "name": "silent_chain_m5",
+        "note": "chain a events separated by silent relay processes; each visible a sends token; reference covers=1",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            9,
+            10
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            13,
+            14
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            14
+          ],
+          "language_words": [
+            "aaaaab"
+          ],
+          "visible_a_count": 5,
+          "visible_causal_pairs": [
+            [
+              6,
+              5
+            ],
+            [
+              6,
+              8
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              6,
+              12
+            ],
+            [
+              6,
+              14
+            ],
+            [
+              8,
+              5
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              8,
+              12
+            ],
+            [
+              8,
+              14
+            ],
+            [
+              10,
+              5
+            ],
+            [
+              10,
+              12
+            ],
+            [
+              10,
+              14
+            ],
+            [
+              12,
+              5
+            ],
+            [
+              12,
+              14
+            ],
+            [
+              14,
+              5
+            ]
+          ],
+          "visible_event_count": 6,
+          "visible_event_ids": [
+            5,
+            6,
+            8,
+            10,
+            12,
+            14
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "5:1"
+          ],
+          "records_at_b": {
+            "1:0": [],
+            "2:1": [
+              "1:0"
+            ],
+            "3:1": [
+              "1:0",
+              "2:1"
+            ],
+            "4:1": [
+              "1:0",
+              "2:1",
+              "3:1"
+            ],
+            "5:1": [
+              "1:0",
+              "2:1",
+              "3:1",
+              "4:1"
+            ]
+          },
+          "repaired_capped_predecessors": 1,
+          "resource_accounting": {
+            "causal_metadata_bits": 525,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 787,
+            "id_namespace_bits": 15,
+            "identity_bits_declaration": 36,
+            "initialization_bits": 52,
+            "memory_bits": 510,
+            "message_count": 13,
+            "message_length_prefix_bits": 52,
+            "monitor_memory_bits": 120,
+            "origin_id_bits_per_record": 6,
+            "origin_identity_comm_bits": 210,
+            "past_metadata_bits_per_record": 15,
+            "payload_record_occurrences": 35,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 21,
+            "relay_memory_bits": 390,
+            "synchronization_bits": 0,
+            "total_charged_bits": 1351
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            6,
+            0,
+            7,
+            8,
+            1,
+            9,
+            10,
+            2,
+            11,
+            12,
+            3,
+            13,
+            14,
+            4,
+            5
+          ],
+          "last_schedule": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "maximal_origins": [
+            "5:1"
+          ],
+          "monitor_records": {
+            "1:0": [],
+            "2:1": [
+              "1:0"
+            ],
+            "3:1": [
+              "1:0",
+              "2:1"
+            ],
+            "4:1": [
+              "1:0",
+              "2:1",
+              "3:1"
+            ],
+            "5:1": [
+              "1:0",
+              "2:1",
+              "3:1",
+              "4:1"
+            ]
+          },
+          "monitor_trace": "aaaaab",
+          "payload_counts_per_message": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4,
+            4,
+            5
+          ],
+          "process_record_counts": {
+            "0": 5,
+            "1": 1,
+            "2": 2,
+            "3": 3,
+            "4": 4,
+            "5": 5
+          },
+          "repair_output": 1,
+          "schedule_count": 273,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              2,
+              0,
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              1,
+              3,
+              0
+            ],
+            [
+              3,
+              0,
+              3,
+              1
+            ],
+            [
+              3,
+              1,
+              0,
+              2
+            ],
+            [
+              3,
+              1,
+              4,
+              0
+            ],
+            [
+              4,
+              0,
+              4,
+              1
+            ],
+            [
+              4,
+              1,
+              0,
+              3
+            ],
+            [
+              4,
+              1,
+              5,
+              0
+            ],
+            [
+              5,
+              0,
+              5,
+              1
+            ],
+            [
+              5,
+              1,
+              0,
+              4
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ],
+            [
+              null,
+              "a"
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 2,
+          "communication_messages_to_monitor": 2,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 2,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 7
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": "b",
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 4,
+            "label": null,
+            "local": 0,
+            "proc": 2
+          },
+          {
+            "id": 5,
+            "label": null,
+            "local": 0,
+            "proc": 3
+          }
+        ],
+        "kind": "silent_relay_control",
+        "m": 1,
+        "message_edges": [
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 4,
+            "to_local": 0,
+            "to_proc": 2
+          },
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 5,
+            "to_local": 0,
+            "to_proc": 3
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 3,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          }
+        ],
+        "name": "single_source_two_silent_relays",
+        "note": "one visible a reaches b through two silent relays; anonymous trace (a,a,b), reference covers=1",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            3
+          ],
+          "language_words": [
+            "ab"
+          ],
+          "visible_a_count": 1,
+          "visible_causal_pairs": [
+            [
+              3,
+              2
+            ]
+          ],
+          "visible_event_count": 2,
+          "visible_event_ids": [
+            2,
+            3
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "1:0"
+          ],
+          "records_at_b": {
+            "1:0": []
+          },
+          "repaired_capped_predecessors": 1,
+          "resource_accounting": {
+            "causal_metadata_bits": 24,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 52,
+            "id_namespace_bits": 6,
+            "identity_bits_declaration": 16,
+            "initialization_bits": 23,
+            "memory_bits": 64,
+            "message_count": 4,
+            "message_length_prefix_bits": 12,
+            "monitor_memory_bits": 16,
+            "origin_id_bits_per_record": 4,
+            "origin_identity_comm_bits": 16,
+            "past_metadata_bits_per_record": 6,
+            "payload_record_occurrences": 4,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 10,
+            "relay_memory_bits": 48,
+            "synchronization_bits": 0,
+            "total_charged_bits": 141
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            3,
+            4,
+            0,
+            5,
+            1,
+            2
+          ],
+          "last_schedule": [
+            3,
+            5,
+            4,
+            0,
+            1,
+            2
+          ],
+          "maximal_origins": [
+            "1:0"
+          ],
+          "monitor_records": {
+            "1:0": []
+          },
+          "monitor_trace": "aab",
+          "payload_counts_per_message": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "process_record_counts": {
+            "0": 1,
+            "1": 1,
+            "2": 1,
+            "3": 1
+          },
+          "repair_output": 1,
+          "schedule_count": 3,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              3,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              1
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              null
+            ],
+            [
+              null
+            ]
+          ]
+        }
+      },
+      {
+        "anonymous_protocol": {
+          "canonical_naive_count_capped2": 2,
+          "causal_metadata_bits": 0,
+          "communication_bits": 2,
+          "communication_messages_to_monitor": 2,
+          "identity_bits_declaration": 0,
+          "initialization_bits": 1,
+          "memory_bits_retained_tokens": 2,
+          "note": "identity-free token monitor resource summary (arbitrary memory impossible by trace collision)",
+          "readout_bits": 2,
+          "synchronization_bits": 0,
+          "total_charged_bits": 7
+        },
+        "causal_pairs": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ]
+        ],
+        "events": [
+          {
+            "id": 0,
+            "label": null,
+            "local": 0,
+            "proc": 0
+          },
+          {
+            "id": 1,
+            "label": null,
+            "local": 1,
+            "proc": 0
+          },
+          {
+            "id": 2,
+            "label": "b",
+            "local": 2,
+            "proc": 0
+          },
+          {
+            "id": 3,
+            "label": "a",
+            "local": 0,
+            "proc": 1
+          },
+          {
+            "id": 4,
+            "label": "a",
+            "local": 0,
+            "proc": 2
+          },
+          {
+            "id": 5,
+            "label": null,
+            "local": 0,
+            "proc": 3
+          }
+        ],
+        "kind": "redundant_causal_paths",
+        "m": 2,
+        "message_edges": [
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 4,
+            "to_local": 0,
+            "to_proc": 2
+          },
+          {
+            "from": 3,
+            "from_local": 0,
+            "from_proc": 1,
+            "to": 5,
+            "to_local": 0,
+            "to_proc": 3
+          },
+          {
+            "from": 5,
+            "from_local": 0,
+            "from_proc": 3,
+            "to": 0,
+            "to_local": 0,
+            "to_proc": 0
+          },
+          {
+            "from": 4,
+            "from_local": 0,
+            "from_proc": 2,
+            "to": 1,
+            "to_local": 1,
+            "to_proc": 0
+          }
+        ],
+        "name": "redundant_silent_path_2",
+        "note": "visible chain a0<a1; a1 sends one token, a0 reaches monitor by redundant silent path; covers=1, trace (a,a,b)",
+        "proc_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "reference": {
+          "capped_visible_predecessors": 1,
+          "cover_count": 1,
+          "cover_ids": [
+            4
+          ],
+          "language_words": [
+            "aab"
+          ],
+          "visible_a_count": 2,
+          "visible_causal_pairs": [
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "visible_event_count": 3,
+          "visible_event_ids": [
+            2,
+            3,
+            4
+          ]
+        },
+        "repair_protocol": {
+          "matches_reference": true,
+          "maximal_origins": [
+            "2:0"
+          ],
+          "records_at_b": {
+            "1:0": [],
+            "2:0": [
+              "1:0"
+            ]
+          },
+          "repaired_capped_predecessors": 1,
+          "resource_accounting": {
+            "causal_metadata_bits": 30,
+            "charged_formula": "init(proc ids+local counters+id namespace+label) + memory(monitor/relay records+seen tables) + comm(length prefixes+origin ids+past metadata) + sync(0) + readout(2)",
+            "communication_bits": 62,
+            "id_namespace_bits": 6,
+            "identity_bits_declaration": 16,
+            "initialization_bits": 23,
+            "memory_bits": 84,
+            "message_count": 4,
+            "message_length_prefix_bits": 12,
+            "monitor_memory_bits": 26,
+            "origin_id_bits_per_record": 4,
+            "origin_identity_comm_bits": 20,
+            "past_metadata_bits_per_record": 6,
+            "payload_record_occurrences": 5,
+            "protocol": "provenance_replay_repair",
+            "readout_bits": 2,
+            "record_bits": 10,
+            "relay_memory_bits": 58,
+            "synchronization_bits": 0,
+            "total_charged_bits": 171
+          }
+        },
+        "schedules": {
+          "all_schedules_checked": true,
+          "first_schedule": [
+            3,
+            4,
+            5,
+            0,
+            1,
+            2
+          ],
+          "last_schedule": [
+            3,
+            5,
+            4,
+            0,
+            1,
+            2
+          ],
+          "maximal_origins": [
+            "2:0"
+          ],
+          "monitor_records": {
+            "1:0": [],
+            "2:0": [
+              "1:0"
+            ]
+          },
+          "monitor_trace": "aab",
+          "payload_counts_per_message": [
+            1,
+            1,
+            1,
+            2
+          ],
+          "process_record_counts": {
+            "0": 2,
+            "1": 1,
+            "2": 2,
+            "3": 1
+          },
+          "repair_output": 1,
+          "schedule_count": 3,
+          "schedule_invariant": true
+        },
+        "spec": {
+          "msg_edges": [
+            [
+              1,
+              0,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              3,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0,
+              1
+            ]
+          ],
+          "proc_labels": [
+            [
+              null,
+              null,
+              "b"
+            ],
+            [
+              "a"
+            ],
+            [
+              "a"
+            ],
+            [
+              null
+            ]
+          ]
+        }
+      }
+    ],
+    "max_visible_events": 6,
+    "repair_matches_reference_all": true,
+    "total_schedules_checked": 1653
+  },
+  "indistinguishability_witnesses": {
+    "anonymous_class_theorem_scope": "for every m>=2, chain_m and fork_m have common full language {a^m b}, identical identity-free monitor local trace a^m b, and reference capped predecessor statistics 1 and 2; no deterministic anonymous monitor (any memory) can be correct on both. The finite slice checks m=2..5; the construction is uniform for unbounded m.",
+    "witnesses": [
+      {
+        "capped_reference_stats": [
+          1,
+          2
+        ],
+        "description": "same language {a^m b} and same identity-free local trace yet reference 1 vs 2",
+        "language_words": [
+          "aab"
+        ],
+        "monitor_trace": "aab",
+        "pair": [
+          "chain_m2",
+          "fork_m2"
+        ],
+        "same_full_language": true,
+        "same_m_visible_a": true,
+        "same_monitor_trace": true
+      },
+      {
+        "capped_reference_stats": [
+          1,
+          2
+        ],
+        "description": "same language {a^m b} and same identity-free local trace yet reference 1 vs 2",
+        "language_words": [
+          "aaab"
+        ],
+        "monitor_trace": "aaab",
+        "pair": [
+          "chain_m3",
+          "fork_m3"
+        ],
+        "same_full_language": true,
+        "same_m_visible_a": true,
+        "same_monitor_trace": true
+      },
+      {
+        "capped_reference_stats": [
+          1,
+          2
+        ],
+        "description": "same language {a^m b} and same identity-free local trace yet reference 1 vs 2",
+        "language_words": [
+          "aaaab"
+        ],
+        "monitor_trace": "aaaab",
+        "pair": [
+          "chain_m4",
+          "fork_m4"
+        ],
+        "same_full_language": true,
+        "same_m_visible_a": true,
+        "same_monitor_trace": true
+      },
+      {
+        "capped_reference_stats": [
+          1,
+          2
+        ],
+        "description": "same language {a^m b} and same identity-free local trace yet reference 1 vs 2",
+        "language_words": [
+          "aaaaab"
+        ],
+        "monitor_trace": "aaaaab",
+        "pair": [
+          "chain_m5",
+          "fork_m5"
+        ],
+        "same_full_language": true,
+        "same_m_visible_a": true,
+        "same_monitor_trace": true
+      },
+      {
+        "capped_reference_stats": [
+          1,
+          2
+        ],
+        "description": "redundant/silent path vs separate visible sources",
+        "language_words": [
+          [
+            "aab"
+          ],
+          [
+            "aab"
+          ]
+        ],
+        "monitor_trace": "aab",
+        "pair": [
+          "redundant_silent_path_2",
+          "fork_m2"
+        ],
+        "same_full_language": true,
+        "same_monitor_trace": true
+      },
+      {
+        "capped_reference_stats": [
+          1,
+          2
+        ],
+        "description": "one visible source via two silent relays vs two visible sources",
+        "language_words": [
+          [
+            "ab"
+          ],
+          [
+            "aab"
+          ]
+        ],
+        "monitor_trace": "aab",
+        "pair": [
+          "single_source_two_silent_relays",
+          "fork_m2"
+        ],
+        "same_full_language": false,
+        "same_monitor_trace": true
+      }
+    ]
+  },
+  "lab": "nstc_stage3_embedded_observers",
+  "model": {
+    "monitor_class_anonymous": "deterministic monitor at b whose local observation is the identity-free token trace obtained from monitor-process local history and delivered symbol a (single alphabet symbol; no event origin, ancestry, sender ID, channel ID, clock, or topology); arbitrary local memory/computation allowed",
+    "monitor_repair": "monitor receives messages carrying visible-event records (origin ID and set of visible ancestor origin IDs propagated through local process histories/messages), deduplicates origins, discards origins appearing in any record past, reports min(2, number of maximal origins)",
+    "noninterference": "monitor receives observation/protocol messages only; visible labels and causal order are unchanged by monitoring; reference ignores monitor metadata; schedules are independent of monitor annotations",
+    "processes": "finite declared processes with private/visible events and reliable messages; causality = transitive closure of process order + send-to-receive edges; unique visible b on monitor process",
+    "reference_evaluator": "global evaluator reconstructs visible causal relation and induced visible covers of b (covers = maximal visible causal predecessors of b); report min(2, |covers|); used only by independent reference, never by embedded monitor",
+    "schedules": "all linear extensions of process-order plus message edges; messages reliable; no global clock/barrier; monitor sees local history only"
+  },
+  "ok": true,
+  "scope_and_limits": "Finite async event-graph model; all schedules enumerated only for the documented finite slice; unbounded-m statements are analytic constructions/theorems, not exhaustive enumeration of all posets/process networks. Anonymous impossibility is for identity-free local trace monitors; repair correctness assumes records are routed to the monitor before b (guaranteed by declared slice/protocol); no physical metric/global clock claim; no claim of minimality against arbitrary metadata encodings.",
+  "single_execution_vs_full_language": {
+    "full_language_groups_on_slice": [
+      {
+        "key": [
+          "aaaaab"
+        ],
+        "members": [
+          "chain_m5",
+          "converging_branches_m5",
+          "fork_m5",
+          "silent_chain_m5"
+        ],
+        "possible_capped_stats": [
+          1,
+          2
+        ]
+      },
+      {
+        "key": [
+          "aaaab"
+        ],
+        "members": [
+          "chain_m4",
+          "converging_branches_m4",
+          "fork_m4",
+          "silent_chain_m4"
+        ],
+        "possible_capped_stats": [
+          1,
+          2
+        ]
+      },
+      {
+        "key": [
+          "aaab"
+        ],
+        "members": [
+          "chain_m3",
+          "converging_branches_m3",
+          "fork_m3",
+          "silent_chain_m3"
+        ],
+        "possible_capped_stats": [
+          1,
+          2
+        ]
+      },
+      {
+        "key": [
+          "aab"
+        ],
+        "members": [
+          "chain_m2",
+          "fork_m2",
+          "redundant_silent_path_2",
+          "silent_chain_m2"
+        ],
+        "possible_capped_stats": [
+          1,
+          2
+        ]
+      },
+      {
+        "key": [
+          "ab"
+        ],
+        "members": [
+          "chain_m1",
+          "fork_m1",
+          "single_source_two_silent_relays"
+        ],
+        "possible_capped_stats": [
+          1
+        ]
+      }
+    ],
+    "interpretation": "single-execution trace and full-language word set are different observation protocols; on the slice both have groups with differing reference capped stats, and a local trace can conflate different m via redundant/silent paths while language distinguishes m; language still cannot distinguish chain_m from fork_m for fixed m>=2.",
+    "single_execution_trace_groups": [
+      {
+        "key": "aaaaab",
+        "members": [
+          "chain_m5",
+          "converging_branches_m5",
+          "fork_m5",
+          "silent_chain_m5"
+        ],
+        "possible_capped_stats": [
+          1,
+          2
+        ]
+      },
+      {
+        "key": "aaaab",
+        "members": [
+          "chain_m4",
+          "converging_branches_m4",
+          "fork_m4",
+          "silent_chain_m4"
+        ],
+        "possible_capped_stats": [
+          1,
+          2
+        ]
+      },
+      {
+        "key": "aaab",
+        "members": [
+          "chain_m3",
+          "converging_branches_m3",
+          "fork_m3",
+          "silent_chain_m3"
+        ],
+        "possible_capped_stats": [
+          1,
+          2
+        ]
+      },
+      {
+        "key": "aab",
+        "members": [
+          "chain_m2",
+          "fork_m2",
+          "redundant_silent_path_2",
+          "silent_chain_m2",
+          "single_source_two_silent_relays"
+        ],
+        "possible_capped_stats": [
+          1,
+          2
+        ]
+      },
+      {
+        "key": "ab",
+        "members": [
+          "chain_m1",
+          "fork_m1"
+        ],
+        "possible_capped_stats": [
+          1
+        ]
+      }
+    ]
+  },
+  "stage": 3,
+  "stage2_errata": {
+    "count_bit_prose": "Audited Stage-2 results/verifier are correct; Stage-2 manuscript/ASSUMPTIONS prose omitted the target_events>1 guard for collector_aggregation_bits and observation-output count bits. Correction recorded without changing approved Stage-2 data: for target_events=1 collector bits = 0 and observation count bits = 0; for target_events>1 each is ceil(log2(target_events+1)).",
+    "nstc2_08_evidence_reference": "NSTC2-08 evidence mentions a README update that was not made; Stage-2 Lean file/README remained unchanged. Recorded as evidence-reference discrepancy; Stage-2 approved results are not altered."
+  },
+  "theoretical_results": {
+    "repair_correctness": "for every slice execution and every admissible schedule, provenance records reach monitor; deduplicating origins and removing origins dominated by any recorded visible past yields min(2, maximal visible predecessors) equal to the global reference statistic.",
+    "resource_scope": "repair charges process/local IDs, ID namespace, label/init, monitor and relay memory, origin-ID and past-metadata communication bits, causal-only synchronization=0, and readout bits; no universal minimality claim against arbitrary unbounded encodings is made beyond the anonymous-class impossibility plus explicit costed repair.",
+    "unbounded_m_indistinguishability": "chain_m vs fork_m for all m>=2: same language {a^m b}, same anonymous trace a^m b, reference 1 vs 2; trace collision holds for arbitrary deterministic monitor of local trace."
+  }
+}

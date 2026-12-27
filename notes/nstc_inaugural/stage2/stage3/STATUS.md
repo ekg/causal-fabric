@@ -1,0 +1,7 @@
+# Stage 3 Status
+
+Status: implementation/verification complete; final independent adversarial review pending persistence/commit.
+
+- Baseline: approved ecc6ff6; nested additive stage3 under `experiments/nstc_inaugural/stage2/stage3/` and `notes/nstc_inaugural/stage2/stage3/`; root claims unchanged; stage1/2 artifacts preserved.
+- Results: 19 executions, 1,653 schedules, max 6 visible events, repair matches reference all; chains/forks m=1..5, converging branches m=3..5, silent chains m=2..5, two silent-relay witnesses; anonymous token witness chain_m vs fork_m same language/trace stats1/2 for m=2..5 + all m analytic; provenance repair dedup/dominate/cap2.
+- Verification: independent verifier recomputes from specs; 25/25 mutations rejected; stage3 tests/checker; Lean direct compile rc0 standard axioms; earlier checkers pass; manifests/hashes updated.

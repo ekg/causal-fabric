@@ -1,0 +1,47 @@
+{
+  "check_count": 121,
+  "command": "python3 experiments/nstc_inaugural/exact_lab/run_all.py",
+  "lane": "nstc_inaugural/exact_lab",
+  "parameters": {
+    "class_table_max_classes": 400,
+    "k_grid": [
+      1,
+      2,
+      3
+    ],
+    "n_grid": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "properties": [
+      "height",
+      "width",
+      "serial",
+      "tick_layered",
+      "equigraded",
+      "ranked"
+    ],
+    "silent_max_m": 4,
+    "unique_label_n_max": 5
+  },
+  "question": "Finite event-log identifiability/interchangeability of causal worlds",
+  "results_bytes": 690154,
+  "results_file": "data/results.json",
+  "results_sha256": "b911da344b0e15f3f4a9c33a7a3b66f388a460096e442d6ede4aba2f9913a274",
+  "source_sha256": {
+    "README.md": "4af781759a17c6e5094f2cae1d5bd732c3d5d3daa4c38caad61426f3014a8bf8",
+    "core.py": "a271398eb61b0ed11b383ea1ae22dff84e62778640fb3fb14b28f30d7b28ff48",
+    "prior_art.md": "02220d44ef79f35376d5031e7b6066f4203ba98482897c5e8802b5f56a520376",
+    "report.md": "f482b5b6146465a5714d6f25d86dfd1b944d281d09b21670b158216cb6d0dcef",
+    "run_all.py": "463459fbea4fe4886ceee36d5b251dcb55c58a273eacabbf400c4ba71969322b",
+    "tests/test_exact_lab.py": "d32664919444ab05bde2972c3ea0903ca91c528cb09dee63477d08481bf68525",
+    "verifier.py": "7e614780957dfa1ec24a6e96aefb7f709b6e6ff0f4e527f7b2931f637503aff3"
+  },
+  "test_command": "python3 -m pytest -q experiments/nstc_inaugural/exact_lab/tests",
+  "verifier_command": "python3 experiments/nstc_inaugural/exact_lab/verifier.py data/results.json",
+  "verifier_ok": true,
+  "version": "1.0"
+}

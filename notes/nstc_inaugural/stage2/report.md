@@ -6,4 +6,12 @@
 - **Silent controls:** all 10 silent controls observation-invariant under all observers while properties vary height 2..6, width 1..5, serial/tick/equigraded; separates admissible-world enlargement from observation coarsening.
 - **Single-run inference:** possible worlds aab->6, aab_aba aab->6/aba->7, abc/acb/bac->7 each, silent ab->10; every single-run class property-ambiguous; distinct from full-language classes.
 - **Lean:** Stage2Observers.lean compiles rc0 standard axioms; factorization obstruction + chain/fork language equality/cap1 equality/cap2 distinctness.
-- **Verification:** independent verifier recomputes all above and rejects 19/19 mutations; stage2 checker PASS; manifest/roster/assumptions/manuscript updated; queued scaffold labs retired/not evidence.
+- **Verification:** independent verifier recomputes all above and rejects 22/22 mutations; stage2 checker PASS; manifest/roster/assumptions/manuscript updated; queued scaffold labs retired/not evidence.
+
+
+## Closeout additions
+
+- Executable asynchronous local mailbox protocol (`run_local_process_protocol`) with local ports, arrival counters, deterministic replacement, two legal firing schedule replays; all charge fields (identity, initialization, memory, type+port communication, causal-only sync=0, collector aggregation, observation output, total) recomputed by independent verifier.
+- Complete equivalence partitions with 167 replayable member world records per observer and forced-true/forced-false/forced-other/ambiguous per-class counts/histograms are stored in `results.json` and verified.
+- Independent full novelty/inherited-assumption audit persisted (265 lines); every queued stage-1/stage-2 scaffold and research lane explicitly closed or retired in `audit/stage2_closeout_decisions.md`; no unfinished stage-2 lane remains queued.
+- Verifier rejects 22/22 mutations; final independent re-review `audit/adversarial_review_final2.md` covers this final substantive tree.

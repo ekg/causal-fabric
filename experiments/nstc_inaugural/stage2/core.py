@@ -109,23 +109,58 @@ def _classify(worlds, obs_fn):
 
 def _prop_summary(groups):
     out = {}
-    varying_classes = set()
-    forced_true = CounterLike()
-    forced_false = CounterLike()
     for prop in PROPS:
-        vary = 0
-        vals_all = set()
+        vary = 0; forced = 0; truec = 0; falsec = 0
+        vals_all = set(); hist = {}
         for worlds in groups.values():
             vals = {e1.world_properties(w)[prop] for w in worlds}
             vals_all |= vals
             if len(vals) > 1:
                 vary += 1
+            else:
+                forced += 1
+                v = next(iter(vals))
+                if v is True: truec += 1
+                if v is False: falsec += 1
+                k = str(v)
+                hist[k] = hist.get(k, 0) + 1
         out[prop] = {
             'classes': len(groups),
             'varying_classes': vary,
+            'ambiguous_classes': vary,
+            'forced_classes': forced,
+            'forced_true_classes': truec,
+            'forced_false_classes': falsec,
+            'forced_value_histogram': dict(sorted(hist.items())),
             'identifiable': vary == 0,
             'observed_values': sorted(vals_all, key=lambda x: (str(type(x)), x)),
         }
+    return out
+
+
+def _world_record(world):
+    return json.loads(json.dumps(e1.world_record(world)))
+
+
+def _partition_records(groups):
+    """Full equivalence-class partition with replayable members and per-class property status."""
+    out = []
+    for cid, (_key, worlds) in enumerate(sorted(groups.items(), key=lambda kv: json.dumps(kv[0], sort_keys=True))):
+        worlds = sorted(worlds, key=lambda w: (w.n, w.k, json.dumps(_world_record(w), sort_keys=True)))
+        pstatus = {}
+        for prop in PROPS:
+            vals = sorted({e1.world_properties(w)[prop] for w in worlds}, key=lambda x: (str(type(x)), x))
+            if len(vals) > 1: st = 'ambiguous'
+            elif vals == [True]: st = 'forced_true'
+            elif vals == [False]: st = 'forced_false'
+            else: st = 'forced_other'
+            pstatus[prop] = {'status': st, 'values': vals}
+        out.append({
+            'class_id': cid,
+            'member_count': len(worlds),
+            'members': [_world_record(w) for w in worlds],
+            'property_status': pstatus,
+        })
     return out
 
 
@@ -184,7 +219,7 @@ def required_classes():
     return out
 
 
-def single_run_inference(worlds, controls):
+def single_run_inference(controls):
     req = required_classes()
     rows = {}
     for name, rec in req.items():
@@ -219,41 +254,120 @@ def _ceil_log2(n):
     return b
 
 
+def run_local_process_protocol(world, target_type, cap, order='asc'):
+    """Executable event-driven local message protocol on the induced observed poset.
+
+    Each observed event process fires after its local causal input covers fire and
+    emits one payload (type, local_port) on each outgoing causal cover edge to a
+    target-type receiver.  A target event has a local mailbox of `cap` slots; an
+    arriving message replaces the largest stored (type, port) pair when the
+    mailbox is full, so stored contents depend only on the local port wiring and
+    not on asynchronous arrival order.  No event ever sends/receives a global
+    event ID or timestamp; `order` only chooses one legal asynchronous firing
+    schedule among ready events.  Output is the sorted multiset of per-target
+    views, identical for every legal schedule.
+    """
+    ind = induced_observed_world(world)
+    covers = e1._covers(ind.n, ind.relations) if ind.n else []
+    incoming = defaultdict(list); outgoing = defaultdict(list)
+    for p, e in sorted(covers):
+        incoming[e].append(p); outgoing[p].append(e)
+    # Local receiver port assignment: each incoming edge has a local wire index.
+    port_of = {}
+    for e in range(ind.n):
+        for port, p in enumerate(sorted(incoming.get(e, []))):
+            port_of[(p, e)] = port
+    indeg = {e: len(incoming.get(e, [])) for e in range(ind.n)}
+    rem = dict(indeg)
+    ready = [e for e in range(ind.n) if rem[e] == 0]
+    fired = []; mailboxes = {e: [] for e in range(ind.n) if int(ind.labels[e]) == target_type}
+    logs = []
+    while ready:
+        ready.sort(reverse=(order == 'desc'))
+        e = ready.pop(0)
+        fired.append(e)
+        # Target event finalizes only after all local predecessor covers have fired.
+        if e in mailboxes:
+            view = tuple(sorted(typ for typ, _port in mailboxes[e]))
+            logs.append({'event_local_index': e, 'view': list(view), 'stored': len(mailboxes[e])})
+        for nxt in outgoing.get(e, []):
+            if nxt in mailboxes:
+                port = port_of[(e, nxt)]
+                item = (int(ind.labels[e]), port)
+                mb = mailboxes[nxt]
+                mb.append(item)
+                if len(mb) > cap:
+                    mb.sort()
+                    del mb[cap:]
+                else:
+                    mb.sort()
+            rem[nxt] -= 1
+            if rem[nxt] == 0:
+                ready.append(nxt)
+    views = []
+    for e in sorted(mailboxes):
+        views.append(tuple(sorted(typ for typ, _port in mailboxes[e])))
+    views = tuple(sorted(views))
+    return {'views': views, 'fired_events': len(fired), 'complete_schedule': len(fired) == ind.n,
+            'schedule': order, 'target_log': logs}
+
+
 def local_resource_account(world, target_type, cap):
     ind = induced_observed_world(world)
     covers = e1._covers(ind.n, ind.relations) if ind.n else []
-    preds_by_target = defaultdict(list)
+    incoming = defaultdict(list)
     for p, e in covers:
-        preds_by_target[e].append(int(ind.labels[p]))
-    target_events = 0; messages = 0; stored = 0; dropped = 0
-    for e in range(ind.n):
-        if int(ind.labels[e]) != target_type:
-            continue
-        target_events += 1
-        preds = sorted(preds_by_target.get(e, []))
-        messages += len(preds)
-        used = min(cap, len(preds))
-        stored += used
-        dropped += len(preds) - used
+        incoming[e].append(p)
+    target_events = [e for e in range(ind.n) if int(ind.labels[e]) == target_type]
+    n_targets = len(target_events)
+    max_ports = max([len(incoming.get(e, [])) for e in target_events], default=0)
+    port_bits = _ceil_log2(max_ports) if max_ports > 1 else 0
     slot_bits = _ceil_log2(world.k + 1)  # each slot holds one of k types or empty
     type_bits = _ceil_log2(world.k) if world.k > 1 else 0
     identity_bits = _ceil_log2(world.k) if world.k > 1 else 0
+    messages = sum(len(incoming.get(e, [])) for e in target_events)
+    stored = sum(min(cap, len(incoming.get(e, []))) for e in target_events)
+    arrival_counter_bits = sum(_ceil_log2(len(incoming.get(e, [])) + 1) for e in target_events if incoming.get(e))
+    init_bits = identity_bits + arrival_counter_bits + sum(_ceil_log2(cap + 1) for e in target_events if cap > 0)
+    memory_bits = n_targets * cap * slot_bits + arrival_counter_bits
+    comm_bits = messages * (type_bits + port_bits)
+    collector_bits = n_targets * (_ceil_log2(n_targets + 1) if n_targets > 1 else 0)
+    output_bits = n_targets * (cap * slot_bits + (_ceil_log2(cap + 1) if cap > 0 else 0)) + (_ceil_log2(n_targets + 1) if n_targets > 1 else 0)
+    sync_bits = 0
+    run_asc = run_local_process_protocol(world, target_type, cap, 'asc')
+    run_desc = run_local_process_protocol(world, target_type, cap, 'desc')
+    expected = local_predecessor_view(world, target_type, cap)
+    invariant = (run_asc['complete_schedule'] and run_desc['complete_schedule'] and
+                 run_asc['views'] == run_desc['views'] == expected)
     return {
         'observer_kind': 'local_predecessor',
+        'protocol_kind': 'executable_event_driven_local_mailboxes',
+        'protocol_semantics': 'local events fire asynchronously when causal covers fire; each target receiver has local input ports and a cap-slot mailbox; messages carry (observed type, local port index), never global event IDs/timestamps; mailbox replacement is deterministic under arrival order; readout is sorted multiset of per-target views',
         'target_type': target_type,
         'cap_slots_per_target_event': cap,
         'identity_bits_declaration': identity_bits,
-        'memory_slots_per_target_event': cap,
-        'memory_bits_allocated': target_events * cap * slot_bits,
+        'initialization': 'declared target type + local input-port table + local arrival counter; no global event IDs/clock',
+        'initialization_bits': init_bits,
+        'initialization_port_counter_bits': arrival_counter_bits,
+        'max_ports_at_target_event': max_ports,
+        'port_address_bits_per_message': port_bits,
         'communication_messages': messages,
-        'communication_bits': messages * type_bits,
-        'initialization': 'observer bound to declared observable target type; no global event IDs',
+        'communication_bits': comm_bits,
+        'memory_slots_per_target_event': cap,
+        'memory_bits_allocated': memory_bits,
+        'collector_aggregation_bits': collector_bits,
+        'observation_output_bits': output_bits,
         'synchronization': 'causal predecessor message delivery only; no global clock/barrier',
-        'observation_output': list(local_predecessor_view(world, target_type, cap)),
-        'observation_output_symbols': len(local_predecessor_view(world, target_type, cap)),
-        'target_events_observed': target_events,
+        'synchronization_bits': sync_bits,
+        'total_charged_bits': init_bits + memory_bits + comm_bits + collector_bits + output_bits + sync_bits,
+        'observation_output': list(expected),
+        'observation_output_symbols': len(expected),
+        'target_events_observed': n_targets,
         'stored_predecessor_slots_used': stored,
-        'dropped_predecessor_messages': dropped,
+        'dropped_predecessor_messages': messages - stored,
+        'schedules_checked': 2,
+        'schedule_invariant': bool(invariant),
+        'replay_log': {'asc': run_asc['target_log'], 'desc': run_desc['target_log']},
     }
 
 
@@ -273,6 +387,7 @@ def observer_comparison(worlds):
             'kind': 'log_derived',
             'factor': 'function of full log language L(W)',
             'class_count': len(g),
+            'equivalence_classes': _partition_records(g),
             'class_size_histogram': {str(k): sum(1 for vals in g.values() if len(vals) == k) for k in sorted({len(v) for v in g.values()})},
             'property_ambiguity': _prop_summary(g),
             'identity_bits_declaration': 0,
@@ -292,6 +407,7 @@ def observer_comparison(worlds):
             'cap_slots_per_target_event': cap,
             'target_type_rule': 'type 1 if declared k>=2, else type 0',
             'class_count': len(g),
+            'equivalence_classes': _partition_records(g),
             'class_size_histogram': {str(k): sum(1 for vals in g.values() if len(vals) == k) for k in sorted({len(v) for v in g.values()})},
             'property_ambiguity': _prop_summary(g),
             'identity_bits_declaration_rule': 'ceil(log2(k)) for k>1 else 0',
@@ -325,6 +441,8 @@ def observer_comparison(worlds):
     chain = ordered[-1] # height 3, width 1: a < a < b
     chain_views = {str(cap): [list(x) for x in local_predecessor_view(chain, 1, cap)] for cap in (0, 1, 2)}
     fork_views = {str(cap): [list(x) for x in local_predecessor_view(fork, 1, cap)] for cap in (0, 1, 2)}
+    chain_protocol = {str(cap): {k: v for k, v in local_resource_account(chain, 1, cap).items() if k in ('protocol_kind', 'schedules_checked', 'schedule_invariant', 'replay_log', 'communication_messages', 'communication_bits', 'memory_bits_allocated', 'initialization_bits', 'observation_output_bits', 'collector_aggregation_bits', 'synchronization_bits', 'total_charged_bits')} for cap in (0, 1, 2)}
+    fork_protocol = {str(cap): {k: v for k, v in local_resource_account(fork, 1, cap).items() if k in ('protocol_kind', 'schedules_checked', 'schedule_invariant', 'replay_log', 'communication_messages', 'communication_bits', 'memory_bits_allocated', 'initialization_bits', 'observation_output_bits', 'collector_aggregation_bits', 'synchronization_bits', 'total_charged_bits')} for cap in (0, 1, 2)}
     return {
         'observers': out,
         'factoring_obstruction_checks': {
@@ -342,6 +460,8 @@ def observer_comparison(worlds):
                 'language': list(full_language_obs(chain)),
                 'chain_views_cap0_cap1_cap2': chain_views,
                 'fork_views_cap0_cap1_cap2': fork_views,
+                'chain_protocol_replays': chain_protocol,
+                'fork_protocol_replays': fork_protocol,
                 'cap0_equal': chain_views['0'] == fork_views['0'],
                 'cap1_equal': chain_views['1'] == fork_views['1'],
                 'cap2_equal': chain_views['2'] == fork_views['2'],
@@ -407,7 +527,7 @@ def build_results(max_silent=DEFAULT_MAX_SILENT):
     req = required_classes()
     obs_cmp = observer_comparison(worlds)
     silent = silent_controls_analysis(controls)
-    single = single_run_inference(worlds, controls)
+    single = single_run_inference(controls)
     # resource accounting witnesses
     resources = {}
     for name, rec in req.items():
@@ -444,7 +564,7 @@ def build_results(max_silent=DEFAULT_MAX_SILENT):
             'partial_prefix_last': 'set of (first,last) type pairs over complete log strings; factors through L(W).',
             'partial_adjacent_pairs': 'set of adjacent type pairs occurring in complete log strings; factors through L(W).',
             'partial_word_count': 'number of distinct words in L(W); factors through L(W).',
-            'local_predecessor': 'observer bound to declared observable target event type t; cap=0 means no predecessor-slot storage (the outer tuple length still reports target-event count, already log-visible); for each observed target event receives one causal message from each immediate predecessor in the induced observed-event poset, stores up to cap predecessor-type records per target event (older/more are dropped after deterministic sorting by type), outputs sorted multiset of per-target-event views; silent (None) events are unobservable and removed before induced observed poset. No global clock, global event identity, address oracle, remote state inspection or synchronization barrier.',
+            'local_predecessor': 'executable asynchronous local-process protocol bound to declared observable target event type t, defined on the induced observed-event causal network. Each observed event process fires after its local causal input covers fire and sends one causal message (observed type, local receiver port index) on each outgoing cover edge to a target receiver; target event has a local mailbox of cap slots with deterministic arrival-order-independent replacement by smallest (type,port), a local arrival counter, and local input ports supplied by the declared wiring. cap=0 means no predecessor-slot storage (outer tuple length still reports target-event count, already log-visible). Readout is the sorted multiset of per-target views, with collector/aggregation, initialization, memory, communication, synchronization (0: causal delivery only), and observation output bits all charged separately; no global clock, global event identity, address oracle, remote state inspection or synchronization barrier. Silent (None) events are unobservable and removed before induced observed poset.',
             'single_run': 'observer sees one complete observed type-word w from one linear extension, with declared setting (n,k); possible worlds are those whose log language contains w. Full-language identification is strictly stronger/different from single-run inference.',
         },
         'observer_comparison': obs_cmp,

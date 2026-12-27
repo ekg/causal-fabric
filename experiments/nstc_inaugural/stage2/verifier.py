@@ -1,6 +1,6 @@
 """Independent verifier for Stage-2 observer/identifiability laboratory."""
 from __future__ import annotations
-import copy
+import copy, json
 from collections import defaultdict, Counter
 from fractions import Fraction
 from experiments.nstc_inaugural.exact_lab import core as e1
@@ -157,6 +157,23 @@ def verify_package(pkg):
     obs=o.get('observers',{})
     for name in ref['obs']:
         if obs.get(name,{}).get('class_count')!=len(ref['groups'][name]): errs.append('class:'+name)
+        # full equivalence partition + replayable members + forced/ambiguous counts
+        pc=obs.get(name,{}).get('equivalence_classes',[])
+        if len(pc)!=len(ref['groups'][name]): errs.append('partition_count:'+name)
+        def _wkey(w): return json.dumps(_norm(e1.world_record(w)),sort_keys=True)
+        ref_part=sorted(sorted(_wkey(w) for w in ws) for ws in ref['groups'][name].values())
+        pkg_part=sorted(sorted(json.dumps(_norm(m),sort_keys=True) for m in cl.get('members',[])) for cl in pc)
+        if pkg_part!=ref_part: errs.append('partition_members:'+name)
+        for prop in PROPS:
+            vals_by_cls=[]
+            for ws in ref['groups'][name].values():
+                vals=sorted({e1.world_properties(w)[prop] for w in ws},key=lambda x:(str(type(x)),x))
+                vals_by_cls.append(vals)
+            amb=sum(len(v)>1 for v in vals_by_cls); forced=len(vals_by_cls)-amb
+            ft=sum(len(v)==1 and isinstance(v[0],bool) and v[0] is True for v in vals_by_cls); ff=sum(len(v)==1 and isinstance(v[0],bool) and v[0] is False for v in vals_by_cls)
+            pa=obs.get(name,{}).get('property_ambiguity',{}).get(prop,{})
+            if (pa.get('ambiguous_classes'),pa.get('forced_classes'),pa.get('forced_true_classes'),pa.get('forced_false_classes'))!=(amb,forced,ft,ff):
+                errs.append('forced_counts:'+name+':'+prop)
     f=o.get('factoring_obstruction_checks',{})
     if any(f.get('same_language_pairs_with_different_log_derived_observation',{}).get(n)!=0 for n in ref['obst']) or f.get('all_zero_required') is not True:
         errs.append('obstruction')
@@ -201,12 +218,36 @@ def verify_package(pkg):
             if w is None: errs.append('resource_idx'); continue
             cap=ent.get('cap')
             view,st=_local(w,_target(w),cap)
-            cap0=_ceil_log2(w.k+1); tb=_ceil_log2(w.k) if w.k>1 else 0; ib=tb
+            ind=_induced(w); covers=e1._covers(ind.n,ind.relations) if ind.n else []
+            inc={}
+            for pr,ev in covers: inc.setdefault(ev,[]).append(pr)
+            targ=[ev for ev in range(ind.n) if int(ind.labels[ev])==_target(w)]
+            ntg=len(targ); mp=max([len(inc.get(ev,[])) for ev in targ] or [0]); pb=_ceil_log2(mp) if mp>1 else 0
+            slot_bits=_ceil_log2(w.k+1); tb=_ceil_log2(w.k) if w.k>1 else 0; ib=tb
+            msgs=sum(len(inc.get(ev,[])) for ev in targ); stored=sum(min(cap,len(inc.get(ev,[]))) for ev in targ)
+            arr=sum(_ceil_log2(len(inc.get(ev,[]))+1) for ev in targ if inc.get(ev))
+            initb=ib+arr+sum(_ceil_log2(cap+1) for _ev in targ if cap>0)
+            memb=ntg*cap*slot_bits+arr; commb=msgs*(tb+pb)
+            collb=ntg*(_ceil_log2(ntg+1) if ntg>1 else 0)
+            outb=ntg*(cap*slot_bits+(_ceil_log2(cap+1) if cap>0 else 0))+(_ceil_log2(ntg+1) if ntg>1 else 0)
+            totalb=initb+memb+commb+collb+outb
             if ent.get('target_type')!=_target(w) or ent.get('stored_predecessor_slots_used')!=st['stored'] or ent.get('communication_messages')!=st['messages'] or ent.get('target_events_observed')!=st['targets']:
                 errs.append('resource_fields:'+name)
-            if ent.get('memory_bits_allocated')!=st['targets']*cap*cap0 or ent.get('communication_bits')!=st['messages']*tb or ent.get('identity_bits_declaration')!=ib or ent.get('dropped_predecessor_messages')!=max(0,st['messages']-st['stored']):
+            if ent.get('memory_bits_allocated')!=memb or ent.get('communication_bits')!=commb or ent.get('identity_bits_declaration')!=ib or ent.get('dropped_predecessor_messages')!=max(0,st['messages']-st['stored']):
                 errs.append('resource_cost_fields:'+name)
+            if (ent.get('initialization_bits'),ent.get('collector_aggregation_bits'),ent.get('observation_output_bits'),ent.get('synchronization_bits'),ent.get('total_charged_bits'),ent.get('max_ports_at_target_event'),ent.get('port_address_bits_per_message'))!=(initb,collb,outb,0,totalb,mp,pb):
+                errs.append('resource_extended_cost_fields:'+name)
+            if ent.get('protocol_kind')!='executable_event_driven_local_mailboxes' or ent.get('schedules_checked')!=2 or ent.get('schedule_invariant') is not True:
+                errs.append('resource_protocol:'+name)
             if _norm(ent.get('observation_output')) != _norm([[int(x) for x in v] for v in view]): errs.append('resource_output:'+name)
+    # executable protocol replays for chain/fork witnesses
+    pr=g.get('same_language_pair_aab',{})
+    for label in ('chain','fork'):
+        rp=pr.get(label+'_protocol_replays',{})
+        for cap in ('0','1','2'):
+            e2=rp.get(cap,{})
+            if e2.get('protocol_kind')!='executable_event_driven_local_mailboxes' or e2.get('schedules_checked')!=2 or e2.get('schedule_invariant') is not True:
+                errs.append('protocol_replay:'+label+':'+cap)
     return not errs, {'errors':errs}
 
 def verify_tamper_set(pkg):
@@ -232,4 +273,7 @@ def verify_tamper_set(pkg):
     add('single_run_fully_identifies',lambda p:p['single_run_inference']['aab']['aab'].__setitem__('fully_identifies',True))
     add('threshold_max_indegree',lambda p:p['observer_comparison']['tight_resource_threshold'].__setitem__('max_immediate_predecessors_per_event_in_domain',3))
     add('silent_serial_metadata',lambda p:p['silent_controls']['property_variation_including_silent'].__setitem__('serial',['True']))
+    add('protocol_schedule_false',lambda p:p['observer_comparison']['local_information_gain']['same_language_pair_aab']['chain_protocol_replays']['2'].__setitem__('schedule_invariant',False))
+    add('partition_member',lambda p:p['observer_comparison']['observers']['local_cap2']['equivalence_classes'][0]['members'].clear())
+    add('forced_count',lambda p:p['observer_comparison']['observers']['full_language']['property_ambiguity']['height'].__setitem__('forced_classes',0))
     return {'count':len(tests),'all_rejected':all(t['rejected'] for t in tests),'tests':tests}

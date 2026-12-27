@@ -13,4 +13,4 @@ def test_stage2_core():
 
 def test_stage2_verifier():
     r=core.build_results(); ok,info=verifier.verify_package(r); assert ok, info
-    t=verifier.verify_tamper_set(r); assert t['all_rejected'] and t['count']==19
+    t=verifier.verify_tamper_set(r); assert t['all_rejected'] and t['count']==22

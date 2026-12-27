@@ -43,43 +43,24 @@ Status: stage 1 inaugural cycle delivered; persistent rolling queue for stage 2+
 
 | Lane | Partial path | Paused reason / next action |
 |---|---|---|
-| Information & organization memo | none completed | Was interrupted in long search; assign fresh writer with 20-min cap and explicit resource/information definitions. |
-| Order/topology/geometry fresh memo | none completed | Interrupted after start; assign two-model pair for causal order topology/dimension. |
-| Combinatorial embedding/dimension fresh memo | none completed | Interrupted after start; pair with exact lab extension on graph/order dimension. |
-| Distributed protocols/no-clocks fresh memo | none completed | Interrupted; combine with missing distributed previous-art survey. |
-| Prior art: distributed synthesis/partial order | none completed | Assign dedicated literature scout; key references: distributed synthesis, trace theory, I/O automata, epistemic knowledge. |
-| Novelty/inherited-claims audit | none completed | Assign independent auditor to critique claims; note `critique/foundational_critique.md` already audits inherited Round32/34/37. |
-| CA universe reconstruction lab | `experiments/nstc_inaugural/ca_universe_lab/` scaffold code/tests/verify only; no data/results/report generated | **Not run / not intended as completed evidence**; paused before README/results/report; resume/triage tests, cap enumeration, complete manifest/report. |
-| Observability blinded lab | `experiments/nstc_inaugural/observability_lab/` scaffold/checker files only; no data/results/report generated | **Not run / not intended as completed evidence**; paused before README/results/report; run tests and finish or fold into exact_lab. |
-| Observer clock/horizon lab | `experiments/nstc_inaugural/observer_clock_lab/core.py` only; no data/results/tests/report | **Not run / not intended as completed evidence**; paused; needs full lab/checker/tests/report or mark pilot only. |
+| Information & organization memo | `notes/nstc_inaugural/stage2/approaches/information_organization.md` | **completed stage 2; closed** |
+| Order/topology/geometry fresh memo | `notes/nstc_inaugural/stage2/approaches/intrinsic_geometry_locality.md` (scoped synthesis) | **explicitly retired for stage 2; no complete survey claimed** |
+| Combinatorial embedding/dimension fresh memo | none | **explicitly retired for stage 2; not stage-2 evidence** |
+| Distributed protocols/no-clocks fresh memo | `notes/nstc_inaugural/stage2/approaches/distributed_private_action.md` + executable local protocol in stage2 core | **completed stage 2; closed** |
+| Prior art: distributed synthesis/partial order | `notes/nstc_inaugural/stage2/prior_art/distributed_synthesis_partial_order.md` | **completed stage 2; closed** |
+| Novelty/inherited-claims audit | `notes/nstc_inaugural/stage2/audit/novelty_inherited_assumptions.md` (independent GLM-5.3 full audit, 265 lines) | **completed stage 2; closed** |
+| CA universe reconstruction lab | `experiments/nstc_inaugural/ca_universe_lab/` scaffold only | **explicitly retired for stage 2; non-evidence (failing pilot; no data/results/report)** |
+| Observability blinded lab | `experiments/nstc_inaugural/observability_lab/` scaffold only | **explicitly retired for stage 2; non-evidence (incomplete checker; replaced by stage2 exact observer lab)** |
+| Observer clock/horizon lab | `experiments/nstc_inaugural/observer_clock_lab/core.py` only | **explicitly retired for stage 2; non-evidence (no data/tests/report)** |
 
-## Wave 2 rolling queue (next stage priorities)
+## Wave 2 queue — closed/retired for stage 2 (see `stage2/audit/stage2_closeout_decisions.md`; historical priorities superseded)
 
-1. **Resume/complete partial labs** in order: observability_lab -> ca_universe_lab -> observer_clock_lab; independent verifier/tests; reconcile with exact_lab definitions.
-2. **Finish missing prior-art and conceptual lanes**: distributed synthesis/partial-order; novelty audit; information/organization; order-topology; combinatorial embedding; distributed protocols. Use fresh-perspective teams only given central question/commitments.
-3. **Independent adversarial review** of exact_lab, Lean Inaugural, manuscript and claims (two reviewers requested; reports in `notes/nstc_inaugural/audit/`).
-4. **Extend exact_lab beyond linear-extension logs**: partial observation protocols, event/message local processes, silent/synchronized/async update comparison, charged communication/synchronization, causal distance/dimension experiments.
-5. **Stronger Lean semantic bridge**: prove genuinely operational distributed/partial-order models and non-identifiability/general resource statements beyond finite Moore quotient/partial-order lemmas; ensure independent semantic review.
-6. **Synthesis**: integrate completed memos/critiques into next living manuscript revision; explicitly separate established literature, rediscovery, novel formulations, evidence, speculation; maintain assumption ledger and scope tables.
-7. **Rolling capacity**: spawn 20–40 mixed-model agents across new lanes; alternate reader/critic/prover/experimenter roles; preserve failed/refuted directions as discoveries.
+All historical wave-2 items are explicitly closed or retired for stage 2: partial labs `observability_lab`, `ca_universe_lab`, `observer_clock_lab` are retired non-evidence; missing conceptual/prior-art lanes are completed (information/organization, distributed protocols/private action, distributed prior art, independent novelty audit) or scoped in delivered stage-2 notes; independent adversarial reviews are completed in `stage2/audit/`; exact observer lab, verifier, checker, tests and Lean are completed. No wave-2 item remains an open stage-2 deliverable.
 
----
 
-## Stage 2 — completed and running lanes
+## Stage-3 future opportunities (not unmet stage-2 lanes)
 
-| Lane | Model / team | Deliverable | Status |
-|---|---|---|---|
-| Exact observer lab | stage-2 synthesis/worker | `experiments/nstc_inaugural/stage2/` core/verifier/results/checker/tests | completed: baseline 3018/2366/13088 reproduced; domain 177; log observer classes 97/75/74/16; local cap 21/47/57; split 24; threshold cap2 |
-| Lean Stage-2 observers | stage-2 formalization | `proofs/lean_mathlib/NecessarySpacetime/Stage2Observers.lean` | completed: factorization obstruction + concrete cap threshold, compile rc0 standard axioms |
-| Distributed private-action realization | ergo/glm/nstc-researcher | `notes/nstc_inaugural/stage2/approaches/distributed_private_action.md` | completed memo (concise) |
-| Information & organization | deepseek/glm/nstc-researcher | `notes/nstc_inaugural/stage2/approaches/information_organization.md` | completed memo |
-| Intrinsic geometry under locality | stage-2 synthesis | `notes/nstc_inaugural/stage2/approaches/intrinsic_geometry_locality.md` | scoped synthesis completed; full independent survey queued |
-| Distributed synthesis/partial-order prior art | deepseek/ergo/nstc-researcher | `notes/nstc_inaugural/stage2/prior_art/distributed_synthesis_partial_order.md` | completed memo with citations |
-| Novelty/inherited-assumptions audit | stage-2 audit synthesis | `notes/nstc_inaugural/stage2/audit/novelty_inherited_assumptions.md` | scoped audit completed; independent full audit queued |
-| Scaffold lane triage | stage-2 audit | `notes/nstc_inaugural/stage2/audit/scaffold_lane_triage.md` | completed: triaged as non-evidence — observer_clock current scaffold retired, ca kept frozen pilot with failing tests, observability flagged to complete/repair |
-
-## Wave 3 rolling queue
 1. Extend local observer experiment to multi-hop/asynchronous embedded processes and private/proper-subset actions with explicit message/identity/sync/init budgets.
-2. Complete independent intrinsic-geometry survey and exact locality/dimension experiments; complete independent novelty and distributed prior-art checks.
-3. Generalize threshold theorem beyond n<=3 and one-hop/cap-per-event; investigate observer hierarchies and minimal added observations; formalize operational mapping from event posets to asynchronous process networks.
-4. Reconcile living assumption ledger with all inherited round scopes and rerun adversarial audits.
+2. Independent intrinsic-geometry survey and exact locality/dimension experiments; broader distributed prior-art review.
+3. Generalize threshold beyond n<=3 and one-hop/cap-per-event; observer hierarchies and minimal added observations; operational mapping from event posets to asynchronous process networks.
+4. Reconcile living root assumption ledger with inherited round scopes and rerun stage-3 audits.

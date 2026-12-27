@@ -1,0 +1,30 @@
+## Review
+**Scope / method (inspection-only, lunaroute/deepseek-4.1-flash:max).** Inspected the Round-37 code, data, notes, manifest, checker/tests, and Lean file at launch HEAD `1196e4a`. `watchdog_diff` reports no working-tree changes; committed ranges were not inspectable. I did **not** execute Python, pytest, `lake env lean`, the checker, or git commands, so compile/pass/hash statements below are from source and recorded-artifact inspection only.
+
+- **Verdict:** OK with notes
+- **Blockers / P0:** None
+- **P1:** None
+- **P2:** Four report-only items below
+
+**Correct — named prior P2s addressed:**
+- **R37AWK-01 time bounds:** `experiments/round26_round32/round33/round34/round35/round36/round37/claims.tsv:2` and `notes/round26_round32_round33_round34_round35_round36_round37_manuscript.md:13` now include `|D| log|D|` viability-check cost and `k log k * |D| d_max` extension-scan cost.
+- **Lean docstring/results:** `proofs/lean_mathlib/round26_metadata/Round32/Round33/Round34/Round35/Round36/Round37/CausalArbitraryWidth.lean:5-18` describes Round-37 arbitrary-width and constructive full-width results. Exactly 15 public `theorem` declarations occur (`:142,159,168,177,200,217,291,422,441,474,503,522,777,845,865`). `hgen` appears only in the generic abstraction (`:142-172`); concrete full-width theorems use explicit hypotheses, including constructive `full_width_accept_implies_genuine_lossless` (`:865`).
+- **Verifier hardening:** `.../round37/verifier.py:486-507` compares survival detail/domains, auxiliary fields, `full_elimination_rounds`, and `viability_checks_cached`; `:540-550` compares rejection summary/resource fields; `:580-617` replays all 825 full-width assignments/networks/boxes. Rejection-tree node detail is compared at `:334-337`.
+- **Mutation suite:** `verifier.py:647-687` registers 26 mutations; `data/results.json:39` records `tamper_count: 26` and `all_rejected: true`; checker requires 26 (`check_round26_round37.py:103`). `rejection_tree_no_extension_domain` is rejected (`results.json:212-218`).
+- **Lab fix:** `.../round37/lab.py:6-7` returns `core.evaluate_all()` directly and no longer forces `pkg['ok']`.
+- **Eight serial outcomes / sufficiency:** Certificate summary records eight D14 layouts, all width2/3 pass and width4 reject with least rejecting width 4 (`data/certificate.json:77-81,22367,22380,23045-23050`); 3506 candidates, 2124 initially viable, 1382 nonviable, 8 rounds. Full-width witnesses count 825 with `all_operative_lossless_verified: true` (`:184838-184839`); least benchmark-sufficient width is 4 (`:61`).
+- **Preservation logic:** `check_round26_round37.py:7-10,153-164` enforces allowed additive prefixes and root-`claims.tsv` equality; Round-36 files remain present. Byte-identity/gate execution was not performed.
+
+**Fixed:** None (review-only; no files modified).
+
+**Findings:**
+- **Finding: P2 — stale tamper counts in Round-37 notes.** `notes/..._STATUS.md:7` says "25/25 tamper rejected", `notes/..._audit.md:6` says "25/26 adversarial mutations rejected", and `notes/..._workers.md:4` says "25 adversarial mutations", contradicting the actual 26/26 in `verifier.py:647-687`, `data/results.json:39`, and `check_round26_round37.py:103`. Smallest fix: update these three notes to 26/26 (26 mutations) during final bookkeeping.
+- **Finding: P2 — stage-5 evidence cited by R37AWK-08 is still an empty template.** `experiments/.../round37/claims.tsv:9` cites `.pi/dialectic/runs/d-20261226T192640-9314a190/discoveries/stage-5.md` as reconciled evidence, but that file (`:1-9`) still contains only the placeholder comment and empty headings; `STATUS.md:9` lists stage-5 as pending. Smallest fix: populate stage-5 with the final facts/paths or remove the claim reference.
+- **Finding: P2 — claimed memory bound still omits cached per-candidate decision lists.** `claims.tsv:2` and `manuscript.md:13` state total memory `O(N_k(k+Rbox)+|D|d_max)`. However `width_filter.py:98-100` caches every `assignment_viability` result, and `decision_filter.py:74-75,96-97,99-100` include `exercised_decisions`/`unused_decisions` lists of up to `|D|` entries in each cached result. Peak memory is therefore at least `O(N_k(|D|+Rbox) + N_k k + |D|d_max)`. Smallest fix: update the bound to `O(N_k(k+|D|+Rbox)+|D|d_max)` (or stop caching helper lists).
+- **Finding: P2 — residual verifier coverage nits after hardening.** (a) `rejection_tree_no_extension_domain` is rejected via generic `tree_detail_mismatch` (`results.json:212-218`) because `_verify_rejection_tree` compares full detail (`verifier.py:334-337`) before `tree_bad_extension_domain`/children checks (`:359,374`); no tamper edits `children` alone, so the children-mismatch branch remains unexercised and R37AWK-07's "invalid rejection-tree edges" wording is slightly ahead of the suite. (b) `resource_stats.initial_viability_evaluations` (`core.py:197`, value 3506) is not compared at `verifier.py:548-550`; with the shared cache already holding 920 width-3 candidates, width 4 performs only 2586 new `assignment_viability` calls if the field means actual evaluations. Smallest fix: add a children-only mutation and compare (and rename or recompute) `initial_viability_evaluations`.
+
+**Expected post-audit finalization (not counted as a finding per task):** This `final2` report and `notes/..._quick_gate.txt` are not yet in `manifest.json` `docs_sha256`; `check_round26_round37.py:37-38,147-150` requires them. Persist the final2 report, refresh the quick-gate log and manifest hashes, complete the note/status updates, then rerun the checker.
+
+**Execution not performed — supervisor should run:** the Round-37 checker (`check_round26_round37.py --json`), pytest for `test_round37_contract.py`, `lake env lean` on `CausalArbitraryWidth.lean`, preserved Round-26–36 checkers, and the repository quick gate after final manifest/doc updates.
+
+**Merge verdict: OK with notes.** No P0/P1 implementation defect found by inspection; the named prior P2 fixes are present. Remaining items are bookkeeping/coverage notes to correct at finalization.

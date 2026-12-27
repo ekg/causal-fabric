@@ -546,7 +546,7 @@ def verify_package(pkg):
             if _norm(rj.get(fld)) != _norm(iw4.get(fld)):
                 errs.append('rejection_field:' + fld)
         rs = rj.get('resource_stats', {})
-        if rs.get('candidate_count') != iw4.get('candidate_count') or rs.get('elimination_rounds') != iw4.get('elimination_round_count') or rs.get('fixed_point_checks') != iw4.get('fixed_point_checks') or rs.get('viability_cache_size') != iw4.get('viability_checks_cached'):
+        if rs.get('candidate_count') != iw4.get('candidate_count') or rs.get('candidate_viability_records') != iw4.get('candidate_count') or rs.get('viability_checks_new_this_width') != (iw4.get('viability_checks_cached') - ind['3'].get('viability_checks_cached')) or rs.get('viability_cache_size') != iw4.get('viability_checks_cached') or rs.get('elimination_rounds') != iw4.get('elimination_round_count') or rs.get('fixed_point_checks') != iw4.get('fixed_point_checks'):
             errs.append('rejection_resource_stats')
         if rj.get('final_survivor_count') != 0 or rj.get('empty_survivor') is not False:
             errs.append('rejection_final')
@@ -683,5 +683,10 @@ def verify_tamper_set(pkg):
         node = next(n for n in nodes.values() if n.get('reason') == 'no_extension')
         node['detail']['domain'] = []
     add('rejection_tree_no_extension_domain', _bad_tree_ext)
+    def _bad_tree_children(p):
+        nodes = p['eight_serial']['layouts'][0]['rejection_trace_width4']['rejection_certificate']['nodes']
+        node = next(n for n in nodes.values() if n.get('reason') == 'no_extension')
+        node['children'] = node['children'][:-1]
+    add('rejection_tree_no_extension_children', _bad_tree_children)
     add('full_width_implication_gap', lambda p: p['full_width_implication'].__setitem__('status', 'counterexample'))
     return {'count': len(tests), 'tests': tests, 'all_rejected': all(t['rejected'] for t in tests)}

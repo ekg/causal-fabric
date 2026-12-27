@@ -194,7 +194,8 @@ def evaluate_eight(cert, layouts, specs, cache, gt):
                 'minimal_nonviable_assignments': res_by_w['4']['minimal_nonviable_assignments'],
                 'resource_stats': {
                     'candidate_count': res_by_w['4']['candidate_count'],
-                    'initial_viability_evaluations': res_by_w['4']['candidate_count'],
+                    'candidate_viability_records': res_by_w['4']['candidate_count'],
+                    'viability_checks_new_this_width': res_by_w['4']['viability_checks_cached'] - res_by_w['3']['viability_checks_cached'],
                     'viability_cache_size': res_by_w['4']['viability_checks_cached'],
                     'elimination_rounds': res_by_w['4']['elimination_round_count'],
                     'fixed_point_checks': res_by_w['4']['fixed_point_checks'],

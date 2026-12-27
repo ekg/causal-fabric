@@ -49,7 +49,7 @@ def run_checks():
             'least_benchmark_sufficient_width': bs['least_benchmark_sufficient_width'],
             'absence_ok': suff_ok, 'filter_audit_ok': audit_ok},
         'independent_verifier_and_mutations': {
-            'ok': bool(okv and tam['all_rejected'] and tam['count'] == 26),
+            'ok': bool(okv and tam['all_rejected'] and tam['count'] == 27),
             'verifier_detail': vinfo, 'tamper_count': tam['count'],
             'all_rejected': tam['all_rejected'],
             'tamper_tests': tam['tests']},

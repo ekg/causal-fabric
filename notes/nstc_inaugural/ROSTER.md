@@ -62,3 +62,24 @@ Status: stage 1 inaugural cycle delivered; persistent rolling queue for stage 2+
 5. **Stronger Lean semantic bridge**: prove genuinely operational distributed/partial-order models and non-identifiability/general resource statements beyond finite Moore quotient/partial-order lemmas; ensure independent semantic review.
 6. **Synthesis**: integrate completed memos/critiques into next living manuscript revision; explicitly separate established literature, rediscovery, novel formulations, evidence, speculation; maintain assumption ledger and scope tables.
 7. **Rolling capacity**: spawn 20–40 mixed-model agents across new lanes; alternate reader/critic/prover/experimenter roles; preserve failed/refuted directions as discoveries.
+
+---
+
+## Stage 2 — completed and running lanes
+
+| Lane | Model / team | Deliverable | Status |
+|---|---|---|---|
+| Exact observer lab | stage-2 synthesis/worker | `experiments/nstc_inaugural/stage2/` core/verifier/results/checker/tests | completed: baseline 3018/2366/13088 reproduced; domain 177; log observer classes 97/75/74/16; local cap 21/47/57; split 24; threshold cap2 |
+| Lean Stage-2 observers | stage-2 formalization | `proofs/lean_mathlib/NecessarySpacetime/Stage2Observers.lean` | completed: factorization obstruction + concrete cap threshold, compile rc0 standard axioms |
+| Distributed private-action realization | ergo/glm/nstc-researcher | `notes/nstc_inaugural/stage2/approaches/distributed_private_action.md` | completed memo (concise) |
+| Information & organization | deepseek/glm/nstc-researcher | `notes/nstc_inaugural/stage2/approaches/information_organization.md` | completed memo |
+| Intrinsic geometry under locality | stage-2 synthesis | `notes/nstc_inaugural/stage2/approaches/intrinsic_geometry_locality.md` | scoped synthesis completed; full independent survey queued |
+| Distributed synthesis/partial-order prior art | deepseek/ergo/nstc-researcher | `notes/nstc_inaugural/stage2/prior_art/distributed_synthesis_partial_order.md` | completed memo with citations |
+| Novelty/inherited-assumptions audit | stage-2 audit synthesis | `notes/nstc_inaugural/stage2/audit/novelty_inherited_assumptions.md` | scoped audit completed; independent full audit queued |
+| Scaffold lane triage | stage-2 audit | `notes/nstc_inaugural/stage2/audit/scaffold_lane_triage.md` | completed: triaged as non-evidence — observer_clock current scaffold retired, ca kept frozen pilot with failing tests, observability flagged to complete/repair |
+
+## Wave 3 rolling queue
+1. Extend local observer experiment to multi-hop/asynchronous embedded processes and private/proper-subset actions with explicit message/identity/sync/init budgets.
+2. Complete independent intrinsic-geometry survey and exact locality/dimension experiments; complete independent novelty and distributed prior-art checks.
+3. Generalize threshold theorem beyond n<=3 and one-hop/cap-per-event; investigate observer hierarchies and minimal added observations; formalize operational mapping from event posets to asynchronous process networks.
+4. Reconcile living assumption ledger with all inherited round scopes and rerun adversarial audits.

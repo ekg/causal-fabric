@@ -1,0 +1,10 @@
+# Stage-2 Assumptions and Resource Ledger
+
+- **Worlds:** finite typed strict partial orders n<=3,k<=3 for observer comparison; stage-1 silent controls m=0..4 (chain prelude and antichain extension) included as separate controls. No metric, lattice, global clock, simultaneous tick, or hidden geometry.
+- **Observer protocols:**
+  - Full language = complete set of type-words of all linear extensions (multi-run oracle; unbounded observation, not resource-limited).
+  - Partial log observers (prefix/last pair sets, adjacent pairs, word count) are functions of full language strings only; no additional local information.
+  - Local predecessor observer: bound to declared observable target type t; for each observed target event receives one causal message per immediate predecessor edge in the induced observed-event partial order (silent/None events removed before inducing order); stores at most cap predecessor-type records per target event after deterministic type-sorting; outputs sorted tuple of per-target-event views. It has no global event IDs/addresses, no remote state access, no synchronization barrier/clock, and no free coordination oracle.
+  - Single-run observer sees one complete observed word w from one linear extension and knows declared (n,k); possible worlds are all same-setting worlds with w in language.
+- **Resources:** identity declaration bits = ceil(log2 k) (0 for k=1); memory = target_events * cap * ceil(log2(k+1)) bits with exact used/dropped predecessor slots recorded; communication = immediate predecessor messages * ceil(log2 k) bits (all messages delivered; cap drops storage after deterministic ordering); initialization = declared target type; synchronization = causal delivery only (0 clock/barrier bits); observation = output symbol count/views. Full-language/partial observers are oracle benchmarks and their costs are not resource-limited.
+- **Arithmetic:** exact int/Fraction only; no float central claims. Finite domain and caps declared in results; no extrapolation to general physical spacetime, private actions, or unbounded observers.

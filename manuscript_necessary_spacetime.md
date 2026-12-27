@@ -101,3 +101,53 @@ Open frontier / next-stage priorities (see roster and discoveries):
 5. Formalize stronger semantic bridges in Lean from causal partial-order/event models to observer/process equivalence and geometry invariants; verify nonvacuity and statement correspondence independently.
 6. Complete interrupted stage-1 lanes: information/organization memo, order-topology and combinatorial-embedding fresh memos, distributed-protocol and partial-order prior art, novelty audit, CA/observer-clock/observability lab reports/checkers, and wave-2 synthesis/rebuttal teams.
 7. Maintain the rolling roster, adversarial audit cycle, and living synthesis as the program advances; never terminate merely when an intermediate stage completes.
+
+---
+
+# Stage 2 Addendum: Observer Information and Resource Thresholds
+
+*Added in dialectic stage 2 from approved stage-1 commit `ebb935f`. Stage-1 text above is preserved as the inaugural synthesis; this addendum records stage-2 definitions, exact results, resource thresholds, and limitations.*
+
+## 1. Definitions and resource discipline
+
+For a domain `D` of declared finite worlds, an **observer protocol** `O` maps each world to an observation object; worlds `W1,W2` are **observer-equivalent** (`W1 ~_O W2`) iff `O(W1)=O(W2)` under the same declared setting. A structural property is **identifiable under O** iff it is constant on every `O`-equivalence class; it is **forced true/false** if all worlds in a class share that value, and **ambiguous** if a class contains both values. This is full-language/equivalence-class identification; **single-run inference** is different: observing one complete word `w` from one run leaves possible worlds `{W : w ∈ L(W)}` (with declared setting), which can be much larger than the full-language class.
+
+We separate behavior/causal-realization/geometric representation and require no primitive global clock, metric, lattice, or free coordination oracle. The local observation mechanism below is an explicitly declared asynchronous message protocol: an observer co-located at a declared observable target event type receives one causal message per immediate observed-predecessor edge in the induced observable-event poset (silent events are unobserved and removed); it stores at most `cap` predecessor-type records per target event (deterministic type-sorted truncation), with **no** global event identity/address broadcast, remote state access, synchronization barrier, or clock. The induced observed-event relation is the restriction of causal order to observable events; causal delivery is the only ordering/synchronization assumption. Full-language and partial-log observers are declared oracle benchmarks, not resource-limited physical protocols.
+
+Resource accounting (exact convention in `notes/nstc_inaugural/stage2/ASSUMPTIONS.md`): identity declaration `ceil(log2 k)` bits (0 if k=1); memory `target_events * cap * ceil(log2(k+1))` allocated bits for predecessor-slot storage with exact used/dropped counts (cap=0 allocates no predecessor slots; the outer tuple length still reports target-event count, already log-visible; observation/identity bits are reported separately, not summed into memory_bits_allocated); communication = immediate predecessor messages × `ceil(log2 k)` bits (all messages delivered; excess storage dropped); initialization = declared target type; synchronization = causal message delivery only (0 clock/barrier bits); observation = exact output views/symbol count.
+
+## 2. Stage-1 baseline and declared finite comparison domain
+
+Stage 2 reproduces the stage-1 exact lab baseline exactly: 15 settings, **3018** language classes, **2366** proper classes, **13088** world records. The declared comparison domain has **167** observable world classes (`n=1..3, k=1..3`) plus **10** silent controls (chain prelude and antichain extension, `m=0..4`) = **177** records. Required control classes exist: `{aab}` has 2 realizations, `{aab,aba}` has 2, `{abc,acb,bac}` has 1. Stage-1 exact lab files are not modified.
+
+## 3. Partial log observers: obstruction
+
+Three partial observers derived solely from existing log strings were evaluated: `prefix_last` (set of `(first,last)` pairs), `adjacent_pairs` (set of adjacent type pairs) and `word_count` (number of distinct words). Over the declared domain they yield 75, 74 and 16 equivalence classes versus 97 for the full language. For every pair of worlds with identical full language, all three partial observations are identical: **0 distinguishing pairs**. The general theorem `factors_through_language_obstruction` in Lean proves that any observation factoring through the language map cannot separate worlds with equal language. Thus log-only partial observations cannot add information beyond the stage-1 obstruction; they can only coarsen it.
+
+## 4. Local predecessor observation: genuine information gain and tight threshold
+
+The local one-hop predecessor mechanism adds real information on the same admissible-world domain; it does not rely on changing which worlds are allowed. With cap 0, 1 and 2 stored predecessor records per target event, class counts are **21, 47, 57**, versus full-language 97; cap-2 local observation splits **24** full-language equivalence classes. The minimal same-language pair from `{aab}` is decisive:
+
+- chain world `a<a<b`: target `b` has one immediate `a` predecessor;
+- fork world (`a` concurrent occurrences both before `b`): target `b` has two immediate `a` predecessors.
+
+Both have full language `{aab}`. With cap 0 both target views are `()`, and with cap 1 both are `(a,)` (truncated), so **cap 0 and cap 1 cannot distinguish them**; with cap 2 the views are `(a)` vs `(a,a)`, so **cap 2 distinguishes them**. Since every event in the declared `n<=3` domain has at most 2 immediate predecessors in the induced observed poset, cap 2 captures the complete immediate-predecessor type multiset for every target event; cap≤1 fails on the witness pair. The exact declared-domain threshold is therefore **2 predecessor slots per target event**, with matching cap-2 construction and cap≤1 lower bound. Lean `Stage2Observers.lean` formalizes the language-factorization obstruction and the concrete chain/fork language equality, cap-1 equality and cap-2 distinction.
+
+Resource accounting table (per target event; conventions in ASSUMPTIONS.md) records identity declaration bits, allocated memory bits, communication messages/bits, initialization, synchronization, stored slots, dropped messages and output views for each required witness and silent control family. In particular, cap-1 fork receives two messages but stores one and drops one; its observation remains equal to chain's one-message/one-stored view, separating communication volume from retained observation capacity.
+
+## 5. Information gain versus admissible-world enlargement; single-run inference
+
+Silent controls separate observation changes from world-class enlargement. All 10 silent controls (`m=0..4` chain prelude and antichain extension) yield identical observations under every listed observer—full language, three partial log observers and local cap 0/1/2—because their projected language is `{ab}` and their induced observable poset is the same `a<b`. Yet their properties including silent events vary: height `2..6`, width `1..5`, seriality true/false, tick-layeredness true/false, equigradedness true/false (ranked remains true). Thus admitting silent events worsens identifiability by enlarging the admissible-world class, not by changing any declared observer output.
+
+Single-run inference is distinct from full-language identification. Seeing one word yields possible-world counts at the declared setting: `{aab}` word `aab` -> **6** worlds; `{aab,aba}` `aab` -> **6**, `aba` -> **7**; `{abc,acb,bac}` each word -> **7**; silent projected word `ab` -> **10** controls. Every single-run class is property-ambiguous, whereas full-language classes may be singleton or pin properties. The 6/7 possible worlds include worlds whose full language merely contains the observed word, not only those whose full language equals the target class.
+
+## 6. Stage-2 limits, parallel lanes, and next frontier
+
+- Finite exact domain only (`n<=3,k<=3` plus 10 silent controls); local observer is one declared one-hop predecessor protocol with cap per target event; no global clock/address/synchronization oracle; no physical metric/spacetime claim.
+- Queued stage-1 scaffold labs are individually triaged as non-evidence in `notes/nstc_inaugural/stage2/audit/scaffold_lane_triage.md`: `observer_clock_lab` current scaffold retired, `ca_universe_lab` kept as frozen pilot with failing tests, and `observability_lab` flagged for completion/repair; none is counted as stage-2 evidence.
+- Parallel stage-2 mixed-model runs produced notes on distributed private-action realization, information/organization, distributed-synthesis/partial-order prior art and novelty/inherited-assumption auditing; intrinsic geometry under explicit locality is synthesized in `approaches/intrinsic_geometry_locality.md` with independent full survey queued. See `ROSTER.md` wave-3 queue.
+- Next priorities: extend local observer families beyond one-hop cap per event, partial/asynchronous embedded observers, private/proper-subset actions and message-passing processes; test geometry invariants under explicit locality; formalize stronger operational semantics and resource tradeoffs; complete missing independent surveys/audits.
+
+## 7. Stage-2 verification
+
+Independent verifier recomputes stage-1 baseline, declared domain, required classes, observer equivalence classes, obstruction checks, local cap witnesses/threshold, silent-control invariance and property variation, single-run possible-world counts and resource outputs; it rejects 19/19 adversarial mutations. Stage-2 Lean compiles directly with standard axioms only; stage-2 checker verifies manifests/hashes/claims; root historical `claims.tsv` remains unchanged. The living manuscript/roster and stage-2 additive assumption ledger (`notes/nstc_inaugural/stage2/ASSUMPTIONS.md`) are updated; root `ASSUMPTIONS.md` is preserved unchanged with a root pointer queued. Stage-1 living manuscript text is preserved above; the stage-1 manifest hashes for the living manuscript and roster are refreshed as living-document bookkeeping only.

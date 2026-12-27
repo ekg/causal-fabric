@@ -34,6 +34,7 @@ DOCS = ['notes/round26_round32_round33_round34_round35_round36_round37_manuscrip
         'notes/round26_round32_round33_round34_round35_round36_round37_audit.md',
         'notes/round26_round32_round33_round34_round35_round36_round37_adversarial_worker.md',
         'notes/round26_round32_round33_round34_round35_round36_round37_adversarial_worker_final.md',
+        'notes/round26_round32_round33_round34_round35_round36_round37_adversarial_worker_final2.md',
         'notes/round26_round32_round33_round34_round35_round36_round37_quick_gate.txt',
         'notes/round26_round32_round33_round34_round35_round36_round37_claims_union.tsv',
         'notes/round26_round32_round33_round34_round35_round36_round37_theorem_map.tsv',
@@ -99,7 +100,7 @@ def check():
         ok, info = verifier.verify_package(cert)
         if not ok: errs.append('verifier:' + ','.join(info.get('errors', [])))
         tam = verifier.verify_tamper_set(cert)
-        if not (tam['all_rejected'] and tam['count'] == 25): errs.append('tamper')
+        if not (tam['all_rejected'] and tam['count'] == 26): errs.append('tamper')
         worker_calc = worker_harness.build_worker_results()
         if json.loads(json.dumps(worker_calc, sort_keys=True)) != json.loads(wp.read_text()): errs.append('worker_repro')
     except Exception as e:

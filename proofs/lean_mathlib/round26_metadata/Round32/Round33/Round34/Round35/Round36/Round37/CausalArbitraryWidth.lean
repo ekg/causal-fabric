@@ -3,14 +3,18 @@ import Mathlib
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
-/-! # Round-36 bounded-consistency pruning over reusable operational decisions
+/-! # Round-37 arbitrary-width consistency over reusable operational decisions
 
-The abstract decision type `D`, value type `V`, partial assignment
-`D → Option V`, size/support, subassignment, extension and viability predicate
-model the Round-36 width-1/2 filter.  The hypothesis `hgen` is the operational
-correspondence property: every partial restriction of a genuine lossless
-assignment is viable (it fixes compatible decisions, so the compatible
-over-approximation contains all genuine box-reaching paths). -/
+Self-contained Round-37 Lean file: it preserves the Round-36 generic/concrete
+pruning framework and adds arbitrary-width nesting (`accept_arbitrary_width_nesting`),
+the width-|D| total-assignment characterization (`accept_card_iff_exists_total_viable`),
+and the constructive full-width => genuine-lossless implication
+(`total_viable_implies_genuine_lossless`, `full_width_accept_iff_exists_total_covering`,
+`full_width_accept_implies_genuine_lossless`).  The abstract `D,V` model applies
+to active-key benchmark decisions; the concrete section uses DType = all
+state-action slots with allow0/allow1 domain parameters and no hgen (hgen appears
+only in generic abstraction and is derived for ConcreteViableFull).  Unused
+benchmark slots are accounted separately. -/
 
 namespace NecessaryOrganizationMathlib
 namespace Round37

@@ -4,9 +4,7 @@ from experiments.round26_round32.round33.round34.round35.round36.round37 import 
 
 
 def build_certificate():
-    pkg = core.evaluate_all()
-    pkg['ok'] = True
-    return pkg
+    return core.evaluate_all()
 
 
 def run_checks():
@@ -51,7 +49,7 @@ def run_checks():
             'least_benchmark_sufficient_width': bs['least_benchmark_sufficient_width'],
             'absence_ok': suff_ok, 'filter_audit_ok': audit_ok},
         'independent_verifier_and_mutations': {
-            'ok': bool(okv and tam['all_rejected'] and tam['count'] == 25),
+            'ok': bool(okv and tam['all_rejected'] and tam['count'] == 26),
             'verifier_detail': vinfo, 'tamper_count': tam['count'],
             'all_rejected': tam['all_rejected'],
             'tamper_tests': tam['tests']},

@@ -20,4 +20,4 @@ def test_verifier_and_tamper():
     ok, info = verifier.verify_package(pkg)
     assert ok, info
     tam = verifier.verify_tamper_set(pkg)
-    assert tam['all_rejected'] and tam['count'] == 25
+    assert tam['all_rejected'] and tam['count'] == 26

@@ -174,6 +174,7 @@ def ind_width_generic(RS, ctx, F0, F1, width, full=False, vcache=None):
         'final_survivors_by_size': dict(sorted(Counter(len(a) for a in S).items())),
         'final_set': S,
         'final_survivor_count': len(S),
+        'viability_checks_cached': len(vcache),
         'empty_survivor': () in S,
         'initial_bad': initial_bad,
         'full_rounds': full_rounds,
@@ -332,6 +333,8 @@ def _verify_rejection_tree(tree, ind_res, space, RS, F0, F1):
             errs.append('tree_pruned_metadata')
         if node.get('round') != rnd:
             errs.append('tree_round')
+        if _norm(node.get('detail')) != _norm(det):
+            errs.append('tree_detail_mismatch')
         children = node.get('children', [])
         if reason == 'subassignment':
             if len(children) != 1:
@@ -501,6 +504,24 @@ def verify_package(pkg):
                     errs.append('survival_field:' + wkey + ':' + fld)
             if _norm(cert.get('full_elimination_rounds')) != _norm(iw['full_rounds']):
                 errs.append('survival_full_rounds:' + wkey)
+            if cert.get('viability_checks_cached') != iw.get('viability_checks_cached'):
+                errs.append('survival_viability_checks:' + wkey)
+            base_ref = r35.refined_filter(RS, ctx, F0, F1)
+            _, exercised_empty = v36.ind_reach(RS, F0, F1, space['domains'], {})
+            domprod = 1
+            for dk in space['keys']:
+                domprod *= (1 + len(space['domains'][dk]))
+            exp_detail = {
+                'unused_local_transition_slots': [list(x) for x in space['unused_slots']],
+                'exercised_decisions_empty': [list(x) for x in sorted(exercised_empty)],
+                'unused_decisions_empty': [list(k) for k in space['keys'] if k not in exercised_empty],
+                'width0_refined_passed': bool(base_ref['passed']),
+                'width0_reason': base_ref.get('reason', 'ok' if base_ref['passed'] else 'failed'),
+                'domain_product_size': domprod,
+            }
+            for fld, want in exp_detail.items():
+                if _norm(det.get(fld)) != _norm(want):
+                    errs.append('survival_detail:' + wkey + ':' + fld)
             try:
                 cset = {ind_parse_alpha(a) for a in cert.get('final_surviving_assignments', [])}
             except Exception:
@@ -521,6 +542,12 @@ def verify_package(pkg):
             errs.append('rejection_initial_reason')
         if _norm(rj.get('iterations')) != _norm(iw4['iterations']):
             errs.append('rejection_iterations')
+        for fld in ('candidate_by_size', 'initial_viable_by_size', 'initial_nonviable_by_size', 'elimination_round_count'):
+            if _norm(rj.get(fld)) != _norm(iw4.get(fld)):
+                errs.append('rejection_field:' + fld)
+        rs = rj.get('resource_stats', {})
+        if rs.get('candidate_count') != iw4.get('candidate_count') or rs.get('elimination_rounds') != iw4.get('elimination_round_count') or rs.get('fixed_point_checks') != iw4.get('fixed_point_checks') or rs.get('viability_cache_size') != iw4.get('viability_checks_cached'):
+            errs.append('rejection_resource_stats')
         if rj.get('final_survivor_count') != 0 or rj.get('empty_survivor') is not False:
             errs.append('rejection_final')
         terr = _verify_rejection_tree(rj.get('rejection_certificate', {}), iw4, space, RS, F0, F1)
@@ -651,5 +678,10 @@ def verify_tamper_set(pkg):
     add('least_sufficient_width_3', lambda p: p['benchmark_sufficiency'].__setitem__('least_benchmark_sufficient_width', 3))
     add('width4_survivor_count', lambda p: p['benchmark_sufficiency'].__setitem__('width4_survivor_count', 824))
     add('absence_full_width_count', lambda p: p['absence_certificates']['full_width_survivor_among_eight'].__setitem__('count', 1))
+    def _bad_tree_ext(p):
+        nodes = p['eight_serial']['layouts'][0]['rejection_trace_width4']['rejection_certificate']['nodes']
+        node = next(n for n in nodes.values() if n.get('reason') == 'no_extension')
+        node['detail']['domain'] = []
+    add('rejection_tree_no_extension_domain', _bad_tree_ext)
     add('full_width_implication_gap', lambda p: p['full_width_implication'].__setitem__('status', 'counterexample'))
     return {'count': len(tests), 'tests': tests, 'all_rejected': all(t['rejected'] for t in tests)}

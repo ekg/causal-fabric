@@ -197,6 +197,226 @@ theorem accept_one_implies_zero (Viable : Partial D V → Prop) (BaseOK : Prop)
     (h1 : Accept Viable BaseOK 1) : Accept0 BaseOK := by
   exact h1.1
 
+
+/-! ## Concrete residual/support semantics for genuine lossless realizations -/
+
+section ConcreteSemantics
+
+variable {R A S0 S1 : Type*}
+  [Fintype R] [DecidableEq R] [Fintype A] [DecidableEq A]
+  [Fintype S0] [DecidableEq S0] [Fintype S1] [DecidableEq S1]
+
+abbrev DType (S0 S1 A : Type*) := (S0 × A) ⊕ (S1 × A)
+abbrev VType (S0 S1 : Type*) := S0 ⊕ S1
+
+def Aproj (X : S0 → Finset R) (q : R) : Finset S0 :=
+  Finset.univ.filter (fun s => q ∈ X s)
+def Bproj (Y : S1 → Finset R) (q : R) : Finset S1 :=
+  Finset.univ.filter (fun t => q ∈ Y t)
+def boxAt (X : S0 → Finset R) (Y : S1 → Finset R) (q : R) : Finset (S0 × S1) :=
+  Aproj X q ×ˢ Bproj Y q
+
+def AllowedVal (allow0 : S0 → A → Finset S0) (allow1 : S1 → A → Finset S1) :
+    DType S0 S1 A → VType S0 S1 → Prop
+  | Sum.inl (s, a), Sum.inl s' => s' ∈ allow0 s a
+  | Sum.inr (t, a), Sum.inr t' => t' ∈ allow1 t a
+  | _, _ => False
+
+def FixedCompat (allow0 : S0 → A → Finset S0) (allow1 : S1 → A → Finset S1)
+    (alpha : Partial (DType S0 S1 A) (VType S0 S1))
+    (d : DType S0 S1 A) (v : VType S0 S1) : Prop :=
+  AllowedVal allow0 allow1 d v ∧ (alpha d = none ∨ alpha d = some v)
+
+def AllowedFull (allow0 : S0 → A → Finset S0) (allow1 : S1 → A → Finset S1)
+    (g0 : S0 → A → S0) (g1 : S1 → A → S1) : Prop :=
+  (∀ s a, g0 s a ∈ allow0 s a) ∧ (∀ t a, g1 t a ∈ allow1 t a)
+
+def fullDecision (g0 : S0 → A → S0) (g1 : S1 → A → S1) :
+    DType S0 S1 A → VType S0 S1
+  | Sum.inl (s, a) => Sum.inl (g0 s a)
+  | Sum.inr (t, a) => Sum.inr (g1 t a)
+
+inductive GenuineReach (nextR : R → A → R) (en : R → A → Prop)
+    (X : S0 → Finset R) (Y : S1 → Finset R)
+    (g0 : S0 → A → S0) (g1 : S1 → A → S1)
+    (q0 : R) (s0 : S0) (t0 : S1) : R × S0 × S1 → Prop
+  | init (hq0 : q0 ∈ X s0 ∧ q0 ∈ Y t0) :
+      GenuineReach nextR en X Y g0 g1 q0 s0 t0 (q0, s0, t0)
+  | step {q s t a} :
+      GenuineReach nextR en X Y g0 g1 q0 s0 t0 (q, s, t) →
+      en q a →
+      nextR q a ∈ X (g0 s a) →
+      nextR q a ∈ Y (g1 t a) →
+      GenuineReach nextR en X Y g0 g1 q0 s0 t0 (nextR q a, g0 s a, g1 t a)
+
+inductive CompatReach (nextR : R → A → R) (en : R → A → Prop)
+    (allow0 : S0 → A → Finset S0) (allow1 : S1 → A → Finset S1)
+    (X : S0 → Finset R) (Y : S1 → Finset R) (q0 : R) (s0 : S0) (t0 : S1)
+    (alpha : Partial (DType S0 S1 A) (VType S0 S1)) : R × S0 × S1 → Prop
+  | init (hq0 : q0 ∈ X s0 ∧ q0 ∈ Y t0) :
+      CompatReach nextR en allow0 allow1 X Y q0 s0 t0 alpha (q0, s0, t0)
+  | step {q s t a s' t'} :
+      CompatReach nextR en allow0 allow1 X Y q0 s0 t0 alpha (q, s, t) →
+      en q a →
+      FixedCompat allow0 allow1 alpha (Sum.inl (s, a)) (Sum.inl s') →
+      FixedCompat allow0 allow1 alpha (Sum.inr (t, a)) (Sum.inr t') →
+      nextR q a ∈ X s' →
+      nextR q a ∈ Y t' →
+      CompatReach nextR en allow0 allow1 X Y q0 s0 t0 alpha (nextR q a, s', t')
+
+def ConcreteViable (nextR : R → A → R) (en : R → A → Prop)
+    (allow0 : S0 → A → Finset S0) (allow1 : S1 → A → Finset S1)
+    (X : S0 → Finset R) (Y : S1 → Finset R) (q0 : R) (s0 : S0) (t0 : S1)
+    (alpha : Partial (DType S0 S1 A) (VType S0 S1)) : Prop :=
+  (∀ q s t, q ∈ X s → q ∈ Y t →
+    CompatReach nextR en allow0 allow1 X Y q0 s0 t0 alpha (q, s, t)) ∧
+  (∀ q s t a, q ∈ X s → q ∈ Y t →
+    CompatReach nextR en allow0 allow1 X Y q0 s0 t0 alpha (q, s, t) → en q a →
+    ∃ s' t', FixedCompat allow0 allow1 alpha (Sum.inl (s, a)) (Sum.inl s') ∧
+      FixedCompat allow0 allow1 alpha (Sum.inr (t, a)) (Sum.inr t') ∧
+      nextR q a ∈ X s' ∧ nextR q a ∈ Y t')
+
+private lemma fixedCompat_of_agrees
+    (allow0 : S0 → A → Finset S0) (allow1 : S1 → A → Finset S1)
+    (g0 : S0 → A → S0) (g1 : S1 → A → S1)
+    (hallow : AllowedFull allow0 allow1 g0 g1)
+    (alpha : Partial (DType S0 S1 A) (VType S0 S1))
+    (hagree : Agrees (fullDecision g0 g1) alpha) (d : DType S0 S1 A) :
+    FixedCompat allow0 allow1 alpha d (fullDecision g0 g1 d) := by
+  refine ⟨?_, ?_⟩
+  · cases d with
+    | inl sa =>
+        rcases sa with ⟨s, a⟩
+        exact hallow.1 s a
+    | inr ta =>
+        rcases ta with ⟨t, a⟩
+        exact hallow.2 t a
+  · cases hd : alpha d with
+    | none => exact Or.inl rfl
+    | some v => exact Or.inr (congrArg some (hagree d v hd).symm)
+
+theorem genuineReach_subset_compat
+    (nextR : R → A → R) (en : R → A → Prop)
+    (allow0 : S0 → A → Finset S0) (allow1 : S1 → A → Finset S1)
+    (X : S0 → Finset R) (Y : S1 → Finset R)
+    (g0 : S0 → A → S0) (g1 : S1 → A → S1) (q0 : R) (s0 : S0) (t0 : S1)
+    (alpha : Partial (DType S0 S1 A) (VType S0 S1))
+    (hallow : AllowedFull allow0 allow1 g0 g1)
+    (hagree : Agrees (fullDecision g0 g1) alpha)
+    {c : R × S0 × S1}
+    (h : GenuineReach nextR en X Y g0 g1 q0 s0 t0 c) :
+    CompatReach nextR en allow0 allow1 X Y q0 s0 t0 alpha c := by
+  induction h with
+  | init hq0 => exact CompatReach.init hq0
+  | step hcell hen hx hy ih =>
+      exact CompatReach.step ih hen
+        (fixedCompat_of_agrees allow0 allow1 g0 g1 hallow alpha hagree (Sum.inl (_, _)))
+        (fixedCompat_of_agrees allow0 allow1 g0 g1 hallow alpha hagree (Sum.inr (_, _)))
+        hx hy
+
+theorem genuine_lossless_viable
+    (nextR : R → A → R) (en : R → A → Prop)
+    (allow0 : S0 → A → Finset S0) (allow1 : S1 → A → Finset S1)
+    (X : S0 → Finset R) (Y : S1 → Finset R)
+    (g0 : S0 → A → S0) (g1 : S1 → A → S1) (q0 : R) (s0 : S0) (t0 : S1)
+    (alpha : Partial (DType S0 S1 A) (VType S0 S1))
+    (E : R → Finset (S0 × S1))
+    (hallow : AllowedFull allow0 allow1 g0 g1)
+    (hE : ∀ q s t, (s, t) ∈ E q ↔ GenuineReach nextR en X Y g0 g1 q0 s0 t0 (q, s, t))
+    (hbox : ∀ q, E q = boxAt X Y q)
+    (hclosed : ∀ q s t a, GenuineReach nextR en X Y g0 g1 q0 s0 t0 (q, s, t) →
+      en q a → nextR q a ∈ X (g0 s a) ∧ nextR q a ∈ Y (g1 t a))
+    (hagree : Agrees (fullDecision g0 g1) alpha) :
+    ConcreteViable nextR en allow0 allow1 X Y q0 s0 t0 alpha := by
+  have hgen_of_req : ∀ q s t, q ∈ X s → q ∈ Y t →
+      GenuineReach nextR en X Y g0 g1 q0 s0 t0 (q, s, t) := by
+    intro q s t hqX hqY
+    have hs : s ∈ Aproj X q := by simp [Aproj, hqX]
+    have ht : t ∈ Bproj Y q := by simp [Bproj, hqY]
+    have hmem : (s, t) ∈ boxAt X Y q := Finset.mem_product.mpr ⟨hs, ht⟩
+    have hmemE : (s, t) ∈ E q := by rw [hbox q]; exact hmem
+    exact (hE q s t).mp hmemE
+  constructor
+  · intro q s t hqX hqY
+    exact genuineReach_subset_compat nextR en allow0 allow1 X Y g0 g1 q0 s0 t0 alpha
+      hallow hagree (hgen_of_req q s t hqX hqY)
+  · intro q s t a hqX hqY _ hen
+    have hgen := hgen_of_req q s t hqX hqY
+    have hcls := hclosed q s t a hgen hen
+    refine ⟨g0 s a, g1 t a, ?_, ?_, hcls.1, hcls.2⟩
+    · exact fixedCompat_of_agrees allow0 allow1 g0 g1 hallow alpha hagree (Sum.inl (s, a))
+    · exact fixedCompat_of_agrees allow0 allow1 g0 g1 hallow alpha hagree (Sum.inr (t, a))
+
+theorem genuine_lossless_restrictions_closed
+    (nextR : R → A → R) (en : R → A → Prop)
+    (allow0 : S0 → A → Finset S0) (allow1 : S1 → A → Finset S1)
+    (X : S0 → Finset R) (Y : S1 → Finset R)
+    (g0 : S0 → A → S0) (g1 : S1 → A → S1) (q0 : R) (s0 : S0) (t0 : S1)
+    (E : R → Finset (S0 × S1))
+    (hallow : AllowedFull allow0 allow1 g0 g1)
+    (hE : ∀ q s t, (s, t) ∈ E q ↔ GenuineReach nextR en X Y g0 g1 q0 s0 t0 (q, s, t))
+    (hbox : ∀ q, E q = boxAt X Y q)
+    (hclosed : ∀ q s t a, GenuineReach nextR en X Y g0 g1 q0 s0 t0 (q, s, t) →
+      en q a → nextR q a ∈ X (g0 s a) ∧ nextR q a ∈ Y (g1 t a))
+    (k : Nat) :
+    Closed (ConcreteViable nextR en allow0 allow1 X Y q0 s0 t0) k
+      {a | Agrees (fullDecision g0 g1) a ∧ size a ≤ k} := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro a ha
+    exact ha.2
+  · intro a ha
+    exact genuine_lossless_viable nextR en allow0 allow1 X Y g0 g1 q0 s0 t0 a E
+      hallow hE hbox hclosed ha.1
+  · intro a ha b hne hsub
+    exact ⟨agrees_subassign ha.1 hsub,
+           le_trans (size_subassign_le hsub) ha.2⟩
+  · intro a ha hlt d hnone
+    refine ⟨fullDecision g0 g1 d, ?_⟩
+    refine ⟨agrees_ext ha.1 d, ?_⟩
+    rw [size_ext_of_none a d (fullDecision g0 g1 d) hnone]
+    exact Nat.succ_le_of_lt hlt
+
+theorem genuine_lossless_survives_all_pruning
+    (nextR : R → A → R) (en : R → A → Prop)
+    (allow0 : S0 → A → Finset S0) (allow1 : S1 → A → Finset S1)
+    (X : S0 → Finset R) (Y : S1 → Finset R)
+    (g0 : S0 → A → S0) (g1 : S1 → A → S1) (q0 : R) (s0 : S0) (t0 : S1)
+    (E : R → Finset (S0 × S1))
+    (hallow : AllowedFull allow0 allow1 g0 g1)
+    (hE : ∀ q s t, (s, t) ∈ E q ↔ GenuineReach nextR en X Y g0 g1 q0 s0 t0 (q, s, t))
+    (hbox : ∀ q, E q = boxAt X Y q)
+    (hclosed : ∀ q s t a, GenuineReach nextR en X Y g0 g1 q0 s0 t0 (q, s, t) →
+      en q a → nextR q a ∈ X (g0 s a) ∧ nextR q a ∈ Y (g1 t a))
+    (k : Nat) (a : Partial (DType S0 S1 A) (VType S0 S1))
+    (hagree : Agrees (fullDecision g0 g1) a) (hsize : size a ≤ k) :
+    ∀ n : Nat, a ∈ Iter (ConcreteViable nextR en allow0 allow1 X Y q0 s0 t0) k n := by
+  have hS := genuine_lossless_restrictions_closed nextR en allow0 allow1 X Y g0 g1
+    q0 s0 t0 E hallow hE hbox hclosed k
+  intro n
+  exact closed_subset_iterate _ k _ hS n ⟨hagree, hsize⟩
+
+theorem genuine_lossless_accepts_width
+    (nextR : R → A → R) (en : R → A → Prop)
+    (allow0 : S0 → A → Finset S0) (allow1 : S1 → A → Finset S1)
+    (X : S0 → Finset R) (Y : S1 → Finset R)
+    (g0 : S0 → A → S0) (g1 : S1 → A → S1) (q0 : R) (s0 : S0) (t0 : S1)
+    (E : R → Finset (S0 × S1))
+    (hallow : AllowedFull allow0 allow1 g0 g1)
+    (hE : ∀ q s t, (s, t) ∈ E q ↔ GenuineReach nextR en X Y g0 g1 q0 s0 t0 (q, s, t))
+    (hbox : ∀ q, E q = boxAt X Y q)
+    (hclosed : ∀ q s t a, GenuineReach nextR en X Y g0 g1 q0 s0 t0 (q, s, t) →
+      en q a → nextR q a ∈ X (g0 s a) ∧ nextR q a ∈ Y (g1 t a))
+    (BaseOK : Prop) (hbase : BaseOK) (k : Nat) :
+    Accept (ConcreteViable nextR en allow0 allow1 X Y q0 s0 t0) BaseOK k := by
+  refine ⟨hbase, {a | Agrees (fullDecision g0 g1) a ∧ size a ≤ k}, ?_, ?_⟩
+  · exact genuine_lossless_restrictions_closed nextR en allow0 allow1 X Y g0 g1
+      q0 s0 t0 E hallow hE hbox hclosed k
+  · refine ⟨agrees_empty (fullDecision g0 g1), ?_⟩
+    rw [size_empty]
+    exact Nat.zero_le k
+
+end ConcreteSemantics
+
 end BoundedConsistency
 end Round36
 end NecessaryOrganizationMathlib
@@ -206,3 +426,8 @@ end NecessaryOrganizationMathlib
 #print axioms NecessaryOrganizationMathlib.Round36.BoundedConsistency.genuine_accepts_width
 #print axioms NecessaryOrganizationMathlib.Round36.BoundedConsistency.accept_two_implies_one
 #print axioms NecessaryOrganizationMathlib.Round36.BoundedConsistency.accept_one_implies_zero
+#print axioms NecessaryOrganizationMathlib.Round36.BoundedConsistency.genuineReach_subset_compat
+#print axioms NecessaryOrganizationMathlib.Round36.BoundedConsistency.genuine_lossless_viable
+#print axioms NecessaryOrganizationMathlib.Round36.BoundedConsistency.genuine_lossless_restrictions_closed
+#print axioms NecessaryOrganizationMathlib.Round36.BoundedConsistency.genuine_lossless_survives_all_pruning
+#print axioms NecessaryOrganizationMathlib.Round36.BoundedConsistency.genuine_lossless_accepts_width

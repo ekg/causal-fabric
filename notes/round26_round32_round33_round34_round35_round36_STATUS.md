@@ -1,6 +1,6 @@
 # Round 36 Status
 
-Status: complete candidate; final adversarial audit persisted and hashed; final gate logs/manifest reconciliation in progress.
+Status: complete candidate; independent adversarial audits including new concrete-semantic Lean proof; final gate logs and manifest hashes finalized after final audit.
 
 - Baseline approved Round-35 `5805795`; additive nested lane only; root `claims.tsv` unchanged.
 - Lane: `experiments/round26_round32/round33/round34/round35/round36/`.

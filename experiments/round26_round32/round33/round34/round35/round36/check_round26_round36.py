@@ -16,6 +16,11 @@ KEY = {
     P + 'genuine_accepts_width': ['Accept Viable BaseOK k'],
     P + 'accept_two_implies_one': ['Accept Viable BaseOK 2', 'Accept Viable BaseOK 1'],
     P + 'accept_one_implies_zero': ['Accept0 BaseOK'],
+    P + 'genuineReach_subset_compat': ['CompatReach nextR en allow0 allow1 X Y q0 s0 t0 alpha c'],
+    P + 'genuine_lossless_viable': ['ConcreteViable nextR en allow0 allow1 X Y q0 s0 t0 alpha'],
+    P + 'genuine_lossless_restrictions_closed': ['Closed (ConcreteViable nextR en allow0 allow1 X Y q0 s0 t0) k'],
+    P + 'genuine_lossless_survives_all_pruning': ['Iter (ConcreteViable nextR en allow0 allow1 X Y q0 s0 t0) k n'],
+    P + 'genuine_lossless_accepts_width': ['Accept (ConcreteViable nextR en allow0 allow1 X Y q0 s0 t0) BaseOK k'],
 }
 DOCS = ['notes/round26_round32_round33_round34_round35_round36_manuscript.md',
         'notes/round26_round32_round33_round34_round35_round36_report.md',
@@ -24,6 +29,7 @@ DOCS = ['notes/round26_round32_round33_round34_round35_round36_manuscript.md',
         'notes/round26_round32_round33_round34_round35_round36_audit.md',
         'notes/round26_round32_round33_round34_round35_round36_adversarial_worker.md',
         'notes/round26_round32_round33_round34_round35_round36_adversarial_worker_final.md',
+        'notes/round26_round32_round33_round34_round35_round36_adversarial_worker_final2.md',
         'notes/round26_round32_round33_round34_round35_round36_quick_gate.txt',
         'notes/round26_round32_round33_round34_round35_round36_claims_union.tsv',
         'notes/round26_round32_round33_round34_round35_round36_theorem_map.tsv',
@@ -130,17 +136,17 @@ def check():
         for tok in ['sorry', 'admit', 'native_decide', 'unsafe', 'axiom']:
             if re.search(r'\b' + tok + r'\b', clean): errs.append('forbidden:' + tok)
         ns = names(src); det['lean_theorems'] = len(ns)
-        if len(ns) != 5: errs.append('lean_count:' + str(len(ns)))
+        if len(ns) != 10: errs.append('lean_count:' + str(len(ns)))
         tm_rows = list(csv.DictReader((ROOT / 'notes/round26_round32_round33_round34_round35_round36_theorem_map.tsv').open(encoding='utf-8'), delimiter='\t'))
         tm = set(r['theorem'] for r in tm_rows)
-        if any(n not in tm for n in ns) or len(tm) != 5: errs.append('theorem_map')
+        if any(n not in tm for n in ns) or len(tm) != 10: errs.append('theorem_map')
         if set(KEY) != set(ns): errs.append('key_map')
         okc = 0; norm = lambda s: ' '.join(s.split()); src_norm = norm(clean)
         for n, toks in KEY.items():
             if all(norm(t) in src_norm for t in toks): okc += 1
             else: errs.append('lean_stmt_tokens:' + n)
         det['lean_statement_checks'] = okc
-        if okc != 5: errs.append('lean_stmt_count')
+        if okc != 10: errs.append('lean_stmt_count')
         rb = subprocess.run(['lake', 'env', 'lean', str(lp)], cwd=str(ROOT / 'proofs/lean_mathlib'), capture_output=True, text=True)
         out = rb.stdout + rb.stderr
         if rb.returncode != 0 or 'error:' in out: errs.append('lean_compile')

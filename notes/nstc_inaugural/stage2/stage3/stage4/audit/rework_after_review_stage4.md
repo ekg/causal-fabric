@@ -10,3 +10,5 @@ Reviewer `adversarial_review_stage4.md` (DeepSeek, read-only) returned BLOCK wit
 Residual scope: general termination detection at b, arbitrary digest/compression lower bounds, and broad fault models remain explicitly open; Stage-3 findings/errata preserved.
 
 5. **Residual one-line manuscript formula fixed:** Stage-4 addendum `chain_m` VC formula corrected to `2*ceil log2(m+2)` (e_max=m+1) per `adversarial_review_stage4_final2.md`; manifest hash refreshed and checker rerun PASS. Historical BLOCK reviews preserved; all listed items now fixed.
+
+6. **Final re-review:** `adversarial_review_stage4_final3.md` verifies the residual one-line manuscript fix at 0adc61c and returns OK/APPROVE (read-only); no P1 remains.

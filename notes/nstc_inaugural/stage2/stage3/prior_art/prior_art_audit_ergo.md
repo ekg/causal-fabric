@@ -71,8 +71,7 @@
   supplies the exact Stage-3 cap-two protocol nor refutes its finite correctness claim.
 - These sources support historical positioning only. NSTC3-01 through NSTC3-08 still rest on their
   executable model, exact replay, independent verifier, and separately scoped Lean evidence.
-- Existing P2 caveats remain material: Lean declares the common trace constant, and the independent
-  verifier does not recompute every stored group/ancillary field.
+- At the time of this pre-rework audit, P2 caveats were noted (Lean declared a common trace constant; verifier did not recompute every stored group/ancillary field). Both were addressed in the subsequent rework (see `audit/rework_after_auditor_rejection.md`): final Lean derives trace/records semantically and proves general repair theorem; final verifier recomputes groups/ancillary fields and rejects 27/27 mutations.
 
 ## Verdict
 **PASS for bibliographic accuracy and bounded relevance on the three requested citations.**
@@ -80,3 +79,5 @@ No blocker or priority overclaim was found in this limited independent audit. Tr
 non-exhaustive, source-checked historical map—not proof of novelty, theorem correctness, optimality,
 or verification. Add a Mattern source-validation record and exact theorem labels before strengthening
 any related historical or theorem-level claim.
+
+*Post-rework resolution note:* this audit is preserved as a time-stamped pre-rework review. Final Lean/verifier changes and Mattern citation removal are recorded in `audit/rework_after_auditor_rejection.md` and the current stage3 manifest; no bibliographic verdict changed.

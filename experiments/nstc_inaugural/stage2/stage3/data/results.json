@@ -8217,7 +8217,7 @@
   },
   "stage": 3,
   "stage2_errata": {
-    "count_bit_prose": "Audited Stage-2 results/verifier are correct; Stage-2 manuscript/ASSUMPTIONS prose omitted the target_events>1 guard for collector_aggregation_bits and observation-output count bits. Correction recorded without changing approved Stage-2 data: for target_events=1 collector bits = 0 and observation count bits = 0; for target_events>1 each is ceil(log2(target_events+1)).",
+    "count_bit_prose": "Audited Stage-2 results/verifier are correct; Stage-2 manuscript/ASSUMPTIONS prose omitted the target_events>1 guard for collector_aggregation_bits and observation-output count bits. Correction recorded without changing approved Stage-2 data: for target_events=1 collector bits = 0 and observation count bits = 0; for target_events>1 collector_aggregation_bits = target_events * ceil(log2(target_events+1)) and the observation-output count term is ceil(log2(target_events+1)).",
     "nstc2_08_evidence_reference": "NSTC2-08 evidence mentions a README update that was not made; Stage-2 Lean file/README remained unchanged. Recorded as evidence-reference discrepancy; Stage-2 approved results are not altered."
   },
   "theoretical_results": {

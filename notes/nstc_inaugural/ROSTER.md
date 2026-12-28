@@ -120,3 +120,11 @@ Stage-3 lane is nested under the stage-2 allowed prefix to keep both earlier che
 | Observer-graph exact lab | stage-8 synthesis | `experiments/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/{core.py,verifier.py,run_all.py,data/results.json,check_stage8.py,test_stage8_contract.py}` | completed: 64 graphs/4,949,248 cases, zero mismatches; Stage7 77,332 reproduction; witnesses/25 mutations |
 | Stage-8 Lean graph/fairness/SCC | stage-8 formalization | `experiments/.../stage8/Stage8ObserverGraphs.lean` | completed: fair_run_exists, stabilization, Stage7 composition, source-SCC iff; rc0 standard axioms |
 | Stage-8 evidence/scope | stage-8 synthesis | `notes/.../stage8/{claims.tsv,ASSUMPTIONS.md,report.md,STATUS.md,theorem_map.tsv}`; manuscript Stage-8 addendum | completed; static connectivity separated from churn/crash/unmodelled failures |
+
+## Stage 9 — replicated placements, forwarding cost, static limits
+
+| Lane | Model / team | Deliverable | Status |
+|---|---|---|---|
+| Replicated observer-graph lab | stage-9 synthesis | `experiments/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/{core.py,verifier.py,run_all.py,data/results.json,check_stage9.py,test_stage9_contract.py}` | completed: 2,363,904 replicated cases zero mismatches; transfers/bits exact; 22 mutations |
+| Stage-9 transfer-cost Lean | stage-9 formalization | `experiments/.../stage9/Stage9ReplicationCosts.lean` | completed: nonstutter_step_card, transferCount_eq_card_difference/to_target; rc0 standard axioms |
+| Stage-9 scope/witnesses | stage-9 synthesis | `notes/.../stage9/{claims.tsv,ASSUMPTIONS.md,report.md,STATUS.md,theorem_map.tsv}`; manuscript Stage-9 addendum | completed; replicated witness, multi-source replication, crash_stops_relay; dynamic/fault/encoding scopes explicit |

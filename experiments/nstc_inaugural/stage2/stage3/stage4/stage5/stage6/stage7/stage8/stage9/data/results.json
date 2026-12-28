@@ -1,0 +1,3634 @@
+{
+  "approved_baseline": "cd3fcff",
+  "executions": [
+    {
+      "closure_reports": {
+        "P0": null
+      },
+      "essential_mask": 1,
+      "events": [],
+      "message_count": 1,
+      "messages": [
+        {
+          "final": null,
+          "kind": "closure",
+          "producer": "P0"
+        }
+      ],
+      "msg_transfer_bits": [
+        6
+      ],
+      "name": "empty_single_producer",
+      "reference_capped": 0,
+      "reference_maximal_set": [],
+      "roster": [
+        "P0"
+      ]
+    },
+    {
+      "closure_reports": {
+        "P0": null,
+        "P1": null
+      },
+      "essential_mask": 3,
+      "events": [],
+      "message_count": 2,
+      "messages": [
+        {
+          "final": null,
+          "kind": "closure",
+          "producer": "P0"
+        },
+        {
+          "final": null,
+          "kind": "closure",
+          "producer": "P1"
+        }
+      ],
+      "msg_transfer_bits": [
+        8,
+        8
+      ],
+      "name": "empty_all_two_producers",
+      "reference_capped": 0,
+      "reference_maximal_set": [],
+      "roster": [
+        "P0",
+        "P1"
+      ]
+    },
+    {
+      "closure_reports": {
+        "P0": "P0#2",
+        "P1": null
+      },
+      "essential_mask": 14,
+      "events": [
+        {
+          "origin": "P0#1",
+          "past": [],
+          "producer": "P0",
+          "seq": 1
+        },
+        {
+          "origin": "P0#2",
+          "past": [
+            "P0#1"
+          ],
+          "producer": "P0",
+          "seq": 2
+        }
+      ],
+      "message_count": 4,
+      "messages": [
+        {
+          "kind": "record",
+          "origin": "P0#1",
+          "past": []
+        },
+        {
+          "kind": "record",
+          "origin": "P0#2",
+          "past": [
+            "P0#1"
+          ]
+        },
+        {
+          "final": "P0#2",
+          "kind": "closure",
+          "producer": "P0"
+        },
+        {
+          "final": null,
+          "kind": "closure",
+          "producer": "P1"
+        }
+      ],
+      "msg_transfer_bits": [
+        8,
+        11,
+        10,
+        10
+      ],
+      "name": "chain_with_empty_producer",
+      "reference_capped": 1,
+      "reference_maximal_set": [
+        "P0#2"
+      ],
+      "roster": [
+        "P0",
+        "P1"
+      ]
+    },
+    {
+      "closure_reports": {
+        "P0": "P0#1",
+        "P1": "P1#1",
+        "P2": null
+      },
+      "essential_mask": 31,
+      "events": [
+        {
+          "origin": "P0#1",
+          "past": [],
+          "producer": "P0",
+          "seq": 1
+        },
+        {
+          "origin": "P1#1",
+          "past": [],
+          "producer": "P1",
+          "seq": 1
+        }
+      ],
+      "message_count": 5,
+      "messages": [
+        {
+          "kind": "record",
+          "origin": "P0#1",
+          "past": []
+        },
+        {
+          "kind": "record",
+          "origin": "P1#1",
+          "past": []
+        },
+        {
+          "final": "P0#1",
+          "kind": "closure",
+          "producer": "P0"
+        },
+        {
+          "final": "P1#1",
+          "kind": "closure",
+          "producer": "P1"
+        },
+        {
+          "final": null,
+          "kind": "closure",
+          "producer": "P2"
+        }
+      ],
+      "msg_transfer_bits": [
+        8,
+        8,
+        11,
+        11,
+        11
+      ],
+      "name": "fork_two_with_empty_third",
+      "reference_capped": 2,
+      "reference_maximal_set": [
+        "P0#1",
+        "P1#1"
+      ],
+      "roster": [
+        "P0",
+        "P1",
+        "P2"
+      ]
+    }
+  ],
+  "lab": "nstc_stage9_replication_forwarding_cost",
+  "model": {
+    "forwarding_cost": "each non-stutter single-message edge transfer adds exactly one new (observer,message) pair; in a fair stabilized run of a message with initial holder set H and reachable closure C, transfer count is |C|-|H|; weighted payload bits = sum over messages missingPairs * (header_bits + payload_bits); message payload weights declared (record: type1 + originID + ancestor IDs; closure: type1 + producerID + emptyFlag + originID; header = source/dest observer IDs 4 bits); no clock/barrier bits; exact lower bound within declared static forwarding model because no duplicate pair can be added",
+    "operational_S0": "same reports/finals D union P rule, output D\\P capped2; true maxima only proof/reference",
+    "replicated_slice": "four approved Stage-5/6/7/8 executions (messages m=1,2,4,5) with each message initially placed at any subset of 3 observers (8 choices incl empty); all 64 loop-free directed graphs; total 2,363,904 graph-assignment cases; general replicated placement now exhaustively tested for this declared slice"
+  },
+  "ok": true,
+  "per_execution": [
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 304,
+      "assignments": 512,
+      "assignments_per_graph": 8,
+      "certified_observers_0": 384,
+      "certified_observers_1": 384,
+      "certified_observers_2": 384,
+      "characterization_mismatches": 0,
+      "message_count": 1,
+      "name": "empty_single_producer",
+      "none_certified": 64,
+      "safety_mismatches": 0,
+      "some_certified": 448,
+      "source_condition_assignments": 304,
+      "source_condition_mismatches": 0,
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 2304,
+      "total_transfers": 384
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1654,
+      "assignments": 4096,
+      "assignments_per_graph": 64,
+      "certified_observers_0": 2400,
+      "certified_observers_1": 2400,
+      "certified_observers_2": 2400,
+      "characterization_mismatches": 0,
+      "message_count": 2,
+      "name": "empty_all_two_producers",
+      "none_certified": 1032,
+      "safety_mismatches": 0,
+      "some_certified": 3064,
+      "source_condition_assignments": 1654,
+      "source_condition_mismatches": 0,
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 49152,
+      "total_transfers": 6144
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 78464,
+      "assignments": 262144,
+      "assignments_per_graph": 4096,
+      "certified_observers_0": 123648,
+      "certified_observers_1": 123648,
+      "certified_observers_2": 123648,
+      "characterization_mismatches": 0,
+      "message_count": 4,
+      "name": "chain_with_empty_producer",
+      "none_certified": 95264,
+      "safety_mismatches": 0,
+      "some_certified": 166880,
+      "source_condition_assignments": 78464,
+      "source_condition_mismatches": 0,
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 7667712,
+      "total_transfers": 786432
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 398104,
+      "assignments": 2097152,
+      "assignments_per_graph": 32768,
+      "certified_observers_0": 678624,
+      "certified_observers_1": 678624,
+      "certified_observers_2": 678624,
+      "characterization_mismatches": 0,
+      "message_count": 5,
+      "name": "fork_two_with_empty_third",
+      "none_certified": 1122724,
+      "safety_mismatches": 0,
+      "some_certified": 974428,
+      "source_condition_assignments": 398104,
+      "source_condition_mismatches": 0,
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 77070336,
+      "total_transfers": 7864320
+    }
+  ],
+  "per_graph": [
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 11,
+      "assignments": 36936,
+      "certified_observers_0": 1556,
+      "certified_observers_1": 1556,
+      "certified_observers_2": 1556,
+      "characterization_mismatches": 0,
+      "edges": [],
+      "graph_mask": 0,
+      "local_reach_masks": [
+        1,
+        2,
+        4
+      ],
+      "none_certified": 32563,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        1,
+        2,
+        4
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 4373,
+      "source_condition_assignments": 11,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        1,
+        2,
+        4
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 0,
+      "total_transfers": 0
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 102,
+      "assignments": 36936,
+      "certified_observers_0": 1556,
+      "certified_observers_1": 9546,
+      "certified_observers_2": 1556,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "graph_mask": 1,
+      "local_reach_masks": [
+        3,
+        2,
+        4
+      ],
+      "none_certified": 26305,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        3,
+        2,
+        4
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 10631,
+      "source_condition_assignments": 102,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        1,
+        4
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 441612,
+      "total_transfers": 45090
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 102,
+      "assignments": 36936,
+      "certified_observers_0": 1556,
+      "certified_observers_1": 1556,
+      "certified_observers_2": 9546,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          2
+        ]
+      ],
+      "graph_mask": 2,
+      "local_reach_masks": [
+        5,
+        2,
+        4
+      ],
+      "none_certified": 26305,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        5,
+        2,
+        4
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 10631,
+      "source_condition_assignments": 102,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        1,
+        2
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 441612,
+      "total_transfers": 45090
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 1556,
+      "certified_observers_1": 9546,
+      "certified_observers_2": 9546,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "graph_mask": 3,
+      "local_reach_masks": [
+        7,
+        2,
+        4
+      ],
+      "none_certified": 21999,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        2,
+        4
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 14937,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        1
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 883224,
+      "total_transfers": 90180
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 102,
+      "assignments": 36936,
+      "certified_observers_0": 9546,
+      "certified_observers_1": 1556,
+      "certified_observers_2": 1556,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          1,
+          0
+        ]
+      ],
+      "graph_mask": 4,
+      "local_reach_masks": [
+        1,
+        3,
+        4
+      ],
+      "none_certified": 26305,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        1,
+        3,
+        4
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 10631,
+      "source_condition_assignments": 102,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        2,
+        4
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 441612,
+      "total_transfers": 45090
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 471,
+      "assignments": 36936,
+      "certified_observers_0": 9546,
+      "certified_observers_1": 9546,
+      "certified_observers_2": 1556,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "graph_mask": 5,
+      "local_reach_masks": [
+        3,
+        3,
+        4
+      ],
+      "none_certified": 26305,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        3,
+        3,
+        4
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 10631,
+      "source_condition_assignments": 471,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        3,
+        4
+      ],
+      "source_sccs": [
+        3,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 883224,
+      "total_transfers": 90180
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 9546,
+      "certified_observers_1": 1556,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "graph_mask": 6,
+      "local_reach_masks": [
+        5,
+        7,
+        4
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        5,
+        7,
+        4
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        2
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1104030,
+      "total_transfers": 112725
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 9546,
+      "assignments": 36936,
+      "certified_observers_0": 9546,
+      "certified_observers_1": 9546,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "graph_mask": 7,
+      "local_reach_masks": [
+        7,
+        7,
+        4
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        4
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 9546,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        3
+      ],
+      "source_sccs": [
+        3,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1545642,
+      "total_transfers": 157815
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 102,
+      "assignments": 36936,
+      "certified_observers_0": 1556,
+      "certified_observers_1": 1556,
+      "certified_observers_2": 9546,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          1,
+          2
+        ]
+      ],
+      "graph_mask": 8,
+      "local_reach_masks": [
+        1,
+        6,
+        4
+      ],
+      "none_certified": 26305,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        1,
+        6,
+        4
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 10631,
+      "source_condition_assignments": 102,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        1,
+        2
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 441612,
+      "total_transfers": 45090
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 1556,
+      "certified_observers_1": 9546,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "graph_mask": 9,
+      "local_reach_masks": [
+        7,
+        6,
+        4
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        6,
+        4
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        1
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1104030,
+      "total_transfers": 112725
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 102,
+      "assignments": 36936,
+      "certified_observers_0": 1556,
+      "certified_observers_1": 1556,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "graph_mask": 10,
+      "local_reach_masks": [
+        5,
+        6,
+        4
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        5,
+        6,
+        4
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 102,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        1,
+        2
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 662418,
+      "total_transfers": 67635
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 1556,
+      "certified_observers_1": 9546,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "graph_mask": 11,
+      "local_reach_masks": [
+        7,
+        6,
+        4
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        6,
+        4
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        1
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1104030,
+      "total_transfers": 112725
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 9546,
+      "certified_observers_1": 1556,
+      "certified_observers_2": 9546,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "graph_mask": 12,
+      "local_reach_masks": [
+        1,
+        7,
+        4
+      ],
+      "none_certified": 21999,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        1,
+        7,
+        4
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 14937,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        2
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 883224,
+      "total_transfers": 90180
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 9546,
+      "assignments": 36936,
+      "certified_observers_0": 9546,
+      "certified_observers_1": 9546,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "graph_mask": 13,
+      "local_reach_masks": [
+        7,
+        7,
+        4
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        4
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 9546,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        3
+      ],
+      "source_sccs": [
+        3,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1545642,
+      "total_transfers": 157815
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 9546,
+      "certified_observers_1": 1556,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "graph_mask": 14,
+      "local_reach_masks": [
+        5,
+        7,
+        4
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        5,
+        7,
+        4
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        2
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1104030,
+      "total_transfers": 112725
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 9546,
+      "assignments": 36936,
+      "certified_observers_0": 9546,
+      "certified_observers_1": 9546,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "graph_mask": 15,
+      "local_reach_masks": [
+        7,
+        7,
+        4
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        4
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 9546,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        3
+      ],
+      "source_sccs": [
+        3,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1545642,
+      "total_transfers": 157815
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 102,
+      "assignments": 36936,
+      "certified_observers_0": 9546,
+      "certified_observers_1": 1556,
+      "certified_observers_2": 1556,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          2,
+          0
+        ]
+      ],
+      "graph_mask": 16,
+      "local_reach_masks": [
+        1,
+        2,
+        5
+      ],
+      "none_certified": 26305,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        1,
+        2,
+        5
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 10631,
+      "source_condition_assignments": 102,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        2,
+        4
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 441612,
+      "total_transfers": 45090
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 9546,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 1556,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "graph_mask": 17,
+      "local_reach_masks": [
+        3,
+        2,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        3,
+        2,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        4
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1104030,
+      "total_transfers": 112725
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 471,
+      "assignments": 36936,
+      "certified_observers_0": 9546,
+      "certified_observers_1": 1556,
+      "certified_observers_2": 9546,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "graph_mask": 18,
+      "local_reach_masks": [
+        5,
+        2,
+        5
+      ],
+      "none_certified": 26305,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        5,
+        2,
+        5
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 10631,
+      "source_condition_assignments": 471,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        5,
+        2
+      ],
+      "source_sccs": [
+        5,
+        2
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 883224,
+      "total_transfers": 90180
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 9546,
+      "assignments": 36936,
+      "certified_observers_0": 9546,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 9546,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "graph_mask": 19,
+      "local_reach_masks": [
+        7,
+        2,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        2,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 9546,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        5
+      ],
+      "source_sccs": [
+        5,
+        2
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1545642,
+      "total_transfers": 157815
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 102,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 1556,
+      "certified_observers_2": 1556,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "graph_mask": 20,
+      "local_reach_masks": [
+        1,
+        3,
+        5
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        1,
+        3,
+        5
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 102,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        2,
+        4
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 662418,
+      "total_transfers": 67635
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 1556,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "graph_mask": 21,
+      "local_reach_masks": [
+        3,
+        3,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        3,
+        3,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        4
+      ],
+      "source_sccs": [
+        3,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1324836,
+      "total_transfers": 135270
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 1556,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "graph_mask": 22,
+      "local_reach_masks": [
+        5,
+        7,
+        5
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        5,
+        7,
+        5
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        2
+      ],
+      "source_sccs": [
+        5,
+        2
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1324836,
+      "total_transfers": 135270
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "graph_mask": 23,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 1556,
+      "certified_observers_2": 9546,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "graph_mask": 24,
+      "local_reach_masks": [
+        1,
+        7,
+        5
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        1,
+        7,
+        5
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        2
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1104030,
+      "total_transfers": 112725
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "graph_mask": 25,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 1556,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "graph_mask": 26,
+      "local_reach_masks": [
+        5,
+        7,
+        5
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        5,
+        7,
+        5
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        2
+      ],
+      "source_sccs": [
+        5,
+        2
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1324836,
+      "total_transfers": 135270
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "graph_mask": 27,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 1556,
+      "certified_observers_2": 9546,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "graph_mask": 28,
+      "local_reach_masks": [
+        1,
+        7,
+        5
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        1,
+        7,
+        5
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        2
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1104030,
+      "total_transfers": 112725
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "graph_mask": 29,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 1556,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "graph_mask": 30,
+      "local_reach_masks": [
+        5,
+        7,
+        5
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        5,
+        7,
+        5
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        2
+      ],
+      "source_sccs": [
+        5,
+        2
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1324836,
+      "total_transfers": 135270
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "graph_mask": 31,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 102,
+      "assignments": 36936,
+      "certified_observers_0": 1556,
+      "certified_observers_1": 9546,
+      "certified_observers_2": 1556,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 32,
+      "local_reach_masks": [
+        1,
+        2,
+        6
+      ],
+      "none_certified": 26305,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        1,
+        2,
+        6
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 10631,
+      "source_condition_assignments": 102,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        1,
+        4
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 441612,
+      "total_transfers": 45090
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 102,
+      "assignments": 36936,
+      "certified_observers_0": 1556,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 1556,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 33,
+      "local_reach_masks": [
+        3,
+        2,
+        6
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        3,
+        2,
+        6
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 102,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        1,
+        4
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 662418,
+      "total_transfers": 67635
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 1556,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 9546,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 34,
+      "local_reach_masks": [
+        7,
+        2,
+        6
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        2,
+        6
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        1
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1104030,
+      "total_transfers": 112725
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 1556,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 9546,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 35,
+      "local_reach_masks": [
+        7,
+        2,
+        6
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        2,
+        6
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        1
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1104030,
+      "total_transfers": 112725
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 9546,
+      "certified_observers_2": 1556,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 36,
+      "local_reach_masks": [
+        1,
+        3,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        1,
+        3,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        4
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1104030,
+      "total_transfers": 112725
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 1556,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 37,
+      "local_reach_masks": [
+        3,
+        3,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        3,
+        3,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        4
+      ],
+      "source_sccs": [
+        3,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1324836,
+      "total_transfers": 135270
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 38,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 39,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 471,
+      "assignments": 36936,
+      "certified_observers_0": 1556,
+      "certified_observers_1": 9546,
+      "certified_observers_2": 9546,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 40,
+      "local_reach_masks": [
+        1,
+        6,
+        6
+      ],
+      "none_certified": 26305,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        1,
+        6,
+        6
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 10631,
+      "source_condition_assignments": 471,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        1,
+        6
+      ],
+      "source_sccs": [
+        1,
+        6
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 883224,
+      "total_transfers": 90180
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 1556,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 41,
+      "local_reach_masks": [
+        7,
+        6,
+        6
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        6,
+        6
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        1
+      ],
+      "source_sccs": [
+        1,
+        6
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1324836,
+      "total_transfers": 135270
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 1556,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 42,
+      "local_reach_masks": [
+        7,
+        6,
+        6
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        6,
+        6
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        1
+      ],
+      "source_sccs": [
+        1,
+        6
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1324836,
+      "total_transfers": 135270
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 1556,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 43,
+      "local_reach_masks": [
+        7,
+        6,
+        6
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        6,
+        6
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        1
+      ],
+      "source_sccs": [
+        1,
+        6
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1324836,
+      "total_transfers": 135270
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 9546,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 9546,
+      "certified_observers_2": 9546,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 44,
+      "local_reach_masks": [
+        1,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        1,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 9546,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        6
+      ],
+      "source_sccs": [
+        1,
+        6
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1545642,
+      "total_transfers": 157815
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 45,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 46,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 47,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 9546,
+      "certified_observers_1": 9546,
+      "certified_observers_2": 1556,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 48,
+      "local_reach_masks": [
+        1,
+        2,
+        7
+      ],
+      "none_certified": 21999,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        1,
+        2,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 14937,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        4
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 883224,
+      "total_transfers": 90180
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 9546,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 1556,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 49,
+      "local_reach_masks": [
+        3,
+        2,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        3,
+        2,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        4
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1104030,
+      "total_transfers": 112725
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 9546,
+      "assignments": 36936,
+      "certified_observers_0": 9546,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 9546,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 50,
+      "local_reach_masks": [
+        7,
+        2,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        2,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 9546,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        5
+      ],
+      "source_sccs": [
+        5,
+        2
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1545642,
+      "total_transfers": 157815
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 9546,
+      "assignments": 36936,
+      "certified_observers_0": 9546,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 9546,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 51,
+      "local_reach_masks": [
+        7,
+        2,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        2,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 9546,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        5
+      ],
+      "source_sccs": [
+        5,
+        2
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1545642,
+      "total_transfers": 157815
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 9546,
+      "certified_observers_2": 1556,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 52,
+      "local_reach_masks": [
+        1,
+        3,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        1,
+        3,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        4
+      ],
+      "source_sccs": [
+        1,
+        2,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1104030,
+      "total_transfers": 112725
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 1556,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 1556,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 53,
+      "local_reach_masks": [
+        3,
+        3,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        3,
+        3,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 1556,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        4
+      ],
+      "source_sccs": [
+        3,
+        4
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1324836,
+      "total_transfers": 135270
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 54,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 55,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 9546,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 9546,
+      "certified_observers_2": 9546,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 56,
+      "local_reach_masks": [
+        1,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        1,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 9546,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        6
+      ],
+      "source_sccs": [
+        1,
+        6
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1545642,
+      "total_transfers": 157815
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 57,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 58,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 59,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 9546,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 9546,
+      "certified_observers_2": 9546,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 60,
+      "local_reach_masks": [
+        1,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        1,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 9546,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        6
+      ],
+      "source_sccs": [
+        1,
+        6
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1545642,
+      "total_transfers": 157815
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 61,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 62,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    },
+    {
+      "agreement_mismatches": 0,
+      "all_certified": 19607,
+      "assignments": 36936,
+      "certified_observers_0": 19607,
+      "certified_observers_1": 19607,
+      "certified_observers_2": 19607,
+      "characterization_mismatches": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "graph_mask": 63,
+      "local_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "none_certified": 17329,
+      "reachability_tables_equal": true,
+      "reference_reach_masks": [
+        7,
+        7,
+        7
+      ],
+      "safety_mismatches": 0,
+      "some_certified": 19607,
+      "source_condition_assignments": 19607,
+      "source_condition_mismatches": 0,
+      "source_scc_masks": [
+        7
+      ],
+      "source_sccs": [
+        7
+      ],
+      "stabilization_mismatches": 0,
+      "total_forwarding_bits": 1987254,
+      "total_transfers": 202905
+    }
+  ],
+  "scope_and_limits": "Declared replicated slice of four approved executions and 64 graphs; exact static forwarding model, no crashes/loss/topology change during runs except explicit crash witness; weights are declared conventions, not universal lower bounds; dynamic churn/faults/multi-observer failure/open.",
+  "stage": 9,
+  "summary": {
+    "agreement_mismatches": 0,
+    "all_certified_assignments": 478526,
+    "certified_observers": [
+      805056,
+      805056,
+      805056
+    ],
+    "characterization_mismatches": 0,
+    "execution_count": 4,
+    "expected_total_cases": 2363904,
+    "graph_count": 64,
+    "safety_mismatches": 0,
+    "some_certified_assignments": 1144820,
+    "source_condition_assignments": 478526,
+    "source_condition_mismatches": 0,
+    "stabilization_mismatches": 0,
+    "total_cases": 2363904,
+    "total_forwarding_bits": 84789504,
+    "total_mismatches": 0,
+    "total_transfers": 8657280
+  },
+  "theoretical_results": {
+    "dynamic_failures": "Static source-SCC condition is insufficient under crashes/loss/topology churn: crash_stops_relay witness shows observer1 certifying then crashing blocks observer2 despite static condition; dynamic membership/stale epochs/faults/multi-observer partial failure remain scoped open.",
+    "encoding_scope": "Exact forwarding payload-bit accounting uses declared message bit weights; universal optimality/minimal metadata bits/digests and Stage4/6 vector-clock tradeoffs under churn/faults remain open.",
+    "replication_source_scc": "Stage-8 graph/fairness theorems accept arbitrary initial subset placements; replicated slice verifies exhaustive equivalence: all observers eventually certify iff every source SCC initially holds every essential message (all reports + true maximal records). Multi-source graphs become universally certifiable under replication (mask7) but not single-holder.",
+    "transfer_exactness": "Any single-message forwarding step adds one new (observer,message) pair; dedup forbids recollecting; total transfers to stabilized reachable union is exactly sum_m (|closure_m|-|initial_m|), giving exact minimal transfer count and weighted bit cost in declared static model. Greedy/fair runs achieve it; arbitrary encoding minimality remains open."
+  },
+  "witnesses": {
+    "crash_stops_relay": {
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "execution": "empty_single_producer",
+      "fairness_violated_after_crash": true,
+      "graph_mask": 9,
+      "initial_holder_mask": 1,
+      "name": "crash_stops_relay",
+      "note": "static source-SCC condition holds but crash after certifying blocks observer2; static connectivity does not model crashes",
+      "phases": [
+        {
+          "certified": [
+            true,
+            false,
+            false
+          ],
+          "holders_mask": 1,
+          "phase": "0 initial"
+        },
+        {
+          "certified": [
+            true,
+            true,
+            false
+          ],
+          "holders_mask": 3,
+          "phase": "1 forward 0->1"
+        },
+        {
+          "certified": [
+            true,
+            true,
+            false
+          ],
+          "holders_mask": 3,
+          "phase": "2 observer1 crashes before 1->2"
+        }
+      ],
+      "static_reachable_holders": 7,
+      "static_source_scc_mask": [
+        1
+      ]
+    },
+    "multi_source_replicated_vs_single": {
+      "execution": "empty_single_producer",
+      "graph_mask": 0,
+      "name": "multi_source_replicated_vs_single",
+      "note": "three source SCCs; replication covers all source SCCs, single holder cannot; explains Stage-8 absent/single-holder impossibility",
+      "replicated_all_certify": [
+        true,
+        true,
+        true
+      ],
+      "replicated_final_mask": 7,
+      "replicated_initial_mask": 7,
+      "single_holder_all_certify": [
+        true,
+        false,
+        false
+      ],
+      "single_holder_mask": 1,
+      "source_scc_masks": [
+        1,
+        2,
+        4
+      ]
+    },
+    "replicated_disconnected": {
+      "certified": [
+        true,
+        true,
+        true
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ]
+      ],
+      "execution": "empty_single_producer",
+      "final_holder_mask": 7,
+      "graph_mask": 1,
+      "initial_holder_mask": 5,
+      "name": "replicated_disconnected",
+      "note": "weakly disconnected components {0,1} and {2}; source SCCs {0},{2} both initially hold essential report; replicated placement outside single-holder slice",
+      "source_scc_masks": [
+        1,
+        4
+      ],
+      "transfer_count": 1
+    }
+  }
+}

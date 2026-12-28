@@ -41,14 +41,14 @@ def check():
         ok,info=verifier.verify_package(res)
         if not ok: errs.append('verifier:'+','.join(info.get('errors',[])))
         tam=verifier.verify_tamper_set(res)
-        if not (tam.get('all_rejected') and tam.get('count')==32): errs.append('tamper')
+        if not (tam.get('all_rejected') and tam.get('count')==33): errs.append('tamper')
     except Exception as e: errs.append('verifier_err:'+str(e))
     if not LEAN.exists(): errs.append('lean_missing')
     else:
         src=LEAN.read_text(); clean=re.sub(r'/-.*?-/', '', src, flags=re.S); clean=re.sub(r'--[^\n]*','',clean)
         for tok in ['sorry','admit','native_decide','unsafe','axiom']:
             if re.search(r'\b'+tok+r'\b',clean): errs.append('forbidden:'+tok)
-        for thm in ['crash_fair_continuation_exists','crash_stabilization_to_reachable_cut_union','crash_survivor_eventual_certification_characterization','crash_survivors_essential_iff_source_scc','crash_any_timing_universal_iff_timezero_source_scc','crash_universal_all_permitted_iff_initial_source_scc','crash_transfer_accounting']:
+        for thm in ['crash_fair_continuation_exists','crash_stabilization_to_reachable_cut_union','crash_survivor_eventual_certification_characterization','crash_survivors_essential_iff_source_scc','crash_any_timing_universal_iff_timezero_source_scc','crash_universal_all_permitted_iff_initial_source_scc','crash_transfer_accounting','S0Evidence_reachableEvidence_iff_essential','crash_universal_S0_certification_characterization','no_crash_universal_S0_certification_characterization']:
             if thm not in src: errs.append('lean_missing_thm:'+thm)
         rb=subprocess.run(['lake','env','lean',str(LEAN)],cwd=str(ROOT/'proofs/lean_mathlib'),capture_output=True,text=True)
         out=rb.stdout+rb.stderr
@@ -77,7 +77,7 @@ sys.exit(0 if res.get('overall') == 'PASS' else 1)
     rows=list(csv.DictReader((NOTES/'claims.tsv').open(encoding='utf-8'),delimiter='\t'))
     if len(rows)!=10 or [r['id'] for r in rows]!=[f'NSTC10-{i:02d}' for i in range(1,11)]: errs.append('claims_meta')
     if any(r.get('owner')!='stage10-observers' or r.get('stage')!='10' for r in rows): errs.append('claims_rows')
-    for r in ['manuscript_necessary_spacetime.md','notes/nstc_inaugural/ROSTER.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/STATUS.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/ASSUMPTIONS.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/report.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/theorem_map.tsv','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/discoveries.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/audit/stage9_audit_corrections.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/audit/adversarial_review_stage10.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/audit/rework_after_review_stage10.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/audit/adversarial_review_stage10_final.md','.pi/dialectic/runs/d-20261227T173941-42f8ce25/discoveries/stage-10.md']:
+    for r in ['manuscript_necessary_spacetime.md','notes/nstc_inaugural/ROSTER.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/STATUS.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/ASSUMPTIONS.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/report.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/theorem_map.tsv','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/discoveries.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/audit/stage9_audit_corrections.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/audit/adversarial_review_stage10.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/audit/rework_after_review_stage10.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/audit/adversarial_review_stage10_final.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/audit/rework_after_auditor_rejection.md','.pi/dialectic/runs/d-20261227T173941-42f8ce25/discoveries/stage-10.md']:
         if not (ROOT/r).exists(): errs.append('missing:'+r)
     for disc in [ROOT/'notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/discoveries.md',ROOT/'.pi/dialectic/runs/d-20261227T173941-42f8ce25/discoveries/stage-10.md']:
         if disc.exists():

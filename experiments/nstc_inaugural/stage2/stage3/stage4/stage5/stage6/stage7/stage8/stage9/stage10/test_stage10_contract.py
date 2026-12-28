@@ -12,11 +12,12 @@ def test_stage10_results_and_verifier():
     assert s['some_survivors_certified_total']==1519104 and s['universal_assignments']==8846
     assert s['precrash_distinct_graph_states']=={'empty_single_producer':512,'empty_all_two_producers':4096}
     assert s['precrash_instances_state_crash']=={'empty_single_producer':2832,'empty_all_two_producers':43410}
+    assert s['stabilization_mismatches']==s['precrash_stabilization_mismatches']==0
     assert s['precrash_mismatches']==s['precrash_universal_vs_timezero_mismatches']==s['precrash_cost_mismatches']==s['precrash_safety_mismatches']==s['precrash_agreement_mismatches']==s['precrash_characterization_mismatches']==s['precrash_stabilization_mismatches']==0
     assert len(r['per_graph'])==64 and len(r['per_execution'])==4
     ok,info=verifier.verify_package(r); assert ok,info
 def test_stage10_tamper_and_metadata():
-    r=_r(); t=verifier.verify_tamper_set(r); assert t['count']==32 and t['all_rejected']
+    r=_r(); t=verifier.verify_tamper_set(r); assert t['count']==33 and t['all_rejected']
     for k in ['crash_before_onward_delivery','crash_after_onward_delivery','crash_timezero_observer1']: assert k in r['witnesses']
 def test_stage10_scope_and_audit_corrections():
     p=Path('notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10')

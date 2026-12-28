@@ -32,6 +32,15 @@ def scc_source_active(mask, active_bits):
             if (mask>>i)&1 and ((active_bits>>u)&1) and ((active_bits>>v)&1) and not ((C>>u)&1) and ((C>>v)&1): inc=True
         if not inc: src.append(C)
     return comps,src
+def _fair_closure_mask(mask, start_mask):
+    """Explicit atomic fair continuation simulation on induced graph mask: repeated edge scan until fixpoint."""
+    holders=start_mask
+    while True:
+        changed=False
+        for i,(u,v) in enumerate(EDGE_PAIRS):
+            if (mask>>i)&1 and ((holders>>u)&1) and not ((holders>>v)&1):
+                holders |= 1<<v; changed=True
+        if not changed: return holders
 def _transfer_count_bits(ex,init_masks,final_masks):
     t=0; b=0
     for i,(a,c) in enumerate(zip(init_masks,final_masks)):
@@ -69,6 +78,7 @@ def build_results():
             active=7 & ~(1<<f); im=induced_mask(gm,f); ir=[local_reach(im,s)&active for s in range(3)]
             comps,src=scc_source_active(im,active)
             del_data.append((active,im,ir,comps,src))
+        del_sim=[[_fair_closure_mask(del_data[f][1], msk & del_data[f][0]) for msk in range(8)] for f in range(3)]
         pg={'graph_mask':gm,'edges':[list(e) for e in graph_edges(gm)],'assignments':0,'failed':{}}
         for f in range(3):
             pg['failed'][str(f)]={k:0 for k in ['assignments','all_survivors_certified','some_survivors_certified','none_survivors_certified','source_condition_assignments','source_condition_mismatches','safety_mismatches','agreement_mismatches','characterization_mismatches','stabilization_mismatches','suffix_transfers','suffix_bits']}
@@ -122,10 +132,11 @@ def build_results():
                 for f in range(3):
                     active,im,ir,comps,src=del_data[f]
                     cut=[msk & active for msk in ass]
-                    fb=del_final[f]
-                    fev=[0,0,0]; source_ok=True; sft=0; sfb=0
+                    fb=del_final[f]; sf=del_sim[f]
+                    fev=[0,0,0]; source_ok=True; sft=0; sfb=0; stab=0
                     for i,(msk,imsk) in enumerate(zip(ass,cut)):
-                        fm=fb[msk]  # uses cut internally
+                        fm=sf[msk]
+                        if fm != fb[msk]: stab=1
                         b=1<<i
                         if fm&1: fev[0]|=b
                         if fm&2: fev[1]|=b
@@ -141,9 +152,9 @@ def build_results():
                     outs=[(ex['out_table'][fev[v]],ex['cap_table'][fev[v]]) for v in surv if stop[fev[v]]]
                     agree=int(len(set(map(str,outs)))>1)
                     charfail=int(any(not char[fev[v]] for v in surv))
-                    scfail=int(all_surv!=source_ok); stab=0
+                    scfail=int(all_surv!=source_ok)
                     total_cases+=1; time_zero_cases+=1
-                    total_mismatch+=scfail+unsafe+agree+charfail
+                    total_mismatch+=scfail+unsafe+agree+charfail+stab
                     if not all_surv: universal=False
                     if not source_ok: conjecture=False
                     for target in (pg['failed'][str(f)],pe['failed_%d'%f]):
@@ -157,13 +168,14 @@ def build_results():
     # Pre-crash reachable state enumeration for empty_single and empty_all_two
     pre_crash={}
     for ei in (0,1):
-        ex=exs[ei]; gm_counts=[]; total_distinct=0; total_inst_state_crash=0; mismatches=0; universal_mismatch=0; cost_mismatch=0; safety_mis=0; agree_mis=0; char_mis=0; pre_t_sum=0; suf_t_sum=0; tot_t_sum=0; tot_b_sum=0
+        ex=exs[ei]; gm_counts=[]; total_distinct=0; total_inst_state_crash=0; mismatches=0; universal_mismatch=0; cost_mismatch=0; safety_mis=0; agree_mis=0; char_mis=0; stab_mis=0; pre_t_sum=0; suf_t_sum=0; tot_t_sum=0; tot_b_sum=0
         for gm in range(64):
             lr=[local_reach(gm,s) for s in range(3)]
             del_data=[]
             for f in range(3):
                 active=7&~(1<<f); im=induced_mask(gm,f); ir=[local_reach(im,s)&active for s in range(3)]
                 comps,src=scc_source_active(im,active); del_data.append((active,im,ir,src))
+            del_sim=[[_fair_closure_mask(del_data[f][1], msk & del_data[f][0]) for msk in range(8)] for f in range(3)]
             union_states=set()
             # per initial assignment BFS and all crash states
             per_assign_universal=0
@@ -173,13 +185,15 @@ def build_results():
                 all_states_cert=True; timezero_cond=True
                 for st in states:
                     for f in range(3):
-                        active,im,ir,src=del_data[f]
+                        active,im,ir,src=del_data[f]; sf=del_sim[f]
                         cut=[mask&active for mask in st]
-                        fev=[0,0,0]; source_ok=True; suffix_t=0; suffix_b=0
+                        fev=[0,0,0]; source_ok=True; suffix_t=0; suffix_b=0; stab_st=0
                         for i,mk in enumerate(st):
-                            init_surv=cut[i]; fm=0
+                            init_surv=cut[i]; fm_reach=0
                             for h in range(3):
-                                if (init_surv>>h)&1: fm|=ir[h]
+                                if (init_surv>>h)&1: fm_reach|=ir[h]
+                            fm=sf[mk]
+                            if fm != fm_reach: stab_st=1
                             b=1<<i
                             if fm&1: fev[0]|=b
                             if fm&2: fev[1]|=b
@@ -194,7 +208,7 @@ def build_results():
                         outs=[(ex['out_table'][fev[v]],ex['cap_table'][fev[v]]) for v in surv if ex['stop_table'][fev[v]]]
                         agree=int(len(set(map(str,outs)))>1)
                         charf=int(any(not ex['char_table'][fev[v]] for v in surv))
-                        safety_mis+=unsafe; agree_mis+=agree; char_mis+=charf
+                        safety_mis+=unsafe; agree_mis+=agree; char_mis+=charf; stab_mis+=stab_st
                         # prefix transfers between initial assignment and st; suffix; total
                         pref_t=sum(bin(st[i]).count('1')-bin(ass[i]).count('1') for i in range(ex['message_count']))
                         pref_b=sum((bin(st[i]).count('1')-bin(ass[i]).count('1'))*ex['msg_transfer_bits'][i] for i in range(ex['message_count']))
@@ -214,7 +228,7 @@ def build_results():
                         if not (pref_t==pref_growth and suffix_t==suf_growth and total_t==pref_t+suffix_t and total_b==pref_b+suffix_b and pref_b==pref_bits and suffix_b==suf_bits):
                             cost_mismatch+=1
                         pre_t_sum+=pref_t; suf_t_sum+=suffix_t; tot_t_sum+=total_t; tot_b_sum+=total_b
-                        mismatches+=scfail+unsafe+agree+charf+int(total_t < 0)
+                        mismatches+=scfail+unsafe+agree+charf+stab_st+int(total_t < 0)
                         total_inst_state_crash+=1
                         if not all_surv: all_states_cert=False
                         if (st==tuple(ass)) and (not source_ok): timezero_cond=False
@@ -222,7 +236,7 @@ def build_results():
                 per_assign_universal+=int(all_states_cert)
             total_distinct+=len(union_states)
             gm_counts.append({'graph_mask':gm,'distinct_reachable_states':len(union_states),'states':[list(s) for s in sorted(union_states)],'per_assign_universal_certified_assignments':per_assign_universal})
-        pre_crash[ex['name']]={'execution':ex['name'],'graphs':64,'total_distinct_graph_states':total_distinct,'total_instances_state_crash':total_inst_state_crash,'mismatches':mismatches,'universal_vs_timezero_mismatches':universal_mismatch,'cost_mismatches':cost_mismatch,'safety_mismatches':safety_mis,'agreement_mismatches':agree_mis,'characterization_mismatches':char_mis,'stabilization_mismatches':0,'prefix_transfers_total':pre_t_sum,'suffix_transfers_total':suf_t_sum,'total_transfers_total':tot_t_sum,'total_bits_total':tot_b_sum,'per_graph':gm_counts}
+        pre_crash[ex['name']]={'execution':ex['name'],'graphs':64,'total_distinct_graph_states':total_distinct,'total_instances_state_crash':total_inst_state_crash,'mismatches':mismatches,'universal_vs_timezero_mismatches':universal_mismatch,'cost_mismatches':cost_mismatch,'safety_mismatches':safety_mis,'agreement_mismatches':agree_mis,'characterization_mismatches':char_mis,'stabilization_mismatches':stab_mis,'prefix_transfers_total':pre_t_sum,'suffix_transfers_total':suf_t_sum,'total_transfers_total':tot_t_sum,'total_bits_total':tot_b_sum,'per_graph':gm_counts}
     # witnesses contrast
     ex=exs[0]
     def witness_at(pre_masks, failed):

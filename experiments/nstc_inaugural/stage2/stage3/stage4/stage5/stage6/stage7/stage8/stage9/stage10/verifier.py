@@ -90,6 +90,19 @@ def _src_scc_active(mask,active):
             if (mask>>i)&1 and ((active>>u)&1) and ((active>>v)&1) and not ((C>>u)&1) and ((C>>v)&1): inc=True
         if not inc: src.append(C)
     return comps,src
+def _sim_closure(mask, holders):
+    h=holders
+    while True:
+        changed=False
+        for u,v in _edges(mask):
+            if (h>>u)&1 and not ((h>>v)&1):
+                h|=1<<v; changed=True
+        if not changed: return h
+def _floyd_closure(fl, cut):
+    fm=0
+    for h in range(3):
+        if (cut>>h)&1: fm|=fl[h]
+    return fm
 def _pre_states(ex,gm,ass):
     edges=_edges(gm); m=ex['m']; seen={tuple(ass):0}; q=deque([tuple(ass)])
     while q:
@@ -122,6 +135,11 @@ def independent_reference(pkg):
         deld=[]
         for f in range(3):
             active=7&~(1<<f); im=_indmask(gm,f); ir=[_wl(im,s)&active for s in range(3)]; comps,src=_src_scc_active(im,active); deld.append((active,ir,src))
+        del_sim=[]; del_exp=[]
+        for f in range(3):
+            active=deld[f][0]; im=_indmask(gm,f); fl=_floyd(im)
+            del_sim.append([_sim_closure(im, msk & active) for msk in range(8)])
+            del_exp.append([_floyd_closure(fl, msk & active) for msk in range(8)])
         pg={'graph_mask':gm,'edges':[list(e) for e in _edges(gm)],'failed':{str(f):{k:0 for k in ['assignments','all_survivors_certified','some_survivors_certified','none_survivors_certified','source_condition_assignments','source_condition_mismatches','safety_mismatches','agreement_mismatches','characterization_mismatches','stabilization_mismatches','suffix_transfers','suffix_bits']} for f in range(3)}}
         for k in flds: pg[k]=0
         for ei,ex in enumerate(tabs):
@@ -162,9 +180,11 @@ def independent_reference(pkg):
                     target['all_certified']+=allc; target['some_certified']+=some; target['none_certified']+=int(not some)
                 univ=bool(allc); conj=bool(nc)
                 for f in range(3):
-                    active,ir,src=deld[f]; fb=fb_all[f]; fev=[0,0,0]; sc=True; sft=0; sfb=0
+                    active,ir,src=deld[f]; fb=fb_all[f]; sf=del_sim[f]; ef=del_exp[f]; fev=[0,0,0]; sc=True; sft=0; sfb=0; stab=0
                     for i,msk in enumerate(ass):
-                        cut=msk&active; fm=fb[msk]; b=1<<i
+                        cut=msk&active; fm=sf[msk]
+                        if fm != ef[msk] or fb[msk] != ef[msk]: stab=1
+                        b=1<<i
                         if fm&1: fev[0]|=b
                         if fm&2: fev[1]|=b
                         if fm&4: fev[2]|=b
@@ -175,33 +195,37 @@ def independent_reference(pkg):
                     surv=[v for v in range(3) if v!=f]; certs=[stop[fev[v]] for v in surv]; alls=all(certs); somes=any(certs)
                     unsafe=int(any(stop[fev[v]] and not outok[fev[v]] for v in surv)); outs=[(ex['out'][fev[v]],ex['cap_tab'][fev[v]]) for v in surv if stop[fev[v]]]
                     agr=int(len(set(map(str,outs)))>1); chf=int(any(not ch[fev[v]] for v in surv)); scf=int(alls!=sc)
-                    timezero+=1; tm+=scf+unsafe+agr+chf
+                    timezero+=1; tm+=scf+unsafe+agr+chf+stab
                     if not alls: univ=False
                     if not sc: conj=False
                     for target in (pg['failed'][str(f)],pe['failed_%d'%f]):
-                        target['assignments']+=1; target['all_survivors_certified']+=int(alls); target['some_survivors_certified']+=int(somes); target['none_survivors_certified']+=int(not somes); target['source_condition_assignments']+=int(sc); target['source_condition_mismatches']+=scf; target['safety_mismatches']+=unsafe; target['agreement_mismatches']+=agr; target['characterization_mismatches']+=chf; target['stabilization_mismatches']+=0; target['suffix_transfers']+=sft; target['suffix_bits']+=sfb
+                        target['assignments']+=1; target['all_survivors_certified']+=int(alls); target['some_survivors_certified']+=int(somes); target['none_survivors_certified']+=int(not somes); target['source_condition_assignments']+=int(sc); target['source_condition_mismatches']+=scf; target['safety_mismatches']+=unsafe; target['agreement_mismatches']+=agr; target['characterization_mismatches']+=chf; target['stabilization_mismatches']+=stab; target['suffix_transfers']+=sft; target['suffix_bits']+=sfb
                 if univ: univ_count+=1
                 if univ != conj: univ_mis+=1
         per_graph.append(pg)
     # precrash states independent
     pre={}
     for ei in (0,1):
-        ex=tabs[ei]; tot_dist=tot_inst=mis=cost_mis=uni_mis=0; safety_mis=agree_mis=char_mis=0; pre_t=suf_t=tot_t=tot_b=0; gm_rows=[]
+        ex=tabs[ei]; tot_dist=tot_inst=mis=cost_mis=uni_mis=0; safety_mis=agree_mis=char_mis=stab_mis=0; pre_t=suf_t=tot_t=tot_b=0; gm_rows=[]
         for gm in range(64):
             lr=[_wl(gm,s) for s in range(3)]
             deld=[]
             for f in range(3):
                 active=7&~(1<<f); im=_indmask(gm,f); ir=[_wl(im,s)&active for s in range(3)]; src=_src_scc_active(im,active)[1]; deld.append((active,ir,src))
+            del_sim=[]; del_exp=[]
+            for f in range(3):
+                active=deld[f][0]; im=_indmask(gm,f); fl=_floyd(im)
+                del_sim.append([_sim_closure(im, msk & active) for msk in range(8)])
+                del_exp.append([_floyd_closure(fl, msk & active) for msk in range(8)])
             union=set(); uni_assign=0
             for ass in ex['assignments']:
                 states=_pre_states(ex,gm,ass); union|=set(states); all_cert=True; tz=True
                 for st,dist in states.items():
                     for f in range(3):
-                        active,ir,src=deld[f]; cut=[mk&active for mk in st]; fev=[0,0,0]; sc=True; sfx_t=sfx_b=0; final=[]
+                        active,ir,src=deld[f]; cut=[mk&active for mk in st]; sf=del_sim[f]; ef=del_exp[f]; fev=[0,0,0]; sc=True; sfx_t=sfx_b=0; final=[]; stab_st=0
                         for i,mk in enumerate(cut):
-                            fm=0
-                            for h in range(3):
-                                if (mk>>h)&1: fm|=ir[h]
+                            fm=sf[st[i]]
+                            if fm != ef[st[i]]: stab_st=1
                             final.append(fm); b=1<<i
                             if fm&1: fev[0]|=b
                             if fm&2: fev[1]|=b
@@ -210,7 +234,7 @@ def independent_reference(pkg):
                             if (ex['ess']>>i)&1:
                                 for C in src:
                                     if (mk&C)==0: sc=False
-                        surv=[v for v in range(3) if v!=f]; certs=[ex['stop'][fev[v]] for v in surv]; alls=all(certs); scf=int(alls!=sc); unsafe=int(any(ex['stop'][fev[v]] and not ex['outok'][fev[v]] for v in surv)); outs=[(ex['out'][fev[v]],ex['cap_tab'][fev[v]]) for v in surv if ex['stop'][fev[v]]]; agree=int(len(set(map(str,outs)))>1); charf=int(any(not ex['char'][fev[v]] for v in surv)); safety_mis+=unsafe; agree_mis+=agree; char_mis+=charf; mis+=scf+unsafe+agree+charf
+                        surv=[v for v in range(3) if v!=f]; certs=[ex['stop'][fev[v]] for v in surv]; alls=all(certs); scf=int(alls!=sc); unsafe=int(any(ex['stop'][fev[v]] and not ex['outok'][fev[v]] for v in surv)); outs=[(ex['out'][fev[v]],ex['cap_tab'][fev[v]]) for v in surv if ex['stop'][fev[v]]]; agree=int(len(set(map(str,outs)))>1); charf=int(any(not ex['char'][fev[v]] for v in surv)); safety_mis+=unsafe; agree_mis+=agree; char_mis+=charf; stab_mis+=stab_st; mis+=scf+unsafe+agree+charf+stab_st
                         pre_ti=sum(bin(st[i]).count('1')-bin(ass[i]).count('1') for i in range(ex['m'])); suf_ti=sum(bin(final[i]).count('1')-bin(cut[i]).count('1') for i in range(ex['m']))
                         pre_bi=sum((bin(st[i]).count('1')-bin(ass[i]).count('1'))*ex['weights'][i] for i in range(ex['m'])); suf_bi=sum((bin(final[i]).count('1')-bin(cut[i]).count('1'))*ex['weights'][i] for i in range(ex['m']))
                         # BFS shortest prefix transfer distance equals card-growth identity; suffix identity and additive total formula independently checked
@@ -223,7 +247,7 @@ def independent_reference(pkg):
                 if all_cert!=tz: uni_mis+=1
                 uni_assign+=int(all_cert)
             tot_dist+=len(union); gm_rows.append({'graph_mask':gm,'distinct_reachable_states':len(union),'states':[list(s) for s in sorted(union)],'per_assign_universal_certified_assignments':uni_assign})
-        pre[ex['name']]={'execution':ex['name'],'graphs':64,'total_distinct_graph_states':tot_dist,'total_instances_state_crash':tot_inst,'mismatches':mis,'universal_vs_timezero_mismatches':uni_mis,'cost_mismatches':cost_mis,'safety_mismatches':safety_mis,'agreement_mismatches':agree_mis,'characterization_mismatches':char_mis,'stabilization_mismatches':0,'prefix_transfers_total':pre_t,'suffix_transfers_total':suf_t,'total_transfers_total':tot_t,'total_bits_total':tot_b,'per_graph':gm_rows}
+        pre[ex['name']]={'execution':ex['name'],'graphs':64,'total_distinct_graph_states':tot_dist,'total_instances_state_crash':tot_inst,'mismatches':mis,'universal_vs_timezero_mismatches':uni_mis,'cost_mismatches':cost_mis,'safety_mismatches':safety_mis,'agreement_mismatches':agree_mis,'characterization_mismatches':char_mis,'stabilization_mismatches':stab_mis,'prefix_transfers_total':pre_t,'suffix_transfers_total':suf_t,'total_transfers_total':tot_t,'total_bits_total':tot_b,'per_graph':gm_rows}
     summary={'execution_count':4,'graph_count':64,'expected_timezero_cases':64*sum(8**t['m'] for t in tabs)*3,'no_crash_cases':no_cases,'no_crash_all_certified':no_all,'no_crash_some_certified':no_some,'no_crash_certified_observers':no_obs,'no_crash_transfers':no_trans,'no_crash_bits':no_bits,'timezero_cases':timezero,'all_survivors_certified_total':sum(g['failed'][str(f)]['all_survivors_certified'] for g in per_graph for f in range(3)),'some_survivors_certified_total':sum(g['failed'][str(f)]['some_survivors_certified'] for g in per_graph for f in range(3)),'source_condition_assignments_total':sum(g['failed'][str(f)]['source_condition_assignments'] for g in per_graph for f in range(3)),'source_condition_mismatches':sum(g['failed'][str(f)]['source_condition_mismatches'] for g in per_graph for f in range(3)),'safety_mismatches':sum(g['failed'][str(f)]['safety_mismatches'] for g in per_graph for f in range(3)),'agreement_mismatches':sum(g['failed'][str(f)]['agreement_mismatches'] for g in per_graph for f in range(3)),'characterization_mismatches':sum(g['failed'][str(f)]['characterization_mismatches'] for g in per_graph for f in range(3)),'stabilization_mismatches':sum(g['failed'][str(f)]['stabilization_mismatches'] for g in per_graph for f in range(3)),'suffix_transfers_total':sum(g['failed'][str(f)]['suffix_transfers'] for g in per_graph for f in range(3)),'suffix_bits_total':sum(g['failed'][str(f)]['suffix_bits'] for g in per_graph for f in range(3)),'universal_assignments':univ_count,'universal_conjecture_mismatches':univ_mis,'precrash_distinct_graph_states':{k:v['total_distinct_graph_states'] for k,v in pre.items()},'precrash_instances_state_crash':{k:v['total_instances_state_crash'] for k,v in pre.items()},'precrash_mismatches':sum(v['mismatches'] for v in pre.values()),'precrash_universal_vs_timezero_mismatches':sum(v['universal_vs_timezero_mismatches'] for v in pre.values()),'precrash_cost_mismatches':sum(v['cost_mismatches'] for v in pre.values()),'precrash_safety_mismatches':sum(v['safety_mismatches'] for v in pre.values()),'precrash_agreement_mismatches':sum(v['agreement_mismatches'] for v in pre.values()),'precrash_characterization_mismatches':sum(v['characterization_mismatches'] for v in pre.values()),'precrash_stabilization_mismatches':sum(v['stabilization_mismatches'] for v in pre.values()),'precrash_prefix_transfers_total':sum(v['prefix_transfers_total'] for v in pre.values()),'precrash_suffix_transfers_total':sum(v['suffix_transfers_total'] for v in pre.values()),'precrash_total_transfers_total':sum(v['total_transfers_total'] for v in pre.values()),'precrash_total_bits_total':sum(v['total_bits_total'] for v in pre.values()),'total_mismatches':tm+univ_mis+sum(v['mismatches']+v['universal_vs_timezero_mismatches']+v['cost_mismatches'] for v in pre.values())}
     res={'tabs':tabs,'pins':pins,'per_graph':per_graph,'per_exec':per_exec,'pre':pre,'summary':summary}
     _REF_CACHE[key]=res; return res
@@ -308,6 +332,7 @@ def verify_tamper_set(pkg):
     add('summary_all_surv',lambda p:p['summary'].__setitem__('all_survivors_certified_total',0))
     add('summary_univ',lambda p:p['summary'].__setitem__('universal_assignments',0))
     add('summary_costs',lambda p:p['summary'].__setitem__('suffix_bits_total',0))
+    add('summary_stabilization',lambda p:p['summary'].__setitem__('stabilization_mismatches',1))
     add('graph_assign',lambda p:pg(0)(p).__setitem__('assignments',0))
     add('graph_failed',lambda p:pg(5)(p)['failed']['0'].__setitem__('all_survivors_certified',pg(5)(p)['failed']['0']['all_survivors_certified']+1))
     add('exec_failed',lambda p:pe(2)(p)['failed_1'].__setitem__('suffix_transfers',pe(2)(p)['failed_1']['suffix_transfers']+1))

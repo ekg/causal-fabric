@@ -1108,6 +1108,258 @@ theorem crash_universal_all_permitted_iff_initial_source_scc
     exact (crash_any_timing_universal_iff_timezero_source_scc G s0 f Essential
       (hsurvAll f)).mpr (hall f) cut hsub
 
+
+/-! ## Formal essential-message identification and universal S0 certification composition -/
+
+/-- A message is required by S0 evidence when it is a roster closure report or a true maximal
+record (exact past relation on S). The essential set below intersects this predicate with the
+finite message universe U. -/
+def requiredSigMsg (roster : Finset Nat) (reportFinal : Nat → Option Nat)
+    (S : Finset Nat) (R : Nat → Nat → Prop) [DecidableRel R] : SigMsg → Prop
+  | SigMsg.closure p f => p ∈ roster ∧ f = reportFinal p
+  | SigMsg.record o past => o ∈ maximalElements S R ∧ ∀ x ∈ S, x ∈ past ↔ R x o
+
+noncomputable def essentialMessages (U : Finset SigMsg) (roster : Finset Nat)
+    (reportFinal : Nat → Option Nat) (S : Finset Nat) (R : Nat → Nat → Prop)
+    [DecidableRel R] : Finset SigMsg := by
+  classical
+  exact U.filter (fun m => requiredSigMsg roster reportFinal S R m)
+
+lemma mem_essentialMessages {U : Finset SigMsg} {roster : Finset Nat}
+    {reportFinal : Nat → Option Nat} {S : Finset Nat} {R : Nat → Nat → Prop}
+    [DecidableRel R] {m : SigMsg} :
+    m ∈ essentialMessages U roster reportFinal S R ↔
+      m ∈ U ∧ requiredSigMsg roster reportFinal S R m := by
+  classical
+  simp [essentialMessages]
+
+/-- For a concrete reachable evidence, S0 certification is equivalent to coverage of every
+essential message (roster report or true maximal record) by a survivor-reachable holder. -/
+lemma S0Evidence_reachableEvidence_iff_essential
+    {Obs : Type*} [Fintype Obs] [DecidableEq Obs]
+    (G : Graph Obs) (cut : State Obs SigMsg) (U : Finset SigMsg)
+    (roster : Finset Nat) (reportFinal : Nat → Option Nat) (S : Finset Nat)
+    (R : Nat → Nat → Prop) [DecidableRel R]
+    (hRsubU : ∀ o past, SigMsg.record o past ∈ U →
+      o ∈ S ∧ ∀ x ∈ S, x ∈ past ↔ R x o)
+    (hPastSubU : ∀ o past, SigMsg.record o past ∈ U → past ⊆ S)
+    (hFinalSubU : ∀ p ∈ roster, ∀ fval, SigMsg.closure p (some fval) ∈ U → fval ∈ S)
+    (hFinalChain : ∀ x ∈ S, ∃ p ∈ roster, ∃ fval, reportFinal p = some fval ∧ (x = fval ∨ R x fval))
+    (htrans : ∀ a b c, R a b → R b c → R a c) (hirr : ∀ x, ¬ R x x)
+    (hUclosure : ∀ p ∈ roster, SigMsg.closure p (reportFinal p) ∈ U)
+    (hUmax : ∀ o ∈ maximalElements S R,
+      ∃ past, SigMsg.record o past ∈ U ∧ ∀ x ∈ S, x ∈ past ↔ R x o)
+    (v : Obs) :
+    S0Evidence (reachableEvidence roster reportFinal G cut v U) ↔
+      ∀ m ∈ essentialMessages U roster reportFinal S R,
+        ∃ u, Reach G u v ∧ (u, m) ∈ cut := by
+  classical
+  have hRsub : ∀ o past,
+      (o, past) ∈ (reachableEvidence roster reportFinal G cut v U).deliveredRecords →
+      o ∈ S ∧ ∀ x ∈ S, x ∈ past ↔ R x o := by
+    intro o past hmem
+    have hrec : SigMsg.record o past ∈ reachableTarget G cut v U := by
+      simpa [reachableEvidence, evidenceOfHeld, mem_recordsOf] using hmem
+    exact hRsubU o past ((mem_reachableTarget G cut v U _).mp hrec).1
+  have hFinalSub : ∀ p ∈ roster, ∀ fval,
+      (p, some fval) ∈ (reachableEvidence roster reportFinal G cut v U).deliveredReports →
+      fval ∈ S := by
+    intro p hp fval hmem
+    have hrep : SigMsg.closure p (some fval) ∈ reachableTarget G cut v U := by
+      simpa [reachableEvidence, evidenceOfHeld, mem_reportsOf] using hmem
+    exact hFinalSubU p hp fval ((mem_reachableTarget G cut v U _).mp hrep).1
+  rw [S0Evidence_iff_reports_and_max_records
+    (reachableEvidence roster reportFinal G cut v U) S R hRsub hFinalSub hFinalChain htrans hirr]
+  constructor
+  · rintro ⟨hrep, hmaxdel⟩ m hm
+    rcases (mem_essentialMessages).mp hm with ⟨hmU, hreq⟩
+    cases m with
+    | record o past =>
+      -- true maximal record
+      rcases hreq with ⟨hmax, hpastRel⟩
+      rcases hmaxdel o hmax with ⟨past', hp'⟩
+      have hrec' : SigMsg.record o past' ∈ reachableTarget G cut v U := by
+        simpa [reachableEvidence, evidenceOfHeld, mem_recordsOf] using hp'
+      have hUrec' : SigMsg.record o past' ∈ U :=
+        ((mem_reachableTarget G cut v U _).mp hrec').1
+      have hrel' : ∀ x ∈ S, x ∈ past' ↔ R x o := (hRsubU o past' hUrec').2
+      have hsub' : past' ⊆ S := hPastSubU o past' hUrec'
+      have hsub : past ⊆ S := hPastSubU o past hmU
+      have heq : past' = past := by
+        ext x
+        by_cases hxS : x ∈ S
+        · rw [hrel' x hxS, hpastRel x hxS]
+        · have hx' : x ∉ past' := fun hx => hxS (hsub' hx)
+          have hx : x ∉ past := fun hx => hxS (hsub hx)
+          simp [hx', hx]
+      have htarget : SigMsg.record o past ∈ reachableTarget G cut v U := by
+        simpa [heq] using hrec'
+      exact ((mem_reachableTarget G cut v U _).mp htarget).2
+    | closure p fval =>
+      -- roster closure report
+      rcases hreq with ⟨hp, hf⟩
+      subst hf
+      have hclose := hrep p hp
+      have htarget : SigMsg.closure p (reportFinal p) ∈ reachableTarget G cut v U := by
+        simpa [reachableEvidence, evidenceOfHeld, mem_reportsOf] using hclose
+      exact ((mem_reachableTarget G cut v U _).mp htarget).2
+  · intro hcov
+    refine ⟨?_, ?_⟩
+    · intro p hp
+      have hpR : p ∈ roster := by simpa [reachableEvidence, evidenceOfHeld] using hp
+      have hm : SigMsg.closure p (reportFinal p) ∈ essentialMessages U roster reportFinal S R :=
+        (mem_essentialMessages).mpr ⟨hUclosure p hpR, by
+          change p ∈ roster ∧ reportFinal p = reportFinal p
+          exact ⟨hpR, rfl⟩⟩
+      rcases hcov _ hm with ⟨u, huR, huC⟩
+      have htarget : SigMsg.closure p (reportFinal p) ∈ reachableTarget G cut v U :=
+        (mem_reachableTarget G cut v U _).mpr ⟨hUclosure p hpR, ⟨u, huR, huC⟩⟩
+      simpa [reachableEvidence, evidenceOfHeld, mem_reportsOf] using htarget
+    · intro o hmax
+      rcases hUmax o hmax with ⟨past, hUrec, hrel⟩
+      have hm : SigMsg.record o past ∈ essentialMessages U roster reportFinal S R :=
+        (mem_essentialMessages).mpr ⟨hUrec, by
+          change o ∈ maximalElements S R ∧ ∀ x ∈ S, x ∈ past ↔ R x o
+          exact ⟨hmax, hrel⟩⟩
+      rcases hcov _ hm with ⟨u, huR, huC⟩
+      have htarget : SigMsg.record o past ∈ reachableTarget G cut v U :=
+        (mem_reachableTarget G cut v U _).mpr ⟨hUrec, ⟨u, huR, huC⟩⟩
+      exact ⟨past, by simpa [reachableEvidence, evidenceOfHeld, mem_recordsOf] using htarget⟩
+
+/-- Universal S0 certification over every prefix-reachable crash timing on f (including time
+zero), every weak-fair continuation on the surviving induced graph, and every survivor. -/
+def UniversalCrashS0 {Obs : Type*} [Fintype Obs] [DecidableEq Obs]
+    (G : Graph Obs) (s0 : State Obs SigMsg) (f : Obs)
+    (U : Finset SigMsg) (roster : Finset Nat) (reportFinal : Nat → Option Nat)
+    (Essential : Finset SigMsg) : Prop :=
+  ∀ (pre : Nat → State Obs SigMsg) (T : Nat),
+    pre 0 = s0 →
+    (∀ n, Step G (pre n) (pre (n + 1))) →
+    ∀ (suffix : Nat → State Obs SigMsg),
+      suffix 0 = cutState (pre T) f →
+      (∀ n, Step (deleteGraph G f) (suffix n) (suffix (n + 1))) →
+      WeakFair (deleteGraph G f) suffix →
+      ∀ v, v ≠ f → ∃ K, ∀ n ≥ K,
+        S0Evidence (evidenceAt roster reportFinal suffix n v)
+
+/-- Universal crash S0 certification characterization with actual prefix runs, cut states,
+fair continuations and concrete S0 evidence; essential messages are exactly roster closure
+reports plus true maximal records in U. -/
+theorem crash_universal_S0_certification_characterization
+    {Obs : Type*} [Fintype Obs] [DecidableEq Obs]
+    (G : Graph Obs) (s0 : State Obs SigMsg) (f : Obs)
+    (U : Finset SigMsg) (hs0 : stateBound U s0)
+    (roster : Finset Nat) (reportFinal : Nat → Option Nat)
+    (S : Finset Nat) (R : Nat → Nat → Prop) [DecidableRel R]
+    (hRsubU : ∀ o past, SigMsg.record o past ∈ U →
+      o ∈ S ∧ ∀ x ∈ S, x ∈ past ↔ R x o)
+    (hPastSubU : ∀ o past, SigMsg.record o past ∈ U → past ⊆ S)
+    (hFinalSubU : ∀ p ∈ roster, ∀ fval, SigMsg.closure p (some fval) ∈ U → fval ∈ S)
+    (hFinalChain : ∀ x ∈ S, ∃ p ∈ roster, ∃ fval, reportFinal p = some fval ∧ (x = fval ∨ R x fval))
+    (htrans : ∀ a b c, R a b → R b c → R a c) (hirr : ∀ x, ¬ R x x)
+    (hUclosure : ∀ p ∈ roster, SigMsg.closure p (reportFinal p) ∈ U)
+    (hUmax : ∀ o ∈ maximalElements S R,
+      ∃ past, SigMsg.record o past ∈ U ∧ ∀ x ∈ S, x ∈ past ↔ R x o)
+    (hsurv : ∃ v : Obs, v ≠ f) :
+    UniversalCrashS0 G s0 f U roster reportFinal (essentialMessages U roster reportFinal S R) ↔
+      ActiveSourceCoverage G f (cutState s0 f) (essentialMessages U roster reportFinal S R) := by
+  classical
+  let E := essentialMessages U roster reportFinal S R
+  constructor
+  · intro huniv
+    have hcover : ∀ v, v ≠ f → ∀ m ∈ E,
+        ∃ u, Reach (deleteGraph G f) u v ∧ (u, m) ∈ cutState s0 f := by
+      intro v hvf m hm
+      rcases crash_fair_continuation_exists G s0 f U hs0 with ⟨suffix, h0, hstep, hfair⟩
+      have hcert := huniv (fun _ => s0) 0 rfl (fun _ => Or.inl rfl) suffix h0 hstep hfair v hvf
+      rcases hcert with ⟨K, hK⟩
+      have hchar := crash_survivor_eventual_certification_characterization G s0 f U hs0
+        suffix h0 hstep hfair roster reportFinal S R hRsubU hFinalSubU hFinalChain htrans hirr v
+      have hS0R : S0Evidence (reachableEvidence roster reportFinal (deleteGraph G f)
+          (cutState s0 f) v U) := hchar.mp ⟨K, hK⟩
+      have hbridge := (S0Evidence_reachableEvidence_iff_essential (deleteGraph G f)
+        (cutState s0 f) U roster reportFinal S R hRsubU hPastSubU hFinalSubU hFinalChain
+        htrans hirr hUclosure hUmax v).mp hS0R
+      exact hbridge m hm
+    exact (crash_survivors_essential_iff_source_scc G f (cutState s0 f) E).mp hcover
+  · intro hsrc pre T hpre0 hpre suffix h0 hstep hfair v hvf
+    have hpreBound : ∀ n, stateBound U (pre n) := by
+      intro n; induction n with
+      | zero => rw [hpre0]; exact hs0
+      | succ n ih => exact bound_step ih (hpre n)
+    have hcutSub : cutState s0 f ⊆ cutState (pre T) f := by
+      have hmono : s0 ⊆ pre T := by
+        have h := run_mono hpre (Nat.zero_le T)
+        rwa [hpre0] at h
+      exact cutState_monotone hmono
+    have hsrcCut : ActiveSourceCoverage G f (cutState (pre T) f) E := by
+      intro C hC hne m hm
+      rcases hsrc C hC hne m hm with ⟨u, huC, hum⟩
+      exact ⟨u, huC, hcutSub hum⟩
+    have hcoverT : ∀ v, v ≠ f → ∀ m ∈ E,
+        ∃ u, Reach (deleteGraph G f) u v ∧ (u, m) ∈ cutState (pre T) f :=
+      (crash_survivors_essential_iff_source_scc G f (cutState (pre T) f) E).mpr hsrcCut
+    have hchar := crash_survivor_eventual_certification_characterization G (pre T) f U
+      (hpreBound T) suffix h0 hstep hfair roster reportFinal S R hRsubU hFinalSubU
+      hFinalChain htrans hirr v
+    have hS0R : S0Evidence (reachableEvidence roster reportFinal (deleteGraph G f)
+        (cutState (pre T) f) v U) :=
+      (S0Evidence_reachableEvidence_iff_essential (deleteGraph G f) (cutState (pre T) f)
+        U roster reportFinal S R hRsubU hPastSubU hFinalSubU hFinalChain htrans hirr
+        hUclosure hUmax v).mpr (hcoverT v hvf)
+    exact hchar.mpr hS0R
+
+/-- No-crash universal S0 certification across all weak-fair runs and all observers. -/
+def UniversalNoCrashS0 {Obs : Type*} [Fintype Obs] [DecidableEq Obs]
+    (G : Graph Obs) (s0 : State Obs SigMsg)
+    (U : Finset SigMsg) (roster : Finset Nat) (reportFinal : Nat → Option Nat)
+    (Essential : Finset SigMsg) : Prop :=
+  ∀ (run : Nat → State Obs SigMsg),
+    run 0 = s0 → (∀ n, Step G (run n) (run (n + 1))) → WeakFair G run →
+    ∀ v, ∃ T, ∀ n ≥ T, S0Evidence (evidenceAt roster reportFinal run n v)
+
+/-- No-crash universal S0 certification iff initial essential coverage in every source SCC. -/
+theorem no_crash_universal_S0_certification_characterization
+    {Obs : Type*} [Fintype Obs] [DecidableEq Obs]
+    (G : Graph Obs) (s0 : State Obs SigMsg) (U : Finset SigMsg) (hs0 : stateBound U s0)
+    (roster : Finset Nat) (reportFinal : Nat → Option Nat)
+    (S : Finset Nat) (R : Nat → Nat → Prop) [DecidableRel R]
+    (hRsubU : ∀ o past, SigMsg.record o past ∈ U →
+      o ∈ S ∧ ∀ x ∈ S, x ∈ past ↔ R x o)
+    (hPastSubU : ∀ o past, SigMsg.record o past ∈ U → past ⊆ S)
+    (hFinalSubU : ∀ p ∈ roster, ∀ fval, SigMsg.closure p (some fval) ∈ U → fval ∈ S)
+    (hFinalChain : ∀ x ∈ S, ∃ p ∈ roster, ∃ fval, reportFinal p = some fval ∧ (x = fval ∨ R x fval))
+    (htrans : ∀ a b c, R a b → R b c → R a c) (hirr : ∀ x, ¬ R x x)
+    (hUclosure : ∀ p ∈ roster, SigMsg.closure p (reportFinal p) ∈ U)
+    (hUmax : ∀ o ∈ maximalElements S R,
+      ∃ past, SigMsg.record o past ∈ U ∧ ∀ x ∈ S, x ∈ past ↔ R x o) :
+    UniversalNoCrashS0 G s0 U roster reportFinal (essentialMessages U roster reportFinal S R) ↔
+      SourceSCCCondition G s0 (essentialMessages U roster reportFinal S R) := by
+  classical
+  let E := essentialMessages U roster reportFinal S R
+  constructor
+  · intro huniv
+    rcases fair_run_exists G s0 U hs0 with ⟨run, h0, hstep, hfair⟩
+    have hcover : EssentialsCondition G s0 E := by
+      intro v m hm
+      have hrun := huniv run h0 hstep hfair v
+      have hchar := fair_run_reachable_union_certification_characterization G s0 run h0 hstep
+        hfair U hs0 roster reportFinal S R hRsubU hFinalSubU hFinalChain htrans hirr v
+      have hS0R : S0Evidence (reachableEvidence roster reportFinal G s0 v U) :=
+        hchar.mp hrun
+      exact ((S0Evidence_reachableEvidence_iff_essential G s0 U roster reportFinal S R
+        hRsubU hPastSubU hFinalSubU hFinalChain htrans hirr hUclosure hUmax v).mp hS0R) m hm
+    exact (everywhere_essential_iff_source_scc G s0 E).mp hcover
+  · intro hsrc run h0 hstep hfair v
+    have hcover : EssentialsCondition G s0 E :=
+      (everywhere_essential_iff_source_scc G s0 E).mpr hsrc
+    have hS0R : S0Evidence (reachableEvidence roster reportFinal G s0 v U) :=
+      (S0Evidence_reachableEvidence_iff_essential G s0 U roster reportFinal S R
+        hRsubU hPastSubU hFinalSubU hFinalChain htrans hirr hUclosure hUmax v).mpr
+        (fun m hm => hcover v m hm)
+    exact (fair_run_reachable_union_certification_characterization G s0 run h0 hstep hfair U hs0
+      roster reportFinal S R hRsubU hFinalSubU hFinalChain htrans hirr v).mpr hS0R
+
 end Stage10
 end NecessarySpacetime
 
@@ -1118,3 +1370,6 @@ end NecessarySpacetime
 #print axioms NecessarySpacetime.Stage10.crash_any_timing_universal_iff_timezero_source_scc
 #print axioms NecessarySpacetime.Stage10.crash_transfer_accounting
 #print axioms NecessarySpacetime.Stage10.crash_universal_all_permitted_iff_initial_source_scc
+#print axioms NecessarySpacetime.Stage10.S0Evidence_reachableEvidence_iff_essential
+#print axioms NecessarySpacetime.Stage10.crash_universal_S0_certification_characterization
+#print axioms NecessarySpacetime.Stage10.no_crash_universal_S0_certification_characterization

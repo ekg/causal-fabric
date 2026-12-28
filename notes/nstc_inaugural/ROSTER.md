@@ -112,3 +112,11 @@ Stage-3 lane is nested under the stage-2 allowed prefix to keep both earlier che
 | Two-observer exact lab | stage-7 synthesis | `experiments/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/{core.py,verifier.py,run_all.py,data/results.json,check_stage7.py,test_stage7_contract.py}` | completed: 10 regenerated inputs, 77,332 4^m assignments; 0 unsafe/agreement/characterization mismatches; diagonal 518/27/491 |
 | Stage-7 Lean | stage-7 formalization | `experiments/.../stage7/Stage7TwoObserver.lean` | completed: S0 iff true maxima, fair-forward iff, different-prefix agreement; rc0 standard axioms |
 | Stage-7 erratum/scope | stage-7 synthesis | `notes/.../stage7/{claims.tsv,ASSUMPTIONS.md,report.md,STATUS.md,theorem_map.tsv,audit/erratum_epoch_tag.md}`; manuscript Stage-7 addendum | completed; epoch-tag cost erratum and open scopes recorded |
+
+## Stage 8 — static observer graphs, weak fairness, source SCCs
+
+| Lane | Model / team | Deliverable | Status |
+|---|---|---|---|
+| Observer-graph exact lab | stage-8 synthesis | `experiments/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/{core.py,verifier.py,run_all.py,data/results.json,check_stage8.py,test_stage8_contract.py}` | completed: 64 graphs/4,949,248 cases, zero mismatches; Stage7 77,332 reproduction; witnesses/25 mutations |
+| Stage-8 Lean graph/fairness/SCC | stage-8 formalization | `experiments/.../stage8/Stage8ObserverGraphs.lean` | completed: fair_run_exists, stabilization, Stage7 composition, source-SCC iff; rc0 standard axioms |
+| Stage-8 evidence/scope | stage-8 synthesis | `notes/.../stage8/{claims.tsv,ASSUMPTIONS.md,report.md,STATUS.md,theorem_map.tsv}`; manuscript Stage-8 addendum | completed; static connectivity separated from churn/crash/unmodelled failures |

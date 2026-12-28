@@ -125,6 +125,15 @@ Stage-3 lane is nested under the stage-2 allowed prefix to keep both earlier che
 
 | Lane | Model / team | Deliverable | Status |
 |---|---|---|---|
-| Replicated observer-graph lab | stage-9 synthesis | `experiments/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/{core.py,verifier.py,run_all.py,data/results.json,check_stage9.py,test_stage9_contract.py}` | completed: 2,363,904 replicated cases zero mismatches; transfers/bits exact; 22 mutations |
+| Replicated observer-graph lab | stage-9 synthesis | `experiments/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/{core.py,verifier.py,run_all.py,data/results.json,check_stage9.py,test_stage9_contract.py}` | completed: 2,363,904 replicated cases zero mismatches; transfers/bits exact; 23 mutations (Stage9 audit correction) |
 | Stage-9 transfer-cost Lean | stage-9 formalization | `experiments/.../stage9/Stage9ReplicationCosts.lean` | completed: nonstutter_step_card, transferCount_eq_card_difference/to_target; rc0 standard axioms |
 | Stage-9 scope/witnesses | stage-9 synthesis | `notes/.../stage9/{claims.tsv,ASSUMPTIONS.md,report.md,STATUS.md,theorem_map.tsv}`; manuscript Stage-9 addendum | completed; replicated witness, multi-source replication, crash_stops_relay; dynamic/fault/encoding scopes explicit |
+
+
+## Stage 10 — single permanent crash, induced survivor graph, continuation costs
+
+| Lane | Model / team | Deliverable | Status |
+|---|---|---|---|
+| Single-crash exact lab | stage-10 synthesis | `experiments/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/stage10/{core.py,verifier.py,run_all.py,data/results.json,check_stage10.py,test_stage10_contract.py}` | completed: no-crash reproduction + 7,091,712 time-zero deletion cases + pre-crash reachable states; zero mismatches |
+| Stage-10 crash Lean | stage-10 formalization | `experiments/.../stage10/Stage10CrashSurvivors.lean` | completed: fair continuation existence, cut stabilization, survivor certification characterization, source-SCC universal equivalence, prefix+suffix transfer accounting; rc0 standard axioms |
+| Stage-10 scope/audit | stage-10 synthesis | `notes/.../stage10/{claims.tsv,ASSUMPTIONS.md,report.md,STATUS.md,theorem_map.tsv,discoveries.md,audit/*}` | completed; Stage9 audit corrections recorded; recovery/churn/epoch/comm-fault/encoding/geometry open |

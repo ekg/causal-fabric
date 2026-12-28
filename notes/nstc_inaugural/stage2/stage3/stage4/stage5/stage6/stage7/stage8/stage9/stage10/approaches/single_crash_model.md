@@ -1,0 +1,5 @@
+# Approach: Single Permanent Crash with Fixed Epoch and Induced Survivor Fairness
+
+Model: trusted fixed epoch/roster/essential obligations; finite static directed graph; no crash or one permanent observer crash at time zero or after any finite prefix leaving >=1 survivor; survivors retain evidence; failed observer neither sends/receives; atomic deduplicating transfers; weak fairness on induced survivor graph G-f after crash. Prefix cut removes failed observer's holdings; survivor continuation starts from cut holdings on G-f. Universal quantification over crash identity, timing and fair continuation.
+
+Lean machinery reuses Stage-8 graph/reach/weak-fair stabilization/S0 source-SCC results and Stage-9 transfer-count principle, inlined/adapted with attribution in `Stage10CrashSurvivors.lean`. Python campaign enumerates all 64 graphs × four pinned Stage-9 executions × 8^m placements, time-zero deletions, and BFS pre-crash states for empty_single/empty_all_two. See core/verifier/results and manuscript Stage-10 addendum.

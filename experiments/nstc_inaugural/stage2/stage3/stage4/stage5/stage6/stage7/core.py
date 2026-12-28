@@ -106,19 +106,65 @@ def all_true_max_records_present(msgs, maxima):
 def characterize(msgs, roster, maxima):
     return s0_on_messages(msgs,roster)['stop'] == (all_reports_present(msgs,roster) and all_true_max_records_present(msgs,maxima))
 
+def simulate_forwarding(msgs, roster, codes, cache=None):
+    """Explicit fair forwarding process: deliver local evidence, certify if S0, keep forwarding
+    every missing message to the other observer until both hold deduplicated union U."""
+    if cache is None: cache={}
+    def dec(S):
+        key=tuple(sorted(S))
+        if key not in cache: cache[key]=s0_on_messages([msgs[i] for i in key],roster)
+        return cache[key]
+    A={i for i,c in enumerate(codes) if c in (1,3)}
+    B={i for i,c in enumerate(codes) if c in (2,3)}
+    phaseA=phaseB=None; outA=outB=None; steps=0; trace=[]
+    while True:
+        da=dec(A); db=dec(B)
+        if phaseA is None and da['stop']:
+            phaseA=steps; outA=(da['output_exact'],da['output_capped'])
+        if phaseB is None and db['stop']:
+            phaseB=steps; outB=(db['output_exact'],db['output_capped'])
+        if A==B:
+            break
+        diff=sorted(A^B); i=diff[0]
+        if i in A:
+            B.add(i); action='A_to_B'
+        else:
+            A.add(i); action='B_to_A'
+        steps+=1
+        trace.append({'step':steps,'action':action,'message_index':i,
+                      'message':msgs[i],'A_size':len(A),'B_size':len(B)})
+    U=A
+    du=dec(U)
+    return {'phase_A':phaseA,'phase_B':phaseB,'output_A':outA,'output_B':outB,
+            'steps':steps,'trace':trace,'union_size':len(U),'union_stop':du['stop'],
+            'union_exact':du['output_exact'],'union_capped':du['output_capped'],
+            'continued_after_local_cert':((phaseA is not None and phaseA<steps) or (phaseB is not None and phaseB<steps)),
+            'different_cert_phases':(phaseA!=phaseB),
+            'both_eventually_cert':(phaseA is not None and phaseB is not None)}
+
 def evaluate_execution(ex):
     msgs=ex['messages']; m=len(msgs); roster=ex['roster']; maxima=ex['reference_maximal_set']; ref_cap=ex['reference_capped']
+    _s0_cache={}
+    def dec_idx(S):
+        key=tuple(sorted(S))
+        if key not in _s0_cache: _s0_cache[key]=s0_on_messages([msgs[i] for i in key],roster)
+        return _s0_cache[key]
     counts={'total_assignments':4**m,'local_A_stops':0,'local_B_stops':0,'both_local_stops':0,'either_local_stops':0,
             'merged_stops':0,'no_merged_stop':0,'complementary_recovery':0,'merged_only':0,
-            'unsafe_certifications':0,'agreement_failures':0,'characterization_mismatches':0}
+            'unsafe_certifications':0,'agreement_failures':0,'characterization_mismatches':0,
+            'forwarding_steps_total':0,'forwarding_continued_after_local_cert':0,'forwarding_different_cert_phases':0,
+            'forwarding_both_eventually_cert':0,'forwarding_output_failures':0,'forwarding_agreement_failures':0,
+            'forwarding_union_mismatch':0}
     diagonal_total=0; diagonal_stops=0; diagonal_nostops=0
     witnesses={'complementary':None,'globally_missing_essential':None,'no_forward_progress':None,
                'certify_forward_after':None,'different_prefix_both_local':None}
+    best_missing=None; best_missing_score=-1
     for codes in product(range(4), repeat=m):  # 0 neither, 1 A only, 2 B only, 3 both
-        A=[msgs[i] for i,c in enumerate(codes) if c in (1,3)]
-        B=[msgs[i] for i,c in enumerate(codes) if c in (2,3)]
-        U=[msgs[i] for i,c in enumerate(codes) if c in (1,2,3)]
-        dA=s0_on_messages(A,roster); dB=s0_on_messages(B,roster); dU=s0_on_messages(U,roster)
+        IA={i for i,c in enumerate(codes) if c in (1,3)}
+        IB={i for i,c in enumerate(codes) if c in (2,3)}
+        IU={i for i,c in enumerate(codes) if c in (1,2,3)}
+        A=[msgs[i] for i in sorted(IA)]; B=[msgs[i] for i in sorted(IB)]; U=[msgs[i] for i in sorted(IU)]
+        dA=dec_idx(IA); dB=dec_idx(IB); dU=dec_idx(IU)
         # characterization on all three evidence sets
         for dataset in (A,B,U):
             if not characterize(dataset,roster,maxima): counts['characterization_mismatches']+=1
@@ -128,6 +174,16 @@ def evaluate_execution(ex):
                 if d['output_exact']!=maxima or d['output_capped']!=ref_cap: counts['unsafe_certifications']+=1
         outs=[(d['output_exact'],d['output_capped']) for d in (dA,dB,dU) if d['stop']]
         if len(set(map(str,outs)))>1: counts['agreement_failures']+=1
+        fw=simulate_forwarding(msgs,roster,codes,_s0_cache)
+        counts['forwarding_steps_total']+=fw['steps']
+        counts['forwarding_continued_after_local_cert']+=int(fw['continued_after_local_cert'])
+        counts['forwarding_different_cert_phases']+=int(fw['different_cert_phases'])
+        counts['forwarding_both_eventually_cert']+=int(fw['both_eventually_cert'])
+        if fw['phase_A'] is not None and fw['output_A']!=(maxima,ref_cap): counts['forwarding_output_failures']+=1
+        if fw['phase_B'] is not None and fw['output_B']!=(maxima,ref_cap): counts['forwarding_output_failures']+=1
+        if fw['phase_A'] is not None and fw['phase_B'] is not None and fw['output_A']!=fw['output_B']: counts['forwarding_agreement_failures']+=1
+        if fw['union_stop']!=su or fw['union_stop']!=sa if False else False: pass
+        if fw['union_size']!=len(IU) or fw['union_stop']!=dU['stop']: counts['forwarding_union_mismatch']+=1
         sa,sb,su=dA['stop'],dB['stop'],dU['stop']
         counts['local_A_stops']+=int(sa); counts['local_B_stops']+=int(sb); counts['both_local_stops']+=int(sa and sb)
         counts['either_local_stops']+=int(sa or sb); counts['merged_stops']+=int(su); counts['no_merged_stop']+=int(not su)
@@ -145,18 +201,23 @@ def evaluate_execution(ex):
                     'A_set':[msgs[i]['kind']+':'+str(msgs[i].get('origin') or msgs[i].get('producer')) for i,c in enumerate(codes) if c in (1,3)],
                     'B_set':[msgs[i]['kind']+':'+str(msgs[i].get('origin') or msgs[i].get('producer')) for i,c in enumerate(codes) if c in (2,3)],
                     'U_set':[msgs[i]['kind']+':'+str(msgs[i].get('origin') or msgs[i].get('producer')) for i,c in enumerate(codes) if c in (1,2,3)]}
-        if witnesses['complementary'] is None and su and not (sa and sb): witnesses['complementary']=witness_rec('complementary')
-        if witnesses['no_forward_progress'] is None and su and not sa and not sb: witnesses['no_forward_progress']=witness_rec('no_forward')
+        true_split=any(c==1 for c in codes) and any(c==2 for c in codes)
+        if witnesses['complementary'] is None and su and not (sa and sb) and true_split:
+            w=witness_rec('complementary')
+            w['forwarding']=simulate_forwarding(msgs,roster,codes,_s0_cache)
+            witnesses['complementary']=w
+        if witnesses['no_forward_progress'] is None and su and not sa and not sb and true_split: witnesses['no_forward_progress']=witness_rec('no_forward')
         if witnesses['certify_forward_after'] is None and su and sa and not sb: witnesses['certify_forward_after']=witness_rec('forward_after')
         if witnesses['different_prefix_both_local'] is None and sa and sb and set((m['kind'],m.get('origin'),m.get('producer'),m.get('final')) for m in A)!=set((m['kind'],m.get('origin'),m.get('producer'),m.get('final')) for m in B): witnesses['different_prefix_both_local']=witness_rec('different_prefix')
-        # globally missing essential: merged stops false while all codes are 3 except some essential message code 0
-        if witnesses['globally_missing_essential'] is None and not su:
-            # prefer assignment where every message goes both except those globally absent; must have max/report absent
-            if all(c==3 for c in codes if c!=0):
-                missing=[msgs[i] for i,c in enumerate(codes) if c==0]
-                # only witness if some true max record or roster report missing
-                if not all_true_max_records_present(U,maxima) or not all_reports_present(U,roster):
-                    witnesses['globally_missing_essential']=witness_rec('global_missing')|{'missing_messages':missing}
+        # globally missing essential: all non-missing messages delivered to both; essential omitted; prefer most delivered
+        if not su and all(c in (0,3) for c in codes):
+            missing=[msgs[i] for i,c in enumerate(codes) if c==0]
+            if missing and (not all_true_max_records_present(U,maxima) or not all_reports_present(U,roster)):
+                score=sum(1 for c in codes if c==3)
+                if score>0 and score>best_missing_score:
+                    best_missing_score=score
+                    best_missing=witness_rec('global_missing')|{'missing_messages':missing,'delivered_to_both_count':score,'missing_message_count':len(missing)}
+    if best_missing is not None: witnesses['globally_missing_essential']=best_missing
     # diagonal must reproduce Stage6 518 subsets/27 stops/491 nonstops globally
     return {'name':ex['name'],'roster':roster,'events':ex['events'],'messages':msgs,
             'reference_maximal_set':maxima,'reference_capped':ref_cap,'closure_reports':ex['closure_reports'],
@@ -175,6 +236,13 @@ def build_results():
              'unsafe_certifications':sum(e['counts']['unsafe_certifications'] for e in entries),
              'agreement_failures':sum(e['counts']['agreement_failures'] for e in entries),
              'characterization_mismatches':sum(e['counts']['characterization_mismatches'] for e in entries),
+             'forwarding_steps_total':sum(e['counts']['forwarding_steps_total'] for e in entries),
+             'forwarding_continued_after_local_cert':sum(e['counts']['forwarding_continued_after_local_cert'] for e in entries),
+             'forwarding_different_cert_phases':sum(e['counts']['forwarding_different_cert_phases'] for e in entries),
+             'forwarding_both_eventually_cert':sum(e['counts']['forwarding_both_eventually_cert'] for e in entries),
+             'forwarding_output_failures':sum(e['counts']['forwarding_output_failures'] for e in entries),
+             'forwarding_agreement_failures':sum(e['counts']['forwarding_agreement_failures'] for e in entries),
+             'forwarding_union_mismatch':sum(e['counts']['forwarding_union_mismatch'] for e in entries),
              'diagonal_subsets':sum(e['diagonal_subset_checks']['subsets'] for e in entries),
              'diagonal_stops':sum(e['diagonal_subset_checks']['stops'] for e in entries),
              'diagonal_non_stops':sum(e['diagonal_subset_checks']['non_stops'] for e in entries)}

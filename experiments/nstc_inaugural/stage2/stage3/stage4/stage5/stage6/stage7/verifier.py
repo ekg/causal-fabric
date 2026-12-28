@@ -37,20 +37,61 @@ def _s0(msgs, roster):
     out=sorted(D-P); return {'stop':True,'exact':out,'cap':min(MAX_CAP,len(out))}
 def _reports_present(msgs,roster): return all(any(m['kind']=='closure' and m['producer']==p for m in msgs) for p in roster)
 def _max_records_present(msgs,maxima): return all(any(m['kind']=='record' and m.get('origin')==x for m in msgs) for x in maxima)
+_REF_CACHE={}
+def _sim_forward(msgs, roster, codes, cache):
+    def dec(S):
+        key=tuple(sorted(S))
+        if key not in cache: cache[key]=_s0([msgs[i] for i in key],roster)
+        return cache[key]
+    A={i for i,c in enumerate(codes) if c in (1,3)}
+    B={i for i,c in enumerate(codes) if c in (2,3)}
+    pA=pB=None; oA=oB=None; steps=0
+    while True:
+        da=dec(A); db=dec(B)
+        if pA is None and da['stop']: pA=steps; oA=(da['exact'],da['cap'])
+        if pB is None and db['stop']: pB=steps; oB=(db['exact'],db['cap'])
+        if A==B: break
+        diff=sorted(A^B); i=diff[0]
+        if i in A: B.add(i)
+        else: A.add(i)
+        steps+=1
+    du=dec(A)
+    return {'phase_A':pA,'phase_B':pB,'output_A':oA,'output_B':oB,'steps':steps,
+            'union_stop':du['stop'],'union_exact':du['exact'],'union_capped':du['cap'],
+            'continued_after_local_cert':((pA is not None and pA<steps) or (pB is not None and pB<steps)),
+            'different_cert_phases':(pA!=pB),'both_eventually_cert':(pA is not None and pB is not None)}
+
 def independent_reference(pkg):
+    keycache=json.dumps(pkg['executions'],sort_keys=True)
+    if keycache in _REF_CACHE: return _REF_CACHE[keycache]
     out={}
     for ex in pkg['executions']:
         msgs=ex['messages']; m=len(msgs); roster=ex['roster']; ok,mx,cap,reps=_validate(ex)
-        c={k:0 for k in ['total_assignments','local_A_stops','local_B_stops','both_local_stops','either_local_stops','merged_stops','no_merged_stop','complementary_recovery','merged_only','unsafe_certifications','agreement_failures','characterization_mismatches']}
+        c={k:0 for k in ['total_assignments','local_A_stops','local_B_stops','both_local_stops','either_local_stops','merged_stops','no_merged_stop','complementary_recovery','merged_only','unsafe_certifications','agreement_failures','characterization_mismatches','forwarding_steps_total','forwarding_continued_after_local_cert','forwarding_different_cert_phases','forwarding_both_eventually_cert','forwarding_output_failures','forwarding_agreement_failures','forwarding_union_mismatch']}
+        cache={}
+        def decidx(S):
+            key=tuple(sorted(S))
+            if key not in cache: cache[key]=_s0([msgs[i] for i in key],roster)
+            return cache[key]
         diag_total=diag_stop=diag_non=0
         for codes in product(range(4), repeat=m):
-            A=[msgs[i] for i,x in enumerate(codes) if x in (1,3)]; B=[msgs[i] for i,x in enumerate(codes) if x in (2,3)]; U=[msgs[i] for i,x in enumerate(codes) if x in (1,2,3)]
-            dA=_s0(A,roster); dB=_s0(B,roster); dU=_s0(U,roster)
+            IA={i for i,x in enumerate(codes) if x in (1,3)}; IB={i for i,x in enumerate(codes) if x in (2,3)}; IU={i for i,x in enumerate(codes) if x in (1,2,3)}
+            A=[msgs[i] for i in sorted(IA)]; B=[msgs[i] for i in sorted(IB)]; U=[msgs[i] for i in sorted(IU)]
+            dA=decidx(IA); dB=decidx(IB); dU=decidx(IU)
             c['total_assignments']+=1
             for d in (dA,dB,dU):
                 if d['stop'] and (d['exact']!=mx or d['cap']!=cap): c['unsafe_certifications']+=1
             outs=[(d['exact'],d['cap']) for d in (dA,dB,dU) if d['stop']]
             if len(set(map(str,outs)))>1: c['agreement_failures']+=1
+            fw=_sim_forward(msgs,roster,codes,cache)
+            c['forwarding_steps_total']+=fw['steps']
+            c['forwarding_continued_after_local_cert']+=int(fw['continued_after_local_cert'])
+            c['forwarding_different_cert_phases']+=int(fw['different_cert_phases'])
+            c['forwarding_both_eventually_cert']+=int(fw['both_eventually_cert'])
+            if fw['phase_A'] is not None and fw['output_A']!=(mx,cap): c['forwarding_output_failures']+=1
+            if fw['phase_B'] is not None and fw['output_B']!=(mx,cap): c['forwarding_output_failures']+=1
+            if fw['phase_A'] is not None and fw['phase_B'] is not None and fw['output_A']!=fw['output_B']: c['forwarding_agreement_failures']+=1
+            if fw['union_stop']!=dU['stop']: c['forwarding_union_mismatch']+=1
             for dataset in (A,B,U):
                 if _s0(dataset,roster)['stop'] != (_reports_present(dataset,roster) and _max_records_present(dataset,mx)): c['characterization_mismatches']+=1
             sa,sb,su=dA['stop'],dB['stop'],dU['stop']
@@ -68,6 +109,7 @@ def independent_reference(pkg):
         for p in ex['roster']:
             expected.append({'kind':'closure','producer':p,'final':reps[p]})
         out[ex['name']]={'ok':ok,'mx':mx,'cap':cap,'reports':reps,'counts':c,'diag':{'subsets':diag_total,'stops':diag_stop,'non_stops':diag_non},'expected_messages':expected}
+    _REF_CACHE[keycache]=out
     return out
 def verify_package(pkg):
     errs=[]; refs=independent_reference(pkg)
@@ -98,13 +140,20 @@ def verify_package(pkg):
                 return [m['kind']+':'+str(m.get('origin') or m.get('producer')) for m in lst]
             if w.get('A_set')!=_mset(A) or w.get('B_set')!=_mset(B) or w.get('U_set')!=_mset(U): errs.append('witness_sets:'+n+':'+wk)
             if w.get('reference_maximal_set')!=r['mx'] or w.get('reference_capped')!=r['cap']: errs.append('witness_ref:'+n+':'+wk)
-            if wk=='complementary' and not (dU['stop'] and not (dA['stop'] and dB['stop'])): errs.append('witness_cat:'+n+':'+wk)
+            if wk=='complementary':
+                if not (dU['stop'] and not (dA['stop'] and dB['stop']) and any(x==1 for x in codes) and any(x==2 for x in codes)): errs.append('witness_cat:'+n+':'+wk)
+                fwref=_sim_forward(e['messages'],e['roster'],codes,{})
+                fwrep=w.get('forwarding')
+                if fwrep is not None:
+                    for kk in ['phase_A','phase_B','output_A','output_B','steps','union_stop','continued_after_local_cert','different_cert_phases','both_eventually_cert']:
+                        if json.dumps(fwrep.get(kk),sort_keys=True)!=json.dumps(fwref.get(kk),sort_keys=True): errs.append('witness_forward:'+n+':'+kk)
             if wk=='no_forward_progress' and not (dU['stop'] and not dA['stop'] and not dB['stop']): errs.append('witness_cat:'+n+':'+wk)
             if wk=='certify_forward_after' and not (dU['stop'] and dA['stop'] and not dB['stop']): errs.append('witness_cat:'+n+':'+wk)
             if wk=='different_prefix_both_local' and not (dA['stop'] and dB['stop'] and set(_mset(A))!=set(_mset(B))): errs.append('witness_cat:'+n+':'+wk)
             if wk=='globally_missing_essential':
                 missing=[e['messages'][i] for i,x in enumerate(codes) if x==0]
-                if dU['stop'] or w.get('missing_messages')!=missing or (_reports_present(U,e['roster']) and _max_records_present(U,r['mx'])): errs.append('witness_cat:'+n+':'+wk)
+                score=sum(1 for x in codes if x==3)
+                if dU['stop'] or all(x not in (0,3) for x in codes) or not missing or w.get('missing_messages')!=missing or w.get('delivered_to_both_count')!=score or w.get('missing_message_count')!=len(missing) or (_reports_present(U,e['roster']) and _max_records_present(U,r['mx'])) or (len(e['messages'])>1 and score==0): errs.append('witness_cat:'+n+':'+wk)
     s=pkg['summary']
     exp={k:sum(r['counts'][k] for r in refs.values()) for k in next(iter(refs.values()))['counts']}
     exp['merged_only_no_forward']=exp.pop('merged_only')
@@ -142,7 +191,7 @@ def verify_tamper_set(pkg):
     add('characterization',lambda p:ent('fork_two_complete')(p)['counts'].__setitem__('characterization_mismatches',1))
     add('diag_stops',lambda p:ent('fork_two_complete')(p)['diagonal_subset_checks'].__setitem__('stops',99))
     add('diag_non',lambda p:ent('fork_two_complete')(p)['diagonal_subset_checks'].__setitem__('non_stops',0))
-    add('witness_codes',lambda p:ent('empty_single_producer')(p)['witnesses']['complementary'].__setitem__('assignment_codes',[]))
+    add('witness_codes',lambda p:ent('empty_all_two_producers')(p)['witnesses']['complementary'].__setitem__('assignment_codes',[]))
     add('witness_flags',lambda p:ent('chain_with_empty_producer')(p)['witnesses']['complementary'].__setitem__('merged_stop',False))
     add('summary_total',lambda p:p['summary'].__setitem__('total_assignments',0))
     add('summary_unsafe',lambda p:p['summary'].__setitem__('unsafe_certifications',1))
@@ -150,4 +199,5 @@ def verify_tamper_set(pkg):
     add('closure_payload',lambda p:next(m for m in ent('chain_with_empty_producer')(p)['messages'] if m['kind']=='closure' and m['producer']=='P0').__setitem__('final','P0#1'),must_contain='messages_reconstructed')
     add('message_count_mismatch',lambda p:ent('fork_two_complete')(p).__setitem__('message_count',99))
     add('witness_exact',lambda p:ent('fork_two_complete')(p)['witnesses']['complementary'].__setitem__('merged_exact',['WRONG']))
+    add('forwarding_both',lambda p:p['summary'].__setitem__('forwarding_both_eventually_cert',0))
     return {'count':len(tests),'all_rejected':all(t['rejected'] for t in tests),'tests':tests}

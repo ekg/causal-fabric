@@ -24,7 +24,7 @@ def check():
     if not rp.exists(): return {'overall':'FAIL','errors':errs+['results_missing'],'details':det}
     res=json.loads(rp.read_text()); s=res.get('summary',{})
     if res.get('ok') is not True or res.get('stage')!=7: errs.append('results_header')
-    exp={'execution_count':10,'total_assignments':77332,'local_A_stops':1814,'local_B_stops':1814,'both_local_stops':121,'either_local_stops':3507,'merged_stops':15141,'no_merged_stop':62191,'complementary_recovery':15020,'merged_only_no_forward':11634,'unsafe_certifications':0,'agreement_failures':0,'characterization_mismatches':0,'diagonal_subsets':518,'diagonal_stops':27,'diagonal_non_stops':491}
+    exp={'execution_count':10,'total_assignments':77332,'local_A_stops':1814,'local_B_stops':1814,'both_local_stops':121,'either_local_stops':3507,'merged_stops':15141,'no_merged_stop':62191,'complementary_recovery':15020,'merged_only_no_forward':11634,'unsafe_certifications':0,'agreement_failures':0,'characterization_mismatches':0,'forwarding_steps_total':295442,'forwarding_continued_after_local_cert':15114,'forwarding_different_cert_phases':15020,'forwarding_both_eventually_cert':15141,'forwarding_output_failures':0,'forwarding_agreement_failures':0,'forwarding_union_mismatch':0,'diagonal_subsets':518,'diagonal_stops':27,'diagonal_non_stops':491}
     for k,v in exp.items():
         if s.get(k)!=v: errs.append('summary:'+k)
     if len(res.get('executions',[]))!=10: errs.append('executions')
@@ -34,7 +34,7 @@ def check():
         ok,info=verifier.verify_package(res)
         if not ok: errs.append('verifier:'+','.join(info.get('errors',[])))
         tam=verifier.verify_tamper_set(res)
-        if not (tam.get('all_rejected') and tam.get('count')==28): errs.append('tamper')
+        if not (tam.get('all_rejected') and tam.get('count')==29): errs.append('tamper')
     except Exception as e: errs.append('verifier_err:'+str(e))
     if not LEAN.exists(): errs.append('lean_missing')
     else:

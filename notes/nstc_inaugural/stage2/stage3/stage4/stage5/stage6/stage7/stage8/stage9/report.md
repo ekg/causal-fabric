@@ -7,7 +7,7 @@ From approved Stage-8 commit `cd3fcff`; additive nested Stage-9 lane; root claim
 - **Replicated source-SCC condition:** multi-source no-edge graph with report replicated at all observers certifies all, while single-holder0 only certifies observer0; graph0->1 + isolated2 with report at {0,2} certifies all after transfer1 (weakly disconnected components, source SCCs {0},{2}). Stage-8 arbitrary-initial-state Lean theorem applies.
 - **Exact forwarding transfer/bit count:** each non-stutter transfer adds one held pair; exact transfers = |reachable closure|-|initial holders| per message; replicated slice total 8,657,280 transfers and 84,789,504 weighted bits under declared header/payload conventions; Lean `Stage9ReplicationCosts.lean` proves `nonstutter_step_card`, `transferCount_eq_card_difference`, `transferCount_to_target` standard axioms only.
 - **Static-connectivity failure boundary:** `crash_stops_relay` shows static source-SCC condition holds but observer1 crashing after certifying blocks observer2 forever; static theorem explicitly not a crash/fault model.
-- **Verification:** independent verifier/replay and 22/22 mutations; Stage-9 tests/checker plus Stage-1–8 regressions pass.
+- **Verification:** independent verifier/replay and 23/23 mutations; Stage-9 tests/checker plus Stage-1–8 regressions pass.
 
 ## Surprises
 - Replication removes the single-holder multi-source impossibility: no-edge 3-source graph certifies all once each source SCC initially holds the report; exact source-SCC condition remains unchanged with replicated holders.

@@ -38,7 +38,7 @@ def check():
         ok,info=verifier.verify_package(res)
         if not ok: errs.append('verifier:'+','.join(info.get('errors',[])))
         tam=verifier.verify_tamper_set(res)
-        if not (tam.get('all_rejected') and tam.get('count')==22): errs.append('tamper')
+        if not (tam.get('all_rejected') and tam.get('count')==23): errs.append('tamper')
     except Exception as e: errs.append('verifier_err:'+str(e))
     if not LEAN.exists(): errs.append('lean_missing')
     else:
@@ -76,8 +76,14 @@ sys.exit(0 if res.get('overall') == 'PASS' else 1)
     rows=list(csv.DictReader((NOTES/'claims.tsv').open(encoding='utf-8'),delimiter='\t'))
     if len(rows)!=10 or [r['id'] for r in rows]!=[f'NSTC9-{i:02d}' for i in range(1,11)]: errs.append('claims_meta')
     if any(r.get('owner')!='stage9-observers' or r.get('stage')!='9' for r in rows): errs.append('claims_rows')
-    for r in ['manuscript_necessary_spacetime.md','notes/nstc_inaugural/ROSTER.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/STATUS.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/ASSUMPTIONS.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/report.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/theorem_map.tsv']:
+    for r in ['manuscript_necessary_spacetime.md','notes/nstc_inaugural/ROSTER.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/STATUS.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/ASSUMPTIONS.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/report.md','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/theorem_map.tsv','notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/discoveries.md']:
         if not (ROOT/r).exists(): errs.append('missing:'+r)
+    disc=ROOT/'notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/discoveries.md'
+    if disc.exists():
+        dtxt=disc.read_text()
+        for h in ['## Findings','## Surprises','## Open questions']:
+            if h not in dtxt: errs.append('discoveries_section:'+h)
+        if 'Replace this comment' in dtxt: errs.append('discoveries_template')
     r=subprocess.run(['git','diff','--name-status',BASE,'--'],cwd=str(ROOT),capture_output=True,text=True)
     unt=subprocess.run(['git','ls-files','--others','--exclude-standard'],cwd=str(ROOT),capture_output=True,text=True).stdout.splitlines()
     paths=[]

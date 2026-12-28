@@ -147,6 +147,7 @@ def verify_package(pkg):
     if errs: return False, {'errors':errs}
     ref=independent_reference(pkg)
     if len(pkg.get('per_graph',[]))!=64: errs.append('per_graph_len')
+    if len(pkg.get('per_execution',[]))!=4: errs.append('per_exec_len')
     for i,(g,rg) in enumerate(zip(pkg.get('per_graph',[]),ref['per_graph'])):
         for k in ['graph_mask','assignments','certified_observers_0','certified_observers_1','certified_observers_2','all_certified','some_certified','none_certified','source_condition_assignments','source_condition_mismatches','safety_mismatches','agreement_mismatches','characterization_mismatches','stabilization_mismatches','total_transfers','total_forwarding_bits','source_scc_masks','local_reach_masks','reference_reach_masks','reachability_tables_equal']:
             if g.get(k)!=rg.get(k): errs.append('graph:%d:%s'%(i,k))
@@ -164,7 +165,13 @@ def verify_package(pkg):
     multi=w.get('multi_source_replicated_vs_single',{})
     if multi.get('replicated_initial_mask')!=7 or multi.get('replicated_all_certify')!=[True,True,True] or multi.get('single_holder_all_certify')!=[True,False,False]: errs.append('witness_multi')
     crash=w.get('crash_stops_relay',{})
-    if crash.get('static_reachable_holders')!=7 or crash.get('fairness_violated_after_crash') is not True or crash.get('phases',[])[-1].get('certified')!=[True,True,False]: errs.append('witness_crash')
+    phases=crash.get('phases',[])
+    exp_ph=[(1,[True,False,False]),(3,[True,True,False]),(3,[True,True,False])]
+    if len(phases)!=3: errs.append('witness_crash_phases')
+    else:
+        for ph,(hm,cert) in zip(phases,exp_ph):
+            if ph.get('holders_mask')!=hm or ph.get('certified')!=cert: errs.append('witness_crash_phase')
+    if crash.get('static_reachable_holders')!=7 or crash.get('fairness_violated_after_crash') is not True: errs.append('witness_crash')
     return not errs, {'errors':errs}
 def verify_tamper_set(pkg):
     tests=[]
@@ -190,6 +197,7 @@ def verify_tamper_set(pkg):
     add('witness_rep',lambda p:p['witnesses']['replicated_disconnected'].__setitem__('transfer_count',0))
     add('witness_multi',lambda p:p['witnesses']['multi_source_replicated_vs_single'].__setitem__('single_holder_all_certify',[True,True,True]))
     add('witness_crash',lambda p:p['witnesses']['crash_stops_relay'].__setitem__('fairness_violated_after_crash',False))
+    add('witness_crash_phase',lambda p:p['witnesses']['crash_stops_relay']['phases'][1].__setitem__('certified',[True,False,False]))
     add('ref_set',lambda p:next(e for e in p['executions'] if e['name']=='fork_two_with_empty_third')['reference_maximal_set'].pop())
     add('essential',lambda p:p['executions'][0].__setitem__('essential_mask',0))
     add('weights',lambda p:p['executions'][2].__setitem__('msg_transfer_bits',[0]))

@@ -12,5 +12,5 @@ def test_stage9_results():
     ok,info=verifier.verify_package(r); assert ok,info
 def test_stage9_tamper_rebuild():
     r=json.loads(Path('experiments/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/data/results.json').read_text())
-    t=verifier.verify_tamper_set(r); assert t['count']==22 and t['all_rejected']
+    t=verifier.verify_tamper_set(r); assert t['count']==23 and t['all_rejected']
     assert verifier.verify_package(core.build_results())[0] is True

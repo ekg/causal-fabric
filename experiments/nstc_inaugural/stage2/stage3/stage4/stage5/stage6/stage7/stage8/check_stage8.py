@@ -30,7 +30,7 @@ def check():
         if s.get(k)!=v: errs.append('summary:'+k)
     if len(res.get('per_graph',[]))!=64 or len(res.get('per_execution',[]))!=10: errs.append('tables')
     s7=res.get('stage7_reproduction',{})
-    exp7={'total_assignments':77332,'local_A_stops':1814,'local_B_stops':1814,'both_local_stops':121,'either_local_stops':3507,'merged_stops':15141,'no_merged_stop':62191,'complementary_recovery':15020,'merged_only_no_forward':11634,'unsafe_certifications':0,'agreement_failures':0,'characterization_mismatches':0}
+    exp7={'total_assignments':77332,'local_A_stops':1814,'local_B_stops':1814,'both_local_stops':121,'either_local_stops':3507,'merged_stops':15141,'no_merged_stop':62191,'complementary_recovery':15020,'merged_only_no_forward':11634,'unsafe_certifications':0,'agreement_failures':0,'characterization_mismatches':0,'diagonal_subsets':518,'diagonal_stops':27,'diagonal_non_stops':491}
     if s7.get('counts')!=exp7 or s7.get('matches_stage7') is not True: errs.append('stage7')
     w=res.get('witnesses',{})
     for k in ['globally_complete_inaccessible_cut','necessary_post_certification_relay','unfair_starvation','replicated_disconnected_components']:

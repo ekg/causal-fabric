@@ -138,7 +138,7 @@ def independent_reference(pkg):
                     pg[k]+=val; pe[k]+=val
         per_graph.append(pg)
     # Stage7 reproduction independent
-    s7={'total_assignments':0,'local_A_stops':0,'local_B_stops':0,'both_local_stops':0,'either_local_stops':0,'merged_stops':0,'no_merged_stop':0,'complementary_recovery':0,'merged_only_no_forward':0,'unsafe_certifications':0,'agreement_failures':0,'characterization_mismatches':0}
+    s7={'total_assignments':0,'local_A_stops':0,'local_B_stops':0,'both_local_stops':0,'either_local_stops':0,'merged_stops':0,'no_merged_stop':0,'complementary_recovery':0,'merged_only_no_forward':0,'unsafe_certifications':0,'agreement_failures':0,'characterization_mismatches':0,'diagonal_subsets':0,'diagonal_stops':0,'diagonal_non_stops':0}
     for e,t in zip(pkg['executions'],tables):
         for codes in t['assignments']:
             mA=sum(1<<i for i,c in enumerate(codes) if c in (1,3)); mB=sum(1<<i for i,c in enumerate(codes) if c in (2,3)); mU=sum(1<<i for i,c in enumerate(codes) if c in (1,2,3))
@@ -152,6 +152,10 @@ def independent_reference(pkg):
             s7['local_A_stops']+=int(sa); s7['local_B_stops']+=int(sb); s7['both_local_stops']+=int(sa and sb); s7['either_local_stops']+=int(sa or sb); s7['merged_stops']+=int(su); s7['no_merged_stop']+=int(not su)
             if su and not (sa and sb): s7['complementary_recovery']+=1
             if su and not sa and not sb: s7['merged_only_no_forward']+=1
+            if all(c in (0,3) for c in codes):
+                s7['diagonal_subsets']+=1
+                if su: s7['diagonal_stops']+=1
+                else: s7['diagonal_non_stops']+=1
     summary={'execution_count':10,'graph_count':64,'total_cases':sum(g['assignments'] for g in per_graph),'expected_total_cases':64*sum(4**t['m'] for t in tables),
              'stabilization_mismatches':sum(g['stabilization_mismatches'] for g in per_graph),'safety_mismatches':sum(g['safety_mismatches'] for g in per_graph),'agreement_mismatches':sum(g['agreement_mismatches'] for g in per_graph),'characterization_mismatches':sum(g['characterization_mismatches'] for g in per_graph),'source_condition_mismatches':sum(g['source_condition_mismatches'] for g in per_graph),'all_certified_assignments':sum(g['all_certified'] for g in per_graph),'some_certified_assignments':sum(g['some_certified'] for g in per_graph),'source_condition_assignments':sum(g['source_condition_assignments'] for g in per_graph),'certified_observers':[sum(g['certified_observers_%d'%j] for g in per_graph) for j in range(3)],'total_mismatches':sum(g['total_mismatches'] for g in per_graph) if 'total_mismatches' in per_graph[0] else sum(g['source_condition_mismatches']+g['stabilization_mismatches']+g['safety_mismatches']+g['agreement_mismatches']+g['characterization_mismatches'] for g in per_graph)}
     res={'tables':tables,'pin':maybe,'per_graph':per_graph,'per_exec':per_exec,'summary':summary,'s7':s7}
@@ -183,7 +187,7 @@ def verify_package(pkg):
     for k,val in ref['summary'].items():
         if pkg.get('summary',{}).get(k)!=val: errs.append('summary:'+k)
     if pkg.get('stage7_reproduction',{}).get('counts')!=ref['s7']: errs.append('stage7_counts')
-    exp_s7={'total_assignments':77332,'local_A_stops':1814,'local_B_stops':1814,'both_local_stops':121,'either_local_stops':3507,'merged_stops':15141,'no_merged_stop':62191,'complementary_recovery':15020,'merged_only_no_forward':11634,'unsafe_certifications':0,'agreement_failures':0,'characterization_mismatches':0}
+    exp_s7={'total_assignments':77332,'local_A_stops':1814,'local_B_stops':1814,'both_local_stops':121,'either_local_stops':3507,'merged_stops':15141,'no_merged_stop':62191,'complementary_recovery':15020,'merged_only_no_forward':11634,'unsafe_certifications':0,'agreement_failures':0,'characterization_mismatches':0,'diagonal_subsets':518,'diagonal_stops':27,'diagonal_non_stops':491}
     if ref['s7']!=exp_s7 or pkg.get('stage7_reproduction',{}).get('matches_stage7') is not True: errs.append('stage7_match')
     # witnesses independent checks
     w=pkg.get('witnesses',{}); ex0=next(e for e in pkg['executions'] if e['name']=='empty_single_producer'); t0=next(t for t in ref['tables'] if True)
@@ -198,8 +202,18 @@ def verify_package(pkg):
     if rel.get('phases',[{}])[-1].get('certified')!=[stop[1],stop[1],stop[1]]: errs.append('witness_relay_end')
     star=w.get('unfair_starvation',{})
     if star.get('fairness_violated') is not True or star.get('certified')!=[stop[1],stop[0],stop[0]]: errs.append('witness_starve')
+    rel=w.get('necessary_post_certification_relay',{})
+    phases=rel.get('phases',[])
+    if len(phases)!=3: errs.append('witness_relay_phases')
+    else:
+        exp_ph=[([1,0,0],[True,False,False]),([1,1,0],[True,True,False]),([1,1,1],[True,True,True])]
+        for ph,(evs,cert) in zip(phases,exp_ph):
+            if ph.get('evidence_masks')!=evs or ph.get('certified')!=cert: errs.append('witness_relay_phase')
+        if phases[0].get('holders_mask')!=1 or phases[1].get('holders_mask')!=3 or phases[2].get('holders_mask')!=7: errs.append('witness_relay_holders')
     rep=w.get('replicated_disconnected_components',{})
     if rep.get('observer_final_evidence_masks')!=[1,1,1] or rep.get('certified')!=[stop[1],stop[1],stop[1]]: errs.append('witness_rep')
+    if rep.get('initial_holders')!=[0,2] or rep.get('graph_mask')!=1: errs.append('witness_rep_topology')
+    if w.get('unfair_starvation',{}).get('graph_mask')!=9 or w.get('unfair_starvation',{}).get('persistently_enabled_but_never_taken')!=[0,1,0]: errs.append('witness_starve_topology')
     return not errs, {'errors':errs}
 def verify_tamper_set(pkg):
     tests=[]

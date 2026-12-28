@@ -133,7 +133,8 @@ def stage7_reproduction(exs):
     """Reproduce Stage-7 bidirectional two-observer 77,332 assignments with replicated delivery permitted."""
     counts={'total_assignments':0,'local_A_stops':0,'local_B_stops':0,'both_local_stops':0,'either_local_stops':0,
             'merged_stops':0,'no_merged_stop':0,'complementary_recovery':0,'merged_only_no_forward':0,
-            'unsafe_certifications':0,'agreement_failures':0,'characterization_mismatches':0}
+            'unsafe_certifications':0,'agreement_failures':0,'characterization_mismatches':0,
+            'diagonal_subsets':0,'diagonal_stops':0,'diagonal_non_stops':0}
     for ex in exs:
         m=ex['message_count']; stop=ex['stop_table']; outok=ex['out_ok_table']; char=ex['char_ok_table']
         for codes in ex['assignments']:  # Stage7 codes: 0 neither,1 A,2 B,3 both
@@ -153,6 +154,10 @@ def stage7_reproduction(exs):
             counts['either_local_stops']+=int(sa or sb); counts['merged_stops']+=int(su); counts['no_merged_stop']+=int(not su)
             if su and not (sa and sb): counts['complementary_recovery']+=1
             if su and not sa and not sb: counts['merged_only_no_forward']+=1
+            if all(c in (0,3) for c in codes):
+                counts['diagonal_subsets']+=1
+                if su: counts['diagonal_stops']+=1
+                else: counts['diagonal_non_stops']+=1
     return counts
 
 def exhaustive_campaign(exs):
@@ -268,7 +273,7 @@ def build_results():
     specs=approved_family_specs(); exs=[build_execution(s) for s in specs]
     per_graph,per_exec,summary=exhaustive_campaign(exs)
     s7=stage7_reproduction(exs)
-    expected_s7={'total_assignments':77332,'local_A_stops':1814,'local_B_stops':1814,'both_local_stops':121,'either_local_stops':3507,'merged_stops':15141,'no_merged_stop':62191,'complementary_recovery':15020,'merged_only_no_forward':11634,'unsafe_certifications':0,'agreement_failures':0,'characterization_mismatches':0}
+    expected_s7={'total_assignments':77332,'local_A_stops':1814,'local_B_stops':1814,'both_local_stops':121,'either_local_stops':3507,'merged_stops':15141,'no_merged_stop':62191,'complementary_recovery':15020,'merged_only_no_forward':11634,'unsafe_certifications':0,'agreement_failures':0,'characterization_mismatches':0,'diagonal_subsets':518,'diagonal_stops':27,'diagonal_non_stops':491}
     s7_ok=all(s7.get(k)==v for k,v in expected_s7.items())
     witnesses=build_result_witnesses(exs)
     return {'lab':'nstc_stage8_observer_graphs_weak_fairness','stage':8,'ok':True,'approved_baseline':'c54fd39',

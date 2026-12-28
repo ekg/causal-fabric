@@ -1,0 +1,11 @@
+## Review
+
+**APPROVE** (with one P2 doc note)
+
+- **Correct — P1 resolved:** Lane copy `notes/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/discoveries.md` exists and is populated with `## Findings`, `## Surprises`, `## Open questions`; it is listed in `manifest.json` `doc_hashes` and in `check_stage9.py` required-doc list with section + template checks (`check_stage9.py:74-82`). Populated `.pi` note retained at `.pi/dialectic/runs/d-20261227T173941-42f8ce25/discoveries/stage-9.md` with the same sections plus rework note.
+- **Correct — P2 crash phases resolved:** `verifier.py:160-168` validates `len(phases)==3` and each phase's `holders_mask`/`certified` against expected `[(1,[T,F,F]),(3,[T,T,F]),(3,[T,T,F])]`, matching `core.py:184-189`.
+- **Correct — P2 `per_exec_len` resolved:** `verifier.py:153` rejects `len(pkg.get('per_execution',[])) != 4`.
+- **Correct — mutation count 23:** `verifier.py` adds `witness_crash_phase`; `test_stage9_contract.py:17` asserts `count==23 and all_rejected`; `check_stage9.py:41` requires `count==23`. Claims/STATUS/report all state 23/23.
+- **Finding: P2 — stale mutation count in discoveries notes.** `notes/.../stage9/discoveries.md:10` (and the same "Verification" bullet in the `.pi` note) still says "rejects 22/22 targeted corruptions", while verifier/test/checker/claims/report say 23/23. Not merge-blocking (test/checker enforce 23; both files remain populated deliverable notes), but the rework note's "docs counts updated" is incomplete. Smallest fix: change "22/22" to "23/23" in both discoveries copies and update the `manifest.json` `doc_hashes` entry for the lane copy (or defer as an erratum).
+
+**Merge verdict: OK with notes** — P1 and both P2s fixed in code/tests/checker/manifest; only the stale 22/22 text in the discoveries notes remains (report-only). Test run for supervisor if desired: `pytest experiments/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/test_stage9_contract.py` and `python experiments/nstc_inaugural/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/check_stage9.py --json`.

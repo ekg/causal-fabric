@@ -45,19 +45,22 @@ def _sim_forward(msgs, roster, codes, cache):
         return cache[key]
     A={i for i,c in enumerate(codes) if c in (1,3)}
     B={i for i,c in enumerate(codes) if c in (2,3)}
-    pA=pB=None; oA=oB=None; steps=0
+    pA=pB=None; oA=oB=None; steps=0; trace=[]
     while True:
         da=dec(A); db=dec(B)
         if pA is None and da['stop']: pA=steps; oA=(da['exact'],da['cap'])
         if pB is None and db['stop']: pB=steps; oB=(db['exact'],db['cap'])
         if A==B: break
         diff=sorted(A^B); i=diff[0]
-        if i in A: B.add(i)
-        else: A.add(i)
+        if i in A:
+            B.add(i); action='A_to_B'
+        else:
+            A.add(i); action='B_to_A'
         steps+=1
+        trace.append({'step':steps,'action':action,'message_index':i,'message':msgs[i],'A_size':len(A),'B_size':len(B)})
     du=dec(A)
-    return {'phase_A':pA,'phase_B':pB,'output_A':oA,'output_B':oB,'steps':steps,
-            'union_stop':du['stop'],'union_exact':du['exact'],'union_capped':du['cap'],
+    return {'phase_A':pA,'phase_B':pB,'output_A':oA,'output_B':oB,'steps':steps,'trace':trace,
+            'union_size':len(A),'union_stop':du['stop'],'union_exact':du['exact'],'union_capped':du['cap'],
             'continued_after_local_cert':((pA is not None and pA<steps) or (pB is not None and pB<steps)),
             'different_cert_phases':(pA!=pB),'both_eventually_cert':(pA is not None and pB is not None)}
 
@@ -144,8 +147,9 @@ def verify_package(pkg):
                 if not (dU['stop'] and not (dA['stop'] and dB['stop']) and any(x==1 for x in codes) and any(x==2 for x in codes)): errs.append('witness_cat:'+n+':'+wk)
                 fwref=_sim_forward(e['messages'],e['roster'],codes,{})
                 fwrep=w.get('forwarding')
-                if fwrep is not None:
-                    for kk in ['phase_A','phase_B','output_A','output_B','steps','union_stop','continued_after_local_cert','different_cert_phases','both_eventually_cert']:
+                if fwrep is None: errs.append('witness_forward_missing:'+n)
+                else:
+                    for kk in ['phase_A','phase_B','output_A','output_B','steps','trace','union_size','union_stop','union_exact','union_capped','continued_after_local_cert','different_cert_phases','both_eventually_cert']:
                         if json.dumps(fwrep.get(kk),sort_keys=True)!=json.dumps(fwref.get(kk),sort_keys=True): errs.append('witness_forward:'+n+':'+kk)
             if wk=='no_forward_progress' and not (dU['stop'] and not dA['stop'] and not dB['stop']): errs.append('witness_cat:'+n+':'+wk)
             if wk=='certify_forward_after' and not (dU['stop'] and dA['stop'] and not dB['stop']): errs.append('witness_cat:'+n+':'+wk)

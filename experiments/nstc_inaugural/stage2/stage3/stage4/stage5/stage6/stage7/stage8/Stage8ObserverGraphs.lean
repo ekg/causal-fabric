@@ -690,6 +690,11 @@ lemma evidenceOfHeld_exact
     SigMsg.record o past ∈ s := by
   simpa [evidenceOfHeld, mem_recordsOf] using h
 
+noncomputable def reachableEvidence {Obs : Type*} [Fintype Obs] [DecidableEq Obs]
+    (roster : Finset Nat) (reportFinal : Nat → Option Nat)
+    (G : Graph Obs) (s0 : State Obs SigMsg) (v : Obs) (U : Finset SigMsg) : Evidence :=
+  evidenceOfHeld roster reportFinal (reachableTarget G s0 v U)
+
 theorem fair_run_eventual_certification_characterization
     {Obs : Type*} [Fintype Obs] [DecidableEq Obs]
     (G : Graph Obs) (s0 : State Obs SigMsg) (run : Nat → State Obs SigMsg)
@@ -815,6 +820,54 @@ theorem everywhere_essential_iff_source_scc
     have hu0 : Reach G u u0 := hC.2.1 u huC u0 hu0C
     exact ⟨u, reach_trans hu0 hu0v, hinit⟩
 
+theorem fair_run_reachable_union_certification_characterization
+    {Obs : Type*} [Fintype Obs] [DecidableEq Obs]
+    (G : Graph Obs) (s0 : State Obs SigMsg) (run : Nat → State Obs SigMsg)
+    (h0 : run 0 = s0) (hstep : ∀ n, Step G (run n) (run (n + 1))) (hfair : WeakFair G run)
+    (U : Finset SigMsg) (hs0 : stateBound U s0)
+    (roster : Finset Nat) (reportFinal : Nat → Option Nat) (S : Finset Nat) (R : Nat → Nat → Prop)
+    [DecidableRel R]
+    (hRsubU : ∀ o past, SigMsg.record o past ∈ U →
+      o ∈ S ∧ ∀ x ∈ S, x ∈ past ↔ R x o)
+    (hFinalSubU : ∀ p ∈ roster, ∀ f, SigMsg.closure p (some f) ∈ U → f ∈ S)
+    (hFinalChain : ∀ x ∈ S, ∃ p ∈ roster, ∃ f, reportFinal p = some f ∧ (x = f ∨ R x f))
+    (htrans : ∀ a b c, R a b → R b c → R a c) (hirr : ∀ x, ¬ R x x)
+    (v : Obs) :
+    (∃ T, ∀ n ≥ T, S0Evidence (evidenceAt roster reportFinal run n v)) ↔
+      S0Evidence (reachableEvidence roster reportFinal G s0 v U) := by
+  classical
+  rcases eventually_stabilizes_to_reachable_union G s0 run h0 hstep hfair U hs0 v with ⟨N, hN⟩
+  have hheld_eq : ∀ n ≥ N, heldAt (run n) v = reachableTarget G s0 v U := by
+    intro n hn
+    ext m
+    constructor
+    · intro hm
+      have hmem : (v, m) ∈ run n := (mem_heldAt).mp hm
+      have hu : ∃ u, Reach G u v ∧ (u, m) ∈ s0 := (hN n hn m).mp hmem
+      have hmU : m ∈ U := run_messages_in_universe h0 hstep U hs0 n v m hmem
+      exact (mem_reachableTarget G s0 v U m).mpr ⟨hmU, hu⟩
+    · intro hm
+      rcases (mem_reachableTarget G s0 v U m).mp hm with ⟨_, hu⟩
+      exact (mem_heldAt).mpr ((hN n hn m).mpr hu)
+  have hev_eq : ∀ n ≥ N, evidenceAt roster reportFinal run n v =
+      reachableEvidence roster reportFinal G s0 v U := by
+    intro n hn
+    unfold evidenceAt reachableEvidence
+    rw [hheld_eq n hn]
+  constructor
+  · rintro ⟨T0, hT0⟩
+    let M := max N T0
+    have hMN : N ≤ M := Nat.le_max_left N T0
+    have hS0M : S0Evidence (evidenceAt roster reportFinal run M v) := hT0 M (Nat.le_max_right N T0)
+    rw [hev_eq M hMN] at hS0M
+    exact hS0M
+  · intro hS0R
+    refine ⟨N, ?_⟩
+    intro n hn
+    rw [hev_eq n hn]
+    exact hS0R
+
+
 end Stage8
 end NecessarySpacetime
 
@@ -823,3 +876,4 @@ end NecessarySpacetime
 #print axioms NecessarySpacetime.Stage8.fair_run_eventual_certification_characterization
 #print axioms NecessarySpacetime.Stage8.exists_source_scc_reaching
 #print axioms NecessarySpacetime.Stage8.everywhere_essential_iff_source_scc
+#print axioms NecessarySpacetime.Stage8.fair_run_reachable_union_certification_characterization

@@ -251,6 +251,74 @@ lemma demo_static_control_not_generative :
     ¬ GenerativeAt demoStaticControl false true := by
   simp [GenerativeAt, demoStaticControl, boolRole, boolViable]
 
+
+/-- Concrete toggle realization and two distinguishable histories instantiate the
+finite-cardinality lower bound nonvacuously. -/
+def toggleRealization : MooreRealization Bool Unit Bool :=
+  { start := false, step := fun s _ => !s, output := fun s => s }
+
+lemma toggle_two_histories_distinguishable :
+    ∀ u ∈ ({[], [()]} : Finset (List Unit)),
+      ∀ v ∈ ({[], [()]} : Finset (List Unit)), u ≠ v →
+        ∃ w : List Unit,
+          residual toggleRealization (runState toggleRealization u) w ≠
+          residual toggleRealization (runState toggleRealization v) w := by
+  intro u hu v hv huv
+  simp only [Finset.mem_insert, Finset.mem_singleton] at hu hv
+  rcases hu with rfl | rfl <;> rcases hv with rfl | rfl
+  · exact False.elim (huv rfl)
+  · exact ⟨[], by decide⟩
+  · exact ⟨[], by decide⟩
+  · exact False.elim (huv rfl)
+
+lemma toggle_two_histories_lower_bound :
+    ({[], [()]} : Finset (List Unit)).card ≤ Fintype.card Bool := by
+  refine finite_distinguishable_histories_card_le toggleRealization _ ?_
+  exact toggle_two_histories_distinguishable
+
+/-- Concrete nontrivial three-state generative organization witness with
+non-universal viable predicate and nontrivial damage/restore maps. -/
+def role3 : Fin 3 → Nat := fun s => s.val
+def viable3 : Fin 3 → Prop := fun s => s.val ≠ 2
+def F3 : Fin 3 → Fin 3 := fun s => if s.val = 2 then 0 else s
+def act3 : Fin 3 → Fin 3 := fun s => if s.val = 0 then 1 else s
+def damage3 : Fin 3 → Fin 3 := fun s => if s.val = 1 then 2 else s
+def restore3 : Fin 3 → Fin 3 := fun s => if s.val = 2 then 1 else s
+
+def prog3 : OrganizationProgram (Fin 3) :=
+  { role := role3, F := F3, viable := viable3, act := act3, damage := damage3, restore := restore3 }
+
+lemma prog3_generative : GenerativeAt prog3 0 1 := by
+  simp [GenerativeAt, prog3, role3, viable3, F3, act3, damage3, restore3]
+
+def prog3Static : OrganizationProgram (Fin 3) :=
+  { role := role3, F := F3, viable := viable3, act := id, damage := damage3, restore := restore3 }
+
+lemma prog3_static_not_generative : ¬ GenerativeAt prog3Static 0 1 := by
+  simp [GenerativeAt, prog3Static, role3, viable3, F3, act3, damage3, restore3]
+
+/-- Concrete causal world/observer and resource-bounded realization connect the
+foundational structures to behavioral and resource theorems. -/
+def unitCausalWorld : CausalWorld Unit :=
+  { rel := fun _ _ => False, trans := by intro a b c h; exact False.elim h,
+    irrefl := by intro a h; exact h }
+
+def unitObserver : Observer unitCausalWorld := { view := fun _ => true }
+
+lemma unit_observer_sameView : SameView unitObserver unitObserver :=
+  sameView_equivalence.refl unitObserver
+
+def unitBound : ResourceBound :=
+  { local_state_bits := 1, message_bits := 1, causal_depth := 1 }
+
+def toggleBounded : ResourceBoundedRealization (State := Bool) (Action := Unit) (Output := Bool) unitBound :=
+  { realization := toggleRealization, state_bits := 1, message_bits := 1, causal_depth := 1,
+    state_ok := by decide, message_ok := by decide, depth_ok := by decide }
+
+lemma toggle_bounded_exists :
+    ∃ _ : ResourceBoundedRealization (State := Bool) (Action := Unit) (Output := Bool) unitBound, True :=
+  ⟨toggleBounded, trivial⟩
+
 end Stage1
 end NecessaryOrganization
 
@@ -269,3 +337,8 @@ end NecessaryOrganization
 #print axioms NecessaryOrganization.Stage1.generative_at_implies_distinct_role
 #print axioms NecessaryOrganization.Stage1.demo_generative_witness
 #print axioms NecessaryOrganization.Stage1.demo_static_control_not_generative
+#print axioms NecessaryOrganization.Stage1.toggle_two_histories_lower_bound
+#print axioms NecessaryOrganization.Stage1.prog3_generative
+#print axioms NecessaryOrganization.Stage1.prog3_static_not_generative
+#print axioms NecessaryOrganization.Stage1.unit_observer_sameView
+#print axioms NecessaryOrganization.Stage1.toggle_bounded_exists

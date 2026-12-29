@@ -14,7 +14,7 @@ def test_results_verifier():
 def test_tamper_lean():
     r=_r(); t=verifier.verify_tamper_set(r); assert t['count']==21 and t['all_rejected']
     lean=Path('experiments/sustained_organization/stage1/OrganizationFoundations.lean').read_text()
-    for thm in ['sameView_equivalence','residual_distinguishable_ne','twoState_residual_distinguishable','identity_fails_repair','constant_map_repairs_bool','obsEquivalent_trans','generative_step_witness','identity_action_not_generative_at_false','centralized_repair_restores_all']:
+    for thm in ['sameView_equivalence','residual_distinguishable_ne','twoState_residual_distinguishable','identity_fails_repair','constant_map_repairs_bool','obsEquivalent_trans','generative_step_witness','identity_action_not_generative_at_false','centralized_repair_restores_all','finite_distinguishable_histories_card_le','toggle_two_histories_lower_bound','prog3_generative','prog3_static_not_generative','unit_observer_sameView','toggle_bounded_exists']:
         assert thm in lean
     assert 'sorry' not in lean.replace('sorryAx','')
 def test_scope_docs():
@@ -23,3 +23,16 @@ def test_scope_docs():
     asmt=(p/'ASSUMPTIONS.md').read_text().lower(); assert 'no primitive clock' in asmt and 'moore' in asmt
     disc=Path('.pi/dialectic/runs/d-20261229T130319-f74ba1fa/discoveries/stage-1.md').read_text()
     assert all(h in disc for h in ['## Findings','## Surprises','## Open questions']) and 'Replace this comment' not in disc
+
+def test_leaking_observer_rejected(tmp_path):
+    import tempfile
+    from experiments.sustained_organization.stage1 import run_blinded_pipeline as rbp
+    with tempfile.TemporaryDirectory() as td:
+        p=Path(td)/'bad_observer.py'
+        p.write_text('from experiments.sustained_organization.stage1 import world_models\n# hidden_truth secret\n')
+        audit=rbp.audit_observer(p)
+        assert audit['no_local_imports'] is False or audit['no_secret_access'] is False
+        q=Path(td)/'bad_secret.py'
+        q.write_text('x = hidden_truth\n')
+        audit2=rbp.audit_observer(q)
+        assert audit2['no_secret_access'] is False

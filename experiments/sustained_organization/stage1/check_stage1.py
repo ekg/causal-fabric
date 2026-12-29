@@ -35,7 +35,7 @@ def check():
         src=LEAN.read_text(); clean=re.sub(r'/-.*?-/', '', src, flags=re.S); clean=re.sub(r'--[^\n]*','',clean)
         for tok in ['sorry','admit','native_decide','unsafe','axiom']:
             if re.search(r'\b'+tok+r'\b',clean): errs.append('forbidden:'+tok)
-        for thm in ['sameView_equivalence','residual_distinguishable_ne','twoState_residual_distinguishable','identity_fails_repair','constant_map_repairs_bool','obsEquivalent_trans','generative_step_witness','identity_action_not_generative_at_false','centralized_repair_restores_all']:
+        for thm in ['sameView_equivalence','residual_distinguishable_ne','twoState_residual_distinguishable','identity_fails_repair','constant_map_repairs_bool','obsEquivalent_trans','generative_step_witness','identity_action_not_generative_at_false','centralized_repair_restores_all','finite_distinguishable_histories_card_le','toggle_two_histories_lower_bound','prog3_generative','prog3_static_not_generative','unit_observer_sameView','toggle_bounded_exists']:
             if thm not in src: errs.append('lean_missing_thm:'+thm)
         rb=subprocess.run(['lake','env','lean',str(LEAN)],cwd=str(ROOT/'proofs/lean_mathlib'),capture_output=True,text=True)
         out=rb.stdout+rb.stderr
@@ -57,7 +57,7 @@ def check():
     if len([x for x in svg if x.stat().st_size>200])<3: errs.append('visualizations')
     if 'https://' not in (NOTES/'prior_art/source_ledger.md').read_text(): errs.append('prior_art_urls')
     substantial=[p for p in ind if p.stat().st_size>=5000]
-    if len(substantial)<12: errs.append('independent_lanes:'+str(len(substantial)))
+    if len(substantial)<24: errs.append('independent_lanes:'+str(len(substantial)))
     for d in [NOTES/'discoveries.md',Path('.pi/dialectic/runs/d-20261229T130319-f74ba1fa/discoveries/stage-1.md')]:
         if d.exists():
             t=d.read_text()

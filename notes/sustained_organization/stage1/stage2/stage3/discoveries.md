@@ -1,0 +1,22 @@
+# Stage 3 Discoveries
+
+## Findings
+- The 18,688-world Stage-2 family plus two explicit bounded centralized classes yields a 14-point atlas over five resource dimensions. For `distinction_closed`, `static_viable`, `repairable`, and `generative`, the Pareto frontier is two incomparable points: `centralized_1site_2bit` (1 component, 2 bits, 0 communication, depth 1, shared 1) and `ring_k2_d1` (2 components, 2 bits, 1 communication, 0 shared). Periodic viability and role replaceability have frontier `ring_k2_d1` and are impossible in the two centralized classes.
+- Necessary-point labels (all instances satisfy) occur only at the two centralized singleton classes for the four properties; all 12 local-rule classes are implementation-contingent for every property that occurs there. Periodic viability and role replaceability have insufficient points at the centralized classes and contingent points elsewhere. Uniform upward-cone sufficiency is false at every point; no scalar `necessary_lower_bound` remains.
+- In the 32-case adaptive lab, zero in-class wrong cells hold for all four policies. `variable_depth_budget4` and `multistep_budget5` reduce compatible-set cells from 80 (Stage-2-style length-3 budget-3) to 0 and out-of-class wrong cells from 36 to 0, while deliberately abstaining on 5 cases (80 abstain cells) with 432 unique cells. Passive has 341 compatible cells and 4 out-of-class wrong; length-3 budget-3 has 36 out-of-class wrong.
+- Four unreachable-state pairs (n=2/3 through 5/6) have identical full traces up to length 6, a new unreachable state in machine b, and different terminal-SCC counts; all four certificates return `no_bounded_query_resolves_class=true`.
+- Lean proves a finite bounded-class frontier lower-bound characterization (`LowerBound` iff `FrontierLowerBound`), concrete nonvacuous incomparable frontier and classification witnesses, and a general deterministic adaptive-query non-identifiability theorem with a 2-state toggle vs 3-state unreachable-absorbing concrete witness. It compiles with only propext/choice/Quot.sound.
+- `boundary_table.svg` was corrected to denominator 18,688 and max bar width 402 (of allowed 560), with embedded corrected metadata; independent verifier rejects 45/45 targeted tamper probes including visualization metadata and secondary fields.
+
+## Surprises
+- Centralization moves the frontier: adding two bounded 1-site classes produces a frontier point with communication_degree 0 and shared_organization 1 that is incomparable with the distributed `ring_k2_d1` point, so no single resource tuple dominates all satisfying classes.
+- Higher resource points do not inherit property satisfaction: every atlas point's upward cone includes both satisfying and failing rules, so uniform upward sufficiency has empty support while point-level existence sufficiency is widespread. Resource monotonicity fails for these properties in this family.
+- The variable-depth and multi-step policies achieve zero compatible-set ambiguity at the cost of explicit abstention on out-of-class ambiguous cases; the evaluator's three-way metric distinguishes this from wrong predictions.
+- A 2-vs-3-state pair with an unreachable state has identical output traces for every finite input word, not merely length ≤6; the Lean theorem generalizes this via bounded-word agreement and deterministic adaptive strategies.
+
+## Open questions
+- Can the atlas be extended to higher causal depths, asymmetric/irregular topologies, shared-memory bandwidth, stochastic or asynchronous/clock-free semantics while retaining exact recomputation and finite frontier characterization?
+- Which properties become monotone under richer resource classes or restricted rule libraries? Can universal upward sufficiency be restored by adding constraints such as monotone or reversible local rules?
+- Do variable-depth policies retain zero out-of-class wrong and zero compatible ambiguity on n>6 and on transition-structure/non-Moore hidden classes, or is abstention unavoidable for a larger class? What are general lower bounds on query complexity?
+- Can Lean formalize the concrete 18,688-instance enumeration or a parameterized local-rule family end-to-end, and can randomized adaptive strategies be included in the non-identifiability theorem?
+- How should structural class include partial observability or controllable interventions that can reach previously unreachable states? The current certificate is conditional on the declared Moore trace interface.

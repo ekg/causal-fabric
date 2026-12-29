@@ -1,17 +1,18 @@
 import json
 from pathlib import Path
-HERE=Path(__file__).resolve().parent; OUT=Path('notes/sustained_organization/stage1/stage2/visualizations'); OUT.mkdir(parents=True,exist_ok=True)
+HERE=Path(__file__).resolve().parent; ROOT=HERE.parents[3]; OUT=ROOT/'notes/sustained_organization/stage1/stage2/visualizations'; OUT.mkdir(parents=True,exist_ok=True)
 r=json.loads((HERE/'data/results.json').read_text()); s=r['summary']
-def svg(name,title,body):
- (OUT/name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="950" height="560" viewBox="0 0 950 560"><rect width="950" height="560" fill="#fafafa"/><text x="25" y="38" font-size="21" font-family="sans-serif" font-weight="bold">{title}</text>{body}</svg>')
+def svg(name,title,body,meta=None):
+ m=f'<metadata>{meta}</metadata>' if meta else ''
+ (OUT/name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="950" height="560" viewBox="0 0 950 560">{m}<rect width="950" height="560" fill="#fafafa"/><text x="25" y="38" font-size="21" font-family="sans-serif" font-weight="bold">{title}</text>{body}</svg>')
 # boundary table bars
 props=[('distinction_closed',s['distinction_closed']),('static_viable',s['static_viable']),('periodic_viable',s['periodic_viable']),('repairable',s['repairable']),('generative',s['generative']),('role_replaceability',s['role_replaceability'])]
 b=''
 for i,(k,v) in enumerate(props):
- y=75+i*60; w=int(v/5606*560); b+=f'<text x="25" y="{y+22}" font-size="15" font-family="sans-serif">{k} = {v}</text><rect x="285" y="{y}" width="{w}" height="30" fill="#4b7bec"/><text x="{295+w}" y="{y+22}" font-size="14">{v}</text>'
+ y=75+i*60; w=int(v/s['family_instances']*560); b+=f'<text x="25" y="{y+22}" font-size="15" font-family="sans-serif">{k} = {v}</text><rect x="285" y="{y}" width="{w}" height="30" fill="#4b7bec"/><text x="{295+w}" y="{y+22}" font-size="14">{v}</text>'
 b+=f'<text x="25" y="465" font-size="14" font-family="sans-serif">{s["family_instances"]} exact instances, {s["orbit_classes"]} re-encoding orbits, encoding invariant={s["encoding_invariant"]}</text>'
 b+=f'<text x="25" y="495" font-size="14" font-family="sans-serif">min thresholds: components={s["min_components_all_props"]}, memory={s["min_memory_bits_all_props"]}, comm={s["min_comm_degree_all_props"]}, depth={s["min_causal_depth_all_props"]}, shared={s["min_shared_all_props"]}; necessity failures={s["necessity_failure_properties"]}/6</text>'
-svg('boundary_table.svg',f"Resource-indexed family: property counts and necessity boundary ({s['family_instances']} exact instances; {s['orbit_classes']} orbits)",b)
+svg('boundary_table.svg',f"Resource-indexed family: property counts and necessity boundary ({s['family_instances']} exact instances; {s['orbit_classes']} orbits)",b,meta=f'{{"figure":"boundary_table","denominator":{s["family_instances"]},"max_bar_width":560,"corrected":true,"source_stage":2}}')
 # adaptive policy metrics
 b=f'<text x="25" y="80" font-size="16" font-family="sans-serif">Passive (initial depth-2): unique cases={s["passive_unique_cases"]}, compatible-set ambiguity cases={s["passive_ambiguous_cases"]}, abstain={s["passive_abstention_cases"]}</text>'
 b+=f'<text x="25" y="115" font-size="14" font-family="sans-serif">cell unique={s["passive_cell_unique"]}, compatible_set={s["passive_cell_compatible"]}, in-class wrong={s["passive_in_class_wrong"]}</text>'

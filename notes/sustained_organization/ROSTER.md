@@ -15,3 +15,8 @@ Nested `stage1/stage2/` lane with exact 18,688-world family varying causal depth
 ## Stage 2 — Resource-Indexed Necessity and Adaptive Observation (Rework)
 
 Nested stage1/stage2 lane: 18,688 worlds incl causal depth d=1,2; 12 classes; 2,287 orbits; boundary/controls computed; adaptive disjoint-query lab active unique10/ambig8/cells271/17 vs passive9/9/199/89; pair45 no-bounded-query; Lean resource+role-redirection+impossibility; Stage1 fixes; 3 SVGs.
+
+
+## Stage 3 — Multidimensional Tradeoff Atlas and Robust Budgeted Adaptive Identification
+
+Nested `stage1/stage2/stage3/` lane: 14-point Pareto atlas (18,688 family worlds + 2 bounded centralized classes; six properties; per-dimension frontier data, classifications, witnesses; scalar removed); 32-case adaptive lab n<=6 comparing passive/len3-budget3/variable-depth-budget4/multistep-budget5 with zero in-class wrong and two policies improving compatible ambiguity and out-of-class wrong; four unreachable-state no-bounded-query pairs; Stage3Tradeoff.lean (standard axioms only); verifier 45/45 tamper; checker root and /tmp; 3 SVGs. Stage-2 boundary_table.svg denominator corrected to 18,688 with metadata and refreshed manifests.

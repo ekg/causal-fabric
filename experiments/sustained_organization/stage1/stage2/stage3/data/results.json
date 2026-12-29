@@ -1,0 +1,5875 @@
+{
+  "adaptive_lab": {
+    "manifest": {
+      "adversarial_cases": 14,
+      "combined_cases": 32,
+      "evaluations_sha256": {
+        "multistep_budget5": "ef1fecc3913eab8dd6f0812c143c36ee573eefdb2ab1e9fe4fc768f6757ad824",
+        "passive": "bf543dcf0c1526656fcf18c4d739774fd032adcaaa9aacdad03030f8fb19147c",
+        "stage2_len3_budget3": "ec32a2e70f8cc7b5307a3c303df3c345538c29e02d60965d3c5fd21df57bfa1a",
+        "variable_depth_budget4": "f2ad41266ebf8fc33cb3e43df0898e3d4652d2f545080c032e99420ffe5c3147"
+      },
+      "files": {
+        "multistep_budget5": {
+          "budgets": "adaptive3_multistep_budget5_budgets.json",
+          "eval": "adaptive3_multistep_budget5_eval.json",
+          "predictions": "adaptive3_multistep_budget5_predictions.json",
+          "transcript": "adaptive3_multistep_budget5_transcript.json"
+        },
+        "passive": {
+          "budgets": "adaptive3_passive_budgets.json",
+          "eval": "adaptive3_passive_eval.json",
+          "predictions": "adaptive3_passive_predictions.json",
+          "transcript": "adaptive3_passive_transcript.json"
+        },
+        "stage2_len3_budget3": {
+          "budgets": "adaptive3_stage2_len3_budget3_budgets.json",
+          "eval": "adaptive3_stage2_len3_budget3_eval.json",
+          "predictions": "adaptive3_stage2_len3_budget3_predictions.json",
+          "transcript": "adaptive3_stage2_len3_budget3_transcript.json"
+        },
+        "variable_depth_budget4": {
+          "budgets": "adaptive3_variable_depth_budget4_budgets.json",
+          "eval": "adaptive3_variable_depth_budget4_eval.json",
+          "predictions": "adaptive3_variable_depth_budget4_predictions.json",
+          "transcript": "adaptive3_variable_depth_budget4_transcript.json"
+        }
+      },
+      "main_cases": 18,
+      "observer_static_audits": {
+        "adaptive3_observer.py": {
+          "forbidden_identifiers": [],
+          "imports": [
+            "__future__",
+            "adaptive3_core",
+            "argparse",
+            "itertools",
+            "json",
+            "sys"
+          ],
+          "no_local_imports": true,
+          "no_secret_access": true
+        }
+      },
+      "protocol": "observer subprocess in temp sandbox with public initial traces only; evaluator holds hidden and mediates policy-bounded queries (length3/4) disjoint from target length6 cells; raw predictions/transcripts/budgets stored"
+    },
+    "summary": {
+      "policies": {
+        "multistep_budget5": {
+          "abstention_cases": 5,
+          "cell_abstain": 80,
+          "cell_compatible_set": 0,
+          "cell_unique": 432,
+          "compatible_model_counts": {
+            "s3main_00": 53,
+            "s3main_01": 1209,
+            "s3main_02": 1209,
+            "s3main_03": 1209,
+            "s3main_04": 1209,
+            "s3main_05": 2,
+            "s3main_06": 2,
+            "s3main_07": 1209,
+            "s3main_08": 1209,
+            "s3main_09": 2,
+            "s3main_10": 65,
+            "s3main_11": 1209,
+            "s3main_12": 65,
+            "s3main_13": 51,
+            "s3main_14": 93,
+            "s3main_15": 65,
+            "s3main_16": 1209,
+            "s3main_17": 53,
+            "s3out_00_n4": 65,
+            "s3out_01_n4": 51,
+            "s3out_02_n5": 93,
+            "s3out_03_n5": 0,
+            "s3out_04_n6": 0,
+            "s3out_05_n6": 0,
+            "s3pair_2_3_a": 45,
+            "s3pair_2_3_b": 45,
+            "s3pair_3_4_a": 2,
+            "s3pair_3_4_b": 2,
+            "s3pair_4_5_a": 45,
+            "s3pair_4_5_b": 45,
+            "s3pair_5_6_a": 0,
+            "s3pair_5_6_b": 0
+          },
+          "compatible_set_ambiguity_cases": 0,
+          "in_class_wrong_cells": 0,
+          "out_of_class_wrong_cells": 0,
+          "total_cases": 32,
+          "total_queries_used": 52,
+          "unique_recovery_cases": 27,
+          "wrong_cases": 0,
+          "wrong_cells": 0
+        },
+        "passive": {
+          "abstention_cases": 0,
+          "cell_abstain": 0,
+          "cell_compatible_set": 341,
+          "cell_unique": 171,
+          "compatible_model_counts": {
+            "s3main_00": 81,
+            "s3main_01": 1209,
+            "s3main_02": 1209,
+            "s3main_03": 1209,
+            "s3main_04": 1209,
+            "s3main_05": 8,
+            "s3main_06": 36,
+            "s3main_07": 1209,
+            "s3main_08": 1209,
+            "s3main_09": 107,
+            "s3main_10": 95,
+            "s3main_11": 1209,
+            "s3main_12": 107,
+            "s3main_13": 81,
+            "s3main_14": 123,
+            "s3main_15": 95,
+            "s3main_16": 1209,
+            "s3main_17": 81,
+            "s3out_00_n4": 95,
+            "s3out_01_n4": 81,
+            "s3out_02_n5": 123,
+            "s3out_03_n5": 36,
+            "s3out_04_n6": 81,
+            "s3out_05_n6": 36,
+            "s3pair_2_3_a": 93,
+            "s3pair_2_3_b": 93,
+            "s3pair_3_4_a": 93,
+            "s3pair_3_4_b": 93,
+            "s3pair_4_5_a": 93,
+            "s3pair_4_5_b": 93,
+            "s3pair_5_6_a": 93,
+            "s3pair_5_6_b": 93
+          },
+          "compatible_set_ambiguity_cases": 21,
+          "in_class_wrong_cells": 0,
+          "out_of_class_wrong_cells": 4,
+          "total_cases": 32,
+          "total_queries_used": 0,
+          "unique_recovery_cases": 8,
+          "wrong_cases": 3,
+          "wrong_cells": 4
+        },
+        "stage2_len3_budget3": {
+          "abstention_cases": 0,
+          "cell_abstain": 0,
+          "cell_compatible_set": 80,
+          "cell_unique": 432,
+          "compatible_model_counts": {
+            "s3main_00": 55,
+            "s3main_01": 1209,
+            "s3main_02": 1209,
+            "s3main_03": 1209,
+            "s3main_04": 1209,
+            "s3main_05": 2,
+            "s3main_06": 2,
+            "s3main_07": 1209,
+            "s3main_08": 1209,
+            "s3main_09": 8,
+            "s3main_10": 69,
+            "s3main_11": 1209,
+            "s3main_12": 67,
+            "s3main_13": 53,
+            "s3main_14": 97,
+            "s3main_15": 69,
+            "s3main_16": 1209,
+            "s3main_17": 55,
+            "s3out_00_n4": 69,
+            "s3out_01_n4": 53,
+            "s3out_02_n5": 97,
+            "s3out_03_n5": 8,
+            "s3out_04_n6": 55,
+            "s3out_05_n6": 4,
+            "s3pair_2_3_a": 49,
+            "s3pair_2_3_b": 49,
+            "s3pair_3_4_a": 8,
+            "s3pair_3_4_b": 8,
+            "s3pair_4_5_a": 49,
+            "s3pair_4_5_b": 49,
+            "s3pair_5_6_a": 49,
+            "s3pair_5_6_b": 49
+          },
+          "compatible_set_ambiguity_cases": 17,
+          "in_class_wrong_cells": 0,
+          "out_of_class_wrong_cells": 36,
+          "total_cases": 32,
+          "total_queries_used": 71,
+          "unique_recovery_cases": 10,
+          "wrong_cases": 5,
+          "wrong_cells": 36
+        },
+        "variable_depth_budget4": {
+          "abstention_cases": 5,
+          "cell_abstain": 80,
+          "cell_compatible_set": 0,
+          "cell_unique": 432,
+          "compatible_model_counts": {
+            "s3main_00": 53,
+            "s3main_01": 1209,
+            "s3main_02": 1209,
+            "s3main_03": 1209,
+            "s3main_04": 1209,
+            "s3main_05": 2,
+            "s3main_06": 4,
+            "s3main_07": 1209,
+            "s3main_08": 1209,
+            "s3main_09": 2,
+            "s3main_10": 65,
+            "s3main_11": 1209,
+            "s3main_12": 65,
+            "s3main_13": 51,
+            "s3main_14": 93,
+            "s3main_15": 65,
+            "s3main_16": 1209,
+            "s3main_17": 53,
+            "s3out_00_n4": 65,
+            "s3out_01_n4": 51,
+            "s3out_02_n5": 93,
+            "s3out_03_n5": 0,
+            "s3out_04_n6": 0,
+            "s3out_05_n6": 0,
+            "s3pair_2_3_a": 45,
+            "s3pair_2_3_b": 45,
+            "s3pair_3_4_a": 2,
+            "s3pair_3_4_b": 2,
+            "s3pair_4_5_a": 45,
+            "s3pair_4_5_b": 45,
+            "s3pair_5_6_a": 0,
+            "s3pair_5_6_b": 0
+          },
+          "compatible_set_ambiguity_cases": 0,
+          "in_class_wrong_cells": 0,
+          "out_of_class_wrong_cells": 0,
+          "total_cases": 32,
+          "total_queries_used": 51,
+          "unique_recovery_cases": 27,
+          "wrong_cases": 0,
+          "wrong_cells": 0
+        }
+      },
+      "policies_improving_both_vs_stage2_policy": [
+        "variable_depth_budget4",
+        "multistep_budget5"
+      ],
+      "stage2_baseline_published": {
+        "compatible_cells": 17,
+        "in_class_wrong_cells": 0,
+        "out_of_class_wrong_cells": 1
+      },
+      "unreachable_pairs": [
+        {
+          "hidden_classes": [
+            "unique-terminal-scc",
+            "multiple-terminal-scc"
+          ],
+          "no_bounded_query_resolves_class": true,
+          "pair": "n2_vs_n3",
+          "same_full_traces_up_to_6": true,
+          "same_reachable_behavior": true,
+          "terminal_scc_counts": [
+            1,
+            2
+          ],
+          "unreachable_states_b": [
+            2
+          ]
+        },
+        {
+          "hidden_classes": [
+            "unique-terminal-scc",
+            "multiple-terminal-scc"
+          ],
+          "no_bounded_query_resolves_class": true,
+          "pair": "n3_vs_n4",
+          "same_full_traces_up_to_6": true,
+          "same_reachable_behavior": true,
+          "terminal_scc_counts": [
+            1,
+            2
+          ],
+          "unreachable_states_b": [
+            3
+          ]
+        },
+        {
+          "hidden_classes": [
+            "unique-terminal-scc",
+            "multiple-terminal-scc"
+          ],
+          "no_bounded_query_resolves_class": true,
+          "pair": "n4_vs_n5",
+          "same_full_traces_up_to_6": true,
+          "same_reachable_behavior": true,
+          "terminal_scc_counts": [
+            1,
+            2
+          ],
+          "unreachable_states_b": [
+            4
+          ]
+        },
+        {
+          "hidden_classes": [
+            "unique-terminal-scc",
+            "multiple-terminal-scc"
+          ],
+          "no_bounded_query_resolves_class": true,
+          "pair": "n5_vs_n6",
+          "same_full_traces_up_to_6": true,
+          "same_reachable_behavior": true,
+          "terminal_scc_counts": [
+            1,
+            2
+          ],
+          "unreachable_states_b": [
+            5
+          ]
+        }
+      ],
+      "zero_in_class_wrong_all": true
+    },
+    "unreachable_pairs": [
+      {
+        "hidden_classes": [
+          "unique-terminal-scc",
+          "multiple-terminal-scc"
+        ],
+        "no_bounded_query_resolves_class": true,
+        "pair": "n2_vs_n3",
+        "same_full_traces_up_to_6": true,
+        "same_reachable_behavior": true,
+        "terminal_scc_counts": [
+          1,
+          2
+        ],
+        "unreachable_states_b": [
+          2
+        ]
+      },
+      {
+        "hidden_classes": [
+          "unique-terminal-scc",
+          "multiple-terminal-scc"
+        ],
+        "no_bounded_query_resolves_class": true,
+        "pair": "n3_vs_n4",
+        "same_full_traces_up_to_6": true,
+        "same_reachable_behavior": true,
+        "terminal_scc_counts": [
+          1,
+          2
+        ],
+        "unreachable_states_b": [
+          3
+        ]
+      },
+      {
+        "hidden_classes": [
+          "unique-terminal-scc",
+          "multiple-terminal-scc"
+        ],
+        "no_bounded_query_resolves_class": true,
+        "pair": "n4_vs_n5",
+        "same_full_traces_up_to_6": true,
+        "same_reachable_behavior": true,
+        "terminal_scc_counts": [
+          1,
+          2
+        ],
+        "unreachable_states_b": [
+          4
+        ]
+      },
+      {
+        "hidden_classes": [
+          "unique-terminal-scc",
+          "multiple-terminal-scc"
+        ],
+        "no_bounded_query_resolves_class": true,
+        "pair": "n5_vs_n6",
+        "same_full_traces_up_to_6": true,
+        "same_reachable_behavior": true,
+        "terminal_scc_counts": [
+          1,
+          2
+        ],
+        "unreachable_states_b": [
+          5
+        ]
+      }
+    ]
+  },
+  "atlas": {
+    "additional_classes": [
+      "centralized_1site_2bit",
+      "centralized_1site_4bit"
+    ],
+    "atlas": {
+      "distinction_closed": {
+        "contingent_points": [
+          "ring_k2_d1",
+          "ring_k2_d2",
+          "complete_k2_d1",
+          "complete_k2_d2",
+          "ring_k3_d1",
+          "ring_k3_d2",
+          "complete_k3_d1",
+          "complete_k3_d2",
+          "ring_k4_d1",
+          "ring_k4_d2",
+          "complete_k4_d1",
+          "complete_k4_d2"
+        ],
+        "dominated_points": {
+          "centralized_1site_4bit": [
+            "centralized_1site_2bit"
+          ],
+          "complete_k2_d1": [
+            "centralized_1site_2bit",
+            "ring_k2_d1"
+          ],
+          "complete_k2_d2": [
+            "centralized_1site_2bit",
+            "complete_k2_d1",
+            "ring_k2_d1",
+            "ring_k2_d2"
+          ],
+          "complete_k3_d1": [
+            "centralized_1site_2bit",
+            "complete_k2_d1",
+            "ring_k2_d1",
+            "ring_k3_d1"
+          ],
+          "complete_k3_d2": [
+            "centralized_1site_2bit",
+            "complete_k2_d1",
+            "complete_k2_d2",
+            "complete_k3_d1",
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1",
+            "ring_k3_d2"
+          ],
+          "complete_k4_d1": [
+            "centralized_1site_2bit",
+            "centralized_1site_4bit",
+            "complete_k2_d1",
+            "complete_k3_d1",
+            "ring_k2_d1",
+            "ring_k3_d1",
+            "ring_k4_d1"
+          ],
+          "complete_k4_d2": [
+            "centralized_1site_2bit",
+            "centralized_1site_4bit",
+            "complete_k2_d1",
+            "complete_k2_d2",
+            "complete_k3_d1",
+            "complete_k3_d2",
+            "complete_k4_d1",
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1",
+            "ring_k3_d2",
+            "ring_k4_d1",
+            "ring_k4_d2"
+          ],
+          "ring_k2_d2": [
+            "ring_k2_d1"
+          ],
+          "ring_k3_d1": [
+            "ring_k2_d1"
+          ],
+          "ring_k3_d2": [
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1"
+          ],
+          "ring_k4_d1": [
+            "ring_k2_d1",
+            "ring_k3_d1"
+          ],
+          "ring_k4_d2": [
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1",
+            "ring_k3_d2",
+            "ring_k4_d1"
+          ]
+        },
+        "frontier_by_dimension": {
+          "causal_depth": {
+            "argmin_classes": [
+              "centralized_1site_2bit",
+              "ring_k2_d1"
+            ],
+            "min": 1,
+            "values": [
+              1
+            ]
+          },
+          "communication_degree": {
+            "argmin_classes": [
+              "centralized_1site_2bit"
+            ],
+            "min": 0,
+            "values": [
+              0,
+              1
+            ]
+          },
+          "components": {
+            "argmin_classes": [
+              "centralized_1site_2bit"
+            ],
+            "min": 1,
+            "values": [
+              1,
+              2
+            ]
+          },
+          "memory_bits": {
+            "argmin_classes": [
+              "centralized_1site_2bit",
+              "ring_k2_d1"
+            ],
+            "min": 2,
+            "values": [
+              2
+            ]
+          },
+          "shared_organization": {
+            "argmin_classes": [
+              "ring_k2_d1"
+            ],
+            "min": 0,
+            "values": [
+              0,
+              1
+            ]
+          }
+        },
+        "frontier_rows": [
+          {
+            "class": "centralized_1site_2bit",
+            "count": 1,
+            "implementation_contingent": false,
+            "necessary_at_point": true,
+            "necessary_witness": {
+              "F": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "class": "centralized_1site_2bit",
+              "rules": null
+            },
+            "resource": {
+              "causal_depth": 1,
+              "communication_degree": 0,
+              "components": 1,
+              "memory_bits": 2,
+              "shared_organization": 1
+            },
+            "satisfy": 1,
+            "sufficient_at_point": true
+          },
+          {
+            "class": "ring_k2_d1",
+            "count": 64,
+            "implementation_contingent": true,
+            "necessary_at_point": false,
+            "necessary_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "resource": {
+              "causal_depth": 1,
+              "communication_degree": 1,
+              "components": 2,
+              "memory_bits": 2,
+              "shared_organization": 0
+            },
+            "satisfy": 17,
+            "sufficient_at_point": true
+          }
+        ],
+        "minimal_failing_withers_count": 12,
+        "minimal_satisfying_witness": {
+          "class": "centralized_1site_2bit",
+          "count": 1,
+          "implementation_contingent": false,
+          "necessary_at_point": true,
+          "necessary_witness": {
+            "F": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "class": "centralized_1site_2bit",
+            "rules": null
+          },
+          "resource": {
+            "causal_depth": 1,
+            "communication_degree": 0,
+            "components": 1,
+            "memory_bits": 2,
+            "shared_organization": 1
+          },
+          "satisfy": 1,
+          "sufficient_at_point": true
+        },
+        "necessary_points": [
+          "centralized_1site_2bit",
+          "centralized_1site_4bit"
+        ],
+        "pareto_frontier": [
+          "centralized_1site_2bit",
+          "ring_k2_d1"
+        ],
+        "points": {
+          "centralized_1site_2bit": {
+            "classification": {
+              "implementation_contingent": false,
+              "necessary": true,
+              "resource_bound_sufficient": false,
+              "status": "necessary",
+              "sufficient": true
+            },
+            "count": 1,
+            "fail": 0,
+            "failing_witness": null,
+            "implementation_contingent": false,
+            "label": "necessary",
+            "necessary_at_point": true,
+            "on_pareto_frontier": true,
+            "satisfy": 1,
+            "satisfying_witness": {
+              "F": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "class": "centralized_1site_2bit",
+              "rules": null
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "centralized_1site_4bit": {
+            "classification": {
+              "implementation_contingent": false,
+              "necessary": true,
+              "resource_bound_sufficient": false,
+              "status": "necessary",
+              "sufficient": true
+            },
+            "count": 1,
+            "fail": 0,
+            "failing_witness": null,
+            "implementation_contingent": false,
+            "label": "necessary",
+            "necessary_at_point": true,
+            "on_pareto_frontier": false,
+            "satisfy": 1,
+            "satisfying_witness": {
+              "F": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "class": "centralized_1site_4bit",
+              "rules": null
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k2_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 47,
+            "failing_witness": {
+              "class": "complete_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 17,
+            "satisfying_witness": {
+              "class": "complete_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k2_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 39,
+            "failing_witness": {
+              "class": "complete_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 25,
+            "satisfying_witness": {
+              "class": "complete_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k3_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 389,
+            "failing_witness": {
+              "class": "complete_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 123,
+            "satisfying_witness": {
+              "class": "complete_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k3_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 296,
+            "failing_witness": {
+              "class": "complete_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 216,
+            "satisfying_witness": {
+              "class": "complete_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k4_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 2719,
+            "failing_witness": {
+              "class": "complete_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 1377,
+            "satisfying_witness": {
+              "class": "complete_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k4_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 2245,
+            "failing_witness": {
+              "class": "complete_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 1851,
+            "satisfying_witness": {
+              "class": "complete_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k2_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 47,
+            "failing_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": true,
+            "satisfy": 17,
+            "satisfying_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k2_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 39,
+            "failing_witness": {
+              "class": "ring_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 25,
+            "satisfying_witness": {
+              "class": "ring_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k3_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 389,
+            "failing_witness": {
+              "class": "ring_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 123,
+            "satisfying_witness": {
+              "class": "ring_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k3_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 296,
+            "failing_witness": {
+              "class": "ring_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 216,
+            "satisfying_witness": {
+              "class": "ring_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k4_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 3245,
+            "failing_witness": {
+              "class": "ring_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 851,
+            "satisfying_witness": {
+              "class": "ring_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k4_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 2495,
+            "failing_witness": {
+              "class": "ring_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 1601,
+            "satisfying_witness": {
+              "class": "ring_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          }
+        },
+        "sufficiency_points": []
+      },
+      "generative": {
+        "contingent_points": [
+          "ring_k2_d1",
+          "ring_k2_d2",
+          "complete_k2_d1",
+          "complete_k2_d2",
+          "ring_k3_d1",
+          "ring_k3_d2",
+          "complete_k3_d1",
+          "complete_k3_d2",
+          "ring_k4_d1",
+          "ring_k4_d2",
+          "complete_k4_d1",
+          "complete_k4_d2"
+        ],
+        "dominated_points": {
+          "centralized_1site_4bit": [
+            "centralized_1site_2bit"
+          ],
+          "complete_k2_d1": [
+            "centralized_1site_2bit",
+            "ring_k2_d1"
+          ],
+          "complete_k2_d2": [
+            "centralized_1site_2bit",
+            "complete_k2_d1",
+            "ring_k2_d1",
+            "ring_k2_d2"
+          ],
+          "complete_k3_d1": [
+            "centralized_1site_2bit",
+            "complete_k2_d1",
+            "ring_k2_d1",
+            "ring_k3_d1"
+          ],
+          "complete_k3_d2": [
+            "centralized_1site_2bit",
+            "complete_k2_d1",
+            "complete_k2_d2",
+            "complete_k3_d1",
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1",
+            "ring_k3_d2"
+          ],
+          "complete_k4_d1": [
+            "centralized_1site_2bit",
+            "centralized_1site_4bit",
+            "complete_k2_d1",
+            "complete_k3_d1",
+            "ring_k2_d1",
+            "ring_k3_d1",
+            "ring_k4_d1"
+          ],
+          "complete_k4_d2": [
+            "centralized_1site_2bit",
+            "centralized_1site_4bit",
+            "complete_k2_d1",
+            "complete_k2_d2",
+            "complete_k3_d1",
+            "complete_k3_d2",
+            "complete_k4_d1",
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1",
+            "ring_k3_d2",
+            "ring_k4_d1",
+            "ring_k4_d2"
+          ],
+          "ring_k2_d2": [
+            "ring_k2_d1"
+          ],
+          "ring_k3_d1": [
+            "ring_k2_d1"
+          ],
+          "ring_k3_d2": [
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1"
+          ],
+          "ring_k4_d1": [
+            "ring_k2_d1",
+            "ring_k3_d1"
+          ],
+          "ring_k4_d2": [
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1",
+            "ring_k3_d2",
+            "ring_k4_d1"
+          ]
+        },
+        "frontier_by_dimension": {
+          "causal_depth": {
+            "argmin_classes": [
+              "centralized_1site_2bit",
+              "ring_k2_d1"
+            ],
+            "min": 1,
+            "values": [
+              1
+            ]
+          },
+          "communication_degree": {
+            "argmin_classes": [
+              "centralized_1site_2bit"
+            ],
+            "min": 0,
+            "values": [
+              0,
+              1
+            ]
+          },
+          "components": {
+            "argmin_classes": [
+              "centralized_1site_2bit"
+            ],
+            "min": 1,
+            "values": [
+              1,
+              2
+            ]
+          },
+          "memory_bits": {
+            "argmin_classes": [
+              "centralized_1site_2bit",
+              "ring_k2_d1"
+            ],
+            "min": 2,
+            "values": [
+              2
+            ]
+          },
+          "shared_organization": {
+            "argmin_classes": [
+              "ring_k2_d1"
+            ],
+            "min": 0,
+            "values": [
+              0,
+              1
+            ]
+          }
+        },
+        "frontier_rows": [
+          {
+            "class": "centralized_1site_2bit",
+            "count": 1,
+            "implementation_contingent": false,
+            "necessary_at_point": true,
+            "necessary_witness": {
+              "F": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "class": "centralized_1site_2bit",
+              "rules": null
+            },
+            "resource": {
+              "causal_depth": 1,
+              "communication_degree": 0,
+              "components": 1,
+              "memory_bits": 2,
+              "shared_organization": 1
+            },
+            "satisfy": 1,
+            "sufficient_at_point": true
+          },
+          {
+            "class": "ring_k2_d1",
+            "count": 64,
+            "implementation_contingent": true,
+            "necessary_at_point": false,
+            "necessary_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "resource": {
+              "causal_depth": 1,
+              "communication_degree": 1,
+              "components": 2,
+              "memory_bits": 2,
+              "shared_organization": 0
+            },
+            "satisfy": 2,
+            "sufficient_at_point": true
+          }
+        ],
+        "minimal_failing_withers_count": 12,
+        "minimal_satisfying_witness": {
+          "class": "centralized_1site_2bit",
+          "count": 1,
+          "implementation_contingent": false,
+          "necessary_at_point": true,
+          "necessary_witness": {
+            "F": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "class": "centralized_1site_2bit",
+            "rules": null
+          },
+          "resource": {
+            "causal_depth": 1,
+            "communication_degree": 0,
+            "components": 1,
+            "memory_bits": 2,
+            "shared_organization": 1
+          },
+          "satisfy": 1,
+          "sufficient_at_point": true
+        },
+        "necessary_points": [
+          "centralized_1site_2bit",
+          "centralized_1site_4bit"
+        ],
+        "pareto_frontier": [
+          "centralized_1site_2bit",
+          "ring_k2_d1"
+        ],
+        "points": {
+          "centralized_1site_2bit": {
+            "classification": {
+              "implementation_contingent": false,
+              "necessary": true,
+              "resource_bound_sufficient": false,
+              "status": "necessary",
+              "sufficient": true
+            },
+            "count": 1,
+            "fail": 0,
+            "failing_witness": null,
+            "implementation_contingent": false,
+            "label": "necessary",
+            "necessary_at_point": true,
+            "on_pareto_frontier": true,
+            "satisfy": 1,
+            "satisfying_witness": {
+              "F": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "class": "centralized_1site_2bit",
+              "rules": null
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "centralized_1site_4bit": {
+            "classification": {
+              "implementation_contingent": false,
+              "necessary": true,
+              "resource_bound_sufficient": false,
+              "status": "necessary",
+              "sufficient": true
+            },
+            "count": 1,
+            "fail": 0,
+            "failing_witness": null,
+            "implementation_contingent": false,
+            "label": "necessary",
+            "necessary_at_point": true,
+            "on_pareto_frontier": false,
+            "satisfy": 1,
+            "satisfying_witness": {
+              "F": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "class": "centralized_1site_4bit",
+              "rules": null
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k2_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 62,
+            "failing_witness": {
+              "class": "complete_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 2,
+            "satisfying_witness": {
+              "class": "complete_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k2_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 62,
+            "failing_witness": {
+              "class": "complete_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 2,
+            "satisfying_witness": {
+              "class": "complete_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k3_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 371,
+            "failing_witness": {
+              "class": "complete_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 141,
+            "satisfying_witness": {
+              "class": "complete_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k3_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 287,
+            "failing_witness": {
+              "class": "complete_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 225,
+            "satisfying_witness": {
+              "class": "complete_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k4_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 2388,
+            "failing_witness": {
+              "class": "complete_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 1708,
+            "satisfying_witness": {
+              "class": "complete_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k4_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 1114,
+            "failing_witness": {
+              "class": "complete_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 2982,
+            "satisfying_witness": {
+              "class": "complete_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k2_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 62,
+            "failing_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": true,
+            "satisfy": 2,
+            "satisfying_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k2_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 62,
+            "failing_witness": {
+              "class": "ring_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 2,
+            "satisfying_witness": {
+              "class": "ring_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k3_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 371,
+            "failing_witness": {
+              "class": "ring_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 141,
+            "satisfying_witness": {
+              "class": "ring_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k3_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 287,
+            "failing_witness": {
+              "class": "ring_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 225,
+            "satisfying_witness": {
+              "class": "ring_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k4_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 2364,
+            "failing_witness": {
+              "class": "ring_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 1732,
+            "satisfying_witness": {
+              "class": "ring_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k4_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 972,
+            "failing_witness": {
+              "class": "ring_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 3124,
+            "satisfying_witness": {
+              "class": "ring_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          }
+        },
+        "sufficiency_points": []
+      },
+      "periodic_viable": {
+        "contingent_points": [
+          "ring_k2_d1",
+          "complete_k2_d1",
+          "ring_k3_d1",
+          "ring_k3_d2",
+          "complete_k3_d1",
+          "complete_k3_d2",
+          "ring_k4_d1",
+          "ring_k4_d2",
+          "complete_k4_d1",
+          "complete_k4_d2"
+        ],
+        "dominated_points": {
+          "complete_k2_d1": [
+            "ring_k2_d1"
+          ],
+          "complete_k3_d1": [
+            "complete_k2_d1",
+            "ring_k2_d1",
+            "ring_k3_d1"
+          ],
+          "complete_k3_d2": [
+            "complete_k2_d1",
+            "complete_k3_d1",
+            "ring_k2_d1",
+            "ring_k3_d1",
+            "ring_k3_d2"
+          ],
+          "complete_k4_d1": [
+            "complete_k2_d1",
+            "complete_k3_d1",
+            "ring_k2_d1",
+            "ring_k3_d1",
+            "ring_k4_d1"
+          ],
+          "complete_k4_d2": [
+            "complete_k2_d1",
+            "complete_k3_d1",
+            "complete_k3_d2",
+            "complete_k4_d1",
+            "ring_k2_d1",
+            "ring_k3_d1",
+            "ring_k3_d2",
+            "ring_k4_d1",
+            "ring_k4_d2"
+          ],
+          "ring_k3_d1": [
+            "ring_k2_d1"
+          ],
+          "ring_k3_d2": [
+            "ring_k2_d1",
+            "ring_k3_d1"
+          ],
+          "ring_k4_d1": [
+            "ring_k2_d1",
+            "ring_k3_d1"
+          ],
+          "ring_k4_d2": [
+            "ring_k2_d1",
+            "ring_k3_d1",
+            "ring_k3_d2",
+            "ring_k4_d1"
+          ]
+        },
+        "frontier_by_dimension": {
+          "causal_depth": {
+            "argmin_classes": [
+              "ring_k2_d1"
+            ],
+            "min": 1,
+            "values": [
+              1
+            ]
+          },
+          "communication_degree": {
+            "argmin_classes": [
+              "ring_k2_d1"
+            ],
+            "min": 1,
+            "values": [
+              1
+            ]
+          },
+          "components": {
+            "argmin_classes": [
+              "ring_k2_d1"
+            ],
+            "min": 2,
+            "values": [
+              2
+            ]
+          },
+          "memory_bits": {
+            "argmin_classes": [
+              "ring_k2_d1"
+            ],
+            "min": 2,
+            "values": [
+              2
+            ]
+          },
+          "shared_organization": {
+            "argmin_classes": [
+              "ring_k2_d1"
+            ],
+            "min": 0,
+            "values": [
+              0
+            ]
+          }
+        },
+        "frontier_rows": [
+          {
+            "class": "ring_k2_d1",
+            "count": 64,
+            "implementation_contingent": true,
+            "necessary_at_point": false,
+            "necessary_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                3,
+                3
+              ],
+              "topology": "ring"
+            },
+            "resource": {
+              "causal_depth": 1,
+              "communication_degree": 1,
+              "components": 2,
+              "memory_bits": 2,
+              "shared_organization": 0
+            },
+            "satisfy": 4,
+            "sufficient_at_point": true
+          }
+        ],
+        "minimal_failing_withers_count": 14,
+        "minimal_satisfying_witness": {
+          "class": "ring_k2_d1",
+          "count": 64,
+          "implementation_contingent": true,
+          "necessary_at_point": false,
+          "necessary_witness": {
+            "class": "ring_k2_d1",
+            "depth": 1,
+            "k": 2,
+            "rules": [
+              3,
+              3
+            ],
+            "topology": "ring"
+          },
+          "resource": {
+            "causal_depth": 1,
+            "communication_degree": 1,
+            "components": 2,
+            "memory_bits": 2,
+            "shared_organization": 0
+          },
+          "satisfy": 4,
+          "sufficient_at_point": true
+        },
+        "necessary_points": [],
+        "pareto_frontier": [
+          "ring_k2_d1"
+        ],
+        "points": {
+          "centralized_1site_2bit": {
+            "classification": {
+              "implementation_contingent": false,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "insufficient",
+              "sufficient": false
+            },
+            "count": 1,
+            "fail": 1,
+            "failing_witness": {
+              "F": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "class": "centralized_1site_2bit",
+              "rules": null
+            },
+            "implementation_contingent": false,
+            "label": "insufficient",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 0,
+            "satisfying_witness": null,
+            "sufficient_at_point": false,
+            "sufficient_upward_bound": false
+          },
+          "centralized_1site_4bit": {
+            "classification": {
+              "implementation_contingent": false,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "insufficient",
+              "sufficient": false
+            },
+            "count": 1,
+            "fail": 1,
+            "failing_witness": {
+              "F": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "class": "centralized_1site_4bit",
+              "rules": null
+            },
+            "implementation_contingent": false,
+            "label": "insufficient",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 0,
+            "satisfying_witness": null,
+            "sufficient_at_point": false,
+            "sufficient_upward_bound": false
+          },
+          "complete_k2_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 60,
+            "failing_witness": {
+              "class": "complete_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 4,
+            "satisfying_witness": {
+              "class": "complete_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                3,
+                3
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k2_d2": {
+            "classification": {
+              "implementation_contingent": false,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "insufficient",
+              "sufficient": false
+            },
+            "count": 64,
+            "fail": 64,
+            "failing_witness": {
+              "class": "complete_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": false,
+            "label": "insufficient",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 0,
+            "satisfying_witness": null,
+            "sufficient_at_point": false,
+            "sufficient_upward_bound": false
+          },
+          "complete_k3_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 334,
+            "failing_witness": {
+              "class": "complete_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 178,
+            "satisfying_witness": {
+              "class": "complete_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                1,
+                3
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k3_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 452,
+            "failing_witness": {
+              "class": "complete_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 60,
+            "satisfying_witness": {
+              "class": "complete_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                3,
+                5
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k4_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 1824,
+            "failing_witness": {
+              "class": "complete_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 2272,
+            "satisfying_witness": {
+              "class": "complete_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                1,
+                3
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k4_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 3272,
+            "failing_witness": {
+              "class": "complete_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 824,
+            "satisfying_witness": {
+              "class": "complete_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                3,
+                5
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k2_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 60,
+            "failing_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": true,
+            "satisfy": 4,
+            "satisfying_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                3,
+                3
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k2_d2": {
+            "classification": {
+              "implementation_contingent": false,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "insufficient",
+              "sufficient": false
+            },
+            "count": 64,
+            "fail": 64,
+            "failing_witness": {
+              "class": "ring_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": false,
+            "label": "insufficient",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 0,
+            "satisfying_witness": null,
+            "sufficient_at_point": false,
+            "sufficient_upward_bound": false
+          },
+          "ring_k3_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 334,
+            "failing_witness": {
+              "class": "ring_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 178,
+            "satisfying_witness": {
+              "class": "ring_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                1,
+                3
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k3_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 452,
+            "failing_witness": {
+              "class": "ring_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 60,
+            "satisfying_witness": {
+              "class": "ring_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                3,
+                5
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k4_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 1778,
+            "failing_witness": {
+              "class": "ring_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 2318,
+            "satisfying_witness": {
+              "class": "ring_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                1,
+                3
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k4_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 3344,
+            "failing_witness": {
+              "class": "ring_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 752,
+            "satisfying_witness": {
+              "class": "ring_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                3,
+                5
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          }
+        },
+        "sufficiency_points": []
+      },
+      "repairable": {
+        "contingent_points": [
+          "ring_k2_d1",
+          "ring_k2_d2",
+          "complete_k2_d1",
+          "complete_k2_d2",
+          "ring_k3_d1",
+          "ring_k3_d2",
+          "complete_k3_d1",
+          "complete_k3_d2",
+          "ring_k4_d1",
+          "ring_k4_d2",
+          "complete_k4_d1",
+          "complete_k4_d2"
+        ],
+        "dominated_points": {
+          "centralized_1site_4bit": [
+            "centralized_1site_2bit"
+          ],
+          "complete_k2_d1": [
+            "centralized_1site_2bit",
+            "ring_k2_d1"
+          ],
+          "complete_k2_d2": [
+            "centralized_1site_2bit",
+            "complete_k2_d1",
+            "ring_k2_d1",
+            "ring_k2_d2"
+          ],
+          "complete_k3_d1": [
+            "centralized_1site_2bit",
+            "complete_k2_d1",
+            "ring_k2_d1",
+            "ring_k3_d1"
+          ],
+          "complete_k3_d2": [
+            "centralized_1site_2bit",
+            "complete_k2_d1",
+            "complete_k2_d2",
+            "complete_k3_d1",
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1",
+            "ring_k3_d2"
+          ],
+          "complete_k4_d1": [
+            "centralized_1site_2bit",
+            "centralized_1site_4bit",
+            "complete_k2_d1",
+            "complete_k3_d1",
+            "ring_k2_d1",
+            "ring_k3_d1",
+            "ring_k4_d1"
+          ],
+          "complete_k4_d2": [
+            "centralized_1site_2bit",
+            "centralized_1site_4bit",
+            "complete_k2_d1",
+            "complete_k2_d2",
+            "complete_k3_d1",
+            "complete_k3_d2",
+            "complete_k4_d1",
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1",
+            "ring_k3_d2",
+            "ring_k4_d1",
+            "ring_k4_d2"
+          ],
+          "ring_k2_d2": [
+            "ring_k2_d1"
+          ],
+          "ring_k3_d1": [
+            "ring_k2_d1"
+          ],
+          "ring_k3_d2": [
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1"
+          ],
+          "ring_k4_d1": [
+            "ring_k2_d1",
+            "ring_k3_d1"
+          ],
+          "ring_k4_d2": [
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1",
+            "ring_k3_d2",
+            "ring_k4_d1"
+          ]
+        },
+        "frontier_by_dimension": {
+          "causal_depth": {
+            "argmin_classes": [
+              "centralized_1site_2bit",
+              "ring_k2_d1"
+            ],
+            "min": 1,
+            "values": [
+              1
+            ]
+          },
+          "communication_degree": {
+            "argmin_classes": [
+              "centralized_1site_2bit"
+            ],
+            "min": 0,
+            "values": [
+              0,
+              1
+            ]
+          },
+          "components": {
+            "argmin_classes": [
+              "centralized_1site_2bit"
+            ],
+            "min": 1,
+            "values": [
+              1,
+              2
+            ]
+          },
+          "memory_bits": {
+            "argmin_classes": [
+              "centralized_1site_2bit",
+              "ring_k2_d1"
+            ],
+            "min": 2,
+            "values": [
+              2
+            ]
+          },
+          "shared_organization": {
+            "argmin_classes": [
+              "ring_k2_d1"
+            ],
+            "min": 0,
+            "values": [
+              0,
+              1
+            ]
+          }
+        },
+        "frontier_rows": [
+          {
+            "class": "centralized_1site_2bit",
+            "count": 1,
+            "implementation_contingent": false,
+            "necessary_at_point": true,
+            "necessary_witness": {
+              "F": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "class": "centralized_1site_2bit",
+              "rules": null
+            },
+            "resource": {
+              "causal_depth": 1,
+              "communication_degree": 0,
+              "components": 1,
+              "memory_bits": 2,
+              "shared_organization": 1
+            },
+            "satisfy": 1,
+            "sufficient_at_point": true
+          },
+          {
+            "class": "ring_k2_d1",
+            "count": 64,
+            "implementation_contingent": true,
+            "necessary_at_point": false,
+            "necessary_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "resource": {
+              "causal_depth": 1,
+              "communication_degree": 1,
+              "components": 2,
+              "memory_bits": 2,
+              "shared_organization": 0
+            },
+            "satisfy": 18,
+            "sufficient_at_point": true
+          }
+        ],
+        "minimal_failing_withers_count": 12,
+        "minimal_satisfying_witness": {
+          "class": "centralized_1site_2bit",
+          "count": 1,
+          "implementation_contingent": false,
+          "necessary_at_point": true,
+          "necessary_witness": {
+            "F": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "class": "centralized_1site_2bit",
+            "rules": null
+          },
+          "resource": {
+            "causal_depth": 1,
+            "communication_degree": 0,
+            "components": 1,
+            "memory_bits": 2,
+            "shared_organization": 1
+          },
+          "satisfy": 1,
+          "sufficient_at_point": true
+        },
+        "necessary_points": [
+          "centralized_1site_2bit",
+          "centralized_1site_4bit"
+        ],
+        "pareto_frontier": [
+          "centralized_1site_2bit",
+          "ring_k2_d1"
+        ],
+        "points": {
+          "centralized_1site_2bit": {
+            "classification": {
+              "implementation_contingent": false,
+              "necessary": true,
+              "resource_bound_sufficient": false,
+              "status": "necessary",
+              "sufficient": true
+            },
+            "count": 1,
+            "fail": 0,
+            "failing_witness": null,
+            "implementation_contingent": false,
+            "label": "necessary",
+            "necessary_at_point": true,
+            "on_pareto_frontier": true,
+            "satisfy": 1,
+            "satisfying_witness": {
+              "F": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "class": "centralized_1site_2bit",
+              "rules": null
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "centralized_1site_4bit": {
+            "classification": {
+              "implementation_contingent": false,
+              "necessary": true,
+              "resource_bound_sufficient": false,
+              "status": "necessary",
+              "sufficient": true
+            },
+            "count": 1,
+            "fail": 0,
+            "failing_witness": null,
+            "implementation_contingent": false,
+            "label": "necessary",
+            "necessary_at_point": true,
+            "on_pareto_frontier": false,
+            "satisfy": 1,
+            "satisfying_witness": {
+              "F": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "class": "centralized_1site_4bit",
+              "rules": null
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k2_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 46,
+            "failing_witness": {
+              "class": "complete_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 18,
+            "satisfying_witness": {
+              "class": "complete_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k2_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 58,
+            "failing_witness": {
+              "class": "complete_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 6,
+            "satisfying_witness": {
+              "class": "complete_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k3_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 254,
+            "failing_witness": {
+              "class": "complete_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 258,
+            "satisfying_witness": {
+              "class": "complete_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k3_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 353,
+            "failing_witness": {
+              "class": "complete_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 159,
+            "satisfying_witness": {
+              "class": "complete_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k4_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 1666,
+            "failing_witness": {
+              "class": "complete_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 2430,
+            "satisfying_witness": {
+              "class": "complete_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k4_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 2296,
+            "failing_witness": {
+              "class": "complete_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 1800,
+            "satisfying_witness": {
+              "class": "complete_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k2_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 46,
+            "failing_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": true,
+            "satisfy": 18,
+            "satisfying_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k2_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 58,
+            "failing_witness": {
+              "class": "ring_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 6,
+            "satisfying_witness": {
+              "class": "ring_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k3_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 254,
+            "failing_witness": {
+              "class": "ring_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 258,
+            "satisfying_witness": {
+              "class": "ring_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k3_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 353,
+            "failing_witness": {
+              "class": "ring_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 159,
+            "satisfying_witness": {
+              "class": "ring_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k4_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 1472,
+            "failing_witness": {
+              "class": "ring_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 2624,
+            "satisfying_witness": {
+              "class": "ring_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k4_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 2142,
+            "failing_witness": {
+              "class": "ring_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 1954,
+            "satisfying_witness": {
+              "class": "ring_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          }
+        },
+        "sufficiency_points": []
+      },
+      "role_replaceability": {
+        "contingent_points": [
+          "ring_k2_d1",
+          "ring_k2_d2",
+          "complete_k2_d1",
+          "complete_k2_d2",
+          "ring_k3_d1",
+          "ring_k3_d2",
+          "complete_k3_d1",
+          "complete_k3_d2",
+          "ring_k4_d1",
+          "ring_k4_d2",
+          "complete_k4_d1",
+          "complete_k4_d2"
+        ],
+        "dominated_points": {
+          "complete_k2_d1": [
+            "ring_k2_d1"
+          ],
+          "complete_k2_d2": [
+            "complete_k2_d1",
+            "ring_k2_d1",
+            "ring_k2_d2"
+          ],
+          "complete_k3_d1": [
+            "complete_k2_d1",
+            "ring_k2_d1",
+            "ring_k3_d1"
+          ],
+          "complete_k3_d2": [
+            "complete_k2_d1",
+            "complete_k2_d2",
+            "complete_k3_d1",
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1",
+            "ring_k3_d2"
+          ],
+          "complete_k4_d1": [
+            "complete_k2_d1",
+            "complete_k3_d1",
+            "ring_k2_d1",
+            "ring_k3_d1",
+            "ring_k4_d1"
+          ],
+          "complete_k4_d2": [
+            "complete_k2_d1",
+            "complete_k2_d2",
+            "complete_k3_d1",
+            "complete_k3_d2",
+            "complete_k4_d1",
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1",
+            "ring_k3_d2",
+            "ring_k4_d1",
+            "ring_k4_d2"
+          ],
+          "ring_k2_d2": [
+            "ring_k2_d1"
+          ],
+          "ring_k3_d1": [
+            "ring_k2_d1"
+          ],
+          "ring_k3_d2": [
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1"
+          ],
+          "ring_k4_d1": [
+            "ring_k2_d1",
+            "ring_k3_d1"
+          ],
+          "ring_k4_d2": [
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1",
+            "ring_k3_d2",
+            "ring_k4_d1"
+          ]
+        },
+        "frontier_by_dimension": {
+          "causal_depth": {
+            "argmin_classes": [
+              "ring_k2_d1"
+            ],
+            "min": 1,
+            "values": [
+              1
+            ]
+          },
+          "communication_degree": {
+            "argmin_classes": [
+              "ring_k2_d1"
+            ],
+            "min": 1,
+            "values": [
+              1
+            ]
+          },
+          "components": {
+            "argmin_classes": [
+              "ring_k2_d1"
+            ],
+            "min": 2,
+            "values": [
+              2
+            ]
+          },
+          "memory_bits": {
+            "argmin_classes": [
+              "ring_k2_d1"
+            ],
+            "min": 2,
+            "values": [
+              2
+            ]
+          },
+          "shared_organization": {
+            "argmin_classes": [
+              "ring_k2_d1"
+            ],
+            "min": 0,
+            "values": [
+              0
+            ]
+          }
+        },
+        "frontier_rows": [
+          {
+            "class": "ring_k2_d1",
+            "count": 64,
+            "implementation_contingent": true,
+            "necessary_at_point": false,
+            "necessary_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "resource": {
+              "causal_depth": 1,
+              "communication_degree": 1,
+              "components": 2,
+              "memory_bits": 2,
+              "shared_organization": 0
+            },
+            "satisfy": 8,
+            "sufficient_at_point": true
+          }
+        ],
+        "minimal_failing_withers_count": 14,
+        "minimal_satisfying_witness": {
+          "class": "ring_k2_d1",
+          "count": 64,
+          "implementation_contingent": true,
+          "necessary_at_point": false,
+          "necessary_witness": {
+            "class": "ring_k2_d1",
+            "depth": 1,
+            "k": 2,
+            "rules": [
+              0,
+              0
+            ],
+            "topology": "ring"
+          },
+          "resource": {
+            "causal_depth": 1,
+            "communication_degree": 1,
+            "components": 2,
+            "memory_bits": 2,
+            "shared_organization": 0
+          },
+          "satisfy": 8,
+          "sufficient_at_point": true
+        },
+        "necessary_points": [],
+        "pareto_frontier": [
+          "ring_k2_d1"
+        ],
+        "points": {
+          "centralized_1site_2bit": {
+            "classification": {
+              "implementation_contingent": false,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "insufficient",
+              "sufficient": false
+            },
+            "count": 1,
+            "fail": 1,
+            "failing_witness": {
+              "F": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "class": "centralized_1site_2bit",
+              "rules": null
+            },
+            "implementation_contingent": false,
+            "label": "insufficient",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 0,
+            "satisfying_witness": null,
+            "sufficient_at_point": false,
+            "sufficient_upward_bound": false
+          },
+          "centralized_1site_4bit": {
+            "classification": {
+              "implementation_contingent": false,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "insufficient",
+              "sufficient": false
+            },
+            "count": 1,
+            "fail": 1,
+            "failing_witness": {
+              "F": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "class": "centralized_1site_4bit",
+              "rules": null
+            },
+            "implementation_contingent": false,
+            "label": "insufficient",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 0,
+            "satisfying_witness": null,
+            "sufficient_at_point": false,
+            "sufficient_upward_bound": false
+          },
+          "complete_k2_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 56,
+            "failing_witness": {
+              "class": "complete_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 8,
+            "satisfying_witness": {
+              "class": "complete_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k2_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 40,
+            "failing_witness": {
+              "class": "complete_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 24,
+            "satisfying_witness": {
+              "class": "complete_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k3_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 336,
+            "failing_witness": {
+              "class": "complete_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                1,
+                2
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 176,
+            "satisfying_witness": {
+              "class": "complete_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k3_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 282,
+            "failing_witness": {
+              "class": "complete_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                1,
+                2
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 230,
+            "satisfying_witness": {
+              "class": "complete_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k4_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 1680,
+            "failing_witness": {
+              "class": "complete_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 2416,
+            "satisfying_witness": {
+              "class": "complete_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k4_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 1320,
+            "failing_witness": {
+              "class": "complete_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                1,
+                2,
+                4
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 2776,
+            "satisfying_witness": {
+              "class": "complete_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k2_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 56,
+            "failing_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": true,
+            "satisfy": 8,
+            "satisfying_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k2_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 40,
+            "failing_witness": {
+              "class": "ring_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 24,
+            "satisfying_witness": {
+              "class": "ring_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k3_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 336,
+            "failing_witness": {
+              "class": "ring_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                1,
+                2
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 176,
+            "satisfying_witness": {
+              "class": "ring_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k3_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 282,
+            "failing_witness": {
+              "class": "ring_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                1,
+                2
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 230,
+            "satisfying_witness": {
+              "class": "ring_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k4_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 3024,
+            "failing_witness": {
+              "class": "ring_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                1,
+                2
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 1072,
+            "satisfying_witness": {
+              "class": "ring_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k4_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 2752,
+            "failing_witness": {
+              "class": "ring_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                1,
+                2
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 1344,
+            "satisfying_witness": {
+              "class": "ring_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          }
+        },
+        "sufficiency_points": []
+      },
+      "static_viable": {
+        "contingent_points": [
+          "ring_k2_d1",
+          "ring_k2_d2",
+          "complete_k2_d1",
+          "complete_k2_d2",
+          "ring_k3_d1",
+          "ring_k3_d2",
+          "complete_k3_d1",
+          "complete_k3_d2",
+          "ring_k4_d1",
+          "ring_k4_d2",
+          "complete_k4_d1",
+          "complete_k4_d2"
+        ],
+        "dominated_points": {
+          "centralized_1site_4bit": [
+            "centralized_1site_2bit"
+          ],
+          "complete_k2_d1": [
+            "centralized_1site_2bit",
+            "ring_k2_d1"
+          ],
+          "complete_k2_d2": [
+            "centralized_1site_2bit",
+            "complete_k2_d1",
+            "ring_k2_d1",
+            "ring_k2_d2"
+          ],
+          "complete_k3_d1": [
+            "centralized_1site_2bit",
+            "complete_k2_d1",
+            "ring_k2_d1",
+            "ring_k3_d1"
+          ],
+          "complete_k3_d2": [
+            "centralized_1site_2bit",
+            "complete_k2_d1",
+            "complete_k2_d2",
+            "complete_k3_d1",
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1",
+            "ring_k3_d2"
+          ],
+          "complete_k4_d1": [
+            "centralized_1site_2bit",
+            "centralized_1site_4bit",
+            "complete_k2_d1",
+            "complete_k3_d1",
+            "ring_k2_d1",
+            "ring_k3_d1",
+            "ring_k4_d1"
+          ],
+          "complete_k4_d2": [
+            "centralized_1site_2bit",
+            "centralized_1site_4bit",
+            "complete_k2_d1",
+            "complete_k2_d2",
+            "complete_k3_d1",
+            "complete_k3_d2",
+            "complete_k4_d1",
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1",
+            "ring_k3_d2",
+            "ring_k4_d1",
+            "ring_k4_d2"
+          ],
+          "ring_k2_d2": [
+            "ring_k2_d1"
+          ],
+          "ring_k3_d1": [
+            "ring_k2_d1"
+          ],
+          "ring_k3_d2": [
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1"
+          ],
+          "ring_k4_d1": [
+            "ring_k2_d1",
+            "ring_k3_d1"
+          ],
+          "ring_k4_d2": [
+            "ring_k2_d1",
+            "ring_k2_d2",
+            "ring_k3_d1",
+            "ring_k3_d2",
+            "ring_k4_d1"
+          ]
+        },
+        "frontier_by_dimension": {
+          "causal_depth": {
+            "argmin_classes": [
+              "centralized_1site_2bit",
+              "ring_k2_d1"
+            ],
+            "min": 1,
+            "values": [
+              1
+            ]
+          },
+          "communication_degree": {
+            "argmin_classes": [
+              "centralized_1site_2bit"
+            ],
+            "min": 0,
+            "values": [
+              0,
+              1
+            ]
+          },
+          "components": {
+            "argmin_classes": [
+              "centralized_1site_2bit"
+            ],
+            "min": 1,
+            "values": [
+              1,
+              2
+            ]
+          },
+          "memory_bits": {
+            "argmin_classes": [
+              "centralized_1site_2bit",
+              "ring_k2_d1"
+            ],
+            "min": 2,
+            "values": [
+              2
+            ]
+          },
+          "shared_organization": {
+            "argmin_classes": [
+              "ring_k2_d1"
+            ],
+            "min": 0,
+            "values": [
+              0,
+              1
+            ]
+          }
+        },
+        "frontier_rows": [
+          {
+            "class": "centralized_1site_2bit",
+            "count": 1,
+            "implementation_contingent": false,
+            "necessary_at_point": true,
+            "necessary_witness": {
+              "F": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "class": "centralized_1site_2bit",
+              "rules": null
+            },
+            "resource": {
+              "causal_depth": 1,
+              "communication_degree": 0,
+              "components": 1,
+              "memory_bits": 2,
+              "shared_organization": 1
+            },
+            "satisfy": 1,
+            "sufficient_at_point": true
+          },
+          {
+            "class": "ring_k2_d1",
+            "count": 64,
+            "implementation_contingent": true,
+            "necessary_at_point": false,
+            "necessary_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "resource": {
+              "causal_depth": 1,
+              "communication_degree": 1,
+              "components": 2,
+              "memory_bits": 2,
+              "shared_organization": 0
+            },
+            "satisfy": 23,
+            "sufficient_at_point": true
+          }
+        ],
+        "minimal_failing_withers_count": 12,
+        "minimal_satisfying_witness": {
+          "class": "centralized_1site_2bit",
+          "count": 1,
+          "implementation_contingent": false,
+          "necessary_at_point": true,
+          "necessary_witness": {
+            "F": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "class": "centralized_1site_2bit",
+            "rules": null
+          },
+          "resource": {
+            "causal_depth": 1,
+            "communication_degree": 0,
+            "components": 1,
+            "memory_bits": 2,
+            "shared_organization": 1
+          },
+          "satisfy": 1,
+          "sufficient_at_point": true
+        },
+        "necessary_points": [
+          "centralized_1site_2bit",
+          "centralized_1site_4bit"
+        ],
+        "pareto_frontier": [
+          "centralized_1site_2bit",
+          "ring_k2_d1"
+        ],
+        "points": {
+          "centralized_1site_2bit": {
+            "classification": {
+              "implementation_contingent": false,
+              "necessary": true,
+              "resource_bound_sufficient": false,
+              "status": "necessary",
+              "sufficient": true
+            },
+            "count": 1,
+            "fail": 0,
+            "failing_witness": null,
+            "implementation_contingent": false,
+            "label": "necessary",
+            "necessary_at_point": true,
+            "on_pareto_frontier": true,
+            "satisfy": 1,
+            "satisfying_witness": {
+              "F": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "class": "centralized_1site_2bit",
+              "rules": null
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "centralized_1site_4bit": {
+            "classification": {
+              "implementation_contingent": false,
+              "necessary": true,
+              "resource_bound_sufficient": false,
+              "status": "necessary",
+              "sufficient": true
+            },
+            "count": 1,
+            "fail": 0,
+            "failing_witness": null,
+            "implementation_contingent": false,
+            "label": "necessary",
+            "necessary_at_point": true,
+            "on_pareto_frontier": false,
+            "satisfy": 1,
+            "satisfying_witness": {
+              "F": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "class": "centralized_1site_4bit",
+              "rules": null
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k2_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 41,
+            "failing_witness": {
+              "class": "complete_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 23,
+            "satisfying_witness": {
+              "class": "complete_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k2_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 23,
+            "failing_witness": {
+              "class": "complete_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 41,
+            "satisfying_witness": {
+              "class": "complete_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k3_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 214,
+            "failing_witness": {
+              "class": "complete_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 298,
+            "satisfying_witness": {
+              "class": "complete_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k3_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 66,
+            "failing_witness": {
+              "class": "complete_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 446,
+            "satisfying_witness": {
+              "class": "complete_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k4_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 1796,
+            "failing_witness": {
+              "class": "complete_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 2300,
+            "satisfying_witness": {
+              "class": "complete_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "complete_k4_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 445,
+            "failing_witness": {
+              "class": "complete_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "complete"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 3651,
+            "satisfying_witness": {
+              "class": "complete_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "topology": "complete"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k2_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 41,
+            "failing_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": true,
+            "satisfy": 23,
+            "satisfying_witness": {
+              "class": "ring_k2_d1",
+              "depth": 1,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k2_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 64,
+            "fail": 23,
+            "failing_witness": {
+              "class": "ring_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 41,
+            "satisfying_witness": {
+              "class": "ring_k2_d2",
+              "depth": 2,
+              "k": 2,
+              "rules": [
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k3_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 214,
+            "failing_witness": {
+              "class": "ring_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 298,
+            "satisfying_witness": {
+              "class": "ring_k3_d1",
+              "depth": 1,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k3_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 512,
+            "fail": 66,
+            "failing_witness": {
+              "class": "ring_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 446,
+            "satisfying_witness": {
+              "class": "ring_k3_d2",
+              "depth": 2,
+              "k": 3,
+              "rules": [
+                0,
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k4_d1": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 1884,
+            "failing_witness": {
+              "class": "ring_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 2212,
+            "satisfying_witness": {
+              "class": "ring_k4_d1",
+              "depth": 1,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          },
+          "ring_k4_d2": {
+            "classification": {
+              "implementation_contingent": true,
+              "necessary": false,
+              "resource_bound_sufficient": false,
+              "status": "implementation_contingent",
+              "sufficient": true
+            },
+            "count": 4096,
+            "fail": 457,
+            "failing_witness": {
+              "class": "ring_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                0
+              ],
+              "topology": "ring"
+            },
+            "implementation_contingent": true,
+            "label": "implementation_contingent",
+            "necessary_at_point": false,
+            "on_pareto_frontier": false,
+            "satisfy": 3639,
+            "satisfying_witness": {
+              "class": "ring_k4_d2",
+              "depth": 2,
+              "k": 4,
+              "rules": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "topology": "ring"
+            },
+            "sufficient_at_point": true,
+            "sufficient_upward_bound": false
+          }
+        },
+        "sufficiency_points": []
+      }
+    },
+    "encoding_invariant": true,
+    "family_orbits": 2287,
+    "family_worlds": 18688,
+    "point_count": 14,
+    "resource_points": [
+      "ring_k2_d1",
+      "ring_k2_d2",
+      "complete_k2_d1",
+      "complete_k2_d2",
+      "ring_k3_d1",
+      "ring_k3_d2",
+      "complete_k3_d1",
+      "complete_k3_d2",
+      "ring_k4_d1",
+      "ring_k4_d2",
+      "complete_k4_d1",
+      "complete_k4_d2",
+      "centralized_1site_2bit",
+      "centralized_1site_4bit"
+    ],
+    "resources": {
+      "centralized_1site_2bit": {
+        "causal_depth": 1,
+        "communication_degree": 0,
+        "components": 1,
+        "memory_bits": 2,
+        "shared_organization": 1
+      },
+      "centralized_1site_4bit": {
+        "causal_depth": 1,
+        "communication_degree": 0,
+        "components": 1,
+        "memory_bits": 4,
+        "shared_organization": 1
+      },
+      "complete_k2_d1": {
+        "causal_depth": 1,
+        "communication_degree": 1,
+        "components": 2,
+        "memory_bits": 2,
+        "shared_organization": 1
+      },
+      "complete_k2_d2": {
+        "causal_depth": 2,
+        "communication_degree": 1,
+        "components": 2,
+        "memory_bits": 2,
+        "shared_organization": 1
+      },
+      "complete_k3_d1": {
+        "causal_depth": 1,
+        "communication_degree": 2,
+        "components": 3,
+        "memory_bits": 3,
+        "shared_organization": 1
+      },
+      "complete_k3_d2": {
+        "causal_depth": 2,
+        "communication_degree": 2,
+        "components": 3,
+        "memory_bits": 3,
+        "shared_organization": 1
+      },
+      "complete_k4_d1": {
+        "causal_depth": 1,
+        "communication_degree": 3,
+        "components": 4,
+        "memory_bits": 4,
+        "shared_organization": 1
+      },
+      "complete_k4_d2": {
+        "causal_depth": 2,
+        "communication_degree": 3,
+        "components": 4,
+        "memory_bits": 4,
+        "shared_organization": 1
+      },
+      "ring_k2_d1": {
+        "causal_depth": 1,
+        "communication_degree": 1,
+        "components": 2,
+        "memory_bits": 2,
+        "shared_organization": 0
+      },
+      "ring_k2_d2": {
+        "causal_depth": 2,
+        "communication_degree": 1,
+        "components": 2,
+        "memory_bits": 2,
+        "shared_organization": 0
+      },
+      "ring_k3_d1": {
+        "causal_depth": 1,
+        "communication_degree": 2,
+        "components": 3,
+        "memory_bits": 3,
+        "shared_organization": 0
+      },
+      "ring_k3_d2": {
+        "causal_depth": 2,
+        "communication_degree": 2,
+        "components": 3,
+        "memory_bits": 3,
+        "shared_organization": 0
+      },
+      "ring_k4_d1": {
+        "causal_depth": 1,
+        "communication_degree": 2,
+        "components": 4,
+        "memory_bits": 4,
+        "shared_organization": 0
+      },
+      "ring_k4_d2": {
+        "causal_depth": 2,
+        "communication_degree": 2,
+        "components": 4,
+        "memory_bits": 4,
+        "shared_organization": 0
+      }
+    },
+    "world_instances_total": 18690
+  },
+  "baseline": "567f812e",
+  "lab": "sustained_organization_stage3",
+  "ok": true,
+  "property_summary": {
+    "distinction_closed": {
+      "contingent_points": [
+        "ring_k2_d1",
+        "ring_k2_d2",
+        "complete_k2_d1",
+        "complete_k2_d2",
+        "ring_k3_d1",
+        "ring_k3_d2",
+        "complete_k3_d1",
+        "complete_k3_d2",
+        "ring_k4_d1",
+        "ring_k4_d2",
+        "complete_k4_d1",
+        "complete_k4_d2"
+      ],
+      "frontier_by_dimension": {
+        "causal_depth": {
+          "argmin_classes": [
+            "centralized_1site_2bit",
+            "ring_k2_d1"
+          ],
+          "min": 1,
+          "values": [
+            1
+          ]
+        },
+        "communication_degree": {
+          "argmin_classes": [
+            "centralized_1site_2bit"
+          ],
+          "min": 0,
+          "values": [
+            0,
+            1
+          ]
+        },
+        "components": {
+          "argmin_classes": [
+            "centralized_1site_2bit"
+          ],
+          "min": 1,
+          "values": [
+            1,
+            2
+          ]
+        },
+        "memory_bits": {
+          "argmin_classes": [
+            "centralized_1site_2bit",
+            "ring_k2_d1"
+          ],
+          "min": 2,
+          "values": [
+            2
+          ]
+        },
+        "shared_organization": {
+          "argmin_classes": [
+            "ring_k2_d1"
+          ],
+          "min": 0,
+          "values": [
+            0,
+            1
+          ]
+        }
+      },
+      "minimal_satisfying_witness": {
+        "class": "centralized_1site_2bit",
+        "count": 1,
+        "implementation_contingent": false,
+        "necessary_at_point": true,
+        "necessary_witness": {
+          "F": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "class": "centralized_1site_2bit",
+          "rules": null
+        },
+        "resource": {
+          "causal_depth": 1,
+          "communication_degree": 0,
+          "components": 1,
+          "memory_bits": 2,
+          "shared_organization": 1
+        },
+        "satisfy": 1,
+        "sufficient_at_point": true
+      },
+      "necessary_points": [
+        "centralized_1site_2bit",
+        "centralized_1site_4bit"
+      ],
+      "pareto_frontier": [
+        "centralized_1site_2bit",
+        "ring_k2_d1"
+      ],
+      "point_count": 14,
+      "sufficiency_points": []
+    },
+    "generative": {
+      "contingent_points": [
+        "ring_k2_d1",
+        "ring_k2_d2",
+        "complete_k2_d1",
+        "complete_k2_d2",
+        "ring_k3_d1",
+        "ring_k3_d2",
+        "complete_k3_d1",
+        "complete_k3_d2",
+        "ring_k4_d1",
+        "ring_k4_d2",
+        "complete_k4_d1",
+        "complete_k4_d2"
+      ],
+      "frontier_by_dimension": {
+        "causal_depth": {
+          "argmin_classes": [
+            "centralized_1site_2bit",
+            "ring_k2_d1"
+          ],
+          "min": 1,
+          "values": [
+            1
+          ]
+        },
+        "communication_degree": {
+          "argmin_classes": [
+            "centralized_1site_2bit"
+          ],
+          "min": 0,
+          "values": [
+            0,
+            1
+          ]
+        },
+        "components": {
+          "argmin_classes": [
+            "centralized_1site_2bit"
+          ],
+          "min": 1,
+          "values": [
+            1,
+            2
+          ]
+        },
+        "memory_bits": {
+          "argmin_classes": [
+            "centralized_1site_2bit",
+            "ring_k2_d1"
+          ],
+          "min": 2,
+          "values": [
+            2
+          ]
+        },
+        "shared_organization": {
+          "argmin_classes": [
+            "ring_k2_d1"
+          ],
+          "min": 0,
+          "values": [
+            0,
+            1
+          ]
+        }
+      },
+      "minimal_satisfying_witness": {
+        "class": "centralized_1site_2bit",
+        "count": 1,
+        "implementation_contingent": false,
+        "necessary_at_point": true,
+        "necessary_witness": {
+          "F": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "class": "centralized_1site_2bit",
+          "rules": null
+        },
+        "resource": {
+          "causal_depth": 1,
+          "communication_degree": 0,
+          "components": 1,
+          "memory_bits": 2,
+          "shared_organization": 1
+        },
+        "satisfy": 1,
+        "sufficient_at_point": true
+      },
+      "necessary_points": [
+        "centralized_1site_2bit",
+        "centralized_1site_4bit"
+      ],
+      "pareto_frontier": [
+        "centralized_1site_2bit",
+        "ring_k2_d1"
+      ],
+      "point_count": 14,
+      "sufficiency_points": []
+    },
+    "periodic_viable": {
+      "contingent_points": [
+        "ring_k2_d1",
+        "complete_k2_d1",
+        "ring_k3_d1",
+        "ring_k3_d2",
+        "complete_k3_d1",
+        "complete_k3_d2",
+        "ring_k4_d1",
+        "ring_k4_d2",
+        "complete_k4_d1",
+        "complete_k4_d2"
+      ],
+      "frontier_by_dimension": {
+        "causal_depth": {
+          "argmin_classes": [
+            "ring_k2_d1"
+          ],
+          "min": 1,
+          "values": [
+            1
+          ]
+        },
+        "communication_degree": {
+          "argmin_classes": [
+            "ring_k2_d1"
+          ],
+          "min": 1,
+          "values": [
+            1
+          ]
+        },
+        "components": {
+          "argmin_classes": [
+            "ring_k2_d1"
+          ],
+          "min": 2,
+          "values": [
+            2
+          ]
+        },
+        "memory_bits": {
+          "argmin_classes": [
+            "ring_k2_d1"
+          ],
+          "min": 2,
+          "values": [
+            2
+          ]
+        },
+        "shared_organization": {
+          "argmin_classes": [
+            "ring_k2_d1"
+          ],
+          "min": 0,
+          "values": [
+            0
+          ]
+        }
+      },
+      "minimal_satisfying_witness": {
+        "class": "ring_k2_d1",
+        "count": 64,
+        "implementation_contingent": true,
+        "necessary_at_point": false,
+        "necessary_witness": {
+          "class": "ring_k2_d1",
+          "depth": 1,
+          "k": 2,
+          "rules": [
+            3,
+            3
+          ],
+          "topology": "ring"
+        },
+        "resource": {
+          "causal_depth": 1,
+          "communication_degree": 1,
+          "components": 2,
+          "memory_bits": 2,
+          "shared_organization": 0
+        },
+        "satisfy": 4,
+        "sufficient_at_point": true
+      },
+      "necessary_points": [],
+      "pareto_frontier": [
+        "ring_k2_d1"
+      ],
+      "point_count": 14,
+      "sufficiency_points": []
+    },
+    "repairable": {
+      "contingent_points": [
+        "ring_k2_d1",
+        "ring_k2_d2",
+        "complete_k2_d1",
+        "complete_k2_d2",
+        "ring_k3_d1",
+        "ring_k3_d2",
+        "complete_k3_d1",
+        "complete_k3_d2",
+        "ring_k4_d1",
+        "ring_k4_d2",
+        "complete_k4_d1",
+        "complete_k4_d2"
+      ],
+      "frontier_by_dimension": {
+        "causal_depth": {
+          "argmin_classes": [
+            "centralized_1site_2bit",
+            "ring_k2_d1"
+          ],
+          "min": 1,
+          "values": [
+            1
+          ]
+        },
+        "communication_degree": {
+          "argmin_classes": [
+            "centralized_1site_2bit"
+          ],
+          "min": 0,
+          "values": [
+            0,
+            1
+          ]
+        },
+        "components": {
+          "argmin_classes": [
+            "centralized_1site_2bit"
+          ],
+          "min": 1,
+          "values": [
+            1,
+            2
+          ]
+        },
+        "memory_bits": {
+          "argmin_classes": [
+            "centralized_1site_2bit",
+            "ring_k2_d1"
+          ],
+          "min": 2,
+          "values": [
+            2
+          ]
+        },
+        "shared_organization": {
+          "argmin_classes": [
+            "ring_k2_d1"
+          ],
+          "min": 0,
+          "values": [
+            0,
+            1
+          ]
+        }
+      },
+      "minimal_satisfying_witness": {
+        "class": "centralized_1site_2bit",
+        "count": 1,
+        "implementation_contingent": false,
+        "necessary_at_point": true,
+        "necessary_witness": {
+          "F": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "class": "centralized_1site_2bit",
+          "rules": null
+        },
+        "resource": {
+          "causal_depth": 1,
+          "communication_degree": 0,
+          "components": 1,
+          "memory_bits": 2,
+          "shared_organization": 1
+        },
+        "satisfy": 1,
+        "sufficient_at_point": true
+      },
+      "necessary_points": [
+        "centralized_1site_2bit",
+        "centralized_1site_4bit"
+      ],
+      "pareto_frontier": [
+        "centralized_1site_2bit",
+        "ring_k2_d1"
+      ],
+      "point_count": 14,
+      "sufficiency_points": []
+    },
+    "role_replaceability": {
+      "contingent_points": [
+        "ring_k2_d1",
+        "ring_k2_d2",
+        "complete_k2_d1",
+        "complete_k2_d2",
+        "ring_k3_d1",
+        "ring_k3_d2",
+        "complete_k3_d1",
+        "complete_k3_d2",
+        "ring_k4_d1",
+        "ring_k4_d2",
+        "complete_k4_d1",
+        "complete_k4_d2"
+      ],
+      "frontier_by_dimension": {
+        "causal_depth": {
+          "argmin_classes": [
+            "ring_k2_d1"
+          ],
+          "min": 1,
+          "values": [
+            1
+          ]
+        },
+        "communication_degree": {
+          "argmin_classes": [
+            "ring_k2_d1"
+          ],
+          "min": 1,
+          "values": [
+            1
+          ]
+        },
+        "components": {
+          "argmin_classes": [
+            "ring_k2_d1"
+          ],
+          "min": 2,
+          "values": [
+            2
+          ]
+        },
+        "memory_bits": {
+          "argmin_classes": [
+            "ring_k2_d1"
+          ],
+          "min": 2,
+          "values": [
+            2
+          ]
+        },
+        "shared_organization": {
+          "argmin_classes": [
+            "ring_k2_d1"
+          ],
+          "min": 0,
+          "values": [
+            0
+          ]
+        }
+      },
+      "minimal_satisfying_witness": {
+        "class": "ring_k2_d1",
+        "count": 64,
+        "implementation_contingent": true,
+        "necessary_at_point": false,
+        "necessary_witness": {
+          "class": "ring_k2_d1",
+          "depth": 1,
+          "k": 2,
+          "rules": [
+            0,
+            0
+          ],
+          "topology": "ring"
+        },
+        "resource": {
+          "causal_depth": 1,
+          "communication_degree": 1,
+          "components": 2,
+          "memory_bits": 2,
+          "shared_organization": 0
+        },
+        "satisfy": 8,
+        "sufficient_at_point": true
+      },
+      "necessary_points": [],
+      "pareto_frontier": [
+        "ring_k2_d1"
+      ],
+      "point_count": 14,
+      "sufficiency_points": []
+    },
+    "static_viable": {
+      "contingent_points": [
+        "ring_k2_d1",
+        "ring_k2_d2",
+        "complete_k2_d1",
+        "complete_k2_d2",
+        "ring_k3_d1",
+        "ring_k3_d2",
+        "complete_k3_d1",
+        "complete_k3_d2",
+        "ring_k4_d1",
+        "ring_k4_d2",
+        "complete_k4_d1",
+        "complete_k4_d2"
+      ],
+      "frontier_by_dimension": {
+        "causal_depth": {
+          "argmin_classes": [
+            "centralized_1site_2bit",
+            "ring_k2_d1"
+          ],
+          "min": 1,
+          "values": [
+            1
+          ]
+        },
+        "communication_degree": {
+          "argmin_classes": [
+            "centralized_1site_2bit"
+          ],
+          "min": 0,
+          "values": [
+            0,
+            1
+          ]
+        },
+        "components": {
+          "argmin_classes": [
+            "centralized_1site_2bit"
+          ],
+          "min": 1,
+          "values": [
+            1,
+            2
+          ]
+        },
+        "memory_bits": {
+          "argmin_classes": [
+            "centralized_1site_2bit",
+            "ring_k2_d1"
+          ],
+          "min": 2,
+          "values": [
+            2
+          ]
+        },
+        "shared_organization": {
+          "argmin_classes": [
+            "ring_k2_d1"
+          ],
+          "min": 0,
+          "values": [
+            0,
+            1
+          ]
+        }
+      },
+      "minimal_satisfying_witness": {
+        "class": "centralized_1site_2bit",
+        "count": 1,
+        "implementation_contingent": false,
+        "necessary_at_point": true,
+        "necessary_witness": {
+          "F": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "class": "centralized_1site_2bit",
+          "rules": null
+        },
+        "resource": {
+          "causal_depth": 1,
+          "communication_degree": 0,
+          "components": 1,
+          "memory_bits": 2,
+          "shared_organization": 1
+        },
+        "satisfy": 1,
+        "sufficient_at_point": true
+      },
+      "necessary_points": [
+        "centralized_1site_2bit",
+        "centralized_1site_4bit"
+      ],
+      "pareto_frontier": [
+        "centralized_1site_2bit",
+        "ring_k2_d1"
+      ],
+      "point_count": 14,
+      "sufficiency_points": []
+    }
+  },
+  "scope": "Stage-3 Pareto tradeoff atlas over Stage-2 18,688-world family plus centralized 1-site 2-bit/4-bit classes; adaptive lab comparing passive, disjoint len-3, variable-depth len-3/4/5, and multi-step budgeted policies on main n=2-3 + adversarial n=4-6/unreachable pairs; no physical/agency claims",
+  "stage": 3,
+  "summary": {
+    "adaptive_policy_summaries": {
+      "multistep_budget5": {
+        "abstention_cases": 5,
+        "cell_abstain": 80,
+        "cell_compatible_set": 0,
+        "cell_unique": 432,
+        "compatible_set_ambiguity_cases": 0,
+        "in_class_wrong_cells": 0,
+        "out_of_class_wrong_cells": 0,
+        "total_queries_used": 52,
+        "unique_recovery_cases": 27
+      },
+      "passive": {
+        "abstention_cases": 0,
+        "cell_abstain": 0,
+        "cell_compatible_set": 341,
+        "cell_unique": 171,
+        "compatible_set_ambiguity_cases": 21,
+        "in_class_wrong_cells": 0,
+        "out_of_class_wrong_cells": 4,
+        "total_queries_used": 0,
+        "unique_recovery_cases": 8
+      },
+      "stage2_len3_budget3": {
+        "abstention_cases": 0,
+        "cell_abstain": 0,
+        "cell_compatible_set": 80,
+        "cell_unique": 432,
+        "compatible_set_ambiguity_cases": 17,
+        "in_class_wrong_cells": 0,
+        "out_of_class_wrong_cells": 36,
+        "total_queries_used": 71,
+        "unique_recovery_cases": 10
+      },
+      "variable_depth_budget4": {
+        "abstention_cases": 5,
+        "cell_abstain": 80,
+        "cell_compatible_set": 0,
+        "cell_unique": 432,
+        "compatible_set_ambiguity_cases": 0,
+        "in_class_wrong_cells": 0,
+        "out_of_class_wrong_cells": 0,
+        "total_queries_used": 51,
+        "unique_recovery_cases": 27
+      }
+    },
+    "all_policies_zero_in_class_wrong": true,
+    "all_properties_have_frontier": true,
+    "all_unreachable_pairs_certified": true,
+    "encoding_invariant": true,
+    "family_orbits": 2287,
+    "family_worlds": 18688,
+    "improved_policy_count": 2,
+    "multistep_cell_compatible": 0,
+    "multistep_out_wrong": 0,
+    "passive_cell_compatible": 341,
+    "passive_out_wrong": 4,
+    "policy_count": 4,
+    "property_count": 6,
+    "resource_points": 14,
+    "stage2_policy_cell_compatible": 80,
+    "stage2_policy_out_wrong": 36,
+    "unreachable_pair_count": 4,
+    "variable_cell_compatible": 0,
+    "variable_out_wrong": 0,
+    "world_instances_total": 18690
+  },
+  "visual_metadata": {
+    "boundary_table": {
+      "bar_widths": [
+        193,
+        402,
+        199,
+        290,
+        308,
+        254
+      ],
+      "file": "notes/sustained_organization/stage1/stage2/visualizations/boundary_table.svg",
+      "has_all_six_properties": true,
+      "max_bar_width": 402,
+      "metadata": {
+        "corrected": true,
+        "denominator": 18688,
+        "figure": "boundary_table",
+        "max_bar_width": 560,
+        "source_stage": 2
+      },
+      "sha256": "05a171d8fb67e933a6c7e7936c3b995e1a6e08b52306653775f00937700b5393",
+      "viewBox": [
+        950,
+        560
+      ]
+    },
+    "stage3_svg_count": 3,
+    "stage3_svgs": {
+      "adaptive_policy_comparison.svg": {
+        "bytes": 2652,
+        "metadata": {
+          "compatible_cells": {
+            "multistep_budget5": 0,
+            "passive": 341,
+            "stage2_len3_budget3": 80,
+            "variable_depth_budget4": 0
+          },
+          "figure": "adaptive_policy_comparison",
+          "out_of_class_wrong": {
+            "multistep_budget5": 0,
+            "passive": 4,
+            "stage2_len3_budget3": 36,
+            "variable_depth_budget4": 0
+          },
+          "policies": 4,
+          "queries": {
+            "multistep_budget5": 52,
+            "passive": 0,
+            "stage2_len3_budget3": 71,
+            "variable_depth_budget4": 51
+          },
+          "stage": 3
+        },
+        "sha256": "ca7efce3121e07603ba321b00c0c6178a3c67cf73f6f9b387fedfa52e0330802",
+        "viewBox": [
+          950,
+          560
+        ]
+      },
+      "nonidentifiability_pairs.svg": {
+        "bytes": 2137,
+        "metadata": {
+          "all_certified": true,
+          "figure": "nonidentifiability_pairs",
+          "pairs": 4,
+          "stage": 3
+        },
+        "sha256": "8dbd302e3b0ac11fdcba1d79e2333660ce19d25db15b49df7deab5637130ffb0",
+        "viewBox": [
+          950,
+          560
+        ]
+      },
+      "tradeoff_frontiers.svg": {
+        "bytes": 2720,
+        "metadata": {
+          "figure": "tradeoff_frontiers",
+          "properties": 6,
+          "resource_points": 14,
+          "stage": 3,
+          "worlds": 18688
+        },
+        "sha256": "86b59a51f92bc6886fed2669022424ca1e4e35e89edd6e909a3bf7ae39012697",
+        "viewBox": [
+          950,
+          560
+        ]
+      }
+    }
+  }
+}

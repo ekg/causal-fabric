@@ -1,0 +1,401 @@
+{
+  "manifest": {
+    "adversarial_cases": 14,
+    "combined_cases": 32,
+    "evaluations_sha256": {
+      "multistep_budget5": "ef1fecc3913eab8dd6f0812c143c36ee573eefdb2ab1e9fe4fc768f6757ad824",
+      "passive": "bf543dcf0c1526656fcf18c4d739774fd032adcaaa9aacdad03030f8fb19147c",
+      "stage2_len3_budget3": "ec32a2e70f8cc7b5307a3c303df3c345538c29e02d60965d3c5fd21df57bfa1a",
+      "variable_depth_budget4": "f2ad41266ebf8fc33cb3e43df0898e3d4652d2f545080c032e99420ffe5c3147"
+    },
+    "files": {
+      "multistep_budget5": {
+        "budgets": "adaptive3_multistep_budget5_budgets.json",
+        "eval": "adaptive3_multistep_budget5_eval.json",
+        "predictions": "adaptive3_multistep_budget5_predictions.json",
+        "transcript": "adaptive3_multistep_budget5_transcript.json"
+      },
+      "passive": {
+        "budgets": "adaptive3_passive_budgets.json",
+        "eval": "adaptive3_passive_eval.json",
+        "predictions": "adaptive3_passive_predictions.json",
+        "transcript": "adaptive3_passive_transcript.json"
+      },
+      "stage2_len3_budget3": {
+        "budgets": "adaptive3_stage2_len3_budget3_budgets.json",
+        "eval": "adaptive3_stage2_len3_budget3_eval.json",
+        "predictions": "adaptive3_stage2_len3_budget3_predictions.json",
+        "transcript": "adaptive3_stage2_len3_budget3_transcript.json"
+      },
+      "variable_depth_budget4": {
+        "budgets": "adaptive3_variable_depth_budget4_budgets.json",
+        "eval": "adaptive3_variable_depth_budget4_eval.json",
+        "predictions": "adaptive3_variable_depth_budget4_predictions.json",
+        "transcript": "adaptive3_variable_depth_budget4_transcript.json"
+      }
+    },
+    "main_cases": 18,
+    "observer_static_audits": {
+      "adaptive3_observer.py": {
+        "forbidden_identifiers": [],
+        "imports": [
+          "__future__",
+          "adaptive3_core",
+          "argparse",
+          "itertools",
+          "json",
+          "sys"
+        ],
+        "no_local_imports": true,
+        "no_secret_access": true
+      }
+    },
+    "protocol": "observer subprocess in temp sandbox with public initial traces only; evaluator holds hidden and mediates policy-bounded queries (length3/4) disjoint from target length6 cells; raw predictions/transcripts/budgets stored"
+  },
+  "summary": {
+    "policies": {
+      "multistep_budget5": {
+        "abstention_cases": 5,
+        "cell_abstain": 80,
+        "cell_compatible_set": 0,
+        "cell_unique": 432,
+        "compatible_model_counts": {
+          "s3main_00": 53,
+          "s3main_01": 1209,
+          "s3main_02": 1209,
+          "s3main_03": 1209,
+          "s3main_04": 1209,
+          "s3main_05": 2,
+          "s3main_06": 2,
+          "s3main_07": 1209,
+          "s3main_08": 1209,
+          "s3main_09": 2,
+          "s3main_10": 65,
+          "s3main_11": 1209,
+          "s3main_12": 65,
+          "s3main_13": 51,
+          "s3main_14": 93,
+          "s3main_15": 65,
+          "s3main_16": 1209,
+          "s3main_17": 53,
+          "s3out_00_n4": 65,
+          "s3out_01_n4": 51,
+          "s3out_02_n5": 93,
+          "s3out_03_n5": 0,
+          "s3out_04_n6": 0,
+          "s3out_05_n6": 0,
+          "s3pair_2_3_a": 45,
+          "s3pair_2_3_b": 45,
+          "s3pair_3_4_a": 2,
+          "s3pair_3_4_b": 2,
+          "s3pair_4_5_a": 45,
+          "s3pair_4_5_b": 45,
+          "s3pair_5_6_a": 0,
+          "s3pair_5_6_b": 0
+        },
+        "compatible_set_ambiguity_cases": 0,
+        "in_class_wrong_cells": 0,
+        "out_of_class_wrong_cells": 0,
+        "total_cases": 32,
+        "total_queries_used": 52,
+        "unique_recovery_cases": 27,
+        "wrong_cases": 0,
+        "wrong_cells": 0
+      },
+      "passive": {
+        "abstention_cases": 0,
+        "cell_abstain": 0,
+        "cell_compatible_set": 341,
+        "cell_unique": 171,
+        "compatible_model_counts": {
+          "s3main_00": 81,
+          "s3main_01": 1209,
+          "s3main_02": 1209,
+          "s3main_03": 1209,
+          "s3main_04": 1209,
+          "s3main_05": 8,
+          "s3main_06": 36,
+          "s3main_07": 1209,
+          "s3main_08": 1209,
+          "s3main_09": 107,
+          "s3main_10": 95,
+          "s3main_11": 1209,
+          "s3main_12": 107,
+          "s3main_13": 81,
+          "s3main_14": 123,
+          "s3main_15": 95,
+          "s3main_16": 1209,
+          "s3main_17": 81,
+          "s3out_00_n4": 95,
+          "s3out_01_n4": 81,
+          "s3out_02_n5": 123,
+          "s3out_03_n5": 36,
+          "s3out_04_n6": 81,
+          "s3out_05_n6": 36,
+          "s3pair_2_3_a": 93,
+          "s3pair_2_3_b": 93,
+          "s3pair_3_4_a": 93,
+          "s3pair_3_4_b": 93,
+          "s3pair_4_5_a": 93,
+          "s3pair_4_5_b": 93,
+          "s3pair_5_6_a": 93,
+          "s3pair_5_6_b": 93
+        },
+        "compatible_set_ambiguity_cases": 21,
+        "in_class_wrong_cells": 0,
+        "out_of_class_wrong_cells": 4,
+        "total_cases": 32,
+        "total_queries_used": 0,
+        "unique_recovery_cases": 8,
+        "wrong_cases": 3,
+        "wrong_cells": 4
+      },
+      "stage2_len3_budget3": {
+        "abstention_cases": 0,
+        "cell_abstain": 0,
+        "cell_compatible_set": 80,
+        "cell_unique": 432,
+        "compatible_model_counts": {
+          "s3main_00": 55,
+          "s3main_01": 1209,
+          "s3main_02": 1209,
+          "s3main_03": 1209,
+          "s3main_04": 1209,
+          "s3main_05": 2,
+          "s3main_06": 2,
+          "s3main_07": 1209,
+          "s3main_08": 1209,
+          "s3main_09": 8,
+          "s3main_10": 69,
+          "s3main_11": 1209,
+          "s3main_12": 67,
+          "s3main_13": 53,
+          "s3main_14": 97,
+          "s3main_15": 69,
+          "s3main_16": 1209,
+          "s3main_17": 55,
+          "s3out_00_n4": 69,
+          "s3out_01_n4": 53,
+          "s3out_02_n5": 97,
+          "s3out_03_n5": 8,
+          "s3out_04_n6": 55,
+          "s3out_05_n6": 4,
+          "s3pair_2_3_a": 49,
+          "s3pair_2_3_b": 49,
+          "s3pair_3_4_a": 8,
+          "s3pair_3_4_b": 8,
+          "s3pair_4_5_a": 49,
+          "s3pair_4_5_b": 49,
+          "s3pair_5_6_a": 49,
+          "s3pair_5_6_b": 49
+        },
+        "compatible_set_ambiguity_cases": 17,
+        "in_class_wrong_cells": 0,
+        "out_of_class_wrong_cells": 36,
+        "total_cases": 32,
+        "total_queries_used": 71,
+        "unique_recovery_cases": 10,
+        "wrong_cases": 5,
+        "wrong_cells": 36
+      },
+      "variable_depth_budget4": {
+        "abstention_cases": 5,
+        "cell_abstain": 80,
+        "cell_compatible_set": 0,
+        "cell_unique": 432,
+        "compatible_model_counts": {
+          "s3main_00": 53,
+          "s3main_01": 1209,
+          "s3main_02": 1209,
+          "s3main_03": 1209,
+          "s3main_04": 1209,
+          "s3main_05": 2,
+          "s3main_06": 4,
+          "s3main_07": 1209,
+          "s3main_08": 1209,
+          "s3main_09": 2,
+          "s3main_10": 65,
+          "s3main_11": 1209,
+          "s3main_12": 65,
+          "s3main_13": 51,
+          "s3main_14": 93,
+          "s3main_15": 65,
+          "s3main_16": 1209,
+          "s3main_17": 53,
+          "s3out_00_n4": 65,
+          "s3out_01_n4": 51,
+          "s3out_02_n5": 93,
+          "s3out_03_n5": 0,
+          "s3out_04_n6": 0,
+          "s3out_05_n6": 0,
+          "s3pair_2_3_a": 45,
+          "s3pair_2_3_b": 45,
+          "s3pair_3_4_a": 2,
+          "s3pair_3_4_b": 2,
+          "s3pair_4_5_a": 45,
+          "s3pair_4_5_b": 45,
+          "s3pair_5_6_a": 0,
+          "s3pair_5_6_b": 0
+        },
+        "compatible_set_ambiguity_cases": 0,
+        "in_class_wrong_cells": 0,
+        "out_of_class_wrong_cells": 0,
+        "total_cases": 32,
+        "total_queries_used": 51,
+        "unique_recovery_cases": 27,
+        "wrong_cases": 0,
+        "wrong_cells": 0
+      }
+    },
+    "policies_improving_both_vs_stage2_policy": [
+      "variable_depth_budget4",
+      "multistep_budget5"
+    ],
+    "stage2_baseline_published": {
+      "compatible_cells": 17,
+      "in_class_wrong_cells": 0,
+      "out_of_class_wrong_cells": 1
+    },
+    "unreachable_pairs": [
+      {
+        "hidden_classes": [
+          "unique-terminal-scc",
+          "multiple-terminal-scc"
+        ],
+        "no_bounded_query_resolves_class": true,
+        "pair": "n2_vs_n3",
+        "same_full_traces_up_to_6": true,
+        "same_reachable_behavior": true,
+        "terminal_scc_counts": [
+          1,
+          2
+        ],
+        "unreachable_states_b": [
+          2
+        ]
+      },
+      {
+        "hidden_classes": [
+          "unique-terminal-scc",
+          "multiple-terminal-scc"
+        ],
+        "no_bounded_query_resolves_class": true,
+        "pair": "n3_vs_n4",
+        "same_full_traces_up_to_6": true,
+        "same_reachable_behavior": true,
+        "terminal_scc_counts": [
+          1,
+          2
+        ],
+        "unreachable_states_b": [
+          3
+        ]
+      },
+      {
+        "hidden_classes": [
+          "unique-terminal-scc",
+          "multiple-terminal-scc"
+        ],
+        "no_bounded_query_resolves_class": true,
+        "pair": "n4_vs_n5",
+        "same_full_traces_up_to_6": true,
+        "same_reachable_behavior": true,
+        "terminal_scc_counts": [
+          1,
+          2
+        ],
+        "unreachable_states_b": [
+          4
+        ]
+      },
+      {
+        "hidden_classes": [
+          "unique-terminal-scc",
+          "multiple-terminal-scc"
+        ],
+        "no_bounded_query_resolves_class": true,
+        "pair": "n5_vs_n6",
+        "same_full_traces_up_to_6": true,
+        "same_reachable_behavior": true,
+        "terminal_scc_counts": [
+          1,
+          2
+        ],
+        "unreachable_states_b": [
+          5
+        ]
+      }
+    ],
+    "zero_in_class_wrong_all": true
+  },
+  "unreachable_pairs": [
+    {
+      "hidden_classes": [
+        "unique-terminal-scc",
+        "multiple-terminal-scc"
+      ],
+      "no_bounded_query_resolves_class": true,
+      "pair": "n2_vs_n3",
+      "same_full_traces_up_to_6": true,
+      "same_reachable_behavior": true,
+      "terminal_scc_counts": [
+        1,
+        2
+      ],
+      "unreachable_states_b": [
+        2
+      ]
+    },
+    {
+      "hidden_classes": [
+        "unique-terminal-scc",
+        "multiple-terminal-scc"
+      ],
+      "no_bounded_query_resolves_class": true,
+      "pair": "n3_vs_n4",
+      "same_full_traces_up_to_6": true,
+      "same_reachable_behavior": true,
+      "terminal_scc_counts": [
+        1,
+        2
+      ],
+      "unreachable_states_b": [
+        3
+      ]
+    },
+    {
+      "hidden_classes": [
+        "unique-terminal-scc",
+        "multiple-terminal-scc"
+      ],
+      "no_bounded_query_resolves_class": true,
+      "pair": "n4_vs_n5",
+      "same_full_traces_up_to_6": true,
+      "same_reachable_behavior": true,
+      "terminal_scc_counts": [
+        1,
+        2
+      ],
+      "unreachable_states_b": [
+        4
+      ]
+    },
+    {
+      "hidden_classes": [
+        "unique-terminal-scc",
+        "multiple-terminal-scc"
+      ],
+      "no_bounded_query_resolves_class": true,
+      "pair": "n5_vs_n6",
+      "same_full_traces_up_to_6": true,
+      "same_reachable_behavior": true,
+      "terminal_scc_counts": [
+        1,
+        2
+      ],
+      "unreachable_states_b": [
+        5
+      ]
+    }
+  ]
+}

@@ -37,6 +37,7 @@ def check():
         'randomized_policy_count':2,'interventional_policy_count':1,'noisy_policy_count':1,
         'adaptive_zero_in_class_wrong_all':True,'noise_ambiguous_cells':483,'noise_empty_cells':0,'noise_unambiguous_cells':93,
         'noise_tradeoff_caps':6,'noise_error_lower_bound_budgets':30,'noise_min_budget_error_le_1_100':19,
+        'noise_zero_distance_pair_present':True,'noise_positive_distance_pair_dmax':1,'noise_tradeoff_scope':'exact sequential decision rule observing only the marginal final output bit of a target query under BSC eps=1/4; not a full-trace guarantee',
         'nonidentifiability_pairs_certified':4,'intervention_certificates_separating':4,
         'partial_control_certificate_ok':True,'intervention_2v3_witness':True,'query_lower_bound_min_interventions':1}
     for k,v in s2.items():
@@ -49,6 +50,19 @@ def check():
     if any(x not in s.get('condition_ids',[]) for x in ['separated_shared_only_components_le_2','stochastic_support_five_properties_characterization','stochastic_role_probability_sensitivity']) or 'stochastic_support_characterization' in s.get('condition_ids',[]): errs.append('condition_ids')
     if s.get('stochastic_weighted_property_counts',{}).get('role_replaceability')!=99 or s.get('stochastic_property_difference_counts',{}).get('role_replaceability')!=636 or s.get('stochastic_role_sensitivity_count')!=636: errs.append('stoch_role')
     if s.get('multi_edge_certificate_exercises_two') is not True: errs.append('multi_edge')
+    ad=res.get('adaptive_lab',{}); tr=ad.get('noise_tradeoff',{}); fl=tr.get('full_trace_pair_lower_bound',{})
+    if fl.get('certified_positive_distance_pair',{}).get('max_allowed_query_hamming')!=1 or fl.get('certified_zero_distance_pair',{}).get('max_allowed_query_hamming')!=0: errs.append('full_trace_pair_cert')
+    if fl.get('min_budget_error_le_1_100')!=19 or len(tr.get('full_trace_pair_lower_bound_by_budget',[]))!=30: errs.append('full_trace_pair_bound')
+    if ad.get('multi_edge_certificate',{}).get('baseline_reachable_states')!=[0,1,2]: errs.append('multi_baseline_reach')
+    op=ad.get('intervention_certificates',[{}])[0].get('observation_perturbation',{})
+    if op.get('target_state_b_only_separates') is not False or op.get('reachable_state_b_only_separates') is not True: errs.append('obs_perturbation')
+    # independent visual metadata semantics check
+    try:
+        sg=json.loads(re.search(r'<metadata>(.*?)</metadata>',(NOTES/'visualizations'/'general_conditions.svg').read_text()).group(1))
+        sa=json.loads(re.search(r'<metadata>(.*?)</metadata>',(NOTES/'visualizations'/'adaptive5_partial_noise_interventions.svg').read_text()).group(1))
+        ss=json.loads(re.search(r'<metadata>(.*?)</metadata>',(NOTES/'visualizations'/'stochastic_async_general.svg').read_text()).group(1))
+        if sg.get('condition_count')!=25 or sa.get('policies')!=6 or sa.get('cases')!=36 or sa.get('zero_distance_pair_present') is not True or ss.get('role_sensitivity_count')!=636 or ss.get('support_invariance_failures')!=0: errs.append('visual_meta_semantics')
+    except Exception as e: errs.append('visual_meta_read')
     pm=s.get('adaptive_policy_metrics',{})
     expm={'deterministic_partial_budget4':(29,0,5,0,12,62,0),'generalized_interventional_budget1':(14,15,0,0,33,0,36),
           'noisy_partial_budget4':(1,27,1,0,16,137,0),'passive_partial':(1,29,0,0,13,0,0),

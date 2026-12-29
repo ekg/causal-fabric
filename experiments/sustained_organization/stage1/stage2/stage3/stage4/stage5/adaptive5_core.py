@@ -4,7 +4,7 @@ from fractions import Fraction
 from itertools import product
 from math import comb
 from pathlib import Path
-import hashlib, json
+import copy,hashlib,json
 TARGET_LEN=6
 POLICIES={
  'passive_partial':{'depths':(),'budget':0,'randomized':False,'noisy':False,'interventional':False},
@@ -256,7 +256,39 @@ def bayes_lower_bounds(eps=NOISE_EPS,maxb=30):
         if minb is None and lb<=Fraction(1,100): minb=b
     return rows,minb
 
+_TRADE_CACHE={}
+def _pair_distance_certificate(public):
+    pos=None; zero=None
+    for rec in public['cases']:
+        cid=rec['case_id']; pool=allowed_words(rec['control_constraint'],[3,4,5])
+        models=all_models(rec['initial_traces'])
+        if len(models)>400: continue
+        finals=[tuple(sim_final(m,q) for q in rec['queries']) for m in models]
+        traces=[tuple(sim_full(m,w) for w in pool) for m in models]
+        M=len(models)
+        for i in range(M):
+            for j in range(i+1,M):
+                if finals[i]==finals[j]: continue
+                hist={}; dmax=0
+                for k in range(len(pool)):
+                    h=sum(1 for a,b in zip(traces[i][k],traces[j][k]) if a!=b)
+                    hist[h]=hist.get(h,0)+1; dmax=max(dmax,h)
+                if dmax<=1 and (pos is None or dmax<pos['max_allowed_query_hamming']):
+                    tw=next(q for idx,q in enumerate(rec['queries']) if finals[i][idx]!=finals[j][idx])
+                    cert={'case_id':cid,'max_allowed_query_hamming':dmax,'allowed_query_count':len(pool),
+                      'query_lengths':[3,4,5],'model_i':{'index':i,'n_states':models[i][0],'delta':models[i][1],'output':models[i][2]},
+                      'model_j':{'index':j,'n_states':models[j][0],'delta':models[j][1],'output':models[j][2]},
+                      'initial_traces_consistent':True,'differing_target_word':tw,
+                      'target_outputs':[finals[i][rec['queries'].index(tw)],finals[j][rec['queries'].index(tw)]],
+                      'hamming_histogram':{str(k):v for k,v in sorted(hist.items())}}
+                    if dmax==0: zero=cert
+                    else: pos=cert
+        if pos is not None and zero is not None: break
+    return pos,zero
+_TRADE_CACHE={}
 def noise_tradeoff(public,hidden):
+    k=hashlib.sha256(json.dumps([public,hidden],sort_keys=True).encode()).hexdigest()
+    if k in _TRADE_CACHE: return copy.deepcopy(_TRADE_CACHE[k])
     ambigu=0; empty=0; unambiguous=0
     for rec in public['cases']:
         cid=rec['case_id']; models=all_models(rec['initial_traces'])
@@ -274,15 +306,25 @@ def noise_tradeoff(public,hidden):
           'expected_abstention_cells':str(Fraction(row['abstention_probability'])*ambigu),
           'decision_error_probability':row['decision_error_probability']})
     lb,minb=bayes_lower_bounds()
-    return {'ambiguous_cells':ambigu,'empty_version_space_cells':empty,'unambiguous_cells':unambiguous,
+    pos_cert,zero_cert=_pair_distance_certificate(public)
+    full_lb={'scope':'Certified pair with max allowed-query trace Hamming distance 1: any full-trace BSC(eps=1/4) adaptive strategy using allowed query words observes at most one informative BSC bit per query for that pair, so equal-prior Bayes error >= W_b/(2*4^b); zero-distance pair has identical allowed-query traces and differing target output, so no finite allowed-query budget resolves it.',
+      'certified_positive_distance_pair':pos_cert,'certified_zero_distance_pair':zero_cert,
+      'zero_distance_finite_budget_resolvable':False if zero_cert is not None else None,
+      'pair_bayes_error_lower_bound_by_budget':lb,'min_budget_error_le_1_100':minb}
+    out={'ambiguous_cells':ambigu,'empty_version_space_cells':empty,'unambiguous_cells':unambiguous,
             'total_target_cells':ambigu+empty+unambiguous,
             'noise_model':{'channel':'binary_symmetric','eps':str(NOISE_EPS),'threshold':str(NOISE_THRESHOLD),'prior':str(NOISE_PRIOR),'error_tolerance':3,'noise_seed':202833},
-            'tradeoff_by_cap':trade,'error_lower_bound_by_budget':lb,'min_budget_error_le_1_100':minb}
-
+            'tradeoff_scope':'exact sequential decision rule observing only the marginal final output bit of a target query under BSC eps=1/4; not a full-trace guarantee',
+            'tradeoff_by_cap':trade,
+            'full_trace_pair_lower_bound_by_budget':lb,'min_budget_error_le_1_100':minb,
+            'full_trace_pair_lower_bound':full_lb}
+    _TRADE_CACHE[k]=out
+    return copy.deepcopy(out)
 def _reachable_with_redirs(delta,target,redirs):
-    n=len(delta); d=[list(row) for row in delta]
-    for u,a in redirs: d[u][a]=target
+    n=len(delta)
     if target>=n: return False
+    d=[list(row) for row in delta]
+    for u,a in redirs: d[u][a]=target
     seen={0}; st=[0]
     while st:
         u=st.pop()
@@ -292,15 +334,25 @@ def _reachable_with_redirs(delta,target,redirs):
             if v not in seen: seen.add(v); st.append(v)
     return False
 def min_redirects(delta,target,max_edges=2):
-    n=len(delta)
-    if target>=n: return None,None
+    from itertools import product
+    if target>=len(delta): return None,None
     if target in reachable_states(delta): return 0,None
-    edges=[(u,a) for u in range(n) for a in range(2)]
+    edges=[(u,a) for u in range(len(delta)) for a in range(2)]
     for r in range(1,max_edges+1):
         for comb_edges in product(edges,repeat=r):
             if len(set(comb_edges))<r: continue
             if _reachable_with_redirs(delta,target,comb_edges): return r,list(comb_edges)
     return None,None
+def reachable_available_states(delta,unavailable,repaired=()):
+    n=len(delta); un=set(tuple(e) for e in unavailable); rep=set(tuple(e) for e in repaired)
+    seen={0}; st=[0]
+    while st:
+        u=st.pop()
+        for a in range(2):
+            if (u,a) in un and (u,a) not in rep: continue
+            v=delta[u][a]
+            if v not in seen: seen.add(v); st.append(v)
+    return sorted(seen)
 
 def _reach_with_repairs(delta,unavailable,repaired,target):
     n=len(delta)
@@ -419,7 +471,7 @@ def general_certificates(hidden,extra):
             one_ok.append(_reach_with_repairs(mg['delta'],mg['unavailable_edges'],[e],mg['target_state']))
         multi_cert={'machine':'s5_multi_gate_n5','target_state':mg['target_state'],'unavailable_edges':mg['unavailable_edges'],
           'baseline_target_reachable':bool(_reach_with_repairs(mg['delta'],mg['unavailable_edges'],[],mg['target_state'])),
-          'baseline_reachable_states':reachable_states([[mg['delta'][s][0],mg['delta'][s][1]] if (s,0) not in set(map(tuple,mg['unavailable_edges'])) and (s,1) not in set(map(tuple,mg['unavailable_edges'])) else [s,s] for s in range(len(mg['delta']))]),
+          'baseline_reachable_states':reachable_available_states(mg['delta'],mg['unavailable_edges']),
           'single_repair_reaches':one_ok,'one_repair_suffices':any(one_ok),
           'min_repairs':umin,'repairs_witness':uset,'witness_word':uword,
           'two_repairs_reach':bool(umin is not None and umin<=2),'exercises_multi_edge':bool(umin==2)}

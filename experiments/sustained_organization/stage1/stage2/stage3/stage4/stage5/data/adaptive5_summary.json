@@ -435,7 +435,9 @@
   },
   "multi_edge_certificate": {
     "baseline_reachable_states": [
-      0
+      0,
+      1,
+      2
     ],
     "baseline_target_reachable": false,
     "exercises_multi_edge": true,
@@ -473,7 +475,265 @@
   "noise_tradeoff": {
     "ambiguous_cells": 483,
     "empty_version_space_cells": 0,
-    "error_lower_bound_by_budget": [
+    "full_trace_pair_lower_bound": {
+      "certified_positive_distance_pair": {
+        "allowed_query_count": 56,
+        "case_id": "s4main_00",
+        "differing_target_word": "001010",
+        "hamming_histogram": {
+          "0": 40,
+          "1": 16
+        },
+        "initial_traces_consistent": true,
+        "max_allowed_query_hamming": 1,
+        "model_i": {
+          "delta": [
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "index": 6,
+          "n_states": 3,
+          "output": [
+            1,
+            0,
+            1
+          ]
+        },
+        "model_j": {
+          "delta": [
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "index": 7,
+          "n_states": 3,
+          "output": [
+            1,
+            0,
+            1
+          ]
+        },
+        "query_lengths": [
+          3,
+          4,
+          5
+        ],
+        "target_outputs": [
+          "1",
+          "0"
+        ]
+      },
+      "certified_zero_distance_pair": {
+        "allowed_query_count": 26,
+        "case_id": "s4out_05_n6",
+        "differing_target_word": "101010",
+        "hamming_histogram": {
+          "0": 26
+        },
+        "initial_traces_consistent": true,
+        "max_allowed_query_hamming": 0,
+        "model_i": {
+          "delta": [
+            [
+              2,
+              2
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "index": 56,
+          "n_states": 3,
+          "output": [
+            0,
+            1,
+            0
+          ]
+        },
+        "model_j": {
+          "delta": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "index": 68,
+          "n_states": 3,
+          "output": [
+            0,
+            1,
+            0
+          ]
+        },
+        "query_lengths": [
+          3,
+          4,
+          5
+        ],
+        "target_outputs": [
+          "1",
+          "0"
+        ]
+      },
+      "min_budget_error_le_1_100": 19,
+      "pair_bayes_error_lower_bound_by_budget": [
+        {
+          "bayes_error_lower_bound": "1/4",
+          "budget": 1
+        },
+        {
+          "bayes_error_lower_bound": "1/4",
+          "budget": 2
+        },
+        {
+          "bayes_error_lower_bound": "5/32",
+          "budget": 3
+        },
+        {
+          "bayes_error_lower_bound": "5/32",
+          "budget": 4
+        },
+        {
+          "bayes_error_lower_bound": "53/512",
+          "budget": 5
+        },
+        {
+          "bayes_error_lower_bound": "53/512",
+          "budget": 6
+        },
+        {
+          "bayes_error_lower_bound": "289/4096",
+          "budget": 7
+        },
+        {
+          "bayes_error_lower_bound": "289/4096",
+          "budget": 8
+        },
+        {
+          "bayes_error_lower_bound": "6413/131072",
+          "budget": 9
+        },
+        {
+          "bayes_error_lower_bound": "6413/131072",
+          "budget": 10
+        },
+        {
+          "bayes_error_lower_bound": "35995/1048576",
+          "budget": 11
+        },
+        {
+          "bayes_error_lower_bound": "35995/1048576",
+          "budget": 12
+        },
+        {
+          "bayes_error_lower_bound": "407521/16777216",
+          "budget": 13
+        },
+        {
+          "bayes_error_lower_bound": "407521/16777216",
+          "budget": 14
+        },
+        {
+          "bayes_error_lower_bound": "2321945/134217728",
+          "budget": 15
+        },
+        {
+          "bayes_error_lower_bound": "2321945/134217728",
+          "budget": 16
+        },
+        {
+          "bayes_error_lower_bound": "106384445/8589934592",
+          "budget": 17
+        },
+        {
+          "bayes_error_lower_bound": "106384445/8589934592",
+          "budget": 18
+        },
+        {
+          "bayes_error_lower_bound": "611828695/68719476736",
+          "budget": 19
+        },
+        {
+          "bayes_error_lower_bound": "611828695/68719476736",
+          "budget": 20
+        },
+        {
+          "bayes_error_lower_bound": "7061844859/1099511627776",
+          "budget": 21
+        },
+        {
+          "bayes_error_lower_bound": "7061844859/1099511627776",
+          "budget": 22
+        },
+        {
+          "bayes_error_lower_bound": "40874113559/8796093022208",
+          "budget": 23
+        },
+        {
+          "bayes_error_lower_bound": "40874113559/8796093022208",
+          "budget": 24
+        },
+        {
+          "bayes_error_lower_bound": "948696791689/281474976710656",
+          "budget": 25
+        },
+        {
+          "bayes_error_lower_bound": "948696791689/281474976710656",
+          "budget": 26
+        },
+        {
+          "bayes_error_lower_bound": "5516834859287/2251799813685248",
+          "budget": 27
+        },
+        {
+          "bayes_error_lower_bound": "5516834859287/2251799813685248",
+          "budget": 28
+        },
+        {
+          "bayes_error_lower_bound": "64284800975417/36028797018963968",
+          "budget": 29
+        },
+        {
+          "bayes_error_lower_bound": "64284800975417/36028797018963968",
+          "budget": 30
+        }
+      ],
+      "scope": "Certified pair with max allowed-query trace Hamming distance 1: any full-trace BSC(eps=1/4) adaptive strategy using allowed query words observes at most one informative BSC bit per query for that pair, so equal-prior Bayes error >= W_b/(2*4^b); zero-distance pair has identical allowed-query traces and differing target output, so no finite allowed-query budget resolves it.",
+      "zero_distance_finite_budget_resolvable": false
+    },
+    "full_trace_pair_lower_bound_by_budget": [
       {
         "bayes_error_lower_bound": "1/4",
         "budget": 1
@@ -655,6 +915,7 @@
         "expected_queries_total": "46851/32"
       }
     ],
+    "tradeoff_scope": "exact sequential decision rule observing only the marginal final output bit of a target query under BSC eps=1/4; not a full-trace guarantee",
     "unambiguous_cells": 93
   },
   "nonidentifiability_pairs": [
@@ -1113,7 +1374,9 @@
     "main_cases": 18,
     "multi_edge_certificate": {
       "baseline_reachable_states": [
-        0
+        0,
+        1,
+        2
       ],
       "baseline_target_reachable": false,
       "exercises_multi_edge": true,
@@ -1157,7 +1420,265 @@
     "noise_tradeoff": {
       "ambiguous_cells": 483,
       "empty_version_space_cells": 0,
-      "error_lower_bound_by_budget": [
+      "full_trace_pair_lower_bound": {
+        "certified_positive_distance_pair": {
+          "allowed_query_count": 56,
+          "case_id": "s4main_00",
+          "differing_target_word": "001010",
+          "hamming_histogram": {
+            "0": 40,
+            "1": 16
+          },
+          "initial_traces_consistent": true,
+          "max_allowed_query_hamming": 1,
+          "model_i": {
+            "delta": [
+              [
+                2,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "index": 6,
+            "n_states": 3,
+            "output": [
+              1,
+              0,
+              1
+            ]
+          },
+          "model_j": {
+            "delta": [
+              [
+                2,
+                2
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "index": 7,
+            "n_states": 3,
+            "output": [
+              1,
+              0,
+              1
+            ]
+          },
+          "query_lengths": [
+            3,
+            4,
+            5
+          ],
+          "target_outputs": [
+            "1",
+            "0"
+          ]
+        },
+        "certified_zero_distance_pair": {
+          "allowed_query_count": 26,
+          "case_id": "s4out_05_n6",
+          "differing_target_word": "101010",
+          "hamming_histogram": {
+            "0": 26
+          },
+          "initial_traces_consistent": true,
+          "max_allowed_query_hamming": 0,
+          "model_i": {
+            "delta": [
+              [
+                2,
+                2
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "index": 56,
+            "n_states": 3,
+            "output": [
+              0,
+              1,
+              0
+            ]
+          },
+          "model_j": {
+            "delta": [
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "index": 68,
+            "n_states": 3,
+            "output": [
+              0,
+              1,
+              0
+            ]
+          },
+          "query_lengths": [
+            3,
+            4,
+            5
+          ],
+          "target_outputs": [
+            "1",
+            "0"
+          ]
+        },
+        "min_budget_error_le_1_100": 19,
+        "pair_bayes_error_lower_bound_by_budget": [
+          {
+            "bayes_error_lower_bound": "1/4",
+            "budget": 1
+          },
+          {
+            "bayes_error_lower_bound": "1/4",
+            "budget": 2
+          },
+          {
+            "bayes_error_lower_bound": "5/32",
+            "budget": 3
+          },
+          {
+            "bayes_error_lower_bound": "5/32",
+            "budget": 4
+          },
+          {
+            "bayes_error_lower_bound": "53/512",
+            "budget": 5
+          },
+          {
+            "bayes_error_lower_bound": "53/512",
+            "budget": 6
+          },
+          {
+            "bayes_error_lower_bound": "289/4096",
+            "budget": 7
+          },
+          {
+            "bayes_error_lower_bound": "289/4096",
+            "budget": 8
+          },
+          {
+            "bayes_error_lower_bound": "6413/131072",
+            "budget": 9
+          },
+          {
+            "bayes_error_lower_bound": "6413/131072",
+            "budget": 10
+          },
+          {
+            "bayes_error_lower_bound": "35995/1048576",
+            "budget": 11
+          },
+          {
+            "bayes_error_lower_bound": "35995/1048576",
+            "budget": 12
+          },
+          {
+            "bayes_error_lower_bound": "407521/16777216",
+            "budget": 13
+          },
+          {
+            "bayes_error_lower_bound": "407521/16777216",
+            "budget": 14
+          },
+          {
+            "bayes_error_lower_bound": "2321945/134217728",
+            "budget": 15
+          },
+          {
+            "bayes_error_lower_bound": "2321945/134217728",
+            "budget": 16
+          },
+          {
+            "bayes_error_lower_bound": "106384445/8589934592",
+            "budget": 17
+          },
+          {
+            "bayes_error_lower_bound": "106384445/8589934592",
+            "budget": 18
+          },
+          {
+            "bayes_error_lower_bound": "611828695/68719476736",
+            "budget": 19
+          },
+          {
+            "bayes_error_lower_bound": "611828695/68719476736",
+            "budget": 20
+          },
+          {
+            "bayes_error_lower_bound": "7061844859/1099511627776",
+            "budget": 21
+          },
+          {
+            "bayes_error_lower_bound": "7061844859/1099511627776",
+            "budget": 22
+          },
+          {
+            "bayes_error_lower_bound": "40874113559/8796093022208",
+            "budget": 23
+          },
+          {
+            "bayes_error_lower_bound": "40874113559/8796093022208",
+            "budget": 24
+          },
+          {
+            "bayes_error_lower_bound": "948696791689/281474976710656",
+            "budget": 25
+          },
+          {
+            "bayes_error_lower_bound": "948696791689/281474976710656",
+            "budget": 26
+          },
+          {
+            "bayes_error_lower_bound": "5516834859287/2251799813685248",
+            "budget": 27
+          },
+          {
+            "bayes_error_lower_bound": "5516834859287/2251799813685248",
+            "budget": 28
+          },
+          {
+            "bayes_error_lower_bound": "64284800975417/36028797018963968",
+            "budget": 29
+          },
+          {
+            "bayes_error_lower_bound": "64284800975417/36028797018963968",
+            "budget": 30
+          }
+        ],
+        "scope": "Certified pair with max allowed-query trace Hamming distance 1: any full-trace BSC(eps=1/4) adaptive strategy using allowed query words observes at most one informative BSC bit per query for that pair, so equal-prior Bayes error >= W_b/(2*4^b); zero-distance pair has identical allowed-query traces and differing target output, so no finite allowed-query budget resolves it.",
+        "zero_distance_finite_budget_resolvable": false
+      },
+      "full_trace_pair_lower_bound_by_budget": [
         {
           "bayes_error_lower_bound": "1/4",
           "budget": 1
@@ -1339,6 +1860,7 @@
           "expected_queries_total": "46851/32"
         }
       ],
+      "tradeoff_scope": "exact sequential decision rule observing only the marginal final output bit of a target query under BSC eps=1/4; not a full-trace guarantee",
       "unambiguous_cells": 93
     },
     "noisy_policies": [

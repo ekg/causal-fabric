@@ -23,6 +23,12 @@ def test_adaptive5_partial_noise_tradeoff_certificates_contract():
     assert s['adaptive_zero_in_class_wrong_all'] is True
     assert all(v['in_class_wrong_cells']==0 for v in s['adaptive_policy_metrics'].values())
     assert s['noise_ambiguous_cells']==483 and s['noise_min_budget_error_le_1_100']==19 and len(ad['noise_tradeoff']['tradeoff_by_cap'])==6
+    assert 'not a full-trace guarantee' in ad['noise_tradeoff']['tradeoff_scope']
+    fl=ad['noise_tradeoff']['full_trace_pair_lower_bound']
+    assert fl['certified_positive_distance_pair']['max_allowed_query_hamming']==1
+    assert fl['certified_zero_distance_pair']['max_allowed_query_hamming']==0
+    assert fl['min_budget_error_le_1_100']==19 and len(ad['noise_tradeoff']['full_trace_pair_lower_bound_by_budget'])==30
+    assert ad['multi_edge_certificate']['baseline_reachable_states']==[0,1,2]
     assert s['multi_edge_certificate_exercises_two'] is True and ad['multi_edge_certificate']['min_repairs']==2 and not ad['multi_edge_certificate']['one_repair_suffices']
     assert ad['intervention_certificates'][0]['observation_perturbation']['target_state_b_only_separates'] is False
     assert ad['intervention_certificates'][0]['observation_perturbation']['reachable_state_b_only_separates'] is True

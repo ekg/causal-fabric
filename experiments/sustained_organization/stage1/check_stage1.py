@@ -19,7 +19,7 @@ def check():
     if not rp.exists(): return {'overall':'FAIL','errors':errs+['results_missing'],'details':det}
     res=json.loads(rp.read_text()); s=res.get('summary',{})
     if res.get('ok') is not True or res.get('stage')!=1 or res.get('baseline')!=BASE: errs.append('header')
-    exp={'world_count':256,'distinction_closed':64,'static_viable':112,'periodic_viable':16,'repairable':128,'static_not_repairable':56,'periodic_not_repairable':8,'distinction_closed_not_repairable':32,'repairable_not_distinction_closed':96,'noise_full_cycle':6,'generativity_witness_true':True,'centralized_all_restored':True,'moore_cases':18,'total_queries':288,'observer_a_predicted':284,'observer_a_correct_predicted':284,'observer_a_wrong_predicted':0,'observer_a_abstain':4,'observer_a_wrong_on_in_class':0,'observer_b_predicted':284,'observer_b_correct_predicted':284,'observer_b_wrong_predicted':0,'observer_b_abstain':4,'observer_b_wrong_on_in_class':0,'adversarial_cases':10,'adversarial_pair_certified':True,'active_classes':7,'passive_word_000_classes':5,'passive_word_111_classes':5}
+    exp={'world_count':256,'distinction_closed':64,'static_viable':112,'periodic_viable':16,'repairable':128,'static_not_repairable':56,'periodic_not_repairable':8,'distinction_closed_not_repairable':32,'repairable_not_distinction_closed':96,'noise_full_cycle':6,'generativity_witness_true':True,'centralized_all_restored':True,'moore_cases':18,'total_queries':288,'observer_a_predicted':284,'observer_a_correct_predicted':284,'observer_a_wrong_predicted':0,'observer_a_abstain':4,'observer_a_wrong_on_in_class':0,'observer_b_predicted':284,'observer_b_correct_predicted':284,'observer_b_wrong_predicted':0,'observer_b_abstain':4,'observer_b_wrong_on_in_class':0,'adversarial_cases':10,'adversarial_pair_certified':True,'active_classes':7,'passive_word_000_classes':5,'passive_word_111_classes':5,'encoding_invariant':True,'encoding_orbits':76,'necessity_lower_bound_holds_all':True,'role_equivalence_gap_cases':10}
     for k,v in exp.items():
         if s.get(k)!=v: errs.append('summary:'+k)
     try:
@@ -28,7 +28,7 @@ def check():
         ok,info=verifier.verify_package(res)
         if not ok: errs.append('verifier:'+','.join(info.get('errors',[])))
         tam=verifier.verify_tamper_set(res)
-        if not (tam.get('all_rejected') and tam.get('count')==15): errs.append('tamper')
+        if not (tam.get('all_rejected') and tam.get('count')==21): errs.append('tamper')
     except Exception as e: errs.append('verifier_err:'+str(e))
     if not LEAN.exists(): errs.append('lean_missing')
     else:

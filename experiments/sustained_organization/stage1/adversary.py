@@ -35,7 +35,7 @@ def main():
     r0=pub['cases'][-2]; r1=pub['cases'][-1]; same=(r0['traces']==r1['traces'] and r0['queries']==r1['queries'])
     c0=hid['cases']['pair_0']['hidden_repair_class']; c1=hid['cases']['pair_1']['hidden_repair_class']
     diff=(c0!=c1); pair={'same_public_traces':same,'different_hidden_classes':diff,'hidden_classes':[c0,c1],
-                         'n_states':[2,3],'structural_predicate':'unique terminal SCC including unreachable states'}
+                         'n_states':[len(hid['cases']['pair_0']['delta']),len(hid['cases']['pair_1']['delta'])],'structural_predicate':'unique terminal SCC including unreachable states'}
     mainpub=json.loads((base/'public_corpus.json').read_text())
     full=json.loads((base/'private/hidden_truth.json').read_text())
     active=len({json.dumps(c['traces'],sort_keys=True)+json.dumps(c['queries']) for c in mainpub['cases']})

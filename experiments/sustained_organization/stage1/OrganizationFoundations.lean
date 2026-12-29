@@ -170,6 +170,87 @@ lemma centralized_repair_restores_all :
     ∀ s : Fin 4, centralViable (centralRepair s) := by
   intro s; simp [centralViable, centralRepair]
 
+
+/-- Resource-bounded realization class: a Moore realization together with declared
+state, message and causal-depth values meeting a bound. -/
+structure ResourceBoundedRealization {State Action Output : Type*}
+    (B : ResourceBound) where
+  realization : MooreRealization State Action Output
+  state_bits : Nat
+  message_bits : Nat
+  causal_depth : Nat
+  state_ok : state_bits ≤ B.local_state_bits
+  message_ok : message_bits ≤ B.message_bits
+  depth_ok : causal_depth ≤ B.causal_depth
+
+/-- Monotonicity of admissibility under relaxing resource bounds. -/
+lemma resource_bound_monotone {State Action Output : Type*}
+    {B1 B2 : ResourceBound}
+    (h1 : B1.local_state_bits ≤ B2.local_state_bits)
+    (h2 : B1.message_bits ≤ B2.message_bits)
+    (h3 : B1.causal_depth ≤ B2.causal_depth)
+    (R : @ResourceBoundedRealization State Action Output B1) :
+    ∃ R2 : @ResourceBoundedRealization State Action Output B2, R2.realization = R.realization := by
+  refine ⟨⟨R.realization, R.state_bits, R.message_bits, R.causal_depth,
+      Nat.le_trans R.state_ok h1, Nat.le_trans R.message_ok h2, Nat.le_trans R.depth_ok h3⟩, rfl⟩
+
+/-- A finite set of distinguishable residual histories requires at least that many
+internal states in every Moore realization: pairwise distinguishability makes the
+history-to-state map injective. -/
+lemma finite_distinguishable_histories_card_le {State Action Output : Type*}
+    [Fintype State] [DecidableEq State]
+    (R : MooreRealization State Action Output) (H : Finset (List Action))
+    (h : ∀ u ∈ H, ∀ v ∈ H, u ≠ v →
+      ∃ w : List Action, residual R (runState R u) w ≠ residual R (runState R v) w) :
+    H.card ≤ Fintype.card State := by
+  classical
+  have hinj : Set.InjOn (fun w : List Action => runState R w) (H : Set (List Action)) := by
+    intro u hu v hv huv
+    by_contra hne
+    rcases h u (by simpa using hu) v (by simpa using hv) hne with ⟨w, hw⟩
+    apply hw
+    have heq : runState R u = runState R v := huv
+    simp [residual, heq]
+  have himg := Finset.card_image_of_injOn hinj
+  calc H.card = (H.image (fun w => runState R w)).card := himg.symm
+    _ ≤ (Finset.univ : Finset State).card := Finset.card_le_univ _
+    _ = Fintype.card State := by simp
+
+/-- Generative organization definition corresponding to the executable certificate:
+declared action reaches a distinct new role, autonomously fixed, viable, and
+damage/restore repair-stable. -/
+structure OrganizationProgram (State : Type*) where
+  role : State → Nat
+  F : State → State
+  viable : State → Prop
+  act : State → State
+  damage : State → State
+  restore : State → State
+
+def GenerativeAt {State : Type*} (P : OrganizationProgram State) (seed new : State) : Prop :=
+  P.viable seed ∧ P.viable new ∧ new = P.act seed ∧ P.role new ≠ P.role seed ∧
+  P.F new = new ∧ P.restore (P.damage new) = new
+
+lemma generative_at_implies_distinct_role {State : Type*}
+    (P : OrganizationProgram State) {seed new : State} (h : GenerativeAt P seed new) :
+    P.role new ≠ P.role seed := h.2.2.2.1
+
+def demoGenerativeProgram : OrganizationProgram Bool :=
+  { role := boolRole, F := id, viable := boolViable,
+    act := fun b => !b, damage := id, restore := id }
+
+lemma demo_generative_witness :
+    GenerativeAt demoGenerativeProgram false true := by
+  simp [GenerativeAt, demoGenerativeProgram, boolRole, boolViable]
+
+def demoStaticControl : OrganizationProgram Bool :=
+  { role := boolRole, F := id, viable := boolViable,
+    act := id, damage := id, restore := id }
+
+lemma demo_static_control_not_generative :
+    ¬ GenerativeAt demoStaticControl false true := by
+  simp [GenerativeAt, demoStaticControl, boolRole, boolViable]
+
 end Stage1
 end NecessaryOrganization
 
@@ -183,3 +264,8 @@ end NecessaryOrganization
 #print axioms NecessaryOrganization.Stage1.generative_step_witness
 #print axioms NecessaryOrganization.Stage1.identity_action_not_generative_at_false
 #print axioms NecessaryOrganization.Stage1.centralized_repair_restores_all
+#print axioms NecessaryOrganization.Stage1.resource_bound_monotone
+#print axioms NecessaryOrganization.Stage1.finite_distinguishable_histories_card_le
+#print axioms NecessaryOrganization.Stage1.generative_at_implies_distinct_role
+#print axioms NecessaryOrganization.Stage1.demo_generative_witness
+#print axioms NecessaryOrganization.Stage1.demo_static_control_not_generative

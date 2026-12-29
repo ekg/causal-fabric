@@ -1,6 +1,13 @@
 lean_declaration	python_or_manuscript_counterpart	semantic_correspondence	nonvacuity_check
-NecessaryOrganization.Stage1.sameView_equivalence	observer equivalence definitions	SameView is reflexive/symmetric/transitive	general theorem standard axioms
-NecessaryOrganization.Stage1.residual_distinguishable_ne	observer residual lower bound	distinct future rows imply distinct internal states	general theorem
-NecessaryOrganization.Stage1.twoState_residual_distinguishable	two-state Moore witness	concrete two residuals differ on empty input	concrete Bool witness
-NecessaryOrganization.Stage1.identity_fails_repair	identity/world enumeration negative	identity dynamics cannot repair true→false damage	concrete negative result
-NecessaryOrganization.Stage1.constant_map_repairs_bool	repair definition positive witness	constant map repairs one-way Bool damage in one step	concrete positive result
+NecessaryOrganization.Stage1.sameView_equivalence	observer equivalence definitions	SameView equivalence relation	general theorem
+NecessaryOrganization.Stage1.residual_distinguishable_ne	behavioral role non-equality	distinct residual rows imply distinct states	general theorem
+NecessaryOrganization.Stage1.twoState_residual_distinguishable	twoStateRealization concrete witness	concrete Bool residuals differ	concrete witness
+NecessaryOrganization.Stage1.finite_distinguishable_histories_card_le	necessity lower bound	for pairwise distinguishable histories, H.card ≤ Fintype.card State	general cardinality theorem standard axioms
+NecessaryOrganization.Stage1.resource_bound_monotone	ResourceBound/admissible classes	relaxing bound preserves realization admissibility	general theorem
+NecessaryOrganization.Stage1.obsEquivalent_trans	Observer/intervention trace equivalence	ObsEquivalent is transitive (refl/symm lemmas also present)	general theorem
+NecessaryOrganization.Stage1.identity_fails_repair	static-nonrepairable control	identity cannot repair Bool true→false damage	concrete negative result
+NecessaryOrganization.Stage1.constant_map_repairs_bool	positive repair control	constant map repairs Bool damage in one step	concrete positive result
+NecessaryOrganization.Stage1.generative_at_implies_distinct_role	Python _is_generative role distinction	GenerativeAt skeleton (exact restore-to-new specialization) implies new role differs from seed	general lemma
+NecessaryOrganization.Stage1.demo_generative_witness	generativity witness example	Bool OrganizationProgram satisfies GenerativeAt	concrete positive witness
+NecessaryOrganization.Stage1.demo_static_control_not_generative	static control	identity action fails GenerativeAt	concrete negative control
+NecessaryOrganization.Stage1.centralized_repair_restores_all	centralized_degeneracy_control	Fin4 global repair restores all states to V	concrete control

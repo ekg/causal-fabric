@@ -31,4 +31,8 @@ I inspected the exact diff/files listed, the enumeration code, verifier, blinded
 - hidden_repair_class now computed by `self_maintaining_structural(delta)` (unique terminal SCC incl unreachable states); observers no longer predict it; evaluator scores abstention; adversary constructs exact pair: 2-state unique-terminal-SCC vs 3-state unreachable absorbing state with identical public traces.
 - pair certificate computed dynamically from actual public traces and structural classes; verifier independently recomputes terminal SCCs from stored delta/output.
 - generativity shared predicate `_is_generative` evaluated on main witness, static control and noise control; verifier independently recomputes controls from stored roles/F/actions.
-- lane count 24 harmonized; passive counts 7 (`0000`) / 6 (`1111`) vs active 13; claims wording softened where profile is definitional and residual_distinguishable_ne described as basic non-equality/state witness.
+- lane count 24 harmonized; passive counts 5 (`000`) / 5 (`111`) vs active 7; claims wording softened where profile is definitional and residual_distinguishable_ne described as basic non-equality/state witness.
+
+
+# Final Rework Status (c96dc063+)
+This file records the prior independent review and the subsequent rework; the current delivered package has been changed to held-out version-space lab, structural terminal-SCC class, centralized control, verified source URLs/DOIs, 3 SVG visualizations, expanded Lean including cardinality/GenerativeAt/ResourceBound theorems, and harmonized docs. Final checker/test/verifier rerun: check_stage1 PASS, pytest 3 passed, verifier 21/21 tamper rejections.

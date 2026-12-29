@@ -242,3 +242,46 @@ def residual_profile_from_traces(public_case):
 
 if __name__=='__main__':
     r=enumerate_organization_worlds(); print(r['summary']); print(json.dumps(generativity_witnesses(),indent=2))
+
+def moore_behavioral_classes(delta,out):
+    n=len(delta); blocks={}
+    for s in range(n): blocks.setdefault((out[s],),set()).add(s)
+    parts=list(blocks.values())
+    changed=True
+    while changed:
+        changed=False; newparts=[]
+        for B in parts:
+            sub={}
+            for s in B:
+                sig=tuple(next((i for i,P in enumerate(parts) if delta[s][a] in P),-1) for a in range(2))
+                sub.setdefault(sig,set()).add(s)
+            newparts.extend(sub.values())
+            if len(sub)>1: changed=True
+        parts=newparts
+    return [sorted(p) for p in parts]
+
+def encoding_invariance():
+    from itertools import permutations
+    worlds=[list(v) for v in product(range(4),repeat=4)]
+    def props(F):
+        c=classify_map(F)
+        return (c['distinction_closed'],c['repairable'],c['static_viable'],c['periodic_viable_flag'],c['noise_full_cycle'])
+    # allowed re-encodings preserve viable distinction V and the single-bit damage graph
+    perms=[]
+    for perm in permutations(range(4)):
+        if {perm[x] for x in V}!=set(V): continue
+        if all(all(perm[d] in damage_states(perm[x]) for d in damage_states(x)) for x in range(4)):
+            perms.append(perm)
+    orbits=set(); inv=True
+    for F in worlds:
+        canon=None; p0=props(F)
+        for perm in perms:
+            invp=[0]*4
+            for x in range(4): invp[perm[x]]=perm[F[x]]
+            if props(invp)!=p0: inv=False
+            t=tuple(invp)
+            if canon is None or t<canon: canon=t
+        orbits.add(canon)
+    return {'allowed_state_permutations':len(perms),'conjugacy_orbits_of_256_maps':len(orbits),
+            'properties_invariant_under_allowed_reencodings':inv,
+            'role':'finite re-encoding/renaming invariance preserving viable/distinction and damage structure'}

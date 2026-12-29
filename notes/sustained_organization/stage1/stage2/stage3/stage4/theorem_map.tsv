@@ -1,0 +1,18 @@
+name	file	statement_role	axioms
+leRes4_antisymm	Stage4Monotonicity.lean	Componentwise resource order is antisymmetric	propext
+failure_prevents_monotonicity	Stage4Monotonicity.lean	A failure witness refutes monotonicity on a universe	none
+restriction_restoration_characterization	Stage4Monotonicity.lean	MonotoneOn filtered universe iff no failure pair in filtered universe	none
+monotone_filter_of_no_failure	Stage4Monotonicity.lean	Restriction preserves monotonicity if original universe monotone	propext
+restriction_sufficient_demo	Stage4Monotonicity.lean	Concrete universe is nonmonotone and true-filter restriction restores monotonicity	propext, choice, Quot.sound
+restriction_necessary_demo	Stage4Monotonicity.lean	Concrete restriction is restoring and removing it fails	propext, choice, Quot.sound
+randomized_query_nonidentifiability	Stage4Monotonicity.lean	Trace agreement up to k implies identical transcripts for every seeded randomized bounded strategy	propext
+concrete_randomized_transcript_equality	Stage4Monotonicity.lean	Concrete seeded strategy has equal transcripts on 2-state toggle vs 3-state unreachable-absorbing witness	propext, choice, Quot.sound
+intervention_probe_separates_witness	Stage4Monotonicity.lean	w2 has unreachable state2, w1 has no unreachable state, and w2 state2 is not reachable	propext, choice, Quot.sound
+w2_redirect_reaches_two	Stage4Monotonicity.lean	Single-edge redirect (0,false)->2 reaches state2 on word [false]	propext, Quot.sound
+w2_reset_reaches_two	Stage4Monotonicity.lean	Reset start to state2 reaches state2	propext
+stage2_bridge_classes_length	Stage4Monotonicity.lean	Bridge class table has 12 entries	none
+stage2_bridge_world_total	Stage4Monotonicity.lean	Bridge class world sizes sum to 18,688	propext
+stage2_bridge_formula	Stage4Monotonicity.lean	Class world count for k in {2,3,4} equals 8^k	propext
+stage2_bridge_coverage	Stage4Monotonicity.lean	Bridge table covers every topology × k × depth combination	propext, choice, Quot.sound
+concrete_bridge_state_bounds	Stage4Monotonicity.lean	Witness state counts obey 2≤2^1 and 3≤2^2	propext, choice, Quot.sound
+stage4_bridge_certificate	Stage4Monotonicity.lean	Combined monotonicity/intervention/bridge certificate	propext, choice, Quot.sound

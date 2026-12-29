@@ -20,3 +20,8 @@ Nested stage1/stage2 lane: 18,688 worlds incl causal depth d=1,2; 12 classes; 2,
 ## Stage 3 — Multidimensional Tradeoff Atlas and Robust Budgeted Adaptive Identification
 
 Nested `stage1/stage2/stage3/` lane: 14-point Pareto atlas (18,688 family worlds + 2 bounded centralized classes; six properties; per-dimension frontier data, classifications, witnesses; scalar removed); 32-case adaptive lab n<=6 comparing passive/len3-budget3/variable-depth-budget4/multistep-budget5 with zero in-class wrong and two policies improving compatible ambiguity and out-of-class wrong; four unreachable-state no-bounded-query pairs; Stage3Tradeoff.lean (standard axioms only); verifier 55/55 distinct tamper; checker root and /tmp; 3 SVGs. Stage-2 boundary_table.svg denominator corrected to 18,688 with metadata and refreshed manifests.
+
+
+## Stage 4 — Monotonicity Restoration and Adaptive Identification Beyond n≤6
+
+Nested `stage1/stage2/stage3/stage4/` lane: 20-point base / 13-point separated-bandwidth / 2-point stochastic / 4-point async monotonicity study with exact failure pairs, 24 restrictions and necessary/sufficient/open statuses; 36-case adaptive lab incl n=7/8 and four structural classes with deterministic, two randomized, and intervention policies; four non-identifiability + four intervention-separation certificates (2-vs-3 witness); Stage4Monotonicity.lean with restoration/randomized/intervention proofs and 12-class/18,688 bridge; verifier 58/58 distinct tamper probes, no generator imports; checker root and /tmp with Stage1-3 green; 3 Stage-4 SVGs; prior manifests/living docs refreshed, root claims preserved.

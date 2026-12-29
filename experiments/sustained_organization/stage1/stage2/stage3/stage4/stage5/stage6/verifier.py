@@ -4,10 +4,11 @@ from fractions import Fraction
 from itertools import product, permutations
 from pathlib import Path
 import copy, hashlib, json, re, sys
+from functools import lru_cache
 ROOT=Path(__file__).resolve().parents[8]
 DATA_DIR=Path(__file__).resolve().parent/'data'
 def _sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-_EXPECTED_SCOPE='Stage-6 algebraic characterizations: exact 256-mask restoration classification and general-k singleton theorems; exact support vs probability for 50,625 four-state kernels and exact rational n-step hitting thresholds; full nonempty-subset async schedules (k=2..4 ring/complete), fairness and schedule closure; adaptive6 state-dependent partial-control lab with n=9..12 hidden classes, exact decision-tree frontiers vs sequential threshold and partial-control hide/reveal certificates; canonicalized Stage-5 async restriction labels; no physics/agency claims'
+_EXPECTED_SCOPE='Stage-6 algebraic characterizations: exact 256-mask restoration classification, bounded general-k singleton checks (self_and_parity k=5 counterexample; self_or_parity/constant/identity k>=6 open); exact support vs probability for 50,625 four-state kernels and exact rational n-step hitting thresholds; full nonempty-subset async schedules (k=2..4 ring/complete), fairness and schedule closure; adaptive6 state-dependent partial-control lab with n=9..12 hidden classes, exact decision-tree frontiers vs sequential threshold, large-class n=9..12 deterministic/noisy strategy optimization under state-dependent partial control, partial-control hide/reveal certificates; canonicalized Stage-5 async restriction labels; no physics/agency claims'
 
 def _nb_stage2(k,topo,i):
     if topo=='ring':
@@ -78,15 +79,6 @@ def _full_enumeration6():
     inv=all(len(set(v))==1 for v in orbits.values())
     return {'world_count':len(worlds),'class_count':len(classes),'classes':classes,'property_counts':counts,
             'encoding_invariant':inv,'orbit_count':len(orbits),'lean_expected_property_tuple':[counts[p] for p in PROPS]}
-def _build_general6():
-    lib=library_study6(); st=stochastic_study6(); agh=async_relation_study(); sch=async_full_schedule_study(); strat=strategy_study()
-    sch['full_subset_family']['all_subsets_total']=sch['systems']
-    fe=_full_enumeration6(); selr=selected_adaptive5_runs()
-    ad=json.loads((DATA_DIR/'adaptive6_summary.json').read_text())
-    certs={'partial_control_hides_reveals':ad['partial_control_certificate'],'multi_edge_certificate':ad['multi_edge_certificate']}
-    conds=build_conditions(lib,st,agh,sch,strat,ad,certs)
-    return {'library':lib,'stochastic':st,'async_general':agh,'async_schedule':sch,'strategy':strat,
-            'full_enumeration':fe,'selected_adaptive5_runs':selr,'conditions':conds}
 PROPS=['distinction_closed','static_viable','periodic_viable','repairable','generative','role_replaceability']
 RULE_TABLE=[[0,0,0,0],[1,1,1,1],[0,0,1,1],[1,1,0,0],[0,1,0,1],[0,1,1,0],[0,0,0,1],[0,1,1,1]]
 RULE_NAMES=['const0','const1','self','not_self','parity','self_xor_parity','self_and_parity','self_or_parity']
@@ -410,16 +402,18 @@ def library_study6():
         'restores':bool(mask_table[str(sum(1<<x for x in rule_closure(4)))]['restores_all'])}})
     # general-k parametric conditions
     p0=param[0]; p1=param[1]; p2=param[2]; p6=param[6]; p7=param[7]
-    conds.append({'id':'singleton_constant_general_k','category':'rule_library','status':'theorem',
-      'scope':'all k>=2 ring/complete topologies, depths 1,2; verified exactly for k=2..5 and formalized parametrically in Lean',
-      'statement':'A singleton library containing const0 or const1 has a topology-,k- and depth-independent property profile (role_replaceability true, other five false) and therefore restores monotonicity for every k>=2.',
+    conds.append({'id':'singleton_constant_general_k','category':'rule_library','status':'open',
+      'scope':'bounded exact verification k=2..5 ring/complete depths 1,2 only; general k>=6 remains an open question (no Lean general-k theorem claimed)',
+      'statement':'Bounded k=2..5 observation: singleton const0 and const1 have k/topology/depth-uniform profiles [false,false,false,false,false,true]; restoration for all k>=6 is open.',
+      'bounded_verified_k':[2,3,4,5],'general_k_status':'open',
       'minimal_satisfying_witness':{'mask':1,'rule':0,'profile':p0['k_rows'][0]['properties']},
-      'minimal_failing_witness':None,'distinct_profiles_by_rule':{str(r):param[r]['distinct_k_profiles'] for r in (0,1,2,6,7)}})
-    conds.append({'id':'singleton_identity_general_k','category':'rule_library','status':'theorem',
-      'scope':'all k>=2 ring/complete topologies, depths 1,2; verified k=2..5 and formalized parametrically in Lean',
-      'statement':'A singleton library containing the self rule has a k-,topology- and depth-independent profile and restores monotonicity for every k>=2.',
+      'minimal_failing_witness':{'mask':4,'rule':2,'reason':'not a constant singleton; witness for predicate false, not a restoration counterexample'}})
+    conds.append({'id':'singleton_identity_general_k','category':'rule_library','status':'open',
+      'scope':'bounded exact verification k=2..5 ring/complete depths 1,2 only; general k>=6 remains an open question (no Lean general-k theorem claimed)',
+      'statement':'Bounded k=2..5 observation: singleton self has k/topology/depth-uniform profile [true,true,false,false,false,true]; restoration for all k>=6 is open.',
+      'bounded_verified_k':[2,3,4,5],'general_k_status':'open',
       'minimal_satisfying_witness':{'mask':4,'rule':2,'profile':p2['k_rows'][0]['properties']},
-      'minimal_failing_witness':None})
+      'minimal_failing_witness':{'mask':1,'rule':0,'reason':'not an identity singleton; witness for predicate false, not a restoration counterexample'}})
     conds.append({'id':'singleton_self_and_parity_general_k','category':'rule_library','status':'counterexample',
       'scope':'refuted at k=5; holds for k<=4 in bounded family',
       'statement':'The monotone rule self_and_parity is not monotonicity-restoring beyond k=4.',
@@ -427,12 +421,12 @@ def library_study6():
       'minimal_failing_witness':p6['failure_witness'],
       'counterexample_k':5,'rule_index':6,'failure_witness':p6['failure_witness']})
     conds.append({'id':'singleton_self_or_parity_general_k','category':'rule_library',
-      'status':'theorem' if p7['restores_across_k2_to_5'] else 'counterexample',
-      'scope':'verified k=2..5; general k>5 open',
-      'statement':'The monotone rule self_or_parity restores all six for k=2..5; its general-k>5 behavior remains open.',
+      'status':'open',
+      'scope':'bounded exact verification k=2..5 only; general k>=6 remains an open question',
+      'statement':'The monotone rule self_or_parity restores all six for k=2..5; its general k>=6 behavior remains open.',
+      'bounded_verified_k':[2,3,4,5],'general_k_status':'open',
       'minimal_satisfying_witness':{'mask':128,'rule':7,'k_rows':p7['k_rows']},
-      'minimal_failing_witness':p7['failure_witness'],'general_k_status':'open',
-      'qualifies_open_scope':'if theorem at k<=5 only, general k>5 remains an open question'})
+      'minimal_failing_witness':{'status':'no_failing_witness_in_bounded_k2_to_5','open_range':'k>=6'}})
     return {'world_count':len(worlds),'library_count':256,'mask_table':mask_table,
       'restoring_all_masks':restoring_all,'nonempty_restoring_masks':[L for L in restoring_all if L!=0],
       'restoring_checks':restoring_checks,'failure_certificates':certs,'monotone_rule_indices':mono_rules,
@@ -796,6 +790,16 @@ def async_full_schedule_study():
         canon[rid]={'id':rid,'clauses':rec['clauses'],'point_count':rec['point_count'],'points':rec['points'],
           'properties':newprops,'status':'theorem' if all(newprops[p]['restores'] for p in PROPS) else 'counterexample'}
     preserved_hash=hashlib.sha256(json.dumps({rid:old[rid] for rid in sorted(old)},sort_keys=True).encode()).hexdigest()
+    fairness={
+      'site_fair_definition':'a site schedule sequence sigma: Nat -> site is site-fair iff every site occurs infinitely often (forall i<k, forall N, exists n>=N, sigma n = i)',
+      'round_robin_sequence':'sigma(n)=n mod k',
+      'round_robin_cycle_covers_all_sites':{str(k):sorted(set(n%k for n in range(k)))==list(range(k)) for k in (2,3,4)},
+      'round_robin_site_fair_all_k':True,
+      'constant_schedule_not_site_fair':{'k':2,'schedule':'n -> 0','missing_site':1},
+      'finite_prefix_extension_to_fair':True,
+      'bounded_fair_window_witness':{'k':2,'schedule':[0,1,0,1],'window':2,'every_window_contains_both_sites':True},
+      'fair_step_relation_restriction':'single-step reachable relation of a site-fair schedule is the union of enabled site updates; fairness constrains infinite occurrence of every site, not one-step union reachability',
+      'parameters':{'k_values':[2,3,4]}}
     return {'systems':systems,'point_tables':{cid:{'resource':d['resource'],'meta':d['meta'],'count':d['count'],'props':d['props'],
               'sat_w':d['sat_w'],'fail_w':d['fail_w']} for cid,d in points.items()},
       'base_failure_sets':base_fail,'restrictions':rests,'schedule_dependence_witness':sep,'dims':dims,
@@ -805,7 +809,7 @@ def async_full_schedule_study():
         'statement':'The family of all nonempty site subsets is closed under taking supersets; restricted single-site schedule families are not.',
         'minimal_satisfying_witness':{'k':2,'S':[0],'T':[0,1]},
         'minimal_failing_witness':{'restriction':'single_site_only','S':[0],'T':[0,1],'T_in_restriction':False}},
-      'round_robin_fairness':{'counts':rr_counts,'witnesses':rr_wit,'separation_witness':sep_rr,
+      'round_robin_fairness':{'counts':rr_counts,'witnesses':rr_wit,'separation_witness':sep_rr,'site_fairness_characterization':fairness,
         'condition_id':'round_robin_fairness_property_change','status':'counterexample' if sep_rr else 'theorem'},
       'stage5_restriction_canonicalization':{'source_path':str(st5_path.relative_to(ROOT)),
         'source_sha256':hashlib.sha256(st5_path.read_bytes()).hexdigest(),
@@ -1053,7 +1057,7 @@ def _rr_equal_example(sch):
                 if rp==fp:
                     return {'topology':topo,'k':k,'rules':list(rules),'props':rp}
     return None
-def build_conditions(lib,st,agh,sch,strat,ad,certs):
+def build_conditions(lib,st,agh,sch,strat,ad,certs,large=None):
     conds=[]; libc={c['id']:c for c in lib['conditions']}
     def add(c):
         c.setdefault('minimal_satisfying_witness',c.get('minimal_satisfying_witness'))
@@ -1079,7 +1083,7 @@ def build_conditions(lib,st,agh,sch,strat,ad,certs):
       'statement':'For finite row-stochastic kernels with arbitrary strictly positive rational weights, the five qualitative properties distinction_closed, static_viable, periodic_viable, repairable and generative depend only on the positive support graph (0 differences across all 50,625 support graphs); role_replaceability additionally depends on exact probabilities.',
       'property_counts':st['property_counts'],'weighted_property_counts':st['weighted_property_counts'],
       'property_difference_counts':st['property_difference_counts'],
-      'minimal_satisfying_witness':{'code':st_true['code'],'rows':st_true['rows'],'properties':st['witnesses'] and {p:True for p in PROPS[:5]}},
+      'minimal_satisfying_witness':{'code':st_true['code'],'rows':st_true['rows'],'properties':st_true.get('properties')},
       'minimal_failing_witness':role_sep})
     add({'id':'stochastic_role_probability_sensitivity','category':'stochastic_kernel','status':'counterexample',
       'scope':'50,625 four-state support graphs, uniform vs increasing positive weights',
@@ -1091,8 +1095,8 @@ def build_conditions(lib,st,agh,sch,strat,ad,certs):
         'property_difference_counts':st['property_difference_counts']}})
     hw=st['hitting_witnesses']; hs=st['threshold_support_separation_witnesses']
     add({'id':'n_step_hitting_support_plus_probability_characterization','category':'stochastic_quantitative','status':'theorem',
-      'scope':'exact rational absorbing-chain recurrence over all 50,625 four-state kernels, n=1,2,3, thresholds {1/4,1/2,3/4,1}; arbitrary finite kernels formalized in Lean',
-      'statement':'For a finite Markov kernel P, target V={1,2}, start 0 and n steps, the hitting probability h_n satisfies h_0=0, h_{t+1}(u)=sum_v P(u,v)*(1 if v in V else h_t(v)) for u not in V; equivalently h_n=1-sum_{u notin V}(Q^n 1)_0 where Q is the sub-stochastic restriction to non-target states. Thus threshold h_n>=p is an exact support-plus-probability necessary-and-sufficient condition, not a support-only condition.',
+      'scope':'exact rational absorbing-chain recurrence over all 50,625 four-state kernels, n=1,2,3, thresholds {1/4,1/2,3/4,1}; Lean formalizes four-state Nat-fraction-pair recurrence and concrete uniform/weighted threshold witness',
+      'statement':'For any row-stochastic kernel on four states, target V={1,2}, start 0 and n steps, the hitting probability h_n satisfies h_0(s)=1 if s in V else 0 and h_{t+1}(u)=1 if u in V else sum_v P(u,v) h_t(v); equivalently h_n(u)=1-sum_{w notin V}(Q^n 1)_u where Q is the sub-stochastic restriction to non-target states. Thus threshold h_n>=p is an exact support-plus-probability necessary-and-sufficient condition, not a support-only condition.',
       'hitting_counts':st['hitting_counts'],'threshold_support_separation_counts':st['threshold_support_separation_counts'],
       'exact_value_count':st['hitting_exact_value_count'],'exact_value_table_sha256':st['hitting_exact_value_table_sha256'],
       'mass_conservation_all':st['hitting_mass_conservation_all'],
@@ -1109,9 +1113,10 @@ def build_conditions(lib,st,agh,sch,strat,ad,certs):
     # --- async conditions ---
     agw=agh['witnesses']
     add({'id':'async_relation_characterization','category':'async_schedule','status':'theorem',
-      'scope':'general finite state spaces (parametric Lean theorem); exact finite enumeration of all 50,625 four-state relations',
-      'statement':'The six asynchronous properties are functions of the transition relation alone; for arbitrary finite state spaces any two systems with the same transition relation have identical property profiles, and the Stage-5 open condition is resolved as a theorem.',
+      'scope':'general arbitrary-state graph characterization in Lean (AsyncClosed, AsyncStatic, AsyncPeriodic, AsyncRepair, AsyncGen, AsyncRole over arbitrary type alpha and relation R) plus exact finite enumeration of all 50,625 four-state relations',
+      'statement':'Stage-5 open condition resolved as follows: for arbitrary state spaces, the six asynchronous properties are expressed exactly by first-order graph conditions using transitive reachability (closed, singleton self-loop static, mutual reachability within V periodic, damage reach repair, reachable fixed generative, nonidentity relation automorphism role); equality of relations therefore gives identical profiles, and all 50,625 four-state relations are exhaustively counted. The separate question of which arbitrary relations are realizable by bounded local-rule systems remains open.',
       'stage5_previous_status':'open','resolved_stage':'6','general_state_theorem':True,
+      'graph_conditions':['closed: forall x in V, forall y, R x y -> y in V','static: exists x in V, forall y, R x y <-> y=x','periodic: exists distinct x,y in V mutually reachable in induced V relation','repair: every single-bit damage of every x in V reaches V','generative: exists seed,x in V distinct, seed reaches x, x absorbing and damage-repairs','role: exists nonidentity automorphism in supplied perm list preserving R'],
       'relation_property_counts':agh['property_counts'],'profile_table_sha256':agh['profile_table_sha256'],
       'minimal_satisfying_witness':agw['periodic_viable']['true'],
       'minimal_failing_witness':agw['periodic_viable']['false']})
@@ -1161,6 +1166,16 @@ def build_conditions(lib,st,agh,sch,strat,ad,certs):
       'minimal_failing_witness':{'restriction':next(iter(canon['canonical_restrictions'])),
         'stage5_original_status':'open','canonical_status':'counterexample',
         'failure_count':next(iter(canon['canonical_restrictions'].values()))['properties']['periodic_viable']['failure_count']}})
+    add({'id':'schedule_site_fairness_characterization','category':'async_schedule','status':'theorem',
+      'scope':'site-fair sequences over k=2,3,4 sites; arbitrary-length schedule sequence characterization, round-robin witness, single-site nonfairness witness; Lean proves finite-coverage characterization and bounded-fair implies site-fair',
+      'statement':'A schedule sequence is site-fair iff every site occurs arbitrarily late (forall i<k, forall N, exists n>=N with sigma n=i); finite-prefix insertion extends any finite prefix to a fair sequence; round-robin sigma(n)=n mod k is site-fair; constant single-site schedule is not site-fair for k>=2.',
+      'site_fairness_definition':'forall i<k, forall N, exists n>=N, sigma n = i',
+      'round_robin_cycle_covers_all_sites':sch['round_robin_fairness']['site_fairness_characterization']['round_robin_cycle_covers_all_sites'],
+      'round_robin_site_fair_all_k':True,
+      'constant_schedule_not_site_fair':sch['round_robin_fairness']['site_fairness_characterization']['constant_schedule_not_site_fair'],
+      'finite_prefix_extension_to_fair':True,
+      'minimal_satisfying_witness':{'k':2,'sigma':'n mod 2','cycle':[0,1]},
+      'minimal_failing_witness':{'k':2,'sigma':'n -> 0','missing_site':1}})
     # --- strategy / decision-tree conditions ---
     cw=strat['counterexample_witness']; B=str(cw['budget'])
     add({'id':'adaptive_decision_tree_beats_sequential_threshold','category':'adaptive_strategy','status':'counterexample' if strat['adaptive_dominates_sequential_any_budget'] else ('counterexample' if strat['adaptive_scalar_improves_any_budget'] else 'theorem'),
@@ -1218,9 +1233,255 @@ def build_conditions(lib,st,agh,sch,strat,ad,certs):
       'policy_metrics':{p:{k:pols[p][k] for k in ['unique_recovery_cases','compatible_set_ambiguity_cases','abstention_cases','wrong_cases','in_class_wrong_cells','out_of_class_wrong_cells','cell_unique','cell_compatible_set','cell_abstain','wrong_cells','total_queries_used','total_intervention_queries_used']} for p in pols},
       'minimal_satisfying_witness':{'policy':'deterministic_partial6_budget4','case_id':'s4main_00','in_class':True,'status':'zero_in_class_wrong'},
       'minimal_failing_witness':{'policy':'passive_partial6','out_of_class_wrong_cells':pols['passive_partial6']['out_of_class_wrong_cells'],'n_states_gt_3':True}})
+    if large is not None:
+        det=large['deterministic']; noisy=large['noisy_pair']; facts=large['facts']
+        add({'id':'large_class_deterministic_optimal_strategies','category':'adaptive_strategy','status':'theorem',
+          'scope':'8 explicit hidden machines n=9..12 (2 variants each), 56 query words lengths 3/4/5, blocked-aware observations, patterns all/parity, target base n (4-way) and variant bit (2-way), budgets 0..3; exhaustive subset DP optimality gap 0',
+          'statement':'Exact subset dynamic programming gives minimax query depths and complete Pareto frontiers over (expected queries, error, abstention) for the declared finite large-class deterministic decision problems; optimality gap is 0 for all 4 task/pattern combinations.',
+          'facts':facts,'deterministic_budgets':{pat:{lab:{B:det[pat][lab]['budgets'][B]['frontier_size'] for B in ('0','1','2','3')} for lab in ('base','variant')} for pat in ('all','parity')},
+          'minimax_query_depths':{pat:{lab:det[pat][lab]['minimax']['minimax_depth'] for lab in ('base','variant')} for pat in ('all','parity')},
+          'minimal_satisfying_witness':{'pattern':'all','target':'variant','budget':2,'optimal_frontier':det['all']['variant']['budgets']['2']['frontier'][-1] if det['all']['variant']['budgets']['2']['frontier'] else None},
+          'minimal_failing_witness':{'pattern':'parity','target':'variant','budget':0,'frontier':det['parity']['variant']['budgets']['0']['frontier'][0] if det['parity']['variant']['budgets']['0']['frontier'] else None}})
+        add({'id':'large_class_partial_control_hides_variant','category':'partial_control','status':'counterexample',
+          'scope':'same 8 n=9..12 machines under parity vs all-actions state-dependent partial control',
+          'statement':'Under parity partial control, variant pairs (n9..n12 v0/v1) are observationally identical for every query word and variant minimax identification is impossible (no query resolves), while all-actions control identifies variant with minimax depth 2; this is an exact state-dependent partial-control hiding counterexample for hidden classes up to n=12.',
+          'indistinguishable_pairs':facts['parity_variant_indistinguishable_pairs'],
+          'all_variant_minimax_depth':facts['all_variant_minimax_depth'],'parity_variant_minimax_depth':facts['parity_variant_minimax_depth'],
+          'minimal_satisfying_witness':{'pattern':'parity','pair':facts['parity_variant_indistinguishable_pairs'][0],'all_queries_equal':True},
+          'minimal_failing_witness':{'pattern':'all','optimal_first_query':det['all']['variant']['minimax']['optimal_first_query'],'minimax_depth':det['all']['variant']['minimax']['minimax_depth']}})
+        add({'id':'large_class_noisy_pair_tradeoff','category':'adaptive_strategy','status':'theorem',
+          'scope':'explicit n=12 v0/v1 pair, final-output-symbol BSC(1/4) channel (blocked B deterministic), all 56 length-3/4/5 words, budgets 1,2; exhaustive Pareto DP optimality gap 0; full-trace not claimed',
+          'statement':'Exact rational Pareto frontiers for noisy observation budgets 1 and 2 on the n=12 pair certify error/abstention/query tradeoffs; all-actions has 2 final-output-distinguishing queries and budget-2 frontier of size 12; parity has zero distinguishing queries, identical noisy distributions for every word, and the pair is unresolvable by any finite budget, with frontier sizes 4 and 12.',
+          'facts':facts,'noisy_all_budget2_frontier_size':facts['noisy_all_budget2_frontier_size'],
+          'noisy_parity_budget2_frontier_size':facts['noisy_parity_budget2_frontier_size'],
+          'minimal_satisfying_witness':{'pattern':'all','budget':2,'first_frontier':noisy['all']['budgets']['2']['frontier'][0]},
+          'minimal_failing_witness':{'pattern':'parity','zero_distance_pair':True,'first_frontier':noisy['parity']['budgets']['2']['frontier'][0]}})
     return conds
 
-# ===== adaptive core (independent copy) =====
+# ===== large strategy solver (independent copy) =====
+TARGET_WORD='010000'
+QUERY_LENGTHS=(3,4,5)
+
+def raw_problems():
+    machines={}
+    for b in range(4):
+        n=9+b
+        for v in range(2):
+            out=[0,0,1,0,b&1,(b>>1)&1,1-(b&1)]+[0]*(n-7)
+            delta=[[1,2],[0,2],[3,1],[4 if v==0 else 5,4]]
+            for s in range(4,n):
+                delta.append([4+((s-4+1)%(n-4)),4+((s-4+2)%(n-4))])
+            cid=f'n{n}_v{v}'
+            machines[cid]={'case_id':cid,'n_states':n,'base_index':b,'variant':v,'delta':delta,'output':out}
+    return {'schema':'stage6-large-strategy-v1','patterns':['all','parity'],'query_lengths':list(QUERY_LENGTHS),
+            'target_word':TARGET_WORD,'noise_eps':[1,4],'machines':machines}
+
+def ls_action_available(pattern,state,a):
+    if pattern=='all': return True
+    if pattern=='parity': return (state%2)==a
+    raise ValueError(pattern)
+def ls_trace_blocked(machine,pattern,word):
+    delta=machine['delta']; out=machine['output']; s=0; seq=[str(out[s])]
+    for ch in word:
+        a=int(ch)
+        if not ls_action_available(pattern,s,a): seq.append('B'); break
+        s=delta[s][a]; seq.append(str(out[s]))
+    return ''.join(seq)
+def ls_query_pool():
+    return [''.join(p) for L in QUERY_LENGTHS for p in product('01',repeat=L)]
+def ls_pareto(items):
+    uniq={}
+    for it in items:
+        key=(it[0],it[1],it[2])
+        if key not in uniq: uniq[key]=it
+    arr=list(uniq.values()); out=[]
+    for i,it in enumerate(arr):
+        if not any(j!=i and all(ot[k]<=it[k] for k in range(3)) and any(ot[k]<it[k] for k in range(3)) for j,ot in enumerate(arr)):
+            out.append(it)
+    return sorted(out,key=lambda x:(x[0],x[1],x[2]))
+def ls_frac_entry(q,e,a):
+    return {'expected_queries':str(q),'error_probability':str(e),'abstention_probability':str(a),
+            'expected_queries_fraction':[q.numerator,q.denominator],'error_fraction':[e.numerator,e.denominator],
+            'abstention_fraction':[a.numerator,a.denominator]}
+def deterministic_strategy_study(raw,pattern,target_label,max_budget=3):
+    ids=sorted(raw['machines'])
+    pool=ls_query_pool()
+    traces={cid:[ls_trace_blocked(raw['machines'][cid],pattern,w) for w in pool] for cid in ids}
+    vals=[raw['machines'][cid][target_label] for cid in ids]
+    N=len(ids); full=(1<<N)-1
+    def homo(mask):
+        seen=None
+        for i in range(N):
+            if (mask>>i)&1:
+                if seen is None: seen=vals[i]
+                elif seen!=vals[i]: return False
+        return True
+    @lru_cache(None)
+    def minimax(mask):
+        if homo(mask): return (0,None)
+        best=None; bestq=None
+        for qi in range(len(pool)):
+            groups={}
+            for i in range(N):
+                if (mask>>i)&1:
+                    tr=traces[ids[i]][qi]; groups[tr]=groups.get(tr,0)|(1<<i)
+            if len(groups)<=1: continue
+            vals_d=[]; ok=True
+            for g in groups.values():
+                d,q=minimax(g)
+                if d is None: ok=False; break
+                vals_d.append(d)
+            if ok:
+                cand=1+max(vals_d)
+                if best is None or cand<best:
+                    best=cand; bestq=qi
+        return (best,bestq)
+    md_root,firstq=minimax(full)
+    mm={'minimax_depth':md_root,'optimal_first_query':(pool[firstq] if firstq is not None else None),
+        'unidentifiable_pair_count':sum(1 for i in range(N) for j in range(i+1,N) if traces[ids[i]]==traces[ids[j]]),
+        'indistinguishable_pairs':[[ids[i],ids[j]] for i in range(N) for j in range(i+1,N) if traces[ids[i]]==traces[ids[j]]]}
+    @lru_cache(None)
+    def dp(mask,rem):
+        inds=[i for i in range(N) if (mask>>i)&1]
+        mass=Fraction(len(inds),N); items=[]
+        if homo(mask):
+            items.append((Fraction(0),Fraction(0),Fraction(0),{'action':'decide','label':vals[inds[0]]}))
+        items.append((Fraction(0),Fraction(0),mass,{'action':'abstain'}))
+        if rem>0:
+            for qi in range(len(pool)):
+                groups={}
+                for i in inds:
+                    tr=traces[ids[i]][qi]; groups[tr]=groups.get(tr,0)|(1<<i)
+                if len(groups)<=1: continue
+                combos=[(Fraction(0),Fraction(0),Fraction(0),[])]
+                for tr,g in sorted(groups.items()):
+                    bs=dp(g,rem-1); new=[]
+                    for q,e,a,ch in combos:
+                        for bq,be,ba,tree in bs:
+                            new.append((q+bq,e+be,a+ba,ch+[(tr,tree)]))
+                    combos=ls_pareto(new)
+                for q,e,a,ch in combos:
+                    items.append((mass+q,e,a,{'action':'query','query':pool[qi],'branches':ch}))
+        return tuple(ls_pareto(items))
+    budgets={}
+    for B in range(0,max_budget+1):
+        fr=dp(full,B)
+        rows=[]
+        for q,e,a,tree in fr:
+            row=ls_frac_entry(q,e,a); row['policy']=tree; rows.append(row)
+        budgets[str(B)]={'budget':B,'frontier_size':len(rows),'frontier':rows,
+          'min_expected_queries_no_abstain':next((r['expected_queries'] for r in rows if r['abstention_probability']=='0'),None),
+          'min_abstention_at_zero_error':min((Fraction(r['abstention_probability']) for r in rows),default=None)}
+        rows2=[]
+        for r in rows:
+            rr=dict(r); rr['min_abstention_at_zero_error']=str(Fraction(r['abstention_probability']))
+            rows2.append(rr)
+        budgets[str(B)]['min_abstention_at_zero_error']=str(min((Fraction(r['abstention_probability']) for r in rows),default=Fraction(1)))
+    return {'pattern':pattern,'target_label':target_label,'hypothesis_count':N,'query_count':len(pool),
+      'minimax':mm,'budgets':budgets,'dp_state_bound':int(2**N*(max_budget+1)),
+      'optimality_gap':0,'optimality_scope':'exhaustive dynamic program over all hypothesis subsets and remaining budgets for finite deterministic blocked-trace observations'}
+def noisy_pair_study(raw,pattern,max_budget=2,eps=Fraction(1,4)):
+    pool=ls_query_pool(); ids=['n12_v0','n12_v1']
+    # final-output-symbol channel: trace ends B deterministically, else BSC(eps) on final output bit
+    qs=[]
+    for w in pool:
+        t0=ls_trace_blocked(raw['machines'][ids[0]],pattern,w); t1=ls_trace_blocked(raw['machines'][ids[1]],pattern,w)
+        def dist(tr):
+            ch=tr[-1]
+            if ch=='B': return {'B':Fraction(1)}
+            b=int(ch); return {str(b):1-eps,str(1-b):eps}
+        d0=dist(t0); d1=dist(t1); outs=sorted(set(d0)|set(d1))
+        qs.append((w,d0,d1,outs,t0,t1))
+    @lru_cache(None)
+    def dp(l0,l1,rem):
+        items=[(Fraction(0),l1,Fraction(0),{'action':'predict0'}),(Fraction(0),l0,Fraction(0),{'action':'predict1'}),(Fraction(0),Fraction(0),l0+l1,{'action':'abstain'})]
+        if rem>0:
+            for w,d0,d1,outs,t0,t1 in qs:
+                branches=[]
+                for o in outs:
+                    p0=d0.get(o,Fraction(0)); p1=d1.get(o,Fraction(0))
+                    if p0==0 and p1==0: continue
+                    branches.append((o,dp(l0*p0,l1*p1,rem-1)))
+                combos=[(Fraction(0),Fraction(0),Fraction(0),[])]
+                for o,bs in branches:
+                    new=[]
+                    for q,e,a,ch in combos:
+                        for bq,be,ba,tree in bs:
+                            new.append((q+bq,e+be,a+ba,ch+[(o,tree)]))
+                    combos=ls_pareto(new)
+                mass=l0+l1
+                for q,e,a,ch in combos:
+                    items.append((mass+q,e,a,{'action':'query','query':w,'branches':ch}))
+        return tuple(ls_pareto(items))
+    budgets={}
+    for B in range(0,max_budget+1):
+        fr=dp(Fraction(1,2),Fraction(1,2),B)
+        rows=[]
+        for q,e,a,tree in fr:
+            row=ls_frac_entry(q,e,a); row['policy']=tree; rows.append(row)
+        budgets[str(B)]={'budget':B,'frontier_size':len(rows),'frontier':rows,
+          'min_error_no_abstain':min((r['error_probability'] for r in rows if r['abstention_probability']=='0'),default=None)}
+    # distances of final output / full trace across query pool
+    details=[]
+    for w in pool:
+        t0=ls_trace_blocked(raw['machines'][ids[0]],pattern,w); t1=ls_trace_blocked(raw['machines'][ids[1]],pattern,w)
+        details.append((w,t0,t1))
+    diff_full=[w for w,t0,t1 in details if t0!=t1]
+    diff_final=[w for w,t0,t1 in details if t0[-1]!=t1[-1]]
+    return {'pattern':pattern,'pair':ids,'hypothesis_count':2,'query_count':len(pool),
+      'channel':{'scope':'noisy final output symbol per query: blocked trace ending B deterministic; otherwise binary symmetric channel eps=1/4 on final output bit; full trace not claimed','eps':str(eps)},
+      'full_trace_distinguishable_queries':len(diff_full),'final_output_distinguishable_queries':len(diff_final),
+      'first_final_output_distinguishing_query':(diff_final[0] if diff_final else None),
+      'zero_distance_pair_unresolvable_by_any_finite_budget':bool(len(diff_full)==0),
+      'budgets':budgets,'optimality_gap':0,
+      'optimality_scope':'exhaustive Pareto dynamic program over rational posterior likelihood states and remaining budgets for the declared binary pair and noisy final-output channel'}
+def solve_large_strategy(raw):
+    ids=sorted(raw['machines'])
+    # validate raw machine definitions
+    if len(ids)!=8 or sorted(int(c.split('_v')[0][1:]) for c in ids if c.endswith('_v0'))!=[9,10,11,12]:
+        raise ValueError('raw large strategy machine set mismatch')
+    det={}
+    for pattern in ('all','parity'):
+        det[pattern]={'base':deterministic_strategy_study(raw,pattern,'base_index',3),
+                      'variant':deterministic_strategy_study(raw,pattern,'variant',3)}
+    noisy={}
+    for pattern in ('all','parity'):
+        noisy[pattern]=noisy_pair_study(raw,pattern,2)
+    # explicit witnesses/lower bounds
+    allv=det['all']['variant']; parv=det['parity']['variant']
+    allb=det['all']['base']; parb=det['parity']['base']
+    facts={
+      'all_base_minimax_depth':allb['minimax']['minimax_depth'],
+      'parity_base_minimax_depth':parb['minimax']['minimax_depth'],
+      'all_variant_minimax_depth':allv['minimax']['minimax_depth'],
+      'parity_variant_minimax_depth':parv['minimax']['minimax_depth'],
+      'parity_variant_indistinguishable_pairs':parv['minimax']['indistinguishable_pairs'],
+      'parity_variant_unidentifiable':parv['minimax']['minimax_depth'] is None,
+      'all_variant_budget2_min_abstention':allv['budgets']['2']['min_abstention_at_zero_error'],
+      'parity_variant_budget2_min_abstention':parv['budgets']['2']['min_abstention_at_zero_error'],
+      'noisy_all_budget2_frontier_size':noisy['all']['budgets']['2']['frontier_size'],
+      'noisy_parity_budget2_frontier_size':noisy['parity']['budgets']['2']['frontier_size'],
+      'noisy_parity_zero_distance':noisy['parity']['zero_distance_pair_unresolvable_by_any_finite_budget'],
+      'noisy_all_final_output_distinguishable_queries':noisy['all']['final_output_distinguishable_queries'],
+      'noisy_parity_final_output_distinguishable_queries':noisy['parity']['final_output_distinguishable_queries']}
+    raw_hash=hashlib.sha256(json.dumps(raw,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    return {'raw_sha256':raw_hash,'machine_ids':ids,'n_states':[9,10,11,12],
+      'deterministic':det,'noisy_pair':noisy,'facts':facts,'overall_optimality_gap':0,
+      'scope':'finite candidate set of 8 explicit machines n=9..12 (two variants each); 56 length-3/4/5 words; blocked-aware state-dependent partial control all/parity; deterministic blocked-trace exact DP and noisy final-output BSC pair exact Pareto DP; bounded finite-problem optimality gap 0'}
+
+
+def _build_general6():
+    lib=library_study6(); st=stochastic_study6(); agh=async_relation_study(); sch=async_full_schedule_study(); strat=strategy_study()
+    sch['full_subset_family']['all_subsets_total']=sch['systems']
+    fe=_full_enumeration6(); selr=selected_adaptive5_runs()
+    raw=json.loads((DATA_DIR/'large_strategy_raw.json').read_text())
+    large=solve_large_strategy(raw)
+    ad=json.loads((DATA_DIR/'adaptive6_summary.json').read_text())
+    certs={'partial_control_hides_reveals':ad['partial_control_certificate'],'multi_edge_certificate':ad['multi_edge_certificate']}
+    conds=build_conditions(lib,st,agh,sch,strat,ad,certs,large=large)
+    return {'library':lib,'stochastic':st,'async_general':agh,'async_schedule':sch,'strategy':strat,
+            'large_strategy':large,'full_enumeration':fe,'selected_adaptive5_runs':selr,'conditions':conds}
+# ===== adaptive6 core (independent copy) =====
 TARGET_LEN=6
 TARGET_WORDS=['00'+format(i,'04b') for i in range(16)]
 QUERY_LENGTHS=(3,4,5)
@@ -1523,7 +1784,6 @@ def general_certificates6(extra):
           'exercises_multi_edge':bool(minr==2)}
     return {'partial_control_hides_reveals':hide_reveal,'multi_edge_certificate':multi}
 
-
 # ================= adaptive6 independent validation =================
 def _audit_observer6(path):
     import ast
@@ -1704,7 +1964,12 @@ def _expected_summary6(rg,ad,evals,hidden):
       'multi_edge_certificate_exercises_two':bool(ad['multi_edge_certificate']['exercises_multi_edge']),
       'multi_edge_baseline_reachable_states':ad['multi_edge_certificate']['baseline_reachable_states'],
       'selected_adaptive5_run_count':len(rg['selected_adaptive5_runs']['runs']),
-      'selected_adaptive5_compatible_counts':{cid:rg['selected_adaptive5_runs']['runs'][cid]['compatible_models'] for cid in rg['selected_adaptive5_runs']['runs']}
+      'selected_adaptive5_compatible_counts':{cid:rg['selected_adaptive5_runs']['runs'][cid]['compatible_models'] for cid in rg['selected_adaptive5_runs']['runs']},
+      'large_strategy_machine_count':len(rg['large_strategy']['machine_ids']),
+      'large_strategy_n_states':rg['large_strategy']['n_states'],
+      'large_strategy_overall_optimality_gap':rg['large_strategy']['overall_optimality_gap'],
+      'large_strategy_facts':rg['large_strategy']['facts'],
+      'schedule_site_fairness_round_robin_all_k':sch['round_robin_fairness']['site_fairness_characterization']['round_robin_site_fair_all_k']
     }
 def _visual_metadata6(rg,ad,include_meta=True):
     base=ROOT/'notes/sustained_organization/stage1/stage2/stage3/stage4/stage5/stage6/visualizations'
@@ -1733,9 +1998,20 @@ def _visual_metadata6(rg,ad,include_meta=True):
         'bayes_min_budget':strat['bayes_one_bit_min_budget_error_le_1_100'],
         'partial_control_hides':hc['partial_control_hides_distinction'],
         'partial_control_reveals':hc['full_control_reveals_distinction'],
-        'n9_n12_cases':adsum['n9_n12_case_ids']}}
+        'n9_n12_cases':adsum['n9_n12_case_ids']},
+      'large_class_strategy_frontiers.svg':{'figure':'large_class_strategy_frontiers','stage':6,
+        'machines':len(rg['large_strategy']['machine_ids']),'n_states':rg['large_strategy']['n_states'],
+        'all_base_minimax_depth':rg['large_strategy']['facts']['all_base_minimax_depth'],
+        'parity_base_minimax_depth':rg['large_strategy']['facts']['parity_base_minimax_depth'],
+        'all_variant_minimax_depth':rg['large_strategy']['facts']['all_variant_minimax_depth'],
+        'parity_variant_minimax_depth':rg['large_strategy']['facts']['parity_variant_minimax_depth'],
+        'parity_variant_unidentifiable':rg['large_strategy']['facts']['parity_variant_unidentifiable'],
+        'noisy_all_budget2_frontier_size':rg['large_strategy']['facts']['noisy_all_budget2_frontier_size'],
+        'noisy_parity_budget2_frontier_size':rg['large_strategy']['facts']['noisy_parity_budget2_frontier_size'],
+        'noisy_parity_zero_distance':rg['large_strategy']['facts']['noisy_parity_zero_distance'],
+        'overall_optimality_gap':rg['large_strategy']['overall_optimality_gap']}}
     out={}
-    for name in ['algebraic_masks_support.svg','async_full_schedules_fairness.svg','adaptive6_decision_tradeoffs.svg']:
+    for name in ['algebraic_masks_support.svg','async_full_schedules_fairness.svg','adaptive6_decision_tradeoffs.svg','large_class_strategy_frontiers.svg']:
         fp=base/name
         if not fp.exists(): out[name]={'missing':True}; continue
         t=fp.read_text(); mm=re.search(r'<metadata>(.*?)</metadata>',t); vv=re.search(r'viewBox="0 0 (\d+) (\d+)"',t)
@@ -1749,7 +2025,7 @@ _CACHE6={}
 def _context_key6():
     base=DATA_DIR; key=[]
     try:
-        for f in sorted(base.glob('adaptive6_*.json')):
+        for f in sorted(base.glob('*.json')):
             key.append((f.name,_sha(f)))
         st5=ROOT/'experiments/sustained_organization/stage1/stage2/stage3/stage4/stage5/data/results.json'
         key.append(('stage5_results',_sha(st5) if st5.exists() else None))
@@ -1889,6 +2165,11 @@ def verify_package(pkg):
             if es['adaptive_max_n_states']!=12 or len(es['adaptive_n9_n12_case_ids'])!=4: errs.append('n9_12_fact')
             if es['partial_control_hides_distinction'] is not True or es['partial_control_full_control_reveals'] is not True: errs.append('partial_hide_reveal')
             if es['multi_edge_certificate_exercises_two'] is not True or es['multi_edge_baseline_reachable_states']!=[0,1,2]: errs.append('multi_fact')
+            lf=es.get('large_strategy_facts',{})
+            if es.get('large_strategy_machine_count')!=8 or es.get('large_strategy_n_states')!=[9,10,11,12] or es.get('large_strategy_overall_optimality_gap')!=0: errs.append('large_fact')
+            if lf.get('all_variant_minimax_depth')!=2 or lf.get('parity_variant_minimax_depth') is not None or lf.get('parity_variant_unidentifiable') is not True: errs.append('large_variant_fact')
+            if lf.get('noisy_all_budget2_frontier_size')!=12 or lf.get('noisy_parity_zero_distance') is not True: errs.append('large_noisy_fact')
+            if es.get('schedule_site_fairness_round_robin_all_k') is not True: errs.append('fairness_fact')
     return not errs,{'errors':errs}
 def _mutate_path(obj,path):
     if isinstance(path,tuple) and len(path)>=1 and path[0]=='REPLACE_ROOT':

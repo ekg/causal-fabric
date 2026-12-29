@@ -55087,6 +55087,41 @@
           ],
           "topology": "ring"
         },
+        "site_fairness_characterization": {
+          "bounded_fair_window_witness": {
+            "every_window_contains_both_sites": true,
+            "k": 2,
+            "schedule": [
+              0,
+              1,
+              0,
+              1
+            ],
+            "window": 2
+          },
+          "constant_schedule_not_site_fair": {
+            "k": 2,
+            "missing_site": 1,
+            "schedule": "n -> 0"
+          },
+          "fair_step_relation_restriction": "single-step reachable relation of a site-fair schedule is the union of enabled site updates; fairness constrains infinite occurrence of every site, not one-step union reachability",
+          "finite_prefix_extension_to_fair": true,
+          "parameters": {
+            "k_values": [
+              2,
+              3,
+              4
+            ]
+          },
+          "round_robin_cycle_covers_all_sites": {
+            "2": true,
+            "3": true,
+            "4": true
+          },
+          "round_robin_sequence": "sigma(n)=n mod k",
+          "round_robin_site_fair_all_k": true,
+          "site_fair_definition": "a site schedule sequence sigma: Nat -> site is site-fair iff every site occurs infinitely often (forall i<k, forall N, exists n>=N, sigma n = i)"
+        },
         "status": "counterexample",
         "witnesses": {
           "complete_k2": {
@@ -72073,83 +72108,14 @@
         "status": "theorem"
       },
       {
+        "bounded_verified_k": [
+          2,
+          3,
+          4,
+          5
+        ],
         "category": "rule_library",
-        "distinct_profiles_by_rule": {
-          "0": [
-            [
-              0,
-              0,
-              0,
-              0,
-              0,
-              1
-            ]
-          ],
-          "1": [
-            [
-              0,
-              0,
-              0,
-              0,
-              0,
-              1
-            ]
-          ],
-          "2": [
-            [
-              1,
-              1,
-              0,
-              0,
-              0,
-              1
-            ]
-          ],
-          "6": [
-            [
-              0,
-              0,
-              0,
-              0,
-              0,
-              1
-            ],
-            [
-              0,
-              1,
-              0,
-              0,
-              0,
-              1
-            ],
-            [
-              0,
-              1,
-              0,
-              0,
-              1,
-              1
-            ]
-          ],
-          "7": [
-            [
-              0,
-              0,
-              0,
-              0,
-              0,
-              1
-            ],
-            [
-              0,
-              1,
-              0,
-              0,
-              0,
-              1
-            ]
-          ]
-        },
+        "general_k_status": "open",
         "id": "singleton_constant_general_k",
         "minimal_failing_witness": {
           "mask": 4,
@@ -72168,12 +72134,19 @@
           },
           "rule": 0
         },
-        "scope": "all k>=2 ring/complete topologies, depths 1,2; verified exactly for k=2..5 and formalized parametrically in Lean",
-        "statement": "A singleton library containing const0 or const1 has a topology-,k- and depth-independent property profile (role_replaceability true, other five false) and therefore restores monotonicity for every k>=2.",
-        "status": "theorem"
+        "scope": "bounded exact verification k=2..5 ring/complete depths 1,2 only; general k>=6 remains an open question (no Lean general-k theorem claimed)",
+        "statement": "Bounded k=2..5 observation: singleton const0 and const1 have k/topology/depth-uniform profiles [false,false,false,false,false,true]; restoration for all k>=6 is open.",
+        "status": "open"
       },
       {
+        "bounded_verified_k": [
+          2,
+          3,
+          4,
+          5
+        ],
         "category": "rule_library",
+        "general_k_status": "open",
         "id": "singleton_identity_general_k",
         "minimal_failing_witness": {
           "mask": 1,
@@ -72192,9 +72165,9 @@
           },
           "rule": 2
         },
-        "scope": "all k>=2 ring/complete topologies, depths 1,2; verified k=2..5 and formalized parametrically in Lean",
-        "statement": "A singleton library containing the self rule has a k-,topology- and depth-independent profile and restores monotonicity for every k>=2.",
-        "status": "theorem"
+        "scope": "bounded exact verification k=2..5 ring/complete depths 1,2 only; general k>=6 remains an open question (no Lean general-k theorem claimed)",
+        "statement": "Bounded k=2..5 observation: singleton self has k/topology/depth-uniform profile [true,true,false,false,false,true]; restoration for all k>=6 is open.",
+        "status": "open"
       },
       {
         "category": "rule_library",
@@ -72277,6 +72250,12 @@
         "status": "counterexample"
       },
       {
+        "bounded_verified_k": [
+          2,
+          3,
+          4,
+          5
+        ],
         "category": "rule_library",
         "general_k_status": "open",
         "id": "singleton_self_or_parity_general_k",
@@ -72504,9 +72483,8 @@
           ],
           "rule": 7
         },
-        "qualifies_open_scope": "if theorem at k<=5 only, general k>5 remains an open question",
-        "scope": "verified k=2..5; general k>5 open",
-        "statement": "The monotone rule self_or_parity restores all six for k=2..5; its general-k>5 behavior remains open.",
+        "scope": "bounded exact verification k=2..5 only; general k>=6 remains an open question",
+        "statement": "The monotone rule self_or_parity restores all six for k=2..5; its general k>=6 behavior remains open.",
         "status": "open"
       },
       {
@@ -72591,13 +72569,7 @@
         },
         "minimal_satisfying_witness": {
           "code": 15,
-          "properties": {
-            "distinction_closed": true,
-            "generative": true,
-            "periodic_viable": true,
-            "repairable": true,
-            "static_viable": true
-          },
+          "properties": null,
           "rows": [
             1,
             2,
@@ -72866,8 +72838,8 @@
           "threshold": "1/2",
           "weighted": false
         },
-        "scope": "exact rational absorbing-chain recurrence over all 50,625 four-state kernels, n=1,2,3, thresholds {1/4,1/2,3/4,1}; arbitrary finite kernels formalized in Lean",
-        "statement": "For a finite Markov kernel P, target V={1,2}, start 0 and n steps, the hitting probability h_n satisfies h_0=0, h_{t+1}(u)=sum_v P(u,v)*(1 if v in V else h_t(v)) for u not in V; equivalently h_n=1-sum_{u notin V}(Q^n 1)_0 where Q is the sub-stochastic restriction to non-target states. Thus threshold h_n>=p is an exact support-plus-probability necessary-and-sufficient condition, not a support-only condition.",
+        "scope": "exact rational absorbing-chain recurrence over all 50,625 four-state kernels, n=1,2,3, thresholds {1/4,1/2,3/4,1}; Lean formalizes four-state Nat-fraction-pair recurrence and concrete uniform/weighted threshold witness",
+        "statement": "For any row-stochastic kernel on four states, target V={1,2}, start 0 and n steps, the hitting probability h_n satisfies h_0(s)=1 if s in V else 0 and h_{t+1}(u)=1 if u in V else sum_v P(u,v) h_t(v); equivalently h_n(u)=1-sum_{w notin V}(Q^n 1)_u where Q is the sub-stochastic restriction to non-target states. Thus threshold h_n>=p is an exact support-plus-probability necessary-and-sufficient condition, not a support-only condition.",
         "status": "theorem",
         "threshold_support_separation_counts": {
           "1": {
@@ -73001,6 +72973,14 @@
       {
         "category": "async_schedule",
         "general_state_theorem": true,
+        "graph_conditions": [
+          "closed: forall x in V, forall y, R x y -> y in V",
+          "static: exists x in V, forall y, R x y <-> y=x",
+          "periodic: exists distinct x,y in V mutually reachable in induced V relation",
+          "repair: every single-bit damage of every x in V reaches V",
+          "generative: exists seed,x in V distinct, seed reaches x, x absorbing and damage-repairs",
+          "role: exists nonidentity automorphism in supplied perm list preserving R"
+        ],
         "id": "async_relation_characterization",
         "minimal_failing_witness": {
           "code": 0,
@@ -73030,9 +73010,9 @@
           "static_viable": 6525
         },
         "resolved_stage": "6",
-        "scope": "general finite state spaces (parametric Lean theorem); exact finite enumeration of all 50,625 four-state relations",
+        "scope": "general arbitrary-state graph characterization in Lean (AsyncClosed, AsyncStatic, AsyncPeriodic, AsyncRepair, AsyncGen, AsyncRole over arbitrary type alpha and relation R) plus exact finite enumeration of all 50,625 four-state relations",
         "stage5_previous_status": "open",
-        "statement": "The six asynchronous properties are functions of the transition relation alone; for arbitrary finite state spaces any two systems with the same transition relation have identical property profiles, and the Stage-5 open condition is resolved as a theorem.",
+        "statement": "Stage-5 open condition resolved as follows: for arbitrary state spaces, the six asynchronous properties are expressed exactly by first-order graph conditions using transitive reachability (closed, singleton self-loop static, mutual reachability within V periodic, damage reach repair, reachable fixed generative, nonidentity relation automorphism role); equality of relations therefore gives identical profiles, and all 50,625 four-state relations are exhaustively counted. The separate question of which arbitrary relations are realizable by bounded local-rule systems remains open.",
         "status": "theorem"
       },
       {
@@ -74007,6 +73987,39 @@
         "scope": "preserved Stage-5 async restriction results, statuses canonicalized open->counterexample when failure_count>0",
         "stage5_restriction_sha256": "bb8ab40de51540450151a0e2a4f990a9adaae6e107a434545a7353634376673a",
         "statement": "Stage-5 async-restriction status labels are canonicalized to theorem/counterexample while preserving failure counts, failure pairs and minimal witnesses byte-for-byte.",
+        "status": "theorem"
+      },
+      {
+        "category": "async_schedule",
+        "constant_schedule_not_site_fair": {
+          "k": 2,
+          "missing_site": 1,
+          "schedule": "n -> 0"
+        },
+        "finite_prefix_extension_to_fair": true,
+        "id": "schedule_site_fairness_characterization",
+        "minimal_failing_witness": {
+          "k": 2,
+          "missing_site": 1,
+          "sigma": "n -> 0"
+        },
+        "minimal_satisfying_witness": {
+          "cycle": [
+            0,
+            1
+          ],
+          "k": 2,
+          "sigma": "n mod 2"
+        },
+        "round_robin_cycle_covers_all_sites": {
+          "2": true,
+          "3": true,
+          "4": true
+        },
+        "round_robin_site_fair_all_k": true,
+        "scope": "site-fair sequences over k=2,3,4 sites; arbitrary-length schedule sequence characterization, round-robin witness, single-site nonfairness witness; Lean proves finite-coverage characterization and bounded-fair implies site-fair",
+        "site_fairness_definition": "forall i<k, forall N, exists n>=N, sigma n = i",
+        "statement": "A schedule sequence is site-fair iff every site occurs arbitrarily late (forall i<k, forall N, exists n>=N with sigma n=i); finite-prefix insertion extends any finite prefix to a fair sequence; round-robin sigma(n)=n mod k is site-fair; constant single-site schedule is not site-fair for k>=2.",
         "status": "theorem"
       },
       {
@@ -75936,6 +75949,341 @@
         "scope": "40 cases (36 preserved Stage-4 + 4 n=9..12), 5 policies: passive, deterministic, randomized, noisy BSC eps=1/4, generalized intervention; n<=3 in-class",
         "statement": "All five Stage-6 policies make zero in-class (n<=3) wrong target-cell predictions over the 40-case state-dependent partial-control lab; out-of-class wrong cells are recorded separately.",
         "status": "theorem"
+      },
+      {
+        "category": "adaptive_strategy",
+        "deterministic_budgets": {
+          "all": {
+            "base": {
+              "0": 1,
+              "1": 2,
+              "2": 2,
+              "3": 2
+            },
+            "variant": {
+              "0": 1,
+              "1": 2,
+              "2": 4,
+              "3": 4
+            }
+          },
+          "parity": {
+            "base": {
+              "0": 1,
+              "1": 2,
+              "2": 2,
+              "3": 2
+            },
+            "variant": {
+              "0": 1,
+              "1": 1,
+              "2": 1,
+              "3": 1
+            }
+          }
+        },
+        "facts": {
+          "all_base_minimax_depth": 1,
+          "all_variant_budget2_min_abstention": "0",
+          "all_variant_minimax_depth": 2,
+          "noisy_all_budget2_frontier_size": 12,
+          "noisy_all_final_output_distinguishable_queries": 2,
+          "noisy_parity_budget2_frontier_size": 12,
+          "noisy_parity_final_output_distinguishable_queries": 0,
+          "noisy_parity_zero_distance": true,
+          "parity_base_minimax_depth": 1,
+          "parity_variant_budget2_min_abstention": "1",
+          "parity_variant_indistinguishable_pairs": [
+            [
+              "n10_v0",
+              "n10_v1"
+            ],
+            [
+              "n11_v0",
+              "n11_v1"
+            ],
+            [
+              "n12_v0",
+              "n12_v1"
+            ],
+            [
+              "n9_v0",
+              "n9_v1"
+            ]
+          ],
+          "parity_variant_minimax_depth": null,
+          "parity_variant_unidentifiable": true
+        },
+        "id": "large_class_deterministic_optimal_strategies",
+        "minimal_failing_witness": {
+          "budget": 0,
+          "frontier": {
+            "abstention_fraction": [
+              1,
+              1
+            ],
+            "abstention_probability": "1",
+            "error_fraction": [
+              0,
+              1
+            ],
+            "error_probability": "0",
+            "expected_queries": "0",
+            "expected_queries_fraction": [
+              0,
+              1
+            ],
+            "policy": {
+              "action": "abstain"
+            }
+          },
+          "pattern": "parity",
+          "target": "variant"
+        },
+        "minimal_satisfying_witness": {
+          "budget": 2,
+          "optimal_frontier": {
+            "abstention_fraction": [
+              0,
+              1
+            ],
+            "abstention_probability": "0",
+            "error_fraction": [
+              0,
+              1
+            ],
+            "error_probability": "0",
+            "expected_queries": "3/2",
+            "expected_queries_fraction": [
+              3,
+              2
+            ],
+            "policy": {
+              "action": "query",
+              "branches": [
+                [
+                  "010000",
+                  {
+                    "action": "decide",
+                    "label": 1
+                  }
+                ],
+                [
+                  "010001",
+                  {
+                    "action": "decide",
+                    "label": 0
+                  }
+                ],
+                [
+                  "010010",
+                  {
+                    "action": "decide",
+                    "label": 1
+                  }
+                ],
+                [
+                  "010011",
+                  {
+                    "action": "decide",
+                    "label": 0
+                  }
+                ],
+                [
+                  "010100",
+                  {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "01010",
+                        {
+                          "action": "decide",
+                          "label": 0
+                        }
+                      ],
+                      [
+                        "01011",
+                        {
+                          "action": "decide",
+                          "label": 1
+                        }
+                      ]
+                    ],
+                    "query": "1010"
+                  }
+                ],
+                [
+                  "010110",
+                  {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0100",
+                        {
+                          "action": "decide",
+                          "label": 1
+                        }
+                      ],
+                      [
+                        "0101",
+                        {
+                          "action": "decide",
+                          "label": 0
+                        }
+                      ]
+                    ],
+                    "query": "101"
+                  }
+                ]
+              ],
+              "query": "10000"
+            }
+          },
+          "pattern": "all",
+          "target": "variant"
+        },
+        "minimax_query_depths": {
+          "all": {
+            "base": 1,
+            "variant": 2
+          },
+          "parity": {
+            "base": 1,
+            "variant": null
+          }
+        },
+        "scope": "8 explicit hidden machines n=9..12 (2 variants each), 56 query words lengths 3/4/5, blocked-aware observations, patterns all/parity, target base n (4-way) and variant bit (2-way), budgets 0..3; exhaustive subset DP optimality gap 0",
+        "statement": "Exact subset dynamic programming gives minimax query depths and complete Pareto frontiers over (expected queries, error, abstention) for the declared finite large-class deterministic decision problems; optimality gap is 0 for all 4 task/pattern combinations.",
+        "status": "theorem"
+      },
+      {
+        "all_variant_minimax_depth": 2,
+        "category": "partial_control",
+        "id": "large_class_partial_control_hides_variant",
+        "indistinguishable_pairs": [
+          [
+            "n10_v0",
+            "n10_v1"
+          ],
+          [
+            "n11_v0",
+            "n11_v1"
+          ],
+          [
+            "n12_v0",
+            "n12_v1"
+          ],
+          [
+            "n9_v0",
+            "n9_v1"
+          ]
+        ],
+        "minimal_failing_witness": {
+          "minimax_depth": 2,
+          "optimal_first_query": "1000",
+          "pattern": "all"
+        },
+        "minimal_satisfying_witness": {
+          "all_queries_equal": true,
+          "pair": [
+            "n10_v0",
+            "n10_v1"
+          ],
+          "pattern": "parity"
+        },
+        "parity_variant_minimax_depth": null,
+        "scope": "same 8 n=9..12 machines under parity vs all-actions state-dependent partial control",
+        "statement": "Under parity partial control, variant pairs (n9..n12 v0/v1) are observationally identical for every query word and variant minimax identification is impossible (no query resolves), while all-actions control identifies variant with minimax depth 2; this is an exact state-dependent partial-control hiding counterexample for hidden classes up to n=12.",
+        "status": "counterexample"
+      },
+      {
+        "category": "adaptive_strategy",
+        "facts": {
+          "all_base_minimax_depth": 1,
+          "all_variant_budget2_min_abstention": "0",
+          "all_variant_minimax_depth": 2,
+          "noisy_all_budget2_frontier_size": 12,
+          "noisy_all_final_output_distinguishable_queries": 2,
+          "noisy_parity_budget2_frontier_size": 12,
+          "noisy_parity_final_output_distinguishable_queries": 0,
+          "noisy_parity_zero_distance": true,
+          "parity_base_minimax_depth": 1,
+          "parity_variant_budget2_min_abstention": "1",
+          "parity_variant_indistinguishable_pairs": [
+            [
+              "n10_v0",
+              "n10_v1"
+            ],
+            [
+              "n11_v0",
+              "n11_v1"
+            ],
+            [
+              "n12_v0",
+              "n12_v1"
+            ],
+            [
+              "n9_v0",
+              "n9_v1"
+            ]
+          ],
+          "parity_variant_minimax_depth": null,
+          "parity_variant_unidentifiable": true
+        },
+        "id": "large_class_noisy_pair_tradeoff",
+        "minimal_failing_witness": {
+          "first_frontier": {
+            "abstention_fraction": [
+              1,
+              1
+            ],
+            "abstention_probability": "1",
+            "error_fraction": [
+              0,
+              1
+            ],
+            "error_probability": "0",
+            "expected_queries": "0",
+            "expected_queries_fraction": [
+              0,
+              1
+            ],
+            "policy": {
+              "action": "abstain"
+            }
+          },
+          "pattern": "parity",
+          "zero_distance_pair": true
+        },
+        "minimal_satisfying_witness": {
+          "budget": 2,
+          "first_frontier": {
+            "abstention_fraction": [
+              1,
+              1
+            ],
+            "abstention_probability": "1",
+            "error_fraction": [
+              0,
+              1
+            ],
+            "error_probability": "0",
+            "expected_queries": "0",
+            "expected_queries_fraction": [
+              0,
+              1
+            ],
+            "policy": {
+              "action": "abstain"
+            }
+          },
+          "pattern": "all"
+        },
+        "noisy_all_budget2_frontier_size": 12,
+        "noisy_parity_budget2_frontier_size": 12,
+        "scope": "explicit n=12 v0/v1 pair, final-output-symbol BSC(1/4) channel (blocked B deterministic), all 56 length-3/4/5 words, budgets 1,2; exhaustive Pareto DP optimality gap 0; full-trace not claimed",
+        "statement": "Exact rational Pareto frontiers for noisy observation budgets 1 and 2 on the n=12 pair certify error/abstention/query tradeoffs; all-actions has 2 final-output-distinguishing queries and budget-2 frontier of size 12; parity has zero distinguishing queries, identical noisy distributions for every word, and the pair is unresolvable by any finite budget, with frontier sizes 4 and 12.",
+        "status": "theorem"
       }
     ],
     "full_enumeration": {
@@ -76225,6 +76573,2870 @@
         "static_viable": 13418
       },
       "world_count": 18688
+    },
+    "large_strategy": {
+      "deterministic": {
+        "all": {
+          "base": {
+            "budgets": {
+              "0": {
+                "budget": 0,
+                "frontier": [
+                  {
+                    "abstention_fraction": [
+                      1,
+                      1
+                    ],
+                    "abstention_probability": "1",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "0",
+                    "expected_queries_fraction": [
+                      0,
+                      1
+                    ],
+                    "policy": {
+                      "action": "abstain"
+                    }
+                  }
+                ],
+                "frontier_size": 1,
+                "min_abstention_at_zero_error": "1",
+                "min_expected_queries_no_abstain": null
+              },
+              "1": {
+                "budget": 1,
+                "frontier": [
+                  {
+                    "abstention_fraction": [
+                      1,
+                      1
+                    ],
+                    "abstention_probability": "1",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "0",
+                    "expected_queries_fraction": [
+                      0,
+                      1
+                    ],
+                    "policy": {
+                      "action": "abstain"
+                    }
+                  },
+                  {
+                    "abstention_fraction": [
+                      0,
+                      1
+                    ],
+                    "abstention_probability": "0",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "1",
+                    "expected_queries_fraction": [
+                      1,
+                      1
+                    ],
+                    "policy": {
+                      "action": "query",
+                      "branches": [
+                        [
+                          "01000",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "01001",
+                          {
+                            "action": "decide",
+                            "label": 2
+                          }
+                        ],
+                        [
+                          "01010",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "01011",
+                          {
+                            "action": "decide",
+                            "label": 3
+                          }
+                        ]
+                      ],
+                      "query": "1010"
+                    }
+                  }
+                ],
+                "frontier_size": 2,
+                "min_abstention_at_zero_error": "0",
+                "min_expected_queries_no_abstain": "1"
+              },
+              "2": {
+                "budget": 2,
+                "frontier": [
+                  {
+                    "abstention_fraction": [
+                      1,
+                      1
+                    ],
+                    "abstention_probability": "1",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "0",
+                    "expected_queries_fraction": [
+                      0,
+                      1
+                    ],
+                    "policy": {
+                      "action": "abstain"
+                    }
+                  },
+                  {
+                    "abstention_fraction": [
+                      0,
+                      1
+                    ],
+                    "abstention_probability": "0",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "1",
+                    "expected_queries_fraction": [
+                      1,
+                      1
+                    ],
+                    "policy": {
+                      "action": "query",
+                      "branches": [
+                        [
+                          "01000",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "01001",
+                          {
+                            "action": "decide",
+                            "label": 2
+                          }
+                        ],
+                        [
+                          "01010",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "01011",
+                          {
+                            "action": "decide",
+                            "label": 3
+                          }
+                        ]
+                      ],
+                      "query": "1010"
+                    }
+                  }
+                ],
+                "frontier_size": 2,
+                "min_abstention_at_zero_error": "0",
+                "min_expected_queries_no_abstain": "1"
+              },
+              "3": {
+                "budget": 3,
+                "frontier": [
+                  {
+                    "abstention_fraction": [
+                      1,
+                      1
+                    ],
+                    "abstention_probability": "1",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "0",
+                    "expected_queries_fraction": [
+                      0,
+                      1
+                    ],
+                    "policy": {
+                      "action": "abstain"
+                    }
+                  },
+                  {
+                    "abstention_fraction": [
+                      0,
+                      1
+                    ],
+                    "abstention_probability": "0",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "1",
+                    "expected_queries_fraction": [
+                      1,
+                      1
+                    ],
+                    "policy": {
+                      "action": "query",
+                      "branches": [
+                        [
+                          "01000",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "01001",
+                          {
+                            "action": "decide",
+                            "label": 2
+                          }
+                        ],
+                        [
+                          "01010",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "01011",
+                          {
+                            "action": "decide",
+                            "label": 3
+                          }
+                        ]
+                      ],
+                      "query": "1010"
+                    }
+                  }
+                ],
+                "frontier_size": 2,
+                "min_abstention_at_zero_error": "0",
+                "min_expected_queries_no_abstain": "1"
+              }
+            },
+            "dp_state_bound": 1024,
+            "hypothesis_count": 8,
+            "minimax": {
+              "indistinguishable_pairs": [],
+              "minimax_depth": 1,
+              "optimal_first_query": "1010",
+              "unidentifiable_pair_count": 0
+            },
+            "optimality_gap": 0,
+            "optimality_scope": "exhaustive dynamic program over all hypothesis subsets and remaining budgets for finite deterministic blocked-trace observations",
+            "pattern": "all",
+            "query_count": 56,
+            "target_label": "base_index"
+          },
+          "variant": {
+            "budgets": {
+              "0": {
+                "budget": 0,
+                "frontier": [
+                  {
+                    "abstention_fraction": [
+                      1,
+                      1
+                    ],
+                    "abstention_probability": "1",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "0",
+                    "expected_queries_fraction": [
+                      0,
+                      1
+                    ],
+                    "policy": {
+                      "action": "abstain"
+                    }
+                  }
+                ],
+                "frontier_size": 1,
+                "min_abstention_at_zero_error": "1",
+                "min_expected_queries_no_abstain": null
+              },
+              "1": {
+                "budget": 1,
+                "frontier": [
+                  {
+                    "abstention_fraction": [
+                      1,
+                      1
+                    ],
+                    "abstention_probability": "1",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "0",
+                    "expected_queries_fraction": [
+                      0,
+                      1
+                    ],
+                    "policy": {
+                      "action": "abstain"
+                    }
+                  },
+                  {
+                    "abstention_fraction": [
+                      1,
+                      2
+                    ],
+                    "abstention_probability": "1/2",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "1",
+                    "expected_queries_fraction": [
+                      1,
+                      1
+                    ],
+                    "policy": {
+                      "action": "query",
+                      "branches": [
+                        [
+                          "01000",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "01001",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "01010",
+                          {
+                            "action": "abstain"
+                          }
+                        ]
+                      ],
+                      "query": "1001"
+                    }
+                  }
+                ],
+                "frontier_size": 2,
+                "min_abstention_at_zero_error": "1/2",
+                "min_expected_queries_no_abstain": null
+              },
+              "2": {
+                "budget": 2,
+                "frontier": [
+                  {
+                    "abstention_fraction": [
+                      1,
+                      1
+                    ],
+                    "abstention_probability": "1",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "0",
+                    "expected_queries_fraction": [
+                      0,
+                      1
+                    ],
+                    "policy": {
+                      "action": "abstain"
+                    }
+                  },
+                  {
+                    "abstention_fraction": [
+                      1,
+                      2
+                    ],
+                    "abstention_probability": "1/2",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "1",
+                    "expected_queries_fraction": [
+                      1,
+                      1
+                    ],
+                    "policy": {
+                      "action": "query",
+                      "branches": [
+                        [
+                          "01000",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "01001",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "01010",
+                          {
+                            "action": "abstain"
+                          }
+                        ]
+                      ],
+                      "query": "1001"
+                    }
+                  },
+                  {
+                    "abstention_fraction": [
+                      1,
+                      4
+                    ],
+                    "abstention_probability": "1/4",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "5/4",
+                    "expected_queries_fraction": [
+                      5,
+                      4
+                    ],
+                    "policy": {
+                      "action": "query",
+                      "branches": [
+                        [
+                          "010000",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "010001",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "010010",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "010011",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "010100",
+                          {
+                            "action": "abstain"
+                          }
+                        ],
+                        [
+                          "010110",
+                          {
+                            "action": "query",
+                            "branches": [
+                              [
+                                "0100",
+                                {
+                                  "action": "decide",
+                                  "label": 1
+                                }
+                              ],
+                              [
+                                "0101",
+                                {
+                                  "action": "decide",
+                                  "label": 0
+                                }
+                              ]
+                            ],
+                            "query": "101"
+                          }
+                        ]
+                      ],
+                      "query": "10000"
+                    }
+                  },
+                  {
+                    "abstention_fraction": [
+                      0,
+                      1
+                    ],
+                    "abstention_probability": "0",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "3/2",
+                    "expected_queries_fraction": [
+                      3,
+                      2
+                    ],
+                    "policy": {
+                      "action": "query",
+                      "branches": [
+                        [
+                          "010000",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "010001",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "010010",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "010011",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "010100",
+                          {
+                            "action": "query",
+                            "branches": [
+                              [
+                                "01010",
+                                {
+                                  "action": "decide",
+                                  "label": 0
+                                }
+                              ],
+                              [
+                                "01011",
+                                {
+                                  "action": "decide",
+                                  "label": 1
+                                }
+                              ]
+                            ],
+                            "query": "1010"
+                          }
+                        ],
+                        [
+                          "010110",
+                          {
+                            "action": "query",
+                            "branches": [
+                              [
+                                "0100",
+                                {
+                                  "action": "decide",
+                                  "label": 1
+                                }
+                              ],
+                              [
+                                "0101",
+                                {
+                                  "action": "decide",
+                                  "label": 0
+                                }
+                              ]
+                            ],
+                            "query": "101"
+                          }
+                        ]
+                      ],
+                      "query": "10000"
+                    }
+                  }
+                ],
+                "frontier_size": 4,
+                "min_abstention_at_zero_error": "0",
+                "min_expected_queries_no_abstain": "3/2"
+              },
+              "3": {
+                "budget": 3,
+                "frontier": [
+                  {
+                    "abstention_fraction": [
+                      1,
+                      1
+                    ],
+                    "abstention_probability": "1",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "0",
+                    "expected_queries_fraction": [
+                      0,
+                      1
+                    ],
+                    "policy": {
+                      "action": "abstain"
+                    }
+                  },
+                  {
+                    "abstention_fraction": [
+                      1,
+                      2
+                    ],
+                    "abstention_probability": "1/2",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "1",
+                    "expected_queries_fraction": [
+                      1,
+                      1
+                    ],
+                    "policy": {
+                      "action": "query",
+                      "branches": [
+                        [
+                          "01000",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "01001",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "01010",
+                          {
+                            "action": "abstain"
+                          }
+                        ]
+                      ],
+                      "query": "1001"
+                    }
+                  },
+                  {
+                    "abstention_fraction": [
+                      1,
+                      4
+                    ],
+                    "abstention_probability": "1/4",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "5/4",
+                    "expected_queries_fraction": [
+                      5,
+                      4
+                    ],
+                    "policy": {
+                      "action": "query",
+                      "branches": [
+                        [
+                          "010000",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "010001",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "010010",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "010011",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "010100",
+                          {
+                            "action": "abstain"
+                          }
+                        ],
+                        [
+                          "010110",
+                          {
+                            "action": "query",
+                            "branches": [
+                              [
+                                "0100",
+                                {
+                                  "action": "decide",
+                                  "label": 1
+                                }
+                              ],
+                              [
+                                "0101",
+                                {
+                                  "action": "decide",
+                                  "label": 0
+                                }
+                              ]
+                            ],
+                            "query": "101"
+                          }
+                        ]
+                      ],
+                      "query": "10000"
+                    }
+                  },
+                  {
+                    "abstention_fraction": [
+                      0,
+                      1
+                    ],
+                    "abstention_probability": "0",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "3/2",
+                    "expected_queries_fraction": [
+                      3,
+                      2
+                    ],
+                    "policy": {
+                      "action": "query",
+                      "branches": [
+                        [
+                          "010000",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "010001",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "010010",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "010011",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "010100",
+                          {
+                            "action": "query",
+                            "branches": [
+                              [
+                                "01010",
+                                {
+                                  "action": "decide",
+                                  "label": 0
+                                }
+                              ],
+                              [
+                                "01011",
+                                {
+                                  "action": "decide",
+                                  "label": 1
+                                }
+                              ]
+                            ],
+                            "query": "1010"
+                          }
+                        ],
+                        [
+                          "010110",
+                          {
+                            "action": "query",
+                            "branches": [
+                              [
+                                "0100",
+                                {
+                                  "action": "decide",
+                                  "label": 1
+                                }
+                              ],
+                              [
+                                "0101",
+                                {
+                                  "action": "decide",
+                                  "label": 0
+                                }
+                              ]
+                            ],
+                            "query": "101"
+                          }
+                        ]
+                      ],
+                      "query": "10000"
+                    }
+                  }
+                ],
+                "frontier_size": 4,
+                "min_abstention_at_zero_error": "0",
+                "min_expected_queries_no_abstain": "3/2"
+              }
+            },
+            "dp_state_bound": 1024,
+            "hypothesis_count": 8,
+            "minimax": {
+              "indistinguishable_pairs": [],
+              "minimax_depth": 2,
+              "optimal_first_query": "1000",
+              "unidentifiable_pair_count": 0
+            },
+            "optimality_gap": 0,
+            "optimality_scope": "exhaustive dynamic program over all hypothesis subsets and remaining budgets for finite deterministic blocked-trace observations",
+            "pattern": "all",
+            "query_count": 56,
+            "target_label": "variant"
+          }
+        },
+        "parity": {
+          "base": {
+            "budgets": {
+              "0": {
+                "budget": 0,
+                "frontier": [
+                  {
+                    "abstention_fraction": [
+                      1,
+                      1
+                    ],
+                    "abstention_probability": "1",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "0",
+                    "expected_queries_fraction": [
+                      0,
+                      1
+                    ],
+                    "policy": {
+                      "action": "abstain"
+                    }
+                  }
+                ],
+                "frontier_size": 1,
+                "min_abstention_at_zero_error": "1",
+                "min_expected_queries_no_abstain": null
+              },
+              "1": {
+                "budget": 1,
+                "frontier": [
+                  {
+                    "abstention_fraction": [
+                      1,
+                      1
+                    ],
+                    "abstention_probability": "1",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "0",
+                    "expected_queries_fraction": [
+                      0,
+                      1
+                    ],
+                    "policy": {
+                      "action": "abstain"
+                    }
+                  },
+                  {
+                    "abstention_fraction": [
+                      0,
+                      1
+                    ],
+                    "abstention_probability": "0",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "1",
+                    "expected_queries_fraction": [
+                      1,
+                      1
+                    ],
+                    "policy": {
+                      "action": "query",
+                      "branches": [
+                        [
+                          "001000",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "001001",
+                          {
+                            "action": "decide",
+                            "label": 2
+                          }
+                        ],
+                        [
+                          "001010",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "001011",
+                          {
+                            "action": "decide",
+                            "label": 3
+                          }
+                        ]
+                      ],
+                      "query": "01010"
+                    }
+                  }
+                ],
+                "frontier_size": 2,
+                "min_abstention_at_zero_error": "0",
+                "min_expected_queries_no_abstain": "1"
+              },
+              "2": {
+                "budget": 2,
+                "frontier": [
+                  {
+                    "abstention_fraction": [
+                      1,
+                      1
+                    ],
+                    "abstention_probability": "1",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "0",
+                    "expected_queries_fraction": [
+                      0,
+                      1
+                    ],
+                    "policy": {
+                      "action": "abstain"
+                    }
+                  },
+                  {
+                    "abstention_fraction": [
+                      0,
+                      1
+                    ],
+                    "abstention_probability": "0",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "1",
+                    "expected_queries_fraction": [
+                      1,
+                      1
+                    ],
+                    "policy": {
+                      "action": "query",
+                      "branches": [
+                        [
+                          "001000",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "001001",
+                          {
+                            "action": "decide",
+                            "label": 2
+                          }
+                        ],
+                        [
+                          "001010",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "001011",
+                          {
+                            "action": "decide",
+                            "label": 3
+                          }
+                        ]
+                      ],
+                      "query": "01010"
+                    }
+                  }
+                ],
+                "frontier_size": 2,
+                "min_abstention_at_zero_error": "0",
+                "min_expected_queries_no_abstain": "1"
+              },
+              "3": {
+                "budget": 3,
+                "frontier": [
+                  {
+                    "abstention_fraction": [
+                      1,
+                      1
+                    ],
+                    "abstention_probability": "1",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "0",
+                    "expected_queries_fraction": [
+                      0,
+                      1
+                    ],
+                    "policy": {
+                      "action": "abstain"
+                    }
+                  },
+                  {
+                    "abstention_fraction": [
+                      0,
+                      1
+                    ],
+                    "abstention_probability": "0",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "1",
+                    "expected_queries_fraction": [
+                      1,
+                      1
+                    ],
+                    "policy": {
+                      "action": "query",
+                      "branches": [
+                        [
+                          "001000",
+                          {
+                            "action": "decide",
+                            "label": 0
+                          }
+                        ],
+                        [
+                          "001001",
+                          {
+                            "action": "decide",
+                            "label": 2
+                          }
+                        ],
+                        [
+                          "001010",
+                          {
+                            "action": "decide",
+                            "label": 1
+                          }
+                        ],
+                        [
+                          "001011",
+                          {
+                            "action": "decide",
+                            "label": 3
+                          }
+                        ]
+                      ],
+                      "query": "01010"
+                    }
+                  }
+                ],
+                "frontier_size": 2,
+                "min_abstention_at_zero_error": "0",
+                "min_expected_queries_no_abstain": "1"
+              }
+            },
+            "dp_state_bound": 1024,
+            "hypothesis_count": 8,
+            "minimax": {
+              "indistinguishable_pairs": [
+                [
+                  "n10_v0",
+                  "n10_v1"
+                ],
+                [
+                  "n11_v0",
+                  "n11_v1"
+                ],
+                [
+                  "n12_v0",
+                  "n12_v1"
+                ],
+                [
+                  "n9_v0",
+                  "n9_v1"
+                ]
+              ],
+              "minimax_depth": 1,
+              "optimal_first_query": "01010",
+              "unidentifiable_pair_count": 4
+            },
+            "optimality_gap": 0,
+            "optimality_scope": "exhaustive dynamic program over all hypothesis subsets and remaining budgets for finite deterministic blocked-trace observations",
+            "pattern": "parity",
+            "query_count": 56,
+            "target_label": "base_index"
+          },
+          "variant": {
+            "budgets": {
+              "0": {
+                "budget": 0,
+                "frontier": [
+                  {
+                    "abstention_fraction": [
+                      1,
+                      1
+                    ],
+                    "abstention_probability": "1",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "0",
+                    "expected_queries_fraction": [
+                      0,
+                      1
+                    ],
+                    "policy": {
+                      "action": "abstain"
+                    }
+                  }
+                ],
+                "frontier_size": 1,
+                "min_abstention_at_zero_error": "1",
+                "min_expected_queries_no_abstain": null
+              },
+              "1": {
+                "budget": 1,
+                "frontier": [
+                  {
+                    "abstention_fraction": [
+                      1,
+                      1
+                    ],
+                    "abstention_probability": "1",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "0",
+                    "expected_queries_fraction": [
+                      0,
+                      1
+                    ],
+                    "policy": {
+                      "action": "abstain"
+                    }
+                  }
+                ],
+                "frontier_size": 1,
+                "min_abstention_at_zero_error": "1",
+                "min_expected_queries_no_abstain": null
+              },
+              "2": {
+                "budget": 2,
+                "frontier": [
+                  {
+                    "abstention_fraction": [
+                      1,
+                      1
+                    ],
+                    "abstention_probability": "1",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "0",
+                    "expected_queries_fraction": [
+                      0,
+                      1
+                    ],
+                    "policy": {
+                      "action": "abstain"
+                    }
+                  }
+                ],
+                "frontier_size": 1,
+                "min_abstention_at_zero_error": "1",
+                "min_expected_queries_no_abstain": null
+              },
+              "3": {
+                "budget": 3,
+                "frontier": [
+                  {
+                    "abstention_fraction": [
+                      1,
+                      1
+                    ],
+                    "abstention_probability": "1",
+                    "error_fraction": [
+                      0,
+                      1
+                    ],
+                    "error_probability": "0",
+                    "expected_queries": "0",
+                    "expected_queries_fraction": [
+                      0,
+                      1
+                    ],
+                    "policy": {
+                      "action": "abstain"
+                    }
+                  }
+                ],
+                "frontier_size": 1,
+                "min_abstention_at_zero_error": "1",
+                "min_expected_queries_no_abstain": null
+              }
+            },
+            "dp_state_bound": 1024,
+            "hypothesis_count": 8,
+            "minimax": {
+              "indistinguishable_pairs": [
+                [
+                  "n10_v0",
+                  "n10_v1"
+                ],
+                [
+                  "n11_v0",
+                  "n11_v1"
+                ],
+                [
+                  "n12_v0",
+                  "n12_v1"
+                ],
+                [
+                  "n9_v0",
+                  "n9_v1"
+                ]
+              ],
+              "minimax_depth": null,
+              "optimal_first_query": null,
+              "unidentifiable_pair_count": 4
+            },
+            "optimality_gap": 0,
+            "optimality_scope": "exhaustive dynamic program over all hypothesis subsets and remaining budgets for finite deterministic blocked-trace observations",
+            "pattern": "parity",
+            "query_count": 56,
+            "target_label": "variant"
+          }
+        }
+      },
+      "facts": {
+        "all_base_minimax_depth": 1,
+        "all_variant_budget2_min_abstention": "0",
+        "all_variant_minimax_depth": 2,
+        "noisy_all_budget2_frontier_size": 12,
+        "noisy_all_final_output_distinguishable_queries": 2,
+        "noisy_parity_budget2_frontier_size": 12,
+        "noisy_parity_final_output_distinguishable_queries": 0,
+        "noisy_parity_zero_distance": true,
+        "parity_base_minimax_depth": 1,
+        "parity_variant_budget2_min_abstention": "1",
+        "parity_variant_indistinguishable_pairs": [
+          [
+            "n10_v0",
+            "n10_v1"
+          ],
+          [
+            "n11_v0",
+            "n11_v1"
+          ],
+          [
+            "n12_v0",
+            "n12_v1"
+          ],
+          [
+            "n9_v0",
+            "n9_v1"
+          ]
+        ],
+        "parity_variant_minimax_depth": null,
+        "parity_variant_unidentifiable": true
+      },
+      "machine_ids": [
+        "n10_v0",
+        "n10_v1",
+        "n11_v0",
+        "n11_v1",
+        "n12_v0",
+        "n12_v1",
+        "n9_v0",
+        "n9_v1"
+      ],
+      "n_states": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "noisy_pair": {
+        "all": {
+          "budgets": {
+            "0": {
+              "budget": 0,
+              "frontier": [
+                {
+                  "abstention_fraction": [
+                    1,
+                    1
+                  ],
+                  "abstention_probability": "1",
+                  "error_fraction": [
+                    0,
+                    1
+                  ],
+                  "error_probability": "0",
+                  "expected_queries": "0",
+                  "expected_queries_fraction": [
+                    0,
+                    1
+                  ],
+                  "policy": {
+                    "action": "abstain"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    0,
+                    1
+                  ],
+                  "abstention_probability": "0",
+                  "error_fraction": [
+                    1,
+                    2
+                  ],
+                  "error_probability": "1/2",
+                  "expected_queries": "0",
+                  "expected_queries_fraction": [
+                    0,
+                    1
+                  ],
+                  "policy": {
+                    "action": "predict0"
+                  }
+                }
+              ],
+              "frontier_size": 2,
+              "min_error_no_abstain": "1/2"
+            },
+            "1": {
+              "budget": 1,
+              "frontier": [
+                {
+                  "abstention_fraction": [
+                    1,
+                    1
+                  ],
+                  "abstention_probability": "1",
+                  "error_fraction": [
+                    0,
+                    1
+                  ],
+                  "error_probability": "0",
+                  "expected_queries": "0",
+                  "expected_queries_fraction": [
+                    0,
+                    1
+                  ],
+                  "policy": {
+                    "action": "abstain"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    0,
+                    1
+                  ],
+                  "abstention_probability": "0",
+                  "error_fraction": [
+                    1,
+                    2
+                  ],
+                  "error_probability": "1/2",
+                  "expected_queries": "0",
+                  "expected_queries_fraction": [
+                    0,
+                    1
+                  ],
+                  "policy": {
+                    "action": "predict0"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    1,
+                    2
+                  ],
+                  "abstention_probability": "1/2",
+                  "error_fraction": [
+                    1,
+                    8
+                  ],
+                  "error_probability": "1/8",
+                  "expected_queries": "1",
+                  "expected_queries_fraction": [
+                    1,
+                    1
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "abstain"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "predict0"
+                        }
+                      ]
+                    ],
+                    "query": "1000"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    0,
+                    1
+                  ],
+                  "abstention_probability": "0",
+                  "error_fraction": [
+                    1,
+                    4
+                  ],
+                  "error_probability": "1/4",
+                  "expected_queries": "1",
+                  "expected_queries_fraction": [
+                    1,
+                    1
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "predict1"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "predict0"
+                        }
+                      ]
+                    ],
+                    "query": "1000"
+                  }
+                }
+              ],
+              "frontier_size": 4,
+              "min_error_no_abstain": "1/2"
+            },
+            "2": {
+              "budget": 2,
+              "frontier": [
+                {
+                  "abstention_fraction": [
+                    1,
+                    1
+                  ],
+                  "abstention_probability": "1",
+                  "error_fraction": [
+                    0,
+                    1
+                  ],
+                  "error_probability": "0",
+                  "expected_queries": "0",
+                  "expected_queries_fraction": [
+                    0,
+                    1
+                  ],
+                  "policy": {
+                    "action": "abstain"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    0,
+                    1
+                  ],
+                  "abstention_probability": "0",
+                  "error_fraction": [
+                    1,
+                    2
+                  ],
+                  "error_probability": "1/2",
+                  "expected_queries": "0",
+                  "expected_queries_fraction": [
+                    0,
+                    1
+                  ],
+                  "policy": {
+                    "action": "predict0"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    1,
+                    2
+                  ],
+                  "abstention_probability": "1/2",
+                  "error_fraction": [
+                    1,
+                    8
+                  ],
+                  "error_probability": "1/8",
+                  "expected_queries": "1",
+                  "expected_queries_fraction": [
+                    1,
+                    1
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "abstain"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "predict0"
+                        }
+                      ]
+                    ],
+                    "query": "1000"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    0,
+                    1
+                  ],
+                  "abstention_probability": "0",
+                  "error_fraction": [
+                    1,
+                    4
+                  ],
+                  "error_probability": "1/4",
+                  "expected_queries": "1",
+                  "expected_queries_fraction": [
+                    1,
+                    1
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "predict1"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "predict0"
+                        }
+                      ]
+                    ],
+                    "query": "1000"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    7,
+                    8
+                  ],
+                  "abstention_probability": "7/8",
+                  "error_fraction": [
+                    1,
+                    32
+                  ],
+                  "error_probability": "1/32",
+                  "expected_queries": "5/4",
+                  "expected_queries_fraction": [
+                    5,
+                    4
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "abstain"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "abstain"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "predict0"
+                              }
+                            ]
+                          ],
+                          "query": "1000"
+                        }
+                      ]
+                    ],
+                    "query": "000"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    3,
+                    4
+                  ],
+                  "abstention_probability": "3/4",
+                  "error_fraction": [
+                    1,
+                    16
+                  ],
+                  "error_probability": "1/16",
+                  "expected_queries": "5/4",
+                  "expected_queries_fraction": [
+                    5,
+                    4
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "abstain"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "predict1"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "predict0"
+                              }
+                            ]
+                          ],
+                          "query": "1000"
+                        }
+                      ]
+                    ],
+                    "query": "000"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    11,
+                    16
+                  ],
+                  "abstention_probability": "11/16",
+                  "error_fraction": [
+                    1,
+                    32
+                  ],
+                  "error_probability": "1/32",
+                  "expected_queries": "3/2",
+                  "expected_queries_fraction": [
+                    3,
+                    2
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "abstain"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "abstain"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "predict0"
+                              }
+                            ]
+                          ],
+                          "query": "1000"
+                        }
+                      ]
+                    ],
+                    "query": "1000"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    5,
+                    8
+                  ],
+                  "abstention_probability": "5/8",
+                  "error_fraction": [
+                    3,
+                    32
+                  ],
+                  "error_probability": "3/32",
+                  "expected_queries": "3/2",
+                  "expected_queries_fraction": [
+                    3,
+                    2
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "abstain"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "predict0"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "abstain"
+                              }
+                            ]
+                          ],
+                          "query": "000"
+                        }
+                      ]
+                    ],
+                    "query": "1000"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    3,
+                    16
+                  ],
+                  "abstention_probability": "3/16",
+                  "error_fraction": [
+                    5,
+                    32
+                  ],
+                  "error_probability": "5/32",
+                  "expected_queries": "3/2",
+                  "expected_queries_fraction": [
+                    3,
+                    2
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "predict1"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "abstain"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "predict0"
+                              }
+                            ]
+                          ],
+                          "query": "1000"
+                        }
+                      ]
+                    ],
+                    "query": "1000"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    1,
+                    8
+                  ],
+                  "abstention_probability": "1/8",
+                  "error_fraction": [
+                    7,
+                    32
+                  ],
+                  "error_probability": "7/32",
+                  "expected_queries": "3/2",
+                  "expected_queries_fraction": [
+                    3,
+                    2
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "predict1"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "predict0"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "abstain"
+                              }
+                            ]
+                          ],
+                          "query": "000"
+                        }
+                      ]
+                    ],
+                    "query": "1000"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    3,
+                    8
+                  ],
+                  "abstention_probability": "3/8",
+                  "error_fraction": [
+                    1,
+                    16
+                  ],
+                  "error_probability": "1/16",
+                  "expected_queries": "2",
+                  "expected_queries_fraction": [
+                    2,
+                    1
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "predict1"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "abstain"
+                              }
+                            ]
+                          ],
+                          "query": "1000"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "abstain"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "predict0"
+                              }
+                            ]
+                          ],
+                          "query": "1000"
+                        }
+                      ]
+                    ],
+                    "query": "1000"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    5,
+                    16
+                  ],
+                  "abstention_probability": "5/16",
+                  "error_fraction": [
+                    1,
+                    8
+                  ],
+                  "error_probability": "1/8",
+                  "expected_queries": "2",
+                  "expected_queries_fraction": [
+                    2,
+                    1
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "predict1"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "abstain"
+                              }
+                            ]
+                          ],
+                          "query": "1000"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "predict0"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "abstain"
+                              }
+                            ]
+                          ],
+                          "query": "000"
+                        }
+                      ]
+                    ],
+                    "query": "1000"
+                  }
+                }
+              ],
+              "frontier_size": 12,
+              "min_error_no_abstain": "1/2"
+            }
+          },
+          "channel": {
+            "eps": "1/4",
+            "scope": "noisy final output symbol per query: blocked trace ending B deterministic; otherwise binary symmetric channel eps=1/4 on final output bit; full trace not claimed"
+          },
+          "final_output_distinguishable_queries": 2,
+          "first_final_output_distinguishing_query": "1000",
+          "full_trace_distinguishable_queries": 4,
+          "hypothesis_count": 2,
+          "optimality_gap": 0,
+          "optimality_scope": "exhaustive Pareto dynamic program over rational posterior likelihood states and remaining budgets for the declared binary pair and noisy final-output channel",
+          "pair": [
+            "n12_v0",
+            "n12_v1"
+          ],
+          "pattern": "all",
+          "query_count": 56,
+          "zero_distance_pair_unresolvable_by_any_finite_budget": false
+        },
+        "parity": {
+          "budgets": {
+            "0": {
+              "budget": 0,
+              "frontier": [
+                {
+                  "abstention_fraction": [
+                    1,
+                    1
+                  ],
+                  "abstention_probability": "1",
+                  "error_fraction": [
+                    0,
+                    1
+                  ],
+                  "error_probability": "0",
+                  "expected_queries": "0",
+                  "expected_queries_fraction": [
+                    0,
+                    1
+                  ],
+                  "policy": {
+                    "action": "abstain"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    0,
+                    1
+                  ],
+                  "abstention_probability": "0",
+                  "error_fraction": [
+                    1,
+                    2
+                  ],
+                  "error_probability": "1/2",
+                  "expected_queries": "0",
+                  "expected_queries_fraction": [
+                    0,
+                    1
+                  ],
+                  "policy": {
+                    "action": "predict0"
+                  }
+                }
+              ],
+              "frontier_size": 2,
+              "min_error_no_abstain": "1/2"
+            },
+            "1": {
+              "budget": 1,
+              "frontier": [
+                {
+                  "abstention_fraction": [
+                    1,
+                    1
+                  ],
+                  "abstention_probability": "1",
+                  "error_fraction": [
+                    0,
+                    1
+                  ],
+                  "error_probability": "0",
+                  "expected_queries": "0",
+                  "expected_queries_fraction": [
+                    0,
+                    1
+                  ],
+                  "policy": {
+                    "action": "abstain"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    0,
+                    1
+                  ],
+                  "abstention_probability": "0",
+                  "error_fraction": [
+                    1,
+                    2
+                  ],
+                  "error_probability": "1/2",
+                  "expected_queries": "0",
+                  "expected_queries_fraction": [
+                    0,
+                    1
+                  ],
+                  "policy": {
+                    "action": "predict0"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    3,
+                    4
+                  ],
+                  "abstention_probability": "3/4",
+                  "error_fraction": [
+                    1,
+                    8
+                  ],
+                  "error_probability": "1/8",
+                  "expected_queries": "1",
+                  "expected_queries_fraction": [
+                    1,
+                    1
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "abstain"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "predict0"
+                        }
+                      ]
+                    ],
+                    "query": "010"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    1,
+                    4
+                  ],
+                  "abstention_probability": "1/4",
+                  "error_fraction": [
+                    3,
+                    8
+                  ],
+                  "error_probability": "3/8",
+                  "expected_queries": "1",
+                  "expected_queries_fraction": [
+                    1,
+                    1
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "predict0"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "abstain"
+                        }
+                      ]
+                    ],
+                    "query": "010"
+                  }
+                }
+              ],
+              "frontier_size": 4,
+              "min_error_no_abstain": "1/2"
+            },
+            "2": {
+              "budget": 2,
+              "frontier": [
+                {
+                  "abstention_fraction": [
+                    1,
+                    1
+                  ],
+                  "abstention_probability": "1",
+                  "error_fraction": [
+                    0,
+                    1
+                  ],
+                  "error_probability": "0",
+                  "expected_queries": "0",
+                  "expected_queries_fraction": [
+                    0,
+                    1
+                  ],
+                  "policy": {
+                    "action": "abstain"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    0,
+                    1
+                  ],
+                  "abstention_probability": "0",
+                  "error_fraction": [
+                    1,
+                    2
+                  ],
+                  "error_probability": "1/2",
+                  "expected_queries": "0",
+                  "expected_queries_fraction": [
+                    0,
+                    1
+                  ],
+                  "policy": {
+                    "action": "predict0"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    3,
+                    4
+                  ],
+                  "abstention_probability": "3/4",
+                  "error_fraction": [
+                    1,
+                    8
+                  ],
+                  "error_probability": "1/8",
+                  "expected_queries": "1",
+                  "expected_queries_fraction": [
+                    1,
+                    1
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "abstain"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "predict0"
+                        }
+                      ]
+                    ],
+                    "query": "010"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    1,
+                    4
+                  ],
+                  "abstention_probability": "1/4",
+                  "error_fraction": [
+                    3,
+                    8
+                  ],
+                  "error_probability": "3/8",
+                  "expected_queries": "1",
+                  "expected_queries_fraction": [
+                    1,
+                    1
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "predict0"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "abstain"
+                        }
+                      ]
+                    ],
+                    "query": "010"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    15,
+                    16
+                  ],
+                  "abstention_probability": "15/16",
+                  "error_fraction": [
+                    1,
+                    32
+                  ],
+                  "error_probability": "1/32",
+                  "expected_queries": "5/4",
+                  "expected_queries_fraction": [
+                    5,
+                    4
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "abstain"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "abstain"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "predict0"
+                              }
+                            ]
+                          ],
+                          "query": "010"
+                        }
+                      ]
+                    ],
+                    "query": "010"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    13,
+                    16
+                  ],
+                  "abstention_probability": "13/16",
+                  "error_fraction": [
+                    3,
+                    32
+                  ],
+                  "error_probability": "3/32",
+                  "expected_queries": "5/4",
+                  "expected_queries_fraction": [
+                    5,
+                    4
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "abstain"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "predict0"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "abstain"
+                              }
+                            ]
+                          ],
+                          "query": "010"
+                        }
+                      ]
+                    ],
+                    "query": "010"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    3,
+                    16
+                  ],
+                  "abstention_probability": "3/16",
+                  "error_fraction": [
+                    13,
+                    32
+                  ],
+                  "error_probability": "13/32",
+                  "expected_queries": "5/4",
+                  "expected_queries_fraction": [
+                    5,
+                    4
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "predict0"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "abstain"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "predict0"
+                              }
+                            ]
+                          ],
+                          "query": "010"
+                        }
+                      ]
+                    ],
+                    "query": "010"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    1,
+                    16
+                  ],
+                  "abstention_probability": "1/16",
+                  "error_fraction": [
+                    15,
+                    32
+                  ],
+                  "error_probability": "15/32",
+                  "expected_queries": "5/4",
+                  "expected_queries_fraction": [
+                    5,
+                    4
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "predict0"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "predict0"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "abstain"
+                              }
+                            ]
+                          ],
+                          "query": "010"
+                        }
+                      ]
+                    ],
+                    "query": "010"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    9,
+                    16
+                  ],
+                  "abstention_probability": "9/16",
+                  "error_fraction": [
+                    7,
+                    32
+                  ],
+                  "error_probability": "7/32",
+                  "expected_queries": "7/4",
+                  "expected_queries_fraction": [
+                    7,
+                    4
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "abstain"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "predict0"
+                              }
+                            ]
+                          ],
+                          "query": "010"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "predict0"
+                        }
+                      ]
+                    ],
+                    "query": "010"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    7,
+                    16
+                  ],
+                  "abstention_probability": "7/16",
+                  "error_fraction": [
+                    9,
+                    32
+                  ],
+                  "error_probability": "9/32",
+                  "expected_queries": "7/4",
+                  "expected_queries_fraction": [
+                    7,
+                    4
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "predict0"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "abstain"
+                              }
+                            ]
+                          ],
+                          "query": "010"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "abstain"
+                        }
+                      ]
+                    ],
+                    "query": "010"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    5,
+                    8
+                  ],
+                  "abstention_probability": "5/8",
+                  "error_fraction": [
+                    3,
+                    16
+                  ],
+                  "error_probability": "3/16",
+                  "expected_queries": "2",
+                  "expected_queries_fraction": [
+                    2,
+                    1
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "abstain"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "predict0"
+                              }
+                            ]
+                          ],
+                          "query": "010"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "predict0"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "abstain"
+                              }
+                            ]
+                          ],
+                          "query": "010"
+                        }
+                      ]
+                    ],
+                    "query": "010"
+                  }
+                },
+                {
+                  "abstention_fraction": [
+                    3,
+                    8
+                  ],
+                  "abstention_probability": "3/8",
+                  "error_fraction": [
+                    5,
+                    16
+                  ],
+                  "error_probability": "5/16",
+                  "expected_queries": "2",
+                  "expected_queries_fraction": [
+                    2,
+                    1
+                  ],
+                  "policy": {
+                    "action": "query",
+                    "branches": [
+                      [
+                        "0",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "predict0"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "abstain"
+                              }
+                            ]
+                          ],
+                          "query": "010"
+                        }
+                      ],
+                      [
+                        "1",
+                        {
+                          "action": "query",
+                          "branches": [
+                            [
+                              "0",
+                              {
+                                "action": "abstain"
+                              }
+                            ],
+                            [
+                              "1",
+                              {
+                                "action": "predict0"
+                              }
+                            ]
+                          ],
+                          "query": "010"
+                        }
+                      ]
+                    ],
+                    "query": "010"
+                  }
+                }
+              ],
+              "frontier_size": 12,
+              "min_error_no_abstain": "1/2"
+            }
+          },
+          "channel": {
+            "eps": "1/4",
+            "scope": "noisy final output symbol per query: blocked trace ending B deterministic; otherwise binary symmetric channel eps=1/4 on final output bit; full trace not claimed"
+          },
+          "final_output_distinguishable_queries": 0,
+          "first_final_output_distinguishing_query": null,
+          "full_trace_distinguishable_queries": 0,
+          "hypothesis_count": 2,
+          "optimality_gap": 0,
+          "optimality_scope": "exhaustive Pareto dynamic program over rational posterior likelihood states and remaining budgets for the declared binary pair and noisy final-output channel",
+          "pair": [
+            "n12_v0",
+            "n12_v1"
+          ],
+          "pattern": "parity",
+          "query_count": 56,
+          "zero_distance_pair_unresolvable_by_any_finite_budget": true
+        }
+      },
+      "overall_optimality_gap": 0,
+      "raw_sha256": "bc9ba2a3bbabba5e85f1c2268157d655a48b3c7af4cf0f045720834e547db51a",
+      "scope": "finite candidate set of 8 explicit machines n=9..12 (two variants each); 56 length-3/4/5 words; blocked-aware state-dependent partial control all/parity; deterministic blocked-trace exact DP and noisy final-output BSC pair exact Pareto DP; bounded finite-problem optimality gap 0"
     },
     "library": {
       "class_order": [
@@ -76628,85 +79840,20 @@
           "status": "theorem"
         },
         {
+          "bounded_verified_k": [
+            2,
+            3,
+            4,
+            5
+          ],
           "category": "rule_library",
-          "distinct_profiles_by_rule": {
-            "0": [
-              [
-                0,
-                0,
-                0,
-                0,
-                0,
-                1
-              ]
-            ],
-            "1": [
-              [
-                0,
-                0,
-                0,
-                0,
-                0,
-                1
-              ]
-            ],
-            "2": [
-              [
-                1,
-                1,
-                0,
-                0,
-                0,
-                1
-              ]
-            ],
-            "6": [
-              [
-                0,
-                0,
-                0,
-                0,
-                0,
-                1
-              ],
-              [
-                0,
-                1,
-                0,
-                0,
-                0,
-                1
-              ],
-              [
-                0,
-                1,
-                0,
-                0,
-                1,
-                1
-              ]
-            ],
-            "7": [
-              [
-                0,
-                0,
-                0,
-                0,
-                0,
-                1
-              ],
-              [
-                0,
-                1,
-                0,
-                0,
-                0,
-                1
-              ]
-            ]
-          },
+          "general_k_status": "open",
           "id": "singleton_constant_general_k",
-          "minimal_failing_witness": null,
+          "minimal_failing_witness": {
+            "mask": 4,
+            "reason": "not a constant singleton; witness for predicate false, not a restoration counterexample",
+            "rule": 2
+          },
           "minimal_satisfying_witness": {
             "mask": 1,
             "profile": {
@@ -76719,14 +79866,25 @@
             },
             "rule": 0
           },
-          "scope": "all k>=2 ring/complete topologies, depths 1,2; verified exactly for k=2..5 and formalized parametrically in Lean",
-          "statement": "A singleton library containing const0 or const1 has a topology-,k- and depth-independent property profile (role_replaceability true, other five false) and therefore restores monotonicity for every k>=2.",
-          "status": "theorem"
+          "scope": "bounded exact verification k=2..5 ring/complete depths 1,2 only; general k>=6 remains an open question (no Lean general-k theorem claimed)",
+          "statement": "Bounded k=2..5 observation: singleton const0 and const1 have k/topology/depth-uniform profiles [false,false,false,false,false,true]; restoration for all k>=6 is open.",
+          "status": "open"
         },
         {
+          "bounded_verified_k": [
+            2,
+            3,
+            4,
+            5
+          ],
           "category": "rule_library",
+          "general_k_status": "open",
           "id": "singleton_identity_general_k",
-          "minimal_failing_witness": null,
+          "minimal_failing_witness": {
+            "mask": 1,
+            "reason": "not an identity singleton; witness for predicate false, not a restoration counterexample",
+            "rule": 0
+          },
           "minimal_satisfying_witness": {
             "mask": 4,
             "profile": {
@@ -76739,9 +79897,9 @@
             },
             "rule": 2
           },
-          "scope": "all k>=2 ring/complete topologies, depths 1,2; verified k=2..5 and formalized parametrically in Lean",
-          "statement": "A singleton library containing the self rule has a k-,topology- and depth-independent profile and restores monotonicity for every k>=2.",
-          "status": "theorem"
+          "scope": "bounded exact verification k=2..5 ring/complete depths 1,2 only; general k>=6 remains an open question (no Lean general-k theorem claimed)",
+          "statement": "Bounded k=2..5 observation: singleton self has k/topology/depth-uniform profile [true,true,false,false,false,true]; restoration for all k>=6 is open.",
+          "status": "open"
         },
         {
           "category": "rule_library",
@@ -76816,10 +79974,19 @@
           "status": "counterexample"
         },
         {
+          "bounded_verified_k": [
+            2,
+            3,
+            4,
+            5
+          ],
           "category": "rule_library",
           "general_k_status": "open",
           "id": "singleton_self_or_parity_general_k",
-          "minimal_failing_witness": null,
+          "minimal_failing_witness": {
+            "open_range": "k>=6",
+            "status": "no_failing_witness_in_bounded_k2_to_5"
+          },
           "minimal_satisfying_witness": {
             "k_rows": [
               {
@@ -77034,10 +80201,9 @@
             "mask": 128,
             "rule": 7
           },
-          "qualifies_open_scope": "if theorem at k<=5 only, general k>5 remains an open question",
-          "scope": "verified k=2..5; general k>5 open",
-          "statement": "The monotone rule self_or_parity restores all six for k=2..5; its general-k>5 behavior remains open.",
-          "status": "theorem"
+          "scope": "bounded exact verification k=2..5 only; general k>=6 remains an open question",
+          "statement": "The monotone rule self_or_parity restores all six for k=2..5; its general k>=6 behavior remains open.",
+          "status": "open"
         }
       ],
       "failure_certificates": [
@@ -353443,7 +356609,7 @@
   },
   "lab": "sustained_organization_stage6",
   "ok": true,
-  "scope": "Stage-6 algebraic characterizations: exact 256-mask restoration classification and general-k singleton theorems; exact support vs probability for 50,625 four-state kernels and exact rational n-step hitting thresholds; full nonempty-subset async schedules (k=2..4 ring/complete), fairness and schedule closure; adaptive6 state-dependent partial-control lab with n=9..12 hidden classes, exact decision-tree frontiers vs sequential threshold and partial-control hide/reveal certificates; canonicalized Stage-5 async restriction labels; no physics/agency claims",
+  "scope": "Stage-6 algebraic characterizations: exact 256-mask restoration classification, bounded general-k singleton checks (self_and_parity k=5 counterexample; self_or_parity/constant/identity k>=6 open); exact support vs probability for 50,625 four-state kernels and exact rational n-step hitting thresholds; full nonempty-subset async schedules (k=2..4 ring/complete), fairness and schedule closure; adaptive6 state-dependent partial-control lab with n=9..12 hidden classes, exact decision-tree frontiers vs sequential threshold, large-class n=9..12 deterministic/noisy strategy optimization under state-dependent partial control, partial-control hide/reveal certificates; canonicalized Stage-5 async restriction labels; no physics/agency claims",
   "stage": 6,
   "summary": {
     "adaptive_adversarial_cases": 22,
@@ -353573,15 +356739,15 @@
     "async_schedule_systems": 130432,
     "condition_category_counts": {
       "adaptive_lab": 1,
-      "adaptive_strategy": 4,
-      "async_schedule": 6,
+      "adaptive_strategy": 6,
+      "async_schedule": 7,
       "async_schedule_restriction": 6,
-      "partial_control": 3,
+      "partial_control": 4,
       "rule_library": 8,
       "stochastic_kernel": 2,
       "stochastic_quantitative": 2
     },
-    "condition_count": 32,
+    "condition_count": 36,
     "condition_ids": [
       "singleton_monotone_generator_characterization",
       "monotone_local_rules_sufficient",
@@ -353607,6 +356773,7 @@
       "async6_ring_only",
       "async6_ring_k4_single_only",
       "stage5_async_restriction_status_canonicalization",
+      "schedule_site_fairness_characterization",
       "adaptive_decision_tree_beats_sequential_threshold",
       "optimal_decision_tree_frontier_exact",
       "bayes_lower_bound_equal_prior_factor",
@@ -353614,12 +356781,15 @@
       "partial_control_hides_distinction_under_parity",
       "partial_control_reveals_distinction_under_all_actions",
       "partial_control_interventions_separate_hidden_state",
-      "stage6_adaptive_lab_zero_in_class_wrong"
+      "stage6_adaptive_lab_zero_in_class_wrong",
+      "large_class_deterministic_optimal_strategies",
+      "large_class_partial_control_hides_variant",
+      "large_class_noisy_pair_tradeoff"
     ],
     "condition_status_counts": {
-      "counterexample": 16,
-      "open": 1,
-      "theorem": 15
+      "counterexample": 17,
+      "open": 3,
+      "theorem": 16
     },
     "full_enumeration_class_count": 12,
     "full_enumeration_encoding_invariant": true,
@@ -353669,6 +356839,46 @@
       "1"
     ],
     "interventional_policy_count": 1,
+    "large_strategy_facts": {
+      "all_base_minimax_depth": 1,
+      "all_variant_budget2_min_abstention": "0",
+      "all_variant_minimax_depth": 2,
+      "noisy_all_budget2_frontier_size": 12,
+      "noisy_all_final_output_distinguishable_queries": 2,
+      "noisy_parity_budget2_frontier_size": 12,
+      "noisy_parity_final_output_distinguishable_queries": 0,
+      "noisy_parity_zero_distance": true,
+      "parity_base_minimax_depth": 1,
+      "parity_variant_budget2_min_abstention": "1",
+      "parity_variant_indistinguishable_pairs": [
+        [
+          "n10_v0",
+          "n10_v1"
+        ],
+        [
+          "n11_v0",
+          "n11_v1"
+        ],
+        [
+          "n12_v0",
+          "n12_v1"
+        ],
+        [
+          "n9_v0",
+          "n9_v1"
+        ]
+      ],
+      "parity_variant_minimax_depth": null,
+      "parity_variant_unidentifiable": true
+    },
+    "large_strategy_machine_count": 8,
+    "large_strategy_n_states": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "large_strategy_overall_optimality_gap": 0,
     "library_count": 256,
     "library_failure_certificates": 250,
     "library_failure_certificates_sha256": "d5ace41c51b09d364a08821a06e4ffd427194c324c79cde7266db717c0aa727c",
@@ -353700,6 +356910,7 @@
       128
     ],
     "round_robin_fairness_separation_present": true,
+    "schedule_site_fairness_round_robin_all_k": true,
     "selected_adaptive5_compatible_counts": {
       "s4_n7_multiple_reachable": 8,
       "s4out_02_n5": 24
@@ -353752,7 +356963,7 @@
     "strategy_optimality_gap": 0
   },
   "visual_metadata": {
-    "stage6_svg_count": 3,
+    "stage6_svg_count": 4,
     "stage6_svgs": {
       "adaptive6_decision_tradeoffs.svg": {
         "bytes": 2594,
@@ -353787,7 +356998,7 @@
       "algebraic_masks_support.svg": {
         "bytes": 2466,
         "metadata": {
-          "condition_count": 32,
+          "condition_count": 36,
           "failure_certificates": 250,
           "figure": "algebraic_masks_support",
           "hitting_exact_value_count": 303750,
@@ -353820,7 +357031,7 @@
             "static_viable": 6525
           }
         },
-        "sha256": "2398f5ceafcb82d54a2f0c50419d6ae19d66b3a92e7c10690230b60f69493a0e",
+        "sha256": "7189a90758f7e20fca79c83f4e4998cf3ec1b65490e9be100f6764665b2223ae",
         "viewBox": [
           950,
           600
@@ -353853,7 +357064,35 @@
           "schedule_upward_closed": true,
           "stage": 6
         },
-        "sha256": "810942117872ea566e5ce035d95a8d0767bbf18efd72c40de3fa3c47e11d6f8e",
+        "sha256": "71260b90eec5f9e1099166240ce857c0c2a9eaa69fb7cc600268983f5a841d16",
+        "viewBox": [
+          950,
+          600
+        ]
+      },
+      "large_class_strategy_frontiers.svg": {
+        "bytes": 1853,
+        "metadata": {
+          "all_base_minimax_depth": 1,
+          "all_variant_minimax_depth": 2,
+          "figure": "large_class_strategy_frontiers",
+          "machines": 8,
+          "n_states": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "noisy_all_budget2_frontier_size": 12,
+          "noisy_parity_budget2_frontier_size": 12,
+          "noisy_parity_zero_distance": true,
+          "overall_optimality_gap": 0,
+          "parity_base_minimax_depth": 1,
+          "parity_variant_minimax_depth": null,
+          "parity_variant_unidentifiable": true,
+          "stage": 6
+        },
+        "sha256": "f4848af7f097815ca1a6bba9090d7a45d53fb6fdced24006c02511ea98d43364",
         "viewBox": [
           950,
           600

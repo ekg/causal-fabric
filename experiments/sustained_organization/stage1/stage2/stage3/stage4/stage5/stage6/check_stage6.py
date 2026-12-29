@@ -6,7 +6,7 @@ LANE=ROOT/'experiments/sustained_organization/stage1/stage2/stage3/stage4/stage5
 NOTES=ROOT/'notes/sustained_organization/stage1/stage2/stage3/stage4/stage5/stage6'
 LEAN=LANE/'Stage6AlgebraicGeneral.lean'
 ALLOWED=('experiments/sustained_organization/','notes/sustained_organization/','NECESSARY_ORGANIZATION_PROGRAM_II.md','manuscript_sustained_organization.md','.pi/dialectic/runs/d-20261229T130319-f74ba1fa/discoveries/stage-6.md')
-THM=['stage6_library_mask_classification','stage6_library_witness_table','stage6_kernel_relation_enumeration','stage6_support_profile_weight_invariance','stage6_role_probability_separation','stage6_schedule_support_upward_closed','stage6_single_site_nonclosure_witness','stage6_hitting_recurrence_step','stage6_hitting_support_plus_probability_witness','stage6_bayes_equal_prior_budget_bound','stage6_async_relation_characterization','stage6_selected_adaptive5_runs']
+THM=['stage6_library_mask_classification','stage6_library_witness_table','stage6_kernel_relation_enumeration','stage6_support_profile_weight_invariance','stage6_role_probability_separation','stage6_schedule_support_upward_closed','stage6_site_fairness_characterization','stage6_round_robin_site_fair','stage6_single_site_nonclosure_witness','stage6_hitting_recurrence_step','stage6_hitting_support_plus_probability_witness','stage6_bayes_equal_prior_budget_bound','stage6_async_relation_characterization','stage6_selected_adaptive5_runs']
 PROPS=['distinction_closed','static_viable','periodic_viable','repairable','generative','role_replaceability']
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def check():
@@ -24,9 +24,9 @@ def check():
     if res.get('ok') is not True or res.get('stage')!=6 or res.get('baseline')!=BASE: errs.append('header')
     s2={
       'library_count':256,'restoring_all_masks':[0,1,2,4,64,128],'nonempty_restoring_masks':[1,2,4,64,128],
-      'library_failure_certificates':250,'condition_count':32,
-      'condition_status_counts':{'counterexample':16,'open':1,'theorem':15},
-      'condition_category_counts':{'adaptive_lab':1,'adaptive_strategy':4,'async_schedule':6,'async_schedule_restriction':6,'partial_control':3,'rule_library':8,'stochastic_kernel':2,'stochastic_quantitative':2},
+      'library_failure_certificates':250,'condition_count':36,
+      'condition_status_counts':{'counterexample':17,'open':3,'theorem':16},
+      'condition_category_counts':{'adaptive_lab':1,'adaptive_strategy':6,'async_schedule':7,'async_schedule_restriction':6,'partial_control':4,'rule_library':8,'stochastic_kernel':2,'stochastic_quantitative':2},
       'stochastic_total_kernels':50625,'stochastic_support_invariance_failures':0,'stochastic_role_sensitivity_count':636,
       'hitting_n_values':[1,2,3],'hitting_thresholds':['1/4','1/2','3/4','1'],
       'hitting_exact_value_count':303750,'hitting_mass_conservation_all':True,
@@ -49,7 +49,10 @@ def check():
       'partial_control_hides_distinction':True,'partial_control_full_control_reveals':True,
       'partial_control_intervention_reset_reaches':True,'partial_control_intervention_redirect_reaches':True,
       'multi_edge_certificate_exercises_two':True,'multi_edge_baseline_reachable_states':[0,1,2],
-      'selected_adaptive5_run_count':2,'selected_adaptive5_compatible_counts':{'s4_n7_multiple_reachable':8,'s4out_02_n5':24}
+      'selected_adaptive5_run_count':2,'selected_adaptive5_compatible_counts':{'s4_n7_multiple_reachable':8,'s4out_02_n5':24},
+      'large_strategy_machine_count':8,'large_strategy_n_states':[9,10,11,12],'large_strategy_overall_optimality_gap':0,
+      'large_strategy_facts':{'all_base_minimax_depth':1,'parity_base_minimax_depth':1,'all_variant_minimax_depth':2,'parity_variant_minimax_depth':None,'parity_variant_indistinguishable_pairs':[['n10_v0','n10_v1'],['n11_v0','n11_v1'],['n12_v0','n12_v1'],['n9_v0','n9_v1']],'parity_variant_unidentifiable':True,'all_variant_budget2_min_abstention':'0','parity_variant_budget2_min_abstention':'1','noisy_all_budget2_frontier_size':12,'noisy_parity_budget2_frontier_size':12,'noisy_parity_zero_distance':True,'noisy_all_final_output_distinguishable_queries':2,'noisy_parity_final_output_distinguishable_queries':0},
+      'schedule_site_fairness_round_robin_all_k':True
     }
     for k,v in s2.items():
         if s.get(k)!=v: errs.append('summary:'+k)
@@ -69,14 +72,15 @@ def check():
     try:
         v0=NOTES/'visualizations'
         meta=[]
-        for fn in ['algebraic_masks_support.svg','async_full_schedules_fairness.svg','adaptive6_decision_tradeoffs.svg']:
+        for fn in ['algebraic_masks_support.svg','async_full_schedules_fairness.svg','adaptive6_decision_tradeoffs.svg','large_class_strategy_frontiers.svg']:
             t=(v0/fn).read_text(); meta.append(json.loads(re.search(r'<metadata>(.*?)</metadata>',t).group(1)))
-        m0,m1,m2=meta
-        if m0.get('condition_count')!=32 or m0.get('restoring_all_masks')!=[0,1,2,4,64,128] or m0.get('failure_certificates')!=250 or m0.get('stochastic_total')!=50625 or m0.get('role_sensitivity_count')!=636 or m0.get('hitting_exact_value_count')!=303750: errs.append('visual_meta_masks')
+        m0,m1,m2,m3=meta
+        if m0.get('condition_count')!=36 or m0.get('restoring_all_masks')!=[0,1,2,4,64,128] or m0.get('failure_certificates')!=250 or m0.get('stochastic_total')!=50625 or m0.get('role_sensitivity_count')!=636 or m0.get('hitting_exact_value_count')!=303750: errs.append('visual_meta_masks')
         if m1.get('async_systems')!=130432 or m1.get('async_point_count')!=18 or m1.get('async_restriction_count')!=6 or m1.get('round_robin_separation') is not True or m1.get('schedule_upward_closed') is not True or m1.get('canonical_status_counts')!={p:5 for p in PROPS}: errs.append('visual_meta_async')
         if m2.get('cases')!=40 or m2.get('policies')!=5 or m2.get('max_n_states')!=12 or m2.get('zero_in_class_wrong_all') is not True or m2.get('frontier_sizes')!={'1':6,'2':47} or m2.get('bayes_min_budget')!=19 or m2.get('partial_control_hides') is not True or m2.get('partial_control_reveals') is not True: errs.append('visual_meta_adaptive')
+        if m3.get('machines')!=8 or m3.get('n_states')!=[9,10,11,12] or m3.get('all_variant_minimax_depth')!=2 or m3.get('parity_variant_minimax_depth') is not None or m3.get('parity_variant_unidentifiable') is not True or m3.get('noisy_all_budget2_frontier_size')!=12 or m3.get('noisy_parity_zero_distance') is not True or m3.get('overall_optimality_gap')!=0: errs.append('visual_meta_large')
     except Exception as e: errs.append('visual_meta_read')
-    if len(list((NOTES/'visualizations').glob('*.svg')))<3: errs.append('visualizations')
+    if len(list((NOTES/'visualizations').glob('*.svg')))<4: errs.append('visualizations')
     # verifier + tamper
     try:
         sys.path.insert(0,str(ROOT))
@@ -117,7 +121,7 @@ def check():
     if rb.returncode!=0: errs.append('stage5_checker')
     # claims/docs
     rows=list(csv.DictReader((NOTES/'claims.tsv').open(),delimiter='\t'))
-    if len(rows)!=16 or [r['id'] for r in rows]!=[f'ORG6-{i:02d}' for i in range(1,17)]: errs.append('claims_meta')
+    if len(rows)!=18 or [r['id'] for r in rows]!=[f'ORG6-{i:02d}' for i in range(1,19)]: errs.append('claims_meta')
     if any(r.get('stage')!='6' for r in rows): errs.append('claims_stage')
     req=[f'{NOTES}/ASSUMPTIONS.md',f'{NOTES}/report.md',f'{NOTES}/STATUS.md',f'{NOTES}/theorem_map.tsv',f'{NOTES}/discoveries.md',
          f'{NOTES}/approaches/algebraic_general_and_adaptive6.md',f'{NOTES}/audit/adversarial_review.md',f'{NOTES}/prior_art/stage6_source_verification.md',
@@ -158,7 +162,7 @@ def check():
         if not any(p.startswith(a) or p==a for a in ALLOWED): errs.append('disallowed_path:'+p)
     root_claims=subprocess.run(['git','show',BASE+':claims.tsv'],cwd=str(ROOT),capture_output=True).stdout
     if root_claims!=(ROOT/'claims.tsv').read_bytes(): errs.append('root_claims_changed')
-    det.update({'worlds':18688,'conditions':32,'restoring_masks':6,'stochastic_kernels':50625,'hitting_values':303750,
+    det.update({'worlds':18688,'conditions':36,'restoring_masks':6,'stochastic_kernels':50625,'hitting_values':303750,
       'async_systems':130432,'async_points':18,'async_relations':50625,'adaptive_cases':40,'max_n':12,'structural_classes':4,
       'claims':len(rows),'lean_theorems':len(THM)})
     return {'overall':'PASS' if not errs else 'FAIL','errors':errs,'details':det}

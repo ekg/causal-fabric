@@ -1,13 +1,20 @@
 name	file	statement_role	axioms
-stage6_library_mask_classification	Stage6AlgebraicGeneral.lean	All 256 library masks: no failure pair iff mask in [0,1,2,4,64,128]; backed by concrete failure witness certificates and singleton restoring checks	propext, Classical.choice, Quot.sound
-stage6_library_witness_table	Stage6AlgebraicGeneral.lean	All 250 concrete non-restoring failure certificates evaluate valid from raw local-map semantics	propext, Classical.choice
-stage6_kernel_relation_enumeration	Stage6AlgebraicGeneral.lean	Bit-parallel exhaustive enumeration of all 50,625 four-state kernels and relations gives expected six-count tuples	propext, Classical.choice
-stage6_support_profile_weight_invariance	Stage6AlgebraicGeneral.lean	Positive-weight kernels with identical support have identical five support-based property profile	propext, Classical.choice, Quot.sound
-stage6_role_probability_separation	Stage6AlgebraicGeneral.lean	Same support uniform vs weighted kernels: uniform role true, weighted role false with exact rational matrices	propext, Classical.choice
-stage6_schedule_support_upward_closed	Stage6AlgebraicGeneral.lean	Arbitrary site sets: nonempty S subset T implies nonempty T (upward closure)	none
-stage6_single_site_nonclosure_witness	Stage6AlgebraicGeneral.lean	Concrete nonempty S={0} subset T={0,1}: S single-site, T not single-site	propext, Classical.choice, Quot.sound
-stage6_hitting_recurrence_step	Stage6AlgebraicGeneral.lean	Exact absorbing-chain hitting recurrence step for Rat-valued kernel and target set	propext, Classical.choice, Quot.sound
-stage6_hitting_support_plus_probability_witness	Stage6AlgebraicGeneral.lean	Same support row weights 1,1 vs 1,2 give 1-step hitting 1/2 vs 1/3; threshold 1/2 separates	none
-stage6_bayes_equal_prior_budget_bound	Stage6AlgebraicGeneral.lean	Exact equal-prior BSC(1/4) Nat cross-multiplied Bayes bound: >1/100 at budget18 and <=1/100 at budget19	none
-stage6_async_relation_characterization	Stage6AlgebraicGeneral.lean	Transition-relation profile is determined by relation rows; equal relations yield equal six-property profile	propext, Classical.choice
-stage6_selected_adaptive5_runs	Stage6AlgebraicGeneral.lean	Machine-checked enumeration of n<=3 models for two selected Stage-5 passive runs: compatible models 8/24, cell status counts 6/10 and 1/15	propext, Classical.choice
+stage6_library_mask_classification	Stage6AlgebraicGeneral.lean	All 256 masks: no failure pair iff mask in [0,1,2,4,64,128]; backed by concrete 250 certs + restoring checks	propext, Classical.choice, Quot.sound
+stage6_library_witness_table	Stage6AlgebraicGeneral.lean	All 250 concrete non-restoring failure certificates valid from raw local-map semantics	propext, Classical.choice
+stage6_kernel_relation_enumeration	Stage6AlgebraicGeneral.lean	Bit-parallel exhaustive enumeration of all 50,625 four-state kernels/relations gives expected six-count tuples	propext, Classical.choice
+stage6_support_profile_invariance	Stage6AlgebraicGeneral.lean	Exact 4-state support profile functions (matching enumeration counts) invariant on equal support functions	propext
+stage6_support_profile_weight_invariance	Stage6AlgebraicGeneral.lean	Positive-Nat-weight kernels with same support have identical support profile	propext, Classical.choice, Quot.sound
+stage6_role_probability_separation	Stage6AlgebraicGeneral.lean	Same support uniform vs weighted rational matrices: uniform role true weighted role false	propext, Classical.choice
+stage6_schedule_support_upward_closed	Stage6AlgebraicGeneral.lean	Full nonempty subset family over Fin k upward closed under subset inclusion	none
+stage6_full_family_step_relation	Stage6AlgebraicGeneral.lean	Full nonempty subset family one-step relation equals union over all enabled sites	propext, Classical.choice
+stage6_site_fairness_characterization	Stage6AlgebraicGeneral.lean	Site-fair sequence iff no site eventually excluded; bounded-fair implies site-fair	propext, Classical.choice, Quot.sound
+stage6_round_robin_site_fair	Stage6AlgebraicGeneral.lean	Round-robin sigma(n)=n mod k is site-fair for k>0	propext
+stage6_single_site_not_site_fair	Stage6AlgebraicGeneral.lean	Constant site-0 schedule not site-fair for k>=2	propext, Classical.choice, Quot.sound
+stage6_single_site_nonclosure_witness	Stage6AlgebraicGeneral.lean	Concrete Fin2 single-site family not closed under supersets	propext, Classical.choice, Quot.sound
+stage6_async_general_graph_characterization	Stage6AlgebraicGeneral.lean	Arbitrary state type/relation: six async properties iff first-order closed/singleton-self/mutual-reach/damage-reach/absorbing-reach/automorphism graph conditions	propext, Classical.choice, Quot.sound
+stage6_async_relation_characterization	Stage6AlgebraicGeneral.lean	Exact 4-state relation profile defined by closed/static/periodic/repair/gen/role support functions invariant on equal relations	propext, Classical.choice, Quot.sound
+stage6_hitting_recurrence_zero	Stage6AlgebraicGeneral.lean	Four-state Nat-fraction hitIter zero-step value	propext
+stage6_hitting_recurrence_step	Stage6AlgebraicGeneral.lean	Four-state Nat-fraction hitIter recurrence step with exact fraction addition/multiplication	propext
+stage6_hitting_support_plus_probability_witness	Stage6AlgebraicGeneral.lean	Actual pUniform/pWeighted kernels: hitIter 1/2 vs1/3 and threshold 1/2 separates	propext
+stage6_bayes_equal_prior_budget_bound	Stage6AlgebraicGeneral.lean	Equal-prior BSC(1/4) Nat cross-multiplied Bayes bound >1/100 at18 and <=1/100 at19	none
+stage6_selected_adaptive5_runs	Stage6AlgebraicGeneral.lean	Machine-checked n<=3 model enumeration for two selected Stage-5 passive runs: models8/24, cell statuses6/10 and1/15	propext, Classical.choice

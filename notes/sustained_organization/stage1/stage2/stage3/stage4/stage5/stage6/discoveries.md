@@ -1,19 +1,18 @@
-# Stage 6 Discoveries
+# Stage 6 Discoveries (Rework)
 
 ## Findings
-- Exact 256-mask restoration: restoring masks `[0,1,2,4,64,128]` (0 vacuous) and 250 concrete failure certificates; nonempty restoration iff singleton monotone rule. Composition closure and monotone-only conditions fail (mask 3).
-- General-k singleton probe: const0/const1/self uniform up to k=5; self_and_parity refuted at k=5 (ring generative true vs complete false); self_or_parity restoring k=2..5, k>=6 open.
-- All 50,625 four-state kernels: five support-based properties invariant between uniform and weighted positive weights (0 differences); role_replaceability differs on 636 graphs (735 vs 99). Exact rational hitting 303,750 values n=1..3; code9 rows[10,1,1,1] separates threshold 1/2 (1/2 vs 1/3).
-- Full nonempty-subset async schedules: 130,432 systems, 18 points, failure counts 120/120/75/120/93/93, 6 restrictions all counterexample; full support upward closed, single-site not; round-robin fairness separation; relation 50,625 counts 2025/6525/14400/43200/4864/735; Stage-5 labels canonicalized with witnesses preserved.
-- Decision-tree exact frontiers B1=6/B2=47, gap0; adaptive dominates sequential (B2 scalar 47/16 vs 19/2); Bayes min budget19. Adaptive6: 40 cases up to n=12, 5 policies, zero in-class wrong; parity partial control hides distinction, all-actions reveals; multi-gate min repairs2.
+- 256-mask library: restoring [0,1,2,4,64,128] (0 vacuous), 250 concrete failure certs; nonempty restoration iff singleton monotone rule; bounded k=2..5 self_and_parity refuted at k=5; constant/identity/self_or_parity k>=6 open.
+- 50,625 four-state kernels: five support-based properties 0 diff uniform vs weighted; role 636 diff (735 vs99); exact support profile functions matching counts; 303,750 exact Fraction hitting values n1..3; actual kernel witness 1/2 vs1/3.
+- Full nonempty-subset async schedules 130,432 systems/18 points; failure counts120/120/75/120/93/93; 6 restrictions counterexample; upward/union closure, step-relation union, site-fairness characterization, round-robin fair, single-site nonfair; arbitrary-state async graph characterization + 50,625 relation counts; local-rule realizability open; Stage-5 labels canonicalized preserving witnesses.
+- Exact BSC frontiers6/47 gap0 adaptive dominates sequential; Bayes19; adaptive6 40 cases n<=12 5 policies zero in-class wrong partial hide/reveal/multi-gate.
+- Large-class n=9..12: 8 machines 56 queries exact subset DP gap0; base minimax1 both; variant all minimax2/parity unidentifiable 4 pairs; noisy n12 pair final-output BSC frontiers4/12 all2 distinguishing vs parity0 zero-distance.
+- Lean rc0 standard axioms; verifier 218 tamper rejected; 4 SVGs.
 
 ## Surprises
-- The k=5 self_and_parity profile splits by topology (ring generative true, complete false), so a monotone singleton rule that restores monotonicity over k<=4 does not generalize to all k.
-- Five qualitative stochastic properties are completely support-determined, but probability-preserving role symmetry flips on 636 support graphs solely from positive weight values.
-- Full async subset family has all six restriction conditions failing every property, while round-robin site-fairness still changes property profiles versus full async behavior.
+- self_and_parity k5 topology split; role probability sensitivity; all six full-subset restrictions fail all properties while round-robin still separates; parity partial control makes n9..n12 variant pairs completely indistinguishable despite base n identifiable in one query.
 
 ## Open questions
-- General-k characterization for self_or_parity remaining monotone rules beyond k=5 and full arbitrary-k monotonicity restoration for general rule libraries.
-- General structural classification of arbitrary-size async relations beyond row-determined invariance; which relations are realizable by bounded local-rule systems.
-- Quantitative hitting thresholds for arbitrary n and general finite state spaces beyond the exact 4-state n<=3 enumeration; exact rational strategy optimization beyond horizons B=2 and more general query alphabets.
-- State-dependent partial control beyond the parity pattern and explicit multi-gate certificate; general identifiability/intervention criteria for n up to arbitrary size.
+- General k>=6 restoration for constant/identity/self_or_parity and arbitrary-k rule libraries.
+- Local-rule realizability/structural classification of arbitrary-size async relations beyond graph characterization.
+- General quantitative hitting thresholds/strategy optimization beyond 4-state n<=3 and finite large-class candidate sets/horizon<=2; full-trace noisy optimization beyond final-output channel.
+- General state-dependent partial-control/intervention criteria beyond explicit parity/multi-gate/candidate-set certificates.

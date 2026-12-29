@@ -61,5 +61,24 @@ def generate(m,ad):
       'partial_control_reveals':hc['full_control_reveals_distinction'],
       'n9_n12_cases':s['n9_n12_case_ids']}
     svg('adaptive6_decision_tradeoffs.svg','Stage-6 adaptive partial-control lab, exact decision frontiers and abstention/budget tradeoffs',b,meta)
+    # Figure 4: large-class n=9..12 optimal strategies / partial control / noisy tradeoff
+    lg=m['large_strategy']
+    lf=lg['facts']
+    b='<text x="25" y="70" font-size="14" font-family="sans-serif">Large-class n=9..12 decision optimization: 8 machines, 56 queries, all/parity partial control, noisy BSC pair</text>'
+    y=105
+    for pat in ('all','parity'):
+        for lab in ('base','variant'):
+            d=lg['deterministic'][pat][lab]
+            b+=f'<rect x="300" y="{y-12}" width="{30+min(500,(d["minimax"]["minimax_depth"] or 4)*100)}" height="16" fill="#6b5ca5"/><text x="25" y="{y}" font-size="12" font-family="sans-serif">{pat}/{lab}: minimax_depth={d["minimax"]["minimax_depth"]}, B2 frontier={d["budgets"]["2"]["frontier_size"]}, min_abs_B2={d["budgets"]["2"]["min_abstention_at_zero_error"]}</text>'; y+=22
+    b+=f'<text x="25" y="{y+12}" font-size="13" font-family="sans-serif">Noisy n12 pair B2 frontier sizes: all={lf["noisy_all_budget2_frontier_size"]}, parity={lf["noisy_parity_budget2_frontier_size"]}; parity zero-distance={lf["noisy_parity_zero_distance"]}; distinguishable final-output queries all/parity={lf["noisy_all_final_output_distinguishable_queries"]}/{lf["noisy_parity_final_output_distinguishable_queries"]}</text>'
+    meta4={'figure':'large_class_strategy_frontiers','stage':6,'machines':len(lg['machine_ids']),'n_states':lg['n_states'],
+      'all_base_minimax_depth':lf['all_base_minimax_depth'],'parity_base_minimax_depth':lf['parity_base_minimax_depth'],
+      'all_variant_minimax_depth':lf['all_variant_minimax_depth'],'parity_variant_minimax_depth':lf['parity_variant_minimax_depth'],
+      'parity_variant_unidentifiable':lf['parity_variant_unidentifiable'],
+      'noisy_all_budget2_frontier_size':lf['noisy_all_budget2_frontier_size'],
+      'noisy_parity_budget2_frontier_size':lf['noisy_parity_budget2_frontier_size'],
+      'noisy_parity_zero_distance':lf['noisy_parity_zero_distance'],
+      'overall_optimality_gap':lg['overall_optimality_gap']}
+    svg('large_class_strategy_frontiers.svg','Stage-6 large hidden-class strategy frontiers under state-dependent partial control and noise',b,meta4)
     return len(list(OUT.glob('*.svg')))
 if __name__=='__main__': print('use run_all.py')

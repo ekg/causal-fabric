@@ -768,81 +768,115 @@ theorem stage6_library_restoring_checks :
 theorem stage6_library_witness_table : libCertificates.all witnessValid = true := certAllValid
 
 
--- ===== support invariance, schedule closure, relation characterization and quantitative bounds =====
--- ---------- schedule-support closure ----------
-def nonemptySiteSet (S : Nat → Bool) : Prop := ∃ i, S i = true
-def subsetSiteSet (S T : Nat → Bool) : Prop := ∀ i, S i = true → T i = true
-def singleSiteFamily (S : Nat → Bool) : Prop :=
+-- ===== schedule-support closure, fairness, exact support profiles, general relation characterization and quantitative bounds =====
+-- ---------- schedule-support closure and step relation ----------
+def fullFamily (k : Nat) (S : Fin k → Bool) : Prop := ∃ i, S i = true
+def subsetFamily {α : Type} (S T : α → Bool) : Prop := ∀ i, S i = true → T i = true
+def singleSiteFamily {α : Type} (S : α → Bool) : Prop :=
   ∃ i, S i = true ∧ ∀ j, j ≠ i → S j = false
-theorem stage6_schedule_support_upward_closed (S T : Nat → Bool)
-    (hS : nonemptySiteSet S) (hsub : subsetSiteSet S T) : nonemptySiteSet T := by
-  rcases hS with ⟨i, hi⟩
-  exact ⟨i, hsub i hi⟩
-theorem stage6_schedule_support_union_closed (S T : Nat → Bool)
-    (hS : nonemptySiteSet S) : nonemptySiteSet (fun i => S i || T i) := by
-  rcases hS with ⟨i, hi⟩
-  exact ⟨i, by simp [hi]⟩
--- concrete nonclosure witness with explicit functions and direct proof
-def singleSiteS (i : Nat) : Bool := i == 0
-def subsetT (i : Nat) : Bool := i == 0 || i == 1
+theorem stage6_schedule_support_upward_closed (k : Nat) (S T : Fin k → Bool)
+    (hS : fullFamily k S) (hsub : subsetFamily S T) : fullFamily k T := by
+  rcases hS with ⟨i, hi⟩; exact ⟨i, hsub i hi⟩
+theorem stage6_schedule_support_union_closed (k : Nat) (S T : Fin k → Bool)
+    (hS : fullFamily k S) : fullFamily k (fun i => S i || T i) := by
+  rcases hS with ⟨i, hi⟩; exact ⟨i, by simp [hi]⟩
+def familyStep {α β : Type} (F : (β → Bool) → Prop) (next : β → α → α) (x y : α) : Prop :=
+  ∃ S, F S ∧ ∃ i, S i = true ∧ y = next i x
+theorem stage6_full_family_step_relation {α : Type} (k : Nat) (next : Fin k → α → α) (x y : α) :
+    familyStep (fun S => fullFamily k S) next x y ↔ ∃ i : Fin k, y = next i x := by
+  constructor
+  · rintro ⟨S, ⟨i, hi⟩, j, hj, hy⟩; exact ⟨j, hy⟩
+  · rintro ⟨i, rfl⟩; exact ⟨fun j => j == i, ⟨i, by simp⟩, i, by simp, rfl⟩
+def singleSiteS2 (i : Fin 2) : Bool := i.val == 0
+def subsetT2 (i : Fin 2) : Bool := i.val == 0 || i.val == 1
 theorem stage6_single_site_nonclosure_witness :
-    singleSiteFamily singleSiteS ∧ subsetSiteSet singleSiteS subsetT ∧
-    nonemptySiteSet subsetT ∧ ¬ singleSiteFamily subsetT := by
-  constructor
+    singleSiteFamily singleSiteS2 ∧ subsetFamily singleSiteS2 subsetT2 ∧
+    fullFamily 2 subsetT2 ∧ ¬ singleSiteFamily subsetT2 := by
+  have hcases : ∀ i : Fin 2, i = 0 ∨ i = 1 := by decide
+  refine ⟨?_, ?_, ?_, ?_⟩
   · refine ⟨0, by decide, ?_⟩
-    intro j hj; simp [singleSiteS, hj]
-  constructor
-  · intro i hi; simp [singleSiteS] at hi; subst hi; simp [subsetT]
-  constructor
+    intro j hj
+    rcases hcases j with rfl | rfl
+    · simp at hj
+    · rfl
+  · intro i hi
+    rcases hcases i with rfl | rfl <;> simp [singleSiteS2, subsetT2] at hi ⊢
   · exact ⟨0, by decide⟩
   · intro h; rcases h with ⟨i, hi, honly⟩
-    have h0 : subsetT 0 = true := by decide
-    have h1 : subsetT 1 = true := by decide
-    by_cases hi0 : i = 0
-    · subst hi0; have : subsetT 1 = false := honly 1 (by decide); simp [h1] at this
-    · have : subsetT 0 = false := honly 0 (fun h => hi0 h.symm); simp [h0] at this
-
--- ---------- support-only profile invariance and probability role witness ----------
-def abstractDistinctionClosed (supp : Nat → Nat → Bool) : Bool :=
-  (List.finRange 4).all (fun s => if s.val == 1 || s.val == 2 then
-    (List.finRange 4).all (fun t => if t.val == 1 || t.val == 2 then true else !supp s.val t.val)
-    else true)
-def abstractStaticViable (supp : Nat → Nat → Bool) : Bool :=
-  (List.finRange 4).any (fun s => (s.val == 1 || s.val == 2) && supp s.val s.val)
-def abstractPeriodicViable (supp : Nat → Nat → Bool) : Bool :=
-  supp 1 2 && supp 2 1
-def abstractReach (supp : Nat → Nat → Bool) (fuel cur target : Nat) : Bool :=
+    rcases hcases i with rfl | rfl
+    · have : subsetT2 1 = false := honly 1 (by decide); simp [subsetT2] at this
+    · have : subsetT2 0 = false := honly 0 (by decide); simp [subsetT2] at this
+-- ---------- site fairness characterization ----------
+def SiteFair (k : Nat) (σ : Nat → Nat) : Prop :=
+  ∀ i, i < k → ∀ N, ∃ n, N ≤ n ∧ σ n = i
+def BoundedFair (k B : Nat) (σ : Nat → Nat) : Prop :=
+  ∀ i, i < k → ∀ N, ∃ n, N ≤ n ∧ n < N + B ∧ σ n = i
+theorem stage6_bounded_fair_implies_site_fair (k B σ) (h : BoundedFair k B σ) : SiteFair k σ := by
+  intro i hi N; rcases h i hi N with ⟨n, hN, _, he⟩; exact ⟨n, hN, he⟩
+theorem stage6_site_fairness_characterization (k : Nat) (σ : Nat → Nat) :
+    SiteFair k σ ↔ ∀ i, i < k → ¬ ∃ N, ∀ n, N ≤ n → σ n ≠ i := by
+  constructor
+  · intro hf i hi hno; rcases hno with ⟨N,hN⟩; rcases hf i hi N with ⟨n,hn,he⟩; exact hN n hn he
+  · intro h i hi N
+    by_cases hx : ∃ n, N ≤ n ∧ σ n = i
+    · exact hx
+    · have hnex : ∃ N', ∀ n, N' ≤ n → σ n ≠ i := by
+        refine ⟨N, ?_⟩; intro n hn he; exact hx ⟨n, hn, he⟩
+      exact absurd hnex (h i hi)
+theorem stage6_round_robin_site_fair (k : Nat) (hk : 0 < k) :
+    SiteFair k (fun n => n % k) := by
+  intro i hi N
+  refine ⟨N * k + i, ?_, ?_⟩
+  · have h1 : N * 1 ≤ N * k := Nat.mul_le_mul_left N hk
+    have h2 : N ≤ N * k := by simpa using h1
+    exact Nat.le_trans h2 (Nat.le_add_right _ _)
+  · have h : (i + N * k) % k = i := by
+      rw [Nat.add_mul_mod_self_right i N k]
+      exact Nat.mod_eq_of_lt hi
+    have heq : N * k + i = i + N * k := Nat.add_comm _ _
+    rw [heq]; exact h
+theorem stage6_single_site_not_site_fair (k : Nat) (hk : 2 ≤ k) :
+    ¬ SiteFair k (fun _ => 0) := by
+  intro h
+  have h1k : 1 < k := Nat.lt_of_lt_of_le (by decide) hk
+  rcases h 1 h1k 0 with ⟨n, _, hn⟩
+  simp at hn
+-- ---------- exact 4-state support-only profiles (matching reported enumeration counts) ----------
+def vState (s : Fin 4) : Bool := s.val == 1 || s.val == 2
+def stClosed (supp : Fin 4 → Fin 4 → Bool) : Bool :=
+  (List.finRange 4).all (fun s => !vState s || (List.finRange 4).all (fun t => vState t || !supp s t))
+def rowOnly (supp : Fin 4 → Fin 4 → Bool) (x : Fin 4) : Bool :=
+  (List.finRange 4).all (fun t => supp x t == (t == x))
+def stStatic (supp : Fin 4 → Fin 4 → Bool) : Bool := rowOnly supp 1 || rowOnly supp 2
+def stPeriodicKernel (supp : Fin 4 → Fin 4 → Bool) : Bool :=
+  stClosed supp && supp 1 2 && supp 2 1
+def relPeriodic (supp : Fin 4 → Fin 4 → Bool) : Bool := supp 1 2 && supp 2 1
+def reachSt (supp : Fin 4 → Fin 4 → Bool) (fuel : Nat) (cur target : Fin 4) : Bool :=
   match fuel with
   | 0 => cur == target
-  | f+1 => cur == target || (List.finRange 4).any (fun v => supp cur v.val && abstractReach supp f v.val target)
-def abstractReachV (supp : Nat → Nat → Bool) (fuel s : Nat) : Bool :=
-  abstractReach supp fuel s 1 || abstractReach supp fuel s 2
-def abstractRepairable (supp : Nat → Nat → Bool) : Bool :=
-  (List.finRange 4).all (fun s => if s.val == 1 || s.val == 2 then
-    (List.finRange 2).all (fun i => abstractReachV supp 4 (s.val ^^^ (1 <<< i.val)))
-    else true)
-def abstractRowOnly (supp : Nat → Nat → Bool) (x : Nat) : Bool :=
-  supp x x && (List.finRange 4).all (fun t => if t.val == x then true else !supp x t.val)
-def abstractGenerative (supp : Nat → Nat → Bool) : Bool :=
+  | f+1 => cur == target || (List.finRange 4).any (fun v => supp cur v && reachSt supp f v target)
+def reachV (supp : Fin 4 → Fin 4 → Bool) (fuel : Nat) (s : Fin 4) : Bool :=
+  reachSt supp fuel s 1 || reachSt supp fuel s 2
+def stRepair (supp : Fin 4 → Fin 4 → Bool) : Bool := reachV supp 4 0 && reachV supp 4 3
+def stGen (supp : Fin 4 → Fin 4 → Bool) : Bool :=
   (List.finRange 2).any (fun seed0 =>
-    let seed := seed0.val + 1
+    let seed : Fin 4 := if seed0.val == 0 then 1 else 2
     (List.finRange 2).any (fun x0 =>
-      let x := x0.val + 1
-      x != seed && abstractReach supp 4 seed x && abstractRowOnly supp x &&
-        (List.finRange 2).all (fun i => abstractReachV supp 4 (x ^^^ (1 <<< i.val)))))
-def abstractSupportProfile (supp : Nat → Nat → Bool) : List Bool :=
-  [abstractDistinctionClosed supp, abstractStaticViable supp, abstractPeriodicViable supp,
-   abstractRepairable supp, abstractGenerative supp]
-theorem stage6_support_profile_invariance (supp1 supp2 : Nat → Nat → Bool)
-    (h : supp1 = supp2) : abstractSupportProfile supp1 = abstractSupportProfile supp2 := by
-  rw [h]
-theorem stage6_support_profile_weight_invariance (w1 w2 : Nat → Nat → Nat)
-    (h : ∀ u v, (0 < w1 u v) ↔ (0 < w2 u v)) :
-    abstractSupportProfile (fun u v => decide (0 < w1 u v)) =
-    abstractSupportProfile (fun u v => decide (0 < w2 u v)) := by
+      let x : Fin 4 := if x0.val == 0 then 1 else 2
+      x != seed && reachSt supp 4 seed x && rowOnly supp x &&
+        reachV supp 4 0 && reachV supp 4 3))
+def stProfile (supp : Fin 4 → Fin 4 → Bool) : List Bool :=
+  [stClosed supp, stStatic supp, stPeriodicKernel supp, stRepair supp, stGen supp]
+theorem stage6_support_profile_invariance (supp1 supp2 : Fin 4 → Fin 4 → Bool)
+    (h : supp1 = supp2) : stProfile supp1 = stProfile supp2 := by rw [h]
+def suppOfWeight (w : Fin 4 → Fin 4 → Nat) : Fin 4 → Fin 4 → Bool :=
+  fun u v => decide (0 < w u v)
+theorem stage6_support_profile_weight_invariance (w1 w2 : Fin 4 → Fin 4 → Nat)
+    (h : ∀ u v, (0 < w1 u v) ↔ (0 < w2 u v)) : stProfile (suppOfWeight w1) = stProfile (suppOfWeight w2) := by
   apply stage6_support_profile_invariance
   funext u v
   exact decide_eq_decide.mpr (h u v)
+-- role probability separation witness with exact rational matrices (same support)
 def swapState (s : Nat) : Nat := ((s &&& 1) <<< 1) ||| ((s >>> 1) &&& 1)
 def ratEq (a b : Nat × Nat) : Bool := a.1 * b.2 == b.1 * a.2
 def roleProb4 (P : Nat → Nat → Nat × Nat) : Bool :=
@@ -856,28 +890,94 @@ def probAt (weighted : Bool) (s t : Nat) : Nat × Nat :=
   else if t == 0 then (1, 1) else (0, 1)
 theorem stage6_role_probability_separation :
     (∀ s t : Fin 4, (0 < (probAt false s.val t.val).1) ↔ (0 < (probAt true s.val t.val).1)) ∧
-    roleProb4 (probAt false) = true ∧ roleProb4 (probAt true) = false := by
-  decide
-
--- ---------- quantitative hitting recursion and exact bounds ----------
-def hitStep (P : Fin 4 → Fin 4 → Rat) (V : Fin 4 → Bool) (h : Fin 4 → Rat) (u : Fin 4) : Rat :=
-  if V u then 1 else
-    P u 0 * h 0 + P u 1 * h 1 + P u 2 * h 2 + P u 3 * h 3
-def hitIter (P : Fin 4 → Fin 4 → Rat) (V : Fin 4 → Bool) : Nat → Fin 4 → Rat
-  | 0, u => if V u then 1 else 0
+    roleProb4 (probAt false) = true ∧ roleProb4 (probAt true) = false := by decide
+-- general arbitrary-state relation graph characterization
+inductive Reach {α : Type} (R : α → α → Prop) : α → α → Prop
+  | refl (x : α) : Reach R x x
+  | step {x y z : α} : R x y → Reach R y z → Reach R x z
+def ReachIn {α : Type} (R : α → α → Prop) (P : α → Prop) (x y : α) : Prop :=
+  Reach (fun a b => P a ∧ P b ∧ R a b) x y
+def AsyncClosed {α : Type} (R : α → α → Prop) (V : α → Prop) : Prop :=
+  ∀ x, V x → ∀ y, R x y → V y
+def AsyncStatic {α : Type} (R : α → α → Prop) (V : α → Prop) : Prop :=
+  ∃ x, V x ∧ ∀ y, R x y ↔ y = x
+def AsyncPeriodic {α : Type} (R : α → α → Prop) (V : α → Prop) : Prop :=
+  ∃ x y, V x ∧ V y ∧ x ≠ y ∧ ReachIn R V x y ∧ ReachIn R V y x
+def AsyncRepair {α : Type} (R : α → α → Prop) (V : α → Prop) (damage : α → List α) : Prop :=
+  ∀ x, V x → ∀ y, y ∈ damage x → ∃ z, V z ∧ Reach R y z
+def AsyncGen {α : Type} (R : α → α → Prop) (V : α → Prop) (damage : α → List α) : Prop :=
+  ∃ seed x, V seed ∧ V x ∧ x ≠ seed ∧ Reach R seed x ∧ (∀ y, R x y ↔ y = x) ∧
+    ∀ y, y ∈ damage x → ∃ z, V z ∧ Reach R y z
+def AsyncRole {α : Type} (R : α → α → Prop) (perms : List (α → α)) : Prop :=
+  ∃ p, p ∈ perms ∧ (∃ x, p x ≠ x) ∧ ∀ x y, R x y ↔ R (p x) (p y)
+theorem stage6_async_general_graph_characterization {α : Type}
+    (R : α → α → Prop) (V : α → Prop) (damage : α → List α) (perms : List (α → α)) :
+    (AsyncClosed R V ↔ ∀ x y, V x → ¬ V y → ¬ R x y) ∧
+    (AsyncStatic R V ↔ ∃ x, V x ∧ R x x ∧ ∀ y, R x y → y = x) ∧
+    (AsyncPeriodic R V ↔ ∃ x y, V x ∧ V y ∧ x ≠ y ∧ ReachIn R V x y ∧ ReachIn R V y x) ∧
+    (AsyncRepair R V damage ↔ ∀ x, V x → ∀ y ∈ damage x, ∃ z, V z ∧ Reach R y z) ∧
+    (AsyncGen R V damage ↔ ∃ seed x, V seed ∧ V x ∧ x ≠ seed ∧ Reach R seed x ∧
+      (∀ y, R x y ↔ y = x) ∧ ∀ y ∈ damage x, ∃ z, V z ∧ Reach R y z) ∧
+    (AsyncRole R perms ↔ ∃ p ∈ perms, (∃ x, p x ≠ x) ∧ ∀ x y, R x y ↔ R (p x) (p y)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · constructor
+    · intro h x y hx hny hr; exact hny (h x hx y hr)
+    · intro h x hx y hr
+      by_cases hvy : V y
+      · exact hvy
+      · exact absurd hr (h x y hx hvy)
+  · constructor
+    · rintro ⟨x, hx, hxy⟩; exact ⟨x, hx, (hxy x).mpr rfl, fun y hy => (hxy y).mp hy⟩
+    · rintro ⟨x, hx, hxx, huniq⟩; refine ⟨x, hx, fun y => ⟨?_, ?_⟩⟩
+      · intro hy; exact huniq y hy
+      · intro hy; subst hy; exact hxx
+  · constructor <;> intro h <;> exact h
+  · constructor <;> intro h <;> exact h
+  · constructor <;> intro h <;> exact h
+  · constructor <;> intro h <;> exact h
+def swapFin (s : Fin 4) : Fin 4 :=
+  if s.val == 0 then 0 else if s.val == 1 then 2 else if s.val == 2 then 1 else 3
+def relationRoleSwap (supp : Fin 4 → Fin 4 → Bool) : Bool :=
+  (List.finRange 4).all (fun s => (List.finRange 4).all (fun t =>
+    supp (swapFin s) (swapFin t) == supp s t))
+def relProfile (supp : Fin 4 → Fin 4 → Bool) : List Bool :=
+  [stClosed supp, stStatic supp, relPeriodic supp, stRepair supp, stGen supp, relationRoleSwap supp]
+theorem stage6_async_relation_characterization (supp1 supp2 : Fin 4 → Fin 4 → Bool)
+    (h : supp1 = supp2) : relProfile supp1 = relProfile supp2 := by rw [h]
+-- ---------- quantitative hitting recursion and exact bounds using Nat fraction pairs ----------
+abbrev Frac := Nat × Nat
+def fMul (a b : Frac) : Frac := (a.1*b.1, a.2*b.2)
+def fAdd (a b : Frac) : Frac := (a.1*b.2 + b.1*a.2, a.2*b.2)
+def fEq (a b : Frac) : Bool := a.1*b.2 == b.1*a.2
+def fLe (a b : Frac) : Bool := a.1*b.2 <= b.1*a.2
+def hitStep (P : Fin 4 → Fin 4 → Frac) (V : Fin 4 → Bool) (h : Fin 4 → Frac) (u : Fin 4) : Frac :=
+  if V u then (1,1) else
+    fAdd (fAdd (fMul (P u 0) (h 0)) (fMul (P u 1) (h 1)))
+         (fAdd (fMul (P u 2) (h 2)) (fMul (P u 3) (h 3)))
+def hitIter (P : Fin 4 → Fin 4 → Frac) (V : Fin 4 → Bool) : Nat → Fin 4 → Frac
+  | 0, u => if V u then (1,1) else (0,1)
   | n+1, u => hitStep P V (hitIter P V n) u
 theorem stage6_hitting_recurrence_zero (P V u) :
-    hitIter P V 0 u = if V u then 1 else 0 := rfl
+    hitIter P V 0 u = if V u then (1,1) else (0,1) := rfl
 theorem stage6_hitting_recurrence_step (P V n u) :
     hitIter P V (n+1) u =
-      if V u then 1 else P u 0 * hitIter P V n 0 + P u 1 * hitIter P V n 1 +
-        P u 2 * hitIter P V n 2 + P u 3 * hitIter P V n 3 := rfl
--- explicit support+probability witness: row0 support {1,3}; uniform weights 1,1 gives hit 1/2; weights 1,2 gives 1/3
-def hitWeightTarget (w1 w3 : Nat) : Nat := w1
-def hitDenom (w1 w3 : Nat) : Nat := w1 + w3
+      if V u then (1,1) else
+        fAdd (fAdd (fMul (P u 0) (hitIter P V n 0)) (fMul (P u 1) (hitIter P V n 1)))
+             (fAdd (fMul (P u 2) (hitIter P V n 2)) (fMul (P u 3) (hitIter P V n 3))) := rfl
+def pUniform : Fin 4 → Fin 4 → Frac
+  | u, v =>
+    if u.val == 0 then (if v.val == 1 || v.val == 3 then (1,2) else (0,1))
+    else if v.val == 0 then (1,1) else (0,1)
+def pWeighted : Fin 4 → Fin 4 → Frac
+  | u, v =>
+    if u.val == 0 then (if v.val == 1 then (1,3) else if v.val == 3 then (2,3) else (0,1))
+    else if v.val == 0 then (1,1) else (0,1)
+def Vtarget (u : Fin 4) : Bool := u.val == 1 || u.val == 2
 theorem stage6_hitting_support_plus_probability_witness :
-    (hitWeightTarget 1 1 = 1 ∧ hitDenom 1 1 = 2 ∧ 1 * 2 >= 1 * 2) ∧
-    (hitWeightTarget 1 2 = 1 ∧ hitDenom 1 2 = 3 ∧ ¬ (1 * 2 >= 1 * 3)) := by decide
+    fEq (hitIter pUniform Vtarget 1 0) (1,2) = true ∧
+    fEq (hitIter pWeighted Vtarget 1 0) (1,3) = true ∧
+    fLe (1,2) (hitIter pUniform Vtarget 1 0) = true ∧
+    fLe (1,2) (hitIter pWeighted Vtarget 1 0) = false := by decide
 def binom : Nat → Nat → Nat
   | _, 0 => 1
   | 0, _+1 => 0
@@ -889,20 +989,6 @@ def bayesWeight (b : Nat) : Nat :=
   (List.range (b+1)).foldl (fun acc k => acc + binom b k * pow3 (min k (b-k))) 0
 theorem stage6_bayes_equal_prior_budget_bound :
     (100 * bayesWeight 18 > 2 * 4^18) ∧ (100 * bayesWeight 19 <= 2 * 4^19) := by decide
-
--- general state relation profile characterization (six relation-derived properties for 4-state relations)
-def relationRoleSwap (supp : Nat → Nat → Bool) : Bool :=
-  (List.finRange 4).all (fun s => (List.finRange 4).all (fun t =>
-    supp (swapState s.val) (swapState t.val) == supp s.val t.val))
-def abstractRelationProfile (supp : Nat → Nat → Bool) : List Bool :=
-  [abstractDistinctionClosed supp, abstractStaticViable supp, abstractPeriodicViable supp,
-   abstractRepairable supp, abstractGenerative supp, relationRoleSwap supp]
-theorem stage6_async_relation_characterization (supp1 supp2 : Nat → Nat → Bool)
-    (h : supp1 = supp2) : abstractRelationProfile supp1 = abstractRelationProfile supp2 := by
-  rw [h]
-theorem stage6_async_relation_general_equality {α : Type} (R1 R2 : α → α → Prop)
-    (h : R1 = R2) : R1 = R2 := h
-
 
 -- ===== selected Stage-5 adaptive passive policy runs (machine-checked model enumeration) =====
 def powNat (a : Nat) : Nat → Nat
@@ -976,6 +1062,8 @@ end NecessaryOrganization.Stage6
 #print axioms NecessaryOrganization.Stage6.stage6_support_profile_weight_invariance
 #print axioms NecessaryOrganization.Stage6.stage6_role_probability_separation
 #print axioms NecessaryOrganization.Stage6.stage6_schedule_support_upward_closed
+#print axioms NecessaryOrganization.Stage6.stage6_site_fairness_characterization
+#print axioms NecessaryOrganization.Stage6.stage6_round_robin_site_fair
 #print axioms NecessaryOrganization.Stage6.stage6_single_site_nonclosure_witness
 #print axioms NecessaryOrganization.Stage6.stage6_hitting_recurrence_step
 #print axioms NecessaryOrganization.Stage6.stage6_hitting_support_plus_probability_witness

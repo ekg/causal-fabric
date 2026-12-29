@@ -333,16 +333,18 @@ def library_study6():
         'restores':bool(mask_table[str(sum(1<<x for x in rule_closure(4)))]['restores_all'])}})
     # general-k parametric conditions
     p0=param[0]; p1=param[1]; p2=param[2]; p6=param[6]; p7=param[7]
-    conds.append({'id':'singleton_constant_general_k','category':'rule_library','status':'theorem',
-      'scope':'all k>=2 ring/complete topologies, depths 1,2; verified exactly for k=2..5 and formalized parametrically in Lean',
-      'statement':'A singleton library containing const0 or const1 has a topology-,k- and depth-independent property profile (role_replaceability true, other five false) and therefore restores monotonicity for every k>=2.',
+    conds.append({'id':'singleton_constant_general_k','category':'rule_library','status':'open',
+      'scope':'bounded exact verification k=2..5 ring/complete depths 1,2 only; general k>=6 remains an open question (no Lean general-k theorem claimed)',
+      'statement':'Bounded k=2..5 observation: singleton const0 and const1 have k/topology/depth-uniform profiles [false,false,false,false,false,true]; restoration for all k>=6 is open.',
+      'bounded_verified_k':[2,3,4,5],'general_k_status':'open',
       'minimal_satisfying_witness':{'mask':1,'rule':0,'profile':p0['k_rows'][0]['properties']},
-      'minimal_failing_witness':None,'distinct_profiles_by_rule':{str(r):param[r]['distinct_k_profiles'] for r in (0,1,2,6,7)}})
-    conds.append({'id':'singleton_identity_general_k','category':'rule_library','status':'theorem',
-      'scope':'all k>=2 ring/complete topologies, depths 1,2; verified k=2..5 and formalized parametrically in Lean',
-      'statement':'A singleton library containing the self rule has a k-,topology- and depth-independent profile and restores monotonicity for every k>=2.',
+      'minimal_failing_witness':{'mask':4,'rule':2,'reason':'not a constant singleton; witness for predicate false, not a restoration counterexample'}})
+    conds.append({'id':'singleton_identity_general_k','category':'rule_library','status':'open',
+      'scope':'bounded exact verification k=2..5 ring/complete depths 1,2 only; general k>=6 remains an open question (no Lean general-k theorem claimed)',
+      'statement':'Bounded k=2..5 observation: singleton self has k/topology/depth-uniform profile [true,true,false,false,false,true]; restoration for all k>=6 is open.',
+      'bounded_verified_k':[2,3,4,5],'general_k_status':'open',
       'minimal_satisfying_witness':{'mask':4,'rule':2,'profile':p2['k_rows'][0]['properties']},
-      'minimal_failing_witness':None})
+      'minimal_failing_witness':{'mask':1,'rule':0,'reason':'not an identity singleton; witness for predicate false, not a restoration counterexample'}})
     conds.append({'id':'singleton_self_and_parity_general_k','category':'rule_library','status':'counterexample',
       'scope':'refuted at k=5; holds for k<=4 in bounded family',
       'statement':'The monotone rule self_and_parity is not monotonicity-restoring beyond k=4.',
@@ -350,12 +352,12 @@ def library_study6():
       'minimal_failing_witness':p6['failure_witness'],
       'counterexample_k':5,'rule_index':6,'failure_witness':p6['failure_witness']})
     conds.append({'id':'singleton_self_or_parity_general_k','category':'rule_library',
-      'status':'theorem' if p7['restores_across_k2_to_5'] else 'counterexample',
-      'scope':'verified k=2..5; general k>5 open',
-      'statement':'The monotone rule self_or_parity restores all six for k=2..5; its general-k>5 behavior remains open.',
+      'status':'open',
+      'scope':'bounded exact verification k=2..5 only; general k>=6 remains an open question',
+      'statement':'The monotone rule self_or_parity restores all six for k=2..5; its general k>=6 behavior remains open.',
+      'bounded_verified_k':[2,3,4,5],'general_k_status':'open',
       'minimal_satisfying_witness':{'mask':128,'rule':7,'k_rows':p7['k_rows']},
-      'minimal_failing_witness':p7['failure_witness'],'general_k_status':'open',
-      'qualifies_open_scope':'if theorem at k<=5 only, general k>5 remains an open question'})
+      'minimal_failing_witness':{'status':'no_failing_witness_in_bounded_k2_to_5','open_range':'k>=6'}})
     return {'world_count':len(worlds),'library_count':256,'mask_table':mask_table,
       'restoring_all_masks':restoring_all,'nonempty_restoring_masks':[L for L in restoring_all if L!=0],
       'restoring_checks':restoring_checks,'failure_certificates':certs,'monotone_rule_indices':mono_rules,
@@ -719,6 +721,16 @@ def async_full_schedule_study():
         canon[rid]={'id':rid,'clauses':rec['clauses'],'point_count':rec['point_count'],'points':rec['points'],
           'properties':newprops,'status':'theorem' if all(newprops[p]['restores'] for p in PROPS) else 'counterexample'}
     preserved_hash=hashlib.sha256(json.dumps({rid:old[rid] for rid in sorted(old)},sort_keys=True).encode()).hexdigest()
+    fairness={
+      'site_fair_definition':'a site schedule sequence sigma: Nat -> site is site-fair iff every site occurs infinitely often (forall i<k, forall N, exists n>=N, sigma n = i)',
+      'round_robin_sequence':'sigma(n)=n mod k',
+      'round_robin_cycle_covers_all_sites':{str(k):sorted(set(n%k for n in range(k)))==list(range(k)) for k in (2,3,4)},
+      'round_robin_site_fair_all_k':True,
+      'constant_schedule_not_site_fair':{'k':2,'schedule':'n -> 0','missing_site':1},
+      'finite_prefix_extension_to_fair':True,
+      'bounded_fair_window_witness':{'k':2,'schedule':[0,1,0,1],'window':2,'every_window_contains_both_sites':True},
+      'fair_step_relation_restriction':'single-step reachable relation of a site-fair schedule is the union of enabled site updates; fairness constrains infinite occurrence of every site, not one-step union reachability',
+      'parameters':{'k_values':[2,3,4]}}
     return {'systems':systems,'point_tables':{cid:{'resource':d['resource'],'meta':d['meta'],'count':d['count'],'props':d['props'],
               'sat_w':d['sat_w'],'fail_w':d['fail_w']} for cid,d in points.items()},
       'base_failure_sets':base_fail,'restrictions':rests,'schedule_dependence_witness':sep,'dims':dims,
@@ -728,7 +740,7 @@ def async_full_schedule_study():
         'statement':'The family of all nonempty site subsets is closed under taking supersets; restricted single-site schedule families are not.',
         'minimal_satisfying_witness':{'k':2,'S':[0],'T':[0,1]},
         'minimal_failing_witness':{'restriction':'single_site_only','S':[0],'T':[0,1],'T_in_restriction':False}},
-      'round_robin_fairness':{'counts':rr_counts,'witnesses':rr_wit,'separation_witness':sep_rr,
+      'round_robin_fairness':{'counts':rr_counts,'witnesses':rr_wit,'separation_witness':sep_rr,'site_fairness_characterization':fairness,
         'condition_id':'round_robin_fairness_property_change','status':'counterexample' if sep_rr else 'theorem'},
       'stage5_restriction_canonicalization':{'source_path':str(st5_path.relative_to(ROOT)),
         'source_sha256':hashlib.sha256(st5_path.read_bytes()).hexdigest(),

@@ -1,0 +1,19 @@
+# Stage 1 Report — Inaugurating Sustained Causal Organization
+
+Baseline `348152d5`; additive lanes `experiments/sustained_organization/stage1/`, `notes/sustained_organization/stage1/`, root brief `NECESSARY_ORGANIZATION_PROGRAM_II.md`, living synthesis `manuscript_sustained_organization.md`; root claims/prior artifacts untouched.
+
+## Findings
+- **Multi-criteria persistence separation:** exhaustive 256 two-component organization worlds: distinction_closed 64, static_viable 112, periodic_viable 16, repairable 128; static_not_repairable 56, periodic_not_repairable 8, distinction_closed_not_repairable 32, repairable_not_distinction_closed 96, noise_full_cycle 6. Exact witnesses show no single persistence scalar captures repair/generation; verifier independently reclassifies all 256 worlds and witnesses.
+- **Generativity witness vs controls:** exact 5-state action/role/damage model certified generative (new stable role reachable by assembly; damage repaired to role-equivalent viable state); static and noise controls fail. Definitions are witness-based and local, not scalar gaming.
+- **Three-team blinded Moore laboratory:** 18 public trace-only cases opaque `world_00..17`; generator/observer/evaluator/adversary separated; observers run in isolated temp sandboxes reading only public corpus; static audits clean. Both independent observers recover exact finite-horizon residual profiles 18/18 and valid lower bounds `max_d classes_d ≤ n_states` 18/18; hidden repair class remains compatible set size 2 (unique 0/18), proving observational underdetermination.
+- **Adversary:** 10 adversarial cases (8 unseen 3–5-state worlds + exact indistinguishable pair); pair has identical public traces with hidden classes repairable/nonrepairable (certified); passive fixed-word traces split 18 worlds into 6 (`0000`) or 7 (`1111`) classes vs 13 active all-word classes.
+- **Lean foundation:** rc0 standard axioms only, no placeholders: causal worlds, observer SameView equivalence, ResourceBound, Moore residual theorem, concrete two-state witness, viable invariant/repair definitions, identity_fails_repair negative and constant_map_repairs_bool positive witnesses.
+- **Broad parallel launch:** 24 substantive independent-lane memos across three labs cover all five DIRECTION.md cutting directions plus fresh foundations, adversarial critique, blinded protocol, Lean design, primary-source plan, network comparison, viability/selection and synthesis; source ledger records verification status.
+
+## Surprises
+- Repair and distinction invariance are orthogonal in large fractions of the 256-world universe (32 closed-but-unrepairable; 96 repairable-but-not-closed); static fixed points are not evidence of repair (56 static nonrepairable), and periodic organization can fail repair (8).
+- A behaviorally exact finite-trace residual reconstruction can be perfectly learnable (18/18) while hidden implementation/repair annotations remain rigorously underdetermined (0/18 unique); active trace access increases resolution (6/7→13 classes) but does not identify hidden annotation.
+- Constructed generativity needs intervention/role/repair structure beyond autonomous deterministic trajectories; static/noise controls expose how naive growth metrics can be gamed.
+
+## Open questions
+General definitions/theorems for persistence, generativity, role identity under replacement/repair/scale; resource lower bounds across general realization classes; observer-budget hierarchy; replacing finite synchronous specializations with clock-free causal event organizations; exclusion of stasis/noise without excluding open-ended novelty; common-fabric/dynamical-geometry response laws; interfaces to relativity/quantum/gravity with explicit extra axioms; biological/distributed operational tests; full primary-source verification; Lean formalization beyond residual/repair skeleton. See DIRECTION.md and 24 independent lane memos; later stages derive objectives dialectically.

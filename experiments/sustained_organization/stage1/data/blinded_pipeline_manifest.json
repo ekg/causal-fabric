@@ -1,0 +1,76 @@
+{
+  "adversarial_evaluation_sha256": "b4e5df7d2a52f80e989fb60260a7da5cdda0c9ec812fe8e3e3884b6cb23a0465",
+  "adversarial_indistinguishable_pair_certified": true,
+  "evaluations": {
+    "observer_a": {
+      "path": "data/evaluation_observer_a.json",
+      "sha256": "666905f71052af4c41538e7d8798bbcf7dc30720193963884b7a06b6279ec5b8",
+      "summary": {
+        "hidden_repair_prediction_absent": 18,
+        "hidden_repair_unique": 0,
+        "lower_bound_valid": 18,
+        "profile_exact": 18,
+        "total": 18
+      }
+    },
+    "observer_b": {
+      "path": "data/evaluation_observer_b.json",
+      "sha256": "65ae8c8ba5b6d7347c5f172dba4c2a9efb13a68c3b90eb97faf675e19f44c64e",
+      "summary": {
+        "hidden_repair_prediction_absent": 18,
+        "hidden_repair_unique": 0,
+        "lower_bound_valid": 18,
+        "profile_exact": 18,
+        "total": 18
+      }
+    }
+  },
+  "hidden_truth_sha256": "b7f2a8168693fa12a0a9fe1701144e36ff53dbb385b556424d7bcd1e0e258d3f",
+  "observer_static_audits": {
+    "observer_a.py": {
+      "forbidden_identifiers": [],
+      "imports": [
+        "__future__",
+        "json",
+        "sys"
+      ],
+      "no_local_imports": true,
+      "no_secret_access": true
+    },
+    "observer_b.py": {
+      "forbidden_identifiers": [],
+      "imports": [
+        "__future__",
+        "json",
+        "sys"
+      ],
+      "no_local_imports": true,
+      "no_secret_access": true
+    }
+  },
+  "ordering_evidence": "observers ran in temp dirs with only public corpus before hidden_truth was loaded by evaluator",
+  "passive_active_gap": [
+    {
+      "active_classes": 13,
+      "passive_classes": 7,
+      "word": "0000"
+    },
+    {
+      "active_classes": 13,
+      "passive_classes": 6,
+      "word": "1111"
+    }
+  ],
+  "predictions": {
+    "observer_a": {
+      "path": "data/observations_observer_a.json",
+      "sha256": "fa8dd3ef7deec43c203055fac02eefcf69000dbd4556cf894d14032591f80039"
+    },
+    "observer_b": {
+      "path": "data/observations_observer_b.json",
+      "sha256": "e8d9f2353f3eea81638871d3ed6c36409505e59f0fd1904220cd2153d8ca8704"
+    }
+  },
+  "protocol": "generator -> isolated observer sandboxes containing only public_corpus -> evaluator hidden reveal -> adversary",
+  "public_corpus_sha256": "432aacf14417519eabd81de18f953fd0c58a75938a0e489e2134f0d59fc555e9"
+}

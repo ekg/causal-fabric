@@ -1,0 +1,6 @@
+# Stage-1 Prior-Art and Verification Ledger
+
+- `DIRECTION.md` bibliography is the primary reading queue (Chiribella–D'Ariano–Perinotti; D'Ariano/Peronotti QCA; Knuth/Bahreyni influence theory; Müller–Masanes; Hardy; Pawłowski et al.; causal sets/Benincasa–Dowker/Bombelli–Henson–Sorkin; Rupe–Crutchfield; Krakauer et al.; distributed locality/topology recognition; Jacobson; graphity; Smolin).
+- Independent memo `C6_primary_sources_lineage.md` (if present) and `A6_prior_art_causal_organization.md` record source-by-source claims to verify. Verification status in Stage 1 is mostly **verification debt**: full primary-source reading deferred to later stages; no priority/novelty claims are made from snippets or names.
+- Existing repo anchors (read before new claims): DIRECTION.md; manuscript_necessary_organization.md; manuscript_cellular_spacetime.md; manuscript_necessary_spacetime.md; manuscript_emergence_geometry.md; Round-14/15 self-maintenance/repair/reproduction/endogenous regulation reports. Inherited results are historical resources, not silently generalized.
+- Stage-1 finite certificates (256-world enumeration, constructed generativity witness, Moore blinded lab) are original finite computations with explicit scopes, not asserted as literature advances.

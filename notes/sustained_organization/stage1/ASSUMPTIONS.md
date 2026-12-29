@@ -1,0 +1,8 @@
+# Stage-1 Assumptions
+
+- **No primitive clock/lattice.** Foundational objects are finite operational worlds/observer traces; no global time, lattice, metric or fixed topology is assumed. Finite synchronous/step dynamics and Moore traces are explicitly declared specializations/ground truth.
+- **Finite enumerator scope.** 4 states encoding two binary components; viable distinction V={01,10}; damage = single-bit flip; all 256 deterministic maps enumerated. Results are exact finite specializations, not universal organization theory.
+- **Generativity witness scope.** Constructed 5-state action/role/damage model; certificate is explicit and local; static/noise controls fail; definition does not claim canonical scalar; avoid rewarding stasis/noise.
+- **Moore blinded lab.** Public records expose only opaque IDs, max_depth and output trace strings for all binary input words up to depth 4; hidden state count, transitions and repair annotations kept in `data/private/hidden_truth.json`. Observer scripts run in temp sandboxes with only public corpus; static audit rejects local/private imports. Hidden repair class is deliberately not behaviorally identifiable; compatible-set scoring and indistinguishable-pair adversary test this.
+- **Lean scope.** OrganizationFoundations formalizes causal worlds/observer equivalence, resource bounds, Moore residual non-equality, and concrete repair positive/negative Boolean witnesses; role identity/generativity/asymptotic theorems remain future work.
+- **Interpretation discipline.** Logical viability/exclusion vs evolutionary selection are distinct; no physical spacetime/quantum/gravity/biological-agency claims; prior-art ledger records snippet vs unverified status; bounded searches never imply all-parameter impossibility.

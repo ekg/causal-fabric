@@ -1,0 +1,1 @@
+Rework executed per audit/adversarial_review.md: structural hidden class computed, observers abstain, exact pair/control recomputation, lane/count harmonization, claim scope softened. Final checker/test rerun below.

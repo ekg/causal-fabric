@@ -1,0 +1,10 @@
+# Stage 6 Adversarial Review Notes
+
+- Independently recomputed every general field from raw local-map/kernel/relation/schedule/decision definitions; recomputed adaptive6 raw hidden fields, public blocked traces, transcripts (including SHA-256 noisy flips and randomized query selection), predictions, budgets, abstention sets, evaluations, certificates, manifest hashes and SVG semantic metadata.
+- Checked 250 non-restoring library masks each have actual lower satisfies/upper fails witness with allowed rules and resource order; restoring masks checked across all 12 classes; checked k=5 self_and_parity counterexample raw ring vs complete profile.
+- Checked all 50,625 kernels × two weight schemes and exact Fraction hitting values hash/mass conservation; exact role separation matrices have same support and role true/false. Checked threshold witness exact rational difference.
+- Checked 130,432 full async systems, 18 points, failure pairs/restrictions; round-robin fairness separation; relation counts; Stage-5 restriction canonical copy preserves failure counts/pairs/witnesses hash.
+- Checked decision-tree Pareto DP/recurrence exhaustive horizons B1/B2; sequential policy triples; Bayes table min budget 19; partial-control pair parity/all traces and interventions; multi-gate baseline reach/min repairs.
+- Checked adaptive6 raw files: hidden recomputation, public leakage fields, observer AST audit (no hidden/private identifiers, no generator/evaluator imports), allowed query lengths/budget/order/disjointness, zero in-class wrong, n9..12 cases present, all five policy files verified.
+- Tamper suite: 218/218 distinct probes rejected, including secondary fields, raw hashes/evals, canonicalization flags, policy metrics, certificates, visual metadata and summary counts. Raw hidden tamper with refreshed manifest rejected by pytest contract test.
+- Residual scope limitations are explicit: bounded k<=5 singleton general-k checks (r7 k>=6 open); fixed 4-state kernel/relation enumeration; declared two-hypothesis decision problem horizons B<=2; deterministic noisy seed; state-dependent parity pattern certificate; no physics/agency/priority claims.

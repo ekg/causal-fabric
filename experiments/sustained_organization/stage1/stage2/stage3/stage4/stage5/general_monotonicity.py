@@ -146,68 +146,80 @@ def _reach_rows(rows,n,allow_mask=None):
                 seen|=new; frontier=new
         out[s]=seen
     return out
-def _stoch_props_rows(rows):
-    n=4; reach=_reach_rows(rows,n); V=V2_MASK
-    closed=all((rows[s] & ~V)==0 for s in (1,2))
-    static=any(rows[s]==(1<<s) for s in (1,2))
-    # closed communicating SCC entirely in V of size>=2
+def _stoch_props_rows(rows,weighted=False):
+    P=[[Fraction(0) for _ in range(4)] for _ in range(4)]
+    for s in range(4):
+        supp=[t for t in range(4) if (rows[s]>>t)&1]
+        ws=[i+1 for i in range(len(supp))] if weighted else [1]*len(supp)
+        tot=sum(ws)
+        for t,w in zip(supp,ws): P[s][t]=Fraction(w,tot)
+    V={1,2}
+    closed=all(sum(P[s][t] for t in range(4) if t not in V)==0 for s in V)
+    static=any(P[s][s]==1 for s in V)
+    adj=[{t for t in range(4) if P[s][t]>0} for s in range(4)]
+    reach=[[False]*4 for _ in range(4)]
+    for st in range(4):
+        reach[st][st]=True; stack=[st]
+        while stack:
+            u=stack.pop()
+            for v in adj[u]:
+                if not reach[st][v]: reach[st][v]=True; stack.append(v)
     periodic=False
-    for s in (1,2):
-        C={t for t in (1,2) if ((reach[s]>>t)&1) and ((reach[t]>>s)&1)}
-        if len(C)>=2 and all((rows[u] & ~sum(1<<v for v in C))==0 for u in C): periodic=True
+    for s in V:
+        C={t for t in V if reach[s][t] and reach[t][s]}
+        if len(C)>=2 and all(v in C for u in C for v in adj[u]): periodic=True
     def rep(x):
-        if (V>>x)&1: return True
-        return (reach[x]&V)!=0
-    repairable=all(rep(s^(1<<i)) for s in (1,2) for i in (0,1))
+        if x in V: return True
+        return any(reach[x][v] for v in V)
+    repairable=all(rep(s^(1<<i)) for s in V for i in (0,1))
     gen=False
-    for seed in (1,2):
-        cand=reach[seed]&V
-        for x in (1,2):
-            if x!=seed and ((cand>>x)&1) and rows[x]==(1<<x) and all(rep(x^(1<<i)) for i in (0,1)):
+    for seed in V:
+        for x in V:
+            if x!=seed and reach[seed][x] and P[x][x]==1 and all(rep(x^(1<<i)) for i in (0,1)):
                 gen=True
     swap=lambda s: ((s&1)<<1)|((s>>1)&1)
-    role=all((((rows[s]>>t)&1) == ((rows[swap(s)]>>swap(t))&1)) for s in range(4) for t in range(4))
+    role=all(P[swap(s)][swap(t)]==P[s][t] for s in range(4) for t in range(4))
     return {'distinction_closed':closed,'static_viable':static,'periodic_viable':periodic,'repairable':repairable,'generative':gen,'role_replaceability':role}
 def _decode_rows(code,n=4):
     rows=[]; x=code
     for _ in range(n):
         rows.append(x%15+1); x//=15
     return rows
+def _matrix_entries(rows,weighted):
+    out=[]
+    for s in range(4):
+        supp=[t for t in range(4) if (rows[s]>>t)&1]
+        ws=[i+1 for i in range(len(supp))] if weighted else [1]*len(supp)
+        tot=sum(ws)
+        row=[Fraction(0) for _ in range(4)]
+        for t,w in zip(supp,ws): row[t]=Fraction(w,tot)
+        out.append([str(x) for x in row])
+    return out
 def stochastic_study():
-    total=15**4; counts={p:0 for p in PROPS}; witnesses={p:{'true':None,'false':None} for p in PROPS}
-    invariance_fail=0; alt_counts={p:0 for p in PROPS}
+    total=15**4; counts={p:0 for p in PROPS}; weighted_counts={p:0 for p in PROPS}; diff_counts={p:0 for p in PROPS}
+    witnesses={p:{'true':None,'false':None} for p in PROPS}; role_sep=[]
     for code in range(total):
-        rows=_decode_rows(code); props=_stoch_props_rows(rows)
-        # alternative positive weights preserve support; support-based props identical
+        rows=_decode_rows(code); pu=_stoch_props_rows(rows,False); pw=_stoch_props_rows(rows,True)
         for p in PROPS:
-            counts[p]+=1 if props[p] else 0
-            if witnesses[p]['true'] is None and props[p]: witnesses[p]['true']={'code':code,'rows':rows}
-            if witnesses[p]['false'] is None and not props[p]: witnesses[p]['false']={'code':code,'rows':rows}
-    # exact probability assignment witnesses: uniform vs nonuniform positive weights on support
+            counts[p]+=1 if pu[p] else 0; weighted_counts[p]+=1 if pw[p] else 0
+            if pu[p]!=pw[p]: diff_counts[p]+=1
+            if witnesses[p]['true'] is None and pu[p]: witnesses[p]['true']={'code':code,'rows':rows}
+            if witnesses[p]['false'] is None and not pu[p]: witnesses[p]['false']={'code':code,'rows':rows}
+        if pu['role_replaceability']!=pw['role_replaceability'] and len(role_sep)<10:
+            role_sep.append({'code':code,'rows':rows,'uniform_properties':pu,'weighted_properties':pw,
+              'uniform_matrix':_matrix_entries(rows,False),'weighted_matrix':_matrix_entries(rows,True)})
+    support_inv=[p for p in PROPS if diff_counts[p]==0]; prob_sens=[p for p in PROPS if diff_counts[p]>0]
     prob_examples=[]
-    for code in [1, 0xAAAA, 0x1234 % total, total-1]:
-        rows=_decode_rows(code)
-        def mat(weighting):
-            P=[[Fraction(0) for _ in range(4)] for _ in range(4)]
-            for s in range(4):
-                supp=[t for t in range(4) if (rows[s]>>t)&1]
-                if weighting=='uniform': ws=[1]*len(supp)
-                else: ws=[len(supp)-i for i in range(len(supp))]
-                tot=sum(ws)
-                for t,w in zip(supp,ws): P[s][t]=Fraction(w,tot)
-            return P
-        Pu=mat('uniform'); Pa=mat('nonuniform')
-        props_u=_stoch_props_rows(rows)
-        # exact support check
-        def supp(P): return [sum(1<<t for t in range(4) if P[s][t]>0) for s in range(4)]
-        ok=(supp(Pu)==rows and supp(Pa)==rows and props_u==_stoch_props_rows(supp(Pa)))
-        if not ok: invariance_fail+=1
-        prob_examples.append({'code':code,'rows':rows,'uniform_support':supp(Pu),'nonuniform_support':supp(Pa),
-          'uniform_entries':[[str(Pu[s][t]) for t in range(4)] for s in range(4)],
-          'nonuniform_entries':[[str(Pa[s][t]) for t in range(4)] for s in range(4)],
-          'properties':props_u,'support_invariant':ok})
-    return {'state_count':4,'total_kernels':total,'property_counts':counts,'witnesses':witnesses,
-            'support_invariance_failures':invariance_fail,'probability_examples':prob_examples}
+    for code in [0,5,270,total-1]:
+        rows=_decode_rows(code); pu=_stoch_props_rows(rows,False); pw=_stoch_props_rows(rows,True)
+        prob_examples.append({'code':code,'rows':rows,'uniform_matrix':_matrix_entries(rows,False),'weighted_matrix':_matrix_entries(rows,True),
+          'uniform_properties':pu,'weighted_properties':pw,
+          'property_differences':{p:pu[p]!=pw[p] for p in PROPS},'support_invariant':pu==pw})
+    return {'state_count':4,'total_kernels':total,'property_counts':counts,'weighted_property_counts':weighted_counts,
+      'property_difference_counts':diff_counts,'support_invariant_properties':support_inv,'probability_sensitive_properties':prob_sens,
+      'support_invariance_failures':sum(diff_counts[p] for p in support_inv),
+      'total_probability_sensitivity_count':sum(diff_counts.values()),
+      'witnesses':witnesses,'role_separation_examples':role_sep,'probability_examples':prob_examples}
 
 # ---------- general async transition relations / schedules ----------
 def _async_rel_props(rows,k=2):
@@ -466,10 +478,17 @@ def topology_comm_conditions():
             res[p]={'failure_count':len(pairs),'restores':len(pairs)==0,'status':'theorem' if len(pairs)==0 else 'counterexample','failure_pair':(pairs[0] if pairs else None)}
         all_rest=all(res[p]['restores'] for p in PROPS)
         viol=[c for c in base_list if c not in sat]
-        conds.append({'id':cid,'category':'topology_communication','status':'theorem' if all_rest else 'counterexample',
+        status_c='theorem' if all_rest else 'counterexample'
+        extra={'scope':'bounded_exact_base_family'}
+        if cid=='communication_degree_le_0':
+            vac=[p for p in PROPS if all(pts[c]['props'][p]==0 for c in sat)] if sat else list(PROPS)
+            status_c='open'
+            extra.update({'bounded_exact_restores_all':bool(all_rest),'vacuous_properties':vac,
+                          'general_scope_note':'bounded centralized-only check is vacuous for periodic/role; general structural characterization remains open'})
+        conds.append({'id':cid,'category':'topology_communication','status':status_c,
           'satisfying_point_count':len(sat),'satisfying_points':sat,'violating_points':viol,
           'minimal_satisfying_witness':(sat[0] if sat else None),'minimal_failing_witness':(viol[0] if viol else None),
-          'per_property':res})
+          'per_property':res,**extra})
     # separated bandwidth conditions from v4 bandwidth point table
     bw=m['point_tables']['bandwidth']
     def bw_counts(pred):
@@ -515,16 +534,24 @@ def build_general():
     lib=library_study(); st=stochastic_study(); asg=async_general_study(); sch=async_schedule_study(); tc=topology_comm_conditions(); fe=full_enumeration()
     # add stochastic/async general characterization conditions
     conditions=tc+lib['conditions']
-    conditions.append({'id':'stochastic_support_characterization','category':'stochastic_kernel','status':'theorem',
-      'statement':'For finite stochastic kernels, the six qualitative organization properties depend only on the positive-support graph; probability magnitudes within a fixed support do not change them.',
-      'witness_metric':st['total_kernels'],'support_invariance_failures':st['support_invariance_failures'],
+    conditions.append({'id':'stochastic_support_five_properties_characterization','category':'stochastic_kernel','status':'theorem',
+      'statement':'For all 50,625 four-state kernels with strictly positive rational row entries, the five support-based qualitative properties have identical values under uniform and nonuniform positive integer weights (0 differences).',
+      'witness_metric':st['total_kernels'],'support_invariant_properties':st['support_invariant_properties'],
+      'support_invariance_failures':st['support_invariance_failures'],
       'minimal_satisfying_witness':st['witnesses']['periodic_viable']['true'],
       'minimal_failing_witness':st['witnesses']['periodic_viable']['false'],
-      'probability_examples':st['probability_examples'],
-      'property_counts':st['property_counts']})
-    conditions.append({'id':'async_relation_characterization','category':'async_schedule','status':'theorem',
-      'statement':'For finite asynchronous transition relations, all six properties are determined by the transition relation graph; schedules with the same relation have identical property vectors.',
-      'witness_metric':asg['total_relations'],'property_counts':asg['property_counts'],
+      'property_counts':st['property_counts'],'weighted_property_counts':st['weighted_property_counts']})
+    conditions.append({'id':'stochastic_role_probability_sensitivity','category':'stochastic_kernel','status':'counterexample',
+      'statement':'Exact probability-preserving bit-swap role_replaceability can differ between uniform and nonuniform positive probability matrices with the same support.',
+      'witness_metric':st['total_kernels'],'difference_count':st['property_difference_counts']['role_replaceability'],
+      'minimal_satisfying_witness':({'code':st['role_separation_examples'][0]['code'],'rows':st['role_separation_examples'][0]['rows'],
+         'uniform_matrix':st['role_separation_examples'][0]['uniform_matrix'],'uniform_properties':st['role_separation_examples'][0]['uniform_properties']} if st['role_separation_examples'] else None),
+      'minimal_failing_witness':({'code':st['role_separation_examples'][0]['code'],'rows':st['role_separation_examples'][0]['rows'],
+         'weighted_matrix':st['role_separation_examples'][0]['weighted_matrix'],'weighted_properties':st['role_separation_examples'][0]['weighted_properties']} if st['role_separation_examples'] else None),
+      'role_separation_examples':st['role_separation_examples']})
+    conditions.append({'id':'async_relation_characterization','category':'async_schedule','status':'open',
+      'statement':'Arbitrary-size general async-schedule structural characterization is open; for all 50,625 four-state transition relations exact property counts and minimal witnesses are enumerated and schedule dependence is certified.',
+      'witness_metric':asg['total_relations'],'property_counts':asg['property_counts'],'bounded_exact_counts':True,
       'minimal_satisfying_witness':asg['witnesses']['periodic_viable']['true'],
       'minimal_failing_witness':asg['witnesses']['periodic_viable']['false']})
     conditions.append({'id':'async_schedule_dependence','category':'async_schedule','status':'counterexample',

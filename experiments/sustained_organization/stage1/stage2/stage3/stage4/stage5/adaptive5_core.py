@@ -68,13 +68,19 @@ def trace_table(delta,out,maxlen=6):
             tr[''.join(map(str,bits))]=''.join(seq)
     return tr
 
-def generalized_probe(delta):
-    reach=reachable_states(delta); n=len(delta); unr=sorted(set(range(n))-set(reach))
-    # flipping outputs of unreachable states never changes start traces; unreachable exists iff redirect/reset can target it
+def _output_flip_changes_start_trace(delta,out,state,maxlen=6):
+    if state<0 or state>=len(delta): return False
+    out2=list(out); out2[state]^=1
+    return trace_table(delta,out2,maxlen)!=trace_table(delta,out,maxlen)
+def generalized_probe(delta,out):
+    reach=reachable_states(delta); n=len(delta); unr=sorted(set(range(n))-set(reach)); reach_only=sorted(set(reach))
+    unreach_change=any(_output_flip_changes_start_trace(delta,out,u) for u in unr)
+    reach_change=any(_output_flip_changes_start_trace(delta,out,u) for u in reach_only)
     return {'query_type':INTERVENTION_QUERY,'unreachable_exists':bool(unr),
             'reset_reaches_unreachable':bool(unr),
             'min_edge_redirects_to_unreachable':(1 if unr else 0),
-            'observation_perturbation_separates_unreachable':False}
+            'observation_perturbation_unreachable_changes_trace':bool(unreach_change),
+            'observation_perturbation_reachable_changes_trace':bool(reach_change)}
 
 def noise_trace(seed,cid,word,true_trace):
     out=[]
@@ -245,6 +251,7 @@ def bayes_lower_bounds(eps=NOISE_EPS,maxb=30):
             p_y1=(1-eps)**k * eps**(b-k)
             p_y0=eps**k * (1-eps)**(b-k)
             lb += comb(b,k) * min(p_y1,p_y0)
+        lb = lb / 2  # equal-prior Bayes error = sum min likelihood / 2
         rows.append({'budget':b,'bayes_error_lower_bound':str(lb)})
         if minb is None and lb<=Fraction(1,100): minb=b
     return rows,minb
@@ -295,6 +302,41 @@ def min_redirects(delta,target,max_edges=2):
             if _reachable_with_redirs(delta,target,comb_edges): return r,list(comb_edges)
     return None,None
 
+def _reach_with_repairs(delta,unavailable,repaired,target):
+    n=len(delta)
+    if target>=n: return False
+    un=set(tuple(e) for e in unavailable); rep=set(tuple(e) for e in repaired)
+    seen={0}; st=[0]
+    while st:
+        u=st.pop()
+        if u==target: return True
+        for a in range(2):
+            if (u,a) in un and (u,a) not in rep: continue
+            v=delta[u][a]
+            if v not in seen: seen.add(v); st.append(v)
+    return False
+def min_unavailable_repairs(delta,unavailable,target,max_edges=2):
+    from itertools import combinations
+    if target>=len(delta): return None,None,None
+    if _reach_with_repairs(delta,unavailable,[],target): return 0,[],None
+    un=[tuple(e) for e in unavailable]
+    for r in range(1,min(max_edges,len(un))+1):
+        for sub in combinations(un,r):
+            if _reach_with_repairs(delta,unavailable,list(sub),target):
+                # find shortest available+repaired action word from 0 to target
+                allowed_edges=set((u,a) for u in range(len(delta)) for a in range(2))-set(un)|set(sub)
+                from collections import deque
+                q=deque([(0,'')]); seen={0}
+                while q:
+                    u,w=q.popleft()
+                    if u==target: return r,list(sub),w
+                    for a in range(2):
+                        if (u,a) not in allowed_edges: continue
+                        v=delta[u][a]
+                        if v not in seen:
+                            seen.add(v); q.append((v,w+str(a)))
+    return None,None,None
+
 def general_certificates(hidden,extra):
     certs=[]; icerts=[]
     for n in (2,3,4,5):
@@ -304,17 +346,16 @@ def general_certificates(hidden,extra):
         ta=len(a['delta']); tb=len(b['delta'])
         reset_a=(n<ta); reset_b=(n<tb)
         red_a=min_redirects(a['delta'],n,2); red_b=min_redirects(b['delta'],n,2)
-        # observation perturbation: flip output at target n in b; check start traces up to6
-        def perturb_unchanged(m,state):
-            if state>=len(m['delta']): return False
+        # generalized observation perturbation: flip output of one state in ONE machine and compare to other machine baseline
+        def perturbed_table(m,state):
+            if state>=len(m['delta']): return None
             out=list(m['output']); out[state]^=1
-            t2=trace_table(m['delta'],out,6)
-            return t2==m['full_traces_up_to_6']
-        def perturb_separates(a_m,b_m,state):
-            if state>=len(a_m['delta']) or state>=len(b_m['delta']): return False
-            oa=list(a_m['output']); oa[state]^=1; ob=list(b_m['output']); ob[state]^=1
-            ta2=trace_table(a_m['delta'],oa,6); tb2=trace_table(b_m['delta'],ob,6)
-            return ta2!=tb2
+            return trace_table(m['delta'],out,6)
+        tb_target=perturbed_table(b,n); ta_target=perturbed_table(a,n)
+        tb_reach=perturbed_table(b,0); ta_reach=perturbed_table(a,0)
+        target_b_sep=bool(tb_target is not None and tb_target!=a['full_traces_up_to_6'])
+        reach_b_sep=bool(tb_reach is not None and tb_reach!=a['full_traces_up_to_6'])
+        reach_a_sep=bool(ta_reach is not None and ta_reach!=b['full_traces_up_to_6'])
         icerts.append({'pair':f'n{n}_vs_n{n+1}','is_2_vs_3_witness':bool(n==2),'target_state_index':n,
           'baseline_full_traces_equal_up_to_6':bool(same),'baseline_nonidentifiable':bool(same),
           'partial_control_language_indistinguishable':lang_ind,
@@ -330,9 +371,12 @@ def general_certificates(hidden,extra):
           'multi_edge_redirect':{'max_edges':2,'min_edges_a':red_a[0],'min_edges_b':red_b[0],
             'b_reaches_within_2':bool(red_b[0] is not None and red_b[0]<=2),
             'witness':({'machine':'b','edges':red_b[1]} if red_b[1] else None)},
-          'observation_perturbation':{'target_state_perturbation_changes_start_traces_b':not perturb_unchanged(b,n),
-            'reachable_state_perturbation_breaks_indistinguishability':perturb_separates(a,b,0),
-            'separates_machines':perturb_separates(a,b,n)},
+          'observation_perturbation':{'target_state_index':n,
+            'target_state_a_perturbation_valid':bool(ta_target is not None),
+            'target_state_b_only_separates':target_b_sep,
+            'reachable_state_b_only_separates':reach_b_sep,
+            'reachable_state_a_only_separates':reach_a_sep,
+            'separates_machines':bool(target_b_sep or reach_b_sep or reach_a_sep)},
           'intervention_separates_machines':bool((not reset_a and reset_b) and (red_b[0] is not None and red_b[0]<=1)),
           'baseline_does_not_separate':bool(same and n not in b['reachable_states']),
           'query_lower_bound':{'input_queries_unbounded_insufficient':bool(same),'min_intervention_operations':1,
@@ -366,4 +410,18 @@ def general_certificates(hidden,extra):
       'interventions':{'reset_start_target':{'b_reaches':True,'witness':{'machine':'b','operation':'reset_start','state':3}},
         'redirect_edge_target':{'b_reaches':True,'witness':{'machine':'b','operation':'redirect_edge','edge':[0,0],'to':3,'word':'0'}}},
       'query_lower_bound':{'action0_only_min_query_length':None,'both_actions_min_query_length':1,'witness_word':'1'}}
-    return {'nonidentifiability_pairs':certs,'intervention_certificates':icerts,'partial_control_certificate':partial_cert}
+    mg=extra.get('multi_gate')
+    multi_cert=None
+    if mg is not None:
+        umin,uset,uword=min_unavailable_repairs(mg['delta'],mg['unavailable_edges'],mg['target_state'],2)
+        one_ok=[]
+        for e in mg['unavailable_edges']:
+            one_ok.append(_reach_with_repairs(mg['delta'],mg['unavailable_edges'],[e],mg['target_state']))
+        multi_cert={'machine':'s5_multi_gate_n5','target_state':mg['target_state'],'unavailable_edges':mg['unavailable_edges'],
+          'baseline_target_reachable':bool(_reach_with_repairs(mg['delta'],mg['unavailable_edges'],[],mg['target_state'])),
+          'baseline_reachable_states':reachable_states([[mg['delta'][s][0],mg['delta'][s][1]] if (s,0) not in set(map(tuple,mg['unavailable_edges'])) and (s,1) not in set(map(tuple,mg['unavailable_edges'])) else [s,s] for s in range(len(mg['delta']))]),
+          'single_repair_reaches':one_ok,'one_repair_suffices':any(one_ok),
+          'min_repairs':umin,'repairs_witness':uset,'witness_word':uword,
+          'two_repairs_reach':bool(umin is not None and umin<=2),'exercises_multi_edge':bool(umin==2)}
+    return {'nonidentifiability_pairs':certs,'intervention_certificates':icerts,'partial_control_certificate':partial_cert,
+            'multi_edge_certificate':multi_cert}

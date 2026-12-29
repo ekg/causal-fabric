@@ -33,6 +33,11 @@ def build_results(m=None,ad=None):
       'condition_count':len(conds),'condition_status_counts':cstatus,'condition_category_counts':ccat,
       'condition_ids':[c['id'] for c in conds],
       'stochastic_total_kernels':m['stochastic']['total_kernels'],'stochastic_property_counts':m['stochastic']['property_counts'],
+      'stochastic_weighted_property_counts':m['stochastic']['weighted_property_counts'],
+      'stochastic_property_difference_counts':m['stochastic']['property_difference_counts'],
+      'stochastic_support_invariant_properties':m['stochastic']['support_invariant_properties'],
+      'stochastic_probability_sensitive_properties':m['stochastic']['probability_sensitive_properties'],
+      'stochastic_role_sensitivity_count':m['stochastic']['property_difference_counts']['role_replaceability'],
       'stochastic_support_invariance_failures':m['stochastic']['support_invariance_failures'],
       'async_relation_total':m['async_general']['total_relations'],'async_relation_property_counts':m['async_general']['property_counts'],
       'async_schedule_systems':m['async_schedule']['systems'],'async_schedule_point_count':len(m['async_schedule']['point_tables']),
@@ -58,6 +63,7 @@ def build_results(m=None,ad=None):
       'nonidentifiability_pairs_certified':sum(1 for c in ad['nonidentifiability_pairs'] if c['no_bounded_query_resolves_class']),
       'intervention_certificates_separating':sum(1 for c in ad['intervention_certificates'] if c['intervention_separates_machines']),
       'partial_control_certificate_ok':bool(ad['partial_control_certificate']['allowed_actions_0_only']['nonidentifiable_under_partial_control'] and ad['partial_control_certificate']['allowed_actions_0_1']['partial_control_breaks_indistinguishability']),
+      'multi_edge_certificate_exercises_two':bool(ad['multi_edge_certificate'] and ad['multi_edge_certificate'].get('exercises_multi_edge')),
       'intervention_2v3_witness':bool(any(c['is_2_vs_3_witness'] and c['intervention_separates_machines'] for c in ad['intervention_certificates'])),
       'query_lower_bound_min_interventions':1
     }

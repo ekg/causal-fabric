@@ -150,68 +150,80 @@ def _reach_rows(rows,n,allow_mask=None):
                 seen|=new; frontier=new
         out[s]=seen
     return out
-def _stoch_props_rows(rows):
-    n=4; reach=_reach_rows(rows,n); V=V2_MASK
-    closed=all((rows[s] & ~V)==0 for s in (1,2))
-    static=any(rows[s]==(1<<s) for s in (1,2))
-    # closed communicating SCC entirely in V of size>=2
+def _stoch_props_rows(rows,weighted=False):
+    P=[[Fraction(0) for _ in range(4)] for _ in range(4)]
+    for s in range(4):
+        supp=[t for t in range(4) if (rows[s]>>t)&1]
+        ws=[i+1 for i in range(len(supp))] if weighted else [1]*len(supp)
+        tot=sum(ws)
+        for t,w in zip(supp,ws): P[s][t]=Fraction(w,tot)
+    V={1,2}
+    closed=all(sum(P[s][t] for t in range(4) if t not in V)==0 for s in V)
+    static=any(P[s][s]==1 for s in V)
+    adj=[{t for t in range(4) if P[s][t]>0} for s in range(4)]
+    reach=[[False]*4 for _ in range(4)]
+    for st in range(4):
+        reach[st][st]=True; stack=[st]
+        while stack:
+            u=stack.pop()
+            for v in adj[u]:
+                if not reach[st][v]: reach[st][v]=True; stack.append(v)
     periodic=False
-    for s in (1,2):
-        C={t for t in (1,2) if ((reach[s]>>t)&1) and ((reach[t]>>s)&1)}
-        if len(C)>=2 and all((rows[u] & ~sum(1<<v for v in C))==0 for u in C): periodic=True
+    for s in V:
+        C={t for t in V if reach[s][t] and reach[t][s]}
+        if len(C)>=2 and all(v in C for u in C for v in adj[u]): periodic=True
     def rep(x):
-        if (V>>x)&1: return True
-        return (reach[x]&V)!=0
-    repairable=all(rep(s^(1<<i)) for s in (1,2) for i in (0,1))
+        if x in V: return True
+        return any(reach[x][v] for v in V)
+    repairable=all(rep(s^(1<<i)) for s in V for i in (0,1))
     gen=False
-    for seed in (1,2):
-        cand=reach[seed]&V
-        for x in (1,2):
-            if x!=seed and ((cand>>x)&1) and rows[x]==(1<<x) and all(rep(x^(1<<i)) for i in (0,1)):
+    for seed in V:
+        for x in V:
+            if x!=seed and reach[seed][x] and P[x][x]==1 and all(rep(x^(1<<i)) for i in (0,1)):
                 gen=True
     swap=lambda s: ((s&1)<<1)|((s>>1)&1)
-    role=all((((rows[s]>>t)&1) == ((rows[swap(s)]>>swap(t))&1)) for s in range(4) for t in range(4))
+    role=all(P[swap(s)][swap(t)]==P[s][t] for s in range(4) for t in range(4))
     return {'distinction_closed':closed,'static_viable':static,'periodic_viable':periodic,'repairable':repairable,'generative':gen,'role_replaceability':role}
 def _decode_rows(code,n=4):
     rows=[]; x=code
     for _ in range(n):
         rows.append(x%15+1); x//=15
     return rows
+def _matrix_entries(rows,weighted):
+    out=[]
+    for s in range(4):
+        supp=[t for t in range(4) if (rows[s]>>t)&1]
+        ws=[i+1 for i in range(len(supp))] if weighted else [1]*len(supp)
+        tot=sum(ws)
+        row=[Fraction(0) for _ in range(4)]
+        for t,w in zip(supp,ws): row[t]=Fraction(w,tot)
+        out.append([str(x) for x in row])
+    return out
 def stochastic_study():
-    total=15**4; counts={p:0 for p in PROPS}; witnesses={p:{'true':None,'false':None} for p in PROPS}
-    invariance_fail=0; alt_counts={p:0 for p in PROPS}
+    total=15**4; counts={p:0 for p in PROPS}; weighted_counts={p:0 for p in PROPS}; diff_counts={p:0 for p in PROPS}
+    witnesses={p:{'true':None,'false':None} for p in PROPS}; role_sep=[]
     for code in range(total):
-        rows=_decode_rows(code); props=_stoch_props_rows(rows)
-        # alternative positive weights preserve support; support-based props identical
+        rows=_decode_rows(code); pu=_stoch_props_rows(rows,False); pw=_stoch_props_rows(rows,True)
         for p in PROPS:
-            counts[p]+=1 if props[p] else 0
-            if witnesses[p]['true'] is None and props[p]: witnesses[p]['true']={'code':code,'rows':rows}
-            if witnesses[p]['false'] is None and not props[p]: witnesses[p]['false']={'code':code,'rows':rows}
-    # exact probability assignment witnesses: uniform vs nonuniform positive weights on support
+            counts[p]+=1 if pu[p] else 0; weighted_counts[p]+=1 if pw[p] else 0
+            if pu[p]!=pw[p]: diff_counts[p]+=1
+            if witnesses[p]['true'] is None and pu[p]: witnesses[p]['true']={'code':code,'rows':rows}
+            if witnesses[p]['false'] is None and not pu[p]: witnesses[p]['false']={'code':code,'rows':rows}
+        if pu['role_replaceability']!=pw['role_replaceability'] and len(role_sep)<10:
+            role_sep.append({'code':code,'rows':rows,'uniform_properties':pu,'weighted_properties':pw,
+              'uniform_matrix':_matrix_entries(rows,False),'weighted_matrix':_matrix_entries(rows,True)})
+    support_inv=[p for p in PROPS if diff_counts[p]==0]; prob_sens=[p for p in PROPS if diff_counts[p]>0]
     prob_examples=[]
-    for code in [1, 0xAAAA, 0x1234 % total, total-1]:
-        rows=_decode_rows(code)
-        def mat(weighting):
-            P=[[Fraction(0) for _ in range(4)] for _ in range(4)]
-            for s in range(4):
-                supp=[t for t in range(4) if (rows[s]>>t)&1]
-                if weighting=='uniform': ws=[1]*len(supp)
-                else: ws=[len(supp)-i for i in range(len(supp))]
-                tot=sum(ws)
-                for t,w in zip(supp,ws): P[s][t]=Fraction(w,tot)
-            return P
-        Pu=mat('uniform'); Pa=mat('nonuniform')
-        props_u=_stoch_props_rows(rows)
-        # exact support check
-        def supp(P): return [sum(1<<t for t in range(4) if P[s][t]>0) for s in range(4)]
-        ok=(supp(Pu)==rows and supp(Pa)==rows and props_u==_stoch_props_rows(supp(Pa)))
-        if not ok: invariance_fail+=1
-        prob_examples.append({'code':code,'rows':rows,'uniform_support':supp(Pu),'nonuniform_support':supp(Pa),
-          'uniform_entries':[[str(Pu[s][t]) for t in range(4)] for s in range(4)],
-          'nonuniform_entries':[[str(Pa[s][t]) for t in range(4)] for s in range(4)],
-          'properties':props_u,'support_invariant':ok})
-    return {'state_count':4,'total_kernels':total,'property_counts':counts,'witnesses':witnesses,
-            'support_invariance_failures':invariance_fail,'probability_examples':prob_examples}
+    for code in [0,5,270,total-1]:
+        rows=_decode_rows(code); pu=_stoch_props_rows(rows,False); pw=_stoch_props_rows(rows,True)
+        prob_examples.append({'code':code,'rows':rows,'uniform_matrix':_matrix_entries(rows,False),'weighted_matrix':_matrix_entries(rows,True),
+          'uniform_properties':pu,'weighted_properties':pw,
+          'property_differences':{p:pu[p]!=pw[p] for p in PROPS},'support_invariant':pu==pw})
+    return {'state_count':4,'total_kernels':total,'property_counts':counts,'weighted_property_counts':weighted_counts,
+      'property_difference_counts':diff_counts,'support_invariant_properties':support_inv,'probability_sensitive_properties':prob_sens,
+      'support_invariance_failures':sum(diff_counts[p] for p in support_inv),
+      'total_probability_sensitivity_count':sum(diff_counts.values()),
+      'witnesses':witnesses,'role_separation_examples':role_sep,'probability_examples':prob_examples}
 
 # ---------- general async transition relations / schedules ----------
 def _async_rel_props(rows,k=2):
@@ -470,10 +482,17 @@ def topology_comm_conditions():
             res[p]={'failure_count':len(pairs),'restores':len(pairs)==0,'status':'theorem' if len(pairs)==0 else 'counterexample','failure_pair':(pairs[0] if pairs else None)}
         all_rest=all(res[p]['restores'] for p in PROPS)
         viol=[c for c in base_list if c not in sat]
-        conds.append({'id':cid,'category':'topology_communication','status':'theorem' if all_rest else 'counterexample',
+        status_c='theorem' if all_rest else 'counterexample'
+        extra={'scope':'bounded_exact_base_family'}
+        if cid=='communication_degree_le_0':
+            vac=[p for p in PROPS if all(pts[c]['props'][p]==0 for c in sat)] if sat else list(PROPS)
+            status_c='open'
+            extra.update({'bounded_exact_restores_all':bool(all_rest),'vacuous_properties':vac,
+                          'general_scope_note':'bounded centralized-only check is vacuous for periodic/role; general structural characterization remains open'})
+        conds.append({'id':cid,'category':'topology_communication','status':status_c,
           'satisfying_point_count':len(sat),'satisfying_points':sat,'violating_points':viol,
           'minimal_satisfying_witness':(sat[0] if sat else None),'minimal_failing_witness':(viol[0] if viol else None),
-          'per_property':res})
+          'per_property':res,**extra})
     # separated bandwidth conditions from v4 bandwidth point table
     bw=m['point_tables']['bandwidth']
     def bw_counts(pred):
@@ -519,16 +538,24 @@ def build_general():
     lib=library_study(); st=stochastic_study(); asg=async_general_study(); sch=async_schedule_study(); tc=topology_comm_conditions(); fe=full_enumeration()
     # add stochastic/async general characterization conditions
     conditions=tc+lib['conditions']
-    conditions.append({'id':'stochastic_support_characterization','category':'stochastic_kernel','status':'theorem',
-      'statement':'For finite stochastic kernels, the six qualitative organization properties depend only on the positive-support graph; probability magnitudes within a fixed support do not change them.',
-      'witness_metric':st['total_kernels'],'support_invariance_failures':st['support_invariance_failures'],
+    conditions.append({'id':'stochastic_support_five_properties_characterization','category':'stochastic_kernel','status':'theorem',
+      'statement':'For all 50,625 four-state kernels with strictly positive rational row entries, the five support-based qualitative properties have identical values under uniform and nonuniform positive integer weights (0 differences).',
+      'witness_metric':st['total_kernels'],'support_invariant_properties':st['support_invariant_properties'],
+      'support_invariance_failures':st['support_invariance_failures'],
       'minimal_satisfying_witness':st['witnesses']['periodic_viable']['true'],
       'minimal_failing_witness':st['witnesses']['periodic_viable']['false'],
-      'probability_examples':st['probability_examples'],
-      'property_counts':st['property_counts']})
-    conditions.append({'id':'async_relation_characterization','category':'async_schedule','status':'theorem',
-      'statement':'For finite asynchronous transition relations, all six properties are determined by the transition relation graph; schedules with the same relation have identical property vectors.',
-      'witness_metric':asg['total_relations'],'property_counts':asg['property_counts'],
+      'property_counts':st['property_counts'],'weighted_property_counts':st['weighted_property_counts']})
+    conditions.append({'id':'stochastic_role_probability_sensitivity','category':'stochastic_kernel','status':'counterexample',
+      'statement':'Exact probability-preserving bit-swap role_replaceability can differ between uniform and nonuniform positive probability matrices with the same support.',
+      'witness_metric':st['total_kernels'],'difference_count':st['property_difference_counts']['role_replaceability'],
+      'minimal_satisfying_witness':({'code':st['role_separation_examples'][0]['code'],'rows':st['role_separation_examples'][0]['rows'],
+         'uniform_matrix':st['role_separation_examples'][0]['uniform_matrix'],'uniform_properties':st['role_separation_examples'][0]['uniform_properties']} if st['role_separation_examples'] else None),
+      'minimal_failing_witness':({'code':st['role_separation_examples'][0]['code'],'rows':st['role_separation_examples'][0]['rows'],
+         'weighted_matrix':st['role_separation_examples'][0]['weighted_matrix'],'weighted_properties':st['role_separation_examples'][0]['weighted_properties']} if st['role_separation_examples'] else None),
+      'role_separation_examples':st['role_separation_examples']})
+    conditions.append({'id':'async_relation_characterization','category':'async_schedule','status':'open',
+      'statement':'Arbitrary-size general async-schedule structural characterization is open; for all 50,625 four-state transition relations exact property counts and minimal witnesses are enumerated and schedule dependence is certified.',
+      'witness_metric':asg['total_relations'],'property_counts':asg['property_counts'],'bounded_exact_counts':True,
       'minimal_satisfying_witness':asg['witnesses']['periodic_viable']['true'],
       'minimal_failing_witness':asg['witnesses']['periodic_viable']['false']})
     conditions.append({'id':'async_schedule_dependence','category':'async_schedule','status':'counterexample',
@@ -613,13 +640,19 @@ def trace_table(delta,out,maxlen=6):
             tr[''.join(map(str,bits))]=''.join(seq)
     return tr
 
-def generalized_probe(delta):
-    reach=reachable_states(delta); n=len(delta); unr=sorted(set(range(n))-set(reach))
-    # flipping outputs of unreachable states never changes start traces; unreachable exists iff redirect/reset can target it
+def _output_flip_changes_start_trace(delta,out,state,maxlen=6):
+    if state<0 or state>=len(delta): return False
+    out2=list(out); out2[state]^=1
+    return trace_table(delta,out2,maxlen)!=trace_table(delta,out,maxlen)
+def generalized_probe(delta,out):
+    reach=reachable_states(delta); n=len(delta); unr=sorted(set(range(n))-set(reach)); reach_only=sorted(set(reach))
+    unreach_change=any(_output_flip_changes_start_trace(delta,out,u) for u in unr)
+    reach_change=any(_output_flip_changes_start_trace(delta,out,u) for u in reach_only)
     return {'query_type':INTERVENTION_QUERY,'unreachable_exists':bool(unr),
             'reset_reaches_unreachable':bool(unr),
             'min_edge_redirects_to_unreachable':(1 if unr else 0),
-            'observation_perturbation_separates_unreachable':False}
+            'observation_perturbation_unreachable_changes_trace':bool(unreach_change),
+            'observation_perturbation_reachable_changes_trace':bool(reach_change)}
 
 def noise_trace(seed,cid,word,true_trace):
     out=[]
@@ -790,6 +823,7 @@ def bayes_lower_bounds(eps=NOISE_EPS,maxb=30):
             p_y1=(1-eps)**k * eps**(b-k)
             p_y0=eps**k * (1-eps)**(b-k)
             lb += comb(b,k) * min(p_y1,p_y0)
+        lb = lb / 2  # equal-prior Bayes error = sum min likelihood / 2
         rows.append({'budget':b,'bayes_error_lower_bound':str(lb)})
         if minb is None and lb<=Fraction(1,100): minb=b
     return rows,minb
@@ -845,6 +879,41 @@ def min_redirects(delta,target,max_edges=2):
             if _reachable_with_redirs(delta,target,comb_edges): return r,list(comb_edges)
     return None,None
 
+def _reach_with_repairs(delta,unavailable,repaired,target):
+    n=len(delta)
+    if target>=n: return False
+    un=set(tuple(e) for e in unavailable); rep=set(tuple(e) for e in repaired)
+    seen={0}; st=[0]
+    while st:
+        u=st.pop()
+        if u==target: return True
+        for a in range(2):
+            if (u,a) in un and (u,a) not in rep: continue
+            v=delta[u][a]
+            if v not in seen: seen.add(v); st.append(v)
+    return False
+def min_unavailable_repairs(delta,unavailable,target,max_edges=2):
+    from itertools import combinations
+    if target>=len(delta): return None,None,None
+    if _reach_with_repairs(delta,unavailable,[],target): return 0,[],None
+    un=[tuple(e) for e in unavailable]
+    for r in range(1,min(max_edges,len(un))+1):
+        for sub in combinations(un,r):
+            if _reach_with_repairs(delta,unavailable,list(sub),target):
+                # find shortest available+repaired action word from 0 to target
+                allowed_edges=set((u,a) for u in range(len(delta)) for a in range(2))-set(un)|set(sub)
+                from collections import deque
+                q=deque([(0,'')]); seen={0}
+                while q:
+                    u,w=q.popleft()
+                    if u==target: return r,list(sub),w
+                    for a in range(2):
+                        if (u,a) not in allowed_edges: continue
+                        v=delta[u][a]
+                        if v not in seen:
+                            seen.add(v); q.append((v,w+str(a)))
+    return None,None,None
+
 def general_certificates(hidden,extra):
     certs=[]; icerts=[]
     for n in (2,3,4,5):
@@ -854,17 +923,16 @@ def general_certificates(hidden,extra):
         ta=len(a['delta']); tb=len(b['delta'])
         reset_a=(n<ta); reset_b=(n<tb)
         red_a=min_redirects(a['delta'],n,2); red_b=min_redirects(b['delta'],n,2)
-        # observation perturbation: flip output at target n in b; check start traces up to6
-        def perturb_unchanged(m,state):
-            if state>=len(m['delta']): return False
+        # generalized observation perturbation: flip output of one state in ONE machine and compare to other machine baseline
+        def perturbed_table(m,state):
+            if state>=len(m['delta']): return None
             out=list(m['output']); out[state]^=1
-            t2=trace_table(m['delta'],out,6)
-            return t2==m['full_traces_up_to_6']
-        def perturb_separates(a_m,b_m,state):
-            if state>=len(a_m['delta']) or state>=len(b_m['delta']): return False
-            oa=list(a_m['output']); oa[state]^=1; ob=list(b_m['output']); ob[state]^=1
-            ta2=trace_table(a_m['delta'],oa,6); tb2=trace_table(b_m['delta'],ob,6)
-            return ta2!=tb2
+            return trace_table(m['delta'],out,6)
+        tb_target=perturbed_table(b,n); ta_target=perturbed_table(a,n)
+        tb_reach=perturbed_table(b,0); ta_reach=perturbed_table(a,0)
+        target_b_sep=bool(tb_target is not None and tb_target!=a['full_traces_up_to_6'])
+        reach_b_sep=bool(tb_reach is not None and tb_reach!=a['full_traces_up_to_6'])
+        reach_a_sep=bool(ta_reach is not None and ta_reach!=b['full_traces_up_to_6'])
         icerts.append({'pair':f'n{n}_vs_n{n+1}','is_2_vs_3_witness':bool(n==2),'target_state_index':n,
           'baseline_full_traces_equal_up_to_6':bool(same),'baseline_nonidentifiable':bool(same),
           'partial_control_language_indistinguishable':lang_ind,
@@ -880,9 +948,12 @@ def general_certificates(hidden,extra):
           'multi_edge_redirect':{'max_edges':2,'min_edges_a':red_a[0],'min_edges_b':red_b[0],
             'b_reaches_within_2':bool(red_b[0] is not None and red_b[0]<=2),
             'witness':({'machine':'b','edges':red_b[1]} if red_b[1] else None)},
-          'observation_perturbation':{'target_state_perturbation_changes_start_traces_b':not perturb_unchanged(b,n),
-            'reachable_state_perturbation_breaks_indistinguishability':perturb_separates(a,b,0),
-            'separates_machines':perturb_separates(a,b,n)},
+          'observation_perturbation':{'target_state_index':n,
+            'target_state_a_perturbation_valid':bool(ta_target is not None),
+            'target_state_b_only_separates':target_b_sep,
+            'reachable_state_b_only_separates':reach_b_sep,
+            'reachable_state_a_only_separates':reach_a_sep,
+            'separates_machines':bool(target_b_sep or reach_b_sep or reach_a_sep)},
           'intervention_separates_machines':bool((not reset_a and reset_b) and (red_b[0] is not None and red_b[0]<=1)),
           'baseline_does_not_separate':bool(same and n not in b['reachable_states']),
           'query_lower_bound':{'input_queries_unbounded_insufficient':bool(same),'min_intervention_operations':1,
@@ -916,7 +987,21 @@ def general_certificates(hidden,extra):
       'interventions':{'reset_start_target':{'b_reaches':True,'witness':{'machine':'b','operation':'reset_start','state':3}},
         'redirect_edge_target':{'b_reaches':True,'witness':{'machine':'b','operation':'redirect_edge','edge':[0,0],'to':3,'word':'0'}}},
       'query_lower_bound':{'action0_only_min_query_length':None,'both_actions_min_query_length':1,'witness_word':'1'}}
-    return {'nonidentifiability_pairs':certs,'intervention_certificates':icerts,'partial_control_certificate':partial_cert}
+    mg=extra.get('multi_gate')
+    multi_cert=None
+    if mg is not None:
+        umin,uset,uword=min_unavailable_repairs(mg['delta'],mg['unavailable_edges'],mg['target_state'],2)
+        one_ok=[]
+        for e in mg['unavailable_edges']:
+            one_ok.append(_reach_with_repairs(mg['delta'],mg['unavailable_edges'],[e],mg['target_state']))
+        multi_cert={'machine':'s5_multi_gate_n5','target_state':mg['target_state'],'unavailable_edges':mg['unavailable_edges'],
+          'baseline_target_reachable':bool(_reach_with_repairs(mg['delta'],mg['unavailable_edges'],[],mg['target_state'])),
+          'baseline_reachable_states':reachable_states([[mg['delta'][s][0],mg['delta'][s][1]] if (s,0) not in set(map(tuple,mg['unavailable_edges'])) and (s,1) not in set(map(tuple,mg['unavailable_edges'])) else [s,s] for s in range(len(mg['delta']))]),
+          'single_repair_reaches':one_ok,'one_repair_suffices':any(one_ok),
+          'min_repairs':umin,'repairs_witness':uset,'witness_word':uword,
+          'two_repairs_reach':bool(umin is not None and umin<=2),'exercises_multi_edge':bool(umin==2)}
+    return {'nonidentifiability_pairs':certs,'intervention_certificates':icerts,'partial_control_certificate':partial_cert,
+            'multi_edge_certificate':multi_cert}
 
 _RUN5_CACHE={}
 def _expected_run5(pub,hid,policy):
@@ -927,9 +1012,9 @@ def _expected_run5(pub,hid,policy):
         cid=rec['case_id']; truth=hid['cases'][cid]; constraint=rec['control_constraint']
         models=all_models(rec['initial_traces']); used=[]; pool=allowed_words(constraint,spec['depths'])
         if spec.get('interventional'):
-            resp=generalized_probe(truth['delta'])
+            resp=generalized_probe(truth['delta'],truth['output'])
             ints.append({'case_id':cid,'query_type':INTERVENTION_QUERY,'response':resp})
-            models=[m for m in models if generalized_probe(m[1])==resp]
+            models=[m for m in models if generalized_probe(m[1],m[2])==resp]
         if spec['budget']>0 and models:
             for step in range(spec['budget']):
                 w=query_selection(models,rec['queries'],pool,spec,cid,step)
@@ -1039,6 +1124,11 @@ def _expected_summary5(rg,ad,evals):
       'library_count':rg['library']['library_count'],'restoring_all_masks':rg['library']['restoring_all_masks'],
       'condition_count':len(conds),'condition_status_counts':cstatus,'condition_category_counts':ccat,'condition_ids':[c['id'] for c in conds],
       'stochastic_total_kernels':rg['stochastic']['total_kernels'],'stochastic_property_counts':rg['stochastic']['property_counts'],
+      'stochastic_weighted_property_counts':rg['stochastic']['weighted_property_counts'],
+      'stochastic_property_difference_counts':rg['stochastic']['property_difference_counts'],
+      'stochastic_support_invariant_properties':rg['stochastic']['support_invariant_properties'],
+      'stochastic_probability_sensitive_properties':rg['stochastic']['probability_sensitive_properties'],
+      'stochastic_role_sensitivity_count':rg['stochastic']['property_difference_counts']['role_replaceability'],
       'stochastic_support_invariance_failures':rg['stochastic']['support_invariance_failures'],
       'async_relation_total':rg['async_general']['total_relations'],'async_relation_property_counts':rg['async_general']['property_counts'],
       'async_schedule_systems':rg['async_schedule']['systems'],'async_schedule_point_count':len(rg['async_schedule']['point_tables']),
@@ -1063,6 +1153,7 @@ def _expected_summary5(rg,ad,evals):
       'nonidentifiability_pairs_certified':sum(1 for c in ad['nonidentifiability_pairs'] if c['no_bounded_query_resolves_class']),
       'intervention_certificates_separating':sum(1 for c in ad['intervention_certificates'] if c['intervention_separates_machines']),
       'partial_control_certificate_ok':bool(ad['partial_control_certificate']['allowed_actions_0_only']['nonidentifiable_under_partial_control'] and ad['partial_control_certificate']['allowed_actions_0_1']['partial_control_breaks_indistinguishability']),
+      'multi_edge_certificate_exercises_two':bool(ad['multi_edge_certificate'] and ad['multi_edge_certificate'].get('exercises_multi_edge')),
       'intervention_2v3_witness':bool(any(c['is_2_vs_3_witness'] and c['intervention_separates_machines'] for c in ad['intervention_certificates'])),
       'query_lower_bound_min_interventions':1
     }
@@ -1130,10 +1221,12 @@ def verify_package(pkg):
         if norm(ad_file.get('nonidentifiability_pairs'))!=norm(certs['nonidentifiability_pairs']): errs.append('ad_pairs_file')
         if norm(ad_file.get('intervention_certificates'))!=norm(certs['intervention_certificates']): errs.append('ad_int_file')
         if norm(ad_file.get('partial_control_certificate'))!=norm(certs['partial_control_certificate']): errs.append('ad_partial_file')
+        if norm(ad_file.get('multi_edge_certificate'))!=norm(certs['multi_edge_certificate']): errs.append('ad_multi_file')
         if norm(ad_file.get('noise_tradeoff'))!=norm(trade): errs.append('ad_tradeoff_file')
         if norm(pkg.get('adaptive_lab',{}).get('nonidentifiability_pairs'))!=norm(certs['nonidentifiability_pairs']): errs.append('pkg_pairs')
         if norm(pkg.get('adaptive_lab',{}).get('intervention_certificates'))!=norm(certs['intervention_certificates']): errs.append('pkg_int')
         if norm(pkg.get('adaptive_lab',{}).get('partial_control_certificate'))!=norm(certs['partial_control_certificate']): errs.append('pkg_partial')
+        if norm(pkg.get('adaptive_lab',{}).get('multi_edge_certificate'))!=norm(certs['multi_edge_certificate']): errs.append('pkg_multi')
         if norm(pkg.get('adaptive_lab',{}).get('noise_tradeoff'))!=norm(trade): errs.append('pkg_tradeoff')
         if norm(pkg.get('adaptive_lab'))!=norm(ad_file): errs.append('pkg_ad_full')
         if len(evals)==len(POLICIES):
@@ -1226,7 +1319,16 @@ def verify_tamper_set(pkg):
     add('ad_pair_flag',lambda p:p['adaptive_lab']['nonidentifiability_pairs'][0].__setitem__('no_bounded_query_resolves_class',False))
     add('ad_pair_tscc',lambda p:p['adaptive_lab']['nonidentifiability_pairs'][0]['terminal_scc_counts'].__setitem__(1,9))
     add('ad_int_flag',lambda p:p['adaptive_lab']['intervention_certificates'][0].__setitem__('intervention_separates_machines',False))
-    add('ad_int_obs',lambda p:p['adaptive_lab']['intervention_certificates'][0]['observation_perturbation'].__setitem__('separates_machines',True))
+    add('ad_int_obs',lambda p:p['adaptive_lab']['intervention_certificates'][0]['observation_perturbation'].__setitem__('target_state_b_only_separates',True))
+    add('ad_obs_reach',lambda p:p['adaptive_lab']['intervention_certificates'][0]['observation_perturbation'].__setitem__('reachable_state_b_only_separates',False))
+    add('ad_multi_witness',lambda p:p['adaptive_lab']['multi_edge_certificate'].__setitem__('min_repairs',1))
+    add('ad_multi_edges',lambda p:p['adaptive_lab']['multi_edge_certificate'].__setitem__('exercises_multi_edge',False))
+    add('sum_multi',lambda p:p['summary'].__setitem__('multi_edge_certificate_exercises_two',False))
+    add('sum_stoch_role_sens',lambda p:p['summary'].__setitem__('stochastic_role_sensitivity_count',0))
+    add('sum_stoch_weighted',lambda p:p['summary']['stochastic_weighted_property_counts'].__setitem__('role_replaceability',735))
+    add('sum_stoch_diff',lambda p:p['summary']['stochastic_property_difference_counts'].__setitem__('role_replaceability',0))
+    add('lib_comm_open',lambda p:next(c for c in p['general']['conditions'] if c['id']=='communication_degree_le_0').__setitem__('status','theorem'))
+    add('stoch_role_cond',lambda p:next(c for c in p['general']['conditions'] if c['id']=='stochastic_role_probability_sensitivity').__setitem__('status','theorem'))
     add('ad_int_lb',lambda p:p['adaptive_lab']['intervention_certificates'][0]['query_lower_bound'].__setitem__('min_intervention_operations',2))
     add('ad_int_redirect',lambda p:p['adaptive_lab']['intervention_certificates'][0]['single_edge_redirect'].__setitem__('b_reaches_target',False))
     add('ad_int_multi',lambda p:p['adaptive_lab']['intervention_certificates'][0]['multi_edge_redirect'].__setitem__('min_edges_b',2))

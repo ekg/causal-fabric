@@ -6,7 +6,7 @@ LANE=ROOT/'experiments/sustained_organization/stage1/stage2/stage3/stage4/stage5
 NOTES=ROOT/'notes/sustained_organization/stage1/stage2/stage3/stage4/stage5'
 LEAN=LANE/'Stage5GeneralMonotonicity.lean'
 ALLOWED=('experiments/sustained_organization/','notes/sustained_organization/','NECESSARY_ORGANIZATION_PROGRAM_II.md','manuscript_sustained_organization.md','.pi/dialectic/runs/d-20261229T130319-f74ba1fa/discoveries/stage-5.md')
-THM=['stage5_full_enumeration','stage5_failure_prevents_monotone','stage5_condition_refutations','stage5_support_invariance','stage5_probability_separation_witness','stage5_async_schedule_separation','stage5_noise_function_invariance','stage5_randomized_query_nonidentifiability','stage5_intervention_separation_witness','stage5_partial_control_witness','stage5_bsc_lower_bound_min_budget','stage5_concrete_randomized_distribution_invariance']
+THM=['stage5_full_enumeration','stage5_failure_prevents_monotone','stage5_condition_refutations','stage5_support_invariance','stage5_probability_separation_witness','stage5_async_schedule_separation','stage5_noise_function_invariance','stage5_randomized_query_nonidentifiability','stage5_intervention_separation_witness','stage5_partial_control_witness','stage5_bsc_lower_bound_min_budget','stage5_concrete_randomized_distribution_invariance','stage5_observation_perturbation_witness']
 PROPS=['distinction_closed','static_viable','periodic_viable','repairable','generative','role_replaceability']
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def check():
@@ -23,9 +23,9 @@ def check():
     res=json.loads(rp.read_text()); s=res.get('summary',{})
     if res.get('ok') is not True or res.get('stage')!=5 or res.get('baseline')!=BASE: errs.append('header')
     if 'bridge' in res or 'bridge' in res.get('full_enumeration',{}): errs.append('old_bridge')
-    s2={'library_count':256,'restoring_all_masks':[1,2,4,64,128],'condition_count':24,
-        'condition_status_counts':{'counterexample':20,'theorem':4},
-        'condition_category_counts':{'async_schedule':7,'rule_library':8,'separated_bandwidth':3,'stochastic_kernel':1,'topology_communication':5},
+    s2={'library_count':256,'restoring_all_masks':[1,2,4,64,128],'condition_count':25,
+        'condition_status_counts':{'counterexample':21,'open':2,'theorem':2},
+        'condition_category_counts':{'async_schedule':7,'rule_library':8,'separated_bandwidth':3,'stochastic_kernel':2,'topology_communication':5},
         'stochastic_total_kernels':50625,'stochastic_support_invariance_failures':0,
         'async_relation_total':50625,'async_schedule_systems':32128,'async_schedule_point_count':13,'async_schedule_restriction_count':5,
         'full_enumeration_world_count':18688,'full_enumeration_class_count':12,'full_enumeration_encoding_invariant':True,'full_enumeration_orbit_count':2287,
@@ -36,7 +36,7 @@ def check():
         'adaptive_n7_n8_case_ids':['s4_n7_multiple_reachable','s4_n7_unique_cycle','s4_n8_multiple_unreachable','s4_n8_unique_unreachable'],
         'randomized_policy_count':2,'interventional_policy_count':1,'noisy_policy_count':1,
         'adaptive_zero_in_class_wrong_all':True,'noise_ambiguous_cells':483,'noise_empty_cells':0,'noise_unambiguous_cells':93,
-        'noise_tradeoff_caps':6,'noise_error_lower_bound_budgets':30,'noise_min_budget_error_le_1_100':23,
+        'noise_tradeoff_caps':6,'noise_error_lower_bound_budgets':30,'noise_min_budget_error_le_1_100':19,
         'nonidentifiability_pairs_certified':4,'intervention_certificates_separating':4,
         'partial_control_certificate_ok':True,'intervention_2v3_witness':True,'query_lower_bound_min_interventions':1}
     for k,v in s2.items():
@@ -46,7 +46,9 @@ def check():
     if s.get('stochastic_property_counts')!={'distinction_closed':2025,'static_viable':6525,'periodic_viable':900,'repairable':43200,'generative':4864,'role_replaceability':735}: errs.append('stoch_counts')
     if s.get('async_relation_property_counts')!={'distinction_closed':2025,'static_viable':6525,'periodic_viable':14400,'repairable':43200,'generative':4864,'role_replaceability':735}: errs.append('async_counts')
     if s.get('async_schedule_failure_counts')!={'distinction_closed':65,'static_viable':65,'periodic_viable':34,'repairable':65,'generative':46,'role_replaceability':56}: errs.append('sched_fail')
-    if 'separated_comm_and_shared_zero' in s.get('condition_ids',[]) or 'separated_shared_only_components_le_2' not in s.get('condition_ids',[]): errs.append('condition_ids')
+    if any(x not in s.get('condition_ids',[]) for x in ['separated_shared_only_components_le_2','stochastic_support_five_properties_characterization','stochastic_role_probability_sensitivity']) or 'stochastic_support_characterization' in s.get('condition_ids',[]): errs.append('condition_ids')
+    if s.get('stochastic_weighted_property_counts',{}).get('role_replaceability')!=99 or s.get('stochastic_property_difference_counts',{}).get('role_replaceability')!=636 or s.get('stochastic_role_sensitivity_count')!=636: errs.append('stoch_role')
+    if s.get('multi_edge_certificate_exercises_two') is not True: errs.append('multi_edge')
     pm=s.get('adaptive_policy_metrics',{})
     expm={'deterministic_partial_budget4':(29,0,5,0,12,62,0),'generalized_interventional_budget1':(14,15,0,0,33,0,36),
           'noisy_partial_budget4':(1,27,1,0,16,137,0),'passive_partial':(1,29,0,0,13,0,0),
@@ -110,7 +112,7 @@ def check():
         if not any(p.startswith(a) or p==a for a in ALLOWED): errs.append('disallowed_path:'+p)
     root_claims=subprocess.run(['git','show',BASE+':claims.tsv'],cwd=str(ROOT),capture_output=True).stdout
     if root_claims!=(ROOT/'claims.tsv').read_bytes(): errs.append('root_claims_changed')
-    det.update({'worlds':18688,'conditions':24,'restoring_masks':5,'stochastic_kernels':50625,'async_relations':50625,'async_schedule_systems':32128,'adaptive_cases':36,'structural_classes':4,'claims':len(rows),'lean_theorems':len(THM)})
+    det.update({'worlds':18688,'conditions':25,'restoring_masks':5,'stochastic_kernels':50625,'async_relations':50625,'async_schedule_systems':32128,'adaptive_cases':36,'structural_classes':4,'claims':len(rows),'lean_theorems':len(THM)})
     return {'overall':'PASS' if not errs else 'FAIL','errors':errs,'details':det}
 if __name__=='__main__':
     ap=argparse.ArgumentParser(); ap.add_argument('--json',action='store_true'); a=ap.parse_args(); d=check()

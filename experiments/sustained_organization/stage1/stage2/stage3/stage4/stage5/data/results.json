@@ -30,9 +30,12 @@
         },
         "noisy_observation_distributions_equal": true,
         "observation_perturbation": {
-          "reachable_state_perturbation_breaks_indistinguishability": false,
-          "separates_machines": false,
-          "target_state_perturbation_changes_start_traces_b": false
+          "reachable_state_a_only_separates": true,
+          "reachable_state_b_only_separates": true,
+          "separates_machines": true,
+          "target_state_a_perturbation_valid": false,
+          "target_state_b_only_separates": false,
+          "target_state_index": 2
         },
         "pair": "n2_vs_n3",
         "partial_control_language_indistinguishable": {
@@ -104,9 +107,12 @@
         },
         "noisy_observation_distributions_equal": true,
         "observation_perturbation": {
-          "reachable_state_perturbation_breaks_indistinguishability": false,
-          "separates_machines": false,
-          "target_state_perturbation_changes_start_traces_b": false
+          "reachable_state_a_only_separates": true,
+          "reachable_state_b_only_separates": true,
+          "separates_machines": true,
+          "target_state_a_perturbation_valid": false,
+          "target_state_b_only_separates": false,
+          "target_state_index": 3
         },
         "pair": "n3_vs_n4",
         "partial_control_language_indistinguishable": {
@@ -178,9 +184,12 @@
         },
         "noisy_observation_distributions_equal": true,
         "observation_perturbation": {
-          "reachable_state_perturbation_breaks_indistinguishability": false,
-          "separates_machines": false,
-          "target_state_perturbation_changes_start_traces_b": false
+          "reachable_state_a_only_separates": true,
+          "reachable_state_b_only_separates": true,
+          "separates_machines": true,
+          "target_state_a_perturbation_valid": false,
+          "target_state_b_only_separates": false,
+          "target_state_index": 4
         },
         "pair": "n4_vs_n5",
         "partial_control_language_indistinguishable": {
@@ -252,9 +261,12 @@
         },
         "noisy_observation_distributions_equal": true,
         "observation_perturbation": {
-          "reachable_state_perturbation_breaks_indistinguishability": false,
-          "separates_machines": false,
-          "target_state_perturbation_changes_start_traces_b": false
+          "reachable_state_a_only_separates": true,
+          "reachable_state_b_only_separates": true,
+          "separates_machines": true,
+          "target_state_a_perturbation_valid": false,
+          "target_state_b_only_separates": false,
+          "target_state_index": 5
         },
         "pair": "n5_vs_n6",
         "partial_control_language_indistinguishable": {
@@ -387,11 +399,11 @@
         "adaptive5_deterministic_partial_budget4_intervention_transcript.json": "0f8c8b473ff015b6b92728c17a469bc69578bd29db0607fca0a2056cdd49381b",
         "adaptive5_deterministic_partial_budget4_predictions.json": "37d59e135d90f4c56a544cb179298ffc19f41ce3816598e6389a6a14db8659ab",
         "adaptive5_deterministic_partial_budget4_transcript.json": "6146da3206e4dc366c1f718fa46a31469c632385b2818a956665358d41086e51",
-        "adaptive5_extra_machines.json": "bf511c6ad99aef7e74409ddb965f603d3ad154b162bc9b78feb65a1d83593969",
+        "adaptive5_extra_machines.json": "bb7024d8f10dc1ed1d3a7e8689abc4e5132effaf51eb6739e2b9bf9fbed5ff59",
         "adaptive5_generalized_interventional_budget1_abstention_sets.json": "50f01375f339d5837a8ae5b6212dadf4979426291b2239904446cc67443515b9",
         "adaptive5_generalized_interventional_budget1_budgets.json": "9e8f13bf25a32a3c2f9ff8f21b98ad73737499c6739c019fefe1b7eaa560bc17",
         "adaptive5_generalized_interventional_budget1_eval.json": "513cae990139f85eddd1c63147f88c2b88712e974b76129230676be7762f1a2a",
-        "adaptive5_generalized_interventional_budget1_intervention_transcript.json": "59593503ffb8873103b774950bcffd39b2e99f0d6eba774aac646714904fe7ad",
+        "adaptive5_generalized_interventional_budget1_intervention_transcript.json": "17a5b2027b5496de4e369ce7b88fa328539ff16b1386bf2805ca7058c0e3e8e6",
         "adaptive5_generalized_interventional_budget1_predictions.json": "c9af5470620505cdf112d774f12d64c46c10f90d02384a9ab57dbfe7741750c5",
         "adaptive5_generalized_interventional_budget1_transcript.json": "0f8c8b473ff015b6b92728c17a469bc69578bd29db0607fca0a2056cdd49381b",
         "adaptive5_main_hidden.json": "0245ca83324ec0d0374fb35efbdf773b006394dabcbd95637dce1ee95cae3d3d",
@@ -422,132 +434,169 @@
         "adaptive5_randomized_partial_top3_budget4_transcript.json": "025d2e2b4dbbd307d7ce917be8dc3cd24f1ad9db6756f294d45157756a8fbbcf"
       }
     },
+    "multi_edge_certificate": {
+      "baseline_reachable_states": [
+        0
+      ],
+      "baseline_target_reachable": false,
+      "exercises_multi_edge": true,
+      "machine": "s5_multi_gate_n5",
+      "min_repairs": 2,
+      "one_repair_suffices": false,
+      "repairs_witness": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "single_repair_reaches": [
+        false,
+        false
+      ],
+      "target_state": 4,
+      "two_repairs_reach": true,
+      "unavailable_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "witness_word": "10"
+    },
     "noise_tradeoff": {
       "ambiguous_cells": 483,
       "empty_version_space_cells": 0,
       "error_lower_bound_by_budget": [
         {
-          "bayes_error_lower_bound": "1/2",
+          "bayes_error_lower_bound": "1/4",
           "budget": 1
         },
         {
-          "bayes_error_lower_bound": "1/2",
+          "bayes_error_lower_bound": "1/4",
           "budget": 2
         },
         {
-          "bayes_error_lower_bound": "5/16",
+          "bayes_error_lower_bound": "5/32",
           "budget": 3
         },
         {
-          "bayes_error_lower_bound": "5/16",
+          "bayes_error_lower_bound": "5/32",
           "budget": 4
         },
         {
-          "bayes_error_lower_bound": "53/256",
+          "bayes_error_lower_bound": "53/512",
           "budget": 5
         },
         {
-          "bayes_error_lower_bound": "53/256",
+          "bayes_error_lower_bound": "53/512",
           "budget": 6
         },
         {
-          "bayes_error_lower_bound": "289/2048",
+          "bayes_error_lower_bound": "289/4096",
           "budget": 7
         },
         {
-          "bayes_error_lower_bound": "289/2048",
+          "bayes_error_lower_bound": "289/4096",
           "budget": 8
         },
         {
-          "bayes_error_lower_bound": "6413/65536",
+          "bayes_error_lower_bound": "6413/131072",
           "budget": 9
         },
         {
-          "bayes_error_lower_bound": "6413/65536",
+          "bayes_error_lower_bound": "6413/131072",
           "budget": 10
         },
         {
-          "bayes_error_lower_bound": "35995/524288",
+          "bayes_error_lower_bound": "35995/1048576",
           "budget": 11
         },
         {
-          "bayes_error_lower_bound": "35995/524288",
+          "bayes_error_lower_bound": "35995/1048576",
           "budget": 12
         },
         {
-          "bayes_error_lower_bound": "407521/8388608",
+          "bayes_error_lower_bound": "407521/16777216",
           "budget": 13
         },
         {
-          "bayes_error_lower_bound": "407521/8388608",
+          "bayes_error_lower_bound": "407521/16777216",
           "budget": 14
         },
         {
-          "bayes_error_lower_bound": "2321945/67108864",
+          "bayes_error_lower_bound": "2321945/134217728",
           "budget": 15
         },
         {
-          "bayes_error_lower_bound": "2321945/67108864",
+          "bayes_error_lower_bound": "2321945/134217728",
           "budget": 16
         },
         {
-          "bayes_error_lower_bound": "106384445/4294967296",
+          "bayes_error_lower_bound": "106384445/8589934592",
           "budget": 17
         },
         {
-          "bayes_error_lower_bound": "106384445/4294967296",
+          "bayes_error_lower_bound": "106384445/8589934592",
           "budget": 18
         },
         {
-          "bayes_error_lower_bound": "611828695/34359738368",
+          "bayes_error_lower_bound": "611828695/68719476736",
           "budget": 19
         },
         {
-          "bayes_error_lower_bound": "611828695/34359738368",
+          "bayes_error_lower_bound": "611828695/68719476736",
           "budget": 20
         },
         {
-          "bayes_error_lower_bound": "7061844859/549755813888",
+          "bayes_error_lower_bound": "7061844859/1099511627776",
           "budget": 21
         },
         {
-          "bayes_error_lower_bound": "7061844859/549755813888",
+          "bayes_error_lower_bound": "7061844859/1099511627776",
           "budget": 22
         },
         {
-          "bayes_error_lower_bound": "40874113559/4398046511104",
+          "bayes_error_lower_bound": "40874113559/8796093022208",
           "budget": 23
         },
         {
-          "bayes_error_lower_bound": "40874113559/4398046511104",
+          "bayes_error_lower_bound": "40874113559/8796093022208",
           "budget": 24
         },
         {
-          "bayes_error_lower_bound": "948696791689/140737488355328",
+          "bayes_error_lower_bound": "948696791689/281474976710656",
           "budget": 25
         },
         {
-          "bayes_error_lower_bound": "948696791689/140737488355328",
+          "bayes_error_lower_bound": "948696791689/281474976710656",
           "budget": 26
         },
         {
-          "bayes_error_lower_bound": "5516834859287/1125899906842624",
+          "bayes_error_lower_bound": "5516834859287/2251799813685248",
           "budget": 27
         },
         {
-          "bayes_error_lower_bound": "5516834859287/1125899906842624",
+          "bayes_error_lower_bound": "5516834859287/2251799813685248",
           "budget": 28
         },
         {
-          "bayes_error_lower_bound": "64284800975417/18014398509481984",
+          "bayes_error_lower_bound": "64284800975417/36028797018963968",
           "budget": 29
         },
         {
-          "bayes_error_lower_bound": "64284800975417/18014398509481984",
+          "bayes_error_lower_bound": "64284800975417/36028797018963968",
           "budget": 30
         }
       ],
-      "min_budget_error_le_1_100": 23,
+      "min_budget_error_le_1_100": 19,
       "noise_model": {
         "channel": "binary_symmetric",
         "eps": "1/4",
@@ -779,9 +828,12 @@
           },
           "noisy_observation_distributions_equal": true,
           "observation_perturbation": {
-            "reachable_state_perturbation_breaks_indistinguishability": false,
-            "separates_machines": false,
-            "target_state_perturbation_changes_start_traces_b": false
+            "reachable_state_a_only_separates": true,
+            "reachable_state_b_only_separates": true,
+            "separates_machines": true,
+            "target_state_a_perturbation_valid": false,
+            "target_state_b_only_separates": false,
+            "target_state_index": 2
           },
           "pair": "n2_vs_n3",
           "partial_control_language_indistinguishable": {
@@ -853,9 +905,12 @@
           },
           "noisy_observation_distributions_equal": true,
           "observation_perturbation": {
-            "reachable_state_perturbation_breaks_indistinguishability": false,
-            "separates_machines": false,
-            "target_state_perturbation_changes_start_traces_b": false
+            "reachable_state_a_only_separates": true,
+            "reachable_state_b_only_separates": true,
+            "separates_machines": true,
+            "target_state_a_perturbation_valid": false,
+            "target_state_b_only_separates": false,
+            "target_state_index": 3
           },
           "pair": "n3_vs_n4",
           "partial_control_language_indistinguishable": {
@@ -927,9 +982,12 @@
           },
           "noisy_observation_distributions_equal": true,
           "observation_perturbation": {
-            "reachable_state_perturbation_breaks_indistinguishability": false,
-            "separates_machines": false,
-            "target_state_perturbation_changes_start_traces_b": false
+            "reachable_state_a_only_separates": true,
+            "reachable_state_b_only_separates": true,
+            "separates_machines": true,
+            "target_state_a_perturbation_valid": false,
+            "target_state_b_only_separates": false,
+            "target_state_index": 4
           },
           "pair": "n4_vs_n5",
           "partial_control_language_indistinguishable": {
@@ -1001,9 +1059,12 @@
           },
           "noisy_observation_distributions_equal": true,
           "observation_perturbation": {
-            "reachable_state_perturbation_breaks_indistinguishability": false,
-            "separates_machines": false,
-            "target_state_perturbation_changes_start_traces_b": false
+            "reachable_state_a_only_separates": true,
+            "reachable_state_b_only_separates": true,
+            "separates_machines": true,
+            "target_state_a_perturbation_valid": false,
+            "target_state_b_only_separates": false,
+            "target_state_index": 5
           },
           "pair": "n5_vs_n6",
           "partial_control_language_indistinguishable": {
@@ -1051,6 +1112,43 @@
         "generalized_interventional_budget1"
       ],
       "main_cases": 18,
+      "multi_edge_certificate": {
+        "baseline_reachable_states": [
+          0
+        ],
+        "baseline_target_reachable": false,
+        "exercises_multi_edge": true,
+        "machine": "s5_multi_gate_n5",
+        "min_repairs": 2,
+        "one_repair_suffices": false,
+        "repairs_witness": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "single_repair_reaches": [
+          false,
+          false
+        ],
+        "target_state": 4,
+        "two_repairs_reach": true,
+        "unavailable_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "witness_word": "10"
+      },
       "n7_n8_case_ids": [
         "s4_n7_multiple_reachable",
         "s4_n7_unique_cycle",
@@ -1062,127 +1160,127 @@
         "empty_version_space_cells": 0,
         "error_lower_bound_by_budget": [
           {
-            "bayes_error_lower_bound": "1/2",
+            "bayes_error_lower_bound": "1/4",
             "budget": 1
           },
           {
-            "bayes_error_lower_bound": "1/2",
+            "bayes_error_lower_bound": "1/4",
             "budget": 2
           },
           {
-            "bayes_error_lower_bound": "5/16",
+            "bayes_error_lower_bound": "5/32",
             "budget": 3
           },
           {
-            "bayes_error_lower_bound": "5/16",
+            "bayes_error_lower_bound": "5/32",
             "budget": 4
           },
           {
-            "bayes_error_lower_bound": "53/256",
+            "bayes_error_lower_bound": "53/512",
             "budget": 5
           },
           {
-            "bayes_error_lower_bound": "53/256",
+            "bayes_error_lower_bound": "53/512",
             "budget": 6
           },
           {
-            "bayes_error_lower_bound": "289/2048",
+            "bayes_error_lower_bound": "289/4096",
             "budget": 7
           },
           {
-            "bayes_error_lower_bound": "289/2048",
+            "bayes_error_lower_bound": "289/4096",
             "budget": 8
           },
           {
-            "bayes_error_lower_bound": "6413/65536",
+            "bayes_error_lower_bound": "6413/131072",
             "budget": 9
           },
           {
-            "bayes_error_lower_bound": "6413/65536",
+            "bayes_error_lower_bound": "6413/131072",
             "budget": 10
           },
           {
-            "bayes_error_lower_bound": "35995/524288",
+            "bayes_error_lower_bound": "35995/1048576",
             "budget": 11
           },
           {
-            "bayes_error_lower_bound": "35995/524288",
+            "bayes_error_lower_bound": "35995/1048576",
             "budget": 12
           },
           {
-            "bayes_error_lower_bound": "407521/8388608",
+            "bayes_error_lower_bound": "407521/16777216",
             "budget": 13
           },
           {
-            "bayes_error_lower_bound": "407521/8388608",
+            "bayes_error_lower_bound": "407521/16777216",
             "budget": 14
           },
           {
-            "bayes_error_lower_bound": "2321945/67108864",
+            "bayes_error_lower_bound": "2321945/134217728",
             "budget": 15
           },
           {
-            "bayes_error_lower_bound": "2321945/67108864",
+            "bayes_error_lower_bound": "2321945/134217728",
             "budget": 16
           },
           {
-            "bayes_error_lower_bound": "106384445/4294967296",
+            "bayes_error_lower_bound": "106384445/8589934592",
             "budget": 17
           },
           {
-            "bayes_error_lower_bound": "106384445/4294967296",
+            "bayes_error_lower_bound": "106384445/8589934592",
             "budget": 18
           },
           {
-            "bayes_error_lower_bound": "611828695/34359738368",
+            "bayes_error_lower_bound": "611828695/68719476736",
             "budget": 19
           },
           {
-            "bayes_error_lower_bound": "611828695/34359738368",
+            "bayes_error_lower_bound": "611828695/68719476736",
             "budget": 20
           },
           {
-            "bayes_error_lower_bound": "7061844859/549755813888",
+            "bayes_error_lower_bound": "7061844859/1099511627776",
             "budget": 21
           },
           {
-            "bayes_error_lower_bound": "7061844859/549755813888",
+            "bayes_error_lower_bound": "7061844859/1099511627776",
             "budget": 22
           },
           {
-            "bayes_error_lower_bound": "40874113559/4398046511104",
+            "bayes_error_lower_bound": "40874113559/8796093022208",
             "budget": 23
           },
           {
-            "bayes_error_lower_bound": "40874113559/4398046511104",
+            "bayes_error_lower_bound": "40874113559/8796093022208",
             "budget": 24
           },
           {
-            "bayes_error_lower_bound": "948696791689/140737488355328",
+            "bayes_error_lower_bound": "948696791689/281474976710656",
             "budget": 25
           },
           {
-            "bayes_error_lower_bound": "948696791689/140737488355328",
+            "bayes_error_lower_bound": "948696791689/281474976710656",
             "budget": 26
           },
           {
-            "bayes_error_lower_bound": "5516834859287/1125899906842624",
+            "bayes_error_lower_bound": "5516834859287/2251799813685248",
             "budget": 27
           },
           {
-            "bayes_error_lower_bound": "5516834859287/1125899906842624",
+            "bayes_error_lower_bound": "5516834859287/2251799813685248",
             "budget": 28
           },
           {
-            "bayes_error_lower_bound": "64284800975417/18014398509481984",
+            "bayes_error_lower_bound": "64284800975417/36028797018963968",
             "budget": 29
           },
           {
-            "bayes_error_lower_bound": "64284800975417/18014398509481984",
+            "bayes_error_lower_bound": "64284800975417/36028797018963968",
             "budget": 30
           }
         ],
-        "min_budget_error_le_1_100": 23,
+        "min_budget_error_le_1_100": 19,
         "noise_model": {
           "channel": "binary_symmetric",
           "eps": "1/4",
@@ -29552,6 +29650,7 @@
           "ring_k3_d1",
           "ring_k3_d2"
         ],
+        "scope": "bounded_exact_base_family",
         "status": "counterexample",
         "violating_points": [
           "centralized_1site_2bit",
@@ -29754,6 +29853,7 @@
           "complete_k4_d1",
           "complete_k4_d2"
         ],
+        "scope": "bounded_exact_base_family",
         "status": "counterexample",
         "violating_points": [
           "centralized_1site_2bit",
@@ -29773,7 +29873,9 @@
         ]
       },
       {
+        "bounded_exact_restores_all": true,
         "category": "topology_communication",
+        "general_scope_note": "bounded centralized-only check is vacuous for periodic/role; general structural characterization remains open",
         "id": "communication_degree_le_0",
         "minimal_failing_witness": "chain_k2_d1",
         "minimal_satisfying_witness": "centralized_1site_2bit",
@@ -29820,7 +29922,12 @@
           "centralized_1site_2bit",
           "centralized_1site_4bit"
         ],
-        "status": "theorem",
+        "scope": "bounded_exact_base_family",
+        "status": "open",
+        "vacuous_properties": [
+          "periodic_viable",
+          "role_replaceability"
+        ],
         "violating_points": [
           "chain_k2_d1",
           "chain_k2_d2",
@@ -30046,6 +30153,7 @@
           "ring_k2_d1",
           "ring_k2_d2"
         ],
+        "scope": "bounded_exact_base_family",
         "status": "counterexample",
         "violating_points": [
           "chain_k3_d1",
@@ -30258,6 +30366,7 @@
           "ring_k4_d1",
           "ring_k4_d2"
         ],
+        "scope": "bounded_exact_base_family",
         "status": "counterexample",
         "violating_points": [
           "centralized_1site_2bit",
@@ -31335,7 +31444,7 @@
       },
       {
         "category": "stochastic_kernel",
-        "id": "stochastic_support_characterization",
+        "id": "stochastic_support_five_properties_characterization",
         "minimal_failing_witness": {
           "code": 0,
           "rows": [
@@ -31354,336 +31463,6 @@
             1
           ]
         },
-        "probability_examples": [
-          {
-            "code": 1,
-            "nonuniform_entries": [
-              [
-                "0",
-                "1",
-                "0",
-                "0"
-              ],
-              [
-                "1",
-                "0",
-                "0",
-                "0"
-              ],
-              [
-                "1",
-                "0",
-                "0",
-                "0"
-              ],
-              [
-                "1",
-                "0",
-                "0",
-                "0"
-              ]
-            ],
-            "nonuniform_support": [
-              2,
-              1,
-              1,
-              1
-            ],
-            "properties": {
-              "distinction_closed": false,
-              "generative": false,
-              "periodic_viable": false,
-              "repairable": true,
-              "role_replaceability": false,
-              "static_viable": false
-            },
-            "rows": [
-              2,
-              1,
-              1,
-              1
-            ],
-            "support_invariant": true,
-            "uniform_entries": [
-              [
-                "0",
-                "1",
-                "0",
-                "0"
-              ],
-              [
-                "1",
-                "0",
-                "0",
-                "0"
-              ],
-              [
-                "1",
-                "0",
-                "0",
-                "0"
-              ],
-              [
-                "1",
-                "0",
-                "0",
-                "0"
-              ]
-            ],
-            "uniform_support": [
-              2,
-              1,
-              1,
-              1
-            ]
-          },
-          {
-            "code": 43690,
-            "nonuniform_entries": [
-              [
-                "1/2",
-                "1/3",
-                "0",
-                "1/6"
-              ],
-              [
-                "2/3",
-                "1/3",
-                "0",
-                "0"
-              ],
-              [
-                "2/5",
-                "3/10",
-                "1/5",
-                "1/10"
-              ],
-              [
-                "1/2",
-                "0",
-                "1/3",
-                "1/6"
-              ]
-            ],
-            "nonuniform_support": [
-              11,
-              3,
-              15,
-              13
-            ],
-            "properties": {
-              "distinction_closed": false,
-              "generative": false,
-              "periodic_viable": false,
-              "repairable": true,
-              "role_replaceability": false,
-              "static_viable": false
-            },
-            "rows": [
-              11,
-              3,
-              15,
-              13
-            ],
-            "support_invariant": true,
-            "uniform_entries": [
-              [
-                "1/3",
-                "1/3",
-                "0",
-                "1/3"
-              ],
-              [
-                "1/2",
-                "1/2",
-                "0",
-                "0"
-              ],
-              [
-                "1/4",
-                "1/4",
-                "1/4",
-                "1/4"
-              ],
-              [
-                "1/3",
-                "0",
-                "1/3",
-                "1/3"
-              ]
-            ],
-            "uniform_support": [
-              11,
-              3,
-              15,
-              13
-            ]
-          },
-          {
-            "code": 4660,
-            "nonuniform_entries": [
-              [
-                "1/2",
-                "1/3",
-                "0",
-                "1/6"
-              ],
-              [
-                "1/2",
-                "1/3",
-                "0",
-                "1/6"
-              ],
-              [
-                "0",
-                "2/3",
-                "1/3",
-                "0"
-              ],
-              [
-                "0",
-                "1",
-                "0",
-                "0"
-              ]
-            ],
-            "nonuniform_support": [
-              11,
-              11,
-              6,
-              2
-            ],
-            "properties": {
-              "distinction_closed": false,
-              "generative": false,
-              "periodic_viable": false,
-              "repairable": true,
-              "role_replaceability": false,
-              "static_viable": false
-            },
-            "rows": [
-              11,
-              11,
-              6,
-              2
-            ],
-            "support_invariant": true,
-            "uniform_entries": [
-              [
-                "1/3",
-                "1/3",
-                "0",
-                "1/3"
-              ],
-              [
-                "1/3",
-                "1/3",
-                "0",
-                "1/3"
-              ],
-              [
-                "0",
-                "1/2",
-                "1/2",
-                "0"
-              ],
-              [
-                "0",
-                "1",
-                "0",
-                "0"
-              ]
-            ],
-            "uniform_support": [
-              11,
-              11,
-              6,
-              2
-            ]
-          },
-          {
-            "code": 50624,
-            "nonuniform_entries": [
-              [
-                "2/5",
-                "3/10",
-                "1/5",
-                "1/10"
-              ],
-              [
-                "2/5",
-                "3/10",
-                "1/5",
-                "1/10"
-              ],
-              [
-                "2/5",
-                "3/10",
-                "1/5",
-                "1/10"
-              ],
-              [
-                "2/5",
-                "3/10",
-                "1/5",
-                "1/10"
-              ]
-            ],
-            "nonuniform_support": [
-              15,
-              15,
-              15,
-              15
-            ],
-            "properties": {
-              "distinction_closed": false,
-              "generative": false,
-              "periodic_viable": false,
-              "repairable": true,
-              "role_replaceability": true,
-              "static_viable": false
-            },
-            "rows": [
-              15,
-              15,
-              15,
-              15
-            ],
-            "support_invariant": true,
-            "uniform_entries": [
-              [
-                "1/4",
-                "1/4",
-                "1/4",
-                "1/4"
-              ],
-              [
-                "1/4",
-                "1/4",
-                "1/4",
-                "1/4"
-              ],
-              [
-                "1/4",
-                "1/4",
-                "1/4",
-                "1/4"
-              ],
-              [
-                "1/4",
-                "1/4",
-                "1/4",
-                "1/4"
-              ]
-            ],
-            "uniform_support": [
-              15,
-              15,
-              15,
-              15
-            ]
-          }
-        ],
         "property_counts": {
           "distinction_closed": 2025,
           "generative": 4864,
@@ -31692,12 +31471,894 @@
           "role_replaceability": 735,
           "static_viable": 6525
         },
-        "statement": "For finite stochastic kernels, the six qualitative organization properties depend only on the positive-support graph; probability magnitudes within a fixed support do not change them.",
+        "statement": "For all 50,625 four-state kernels with strictly positive rational row entries, the five support-based qualitative properties have identical values under uniform and nonuniform positive integer weights (0 differences).",
         "status": "theorem",
         "support_invariance_failures": 0,
+        "support_invariant_properties": [
+          "distinction_closed",
+          "static_viable",
+          "periodic_viable",
+          "repairable",
+          "generative"
+        ],
+        "weighted_property_counts": {
+          "distinction_closed": 2025,
+          "generative": 4864,
+          "periodic_viable": 900,
+          "repairable": 43200,
+          "role_replaceability": 99,
+          "static_viable": 6525
+        },
         "witness_metric": 50625
       },
       {
+        "category": "stochastic_kernel",
+        "difference_count": 636,
+        "id": "stochastic_role_probability_sensitivity",
+        "minimal_failing_witness": {
+          "code": 5,
+          "rows": [
+            6,
+            1,
+            1,
+            1
+          ],
+          "weighted_matrix": [
+            [
+              "0",
+              "1/3",
+              "2/3",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "weighted_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": false,
+            "static_viable": false
+          }
+        },
+        "minimal_satisfying_witness": {
+          "code": 5,
+          "rows": [
+            6,
+            1,
+            1,
+            1
+          ],
+          "uniform_matrix": [
+            [
+              "0",
+              "1/2",
+              "1/2",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "uniform_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": true,
+            "static_viable": false
+          }
+        },
+        "role_separation_examples": [
+          {
+            "code": 5,
+            "rows": [
+              6,
+              1,
+              1,
+              1
+            ],
+            "uniform_matrix": [
+              [
+                "0",
+                "1/2",
+                "1/2",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "uniform_properties": {
+              "distinction_closed": false,
+              "generative": false,
+              "periodic_viable": false,
+              "repairable": true,
+              "role_replaceability": true,
+              "static_viable": false
+            },
+            "weighted_matrix": [
+              [
+                "0",
+                "1/3",
+                "2/3",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "weighted_properties": {
+              "distinction_closed": false,
+              "generative": false,
+              "periodic_viable": false,
+              "repairable": true,
+              "role_replaceability": false,
+              "static_viable": false
+            }
+          },
+          {
+            "code": 6,
+            "rows": [
+              7,
+              1,
+              1,
+              1
+            ],
+            "uniform_matrix": [
+              [
+                "1/3",
+                "1/3",
+                "1/3",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "uniform_properties": {
+              "distinction_closed": false,
+              "generative": false,
+              "periodic_viable": false,
+              "repairable": true,
+              "role_replaceability": true,
+              "static_viable": false
+            },
+            "weighted_matrix": [
+              [
+                "1/6",
+                "1/3",
+                "1/2",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "weighted_properties": {
+              "distinction_closed": false,
+              "generative": false,
+              "periodic_viable": false,
+              "repairable": true,
+              "role_replaceability": false,
+              "static_viable": false
+            }
+          },
+          {
+            "code": 13,
+            "rows": [
+              14,
+              1,
+              1,
+              1
+            ],
+            "uniform_matrix": [
+              [
+                "0",
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "uniform_properties": {
+              "distinction_closed": false,
+              "generative": false,
+              "periodic_viable": false,
+              "repairable": true,
+              "role_replaceability": true,
+              "static_viable": false
+            },
+            "weighted_matrix": [
+              [
+                "0",
+                "1/6",
+                "1/3",
+                "1/2"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "weighted_properties": {
+              "distinction_closed": false,
+              "generative": false,
+              "periodic_viable": false,
+              "repairable": true,
+              "role_replaceability": false,
+              "static_viable": false
+            }
+          },
+          {
+            "code": 14,
+            "rows": [
+              15,
+              1,
+              1,
+              1
+            ],
+            "uniform_matrix": [
+              [
+                "1/4",
+                "1/4",
+                "1/4",
+                "1/4"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "uniform_properties": {
+              "distinction_closed": false,
+              "generative": false,
+              "periodic_viable": false,
+              "repairable": true,
+              "role_replaceability": true,
+              "static_viable": false
+            },
+            "weighted_matrix": [
+              [
+                "1/10",
+                "1/5",
+                "3/10",
+                "2/5"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "weighted_properties": {
+              "distinction_closed": false,
+              "generative": false,
+              "periodic_viable": false,
+              "repairable": true,
+              "role_replaceability": false,
+              "static_viable": false
+            }
+          },
+          {
+            "code": 275,
+            "rows": [
+              6,
+              4,
+              2,
+              1
+            ],
+            "uniform_matrix": [
+              [
+                "0",
+                "1/2",
+                "1/2",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "uniform_properties": {
+              "distinction_closed": true,
+              "generative": false,
+              "periodic_viable": true,
+              "repairable": true,
+              "role_replaceability": true,
+              "static_viable": false
+            },
+            "weighted_matrix": [
+              [
+                "0",
+                "1/3",
+                "2/3",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "weighted_properties": {
+              "distinction_closed": true,
+              "generative": false,
+              "periodic_viable": true,
+              "repairable": true,
+              "role_replaceability": false,
+              "static_viable": false
+            }
+          },
+          {
+            "code": 276,
+            "rows": [
+              7,
+              4,
+              2,
+              1
+            ],
+            "uniform_matrix": [
+              [
+                "1/3",
+                "1/3",
+                "1/3",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "uniform_properties": {
+              "distinction_closed": true,
+              "generative": false,
+              "periodic_viable": true,
+              "repairable": true,
+              "role_replaceability": true,
+              "static_viable": false
+            },
+            "weighted_matrix": [
+              [
+                "1/6",
+                "1/3",
+                "1/2",
+                "0"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "weighted_properties": {
+              "distinction_closed": true,
+              "generative": false,
+              "periodic_viable": true,
+              "repairable": true,
+              "role_replaceability": false,
+              "static_viable": false
+            }
+          },
+          {
+            "code": 283,
+            "rows": [
+              14,
+              4,
+              2,
+              1
+            ],
+            "uniform_matrix": [
+              [
+                "0",
+                "1/3",
+                "1/3",
+                "1/3"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "uniform_properties": {
+              "distinction_closed": true,
+              "generative": false,
+              "periodic_viable": true,
+              "repairable": true,
+              "role_replaceability": true,
+              "static_viable": false
+            },
+            "weighted_matrix": [
+              [
+                "0",
+                "1/6",
+                "1/3",
+                "1/2"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "weighted_properties": {
+              "distinction_closed": true,
+              "generative": false,
+              "periodic_viable": true,
+              "repairable": true,
+              "role_replaceability": false,
+              "static_viable": false
+            }
+          },
+          {
+            "code": 284,
+            "rows": [
+              15,
+              4,
+              2,
+              1
+            ],
+            "uniform_matrix": [
+              [
+                "1/4",
+                "1/4",
+                "1/4",
+                "1/4"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "uniform_properties": {
+              "distinction_closed": true,
+              "generative": false,
+              "periodic_viable": true,
+              "repairable": true,
+              "role_replaceability": true,
+              "static_viable": false
+            },
+            "weighted_matrix": [
+              [
+                "1/10",
+                "1/5",
+                "3/10",
+                "2/5"
+              ],
+              [
+                "0",
+                "0",
+                "1",
+                "0"
+              ],
+              [
+                "0",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "weighted_properties": {
+              "distinction_closed": true,
+              "generative": false,
+              "periodic_viable": true,
+              "repairable": true,
+              "role_replaceability": false,
+              "static_viable": false
+            }
+          },
+          {
+            "code": 515,
+            "rows": [
+              6,
+              5,
+              3,
+              1
+            ],
+            "uniform_matrix": [
+              [
+                "0",
+                "1/2",
+                "1/2",
+                "0"
+              ],
+              [
+                "1/2",
+                "0",
+                "1/2",
+                "0"
+              ],
+              [
+                "1/2",
+                "1/2",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "uniform_properties": {
+              "distinction_closed": false,
+              "generative": false,
+              "periodic_viable": false,
+              "repairable": true,
+              "role_replaceability": true,
+              "static_viable": false
+            },
+            "weighted_matrix": [
+              [
+                "0",
+                "1/3",
+                "2/3",
+                "0"
+              ],
+              [
+                "1/3",
+                "0",
+                "2/3",
+                "0"
+              ],
+              [
+                "1/3",
+                "2/3",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "weighted_properties": {
+              "distinction_closed": false,
+              "generative": false,
+              "periodic_viable": false,
+              "repairable": true,
+              "role_replaceability": false,
+              "static_viable": false
+            }
+          },
+          {
+            "code": 516,
+            "rows": [
+              7,
+              5,
+              3,
+              1
+            ],
+            "uniform_matrix": [
+              [
+                "1/3",
+                "1/3",
+                "1/3",
+                "0"
+              ],
+              [
+                "1/2",
+                "0",
+                "1/2",
+                "0"
+              ],
+              [
+                "1/2",
+                "1/2",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "uniform_properties": {
+              "distinction_closed": false,
+              "generative": false,
+              "periodic_viable": false,
+              "repairable": true,
+              "role_replaceability": true,
+              "static_viable": false
+            },
+            "weighted_matrix": [
+              [
+                "1/6",
+                "1/3",
+                "1/2",
+                "0"
+              ],
+              [
+                "1/3",
+                "0",
+                "2/3",
+                "0"
+              ],
+              [
+                "1/3",
+                "2/3",
+                "0",
+                "0"
+              ],
+              [
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "weighted_properties": {
+              "distinction_closed": false,
+              "generative": false,
+              "periodic_viable": false,
+              "repairable": true,
+              "role_replaceability": false,
+              "static_viable": false
+            }
+          }
+        ],
+        "statement": "Exact probability-preserving bit-swap role_replaceability can differ between uniform and nonuniform positive probability matrices with the same support.",
+        "status": "counterexample",
+        "witness_metric": 50625
+      },
+      {
+        "bounded_exact_counts": true,
         "category": "async_schedule",
         "id": "async_relation_characterization",
         "minimal_failing_witness": {
@@ -31726,8 +32387,8 @@
           "role_replaceability": 735,
           "static_viable": 6525
         },
-        "statement": "For finite asynchronous transition relations, all six properties are determined by the transition relation graph; schedules with the same relation have identical property vectors.",
-        "status": "theorem",
+        "statement": "Arbitrary-size general async-schedule structural characterization is open; for all 50,625 four-state transition relations exact property counts and minimal witnesses are enumerated and schedule dependence is certified.",
+        "status": "open",
         "witness_metric": 50625
       },
       {
@@ -286621,58 +287282,26 @@
     "stochastic": {
       "probability_examples": [
         {
-          "code": 1,
-          "nonuniform_entries": [
-            [
-              "0",
-              "1",
-              "0",
-              "0"
-            ],
-            [
-              "1",
-              "0",
-              "0",
-              "0"
-            ],
-            [
-              "1",
-              "0",
-              "0",
-              "0"
-            ],
-            [
-              "1",
-              "0",
-              "0",
-              "0"
-            ]
-          ],
-          "nonuniform_support": [
-            2,
-            1,
-            1,
-            1
-          ],
-          "properties": {
+          "code": 0,
+          "property_differences": {
             "distinction_closed": false,
             "generative": false,
             "periodic_viable": false,
-            "repairable": true,
+            "repairable": false,
             "role_replaceability": false,
             "static_viable": false
           },
           "rows": [
-            2,
+            1,
             1,
             1,
             1
           ],
           "support_invariant": true,
-          "uniform_entries": [
+          "uniform_matrix": [
             [
-              "0",
               "1",
+              "0",
               "0",
               "0"
             ],
@@ -286695,161 +287324,163 @@
               "0"
             ]
           ],
-          "uniform_support": [
-            2,
-            1,
-            1,
-            1
-          ]
+          "uniform_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": false,
+            "role_replaceability": true,
+            "static_viable": false
+          },
+          "weighted_matrix": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "weighted_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": false,
+            "role_replaceability": true,
+            "static_viable": false
+          }
         },
         {
-          "code": 43690,
-          "nonuniform_entries": [
+          "code": 5,
+          "property_differences": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": false,
+            "role_replaceability": true,
+            "static_viable": false
+          },
+          "rows": [
+            6,
+            1,
+            1,
+            1
+          ],
+          "support_invariant": false,
+          "uniform_matrix": [
             [
-              "1/2",
-              "1/3",
               "0",
-              "1/6"
+              "1/2",
+              "1/2",
+              "0"
             ],
             [
-              "2/3",
-              "1/3",
+              "1",
+              "0",
               "0",
               "0"
             ],
             [
-              "2/5",
-              "3/10",
-              "1/5",
-              "1/10"
+              "1",
+              "0",
+              "0",
+              "0"
             ],
             [
-              "1/2",
+              "1",
               "0",
-              "1/3",
-              "1/6"
+              "0",
+              "0"
             ]
           ],
-          "nonuniform_support": [
-            11,
-            3,
-            15,
-            13
+          "uniform_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": true,
+            "static_viable": false
+          },
+          "weighted_matrix": [
+            [
+              "0",
+              "1/3",
+              "2/3",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
           ],
-          "properties": {
+          "weighted_properties": {
             "distinction_closed": false,
             "generative": false,
             "periodic_viable": false,
             "repairable": true,
             "role_replaceability": false,
             "static_viable": false
-          },
-          "rows": [
-            11,
-            3,
-            15,
-            13
-          ],
-          "support_invariant": true,
-          "uniform_entries": [
-            [
-              "1/3",
-              "1/3",
-              "0",
-              "1/3"
-            ],
-            [
-              "1/2",
-              "1/2",
-              "0",
-              "0"
-            ],
-            [
-              "1/4",
-              "1/4",
-              "1/4",
-              "1/4"
-            ],
-            [
-              "1/3",
-              "0",
-              "1/3",
-              "1/3"
-            ]
-          ],
-          "uniform_support": [
-            11,
-            3,
-            15,
-            13
-          ]
+          }
         },
         {
-          "code": 4660,
-          "nonuniform_entries": [
-            [
-              "1/2",
-              "1/3",
-              "0",
-              "1/6"
-            ],
-            [
-              "1/2",
-              "1/3",
-              "0",
-              "1/6"
-            ],
-            [
-              "0",
-              "2/3",
-              "1/3",
-              "0"
-            ],
-            [
-              "0",
-              "1",
-              "0",
-              "0"
-            ]
-          ],
-          "nonuniform_support": [
-            11,
-            11,
-            6,
-            2
-          ],
-          "properties": {
+          "code": 270,
+          "property_differences": {
             "distinction_closed": false,
             "generative": false,
             "periodic_viable": false,
-            "repairable": true,
+            "repairable": false,
             "role_replaceability": false,
             "static_viable": false
           },
           "rows": [
-            11,
-            11,
-            6,
-            2
+            1,
+            4,
+            2,
+            1
           ],
           "support_invariant": true,
-          "uniform_entries": [
+          "uniform_matrix": [
             [
-              "1/3",
-              "1/3",
+              "1",
               "0",
-              "1/3"
-            ],
-            [
-              "1/3",
-              "1/3",
               "0",
-              "1/3"
+              "0"
             ],
             [
               "0",
-              "1/2",
-              "1/2",
+              "0",
+              "1",
               "0"
             ],
             [
@@ -286857,54 +287488,64 @@
               "1",
               "0",
               "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
             ]
           ],
-          "uniform_support": [
-            11,
-            11,
-            6,
-            2
-          ]
+          "uniform_properties": {
+            "distinction_closed": true,
+            "generative": false,
+            "periodic_viable": true,
+            "repairable": false,
+            "role_replaceability": true,
+            "static_viable": false
+          },
+          "weighted_matrix": [
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "weighted_properties": {
+            "distinction_closed": true,
+            "generative": false,
+            "periodic_viable": true,
+            "repairable": false,
+            "role_replaceability": true,
+            "static_viable": false
+          }
         },
         {
           "code": 50624,
-          "nonuniform_entries": [
-            [
-              "2/5",
-              "3/10",
-              "1/5",
-              "1/10"
-            ],
-            [
-              "2/5",
-              "3/10",
-              "1/5",
-              "1/10"
-            ],
-            [
-              "2/5",
-              "3/10",
-              "1/5",
-              "1/10"
-            ],
-            [
-              "2/5",
-              "3/10",
-              "1/5",
-              "1/10"
-            ]
-          ],
-          "nonuniform_support": [
-            15,
-            15,
-            15,
-            15
-          ],
-          "properties": {
+          "property_differences": {
             "distinction_closed": false,
             "generative": false,
             "periodic_viable": false,
-            "repairable": true,
+            "repairable": false,
             "role_replaceability": true,
             "static_viable": false
           },
@@ -286914,8 +287555,8 @@
             15,
             15
           ],
-          "support_invariant": true,
-          "uniform_entries": [
+          "support_invariant": false,
+          "uniform_matrix": [
             [
               "1/4",
               "1/4",
@@ -286941,13 +287582,52 @@
               "1/4"
             ]
           ],
-          "uniform_support": [
-            15,
-            15,
-            15,
-            15
-          ]
+          "uniform_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": true,
+            "static_viable": false
+          },
+          "weighted_matrix": [
+            [
+              "1/10",
+              "1/5",
+              "3/10",
+              "2/5"
+            ],
+            [
+              "1/10",
+              "1/5",
+              "3/10",
+              "2/5"
+            ],
+            [
+              "1/10",
+              "1/5",
+              "3/10",
+              "2/5"
+            ],
+            [
+              "1/10",
+              "1/5",
+              "3/10",
+              "2/5"
+            ]
+          ],
+          "weighted_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": false,
+            "static_viable": false
+          }
         }
+      ],
+      "probability_sensitive_properties": [
+        "role_replaceability"
       ],
       "property_counts": {
         "distinction_closed": 2025,
@@ -286957,9 +287637,805 @@
         "role_replaceability": 735,
         "static_viable": 6525
       },
+      "property_difference_counts": {
+        "distinction_closed": 0,
+        "generative": 0,
+        "periodic_viable": 0,
+        "repairable": 0,
+        "role_replaceability": 636,
+        "static_viable": 0
+      },
+      "role_separation_examples": [
+        {
+          "code": 5,
+          "rows": [
+            6,
+            1,
+            1,
+            1
+          ],
+          "uniform_matrix": [
+            [
+              "0",
+              "1/2",
+              "1/2",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "uniform_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": true,
+            "static_viable": false
+          },
+          "weighted_matrix": [
+            [
+              "0",
+              "1/3",
+              "2/3",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "weighted_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": false,
+            "static_viable": false
+          }
+        },
+        {
+          "code": 6,
+          "rows": [
+            7,
+            1,
+            1,
+            1
+          ],
+          "uniform_matrix": [
+            [
+              "1/3",
+              "1/3",
+              "1/3",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "uniform_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": true,
+            "static_viable": false
+          },
+          "weighted_matrix": [
+            [
+              "1/6",
+              "1/3",
+              "1/2",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "weighted_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": false,
+            "static_viable": false
+          }
+        },
+        {
+          "code": 13,
+          "rows": [
+            14,
+            1,
+            1,
+            1
+          ],
+          "uniform_matrix": [
+            [
+              "0",
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "uniform_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": true,
+            "static_viable": false
+          },
+          "weighted_matrix": [
+            [
+              "0",
+              "1/6",
+              "1/3",
+              "1/2"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "weighted_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": false,
+            "static_viable": false
+          }
+        },
+        {
+          "code": 14,
+          "rows": [
+            15,
+            1,
+            1,
+            1
+          ],
+          "uniform_matrix": [
+            [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "uniform_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": true,
+            "static_viable": false
+          },
+          "weighted_matrix": [
+            [
+              "1/10",
+              "1/5",
+              "3/10",
+              "2/5"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "weighted_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": false,
+            "static_viable": false
+          }
+        },
+        {
+          "code": 275,
+          "rows": [
+            6,
+            4,
+            2,
+            1
+          ],
+          "uniform_matrix": [
+            [
+              "0",
+              "1/2",
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "uniform_properties": {
+            "distinction_closed": true,
+            "generative": false,
+            "periodic_viable": true,
+            "repairable": true,
+            "role_replaceability": true,
+            "static_viable": false
+          },
+          "weighted_matrix": [
+            [
+              "0",
+              "1/3",
+              "2/3",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "weighted_properties": {
+            "distinction_closed": true,
+            "generative": false,
+            "periodic_viable": true,
+            "repairable": true,
+            "role_replaceability": false,
+            "static_viable": false
+          }
+        },
+        {
+          "code": 276,
+          "rows": [
+            7,
+            4,
+            2,
+            1
+          ],
+          "uniform_matrix": [
+            [
+              "1/3",
+              "1/3",
+              "1/3",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "uniform_properties": {
+            "distinction_closed": true,
+            "generative": false,
+            "periodic_viable": true,
+            "repairable": true,
+            "role_replaceability": true,
+            "static_viable": false
+          },
+          "weighted_matrix": [
+            [
+              "1/6",
+              "1/3",
+              "1/2",
+              "0"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "weighted_properties": {
+            "distinction_closed": true,
+            "generative": false,
+            "periodic_viable": true,
+            "repairable": true,
+            "role_replaceability": false,
+            "static_viable": false
+          }
+        },
+        {
+          "code": 283,
+          "rows": [
+            14,
+            4,
+            2,
+            1
+          ],
+          "uniform_matrix": [
+            [
+              "0",
+              "1/3",
+              "1/3",
+              "1/3"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "uniform_properties": {
+            "distinction_closed": true,
+            "generative": false,
+            "periodic_viable": true,
+            "repairable": true,
+            "role_replaceability": true,
+            "static_viable": false
+          },
+          "weighted_matrix": [
+            [
+              "0",
+              "1/6",
+              "1/3",
+              "1/2"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "weighted_properties": {
+            "distinction_closed": true,
+            "generative": false,
+            "periodic_viable": true,
+            "repairable": true,
+            "role_replaceability": false,
+            "static_viable": false
+          }
+        },
+        {
+          "code": 284,
+          "rows": [
+            15,
+            4,
+            2,
+            1
+          ],
+          "uniform_matrix": [
+            [
+              "1/4",
+              "1/4",
+              "1/4",
+              "1/4"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "uniform_properties": {
+            "distinction_closed": true,
+            "generative": false,
+            "periodic_viable": true,
+            "repairable": true,
+            "role_replaceability": true,
+            "static_viable": false
+          },
+          "weighted_matrix": [
+            [
+              "1/10",
+              "1/5",
+              "3/10",
+              "2/5"
+            ],
+            [
+              "0",
+              "0",
+              "1",
+              "0"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "weighted_properties": {
+            "distinction_closed": true,
+            "generative": false,
+            "periodic_viable": true,
+            "repairable": true,
+            "role_replaceability": false,
+            "static_viable": false
+          }
+        },
+        {
+          "code": 515,
+          "rows": [
+            6,
+            5,
+            3,
+            1
+          ],
+          "uniform_matrix": [
+            [
+              "0",
+              "1/2",
+              "1/2",
+              "0"
+            ],
+            [
+              "1/2",
+              "0",
+              "1/2",
+              "0"
+            ],
+            [
+              "1/2",
+              "1/2",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "uniform_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": true,
+            "static_viable": false
+          },
+          "weighted_matrix": [
+            [
+              "0",
+              "1/3",
+              "2/3",
+              "0"
+            ],
+            [
+              "1/3",
+              "0",
+              "2/3",
+              "0"
+            ],
+            [
+              "1/3",
+              "2/3",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "weighted_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": false,
+            "static_viable": false
+          }
+        },
+        {
+          "code": 516,
+          "rows": [
+            7,
+            5,
+            3,
+            1
+          ],
+          "uniform_matrix": [
+            [
+              "1/3",
+              "1/3",
+              "1/3",
+              "0"
+            ],
+            [
+              "1/2",
+              "0",
+              "1/2",
+              "0"
+            ],
+            [
+              "1/2",
+              "1/2",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "uniform_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": true,
+            "static_viable": false
+          },
+          "weighted_matrix": [
+            [
+              "1/6",
+              "1/3",
+              "1/2",
+              "0"
+            ],
+            [
+              "1/3",
+              "0",
+              "2/3",
+              "0"
+            ],
+            [
+              "1/3",
+              "2/3",
+              "0",
+              "0"
+            ],
+            [
+              "1",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "weighted_properties": {
+            "distinction_closed": false,
+            "generative": false,
+            "periodic_viable": false,
+            "repairable": true,
+            "role_replaceability": false,
+            "static_viable": false
+          }
+        }
+      ],
       "state_count": 4,
       "support_invariance_failures": 0,
+      "support_invariant_properties": [
+        "distinction_closed",
+        "static_viable",
+        "periodic_viable",
+        "repairable",
+        "generative"
+      ],
       "total_kernels": 50625,
+      "total_probability_sensitivity_count": 636,
+      "weighted_property_counts": {
+        "distinction_closed": 2025,
+        "generative": 4864,
+        "periodic_viable": 900,
+        "repairable": 43200,
+        "role_replaceability": 99,
+        "static_viable": 6525
+      },
       "witnesses": {
         "distinction_closed": {
           "false": {
@@ -287280,6 +288756,7 @@
           "ring_k3_d1",
           "ring_k3_d2"
         ],
+        "scope": "bounded_exact_base_family",
         "status": "counterexample",
         "violating_points": [
           "centralized_1site_2bit",
@@ -287482,6 +288959,7 @@
           "complete_k4_d1",
           "complete_k4_d2"
         ],
+        "scope": "bounded_exact_base_family",
         "status": "counterexample",
         "violating_points": [
           "centralized_1site_2bit",
@@ -287501,7 +288979,9 @@
         ]
       },
       {
+        "bounded_exact_restores_all": true,
         "category": "topology_communication",
+        "general_scope_note": "bounded centralized-only check is vacuous for periodic/role; general structural characterization remains open",
         "id": "communication_degree_le_0",
         "minimal_failing_witness": "chain_k2_d1",
         "minimal_satisfying_witness": "centralized_1site_2bit",
@@ -287548,7 +289028,12 @@
           "centralized_1site_2bit",
           "centralized_1site_4bit"
         ],
-        "status": "theorem",
+        "scope": "bounded_exact_base_family",
+        "status": "open",
+        "vacuous_properties": [
+          "periodic_viable",
+          "role_replaceability"
+        ],
         "violating_points": [
           "chain_k2_d1",
           "chain_k2_d2",
@@ -287774,6 +289259,7 @@
           "ring_k2_d1",
           "ring_k2_d2"
         ],
+        "scope": "bounded_exact_base_family",
         "status": "counterexample",
         "violating_points": [
           "chain_k3_d1",
@@ -287986,6 +289472,7 @@
           "ring_k4_d1",
           "ring_k4_d2"
         ],
+        "scope": "bounded_exact_base_family",
         "status": "counterexample",
         "violating_points": [
           "centralized_1site_2bit",
@@ -288308,10 +289795,10 @@
       "async_schedule": 7,
       "rule_library": 8,
       "separated_bandwidth": 3,
-      "stochastic_kernel": 1,
+      "stochastic_kernel": 2,
       "topology_communication": 5
     },
-    "condition_count": 24,
+    "condition_count": 25,
     "condition_ids": [
       "topology_composition_closed",
       "topology_complete_only",
@@ -288329,7 +289816,8 @@
       "contains_const1",
       "no_constant_rules",
       "singleton_any_rule",
-      "stochastic_support_characterization",
+      "stochastic_support_five_properties_characterization",
+      "stochastic_role_probability_sensitivity",
       "async_relation_characterization",
       "async_schedule_dependence",
       "async5_single_site_only",
@@ -288339,8 +289827,9 @@
       "async5_ring_k4_single_only"
     ],
     "condition_status_counts": {
-      "counterexample": 20,
-      "theorem": 4
+      "counterexample": 21,
+      "open": 2,
+      "theorem": 2
     },
     "full_enumeration_class_count": 12,
     "full_enumeration_encoding_invariant": true,
@@ -288358,10 +289847,11 @@
     "intervention_certificates_separating": 4,
     "interventional_policy_count": 1,
     "library_count": 256,
+    "multi_edge_certificate_exercises_two": true,
     "noise_ambiguous_cells": 483,
     "noise_empty_cells": 0,
     "noise_error_lower_bound_budgets": 30,
-    "noise_min_budget_error_le_1_100": 23,
+    "noise_min_budget_error_le_1_100": 19,
     "noise_tradeoff_caps": 6,
     "noise_unambiguous_cells": 93,
     "noisy_policy_count": 1,
@@ -288376,6 +289866,9 @@
       64,
       128
     ],
+    "stochastic_probability_sensitive_properties": [
+      "role_replaceability"
+    ],
     "stochastic_property_counts": {
       "distinction_closed": 2025,
       "generative": 4864,
@@ -288384,8 +289877,32 @@
       "role_replaceability": 735,
       "static_viable": 6525
     },
+    "stochastic_property_difference_counts": {
+      "distinction_closed": 0,
+      "generative": 0,
+      "periodic_viable": 0,
+      "repairable": 0,
+      "role_replaceability": 636,
+      "static_viable": 0
+    },
+    "stochastic_role_sensitivity_count": 636,
     "stochastic_support_invariance_failures": 0,
-    "stochastic_total_kernels": 50625
+    "stochastic_support_invariant_properties": [
+      "distinction_closed",
+      "static_viable",
+      "periodic_viable",
+      "repairable",
+      "generative"
+    ],
+    "stochastic_total_kernels": 50625,
+    "stochastic_weighted_property_counts": {
+      "distinction_closed": 2025,
+      "generative": 4864,
+      "periodic_viable": 900,
+      "repairable": 43200,
+      "role_replaceability": 99,
+      "static_viable": 6525
+    }
   },
   "visual_metadata": {
     "boundary_table": {
@@ -288409,30 +289926,30 @@
           "cases": 36,
           "figure": "adaptive5_partial_noise_interventions",
           "intervention_certificates": 4,
-          "min_budget_error_le_1_100": 23,
+          "min_budget_error_le_1_100": 19,
           "nonidentifiability_pairs": 4,
           "policies": 5,
           "stage": 5
         },
-        "sha256": "d9d7e05fc61890499101f024e8a8cdde8cddaf45241a5196aa2597f780a12e19",
+        "sha256": "e76fda9922f11fdd740da36c7b0796756e36af160b3064581868b50dfcf6fce9",
         "viewBox": [
           950,
           560
         ]
       },
       "general_conditions.svg": {
-        "bytes": 5516,
+        "bytes": 5767,
         "metadata": {
-          "condition_count": 24,
+          "condition_count": 25,
           "conditions": {
             "async5_components_le_3": "counterexample",
             "async5_full_schedule_only": "counterexample",
             "async5_ring_k4_single_only": "counterexample",
             "async5_ring_only": "counterexample",
             "async5_single_site_only": "counterexample",
-            "async_relation_characterization": "theorem",
+            "async_relation_characterization": "open",
             "async_schedule_dependence": "counterexample",
-            "communication_degree_le_0": "theorem",
+            "communication_degree_le_0": "open",
             "communication_degree_le_1": "counterexample",
             "constant_rules_only": "counterexample",
             "contains_const0": "counterexample",
@@ -288446,7 +289963,8 @@
             "shared_organization_le_0": "counterexample",
             "singleton_any_rule": "counterexample",
             "singleton_monotone_rule": "theorem",
-            "stochastic_support_characterization": "theorem",
+            "stochastic_role_probability_sensitivity": "counterexample",
+            "stochastic_support_five_properties_characterization": "theorem",
             "topology_complete_only": "counterexample",
             "topology_composition_closed": "counterexample"
           },
@@ -288460,7 +289978,7 @@
           ],
           "stage": 5
         },
-        "sha256": "f47901dc65a00ab6fb066f40e00ee1bc9cd47d2243ce7d974e4ab30850582500",
+        "sha256": "4a4cd201778bda890e7770ce80b912af2d1cc0a51ae16097de08937fab87a9b5",
         "viewBox": [
           950,
           560

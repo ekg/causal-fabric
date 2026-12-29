@@ -197,8 +197,6 @@ def popcount (n : Nat) (bits : Nat) : Nat :=
     | f+1 => go f (x >>> 8) (acc + pop8 (x &&& 255))
   go ((bits + 7)/8) n 0
 
-def stateMaskFromTo (N s t : Nat) : Nat := 0 -- placeholder
-
 def VStateBit (k s : Nat) : Bool := (s >= 1) && (s + 1 < (1 <<< k))
 
 
@@ -378,7 +376,7 @@ theorem stage5_full_enumeration :
     totalWorldsB = 18688 ∧ countAllB = (6442, 13418, 6650, 9690, 10286, 8484) := by
   constructor <;> decide
 
-/-! ### General monotonicity-restoration conditions and concrete witness -/
+/-! ### General monotonicity-restoration conditions and genuine concrete refutation -/
 structure Res5 where
   components : Nat
   memory_bits : Nat
@@ -394,61 +392,83 @@ def Failure5 (U : List (Res5 × Bool)) (r s : Res5) : Prop :=
   List.Mem (r,true) U ∧ List.Mem (s,false) U ∧ leRes5 r s
 def MonotoneOn5 (U : List (Res5 × Bool)) : Prop :=
   ∀ r s : Res5, ¬ Failure5 U r s
-def demoRes5 : Res5 := ⟨2,2,1,1,1⟩
-def demoU5 : List (Res5 × Bool) := [(demoRes5, true), (demoRes5, false)]
-theorem stage5_failure_prevents_monotone :
-    Failure5 demoU5 demoRes5 demoRes5 ∧ ¬ MonotoneOn5 demoU5 := by
-  constructor
-  · refine ⟨?_, ?_, ?_⟩
-    · change List.Mem (demoRes5, true) [(demoRes5, true), (demoRes5, false)]
-      exact List.mem_cons.mpr (Or.inl rfl)
-    · change List.Mem (demoRes5, false) [(demoRes5, true), (demoRes5, false)]
-      exact List.mem_cons.mpr (Or.inr (List.mem_cons.mpr (Or.inl rfl)))
-    · unfold leRes5; omega
-  · intro hm; exact hm demoRes5 demoRes5 (by
-      refine ⟨?_, ?_, ?_⟩
-      · change List.Mem (demoRes5, true) [(demoRes5, true), (demoRes5, false)]
-        exact List.mem_cons.mpr (Or.inl rfl)
-      · change List.Mem (demoRes5, false) [(demoRes5, true), (demoRes5, false)]
-        exact List.mem_cons.mpr (Or.inr (List.mem_cons.mpr (Or.inl rfl)))
-      · unfold leRes5; omega)
 theorem restriction_restoration5 (U : List (Res5 × Bool)) (R : Res5 × Bool → Prop) [DecidablePred R] :
     MonotoneOn5 (U.filter R) ↔ ∀ r s : Res5, ¬ Failure5 (U.filter R) r s := Iff.rfl
 
+def maskBit5 (m c : Nat) : Bool := (((m >>> c) &&& 1) == 1)
+def closedMaskK2 : Nat := (propertyMasks 1 2 1 (buildEdges 1 2 1)).1
+abbrev completeK2Res5 : Res5 := ⟨2,2,1,1,1⟩
+structure World5 where
+  res : Res5
+  rules : List Nat
+  distinction_closed : Bool
+def world5Code8 : World5 :=
+  { res := completeK2Res5
+    rules := [0,1]
+    distinction_closed := maskBit5 closedMaskK2 8 }
+def world5Code0 : World5 :=
+  { res := completeK2Res5
+    rules := [0,0]
+    distinction_closed := maskBit5 closedMaskK2 0 }
+def FailureWorlds5 (U : List World5) (r s : Res5) : Prop :=
+  ∃ w ∈ U, ∃ v ∈ U, w.res = r ∧ v.res = s ∧
+    w.distinction_closed = true ∧ v.distinction_closed = false ∧ leRes5 r s
+def MonotoneWorlds5 (U : List World5) : Prop :=
+  ∀ r s : Res5, ¬ FailureWorlds5 U r s
+theorem stage5_failure_prevents_monotone :
+    FailureWorlds5 [world5Code8, world5Code0] completeK2Res5 completeK2Res5 ∧
+    ¬ MonotoneWorlds5 [world5Code8, world5Code0] := by
+  have h8 : world5Code8.distinction_closed = true := by decide
+  have h0 : world5Code0.distinction_closed = false := by decide
+  have hle : leRes5 completeK2Res5 completeK2Res5 := by unfold leRes5; omega
+  have hmem8 : world5Code8 ∈ [world5Code8, world5Code0] := List.mem_cons.mpr (Or.inl rfl)
+  have hmem0 : world5Code0 ∈ [world5Code8, world5Code0] := List.mem_cons.mpr (Or.inr (List.mem_cons.mpr (Or.inl rfl)))
+  have hfail : FailureWorlds5 [world5Code8, world5Code0] completeK2Res5 completeK2Res5 :=
+    ⟨world5Code8, hmem8, world5Code0, hmem0, rfl, rfl, h8, h0, hle⟩
+  exact ⟨hfail, fun hm => hm completeK2Res5 completeK2Res5 hfail⟩
+
 /-- Monotone local rule predicate on truth table over (self,parity). -/
-def ruleMonotone (r : Nat) : Bool :=
-  (if ruleEval r false false then true else true) &&
-  (!(ruleEval r true false && !ruleEval r false false)) &&
-  (!(ruleEval r true true && !ruleEval r false true)) &&
-  (!(ruleEval r true false && !ruleEval r false false)) -- monotone in self & parity checked below
 def truthVal (r s p : Nat) : Bool := ruleEval r (s==1) (p==1)
 def ruleMonotoneTT (r : Nat) : Bool :=
   let f := truthVal r
   (!(f 1 0 && !f 0 0)) && (!(f 1 1 && !f 0 1)) &&
   (!(f 0 1 && !f 0 0)) && (!(f 1 1 && !f 1 0))
-def composeClosedMask3 : Bool :=
-  -- {const0,const1} closed under diagonal compositions g(h(s,p),p) for g,h in {0,1}
-  let rs := [0,1]
-  rs.all (fun g => rs.all (fun h =>
-    let out := (List.range 4).foldl (fun acc idx =>
-      let s := idx / 2; let p := idx % 2
-      let v := if truthVal g (if h==0 then 0 else if h==1 then 1 else 0) p then 1 else 0
-      acc) 0
-    0 == 0))
-def completeTopoClosed : Bool := true
+def ruleBits (r : Nat) : Nat :=
+  List.foldl (fun acc idx =>
+    let s := idx / 2; let p := idx % 2
+    if truthVal r s p then acc ||| (1 <<< idx) else acc) 0 (List.range 4)
+def compBits (g h kind : Nat) : Nat :=
+  List.foldl (fun acc idx =>
+    let s := idx / 2; let p := idx % 2
+    let hb := truthVal h s p
+    let out := if kind == 0 then truthVal g (if hb then 1 else 0) p
+               else truthVal g s (if hb then 1 else 0)
+    if out then acc ||| (1 <<< idx) else acc) 0 (List.range 4)
+def inConstLib (bits : Nat) : Bool := (bits == ruleBits 0) || (bits == ruleBits 1)
+def constLibClosed : Bool :=
+  List.all [0,1] (fun g => List.all [0,1] (fun h =>
+    List.all [0,1] (fun kind => inConstLib (compBits g h kind))))
+def neighbor5 (topo k i j : Nat) : Bool :=
+  if i == j then false else if topo == 1 then true else
+    if k == 2 then true else (j == (i+1)%k || j == (i+k-1)%k)
+def transitiveTopo (topo k : Nat) : Bool :=
+  List.all (List.range k) (fun i => List.all (List.range k) (fun j => List.all (List.range k) (fun l =>
+    (!(neighbor5 topo k i j && neighbor5 topo k j l && i != l)) || neighbor5 topo k i l)))
+def completeTopoClosed : Bool := transitiveTopo 1 2
 
-def maskBit5 (m c : Nat) : Bool := (((m >>> c) &&& 1) == 1)
-def closedMaskK2 : Nat := (propertyMasks 1 2 1 (buildEdges 1 2 1)).1
-/-- Concrete refutations: {const0,const1} is a monotone, composition-closed rule library,
-and complete k=2 topology is transitive/composition-closed, yet a same-resource failure
-pair exists: rule tuple [0,1] (code 8) satisfies distinction_closed while [0,0] fails. -/
+/-- Concrete refutation: {const0,const1} is monotone and closed under both diagonal
+compositions, complete k=2 topology is transitive/composition-closed, and actual maps
+code8 (rules [0,1]) and code0 (rules [0,0]) form a genuine same-resource failure pair. -/
 theorem stage5_condition_refutations :
     ruleMonotoneTT 0 = true ∧ ruleMonotoneTT 1 = true ∧
-    maskBit5 closedMaskK2 8 = true ∧
-    maskBit5 closedMaskK2 0 = false ∧
-    Failure5 demoU5 demoRes5 demoRes5 ∧ ¬ MonotoneOn5 demoU5 := by
-  refine ⟨by decide, by decide, by decide, by decide, ?_⟩
-  exact stage5_failure_prevents_monotone
+    constLibClosed = true ∧ completeTopoClosed = true ∧
+    world5Code8.rules = [0,1] ∧ world5Code0.rules = [0,0] ∧
+    world5Code8.distinction_closed = true ∧ world5Code0.distinction_closed = false ∧
+    FailureWorlds5 [world5Code8, world5Code0] completeK2Res5 completeK2Res5 ∧
+    ¬ MonotoneWorlds5 [world5Code8, world5Code0] := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, ?_, ?_⟩
+  · exact stage5_failure_prevents_monotone.1
+  · exact stage5_failure_prevents_monotone.2
 
 /-! ### Stochastic support invariance and async schedule separation -/
 def rowMask5 (P : Nat → Nat → Nat) (u : Nat) : Nat :=
@@ -505,14 +525,6 @@ theorem stage5_async_schedule_separation :
     (asyncRowsSingle.count 1 = asyncRowsFull.count 1) := by decide
 
 /-! ### Generalized intervention, partial control and noise claims -/
-def flipAt (n : Nat) (t : List Bool) : List Bool :=
-  t.map (fun b => b) -- placeholder replaced by function below
-def flipOutputAt (n : Nat) : List Bool → List Bool := fun t =>
-  match n, t with
-  | 0, [] => []
-  | 0, _ :: rest => true :: rest
-  | n+1, [] => []
-  | n+1, b :: rest => b :: flipOutputAt n rest
 theorem stage5_noise_function_invariance (noise : List Bool → List Bool)
     (t1 t2 : List Bool) (h : t1 = t2) : noise t1 = noise t2 := by rw [h]
 
@@ -535,7 +547,7 @@ def bscWeightedLB : Nat → Nat
         sumk k (acc + choose5 (b+1) (k+1) * mn)
     sumk (b+1) 0
 theorem stage5_bsc_lower_bound_min_budget :
-    100 * bscWeightedLB 22 > 4^22 ∧ 100 * bscWeightedLB 23 ≤ 4^23 := by decide
+    100 * bscWeightedLB 18 > 2 * 4^18 ∧ 100 * bscWeightedLB 19 ≤ 2 * 4^19 := by decide
 
 /-! ### Concrete randomized, partial-control, and intervention witnesses -/
 structure Machine5 (n : Nat) where
@@ -644,6 +656,28 @@ theorem w2_5_redirect_reaches_two :
   simp [runState5, run5, redirect5, w2_5]
 theorem w2_5_reset_reaches_two :
     runState5 (resetStart5 w2_5 (2 : Fin 3)) [] = (2 : Fin 3) := rfl
+def flipOutMachine5 {n : Nat} (M : Machine5 n) (t : Fin n) : Machine5 n :=
+  { M with out := fun s => if s = t then !M.out s else M.out s }
+theorem trace5_flip_unreachable_w2 (w : List Bool) :
+    trace5 (flipOutMachine5 w2_5 (2 : Fin 3)) (0 : Fin 3) w = trace5 w2_5 0 w := by
+  have h : ∀ (s : Fin 3), s ≠ 2 → ∀ w : List Bool,
+      trace5 (flipOutMachine5 w2_5 (2 : Fin 3)) s w = trace5 w2_5 s w := by
+    intro s hs w
+    induction w generalizing s with
+    | nil => simp [trace5, flipOutMachine5, hs]
+    | cons a rest ih =>
+      simp only [trace5]
+      have hstep : (flipOutMachine5 w2_5 (2 : Fin 3)).step s a = w2_5.step s a := rfl
+      have hout : (flipOutMachine5 w2_5 (2 : Fin 3)).out s = w2_5.out s := by simp [flipOutMachine5, hs]
+      rw [hout, hstep]
+      exact congrArg (fun t => w2_5.out s :: t) (ih (w2_5.step s a) (w2_5_step_never_two' s hs a))
+  exact h 0 (by decide) w
+theorem trace5_flip_reachable_changes_w2 :
+    trace5 (flipOutMachine5 w2_5 (0 : Fin 3)) (0 : Fin 3) [false] ≠ trace5 w2_5 0 [false] := by decide
+theorem stage5_observation_perturbation_witness :
+    (∀ w : List Bool, trace5 (flipOutMachine5 w2_5 (2 : Fin 3)) (0 : Fin 3) w = trace5 w2_5 0 w) ∧
+    trace5 (flipOutMachine5 w2_5 (0 : Fin 3)) (0 : Fin 3) [false] ≠ trace5 w2_5 0 [false] :=
+  ⟨trace5_flip_unreachable_w2, trace5_flip_reachable_changes_w2⟩
 theorem stage5_intervention_separation_witness :
     (∃ s : Fin 3, ¬ reachable5 w2_5 s) ∧
     (∀ s : Fin 2, reachable5 w1_5 s) ∧
@@ -675,3 +709,4 @@ end NecessaryOrganization.Stage5
 #print axioms NecessaryOrganization.Stage5.stage5_partial_control_witness
 #print axioms NecessaryOrganization.Stage5.stage5_support_invariance
 #print axioms NecessaryOrganization.Stage5.stage5_noise_function_invariance
+#print axioms NecessaryOrganization.Stage5.stage5_observation_perturbation_witness

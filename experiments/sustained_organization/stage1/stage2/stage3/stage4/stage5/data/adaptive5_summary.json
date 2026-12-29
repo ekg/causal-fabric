@@ -29,9 +29,12 @@
       },
       "noisy_observation_distributions_equal": true,
       "observation_perturbation": {
-        "reachable_state_perturbation_breaks_indistinguishability": false,
-        "separates_machines": false,
-        "target_state_perturbation_changes_start_traces_b": false
+        "reachable_state_a_only_separates": true,
+        "reachable_state_b_only_separates": true,
+        "separates_machines": true,
+        "target_state_a_perturbation_valid": false,
+        "target_state_b_only_separates": false,
+        "target_state_index": 2
       },
       "pair": "n2_vs_n3",
       "partial_control_language_indistinguishable": {
@@ -103,9 +106,12 @@
       },
       "noisy_observation_distributions_equal": true,
       "observation_perturbation": {
-        "reachable_state_perturbation_breaks_indistinguishability": false,
-        "separates_machines": false,
-        "target_state_perturbation_changes_start_traces_b": false
+        "reachable_state_a_only_separates": true,
+        "reachable_state_b_only_separates": true,
+        "separates_machines": true,
+        "target_state_a_perturbation_valid": false,
+        "target_state_b_only_separates": false,
+        "target_state_index": 3
       },
       "pair": "n3_vs_n4",
       "partial_control_language_indistinguishable": {
@@ -177,9 +183,12 @@
       },
       "noisy_observation_distributions_equal": true,
       "observation_perturbation": {
-        "reachable_state_perturbation_breaks_indistinguishability": false,
-        "separates_machines": false,
-        "target_state_perturbation_changes_start_traces_b": false
+        "reachable_state_a_only_separates": true,
+        "reachable_state_b_only_separates": true,
+        "separates_machines": true,
+        "target_state_a_perturbation_valid": false,
+        "target_state_b_only_separates": false,
+        "target_state_index": 4
       },
       "pair": "n4_vs_n5",
       "partial_control_language_indistinguishable": {
@@ -251,9 +260,12 @@
       },
       "noisy_observation_distributions_equal": true,
       "observation_perturbation": {
-        "reachable_state_perturbation_breaks_indistinguishability": false,
-        "separates_machines": false,
-        "target_state_perturbation_changes_start_traces_b": false
+        "reachable_state_a_only_separates": true,
+        "reachable_state_b_only_separates": true,
+        "separates_machines": true,
+        "target_state_a_perturbation_valid": false,
+        "target_state_b_only_separates": false,
+        "target_state_index": 5
       },
       "pair": "n5_vs_n6",
       "partial_control_language_indistinguishable": {
@@ -386,11 +398,11 @@
       "adaptive5_deterministic_partial_budget4_intervention_transcript.json": "0f8c8b473ff015b6b92728c17a469bc69578bd29db0607fca0a2056cdd49381b",
       "adaptive5_deterministic_partial_budget4_predictions.json": "37d59e135d90f4c56a544cb179298ffc19f41ce3816598e6389a6a14db8659ab",
       "adaptive5_deterministic_partial_budget4_transcript.json": "6146da3206e4dc366c1f718fa46a31469c632385b2818a956665358d41086e51",
-      "adaptive5_extra_machines.json": "bf511c6ad99aef7e74409ddb965f603d3ad154b162bc9b78feb65a1d83593969",
+      "adaptive5_extra_machines.json": "bb7024d8f10dc1ed1d3a7e8689abc4e5132effaf51eb6739e2b9bf9fbed5ff59",
       "adaptive5_generalized_interventional_budget1_abstention_sets.json": "50f01375f339d5837a8ae5b6212dadf4979426291b2239904446cc67443515b9",
       "adaptive5_generalized_interventional_budget1_budgets.json": "9e8f13bf25a32a3c2f9ff8f21b98ad73737499c6739c019fefe1b7eaa560bc17",
       "adaptive5_generalized_interventional_budget1_eval.json": "513cae990139f85eddd1c63147f88c2b88712e974b76129230676be7762f1a2a",
-      "adaptive5_generalized_interventional_budget1_intervention_transcript.json": "59593503ffb8873103b774950bcffd39b2e99f0d6eba774aac646714904fe7ad",
+      "adaptive5_generalized_interventional_budget1_intervention_transcript.json": "17a5b2027b5496de4e369ce7b88fa328539ff16b1386bf2805ca7058c0e3e8e6",
       "adaptive5_generalized_interventional_budget1_predictions.json": "c9af5470620505cdf112d774f12d64c46c10f90d02384a9ab57dbfe7741750c5",
       "adaptive5_generalized_interventional_budget1_transcript.json": "0f8c8b473ff015b6b92728c17a469bc69578bd29db0607fca0a2056cdd49381b",
       "adaptive5_main_hidden.json": "0245ca83324ec0d0374fb35efbdf773b006394dabcbd95637dce1ee95cae3d3d",
@@ -421,132 +433,169 @@
       "adaptive5_randomized_partial_top3_budget4_transcript.json": "025d2e2b4dbbd307d7ce917be8dc3cd24f1ad9db6756f294d45157756a8fbbcf"
     }
   },
+  "multi_edge_certificate": {
+    "baseline_reachable_states": [
+      0
+    ],
+    "baseline_target_reachable": false,
+    "exercises_multi_edge": true,
+    "machine": "s5_multi_gate_n5",
+    "min_repairs": 2,
+    "one_repair_suffices": false,
+    "repairs_witness": [
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "single_repair_reaches": [
+      false,
+      false
+    ],
+    "target_state": 4,
+    "two_repairs_reach": true,
+    "unavailable_edges": [
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "witness_word": "10"
+  },
   "noise_tradeoff": {
     "ambiguous_cells": 483,
     "empty_version_space_cells": 0,
     "error_lower_bound_by_budget": [
       {
-        "bayes_error_lower_bound": "1/2",
+        "bayes_error_lower_bound": "1/4",
         "budget": 1
       },
       {
-        "bayes_error_lower_bound": "1/2",
+        "bayes_error_lower_bound": "1/4",
         "budget": 2
       },
       {
-        "bayes_error_lower_bound": "5/16",
+        "bayes_error_lower_bound": "5/32",
         "budget": 3
       },
       {
-        "bayes_error_lower_bound": "5/16",
+        "bayes_error_lower_bound": "5/32",
         "budget": 4
       },
       {
-        "bayes_error_lower_bound": "53/256",
+        "bayes_error_lower_bound": "53/512",
         "budget": 5
       },
       {
-        "bayes_error_lower_bound": "53/256",
+        "bayes_error_lower_bound": "53/512",
         "budget": 6
       },
       {
-        "bayes_error_lower_bound": "289/2048",
+        "bayes_error_lower_bound": "289/4096",
         "budget": 7
       },
       {
-        "bayes_error_lower_bound": "289/2048",
+        "bayes_error_lower_bound": "289/4096",
         "budget": 8
       },
       {
-        "bayes_error_lower_bound": "6413/65536",
+        "bayes_error_lower_bound": "6413/131072",
         "budget": 9
       },
       {
-        "bayes_error_lower_bound": "6413/65536",
+        "bayes_error_lower_bound": "6413/131072",
         "budget": 10
       },
       {
-        "bayes_error_lower_bound": "35995/524288",
+        "bayes_error_lower_bound": "35995/1048576",
         "budget": 11
       },
       {
-        "bayes_error_lower_bound": "35995/524288",
+        "bayes_error_lower_bound": "35995/1048576",
         "budget": 12
       },
       {
-        "bayes_error_lower_bound": "407521/8388608",
+        "bayes_error_lower_bound": "407521/16777216",
         "budget": 13
       },
       {
-        "bayes_error_lower_bound": "407521/8388608",
+        "bayes_error_lower_bound": "407521/16777216",
         "budget": 14
       },
       {
-        "bayes_error_lower_bound": "2321945/67108864",
+        "bayes_error_lower_bound": "2321945/134217728",
         "budget": 15
       },
       {
-        "bayes_error_lower_bound": "2321945/67108864",
+        "bayes_error_lower_bound": "2321945/134217728",
         "budget": 16
       },
       {
-        "bayes_error_lower_bound": "106384445/4294967296",
+        "bayes_error_lower_bound": "106384445/8589934592",
         "budget": 17
       },
       {
-        "bayes_error_lower_bound": "106384445/4294967296",
+        "bayes_error_lower_bound": "106384445/8589934592",
         "budget": 18
       },
       {
-        "bayes_error_lower_bound": "611828695/34359738368",
+        "bayes_error_lower_bound": "611828695/68719476736",
         "budget": 19
       },
       {
-        "bayes_error_lower_bound": "611828695/34359738368",
+        "bayes_error_lower_bound": "611828695/68719476736",
         "budget": 20
       },
       {
-        "bayes_error_lower_bound": "7061844859/549755813888",
+        "bayes_error_lower_bound": "7061844859/1099511627776",
         "budget": 21
       },
       {
-        "bayes_error_lower_bound": "7061844859/549755813888",
+        "bayes_error_lower_bound": "7061844859/1099511627776",
         "budget": 22
       },
       {
-        "bayes_error_lower_bound": "40874113559/4398046511104",
+        "bayes_error_lower_bound": "40874113559/8796093022208",
         "budget": 23
       },
       {
-        "bayes_error_lower_bound": "40874113559/4398046511104",
+        "bayes_error_lower_bound": "40874113559/8796093022208",
         "budget": 24
       },
       {
-        "bayes_error_lower_bound": "948696791689/140737488355328",
+        "bayes_error_lower_bound": "948696791689/281474976710656",
         "budget": 25
       },
       {
-        "bayes_error_lower_bound": "948696791689/140737488355328",
+        "bayes_error_lower_bound": "948696791689/281474976710656",
         "budget": 26
       },
       {
-        "bayes_error_lower_bound": "5516834859287/1125899906842624",
+        "bayes_error_lower_bound": "5516834859287/2251799813685248",
         "budget": 27
       },
       {
-        "bayes_error_lower_bound": "5516834859287/1125899906842624",
+        "bayes_error_lower_bound": "5516834859287/2251799813685248",
         "budget": 28
       },
       {
-        "bayes_error_lower_bound": "64284800975417/18014398509481984",
+        "bayes_error_lower_bound": "64284800975417/36028797018963968",
         "budget": 29
       },
       {
-        "bayes_error_lower_bound": "64284800975417/18014398509481984",
+        "bayes_error_lower_bound": "64284800975417/36028797018963968",
         "budget": 30
       }
     ],
-    "min_budget_error_le_1_100": 23,
+    "min_budget_error_le_1_100": 19,
     "noise_model": {
       "channel": "binary_symmetric",
       "eps": "1/4",
@@ -778,9 +827,12 @@
         },
         "noisy_observation_distributions_equal": true,
         "observation_perturbation": {
-          "reachable_state_perturbation_breaks_indistinguishability": false,
-          "separates_machines": false,
-          "target_state_perturbation_changes_start_traces_b": false
+          "reachable_state_a_only_separates": true,
+          "reachable_state_b_only_separates": true,
+          "separates_machines": true,
+          "target_state_a_perturbation_valid": false,
+          "target_state_b_only_separates": false,
+          "target_state_index": 2
         },
         "pair": "n2_vs_n3",
         "partial_control_language_indistinguishable": {
@@ -852,9 +904,12 @@
         },
         "noisy_observation_distributions_equal": true,
         "observation_perturbation": {
-          "reachable_state_perturbation_breaks_indistinguishability": false,
-          "separates_machines": false,
-          "target_state_perturbation_changes_start_traces_b": false
+          "reachable_state_a_only_separates": true,
+          "reachable_state_b_only_separates": true,
+          "separates_machines": true,
+          "target_state_a_perturbation_valid": false,
+          "target_state_b_only_separates": false,
+          "target_state_index": 3
         },
         "pair": "n3_vs_n4",
         "partial_control_language_indistinguishable": {
@@ -926,9 +981,12 @@
         },
         "noisy_observation_distributions_equal": true,
         "observation_perturbation": {
-          "reachable_state_perturbation_breaks_indistinguishability": false,
-          "separates_machines": false,
-          "target_state_perturbation_changes_start_traces_b": false
+          "reachable_state_a_only_separates": true,
+          "reachable_state_b_only_separates": true,
+          "separates_machines": true,
+          "target_state_a_perturbation_valid": false,
+          "target_state_b_only_separates": false,
+          "target_state_index": 4
         },
         "pair": "n4_vs_n5",
         "partial_control_language_indistinguishable": {
@@ -1000,9 +1058,12 @@
         },
         "noisy_observation_distributions_equal": true,
         "observation_perturbation": {
-          "reachable_state_perturbation_breaks_indistinguishability": false,
-          "separates_machines": false,
-          "target_state_perturbation_changes_start_traces_b": false
+          "reachable_state_a_only_separates": true,
+          "reachable_state_b_only_separates": true,
+          "separates_machines": true,
+          "target_state_a_perturbation_valid": false,
+          "target_state_b_only_separates": false,
+          "target_state_index": 5
         },
         "pair": "n5_vs_n6",
         "partial_control_language_indistinguishable": {
@@ -1050,6 +1111,43 @@
       "generalized_interventional_budget1"
     ],
     "main_cases": 18,
+    "multi_edge_certificate": {
+      "baseline_reachable_states": [
+        0
+      ],
+      "baseline_target_reachable": false,
+      "exercises_multi_edge": true,
+      "machine": "s5_multi_gate_n5",
+      "min_repairs": 2,
+      "one_repair_suffices": false,
+      "repairs_witness": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "single_repair_reaches": [
+        false,
+        false
+      ],
+      "target_state": 4,
+      "two_repairs_reach": true,
+      "unavailable_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "witness_word": "10"
+    },
     "n7_n8_case_ids": [
       "s4_n7_multiple_reachable",
       "s4_n7_unique_cycle",
@@ -1061,127 +1159,127 @@
       "empty_version_space_cells": 0,
       "error_lower_bound_by_budget": [
         {
-          "bayes_error_lower_bound": "1/2",
+          "bayes_error_lower_bound": "1/4",
           "budget": 1
         },
         {
-          "bayes_error_lower_bound": "1/2",
+          "bayes_error_lower_bound": "1/4",
           "budget": 2
         },
         {
-          "bayes_error_lower_bound": "5/16",
+          "bayes_error_lower_bound": "5/32",
           "budget": 3
         },
         {
-          "bayes_error_lower_bound": "5/16",
+          "bayes_error_lower_bound": "5/32",
           "budget": 4
         },
         {
-          "bayes_error_lower_bound": "53/256",
+          "bayes_error_lower_bound": "53/512",
           "budget": 5
         },
         {
-          "bayes_error_lower_bound": "53/256",
+          "bayes_error_lower_bound": "53/512",
           "budget": 6
         },
         {
-          "bayes_error_lower_bound": "289/2048",
+          "bayes_error_lower_bound": "289/4096",
           "budget": 7
         },
         {
-          "bayes_error_lower_bound": "289/2048",
+          "bayes_error_lower_bound": "289/4096",
           "budget": 8
         },
         {
-          "bayes_error_lower_bound": "6413/65536",
+          "bayes_error_lower_bound": "6413/131072",
           "budget": 9
         },
         {
-          "bayes_error_lower_bound": "6413/65536",
+          "bayes_error_lower_bound": "6413/131072",
           "budget": 10
         },
         {
-          "bayes_error_lower_bound": "35995/524288",
+          "bayes_error_lower_bound": "35995/1048576",
           "budget": 11
         },
         {
-          "bayes_error_lower_bound": "35995/524288",
+          "bayes_error_lower_bound": "35995/1048576",
           "budget": 12
         },
         {
-          "bayes_error_lower_bound": "407521/8388608",
+          "bayes_error_lower_bound": "407521/16777216",
           "budget": 13
         },
         {
-          "bayes_error_lower_bound": "407521/8388608",
+          "bayes_error_lower_bound": "407521/16777216",
           "budget": 14
         },
         {
-          "bayes_error_lower_bound": "2321945/67108864",
+          "bayes_error_lower_bound": "2321945/134217728",
           "budget": 15
         },
         {
-          "bayes_error_lower_bound": "2321945/67108864",
+          "bayes_error_lower_bound": "2321945/134217728",
           "budget": 16
         },
         {
-          "bayes_error_lower_bound": "106384445/4294967296",
+          "bayes_error_lower_bound": "106384445/8589934592",
           "budget": 17
         },
         {
-          "bayes_error_lower_bound": "106384445/4294967296",
+          "bayes_error_lower_bound": "106384445/8589934592",
           "budget": 18
         },
         {
-          "bayes_error_lower_bound": "611828695/34359738368",
+          "bayes_error_lower_bound": "611828695/68719476736",
           "budget": 19
         },
         {
-          "bayes_error_lower_bound": "611828695/34359738368",
+          "bayes_error_lower_bound": "611828695/68719476736",
           "budget": 20
         },
         {
-          "bayes_error_lower_bound": "7061844859/549755813888",
+          "bayes_error_lower_bound": "7061844859/1099511627776",
           "budget": 21
         },
         {
-          "bayes_error_lower_bound": "7061844859/549755813888",
+          "bayes_error_lower_bound": "7061844859/1099511627776",
           "budget": 22
         },
         {
-          "bayes_error_lower_bound": "40874113559/4398046511104",
+          "bayes_error_lower_bound": "40874113559/8796093022208",
           "budget": 23
         },
         {
-          "bayes_error_lower_bound": "40874113559/4398046511104",
+          "bayes_error_lower_bound": "40874113559/8796093022208",
           "budget": 24
         },
         {
-          "bayes_error_lower_bound": "948696791689/140737488355328",
+          "bayes_error_lower_bound": "948696791689/281474976710656",
           "budget": 25
         },
         {
-          "bayes_error_lower_bound": "948696791689/140737488355328",
+          "bayes_error_lower_bound": "948696791689/281474976710656",
           "budget": 26
         },
         {
-          "bayes_error_lower_bound": "5516834859287/1125899906842624",
+          "bayes_error_lower_bound": "5516834859287/2251799813685248",
           "budget": 27
         },
         {
-          "bayes_error_lower_bound": "5516834859287/1125899906842624",
+          "bayes_error_lower_bound": "5516834859287/2251799813685248",
           "budget": 28
         },
         {
-          "bayes_error_lower_bound": "64284800975417/18014398509481984",
+          "bayes_error_lower_bound": "64284800975417/36028797018963968",
           "budget": 29
         },
         {
-          "bayes_error_lower_bound": "64284800975417/18014398509481984",
+          "bayes_error_lower_bound": "64284800975417/36028797018963968",
           "budget": 30
         }
       ],
-      "min_budget_error_le_1_100": 23,
+      "min_budget_error_le_1_100": 19,
       "noise_model": {
         "channel": "binary_symmetric",
         "eps": "1/4",

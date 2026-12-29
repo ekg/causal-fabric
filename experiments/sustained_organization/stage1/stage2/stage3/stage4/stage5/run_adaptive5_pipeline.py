@@ -65,7 +65,7 @@ def run_policy(pubpath,pub,hid,policy):
                 trans.append({'case_id':cid,'word':w,'observed_trace':tr})
                 pr.stdin.write(json.dumps({'trace':tr})+'\n'); pr.stdin.flush()
             elif msg.get('type')=='intervention':
-                cid=msg['case_id']; resp=ac.generalized_probe(hid['cases'][cid]['delta'])
+                cid=msg['case_id']; resp=ac.generalized_probe(hid['cases'][cid]['delta'],hid['cases'][cid]['output'])
                 intrans.append({'case_id':cid,'query_type':msg['query_type'],'response':resp})
                 pr.stdin.write(json.dumps({'response':resp})+'\n'); pr.stdin.flush()
             elif msg.get('type')=='predictions': preds=msg['predictions']; break
@@ -80,7 +80,9 @@ def main():
     pub=cases['combined_public']; hid=cases['combined_hidden']
     extra={'description':'explicit partial-control action-gated pair (n=3 vs n=4); action 0 cycle identical, action 1 reaches state 3 only in b',
            'partial_pair_a':{'delta':[[1,0],[2,1],[0,2]],'output':[0,1,0]},
-           'partial_pair_b':{'delta':[[1,3],[2,1],[0,2],[3,3]],'output':[0,1,0,1]}}
+           'partial_pair_b':{'delta':[[1,3],[2,1],[0,2],[3,3]],'output':[0,1,0,1]},
+           'multi_gate':{'description':'two unavailable edges in series prevent target4; one repair insufficient; two repairs reach via word 10',
+             'delta':[[1,3],[2,1],[0,2],[4,3],[4,4]],'output':[0,1,0,1,1],'unavailable_edges':[[0,1],[3,0]],'target_state':4}}
     (DATA/'adaptive5_extra_machines.json').write_text(json.dumps(extra,indent=2,sort_keys=True)+'\n')
     audits={'adaptive5_observer.py':audit_observer(HERE/'adaptive5_observer.py')}
     evals={}; files={}; raw_names=[]
@@ -114,6 +116,7 @@ def main():
       'clean_policies_zero_in_class_wrong':all(evals[p]['summary']['in_class_wrong_cells']==0 for p in evals if not ac.POLICIES[p].get('noisy')),
       'nonidentifiability_pairs':certs['nonidentifiability_pairs'],'intervention_certificates':certs['intervention_certificates'],
       'partial_control_certificate':certs['partial_control_certificate'],
+      'multi_edge_certificate':certs['multi_edge_certificate'],
       'noise_tradeoff':trade}
     raw_corpus=['adaptive5_main_public.json','adaptive5_main_hidden.json','adaptive5_adv_public.json','adaptive5_adv_hidden.json','adaptive5_combined_public.json','adaptive5_combined_hidden.json','adaptive5_extra_machines.json']
     rawhashes={f:sha(DATA/f) for f in raw_corpus+raw_names}
@@ -121,6 +124,7 @@ def main():
          'observer_static_audits':audits,'files':files,'evaluations_sha256':{p:sha(DATA/files[p]['eval']) for p in files},
          'raw_file_sha256':rawhashes,'main_cases':18,'adversarial_cases':18,'combined_cases':36}
     (DATA/'adaptive5_summary.json').write_text(json.dumps({'summary':summary,'manifest':man,'nonidentifiability_pairs':certs['nonidentifiability_pairs'],
-      'intervention_certificates':certs['intervention_certificates'],'partial_control_certificate':certs['partial_control_certificate'],'noise_tradeoff':trade},indent=2,sort_keys=True)+'\n')
+      'intervention_certificates':certs['intervention_certificates'],'partial_control_certificate':certs['partial_control_certificate'],
+      'multi_edge_certificate':certs['multi_edge_certificate'],'noise_tradeoff':trade},indent=2,sort_keys=True)+'\n')
     print(json.dumps({'policy_summaries':{p:evals[p]['summary'] for p in evals},'classes':class_counts,'ctrl':ctrl_counts,'tradeoff':trade,'pairs':certs},indent=2))
 if __name__=='__main__': main()

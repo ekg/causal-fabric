@@ -14,7 +14,7 @@ def run(public,policy):
         if spec.get('interventional'):
             print(json.dumps({'type':'intervention','case_id':cid,'query_type':INTERVENTION_QUERY}),flush=True)
             resp=json.loads(sys.stdin.readline())['response']
-            models=[m for m in models if generalized_probe(m[1])==resp]
+            models=[m for m in models if generalized_probe(m[1],m[2])==resp]
         if spec['budget']>0 and models:
             for step in range(spec['budget']):
                 w=query_selection(models,queries,pool,spec,cid,step)

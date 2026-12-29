@@ -1,36 +1,41 @@
 {
-  "adversarial_evaluation_sha256": "b4e5df7d2a52f80e989fb60260a7da5cdda0c9ec812fe8e3e3884b6cb23a0465",
+  "adversarial_evaluation_sha256": "82278fae0cdee189dd4654ea7b295eb885eddbc4332374e9a62b92e1ead646ea",
   "adversarial_indistinguishable_pair_certified": true,
   "evaluations": {
     "observer_a": {
       "path": "data/evaluation_observer_a.json",
-      "sha256": "666905f71052af4c41538e7d8798bbcf7dc30720193963884b7a06b6279ec5b8",
+      "sha256": "07f4fbfad51dd9d1812eb84391f03e69ae8a9f0f3628315c35608886c3b67024",
       "summary": {
-        "hidden_repair_prediction_absent": 18,
-        "hidden_repair_unique": 0,
-        "lower_bound_valid": 18,
-        "profile_exact": 18,
-        "total": 18
+        "abstain": 4,
+        "correct_predicted": 284,
+        "predicted": 284,
+        "total_cases": 18,
+        "total_queries": 288,
+        "wrong_on_in_class": 0,
+        "wrong_predicted": 0
       }
     },
     "observer_b": {
       "path": "data/evaluation_observer_b.json",
-      "sha256": "65ae8c8ba5b6d7347c5f172dba4c2a9efb13a68c3b90eb97faf675e19f44c64e",
+      "sha256": "31dae32de2b3ec0185bab1bfb4e3fdeeaccfd203d62587703bfafadc5ae839b9",
       "summary": {
-        "hidden_repair_prediction_absent": 18,
-        "hidden_repair_unique": 0,
-        "lower_bound_valid": 18,
-        "profile_exact": 18,
-        "total": 18
+        "abstain": 4,
+        "correct_predicted": 284,
+        "predicted": 284,
+        "total_cases": 18,
+        "total_queries": 288,
+        "wrong_on_in_class": 0,
+        "wrong_predicted": 0
       }
     }
   },
-  "hidden_truth_sha256": "b7f2a8168693fa12a0a9fe1701144e36ff53dbb385b556424d7bcd1e0e258d3f",
+  "hidden_truth_sha256": "fed127802f3d806ff75ea2116dee6571817823af3f55b50daf4cfea29b5bb12d",
   "observer_static_audits": {
     "observer_a.py": {
       "forbidden_identifiers": [],
       "imports": [
         "__future__",
+        "itertools",
         "json",
         "sys"
       ],
@@ -41,6 +46,7 @@
       "forbidden_identifiers": [],
       "imports": [
         "__future__",
+        "itertools",
         "json",
         "sys"
       ],
@@ -51,26 +57,26 @@
   "ordering_evidence": "observers ran in temp dirs with only public corpus before hidden_truth was loaded by evaluator",
   "passive_active_gap": [
     {
-      "active_classes": 13,
-      "passive_classes": 7,
-      "word": "0000"
+      "active_classes": 7,
+      "passive_classes": 5,
+      "word": "000"
     },
     {
-      "active_classes": 13,
-      "passive_classes": 6,
-      "word": "1111"
+      "active_classes": 7,
+      "passive_classes": 5,
+      "word": "111"
     }
   ],
   "predictions": {
     "observer_a": {
       "path": "data/observations_observer_a.json",
-      "sha256": "fa8dd3ef7deec43c203055fac02eefcf69000dbd4556cf894d14032591f80039"
+      "sha256": "e583bc364c3826e933d72fee660e117d8b616f699b011cc4097f42ae63dad43b"
     },
     "observer_b": {
       "path": "data/observations_observer_b.json",
-      "sha256": "e8d9f2353f3eea81638871d3ed6c36409505e59f0fd1904220cd2153d8ca8704"
+      "sha256": "b92863ebcab47326f7606abe6128aa7693ea276ac1259e677bbeadd493699641"
     }
   },
   "protocol": "generator -> isolated observer sandboxes containing only public_corpus -> evaluator hidden reveal -> adversary",
-  "public_corpus_sha256": "432aacf14417519eabd81de18f953fd0c58a75938a0e489e2134f0d59fc555e9"
+  "public_corpus_sha256": "90424a50b820c241b9d7bf4b30a08f7a90ddc09b7e13dabf68db80f89cea0e33"
 }

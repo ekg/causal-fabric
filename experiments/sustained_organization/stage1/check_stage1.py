@@ -11,15 +11,15 @@ def check():
     if not mp.exists(): return {'overall':'FAIL','errors':['manifest_missing'],'details':{}}
     man=json.loads(mp.read_text())
     for d,w in man.get('doc_hashes',{}).items():
-        if not Path(d).exists() or sha(d)!=w: errs.append('doc_hash:'+d)
+        if not (ROOT/d).exists() or sha(ROOT/d)!=w: errs.append('doc_hash:'+d)
     for p,w in man.get('source_sha256',{}).items():
-        if not Path(p).exists() or sha(p)!=w: errs.append('source_hash:'+p)
+        if not (ROOT/p).exists() or sha(ROOT/p)!=w: errs.append('source_hash:'+p)
     if man.get('claim_sha256')!=sha(NOTES/'claims.tsv'): errs.append('claim_hash')
     rp=LANE/'data/results.json'
     if not rp.exists(): return {'overall':'FAIL','errors':errs+['results_missing'],'details':det}
     res=json.loads(rp.read_text()); s=res.get('summary',{})
     if res.get('ok') is not True or res.get('stage')!=1 or res.get('baseline')!=BASE: errs.append('header')
-    exp={'world_count':256,'distinction_closed':64,'static_viable':112,'periodic_viable':16,'repairable':128,'static_not_repairable':56,'periodic_not_repairable':8,'distinction_closed_not_repairable':32,'repairable_not_distinction_closed':96,'noise_full_cycle':6,'generativity_witness_true':True,'moore_cases':18,'observer_a_profile_exact':18,'observer_a_lower_bound_valid':18,'observer_a_repair_abstain':18,'observer_a_repair_unique':0,'observer_b_profile_exact':18,'observer_b_lower_bound_valid':18,'observer_b_repair_abstain':18,'observer_b_repair_unique':0,'adversarial_cases':10,'adversarial_pair_certified':True,'active_classes':13,'passive_word_0000_classes':7,'passive_word_1111_classes':6}
+    exp={'world_count':256,'distinction_closed':64,'static_viable':112,'periodic_viable':16,'repairable':128,'static_not_repairable':56,'periodic_not_repairable':8,'distinction_closed_not_repairable':32,'repairable_not_distinction_closed':96,'noise_full_cycle':6,'generativity_witness_true':True,'centralized_all_restored':True,'moore_cases':18,'total_queries':288,'observer_a_predicted':284,'observer_a_correct_predicted':284,'observer_a_wrong_predicted':0,'observer_a_abstain':4,'observer_a_wrong_on_in_class':0,'observer_b_predicted':284,'observer_b_correct_predicted':284,'observer_b_wrong_predicted':0,'observer_b_abstain':4,'observer_b_wrong_on_in_class':0,'adversarial_cases':10,'adversarial_pair_certified':True,'active_classes':7,'passive_word_000_classes':5,'passive_word_111_classes':5}
     for k,v in exp.items():
         if s.get(k)!=v: errs.append('summary:'+k)
     try:
@@ -28,14 +28,14 @@ def check():
         ok,info=verifier.verify_package(res)
         if not ok: errs.append('verifier:'+','.join(info.get('errors',[])))
         tam=verifier.verify_tamper_set(res)
-        if not (tam.get('all_rejected') and tam.get('count')==13): errs.append('tamper')
+        if not (tam.get('all_rejected') and tam.get('count')==15): errs.append('tamper')
     except Exception as e: errs.append('verifier_err:'+str(e))
     if not LEAN.exists(): errs.append('lean_missing')
     else:
         src=LEAN.read_text(); clean=re.sub(r'/-.*?-/', '', src, flags=re.S); clean=re.sub(r'--[^\n]*','',clean)
         for tok in ['sorry','admit','native_decide','unsafe','axiom']:
             if re.search(r'\b'+tok+r'\b',clean): errs.append('forbidden:'+tok)
-        for thm in ['sameView_equivalence','residual_distinguishable_ne','twoState_residual_distinguishable','identity_fails_repair','constant_map_repairs_bool']:
+        for thm in ['sameView_equivalence','residual_distinguishable_ne','twoState_residual_distinguishable','identity_fails_repair','constant_map_repairs_bool','obsEquivalent_trans','generative_step_witness','identity_action_not_generative_at_false','centralized_repair_restores_all']:
             if thm not in src: errs.append('lean_missing_thm:'+thm)
         rb=subprocess.run(['lake','env','lean',str(LEAN)],cwd=str(ROOT/'proofs/lean_mathlib'),capture_output=True,text=True)
         out=rb.stdout+rb.stderr
@@ -51,8 +51,11 @@ def check():
       f'{NOTES}/prior_art/source_ledger.md',f'{NOTES}/approaches/blinded_lab.md',f'{NOTES}/audit/adversarial_review.md',
       '.pi/dialectic/runs/d-20261229T130319-f74ba1fa/discoveries/stage-1.md']
     for p in req:
-        if not Path(p).exists(): errs.append('missing:'+p)
+        if not (ROOT/p).exists(): errs.append('missing:'+p)
     ind=sorted((NOTES/'independent_lanes').glob('*.md'))
+    svg=list((NOTES/'visualizations').glob('*.svg'))
+    if len([x for x in svg if x.stat().st_size>200])<3: errs.append('visualizations')
+    if 'https://' not in (NOTES/'prior_art/source_ledger.md').read_text(): errs.append('prior_art_urls')
     substantial=[p for p in ind if p.stat().st_size>=5000]
     if len(substantial)<12: errs.append('independent_lanes:'+str(len(substantial)))
     for d in [NOTES/'discoveries.md',Path('.pi/dialectic/runs/d-20261229T130319-f74ba1fa/discoveries/stage-1.md')]:

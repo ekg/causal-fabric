@@ -112,6 +112,64 @@ theorem constant_map_repairs_bool :
   refine ⟨1, ?_⟩
   simp [ReachesWithin]
 
+
+/-- A transition world with explicit actions (interventions) and observations. -/
+structure TransitionWorld (State Action Observation : Type*) where
+  step : State → Action → State
+  observe : State → Observation
+
+def trace {State Action Observation : Type*}
+    (W : TransitionWorld State Action Observation) (s : State) : List Action → List Observation
+  | [] => [W.observe s]
+  | a :: rest => W.observe s :: trace W (W.step s a) rest
+
+/-- Observational equivalence of two world/state pairs under all action sequences. -/
+def ObsEquivalent {State Action Observation : Type*}
+    (W1 W2 : TransitionWorld State Action Observation) (s1 s2 : State) : Prop :=
+  ∀ actions : List Action, trace W1 s1 actions = trace W2 s2 actions
+
+lemma obsEquivalent_refl {State Action Observation : Type*}
+    (W : TransitionWorld State Action Observation) (s : State) :
+    ObsEquivalent W W s s := by
+  intro actions; rfl
+
+lemma obsEquivalent_symm {State Action Observation : Type*}
+    {W1 W2 : TransitionWorld State Action Observation} {s1 s2 : State}
+    (h : ObsEquivalent W1 W2 s1 s2) : ObsEquivalent W2 W1 s2 s1 := by
+  intro actions; exact (h actions).symm
+
+lemma obsEquivalent_trans {State Action Observation : Type*}
+    {W1 W2 W3 : TransitionWorld State Action Observation} {s1 s2 s3 : State}
+    (h12 : ObsEquivalent W1 W2 s1 s2) (h23 : ObsEquivalent W2 W3 s2 s3) :
+    ObsEquivalent W1 W3 s1 s3 := by
+  intro actions; exact (h12 actions).trans (h23 actions)
+
+/-- A one-step generative organization witness: a declared action reaches a new
+autonomously stable role in a viable state. -/
+def GenerativeStep {State : Type*} (role : State → Nat) (F : State → State)
+    (V : State → Prop) (act : State → State) (seed : State) : Prop :=
+  V seed ∧ V (act seed) ∧ role (act seed) ≠ role seed ∧ F (act seed) = act seed
+
+def boolRole : Bool → Nat := fun b => if b then 1 else 0
+def boolViable : Bool → Prop := fun _ => True
+
+lemma generative_step_witness :
+    ∃ seed : Bool, GenerativeStep boolRole id boolViable (fun b => !b) seed := by
+  refine ⟨false, ?_⟩
+  simp [GenerativeStep, boolRole, boolViable]
+
+lemma identity_action_not_generative_at_false :
+    ¬ GenerativeStep boolRole id boolViable id false := by
+  simp [GenerativeStep, boolRole, boolViable]
+
+/-- Concrete centralized degeneracy control: a single 2-bit site with a global
+repair action restores all four states to a viable state in one step. -/
+def centralViable : Fin 4 → Prop := fun s => s = 1 ∨ s = 2
+def centralRepair : Fin 4 → Fin 4 := fun _ => 1
+lemma centralized_repair_restores_all :
+    ∀ s : Fin 4, centralViable (centralRepair s) := by
+  intro s; simp [centralViable, centralRepair]
+
 end Stage1
 end NecessaryOrganization
 
@@ -121,3 +179,7 @@ end NecessaryOrganization
 #print axioms NecessaryOrganization.Stage1.twoState_distinct_residual_states
 #print axioms NecessaryOrganization.Stage1.identity_fails_repair
 #print axioms NecessaryOrganization.Stage1.constant_map_repairs_bool
+#print axioms NecessaryOrganization.Stage1.obsEquivalent_trans
+#print axioms NecessaryOrganization.Stage1.generative_step_witness
+#print axioms NecessaryOrganization.Stage1.identity_action_not_generative_at_false
+#print axioms NecessaryOrganization.Stage1.centralized_repair_restores_all

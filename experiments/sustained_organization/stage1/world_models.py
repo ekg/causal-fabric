@@ -194,23 +194,31 @@ def self_maintaining_structural(delta):
 
 def generate_moore_corpus(seed=20261229):
     rng=random.Random(seed); specs=[]
-    # curated + seeded 3-state/2-state/4-state machines
     for i in range(18):
-        n=rng.choice([2,3,3,4])
+        n=rng.choice([1,2,3,3])
         delta=[[rng.randrange(n) for _ in range(2)] for _ in range(n)]
         out=[rng.randrange(2) for _ in range(n)]
-        # hidden damage annotation/repair class independent of output behavior
-        hidden_repair = self_maintaining_structural(delta)
-        specs.append((n,delta,out,hidden_repair))
+        specs.append((n,delta,out,self_maintaining_structural(delta)))
     public=[]; hidden={}
+    D=3; query_words=[''.join(map(str,w)) for w in product((0,1),repeat=4)]
     for i,(n,delta,out,hrep) in enumerate(specs):
         cid=f'world_{i:02d}'
-        D=4; traces=moore_trace_table(delta,out,0,D)
-        public.append({'case_id':cid,'max_depth':D,'traces':traces})
+        full=moore_trace_table(delta,out,0,4)
+        obs={w:seq for w,seq in full.items() if len(w)<=D}
+        public.append({'case_id':cid,'max_depth':D,'queries':query_words,'traces':obs})
+        qout={w:full[w][-1] for w in query_words}
         hidden[cid]={'n_states':n,'delta':delta,'output':out,'start':0,
                      'hidden_repair_class':('self-maintaining' if hrep else 'not-self-maintaining'),
-                     'hidden_role_partition':'declared secret annotation not present in public traces'}
-    return {'corpus_version':'sustained-org-blinded-v1','cases':public}, {'corpus_version':'sustained-org-blinded-v1','cases':hidden}
+                     'query_outputs':qout}
+    return {'corpus_version':'sustained-org-blinded-v2','cases':public},{'corpus_version':'sustained-org-blinded-v2','cases':hidden}
+
+def centralized_degeneracy_control():
+    """Exact control: one central site with 2-bit memory repairs all 4 states in one action."""
+    V={1,2}; central_repair={s:1 for s in range(4)}
+    repaired_all=all(central_repair[s] in V for s in range(4))
+    return {'sites':1,'local_memory_bits':2,'communication_rounds_to_repair':0,
+            'central_repair_actions':1,'all_four_states_restored_to_V':repaired_all,
+            'note':'unbounded/centralized memory+global repair collapses distributed component/redundancy necessity'}
 
 def residual_profile_from_traces(public_case):
     """Exact finite-horizon residual classes from public output traces.

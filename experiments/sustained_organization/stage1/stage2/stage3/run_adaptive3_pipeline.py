@@ -89,9 +89,10 @@ def main():
     summary={'policies':{p:evals[p]['evaluation']['summary'] for p in evals},'unreachable_pairs':certs,
              'stage2_baseline_published':{'compatible_cells':17,'out_of_class_wrong_cells':1,'in_class_wrong_cells':0},
              'policies_improving_both_vs_stage2_policy':improved,'zero_in_class_wrong_all':all(evals[p]['evaluation']['summary']['in_class_wrong_cells']==0 for p in evals)}
-    man={'protocol':'observer subprocess in temp sandbox with public initial traces only; evaluator holds hidden and mediates policy-bounded queries (length3/4) disjoint from target length6 cells; raw predictions/transcripts/budgets stored',
+    man={'protocol':'observer subprocess in temp sandbox with public initial traces only; evaluator holds hidden and mediates policy-bounded queries (length3/4/5) disjoint from target length6 cells; raw predictions/transcripts/budgets stored',
          'observer_static_audits':audits,'files':files,'evaluations_sha256':{p:evals[p]['eval_sha256'] for p in evals},
-         'main_cases':len(mpub['cases']),'adversarial_cases':len(apub['cases']),'combined_cases':len(all_pub['cases'])}
+         'main_cases':len(mpub['cases']),'adversarial_cases':len(apub['cases']),'combined_cases':len(all_pub['cases']),
+         'raw_file_sha256':{f:sha(DATA/f) for f in ['adaptive3_main_public.json','adaptive3_main_hidden.json','adaptive3_adv_public.json','adaptive3_adv_hidden.json','adaptive3_combined_public.json','adaptive3_combined_hidden.json']+[name for pol in files for name in files[pol].values()]}}
     (DATA/'adaptive3_summary.json').write_text(json.dumps({'summary':summary,'manifest':man,'unreachable_pairs':certs},indent=2,sort_keys=True)+'\n')
     print(json.dumps({'policies':{p:evals[p]['evaluation']['summary'] for p in evals},'improved':improved,'pairs':[c['no_bounded_query_resolves_class'] for c in certs]},indent=2))
 if __name__=='__main__': main()

@@ -1,4 +1,4 @@
-import json,re,sys
+import hashlib,json,re,shutil,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[5]
 sys.path.insert(0,str(ROOT))
@@ -38,6 +38,18 @@ def test_independent_verifier_and_tamper_contract():
     tam=verifier.verify_tamper_set(r)
     assert tam['count']>=40 and tam['all_rejected']
     assert all(t['rejected'] for t in tam['tests'])
+def test_verifier_rejects_raw_hidden_tampering_with_refreshed_manifest(tmp_path,monkeypatch):
+    src=DATA; dst=tmp_path/'data'; shutil.copytree(src,dst)
+    hp=dst/'adaptive3_combined_hidden.json'; hid=json.loads(hp.read_text())
+    cid=next(iter(hid['cases'])); hid['cases'][cid]['terminal_scc_count']=99
+    hp.write_text(json.dumps(hid,indent=2,sort_keys=True)+'\n')
+    sp=dst/'adaptive3_summary.json'; ad=json.loads(sp.read_text())
+    ad['manifest']['raw_file_sha256']['adaptive3_combined_hidden.json']=hashlib.sha256(hp.read_bytes()).hexdigest()
+    sp.write_text(json.dumps(ad,indent=2,sort_keys=True)+'\n')
+    monkeypatch.setattr(verifier,'DATA_DIR',dst)
+    ok,info=verifier.verify_package(_res())
+    assert not ok
+    assert any(e.startswith('hidden_derived:') for e in info['errors'])
 def test_boundary_visualization_and_lean_contract():
     bp=ROOT/'notes/sustained_organization/stage1/stage2/visualizations/boundary_table.svg'
     bs=bp.read_text()

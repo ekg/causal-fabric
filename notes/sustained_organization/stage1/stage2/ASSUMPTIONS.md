@@ -1,0 +1,9 @@
+# Stage-2 Assumptions
+
+- **Resource-indexed symbolic family:** k∈{2,3,4} components, topology ring/complete, local Boolean rules g(self, parity(neighbours)) from 8-rule library; 9344 exact instances; classes vary components/memory_bits(=k)/communication_degree(ring k2=1,k3/k4=2; complete k-1)/causal_depth=1/shared_organization(1 for complete else 0). Properties: V=nonuniform bitstates (exclude 0/full); single-bit damage; distinction closure, static/periodic viable, repairability, generative new fixed repair-stable role, role replaceability via nonidentity topology-automorphism preserving F.
+- **Re-encoding:** canonical orbit under topology automorphism group; all properties computed invariant on 1308 orbits.
+- **Boundary table:** thresholds are minima over declared classes; necessity failures compare low-resource satisfying with high-resource failing worlds; centralized single-site 2-bit global-repair control included.
+- **Adaptive lab:** public depth-2 traces + 16 length-4 queries per case; hidden outputs/transitions/structural class private; observer subprocess in temp dir with only public initial file, evaluator holds hidden and mediates ≤3 queries via JSON pipes; version space all n≤3 consistent models; three outcomes unique/compatible_set/abstain; zero wrong in-class required; out-of-class n=4/5 labeled.
+- **No-bounded-query pair:** pair45 n=4 vs n=5; identical reachable behavior for all words, unreachable absorbing state changes terminal-SCC class; pair23 also retained.
+- **Lean:** resource bound as state count ≤2^B specialization; standard axioms only, no forbidden placeholders; broader shared-memory/communication lower bounds remain open.
+- **Scope:** finite exact models, no physical/biological agency/priority claims; prior-art full-text theorem labels remaining debt flagged.

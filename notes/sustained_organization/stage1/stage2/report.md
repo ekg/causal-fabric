@@ -1,0 +1,20 @@
+# Stage 2 Report — Resource-Indexed Necessity and Adaptive Identification
+
+Baseline `ee622236`; nested additive lanes `experiments/sustained_organization/stage1/stage2/`, `notes/sustained_organization/stage1/stage2/`; root claims and Stage-1 computational artifacts preserved.
+
+## Findings
+- **Resource-indexed family:** 9344 exact worlds across ring/complete k=2,3,4 (64/64/512/512/4096/4096) with 8-rule local Boolean library; 1308 re-encoding orbits under topology automorphisms; all six properties invariant on every orbit. Exact counts: distinction_closed 2508, static_viable 5154, periodic_viable 4954, repairable 5606, generative 3726, role_replaceability 3856.
+- **Boundary/necessity:** per-class counts and minimum thresholds (components 2, memory_bits 2, communication_degree 1, shared_organization 0 for all six properties); all six properties exhibit low-resource satisfying witnesses and high-resource (complete k=4) failing counterexamples, proving property occurrence is not equivalent to resource level; centralized single-site/2-bit/0-communication/1-action control restores all 4 states to V.
+- **Adaptive lab:** 18 worlds n=2–3 with public depth-2 traces only; observer isolated in temp sandbox with evaluator-held hidden oracle ≤3 queries. Passive: unique recovery 9, compatible-set ambiguity 9, abstention 0, cell counts unique199/compatible89/abstain0, in-class wrong 0. Active policy: unique 18, ambiguity 0, abstention 0, cells 288/0/0, in-class wrong 0, 24 queries used — active intervention eliminates compatible-set ambiguity. Per-case compatible-model counts recorded.
+- **Non-identifiability limit:** adversary 12 cases (8 unseen n=2..5 + pairs); active in-class wrong 0. pair45 (n=4 4-cycle unique terminal SCC vs n=5 identical reachable behavior + unreachable absorbing state 4, two terminal SCCs) has identical public traces/queries/reachable behavior but different hidden class; no bounded (or unbounded) query word resolves hidden state/terminal-SCC structure because state 4 is unreachable. pair23 retained.
+- **Lean:** Stage2Necessity.lean rc0 standard axioms only, no placeholders: MooreRealization/residual, BehaviorallyEquivalent equivalence, RoleReplaceable iff behavior equivalence, AdmissibleStateBound ≤2^B, finite_distinguishable_histories_card_le, resource_indexed_necessity, concrete toggle resource lower-bound instance, duplicate-role replaceability witness, centralization theorem? and hidden_state_count_not_identifiable impossibility pair (Bool vs Option Bool equal traces, different cardinality, unreachable none).
+- **Stage-1 audit fixes:** six remaining DIRECTION works verified (Thompson VLSI, Yamashita-Kameda, Smolin papers, D'Ariano 2610.26587, Wolfram Institute) with URLs/read status; ledger numbering unique E-series; garbled clauses removed; claims statuses retagged; stale review line fixed to 4 passed; Stage1 checker PASS and manifest refreshed.
+- **Visuals:** 3 Stage2 SVGs: boundary_table.svg, adaptive_policy.svg, nonidentifiability_pair.svg.
+
+## Surprises
+- Active adaptive query policy flips compatible-set ambiguity 9→0 with only 24 total queries and zero wrong predictions; passive depth-2 leaves half the cases ambiguous.
+- Same minimal thresholds for all six properties (components2/memory2/comm1/shared0) while high-resource complete k=4 worlds fail every property in many cases; resource thresholds alone do not characterize necessity.
+- An unreachable absorbing state is invisible to every query word yet changes the computed terminal-SCC class, showing structural non-identifiability cannot be removed by more bounded intervention queries.
+
+## Open questions
+Broader resource notions (shared memory, communication capacity, causal depth >1, asynchronous causal worlds), larger rule families/unequal components, general minimal-state/communication tradeoffs, general query-complexity lower bounds beyond explicit pairs, active policies under adaptive model-class mismatch, prior-art full-text theorem labels, and role identity under repair/replacement continue into later stages. See discoveries stage-2 and living manuscript.

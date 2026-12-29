@@ -2,7 +2,7 @@
 
 ## Monotonicity computation
 `monotonicity.py` constructs four bounded universes from raw local-rule maps and exact Boolean/fraction/async semantics:
-1. base union: Stage-2 12 ring/complete classes (via Stage-2 family enumerator), 6 chain topology classes (k=2,3,4 depth 1,2; same 8-rule library; max-neighborhood communication degree), 2 bounded centralized classes -> 20 points, 28,034 instances;
+1. base union: Stage-2 12 ring/complete classes (via Stage-2 family enumerator), 6 chain topology classes (k=2,3,4 depth 1,2; same 8-rule library; max-neighborhood communication degree; role_replaceability computed from F-preserving topology automorphisms exactly like Stage-2), 2 bounded centralized classes -> 20 points, 28,034 instances;
 2. bandwidth: communication-only Stage-2 ring/complete k=2,3 depth1,2 (comm_bw=degree, shared_bw=0), shared-only k=2,3,4 depth1 complete-rule maps (comm_degree=0, comm_bw=0, shared_bw=k), 2 centralized shared classes -> 13 points;
 3. stochastic: deterministic and lazy-half mixture of 64 ring k=2 depth1 maps with exact Fraction transition matrices -> 2 points;
 4. async: ring/complete k=2,3 single-site asynchronous update relations -> 4 points.

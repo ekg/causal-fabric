@@ -208,7 +208,7 @@ def _base_points():
         for depth in (1,2):
             cid=f'chain_k{k}_d{depth}'
             for rules in product(range(8),repeat=k):
-                F=_map(k,'chain',rules,depth); props,_=_props_map(F,k,aa)
+                F=_map(k,'chain',rules,depth); props,_=_props_map(F,k,_map_autos(F,k,'chain'))
                 r={'components':k,'memory_bits':k,'communication_degree':max(len(_nb(k,'chain',i)) for i in range(k)),'causal_depth':depth,'shared_organization':0}
                 meta={'topology':'chain','components':k,'depth':depth,'class_type':'local'}
                 wid={'class':cid,'rules':list(rules),'k':k,'topology':'chain','depth':depth}

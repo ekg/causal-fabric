@@ -27,11 +27,11 @@ def check():
       'adaptive_zero_in_class_wrong_all':True,'nonidentifiability_pairs_certified':4,'intervention_certificates_separating':4,'intervention_2v3_witness':True}
     for k,v in exp.items():
         if s.get(k)!=v: errs.append('summary:'+k)
-    if s.get('base_failure_pair_counts')!={'distinction_closed':134,'static_viable':134,'periodic_viable':105,'repairable':134,'generative':134,'role_replaceability':90}: errs.append('base_fail_counts')
+    if s.get('base_failure_pair_counts')!={'distinction_closed':134,'static_viable':134,'periodic_viable':105,'repairable':134,'generative':134,'role_replaceability':126}: errs.append('base_fail_counts')
     if s.get('bandwidth_failure_pair_counts')!={'distinction_closed':37,'static_viable':37,'periodic_viable':27,'repairable':37,'generative':37,'role_replaceability':33}: errs.append('bw_fail_counts')
     if s.get('stochastic_failure_pair_counts')!={p:3 for p in ['distinction_closed','static_viable','periodic_viable','repairable','generative','role_replaceability']}: errs.append('st_fail_counts')
     if s.get('async_failure_pair_counts')!={'distinction_closed':9,'static_viable':9,'periodic_viable':3,'repairable':9,'generative':9,'role_replaceability':9}: errs.append('async_fail_counts')
-    if s.get('base_restriction_status_counts')!={'necessary':7,'sufficient':1,'open':58}: errs.append('base_status')
+    if s.get('base_restriction_status_counts')!={'necessary':6,'sufficient':0,'open':60}: errs.append('base_status')
     if s.get('bandwidth_restriction_status_counts')!={'necessary':0,'sufficient':0,'open':42}: errs.append('bw_status')
     if s.get('stochastic_restriction_status_counts')!={'necessary':0,'sufficient':0,'open':12}: errs.append('st_status')
     if s.get('async_restriction_status_counts')!={'necessary':1,'sufficient':1,'open':22}: errs.append('async_status')

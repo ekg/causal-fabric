@@ -9,8 +9,8 @@ def test_monotonicity_and_bridge_contract():
     r=_res(); s=r['summary']; m=r['monotonicity']
     assert s['stage2_world_total']==18688 and s['stage2_class_count']==12 and r['bridge']['formula_ok'] and r['bridge']['coverage_ok']
     assert len(m['point_tables']['base'])==20 and len(m['point_tables']['bandwidth'])==13 and len(m['point_tables']['stochastic'])==2 and len(m['point_tables']['async'])==4
-    assert s['base_failure_pair_counts']=={'distinction_closed':134,'static_viable':134,'periodic_viable':105,'repairable':134,'generative':134,'role_replaceability':90}
-    assert s['base_restriction_status_counts']=={'necessary':7,'sufficient':1,'open':58}
+    assert s['base_failure_pair_counts']=={'distinction_closed':134,'static_viable':134,'periodic_viable':105,'repairable':134,'generative':134,'role_replaceability':126}
+    assert s['base_restriction_status_counts']=={'necessary':6,'sufficient':0,'open':60}
     for fam in ['base','bandwidth','stochastic','async']:
         for rid,rec in m[fam]['restrictions'].items():
             for p,d in rec['properties'].items():

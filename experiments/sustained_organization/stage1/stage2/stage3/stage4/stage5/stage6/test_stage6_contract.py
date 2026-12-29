@@ -9,7 +9,7 @@ def test_library_stochastic_hitting_async_contract():
     assert s['library_count']==256 and s['restoring_all_masks']==[0,1,2,4,64,128] and s['nonempty_restoring_masks']==[1,2,4,64,128]
     assert s['library_failure_certificates']==250 and len(g['library']['failure_certificates'])==250
     assert all(c['lower_satisfies_property'] and c['upper_fails_property'] and c['resource_le'] for c in g['library']['failure_certificates'])
-    assert s['condition_count']==36 and s['condition_status_counts']=={'counterexample':17,'open':3,'theorem':16}
+    assert s['condition_count']==37 and s['condition_status_counts']=={'counterexample':17,'open':5,'theorem':15}
     assert all(c.get('minimal_satisfying_witness') is not None and c.get('minimal_failing_witness') is not None for c in g['conditions'])
     assert s['stochastic_total_kernels']==50625 and s['stochastic_support_invariance_failures']==0
     assert s['stochastic_weighted_property_counts']['role_replaceability']==99 and s['stochastic_property_difference_counts']['role_replaceability']==636
@@ -37,6 +37,7 @@ def test_strategy_partial_adaptive6_contract():
     assert s['multi_edge_certificate_exercises_two'] is True and s['multi_edge_baseline_reachable_states']==[0,1,2]
     assert s['large_strategy_machine_count']==8 and s['large_strategy_n_states']==[9,10,11,12] and s['large_strategy_overall_optimality_gap']==0
     lf=s['large_strategy_facts']; assert lf['all_variant_minimax_depth']==2 and lf['parity_variant_minimax_depth'] is None and lf['parity_variant_unidentifiable'] is True and lf['noisy_all_budget2_frontier_size']==12 and lf['noisy_parity_zero_distance'] is True
+    assert s['large_strategy_optimality_certificate']['overall_gap']==0 and s['large_strategy_optimality_certificate']['all_subcertificates_ok'] is True
     assert ad['multi_edge_certificate']['min_repairs']==2 and not ad['multi_edge_certificate']['one_repair_suffices']
     pc=ad['partial_control_certificate']; assert pc['control_patterns']['parity']['traces_equal_up_to_6'] and not pc['control_patterns']['parity']['target_state_reached_b_blocked'] and not pc['control_patterns']['all']['traces_equal_up_to_6']
     assert len(list(DATA.glob('adaptive6_*_predictions.json')))==5 and len(list(DATA.glob('adaptive6_*_abstention_sets.json')))==5
@@ -66,6 +67,6 @@ def test_lean_and_visual_contract():
     out=ROOT/'notes/sustained_organization/stage1/stage2/stage3/stage4/stage5/stage6/visualizations'
     assert len(list(out.glob('*.svg')))>=4
     m=json.loads(re.search(r'<metadata>(.*?)</metadata>',(out/'algebraic_masks_support.svg').read_text()).group(1))
-    assert m['condition_count']==36 and m['stochastic_total']==50625 and m['role_sensitivity_count']==636
+    assert m['condition_count']==37 and m['stochastic_total']==50625 and m['role_sensitivity_count']==636
     m4=json.loads(re.search(r'<metadata>(.*?)</metadata>',(out/'large_class_strategy_frontiers.svg').read_text()).group(1))
     assert m4['machines']==8 and m4['all_variant_minimax_depth']==2 and m4['parity_variant_unidentifiable'] is True and m4['noisy_parity_zero_distance'] is True

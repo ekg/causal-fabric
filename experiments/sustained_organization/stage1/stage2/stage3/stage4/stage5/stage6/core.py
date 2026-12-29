@@ -97,11 +97,13 @@ def build_conditions(lib,st,agh,sch,strat,ad,certs,large=None):
     role_sep=st['role_separation_examples'][0] if st['role_separation_examples'] else None
     st_true=st['witnesses']['static_viable']['true']; st_false=st['witnesses']['static_viable']['false']
     add({'id':'stochastic_support_five_properties_characterization','category':'stochastic_kernel','status':'theorem',
-      'scope':'all 50,625 four-state support graphs with uniform and positive rational nonuniform weights; general proof in Lean',
-      'statement':'For finite row-stochastic kernels with arbitrary strictly positive rational weights, the five qualitative properties distinction_closed, static_viable, periodic_viable, repairable and generative depend only on the positive support graph (0 differences across all 50,625 support graphs); role_replaceability additionally depends on exact probabilities.',
+      'scope':'all 50,625 four-state support graphs with uniform and increasing positive-integer weights; Lean proves exact support-profile-function invariance on equal supports/positive-Nat-weight supports plus exact rational role witness; arbitrary-rational-kernel normalization is NOT formalized in Lean (finite exact enumeration covers two declared weight schemes; support argument for positivity is mathematical)',
+      'statement':'For four-state row-stochastic kernels the five qualitative properties distinction_closed, static_viable, periodic_viable, repairable and generative depend only on positive support (exact finite enumeration over the two declared weight schemes gives 0 differences across all 50,625 supports; Lean support-profile functions matching reported semantics are invariant on equal supports), while role_replaceability can depend on exact probabilities (636 differences). Arbitrary-rational normalization is not claimed as a Lean theorem.',
+      'lean_formalization_scope':'support profile functions on Fin4 plus exact role rational matrix witness; not arbitrary-rational normalization',
+      'general_proof_in_Lean':False,
       'property_counts':st['property_counts'],'weighted_property_counts':st['weighted_property_counts'],
       'property_difference_counts':st['property_difference_counts'],
-      'minimal_satisfying_witness':{'code':st_true['code'],'rows':st_true['rows'],'properties':st_true.get('properties')},
+      'minimal_satisfying_witness':{'code':st_true['code'],'rows':st_true['rows'],'weighted':False,'matrix':st_true.get('exact_rows')},
       'minimal_failing_witness':role_sep})
     add({'id':'stochastic_role_probability_sensitivity','category':'stochastic_kernel','status':'counterexample',
       'scope':'50,625 four-state support graphs, uniform vs increasing positive weights',
@@ -112,12 +114,18 @@ def build_conditions(lib,st,agh,sch,strat,ad,certs,large=None):
       'minimal_failing_witness':{'code':0,'rows':[1,1,1,1],'reason':'uniform and weighted role values agree on this support graph',
         'property_difference_counts':st['property_difference_counts']}})
     hw=st['hitting_witnesses']; hs=st['threshold_support_separation_witnesses']
-    add({'id':'n_step_hitting_support_plus_probability_characterization','category':'stochastic_quantitative','status':'theorem',
-      'scope':'exact rational absorbing-chain recurrence over all 50,625 four-state kernels, n=1,2,3, thresholds {1/4,1/2,3/4,1}; Lean formalizes four-state Nat-fraction-pair recurrence and concrete uniform/weighted threshold witness',
-      'statement':'For any row-stochastic kernel on four states, target V={1,2}, start 0 and n steps, the hitting probability h_n satisfies h_0(s)=1 if s in V else 0 and h_{t+1}(u)=1 if u in V else sum_v P(u,v) h_t(v); equivalently h_n(u)=1-sum_{w notin V}(Q^n 1)_u where Q is the sub-stochastic restriction to non-target states. Thus threshold h_n>=p is an exact support-plus-probability necessary-and-sufficient condition, not a support-only condition.',
+    add({'id':'n_step_hitting_exact_4state_enumeration','category':'stochastic_quantitative','status':'theorem',
+      'scope':'exact rational absorbing-chain enumeration over all 50,625 four-state kernels, n=1,2,3, thresholds {1/4,1/2,3/4,1}; Lean formalizes four-state Nat-fraction-pair recurrence and concrete uniform/weighted threshold witness; general arbitrary finite-state support-plus-probability theorem NOT claimed closed here',
+      'statement':'For the 50,625 four-state kernels (two weight schemes, n=1..3, target V={1,2}, start0) exact Fraction hitting values satisfy the absorbing recurrence with mass conservation and all thresholds are exhaustively computed with witnesses; exact witness row0 support {1,3} gives 1/2 uniform vs1/3 weighted at threshold1/2.',
       'hitting_counts':st['hitting_counts'],'threshold_support_separation_counts':st['threshold_support_separation_counts'],
       'exact_value_count':st['hitting_exact_value_count'],'exact_value_table_sha256':st['hitting_exact_value_table_sha256'],
       'mass_conservation_all':st['hitting_mass_conservation_all'],
+      'minimal_satisfying_witness':hw['uniform']['1']['1/2']['true'],
+      'minimal_failing_witness':hw['uniform']['1']['1']['false']})
+    add({'id':'general_support_plus_probability_n_step_characterization','category':'stochastic_quantitative','status':'open',
+      'scope':'general arbitrary finite-state support-plus-probability necessary-and-sufficient condition for n-step hitting thresholds beyond the exact 4-state n<=3 enumeration',
+      'statement':'For arbitrary finite Markov kernels, the absorbing recurrence h_{t+1}(u)=sum_v P(u,v)(1 if v in V else h_t(v)) with h_0=1_V expresses hitting probability and shows support alone insufficient (exact rational witness), but a general Lean/formal closed-form support-plus-probability characterization for arbitrary finite state sizes and horizons remains open; conditions are only scoped to 4-state n<=3 enumeration here.',
+      'partial_recurrence':'h_0(s)=1 if s in V else 0; h_{t+1}(u)=1 if u in V else sum_v P(u,v) h_t(v)',
       'minimal_satisfying_witness':hw['uniform']['1']['1/2']['true'],
       'minimal_failing_witness':hw['uniform']['1']['1']['false']})
     sep1=next((hs[n][p] for n in hs for p in hs[n] if hs[n][p] is not None),None)
@@ -130,10 +138,11 @@ def build_conditions(lib,st,agh,sch,strat,ad,certs,large=None):
         'uniform_hit_probability':'0','weighted_hit_probability':'0','reason':'support-only prediction coincides for this graph'}})
     # --- async conditions ---
     agw=agh['witnesses']
-    add({'id':'async_relation_characterization','category':'async_schedule','status':'theorem',
-      'scope':'general arbitrary-state graph characterization in Lean (AsyncClosed, AsyncStatic, AsyncPeriodic, AsyncRepair, AsyncGen, AsyncRole over arbitrary type alpha and relation R) plus exact finite enumeration of all 50,625 four-state relations',
-      'statement':'Stage-5 open condition resolved as follows: for arbitrary state spaces, the six asynchronous properties are expressed exactly by first-order graph conditions using transitive reachability (closed, singleton self-loop static, mutual reachability within V periodic, damage reach repair, reachable fixed generative, nonidentity relation automorphism role); equality of relations therefore gives identical profiles, and all 50,625 four-state relations are exhaustively counted. The separate question of which arbitrary relations are realizable by bounded local-rule systems remains open.',
-      'stage5_previous_status':'open','resolved_stage':'6','general_state_theorem':True,
+    add({'id':'async_relation_characterization','category':'async_schedule','status':'open',
+      'scope':'partial resolution only: arbitrary-state first-order graph-predicate characterization in Lean (AsyncClosed, AsyncStatic, AsyncPeriodic, AsyncRepair, AsyncGen, AsyncRole over arbitrary type alpha and relation R) plus exact finite enumeration of all 50,625 four-state relations; full local-rule realizability/structural classification of arbitrary relations remains open',
+      'statement':'Stage-5 open condition is NOT fully resolved: for arbitrary state spaces six asynchronous property predicates are restated as first-order reachability/automorphism graph conditions (largely definitional semantics) and all 50,625 four-state relations are exhaustively counted; whether every relation has a bounded local-rule/schedule realization and a complete structural characterization remains open.',
+      'stage5_previous_status':'open','resolved_stage':None,'general_state_theorem':'partial_graph_predicate_characterization_only','full_resolution':False,
+      'partial_graph_theorem':'stage6_async_general_graph_characterization',
       'graph_conditions':['closed: forall x in V, forall y, R x y -> y in V','static: exists x in V, forall y, R x y <-> y=x','periodic: exists distinct x,y in V mutually reachable in induced V relation','repair: every single-bit damage of every x in V reaches V','generative: exists seed,x in V distinct, seed reaches x, x absorbing and damage-repairs','role: exists nonidentity automorphism in supplied perm list preserving R'],
       'relation_property_counts':agh['property_counts'],'profile_table_sha256':agh['profile_table_sha256'],
       'minimal_satisfying_witness':agw['periodic_viable']['true'],
@@ -224,7 +233,7 @@ def build_conditions(lib,st,agh,sch,strat,ad,certs,large=None):
     seq1=strat['sequential_threshold_policies']['1']; seq2=strat['sequential_threshold_policies']['2']
     add({'id':'sequential_threshold_exact_scoped_tradeoff','category':'adaptive_strategy','status':'theorem',
       'scope':'exact per-bit sequential threshold rule with cap 1..6, BSC eps=1/4, threshold 4/5, equal prior; not a full-trace optimality claim',
-      'statement':'The sequential per-bit threshold policy has exact rational expected queries/error/abstention triples for caps 1..6; at cap1 it abstains surely, at cap2 it has triple (2,9/16,3/8).',
+      'statement':f'The sequential per-bit threshold policy has exact rational expected queries/error/abstention triples for caps 1..6 (correct error mass of the non-predicted hypothesis); at cap1 it abstains surely ({seq1["expected_queries"]},{seq1["error_probability"]},{seq1["abstention_probability"]}), at cap2 it has triple ({seq2["expected_queries"]},{seq2["error_probability"]},{seq2["abstention_probability"]}).',
       'sequential_policies':strat['sequential_threshold_policies'],'declared_scope':strat['optimality_scope'],
       'minimal_satisfying_witness':seq1,'minimal_failing_witness':seq2})
     # --- partial control / adaptive6 conditions ---
@@ -254,24 +263,27 @@ def build_conditions(lib,st,agh,sch,strat,ad,certs,large=None):
     if large is not None:
         det=large['deterministic']; noisy=large['noisy_pair']; facts=large['facts']
         add({'id':'large_class_deterministic_optimal_strategies','category':'adaptive_strategy','status':'theorem',
-          'scope':'8 explicit hidden machines n=9..12 (2 variants each), 56 query words lengths 3/4/5, blocked-aware observations, patterns all/parity, target base n (4-way) and variant bit (2-way), budgets 0..3; exhaustive subset DP optimality gap 0',
-          'statement':'Exact subset dynamic programming gives minimax query depths and complete Pareto frontiers over (expected queries, error, abstention) for the declared finite large-class deterministic decision problems; optimality gap is 0 for all 4 task/pattern combinations.',
+          'scope':'8 explicit hidden machines n=9..12 (2 variants each), 56 query words lengths 3/4/5, blocked-aware observations, patterns all/parity, target base n (4-way) and variant bit (2-way), budgets 0..3; exhaustive subset DP with all terminal actions and computed minimax/dominance optimality certificates',
+          'statement':'Exact subset dynamic programming gives minimax query depths and complete Pareto frontiers over (expected queries, error, abstention) for the declared finite large-class deterministic decision problems; terminal actions include abstention and prediction of every target label (including errorful predictions on non-homogeneous subsets); computed minimax lower-bound/upper-bound recursion and frontier dominance checks certify gap0 for all 4 task/pattern combinations.',
           'facts':facts,'deterministic_budgets':{pat:{lab:{B:det[pat][lab]['budgets'][B]['frontier_size'] for B in ('0','1','2','3')} for lab in ('base','variant')} for pat in ('all','parity')},
           'minimax_query_depths':{pat:{lab:det[pat][lab]['minimax']['minimax_depth'] for lab in ('base','variant')} for pat in ('all','parity')},
+          'optimality_certificates':{pat:{lab:det[pat][lab]['optimality_certificate'] for lab in ('base','variant')} for pat in ('all','parity')},
           'minimal_satisfying_witness':{'pattern':'all','target':'variant','budget':2,'optimal_frontier':det['all']['variant']['budgets']['2']['frontier'][-1] if det['all']['variant']['budgets']['2']['frontier'] else None},
-          'minimal_failing_witness':{'pattern':'parity','target':'variant','budget':0,'frontier':det['parity']['variant']['budgets']['0']['frontier'][0] if det['parity']['variant']['budgets']['0']['frontier'] else None}})
+          'minimal_failing_witness':{'pattern':'parity','target':'variant','budget':0,'frontier':det['parity']['variant']['budgets']['0']['frontier'],'indistinguishable_pairs':facts['parity_variant_indistinguishable_pairs']}})
         add({'id':'large_class_partial_control_hides_variant','category':'partial_control','status':'counterexample',
           'scope':'same 8 n=9..12 machines under parity vs all-actions state-dependent partial control',
-          'statement':'Under parity partial control, variant pairs (n9..n12 v0/v1) are observationally identical for every query word and variant minimax identification is impossible (no query resolves), while all-actions control identifies variant with minimax depth 2; this is an exact state-dependent partial-control hiding counterexample for hidden classes up to n=12.',
+          'statement':'Under parity partial control, variant pairs (n9..n12 v0/v1) are observationally identical for every query word and variant minimax identification is impossible (no query resolves; complete frontier includes errorful no-abstention point (0,1/2,0) and abstention tradeoff), while all-actions control identifies variant with minimax depth 2; exact state-dependent partial-control hiding counterexample for hidden classes up to n=12.',
           'indistinguishable_pairs':facts['parity_variant_indistinguishable_pairs'],
           'all_variant_minimax_depth':facts['all_variant_minimax_depth'],'parity_variant_minimax_depth':facts['parity_variant_minimax_depth'],
           'minimal_satisfying_witness':{'pattern':'parity','pair':facts['parity_variant_indistinguishable_pairs'][0],'all_queries_equal':True},
           'minimal_failing_witness':{'pattern':'all','optimal_first_query':det['all']['variant']['minimax']['optimal_first_query'],'minimax_depth':det['all']['variant']['minimax']['minimax_depth']}})
         add({'id':'large_class_noisy_pair_tradeoff','category':'adaptive_strategy','status':'theorem',
-          'scope':'explicit n=12 v0/v1 pair, final-output-symbol BSC(1/4) channel (blocked B deterministic), all 56 length-3/4/5 words, budgets 1,2; exhaustive Pareto DP optimality gap 0; full-trace not claimed',
-          'statement':'Exact rational Pareto frontiers for noisy observation budgets 1 and 2 on the n=12 pair certify error/abstention/query tradeoffs; all-actions has 2 final-output-distinguishing queries and budget-2 frontier of size 12; parity has zero distinguishing queries, identical noisy distributions for every word, and the pair is unresolvable by any finite budget, with frontier sizes 4 and 12.',
+          'scope':'explicit n=12 v0/v1 pair, final-output-symbol BSC(1/4) channel (blocked B deterministic), all 56 length-3/4/5 words, budgets 1,2; exhaustive Pareto DP with all terminal actions and computed dominance/lower-bound certificates; full-trace not claimed',
+          'statement':'Exact rational complete Pareto frontiers for noisy observation budgets 1 and 2 on the n=12 pair certify error/abstention/query tradeoffs with all terminal actions enumerated and computed dominance/lower-bound checks; all-actions has 2 final-output-distinguishing queries and budget-2 frontier size 12; parity has zero distinguishing queries, identical noisy distributions for every word, zero-distance lower bound checked, pair unresolvable by any finite budget, frontier sizes 4/12.',
           'facts':facts,'noisy_all_budget2_frontier_size':facts['noisy_all_budget2_frontier_size'],
           'noisy_parity_budget2_frontier_size':facts['noisy_parity_budget2_frontier_size'],
+          'optimality_certificates':{pat:noisy[pat]['optimality_certificate'] for pat in ('all','parity')},
+          'overall_optimality_certificate':large['overall_optimality_certificate'],
           'minimal_satisfying_witness':{'pattern':'all','budget':2,'first_frontier':noisy['all']['budgets']['2']['frontier'][0]},
           'minimal_failing_witness':{'pattern':'parity','zero_distance_pair':True,'first_frontier':noisy['parity']['budgets']['2']['frontier'][0]}})
     return conds
@@ -370,7 +382,8 @@ def build_results(m=None,ad=None):
       'selected_adaptive5_compatible_counts':{cid:m['selected_adaptive5_runs']['runs'][cid]['compatible_models'] for cid in m['selected_adaptive5_runs']['runs']},
       'large_strategy_machine_count':len(m['large_strategy']['machine_ids']),
       'large_strategy_n_states':m['large_strategy']['n_states'],
-      'large_strategy_overall_optimality_gap':m['large_strategy']['overall_optimality_gap'],
+      'large_strategy_overall_optimality_gap':m['large_strategy']['overall_optimality_certificate']['overall_gap'],
+      'large_strategy_optimality_certificate':m['large_strategy']['overall_optimality_certificate'],
       'large_strategy_facts':m['large_strategy']['facts'],
       'schedule_site_fairness_round_robin_all_k':sch['round_robin_fairness']['site_fairness_characterization']['round_robin_site_fair_all_k']
     }

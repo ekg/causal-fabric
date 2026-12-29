@@ -86,13 +86,27 @@ def deterministic_strategy_study(raw,pattern,target_label,max_budget=3):
     mm={'minimax_depth':md_root,'optimal_first_query':(pool[firstq] if firstq is not None else None),
         'unidentifiable_pair_count':sum(1 for i in range(N) for j in range(i+1,N) if traces[ids[i]]==traces[ids[j]]),
         'indistinguishable_pairs':[[ids[i],ids[j]] for i in range(N) for j in range(i+1,N) if traces[ids[i]]==traces[ids[j]]]}
+    labels=sorted(set(vals))
+    def can_solve_depth(mask,depth):
+        if homo(mask): return True
+        if depth<=0: return False
+        for qi in range(len(pool)):
+            groups={}
+            for i in range(N):
+                if (mask>>i)&1:
+                    tr=traces[ids[i]][qi]; groups[tr]=groups.get(tr,0)|(1<<i)
+            if len(groups)<=1: continue
+            if all(can_solve_depth(g,depth-1) for g in groups.values()): return True
+        return False
+    lower_depth=next((d for d in range(0,N+1) if can_solve_depth(full,d)),None)
     @lru_cache(None)
     def dp(mask,rem):
         inds=[i for i in range(N) if (mask>>i)&1]
         mass=Fraction(len(inds),N); items=[]
-        if homo(mask):
-            items.append((Fraction(0),Fraction(0),Fraction(0),{'action':'decide','label':vals[inds[0]]}))
         items.append((Fraction(0),Fraction(0),mass,{'action':'abstain'}))
+        for lbl in labels:
+            err=Fraction(sum(1 for i in inds if vals[i]!=lbl),N)
+            items.append((Fraction(0),err,Fraction(0),{'action':'decide','label':lbl}))
         if rem>0:
             for qi in range(len(pool)):
                 groups={}
@@ -115,17 +129,27 @@ def deterministic_strategy_study(raw,pattern,target_label,max_budget=3):
         rows=[]
         for q,e,a,tree in fr:
             row=ls_frac_entry(q,e,a); row['policy']=tree; rows.append(row)
+        zero_err=[Fraction(r['abstention_probability']) for r in rows if Fraction(r['error_probability'])==0]
         budgets[str(B)]={'budget':B,'frontier_size':len(rows),'frontier':rows,
           'min_expected_queries_no_abstain':next((r['expected_queries'] for r in rows if r['abstention_probability']=='0'),None),
-          'min_abstention_at_zero_error':min((Fraction(r['abstention_probability']) for r in rows),default=None)}
-        rows2=[]
-        for r in rows:
-            rr=dict(r); rr['min_abstention_at_zero_error']=str(Fraction(r['abstention_probability']))
-            rows2.append(rr)
-        budgets[str(B)]['min_abstention_at_zero_error']=str(min((Fraction(r['abstention_probability']) for r in rows),default=Fraction(1)))
+          'min_abstention_at_zero_error':(str(min(zero_err)) if zero_err else None)}
+    dominated_pairs=0
+    for B in budgets:
+        fr=budgets[B]['frontier']
+        for i in range(len(fr)):
+            for j in range(len(fr)):
+                if i!=j and all(Fraction(fr[j][k])<=Fraction(fr[i][k]) for k in ('expected_queries','error_probability','abstention_probability')) and any(Fraction(fr[j][k])<Fraction(fr[i][k]) for k in ('expected_queries','error_probability','abstention_probability')):
+                    dominated_pairs+=1
+    minimax_lower=(mm['minimax_depth']==lower_depth) if mm['minimax_depth'] is not None else (lower_depth is None)
+    cert={'minimax_upper':mm['minimax_depth'],'minimax_lower':lower_depth,'minimax_gap':0 if minimax_lower else None,
+      'frontier_undominated':dominated_pairs==0,'frontier_dominated_pairs':dominated_pairs,
+      'terminal_actions_per_state':len(labels)+1,'queries_enumerated_per_state':len(pool),
+      'all_predictions_and_queries_enumerated':True,
+      'exhaustive_frontier_gap':0 if (dominated_pairs==0 and minimax_lower) else None}
     return {'pattern':pattern,'target_label':target_label,'hypothesis_count':N,'query_count':len(pool),
       'minimax':mm,'budgets':budgets,'dp_state_bound':int(2**N*(max_budget+1)),
-      'optimality_gap':0,'optimality_scope':'exhaustive dynamic program over all hypothesis subsets and remaining budgets for finite deterministic blocked-trace observations'}
+      'optimality_certificate':cert,
+      'optimality_scope':'exhaustive dynamic program over all hypothesis subsets and remaining budgets; terminal actions include abstain and prediction of every target label (including errorful predictions on non-homogeneous subsets); independent minimax lower-bound recursion checks no smaller-depth tree exists'}
 def noisy_pair_study(raw,pattern,max_budget=2,eps=Fraction(1,4)):
     pool=ls_query_pool(); ids=['n12_v0','n12_v1']
     # final-output-symbol channel: trace ends B deterministically, else BSC(eps) on final output bit
@@ -174,13 +198,27 @@ def noisy_pair_study(raw,pattern,max_budget=2,eps=Fraction(1,4)):
         details.append((w,t0,t1))
     diff_full=[w for w,t0,t1 in details if t0!=t1]
     diff_final=[w for w,t0,t1 in details if t0[-1]!=t1[-1]]
+    dominated_pairs=0; lower_bound_ok=True
+    for B in budgets:
+        fr=budgets[B]['frontier']
+        for i in range(len(fr)):
+            q=Fraction(fr[i]['expected_queries']); e=Fraction(fr[i]['error_probability']); a=Fraction(fr[i]['abstention_probability'])
+            if len(diff_final)==0 and e < (1-a)/2: lower_bound_ok=False
+            for j in range(len(fr)):
+                if i!=j:
+                    qj=Fraction(fr[j]['expected_queries']); ej=Fraction(fr[j]['error_probability']); aj=Fraction(fr[j]['abstention_probability'])
+                    if qj<=q and ej<=e and aj<=a and (qj<q or ej<e or aj<a): dominated_pairs+=1
+    cert={'frontier_undominated':dominated_pairs==0,'frontier_dominated_pairs':dominated_pairs,
+      'terminal_actions':['predict0','predict1','abstain'],'queries_enumerated_per_state':len(pool),
+      'zero_distance_bayes_error_lower_bound_ok':lower_bound_ok,
+      'exhaustive_frontier_gap':0 if (dominated_pairs==0 and lower_bound_ok) else None}
     return {'pattern':pattern,'pair':ids,'hypothesis_count':2,'query_count':len(pool),
       'channel':{'scope':'noisy final output symbol per query: blocked trace ending B deterministic; otherwise binary symmetric channel eps=1/4 on final output bit; full trace not claimed','eps':str(eps)},
       'full_trace_distinguishable_queries':len(diff_full),'final_output_distinguishable_queries':len(diff_final),
       'first_final_output_distinguishing_query':(diff_final[0] if diff_final else None),
       'zero_distance_pair_unresolvable_by_any_finite_budget':bool(len(diff_full)==0),
-      'budgets':budgets,'optimality_gap':0,
-      'optimality_scope':'exhaustive Pareto dynamic program over rational posterior likelihood states and remaining budgets for the declared binary pair and noisy final-output channel'}
+      'budgets':budgets,'optimality_certificate':cert,
+      'optimality_scope':'exhaustive Pareto dynamic program over rational posterior likelihood states and remaining budgets; terminal actions all included; zero-distance parity lower bound error>=(1-abstention)/2 checked'}
 def solve_large_strategy(raw):
     ids=sorted(raw['machines'])
     # validate raw machine definitions
@@ -211,6 +249,14 @@ def solve_large_strategy(raw):
       'noisy_all_final_output_distinguishable_queries':noisy['all']['final_output_distinguishable_queries'],
       'noisy_parity_final_output_distinguishable_queries':noisy['parity']['final_output_distinguishable_queries']}
     raw_hash=hashlib.sha256(json.dumps(raw,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    det_certs=[det[p][t]['optimality_certificate'] for p in ('all','parity') for t in ('base','variant')]
+    noisy_certs=[noisy[p]['optimality_certificate'] for p in ('all','parity')]
+    overall_ok=all(c['exhaustive_frontier_gap']==0 and c['frontier_undominated'] for c in det_certs+noisy_certs)
     return {'raw_sha256':raw_hash,'machine_ids':ids,'n_states':[9,10,11,12],
-      'deterministic':det,'noisy_pair':noisy,'facts':facts,'overall_optimality_gap':0,
+      'deterministic':det,'noisy_pair':noisy,'facts':facts,
+      'overall_optimality_certificate':{'all_subcertificates_ok':overall_ok,
+        'deterministic_gaps':[c['exhaustive_frontier_gap'] for c in det_certs],
+        'minimax_gaps':[c['minimax_gap'] for c in det_certs],
+        'noisy_gaps':[c['exhaustive_frontier_gap'] for c in noisy_certs],
+        'overall_gap':0 if overall_ok else None},
       'scope':'finite candidate set of 8 explicit machines n=9..12 (two variants each); 56 length-3/4/5 words; blocked-aware state-dependent partial control all/parity; deterministic blocked-trace exact DP and noisy final-output BSC pair exact Pareto DP; bounded finite-problem optimality gap 0'}

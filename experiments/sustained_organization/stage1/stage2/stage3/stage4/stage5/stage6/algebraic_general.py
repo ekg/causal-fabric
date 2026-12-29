@@ -824,7 +824,7 @@ def sequential_threshold_policy_triple(cap,eps=BSC_EPS,tau=BSC_TAU):
         # Wait sequence order doesn't matter for likelihood; n0=#0 obs, n1=#1 obs
         tot=l0+l1; post1=l1/tot if tot else Fraction(0); post=max(post1,1-post1)
         if post>=tau:
-            err=l1 if post1>=Fraction(1,2) else l0
+            err=l0 if post1>=Fraction(1,2) else l1
             return {'status':'decide','posterior_max':str(post),'error_probability':str(err/tot if tot else 0),
                     'joint_queries':str(Fraction(0)),'joint_error':str(err),'joint_abstain':str(Fraction(0))}
         if n0+n1>=cap:
@@ -847,7 +847,7 @@ def sequential_threshold_policy_triple(cap,eps=BSC_EPS,tau=BSC_TAU):
         l1=Fraction(1,2)*(eps**n0)*((1-eps)**n1)
         tot=l0+l1; post1=l1/tot; post=max(post1,1-post1)
         if post>=tau:
-            err=l1 if post1>=Fraction(1,2) else l0
+            err=l0 if post1>=Fraction(1,2) else l1
             res=(Fraction(0),err,Fraction(0),{'action':'decide','predict':(1 if post1>=Fraction(1,2) else 0),'posterior':str(post1)})
         elif n0+n1>=cap:
             res=(Fraction(0),Fraction(0),tot,{'action':'abstain'})
@@ -914,8 +914,8 @@ def strategy_study():
         best=min(rows,key=lambda r:(Fraction(r['error_probability']),Fraction(r['expected_queries']),Fraction(r['abstention_probability'])))
         minerr[str(B)]={'error_probability':best['error_probability'],'expected_queries':best['expected_queries'],
           'abstention_probability':best['abstention_probability'],'policy':best['policy']}
-    any_dom=any(comparisons[str(B)]['adaptive_dominates_sequential'] for B in (1,2,3))
-    any_scalar=any(comparisons[str(B)]['adaptive_scalar_improvement'] for B in (1,2,3))
+    any_dom=any(comparisons[str(B)]['adaptive_dominates_sequential'] for B in (1,2))
+    any_scalar=any(comparisons[str(B)]['adaptive_scalar_improvement'] for B in (1,2))
     cert_wit=None
     for B in (1,2):
         c=comparisons[str(B)]

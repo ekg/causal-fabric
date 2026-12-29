@@ -78,7 +78,7 @@ def generate(m,ad):
       'noisy_all_budget2_frontier_size':lf['noisy_all_budget2_frontier_size'],
       'noisy_parity_budget2_frontier_size':lf['noisy_parity_budget2_frontier_size'],
       'noisy_parity_zero_distance':lf['noisy_parity_zero_distance'],
-      'overall_optimality_gap':lg['overall_optimality_gap']}
+      'overall_optimality_gap':lg['overall_optimality_certificate']['overall_gap']}
     svg('large_class_strategy_frontiers.svg','Stage-6 large hidden-class strategy frontiers under state-dependent partial control and noise',b,meta4)
     return len(list(OUT.glob('*.svg')))
 if __name__=='__main__': print('use run_all.py')

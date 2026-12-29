@@ -3,7 +3,7 @@ from __future__ import annotations
 import json,subprocess,sys,tempfile
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
-POOL=set(''.join(map(str,w)) for L in (3,4) for w in __import__('itertools').product((0,1),repeat=L))
+POOL=set(''.join(map(str,w)) for w in __import__('itertools').product((0,1),repeat=3))
 
 def run_observer(public_path,hidden,mode,budget):
     with tempfile.TemporaryDirectory() as td:
@@ -39,6 +39,8 @@ def evaluate(public,hidden,preds,transcript,mode,budget):
         cid=rec['case_id']; truth=hidden['cases'][cid]; pr=preds.get(cid,{})
         qpreds=pr.get('query_predictions',{}); comp_model_counts[cid]=pr.get('compatible_models')
         u=c=a=w=0; failed=False
+        for q in rec.get('queries_used',[]):
+            if q in rec['queries']: raise RuntimeError('query overlaps scored target cell')
         for q in rec['queries']:
             val=qpreds.get(q,{'status':'abstain','values':[]})
             st=val.get('status','abstain')

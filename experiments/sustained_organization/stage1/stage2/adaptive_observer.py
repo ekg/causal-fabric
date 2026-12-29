@@ -47,7 +47,7 @@ def ambiguity_score(models,queries):
     return len(vecs),total
 
 def run(public,budget,mode):
-    queries_pool=[''.join(map(str,w)) for L in (3,4) for w in product((0,1),repeat=L)]
+    queries_pool=[''.join(map(str,w)) for w in product((0,1),repeat=3)]
     preds={}
     for case in public['cases']:
         cid=case['case_id']; traces=case['initial_traces']; queries=case['queries']

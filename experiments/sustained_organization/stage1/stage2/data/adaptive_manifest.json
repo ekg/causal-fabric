@@ -1,6 +1,22 @@
 {
+  "adaptive_files": {
+    "adaptive_active_eval.json": "4800b5883febaa1016bd75247709cdda3a22e928eeaf94fca0ee5fdd863af5cb",
+    "adaptive_active_predictions.json": "721747254eefed35389e9c3468967d9e5acd9c20d196bca185ecb79797e041fb",
+    "adaptive_active_transcript.json": "4584f2c76935092fec2ed5d44b86c0f6de38f09f9435255516325e50f96054ba",
+    "adaptive_adv_active_predictions.json": "188d2059db0cc89068809f97f5bd1248c37c1ca1dbd6d3e8033c8c7968158ca0",
+    "adaptive_adv_active_transcript.json": "b425cfa753158cfd7602e89014c74b06856829b2017fbda2f651068534c6c455",
+    "adaptive_adv_eval.json": "500a85bc8f085ee320f37deb7a49d2f6bc81b3b374d6c2b212ea0b05fcb05388",
+    "adaptive_adv_hidden.json": "6332f27af66ff600447bd4083d696744d6d303de909821e07db31842d1b04439",
+    "adaptive_adv_passive_predictions.json": "578b10cfe909cffaa311697ddf3d26476a9d84bc0c55fa6cf6930a9522550a75",
+    "adaptive_adv_passive_transcript.json": "0f8c8b473ff015b6b92728c17a469bc69578bd29db0607fca0a2056cdd49381b",
+    "adaptive_adv_public.json": "c3631218d2dfc2461ba7bac48b69d29401910a87ab2748da69e2b489d99615c8",
+    "adaptive_passive_eval.json": "8db272bedef9e57594231bb05074f1dcb9e601798331d52eafc0ade67b5382a4",
+    "adaptive_passive_predictions.json": "6cca55e0d8daaf7781a0b1b40fb25426731fb1d2344efc256ed676bc92cd56e4",
+    "adaptive_passive_transcript.json": "0f8c8b473ff015b6b92728c17a469bc69578bd29db0607fca0a2056cdd49381b",
+    "adaptive_public.json": "36bd9f77c5434645323e3c9f21301dc73ab37b74d11f1b10eff3ab81c645a218"
+  },
   "adversarial_cases": 12,
-  "adversarial_evaluation_sha256": "49b5f53ec50b86f52e99dc7a4956bc8a28141e9ad74431c5841d1139bd67b8d8",
+  "adversarial_evaluation_sha256": "500a85bc8f085ee320f37deb7a49d2f6bc81b3b374d6c2b212ea0b05fcb05388",
   "adversarial_pair_certificates": {
     "pair23": {
       "different_hidden_classes": true,
@@ -30,43 +46,49 @@
   "evaluations": {
     "active": {
       "path": "data/adaptive_active_eval.json",
-      "sha256": "0b7c0f28eac94cc9e5d4ab3af226069d53224756e899b6325f7ea77f114a110d",
+      "predictions_path": "data/adaptive_active_predictions.json",
+      "predictions_sha256": "721747254eefed35389e9c3468967d9e5acd9c20d196bca185ecb79797e041fb",
+      "sha256": "4800b5883febaa1016bd75247709cdda3a22e928eeaf94fca0ee5fdd863af5cb",
       "summary": {
         "abstention_cases": 0,
         "cell_abstain": 0,
-        "cell_compatible_set": 0,
-        "cell_unique": 288,
+        "cell_compatible_set": 17,
+        "cell_unique": 271,
         "compatible_model_counts": {
           "aworld_00": 1209,
           "aworld_01": 1209,
           "aworld_02": 1209,
           "aworld_03": 1209,
-          "aworld_04": 53,
+          "aworld_04": 55,
           "aworld_05": 2,
           "aworld_06": 1209,
-          "aworld_07": 2,
+          "aworld_07": 6,
           "aworld_08": 1209,
-          "aworld_09": 51,
+          "aworld_09": 53,
           "aworld_10": 1209,
           "aworld_11": 1209,
-          "aworld_12": 2,
-          "aworld_13": 53,
+          "aworld_12": 8,
+          "aworld_13": 55,
           "aworld_14": 1209,
-          "aworld_15": 65,
-          "aworld_16": 2,
-          "aworld_17": 2
+          "aworld_15": 69,
+          "aworld_16": 8,
+          "aworld_17": 8
         },
-        "compatible_set_ambiguity_cases": 0,
+        "compatible_set_ambiguity_cases": 8,
         "in_class_wrong_cells": 0,
         "total_cases": 18,
-        "total_queries_used": 24,
-        "unique_recovery_cases": 18,
+        "total_queries_used": 25,
+        "unique_recovery_cases": 10,
         "wrong_cases": 0,
         "wrong_cells": 0
-      }
+      },
+      "transcript_path": "data/adaptive_active_transcript.json",
+      "transcript_sha256": "4584f2c76935092fec2ed5d44b86c0f6de38f09f9435255516325e50f96054ba"
     },
     "passive": {
       "path": "data/adaptive_passive_eval.json",
+      "predictions_path": "data/adaptive_passive_predictions.json",
+      "predictions_sha256": "6cca55e0d8daaf7781a0b1b40fb25426731fb1d2344efc256ed676bc92cd56e4",
       "sha256": "8db272bedef9e57594231bb05074f1dcb9e601798331d52eafc0ade67b5382a4",
       "summary": {
         "abstention_cases": 0,
@@ -100,7 +122,9 @@
         "unique_recovery_cases": 9,
         "wrong_cases": 0,
         "wrong_cells": 0
-      }
+      },
+      "transcript_path": "data/adaptive_passive_transcript.json",
+      "transcript_sha256": "0f8c8b473ff015b6b92728c17a469bc69578bd29db0607fca0a2056cdd49381b"
     }
   },
   "hidden_sha256": "313f7d843ca0393b7ace7e7f66958a4538a89d7e5152ada7e9cc9b56b0cae8c6",

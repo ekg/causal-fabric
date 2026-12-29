@@ -1,9 +1,14 @@
 lean_declaration	python_or_manuscript_counterpart	semantic_correspondence	nonvacuity_check
-NecessaryOrganization.Stage2.behavioralEquiv_trans	behavioral role equivalence	BehaviorallyEquivalent is transitive (refl/symm also present)	general theorem
+NecessaryOrganization.Stage2.behavioralEquiv_refl	behavioral role equivalence	reflexivity	general theorem
+NecessaryOrganization.Stage2.behavioralEquiv_symm	behavioral role equivalence	symmetry	general theorem
+NecessaryOrganization.Stage2.behavioralEquiv_trans	behavioral role equivalence	transitivity	general theorem
 NecessaryOrganization.Stage2.roleReplaceable_iff	replaceable roles	RoleReplaceable iff same residual behavior	general lemma
-NecessaryOrganization.Stage2.finite_distinguishable_histories_card_le	resource necessity lower bound	distinguishable histories inject into states, H.card <= state count	general theorem
+NecessaryOrganization.Stage2.finite_distinguishable_histories_card_le	resource necessity lower bound	distinguishable histories inject into states	general theorem
 NecessaryOrganization.Stage2.resource_indexed_necessity	AdmissibleStateBound 2^B	H.card <= 2^B under state bound	general resource-indexed theorem
-NecessaryOrganization.Stage2.toggle_resource_lower_bound	toggle machine concrete lower bound	two distinguishable histories satisfy bound B=1	concrete instantiation
+NecessaryOrganization.Stage2.toggle_resource_lower_bound	toggle machine concrete lower bound	two distinguishable histories satisfy B=1	concrete witness
 NecessaryOrganization.Stage2.duplicate_roles_replaceable	role replaceability witness	distinct states 0,1 behaviorally equivalent	concrete witness
-NecessaryOrganization.Stage2.hide_unreachable_none	pair45/23 unreachable state	no word reaches Option none in hideR2	concrete negative theorem
-NecessaryOrganization.Stage2.hidden_state_count_not_identifiable	no-bounded-query non-identifiability	equal traces all words + different state counts + unreachable state	concrete impossibility result
+NecessaryOrganization.Stage2.hide_unreachable_none	pair45/23 unreachable state	no word reaches Option none	concrete negative theorem
+NecessaryOrganization.Stage2.hidden_state_count_not_identifiable	no-bounded-query non-identifiability	equal traces all words + different state counts + unreachable state	concrete impossibility
+NecessaryOrganization.Stage2.redirected_step_equiv	transition-redirection role replacement	redirected transition behaviorally equivalent	general lemma
+NecessaryOrganization.Stage2.redirected_residual_eq	transition-redirection behavior invariance	residual equal for every state/word	general theorem
+NecessaryOrganization.Stage2.role_replaceable_preserves_behavior	role replaceability preservation	RoleReplaceable s t implies redirecting s->t preserves all start traces	general positive theorem

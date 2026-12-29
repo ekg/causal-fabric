@@ -1,5 +1,4 @@
 # Stage 2 Status
 
-Status: complete Stage-2 candidate; independent review pending; check_stage2 PASS and Stage2 tests 3 passed; core/adaptive/Lean/docs/checker/tests prepared.
-- Baseline ee622236 nested; 9344 worlds/1308 orbits invariant; property counts & boundary table; adaptive passive 9 unique/9 ambiguous vs active 18 unique/0 ambiguous, 0 wrong in-class; pair45 no-bounded-query; Lean rc0 standard axioms; Stage1 fixes applied; 3 SVGs.
-- check_stage2.py PASS (incl Stage1 checker); Stage2 pytest 3 passed; verifier 23/23 tamper corruptions rejected; Lean rc0 standard axioms; Stage1 fixes and manifests refreshed.
+Status: complete Stage-2 rework; check_stage2 PASS (incl Stage1 checker), Stage2 pytest 3 passed; verifier 35/35 tamper corruptions rejected; Lean rc0 standard axioms; same-source docs/claims/visualizations/manifests refreshed.
+- 18,688 worlds (depth d=1,2), 2,287 orbits; counts 6442/13418/6650/9690/10286/8484; computed controls and boundary classification; adaptive disjoint-query active unique10/ambig8/cells271/17, passive9/9/199/89; pair45 no-bounded-query; 3 Stage2 SVGs; Stage-1 audit fixes applied.

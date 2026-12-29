@@ -172,6 +172,50 @@ theorem hidden_state_count_not_identifiable :
   · intro w; simpa [hideR2, hideR1, toggleR] using hide_trace_some w false
   · decide
 
+
+/-- Transition-redirection replacement: redirect any transition that would enter state
+`s` to an equivalent state `t`. Behaviorally equivalent roles are interchangeable. -/
+noncomputable def redirectStep {State Input Output : Type*} (R : MooreRealization State Input Output)
+    (s t : State) (u : State) (a : Input) : State :=
+  if R.step u a = s then t else R.step u a
+
+noncomputable def redirected {State Input Output : Type*} (R : MooreRealization State Input Output)
+    (s t : State) : MooreRealization State Input Output :=
+  { start := R.start, step := redirectStep R s t, output := R.output }
+
+lemma redirected_step_equiv {State Input Output : Type*}
+    {R : MooreRealization State Input Output} {s t : State}
+    (h : BehaviorallyEquivalent R s t) (u : State) (a : Input) :
+    BehaviorallyEquivalent R (redirectStep R s t u a) (R.step u a) := by
+  unfold redirectStep
+  by_cases hstep : R.step u a = s
+  · simp [hstep]
+    exact behavioralEquiv_symm h
+  · simp [hstep]
+    exact behavioralEquiv_refl R (R.step u a)
+
+lemma redirected_residual_eq {State Input Output : Type*}
+    {R : MooreRealization State Input Output} {s t : State}
+    (h : BehaviorallyEquivalent R s t) :
+    ∀ (u : State) (w : List Input),
+      residual (redirected R s t) u w = residual R u w := by
+  intro u w
+  induction w generalizing u with
+  | nil => rfl
+  | cons a rest ih =>
+      change residual (redirected R s t) (redirectStep R s t u a) rest =
+             residual R (R.step u a) rest
+      rw [ih (redirectStep R s t u a)]
+      exact redirected_step_equiv h u a rest
+
+theorem role_replaceable_preserves_behavior {State Input Output : Type*}
+    {R : MooreRealization State Input Output} {s t : State}
+    (h : RoleReplaceable R s t) :
+    ∀ w : List Input,
+      residual (redirected R s t) R.start w = residual R R.start w := by
+  intro w
+  exact redirected_residual_eq h R.start w
+
 end Stage2
 end NecessaryOrganization
 
@@ -183,3 +227,6 @@ end NecessaryOrganization
 #print axioms NecessaryOrganization.Stage2.duplicate_roles_replaceable
 #print axioms NecessaryOrganization.Stage2.hide_unreachable_none
 #print axioms NecessaryOrganization.Stage2.hidden_state_count_not_identifiable
+#print axioms NecessaryOrganization.Stage2.redirected_step_equiv
+#print axioms NecessaryOrganization.Stage2.redirected_residual_eq
+#print axioms NecessaryOrganization.Stage2.role_replaceable_preserves_behavior

@@ -39,7 +39,9 @@ def run_and_eval():
     for mode,budget in (('passive',0),('active',3)):
         preds,trans=ae.run_observer(base/'adaptive_adv_public.json',hid,mode,budget)
         ev=ae.evaluate(pub,hid,preds,trans,mode,budget)
-        out['modes'][mode]={'evaluation':ev,'transcript':trans}
+        bp=base/f'adaptive_adv_{mode}_predictions.json'; bp.write_text(json.dumps({'predictions':preds},indent=2,sort_keys=True)+'\n')
+        bt=base/f'adaptive_adv_{mode}_transcript.json'; bt.write_text(json.dumps({'transcript':trans},indent=2,sort_keys=True)+'\n')
+        out['modes'][mode]={'evaluation':ev,'transcript':trans,'predictions_path':bp.name,'transcript_path':bt.name}
     # certify pair45: same behavior on reachable states, unreachable absorbing state gives different terminal SCC class
     a,b=hid['cases']['pair45_a'],hid['cases']['pair45_b']
     same_on_reach=all(a['delta'][s]==b['delta'][s] and a['output'][s]==b['output'][s] for s in range(4))

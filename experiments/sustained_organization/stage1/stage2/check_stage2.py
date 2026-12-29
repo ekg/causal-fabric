@@ -19,7 +19,11 @@ def check():
     if not rp.exists(): return {'overall':'FAIL','errors':errs+['results_missing'],'details':det}
     res=json.loads(rp.read_text()); s=res.get('summary',{})
     if res.get('ok') is not True or res.get('stage')!=2 or res.get('baseline')!=BASE: errs.append('header')
-    exp={'family_instances':9344,'orbit_classes':1308,'encoding_invariant':True,'distinction_closed':2508,'static_viable':5154,'periodic_viable':4954,'repairable':5606,'generative':3726,'role_replaceability':3856,'min_components_all_props':2,'min_memory_bits_all_props':2,'min_comm_degree_all_props':1,'min_shared_all_props':0,'necessity_failure_properties':6,'passive_unique_cases':9,'passive_ambiguous_cases':9,'passive_abstention_cases':0,'active_unique_cases':18,'active_ambiguous_cases':0,'active_abstention_cases':0,'active_cell_unique':288,'active_queries_used':24,'active_in_class_wrong':0,'adversarial_cases':12,'pair45_no_bounded_query':True,'pair45_classes_different':True,'adversarial_active_in_class_wrong':0}
+    exp={'family_instances':18688,'orbit_classes':2287,'encoding_invariant':True,'distinction_closed':6442,'static_viable':13418,'periodic_viable':6650,'repairable':9690,'generative':10286,'role_replaceability':8484,'min_components_all_props':2,'min_memory_bits_all_props':2,'min_comm_degree_all_props':1,'min_causal_depth_all_props':1,'min_shared_all_props':0,'necessity_failure_properties':6,'passive_unique_cases':9,'passive_ambiguous_cases':9,'passive_abstention_cases':0,'active_unique_cases':10,'active_ambiguous_cases':8,'active_abstention_cases':0,'active_cell_unique':271,'active_cell_compatible':17,'active_queries_used':25,'active_in_class_wrong':0,'adversarial_cases':12,'pair45_no_bounded_query':True,'pair45_classes_different':True,'adversarial_active_in_class_wrong':0}
+    cc={f'{topo}_k{k}_d{d}':(1<<(k if k==2 else 2*k)) for topo in ('ring','complete') for k in (2,3,4) for d in (1,2)}
+    # exact class sizes: 64/512/4096 per topology/depth
+    cc={f'{topo}_k{k}_d{d}':{2:64,3:512,4:4096}[k] for topo in ('ring','complete') for k in (2,3,4) for d in (1,2)}
+    if s.get('class_counts')!=cc: errs.append('class_counts')
     for k,v in exp.items():
         if s.get(k)!=v: errs.append('summary:'+k)
     try:
@@ -28,14 +32,14 @@ def check():
         ok,info=verifier.verify_package(res)
         if not ok: errs.append('verifier:'+','.join(info.get('errors',[])))
         tam=verifier.verify_tamper_set(res)
-        if not (tam.get('all_rejected') and tam.get('count')==23): errs.append('tamper')
+        if not (tam.get('all_rejected') and tam.get('count')==35): errs.append('tamper')
     except Exception as e: errs.append('verifier_err:'+str(e))
     if not LEAN.exists(): errs.append('lean_missing')
     else:
         src=LEAN.read_text(); clean=re.sub(r'/-.*?-/', '', src, flags=re.S); clean=re.sub(r'--[^\n]*','',clean)
         for tok in ['sorry','admit','native_decide','unsafe','axiom']:
             if re.search(r'\b'+tok+r'\b',clean): errs.append('forbidden:'+tok)
-        for thm in ['behavioralEquiv_trans','roleReplaceable_iff','finite_distinguishable_histories_card_le','resource_indexed_necessity','toggle_resource_lower_bound','duplicate_roles_replaceable','hide_unreachable_none','hidden_state_count_not_identifiable']:
+        for thm in ['behavioralEquiv_trans','roleReplaceable_iff','finite_distinguishable_histories_card_le','resource_indexed_necessity','toggle_resource_lower_bound','duplicate_roles_replaceable','hide_unreachable_none','hidden_state_count_not_identifiable','redirected_step_equiv','redirected_residual_eq','role_replaceable_preserves_behavior']:
             if thm not in src: errs.append('lean_missing:'+thm)
         rb=subprocess.run(['lake','env','lean',str(LEAN)],cwd=str(ROOT/'proofs/lean_mathlib'),capture_output=True,text=True)
         out=rb.stdout+rb.stderr
@@ -69,7 +73,7 @@ def check():
         if not any(p.startswith(a) or p==a for a in ALLOWED): errs.append('disallowed_path:'+p)
     root_claims=subprocess.run(['git','show',BASE+':claims.tsv'],cwd=str(ROOT),capture_output=True).stdout
     if root_claims!=(ROOT/'claims.tsv').read_bytes(): errs.append('root_claims_changed')
-    det.update({'instances':9344,'orbits':1308,'adaptive_active_unique':18,'pair45_no_bounded':True,'claims':len(rows),'visualizations':len(svg)})
+    det.update({'instances':18688,'orbits':2287,'adaptive_active_unique':10,'pair45_no_bounded':True,'claims':len(rows),'visualizations':len(svg)})
     return {'overall':'PASS' if not errs else 'FAIL','errors':errs,'details':det}
 if __name__=='__main__':
     ap=argparse.ArgumentParser(); ap.add_argument('--json',action='store_true'); a=ap.parse_args(); d=check()

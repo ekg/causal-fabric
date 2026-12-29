@@ -9,4 +9,9 @@ Run `d-20261229T130319-f74ba1fa`, baseline `348152d5`.
 
 ## Stage 2 — Resource-Indexed Necessity and Adaptive Observation
 
-Nested `stage1/stage2/` lane with exact 9344-world family, boundary/necessity table, adaptive intervention lab, pair45 non-identifiability, Stage2Necessity.lean, verifier/checker/tests and 3 visualizations; Stage-1 audit corrections applied and Stage-1 manifest refreshed.
+Nested `stage1/stage2/` lane with exact 18,688-world family varying causal depth d=1,2, boundary/necessity table, adaptive intervention lab, pair45 non-identifiability, Stage2Necessity.lean, verifier/checker/tests and 3 visualizations; Stage-1 audit corrections applied and Stage-1 manifest refreshed.
+
+
+## Stage 2 — Resource-Indexed Necessity and Adaptive Observation (Rework)
+
+Nested stage1/stage2 lane: 18,688 worlds incl causal depth d=1,2; 12 classes; 2,287 orbits; boundary/controls computed; adaptive disjoint-query lab active unique10/ambig8/cells271/17 vs passive9/9/199/89; pair45 no-bounded-query; Lean resource+role-redirection+impossibility; Stage1 fixes; 3 SVGs.

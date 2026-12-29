@@ -4,15 +4,15 @@ from experiments.sustained_organization.stage1.stage2 import verifier
 def _r(): return json.loads(Path('experiments/sustained_organization/stage1/stage2/data/results.json').read_text())
 def test_results_verifier():
     r=_r(); assert r['ok'] is True and r['stage']==2 and r['baseline']=='ee622236'; s=r['summary']
-    assert s['family_instances']==9344 and s['orbit_classes']==1308 and s['encoding_invariant'] is True
-    assert (s['distinction_closed'],s['static_viable'],s['periodic_viable'],s['repairable'],s['generative'],s['role_replaceability'])==(2508,5154,4954,5606,3726,3856)
-    assert s['passive_unique_cases']==9 and s['passive_ambiguous_cases']==9 and s['active_unique_cases']==18 and s['active_ambiguous_cases']==0
+    assert s['family_instances']==18688 and s['orbit_classes']==2287 and s['encoding_invariant'] is True
+    assert (s['distinction_closed'],s['static_viable'],s['periodic_viable'],s['repairable'],s['generative'],s['role_replaceability'])==(6442,13418,6650,9690,10286,8484)
+    assert s['passive_unique_cases']==9 and s['passive_ambiguous_cases']==9 and s['active_unique_cases']==10 and s['active_ambiguous_cases']==8
     assert s['active_in_class_wrong']==0 and s['pair45_no_bounded_query'] is True
     ok,info=verifier.verify_package(r); assert ok,info
 def test_tamper_and_lean():
-    r=_r(); t=verifier.verify_tamper_set(r); assert t['count']==23 and t['all_rejected']
+    r=_r(); t=verifier.verify_tamper_set(r); assert t['count']==35 and t['all_rejected']
     lean=Path('experiments/sustained_organization/stage1/stage2/Stage2Necessity.lean').read_text()
-    for thm in ['behavioralEquiv_trans','roleReplaceable_iff','resource_indexed_necessity','toggle_resource_lower_bound','duplicate_roles_replaceable','hidden_state_count_not_identifiable']:
+    for thm in ['behavioralEquiv_trans','roleReplaceable_iff','resource_indexed_necessity','toggle_resource_lower_bound','duplicate_roles_replaceable','hidden_state_count_not_identifiable','redirected_step_equiv','redirected_residual_eq','role_replaceable_preserves_behavior']:
         assert thm in lean
     assert 'sorry' not in lean.replace('sorryAx','')
 def test_adaptive_isolation_and_docs(tmp_path):

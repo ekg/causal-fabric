@@ -1,10 +1,9 @@
-# Stage-2 Internal Adversarial Checklist
+# Stage-2 Rework Verification Checklist
 
-- Independent verifier recomputes family 9344 instances/1308 orbits/counts/thresholds/necessity failures and adaptive pipeline schema/evaluations/pair certificates; rejects 23/23 corruptions.
-- Observer isolation: temp sandbox only initial public file; hidden truth in evaluator parent; JSON-pipe oracle; AST audits no local/secret imports; leakage test in Stage2 tests.
-- Adaptive policy reduction: active unique cases 18>9 and cell compatible_set 0<89 with zero wrong in-class; pair45 no-bounded-query certificate.
-- Lean: no sorry/admit/native_decide/unsafe/custom axioms; concrete toggle lower-bound, duplicate role, impossible pair, general equivalence/resource theorem.
-- Scope: finite exact models; no priority/physics/agency claims; Stage1 fixes additive with Stage1 manifest refresh and root claims unchanged.
-
-
-Final local gate rerun: check_stage1.py --json PASS; check_stage2.py --json PASS (9344 instances, 1308 orbits, active unique 18, pair45 no-bounded true, 3 SVGs); pytest stage2 test_stage2_contract.py 3 passed; Stage2Necessity.lean rc0 standard axioms; verifier 23/23 tamper rejections.
+- Family: 18,688 exact worlds incl causal_depth d=1,2; 12 classes; 2,287 orbits; all properties orbit-invariant; class counts verified.
+- Boundary/controls: independent verifier recomputes property counts, class counts, thresholds (5 dimensions), classification flags, low/high witnesses, and classifies control F maps (identity/static_nonrepairable/noise/full-cycle/centralized repair).
+- Adaptive: raw predictions/transcripts stored; independent verifier recomputes per-case/cell outcomes from public/hidden raw data, enforces length-3 query pool, <=3 budget, disjoint from length-4 target cells, per-case compatible-model counts, zero in-class wrong, active strict ambiguity reduction; package evaluated blocks deeply compared to recomputation.
+- Pair45: terminal SCC classes computed, unreachable state 4, identical traces/behavior, no bounded query certificate verified.
+- Tamper suite: 35/35 targeted corruptions rejected (summary, class counts, thresholds, classification, witness rules, controls, central repair, per-case adaptive fields, raw eval blocks, pair/manifest/audit/scope).
+- Lean: rc0 standard axioms only; nontrivial redirection replacement theorem + resource necessity + impossibility pair.
+- Stage1 fixes: all 26 DIRECTION works covered in ledger, unique numbering, status labels, stale lines fixed; Stage1 manifest refreshed and checker PASS.

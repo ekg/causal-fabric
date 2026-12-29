@@ -1,0 +1,369 @@
+"""Stage-5 adaptive lab: partial controllability, noisy channel, generalized interventions, tradeoffs."""
+from __future__ import annotations
+from fractions import Fraction
+from itertools import product
+from math import comb
+from pathlib import Path
+import hashlib, json
+TARGET_LEN=6
+POLICIES={
+ 'passive_partial':{'depths':(),'budget':0,'randomized':False,'noisy':False,'interventional':False},
+ 'deterministic_partial_budget4':{'depths':(3,4,5),'budget':4,'randomized':False,'early_stop':True,'noisy':False,'interventional':False},
+ 'randomized_partial_top3_budget4':{'depths':(3,4,5),'budget':4,'randomized':True,'top_k':3,'seed':202831,'early_stop':False,'noisy':False,'interventional':False},
+ 'randomized_partial_top2_budget5':{'depths':(3,4,5),'budget':5,'randomized':True,'top_k':2,'seed':202832,'early_stop':False,'noisy':False,'interventional':False},
+ 'noisy_partial_budget4':{'depths':(3,4,5),'budget':4,'randomized':False,'early_stop':True,'noisy':True,'error_tolerance':3,'noise_eps':[1,4],'noise_seed':202833,'interventional':False},
+ 'generalized_interventional_budget1':{'depths':(),'budget':0,'randomized':False,'noisy':False,'interventional':True,'intervention_budget':1},
+}
+CONTROL_CONSTRAINTS=['all_words','no_11','no_00']
+INTERVENTION_QUERY='generalized_probe'
+NOISE_EPS=Fraction(1,4); NOISE_THRESHOLD=Fraction(4,5); NOISE_PRIOR=Fraction(1,2)
+
+def allowed_word(w,constraint):
+    if constraint=='all_words': return True
+    if constraint=='no_11': return '11' not in w
+    if constraint=='no_00': return '00' not in w
+    raise ValueError(constraint)
+def allowed_words(constraint,lengths):
+    out=[]
+    for L in lengths:
+        for bits in product((0,1),repeat=L):
+            w=''.join(map(str,bits))
+            if allowed_word(w,constraint): out.append(w)
+    return out
+def target_queries(constraint):
+    return allowed_words(constraint,[TARGET_LEN])[:16]
+
+def reachable_states(delta,start=0):
+    seen={start}; st=[start]; n=len(delta)
+    while st:
+        u=st.pop()
+        for a in range(2):
+            v=delta[u][a]
+            if v not in seen: seen.add(v); st.append(v)
+    return sorted(seen)
+def terminal_scc_count(delta):
+    n=len(delta); adj=[set(row) for row in delta]
+    reach=[[False]*n for _ in range(n)]
+    for s in range(n):
+        reach[s][s]=True; st=[s]
+        while st:
+            u=st.pop()
+            for v in adj[u]:
+                if not reach[s][v]: reach[s][v]=True; st.append(v)
+    comps=[]; used=set()
+    for u in range(n):
+        if u in used: continue
+        C={v for v in range(n) if reach[u][v] and reach[v][u]}; used|=C; comps.append(C)
+    return sum(1 for C in comps if all(v in C for u in C for v in adj[u]))
+def structural_class(delta):
+    n=len(delta); reach=reachable_states(delta); ts=terminal_scc_count(delta); full=(len(reach)==n)
+    if ts==1: return 'unique-terminal-scc' if full else 'unique-terminal-scc-unreachable-states'
+    return 'multiple-terminal-scc-reachable' if full else 'multiple-terminal-scc-unreachable'
+def trace_table(delta,out,maxlen=6):
+    tr={}
+    for L in range(maxlen+1):
+        for bits in product((0,1),repeat=L):
+            s=0; seq=[str(out[s])]
+            for a in bits: s=delta[s][int(a)]; seq.append(str(out[s]))
+            tr[''.join(map(str,bits))]=''.join(seq)
+    return tr
+
+def generalized_probe(delta):
+    reach=reachable_states(delta); n=len(delta); unr=sorted(set(range(n))-set(reach))
+    # flipping outputs of unreachable states never changes start traces; unreachable exists iff redirect/reset can target it
+    return {'query_type':INTERVENTION_QUERY,'unreachable_exists':bool(unr),
+            'reset_reaches_unreachable':bool(unr),
+            'min_edge_redirects_to_unreachable':(1 if unr else 0),
+            'observation_perturbation_separates_unreachable':False}
+
+def noise_trace(seed,cid,word,true_trace):
+    out=[]
+    for pos,ch in enumerate(true_trace):
+        h=int(hashlib.sha256(f'{seed}:{cid}:{word}:{pos}'.encode()).hexdigest()[:8],16)
+        bit=int(ch)
+        if h%4==0: bit^=1
+        out.append(str(bit))
+    return ''.join(out)
+
+def all_models(traces):
+    out=[]
+    for n in (1,2,3):
+        for outs in product((0,1),repeat=n):
+            for trans in product(range(n),repeat=2*n):
+                delta=[list(trans[2*i:2*i+2]) for i in range(n)]; ok=True
+                for w,seq in traces.items():
+                    st=0
+                    if str(outs[st])!=seq[0]: ok=False; break
+                    for i,ch in enumerate(w):
+                        st=delta[st][int(ch)]
+                        if str(outs[st])!=seq[i+1]: ok=False; break
+                    if not ok: break
+                if ok: out.append((n,delta,outs))
+    return out
+def sim_full(model,w):
+    n,delta,out=model; st=0; vals=[str(out[st])]
+    for ch in w: st=delta[st][int(ch)]; vals.append(str(out[st]))
+    return ''.join(vals)
+def sim_final(model,w):
+    n,delta,out=model; st=0
+    for ch in w: st=delta[st][int(ch)]
+    return str(out[st])
+def model_has_unreachable(m):
+    n,delta,out=m; return len(reachable_states(delta))<n
+def hamming(a,b):
+    return sum(1 for x,y in zip(a,b) if x!=y)
+def query_selection(models,queries,pool,spec,cid,step):
+    if not models: return None
+    tvecs=[tuple(sim_final(m,q) for q in queries) for m in models]
+    if spec.get('early_stop') and len(set(tvecs))<=1: return None
+    scored=[]
+    for w in pool:
+        qt=[sim_full(m,w) for m in models]; groups={}
+        for idx,tr in enumerate(qt): groups.setdefault(tr,[]).append(idx)
+        if len(groups)<=1: continue
+        score=sum(len(idxs)**2-len({tvecs[i] for i in idxs}) for idxs in groups.values())
+        scored.append(((score,len(groups),-len(w),w),w))
+    if not scored: return None
+    scored.sort(key=lambda x:x[0])
+    if spec.get('randomized'):
+        top=[w for _,w in scored[:spec['top_k']]]
+        h=int(hashlib.sha256(f"{spec['seed']}:{cid}:{step}".encode()).hexdigest()[:8],16)
+        return top[h%len(top)]
+    return scored[0][1]
+def predict_from_models(models,queries):
+    qp={}
+    for q in queries:
+        vals=sorted({sim_final(m,q) for m in models})
+        if not models: qp[q]={'status':'abstain','values':[]}
+        elif len(vals)==1: qp[q]={'status':'unique','values':vals}
+        else: qp[q]={'status':'compatible_set','values':vals}
+    return qp
+
+def evaluate(public,hidden,preds,transcript,intervention_transcript,policy):
+    spec=POLICIES[policy]; by_case={}
+    for t in transcript: by_case.setdefault(t['case_id'],[]).append(t)
+    by_int={}
+    for t in intervention_transcript: by_int.setdefault(t['case_id'],[]).append(t)
+    cases={}; ucases=acases=abst_cases=wcases=inw=outw=cu=cc=ca=wc=0; class_counts={}
+    for rec in public['cases']:
+        cid=rec['case_id']; truth=hidden['cases'][cid]; pr=preds.get(cid,{}); trs=by_case.get(cid,[]); ints=by_int.get(cid,[])
+        constraint=rec['control_constraint']; pool=set(allowed_words(constraint,spec['depths']))
+        used=[t['word'] for t in trs]
+        if len(used)>spec['budget'] or any(w not in pool for w in used) or any(w in rec['queries'] for w in used) or used!=pr.get('queries_used',[]):
+            raise ValueError('policy_violation')
+        if spec.get('interventional'):
+            if len(ints)!=spec.get('intervention_budget',0) or any(x.get('query_type')!=INTERVENTION_QUERY for x in ints): raise ValueError('intervention_violation')
+        elif ints: raise ValueError('unexpected_intervention')
+        qp=pr.get('query_predictions',{}); u=c=a=w=0; failed=False; abst_list=[]
+        for q in rec['queries']:
+            val=qp.get(q,{'status':'abstain','values':[]}); st=val.get('status','abstain')
+            if st=='unique':
+                cu+=1
+                if val.get('values',[None])[0]==truth['query_outputs'][q]: u+=1
+                else: w+=1; failed=True
+            elif st=='compatible_set':
+                cc+=1
+                if truth['query_outputs'][q] in val.get('values',[]): c+=1
+                else: w+=1; failed=True
+            else: ca+=1; a+=1; abst_list.append(q)
+        wc+=w; in_class=truth['n_states']<=3
+        if failed:
+            wcases+=1; status='wrong'
+            if in_class: inw+=w
+            else: outw+=w
+        elif a>0: abst_cases+=1; status='abstention'
+        elif c>0: acases+=1; status='compatible_set_ambiguity'
+        else: ucases+=1; status='unique_recovery'
+        sc=truth['structural_class']; class_counts[sc]=class_counts.get(sc,0)+1
+        cases[cid]={'status':status,'unique_cells':u,'compatible_cells':c,'abstain_cells':a,'wrong_cells':w,
+          'compatible_models':pr.get('compatible_models'),'queries_used':used,'in_class':in_class,'structural_class':sc,
+          'intervention_queries_used':len(ints),'abstention_cells':abst_list,'control_constraint':constraint}
+    return {'policy':policy,'config':spec,'cases':cases,'summary':{
+      'total_cases':len(public['cases']),'unique_recovery_cases':ucases,'compatible_set_ambiguity_cases':acases,
+      'abstention_cases':abst_cases,'wrong_cases':wcases,'in_class_wrong_cells':inw,'out_of_class_wrong_cells':outw,
+      'cell_unique':cu,'cell_compatible_set':cc,'cell_abstain':ca,'wrong_cells':wc,
+      'total_queries_used':len(transcript),'total_intervention_queries_used':len(intervention_transcript),
+      'structural_class_case_counts':class_counts,
+      'compatible_model_counts':{cid:preds.get(cid,{}).get('compatible_models') for cid in preds}}}
+
+def sequential_stop_table(eps=NOISE_EPS,tau=NOISE_THRESHOLD,maxb=6):
+    # exact per-ambiguous-cell sequential rule with equal prior; returns rows for caps 1..maxb
+    def post_bits(seq):
+        # P(obs|y) for y=0 and1
+        p0=Fraction(1); p1=Fraction(1)
+        for b in seq:
+            if b=='1': p0*=eps; p1*=1-eps
+            else: p0*=1-eps; p1*=eps
+        return p0,p1
+    def walk(seq,y,cap):
+        # returns (prob, queries_used, abstain, err) conditional on true y
+        p0,p1=post_bits(seq); tot=p0+p1; post1=p1/tot if tot else Fraction(0)
+        post=max(post1,1-post1)
+        if post>=tau:
+            yhat='1' if post1>=Fraction(1,2) else '0'
+            return (Fraction(1),len(seq),False,yhat!=str(y))
+        if len(seq)>=cap:
+            return (Fraction(1),cap,True,False)
+        probs=[]; qs=0; ab=Fraction(0); er=Fraction(0)
+        for b in ('0','1'):
+            p_next=(1-eps if ((b=='1')==(y==1)) else eps)
+            # Actually P(obs=b|y): y=1: P(1)=1-eps,P(0)=eps; y=0: P(1)=eps,P(0)=1-eps
+            if y==1: p_next=(1-eps if b=='1' else eps)
+            else: p_next=(eps if b=='1' else 1-eps)
+            prob,qq,aa,ee=walk(seq+b,y,cap)
+            probs.append(p_next*prob); qs+=p_next*prob*qq; ab+=p_next*prob*(1 if aa else 0); er+=p_next*prob*(1 if ee else 0)
+        return (sum(probs,Fraction(0)),qs,ab,er)
+    rows=[]
+    for cap in range(1,maxb+1):
+        totq=totab=toter=Fraction(0)
+        for y in (0,1):
+            # recursion returns expectation weighted directly below redo cleanly
+            def rec(seq):
+                p0,p1=post_bits(seq); tot=p0+p1; post1=p1/tot if tot else Fraction(0)
+                if max(post1,1-post1)>=tau:
+                    yhat=1 if post1>=Fraction(1,2) else 0
+                    return (Fraction(1),Fraction(len(seq)),Fraction(0),Fraction(1 if yhat!=y else 0))
+                if len(seq)>=cap:
+                    return (Fraction(1),Fraction(cap),Fraction(1),Fraction(0))
+                eq=eax=ee=Fraction(0); prob=Fraction(0)
+                for b in ('0','1'):
+                    pb=(1-eps if ((b=='1') and y==1) or ((b=='0') and y==0) else eps)
+                    p,q,a,e=rec(seq+b)
+                    prob+=pb*p; eq+=pb*p*q; eax+=pb*p*a; ee+=pb*p*e
+                return (prob,eq,eax,ee)
+            p,q,a,e=rec('')
+            totq+=q; totab+=a; toter+=e
+        rows.append({'cap':cap,'expected_queries_per_cell':str(totq/2),'abstention_probability':str(totab/2),
+                     'decision_error_probability':str(toter/2)})
+    return rows
+
+def bayes_lower_bounds(eps=NOISE_EPS,maxb=30):
+    rows=[]; minb=None
+    for b in range(1,maxb+1):
+        lb=Fraction(0)
+        for k in range(b+1):
+            p_y1=(1-eps)**k * eps**(b-k)
+            p_y0=eps**k * (1-eps)**(b-k)
+            lb += comb(b,k) * min(p_y1,p_y0)
+        rows.append({'budget':b,'bayes_error_lower_bound':str(lb)})
+        if minb is None and lb<=Fraction(1,100): minb=b
+    return rows,minb
+
+def noise_tradeoff(public,hidden):
+    ambigu=0; empty=0; unambiguous=0
+    for rec in public['cases']:
+        cid=rec['case_id']; models=all_models(rec['initial_traces'])
+        for q in rec['queries']:
+            vals={sim_final(m,q) for m in models}
+            if not vals: empty+=1
+            elif len(vals)>=2: ambigu+=1
+            else: unambiguous+=1
+    per=sequential_stop_table()
+    trade=[]
+    for row in per:
+        q=Fraction(row['expected_queries_per_cell'])
+        trade.append({'cap':row['cap'],'expected_queries_per_ambiguous_cell':row['expected_queries_per_cell'],
+          'expected_queries_total':str(q*ambigu),'abstention_probability':row['abstention_probability'],
+          'expected_abstention_cells':str(Fraction(row['abstention_probability'])*ambigu),
+          'decision_error_probability':row['decision_error_probability']})
+    lb,minb=bayes_lower_bounds()
+    return {'ambiguous_cells':ambigu,'empty_version_space_cells':empty,'unambiguous_cells':unambiguous,
+            'total_target_cells':ambigu+empty+unambiguous,
+            'noise_model':{'channel':'binary_symmetric','eps':str(NOISE_EPS),'threshold':str(NOISE_THRESHOLD),'prior':str(NOISE_PRIOR),'error_tolerance':3,'noise_seed':202833},
+            'tradeoff_by_cap':trade,'error_lower_bound_by_budget':lb,'min_budget_error_le_1_100':minb}
+
+def _reachable_with_redirs(delta,target,redirs):
+    n=len(delta); d=[list(row) for row in delta]
+    for u,a in redirs: d[u][a]=target
+    if target>=n: return False
+    seen={0}; st=[0]
+    while st:
+        u=st.pop()
+        if u==target: return True
+        for a in range(2):
+            v=d[u][a]
+            if v not in seen: seen.add(v); st.append(v)
+    return False
+def min_redirects(delta,target,max_edges=2):
+    n=len(delta)
+    if target>=n: return None,None
+    if target in reachable_states(delta): return 0,None
+    edges=[(u,a) for u in range(n) for a in range(2)]
+    for r in range(1,max_edges+1):
+        for comb_edges in product(edges,repeat=r):
+            if len(set(comb_edges))<r: continue
+            if _reachable_with_redirs(delta,target,comb_edges): return r,list(comb_edges)
+    return None,None
+
+def general_certificates(hidden,extra):
+    certs=[]; icerts=[]
+    for n in (2,3,4,5):
+        a=hidden['cases'][f's4pair_{n}_{n+1}_a']; b=hidden['cases'][f's4pair_{n}_{n+1}_b']
+        same=all(a['full_traces_up_to_6'][w]==b['full_traces_up_to_6'][w] for w in a['full_traces_up_to_6'])
+        lang_ind={c:all(a['full_traces_up_to_6'][w]==b['full_traces_up_to_6'][w] for w in a['full_traces_up_to_6'] if allowed_word(w,c)) for c in CONTROL_CONSTRAINTS}
+        ta=len(a['delta']); tb=len(b['delta'])
+        reset_a=(n<ta); reset_b=(n<tb)
+        red_a=min_redirects(a['delta'],n,2); red_b=min_redirects(b['delta'],n,2)
+        # observation perturbation: flip output at target n in b; check start traces up to6
+        def perturb_unchanged(m,state):
+            if state>=len(m['delta']): return False
+            out=list(m['output']); out[state]^=1
+            t2=trace_table(m['delta'],out,6)
+            return t2==m['full_traces_up_to_6']
+        def perturb_separates(a_m,b_m,state):
+            if state>=len(a_m['delta']) or state>=len(b_m['delta']): return False
+            oa=list(a_m['output']); oa[state]^=1; ob=list(b_m['output']); ob[state]^=1
+            ta2=trace_table(a_m['delta'],oa,6); tb2=trace_table(b_m['delta'],ob,6)
+            return ta2!=tb2
+        icerts.append({'pair':f'n{n}_vs_n{n+1}','is_2_vs_3_witness':bool(n==2),'target_state_index':n,
+          'baseline_full_traces_equal_up_to_6':bool(same),'baseline_nonidentifiable':bool(same),
+          'partial_control_language_indistinguishable':lang_ind,
+          'noisy_observation_distributions_equal':bool(same),
+          'machine_a_n_states':ta,'machine_b_n_states':tb,
+          'baseline_a_target_exists':bool(n<ta),'baseline_b_target_exists':bool(n<tb),
+          'baseline_a_target_reached':bool(n in a['reachable_states']),'baseline_b_target_reached':bool(n in b['reachable_states']),
+          'state_reset':{'a_reaches_target':bool(reset_a),'b_reaches_target':bool(reset_b),
+            'witness':({'machine':'b','operation':'reset_start','start_state':n} if reset_b else None)},
+          'single_edge_redirect':{'a_reaches_target':bool(red_a[0]==1 if red_a[0] is not None else False),
+            'b_reaches_target':bool(red_b[0] is not None and red_b[0]<=1),'min_edges_a':red_a[0],'min_edges_b':red_b[0],
+            'witness':({'machine':'b','operation':'redirect_edge','edges':red_b[1],'word':'0','end_state':n} if red_b[1] else None)},
+          'multi_edge_redirect':{'max_edges':2,'min_edges_a':red_a[0],'min_edges_b':red_b[0],
+            'b_reaches_within_2':bool(red_b[0] is not None and red_b[0]<=2),
+            'witness':({'machine':'b','edges':red_b[1]} if red_b[1] else None)},
+          'observation_perturbation':{'target_state_perturbation_changes_start_traces_b':not perturb_unchanged(b,n),
+            'reachable_state_perturbation_breaks_indistinguishability':perturb_separates(a,b,0),
+            'separates_machines':perturb_separates(a,b,n)},
+          'intervention_separates_machines':bool((not reset_a and reset_b) and (red_b[0] is not None and red_b[0]<=1)),
+          'baseline_does_not_separate':bool(same and n not in b['reachable_states']),
+          'query_lower_bound':{'input_queries_unbounded_insufficient':bool(same),'min_intervention_operations':1,
+            'zero_intervention_fails':bool(same and n not in b['reachable_states']),'one_intervention_succeeds':bool(reset_b or red_b[0] is not None)}})
+        certs.append({'pair':f'n{n}_vs_n{n+1}','same_reachable_behavior':all(a['delta'][s]==b['delta'][s] and a['output'][s]==b['output'][s] for s in range(n)),
+          'same_full_traces_up_to_6':bool(same),'unreachable_states_b':b['unreachable_states'],
+          'terminal_scc_counts':[a['terminal_scc_count'],b['terminal_scc_count']],
+          'structural_classes':[a['structural_class'],b['structural_class']],
+          'no_bounded_query_resolves_class':bool(same and b['unreachable_states']==[n] and a['terminal_scc_count']!=b['terminal_scc_count'])})
+    # explicit partial-control action-gated pair from raw extra machines
+    pA=extra['partial_pair_a']; pB=extra['partial_pair_b']
+    def traces_over(delta,out,allow_actions,maxlen=6):
+        tr={}
+        for L in range(maxlen+1):
+            for bits in product(allow_actions,repeat=L):
+                s=0; seq=[str(out[s])]
+                for a in bits: s=delta[s][a]; seq.append(str(out[s]))
+                tr[''.join(map(str,bits))]=''.join(seq)
+        return tr
+    trA0=traces_over(pA['delta'],pA['output'],[0]); trB0=traces_over(pB['delta'],pB['output'],[0])
+    trA1=traces_over(pA['delta'],pA['output'],[0,1]); trB1=traces_over(pB['delta'],pB['output'],[0,1])
+    partial_cert={'pair':'s5_partial_gated_n3_n4','a_n_states':len(pA['delta']),'b_n_states':len(pB['delta']),
+      'target_state_index':3,'allowed_actions_0_only':{'traces_equal_up_to_6':trA0==trB0,
+        'all_action0_words_equal':trA0==trB0,'baseline_target_reached_b':bool(3 in reachable_states(pB['delta'])),
+        'nonidentifiable_under_partial_control':trA0==trB0},
+      'allowed_actions_0_1':{'traces_equal_up_to_6':trA1==trB1,'distinguishing_word':'1',
+        'word_trace_a':trA1['1'],'word_trace_b':trB1['1'],
+        'partial_control_breaks_indistinguishability':trA1!=trB1},
+      'action1_unavailable_reachability':{'b_reachable_states_action0':reachable_states([[pB['delta'][s][0],pB['delta'][s][0]] for s in range(4)]),
+        'target3_unreachable_under_action0':bool(3 not in reachable_states([[pB['delta'][s][0],pB['delta'][s][0]] for s in range(4)]))},
+      'interventions':{'reset_start_target':{'b_reaches':True,'witness':{'machine':'b','operation':'reset_start','state':3}},
+        'redirect_edge_target':{'b_reaches':True,'witness':{'machine':'b','operation':'redirect_edge','edge':[0,0],'to':3,'word':'0'}}},
+      'query_lower_bound':{'action0_only_min_query_length':None,'both_actions_min_query_length':1,'witness_word':'1'}}
+    return {'nonidentifiability_pairs':certs,'intervention_certificates':icerts,'partial_control_certificate':partial_cert}

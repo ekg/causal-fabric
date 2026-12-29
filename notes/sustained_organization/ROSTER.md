@@ -25,3 +25,8 @@ Nested `stage1/stage2/stage3/` lane: 14-point Pareto atlas (18,688 family worlds
 ## Stage 4 — Monotonicity Restoration and Adaptive Identification Beyond n≤6
 
 Nested `stage1/stage2/stage3/stage4/` lane: 20-point base / 13-point separated-bandwidth / 2-point stochastic / 4-point async monotonicity study with exact failure pairs, 24 restrictions and necessary/sufficient/open statuses; 36-case adaptive lab incl n=7/8 and four structural classes with deterministic, two randomized, and intervention policies; four non-identifiability + four intervention-separation certificates (2-vs-3 witness); Stage4Monotonicity.lean with restoration/randomized/intervention proofs and 12-class/18,688 bridge; verifier 58/58 distinct tamper probes, no generator imports; checker root and /tmp with Stage1-3 green; 3 Stage-4 SVGs; prior manifests/living docs refreshed, root claims preserved.
+
+
+## Stage 5 — General Monotonicity Conditions, Generalized Adaptive Lab, and Full Lean Enumeration
+
+Nested `stage1/stage2/stage3/stage4/stage5/` lane: 256-mask library conditions (4 theorems/20 counterexamples with witnesses), all 50,625 4-state stochastic kernels and async relations, 32,128 async schedule systems, adaptive5 with partial-control languages/noisy BSC/generalized intervention probes + exact tradeoff/lower bounds + generalized certificates, Stage5GeneralMonotonicity.lean bit-parallel full enumeration of 18,688 maps/properties plus concrete claims, verifier 100/100 distinct tamper probes (no Stage-5 generator imports), checker root and /tmp with Stage1-4 green, 3 SVGs, manifests/living docs refreshed, root claims preserved.

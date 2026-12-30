@@ -68,6 +68,10 @@ def symbolic_world(n,family='copy_chain_full',*,supplied_edges=None,intervention
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':ev,
           'traits':{'noise_mask':noise_mask,'damage_mask':dm,'repair_mask':rm,'repair_policy':repair_policy}}
     else: raise ValueError(family)
+    if control=='static':
+        w['rules']=[_truth([i],lambda a:a) for i in range(n)]; w['viable_states']=[w.get('initial',0)]; w['events']=[e for e in w['events'] if e['kind']=='local']
+    if control=='centralized' and n>=2:
+        w['rules']=_star_rules(n); w['supplied_edges']=[[0,i] for i in range(1,n)]+[[i,0] for i in range(1,n)]
     if supplied_edges is not None: w['supplied_edges']=[list(e) for e in supplied_edges]
     if intervention_sites is not None: w['intervention_sites']=list(intervention_sites)
     if read_sites is not None: w['read_sites']=list(read_sites)
@@ -181,6 +185,8 @@ def raw_stage3():
       {'id':'bd_case_1','m':2,'r':'1/3','q':'1/6'},
       {'id':'bd_case_2','m':2,'r':'1/3','q':'1/3'},
       {'id':'bd_case_3','m':2,'r':'2/3','q':'1/6'},
+      {'id':'bd_case_4','m':2,'r':'1/2','q':'0'},
+      {'id':'bd_case_5','m':3,'r':'1/2','q':'1/4'},
     ]
     heldout_families=[
       {'id':'ho_direct_jump_m2','kind':'direct_jump','m':2,'rows':{'1':{'0':'1/4','d':'1/4','1':'1/2'},'2':{'1':'1/2','d':'1/2'}}},
@@ -195,6 +201,9 @@ def raw_stage3():
       {'id':'param_damage_noise_repair_n6','n':6,'family':'damage_repair_chain','supplied_edges':[[i-1,i] for i in range(1,6)],'intervention_sites':[0,1,2,3,4,5],'read_sites':[0,1,2,3,4,5],'base_state_filter':None,'noise_mask':4,'damage_mask':32,'repair_mask':32,'repair_policy':'clear'},
       {'id':'param_broadcast_control_n5','n':5,'family':'broadcast_star','supplied_edges':[[0,i] for i in range(1,5)],'intervention_sites':[0,1,2,3,4],'read_sites':[0,1,2,3,4],'base_state_filter':None,'control':'broadcast'},
       {'id':'param_static_control_n5','n':5,'family':'static_identity','supplied_edges':[],'intervention_sites':[0,1,2,3,4],'read_sites':[0,1,2,3,4],'base_state_filter':None,'control':'static'},
+      {'id':'param_chain_broadcast_control_n3','n':3,'family':'copy_chain_full','supplied_edges':[[0,1],[1,2]],'intervention_sites':[0,1,2],'read_sites':[0,1,2],'base_state_filter':None,'control':'broadcast'},
+      {'id':'param_noisy_broadcast_restricted_n3','n':3,'family':'noisy_flip','supplied_edges':[],'intervention_sites':[1],'read_sites':[0,1,2],'base_state_filter':None,'damage_mask':1,'repair_mask':6,'control':'broadcast'},
+      {'id':'param_guarded_active_override_n5','n':5,'family':'guarded_unrestricted_chain','supplied_edges':[[0,1],[1,2],[2,3],[4,1],[4,2],[4,3]],'intervention_sites':[0,1,2,3,4],'read_sites':[0,1,2,3,4],'base_state_filter':{'site':4,'value':1}},
     ]
     pworlds=[]
     for pv in pvars:

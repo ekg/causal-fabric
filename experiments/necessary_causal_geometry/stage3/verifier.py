@@ -72,6 +72,10 @@ def symbolic_world(n,family='copy_chain_full',*,supplied_edges=None,intervention
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':ev,
           'traits':{'noise_mask':noise_mask,'damage_mask':dm,'repair_mask':rm,'repair_policy':repair_policy}}
     else: raise ValueError(family)
+    if control=='static':
+        w['rules']=[_truth([i],lambda a:a) for i in range(n)]; w['viable_states']=[w.get('initial',0)]; w['events']=[e for e in w['events'] if e['kind']=='local']
+    if control=='centralized' and n>=2:
+        w['rules']=_star_rules(n); w['supplied_edges']=[[0,i] for i in range(1,n)]+[[i,0] for i in range(1,n)]
     if supplied_edges is not None: w['supplied_edges']=[list(e) for e in supplied_edges]
     if intervention_sites is not None: w['intervention_sites']=list(intervention_sites)
     if read_sites is not None: w['read_sites']=list(read_sites)
@@ -284,7 +288,8 @@ def structural_conditions(w,analysis):
         if ev['kind'] in ('local','flip_mask','clear_mask'): continue
         if ev['kind']=='broadcast_copy':
             src=ev['source']
-            if any(j!=src and dd[src][j] is None for j in range(n)): extra_safe=False
+            src_reachable=(src in I) or any(u in I and dd[u][src] is not None for u in range(n))
+            if src_reachable and any(j!=src and dd[src][j]!=1 for j in range(n)): extra_safe=False
         else: extra_safe=False
     cond=bool(supplied_eq_dep and access_ok and activation_ok and extra_safe)
     return {'supplied_equals_dependency':supplied_eq_dep,'access_ok':access_ok,
@@ -362,8 +367,11 @@ def build_stage3_lab(raw,lane):
         ok=all((a['supplied_dist'][u][v],a['dependency_dist'][u][v],a['operational_dist'][u][v])==fd[(u,v)] for u in range(n) for v in range(n))
         if not ok: formula_matches=False
         wit=None
-        for mp in a['mismatch_pairs']:
-            if mp['operational'] is not None: wit=mp; break
+        if a['mismatch_pairs']:
+            def wkey(mp):
+                vals=[x for x in (mp['supplied'],mp['dependency'],mp['operational']) if x is not None]
+                return (sum(vals), min(vals) if vals else 999, mp['pair'][0]+mp['pair'][1], mp['pair'])
+            wit=sorted(a['mismatch_pairs'],key=wkey)[0]
         checks.append({'world':w['id'],'family':fam,'n':n,'formula_matches':ok,'mismatch_count':a['mismatch_count'],'witness':wit,
           'gap_example':None if not a['mismatch_pairs'] else (None if a['mismatch_pairs'][0]['supplied'] is None or a['mismatch_pairs'][0]['operational'] is None else a['mismatch_pairs'][0]['operational']-a['mismatch_pairs'][0]['supplied'])})
     dead_gaps=[]
@@ -389,11 +397,48 @@ def build_stage3_lab(raw,lane):
         pvars.append({'world':w['id'],'n':w['n'],'family':w['family'],'params':w.get('params',{}),'mismatch_count':a['mismatch_count'],'all_equal':a['all_equal'],
           'structural_conditions':sc,'damage_repair_trace':dr,'mismatch_witness':a['mismatch_pairs'][0] if a['mismatch_pairs'] else None})
     all_cond_match=all(c['matches_exact_all_equal'] for c in conds_base.values()) and all(p['structural_conditions']['matches_exact_all_equal'] for p in pvars)
+    # systematic N&S parameter sweep over generator parameters
+    sweep=[]; sweep_mismatch=[]
+    for n in (3,4):
+        for fam in ['copy_chain_full','copy_cycle_full','star_full','guarded_unrestricted_chain','noisy_flip','static_identity','damage_repair_chain']:
+            for ctrl in ['local','broadcast','static','centralized']:
+                for acc in ['full','restricted']:
+                    for sup in ['default','omit_last','shortcut']:
+                        try:
+                            kw={'control':ctrl}
+                            if acc=='restricted': kw.update({'intervention_sites':[0],'read_sites':[0,n-1]})
+                            if sup=='omit_last' and n>=2: kw['supplied_edges']=[[i-1,i] for i in range(1,n-1)]
+                            if sup=='shortcut' and n>=3: kw['supplied_edges']=[[i-1,i] for i in range(1,n)]+[[0,n-1]]
+                            if fam=='damage_repair_chain' and n>=3: kw.update({'noise_mask':1,'damage_mask':1<<(n-1),'repair_mask':1<<(n-1)})
+                            w=symbolic_world(n,fam,**kw); w['id']=f'sweep_{fam}_{n}_{ctrl}_{acc}_{sup}'
+                            a=analyze_world(w); sc=structural_conditions(w,a)
+                            rec={'world':w['id'],'n':n,'family':fam,'control':ctrl,'access':acc,'supplied_variant':sup,'all_equal':a['all_equal'],'conditions':{k:sc[k] for k in ['supplied_equals_dependency','access_ok','activation_ok','extra_events_safe']},'condition_truth':sc['all_pair_coincidence_iff_conditions'],'matches':sc['matches_exact_all_equal']}
+                            sweep.append(rec)
+                            if not rec['matches']: sweep_mismatch.append(rec)
+                        except Exception as e: sweep_mismatch.append({'world':f'sweep_{fam}_{n}_{ctrl}_{acc}_{sup}','error':str(e)})
+    # class-membership probes for observer calibration (valid continuous-class members)
+    
+    def _std_support(m,q_pos=True,self_pos=True):
+        dead=m+1; edges={(0,0),(dead,dead)}
+        for i in range(1,m+1):
+            edges.add((i,i-1))
+            if q_pos: edges.add((i,i+1 if i<m else dead))
+            if self_pos: edges.add((i,i))
+        return sorted([list(e) for e in edges])
+    probes=[
+      {'id':'valid_bd2_q0','obs':{'m':2,'h1':'1','support_edges':_std_support(2,q_pos=False,self_pos=True)}},
+      {'id':'valid_bd3_r1_2_q1_4','obs':{'m':3,'h1':'14/15','support_edges':_std_support(3,q_pos=True,self_pos=True)}},
+      {'id':'valid_bd2_irrational_h1_half','obs':{'m':2,'h1':'1/2','support_edges':_std_support(2,q_pos=True,self_pos=True)}},
+    ]
+    membership=[{'id':p['id'],'analysis':analyze_bd_case(p['obs'])} for p in probes]
+    all_membership_ok=all(x['analysis'].get('out_of_class_detected') is False for x in membership)
     stoch=stochastic_study(raw); nondet=nondet_study(raw); bl=compute_blinded(raw,lane)
     return {'world_analysis':wa,'formula_checks':checks,'all_formula_matches':formula_matches,
       'all_n_formulas':raw['symbolic_formulas'],'dead_shortcut_gap_law':dead_gaps,
       'n_and_s_conditions':{'theorem':'all-pair d_op=d_dep=d_sup iff supplied_eq_dep and access_ok and activation_ok and extra_events_safe',
         'base_world_conditions':conds_base,'parameter_variant_records':pvars,'all_records_match_exact':all_cond_match,
+        'parameter_sweep_count':len(sweep),'parameter_sweep_all_match':len(sweep_mismatch)==0,'parameter_sweep_mismatches':sweep_mismatch,'parameter_sweep':sweep,
+        'class_membership_probes':membership,'all_valid_class_members_not_detected':all_membership_ok,
         'parameter_variant_count':len(pvars),'parameterized_generator_fields':['n','family','supplied_edges','intervention_sites','read_sites','base_state_filter','noise_mask','damage_mask','repair_mask','repair_policy','control','gate_site']},
       'stochastic_birthdeath':stoch,'nondeterministic_repair':nondet,'blinded_lab':bl,
       'definitions':{
@@ -542,48 +587,83 @@ def _frac_sqrt(x):
     if sn*sn!=num or sd*sd!=den: return None
     return Fraction(sn,sd)
 
-def _bd_support(m,r,q):
-    dead=m+1; s=1-r-q; edges={(0,0),(dead,dead)}
-    for i in range(1,m+1):
-        if r>0: edges.add((i,i-1))
-        if q>0: edges.add((i,i+1 if i<m else dead))
-        if s>0: edges.add((i,i))
-    return sorted([list(e) for e in edges])
+def _support_damage_edges(m):
+    dead=m+1; return {(i,(i+1 if i<m else dead)) for i in range(1,m+1)}
+def _support_repair_edges(m): return {(i,i-1) for i in range(1,m+1)}
+def _support_self_edges(m): return {(i,i) for i in range(1,m+1)}
+
+def _positive_ratio_poly(m,h):
+    # P(rho)= (1-h)*(rho+...+rho^m) - h = 0
+    # return integer coefficients low->high and rational scalar removed
+    coeff=[-h]+[1-h]*m
+    lcm=1
+    for c in coeff: lcm=lcm*c.denominator//math.gcd(lcm,c.denominator)
+    ic=[int(c*lcm) for c in coeff]
+    g=0
+    for c in ic: g=math.gcd(g,abs(c))
+    if g>1: ic=[c//g for c in ic]
+    return ic
+
+def _divisors(n):
+    n=abs(n); out=set()
+    if n==0: return {1}
+    i=1
+    while i*i<=n:
+        if n%i==0: out.add(i); out.add(n//i)
+        i+=1
+    return out
+
+def _rational_positive_root(m,h):
+    ic=_positive_ratio_poly(m,h)
+    if len(ic)-1>6: return None
+    const=ic[0]; lead=ic[-1]
+    if const==0: return None
+    nums=_divisors(const); dens=_divisors(lead)
+    for p in nums:
+        for q in dens:
+            rho=Fraction(p,q)
+            val=sum(ic[k]*(rho**k) for k in range(len(ic)))
+            if val==0: return rho
+    return None
 
 def analyze_bd_case(obs):
     m=int(obs['m']); h1=Fraction(obs['h1']); edges={tuple(e) for e in obs.get('support_edges',[])}
     dead=m+1
-    required={(0,0),(dead,dead)}
-    optional=set()
-    for i in range(1,m+1):
-        required.add((i,i-1)); required.add((i,i+1 if i<m else dead)); optional.add((i,i))
-    support_valid=required.issubset(edges) and edges.issubset(required|optional)
-    self_present=all((i,i) in edges for i in range(1,m+1))
-    self_absent=all((i,i) not in edges for i in range(1,m+1))
-    if not support_valid or not (self_present or self_absent):
-        missing=sorted([list(e) for e in required-edges]); extra=sorted([list(e) for e in edges-(required|optional)])
-        return {'compatible':False,'reason':'support_edges_not_bd_structure','missing_edges':missing,'extra_edges':extra,'out_of_class_detected':True}
+    req={(0,0),(dead,dead)}|_support_repair_edges(m)
+    dmg=_support_damage_edges(m); selfe=_support_self_edges(m)
+    allowed=req|dmg|selfe
+    extra=edges-allowed; missing_req=req-edges
+    dmg_present=dmg.issubset(edges); dmg_absent=edges.isdisjoint(dmg)
+    self_present=selfe.issubset(edges); self_absent=edges.isdisjoint(selfe)
+    if extra or missing_req or not (dmg_present or dmg_absent) or not (self_present or self_absent):
+        return {'compatible':False,'reason':'support_edges_not_bd_structure','missing_edges':sorted([list(e) for e in missing_req]),
+          'extra_edges':sorted([list(e) for e in extra]),'out_of_class_detected':True,
+          'damage_edges_present':dmg_present,'self_loops_present':self_present}
+    if not dmg_present:
+        if h1!=1:
+            return {'compatible':False,'reason':'q0_damage_absent_requires_h1_1','out_of_class_detected':True}
+        r_iv=['0','1'] if self_present else ['1','1']
+        return {'compatible':True,'m':m,'q': '0','r_interval':r_iv,'q_interval':['0','0'],
+          'version_space_cardinality':'continuum_interval' if self_present else 'singleton_scale',
+          'version_space_representation':'q=0, r in (0,1)' if self_present else 'q=0, r=1 (s=0)',
+          'coverage_measure':'1' if self_present else '0','self_loop_present':self_present,
+          'damage_edges_present':False,'support_edges':sorted([list(e) for e in edges]),'ratio':'q0','out_of_class_detected':False}
     if not (0<h1<1):
         return {'compatible':False,'reason':'h1_out_of_open_interval','out_of_class_detected':True}
-    rho=None
-    if m==1:
-        rho=h1/(1-h1)
-    elif m==2:
-        # (1-h)rho^2 + (1-h)rho - h = 0
-        a=1-h1; D=a*a+4*a*h1; sq=_frac_sqrt(D)
-        if sq is None:
-            return {'compatible':False,'reason':'h1_quadratic_nonrational_root','discriminant':str(D),'out_of_class_detected':True}
-        rho=(-a+sq)/(2*a)
-        if rho<=0:
-            return {'compatible':False,'reason':'ratio_nonpositive','out_of_class_detected':True}
-    else:
-        return {'compatible':False,'reason':'m_outside_exact_root_solver_scope','out_of_class_detected':True}
-    qmax=Fraction(1,1)/(1+rho)
-    return {'compatible':True,'m':m,'h1':str(h1),'ratio':str(rho),'q_interval':['0',str(qmax)],
-      'q_interval_open_upper':bool(self_present),'self_loop_present':bool(self_present),
-      'version_space_cardinality':'continuum_interval' if self_present else 'singleton_scale',
-      'version_space_representation':f'q in (0,{qmax}), r={rho}*q (self loops present => s>0)' if self_present else f'q={qmax}, r={rho}*q (s=0)',
-      'coverage_measure':str(qmax),'support_edges':sorted([list(e) for e in edges]),'out_of_class_detected':False}
+    rho=_rational_positive_root(m,h1)
+    if rho is not None:
+        qmax=Fraction(1,1)/(1+rho)
+        return {'compatible':True,'m':m,'h1':str(h1),'ratio':str(rho),'ratio_representation':'rational_root',
+          'q_interval':['0',str(qmax)],'q_interval_open_upper':bool(self_present),'self_loop_present':bool(self_present),
+          'version_space_cardinality':'continuum_interval' if self_present else 'singleton_scale',
+          'version_space_representation':f'q in (0,{qmax}), r={rho}*q' if self_present else f'q={qmax}, r={rho}*q',
+          'coverage_measure':str(qmax),'damage_edges_present':True,'support_edges':sorted([list(e) for e in edges]),'out_of_class_detected':False}
+    # valid real positive root but irrational/algebraic not rational
+    ic=_positive_ratio_poly(m,h1)
+    return {'compatible':True,'m':m,'h1':str(h1),'ratio':'unique_positive_real_root','ratio_representation':'positive_root_of_polynomial',
+      'ratio_polynomial_coeffs_low_to_high':ic,'q_interval':None,'q_interval_open_upper':bool(self_present),'self_loop_present':bool(self_present),
+      'version_space_cardinality':'continuum_interval','version_space_representation':'rho unique positive root of P(rho)=0; q in (0,1/(1+rho))',
+      'coverage_measure':'1/(1+rho)','damage_edges_present':True,'support_edges':sorted([list(e) for e in edges]),'out_of_class_detected':False}
 
 def _bd_h_vector_from_ratio(m,rho):
     if rho<=0: return None
@@ -592,14 +672,13 @@ def _bd_h_vector_from_ratio(m,rho):
     S=geom(0,m); return [geom(i,m)/S for i in range(1,m+1)]
 
 def bd_predictions(analysis,heldout_queries):
-    out={}
-    if not analysis.get('compatible'):
-        return {q:None for q in heldout_queries}
+    out={q:None for q in heldout_queries}
+    if not analysis.get('compatible'): return out
+    if analysis.get('ratio')=='q0':
+        out['full_hitting_vector']=['1']*(analysis['m']+1)+['0']; return out
+    if analysis.get('ratio_representation')!='rational_root': return out
     rho=Fraction(analysis['ratio']); m=analysis['m']; hv=_bd_h_vector_from_ratio(m,rho)
-    full=[Fraction(1)]+hv+[Fraction(0)] if hv is not None else None
-    for q in heldout_queries:
-        if q=='full_hitting_vector': out[q]=None if full is None else [str(x) for x in full]
-        else: out[q]=None  # scale-dependent queries vary across continuum q interval
+    if hv is not None: out['full_hitting_vector']=[str(x) for x in [Fraction(1)]+hv+[Fraction(0)]]
     return out
 
 
@@ -697,7 +776,7 @@ def build_conditions(R):
       'minimal_failing_witness_type':'scope_demarcation_boundary'})
     add({'id':'distance_coincidence_necessary_sufficient','category':'all_n_formula','status':'theorem',
       'scope':'N&S theorem for declared structured parametric generator class: all-pair equality iff supplied_eq_dependency AND access_ok AND activation_ok AND extra_events_safe; verified exact across 42 base worlds and 7 parameter variants n=5..7',
-      'statement':'For the declared parameterized world class generated by symbolic_world (copy chain/cycle/star/guarded/static/noisy/broadcast and damage_repair_chain with fixed-mask noise/damage/repair events): all ordered pairs satisfy d_op=d_dep=d_sup iff supplied shortest-path matrix equals essential dependency matrix, intervention/read sets cover every finite-dependency off-diagonal pair and do not fix its source, no base filter turns a dependency-bearing local rule self-only, and extra events introduce no dependency outside the essential graph. Proof: cone lower bound d_dep<=d_op under RespectsDeps; propagation along dependency paths yields d_op<=d_dep; each failed condition gives an explicit pair witness (supplied shortcut/missing edge, restricted pair, guarded slice block, unsafe extra event). All 49 evaluated base+variant records match exact all_equal.',
+      'statement':f'For the declared parameterized world class generated by symbolic_world: all-pair d_op=d_dep=d_sup iff supplied shortest-path matrix equals essential dependency matrix, intervention/read sets cover finite-dependency off-diagonal pairs and do not fix source, no filter turns a dependency-bearing rule self-only, and extra events are dependency-safe (fixed-mask flip/clear safe; broadcast event safe only when source influence is accessible and source has direct essential dependency distance1 to every other site, otherwise broadcast shortcut refutes; or source is unreachable from accessible interventions so event carries no difference). Proof: cone lower bound d_dep<=d_op under RespectsDeps; propagation along paths yields <=; each failed condition yields explicit witness. Verified exact on 42 base + {nsc.get("parameter_variant_count")} parameter variants + {nsc.get("parameter_sweep_count")} systematic sweep records ({nsc.get("all_records_match_exact")}/{nsc.get("parameter_sweep_all_match")} true); includes broadcast copy_chain shortcut refutation and noisy restricted broadcast necessity case.',
       'n_and_s_conditions':nsc,'all_records_match':nsc['all_records_match_exact'],
       'coincidence_worlds':[c['world'] for c in checks if c['mismatch_count']==0],
       'counterexample_worlds':[c['world'] for c in checks if c['mismatch_count']>0],
@@ -759,6 +838,18 @@ def build_conditions(R):
       'statement':'OPEN: characterize general necessary causal geometry beyond explicit parameterized class and finite witnesses; no physical curvature/quantum-gravity/agency claim.',
       'minimal_satisfying_witness':{'world':'copy_chain_full_n3','all_pairs_equal':a_chain['all_equal']},
       'minimal_failing_witness':{'world':'guarded_slice_chain_n4','pair':mp_guard['pair'],'operational':mp_guard['operational']},'minimal_failing_witness_type':'scope_demarcation_boundary'})
+    minmap={
+      'all_n_symbolic_distance_formulas':'minimal n=3 base/counterexample pair; formulas all-n',
+      'distance_coincidence_necessary_sufficient':'minimal n=3 witness pair (smallest finite distance) + 42 base/10 variants/336 sweep exact records',
+      'dead_shortcut_linear_gap_law':'minimal n=3 shortcut pair; gap grows n-2',
+      'guarded_slice_all_n_blocking':'minimal n=4 slice pair [0,1] dep1 opNone',
+      'hidden_edge_and_restricted_access_separations':'minimal distance mismatch pair [1,2] n3; restricted pair n3',
+      'birth_death_stochastic_closed_form_theorem':'minimal m=1 rational model; exact Fraction solve',
+      'nondeterministic_repair_criterion_theorem':'minimal m=1 models; actual stored cycle [2,2]',
+      'continuous_hypothesis_class_blinded_lab':'minimal m=2 boundary/rational cases + membership probes m2 q0/m3/irrational',
+      'lean_stage3_all_n_gap_and_unbounded_separation':'concrete n=3 dead-shortcut gap instance and bd_case0/1 nonrecoverability pair',
+      'general_geometry_necessity_open':'bounded n=3/4 witnesses; general open'}
+    for c in conds: c['witness_minimality']=minmap.get(c['id'],'explicit condition witness')
     return conds
 
 
@@ -766,10 +857,8 @@ def _compute_expected():
     raw=json.loads((DATA_DIR/'raw.json').read_text())
     tmp=Path(tempfile.mkdtemp(prefix='nrg_s3_verify_')); tmp_lane=tmp/'lane'; tmp_lane.mkdir(parents=True,exist_ok=True)
     shutil.copy2(HERE/'observer.py',tmp_lane/'observer.py')
-    try:
-        lr=build_stage3_lab(raw,tmp_lane)
-    finally:
-        shutil.rmtree(tmp,ignore_errors=True)
+    try: lr=build_stage3_lab(raw,tmp_lane)
+    finally: shutil.rmtree(tmp,ignore_errors=True)
     R={'open_frontiers':lr}; conds=build_conditions(R)
     cstat={}; ccat={}
     for c in conds: cstat[c['status']]=cstat.get(c['status'],0)+1; ccat[c['category']]=ccat.get(c['category'],0)+1
@@ -777,8 +866,8 @@ def _compute_expected():
     summary={'condition_count':len(conds),'condition_status_counts':cstat,'condition_category_counts':ccat,'condition_ids':[c['id'] for c in conds],
       'world_count':len(lr['world_analysis']),'world_sizes':[3,4,5,6],'symbolic_family_count':len(lr['all_n_formulas']),
       'all_formula_matches':lr['all_formula_matches'],'formula_check_count':len(lr['formula_checks']),
-      'parameter_variant_count':nsc['parameter_variant_count'],'all_n_and_s_conditions_match':nsc['all_records_match_exact'],'n_and_s_theorem':nsc['theorem'],
-      'parameterized_generator_fields':nsc['parameterized_generator_fields'],
+      'parameter_variant_count':nsc['parameter_variant_count'],'all_n_and_s_conditions_match':nsc['all_records_match_exact'],'parameter_sweep_count':nsc.get('parameter_sweep_count'),'parameter_sweep_all_match':nsc.get('parameter_sweep_all_match'),'all_valid_class_members_not_detected':nsc.get('all_valid_class_members_not_detected'),'n_and_s_theorem':nsc['theorem'],
+      'parameterized_generator_fields':nsc['parameterized_generator_fields'],'parameter_variant_records':nsc['parameter_variant_records'],'parameter_sweep':nsc['parameter_sweep'],'class_membership_probes':nsc['class_membership_probes'],
       'dead_shortcut_gaps':[g['gap'] for g in lr['dead_shortcut_gap_law']],
       'stochastic_model_count':len(lr['stochastic_birthdeath']),'stochastic_all_formula_match':all(s['formula_matches_exact'] for s in lr['stochastic_birthdeath']),
       'nondet_model_count':len(lr['nondeterministic_repair']),'nondet_guaranteed_count':sum(1 for x in lr['nondeterministic_repair'] if x['guaranteed_eventual_repair']),
@@ -790,14 +879,11 @@ def _compute_expected():
       'coverage_table':met['coverage_table'],'commitment':lr['blinded_lab']['commitment'],'generation_log_steps':[s['action'] for s in lr['blinded_lab']['generation_log']['steps']],
       'leakage_all_pass':lr['blinded_lab']['evaluation']['leakage']['all_leakage_checks_pass'],
       'public_observation_schema':lr['blinded_lab']['evaluation']['leakage'].get('public_only_has_m_h1_support') and not lr['blinded_lab']['evaluation']['leakage'].get('public_contains_heldout_truth'),
-      'preservation_attestation':{
-        'stage1_manifest_sha256':sha(ROOT/'experiments/necessary_causal_geometry/stage1/manifest.json'),
-        'stage2_manifest_sha256':sha(ROOT/'experiments/necessary_causal_geometry/stage2/manifest.json'),
-        'root_claims_sha256':sha(ROOT/'claims.tsv'),
-        'allowed_living_docs':['manuscript_necessary_causal_geometry.md','NECESSARY_CAUSAL_GEOMETRY_PROGRAM.md']},
+      'preservation_attestation':{'stage1_manifest_sha256':sha(ROOT/'experiments/necessary_causal_geometry/stage1/manifest.json'),'stage2_manifest_sha256':sha(ROOT/'experiments/necessary_causal_geometry/stage2/manifest.json'),'root_claims_sha256':sha(ROOT/'claims.tsv'),'allowed_living_docs':['manuscript_necessary_causal_geometry.md','NECESSARY_CAUSAL_GEOMETRY_PROGRAM.md']},
+      'stage3_errata':{'witness_fixes':['birth_death h1 2/3','dead shortcut satisfying copy chain','nondet actual cycle [2,2]','hidden edge minimal pair [1,2]'],'claims_reduced_to_10_dynamic_rows':True,'parameterized_generator_added':True,'ns_theorem_refined_broadcast_condition':True,'support_public_observation':True},
       'lean_theorem_checks':['op_distance_lower_bound','quantitative_gap_from_no_short_dep_path','no_dep_path_no_operational_access','unbounded_class_nonrecoverability','operational_accessible_role_invariant'],
       'raw_sha256':hashlib.sha256(json.dumps(raw,sort_keys=True,separators=(',',':')).encode()).hexdigest()}
-    scope='Stage-3 Necessary Causal Geometry: parameterized all-n generator with explicit edges/access/filters/noise/damage/repair/control params; 11 formulas+damage_repair_chain verified 42 worlds n=3..6; exact N&S coincidence theorem verified 42 base +7 parameter variants n=5..7 incl dead-shortcut linear gap, guarded gate=0 blocking, hidden-edge/restricted-access; exact birth-death stochastic closed form 12 Fraction solves and nondet repair criterion 18 models; committed continuous BD_m lab public m,h1,support only with non-public full hitting vector inference, continuum q-interval version spaces, support-invalid heldout detection2/2, zero confident wrong, nonidentifiability cert; Lean all-n gap/unbounded separation; no physical curvature/quantum-gravity/agency claims'
+    scope='Stage-3 Necessary Causal Geometry: parameterized all-n generator with explicit edges/access/filters/noise/damage/repair/control params; 11 formulas+damage_repair_chain verified 42 worlds n=3..6; exact N&S coincidence theorem verified 42 base +10 parameter variants+336 parameter sweep n=3..4 incl dead-shortcut linear gap, guarded gate=0 blocking, broadcast shortcut and noisy restricted broadcast; exact birth-death stochastic closed form 12 Fraction solves and nondet repair criterion 18 models; committed continuous BD_m lab public m,h1,support only with non-public full hitting vector inference, continuum q-interval version spaces, support-invalid heldout detection2/2, zero confident wrong, nonidentifiability cert; Lean all-n gap/unbounded separation; no physical curvature/quantum-gravity/agency claims'
     res={'baseline':BASELINE,'stage':3,'ok':True,'lab':'necessary_causal_geometry_stage3','scope':scope,'open_frontiers':lr,'conditions':conds,'summary':summary}
     vdir=ROOT/'notes/necessary_causal_geometry/stage3/visualizations'; files={}; verrs=[]
     smeta={
@@ -832,12 +918,12 @@ def verify_package(pkg):
     if pkg.get('visual_metadata')!=ctx.get('visual_expected'): errs.append('visual_metadata_mismatch')
     if s['condition_count']!=10 or s['condition_status_counts']!={'counterexample':3,'open':1,'theorem':6}: errs.append('condition_fact')
     if s['world_count']!=42 or s['all_formula_matches'] is not True or s['formula_check_count']!=42 or s['dead_shortcut_gaps']!=[1,2,3,4]: errs.append('formula_fact')
-    if s.get('parameter_variant_count')!=7 or s.get('all_n_and_s_conditions_match') is not True: errs.append('ns_fact')
+    if s.get('parameter_variant_count')!=10 or s.get('all_n_and_s_conditions_match') is not True or s.get('parameter_sweep_count')!=336 or s.get('parameter_sweep_all_match') is not True or s.get('all_valid_class_members_not_detected') is not True: errs.append('ns_fact')
     if s['stochastic_model_count']!=12 or s['stochastic_all_formula_match'] is not True or s['nondet_model_count']!=18 or s['nondet_guaranteed_count']!=6: errs.append('stochastic_nondet_fact')
     ic=s['blinded_in_class']; hf=s['blinded_heldout_family']
-    if ic!={'abstained_cells':12,'cases':4,'continuum_version_spaces':4,'correct_cells':4,'predicted_cells':4,'total_cells':16,'unique_hitting_predictions':4,'wrong_cells':0}: errs.append('inclass_fact')
+    if ic!={'abstained_cells':18,'cases':6,'continuum_version_spaces':6,'correct_cells':6,'predicted_cells':6,'total_cells':24,'unique_hitting_predictions':6,'wrong_cells':0}: errs.append('inclass_fact')
     if hf!={'abstained_cells':8,'cases':2,'correct_cells':0,'out_of_class_detected_cases':2,'predicted_cells':0,'total_cells':8,'undetected_out_of_class_confident_cases':0,'wrong_cells':0}: errs.append('heldout_fact')
-    if s['calibration_table']!={'false_positive_in_class':0,'heldout_detected':2,'heldout_exact_membership_false':0,'in_class_matched':4}: errs.append('calibration_fact')
+    if s['calibration_table']!={'false_positive_in_class':0,'heldout_detected':2,'heldout_exact_membership_false':0,'in_class_matched':6}: errs.append('calibration_fact')
     if s['zero_confident_wrong_heldout'] is not True or s['undetected_out_of_class_confident_predictions']!=0 or s['all_behaviorally_out_of_class_disclosed_or_abstained'] is not True: errs.append('detection_fact')
     if s['out_of_class_detection_rate']!='2/2' or s['leakage_all_pass'] is not True or s.get('public_observation_schema') is not True: errs.append('leakage_fact')
     cert=s['nonidentifiability_certificate']
@@ -847,8 +933,9 @@ def verify_package(pkg):
     if s['commitment'].get('infinite_or_continuous') is not True or s['commitment'].get('committed_before_heldout_generation') is not True: errs.append('commitment_fact')
     if s['generation_log_steps']!=['commit_continuous_hypothesis_class','generate_heldout_continuous_lab_cases']: errs.append('log_fact')
     if not all(k in s.get('preservation_attestation',{}) for k in ['stage1_manifest_sha256','stage2_manifest_sha256','root_claims_sha256']): errs.append('preservation_fact')
+    if not s.get('stage3_errata') or len(s.get('stage3_errata',{}).get('witness_fixes',[]))<3: errs.append('errata_fact')
     for c in exp['conditions']:
-        if c.get('minimal_satisfying_witness') is None or c.get('minimal_failing_witness') is None: errs.append('null_witness:'+c['id'])
+        if c.get('minimal_satisfying_witness') is None or c.get('minimal_failing_witness') is None or not c.get('witness_minimality'): errs.append('null_witness:'+c['id'])
     if s['lean_theorem_checks']!=['op_distance_lower_bound','quantitative_gap_from_no_short_dep_path','no_dep_path_no_operational_access','unbounded_class_nonrecoverability','operational_accessible_role_invariant']: errs.append('lean_names_fact')
     return not errs,{'errors':errs}
 def _mut(obj,path):
@@ -897,7 +984,7 @@ def _has(obj,path):
     except Exception: return False
 def _sample(paths,n): return list(paths) if len(paths)<=n else [paths[(i*len(paths))//n] for i in range(n)]
 def verify_tamper_set(pkg):
-    explicit=[('open_frontiers','all_formula_matches'),('open_frontiers','dead_shortcut_gap_law',0,'gap'),('open_frontiers','formula_checks',0,'formula_matches'),('open_frontiers','world_analysis','dead_shortcut_chain_n4','mismatch_pairs'),('open_frontiers','n_and_s_conditions','all_records_match_exact'),('open_frontiers','n_and_s_conditions','parameter_variant_records',0,'all_equal'),('open_frontiers','stochastic_birthdeath',0,'closed_form_h'),('open_frontiers','stochastic_birthdeath',3,'formula_matches_exact'),('open_frontiers','nondeterministic_repair',0,'guaranteed_eventual_repair'),('open_frontiers','nondeterministic_repair',2,'non_target_cycle'),('open_frontiers','blinded_lab','evaluation','metrics','in_class','continuum_version_spaces'),('open_frontiers','blinded_lab','evaluation','metrics','heldout_family','out_of_class_detected_cases'),('open_frontiers','blinded_lab','evaluation','metrics','zero_confident_wrong_heldout_predictions'),('open_frontiers','blinded_lab','evaluation','metrics','explicit_nonidentifiability_certificate','ratios'),('open_frontiers','blinded_lab','evaluation','leakage','all_leakage_checks_pass'),('conditions',0,'minimal_failing_witness'),('conditions',1,'status'),('summary','all_formula_matches'),('summary','parameter_variant_count'),('summary','n_and_s_theorem'),('summary','stochastic_summary'),('summary','blinded_in_class'),('summary','blinded_heldout_family'),('summary','calibration_table'),('summary','generation_log_steps'),('summary','lean_theorem_checks'),('summary','preservation_attestation','stage1_manifest_sha256'),('summary','preservation_attestation','stage2_manifest_sha256'),('summary','preservation_attestation','root_claims_sha256'),('visual_metadata','stage3_svgs','all_n_distance_families.svg','metadata','dead_shortcut_gaps'),('visual_metadata','stage3_svgs','stochastic_nondet_theorems.svg','metadata','nondet_guaranteed_count'),('visual_metadata','stage3_svgs','continuous_blinded_coverage.svg','metadata','calibration_table'),('visual_metadata','stage3_svgs','all_n_distance_families.svg','sha256')]
+    explicit=[('open_frontiers','all_formula_matches'),('open_frontiers','dead_shortcut_gap_law',0,'gap'),('open_frontiers','formula_checks',0,'formula_matches'),('open_frontiers','world_analysis','dead_shortcut_chain_n4','mismatch_pairs'),('open_frontiers','n_and_s_conditions','all_records_match_exact'),('open_frontiers','n_and_s_conditions','parameter_sweep_all_match'),('open_frontiers','n_and_s_conditions','class_membership_probes',0,'analysis','compatible'),('open_frontiers','n_and_s_conditions','parameter_variant_records',0,'all_equal'),('open_frontiers','stochastic_birthdeath',0,'closed_form_h'),('open_frontiers','stochastic_birthdeath',3,'formula_matches_exact'),('open_frontiers','nondeterministic_repair',0,'guaranteed_eventual_repair'),('open_frontiers','nondeterministic_repair',2,'non_target_cycle'),('open_frontiers','blinded_lab','evaluation','metrics','in_class','continuum_version_spaces'),('open_frontiers','blinded_lab','evaluation','metrics','heldout_family','out_of_class_detected_cases'),('open_frontiers','blinded_lab','evaluation','metrics','zero_confident_wrong_heldout_predictions'),('open_frontiers','blinded_lab','evaluation','metrics','explicit_nonidentifiability_certificate','ratios'),('open_frontiers','blinded_lab','evaluation','leakage','all_leakage_checks_pass'),('conditions',0,'minimal_failing_witness'),('conditions',1,'status'),('summary','all_formula_matches'),('summary','parameter_variant_count'),('summary','parameter_sweep_count'),('summary','n_and_s_theorem'),('summary','stochastic_summary'),('summary','blinded_in_class'),('summary','blinded_heldout_family'),('summary','calibration_table'),('summary','generation_log_steps'),('summary','lean_theorem_checks'),('summary','preservation_attestation','stage1_manifest_sha256'),('summary','preservation_attestation','stage2_manifest_sha256'),('summary','preservation_attestation','root_claims_sha256'),('summary','stage3_errata','parameterized_generator_added'),('summary','stage3_errata','claims_reduced_to_10_dynamic_rows'),('visual_metadata','stage3_svgs','all_n_distance_families.svg','metadata','dead_shortcut_gaps'),('visual_metadata','stage3_svgs','stochastic_nondet_theorems.svg','metadata','nondet_guaranteed_count'),('visual_metadata','stage3_svgs','continuous_blinded_coverage.svg','metadata','calibration_table'),('visual_metadata','stage3_svgs','all_n_distance_families.svg','sha256')]
     paths=[('ok',),('stage',),('baseline',),('lab',),('scope',)]
     for p in explicit:
         if _has(pkg,p): paths.append(p)
@@ -905,7 +992,7 @@ def verify_tamper_set(pkg):
         if root in pkg: paths.extend(_sample(_paths(pkg[root],(root,),d,[],3000),q))
     tests=[]; seen=set(); cov={}; cats={'all_n_formula':0,'stochastic':0,'nondet':0,'blinded_lab':0,'commitment':0,'lean':0,'formula':0,'errata':0}
     for path in paths:
-        if len(tests)>=230: break
+        if len(tests)>=240: break
         name='.'.join(str(x) for x in path)
         if name in seen: continue
         seen.add(name); bad=copy.deepcopy(pkg)
@@ -914,11 +1001,11 @@ def verify_tamper_set(pkg):
         ok,info=verify_package(bad); tests.append({'mutation':name,'rejected':not ok,'errors':info['errors'][:2]})
         top=path[0] if len(path)>1 and path[0] in ('open_frontiers','conditions','summary','visual_metadata') else 'header'
         cov[top]=cov.get(top,0)+1
-        if 'formula' in name or 'world_analysis' in name or 'dead_shortcut' in name: cats['all_n_formula']+=1; cats['formula']+=1
+        if 'formula' in name or 'world_analysis' in name or 'dead_shortcut' in name or 'n_and_s' in name: cats['all_n_formula']+=1; cats['formula']+=1
         if 'stochastic' in name or 'birth_death' in name: cats['stochastic']+=1
         if 'nondet' in name: cats['nondet']+=1
         if 'blinded' in name or 'calibration' in name or 'heldout' in name or 'leakage' in name or 'cert' in name: cats['blinded_lab']+=1
         if 'commitment' in name or 'generation_log' in name: cats['commitment']+=1
         if 'lean' in name: cats['lean']+=1
-        if 'preservation_attestation' in name or 'errata' in name: cats['errata']+=1
+        if 'preservation_attestation' in name or 'stage3_errata' in name: cats['errata']+=1
     return {'count':len(tests),'unique_count':len(set(t['mutation'] for t in tests)),'all_rejected':all(t['rejected'] for t in tests),'coverage':cov,'categories':cats,'tests':tests}

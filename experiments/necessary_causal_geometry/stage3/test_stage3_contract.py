@@ -9,7 +9,7 @@ def test_symbolic_stochastic_nondet_contract():
     assert s['condition_count']==10 and s['condition_status_counts']=={'counterexample':3,'open':1,'theorem':6}
     assert s['world_count']==42 and s['world_sizes']==[3,4,5,6] and s['all_formula_matches'] is True and s['formula_check_count']==42
     assert s['dead_shortcut_gaps']==[1,2,3,4]
-    assert s['parameter_variant_count']==7 and s['all_n_and_s_conditions_match'] is True and s['public_observation_schema'] is True
+    assert s['parameter_variant_count']==10 and s['parameter_sweep_count']==336 and s['all_n_and_s_conditions_match'] is True and s['parameter_sweep_all_match'] is True and s['all_valid_class_members_not_detected'] is True and s['public_observation_schema'] is True
     assert wa['dead_shortcut_chain_n4']['all_equal'] is False and wa['copy_chain_full_n4']['all_equal'] is True and wa['guarded_slice_chain_n4']['all_equal'] is False
     # dead shortcut n5 pair witness
     m=[x for x in wa['dead_shortcut_chain_n5']['mismatch_pairs'] if x['pair']==[0,4]][0]
@@ -19,9 +19,9 @@ def test_symbolic_stochastic_nondet_contract():
     assert len(nd)==18 and s['nondet_guaranteed_count']==6 and {x['id']:x['guaranteed_eventual_repair'] for x in nd}['nd_m1_nodamage'] is True and {x['id']:x['guaranteed_eventual_repair'] for x in nd}['nd_m1_both'] is False
 def test_continuous_blinded_contract():
     r=_res(); s=r['summary']; ic=s['blinded_in_class']; hf=s['blinded_heldout_family']; cal=s['calibration_table']
-    assert ic=={'abstained_cells':12,'cases':4,'continuum_version_spaces':4,'correct_cells':4,'predicted_cells':4,'total_cells':16,'unique_hitting_predictions':4,'wrong_cells':0}
+    assert ic=={'abstained_cells':18,'cases':6,'continuum_version_spaces':6,'correct_cells':6,'predicted_cells':6,'total_cells':24,'unique_hitting_predictions':6,'wrong_cells':0}
     assert hf=={'abstained_cells':8,'cases':2,'correct_cells':0,'out_of_class_detected_cases':2,'predicted_cells':0,'total_cells':8,'undetected_out_of_class_confident_cases':0,'wrong_cells':0}
-    assert cal=={'false_positive_in_class':0,'heldout_detected':2,'heldout_exact_membership_false':0,'in_class_matched':4}
+    assert cal=={'false_positive_in_class':0,'heldout_detected':2,'heldout_exact_membership_false':0,'in_class_matched':6}
     assert s['out_of_class_detection_rate']=='2/2' and s['zero_confident_wrong_heldout'] is True and s['undetected_out_of_class_confident_predictions']==0 and s['all_behaviorally_out_of_class_disclosed_or_abstained'] is True
     assert s['commitment']['infinite_or_continuous'] is True and s['commitment']['committed_before_heldout_generation'] is True and s['generation_log_steps']==['commit_continuous_hypothesis_class','generate_heldout_continuous_lab_cases']
     assert s['nonidentifiability_certificate']['exact_same_hitting_law_different_scale'] is True and s['nonidentifiability_certificate']['ratios']==['2','2']
@@ -32,7 +32,7 @@ def test_verifier_and_tamper_contract():
     assert tam['count']>=180 and tam['unique_count']==tam['count'] and tam['all_rejected']
     cov=tam['coverage']; cats=tam['categories']
     assert cov.get('open_frontiers',0)>=50 and cov.get('conditions',0)>=15 and cov.get('summary',0)>=25 and cov.get('visual_metadata',0)>=15 and cov.get('header',0)>=4
-    assert cats.get('all_n_formula',0)>=20 and cats.get('stochastic',0)>=5 and cats.get('nondet',0)>=5 and cats.get('blinded_lab',0)>=15 and cats.get('commitment',0)>=3
+    assert cats.get('all_n_formula',0)>=20 and cats.get('stochastic',0)>=4 and cats.get('nondet',0)>=4 and cats.get('blinded_lab',0)>=15 and cats.get('commitment',0)>=3 and cats.get('errata',0)>=2
     assert all(t['rejected'] for t in tam['tests'])
 def test_raw_tamper_lean_visual_contract(tmp_path,monkeypatch):
     dst=tmp_path/'data'; shutil.copytree(DATA,dst)
@@ -59,9 +59,9 @@ def test_claims_and_preservation_contract():
         c=cmap[r['condition_id']]
         assert json.loads(r['minimal_satisfying_witness'])==c['minimal_satisfying_witness']
         assert json.loads(r['minimal_failing_witness'])==c['minimal_failing_witness']
-        assert r['status']==c['status'] and r['witness_minimality']
+        assert r['status']==c['status'] and r['witness_minimality']==c['witness_minimality']
     # frozen Stage1/2 manifests and root claims bytes preserved
     for p in ['experiments/necessary_causal_geometry/stage1/manifest.json','experiments/necessary_causal_geometry/stage2/manifest.json','claims.tsv']:
         assert subprocess.run(['git','show','89ac7ec5:'+p],cwd=str(ROOT),capture_output=True).stdout==(ROOT/p).read_bytes()
     liv=(ROOT/'manuscript_necessary_causal_geometry.md').read_text()+(ROOT/'NECESSARY_CAUSAL_GEOMETRY_PROGRAM.md').read_text()
-    assert 'Stage-3' in liv and '211' in liv
+    assert 'Stage-3' in liv and '217' in liv

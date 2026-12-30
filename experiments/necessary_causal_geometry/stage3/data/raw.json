@@ -75,6 +75,18 @@
       "m": 2,
       "q": "1/6",
       "r": "2/3"
+    },
+    {
+      "id": "bd_case_4",
+      "m": 2,
+      "q": "0",
+      "r": "1/2"
+    },
+    {
+      "id": "bd_case_5",
+      "m": 3,
+      "q": "1/4",
+      "r": "1/2"
     }
   ],
   "birth_death_models": [
@@ -1887,6 +1899,457 @@
       "supplied_edges": [],
       "viable_states": [
         0
+      ]
+    },
+    {
+      "base_state_filter": null,
+      "control": "broadcast",
+      "events": [
+        {
+          "kind": "local",
+          "name": "0",
+          "site": 0
+        },
+        {
+          "kind": "local",
+          "name": "1",
+          "site": 1
+        },
+        {
+          "kind": "local",
+          "name": "2",
+          "site": 2
+        },
+        {
+          "kind": "broadcast_copy",
+          "name": "B",
+          "source": 0
+        }
+      ],
+      "family": "copy_chain_full",
+      "id": "param_chain_broadcast_control_n3",
+      "initial": 0,
+      "intervention_sites": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "params": {
+        "base_state_filter": null,
+        "control": "broadcast",
+        "damage_mask": 0,
+        "family": "copy_chain_full",
+        "gate_site": null,
+        "intervention_sites": [
+          0,
+          1,
+          2
+        ],
+        "n": 3,
+        "noise_mask": 0,
+        "read_sites": [
+          0,
+          1,
+          2
+        ],
+        "repair_mask": 0,
+        "repair_policy": "clear",
+        "structure": "copy_chain_full",
+        "supplied_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "read_sites": [
+        0,
+        1,
+        2
+      ],
+      "rules": [
+        {
+          "inputs": [
+            0
+          ],
+          "table": [
+            0,
+            0
+          ]
+        },
+        {
+          "inputs": [
+            0
+          ],
+          "table": [
+            0,
+            1
+          ]
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "table": [
+            0,
+            1
+          ]
+        }
+      ],
+      "supplied_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "viable_states": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "base_state_filter": null,
+      "control": "broadcast",
+      "events": [
+        {
+          "kind": "local",
+          "name": "0",
+          "site": 0
+        },
+        {
+          "kind": "local",
+          "name": "1",
+          "site": 1
+        },
+        {
+          "kind": "local",
+          "name": "2",
+          "site": 2
+        },
+        {
+          "kind": "broadcast_copy",
+          "name": "B",
+          "source": 0
+        }
+      ],
+      "family": "noisy_flip",
+      "id": "param_noisy_broadcast_restricted_n3",
+      "initial": 0,
+      "intervention_sites": [
+        1
+      ],
+      "n": 3,
+      "params": {
+        "base_state_filter": null,
+        "control": "broadcast",
+        "damage_mask": 1,
+        "family": "noisy_flip",
+        "gate_site": null,
+        "intervention_sites": [
+          1
+        ],
+        "n": 3,
+        "noise_mask": 0,
+        "read_sites": [
+          0,
+          1,
+          2
+        ],
+        "repair_mask": 6,
+        "repair_policy": "clear",
+        "structure": "noisy_flip",
+        "supplied_edges": []
+      },
+      "read_sites": [
+        0,
+        1,
+        2
+      ],
+      "rules": [
+        {
+          "inputs": [
+            0
+          ],
+          "table": [
+            1,
+            0
+          ]
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "table": [
+            1,
+            0
+          ]
+        },
+        {
+          "inputs": [
+            2
+          ],
+          "table": [
+            1,
+            0
+          ]
+        }
+      ],
+      "supplied_edges": [],
+      "viable_states": [
+        0
+      ]
+    },
+    {
+      "base_state_filter": {
+        "site": 4,
+        "value": 1
+      },
+      "control": "local",
+      "events": [
+        {
+          "kind": "local",
+          "name": "0",
+          "site": 0
+        },
+        {
+          "kind": "local",
+          "name": "1",
+          "site": 1
+        },
+        {
+          "kind": "local",
+          "name": "2",
+          "site": 2
+        },
+        {
+          "kind": "local",
+          "name": "3",
+          "site": 3
+        },
+        {
+          "kind": "local",
+          "name": "4",
+          "site": 4
+        }
+      ],
+      "family": "guarded_unrestricted_chain",
+      "id": "param_guarded_active_override_n5",
+      "initial": 0,
+      "intervention_sites": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "n": 5,
+      "params": {
+        "base_state_filter": {
+          "site": 4,
+          "value": 1
+        },
+        "control": "local",
+        "damage_mask": 0,
+        "family": "guarded_unrestricted_chain",
+        "gate_site": null,
+        "intervention_sites": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5,
+        "noise_mask": 0,
+        "read_sites": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "repair_mask": 0,
+        "repair_policy": "clear",
+        "structure": "guarded_unrestricted_chain",
+        "supplied_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      },
+      "read_sites": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rules": [
+        {
+          "inputs": [
+            0
+          ],
+          "table": [
+            0,
+            1
+          ]
+        },
+        {
+          "inputs": [
+            0,
+            4,
+            1
+          ],
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "inputs": [
+            1,
+            4,
+            2
+          ],
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "inputs": [
+            2,
+            4,
+            3
+          ],
+          "table": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "inputs": [
+            4
+          ],
+          "table": [
+            0,
+            0
+          ]
+        }
+      ],
+      "supplied_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "viable_states": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
       ]
     }
   ],

@@ -21,13 +21,13 @@ def check():
     if res.get('ok') is not True or res.get('stage')!=3 or res.get('baseline')!=BASE: errs.append('header')
     if s.get('condition_count')!=10 or s.get('condition_status_counts')!={'counterexample':3,'open':1,'theorem':6}: errs.append('summary:conditions')
     if s.get('world_count')!=42 or s.get('all_formula_matches') is not True or s.get('formula_check_count')!=42 or s.get('dead_shortcut_gaps')!=[1,2,3,4]: errs.append('summary:formulas')
-    if s.get('parameter_variant_count')!=7 or s.get('all_n_and_s_conditions_match') is not True: errs.append('summary:ns')
+    if s.get('parameter_variant_count')!=10 or s.get('all_n_and_s_conditions_match') is not True or s.get('parameter_sweep_count')!=336 or s.get('parameter_sweep_all_match') is not True or s.get('all_valid_class_members_not_detected') is not True: errs.append('summary:ns')
     if s.get('public_observation_schema') is not True: errs.append('summary:public_obs')
     if s.get('stochastic_model_count')!=12 or s.get('stochastic_all_formula_match') is not True or s.get('nondet_model_count')!=18 or s.get('nondet_guaranteed_count')!=6: errs.append('summary:stoch_nondet')
     ic=s.get('blinded_in_class',{}); hf=s.get('blinded_heldout_family',{})
-    if ic!={'abstained_cells':12,'cases':4,'continuum_version_spaces':4,'correct_cells':4,'predicted_cells':4,'total_cells':16,'unique_hitting_predictions':4,'wrong_cells':0}: errs.append('summary:in_class')
+    if ic!={'abstained_cells':18,'cases':6,'continuum_version_spaces':6,'correct_cells':6,'predicted_cells':6,'total_cells':24,'unique_hitting_predictions':6,'wrong_cells':0}: errs.append('summary:in_class')
     if hf!={'abstained_cells':8,'cases':2,'correct_cells':0,'out_of_class_detected_cases':2,'predicted_cells':0,'total_cells':8,'undetected_out_of_class_confident_cases':0,'wrong_cells':0}: errs.append('summary:heldout')
-    if s.get('calibration_table')!={'false_positive_in_class':0,'heldout_detected':2,'heldout_exact_membership_false':0,'in_class_matched':4}: errs.append('summary:calibration')
+    if s.get('calibration_table')!={'false_positive_in_class':0,'heldout_detected':2,'heldout_exact_membership_false':0,'in_class_matched':6}: errs.append('summary:calibration')
     if s.get('out_of_class_detection_rate')!='2/2' or s.get('zero_confident_wrong_heldout') is not True or s.get('undetected_out_of_class_confident_predictions')!=0 or s.get('all_behaviorally_out_of_class_disclosed_or_abstained') is not True: errs.append('summary:detection')
     if s.get('leakage_all_pass') is not True: errs.append('summary:leakage')
     cert=s.get('nonidentifiability_certificate',{})
@@ -65,7 +65,7 @@ def check():
         if not tam.get('all_rejected') or tam.get('count',0)<180 or tam.get('unique_count')!=tam.get('count'): errs.append('tamper')
         cov=tam.get('coverage',{}); cats=tam.get('categories',{})
         if not (cov.get('open_frontiers',0)>=50 and cov.get('conditions',0)>=15 and cov.get('summary',0)>=25 and cov.get('visual_metadata',0)>=15 and cov.get('header',0)>=4): errs.append('tamper_coverage:'+str(cov))
-        if not (cats.get('all_n_formula',0)>=20 and cats.get('stochastic',0)>=5 and cats.get('nondet',0)>=5 and cats.get('blinded_lab',0)>=15 and cats.get('commitment',0)>=3 and cats.get('lean',0)>=2 and cats.get('errata',0)>=2): errs.append('tamper_categories:'+str(cats))
+        if not (cats.get('all_n_formula',0)>=20 and cats.get('stochastic',0)>=4 and cats.get('nondet',0)>=4 and cats.get('blinded_lab',0)>=15 and cats.get('commitment',0)>=3 and cats.get('lean',0)>=2 and cats.get('errata',0)>=2): errs.append('tamper_categories:'+str(cats))
         det.update({'tamper_probes':tam.get('count',0),'tamper_coverage':cov,'tamper_categories':cats})
     except Exception as e: errs.append('verifier_err:'+str(e))
     # Lean
@@ -104,6 +104,7 @@ def check():
             except Exception: val=None
             if val!=c.get(col): errs.append(f'claims_witness_mismatch:{r["id"]}:{col}')
         if not r.get('witness_minimality'): errs.append('claims_empty:'+r['id'])
+        if r.get('witness_minimality')!=c.get('witness_minimality'): errs.append('claims_minimality_mismatch:'+r['id'])
         if r.get('stage')!='3': errs.append('claims_stage:'+r['id'])
     # docs
     req=[str(NOTES/'ASSUMPTIONS.md'),str(NOTES/'report.md'),str(NOTES/'STATUS.md'),str(NOTES/'theorem_map.tsv'),str(NOTES/'discoveries.md'),

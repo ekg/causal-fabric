@@ -136,7 +136,8 @@ def structural_conditions(w,analysis):
         if ev['kind'] in ('local','flip_mask','clear_mask'): continue
         if ev['kind']=='broadcast_copy':
             src=ev['source']
-            if any(j!=src and dd[src][j] is None for j in range(n)): extra_safe=False
+            src_reachable=(src in I) or any(u in I and dd[u][src] is not None for u in range(n))
+            if src_reachable and any(j!=src and dd[src][j]!=1 for j in range(n)): extra_safe=False
         else: extra_safe=False
     cond=bool(supplied_eq_dep and access_ok and activation_ok and extra_safe)
     return {'supplied_equals_dependency':supplied_eq_dep,'access_ok':access_ok,
@@ -214,8 +215,11 @@ def build_stage3_lab(raw,lane):
         ok=all((a['supplied_dist'][u][v],a['dependency_dist'][u][v],a['operational_dist'][u][v])==fd[(u,v)] for u in range(n) for v in range(n))
         if not ok: formula_matches=False
         wit=None
-        for mp in a['mismatch_pairs']:
-            if mp['operational'] is not None: wit=mp; break
+        if a['mismatch_pairs']:
+            def wkey(mp):
+                vals=[x for x in (mp['supplied'],mp['dependency'],mp['operational']) if x is not None]
+                return (sum(vals), min(vals) if vals else 999, mp['pair'][0]+mp['pair'][1], mp['pair'])
+            wit=sorted(a['mismatch_pairs'],key=wkey)[0]
         checks.append({'world':w['id'],'family':fam,'n':n,'formula_matches':ok,'mismatch_count':a['mismatch_count'],'witness':wit,
           'gap_example':None if not a['mismatch_pairs'] else (None if a['mismatch_pairs'][0]['supplied'] is None or a['mismatch_pairs'][0]['operational'] is None else a['mismatch_pairs'][0]['operational']-a['mismatch_pairs'][0]['supplied'])})
     dead_gaps=[]
@@ -241,11 +245,48 @@ def build_stage3_lab(raw,lane):
         pvars.append({'world':w['id'],'n':w['n'],'family':w['family'],'params':w.get('params',{}),'mismatch_count':a['mismatch_count'],'all_equal':a['all_equal'],
           'structural_conditions':sc,'damage_repair_trace':dr,'mismatch_witness':a['mismatch_pairs'][0] if a['mismatch_pairs'] else None})
     all_cond_match=all(c['matches_exact_all_equal'] for c in conds_base.values()) and all(p['structural_conditions']['matches_exact_all_equal'] for p in pvars)
+    # systematic N&S parameter sweep over generator parameters
+    sweep=[]; sweep_mismatch=[]
+    for n in (3,4):
+        for fam in ['copy_chain_full','copy_cycle_full','star_full','guarded_unrestricted_chain','noisy_flip','static_identity','damage_repair_chain']:
+            for ctrl in ['local','broadcast','static','centralized']:
+                for acc in ['full','restricted']:
+                    for sup in ['default','omit_last','shortcut']:
+                        try:
+                            kw={'control':ctrl}
+                            if acc=='restricted': kw.update({'intervention_sites':[0],'read_sites':[0,n-1]})
+                            if sup=='omit_last' and n>=2: kw['supplied_edges']=[[i-1,i] for i in range(1,n-1)]
+                            if sup=='shortcut' and n>=3: kw['supplied_edges']=[[i-1,i] for i in range(1,n)]+[[0,n-1]]
+                            if fam=='damage_repair_chain' and n>=3: kw.update({'noise_mask':1,'damage_mask':1<<(n-1),'repair_mask':1<<(n-1)})
+                            w=families.symbolic_world(n,fam,**kw); w['id']=f'sweep_{fam}_{n}_{ctrl}_{acc}_{sup}'
+                            a=analyze_world(w); sc=structural_conditions(w,a)
+                            rec={'world':w['id'],'n':n,'family':fam,'control':ctrl,'access':acc,'supplied_variant':sup,'all_equal':a['all_equal'],'conditions':{k:sc[k] for k in ['supplied_equals_dependency','access_ok','activation_ok','extra_events_safe']},'condition_truth':sc['all_pair_coincidence_iff_conditions'],'matches':sc['matches_exact_all_equal']}
+                            sweep.append(rec)
+                            if not rec['matches']: sweep_mismatch.append(rec)
+                        except Exception as e: sweep_mismatch.append({'world':f'sweep_{fam}_{n}_{ctrl}_{acc}_{sup}','error':str(e)})
+    # class-membership probes for observer calibration (valid continuous-class members)
+    from . import observer as obsmod
+    def _std_support(m,q_pos=True,self_pos=True):
+        dead=m+1; edges={(0,0),(dead,dead)}
+        for i in range(1,m+1):
+            edges.add((i,i-1))
+            if q_pos: edges.add((i,i+1 if i<m else dead))
+            if self_pos: edges.add((i,i))
+        return sorted([list(e) for e in edges])
+    probes=[
+      {'id':'valid_bd2_q0','obs':{'m':2,'h1':'1','support_edges':_std_support(2,q_pos=False,self_pos=True)}},
+      {'id':'valid_bd3_r1_2_q1_4','obs':{'m':3,'h1':'14/15','support_edges':_std_support(3,q_pos=True,self_pos=True)}},
+      {'id':'valid_bd2_irrational_h1_half','obs':{'m':2,'h1':'1/2','support_edges':_std_support(2,q_pos=True,self_pos=True)}},
+    ]
+    membership=[{'id':p['id'],'analysis':obsmod.analyze_bd_case(p['obs'])} for p in probes]
+    all_membership_ok=all(x['analysis'].get('out_of_class_detected') is False for x in membership)
     stoch=stochastic_study(raw); nondet=nondet_study(raw); bl=compute_blinded(raw,lane)
     return {'world_analysis':wa,'formula_checks':checks,'all_formula_matches':formula_matches,
       'all_n_formulas':raw['symbolic_formulas'],'dead_shortcut_gap_law':dead_gaps,
       'n_and_s_conditions':{'theorem':'all-pair d_op=d_dep=d_sup iff supplied_eq_dep and access_ok and activation_ok and extra_events_safe',
         'base_world_conditions':conds_base,'parameter_variant_records':pvars,'all_records_match_exact':all_cond_match,
+        'parameter_sweep_count':len(sweep),'parameter_sweep_all_match':len(sweep_mismatch)==0,'parameter_sweep_mismatches':sweep_mismatch,'parameter_sweep':sweep,
+        'class_membership_probes':membership,'all_valid_class_members_not_detected':all_membership_ok,
         'parameter_variant_count':len(pvars),'parameterized_generator_fields':['n','family','supplied_edges','intervention_sites','read_sites','base_state_filter','noise_mask','damage_mask','repair_mask','repair_policy','control','gate_site']},
       'stochastic_birthdeath':stoch,'nondeterministic_repair':nondet,'blinded_lab':bl,
       'definitions':{

@@ -39,12 +39,12 @@ def generate(r):
     b+=f'<text x="25" y="{y}" font-size="13" font-family="sans-serif">k2 relations={s["ring_k2_relation_count"]}, all allowed-table invariant={s["ring_k2_all_local_invariant_allowed"]}, boundary witness={s["ring_k2_boundary_witness"]}</text>'; y+=28
     n3=s['nondet_n3_dfa']; nf=s['nondet_n3_nfa_witness']
     b+=f'<text x="25" y="{y}" font-size="13" font-family="sans-serif">n2 machines={s["nondet_n2"]["machines"]}, pairs={s["nondet_n2"]["pairs"]}, max={s["nondet_n2"]["max_shortest_distinguishing_length"]}; n3 DFA reps={n3["symmetry_reps"]}, pair_cases={n3["pair_cases_checked"]}, max={n3["max_shortest_length"]}, word={n3["max_witness"]["word"]}</text>'; y+=28
-    b+=f'<text x="25" y="{y}" font-size="13" font-family="sans-serif">n3 subset pair cases={s["nondet_n3_subset_pair_cases"]}; n3 NFA witness shortest={nf["shortest_length"]}, word={nf["word"]}, masks A={nf["trace_masks_A"]}, B={nf["trace_masks_B"]}, shorter equal={nf["all_shorter_words_equal"]}; bounds={s["nondet_bounds_n3"]}</text>'; y+=28
+    b+=f'<text x="25" y="{y}" font-size="13" font-family="sans-serif">n3 subset pair cases={s["nondet_n3_subset_pair_cases"]}; n3 NFA witness shortest={nf["shortest_length"]}, word={nf["word"]}, masks A={nf["trace_masks_A"]}, B={nf["trace_masks_B"]}, shorter equal={nf["all_shorter_words_equal"]}; exact bounds={s["nondet_bounds_n3"]}; exhaustive max={s["nondet_n3_exhaustive_summary"]["max_shortest_length"]}, classes={s["nondet_n3_exhaustive_summary"]["behavior_equivalence_classes"]}, depth7 split={s["nondet_n3_exhaustive_summary"]["depth7_split_groups"]}</text>'; y+=28
     b+=f'<text x="25" y="{y}" font-size="13" font-family="sans-serif">growth family n/length: {[(r["n"],r["shortest_length"]) for r in s["nondet_growth_rows"]]}; upper bounds {[(r["n"],r["upper_bound"]) for r in s["nondet_growth_rows"]]}</text>'
     m3={'figure':'ring_k2_nondeterministic','stage':10,'ring_k2_relation_count':s['ring_k2_relation_count'],
       'ring_k2_all_local_invariant_allowed':s['ring_k2_all_local_invariant_allowed'],'ring_k2_boundary_witness':s['ring_k2_boundary_witness'],
       'nondet_n2':s['nondet_n2'],'nondet_n3_dfa':n3,'nondet_n3_subset_pair_cases':s['nondet_n3_subset_pair_cases'],
-      'nondet_n3_nfa_witness':nf,'nondet_growth_rows':s['nondet_growth_rows'],'nondet_bounds_n3':s['nondet_bounds_n3']}
+      'nondet_n3_nfa_witness':nf,'nondet_growth_rows':s['nondet_growth_rows'],'nondet_bounds_n3':s['nondet_bounds_n3'],'nondet_n3_exhaustive_summary':s['nondet_n3_exhaustive_summary']}
     svg('ring_k2_nondeterministic.svg','Stage-10 ring k2 boundary characterization and n3 nondeterministic/growth witnesses',b,m3,height=720)
     # 4 audit/minimality/lean
     b='<text x="25" y="70" font-size="14" font-family="sans-serif">Refined Stage-8/9 audit typing, explicit minimality definition/checks, Lean axiom scope</text>'; y=105
@@ -55,7 +55,7 @@ def generate(r):
     b+=f'<text x="25" y="{y+10}" font-size="12" font-family="sans-serif">Lean checks={s["lean_theorem_checks"]}</text>'
     m4={'figure':'audit_refinement_minimality','stage':10,'audit_refinement_summary':s['audit_refinement_summary'],
       'audit_minimality_definition':s['audit_minimality_definition'],'audit_minimality_checks':s['audit_minimality_checks'],
-      'lean_theorem_checks':s['lean_theorem_checks']}
+      'lean_theorem_checks':s['lean_theorem_checks'],'audit_witness_count':s['audit_witness_count']}
     svg('audit_refinement_minimality.svg','Stage-10 refined audit typing, explicit minimality checks and Lean scope',b,m4,height=760)
     return len(list(OUT.glob('*.svg')))
 if __name__=='__main__': print('use run_all.py')

@@ -21,7 +21,7 @@ def check():
     if not rp.exists(): return {'overall':'FAIL','errors':errs+['results_missing'],'details':det}
     res=json.loads(rp.read_text()); s=res.get('summary',{})
     if res.get('ok') is not True or res.get('stage')!=10 or res.get('baseline')!=BASE: errs.append('header')
-    s2={'condition_count':10,'condition_status_counts':{'counterexample':2,'open':2,'theorem':6},
+    s2={'condition_count':10,'condition_status_counts':{'counterexample':2,'open':1,'theorem':7},
       'condition_category_counts':{'audit':2,'cap_pareto':3,'controlled_stochastic':2,'nondeterministic':2,'ring_k2':1},
       'cap_identity_checked_m0_30':True,'cap_strictly_decreasing_m0_30':True,'cap_t13_error':'407521/16777216',
       'pareto_growth_m':[1,2,3,4,5,6],'pareto_growth_frontier_sizes':[3,4,5,6,7,8],
@@ -34,8 +34,10 @@ def check():
       'nondet_n2':{'deterministic_pair_bound':8,'distinguishable_pairs':44172,'machines':324,'max_shortest_distinguishing_length':2,'pairs':52326,'subset_product_bound':16,'trace_equivalent_pairs':8154},
       'nondet_n3_dfa':{'distinguishable_pairs':420071,'machines_total':5832,'max_shortest_length':4,'max_witness':{'length':4,'machine_A':{'out':2,'tr':[[0,1],[0,2],[0,0]]},'machine_B':{'out':2,'tr':[[0,1],[0,2],[0,2]]},'word':[1,1,1,1]},'pair_cases_checked':496506,'symmetry_reps':996,'trace_equivalent_pairs':76435},
       'nondet_n3_subset_pair_cases':{'count':64,'nonempty_pairs':49},
-      'nondet_n3_nfa_witness':{'all_shorter_words_equal':True,'final_output_mask_A':1,'final_output_mask_B':3,'note':'explicit multi-target n3 NFA pair; shortest length7 > n3 deterministic exhaustive max4 and n2 exhaustive max2','pair':{'A':{'out':4,'tr':[[2,5,4],[2,1,1]]},'B':{'out':2,'tr':[[4,6,3],[4,1,1]]},'alphabet':[0,1],'n_states':3},'shortest_length':7,'trace_masks_A':[1,1,3,3,3,3,1,1],'trace_masks_B':[1,1,3,3,3,3,1,3],'word':[0,0,0,0,0,1,0]},
-      'nondet_bounds_n3':[7,63],
+      'nondet_n3_nfa_witness':{'all_shorter_words_equal':True,'final_output_mask_A':1,'final_output_mask_B':3,'note':'explicit multi-target n3 NFA pair attains exhaustive exact maximum7 (> deterministic/singleton max4 and n2 max2)','pair':{'A':{'out':4,'tr':[[2,5,4],[2,1,1]]},'B':{'out':2,'tr':[[4,6,3],[4,1,1]]},'alphabet':[0,1],'n_states':3},'shortest_length':7,'trace_masks_A':[1,1,3,3,3,3,1,1],'trace_masks_B':[1,1,3,3,3,3,1,3],'word':[0,0,0,0,0,1,0]},
+      'nondet_bounds_n3':[7,7],
+      'nondet_n3_exhaustive_summary':{'all_distinct_class_pairs_separated_by_depth7':True,'behavior_equivalence_classes':32850,'class_pair_distance_histogram':{'7':12},'class_pairs_checked_at_depth6':12,'depth6_signature_groups':32838,'depth6_split_groups':12,'depth7_signature_groups':32850,'depth7_split_groups':0,'machines_total':941192,'max_shortest_length':7,'max_witness_pair_count':12,'transition_systems':117649},
+      'audit_witness_count':30,
       'audit_refinement_summary':{'all_typed':True,'condition_count':30,'type_counts':{'complementary_claim_counterexample':4,'scope_demarcation_boundary':16,'true_counterexample':10},'typed_count':30,'untyped_count':0}}
     for k,v in s2.items():
         if s.get(k)!=v: errs.append('summary:'+k)
@@ -43,6 +45,10 @@ def check():
     if s.get('nondet_growth_rows')!=[{'n':n,'shortest_length':n-1,'upper_bound':2**(2*n)-1,'word':[1]*(n-1)} for n in range(2,9)]: errs.append('summary:nondet_growth_rows')
     if s.get('minimal_trap2',{}).get('naive_determinant')!='0' or s.get('minimal_trap2',{}).get('h')!={'0':'0','1':'1'}: errs.append('summary:minimal_trap2')
     if not all(v.get('verified') is True for v in s.get('audit_minimality_checks',{}).values()): errs.append('summary:audit_minimality_checks')
+    au=res.get('open_frontiers',{}).get('audit_refinement',{})
+    if au.get('witness_count')!=30 or au.get('all_rows_have_witness') is not True or len(au.get('rows',[]))!=30 or not all(r.get('witness') is not None for r in au.get('rows',[])): errs.append('audit_rows_witnesses')
+    ex=res.get('open_frontiers',{}).get('nondeterministic',{}).get('n3_nfa_exhaustive',{})
+    if ex.get('machines_total')!=941192 or ex.get('behavior_equivalence_classes')!=32850 or ex.get('depth7_split_groups')!=0 or ex.get('max_shortest_length')!=7 or len(ex.get('max_witness_pairs',[]))!=12: errs.append('n3_exhaustive_facts')
     if len(s.get('cap_display_t_values',[]))!=7 or s['cap_display_t_values'][0]['error']!='1/4': errs.append('summary:cap_display_t_values')
     try:
         v0=NOTES/'visualizations'; meta={}
@@ -50,8 +56,8 @@ def check():
             t=(v0/fn).read_text(); meta[fn]=json.loads(re.sub(r'&gt;','>',re.sub(r'&lt;','<',re.sub(r'&amp;','&',re.search(r'<metadata>(.*?)</metadata>',t).group(1)))))
         if meta['cap_error_pareto_growth.svg'].get('cap_t13_error')!='407521/16777216' or meta['cap_error_pareto_growth.svg'].get('pareto_growth_all_prefix_nondominated') is not True: errs.append('visual_meta_cap')
         if meta['controlled_closed_traps.svg'].get('controlled_baseline_max')!='1/3' or meta['controlled_closed_traps.svg'].get('controlled_threshold_separates') is not True: errs.append('visual_meta_controlled')
-        if meta['ring_k2_nondeterministic.svg'].get('ring_k2_boundary_witness',{}).get('actual_rows')!=[1,3,5,10] or meta['ring_k2_nondeterministic.svg'].get('nondet_n3_nfa_witness',{}).get('shortest_length')!=7: errs.append('visual_meta_nd')
-        if meta['audit_refinement_minimality.svg'].get('audit_refinement_summary',{}).get('untyped_count')!=0 or meta['audit_refinement_minimality.svg'].get('audit_refinement_summary',{}).get('type_counts',{}).get('complementary_claim_counterexample')!=4: errs.append('visual_meta_audit')
+        if meta['ring_k2_nondeterministic.svg'].get('ring_k2_boundary_witness',{}).get('actual_rows')!=[1,3,5,10] or meta['ring_k2_nondeterministic.svg'].get('nondet_n3_nfa_witness',{}).get('shortest_length')!=7 or meta['ring_k2_nondeterministic.svg'].get('nondet_bounds_n3')!=[7,7] or meta['ring_k2_nondeterministic.svg'].get('nondet_n3_exhaustive_summary',{}).get('max_shortest_length')!=7: errs.append('visual_meta_nd')
+        if meta['audit_refinement_minimality.svg'].get('audit_refinement_summary',{}).get('untyped_count')!=0 or meta['audit_refinement_minimality.svg'].get('audit_refinement_summary',{}).get('type_counts',{}).get('complementary_claim_counterexample')!=4 or meta['audit_refinement_minimality.svg'].get('audit_witness_count')!=30: errs.append('visual_meta_audit')
     except Exception: errs.append('visual_meta_read')
     if len(list((NOTES/'visualizations').glob('*.svg')))<4: errs.append('visualizations')
     try:
@@ -128,7 +134,7 @@ def check():
         if not any(p.startswith(a) or p==a for a in ALLOWED): errs.append('disallowed_path:'+p)
     root_claims=subprocess.run(['git','show',BASE+':claims.tsv'],cwd=str(ROOT),capture_output=True).stdout
     if root_claims!=(ROOT/'claims.tsv').read_bytes(): errs.append('root_claims_changed')
-    det.update({'conditions':10,'claims':len(rows),'lean_theorems':len(THM),'fixed_masks':768,'strategy_horizons':2})
+    det.update({'conditions':10,'claims':len(rows),'lean_theorems':len(THM),'n3_exhaustive_max':7,'n3_behavior_classes':32850,'audit_witness_count':30})
     return {'overall':'PASS' if not errs else 'FAIL','errors':errs,'details':det}
 if __name__=='__main__':
     ap=argparse.ArgumentParser(); ap.add_argument('--json',action='store_true'); a=ap.parse_args(); d=check()

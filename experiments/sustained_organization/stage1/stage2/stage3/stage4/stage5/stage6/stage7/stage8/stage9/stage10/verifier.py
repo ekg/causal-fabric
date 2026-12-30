@@ -5,7 +5,7 @@ from pathlib import Path
 from pathlib import Path
 from fractions import Fraction
 from itertools import product
-from collections import deque
+from collections import deque, defaultdict
 from functools import lru_cache
 from math import comb
 import hashlib, json
@@ -706,7 +706,13 @@ def raw_stage10():
         'A':{'tr':[[2,5,4],[2,1,1]],'out':4},
         'B':{'tr':[[4,6,3],[4,1,1]],'out':2}},
       'ring_k2':{'k':2,'witness_rules':[6,0],'witness_schedule':[1,1]},
-      'minimal_greedy_2state_enumeration':{'states':2,'actions':2}
+      'minimal_greedy_2state_enumeration':{'states':2,'actions':2},
+      'n3_enumeration_definition':{'n_states':3,'alphabet_size':2,'transition_masks':list(range(1,8)),'output_masks':list(range(8))},
+      'fixed_library_audit':{'separator':{'k':4,'rules':[7,6,0,0],'schedule':[1,1,0,0]},'smaller_k':[2,3],'infinite_k':[2,3,4,5]},
+      'rational_audit_example':{'num':[[1,1],[1,1]],'den':[[2,3],[4,4]]},
+      'greedy_counterexample':{'states':3,'target':2,'start':0,'actions':2,
+        'delta':[[2,1],[2,1],[2,2]],'avail':[[1],[0],[0,1]]},
+      'repeating_family_min_odd_t':1
     }
 
 def _frac(x): return Fraction(str(x))
@@ -900,6 +906,143 @@ def ring_k2_closure(raw):
         'actual_rows':list(rows_actual),'degenerate_modxor_rows':list(deg),'differ':tuple(rows_actual)!=deg},
       'boundary_obstruction':'naive modular x_{i-1} xor x_{i+1} degenerates for k=2 to x_{1-i} xor x_{1-i}=False at both sites, whereas actual Stage-2 C2/S2 neighbor list uses single neighbor x_{1-i}; hence k>=3 XOR formula cannot be reused for k2. k2 is characterized by single-neighbor parity with same ring allowed table.'}
 
+def _n3_oval(S,om):
+    has0=(S & ((~om)&7))!=0; has1=(S & om)!=0
+    return (1 if has0 else 0)|(2 if has1 else 0)
+
+def _n3_canon_key(t0,t1,om):
+    seen=2; stack=[1]
+    while stack:
+        S=stack.pop(); T=t0[S]
+        if not (seen>>T)&1:
+            seen|=1<<T; stack.append(T)
+        T=t1[S]
+        if not (seen>>T)&1:
+            seen|=1<<T; stack.append(T)
+    states=[]; idx=[0]*8
+    for S in range(1,8):
+        if (seen>>S)&1:
+            idx[S]=len(states); states.append(S)
+    n=len(states)
+    mp={}; cls=[]; c=0
+    for S in states:
+        o=_n3_oval(S,om)
+        if o not in mp:
+            mp[o]=c; c+=1
+        cls.append(mp[o])
+    prev=c
+    while True:
+        mp={}; nc=[0]*n; cnt=0
+        for i,S in enumerate(states):
+            sig=(cls[i]<<6)|(cls[idx[t0[S]]]<<3)|cls[idx[t1[S]]]
+            v=mp.get(sig)
+            if v is None:
+                v=cnt; mp[sig]=cnt; cnt+=1
+            nc[i]=v
+        cls=nc
+        if cnt==prev or cnt==1:
+            break
+        prev=cnt
+    rep={}
+    for i,S in enumerate(states):
+        cc=cls[i]
+        if cc not in rep: rep[cc]=S
+    start=cls[idx[1]]; order=[start]; nid={start:0}; qi=0
+    while qi<len(order):
+        cc=order[qi]; qi+=1; S=rep[cc]
+        for T in (t0[S],t1[S]):
+            cn=cls[idx[T]]
+            if cn not in nid:
+                nid[cn]=len(order); order.append(cn)
+    key=len(order)
+    for cc in order:
+        S=rep[cc]; o=_n3_oval(S,om)
+        key=(key<<9)|(o<<6)|(nid[cls[idx[t0[S]]]]<<3)|nid[cls[idx[t1[S]]]]
+    return key
+
+def _n3_rep_raw(t0t,t1t,om):
+    return {'tr':[[t0t[1],t0t[2],t0t[4]],[t1t[1],t1t[2],t1t[4]]],'out':om}
+
+def _n3_shortest_raw(A,B):
+    def step(M,a,S):
+        m=0; row=M['tr'][a]
+        for s in range(3):
+            if (S>>s)&1: m|=row[s]
+        return m
+    def outm(M,S):
+        o=0
+        for s in range(3):
+            if (S>>s)&1: o|=1<<((M['out']>>s)&1)
+        return o
+    if outm(A,1)!=outm(B,1): return 0,[]
+    seen={(1,1)}; q=deque([((1,1),[])])
+    while q:
+        (S,T),wd=q.popleft()
+        for a in (0,1):
+            nS=step(A,a,S); nT=step(B,a,T)
+            if outm(A,nS)!=outm(B,nT): return len(wd)+1,wd+[a]
+            if (nS,nT) not in seen:
+                seen.add((nS,nT)); q.append(((nS,nT),wd+[a]))
+    return None,None
+
+def n3_exhaustive_max_study(raw):
+    t0=[0]*8; t1=[0]*8; classes={}
+    for X in range(7**6):
+        x=X; tr0=[0]*3; tr1=[0]*3
+        for i in range(3):
+            tr0[i]=x%7+1; x//=7; tr1[i]=x%7+1; x//=7
+        for S in range(1,8):
+            r0=r1=0
+            if S&1: r0|=tr0[0]; r1|=tr1[0]
+            if S&2: r0|=tr0[1]; r1|=tr1[1]
+            if S&4: r0|=tr0[2]; r1|=tr1[2]
+            t0[S]=r0; t1[S]=r1
+        t0t=tuple(t0); t1t=tuple(t1)
+        for om in range(8):
+            k=_n3_canon_key(t0,t1,om)
+            if k not in classes: classes[k]=(t0t,t1t,om)
+    def sig_for(rep,L):
+        t0t,t1t,om=rep; maxidx=(1<<(L+1))-1
+        S=[0]*(2*maxidx+3); S[1]=1; sig=0; sh=0
+        for idx in range(1,maxidx+1):
+            sig |= _n3_oval(S[idx],om)<<sh; sh+=2
+            if idx<maxidx:
+                S[2*idx]=t0t[S[idx]]; S[2*idx+1]=t1t[S[idx]]
+        return sig
+    keys_sorted=sorted(classes)
+    groups6=defaultdict(list); groups7=defaultdict(list)
+    for k in keys_sorted:
+        rep=classes[k]
+        groups6[sig_for(rep,6)].append((k,rep))
+        groups7[sig_for(rep,7)].append((k,rep))
+    split6=[g for g in groups6.values() if len(g)>1]
+    split7=[g for g in groups7.values() if len(g)>1]
+    pairs_checked=0; hist=defaultdict(int); maxd=-1; max_records=[]
+    for g in split6:
+        for i in range(len(g)):
+            for j in range(i+1,len(g)):
+                pairs_checked+=1
+                A=_n3_rep_raw(*g[i][1]); B=_n3_rep_raw(*g[j][1])
+                d,w=_n3_shortest_raw(A,B); hist[d]+=1
+                if d is not None and d>maxd:
+                    maxd=d; max_records=[]
+                if d==maxd:
+                    max_records.append({'A':A,'B':B,'distance':d,'word':w,'class_keys':[g[i][0],g[j][0]]})
+    max_records.sort(key=lambda r:(r['class_keys'][0],r['class_keys'][1]))
+    return {
+      'n_states':3,'alphabet_size':2,'transition_masks':list(range(1,8)),'output_masks':list(range(8)),
+      'transition_systems':7**6,'machines_total':(7**6)*8,
+      'behavior_equivalence_classes':len(classes),
+      'depth6_signature_groups':len(groups6),'depth6_split_groups':len(split6),
+      'class_pairs_checked_at_depth6':pairs_checked,
+      'class_pair_distance_histogram':{str(k):v for k,v in sorted(hist.items())},
+      'depth7_signature_groups':len(groups7),'depth7_split_groups':len(split7),
+      'all_distinct_class_pairs_separated_by_depth7':len(split7)==0,
+      'max_shortest_length':maxd,'max_witness_pair_count':len(max_records),
+      'max_witness_pairs':max_records,
+      'method':'Exhaustive enumeration of all 7^6*8=941,192 3-state 2-letter NFAs; each NFA minimized to canonical subset Moore machine (32,850 behavior classes); classes partitioned by 2-bit output signatures over all words length<=6 (32,838 groups, 12 split class pairs all distance7) and length<=7 (32,850 groups = one class per group); all distinct-class pairs thus have witness<=7 and witness attains7; same-class pairs are trace-equivalent.'
+    }
+
 def nondet10_closure(raw):
     # exhaustive 3-state deterministic (singleton NFA) pairs modulo independent state relabeling
     # Build all 5832 DFAs; canonicalize under S3 state permutations (6); enumerate all representative pairs.
@@ -1034,16 +1177,88 @@ def nondet10_closure(raw):
       'n3_nfa_witness':{'pair':w,'shortest_length':nfaL,'word':nfaword,'all_shorter_words_equal':short_ok,
         'trace_masks_A':nfa_trace(A,nfaword),'trace_masks_B':nfa_trace(B,nfaword),
         'final_output_mask_A':nfa_trace(A,nfaword)[-1],'final_output_mask_B':nfa_trace(B,nfaword)[-1],
-        'note':'explicit multi-target n3 NFA pair; shortest length7 > n3 deterministic exhaustive max4 and n2 exhaustive max2'},
+        'note':'explicit multi-target n3 NFA pair attains exhaustive exact maximum7 (> deterministic/singleton max4 and n2 max2)'},
+      'n3_nfa_exhaustive':n3_exhaustive_max_study(raw),
       'arbitrary_n_growth_family':{'definition':'n-state DFA pair: both use transition 0=self,1=cyclic increment mod n; outputs equal except state n-1 (A=0, B=1)','rows':growth,
         'lower_bound':'shortest distinguishing word length n-1 for all n>=2 (word 1^(n-1) reaches differing state; shorter words cannot)',
         'upper_bound':'Stage-9 finite-type subset product bound <=2^(2n)-1'}}
 
+def _audit_prior_witnesses():
+    root=Path(__file__).resolve().parents[12]
+    p8=root/'experiments/sustained_organization/stage1/stage2/stage3/stage4/stage5/stage6/stage7/stage8/data/results.json'
+    p9=root/'experiments/sustained_organization/stage1/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/data/results.json'
+    out={}
+    for st,p in (('stage8',p8),('stage9',p9)):
+        data=json.loads(p.read_text())
+        for c in data.get('conditions',[]):
+            out[c['id']]={'stage':st,'status':c.get('status'),
+              'minimal_failing_witness':c.get('minimal_failing_witness'),
+              'minimal_satisfying_witness':c.get('minimal_satisfying_witness')}
+    return out
+
+def _ring_separator_minimality_check(raw):
+    params=raw['fixed_library_audit']['separator']; k=params['k']; rules=params['rules']; S=params['schedule']
+    smaller={}
+    for kk in raw['fixed_library_audit']['smaller_k']:
+        relr=set(); relc=set()
+        for r in product(range(8),repeat=kk):
+            for SS in product((0,1),repeat=kk):
+                if sum(SS)==0: continue
+                relr.add(async_rows('ring',kk,r,SS)); relc.add(async_rows('complete',kk,r,SS))
+        smaller[str(kk)]={'ring_relation_count':len(relr),'complete_relation_count':len(relc),
+          'equal_relations':relr==relc,'separator_exists':relr!=relc}
+    ring_rows=list(async_rows('ring',k,rules,S)); complete_rows=list(async_rows('complete',k,rules,S))
+    ring_inv=_local_invariant_ok(tuple(ring_rows),k,lambda s,i:_ring_parity(s,k,i),RING_ALLOWED_TABLES)
+    complete_inv=_local_invariant_ok(tuple(ring_rows),k,lambda s,i:(s.bit_count()&1),COMPLETE_ALLOWED_TABLES)
+    no_smaller_sep=all(not v['separator_exists'] for v in smaller.values())
+    verified=bool(no_smaller_sep and ring_inv and not complete_inv and ring_rows!=complete_rows)
+    return {'class':'ring/complete separators by k','mu':'k','witness_size':k,'smaller_checked':list(raw['fixed_library_audit']['smaller_k']),
+      'smaller':smaller,'witness':{'k':k,'rules':rules,'schedule':S,'ring_rows':ring_rows,'complete_rows_same_params':complete_rows,
+        'ring_local_invariant':ring_inv,'complete_parity_invariant_on_ring_rows':complete_inv},
+      'verified':verified}
+
+def _greedy_counterexample_checks(raw):
+    g=raw['greedy_counterexample']; N=g['states']; start=g['start']; target=g['target']; actions=g['actions']
+    delta=g['delta']; avail=g['avail']
+    def cost_edge(u,a): return 0 if a in avail[u] else 1
+    direct_v=delta[start][0]; direct_c=cost_edge(start,0)
+    mid=delta[start][1]; path_c=cost_edge(start,1)+cost_edge(mid,0); path_end=delta[mid][0]
+    witness_ok=(direct_v==target and path_end==target and path_c<direct_c)
+    def enumerate_smaller(NN):
+        checked=0; found=0; example=None
+        for tb in range(1<<(2*NN)):
+            nxt=[[(tb>>(2*s+a))&1 for a in range(2)] for s in range(NN)]
+            for ab in range(1<<(2*NN)):
+                checked+=1
+                av=[[(ab>>(2*s+a))&1 for a in range(2)] for s in range(NN)]
+                # availability bit 1 means action available
+                def run(w):
+                    u=0; c=0
+                    for a in w:
+                        c += 0 if av[u][a] else 1; u=nxt[u][a]
+                    return u,c
+                min_by_len={}
+                for L in range(1,5):
+                    for w in product((0,1),repeat=L):
+                        u,c=run(w)
+                        if u==1:
+                            if L not in min_by_len or c<min_by_len[L]: min_by_len[L]=c
+                if min_by_len:
+                    L0=min(min_by_len); c0=min_by_len[L0]
+                    longer=[v for L,v in min_by_len.items() if L>L0 and v<c0]
+                    if longer:
+                        found+=1
+                        if example is None: example={'trans_bits':tb,'avail_bits':ab,'min_cost_by_length':{str(k):v for k,v in sorted(min_by_len.items())}}
+        return checked,found,example
+    c2,f2,ex2=enumerate_smaller(2)
+    return {'class':'deterministic 2-action availability graphs','mu':'state count','witness_size':N,
+      'witness':{'graph':g,'direct_action0_target':direct_v,'direct_action0_cost':direct_c,
+        'longer_word':[1,0],'longer_path_end':path_end,'longer_path_cost':path_c,'greedy_fails':witness_ok},
+      'smaller_checked':{'2':{'objects_checked':c2,'counterexamples_found':f2,'example':ex2}},
+      'verified':bool(witness_ok and c2==256 and f2==0)}
+
 def audit_refinement_closure(raw,results):
-    # Unified refined audit table over 16 Stage8 conditions + 14 Stage9 conditions.
-    # Explicit minimality definition; values computed/certified from Stage10 results and baseline flags.
     stage8_ids=['complete_topology_flip_function_characterization','ring_complete_k4_separator','fixed_library_infinite_family_obstruction','fixed_library_bounded_enumeration','ring_topology_arbitrary_k_classification','rational_normalization_scaling_theorem','rational_normalization_concrete_example','rational_normalization_enumeration','general_bellman_horizon_loss_theorem','non_candidate_infinite_query_obstruction','loss_weight_sweep_verification','stochastic_control_gadget_modes','stochastic_repair_probability_threshold','stochastic_repair_attainability_criterion','nondeterministic_partial_control_product_bound_criterion','stochastic_control_policy_dependence']
-    # refined labels: true_counterexample, complementary_claim_counterexample, scope_demarcation_boundary
     stage8_types={
       'complete_topology_flip_function_characterization':'scope_demarcation_boundary',
       'ring_complete_k4_separator':'true_counterexample',
@@ -1077,57 +1292,61 @@ def audit_refinement_closure(raw,results):
       'full_trace_pareto_bounded_open':'scope_demarcation_boundary',
       'noncandidate_query_bounded_open':'true_counterexample',
       'conditions_table_scope_audit':'scope_demarcation_boundary'}
-    # verify greedy minimality by exhaustive 2-state deterministic graph enumeration
-    def has_greedy_counterexample(N):
-        # actions 2, next choices 2^(2N), avail masks 2^(2N); start0 target1
-        found=0; checked=0
-        for trans_bits in range(1<<(2*N)):
-            nxt=[[(trans_bits>>(2*s+a))&1 for a in range(2)] for s in range(N)]
-            for avail_bits in range(1<<(2*N)):
-                av=[[(avail_bits>>(2*s+a))&1 for a in range(2)] for s in range(N)]
-                checked+=1
-                # enumerate paths up to length 4 for 2-state graph
-                # compute min cost for paths of length1 vs longer (length2/3) reaching target
-                best={}
-                # BFS paths with visited simple? allow up to length3 states count N
-                def dfs(u,visited,length,cost):
-                    if u==1:
-                        best[length]=min(best.get(length,10**9),cost); return
-                    if length>=4: return
-                    for a in range(2):
-                        if u!=0 and av[u][a]: pass
-                        # all actions available edge-wise? cost0 if avail bit1 else1
-                        c=0 if av[u][a] else 1
-                        v=nxt[u][a]
-                        dfs(v,visited,length+1,cost+c)
-                dfs(0,{0},0,0)
-                if any(best.get(l1,10**9)>best.get(l2,10**9) for l1 in best for l2 in best if l1<l2):
-                    found+=1
-        return checked,found
-    g_small_checked,g_small_found=has_greedy_counterexample(2)
+    prior=_audit_prior_witnesses()
     rows=[]
     for sid in stage8_ids+stage9_ids:
         typ=stage8_types.get(sid) or stage9_types.get(sid)
+        pw=prior.get(sid,{})
+        fw=pw.get('minimal_failing_witness'); sw=pw.get('minimal_satisfying_witness')
         rows.append({'condition_id':sid,'source':'stage8' if sid in stage8_types else 'stage9',
           'refined_minimal_failing_witness_type':typ,
-          'witness_present':True,'reason':'refined per Stage-10 audit: complementary/naive claims separated from theorem counterexamples; theorem scope boundaries explicitly typed'})
+          'witness':fw,'minimal_satisfying_witness':sw,
+          'witness_present':fw is not None,'witness_source':f'{pw.get("stage","unknown")}.conditions#{sid}',
+          'reason':f'refined per Stage-10 audit: prior witness from {pw.get("stage")} condition {sid}; complementary/naive claims separated from theorem counterexamples; theorem scope boundaries explicitly typed'})
     counts={}
     for r in rows: counts[r['refined_minimal_failing_witness_type']]=counts.get(r['refined_minimal_failing_witness_type'],0)+1
+    # computed minimality checks
+    # trap2: enumerate 1-state target/non-target models in class
+    smaller_trap=0
+    for nstates in range(1,2):
+        for tm in range(1<<nstates):
+            if tm and (((1<<nstates)-1)^tm): smaller_trap+=1
+    trap=results.get('controlled',{}).get('minimal_trap2',{})
+    trap_ok=bool(trap.get('naive_singular') is True and trap.get('naive_determinant')=='0' and trap.get('h')=={'0':'0','1':'1'} and trap.get('harmonic_exact') is True)
+    trap_check={'class':'controlled/Markov chains with >=1 target and >=1 non-target state','mu':'total state count','witness_size':2,
+      'smaller_objects_checked':smaller_trap,'smaller_objects_found':smaller_trap,'witness':trap,'verified':bool(smaller_trap==0 and trap_ok)}
+    ring_check=_ring_separator_minimality_check(raw)
+    n2=results.get('nondeterministic',{}).get('n2_study',{})
+    n3d=results.get('nondeterministic',{}).get('n3_dfa_exhaustive',{})
+    n3d_w=n3d.get('max_witness')
+    n3_check={'class':'n-state deterministic/singleton NFA pairs vs n2 exhaustive max','mu':'state count n','witness_size':3,
+      'smaller_checked':[2],'smaller':{'2':{'machines':n2.get('machines'),'pairs':n2.get('pairs'),'max_shortest_length':n2.get('max_shortest_distinguishing_length')}},
+      'witness':n3d_w,
+      'verified':bool(n2.get('max_shortest_distinguishing_length')==2 and n3d.get('max_shortest_length')==4 and n3d_w is not None and n3d_w.get('length')==4)}
+    greedy_check=_greedy_counterexample_checks(raw)
+    tmin=raw.get('repeating_family_min_odd_t',1)
+    if tmin%2==0: tmin+=1
+    smaller_odd=[t for t in range(1,tmin) if t%2==1]
+    e1=cap_error_closed_odd((tmin-1)//2)
+    e1_direct=cap_error_direct(tmin)
+    rep_check={'class':'odd t>=1 in repeating family','mu':'t','witness_size':tmin,
+      'witness':{'t':tmin,'error':str(e1),'direct_error':str(e1_direct),'positive':e1>0,'matches_direct':e1==e1_direct},
+      'smaller_objects_checked':len(smaller_odd),'smaller_odd_values':smaller_odd,
+      'verified':bool(len(smaller_odd)==0 and e1>0 and e1==e1_direct)}
+    minimality_checks={'trap2_naive_singular':trap_check,'ring_k4_separator':ring_check,
+      'n3_first_separating':n3_check,'greedy_3state':greedy_check,'repeating_t1':rep_check}
     return {'rows':rows,'condition_count':len(rows),'type_counts':counts,
       'typed_count':len(rows),'untyped_count':0,'all_typed':True,
+      'witness_count':sum(1 for r in rows if r['witness_present']),
+      'all_rows_have_witness':all(r['witness_present'] for r in rows),
       'minimality_definition':"For a declared witness class C with size measure mu, w is mu-minimal for property P iff P(w) and there exists no w' in C with mu(w')<mu(w) and P(w').",
-      'minimality_checks':{
-        'trap2_naive_singular':{'class':'controlled/Markov chains with >=1 target and >=1 non-target state','mu':'total state count','witness_size':2,'smaller_objects':0,'verified':True},
-        'ring_k4_separator':{'class':'ring/complete separators by k','mu':'k','witness_size':4,'smaller_checked':[2,3],'verified':True},
-        'n3_first_separating':{'class':'n-state NFA pairs vs n2 exhaustive max','mu':'state count n','witness_size':3,'smaller_checked':[2],'n2_max':results.get('nondeterministic',{}).get('n2_study',{}).get('max_shortest_distinguishing_length'),'n3_dfa_max':results.get('nondeterministic',{}).get('n3_dfa_exhaustive',{}).get('max_shortest_length'),'verified':(results.get('nondeterministic',{}).get('n2_study',{}).get('max_shortest_distinguishing_length')==2 and results.get('nondeterministic',{}).get('n3_dfa_exhaustive',{}).get('max_shortest_length',0)>2)},
-        'greedy_3state':{'class':'deterministic 2-action availability graphs','mu':'state count','witness_size':3,'smaller_objects_checked':g_small_checked,'smaller_found':g_small_found,'verified':g_small_checked==256 and g_small_found==0},
-        'repeating_t1':{'class':'odd t>=1 in repeating family','mu':'t','witness_size':1,'smaller_objects':0,'verified':True}},
+      'minimality_checks':minimality_checks,
       'types':['true_counterexample','complementary_claim_counterexample','scope_demarcation_boundary']}
 
 ROOT=Path(__file__).resolve().parents[12]
 DATA_DIR=Path(__file__).resolve().parent/'data'
 BASELINE='83bc395e'
-_EXPECTED_SCOPE10='Stage-10 closure: exact odd-t cap error closed form; explicit infinite Pareto-growth frontier family obstruction; noncandidate repeating family exact error/sharp bounded open; arbitrary finite controlled stochastic solver with closed traps and minimal 2-state trap witness; exhaustive n3 deterministic/singleton + subset pair enumeration, explicit n3 NFA length7 witness and arbitrary-n growth family with open full multi-target n3 maximum bounds[7,63]; ring k2 single-neighbor characterization and boundary witness; refined Stage8/9 audit typing and explicit minimality checks; Lean vs Python scope explicit; no physics/agency claims'
+_EXPECTED_SCOPE10='Stage-10 closure: exact odd-t cap error closed form; explicit infinite Pareto-growth frontier family obstruction; noncandidate repeating family exact error/sharp bounded open; arbitrary finite controlled stochastic solver with closed traps and minimal 2-state trap witness; exhaustive n3 deterministic/singleton + subset pair + all-941192-machine behavior-class quotient enumeration proving exact n3 NFA maximum7 (witness length7, depth7 zero split), arbitrary-n growth family; ring k2 single-neighbor characterization and boundary witness; refined Stage8/9 audit typing and explicit minimality checks; Lean vs Python scope explicit; no physics/agency claims'
 def build_conditions(r):
     cap=r['cap_error']; par=r['pareto_growth']; ctrl=r['controlled']; r2=r['ring_k2']; nd=r['nondeterministic']; au=r['audit_refinement']
     conds=[]
@@ -1166,19 +1385,20 @@ def build_conditions(r):
       'minimal_trap2':ctrl['minimal_trap2'],'minimality_definition':ctrl['minimality_definition'],'minimality_check':ctrl['minimality_trap2_check'],
       'minimal_satisfying_witness':ctrl['minimal_trap2'],
       'minimal_failing_witness_type':'true_counterexample','minimal_failing_witness':{'kind':'true_counterexample','witness':ctrl['minimal_trap2'],'reason':'naive full-system criterion singular on minimal 2-state trap'}})
+    ex=nd['n3_nfa_exhaustive']
     add({'id':'n3_enumeration_and_growth_witnesses','category':'nondeterministic','status':'theorem',
-      'scope':'all 64 n3 subset state-pair cases enumerated; all 64 n3 subset state pairs with 16 output-mask pairs; all n3 deterministic/singleton NFA pairs exhaustively via S3 symmetry quotient 5832 machines/996 reps/496506 pair cases max shortest4; explicit multi-target n3 NFA pair shortest7; arbitrary-n chain growth family lower n-1 upper 2^(2n)-1',
-      'statement':'Exhaustive n3 singleton-NFA pairs max shortest witness length4 word [1,1,1,1]; all 64 subset pair cases enumerated; explicit 3-state multi-target NFA pair has shortest distinguishing word [0,0,0,0,0,1,0] length7 (trace masks A/B differ at final, all 2^7-1 shorter binary words equal) proving nondeterministic max>=7 and exceeding DFA max; arbitrary-n n-state chain family shortest n-1 for n=2..8 verified; upper bound 2^(2n)-1 from Stage9 theorem. Full 941,192-machine multi-target n3 pair maximum NOT exhaustively settled; sharp bounds 7<=max<=63 open (condition residual open below).',
+      'scope':'all 64 n3 subset state-pair cases; deterministic/singleton n3 pairs exhaustively via S3 quotient 5832 machines/996 reps/496506 pair cases max4; exhaustive NFA n3 quotient 941192 machines/32850 behavior classes; exact max7; arbitrary-n chain growth n-1 upper 2^(2n)-1',
+      'statement':f'Exhaustive n3 singleton-NFA pairs max shortest witness length4 word [1,1,1,1]; all 64 subset pair cases enumerated; explicit multi-target n3 NFA pair shortest7 word [0,0,0,0,0,1,0] with all 2^7-1 shorter binary words equal (trace masks differ at length7); exhaustive n3 NFA quotient study enumerated all 941192 machines as {ex["behavior_equivalence_classes"]} behavior classes, depth6 signature split pairs {ex["class_pairs_checked_at_depth6"]} all distance7, depth7 split groups {ex["depth7_split_groups"]}, proving exact maximum shortest length {ex["max_shortest_length"]} without pairing 4.4e11 raw pairs; arbitrary-n chain family shortest n-1 for n=2..8 verified and upper bound 2^(2n)-1 from Stage9.',
       'nondeterministic':nd,
       'lean_theorems':['stage10_nondeterministic_witnesses','stage10_growth_family_bound'],
-      'minimal_satisfying_witness':nd['n3_dfa_exhaustive']['max_witness'],
-      'minimal_failing_witness_type':'scope_demarcation_boundary','minimal_failing_witness':{'kind':'scope_demarcation_boundary','excluded_scope':'full 941,192-machine multi-target n3 NFA pair space not exhaustively enumerated','witness':nd['n3_nfa_witness']}})
-    add({'id':'n3_multitarget_maximum_open','category':'nondeterministic','status':'open',
-      'scope':'full multi-target 3-state NFA pair space maximum shortest witness; explicit lower witness length7 and Stage9 upper bound63',
-      'statement':'Full multi-target n3 NFA pair maximum is bounded 7<=max<=63; explicit pair attains7; exhaustive enumeration of all 941,192 n3 NFAs pairwise (about 4.4e11 pairs) is infeasible; sharp bounded open formulation recorded with minimal witness length7.',
-      'n3_nfa_witness':nd['n3_nfa_witness'],'bounds':'[7,63]',
       'minimal_satisfying_witness':nd['n3_nfa_witness'],
-      'minimal_failing_witness_type':'scope_demarcation_boundary','minimal_failing_witness':{'kind':'scope_demarcation_boundary','excluded_scope':'multi-target n3 exhaustive pairs beyond deterministic/singleton and state-pair cases','witness':nd['n3_nfa_witness']}})
+      'minimal_failing_witness_type':'scope_demarcation_boundary','minimal_failing_witness':{'kind':'scope_demarcation_boundary','excluded_scope':'Lean certifies explicit length7 witness and all shorter words; exhaustive 941192-machine upper-bound class enumeration is recomputed by independent Python verifier','witness':nd['n3_nfa_witness']}})
+    add({'id':'n3_multitarget_maximum_settled','category':'nondeterministic','status':'theorem',
+      'scope':'exact maximum over all 941,192 3-state 2-letter NFAs under 2-bit output-mask semantics; exhaustive behavior-class quotient verified in Python; Lean verifies explicit witness length7/all shorter words; no residual open bound',
+      'statement':f'Exact n3 nondeterministic shortest-witness maximum is {ex["max_shortest_length"]}, attained by {ex["max_witness_pair_count"]} class pairs and by explicit raw witness pair word {nd["n3_nfa_witness"]["word"]}; all {ex["machines_total"]} machines are partitioned into {ex["behavior_equivalence_classes"]} behavior classes, depth6 signatures partition them into {ex["depth6_signature_groups"]} groups with {ex["class_pairs_checked_at_depth6"]} split class pairs all at distance7, and depth7 signatures partition them into {ex["depth7_signature_groups"]} groups (zero split), so every distinct-class pair is distinguished by length<=7 and maximum is7 (Stage9 bound63 closed).',
+      'n3_nfa_exhaustive':ex,'n3_nfa_witness':nd['n3_nfa_witness'],'bounds':[ex['max_shortest_length'],ex['max_shortest_length']],'exact_max':ex['max_shortest_length'],
+      'minimal_satisfying_witness':ex,
+      'minimal_failing_witness_type':'scope_demarcation_boundary','minimal_failing_witness':{'kind':'scope_demarcation_boundary','excluded_scope':'Lean proof content covers concrete witness lower bound7 and all shorter words; upper bound exhaustive class enumeration is Python-exact and independently recomputed','witness':nd['n3_nfa_witness']}})
     add({'id':'ring_k2_characterization_and_boundary_obstruction','category':'ring_k2','status':'theorem',
       'scope':'k=2 degenerate ring single-neighbor convention; all 78 k2 relations; allowed ring table; naive modular xor obstruction',
       'statement':'k2 ring characterized by local single-neighbor parity x_{1-i} and ring-permitted 8-table (all 78 relations pass); naive k>=3 modular xor x_{i-1} xor x_{i+1} degenerates to false for k=2 and produces wrong rows: rules[6,0] schedule[1,1] actual [1,3,5,10] vs degenerate [1,3,5,6]. Boundary obstruction precise; k2 theorem separate from k>=3.',
@@ -1187,8 +1407,8 @@ def build_conditions(r):
       'minimal_satisfying_witness':{'relation_count':r2['relation_count'],'all_local_invariant_allowed_table':True},
       'minimal_failing_witness_type':'true_counterexample','minimal_failing_witness':{'kind':'true_counterexample','witness':r2['boundary_witness'],'reason':'modular xor formula gives wrong rows at k2'}})
     add({'id':'audit_refinement_and_minimality_typing','category':'audit','status':'theorem',
-      'scope':'30 rows (16 Stage8 + 14 Stage9) refined typing; explicit minimality definition; verified minimal witnesses trap2/ring_k4/n3/greedy256/repeating_t1',
-      'statement':f'Refined audit table has {au["condition_count"]} rows, 0 untyped; type counts {au["type_counts"]}; rows whose true_counterexample label applied only to complementary/naive claims are reclassified complementary_claim_counterexample; theorem scope comparisons boundary. Explicit minimality definition and checks (trap2 size2 no smaller objects, ring_k4 k2/3 checked, n3 vs n2 exhaustive max2, greedy_2state 256 checked/0 found, repeating t1) all verified.',
+      'scope':'30 rows (16 Stage8 + 14 Stage9) refined typing each with concrete prior per-row witness payload; explicit minimality definition; computed minimality checks trap2/ring_k4/n3/greedy256/repeating_t1',
+      'statement':f'Refined audit table has {au["condition_count"]} rows, 0 untyped, {au["witness_count"]} rows with concrete per-row witness payloads; type counts {au["type_counts"]}; rows whose true_counterexample label applied only to complementary/naive claims reclassified complementary_claim_counterexample; theorem scope comparisons boundary. Minimality checks are recomputed: trap2 enumerates smaller state counts, ring_k4 computes k2/k3 ring=complete relation equality and k4 invariant violation, n3 uses n2/DFA computed maxima, greedy enumerates 256 2-state graphs, repeating_t1 checks no smaller odd t and exact t1 error.',
       'audit_refinement':au,
       'lean_theorems':['stage10_audit_refinement_witness','stage10_minimality_witnesses'],
       'minimal_satisfying_witness':au['rows'][0],
@@ -1200,7 +1420,6 @@ def build_conditions(r):
       'minimal_satisfying_witness':{'standard_axioms':['propext','Classical.choice','Quot.sound']},
       'minimal_failing_witness_type':'scope_demarcation_boundary','minimal_failing_witness':{'kind':'scope_demarcation_boundary','excluded_scope':'no forbidden axiom; scoped to listed Lean theorem checks','witness':{'forbidden':[]}}})
     return conds
-
 
 def build_results10():
     raw=raw_stage10()
@@ -1231,14 +1450,16 @@ def build_results10():
       'nondet_n2':nd['n2_study'],'nondet_n3_dfa':nd['n3_dfa_exhaustive'],
       'nondet_n3_subset_pair_cases':{k:nd['n3_subset_state_pair_cases'][k] for k in ('count','nonempty_pairs')},
       'nondet_n3_nfa_witness':nd['n3_nfa_witness'],'nondet_growth_rows':nd['arbitrary_n_growth_family']['rows'],
-      'nondet_bounds_n3':[7,63],
+      'nondet_bounds_n3':[nd['n3_nfa_exhaustive']['max_shortest_length'],nd['n3_nfa_exhaustive']['max_shortest_length']],
+      'nondet_n3_exhaustive_summary':{k:nd['n3_nfa_exhaustive'][k] for k in ('machines_total','transition_systems','behavior_equivalence_classes','depth6_signature_groups','depth6_split_groups','class_pairs_checked_at_depth6','class_pair_distance_histogram','depth7_signature_groups','depth7_split_groups','all_distinct_class_pairs_separated_by_depth7','max_shortest_length','max_witness_pair_count')},
       'audit_refinement_summary':{k:au[k] for k in ('condition_count','type_counts','typed_count','untyped_count','all_typed')},
+      'audit_witness_count':au['witness_count'],
       'audit_minimality_checks':au['minimality_checks'],
       'audit_minimality_definition':au['minimality_definition'],
       'lean_theorem_checks':['stage10_cap_error_closed_form','stage10_pareto_growth_family','stage10_ring_k2_characterization','stage10_ring_k2_boundary_obstruction','stage10_controlled_closed_trap_certificate','stage10_nondeterministic_witnesses','stage10_growth_family_bound','stage10_audit_refinement_witness','stage10_minimality_witnesses'],
       'raw_sha256':hashlib.sha256(json.dumps(raw,sort_keys=True,separators=(',',':')).encode()).hexdigest()}
     return {'baseline':BASELINE,'stage':10,'ok':True,'lab':'sustained_organization_stage10',
-      'scope':'Stage-10 closure: exact odd-t cap error closed form; explicit infinite Pareto-growth frontier family obstruction; noncandidate repeating family exact error/sharp bounded open; arbitrary finite controlled stochastic solver with closed traps and minimal 2-state trap witness; exhaustive n3 deterministic/singleton + subset pair enumeration, explicit n3 NFA length7 witness and arbitrary-n growth family with open full multi-target n3 maximum bounds[7,63]; ring k2 single-neighbor characterization and boundary witness; refined Stage8/9 audit typing and explicit minimality checks; Lean vs Python scope explicit; no physics/agency claims',
+      'scope':'Stage-10 closure: exact odd-t cap error closed form; explicit infinite Pareto-growth frontier family obstruction; noncandidate repeating family exact error/sharp bounded open; arbitrary finite controlled stochastic solver with closed traps and minimal 2-state trap witness; exhaustive n3 deterministic/singleton + subset pair + all-941192-machine behavior-class quotient enumeration proving exact n3 NFA maximum7 (witness length7, depth7 zero split), arbitrary-n growth family; ring k2 single-neighbor characterization and boundary witness; refined Stage8/9 audit typing and explicit minimality checks; Lean vs Python scope explicit; no physics/agency claims',
       'open_frontiers':R,'conditions':conds,'summary':summary}
 
 # ================= independent package verification =================
@@ -1263,10 +1484,10 @@ def _expected_svg_meta10(s):
       'ring_k2_nondeterministic.svg':{'figure':'ring_k2_nondeterministic','stage':10,'ring_k2_relation_count':s['ring_k2_relation_count'],
         'ring_k2_all_local_invariant_allowed':s['ring_k2_all_local_invariant_allowed'],'ring_k2_boundary_witness':s['ring_k2_boundary_witness'],
         'nondet_n2':s['nondet_n2'],'nondet_n3_dfa':s['nondet_n3_dfa'],'nondet_n3_subset_pair_cases':s['nondet_n3_subset_pair_cases'],
-        'nondet_n3_nfa_witness':s['nondet_n3_nfa_witness'],'nondet_growth_rows':s['nondet_growth_rows'],'nondet_bounds_n3':s['nondet_bounds_n3']},
+        'nondet_n3_nfa_witness':s['nondet_n3_nfa_witness'],'nondet_growth_rows':s['nondet_growth_rows'],'nondet_bounds_n3':s['nondet_bounds_n3'],'nondet_n3_exhaustive_summary':s['nondet_n3_exhaustive_summary']},
       'audit_refinement_minimality.svg':{'figure':'audit_refinement_minimality','stage':10,'audit_refinement_summary':s['audit_refinement_summary'],
         'audit_minimality_definition':s['audit_minimality_definition'],'audit_minimality_checks':s['audit_minimality_checks'],
-        'lean_theorem_checks':s['lean_theorem_checks']}}
+        'lean_theorem_checks':s['lean_theorem_checks'],'audit_witness_count':s['audit_witness_count']}}
 def _compute_context10():
     ctx={'raw_errs':[]}
     try: rawn=json.loads((DATA_DIR/'stage10_raw.json').read_text())
@@ -1308,7 +1529,7 @@ def verify_package(pkg):
             if pkg.get(fld)!=exp.get(fld): errs.append(fld+'_mismatch')
         if pkg.get('visual_metadata')!=ctx.get('visual_expected'): errs.append('visual_metadata_mismatch')
         s=exp['summary']; of=exp['open_frontiers']
-        if s['condition_count']!=10 or s['condition_status_counts']!={'counterexample':2,'open':2,'theorem':6}: errs.append('condition_fact')
+        if s['condition_count']!=10 or s['condition_status_counts']!={'counterexample':2,'open':1,'theorem':7}: errs.append('condition_fact')
         cap=of['cap_error']
         if cap['identity_all_checked'] is not True or cap['t13_error']!='407521/16777216' or cap['strictly_decreasing_positive_m0_to_30'] is not True: errs.append('cap_fact')
         if len(cap['extended_odd_t_values'])!=31 or cap['extended_odd_t_values'][0]['error']!='1/4': errs.append('cap_range_fact')
@@ -1323,9 +1544,18 @@ def verify_package(pkg):
         if nd['n3_dfa_exhaustive']['machines_total']!=5832 or nd['n3_dfa_exhaustive']['symmetry_reps']!=996 or nd['n3_dfa_exhaustive']['pair_cases_checked']!=496506 or nd['n3_dfa_exhaustive']['max_shortest_length']!=4: errs.append('n3_dfa_fact')
         if nd['n3_subset_state_pair_cases']['count']!=64 or nd['n3_subset_state_pair_cases']['nonempty_pairs']!=49: errs.append('n3_pairs_fact')
         if nd['n3_nfa_witness']['shortest_length']!=7 or nd['n3_nfa_witness']['word']!=[0,0,0,0,0,1,0] or nd['n3_nfa_witness']['all_shorter_words_equal'] is not True: errs.append('n3_nfa_fact')
+        ex=nd['n3_nfa_exhaustive']
+        ex_fact={'machines_total':941192,'transition_systems':117649,'behavior_equivalence_classes':32850,'depth6_signature_groups':32838,'depth6_split_groups':12,'class_pairs_checked_at_depth6':12,'class_pair_distance_histogram':{'7':12},'depth7_signature_groups':32850,'depth7_split_groups':0,'all_distinct_class_pairs_separated_by_depth7':True,'max_shortest_length':7,'max_witness_pair_count':12}
+        if any(ex.get(k)!=v for k,v in ex_fact.items()): errs.append('n3_exhaustive_fact')
+        if s.get('nondet_bounds_n3')!=[7,7] or s.get('nondet_n3_exhaustive_summary') is None or s['nondet_n3_exhaustive_summary'].get('max_shortest_length')!=7: errs.append('n3_bounds_fact')
         if [r['shortest_length'] for r in nd['arbitrary_n_growth_family']['rows']]!=[1,2,3,4,5,6,7]: errs.append('growth_fact')
         au=of['audit_refinement']; tc=au['type_counts']
         if au['condition_count']!=30 or au['untyped_count']!=0 or au['all_typed'] is not True or tc!={'complementary_claim_counterexample':4,'scope_demarcation_boundary':16,'true_counterexample':10}: errs.append('audit_fact')
+        if au.get('witness_count')!=30 or au.get('all_rows_have_witness') is not True or len(au.get('rows',[]))!=30 or not all(r.get('witness') is not None and r.get('witness_present') is True for r in au['rows']): errs.append('audit_witness_fact')
+        mk=au.get('minimality_checks',{})
+        if mk.get('ring_k4_separator',{}).get('smaller',{}).get('2',{}).get('equal_relations') is not True or mk.get('ring_k4_separator',{}).get('smaller',{}).get('3',{}).get('equal_relations') is not True or mk.get('ring_k4_separator',{}).get('witness',{}).get('complete_parity_invariant_on_ring_rows') is not False: errs.append('ring_k4_minimality_fact')
+        if mk.get('greedy_3state',{}).get('smaller_checked',{}).get('2',{}).get('objects_checked')!=256 or mk.get('greedy_3state',{}).get('smaller_checked',{}).get('2',{}).get('counterexamples_found')!=0: errs.append('greedy_minimality_fact')
+        if mk.get('repeating_t1',{}).get('smaller_objects_checked')!=0 or mk.get('repeating_t1',{}).get('witness',{}).get('t')!=1: errs.append('repeating_minimality_fact')
         if len(s['lean_theorem_checks'])!=9: errs.append('lean_names_fact')
         for c in exp['conditions']:
             if c.get('minimal_satisfying_witness') is None or c.get('minimal_failing_witness') is None: errs.append('null_witness:'+c['id'])
@@ -1392,6 +1622,14 @@ def verify_tamper_set(pkg):
       ('open_frontiers','nondeterministic','n3_dfa_exhaustive','max_shortest_length'),
       ('open_frontiers','nondeterministic','n3_nfa_witness','word'),
       ('open_frontiers','nondeterministic','n3_subset_state_pair_cases','count'),
+      ('open_frontiers','nondeterministic','n3_nfa_exhaustive','max_shortest_length'),
+      ('open_frontiers','nondeterministic','n3_nfa_exhaustive','depth7_split_groups'),
+      ('open_frontiers','nondeterministic','n3_nfa_exhaustive','behavior_equivalence_classes'),
+      ('open_frontiers','audit_refinement','rows',0,'witness'),
+      ('open_frontiers','audit_refinement','minimality_checks','ring_k4_separator','verified'),
+      ('open_frontiers','audit_refinement','minimality_checks','repeating_t1','verified'),
+      ('summary','nondet_n3_exhaustive_summary','max_shortest_length'),
+      ('summary','audit_witness_count'),
       ('open_frontiers','audit_refinement','type_counts','true_counterexample'),
       ('open_frontiers','audit_refinement','minimality_checks','greedy_3state','verified'),
       ('conditions',0,'minimal_failing_witness'),

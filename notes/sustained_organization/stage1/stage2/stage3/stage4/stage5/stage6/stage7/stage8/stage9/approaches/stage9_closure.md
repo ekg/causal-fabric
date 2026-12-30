@@ -1,0 +1,7 @@
+# Stage 9 Approach
+
+`closure.py` computes all new results from raw Stage9 definitions; `verifier.py` independently recomputes everything without importing Stage9 generator/core/visualize:
+- Fixed library: raw async simulator k2..4 counts, ring/complete local parity invariant checks all generated relations, k4 separator rows/flags, infinite rows k2..5, k5 sample; Lean relation-level invariant characterizations for complete topology arbitrary k and ring topology arbitrary k>=3.
+- Corrected stochastic: exact path simulator with raw transition table (B state2 action0->1), words length1..2 all policies A/B, exact weights/TV/support/hitting/repair subset enumerations, old absorbing model comparison; Lean exact word10/word1 weights and threshold/repair certificate.
+- Generalized criteria: exact Fraction restricted reachability/Gaussian solve/harmonic check/determinant; Lean harmonic/determinant witness; arbitrary-n subset product bound Lean theorem via minimal witness prefix pigeonhole; n2 exhaustive and n3 first separating pair; potential path lower bound Lean theorem + graph certs.
+- Policy/Pareto/caps/audit: exact scalar DP and policy tree validation, compact multiobjective Pareto DP for explicit finite instances, cap error table, Stage8 conditions scope-typing audit; Lean finite policy tree evaluator, attainment/lower-bound/optimality theorems, audit kind witness. Verifier + 250 tamper probes including corrected-simulator and scope-typing categories.

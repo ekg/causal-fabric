@@ -1,0 +1,12 @@
+# Stage 9 Adversarial Review
+
+Scope limitations from Stage-8 audit were independently reworked:
+- Complete topology arbitrary-k theorem restated as relation-level local invariant independent of flip definitions; k4 separator and infinite rows minimal witnesses.
+- Ring topology given arbitrary-k>=3 genuine local neighbor-parity characterization plus parity-class invariance; k2..4 exhaustive counts/invariant checks and k5 64-case sample; k4 separator is complete-invariant false/ring-invariant true.
+- Absorbing-state Lean simulator replaced by raw transition `trans9` reproducing all states/actions including B state2 action0->1; corrected multi-symbol distributions re-derived; word10 repair reveals corrected B {000:3/4,010:1/4} TV1/2 vs old {000:3/4,011:1/4} TV1/4, so old model genuinely refuted; Python/Lean both exact.
+- Rational stochastic criterion generalized by backward-reachable B restriction with exact Harmonic/linear certs; naive full non-target system refuted by trap chain determinant0; repair threshold2/3 separates base1/3 vs repaired1; support-only p=1 failure exact.
+- Arbitrary-n nondet product bound proved in Lean via finite-type prefix pigeonhole (plus subset 2^(n1+n2) corollary); n2 exhaustive confirms max2/bound16; n3 explicit DFA pair first separating shortest length4 word[0,1,0,1] traces00100/00101 bound64/63.
+- General 0/1 repair path criterion proved via potential lower bound theorem and edge potential certs; greedy 3-state counterexample direct unavailable cost1 vs path[1,0] cost0; corrected gadget partial min1.
+- Policy-attainment object constructed in Lean (Policy9 tree + evaluator; attained + lower bound + arbitrary-loss optimality theorems); Python policy tree scalar7/2 verified; exact finite Pareto frontiers7/23 and caps t<=13; arbitrary-horizon Pareto/noncandidate general optimizer explicitly OPEN with minimal witnesses.
+- Stage8 conditions audit: 16 rows typed 10 true_counterexample/6 scope_demarcation_boundary/0 untyped with explicit payload/reason; Lean audit list checks length/counts.
+- Verifier self-contained recomputes all raw definitions, 36 corrected stochastic certs, Fraction linear/path certs, n2/n3 computations, graph potentials, policy/caps/Pareto, audit, visual metadata; 250/250 distinct tamper probes rejected with coverage open_frontiers108/conditions32/summary60/visual_metadata45/header5 and categories corrected_simulator42/scope_typing52; raw tamper rejected. Root/prior preserved, ancestor manifests living-only refresh.

@@ -4,7 +4,7 @@ from pathlib import Path
 ROOT=next(p for p in Path(__file__).resolve().parents if (p/'.git').exists()); BASE='89ac7ec5'
 LANE=ROOT/'experiments/necessary_causal_geometry/stage3'; NOTES=ROOT/'notes/necessary_causal_geometry/stage3'; LEAN=LANE/'NecessaryCausalGeometryStage3.lean'
 ALLOWED=('experiments/necessary_causal_geometry/stage3/','notes/necessary_causal_geometry/stage3/','manuscript_necessary_causal_geometry.md','NECESSARY_CAUSAL_GEOMETRY_PROGRAM.md','.pi/dialectic/runs/d-20261230T115933-f4a8f192/discoveries/stage-3.md')
-THM=['op_distance_lower_bound','quantitative_gap_from_no_short_dep_path','no_dep_path_no_operational_access','unbounded_class_nonrecoverability','operational_accessible_role_invariant']
+THM=['op_distance_lower_bound','supplied_graph_quantitative_gap','no_dep_path_no_operational_access','unbounded_class_nonrecoverability','operational_accessible_role_invariant']
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def check():
     errs=[]; det={}; mp=LANE/'manifest.json'
@@ -21,19 +21,19 @@ def check():
     if res.get('ok') is not True or res.get('stage')!=3 or res.get('baseline')!=BASE: errs.append('header')
     if s.get('condition_count')!=10 or s.get('condition_status_counts')!={'counterexample':3,'open':1,'theorem':6}: errs.append('summary:conditions')
     if s.get('world_count')!=42 or s.get('all_formula_matches') is not True or s.get('formula_check_count')!=42 or s.get('dead_shortcut_gaps')!=[1,2,3,4]: errs.append('summary:formulas')
-    if s.get('parameter_variant_count')!=10 or s.get('all_n_and_s_conditions_match') is not True or s.get('parameter_sweep_count')!=336 or s.get('parameter_sweep_all_match') is not True or s.get('all_valid_class_members_not_detected') is not True: errs.append('summary:ns')
+    if s.get('parameter_variant_count')!=12 or s.get('all_n_and_s_conditions_match') is not True or s.get('parameter_sweep_count')!=1680 or s.get('parameter_sweep_all_match') is not True or s.get('all_valid_class_members_not_detected') is not True: errs.append('summary:ns')
     if s.get('public_observation_schema') is not True: errs.append('summary:public_obs')
-    if s.get('stochastic_model_count')!=12 or s.get('stochastic_all_formula_match') is not True or s.get('nondet_model_count')!=18 or s.get('nondet_guaranteed_count')!=6: errs.append('summary:stoch_nondet')
+    if s.get('stochastic_model_count')!=13 or s.get('stochastic_all_formula_match') is not True or s.get('nondet_model_count')!=18 or s.get('nondet_guaranteed_count')!=6: errs.append('summary:stoch_nondet')
     ic=s.get('blinded_in_class',{}); hf=s.get('blinded_heldout_family',{})
-    if ic!={'abstained_cells':18,'cases':6,'continuum_version_spaces':6,'correct_cells':6,'predicted_cells':6,'total_cells':24,'unique_hitting_predictions':6,'wrong_cells':0}: errs.append('summary:in_class')
-    if hf!={'abstained_cells':8,'cases':2,'correct_cells':0,'out_of_class_detected_cases':2,'predicted_cells':0,'total_cells':8,'undetected_out_of_class_confident_cases':0,'wrong_cells':0}: errs.append('summary:heldout')
-    if s.get('calibration_table')!={'false_positive_in_class':0,'heldout_detected':2,'heldout_exact_membership_false':0,'in_class_matched':6}: errs.append('summary:calibration')
-    if s.get('out_of_class_detection_rate')!='2/2' or s.get('zero_confident_wrong_heldout') is not True or s.get('undetected_out_of_class_confident_predictions')!=0 or s.get('all_behaviorally_out_of_class_disclosed_or_abstained') is not True: errs.append('summary:detection')
+    if ic!={'abstained_cells':21,'behavioral_membership_certified_cases':10,'cases':10,'continuum_version_spaces':7,'correct_cells':19,'predicted_cells':19,'singleton_version_spaces':3,'total_cells':40,'unique_hitting_predictions':10,'wrong_cells':0}: errs.append('summary:in_class')
+    if hf!={'abstained_cells':16,'cases':4,'correct_cells':0,'out_of_class_detected_cases':4,'predicted_cells':0,'total_cells':16,'undetected_out_of_class_confident_cases':0,'wrong_cells':0}: errs.append('summary:heldout')
+    if s.get('calibration_table')!={'false_positive_in_class':0,'heldout_detected':4,'heldout_exact_membership_false':0,'heldout_valid_support_detected':2,'in_class_certified':10,'in_class_matched':10}: errs.append('summary:calibration')
+    if s.get('out_of_class_detection_rate')!='4/4' or s.get('zero_confident_wrong_heldout') is not True or s.get('undetected_out_of_class_confident_predictions')!=0 or s.get('all_behaviorally_out_of_class_disclosed_or_abstained') is not True or s.get('heldout_behaviorally_distinct_families') is not True: errs.append('summary:detection')
     if s.get('leakage_all_pass') is not True: errs.append('summary:leakage')
     cert=s.get('nonidentifiability_certificate',{})
     if cert.get('exact_same_hitting_law_different_scale') is not True or cert.get('ratios')!=['2','2']: errs.append('summary:cert')
     mem=s.get('heldout_membership_certificates',[])
-    if len(mem)!=2 or not all(x.get('out_of_class_detected') is True and x.get('confident_predictions')==0 for x in mem): errs.append('summary:mem_cert')
+    if len(mem)!=4 or not all(x.get('out_of_class_detected') is True and x.get('confident_predictions')==0 for x in mem) or sum(1 for x in mem if x.get('support_edges_valid_bd') is True and x.get('out_of_class_detected'))!=2: errs.append('summary:mem_cert')
     if s.get('commitment',{}).get('infinite_or_continuous') is not True or s.get('commitment',{}).get('committed_before_heldout_generation') is not True: errs.append('summary:commitment')
     if s.get('generation_log_steps')!=['commit_continuous_hypothesis_class','generate_heldout_continuous_lab_cases']: errs.append('summary:log')
     if s.get('lean_theorem_checks')!=THM: errs.append('summary:lean_names')
@@ -46,8 +46,8 @@ def check():
             if '<title>' not in t or '<desc>' not in t or 'role="img"' not in t or 'aria-label=' not in t: errs.append('svg_accessibility:'+fn)
         def meta(fn): return json.loads(re.sub(r'&gt;','>',re.sub(r'&lt;','<',re.sub(r'&amp;','&',re.search(r'<metadata>(.*?)</metadata>',(v0/fn).read_text()).group(1)))))
         if meta(names[0]).get('dead_shortcut_gaps')!=[1,2,3,4] or meta(names[0]).get('all_formula_matches') is not True: errs.append('visual_meta_formula')
-        if meta(names[1]).get('nondet_guaranteed_count')!=6: errs.append('visual_meta_stoch')
-        if meta(names[2]).get('calibration_table',{}).get('heldout_detected')!=2 or meta(names[2]).get('zero_confident_wrong_heldout') is not True: errs.append('visual_meta_lab')
+        if meta(names[1]).get('nondet_guaranteed_count')!=6 or meta(names[1]).get('stochastic_model_count')!=13: errs.append('visual_meta_stoch')
+        if meta(names[2]).get('calibration_table',{}).get('heldout_detected')!=4 or meta(names[2]).get('calibration_table',{}).get('in_class_matched')!=10 or meta(names[2]).get('zero_confident_wrong_heldout') is not True: errs.append('visual_meta_lab')
     except Exception as e: errs.append('visual_meta_read:'+str(e))
     # verifier
     try:
@@ -151,7 +151,7 @@ def check():
     finally:
         subprocess.run(['git','worktree','remove','--force',str(wt)],cwd=str(ROOT),capture_output=True)
         shutil.rmtree(tmp,ignore_errors=True)
-    det.update({'conditions':10,'claims':len(rows),'lean_theorems':len(THM),'worlds':42,'stochastic_models':12,'nondet_models':18})
+    det.update({'conditions':10,'claims':len(rows),'lean_theorems':len(THM),'worlds':42,'stochastic_models':13,'nondet_models':18})
     return {'overall':'PASS' if not errs else 'FAIL','errors':errs,'details':det}
 if __name__=='__main__':
     ap=argparse.ArgumentParser(); ap.add_argument('--json',action='store_true'); a=ap.parse_args(); d=check()

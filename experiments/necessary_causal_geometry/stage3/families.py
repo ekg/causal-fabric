@@ -62,8 +62,9 @@ def symbolic_world(n,family='copy_chain_full',*,supplied_edges=None,intervention
         dm=damage_mask or (1<<(n-1)); rm=repair_mask or dm
         ev=_events(n)
         if noise_mask: ev.append({'name':'N','kind':'flip_mask','mask':noise_mask})
+        if repair_policy not in ('clear','set'): raise ValueError('repair_policy must be clear or set')
         if dm: ev.append({'name':'D','kind':'flip_mask','mask':dm})
-        if rm: ev.append({'name':'R','kind':'clear_mask','mask':rm})
+        if rm: ev.append({'name':'R','kind':'clear_mask' if repair_policy=='clear' else 'set_mask','mask':rm})
         w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':ev,
           'traits':{'noise_mask':noise_mask,'damage_mask':dm,'repair_mask':rm,'repair_policy':repair_policy}}
@@ -78,6 +79,14 @@ def symbolic_world(n,family='copy_chain_full',*,supplied_edges=None,intervention
     if base_state_filter!='default': w['base_state_filter']=base_state_filter
     if control=='broadcast' and not any(e['kind']=='broadcast_copy' for e in w['events']):
         w['events']=w['events']+[{'name':'B','kind':'broadcast_copy','source':0}]
+    if family!='damage_repair_chain':
+        if repair_policy not in ('clear','set'): raise ValueError('repair_policy must be clear or set')
+        em={e['name']:e for e in w['events']}
+        if noise_mask and 'N' not in em: w['events'].append({'name':'N','kind':'flip_mask','mask':noise_mask})
+        if damage_mask and 'D' not in em: w['events'].append({'name':'D','kind':'flip_mask','mask':damage_mask})
+        if repair_mask and 'R' not in em: w['events'].append({'name':'R','kind':'clear_mask' if repair_policy=='clear' else 'set_mask','mask':repair_mask})
+        if noise_mask or damage_mask or repair_mask:
+            w['traits']={'noise_mask':noise_mask,'damage_mask':damage_mask,'repair_mask':repair_mask,'repair_policy':repair_policy}
     w['control']=control or ('centralized' if family=='star_full' else ('global_broadcast' if family=='broadcast_star' else ('static' if family=='static_identity' else 'local')))
     w['params']={'n':n,'family':family,'structure':family,'supplied_edges':w['supplied_edges'],
       'intervention_sites':w['intervention_sites'],'read_sites':w['read_sites'],'base_state_filter':w['base_state_filter'],
@@ -151,7 +160,7 @@ def symbolic_formula_text():
       'broadcast_star':'hub0 const0 leaves copy hub + broadcast event B: diag0, hub->leaf1, leaf->hub None, leaf->leaf None; all three equal',
       'birth_death_stochastic':'m>=1, r>0,q>=0,r+q<=1: if q=0 h_i=1; if r=0 h_i=0; if r=q h_i=(m+1-i)/(m+1); else h_i=(sum_{k=i}^m rho^k)/(sum_{k=0}^m rho^k), rho=r/q; trap reachable iff q>0; 0<h_i<1 iff q>0,r>0',
       'nondeterministic_repair':'for m>=1, damage option can reach dead trap => not guaranteed repair; guaranteed iff no reachable closed trap disjoint target; least fixed-point attractor exact',
-      'distance_coincidence_necessary_sufficient':'For declared structured parametric class: all-pair equality d_op=d_dep=d_sup iff supplied shortest-distance matrix equals essential dependency matrix, access covers all finite-dependency ordered pairs and fixed-filter sites do not block intervention, no filtered dependency-bearing rule becomes self-only under the base filter, and added noise/damage/repair/broadcast events introduce no dependency outside the essential graph (fixed-mask flip/clear safe; broadcast requires source->all deps). Proof: cone lower bound gives d_dep<=d_op; propagation along dependency path gives <=; restricted/blocked/supplied mismatch fails exact pair witness.'}
+      'distance_coincidence_necessary_sufficient':'For declared structured parametric class: all-pair equality d_op=d_dep=d_sup iff supplied shortest-distance matrix equals essential dependency matrix, access covers all finite-dependency ordered pairs and fixed-filter sites do not block intervention, no filtered dependency-bearing rule becomes self-only under the base filter, and added noise/damage/repair/broadcast events introduce no dependency outside the essential graph (fixed-mask flip/clear/set safe; broadcast source live iff intervention at unfiltered source or dependency path from unfiltered accessible u to source; live broadcast requires source direct essential dependency distance1 to every other site, otherwise shortcut witness; filtered/unreachable source broadcast carries no pair difference and is safe). Proof: cone lower bound for local rules+coordinatewise masks gives d_dep<=d_op; template induction/word constructions give d_op<=d_dep for all declared families; each failed condition yields exact pair witness. All-n proof in report.'}
 
 def raw_stage3():
     # exact world grid n=3..6 all families (parallel access etc.)
@@ -166,7 +175,7 @@ def raw_stage3():
             w=symbolic_world(n,fam); w['params']={'n':n,'family':fam}; worlds.append(w)
     # stochastic birth-death parameter grid (m≥1, exact rationals)
     bd=[]
-    params=[(1,Fraction(1,2),Fraction(1,4)),(1,Fraction(1,3),Fraction(1,3)),(1,Fraction(2,3),Fraction(0)),
+    params=[(1,Fraction(0),Fraction(1,4)),(1,Fraction(1,2),Fraction(1,4)),(1,Fraction(1,3),Fraction(1,3)),(1,Fraction(2,3),Fraction(0)),
             (2,Fraction(1,2),Fraction(1,4)),(2,Fraction(1,3),Fraction(1,6)),(2,Fraction(1,4),Fraction(1,4)),
             (3,Fraction(2,5),Fraction(1,5)),(3,Fraction(1,2),Fraction(1,3)),(4,Fraction(3,4),Fraction(1,8)),
             (5,Fraction(1,5),Fraction(2,5)),(6,Fraction(2,3),Fraction(1,3)),(2,Fraction(0),Fraction(1,4))]
@@ -187,10 +196,16 @@ def raw_stage3():
       {'id':'bd_case_3','m':2,'r':'2/3','q':'1/6'},
       {'id':'bd_case_4','m':2,'r':'1/2','q':'0'},
       {'id':'bd_case_5','m':3,'r':'1/2','q':'1/4'},
+      {'id':'bd_case_6','m':1,'r':'1/2','q':'1/4'},
+      {'id':'bd_case_7','m':1,'r':'1/2','q':'1/2'},
+      {'id':'bd_case_8','m':2,'r':'1/2','q':'1/2'},
+      {'id':'bd_case_9','m':1,'r':'1','q':'0'},
     ]
     heldout_families=[
       {'id':'ho_direct_jump_m2','kind':'direct_jump','m':2,'rows':{'1':{'0':'1/4','d':'1/4','1':'1/2'},'2':{'1':'1/2','d':'1/2'}}},
       {'id':'ho_direct_repair_m2','kind':'direct_repair','m':2,'rows':{'1':{'0':'1/2','2':'1/4','1':'1/4'},'2':{'0':'1/2','d':'1/4','2':'1/4'}}},
+      {'id':'ho_valid_support_nonbd_leave_m2','kind':'valid_support_nonbd_leave','m':2,'rows':{'1':{'0':'1/4','2':'1/2','1':'1/4'},'2':{'1':'1/2','d':'1/4','2':'1/4'}}},
+      {'id':'ho_valid_support_nonbd_rate_m2','kind':'valid_support_nonbd_rate','m':2,'rows':{'1':{'0':'1/4','2':'1/2','1':'1/4'},'2':{'1':'1/8','d':'1/4','2':'5/8'}}},
     ]
     heldout_queries=['full_hitting_vector','repair_prob_from_state1','damage_prob_from_state1','hit_within_2_from_state1']
     pvars=[
@@ -204,6 +219,8 @@ def raw_stage3():
       {'id':'param_chain_broadcast_control_n3','n':3,'family':'copy_chain_full','supplied_edges':[[0,1],[1,2]],'intervention_sites':[0,1,2],'read_sites':[0,1,2],'base_state_filter':None,'control':'broadcast'},
       {'id':'param_noisy_broadcast_restricted_n3','n':3,'family':'noisy_flip','supplied_edges':[],'intervention_sites':[1],'read_sites':[0,1,2],'base_state_filter':None,'damage_mask':1,'repair_mask':6,'control':'broadcast'},
       {'id':'param_guarded_active_override_n5','n':5,'family':'guarded_unrestricted_chain','supplied_edges':[[0,1],[1,2],[2,3],[4,1],[4,2],[4,3]],'intervention_sites':[0,1,2,3,4],'read_sites':[0,1,2,3,4],'base_state_filter':{'site':4,'value':1}},
+      {'id':'param_damage_repair_set_policy_n5','n':5,'family':'damage_repair_chain','supplied_edges':[[i-1,i] for i in range(1,5)],'intervention_sites':[0,1,2,3,4],'read_sites':[0,1,2,3,4],'base_state_filter':None,'noise_mask':4,'damage_mask':16,'repair_mask':16,'repair_policy':'set'},
+      {'id':'param_static_broadcast_filtered_source_n3','n':3,'family':'static_identity','supplied_edges':[],'intervention_sites':[0,1,2],'read_sites':[0,1,2],'base_state_filter':{'site':0,'value':0},'control':'broadcast'},
     ]
     pworlds=[]
     for pv in pvars:
@@ -213,5 +230,5 @@ def raw_stage3():
         pworlds.append(w)
     return {'schema':'necessary-causal-geometry-stage3-v1','baseline':'89ac7ec5','worlds':worlds,'parameter_variants':pworlds,
       'symbolic_formulas':symbolic_formula_text(),'birth_death_models':bd,'nondet_models':nondet,
-      'bd_hypothesis_class':{'name':'BD_m(r,q)','domain':'m in Z>=1 declared per case; r>0,q>=0,r+q<=1 continuous rational/real','committed_parameters':['m','r','q'],'version_space_representation':'ratio rho=r/q plus q interval (0,1/(1+rho)); support self loop distinguishes open/closed endpoint'},
+      'bd_hypothesis_class':{'name':'BD_m(r,q)','domain':'m in Z>=1 declared per case; r>0,q>=0,r+q<=1 continuous rational/real','committed_parameters':['m','r','q'],'version_space_representation':'ratio rho=r/q plus q interval (0,1/(1+rho)); support self loop presence distinguishes open continuum interval from s=0 singleton scale; public record includes m,h1,support_edges,conditional_leave_constant,leave_rate_ratio_uniform'},
       'bd_in_class_cases':bd_cases,'bd_heldout_families':heldout_families,'bd_heldout_queries':heldout_queries}

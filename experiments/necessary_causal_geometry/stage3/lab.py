@@ -18,6 +18,7 @@ def apply_event(w,ev,state):
         b=(state>>ev['source'])&1; return ((1<<n)-1) if b else 0
     if k=='flip_mask': return state ^ ev['mask']
     if k=='clear_mask': return state & ~ev['mask']
+    if k=='set_mask': return state | ev['mask']
     raise ValueError(k)
 def essential_deps(rule):
     ins=rule['inputs']; tab=rule['table']; k=len(ins); deps=set()
@@ -133,11 +134,14 @@ def structural_conditions(w,analysis):
             activation_ok=False; break
     extra_safe=True
     for ev in w['events']:
-        if ev['kind'] in ('local','flip_mask','clear_mask'): continue
+        if ev['kind'] in ('local','flip_mask','clear_mask','set_mask'): continue
         if ev['kind']=='broadcast_copy':
             src=ev['source']
-            src_reachable=(src in I) or any(u in I and dd[u][src] is not None for u in range(n))
-            if src_reachable and any(j!=src and dd[src][j]!=1 for j in range(n)): extra_safe=False
+            filtered_site=(filt or {}).get('site')
+            direct_live=(src in I) and (filtered_site!=src)
+            path_live=any((u in I) and (filtered_site!=u) and (u!=src) and (dd[u][src] is not None) for u in range(n))
+            src_live=direct_live or path_live
+            if src_live and any(j!=src and dd[src][j]!=1 for j in range(n)): extra_safe=False
         else: extra_safe=False
     cond=bool(supplied_eq_dep and access_ok and activation_ok and extra_safe)
     return {'supplied_equals_dependency':supplied_eq_dep,'access_ok':access_ok,
@@ -247,23 +251,28 @@ def build_stage3_lab(raw,lane):
     all_cond_match=all(c['matches_exact_all_equal'] for c in conds_base.values()) and all(p['structural_conditions']['matches_exact_all_equal'] for p in pvars)
     # systematic N&S parameter sweep over generator parameters
     sweep=[]; sweep_mismatch=[]
+    filter_variants=[None,{'site':0,'value':0},{'site':0,'value':1},{'site':'last','value':0},{'site':'last','value':1}]
     for n in (3,4):
         for fam in ['copy_chain_full','copy_cycle_full','star_full','guarded_unrestricted_chain','noisy_flip','static_identity','damage_repair_chain']:
             for ctrl in ['local','broadcast','static','centralized']:
                 for acc in ['full','restricted']:
                     for sup in ['default','omit_last','shortcut']:
-                        try:
-                            kw={'control':ctrl}
-                            if acc=='restricted': kw.update({'intervention_sites':[0],'read_sites':[0,n-1]})
-                            if sup=='omit_last' and n>=2: kw['supplied_edges']=[[i-1,i] for i in range(1,n-1)]
-                            if sup=='shortcut' and n>=3: kw['supplied_edges']=[[i-1,i] for i in range(1,n)]+[[0,n-1]]
-                            if fam=='damage_repair_chain' and n>=3: kw.update({'noise_mask':1,'damage_mask':1<<(n-1),'repair_mask':1<<(n-1)})
-                            w=families.symbolic_world(n,fam,**kw); w['id']=f'sweep_{fam}_{n}_{ctrl}_{acc}_{sup}'
-                            a=analyze_world(w); sc=structural_conditions(w,a)
-                            rec={'world':w['id'],'n':n,'family':fam,'control':ctrl,'access':acc,'supplied_variant':sup,'all_equal':a['all_equal'],'conditions':{k:sc[k] for k in ['supplied_equals_dependency','access_ok','activation_ok','extra_events_safe']},'condition_truth':sc['all_pair_coincidence_iff_conditions'],'matches':sc['matches_exact_all_equal']}
-                            sweep.append(rec)
-                            if not rec['matches']: sweep_mismatch.append(rec)
-                        except Exception as e: sweep_mismatch.append({'world':f'sweep_{fam}_{n}_{ctrl}_{acc}_{sup}','error':str(e)})
+                        for fi,fv in enumerate(filter_variants):
+                            try:
+                                kw={'control':ctrl}
+                                if fv is not None:
+                                    fsite=0 if fv['site']==0 else n-1
+                                    kw['base_state_filter']={'site':fsite,'value':fv['value']}
+                                if acc=='restricted': kw.update({'intervention_sites':[0],'read_sites':[0,n-1]})
+                                if sup=='omit_last' and n>=2: kw['supplied_edges']=[[i-1,i] for i in range(1,n-1)]
+                                if sup=='shortcut' and n>=3: kw['supplied_edges']=[[i-1,i] for i in range(1,n)]+[[0,n-1]]
+                                if fam=='damage_repair_chain' and n>=3: kw.update({'noise_mask':1,'damage_mask':1<<(n-1),'repair_mask':1<<(n-1),'repair_policy':'clear' if fi%2==0 else 'set'})
+                                w=families.symbolic_world(n,fam,**kw); w['id']=f'sweep_{fam}_{n}_{ctrl}_{acc}_{sup}_f{fi}'
+                                a=analyze_world(w); sc=structural_conditions(w,a)
+                                rec={'world':w['id'],'n':n,'family':fam,'control':ctrl,'access':acc,'supplied_variant':sup,'filter_index':fi,'all_equal':a['all_equal'],'conditions':{k:sc[k] for k in ['supplied_equals_dependency','access_ok','activation_ok','extra_events_safe']},'condition_truth':sc['all_pair_coincidence_iff_conditions'],'matches':sc['matches_exact_all_equal']}
+                                sweep.append(rec)
+                                if not rec['matches']: sweep_mismatch.append(rec)
+                            except Exception as e: sweep_mismatch.append({'world':f'sweep_{fam}_{n}_{ctrl}_{acc}_{sup}_f{fi}','error':str(e)})
     # class-membership probes for observer calibration (valid continuous-class members)
     from . import observer as obsmod
     def _std_support(m,q_pos=True,self_pos=True):
@@ -274,16 +283,16 @@ def build_stage3_lab(raw,lane):
             if self_pos: edges.add((i,i))
         return sorted([list(e) for e in edges])
     probes=[
-      {'id':'valid_bd2_q0','obs':{'m':2,'h1':'1','support_edges':_std_support(2,q_pos=False,self_pos=True)}},
-      {'id':'valid_bd3_r1_2_q1_4','obs':{'m':3,'h1':'14/15','support_edges':_std_support(3,q_pos=True,self_pos=True)}},
-      {'id':'valid_bd2_irrational_h1_half','obs':{'m':2,'h1':'1/2','support_edges':_std_support(2,q_pos=True,self_pos=True)}},
+      {'id':'valid_bd2_q0','obs':{'m':2,'h1':'1','support_edges':_std_support(2,q_pos=False,self_pos=True),'conditional_leave_constant':True,'leave_rate_ratio_uniform':True}},
+      {'id':'valid_bd3_r1_2_q1_4','obs':{'m':3,'h1':'14/15','support_edges':_std_support(3,q_pos=True,self_pos=True),'conditional_leave_constant':True,'leave_rate_ratio_uniform':True}},
+      {'id':'valid_bd2_irrational_h1_half','obs':{'m':2,'h1':'1/2','support_edges':_std_support(2,q_pos=True,self_pos=True),'conditional_leave_constant':True,'leave_rate_ratio_uniform':True}},
     ]
     membership=[{'id':p['id'],'analysis':obsmod.analyze_bd_case(p['obs'])} for p in probes]
-    all_membership_ok=all(x['analysis'].get('out_of_class_detected') is False for x in membership)
+    all_membership_ok=all(x['analysis'].get('out_of_class_detected') is False and x['analysis'].get('behavioral_membership_certified') is True for x in membership)
     stoch=stochastic_study(raw); nondet=nondet_study(raw); bl=compute_blinded(raw,lane)
     return {'world_analysis':wa,'formula_checks':checks,'all_formula_matches':formula_matches,
       'all_n_formulas':raw['symbolic_formulas'],'dead_shortcut_gap_law':dead_gaps,
-      'n_and_s_conditions':{'theorem':'all-pair d_op=d_dep=d_sup iff supplied_eq_dep and access_ok and activation_ok and extra_events_safe',
+      'n_and_s_conditions':{'theorem':'all-pair d_op=d_dep=d_sup iff supplied_eq_dep and access_ok and activation_ok and extra_events_safe; broadcast source live iff accessible unfiltered source or dependency path from accessible unfiltered site to source',
         'base_world_conditions':conds_base,'parameter_variant_records':pvars,'all_records_match_exact':all_cond_match,
         'parameter_sweep_count':len(sweep),'parameter_sweep_all_match':len(sweep_mismatch)==0,'parameter_sweep_mismatches':sweep_mismatch,'parameter_sweep':sweep,
         'class_membership_probes':membership,'all_valid_class_members_not_detected':all_membership_ok,
@@ -295,8 +304,8 @@ def build_stage3_lab(raw,lane):
         'supplied_distance':'declared supplied_edges shortest path',
         'all_n_formula':'symbolic functions families.formula_distances(n,family) evaluate closed-form all n>=lower bound; validated exact BFS n=3..6',
         'parameterized_generator':'symbolic_world(n,family,supplied_edges,intervention_sites,read_sites,base_state_filter,noise_mask,damage_mask,repair_mask,repair_policy,control,gate_site) with damage_repair_chain family',
-        'necessary_sufficient_distance_theorem':'all-pair d_op=d_dep=d_sup iff supplied distance matrix equals dependency matrix AND access covers all finite dependency pairs and filtered intervention sites AND no filtered dependency-bearing rule is self-only AND extra events are dependency-safe (flip/clear masks safe; broadcast source reaches all nodes)',
+        'necessary_sufficient_distance_theorem':'all-pair d_op=d_dep=d_sup iff supplied distance matrix equals dependency matrix AND access covers all finite dependency pairs and filtered intervention sites AND no filtered dependency-bearing rule is self-only AND extra events are dependency-safe (flip/clear/set masks coordinatewise safe; broadcast live only if unfiltered accessible source or dependency path from unfiltered accessible site reaches source; if not live broadcast carries no difference and is safe; if live require direct essential dependency distance1 from source to every other site)',
         'birth_death':'BD_m(r,q): h_i closed form via ratio rho=r/q; exact Fraction linear solve verification',
         'nondet_criterion':'guaranteed eventual target iff target reachable, no reachable non-target cycle, no non-target dead-end',
         'continuous_hypothesis_class':'BD_m(r,q) with m declared per case, continuous r>0,q>=0,r+q<=1; public observation m,h1,support_edges; version space ratio rho and q interval continuum',
-        'out_of_class_detection':'heldout family detected out-of-class iff public support_edges violate BD_m path support structure or h1 root invalid'}}
+        'out_of_class_detection':'heldout family detected out-of-class iff public support_edges violate BD_m support structure OR conditional_leave_constant false OR leave_rate_ratio_uniform false OR h1 root invalid; compatible cases get exact behavioral membership certificate because support+uniform profiles+rho certify all rows equal BD_m(r,q) for q in interval'}}

@@ -31,6 +31,38 @@ def _support_rows(m,rows):
         for t,w in row.items():
             if Fraction(w)>0: edges.add((si,dead if t=='d' else int(t)))
     return sorted([list(e) for e in edges])
+
+def _bd_rows(m,r,q):
+    st=1-r-q; dead=m+1; rows={}
+    for i in range(1,m+1):
+        row={}
+        if r>0: row[str(i-1)]=str(r)
+        if q>0: row['d' if i==m else str(i+1)]=str(q)
+        if st>0: row[str(i)]=str(st)
+        rows[str(i)]=row
+    return rows
+def _profile_bools(m,rows):
+    dead=m+1
+    conds=[]; rates=[]
+    for i in range(1,m+1):
+        row=rows.get(str(i),{})
+        rr=sum((Fraction(w) for t,w in row.items() if t==str(i-1)),Fraction(0))
+        qq=sum((Fraction(w) for t,w in row.items() if t!=str(i-1) and t!=str(i)),Fraction(0))
+        T=rr+qq; rates.append(T)
+        if T==0: conds.append(None)
+        else: conds.append(rr/T)
+    if any(c is None for c in conds) or not rates or rates[0]==0: return False,False
+    return (all(c==conds[0] for c in conds), all(r==rates[0] for r in rates))
+def _public_obs_bd(m,r,q):
+    h,_=_bd_h(m,r,q)
+    return {'m':m,'h1':str(h[0]),'support_edges':_support_bd(m,r,q),
+      'conditional_leave_constant':True,'leave_rate_ratio_uniform':True}
+def _public_obs_rows(m,rows):
+    hmap=_general_hitting(rows,m+2,[0],m+1)
+    lc,ru=_profile_bools(m,rows)
+    return {'m':m,'h1':str(hmap[1]),'support_edges':_support_rows(m,rows),
+      'conditional_leave_constant':lc,'leave_rate_ratio_uniform':ru}
+
 def _heldout_truth(m,rows):
     dead=m+1; N=m+2; P=[[Fraction(0)]*N for _ in range(N)]
     for s,row in rows.items():
@@ -87,14 +119,14 @@ def generate_after_commitment(public_dir,private_dir,raw,commit_path,log_path):
     log=json.loads(Path(log_path).read_text()); public_cases={}; hidden={}
     for case in raw['bd_in_class_cases']:
         cid=case['id']; m=case['m']; r=Fraction(case['r']); q=Fraction(case['q']); h,rho=_bd_h(m,r,q)
-        public_cases[cid]={'observation':{'m':m,'h1':str(h[0]),'support_edges':_support_bd(m,r,q)}}
+        public_cases[cid]={'observation':_public_obs_bd(m,r,q)}
         truth={'full_hitting_vector':[str(x) for x in [Fraction(1)]+h+[Fraction(0)]],
           'repair_prob_from_state1':str(r),'damage_prob_from_state1':str(q),'hit_within_2_from_state1':str(r*(1+(1-r-q)))}
         hidden[cid]={'kind':'in_class','m':m,'r':str(r),'q':str(q),'heldout_truth':truth,'heldout_family':False,'h1':str(h[0])}
     for fam in raw['bd_heldout_families']:
         cid=fam['id']; m=fam['m']; rows=fam['rows']; N=m+2; dead=N-1
-        hmap=_general_hitting(rows,N,[0],dead); h1=str(hmap[1])
-        public_cases[cid]={'observation':{'m':m,'h1':h1,'support_edges':_support_rows(m,rows)}}
+        obs=_public_obs_rows(m,rows); h1=obs['h1']
+        public_cases[cid]={'observation':obs}
         trust=_heldout_truth(m,rows)
         hidden[cid]={'kind':'heldout_out_of_class','family_kind':fam['kind'],'m':m,'rows':rows,'heldout_truth':trust,'heldout_family':True,'h1':h1}
     (public_dir/'public_corpus.json').write_text(json.dumps({'schema':'nrg-stage3-public-corpus-v1','cases':public_cases},indent=2,sort_keys=True)+'\n')

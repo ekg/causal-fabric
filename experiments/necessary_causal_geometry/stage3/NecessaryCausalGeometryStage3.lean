@@ -208,22 +208,171 @@ theorem op_cone_lower_bound (rule : S → LocalRule S) (deps : S → Finset S)
   subst hau; exact ⟨m, hm, path⟩
 
 
-def ClassRecoverable (C : (S → LocalRule S) → Prop) (Q : List (Query S)) (F : (S → LocalRule S) → Bool) : Prop :=
-  ∀ r1 r2 : S → LocalRule S, C r1 → C r2 → ObsEquivalent r1 r2 Q → F r1 = F r2
-theorem unbounded_class_nonrecoverability (C : (S → LocalRule S) → Prop) (Q : List (Query S))
-    (F : (S → LocalRule S) → Bool) (r1 r2 : S → LocalRule S)
-    (h1 : C r1) (h2 : C r2) (hobs : ObsEquivalent r1 r2 Q) (hdiff : F r1 ≠ F r2) :
-    ¬ ClassRecoverable C Q F := by
-  intro h; exact hdiff (h r1 r2 h1 h2 hobs)
-theorem quantitative_gap_from_no_short_dep_path (rule : S → LocalRule S) (deps : S → Finset S)
-    (hresp : RespectsDeps rule deps) (u v : S) (k d : Nat)
-    (hshort : ∀ m < k, ¬ DepPath deps u v m) (hod : opDist rule u v = some d) : k ≤ d := by
+-- Supplied graph shortest-path distance and an all-n quantitative separation
+-- theorem between a supplied edge and operational distance.
+inductive SupPath (adj : S → S → Prop) : S → S → Nat → Prop
+  | nil (a : S) : SupPath adj a a 0
+  | cons {a b c : S} {n : Nat} : adj a b → SupPath adj b c n → SupPath adj a c (n + 1)
+
+noncomputable def supDist (adj : S → S → Prop) (u v : S) : Option Nat :=
+  if h : ∃ n, SupPath adj u v n then some (Nat.find h) else none
+
+lemma SupPath.zero_eq (adj : S → S → Prop) {u v : S} (h : SupPath adj u v 0) : u = v := by
+  cases h; rfl
+
+lemma supDist_edge_one (adj : S → S → Prop) {u v : S} (huv : adj u v) (hne : u ≠ v) :
+    supDist adj u v = some 1 := by
+  have hex : ∃ n, SupPath adj u v n := ⟨1, SupPath.cons huv (SupPath.nil v)⟩
+  unfold supDist
+  rw [dif_pos hex]
+  congr 1
+  have hle : Nat.find hex ≤ 1 := Nat.find_min' hex (show SupPath adj u v 1 from SupPath.cons huv (SupPath.nil v))
+  have hne0 : Nat.find hex ≠ 0 := by
+    intro h0
+    have hspec := Nat.find_spec hex
+    rw [h0] at hspec
+    exact hne (SupPath.zero_eq adj hspec)
+  omega
+
+theorem supplied_graph_quantitative_gap (rule : S → LocalRule S) (deps : S → Finset S)
+    (hresp : RespectsDeps rule deps) (adj : S → S → Prop) (u v : S) (k d : Nat)
+    (huv : adj u v) (hne : u ≠ v) (hk : 1 ≤ k)
+    (hshort : ∀ m < k, ¬ DepPath deps u v m) (hod : opDist rule u v = some d) :
+    supDist adj u v = some 1 ∧ k ≤ d ∧ 1 + (k - 1) ≤ d := by
   obtain ⟨m, hm, path⟩ := op_distance_lower_bound rule deps hresp u v d hod
-  by_contra hlt
-  have hdk : d < k := by omega
-  exact hshort m (by omega) path
+  have hkd : k ≤ d := by
+    by_contra hlt
+    have hdk : d < k := by omega
+    exact hshort m (by omega) path
+  refine ⟨supDist_edge_one adj huv hne, hkd, ?_⟩
+  omega
+
+-- Genuine unbounded-class nonrecoverability theorem on an infinite chain of
+-- one-site defect rules over Nat, with explicit unboundedness of the defect
+-- location parameter. Queries are finite lists, so a defect beyond every site
+-- occurring in any word is observationally invisible while a feature differs.
+abbrev StateNat := Nat → Bool
+abbrev LocalRuleNat := StateNat → Bool
+def interveneNat (x : StateNat) (u : Nat) (b : Bool) : StateNat :=
+  fun k => if k = u then b else x k
+def stepAtNat (f : LocalRuleNat) (i : Nat) (x : StateNat) : StateNat :=
+  fun k => if k = i then f x else x k
+def stepNat (rule : Nat → LocalRuleNat) (e : Nat) (x : StateNat) : StateNat :=
+  stepAtNat (rule e) e x
+def runNat (rule : Nat → LocalRuleNat) : List Nat → StateNat → StateNat
+  | [], x => x
+  | e :: es, x => runNat rule es (stepNat rule e x)
+def identRuleNat (i : Nat) (x : StateNat) : Bool := x i
+def defectRuleNat (m : Nat) (i : Nat) (x : StateNat) : Bool :=
+  if i = m then !(x i) else x i
+
+def ClassNat (rule : Nat → LocalRuleNat) : Prop :=
+  rule = identRuleNat ∨ ∃ m, rule = defectRuleNat m
+
+structure QueryNat where
+  init : StateNat
+  u : Nat
+  b : Bool
+  word : List Nat
+  v : Nat
+
+def QueryNat.response (rule : Nat → LocalRuleNat) (q : QueryNat) : Bool :=
+  runNat rule q.word (interveneNat q.init q.u q.b) q.v
+
+def ObsEquivalentNat (r1 r2 : Nat → LocalRuleNat) (Q : List QueryNat) : Prop :=
+  ∀ q ∈ Q, q.response r1 = q.response r2
+
+def HasNonIdentityNat (rule : Nat → LocalRuleNat) : Prop :=
+  ∃ i x, rule i x ≠ x i
+
+def FeatureRecoverableNat (Q : List QueryNat) : Prop :=
+  ∀ r1 r2 : Nat → LocalRuleNat, ClassNat r1 → ClassNat r2 →
+    ObsEquivalentNat r1 r2 Q → (HasNonIdentityNat r1 ↔ HasNonIdentityNat r2)
+
+lemma step_ident (e : Nat) (x : StateNat) : stepNat identRuleNat e x = x := by
+  funext k
+  by_cases h : k = e <;> simp [stepNat, stepAtNat, identRuleNat, h]
+
+lemma run_ident (w : List Nat) (x : StateNat) : runNat identRuleNat w x = x := by
+  induction w with
+  | nil => rfl
+  | cons e es ih => simp [runNat, step_ident, ih]
+
+lemma step_defect_off {m e : Nat} (h : e ≠ m) (x : StateNat) :
+    stepNat (defectRuleNat m) e x = x := by
+  funext k
+  by_cases hk : k = e
+  · subst hk; simp [stepNat, stepAtNat, defectRuleNat, h]
+  · simp [stepNat, stepAtNat, defectRuleNat, hk]
+
+lemma run_defect_off {m : Nat} (w : List Nat) (x : StateNat) (h : m ∉ w) :
+    runNat (defectRuleNat m) w x = x := by
+  induction w with
+  | nil => rfl
+  | cons e es ih =>
+      have he : e ≠ m := fun hh => h (by simp [hh])
+      have hnot : m ∉ es := fun hh => h (by simp [hh])
+      simp [runNat, step_defect_off he, ih hnot]
+
+def queryWordSites : List QueryNat → List Nat
+  | [] => []
+  | q :: qs => q.word ++ queryWordSites qs
+
+lemma mem_queryWordSites_of_mem {Q : List QueryNat} {q : QueryNat} {e : Nat}
+    (hq : q ∈ Q) (he : e ∈ q.word) : e ∈ queryWordSites Q := by
+  induction Q with
+  | nil => cases hq
+  | cons q0 qs ih =>
+      rcases List.mem_cons.mp hq with rfl | hq'
+      · simp [queryWordSites, he]
+      · have := ih hq'
+        simp [queryWordSites, this]
+
+lemma mem_le_sum (l : List Nat) {a : Nat} (h : a ∈ l) : a ≤ l.sum := by
+  induction l with
+  | nil => cases h
+  | cons x xs ih =>
+      simp at h ⊢
+      rcases h with rfl | hx
+      · omega
+      · have := ih hx; omega
+
+lemma response_ident (q : QueryNat) :
+    q.response identRuleNat = interveneNat q.init q.u q.b q.v := by
+  simp [QueryNat.response, run_ident]
+
+lemma response_defect_off (m : Nat) (q : QueryNat) (h : m ∉ q.word) :
+    q.response (defectRuleNat m) = interveneNat q.init q.u q.b q.v := by
+  simp [QueryNat.response, run_defect_off q.word (interveneNat q.init q.u q.b) h]
+
+theorem unbounded_class_nonrecoverability (Q : List QueryNat) :
+    (∀ N, ∃ r : Nat → LocalRuleNat, ClassNat r ∧ ∃ m ≥ N, r = defectRuleNat m) ∧
+      ¬ FeatureRecoverableNat Q := by
+  constructor
+  · intro N
+    exact ⟨defectRuleNat (N + 1), Or.inr ⟨N + 1, rfl⟩, N + 1, by omega, rfl⟩
+  · intro hrec
+    let m := (queryWordSites Q).sum + 1
+    have hnotin : m ∉ queryWordSites Q := by
+      intro hmem
+      have hle : m ≤ (queryWordSites Q).sum := mem_le_sum (queryWordSites Q) hmem
+      omega
+    have hobs : ObsEquivalentNat identRuleNat (defectRuleNat m) Q := by
+      intro q hq
+      have hw : m ∉ q.word := by
+        intro hmem
+        exact hnotin (mem_queryWordSites_of_mem hq hmem)
+      rw [response_ident, response_defect_off m q hw]
+    have hiff := hrec identRuleNat (defectRuleNat m) (Or.inl rfl) (Or.inr ⟨m, rfl⟩) hobs
+    have hfeat1 : ¬ HasNonIdentityNat identRuleNat := by
+      intro h; rcases h with ⟨i, x, hne⟩; exact hne rfl
+    have hfeat2 : HasNonIdentityNat (defectRuleNat m) := by
+      refine ⟨m, fun _ => false, ?_⟩
+      simp [defectRuleNat]
+    exact hfeat1 (hiff.mpr hfeat2)
+
 #print axioms NecessaryCausalGeometry.Stage3.op_distance_lower_bound
-#print axioms NecessaryCausalGeometry.Stage3.quantitative_gap_from_no_short_dep_path
+#print axioms NecessaryCausalGeometry.Stage3.supplied_graph_quantitative_gap
 #print axioms NecessaryCausalGeometry.Stage3.no_dep_path_no_operational_access
 #print axioms NecessaryCausalGeometry.Stage3.unbounded_class_nonrecoverability
 #print axioms NecessaryCausalGeometry.Stage3.operational_accessible_role_invariant

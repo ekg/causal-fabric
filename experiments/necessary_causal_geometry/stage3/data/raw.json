@@ -33,6 +33,40 @@
           "d": "1/4"
         }
       }
+    },
+    {
+      "id": "ho_valid_support_nonbd_leave_m2",
+      "kind": "valid_support_nonbd_leave",
+      "m": 2,
+      "rows": {
+        "1": {
+          "0": "1/4",
+          "1": "1/4",
+          "2": "1/2"
+        },
+        "2": {
+          "1": "1/2",
+          "2": "1/4",
+          "d": "1/4"
+        }
+      }
+    },
+    {
+      "id": "ho_valid_support_nonbd_rate_m2",
+      "kind": "valid_support_nonbd_rate",
+      "m": 2,
+      "rows": {
+        "1": {
+          "0": "1/4",
+          "1": "1/4",
+          "2": "1/2"
+        },
+        "2": {
+          "1": "1/8",
+          "2": "5/8",
+          "d": "1/4"
+        }
+      }
     }
   ],
   "bd_heldout_queries": [
@@ -49,7 +83,7 @@
     ],
     "domain": "m in Z>=1 declared per case; r>0,q>=0,r+q<=1 continuous rational/real",
     "name": "BD_m(r,q)",
-    "version_space_representation": "ratio rho=r/q plus q interval (0,1/(1+rho)); support self loop distinguishes open/closed endpoint"
+    "version_space_representation": "ratio rho=r/q plus q interval (0,1/(1+rho)); support self loop presence distinguishes open continuum interval from s=0 singleton scale; public record includes m,h1,support_edges,conditional_leave_constant,leave_rate_ratio_uniform"
   },
   "bd_in_class_cases": [
     {
@@ -87,9 +121,40 @@
       "m": 3,
       "q": "1/4",
       "r": "1/2"
+    },
+    {
+      "id": "bd_case_6",
+      "m": 1,
+      "q": "1/4",
+      "r": "1/2"
+    },
+    {
+      "id": "bd_case_7",
+      "m": 1,
+      "q": "1/2",
+      "r": "1/2"
+    },
+    {
+      "id": "bd_case_8",
+      "m": 2,
+      "q": "1/2",
+      "r": "1/2"
+    },
+    {
+      "id": "bd_case_9",
+      "m": 1,
+      "q": "0",
+      "r": "1"
     }
   ],
   "birth_death_models": [
+    {
+      "id": "bd_m1_r0_q1/4",
+      "m": 1,
+      "q": "1/4",
+      "r": "0",
+      "s": "3/4"
+    },
     {
       "id": "bd_m1_r1/2_q1/4",
       "m": 1,
@@ -2045,6 +2110,16 @@
           "kind": "broadcast_copy",
           "name": "B",
           "source": 0
+        },
+        {
+          "kind": "flip_mask",
+          "mask": 1,
+          "name": "D"
+        },
+        {
+          "kind": "clear_mask",
+          "mask": 6,
+          "name": "R"
         }
       ],
       "family": "noisy_flip",
@@ -2110,6 +2185,12 @@
         }
       ],
       "supplied_edges": [],
+      "traits": {
+        "damage_mask": 1,
+        "noise_mask": 0,
+        "repair_mask": 6,
+        "repair_policy": "clear"
+      },
       "viable_states": [
         0
       ]
@@ -2351,6 +2432,321 @@
         30,
         31
       ]
+    },
+    {
+      "base_state_filter": null,
+      "control": "local",
+      "events": [
+        {
+          "kind": "local",
+          "name": "0",
+          "site": 0
+        },
+        {
+          "kind": "local",
+          "name": "1",
+          "site": 1
+        },
+        {
+          "kind": "local",
+          "name": "2",
+          "site": 2
+        },
+        {
+          "kind": "local",
+          "name": "3",
+          "site": 3
+        },
+        {
+          "kind": "local",
+          "name": "4",
+          "site": 4
+        },
+        {
+          "kind": "flip_mask",
+          "mask": 4,
+          "name": "N"
+        },
+        {
+          "kind": "flip_mask",
+          "mask": 16,
+          "name": "D"
+        },
+        {
+          "kind": "set_mask",
+          "mask": 16,
+          "name": "R"
+        }
+      ],
+      "family": "damage_repair_chain",
+      "id": "param_damage_repair_set_policy_n5",
+      "initial": 0,
+      "intervention_sites": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "n": 5,
+      "params": {
+        "base_state_filter": null,
+        "control": "local",
+        "damage_mask": 16,
+        "family": "damage_repair_chain",
+        "gate_site": null,
+        "intervention_sites": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 5,
+        "noise_mask": 4,
+        "read_sites": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "repair_mask": 16,
+        "repair_policy": "set",
+        "structure": "damage_repair_chain",
+        "supplied_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "read_sites": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "rules": [
+        {
+          "inputs": [
+            0
+          ],
+          "table": [
+            0,
+            0
+          ]
+        },
+        {
+          "inputs": [
+            0
+          ],
+          "table": [
+            0,
+            1
+          ]
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "table": [
+            0,
+            1
+          ]
+        },
+        {
+          "inputs": [
+            2
+          ],
+          "table": [
+            0,
+            1
+          ]
+        },
+        {
+          "inputs": [
+            3
+          ],
+          "table": [
+            0,
+            1
+          ]
+        }
+      ],
+      "supplied_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "traits": {
+        "damage_mask": 16,
+        "noise_mask": 4,
+        "repair_mask": 16,
+        "repair_policy": "set"
+      },
+      "viable_states": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "base_state_filter": {
+        "site": 0,
+        "value": 0
+      },
+      "control": "broadcast",
+      "events": [
+        {
+          "kind": "local",
+          "name": "0",
+          "site": 0
+        },
+        {
+          "kind": "local",
+          "name": "1",
+          "site": 1
+        },
+        {
+          "kind": "local",
+          "name": "2",
+          "site": 2
+        },
+        {
+          "kind": "broadcast_copy",
+          "name": "B",
+          "source": 0
+        }
+      ],
+      "family": "static_identity",
+      "id": "param_static_broadcast_filtered_source_n3",
+      "initial": 0,
+      "intervention_sites": [
+        0,
+        1,
+        2
+      ],
+      "n": 3,
+      "params": {
+        "base_state_filter": {
+          "site": 0,
+          "value": 0
+        },
+        "control": "broadcast",
+        "damage_mask": 0,
+        "family": "static_identity",
+        "gate_site": null,
+        "intervention_sites": [
+          0,
+          1,
+          2
+        ],
+        "n": 3,
+        "noise_mask": 0,
+        "read_sites": [
+          0,
+          1,
+          2
+        ],
+        "repair_mask": 0,
+        "repair_policy": "clear",
+        "structure": "static_identity",
+        "supplied_edges": []
+      },
+      "read_sites": [
+        0,
+        1,
+        2
+      ],
+      "rules": [
+        {
+          "inputs": [
+            0
+          ],
+          "table": [
+            0,
+            1
+          ]
+        },
+        {
+          "inputs": [
+            1
+          ],
+          "table": [
+            0,
+            1
+          ]
+        },
+        {
+          "inputs": [
+            2
+          ],
+          "table": [
+            0,
+            1
+          ]
+        }
+      ],
+      "supplied_edges": [],
+      "viable_states": [
+        0
+      ]
     }
   ],
   "schema": "necessary-causal-geometry-stage3-v1",
@@ -2360,7 +2756,7 @@
     "copy_chain_full": "for n>=2, u<v: d_op=d_dep=d_sup=v-u; u=v:0; u>v: all None (boundary const0)",
     "copy_cycle_full": "for n>=2 all u,v: d_op=d_dep=d_sup=(v-u) mod n",
     "dead_shortcut_chain": "for n>=3 all pairs equal chain distances except (0,n-1): d_sup=1, d_dep=d_op=n-1, linear gap n-2, witness word [1,2,...,n-1]",
-    "distance_coincidence_necessary_sufficient": "For declared structured parametric class: all-pair equality d_op=d_dep=d_sup iff supplied shortest-distance matrix equals essential dependency matrix, access covers all finite-dependency ordered pairs and fixed-filter sites do not block intervention, no filtered dependency-bearing rule becomes self-only under the base filter, and added noise/damage/repair/broadcast events introduce no dependency outside the essential graph (fixed-mask flip/clear safe; broadcast requires source->all deps). Proof: cone lower bound gives d_dep<=d_op; propagation along dependency path gives <=; restricted/blocked/supplied mismatch fails exact pair witness.",
+    "distance_coincidence_necessary_sufficient": "For declared structured parametric class: all-pair equality d_op=d_dep=d_sup iff supplied shortest-distance matrix equals essential dependency matrix, access covers all finite-dependency ordered pairs and fixed-filter sites do not block intervention, no filtered dependency-bearing rule becomes self-only under the base filter, and added noise/damage/repair/broadcast events introduce no dependency outside the essential graph (fixed-mask flip/clear/set safe; broadcast source live iff intervention at unfiltered source or dependency path from unfiltered accessible u to source; live broadcast requires source direct essential dependency distance1 to every other site, otherwise shortcut witness; filtered/unreachable source broadcast carries no pair difference and is safe). Proof: cone lower bound for local rules+coordinatewise masks gives d_dep<=d_op; template induction/word constructions give d_op<=d_dep for all declared families; each failed condition yields exact pair witness. All-n proof in report.",
     "guarded_slice_chain": "for n>=4 gate=n-1 const0 slice gate=0 blocks all off-diagonal operational influence (op None); supplied chain finite u<v; dependency finite u<v<n-1 (v-u) plus gate->i distance1; witness (0,1): sup=dep=1, op=None",
     "guarded_unrestricted_chain": "for n>=4 same rules no slice: non-gate forward u<v<n-1 dep=op=v-u; gate->v<n-1 dep=op=1; supplied chain u<v including gate targets; mismatch for gate targets/outgoing",
     "hidden_edge_chain": "for n>=3 pairs (u,n-1), u<n-1: d_sup=None, d_dep=d_op=n-1-u; others chain equal; n-1 mismatch pairs",

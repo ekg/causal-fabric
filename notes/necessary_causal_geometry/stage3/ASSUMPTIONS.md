@@ -2,8 +2,8 @@
 
 Baseline `89ac7ec5`; additive lane Stage3; frozen Stage1/2 artifacts/root claims/prior manifests preserved byte-identically; only living docs updated.
 
-- Parameterized generator fields n,family,supplied_edges,intervention_sites,read_sites,base_state_filter,noise_mask,damage_mask,repair_mask,repair_policy,control,gate_site; all-n damage_repair_chain; 10 variants +336 sweep; exact formula checks 42 worlds n=3..6.
-- N&S theorem scoped to declared generator class, exact on all 42+10+336 records; broadcast safety condition accounts for source accessibility and direct dependency distance1; general all-world necessity open.
-- BD_m closed-form/stochastic and nondet cycle criterion exact as stated; 12/18 models.
-- Continuous BD_m observer handles m1/2/q0/m>=3 symbolic root; public observation m,h1,support_edges only; support-invalid heldout detection; valid membership probes all compatible; nonid cert.
-- Lean Stage3 arbitrary S/Query/Equiv.Perm; 5 theorems standard axioms; no physical/agency claims.
+- Parameterized generator fields n,family,supplied_edges,intervention_sites,read_sites,base_state_filter,noise_mask,damage_mask,repair_mask,repair_policy(clear/set semantics),control,gate_site; all-n damage_repair_chain; 12 variants +1680 sweep; exact formula checks 42 worlds n=3..6.
+- N&S theorem scoped to declared generator class with all-n template proof in report Section 1: supplied_eq_dep, access_ok, activation_ok, extra_events_safe with broadcast source-live definition (unfiltered accessible source or dependency path from unfiltered accessible site; non-live broadcast safe; live requires direct dependency distance1 to all others). Exact checks incl pinned-source broadcast filter and repair_policy set; general beyond declared class remains open.
+- BD_m closed-form/stochastic and nondet cycle criterion exact; 13/18 models incl minimal m=1 witnesses.
+- Continuous BD_m observer public observation m,h1,support_edges,conditional_leave_constant,leave_rate_ratio_uniform; compatible cases get exact behavioral membership certificate; support-invalid and valid-support behavioral non-BD heldouts detected; nonidentifiability certificate; no dynamic alias.
+- Lean Stage3 arbitrary S/Query/Equiv.Perm and Nat defect class; 5 theorems standard axioms; no physical/agency claims.

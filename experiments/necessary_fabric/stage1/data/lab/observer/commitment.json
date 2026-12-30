@@ -1,0 +1,20 @@
+{
+  "protocol": "deterministic depth-2 threshold decision tree fit only on public train.json",
+  "tree": {
+    "feature": "source_max_distance",
+    "threshold": "3/2",
+    "left": {
+      "feature": "role_fraction",
+      "threshold": "2/3",
+      "left": {
+        "leaf": "negative_control"
+      },
+      "right": {
+        "leaf": "low_diameter_non_geometric"
+      }
+    },
+    "right": {
+      "leaf": "geometric_low_dim"
+    }
+  }
+}

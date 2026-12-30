@@ -1,0 +1,154 @@
+{
+  "data_files": {
+    "lab_commitment.json": "e63576fb76b6b13d73fef27c0b10fd609fbae30cb2b19bbe466f45bd65175773",
+    "lab_predictions.json": "159221870805db892fb7af6f8efca6a89f9375187ca60b9d0f38e5d1490af71d",
+    "lab_private_hidden.json": "562520094037a3db39ed6d71e7e1bd69f8fc3833a6024a6d95cf464bc7db9731",
+    "lab_public_queries.json": "dd2c16e41e154e88418a6a3d7ee9c79e156be0ab4591485f25b4af2c62eeedb8",
+    "lab_public_train.json": "a477dee34ec5a9ccf4605d0ce80ff8f8efa2edf616e25b10d5a4df971203458e",
+    "raw.json": "38ec9ab6c1221bc582ccbaa6e9d7902e368456b76a53f9121b5e2566727d83fa"
+  },
+  "schema": "necessary_fabric_stage1_results_v1",
+  "summary": {
+    "adversarial_attack_count": 6,
+    "adversarial_verdicts": {
+      "F1_static_noise_not_generativity": "refuted",
+      "F2_low_diameter_is_not_geometry_or_generativity": "refuted_as_identification; finite boundary finding",
+      "F3_lane_B_policy_scope_attack": "scope boundary established",
+      "F4_observable_behavior_does_not_identify_distance": "refuted for the declared hidden-relay interface",
+      "F5_resemblance_and_label_leakage_attack": "mitigated by disjoint roles and held-out sizes; no selection-for-universe claim",
+      "F6_external_internal_geometry_disagreement": "refuted as a single-layer identification; preserved disagreement"
+    },
+    "blinded_lab": {
+      "accuracy": "1",
+      "confident_wrong_count": 0,
+      "correct": 7,
+      "learned_tree": {
+        "feature": "source_max_distance",
+        "left": {
+          "feature": "role_fraction",
+          "left": {
+            "leaf": "negative_control"
+          },
+          "right": {
+            "leaf": "low_diameter_non_geometric"
+          },
+          "threshold": "2/3"
+        },
+        "right": {
+          "leaf": "geometric_low_dim"
+        },
+        "threshold": "3/2"
+      },
+      "query_count": 7,
+      "reveal_after_commitment": true
+    },
+    "geometry_layer_distinction": {
+      "internal_organization_relative_geometry": "operational distances computed with the evolving persistent flag and internal propagation events",
+      "lesson": "Geometry is relative to whether persistent internal structure and events are included in the causal realization; a fixed external observer with the supplied interface can miss the change while internal operational distances change exactly.",
+      "same_supplied_graph_two_internal_values": {
+        "ring_flag0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "ring_flag1": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "supplied_fixed_external_geometry": "baseline supplied propagation graph with shortcut_forward excluded from observer interface"
+    },
+    "geometry_response": {
+      "external_fixed_0_4": 4,
+      "external_fixed_1_2": 2,
+      "external_observer_bisimulation_equivalent": true,
+      "external_observer_relation_size": 24,
+      "internal_shortcut_0_4": 1,
+      "internal_shortcut_1_2": 1,
+      "ring_all_pairs_sum_delta": 30,
+      "ring_source_sum_delta": 12,
+      "star_hub_source_sum_delta": 0,
+      "star_leaf_source_sum_delta": 1,
+      "statement": "For matched 8-signal-site fabrics (nine local sites including one persistent flag site) with one persistent internal shortcut, the geometric directed ring's source operational-distance sum falls by 12 (28->16; pair 0->4 4->1; all-pairs sum 224->194), while the low-diameter star's hub source sum is unchanged (7->7) and its leaf-source sum changes only by 1 (13->12; pair 1->2 2->1); star diameter remains 2. A fixed external observer reading only signals cannot distinguish ring baseline from shortcut-installed state (bisimulation relation size 24), yet organization-internal operational geometry records 0->4 distance 1 vs 4."
+    },
+    "lane_profiles": {
+      "dying": {
+        "closed_internal": true,
+        "generative": false,
+        "max_repair_cost": "0",
+        "new_structure_reachable": false,
+        "reachable_state_count": 1,
+        "recoverable_from_each_single_damage": false
+      },
+      "noisy_non_generative": {
+        "closed_internal": true,
+        "generative": false,
+        "max_repair_cost": "0",
+        "new_structure_reachable": false,
+        "reachable_state_count": 2,
+        "recoverable_from_each_single_damage": true
+      },
+      "repair": {
+        "closed_internal": true,
+        "generative": false,
+        "max_repair_cost": "1",
+        "new_structure_reachable": false,
+        "reachable_state_count": 1,
+        "recoverable_from_each_single_damage": true
+      },
+      "reproductive_repair": {
+        "closed_internal": true,
+        "generative": true,
+        "max_repair_cost": "0",
+        "new_structure_reachable": true,
+        "reachable_state_count": 3,
+        "recoverable_from_each_single_damage": true
+      },
+      "static": {
+        "closed_internal": true,
+        "generative": false,
+        "max_repair_cost": "0",
+        "new_structure_reachable": false,
+        "reachable_state_count": 1,
+        "recoverable_from_each_single_damage": true
+      }
+    },
+    "lift_scope": {
+      "all_physical_claims_unclaimed": true,
+      "lift_count": 5
+    },
+    "necessary_organization_result": {
+      "collapse_boundary_universal_repair_exists": false,
+      "finite_enumeration": {
+        "checked": 64,
+        "implication_holds": true,
+        "scope": "all unary-bit damage maps and length-2 repair maps (64 combinations)",
+        "universal_restore_pairs": 4,
+        "universal_restore_with_collapsed_damage": 0
+      },
+      "positive_witness_distinct_damaged": true,
+      "theorem_id": "B_RETENTION_INJECTION",
+      "theorem_statement": "In a finite deterministic local-event world, if a single common repair action word r restores the behavior of every state in S after a fixed damage action d, then d must be injective on S: for distinct behaviorally distinguishable s,t in S, d(s) != d(t)."
+    },
+    "observer_equivalence": {
+      "equivalent": true,
+      "min_enabled_action_cost_direct": "1",
+      "min_enabled_action_cost_relay": "1",
+      "pulse_cost_direct": "1",
+      "pulse_cost_relay": "2",
+      "relation_size": 6
+    },
+    "stage": "necessary_fabric_stage1"
+  }
+}

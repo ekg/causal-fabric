@@ -1,0 +1,1994 @@
+{
+  "lane_a": {
+    "expected_summary": {
+      "dying": {
+        "closed_internal": true,
+        "generative": false,
+        "recoverable_from_each_single_damage": false
+      },
+      "noisy_non_generative": {
+        "closed_internal": true,
+        "generative": false,
+        "recoverable_from_each_single_damage": true
+      },
+      "repair": {
+        "closed_internal": true,
+        "generative": false,
+        "recoverable_from_each_single_damage": true
+      },
+      "reproductive_repair": {
+        "closed_internal": true,
+        "generative": true,
+        "recoverable_from_each_single_damage": true
+      },
+      "static": {
+        "closed_internal": true,
+        "generative": false,
+        "recoverable_from_each_single_damage": true
+      }
+    },
+    "lane": "A_persistence_generativity_repair",
+    "lineage": "Round 14 organizational closure/repair/recruitment and Round 15 endogenous repair/restoration, recast without global time.",
+    "negative_control_lesson": "Reachable activity/state count alone is not generativity: the noisy control has two reachable states but no new active organizational role; the static control is closed and damage-vacuously recoverable but creates nothing.",
+    "profiles": {
+      "dying": {
+        "closed_internal": true,
+        "damage_records": [
+          {
+            "damage": "die0",
+            "damaged_state": [
+              0,
+              1
+            ],
+            "path_to_pre": [],
+            "pre_state": [
+              1,
+              1
+            ],
+            "recoverable": false,
+            "repair_cost": null,
+            "repair_word": null
+          },
+          {
+            "damage": "die1",
+            "damaged_state": [
+              1,
+              0
+            ],
+            "path_to_pre": [],
+            "pre_state": [
+              1,
+              1
+            ],
+            "recoverable": false,
+            "repair_cost": null,
+            "repair_word": null
+          }
+        ],
+        "definition_note": "Exact finite-action semantics: reachable states via finite event/protocol words; event count is an explicit cost, not global time.",
+        "expanded_witness": null,
+        "generative": false,
+        "initial_roles": [
+          0,
+          1
+        ],
+        "initial_state": [
+          1,
+          1
+        ],
+        "max_repair_cost": "0",
+        "n_sites": 2,
+        "new_structure_reachable": false,
+        "reachable_state_count": 1,
+        "reachable_states": [
+          "(1, 1)"
+        ],
+        "recoverable_from_each_single_damage": false,
+        "world": "dying control: any single damage is unrecoverable and both sites can die"
+      },
+      "noisy_non_generative": {
+        "closed_internal": true,
+        "damage_records": [
+          {
+            "damage": "hold0",
+            "damaged_state": [
+              1,
+              0
+            ],
+            "path_to_pre": [],
+            "pre_state": [
+              1,
+              0
+            ],
+            "recoverable": true,
+            "repair_cost": "0",
+            "repair_word": [],
+            "repaired_state": [
+              1,
+              0
+            ]
+          },
+          {
+            "damage": "hold0",
+            "damaged_state": [
+              1,
+              1
+            ],
+            "path_to_pre": [
+              "noise1"
+            ],
+            "pre_state": [
+              1,
+              1
+            ],
+            "recoverable": true,
+            "repair_cost": "0",
+            "repair_word": [],
+            "repaired_state": [
+              1,
+              1
+            ]
+          }
+        ],
+        "definition_note": "Exact finite-action semantics: reachable states via finite event/protocol words; event count is an explicit cost, not global time.",
+        "expanded_witness": null,
+        "generative": false,
+        "initial_roles": [
+          0
+        ],
+        "initial_state": [
+          1,
+          0
+        ],
+        "max_repair_cost": "0",
+        "n_sites": 2,
+        "new_structure_reachable": false,
+        "reachable_state_count": 2,
+        "reachable_states": [
+          "(1, 0)",
+          "(1, 1)"
+        ],
+        "recoverable_from_each_single_damage": true,
+        "world": "noisy non-generative control: site 1 endlessly toggles without new organizational role"
+      },
+      "repair": {
+        "closed_internal": true,
+        "damage_records": [
+          {
+            "damage": "damage0",
+            "damaged_state": [
+              0,
+              1
+            ],
+            "path_to_pre": [],
+            "pre_state": [
+              1,
+              1
+            ],
+            "recoverable": true,
+            "repair_cost": "1",
+            "repair_word": [
+              "repair0"
+            ],
+            "repaired_state": [
+              1,
+              1
+            ]
+          },
+          {
+            "damage": "damage1",
+            "damaged_state": [
+              1,
+              0
+            ],
+            "path_to_pre": [],
+            "pre_state": [
+              1,
+              1
+            ],
+            "recoverable": true,
+            "repair_cost": "1",
+            "repair_word": [
+              "repair1"
+            ],
+            "repaired_state": [
+              1,
+              1
+            ]
+          }
+        ],
+        "definition_note": "Exact finite-action semantics: reachable states via finite event/protocol words; event count is an explicit cost, not global time.",
+        "expanded_witness": null,
+        "generative": false,
+        "initial_roles": [
+          0,
+          1
+        ],
+        "initial_state": [
+          1,
+          1
+        ],
+        "max_repair_cost": "1",
+        "n_sites": 2,
+        "new_structure_reachable": false,
+        "reachable_state_count": 1,
+        "reachable_states": [
+          "(1, 1)"
+        ],
+        "recoverable_from_each_single_damage": true,
+        "world": "single-site-damage recoverable organization with local copy repair"
+      },
+      "reproductive_repair": {
+        "closed_internal": true,
+        "damage_records": [
+          {
+            "damage": "damage1",
+            "damaged_state": [
+              1,
+              0,
+              0
+            ],
+            "path_to_pre": [],
+            "pre_state": [
+              1,
+              0,
+              0
+            ],
+            "recoverable": true,
+            "repair_cost": "0",
+            "repair_word": [],
+            "repaired_state": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "damage": "damage2",
+            "damaged_state": [
+              1,
+              0,
+              0
+            ],
+            "path_to_pre": [],
+            "pre_state": [
+              1,
+              0,
+              0
+            ],
+            "recoverable": true,
+            "repair_cost": "0",
+            "repair_word": [],
+            "repaired_state": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "damage": "damage1",
+            "damaged_state": [
+              1,
+              0,
+              0
+            ],
+            "path_to_pre": [
+              "repair1"
+            ],
+            "pre_state": [
+              1,
+              1,
+              0
+            ],
+            "recoverable": true,
+            "repair_cost": "0",
+            "repair_word": [],
+            "repaired_state": [
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "damage": "damage2",
+            "damaged_state": [
+              1,
+              1,
+              0
+            ],
+            "path_to_pre": [
+              "repair1"
+            ],
+            "pre_state": [
+              1,
+              1,
+              0
+            ],
+            "recoverable": true,
+            "repair_cost": "0",
+            "repair_word": [],
+            "repaired_state": [
+              1,
+              1,
+              0
+            ]
+          },
+          {
+            "damage": "damage1",
+            "damaged_state": [
+              1,
+              0,
+              1
+            ],
+            "path_to_pre": [
+              "repair1",
+              "repair2"
+            ],
+            "pre_state": [
+              1,
+              1,
+              1
+            ],
+            "recoverable": true,
+            "repair_cost": "0",
+            "repair_word": [],
+            "repaired_state": [
+              1,
+              0,
+              1
+            ]
+          },
+          {
+            "damage": "damage2",
+            "damaged_state": [
+              1,
+              1,
+              0
+            ],
+            "path_to_pre": [
+              "repair1",
+              "repair2"
+            ],
+            "pre_state": [
+              1,
+              1,
+              1
+            ],
+            "recoverable": true,
+            "repair_cost": "0",
+            "repair_word": [],
+            "repaired_state": [
+              1,
+              1,
+              0
+            ]
+          }
+        ],
+        "definition_note": "Exact finite-action semantics: reachable states via finite event/protocol words; event count is an explicit cost, not global time.",
+        "expanded_witness": {
+          "damage_repairs": [
+            {
+              "damage": "damage1",
+              "recoverable_to_expanded_roles": true,
+              "repair_cost": "1",
+              "repair_word": [
+                "repair1"
+              ]
+            },
+            {
+              "damage": "damage2",
+              "recoverable_to_expanded_roles": true,
+              "repair_cost": "0",
+              "repair_word": []
+            }
+          ],
+          "expanded_recoverable": true,
+          "expanded_roles": [
+            0,
+            1
+          ],
+          "expanded_state": [
+            1,
+            1,
+            0
+          ],
+          "initial_roles": [
+            0
+          ],
+          "new_roles": [
+            1
+          ],
+          "path": [
+            "repair1"
+          ]
+        },
+        "generative": true,
+        "initial_roles": [
+          0
+        ],
+        "initial_state": [
+          1,
+          0,
+          0
+        ],
+        "max_repair_cost": "0",
+        "n_sites": 3,
+        "new_structure_reachable": true,
+        "reachable_state_count": 3,
+        "reachable_states": [
+          "(1, 0, 0)",
+          "(1, 1, 0)",
+          "(1, 1, 1)"
+        ],
+        "recoverable_from_each_single_damage": true,
+        "world": "generative control: local copy creates new active roles that can be repaired"
+      },
+      "static": {
+        "closed_internal": true,
+        "damage_records": [],
+        "definition_note": "Exact finite-action semantics: reachable states via finite event/protocol words; event count is an explicit cost, not global time.",
+        "expanded_witness": null,
+        "generative": false,
+        "initial_roles": [
+          0,
+          1
+        ],
+        "initial_state": [
+          1,
+          1
+        ],
+        "max_repair_cost": "0",
+        "n_sites": 2,
+        "new_structure_reachable": false,
+        "reachable_state_count": 1,
+        "reachable_states": [
+          "(1, 1)"
+        ],
+        "recoverable_from_each_single_damage": true,
+        "world": "static control: preserves active sites by doing nothing"
+      }
+    },
+    "summary": {
+      "dying": {
+        "closed_internal": true,
+        "generative": false,
+        "max_repair_cost": "0",
+        "new_structure_reachable": false,
+        "reachable_state_count": 1,
+        "recoverable_from_each_single_damage": false
+      },
+      "noisy_non_generative": {
+        "closed_internal": true,
+        "generative": false,
+        "max_repair_cost": "0",
+        "new_structure_reachable": false,
+        "reachable_state_count": 2,
+        "recoverable_from_each_single_damage": true
+      },
+      "repair": {
+        "closed_internal": true,
+        "generative": false,
+        "max_repair_cost": "1",
+        "new_structure_reachable": false,
+        "reachable_state_count": 1,
+        "recoverable_from_each_single_damage": true
+      },
+      "reproductive_repair": {
+        "closed_internal": true,
+        "generative": true,
+        "max_repair_cost": "0",
+        "new_structure_reachable": true,
+        "reachable_state_count": 3,
+        "recoverable_from_each_single_damage": true
+      },
+      "static": {
+        "closed_internal": true,
+        "generative": false,
+        "max_repair_cost": "0",
+        "new_structure_reachable": false,
+        "reachable_state_count": 1,
+        "recoverable_from_each_single_damage": true
+      }
+    }
+  },
+  "lane_b": {
+    "boundary_counterexample": {
+      "collapsed": true,
+      "damage_event": "erase0",
+      "damaged_states": {
+        "(0, 0)": [
+          0,
+          0
+        ],
+        "(1, 0)": [
+          0,
+          0
+        ]
+      },
+      "lesson": "Without a common observer-accessible repair policy or retained distinction, damage can erase recoverable behavioral information.",
+      "states": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "universal_repair_word_up_to_length_3": null,
+      "world_description": "collapse boundary: erase0 maps (0,0) and (1,0) to the same damaged state (0,0)"
+    },
+    "cost_model": "event-count cost with protocol expansion; observer equivalence is independent of event count",
+    "finite_enumeration": {
+      "checked": 64,
+      "implication_holds": true,
+      "scope": "all unary-bit damage maps and length-2 repair maps (64 combinations)",
+      "universal_restore_pairs": 4,
+      "universal_restore_with_collapsed_damage": 0
+    },
+    "lane": "B_necessary_organization_observer_resource",
+    "observer_equivalence_pair": {
+      "actions": [
+        "pulse",
+        "reset1",
+        "toggle"
+      ],
+      "bisimulation": {
+        "equivalent": true,
+        "min_enabled_action_cost_direct": "1",
+        "min_enabled_action_cost_relay": "1",
+        "pulse_cost_direct": "1",
+        "pulse_cost_relay": "2",
+        "relation_size": 6
+      },
+      "causal_path_difference": "direct pulse is 1 local event; relay pulse is 2 local events through hidden site h",
+      "direct_world": "three-site direct realization with inert hidden site h=0",
+      "hidden_state_after_pulse": {
+        "direct_h": 0,
+        "relay_h": 1
+      },
+      "lesson": "Same observable behavior for every action word admits different causal realization distances; causal distance is a realization layer, not identifiable from this observer interface alone.",
+      "read_sites": [
+        0,
+        2
+      ],
+      "reading_h_distinguishes": true,
+      "relay_world": "three-site relay realization: pulse is two local events through hidden site h"
+    },
+    "positive_witness": {
+      "common_repair_word": [
+        "clear1"
+      ],
+      "damage_event": "scramble1",
+      "damaged_states": {
+        "(0, 0)": [
+          0,
+          0
+        ],
+        "(1, 0)": [
+          1,
+          1
+        ]
+      },
+      "distinct_damaged_states": true,
+      "repaired_states": {
+        "(0, 0)": [
+          0,
+          0
+        ],
+        "(1, 0)": [
+          1,
+          0
+        ]
+      },
+      "states": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "world_description": "retention witness: scramble1 maps (0,0)->(0,0) and (1,0)->(1,1); clear1 repairs both"
+    },
+    "proof_lean_exact_state_theorem": "state_repair_preserves_distinct_damaged_states",
+    "proof_lean_theorem": "recovery_preserves_distinct_damaged_states",
+    "theorem_id": "B_RETENTION_INJECTION",
+    "theorem_statement": "In a finite deterministic local-event world, if a single common repair action word r restores the behavior of every state in S after a fixed damage action d, then d must be injective on S: for distinct behaviorally distinguishable s,t in S, d(s) != d(t)."
+  },
+  "lane_c": {
+    "lab_evaluator": {
+      "accuracy": "1",
+      "confident_wrong": [],
+      "correct": 7,
+      "query_count": 7,
+      "records": [
+        {
+          "correct": true,
+          "description": "3x3 bidirectional grid signal fabric",
+          "id": "query_0",
+          "prediction": "geometric_low_dim",
+          "truth": "geometric_low_dim"
+        },
+        {
+          "correct": true,
+          "description": "ring n=5 bidirectional local signal fabric",
+          "id": "query_1",
+          "prediction": "geometric_low_dim",
+          "truth": "geometric_low_dim"
+        },
+        {
+          "correct": true,
+          "description": "path n=5 directed local signal fabric",
+          "id": "query_2",
+          "prediction": "geometric_low_dim",
+          "truth": "geometric_low_dim"
+        },
+        {
+          "correct": true,
+          "description": "star n=6 hub-and-spoke low-diameter fabric",
+          "id": "query_3",
+          "prediction": "low_diameter_non_geometric",
+          "truth": "low_diameter_non_geometric"
+        },
+        {
+          "correct": true,
+          "description": "complete n=5 low-diameter broadcast-like fabric",
+          "id": "query_4",
+          "prediction": "low_diameter_non_geometric",
+          "truth": "low_diameter_non_geometric"
+        },
+        {
+          "correct": true,
+          "description": "dying control n=4: active marker can only vanish",
+          "id": "query_5",
+          "prediction": "negative_control",
+          "truth": "negative_control"
+        },
+        {
+          "correct": true,
+          "description": "noisy non-generative control n=4: unmarked toggles only",
+          "id": "query_6",
+          "prediction": "negative_control",
+          "truth": "negative_control"
+        }
+      ],
+      "reveal_after_commitment": true
+    },
+    "lab_generator": {
+      "private_file": "hidden.json",
+      "public_files": [
+        "train.json",
+        "queries.json"
+      ],
+      "query_count": 7,
+      "train_count": 7
+    },
+    "lab_observer": {
+      "commitment_file": "commitment.json",
+      "learned_tree": {
+        "feature": "source_max_distance",
+        "left": {
+          "feature": "role_fraction",
+          "left": {
+            "leaf": "negative_control"
+          },
+          "right": {
+            "leaf": "low_diameter_non_geometric"
+          },
+          "threshold": "2/3"
+        },
+        "right": {
+          "leaf": "geometric_low_dim"
+        },
+        "threshold": "3/2"
+      },
+      "prediction_count": 7,
+      "predictions_file": "predictions.json"
+    },
+    "lane": "C_emergence_diverse_worlds_blinded_lab",
+    "lesson": "Low-diameter star/complete fabrics and geometric grid/ring/path fabrics can both propagate a signal to all sites, but their exact operational distance geometry differs; the blind observer predicts the (family-class) behavior from public operational features with committed-before-reveal predictions.",
+    "role_separation": {
+      "commitment_written_before_evaluator_reveal": true,
+      "generator_writes_private_labels_separately": true,
+      "observer_imports_no_generator": true,
+      "observer_module": "lab_observer.py",
+      "observer_module_imports": [
+        "__future__",
+        "fractions",
+        "json",
+        "pathlib",
+        "typing"
+      ],
+      "observer_reads_only_public": true
+    },
+    "world_families": {
+      "complete_8": {
+        "diameter": 1,
+        "distinct_positive_distances": [
+          1
+        ],
+        "finite_pair_fraction": "1",
+        "matrix": [
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        "source_max_distance": 1
+      },
+      "grid_3x3": {
+        "diameter": 4,
+        "distinct_positive_distances": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "finite_pair_fraction": "1",
+        "matrix": [
+          [
+            0,
+            1,
+            2,
+            1,
+            2,
+            3,
+            2,
+            3,
+            4
+          ],
+          [
+            1,
+            0,
+            1,
+            2,
+            1,
+            2,
+            3,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            0,
+            3,
+            2,
+            1,
+            4,
+            3,
+            2
+          ],
+          [
+            1,
+            2,
+            3,
+            0,
+            1,
+            2,
+            1,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            2,
+            1,
+            0,
+            1,
+            2,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            1,
+            2,
+            1,
+            0,
+            3,
+            2,
+            1
+          ],
+          [
+            2,
+            3,
+            4,
+            1,
+            2,
+            3,
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            2,
+            3,
+            2,
+            1,
+            2,
+            1,
+            0,
+            1
+          ],
+          [
+            4,
+            3,
+            2,
+            3,
+            2,
+            1,
+            2,
+            1,
+            0
+          ]
+        ],
+        "source_max_distance": 4
+      },
+      "ring_8": {
+        "diameter": 4,
+        "distinct_positive_distances": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "finite_pair_fraction": "1",
+        "matrix": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            3,
+            2,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            3,
+            2
+          ],
+          [
+            2,
+            1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            3
+          ],
+          [
+            3,
+            2,
+            1,
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            4,
+            3,
+            2,
+            1,
+            0,
+            1,
+            2,
+            3
+          ],
+          [
+            3,
+            4,
+            3,
+            2,
+            1,
+            0,
+            1,
+            2
+          ],
+          [
+            2,
+            3,
+            4,
+            3,
+            2,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            2,
+            3,
+            4,
+            3,
+            2,
+            1,
+            0
+          ]
+        ],
+        "source_max_distance": 4
+      },
+      "star_8": {
+        "diameter": 2,
+        "distinct_positive_distances": [
+          1,
+          2
+        ],
+        "finite_pair_fraction": "1",
+        "matrix": [
+          [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            0,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            2,
+            0,
+            2,
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            2,
+            2,
+            0,
+            2,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            2,
+            2,
+            2,
+            0,
+            2,
+            2
+          ],
+          [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0,
+            2
+          ],
+          [
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            0
+          ]
+        ],
+        "source_max_distance": 1
+      }
+    }
+  },
+  "lane_d": {
+    "geometric_ring": {
+      "base_matrix": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          7,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          6,
+          7,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          5,
+          6,
+          7,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          3,
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          0
+        ]
+      ],
+      "base_metrics": {
+        "diameter": 7,
+        "distinct_positive_distances": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "finite_pair_fraction": "1",
+        "sum_ordered_distances": 224
+      },
+      "n": 8,
+      "pair_0_4_delta": 3,
+      "persistent_install_preserves_signals": true,
+      "propagation_actions": [
+        "prop_0",
+        "prop_1",
+        "prop_2",
+        "prop_3",
+        "prop_4",
+        "prop_5",
+        "prop_6",
+        "prop_7",
+        "short_forward"
+      ],
+      "remove_restores_base_source0": true,
+      "shortcut_matrix": [
+        [
+          0,
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          7,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        [
+          6,
+          7,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          5,
+          6,
+          7,
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          4,
+          5,
+          6,
+          7,
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          3,
+          4,
+          5,
+          6,
+          4,
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          3,
+          4,
+          5,
+          3,
+          4,
+          0,
+          1
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          2,
+          3,
+          4,
+          0
+        ]
+      ],
+      "shortcut_metrics": {
+        "diameter": 7,
+        "distinct_positive_distances": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "finite_pair_fraction": "1",
+        "sum_ordered_distances": 194
+      },
+      "signal_sites": 8,
+      "source0_base": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source0_shortcut": [
+        0,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        4
+      ],
+      "source_sum_base": 28,
+      "source_sum_delta": 12,
+      "source_sum_shortcut": 16,
+      "world_n_sites": 9
+    },
+    "geometry_response_finding": {
+      "external_fixed_0_4": 4,
+      "external_fixed_1_2": 2,
+      "external_observer_bisimulation_equivalent": true,
+      "external_observer_relation_size": 24,
+      "internal_shortcut_0_4": 1,
+      "internal_shortcut_1_2": 1,
+      "ring_all_pairs_sum_delta": 30,
+      "ring_source_sum_delta": 12,
+      "star_hub_source_sum_delta": 0,
+      "star_leaf_source_sum_delta": 1,
+      "statement": "For matched 8-signal-site fabrics (nine local sites including one persistent flag site) with one persistent internal shortcut, the geometric directed ring's source operational-distance sum falls by 12 (28->16; pair 0->4 4->1; all-pairs sum 224->194), while the low-diameter star's hub source sum is unchanged (7->7) and its leaf-source sum changes only by 1 (13->12; pair 1->2 2->1); star diameter remains 2. A fixed external observer reading only signals cannot distinguish ring baseline from shortcut-installed state (bisimulation relation size 24), yet organization-internal operational geometry records 0->4 distance 1 vs 4."
+    },
+    "lane": "D_common_fabric_dynamical_geometry",
+    "layer_distinction": {
+      "internal_organization_relative_geometry": "operational distances computed with the evolving persistent flag and internal propagation events",
+      "lesson": "Geometry is relative to whether persistent internal structure and events are included in the causal realization; a fixed external observer with the supplied interface can miss the change while internal operational distances change exactly.",
+      "same_supplied_graph_two_internal_values": {
+        "ring_flag0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "ring_flag1": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "supplied_fixed_external_geometry": "baseline supplied propagation graph with shortcut_forward excluded from observer interface"
+    },
+    "low_diameter_star": {
+      "base_matrix": [
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2,
+          2,
+          0,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2,
+          2,
+          2,
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          2
+        ],
+        [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0
+        ]
+      ],
+      "base_metrics": {
+        "diameter": 2,
+        "distinct_positive_distances": [
+          1,
+          2
+        ],
+        "finite_pair_fraction": "1",
+        "sum_ordered_distances": 98
+      },
+      "diameter_base": 2,
+      "diameter_shortcut": 2,
+      "hub_source_base": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hub_source_shortcut": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "hub_source_sum_delta": 0,
+      "leaf1_source_base": [
+        1,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "leaf1_source_shortcut": [
+        1,
+        0,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "leaf1_source_sum_delta": 1,
+      "n": 8,
+      "pair_leaf1_leaf2_delta": 1,
+      "propagation_actions": [
+        "down_1",
+        "down_2",
+        "down_3",
+        "down_4",
+        "down_5",
+        "down_6",
+        "down_7",
+        "short_forward",
+        "up_1",
+        "up_2",
+        "up_3",
+        "up_4",
+        "up_5",
+        "up_6",
+        "up_7"
+      ],
+      "shortcut_matrix": [
+        [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2,
+          2,
+          0,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2,
+          2,
+          2,
+          0,
+          2,
+          2
+        ],
+        [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          2
+        ],
+        [
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0
+        ]
+      ],
+      "shortcut_metrics": {
+        "diameter": 2,
+        "distinct_positive_distances": [
+          1,
+          2
+        ],
+        "finite_pair_fraction": "1",
+        "sum_ordered_distances": 97
+      },
+      "signal_sites": 8,
+      "world_n_sites": 9
+    },
+    "scope_note": "This is a finite network operational-distance experiment. It does not claim physical curvature, Lorentzian dimension, or that low diameter is spatial geometry; it isolates a controlled causal accessibility response difference across two explicitly declared fabrics.",
+    "worlds": {
+      "ring": "directed geometric ring signals n=8 with persistent shortcut 0->4 (shortcut_initial=False; one flag site 8)",
+      "ring_shortcut": "directed geometric ring signals n=8 with persistent shortcut 0->4 (shortcut_initial=True; one flag site 8)",
+      "star": "star low-diameter fabric signals n=8 with persistent shortcut 1->2 (shortcut_initial=False; one flag site 8)",
+      "star_shortcut": "star low-diameter fabric signals n=8 with persistent shortcut 1->2 (shortcut_initial=True; one flag site 8)"
+    }
+  },
+  "lane_e": {
+    "all_physical_claims_unclaimed": true,
+    "lane": "E_conditional_lifts_source_scope",
+    "lifts": [
+      {
+        "claim_status": "conditional interface only; no Lorentzian metric, dimension or curvature claim",
+        "claimed_this_stage": false,
+        "explicit_extra_axioms": [
+          "A1 (causal-order primitive): the event dependency relation is a partial order on event occurrences, not a coordinate time.",
+          "A2 (local finiteness / interval finiteness): every bounded causal interval contains only finitely many events.",
+          "A3 (continuity/extension): optional causal-set extension axioms (e.g. manifoldlikeness) would be needed for Lorentzian geometry.",
+          "A4 (representation bridge): identify operational light-cone accessibility with the chosen causal order only under a declared faithful realization map."
+        ],
+        "lift": "Lorentzian temporal order / relativity",
+        "operational_premises": [
+          "local-event worlds are acyclic at the level of an authenticated causal dependency relation",
+          "no primitive global clock or foliation is assumed"
+        ],
+        "why_not_claimed": "Finite local-event worlds here have no manifoldlikeness, interval-finiteness or continuum axioms; operational distance is event cost, not proper time."
+      },
+      {
+        "claim_status": "controlled finite operational response finding; shared universal geometry remains conditional/open",
+        "claimed_this_stage": false,
+        "explicit_extra_axioms": [
+          "B1 (same-fabric realization): different organizations share one operational intervention/accessibility structure.",
+          "B2 (persistent-structure response law): changes to persistent organization induce specified changes in causal accessibility for all observers, not only the organization itself.",
+          "B3 (observer-independent identifiability): the induced accessibility has a representation-invariant observable signature."
+        ],
+        "lift": "Shared geometry / common fabric",
+        "operational_premises": [
+          "persistent structures modify causal accessibility/operational distances in controlled finite worlds (Lane D)",
+          "a fixed external observer can be blind to internal persistent structure changes (Lane D bisimulation)"
+        ],
+        "why_not_claimed": "Lane D measures finite ring/star response; it does not establish a universal geometry or metric field, nor physical curvature."
+      },
+      {
+        "claim_status": "classical local-event control only; quantum structure not assumed or derived",
+        "claimed_this_stage": false,
+        "explicit_extra_axioms": [
+          "C1 (compositional information units): outcomes form a declared operational composition structure.",
+          "C2 (reversibility/purification or equivalent postulate): add the specific reconstruction postulate needed for the target theory.",
+          "C3 (local tomography/no-signalling or chosen physical principle): declared separately from local-event semantics."
+        ],
+        "lift": "Quantum information / operational reconstruction",
+        "operational_premises": [
+          "local events maintain distinctions under replacement and repair (Lane A/B)",
+          "observer access is an explicit interface, not privileged state description (Lane B)"
+        ],
+        "why_not_claimed": "Our finite worlds are classical deterministic local-event systems; no quantum state space or reconstruction theorem is proved here."
+      },
+      {
+        "claim_status": "explicitly unclaimed; network connectivity response is not physical curvature",
+        "claimed_this_stage": false,
+        "explicit_extra_axioms": [
+          "D1 (stress-energy/activity coupling): a specific source variable derived from persistent organization is coupled to accessibility.",
+          "D2 (universal propagation law): all organizations share the same response law / metric-like field.",
+          "D3 (continuum/Newtonian or Einstein limit): a declared scaling and continuum limit with a conserved coupling constant.",
+          "D4 (equivalence principle / diffeomorphism invariance): added only at the physical lift layer."
+        ],
+        "lift": "Gravity / reciprocal fabric response",
+        "operational_premises": [
+          "organization can change internal causal accessibility (Lane D)",
+          "external observers can miss internal changes (Lane D observer bisimulation)"
+        ],
+        "why_not_claimed": "No universal coupling, continuum limit, conserved stress-energy or Lorentzian geometry is established; Lane D is a finite controlled response test."
+      },
+      {
+        "claim_status": "operational transfer direction only; no evolutionary selection or empirical biological claim",
+        "claimed_this_stage": false,
+        "explicit_extra_axioms": [
+          "E1 (substrate interpretation): map sites/events to biological or engineered components.",
+          "E2 (heredity/selection if claimed): add variation, retention and differential persistence explicitly; not part of logical viability."
+        ],
+        "lift": "Biological / engineered sustained organization",
+        "operational_premises": [
+          "persistence, repair, closure and generativity profiles (Lane A)",
+          "low-diameter vs geometric fabric comparison (Lanes C/D)"
+        ],
+        "why_not_claimed": "Logical viability/recovery/generativity predicates do not imply a selection mechanism or empirical distribution over worlds."
+      }
+    ],
+    "scope_rule": "Every lift above records explicit extra axioms; claimed_this_stage is false for all physical/quantum/gravity/biological claims.",
+    "source_review_artifact": "notes/necessary_fabric/stage1/prior_art/source_review.md",
+    "source_review_note": "Primary-source URLs are listed in the source review artifact with explicit read status and debt; no theorem label or priority claim is made beyond the preserved prior-art ledger."
+  },
+  "lane_f": {
+    "anti_resemblance_note": "No world was selected for resemblance to our universe; geometric grids/rings and non-geometric low-diameter star/complete fabrics are both retained as explicit controls.",
+    "attacks": [
+      {
+        "evidence": {
+          "noisy_non_generative": {
+            "closed_internal": true,
+            "generative": false,
+            "max_repair_cost": "0",
+            "new_structure_reachable": false,
+            "reachable_state_count": 2,
+            "recoverable_from_each_single_damage": true
+          },
+          "reproductive_repair": {
+            "closed_internal": true,
+            "generative": true,
+            "max_repair_cost": "0",
+            "new_structure_reachable": true,
+            "reachable_state_count": 3,
+            "recoverable_from_each_single_damage": true
+          },
+          "static": {
+            "closed_internal": true,
+            "generative": false,
+            "max_repair_cost": "0",
+            "new_structure_reachable": false,
+            "reachable_state_count": 1,
+            "recoverable_from_each_single_damage": true
+          }
+        },
+        "id": "F1_static_noise_not_generativity",
+        "lesson": "Static and noisy controls can both be closed/recoverable or have multiple reachable states while failing expanded-role generativity; the reproductive control is the only generative profile.",
+        "target": "Any single scalar activity/state-count/persistence measure is sufficient for generative organization",
+        "verdict": "refuted"
+      },
+      {
+        "evidence": {
+          "complete_family": {
+            "diameter": 1,
+            "distinct_positive_distances": [
+              1
+            ],
+            "finite_pair_fraction": "1",
+            "matrix": [
+              [
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                0,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                0,
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                0,
+                1,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                1,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                0
+              ]
+            ],
+            "source_max_distance": 1
+          },
+          "ring_diameter": 7,
+          "ring_persistent_source_response": 12,
+          "star_diameter": 2,
+          "star_hub_source_base": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "star_persistent_source_response": 1
+        },
+        "id": "F2_low_diameter_is_not_geometry_or_generativity",
+        "lesson": "Star/complete fabrics saturate source distances (diameter <= 2) and hide the ring's large persistent-structure response; fast global communication is not spatial dimension or generativity.",
+        "target": "Low operational diameter identifies geometric organization or sustained generativity",
+        "verdict": "refuted_as_identification; finite boundary finding"
+      },
+      {
+        "evidence": {
+          "collapsed_damaged_equal": true,
+          "common_open_loop_repair_word_exists": false,
+          "labeled_repair": {
+            "s0": {
+              "damaged": [
+                0,
+                0
+              ],
+              "label": 0,
+              "repair_word": [],
+              "restored": [
+                0,
+                0
+              ]
+            },
+            "s1": {
+              "damaged": [
+                0,
+                0
+              ],
+              "label": 1,
+              "repair_word": [
+                "set0"
+              ],
+              "restored": [
+                1,
+                0
+              ]
+            }
+          }
+        },
+        "id": "F3_lane_B_policy_scope_attack",
+        "lesson": "Lane B's theorem is conditional on a single common repair protocol/accessible distinction. With a hidden original-class label channel, the same collapsed state can be repaired differently; without that channel, no common open-loop word restores both behaviorally distinct states.",
+        "target": "Universal retention-injectivity necessity without a common observer-accessible repair policy",
+        "verdict": "scope boundary established"
+      },
+      {
+        "evidence": {
+          "actions": [
+            "pulse",
+            "reset1",
+            "toggle"
+          ],
+          "bisimulation": {
+            "equivalent": true,
+            "min_enabled_action_cost_direct": "1",
+            "min_enabled_action_cost_relay": "1",
+            "pulse_cost_direct": "1",
+            "pulse_cost_relay": "2",
+            "relation_size": 6
+          },
+          "causal_path_difference": "direct pulse is 1 local event; relay pulse is 2 local events through hidden site h",
+          "direct_world": "three-site direct realization with inert hidden site h=0",
+          "hidden_state_after_pulse": {
+            "direct_h": 0,
+            "relay_h": 1
+          },
+          "lesson": "Same observable behavior for every action word admits different causal realization distances; causal distance is a realization layer, not identifiable from this observer interface alone.",
+          "read_sites": [
+            0,
+            2
+          ],
+          "reading_h_distinguishes": true,
+          "relay_world": "three-site relay realization: pulse is two local events through hidden site h"
+        },
+        "id": "F4_observable_behavior_does_not_identify_distance",
+        "lesson": "Direct and relay realizations give identical traces for every word under read sites {0,2} but pulse costs 1 vs 2 local events; reading hidden site h or counting realization cost distinguishes them.",
+        "target": "Operational causal realization distance is identifiable from behavior under every observer interface",
+        "verdict": "refuted for the declared hidden-relay interface"
+      },
+      {
+        "evidence": {
+          "commitment_before_reveal": true,
+          "lab_accuracy": "1",
+          "lab_confident_wrong": [],
+          "lab_query_count": 7,
+          "observer_reads_only_public": true,
+          "training_vs_query_families": "query includes larger grid/ring/path and star/complete plus controls"
+        },
+        "id": "F5_resemblance_and_label_leakage_attack",
+        "lesson": "The blind lab classifies operational fabrics from public distance/role features rather than selecting for a universe-like ontology; the negative controls and low-diameter class remain in the candidate space.",
+        "target": "Choosing worlds by resemblance to a preferred geometric picture or leaking query labels",
+        "verdict": "mitigated by disjoint roles and held-out sizes; no selection-for-universe claim"
+      },
+      {
+        "evidence": {
+          "external_0_4": 4,
+          "external_observer_equivalent": true,
+          "internal_0_4": 1,
+          "ring_flag0": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "ring_flag1": [
+            0,
+            1,
+            2,
+            3,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "id": "F6_external_internal_geometry_disagreement",
+        "lesson": "Fixed external supplied geometry (0->4 distance 4) and internal organization-relative geometry (0->4 distance 1 after persistent shortcut) disagree while the external bisimulation relation stays closed; geometry claims must state which layer and observer interface they quantify over.",
+        "target": "There is one observer-independent supplied geometry for a causal world",
+        "verdict": "refuted as a single-layer identification; preserved disagreement"
+      }
+    ],
+    "lane": "F_adversarial_foundational_synthesis",
+    "preserved_disagreements": [
+      "Lane B necessity is conditional on common accessible repair policy; hidden-label or adaptive interventions evade it.",
+      "Lane D external fixed geometry and internal organization-relative geometry disagree on distance after persistent structure change.",
+      "Lane C low-diameter and geometric classes are distinct; classifier accuracy is finite-lab evidence, not an ontology theorem."
+    ],
+    "refuted_or_scoped_claims": [
+      "single-scalar persistence/activity metric suffices for generativity",
+      "low diameter identifies geometric structure or generativity",
+      "all causal distances are identifiable from a fixed observer interface",
+      "a common repair theorem holds without an accessible/common policy condition"
+    ]
+  },
+  "schema": "necessary_fabric_stage1_v1"
+}

@@ -1,8 +1,19 @@
 name	file	statement_role	axioms
-stage8_nat_scaling	Stage8OpenFrontiers.lean	Arbitrary N positive Nat row weights: each row sum divides product L; scaled weights equal row sum L; exact cross multiplication	propext, Quot.sound
+stage8_nat_scaling	Stage8OpenFrontiers.lean	Arbitrary N Nat row weights: row sums divide product L; scaled row sums L; exact cross multiplication	propext, Quot.sound
+stage8_rational_clearing_and_scaling	Stage8OpenFrontiers.lean	Arbitrary N num/positive-den rational matrices: D clears denominators, W*den=num*D; product row-sum scaling Z has equal row sum L and cross identity Z*den*S=num*D*L	propext, Quot.sound
 hit_miss_complement	Stage8OpenFrontiers.lean	Arbitrary finite N,n equal-row-sum Nat weights hitW+missW=L^n	propext, Quot.sound
-stage8_concrete_scaling_certificate	Stage8OpenFrontiers.lean	W[[3,2],[1,1]], row sums5/2, L10, scaled[[6,4],[5,5]] row sums10 exact	none
-stage8_flip_function_table_distinct	Stage8OpenFrontiers.lean	Length8 and allDistinct of complete-topology flip function table	none
-stage8_ring_separator_rows_checks	Stage8OpenFrontiers.lean	Ring-only k4 separator rows length16 endpoints 1,2,192,40960	propext, Classical.choice
-stage8_repeating_query_error_chain	Stage8OpenFrontiers.lean	Exact rational chain 1/4,5/32,53/512,289/4096,6413/131072,35995/1048576 strictly decreasing positive	none
-stage8_stochastic_gadget_witness	Stage8OpenFrontiers.lean	Stochastic gadget mode distribution equality/support/TV rational witness	none
+stage8_flip_function_table_distinct	Stage8OpenFrontiers.lean	Raw 8-rule derived complete-topology flip table length8 all distinct	none
+stage8_complete_topology_flip_characterization	Stage8OpenFrontiers.lean	Arbitrary k complete-topology relation iff enabled completeStep/flipVec formula including self-loop branch	propext
+stage8_separator_not_complete_generated	Stage8OpenFrontiers.lean	k4 ring-only separator rows cannot equal any complete-topology k4 relation (via flip invariant)	propext, Classical.choice, Quot.sound
+stage8_ring_separator_rows_derived	Stage8OpenFrontiers.lean	Raw async ring simulator derives exact sepRows8 for rules[7,6,0,0] schedule[1,1,0,0]	propext, Classical.choice
+stage8_infinite_family_actual_async_rows	Stage8OpenFrontiers.lean	Raw async simulator derives all-self identity rows k2,3,4 and const0 rows k2	propext, Classical.choice
+stage8_repeating_query_actual_trace_derivation	Stage8OpenFrontiers.lean	n12 raw machine traces Hamming distances 1,3,5 for repeating words t=1,3,5	none
+stage8_repeating_query_error_chain_derived	Stage8OpenFrontiers.lean	Binom/3^k error formula from machine definitions matches 1/4..35995/1048576 and strictly decreases	none
+stage8_stochastic_gadget_exact_trace_weights	Stage8OpenFrontiers.lean	A/B gadget exact rational trace weights/support/blocked traces derived from transition simulator	none
+stage8_stochastic_gadget_probability_and_support	Stage8OpenFrontiers.lean	Repair equal support weights, full disjoint support, TV numerator (32,64)=1/2 sum and half=1/4	none
+stage8_nondeterministic_subset_bound_witness	Stage8OpenFrontiers.lean	Concrete 2-state subset transition/output mask arithmetic witness	propext, Classical.choice
+stage8_closed_invariant_equivalence_sound	Stage8OpenFrontiers.lean	Arbitrary finite-state Nat machines: closed finite invariant pair list with output equality implies trace equality on all words over alphabet	propext, Classical.choice, Quot.sound
+stage8_bellman_general_optimality	Stage8OpenFrontiers.lean	Arbitrary finite horizon, Nat-indexed finite action lists, terminal stop costs, scaled branch weights denominator D: Bellman recursion attains min over options and is <= every option	propext, Classical.choice, Quot.sound
+stage8_nondeterministic_subset_equal_all_words	Stage8OpenFrontiers.lean	Concrete codes85/out0 vs85/out2 subset machines equal all words via closed invariant witness	propext, Classical.choice, Quot.sound
+stage8_nondeterministic_subset_product_bound_witness	Stage8OpenFrontiers.lean	Concrete pair codes101/out2 vs165/out2 equal outputs on words length<=1, distinguished at length2 word11	propext, Classical.choice
+stage8_repair_availability_witness	Stage8OpenFrontiers.lean	Partial/repair/full action availability exact Bool witness for stochastic gadget	none

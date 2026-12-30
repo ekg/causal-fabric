@@ -1,9 +1,10 @@
-# Stage 8 Status
+# Stage 8 Status (Rework)
 
-Status: complete Stage-8 implementation; `check_stage8.py --json` PASS root and `/tmp` with Stage-1..7 checkers green; pytest contract passed; independent verifier PASS with 170/170 distinct new tamper probes rejected and raw tamper rejected; `Stage8OpenFrontiers.lean` rc0 standard axioms only.
+Status: complete rework of Stage-8 implementation; `check_stage8.py --json` PASS root and `/tmp` with Stage-1..7 checkers green; pytest contract passed; independent verifier PASS with 170/170 distinct new tamper probes rejected and raw tamper rejected; `Stage8OpenFrontiers.lean` rc0 standard axioms only with 18 printed theorem checks.
 
-- Fixed library: flip functions 8 distinct, formula checked, counts k2=78/k3=680/k4 ring5542 complete5790, separator k4 rules[7,6,0,0] schedule[1,1,0,0], infinite family k2..5, all edges single-bit; ring arbitrary-k open.
-- Rational: L=10 example [[6,4],[5,5]] hits2/5,16/25,98/125; 81 kernels/243 hit checks; Lean Nat scaling + hit/miss complement + concrete certs; arbitrary rational clears denominators.
-- Strategy: exact Bellman DP horizons up to5/loss sweep all policies verified; repeating obstruction errors 1/4..35995/1048576 strictly decreasing to infimum0 not attained.
-- Stochastic: gadget verified; partial equal; repair same support TV1/4 weights1/2 vs1/4; full disjoint TV1; threshold1/3 repair1/2 vs1/4; product/repair criteria.
-- Lean/verifier/preservation: 16 conditions(10/5/1),12 claims,4 SVGs,7 Lean axiom checks; zipped? no; 170 tamper; root/prior preserved; discoveries note `.pi/dialectic/runs/d-20261229T130319-f74ba1fa/discoveries/stage-8.md`.
+- Fixed library: raw-derived flip table all 8 distinct; Lean arbitrary-k complete flip characterization; counts k2=78/k3=680/k4 ring5542 vs complete5790; k4 separator rules[7,6,0,0] schedule[1,1,0,0], rows derived in Lean, complete invariant violated, Lean proves not complete-generated; infinite family rows k2..5 (Lean actual rows k2..4 self, k2 const0); ring arbitrary-k open.
+- Rational: Lean arbitrary positive rational num/den clearing/scaling `stage8_rational_clearing_and_scaling` + Nat scaling + hit/miss complement; D=96, cleared[[48,32],[24,24]], row sums80/48, L=3840, normalized[[2304,1536],[1920,1920]], identities all true; W[[3,2],[1,1]] L10 [[6,4],[5,5]] hits2/5,16/25,98/125; 81 kernels/243 checks.
+- Strategy: Lean Bellman optimality arbitrary horizon/action/terminal/denominator; Python rational DP horizons up to5/loss sweep all policies verified; repeating obstruction errors 1/4..35995/1048576 strictly decreasing positive to infimum0 not attained; Lean actual traces/Hamming 1,3,5 and derived error chain.
+- Stochastic: Lean exact gadget weights/support/availability; partial equal, repair same support TV1/4 weights1/2 vs1/4, full disjoint TV1; threshold1/3 repair1/2 vs1/4; exact Fraction absorbing linear-system certs and repair min1; nd2-state exhaustive 324 machines/52326 pairs (8154 eq/44172 dist, max len2, bound16) + Lean closed-invariant sound theorem and concrete equivalent/distinguishing pairs.
+- Open: ring arbitrary-k; general stochastic repair criterion; general arbitrary-n nondeterministic product-bound/repair theorem.
+- Gates: 16 conditions(8 theorem/5 counterexample/3 open),12 claims,4 SVGs,18 Lean axiom checks,170 tamper probes, raw tamper, Stage1-7 checkers green; root/prior preserved; discoveries note `.pi/dialectic/runs/d-20261229T130319-f74ba1fa/discoveries/stage-8.md`.

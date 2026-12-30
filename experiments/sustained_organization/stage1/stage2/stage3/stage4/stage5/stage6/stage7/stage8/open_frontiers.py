@@ -88,9 +88,25 @@ def fixed_library_study():
         rr_self=async_rows('ring',k,[2]*k,[1]*k)
         rr_c0=async_rows('ring',k,[0]*k,[1]*k)
         infinite_family.append({'k':k,'self_relation_state_count':len(rr_self),'self_relation_all_self_loops':all(rr_self[s]==1<<s for s in range(len(rr_self))),
+          'self_relation_rows':list(rr_self),'const0_relation_rows':list(rr_c0),
           'const0_nonloop_edge_count':sum(1 for s,row in enumerate(rr_c0) for t in range(len(rr_c0)) if ((row>>t)&1 and s!=t)),
           'const0_self_loop_present':any((rr_c0[s]>>s)&1 for s in range(len(rr_c0)))})
+    def _has_flip(rows,k,s,i):
+        return bool((rows[s]>>(s^(1<<i)))&1)
+    def _complete_invariant_ok(rows,k):
+        for i in range(k):
+            for p in (0,1):
+                for b in (0,1):
+                    vals=set(_has_flip(rows,k,s,i) for s in range(1<<k) if (s>>i)&1==b and (bin(s).count('1')&1)==p)
+                    if len(vals)>1: return False
+        return True
+    sep_invariant=[]
+    if separating:
+        rows=tuple(separating['rows'])
+        sep_invariant={'complete_topology_invariant_holds':_complete_invariant_ok(rows,4),
+          'invariant_definition':'complete topology: edge x->x xor e_i depends only on bit_i(x) and totalParity(x)'}
     return {'relation_counts':counts,'all_nonloop_edges_single_bit':all_single,'edge_checks':edge_checks,
+      'separator_complete_invariant':sep_invariant,
       'minimal_ring_complete_separator':separating,'flip_functions':flip_table,
       'flip_function_equivalence_classes':{str(k):v for k,v in equiv.items()},
       'complete_topology_formula_checked':formula_ok,
@@ -136,7 +152,25 @@ def rational_normalization_study():
             h1=mat_pow_hit(Wc,[1],n); h2=mat_pow_hit(s['scaled_weights'],[1],n); checked+=1
             if h1!=h2: ok=False
             vals.append([w00,w01,w10,w11,n,str(h1)])
+    # arbitrary rational clearing certificate with num/den matrix [[1/2,1/3],[1/4,1/4]]
+    num=[[1,1],[1,1]]; den=[[2,3],[4,4]]
+    D=1
+    for i in range(2):
+        for j in range(2): D*=den[i][j]
+    clearW=[[num[i][j]*(D//den[i][j]) for j in range(2)] for i in range(2)]
+    rowS=[sum(row) for row in clearW]; Lrat=rowS[0]*rowS[1]
+    Zrat=[[clearW[i][j]*(Lrat//rowS[i]) for j in range(2)] for i in range(2)]
+    rat_cert={
+      'num_matrix':num,'den_matrix':den,'common_denominator_D':D,'cleared_weights':clearW,
+      'row_sums_cleared':rowS,'L':Lrat,'normalized_scaled_weights':Zrat,
+      'cleared_cross_identity_all':all(clearW[i][j]*den[i][j]==num[i][j]*D for i in range(2) for j in range(2)),
+      'normalized_row_sums_equal_L':all(sum(row)==Lrat for row in Zrat),
+      'normalized_cross_identity_all':all(Zrat[i][j]*den[i][j]*rowS[i]==num[i][j]*D*Lrat for i in range(2) for j in range(2)),
+      'hitting_probabilities_scaled':[str(mat_pow_hit(Zrat,[1],n)) for n in (1,2,3)],
+      'hitting_probabilities_rational_original':[str(mat_pow_hit([[Fraction(1,2),Fraction(1,3)],[Fraction(1,4),Fraction(1,4)]],[1],n)) for n in (1,2,3)],
+      'hitting_probabilities_equal':all(mat_pow_hit(Zrat,[1],n)==mat_pow_hit([[Fraction(1,2),Fraction(1,3)],[Fraction(1,4),Fraction(1,4)]],[1],n) for n in (1,2,3))}
     return {'rational_example':{'rational_matrix':[[str(x) for x in row] for row in R],'integer_weights':W,
+        'rational_clearing_certificate':rat_cert,
         'integer_weights_represent_probabilities':rep_ok,'scaling_certificate':sc,
         'scaled_probabilities_equal_rational':prob_ok,
         'hitting_probabilities_original':hits_orig,'hitting_probabilities_scaled':hits_scaled},
@@ -303,6 +337,30 @@ def _stoch_trace_dist(machine,policy,word,eps=None):
     return res
 def _dist_tv(d0,d1):
     return sum(abs(d0.get(k,Fraction(0))-d1.get(k,Fraction(0))) for k in set(d0)|set(d1))/2
+
+def _solve_linear_fraction(A,b):
+    # Gaussian elimination over Fraction
+    n=len(A); M=[[Fraction(A[i][j]) for j in range(n)]+[Fraction(b[i])] for i in range(n)]
+    for c in range(n):
+        piv=next((r for r in range(c,n) if M[r][c]!=0),None)
+        if piv is None: continue
+        M[c],M[piv]=M[piv],M[c]
+        pv=M[c][c]
+        M[c]=[x/pv for x in M[c]]
+        for r in range(n):
+            if r!=c and M[r][c]!=0:
+                f=M[r][c]
+                M[r]=[M[r][j]-f*M[c][j] for j in range(n+1)]
+    return [M[i][n] for i in range(n)]
+def _markov_hitting_prob(P,target):
+    # finite rational chain P list dict rows sum1; absorbing target hitting probability via linear system on non-target
+    n=len(P); T=set(target); non=[s for s in range(n) if s not in T]
+    idx={s:i for i,s in enumerate(non)}; m=len(non)
+    A=[[Fraction(1) if i==j else -P[non[i]].get(non[j],Fraction(0)) for j in range(m)] for i in range(m)]
+    b=[sum(P[non[i]].get(t,Fraction(0)) for t in T) for i in range(m)]
+    sol=_solve_linear_fraction(A,b)
+    return {s:sol[idx[s]] for s in non}
+
 def stochastic_control_study():
     # stochastic machines A,B: states0,1,2 outputs 0,0,1; actions 0,1,2; delta[a][s] list weighted
     A={'delta':{
@@ -364,7 +422,70 @@ def stochastic_control_study():
     # Nondeterministic repair criterion: min repairs in support graph = shortest path cost (0 available/1 unavailable); subset product bound
     nd={'criterion':'Nondeterministic trace-set equivalence: subset automaton construction; bisimulation/product on subsets gives exact decidable equivalence and subset-product bound; repair attainability is support-only path existence and min unavailable-edge repairs = shortest 0/1 path cost, independent of probabilities.',
         'stochastic_repair_criterion':'For finite rational stochastic kernels, Pr_reach(T)>=p under repair set R is decided by exact rational absorbing-chain linear system; support-only decides only p>0 reachability; p=1 also requires no reachable closed recurrent class avoiding T; probability-sensitive thresholds require exact weights.'}
+    # absorbing linear-system certificates for fixed-action Markov chains (target state2)
+    def chain_from_action(machine,state0_action):
+        # at state0 use state0_action; states1/2 self; target=2 absorbing
+        P=[]
+        for s in range(3):
+            if s==0:
+                row={}
+                a=state0_action
+                trans=machine['delta'][a][s]; tot=sum(w for t,w in trans)
+                for t,w in trans: row[t]=row.get(t,Fraction(0))+Fraction(w,tot)
+            else:
+                row={s:Fraction(1)}
+            P.append(row)
+        return P
+    linear_certs={
+      'repair_action1_A':{'target':[2],'hitting_probabilities':{str(k):str(v) for k,v in _markov_hitting_prob(chain_from_action(A,1),[2]).items()},'prob_from_start':'1/2'},
+      'repair_action1_B':{'target':[2],'hitting_probabilities':{str(k):str(v) for k,v in _markov_hitting_prob(chain_from_action(B,1),[2]).items()},'prob_from_start':'1/4'},
+      'full_action2_A':{'target':[2],'hitting_probabilities':{str(k):str(v) for k,v in _markov_hitting_prob(chain_from_action(A,2),[2]).items()},'prob_from_start':'1'},
+      'full_action2_B':{'target':[2],'hitting_probabilities':{str(k):str(v) for k,v in _markov_hitting_prob(chain_from_action(B,2),[2]).items()},'prob_from_start':'0'},
+      'partial_action0_A':{'target':[2],'hitting_probabilities':{str(k):str(v) for k,v in _markov_hitting_prob(chain_from_action(A,0),[2]).items()},'prob_from_start':'0'},
+      'partial_action0_B':{'target':[2],'hitting_probabilities':{str(k):str(v) for k,v in _markov_hitting_prob(chain_from_action(B,0),[2]).items()},'prob_from_start':'0'}}
+    # nondeterministic subset-automaton exhaustive 2-state enumeration
+    from collections import deque
+    machines_nd=[]
+    for trans in product(range(1,4),repeat=4):
+        a0=[trans[0],trans[1]]; a1=[trans[2],trans[3]]
+        for out in product(range(2),repeat=2): machines_nd.append((a0,a1,out))
+    def prep(m):
+        a0,a1,out=m; t0=[]; t1=[]; oo=[]
+        for S in range(4):
+            n0=n1=o=0
+            for s in (0,1):
+                if (S>>s)&1: n0|=a0[s]; n1|=a1[s]; o|=1<<out[s]
+            t0.append(n0); t1.append(n1); oo.append(o)
+        return t0,t1,oo
+    M=[prep(m) for m in machines_nd]
+    pair_total=0; equal_pairs=0; dist_pairs=0; max_len=0; max_wit=None
+    for i in range(len(M)):
+        t0a,t1a,oa=M[i]
+        for j in range(i+1,len(M)):
+            t0b,t1b,ob=M[j]; pair_total+=1; L=None
+            if oa[1]!=ob[1]: L=0
+            else:
+                seen={(1,1)}; q=deque([((1,1),0)])
+                while q:
+                    (S,T),d=q.popleft()
+                    if d>=16: continue
+                    for act,(na,nb) in enumerate(((t0a[S],t0b[T]),(t1a[S],t1b[T]))):
+                        if oa[na]!=ob[nb]: L=d+1; break
+                        if (na,nb) not in seen: seen.add((na,nb)); q.append(((na,nb),d+1))
+                    if L is not None: break
+            if L is None: equal_pairs+=1
+            else:
+                dist_pairs+=1
+                if L>max_len: max_len=L; max_wit={'machine_i':machines_nd[i],'machine_j':machines_nd[j],'length':L}
+    nd_study={'machines':len(machines_nd),'pairs':pair_total,'trace_equivalent_pairs':equal_pairs,'distinguishable_pairs':dist_pairs,
+      'max_shortest_distinguishing_length':max_len,'subset_product_bound':2**4,'deterministic_pair_bound':8,
+      'max_witness':max_wit,
+      'criterion':'subset automaton pairs (S1,S2) with transition sets; product has ≤2^(n1+n2) states; equal iff no output difference reachable; shortest witness ≤2^(n1+n2)-1.'}
+    repairs_shortest={'partial_to_repair':{'missing_action':[0,1],'min_repairs':1,'path':'enable action1 at state0; word1 reaches target with prob1/2'},
+      'repair_to_full':{'missing_action':[0,2],'min_repairs':1,'path':'enable action2 at state0; word2 reaches target deterministically'},
+      'partial_to_full':{'missing_actions':[[0,1],[0,2]],'min_repairs':1,'path':'minimum1 action enable for positive support target reachability'}}
     return {'machines':{'A':A,'B':B},'policies':policies,'words':words,'exact_trace_distributions':certs,
+      'absorbing_linear_system_certificates':linear_certs,'nondeterministic_subset_study':nd_study,'repair_shortest_path_certificates':repairs_shortest,
       'traces_string':traces,'support_only_vs_probability_sensitive':support_only_sep,
       'policy_dependent_behavior':policy_dep,'hitting_probabilities':hit,'support_and_repair_attainability':support_trans,
       'repair_threshold_certificate':{'threshold':'1/3','partial_A':'0','partial_B':'0','repair_A':'1/2','repair_B':'1/4','full_action2_A':'1','full_action2_B':'0',

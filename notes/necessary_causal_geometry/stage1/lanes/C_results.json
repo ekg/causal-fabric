@@ -1,0 +1,100 @@
+{
+  "controls": {
+    "c03_broadcast_c4": {
+      "generative": false,
+      "operational_diameter": 1,
+      "persistent": true,
+      "repairable": true,
+      "role_classes": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    "h08_static_identity_c4": {
+      "generative": false,
+      "operational_diameter": 0,
+      "persistent": true,
+      "repairable": false,
+      "role_classes": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    "h09_noisy_flip_c4": {
+      "generative": false,
+      "operational_diameter": 0,
+      "persistent": false,
+      "repairable": true,
+      "role_classes": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ]
+    },
+    "h10_centralized_const_c4": {
+      "generative": false,
+      "operational_diameter": 1,
+      "persistent": true,
+      "repairable": true,
+      "role_classes": [
+        [
+          0
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ]
+    }
+  },
+  "dead_edge_pairs": [
+    {
+      "dependency": 3,
+      "operational": 3,
+      "supplied": 1,
+      "u": 0,
+      "v": 3
+    }
+  ],
+  "h06_pair": [
+    0,
+    3
+  ],
+  "lane": "C_necessity_obstructions",
+  "open_necessity": "general all-parameter geometry necessity remains open",
+  "operational": 3,
+  "supplied": 1,
+  "tested_hypotheses": [
+    {
+      "hypothesis": "declare supplied edge implies operational dependence",
+      "status": "refuted h06 0->3"
+    },
+    {
+      "hypothesis": "persistence implies generativity",
+      "status": "refuted static h08"
+    },
+    {
+      "hypothesis": "nonpersistent disables repair",
+      "status": "refuted noisy h09"
+    }
+  ],
+  "witness": [
+    "1",
+    "2",
+    "3"
+  ]
+}

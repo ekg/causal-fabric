@@ -1,0 +1,13 @@
+# Stage 1 Report — Necessary Causal Geometry: Definitions and Obstructions
+
+## 1. Operational definitions and finite lab
+15 finite Boolean worlds: 9 n=4 hypothesis worlds + C5 XOR ring, C5 OR-star, C4 broadcast controls + 3 unseen n=4 worlds/families (XNOR ring, dense OR, directed chain). Operational causal distance via equal-event pair-state BFS, essential dependency graph, supplied graph distance, persistence/generativity/repairability and role automorphism orbits are exact. All 15 worlds satisfy d_op = dependency distance. Geometry distinctions formalized and computed: supplied vs recoverable vs intrinsic vs necessary vs emergent geometry and shared causal fabric (mutual accessibility graph/components).
+
+## 2. Obstructions, controls, low-diameter boundary
+h06 dead supplied edge 0->3 gives d_G=1 vs d_op=3 witness [1,2,3]. h06/h07 identical on all 64+768 queries but supplied edges and roles differ ([0],[1],[2],[3] vs one 4-orbit). C5 star matches C5 ring on 5 viability/diameter features but differs role count 2 vs1, sizes [1,4] vs[5], histograms. Controls: static T/F/F, noisy F/F/T, centralized T/F/T, broadcast hub-leaf distance1.
+
+## 3. Blinded three-team laboratory including unseen worlds
+12 anonymous cases (9 in-class +3 unseen), 64 allowed/768 heldout queries/case=9216 cells. In-class: 6606 predicted/correct, 0 wrong, 306 abstentions, 4 unique recovery, 5 compatible-set ambiguity, 0 empty-version abstentions, 5 class withheld. Unseen test: 3 cases/2304 cells; u01 fully abstained, u02/u03 matched public candidates with 123 wrong held-out cells (preserved generalization failure); leakage all pass. Geometry recovery metric: 6 unique geometry recovery cases, 1 geometry compatible ambiguity case, 5 geometry abstention cases.
+
+## 4. Lean, verifier, preservation
+`NecessaryCausalGeometry.lean` rc0 standard axioms only with 6 printed checks: general cone bound, observer equivalence reflexivity, general supplied non-recoverability, computed dead-edge separation, computed finite role-equivalence (256 Fin4 maps), computed transition/event control predicates. Independent verifier recomputes all results from raw.json without importing generator/observer/core/lab, rejects 150/150 distinct tamper probes (coverage header5/open75/conditions23/summary37/visual10; categories causal13/supplied14/controls34/low7/blinded49/roles15/geometry31/open0). 10 conditions (6 theorem/3 counterexample/1 open), 12 claims, 3 accessible SVGs with title/desc/role/aria, six lanes with independent lane_results.json artifacts and preserved refuted hypotheses, source ledger with theorem-label evidence and explicit debt, prior checker cascade run on preserved baseline worktree; root claims and prior artifacts byte-identical.

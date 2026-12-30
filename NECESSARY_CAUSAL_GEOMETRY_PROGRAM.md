@@ -1,0 +1,7 @@
+# Necessary Causal Geometry of Sustained Organization — Program Brief
+
+Baseline `17227950`; required prefix `experiments/necessary_causal_geometry/`, notes `notes/necessary_causal_geometry/`; prior artifacts/root claims preserved.
+
+Central question: given sustained generative organization exists, what does it require of causal geometry/shared causal fabric? No primitive global clock, lattice, metric, dimension or fixed topology except explicit specialization. Separate supplied/recoverable/intrinsic/necessary/emergent/representation-invariant geometry.
+
+Stage 1: 15-world exact finite lab (9 hypothesis +3 controls +3 unseen), exact operational BFS vs dependency/supplied distances, persistence/generativity/repairability, role orbits, shared fabric and all six geometry distinctions; dead-edge supplied obstruction; C5 ring/star low-diameter boundary; 12-case blinded three-team version-space lab (9 in-class +3 unseen, 64 allowed/768 heldout queries, isolated public observer, committed predictions, leakage tests, geometry recovery metrics, preserved unseen failures); Lean `NecessaryCausalGeometry.lean` 6 checked theorems (general cone, observer equivalence, non-recoverability, computed dead-edge, 256-map role equivalence, computed controls); independent verifier 150 tamper probes; pytest5/5; 10 conditions(6 theorem/3 counterexample/1 open),12 claims,6 lanes with lane results/refuted hypotheses, source ledger theorem-label evidence/debt, accessible SVGs. Open: general all-parameter necessity and physical transfers.

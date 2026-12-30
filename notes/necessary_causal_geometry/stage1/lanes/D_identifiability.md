@@ -1,0 +1,9 @@
+# Lane D — Emergence and Identifiability of Shared Causal Fabric
+
+The blinded lab separates generator, observer and evaluator. The public candidate class contains nine n=4 worlds, 64 depth<=1 intervention-response queries and 768 depth2 held-out queries per anonymous case; the private file contains case->world mapping, class labels and held-out outputs. Observer.py runs in a temporary sandbox containing only candidates.json, public_corpus.json and observer.py; evaluator commits predictions before reading hidden_truth.json. All leakage checks pass: no public case contains world_id/heldout_outputs/world_class; allowed and held-out query sets are disjoint; sandbox has no private file.
+
+Exact version-space enumeration yields compatible counts 1,3,1,3,2,2,1,1,3 across nine cases: four unique recoveries, five compatible-set ambiguity cases, zero empty-version abstentions; observer withholds class prediction in five ambiguous cases and abstains on 306/6912 held-out cells with zero wrong predictions. Exact non-identifiability pair h06/h07 agrees on every public and held-out query yet differs in supplied edges and roles. Separating group h03/h05/h10 agrees on all public queries but differs on 102 held-out cells; first separating certificate is stored. Limits: finite hypothesis class H and declared query budgets; arbitrary hypothesis-class emergizability remains open.
+
+
+Independent D_results.json stores per-case version spaces, outcomes, geometry recovery and leakage. Preserved disagreement/failure: unseen families u02/u03 matched public candidates with 123 wrong held-out cells; u01 fully abstained; not hidden. In-class 6606/6912 predicted correct, 0 wrong, 306 abstentions; 4 unique/5 compatible ambiguity/0 empty; geometry unique6/ambiguity1/abstention5. Public/hidden separation checks all pass.
+

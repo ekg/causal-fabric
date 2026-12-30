@@ -1,0 +1,9 @@
+# Lane B — Local Geometric Fabrics vs Low-Diameter Non-Geometric Controls
+
+Compare the C5 local XOR ring c01 against the C5 low-diameter star c02. Under exact operational BFS, both have operational diameter 2, every ordered pair is accessible, and both satisfy persistent=true, generative=true, repairable=true. Thus five global/local viability and diameter signatures coincide. They separate under representation-invariant role geometry and full operational distance structure: c01 has one role orbit [0,1,2,3,4] while c02 has hub singleton and leaf orbit [[0],[1,2,3,4]] (role class count 1 vs 2, sizes [5] vs [1,4]); the operational distance histograms differ ({0:5,1:10,2:10} vs {0:5,1:8,2:12}). Therefore a low-diameter non-geometric network can mimic declared viability/diameter signatures but cannot mimic homogeneous local role geometry or the full operational distance profile.
+
+The finite n=4 hypothesis family contains similar boundaries: ring XOR/majority have one 4-site role orbit; star OR has hub/leaf two-orbit roles; centralized const hub has two-orbit roles with one-way accessibility; dead-edge h06 breaks the cyclic symmetry of h07 into four singleton orbits even though behavior is identical. These exact orbits are computed by exhaustive site-permutation automorphism checks preserving transition tables, supplied edges and viable states. No claim is made that diameter alone detects physical dimension; the experiment isolates one finite obstruction.
+
+
+Independent B_results.json computes matched/differing feature table, role orbits and distance histograms. Tested and refuted: diameter2+viability implies local ring geometry; C5 star matches 5 declared features but fails role homogeneity and histogram. C4 ring one orbit vs star hub/leaf; dead-edge h06 breaks ring symmetry into four singleton orbits while behavior identical to h07.
+

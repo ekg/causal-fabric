@@ -1,0 +1,3 @@
+# Stage 5 Prior-Art / Source Verification Note
+
+No new external priority claim is made in Stage 5. Exact paired-state reachability is a standard finite transition-system construction, applied and formalized here for the declared arbitrary local Boolean network schema; named toggle/gate reachability graph exactness and certificate-based non-observation-sound calibration classes are internal results. Stage-1/2/3/4 prior-art ledger (Müller–Masanes; Surya; Rideout–Wallden; unresolved S4–S8 full-text debt) remains in force and unmodified. No physical spacetime/Lorentzian/quantum-gravity/agency claim is made.

@@ -14,8 +14,11 @@ def test_fixed_invariants_and_audit_contract():
     assert s['fixed_library_all_ring_invariant'] is True and s['fixed_library_all_complete_invariant'] is True
     assert s['fixed_library_k5_sample_checked']==64 and s['fixed_library_k5_parity_ok'] is True
     assert s['fixed_library_infinite_family_edges']=={'2':4,'3':12,'4':32,'5':80}
+    assert s['fixed_library_ring_rule6_k3_rows']==[1,1,4,8,16,32,64,64] and s['fixed_library_ring_rule6_flip_table']==[0,0,1,0]
+    assert s['fixed_library_ring_rule6_allowed_ring'] is True and s['fixed_library_ring_rule6_allowed_complete'] is False
+    assert [0,0,1,0] in s['fixed_library_ring_allowed_tables'] and [0,0,1,0] not in s['fixed_library_complete_allowed_tables']
     au=s['conditions_audit_summary']
-    assert au=={'all_typed':True,'condition_count':16,'scope_demarcation_boundary_count':6,'true_counterexample_count':10,'untyped_count':0}
+    assert au=={'all_typed':True,'condition_count':16,'scope_demarcation_boundary_count':8,'true_counterexample_count':8,'untyped_count':0}
     assert all(c.get('minimal_satisfying_witness') is not None and c.get('minimal_failing_witness') is not None for c in r['conditions'])
 def test_corrected_simulator_and_generalized_contract():
     r=_res(); s=r['summary']; of=r['open_frontiers']
@@ -44,6 +47,8 @@ def test_policy_pareto_caps_contract():
     assert [c['t'] for c in caps]==[1,3,5,7,9,11,13] and caps[0]['error']=='1/4' and caps[-1]['error']=='407521/16777216'
     assert s['conditions_audit_types']['complete_topology_flip_function_characterization']=='scope_demarcation_boundary'
     assert s['conditions_audit_types']['stochastic_repair_probability_threshold']=='true_counterexample'
+    assert s['conditions_audit_types']['general_bellman_horizon_loss_theorem']=='scope_demarcation_boundary'
+    assert s['conditions_audit_types']['loss_weight_sweep_verification']=='scope_demarcation_boundary'
 def test_verifier_and_tamper_contract():
     r=_res(); ok,info=verifier.verify_package(r); assert ok,info
     tam=verifier.verify_tamper_set(r)
@@ -60,7 +65,7 @@ def test_raw_tamper_and_lean_visual_contract(tmp_path,monkeypatch):
     ok,info=verifier.verify_package(_res()); assert not ok
     assert any(e.startswith('raw_') for e in info['errors'])
     txt=(ROOT/'experiments/sustained_organization/stage1/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9/Stage9Closure.lean').read_text()
-    names=['stage9_complete_topology_invariant_characterization','stage9_ring_topology_local_characterization','stage9_ring_local_parity_invariance','stage9_separator_invariant_witness','stage9_infinite_family_witness','stage9_corrected_multisymbol_word10_distribution','stage9_corrected_threshold_and_repair_costs','stage9_trap_chain_harmonic_certificate','stage9_nondeterministic_product_bound','stage9_nondeterministic_n3_separating_witness','stage9_potential_path_lower_bound','stage9_zero_one_repair_witness','stage9_policy_tree_attained','stage9_policy_tree_lower_bound','stage9_arbitrary_loss_tree_optimal','stage9_conditions_audit_witness']
+    names=['stage9_complete_topology_invariant_characterization','stage9_ring_topology_local_characterization','stage9_ring_local_parity_invariance','stage9_separator_invariant_witness','stage9_infinite_family_witness','stage9_ring_rule6_semantics_witness','stage9_corrected_multisymbol_word10_distribution','stage9_corrected_threshold_and_repair_costs','stage9_trap_chain_harmonic_certificate','stage9_nondeterministic_product_bound','stage9_nondeterministic_n3_separating_witness','stage9_potential_path_lower_bound','stage9_potential_path_exact_optimum','stage9_zero_one_repair_witness','stage9_policy_tree_attained','stage9_policy_tree_lower_bound','stage9_arbitrary_loss_tree_optimal','stage9_conditions_audit_witness']
     for n in names: assert n in txt
     clean=re.sub(r'/-.*?-/', '', txt, flags=re.S); clean=re.sub(r'--[^\n]*','',clean)
     for tok in ['sorry','admit','native_decide','unsafe','axiom']:

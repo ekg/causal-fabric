@@ -87,17 +87,24 @@ def _has_flip(rows,s,i): return bool((rows[s]>>(s^(1<<i)))&1)
 def _ring_parity(s,k,i):
     if k==2: return (s>>(1-i))&1
     return ((s>>((i-1)%k))&1)^((s>>((i+1)%k))&1)
-def _parity_invariant_ok(rows,k,parfn):
+RING_ALLOWED_TABLES=tuple(sorted(set(tuple(int(bool(reval(r,s,p)) != bool(s)) for s in (0,1) for p in (0,1)) for r in range(8))))
+COMPLETE_ALLOWED_TABLES=tuple(sorted(set(tuple(int(bool(reval(r,s,(tp^s))) != bool(s)) for s in (0,1) for tp in (0,1)) for r in range(8))))
+def _local_invariant_ok(rows,k,parfn,allowed_tables):
     for i in range(k):
+        table=[]
         for b in (0,1):
             for p in (0,1):
                 vals=set(_has_flip(rows,s,i) for s in range(1<<k) if ((s>>i)&1)==b and parfn(s,i)==p)
-                if len(vals)>1: return False
+                if len(vals)!=1: return False
+                table.append(1 if next(iter(vals)) else 0)
+        if tuple(table) not in allowed_tables: return False
     for s,row in enumerate(rows):
         bits=[t for t in range(1<<k) if (row>>t)&1]
         for t in bits:
             if t!=s and (s^t).bit_count()!=1: return False
     return True
+def _parity_invariant_ok(rows,k,parfn):
+    return _local_invariant_ok(rows,k,parfn,RING_ALLOWED_TABLES)
 
 def fixed_library_closure(raw):
     counts={}; sets={}
@@ -113,12 +120,12 @@ def fixed_library_closure(raw):
     sep_params=raw['fixed_library']['separator']; k=sep_params['k']; rules=sep_params['rules']; S=sep_params['schedule']
     sep_rows=list(async_rows('ring',k,rules,S))
     sep_complete_rows=list(async_rows('complete',k,rules,S))
-    ring_inv_ok=all(_parity_invariant_ok(rows,kk,lambda s,i,kk=kk:_ring_parity(s,kk,i)) for (kk,topo),rel in sets.items() if topo=='ring' for rows in rel)
-    compl_inv_ok=all(_parity_invariant_ok(rows,kk,lambda s,i:(s.bit_count()&1)) for (kk,topo),rel in sets.items() if topo=='complete' for rows in rel)
+    ring_inv_ok=all(_local_invariant_ok(rows,kk,lambda s,i,kk=kk:_ring_parity(s,kk,i),RING_ALLOWED_TABLES) for (kk,topo),rel in sets.items() if topo=='ring' for rows in rel)
+    compl_inv_ok=all(_local_invariant_ok(rows,kk,lambda s,i:(s.bit_count()&1),COMPLETE_ALLOWED_TABLES) for (kk,topo),rel in sets.items() if topo=='complete' for rows in rel)
     ring_only=len(set(sets[(4,'ring')].keys())-set(sets[(4,'complete')].keys()))
     intersection=len(set(sets[(4,'ring')].keys())&set(sets[(4,'complete')].keys()))
-    sep_ring_inv=_parity_invariant_ok(tuple(sep_rows),k,lambda s,i:_ring_parity(s,k,i))
-    sep_complete_inv=_parity_invariant_ok(tuple(sep_rows),k,lambda s,i:(s.bit_count()&1))
+    sep_ring_inv=_local_invariant_ok(tuple(sep_rows),k,lambda s,i:_ring_parity(s,k,i),RING_ALLOWED_TABLES)
+    sep_complete_inv=_local_invariant_ok(tuple(sep_rows),k,lambda s,i:(s.bit_count()&1),COMPLETE_ALLOWED_TABLES)
     # k5 deterministic sample
     import random
     rng=random.Random(20261230); sample_ok=True; sample_n=raw['fixed_library']['k5_sample_count']
@@ -126,7 +133,7 @@ def fixed_library_closure(raw):
         kk=5; rr=[rng.randrange(8) for _ in range(kk)]; SS=[rng.randrange(2) for _ in range(kk)]
         if sum(SS)==0: SS[0]=1
         rows=async_rows('ring',kk,rr,SS)
-        if not _parity_invariant_ok(rows,kk,lambda s,i:_ring_parity(s,kk,i)): sample_ok=False
+        if not _local_invariant_ok(rows,kk,lambda s,i:_ring_parity(s,kk,i),RING_ALLOWED_TABLES): sample_ok=False
     inf_fam=[]
     for kk in raw['fixed_library']['infinite_k']:
         r_self=list(async_rows('ring',kk,[2]*kk,[1]*kk))
@@ -141,6 +148,12 @@ def fixed_library_closure(raw):
         'ring_only_verified':sep_rows!=sep_complete_rows},
       'all_ring_local_parity_invariant':ring_inv_ok,'all_complete_parity_invariant':compl_inv_ok,
       'k5_sample_checked':sample_n,'k5_sample_parity_invariant':sample_ok,
+      'ring_allowed_tables':[list(t) for t in RING_ALLOWED_TABLES],
+      'complete_allowed_tables':[list(t) for t in COMPLETE_ALLOWED_TABLES],
+      'ring_rule6_k3_rows':list(async_rows('ring',3,[6,0,0],[1,0,0])),
+      'ring_rule6_flip_table':[int(bool(reval(6,sv,pv)) != bool(sv)) for sv in (0,1) for pv in (0,1)],
+      'ring_rule6_allowed_ring':tuple(int(bool(reval(6,sv,pv)) != bool(sv)) for sv in (0,1) for pv in (0,1)) in RING_ALLOWED_TABLES,
+      'ring_rule6_allowed_complete':tuple(int(bool(reval(6,sv,pv)) != bool(sv)) for sv in (0,1) for pv in (0,1)) in COMPLETE_ALLOWED_TABLES,
       'infinite_family':inf_fam}
 
 # ---------- rational generalized closure ----------
@@ -638,19 +651,22 @@ def conditions_audit_closure(raw,results):
     def truece(reason,witness):
         return {'minimal_failing_witness_type':'true_counterexample',
           'minimal_failing_witness':{'kind':'true_counterexample','reason':reason,'witness':witness}}
+    def boundary_w(reason,witness):
+        return {'minimal_failing_witness_type':'scope_demarcation_boundary',
+          'minimal_failing_witness':{'kind':'scope_demarcation_boundary','excluded_scope':'theorem scope boundary comparison; not a counterexample to the stated theorem','reason':reason,'witness':witness}}
     rows=[]
     def add(i,info): info['stage8_id']=i; rows.append(info)
     add('complete_topology_flip_function_characterization',boundary('ring topology (outside complete-topology theorem scope)','k4 ring separator is not complete-generated',sep['ring_rows']))
     add('ring_complete_k4_separator',truece('ring-only relation falsifies claim all ring relations are complete-generated',{'rules':sep['rules'],'schedule':sep['schedule'],'ring_rows':sep['ring_rows']}))
     add('fixed_library_infinite_family_obstruction',truece('actual self/const0 families grow with k; k5 rows not isomorphic to k2 finite list',{'k2_self':fam[0]['self_rows'],'k5_const0':fam[-1]['const0_rows']}))
     add('fixed_library_bounded_enumeration',boundary('k<=4 enumeration; k5 actual rows outside domain','k5 rows outside enumerated k2..4 domain',fam[-1]['self_rows']))
-    add('ring_topology_arbitrary_k_classification',boundary('earlier open status; Stage9 ring local invariant theorem resolves arbitrary k>=3','old open frontier is closed by Stage9 theorem; witness remains k4 separator/infinite family',{'separator':sep['ring_rows'],'infinite_k':[x['k'] for x in fam]}))
+    add('ring_topology_arbitrary_k_classification',boundary('earlier open status; Stage9 corrected ring local invariant theorem (direct ruleEval semantics, ring neighbor parity; k3 rule6 rows [1,1,4,8,16,32,64,64]) resolves arbitrary k>=3','old open frontier is closed by corrected Stage9 ring theorem; witness remains k4 separator/infinite family',{'separator':sep['ring_rows'],'infinite_k':[x['k'] for x in fam],'ring_rule6_k3_rows':fl.get('ring_rule6_k3_rows')}))
     add('rational_normalization_scaling_theorem',boundary('unscaled unequal row sums violate equal-row-sum hypothesis','raw unequal row sums require scaling certificate before L^n complement',{'unscaled_rows':[[1,2],[1,1]]}))
     add('rational_normalization_concrete_example',boundary('example-specific raw row sums unequal before scaling','D=96 scaling required; unscaled row sums outside example conclusion',rn['rational_clearing']['row_sums']))
     add('rational_normalization_enumeration',boundary('all 81 kernels weights1..3 enumeration domain','kernels outside 1..3 weight domain not covered by bounded enumeration',{'outside_weight':4}))
-    add('general_bellman_horizon_loss_theorem',truece('suboptimal abstention policy scalar5 exceeds Bellman optimum7/2',strat['policy_attainment_object']))
+    add('general_bellman_horizon_loss_theorem',boundary_w('suboptimal abstention scalar5 > Bellman optimum7/2 is a scope-boundary comparison, not a counterexample to the optimality theorem',strat['policy_attainment_object']))
     add('non_candidate_infinite_query_obstruction',truece('finite word t=1 has error1/4>0; no finite word attains infimum0',strat['noncandidate_minimal_witnesses']['t1']))
-    add('loss_weight_sweep_verification',truece('suboptimal abstention scalar5 > Bellman optimum7/2 on (10,5) full-trace',strat['policy_attainment_object']))
+    add('loss_weight_sweep_verification',boundary_w('suboptimal abstention scalar5 > Bellman optimum7/2 on (10,5) full-trace is a boundary comparison, not a counterexample to the sweep verification theorem',strat['policy_attainment_object']))
     add('stochastic_control_gadget_modes',truece('partial mode word1 A=B blocked so word1 does not separate partial modes',st['certificates']['partial|1']))
     add('stochastic_repair_probability_threshold',truece('repair A/B same support but hitting1/2 vs1/4: support-only cannot decide threshold1/3',st['threshold_certificate']))
     add('stochastic_repair_attainability_criterion',truece('trap chain support reaches target but hitting start1/3<1; naive full matrix singular',rn['trap_chain']))

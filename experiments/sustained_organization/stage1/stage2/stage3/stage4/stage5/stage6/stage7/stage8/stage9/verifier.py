@@ -1,8 +1,6 @@
 from __future__ import annotations
 import copy, hashlib, json, re
 from pathlib import Path
-"""Stage-9 closure computations: ring/complete invariants, corrected simulator, generalized criteria, policy attainment."""
-from pathlib import Path
 from fractions import Fraction
 from itertools import product
 from collections import deque
@@ -90,17 +88,24 @@ def _has_flip(rows,s,i): return bool((rows[s]>>(s^(1<<i)))&1)
 def _ring_parity(s,k,i):
     if k==2: return (s>>(1-i))&1
     return ((s>>((i-1)%k))&1)^((s>>((i+1)%k))&1)
-def _parity_invariant_ok(rows,k,parfn):
+RING_ALLOWED_TABLES=tuple(sorted(set(tuple(int(bool(reval(r,s,p)) != bool(s)) for s in (0,1) for p in (0,1)) for r in range(8))))
+COMPLETE_ALLOWED_TABLES=tuple(sorted(set(tuple(int(bool(reval(r,s,(tp^s))) != bool(s)) for s in (0,1) for tp in (0,1)) for r in range(8))))
+def _local_invariant_ok(rows,k,parfn,allowed_tables):
     for i in range(k):
+        table=[]
         for b in (0,1):
             for p in (0,1):
                 vals=set(_has_flip(rows,s,i) for s in range(1<<k) if ((s>>i)&1)==b and parfn(s,i)==p)
-                if len(vals)>1: return False
+                if len(vals)!=1: return False
+                table.append(1 if next(iter(vals)) else 0)
+        if tuple(table) not in allowed_tables: return False
     for s,row in enumerate(rows):
         bits=[t for t in range(1<<k) if (row>>t)&1]
         for t in bits:
             if t!=s and (s^t).bit_count()!=1: return False
     return True
+def _parity_invariant_ok(rows,k,parfn):
+    return _local_invariant_ok(rows,k,parfn,RING_ALLOWED_TABLES)
 
 def fixed_library_closure(raw):
     counts={}; sets={}
@@ -116,12 +121,12 @@ def fixed_library_closure(raw):
     sep_params=raw['fixed_library']['separator']; k=sep_params['k']; rules=sep_params['rules']; S=sep_params['schedule']
     sep_rows=list(async_rows('ring',k,rules,S))
     sep_complete_rows=list(async_rows('complete',k,rules,S))
-    ring_inv_ok=all(_parity_invariant_ok(rows,kk,lambda s,i,kk=kk:_ring_parity(s,kk,i)) for (kk,topo),rel in sets.items() if topo=='ring' for rows in rel)
-    compl_inv_ok=all(_parity_invariant_ok(rows,kk,lambda s,i:(s.bit_count()&1)) for (kk,topo),rel in sets.items() if topo=='complete' for rows in rel)
+    ring_inv_ok=all(_local_invariant_ok(rows,kk,lambda s,i,kk=kk:_ring_parity(s,kk,i),RING_ALLOWED_TABLES) for (kk,topo),rel in sets.items() if topo=='ring' for rows in rel)
+    compl_inv_ok=all(_local_invariant_ok(rows,kk,lambda s,i:(s.bit_count()&1),COMPLETE_ALLOWED_TABLES) for (kk,topo),rel in sets.items() if topo=='complete' for rows in rel)
     ring_only=len(set(sets[(4,'ring')].keys())-set(sets[(4,'complete')].keys()))
     intersection=len(set(sets[(4,'ring')].keys())&set(sets[(4,'complete')].keys()))
-    sep_ring_inv=_parity_invariant_ok(tuple(sep_rows),k,lambda s,i:_ring_parity(s,k,i))
-    sep_complete_inv=_parity_invariant_ok(tuple(sep_rows),k,lambda s,i:(s.bit_count()&1))
+    sep_ring_inv=_local_invariant_ok(tuple(sep_rows),k,lambda s,i:_ring_parity(s,k,i),RING_ALLOWED_TABLES)
+    sep_complete_inv=_local_invariant_ok(tuple(sep_rows),k,lambda s,i:(s.bit_count()&1),COMPLETE_ALLOWED_TABLES)
     # k5 deterministic sample
     import random
     rng=random.Random(20261230); sample_ok=True; sample_n=raw['fixed_library']['k5_sample_count']
@@ -129,7 +134,7 @@ def fixed_library_closure(raw):
         kk=5; rr=[rng.randrange(8) for _ in range(kk)]; SS=[rng.randrange(2) for _ in range(kk)]
         if sum(SS)==0: SS[0]=1
         rows=async_rows('ring',kk,rr,SS)
-        if not _parity_invariant_ok(rows,kk,lambda s,i:_ring_parity(s,kk,i)): sample_ok=False
+        if not _local_invariant_ok(rows,kk,lambda s,i:_ring_parity(s,kk,i),RING_ALLOWED_TABLES): sample_ok=False
     inf_fam=[]
     for kk in raw['fixed_library']['infinite_k']:
         r_self=list(async_rows('ring',kk,[2]*kk,[1]*kk))
@@ -144,6 +149,12 @@ def fixed_library_closure(raw):
         'ring_only_verified':sep_rows!=sep_complete_rows},
       'all_ring_local_parity_invariant':ring_inv_ok,'all_complete_parity_invariant':compl_inv_ok,
       'k5_sample_checked':sample_n,'k5_sample_parity_invariant':sample_ok,
+      'ring_allowed_tables':[list(t) for t in RING_ALLOWED_TABLES],
+      'complete_allowed_tables':[list(t) for t in COMPLETE_ALLOWED_TABLES],
+      'ring_rule6_k3_rows':list(async_rows('ring',3,[6,0,0],[1,0,0])),
+      'ring_rule6_flip_table':[int(bool(reval(6,sv,pv)) != bool(sv)) for sv in (0,1) for pv in (0,1)],
+      'ring_rule6_allowed_ring':tuple(int(bool(reval(6,sv,pv)) != bool(sv)) for sv in (0,1) for pv in (0,1)) in RING_ALLOWED_TABLES,
+      'ring_rule6_allowed_complete':tuple(int(bool(reval(6,sv,pv)) != bool(sv)) for sv in (0,1) for pv in (0,1)) in COMPLETE_ALLOWED_TABLES,
       'infinite_family':inf_fam}
 
 # ---------- rational generalized closure ----------
@@ -641,19 +652,22 @@ def conditions_audit_closure(raw,results):
     def truece(reason,witness):
         return {'minimal_failing_witness_type':'true_counterexample',
           'minimal_failing_witness':{'kind':'true_counterexample','reason':reason,'witness':witness}}
+    def boundary_w(reason,witness):
+        return {'minimal_failing_witness_type':'scope_demarcation_boundary',
+          'minimal_failing_witness':{'kind':'scope_demarcation_boundary','excluded_scope':'theorem scope boundary comparison; not a counterexample to the stated theorem','reason':reason,'witness':witness}}
     rows=[]
     def add(i,info): info['stage8_id']=i; rows.append(info)
     add('complete_topology_flip_function_characterization',boundary('ring topology (outside complete-topology theorem scope)','k4 ring separator is not complete-generated',sep['ring_rows']))
     add('ring_complete_k4_separator',truece('ring-only relation falsifies claim all ring relations are complete-generated',{'rules':sep['rules'],'schedule':sep['schedule'],'ring_rows':sep['ring_rows']}))
     add('fixed_library_infinite_family_obstruction',truece('actual self/const0 families grow with k; k5 rows not isomorphic to k2 finite list',{'k2_self':fam[0]['self_rows'],'k5_const0':fam[-1]['const0_rows']}))
     add('fixed_library_bounded_enumeration',boundary('k<=4 enumeration; k5 actual rows outside domain','k5 rows outside enumerated k2..4 domain',fam[-1]['self_rows']))
-    add('ring_topology_arbitrary_k_classification',boundary('earlier open status; Stage9 ring local invariant theorem resolves arbitrary k>=3','old open frontier is closed by Stage9 theorem; witness remains k4 separator/infinite family',{'separator':sep['ring_rows'],'infinite_k':[x['k'] for x in fam]}))
+    add('ring_topology_arbitrary_k_classification',boundary('earlier open status; Stage9 corrected ring local invariant theorem (direct ruleEval semantics, ring neighbor parity; k3 rule6 rows [1,1,4,8,16,32,64,64]) resolves arbitrary k>=3','old open frontier is closed by corrected Stage9 ring theorem; witness remains k4 separator/infinite family',{'separator':sep['ring_rows'],'infinite_k':[x['k'] for x in fam],'ring_rule6_k3_rows':fl.get('ring_rule6_k3_rows')}))
     add('rational_normalization_scaling_theorem',boundary('unscaled unequal row sums violate equal-row-sum hypothesis','raw unequal row sums require scaling certificate before L^n complement',{'unscaled_rows':[[1,2],[1,1]]}))
     add('rational_normalization_concrete_example',boundary('example-specific raw row sums unequal before scaling','D=96 scaling required; unscaled row sums outside example conclusion',rn['rational_clearing']['row_sums']))
     add('rational_normalization_enumeration',boundary('all 81 kernels weights1..3 enumeration domain','kernels outside 1..3 weight domain not covered by bounded enumeration',{'outside_weight':4}))
-    add('general_bellman_horizon_loss_theorem',truece('suboptimal abstention policy scalar5 exceeds Bellman optimum7/2',strat['policy_attainment_object']))
+    add('general_bellman_horizon_loss_theorem',boundary_w('suboptimal abstention scalar5 > Bellman optimum7/2 is a scope-boundary comparison, not a counterexample to the optimality theorem',strat['policy_attainment_object']))
     add('non_candidate_infinite_query_obstruction',truece('finite word t=1 has error1/4>0; no finite word attains infimum0',strat['noncandidate_minimal_witnesses']['t1']))
-    add('loss_weight_sweep_verification',truece('suboptimal abstention scalar5 > Bellman optimum7/2 on (10,5) full-trace',strat['policy_attainment_object']))
+    add('loss_weight_sweep_verification',boundary_w('suboptimal abstention scalar5 > Bellman optimum7/2 on (10,5) full-trace is a boundary comparison, not a counterexample to the sweep verification theorem',strat['policy_attainment_object']))
     add('stochastic_control_gadget_modes',truece('partial mode word1 A=B blocked so word1 does not separate partial modes',st['certificates']['partial|1']))
     add('stochastic_repair_probability_threshold',truece('repair A/B same support but hitting1/2 vs1/4: support-only cannot decide threshold1/3',st['threshold_certificate']))
     add('stochastic_repair_attainability_criterion',truece('trap chain support reaches target but hitting start1/3<1; naive full matrix singular',rn['trap_chain']))
@@ -682,9 +696,12 @@ def build_conditions(r):
       'minimal_failing_witness':{'kind':'scope_demarcation_boundary','excluded_scope':'ring topology','witness':sep['ring_rows'],'reason':'k4 ring separator violates complete parity invariant'}})
     add({'id':'ring_topology_local_characterization','category':'fixed_library_async','status':'theorem',
       'scope':'arbitrary finite k>=3 in Lean; k2 checked by exhaustive finite list; fixed 8-rule ring library all nonempty schedules',
-      'statement':'Ring-topology generated relations are characterized for arbitrary k>=3 by local 3-cell neighborhood invariance: flip edge at site i depends only on (s_i, s_{i-1} xor s_{i+1}) and belongs to the 8-function permitted table, with self-loop/schedule consistency; equivalently local parity-class constancy plus allowed table (Lean stage9_ring_topology_local_characterization and stage9_ring_local_parity_invariance).',
+      'statement':'Ring-topology generated relations are characterized for arbitrary k>=3 by local 3-cell neighborhood invariance: Stage-2 ring semantics applies ruleEval(r_i,x_i,neighborParity) directly (neighborParity=x_{i-1} xor x_{i+1}); flip edge at site i depends only on (x_i,neighborParity) and its truth table belongs to the ring-permitted 8-function table (including r6=s&&!p truth table [0,0,1,0], not the complete-topology self&&p table), with self-loop/schedule consistency; equivalently local parity-class constancy plus ring allowed table (Lean stage9_ring_topology_local_characterization and stage9_ring_local_parity_invariance). Witness k3 rules[6,0,0] schedule[1,0,0] rows [1,1,4,8,16,32,64,64] has flip table [0,0,1,0], allowed_ring=true, allowed_complete=false.',
       'lean_theorems':['stage9_ring_topology_local_characterization','stage9_ring_local_parity_invariance'],
       'counts':fl['relation_counts'],'all_ring_local_parity_invariant':fl['all_ring_local_parity_invariant'],
+      'ring_allowed_tables':fl['ring_allowed_tables'],'complete_allowed_tables':fl['complete_allowed_tables'],
+      'ring_rule6_k3_rows':fl['ring_rule6_k3_rows'],'ring_rule6_flip_table':fl['ring_rule6_flip_table'],
+      'ring_rule6_allowed_ring':fl['ring_rule6_allowed_ring'],'ring_rule6_allowed_complete':fl['ring_rule6_allowed_complete'],
       'k5_sample_checked':fl['k5_sample_checked'],'k5_sample_parity_invariant':fl['k5_sample_parity_invariant'],
       'minimal_satisfying_witness':{'k':3,'rules':[2,2,2],'schedule':[1,1,1],'rows':list(async_rows('ring',3,[2,2,2],[1,1,1]))},
       'minimal_failing_witness':{'kind':'scope_demarcation_boundary','excluded_scope':'k=2 special-neighbor convention outside k>=3 local xor theorem','witness':list(async_rows('ring',2,[2,2],[1,1]))}})
@@ -724,8 +741,8 @@ def build_conditions(r):
       'minimal_satisfying_witness':trap['base'],'minimal_failing_witness_type':'true_counterexample',
       'minimal_failing_witness':{'kind':'true_counterexample','matrix':trap['naive_full_matrix'],'determinant':trap['naive_full_determinant'],'reason':'singular when closed trap state included'}})
     add({'id':'general_nondeterministic_product_bound','category':'generalized_criteria','status':'theorem',
-      'scope':'arbitrary n1,n2 finite nondeterministic output machines; subset construction product state bound 2^(n1+n2); shortest witness <=2^(n1+n2)-1',
-      'statement':'For two n1,n2-state NFAs under union subset transitions and Boolean output masks, trace-inequivalent pairs admit a distinguishing word of length at most 2^(n1+n2)-1; n=2 exhaustive 324 machines/52,326 pairs confirms max length2<15; n=3 explicit pair attains length4<63.',
+      'scope':'arbitrary n1,n2 finite nondeterministic output machines and arbitrary output type γ (including 2-bit masks/Nat); subset product states <=2^(n1+n2); shortest witness <=2^(n1+n2)-1',
+      'statement':'For two n1,n2-state NFAs under union subset transitions and arbitrary decidable-equality-free output type γ (covers 2-bit masks/Nat), trace-inequivalent pairs admit a distinguishing word of length at most 2^(n1+n2)-1; Lean proves finite-type prefix pigeonhole theorem and subset corollary; n=2 exhaustive 324 machines/52,326 pairs max2<15; n=3 pair length4<63.',
       'lean_theorems':['stage9_nondeterministic_product_bound'],
       'n2_study':nd['n2_study'],'n3_first_separating':nd['n3_first_separating'],'formula':nd['general_bound_formula'],
       'minimal_satisfying_witness':nd['n2_study']['max_witness'],
@@ -738,8 +755,8 @@ def build_conditions(r):
       'minimal_failing_witness_type':'true_counterexample','minimal_failing_witness':{'kind':'true_counterexample','witness':nd['n3_first_separating']['witness_traces'],'reason':'distinguishes at length4>n2 max2'}})
     add({'id':'general_zero_one_repair_path_criterion','category':'generalized_criteria','status':'theorem',
       'scope':'finite directed availability graphs with 0/1 unavailable-edge costs; Dijkstra/dual potential certificate; corrected gadget and greedy counterexample',
-      'statement':'Minimum unavailable-edge repair cost equals shortest 0/1 path cost; a path attains cost d(start) if potential inequalities d(u)<=c(u,a,v)+d(v) hold with d(target)=0 and path equality. Greedy edge-count example minimal3 states: direct unavailable cost1 vs length2 cost0; corrected gadget A/B partial min repairs1; pair missing-action costs 1/2/1.',
-      'repair_graphs':rp,'lean_theorems':['stage9_potential_path_lower_bound','stage9_zero_one_repair_witness'],
+      'statement':'Minimum unavailable-edge repair cost equals shortest 0/1 path cost. Lean proves potential lower bound (pot(u)<=c+pot(v), pot(target)=0 => any valid path cost>=pot(start)) and exact optimum theorem stage9_potential_path_exact_optimum: any valid path attaining pot(start) is optimal. Greedy edge-count counterexample minimal3 states direct unavailable cost1 vs length2 cost0; corrected gadget A/B partial min repairs1; pair missing-action costs 1/2/1.',
+      'repair_graphs':rp,'lean_theorems':['stage9_potential_path_lower_bound','stage9_potential_path_exact_optimum','stage9_zero_one_repair_witness'],
       'minimal_satisfying_witness':rp['greedy_counterexample'],
       'minimal_failing_witness_type':'true_counterexample',
       'minimal_failing_witness':{'kind':'true_counterexample','greedy_shortest_edge_path':'direct action0 cost1 vs path [1,0] cost0','witness':rp['greedy_counterexample']}})
@@ -766,7 +783,7 @@ def build_conditions(r):
       'minimal_failing_witness_type':'true_counterexample','minimal_failing_witness':{'kind':'true_counterexample','t1':sg['noncandidate_caps'][0],'t13':sg['noncandidate_caps'][-1]}})
     add({'id':'conditions_table_scope_audit','category':'audit','status':'theorem',
       'scope':'all 16 Stage8 conditions audited; every minimal_failing_witness typed true_counterexample or scope_demarcation_boundary',
-      'statement':'All 16 Stage8 conditions have an audited minimal_failing_witness type and witness: 10 true_counterexample and 6 scope_demarcation_boundary, 0 untyped; typings and witnesses are recomputed/verified and covered by tamper probes.',
+      'statement':f'All 16 Stage8 conditions have an audited minimal_failing_witness type and witness: {au["true_counterexample_count"]} true_counterexample and {au["scope_demarcation_boundary_count"]} scope_demarcation_boundary, {au["untyped_count"]} untyped; theorem-scope boundary comparisons (e.g. suboptimal abstention scalar) are typed boundary, not counterexample; typings and witnesses recomputed/verified and covered by tamper probes.',
       'audit':au,
       'lean_theorems':['stage9_conditions_audit_witness'],
       'minimal_satisfying_witness':au['audit_rows'][0],
@@ -792,6 +809,9 @@ def build_results9():
       'fixed_library_all_ring_invariant':fl['all_ring_local_parity_invariant'],'fixed_library_all_complete_invariant':fl['all_complete_parity_invariant'],
       'fixed_library_infinite_family_edges':{str(x['k']):x['const0_nonloop_edges'] for x in fl['infinite_family']},
       'fixed_library_k5_sample_checked':fl['k5_sample_checked'],'fixed_library_k5_parity_ok':fl['k5_sample_parity_invariant'],
+      'fixed_library_ring_allowed_tables':fl['ring_allowed_tables'],'fixed_library_complete_allowed_tables':fl['complete_allowed_tables'],
+      'fixed_library_ring_rule6_k3_rows':fl['ring_rule6_k3_rows'],'fixed_library_ring_rule6_flip_table':fl['ring_rule6_flip_table'],
+      'fixed_library_ring_rule6_allowed_ring':fl['ring_rule6_allowed_ring'],'fixed_library_ring_rule6_allowed_complete':fl['ring_rule6_allowed_complete'],
       'rational_clearing_D':rn['rational_clearing']['D'],'rational_clearing_L':rn['rational_clearing']['L'],
       'rational_clearing_cleared':rn['rational_clearing']['cleared'],'rational_clearing_normalized':rn['rational_clearing']['normalized'],
       'rational_trap_h':rn['trap_chain']['base']['h'],'rational_trap_repaired_h':rn['trap_chain']['repaired']['h'],
@@ -815,12 +835,11 @@ def build_results9():
       'noncandidate_caps':sg['noncandidate_caps'],
       'conditions_audit_summary':{k:au[k] for k in ('condition_count','true_counterexample_count','scope_demarcation_boundary_count','untyped_count','all_typed')},
       'conditions_audit_types':{row['stage8_id']:row['minimal_failing_witness_type'] for row in au['audit_rows']},
-      'lean_theorem_checks':['stage9_complete_topology_invariant_characterization','stage9_ring_topology_local_characterization','stage9_ring_local_parity_invariance','stage9_separator_invariant_witness','stage9_infinite_family_witness','stage9_corrected_multisymbol_word10_distribution','stage9_corrected_threshold_and_repair_costs','stage9_trap_chain_harmonic_certificate','stage9_nondeterministic_product_bound','stage9_nondeterministic_n3_separating_witness','stage9_potential_path_lower_bound','stage9_zero_one_repair_witness','stage9_policy_tree_attained','stage9_policy_tree_lower_bound','stage9_arbitrary_loss_tree_optimal','stage9_conditions_audit_witness'],
+      'lean_theorem_checks':['stage9_complete_topology_invariant_characterization','stage9_ring_topology_local_characterization','stage9_ring_local_parity_invariance','stage9_separator_invariant_witness','stage9_infinite_family_witness','stage9_ring_rule6_semantics_witness','stage9_corrected_multisymbol_word10_distribution','stage9_corrected_threshold_and_repair_costs','stage9_trap_chain_harmonic_certificate','stage9_nondeterministic_product_bound','stage9_nondeterministic_n3_separating_witness','stage9_potential_path_lower_bound','stage9_potential_path_exact_optimum','stage9_zero_one_repair_witness','stage9_policy_tree_attained','stage9_policy_tree_lower_bound','stage9_arbitrary_loss_tree_optimal','stage9_conditions_audit_witness'],
       'raw_sha256':hashlib.sha256(json.dumps(raw,sort_keys=True,separators=(',',':')).encode()).hexdigest()}
     return {'baseline':BASELINE,'stage':9,'ok':True,'lab':'sustained_organization_stage9',
       'scope':'Stage-9 closure: ring-topology arbitrary-k local characterization and complete-topology relation invariant independent of flip definitions; corrected multi-symbol stochastic simulator and derived traces/TV/threshold/repair costs; generalized rational restricted-reachability linear criterion with singular naive counterexample; arbitrary-n nondeterministic subset-product bound with n3 first separating instance; general 0/1 repair path potential criterion; policy-tree attainment for arbitrary finite-horizon scalar loss; bounded full-trace Pareto and non-candidate query formulations; Stage8 conditions scope-typing audit; no physics/agency claims',
       'open_frontiers':R,'conditions':conds,'summary':summary}
-
 
 # ================= independent package verification =================
 _CACHE9={}
@@ -842,7 +861,13 @@ def _expected_svg_meta9(s):
         'fixed_library_all_complete_invariant':s['fixed_library_all_complete_invariant'],
         'fixed_library_infinite_family_edges':s['fixed_library_infinite_family_edges'],
         'fixed_library_k5_sample_checked':s['fixed_library_k5_sample_checked'],
-        'fixed_library_k5_parity_ok':s['fixed_library_k5_parity_ok']},
+        'fixed_library_k5_parity_ok':s['fixed_library_k5_parity_ok'],
+        'fixed_library_ring_rule6_k3_rows':s['fixed_library_ring_rule6_k3_rows'],
+        'fixed_library_ring_rule6_flip_table':s['fixed_library_ring_rule6_flip_table'],
+        'fixed_library_ring_rule6_allowed_ring':s['fixed_library_ring_rule6_allowed_ring'],
+        'fixed_library_ring_rule6_allowed_complete':s['fixed_library_ring_rule6_allowed_complete'],
+        'fixed_library_ring_allowed_tables':s['fixed_library_ring_allowed_tables'],
+        'fixed_library_complete_allowed_tables':s['fixed_library_complete_allowed_tables']},
       'corrected_simulator_multisymbol.svg':{'figure':'corrected_simulator_multisymbol','stage':9,
         'corrected_word10':s['corrected_word10'],'corrected_threshold_certificate':s['corrected_threshold_certificate'],
         'corrected_policy_missing_action_costs':s['corrected_policy_missing_action_costs'],
@@ -915,14 +940,15 @@ def verify_package(pkg):
         if s['fixed_library_relation_counts']!={'k2_ring':78,'k2_complete':78,'k3_ring':680,'k3_complete':680,'k4_ring':5542,'k4_complete':5790}: errs.append('fixed_count_fact')
         if s['fixed_library_ring_only_k4']!=5112 or s['fixed_library_k4_intersection']!=430: errs.append('fixed_sep_fact')
         if s['fixed_library_separator_complete_invariant_holds'] is not False or s['fixed_library_separator_ring_invariant_holds'] is not True: errs.append('invariant_fact')
+        if s.get('fixed_library_ring_rule6_k3_rows')!=[1,1,4,8,16,32,64,64] or s.get('fixed_library_ring_rule6_flip_table')!=[0,0,1,0] or s.get('fixed_library_ring_rule6_allowed_ring') is not True or s.get('fixed_library_ring_rule6_allowed_complete') is not False: errs.append('ring_rule6_fact')
         if s['corrected_word10']['tv_corrected']!='1/2' or s['corrected_word10']['tv_old']!='1/4' or s['corrected_word10']['old_model_wrong'] is not True: errs.append('corrected_sim_fact')
         if s['corrected_threshold_certificate']['support_only_cannot_separate_word1'] is not True or s['corrected_threshold_certificate']['probability_threshold_separates_word1'] is not True: errs.append('corrected_threshold_fact')
         if s['corrected_policy_missing_action_costs']['partial_to_full']['min_repairs']!=2: errs.append('repair_cost_fact')
         if s['nd_n2']['machines']!=324 or s['nd_n2']['pairs']!=52326 or s['nd_n2']['max_shortest_distinguishing_length']!=2: errs.append('nd_n2_fact')
         if s['nd_n3_shortest_length']!=4 or s['nd_n3_witness_word']!=[0,1,0,1] or s['nd_n3_bound']!=64: errs.append('nd_n3_fact')
         if s['repair_greedy']['min_cost']!=0 or s['repair_gadget_A_partial']['min_cost']!=1: errs.append('repair_path_fact')
-        if s['conditions_audit_summary']['condition_count']!=16 or s['conditions_audit_summary']['true_counterexample_count']!=10 or s['conditions_audit_summary']['scope_demarcation_boundary_count']!=6 or s['conditions_audit_summary']['untyped_count']!=0 or s['conditions_audit_summary']['all_typed'] is not True: errs.append('audit_fact')
-        if len(s['lean_theorem_checks'])!=16: errs.append('lean_names_fact')
+        if s['conditions_audit_summary']['condition_count']!=16 or s['conditions_audit_summary']['true_counterexample_count']!=8 or s['conditions_audit_summary']['scope_demarcation_boundary_count']!=8 or s['conditions_audit_summary']['untyped_count']!=0 or s['conditions_audit_summary']['all_typed'] is not True: errs.append('audit_fact')
+        if len(s['lean_theorem_checks'])!=18: errs.append('lean_names_fact')
         for c in exp['conditions']:
             if c.get('minimal_satisfying_witness') is None or c.get('minimal_failing_witness') is None: errs.append('null_witness:'+c['id'])
         if not of['conditions_audit']['all_typed']: errs.append('audit_untyped')

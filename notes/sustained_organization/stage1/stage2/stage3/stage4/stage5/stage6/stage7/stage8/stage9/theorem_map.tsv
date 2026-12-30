@@ -1,17 +1,19 @@
 name	file	statement_role	axioms
 stage9_complete_topology_invariant_characterization	Stage9Closure.lean	Arbitrary k complete topology generated iff relation-level local invariant with allowed 8-function table, schedule, self/single-bit formula	propext, Classical.choice, Quot.sound
-stage9_ring_topology_local_characterization	Stage9Closure.lean	Arbitrary k>=3 ring topology generated iff local neighbor-xor parity invariant with allowed table and schedule	propext, Classical.choice, Quot.sound
+stage9_ring_topology_local_characterization	Stage9Closure.lean	Arbitrary k>=3 ring topology generated iff relation-level local neighbor-parity invariant using direct Stage-2 ruleEval semantics and ring-permitted 8-function table (not complete table)	propext, Classical.choice, Quot.sound
 stage9_ring_local_parity_invariance	Stage9Closure.lean	Generated ring flip edge at site i depends only on (x_i, ring neighbor parity)	propext, Classical.choice, Quot.sound
 stage9_separator_invariant_witness	Stage9Closure.lean	Concrete sepRows9 length16 and edge checks at states0/6 site0	propext, Classical.choice
 stage9_infinite_family_witness	Stage9Closure.lean	Concrete k2/k3 all-self and all-const0 row lists	propext, Classical.choice
+stage9_ring_rule6_semantics_witness	Stage9Closure.lean	Concrete k3 rules[6,0,0] schedule[1,0,0] actual Stage-2 ring rows [1,1,4,8,16,32,64,64], rule6 flip table [0,0,1,0], allowed ring table true	propext, Classical.choice, Quot.sound
 stage9_corrected_multisymbol_word10_distribution	Stage9Closure.lean	Corrected raw multi-symbol simulator exact weights word10 A/B and old absorbing B difference plus TV arithmetic	none
 stage9_corrected_threshold_and_repair_costs	Stage9Closure.lean	Corrected word1 weights/support equality and threshold inequalities	none
 stage9_trap_chain_harmonic_certificate	Stage9Closure.lean	Exact rational harmonic equations base trap h=(1/3,0,2/3,1), threshold compare and determinant0	propext, Classical.choice
-stage9_nondeterministic_product_bound	Stage9Closure.lean	Arbitrary finite-type deterministic pair shortest distinguishing witness < card α*card β via prefix pigeonhole; subset corollary 2^(n1+n2)	propext, Classical.choice, Quot.sound
+stage9_nondeterministic_product_bound	Stage9Closure.lean	Arbitrary finite-type deterministic pair shortest distinguishing witness < card α*card β for arbitrary output type γ via prefix pigeonhole; subset corollary 2^(n1+n2)	propext, Classical.choice, Quot.sound
 stage9_nondeterministic_n3_separating_witness	Stage9Closure.lean	Concrete n3 DFA pair equal traces words len<=3, distinguished word [0,1,0,1] length4<64	propext, Classical.choice
 stage9_potential_path_lower_bound	Stage9Closure.lean	Potential inequality with target0 gives lower bound on any valid 0/1 path cost	propext
+stage9_potential_path_exact_optimum	Stage9Closure.lean	Valid path attaining potential lower bound is exact minimum (lower bounds all valid paths)	propext
 stage9_zero_one_repair_witness	Stage9Closure.lean	Greedy 3-state min cost0 path[1,0] and gadget A partial min1 path[1] with edge potentials	none
 stage9_policy_tree_lower_bound	Stage9Closure.lean	Every valid finite Policy9 tree eval some c has c>=BellmanV9	propext, Classical.choice, Quot.sound
 stage9_policy_tree_attained	Stage9Closure.lean	Every BellmanV9 value attained by a valid finite Policy9 tree for arbitrary horizon/actions/stopCost/denominator	propext, Classical.choice, Quot.sound
 stage9_arbitrary_loss_tree_optimal	Stage9Closure.lean	There exists policy tree attaining Bellman optimum and <= every valid tree cost	propext, Classical.choice, Quot.sound
-stage9_conditions_audit_witness	Stage9Closure.lean	Concrete audit kind list length16 with 10 true/6 boundary/0 untyped	none
+stage9_conditions_audit_witness	Stage9Closure.lean	Concrete audit kind list length16 with 8 true/8 boundary/0 untyped	none

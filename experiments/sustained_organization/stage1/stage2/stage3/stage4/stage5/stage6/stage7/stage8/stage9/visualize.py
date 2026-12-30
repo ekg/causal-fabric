@@ -17,6 +17,7 @@ def generate(r):
         v=s['fixed_library_relation_counts'][k]; b+=f'<rect x="310" y="{y-12}" width="{30+min(450,v//13)}" height="16" fill="#4a6f8c"/><text x="25" y="{y}" font-size="12" font-family="sans-serif">{k}: {v}</text>'; y+=24
     b+=f'<text x="25" y="{y+10}" font-size="12" font-family="sans-serif">ring_only_k4={s["fixed_library_ring_only_k4"]}, intersection={s["fixed_library_k4_intersection"]}; sep complete_inv={s["fixed_library_separator_complete_invariant_holds"]}, ring_inv={s["fixed_library_separator_ring_invariant_holds"]}; all_ring={s["fixed_library_all_ring_invariant"]}; all_complete={s["fixed_library_all_complete_invariant"]}; k5 sample={s["fixed_library_k5_sample_checked"]} ok={s["fixed_library_k5_parity_ok"]}</text>'
     b+=f'<text x="25" y="{y+34}" font-size="12" font-family="sans-serif">infinite const0 nonloop edges={s["fixed_library_infinite_family_edges"]}; separator rows={s["fixed_library_separator_rows"]}</text>'
+    b+=f'<text x="25" y="{y+58}" font-size="12" font-family="sans-serif">ring_rule6_k3_rows={s["fixed_library_ring_rule6_k3_rows"]}, flip={s["fixed_library_ring_rule6_flip_table"]}, allowed_ring={s["fixed_library_ring_rule6_allowed_ring"]}, allowed_complete={s["fixed_library_ring_rule6_allowed_complete"]}; ring_tables={s["fixed_library_ring_allowed_tables"]}; complete_tables={s["fixed_library_complete_allowed_tables"]}</text>'
     m1={'figure':'fixed_ring_invariants','stage':9,'fixed_library_relation_counts':s['fixed_library_relation_counts'],
       'fixed_library_ring_only_k4':s['fixed_library_ring_only_k4'],'fixed_library_k4_intersection':s['fixed_library_k4_intersection'],
       'fixed_library_separator_rows':s['fixed_library_separator_rows'],
@@ -26,7 +27,13 @@ def generate(r):
       'fixed_library_all_complete_invariant':s['fixed_library_all_complete_invariant'],
       'fixed_library_infinite_family_edges':s['fixed_library_infinite_family_edges'],
       'fixed_library_k5_sample_checked':s['fixed_library_k5_sample_checked'],
-      'fixed_library_k5_parity_ok':s['fixed_library_k5_parity_ok']}
+      'fixed_library_k5_parity_ok':s['fixed_library_k5_parity_ok'],
+      'fixed_library_ring_rule6_k3_rows':s['fixed_library_ring_rule6_k3_rows'],
+      'fixed_library_ring_rule6_flip_table':s['fixed_library_ring_rule6_flip_table'],
+      'fixed_library_ring_rule6_allowed_ring':s['fixed_library_ring_rule6_allowed_ring'],
+      'fixed_library_ring_rule6_allowed_complete':s['fixed_library_ring_rule6_allowed_complete'],
+      'fixed_library_ring_allowed_tables':s['fixed_library_ring_allowed_tables'],
+      'fixed_library_complete_allowed_tables':s['fixed_library_complete_allowed_tables']}
     svg('fixed_ring_invariants.svg','Stage-9 ring/complete arbitrary-k invariants and minimal witnesses',b,m1)
     # 2 corrected simulator
     w10=s['corrected_word10']; thr=s['corrected_threshold_certificate']

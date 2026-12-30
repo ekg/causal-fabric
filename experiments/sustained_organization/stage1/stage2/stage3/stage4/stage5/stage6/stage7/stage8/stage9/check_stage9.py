@@ -6,7 +6,7 @@ LANE=ROOT/'experiments/sustained_organization/stage1/stage2/stage3/stage4/stage5
 NOTES=ROOT/'notes/sustained_organization/stage1/stage2/stage3/stage4/stage5/stage6/stage7/stage8/stage9'
 LEAN=LANE/'Stage9Closure.lean'
 ALLOWED=('experiments/sustained_organization/','notes/sustained_organization/','NECESSARY_ORGANIZATION_PROGRAM_II.md','manuscript_sustained_organization.md','.pi/dialectic/runs/d-20261229T130319-f74ba1fa/discoveries/stage-9.md')
-THM=['stage9_complete_topology_invariant_characterization','stage9_ring_topology_local_characterization','stage9_ring_local_parity_invariance','stage9_separator_invariant_witness','stage9_infinite_family_witness','stage9_corrected_multisymbol_word10_distribution','stage9_corrected_threshold_and_repair_costs','stage9_trap_chain_harmonic_certificate','stage9_nondeterministic_product_bound','stage9_nondeterministic_n3_separating_witness','stage9_potential_path_lower_bound','stage9_zero_one_repair_witness','stage9_policy_tree_attained','stage9_policy_tree_lower_bound','stage9_arbitrary_loss_tree_optimal','stage9_conditions_audit_witness']
+THM=['stage9_complete_topology_invariant_characterization','stage9_ring_topology_local_characterization','stage9_ring_local_parity_invariance','stage9_separator_invariant_witness','stage9_infinite_family_witness','stage9_ring_rule6_semantics_witness','stage9_corrected_multisymbol_word10_distribution','stage9_corrected_threshold_and_repair_costs','stage9_trap_chain_harmonic_certificate','stage9_nondeterministic_product_bound','stage9_nondeterministic_n3_separating_witness','stage9_potential_path_lower_bound','stage9_potential_path_exact_optimum','stage9_zero_one_repair_witness','stage9_policy_tree_attained','stage9_policy_tree_lower_bound','stage9_arbitrary_loss_tree_optimal','stage9_conditions_audit_witness']
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def check():
     errs=[]; det={}; mp=LANE/'manifest.json'
@@ -42,10 +42,13 @@ def check():
       'corrected_threshold_certificate':{'threshold':'1/3','word1_supports_equal':True,'word1_hitting_A':'1/2','word1_hitting_B':'1/4','support_only_cannot_separate_word1':True,'probability_threshold_separates_word1':True,'corrected_word10_tv':'1/2','old_word10_tv':'1/4','word10_support_separates':True,'word10_probability_separates':True},
       'nd_n2':{'machines':324,'pairs':52326,'trace_equivalent_pairs':8154,'distinguishable_pairs':44172,'max_shortest_distinguishing_length':2,'subset_product_bound':16,'deterministic_pair_bound':8,'max_witness':{'machine_i':[[1,1],[2,1],[0,1]],'machine_j':[[1,1],[2,2],[0,1]],'length':2,'word':[1,1]}},
       'nd_n3_shortest_length':4,'nd_n3_witness_word':[0,1,0,1],'nd_n3_witness_traces':{'trace_A':'00100','trace_B':'00101','word':[0,1,0,1]},'nd_n3_bound':64,'nd_n3_partition_bound':63,
-      'conditions_audit_summary':{'all_typed':True,'condition_count':16,'scope_demarcation_boundary_count':6,'true_counterexample_count':10,'untyped_count':0}}
+      'fixed_library_ring_rule6_k3_rows':[1,1,4,8,16,32,64,64],'fixed_library_ring_rule6_flip_table':[0,0,1,0],'fixed_library_ring_rule6_allowed_ring':True,'fixed_library_ring_rule6_allowed_complete':False,
+      'fixed_library_ring_allowed_tables':[[0,0,0,0],[0,0,1,0],[0,0,1,1],[0,1,0,0],[0,1,0,1],[0,1,1,0],[1,1,0,0],[1,1,1,1]],
+      'fixed_library_complete_allowed_tables':[[0,0,0,0],[0,0,0,1],[0,0,1,1],[0,1,0,0],[0,1,0,1],[0,1,1,0],[1,1,0,0],[1,1,1,1]],
+      'conditions_audit_summary':{'all_typed':True,'condition_count':16,'scope_demarcation_boundary_count':8,'true_counterexample_count':8,'untyped_count':0}}
     for k,v in s2.items():
         if s.get(k)!=v: errs.append('summary:'+k)
-    if len(s.get('lean_theorem_checks',[]))!=16 or s.get('lean_theorem_checks')!=THM: errs.append('summary:lean_theorem_checks')
+    if len(s.get('lean_theorem_checks',[]))!=18 or s.get('lean_theorem_checks')!=THM: errs.append('summary:lean_theorem_checks')
     if s.get('nd_n2',{}).get('max_witness',{}).get('word')!=[1,1]: errs.append('nd_n2_witness')
     if s.get('repair_greedy',{}).get('min_cost')!=0 or s.get('repair_greedy',{}).get('path_word')!=[1,0] or s.get('repair_greedy',{}).get('potentials_satisfy_lower_bound') is not True: errs.append('repair_greedy')
     if s.get('repair_gadget_A_partial',{}).get('min_cost')!=1 or s.get('repair_gadget_B_partial',{}).get('min_cost')!=1: errs.append('repair_gadgets')
@@ -60,10 +63,10 @@ def check():
         for fn in ['fixed_ring_invariants.svg','corrected_simulator_multisymbol.svg','generalized_criteria_certificates.svg','policy_attainment_pareto_caps.svg']:
             t=(v0/fn).read_text(); meta[fn]=json.loads(re.search(r'<metadata>(.*?)</metadata>',t).group(1))
         m0,m1,m2,m3=meta['fixed_ring_invariants.svg'],meta['corrected_simulator_multisymbol.svg'],meta['generalized_criteria_certificates.svg'],meta['policy_attainment_pareto_caps.svg']
-        if m0.get('fixed_library_separator_complete_invariant_holds') is not False or m0.get('fixed_library_ring_only_k4')!=5112 or m0.get('fixed_library_k5_parity_ok') is not True: errs.append('visual_meta_fixed')
+        if m0.get('fixed_library_separator_complete_invariant_holds') is not False or m0.get('fixed_library_ring_only_k4')!=5112 or m0.get('fixed_library_k5_parity_ok') is not True or m0.get('fixed_library_ring_rule6_k3_rows')!=[1,1,4,8,16,32,64,64] or m0.get('fixed_library_ring_rule6_allowed_ring') is not True or m0.get('fixed_library_ring_rule6_allowed_complete') is not False: errs.append('visual_meta_fixed')
         if m1.get('corrected_word10',{}).get('tv_corrected')!='1/2' or m1.get('corrected_word10',{}).get('old_model_wrong') is not True or m1.get('corrected_policy_missing_action_costs',{}).get('partial_to_full',{}).get('min_repairs')!=2: errs.append('visual_meta_corrected')
         if m2.get('rational_naive_det')!='0' or m2.get('nd_n3_shortest_length')!=4 or m2.get('repair_gadget_A_partial',{}).get('min_cost')!=1: errs.append('visual_meta_generalized')
-        if m3.get('conditions_audit_summary',{}).get('untyped_count')!=0 or m3.get('conditions_audit_summary',{}).get('true_counterexample_count')!=10 or m3.get('strategy_scalar_dp_count')!=12: errs.append('visual_meta_policy')
+        if m3.get('conditions_audit_summary',{}).get('untyped_count')!=0 or m3.get('conditions_audit_summary',{}).get('true_counterexample_count')!=8 or m3.get('conditions_audit_summary',{}).get('scope_demarcation_boundary_count')!=8 or m3.get('strategy_scalar_dp_count')!=12: errs.append('visual_meta_policy')
     except Exception: errs.append('visual_meta_read')
     if len(list((NOTES/'visualizations').glob('*.svg')))<4: errs.append('visualizations')
     try:

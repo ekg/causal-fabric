@@ -55,6 +55,56 @@
     {
       "all_ring_local_parity_invariant": true,
       "category": "fixed_library_async",
+      "complete_allowed_tables": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
       "counts": {
         "k2_complete": 78,
         "k2_ring": 78,
@@ -104,8 +154,76 @@
           1
         ]
       },
+      "ring_allowed_tables": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "ring_rule6_allowed_complete": false,
+      "ring_rule6_allowed_ring": true,
+      "ring_rule6_flip_table": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "ring_rule6_k3_rows": [
+        1,
+        1,
+        4,
+        8,
+        16,
+        32,
+        64,
+        64
+      ],
       "scope": "arbitrary finite k>=3 in Lean; k2 checked by exhaustive finite list; fixed 8-rule ring library all nonempty schedules",
-      "statement": "Ring-topology generated relations are characterized for arbitrary k>=3 by local 3-cell neighborhood invariance: flip edge at site i depends only on (s_i, s_{i-1} xor s_{i+1}) and belongs to the 8-function permitted table, with self-loop/schedule consistency; equivalently local parity-class constancy plus allowed table (Lean stage9_ring_topology_local_characterization and stage9_ring_local_parity_invariance).",
+      "statement": "Ring-topology generated relations are characterized for arbitrary k>=3 by local 3-cell neighborhood invariance: Stage-2 ring semantics applies ruleEval(r_i,x_i,neighborParity) directly (neighborParity=x_{i-1} xor x_{i+1}); flip edge at site i depends only on (x_i,neighborParity) and its truth table belongs to the ring-permitted 8-function table (including r6=s&&!p truth table [0,0,1,0], not the complete-topology self&&p table), with self-loop/schedule consistency; equivalently local parity-class constancy plus ring allowed table (Lean stage9_ring_topology_local_characterization and stage9_ring_local_parity_invariance). Witness k3 rules[6,0,0] schedule[1,0,0] rows [1,1,4,8,16,32,64,64] has flip table [0,0,1,0], allowed_ring=true, allowed_complete=false.",
       "status": "theorem"
     },
     {
@@ -1269,8 +1387,8 @@
           1
         ]
       },
-      "scope": "arbitrary n1,n2 finite nondeterministic output machines; subset construction product state bound 2^(n1+n2); shortest witness <=2^(n1+n2)-1",
-      "statement": "For two n1,n2-state NFAs under union subset transitions and Boolean output masks, trace-inequivalent pairs admit a distinguishing word of length at most 2^(n1+n2)-1; n=2 exhaustive 324 machines/52,326 pairs confirms max length2<15; n=3 explicit pair attains length4<63.",
+      "scope": "arbitrary n1,n2 finite nondeterministic output machines and arbitrary output type \u03b3 (including 2-bit masks/Nat); subset product states <=2^(n1+n2); shortest witness <=2^(n1+n2)-1",
+      "statement": "For two n1,n2-state NFAs under union subset transitions and arbitrary decidable-equality-free output type \u03b3 (covers 2-bit masks/Nat), trace-inequivalent pairs admit a distinguishing word of length at most 2^(n1+n2)-1; Lean proves finite-type prefix pigeonhole theorem and subset corollary; n=2 exhaustive 324 machines/52,326 pairs max2<15; n=3 pair length4<63.",
       "status": "theorem"
     },
     {
@@ -1460,6 +1578,7 @@
       "id": "general_zero_one_repair_path_criterion",
       "lean_theorems": [
         "stage9_potential_path_lower_bound",
+        "stage9_potential_path_exact_optimum",
         "stage9_zero_one_repair_witness"
       ],
       "minimal_failing_witness": {
@@ -2088,7 +2207,7 @@
         }
       },
       "scope": "finite directed availability graphs with 0/1 unavailable-edge costs; Dijkstra/dual potential certificate; corrected gadget and greedy counterexample",
-      "statement": "Minimum unavailable-edge repair cost equals shortest 0/1 path cost; a path attains cost d(start) if potential inequalities d(u)<=c(u,a,v)+d(v) hold with d(target)=0 and path equality. Greedy edge-count example minimal3 states: direct unavailable cost1 vs length2 cost0; corrected gadget A/B partial min repairs1; pair missing-action costs 1/2/1.",
+      "statement": "Minimum unavailable-edge repair cost equals shortest 0/1 path cost. Lean proves potential lower bound (pot(u)<=c+pot(v), pot(target)=0 => any valid path cost>=pot(start)) and exact optimum theorem stage9_potential_path_exact_optimum: any valid path attaining pot(start) is optimal. Greedy edge-count counterexample minimal3 states direct unavailable cost1 vs length2 cost0; corrected gadget A/B partial min repairs1; pair missing-action costs 1/2/1.",
       "status": "theorem"
     },
     {
@@ -3482,15 +3601,25 @@
           },
           {
             "minimal_failing_witness": {
-              "excluded_scope": "earlier open status; Stage9 ring local invariant theorem resolves arbitrary k>=3",
+              "excluded_scope": "earlier open status; Stage9 corrected ring local invariant theorem (direct ruleEval semantics, ring neighbor parity; k3 rule6 rows [1,1,4,8,16,32,64,64]) resolves arbitrary k>=3",
               "kind": "scope_demarcation_boundary",
-              "reason": "old open frontier is closed by Stage9 theorem; witness remains k4 separator/infinite family",
+              "reason": "old open frontier is closed by corrected Stage9 ring theorem; witness remains k4 separator/infinite family",
               "witness": {
                 "infinite_k": [
                   2,
                   3,
                   4,
                   5
+                ],
+                "ring_rule6_k3_rows": [
+                  1,
+                  1,
+                  4,
+                  8,
+                  16,
+                  32,
+                  64,
+                  64
                 ],
                 "separator": [
                   1,
@@ -3563,8 +3692,9 @@
           },
           {
             "minimal_failing_witness": {
-              "kind": "true_counterexample",
-              "reason": "suboptimal abstention policy scalar5 exceeds Bellman optimum7/2",
+              "excluded_scope": "theorem scope boundary comparison; not a counterexample to the stated theorem",
+              "kind": "scope_demarcation_boundary",
+              "reason": "suboptimal abstention scalar5 > Bellman optimum7/2 is a scope-boundary comparison, not a counterexample to the optimality theorem",
               "witness": {
                 "abstention_probability": "0",
                 "error_probability": "1/4",
@@ -3676,7 +3806,7 @@
                 "scalar_cost": "7/2"
               }
             },
-            "minimal_failing_witness_type": "true_counterexample",
+            "minimal_failing_witness_type": "scope_demarcation_boundary",
             "stage8_id": "general_bellman_horizon_loss_theorem"
           },
           {
@@ -3696,8 +3826,9 @@
           },
           {
             "minimal_failing_witness": {
-              "kind": "true_counterexample",
-              "reason": "suboptimal abstention scalar5 > Bellman optimum7/2 on (10,5) full-trace",
+              "excluded_scope": "theorem scope boundary comparison; not a counterexample to the stated theorem",
+              "kind": "scope_demarcation_boundary",
+              "reason": "suboptimal abstention scalar5 > Bellman optimum7/2 on (10,5) full-trace is a boundary comparison, not a counterexample to the sweep verification theorem",
               "witness": {
                 "abstention_probability": "0",
                 "error_probability": "1/4",
@@ -3809,7 +3940,7 @@
                 "scalar_cost": "7/2"
               }
             },
-            "minimal_failing_witness_type": "true_counterexample",
+            "minimal_failing_witness_type": "scope_demarcation_boundary",
             "stage8_id": "loss_weight_sweep_verification"
           },
           {
@@ -4012,8 +4143,8 @@
           }
         ],
         "condition_count": 16,
-        "scope_demarcation_boundary_count": 6,
-        "true_counterexample_count": 10,
+        "scope_demarcation_boundary_count": 8,
+        "true_counterexample_count": 8,
         "untyped_count": 0
       },
       "category": "audit",
@@ -4093,7 +4224,7 @@
         "stage8_id": "complete_topology_flip_function_characterization"
       },
       "scope": "all 16 Stage8 conditions audited; every minimal_failing_witness typed true_counterexample or scope_demarcation_boundary",
-      "statement": "All 16 Stage8 conditions have an audited minimal_failing_witness type and witness: 10 true_counterexample and 6 scope_demarcation_boundary, 0 untyped; typings and witnesses are recomputed/verified and covered by tamper probes.",
+      "statement": "All 16 Stage8 conditions have an audited minimal_failing_witness type and witness: 8 true_counterexample and 8 scope_demarcation_boundary, 0 untyped; theorem-scope boundary comparisons (e.g. suboptimal abstention scalar) are typed boundary, not counterexample; typings and witnesses recomputed/verified and covered by tamper probes.",
       "status": "theorem"
     }
   ],
@@ -4265,15 +4396,25 @@
         },
         {
           "minimal_failing_witness": {
-            "excluded_scope": "earlier open status; Stage9 ring local invariant theorem resolves arbitrary k>=3",
+            "excluded_scope": "earlier open status; Stage9 corrected ring local invariant theorem (direct ruleEval semantics, ring neighbor parity; k3 rule6 rows [1,1,4,8,16,32,64,64]) resolves arbitrary k>=3",
             "kind": "scope_demarcation_boundary",
-            "reason": "old open frontier is closed by Stage9 theorem; witness remains k4 separator/infinite family",
+            "reason": "old open frontier is closed by corrected Stage9 ring theorem; witness remains k4 separator/infinite family",
             "witness": {
               "infinite_k": [
                 2,
                 3,
                 4,
                 5
+              ],
+              "ring_rule6_k3_rows": [
+                1,
+                1,
+                4,
+                8,
+                16,
+                32,
+                64,
+                64
               ],
               "separator": [
                 1,
@@ -4346,8 +4487,9 @@
         },
         {
           "minimal_failing_witness": {
-            "kind": "true_counterexample",
-            "reason": "suboptimal abstention policy scalar5 exceeds Bellman optimum7/2",
+            "excluded_scope": "theorem scope boundary comparison; not a counterexample to the stated theorem",
+            "kind": "scope_demarcation_boundary",
+            "reason": "suboptimal abstention scalar5 > Bellman optimum7/2 is a scope-boundary comparison, not a counterexample to the optimality theorem",
             "witness": {
               "abstention_probability": "0",
               "error_probability": "1/4",
@@ -4459,7 +4601,7 @@
               "scalar_cost": "7/2"
             }
           },
-          "minimal_failing_witness_type": "true_counterexample",
+          "minimal_failing_witness_type": "scope_demarcation_boundary",
           "stage8_id": "general_bellman_horizon_loss_theorem"
         },
         {
@@ -4479,8 +4621,9 @@
         },
         {
           "minimal_failing_witness": {
-            "kind": "true_counterexample",
-            "reason": "suboptimal abstention scalar5 > Bellman optimum7/2 on (10,5) full-trace",
+            "excluded_scope": "theorem scope boundary comparison; not a counterexample to the stated theorem",
+            "kind": "scope_demarcation_boundary",
+            "reason": "suboptimal abstention scalar5 > Bellman optimum7/2 on (10,5) full-trace is a boundary comparison, not a counterexample to the sweep verification theorem",
             "witness": {
               "abstention_probability": "0",
               "error_probability": "1/4",
@@ -4592,7 +4735,7 @@
               "scalar_cost": "7/2"
             }
           },
-          "minimal_failing_witness_type": "true_counterexample",
+          "minimal_failing_witness_type": "scope_demarcation_boundary",
           "stage8_id": "loss_weight_sweep_verification"
         },
         {
@@ -4795,13 +4938,63 @@
         }
       ],
       "condition_count": 16,
-      "scope_demarcation_boundary_count": 6,
-      "true_counterexample_count": 10,
+      "scope_demarcation_boundary_count": 8,
+      "true_counterexample_count": 8,
       "untyped_count": 0
     },
     "fixed_library": {
       "all_complete_parity_invariant": true,
       "all_ring_local_parity_invariant": true,
+      "complete_allowed_tables": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
       "infinite_family": [
         {
           "const0_nonloop_edges": 4,
@@ -4975,9 +5168,77 @@
         "k4_complete": 5790,
         "k4_ring": 5542
       },
+      "ring_allowed_tables": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
       "ring_equal_complete_k2": true,
       "ring_equal_complete_k3": true,
       "ring_only_k4": 5112,
+      "ring_rule6_allowed_complete": false,
+      "ring_rule6_allowed_ring": true,
+      "ring_rule6_flip_table": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "ring_rule6_k3_rows": [
+        1,
+        1,
+        4,
+        8,
+        16,
+        32,
+        64,
+        64
+      ],
       "separator": {
         "complete_parity_invariant_holds": false,
         "complete_rows_from_same_params": [
@@ -8594,16 +8855,16 @@
     "conditions_audit_summary": {
       "all_typed": true,
       "condition_count": 16,
-      "scope_demarcation_boundary_count": 6,
-      "true_counterexample_count": 10,
+      "scope_demarcation_boundary_count": 8,
+      "true_counterexample_count": 8,
       "untyped_count": 0
     },
     "conditions_audit_types": {
       "complete_topology_flip_function_characterization": "scope_demarcation_boundary",
       "fixed_library_bounded_enumeration": "scope_demarcation_boundary",
       "fixed_library_infinite_family_obstruction": "true_counterexample",
-      "general_bellman_horizon_loss_theorem": "true_counterexample",
-      "loss_weight_sweep_verification": "true_counterexample",
+      "general_bellman_horizon_loss_theorem": "scope_demarcation_boundary",
+      "loss_weight_sweep_verification": "scope_demarcation_boundary",
       "non_candidate_infinite_query_obstruction": "true_counterexample",
       "nondeterministic_partial_control_product_bound_criterion": "true_counterexample",
       "rational_normalization_concrete_example": "scope_demarcation_boundary",
@@ -8698,6 +8959,56 @@
     },
     "fixed_library_all_complete_invariant": true,
     "fixed_library_all_ring_invariant": true,
+    "fixed_library_complete_allowed_tables": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
     "fixed_library_infinite_family_edges": {
       "2": 4,
       "3": 12,
@@ -8715,7 +9026,75 @@
       "k4_complete": 5790,
       "k4_ring": 5542
     },
+    "fixed_library_ring_allowed_tables": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
     "fixed_library_ring_only_k4": 5112,
+    "fixed_library_ring_rule6_allowed_complete": false,
+    "fixed_library_ring_rule6_allowed_ring": true,
+    "fixed_library_ring_rule6_flip_table": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "fixed_library_ring_rule6_k3_rows": [
+      1,
+      1,
+      4,
+      8,
+      16,
+      32,
+      64,
+      64
+    ],
     "fixed_library_separator_complete_invariant_holds": false,
     "fixed_library_separator_ring_invariant_holds": true,
     "fixed_library_separator_rows": [
@@ -8742,12 +9121,14 @@
       "stage9_ring_local_parity_invariance",
       "stage9_separator_invariant_witness",
       "stage9_infinite_family_witness",
+      "stage9_ring_rule6_semantics_witness",
       "stage9_corrected_multisymbol_word10_distribution",
       "stage9_corrected_threshold_and_repair_costs",
       "stage9_trap_chain_harmonic_certificate",
       "stage9_nondeterministic_product_bound",
       "stage9_nondeterministic_n3_separating_witness",
       "stage9_potential_path_lower_bound",
+      "stage9_potential_path_exact_optimum",
       "stage9_zero_one_repair_witness",
       "stage9_policy_tree_attained",
       "stage9_policy_tree_lower_bound",
@@ -9379,11 +9760,61 @@
         ]
       },
       "fixed_ring_invariants.svg": {
-        "bytes": 2428,
+        "bytes": 3301,
         "metadata": {
           "figure": "fixed_ring_invariants",
           "fixed_library_all_complete_invariant": true,
           "fixed_library_all_ring_invariant": true,
+          "fixed_library_complete_allowed_tables": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
           "fixed_library_infinite_family_edges": {
             "2": 4,
             "3": 12,
@@ -9401,7 +9832,75 @@
             "k4_complete": 5790,
             "k4_ring": 5542
           },
+          "fixed_library_ring_allowed_tables": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
           "fixed_library_ring_only_k4": 5112,
+          "fixed_library_ring_rule6_allowed_complete": false,
+          "fixed_library_ring_rule6_allowed_ring": true,
+          "fixed_library_ring_rule6_flip_table": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "fixed_library_ring_rule6_k3_rows": [
+            1,
+            1,
+            4,
+            8,
+            16,
+            32,
+            64,
+            64
+          ],
           "fixed_library_separator_complete_invariant_holds": false,
           "fixed_library_separator_ring_invariant_holds": true,
           "fixed_library_separator_rows": [
@@ -9424,7 +9923,7 @@
           ],
           "stage": 9
         },
-        "sha256": "478cf295a1ba399fed3099940c66b61c9291b56df4d9d4e05f20f2ce0350113f",
+        "sha256": "092e2c44ab46fbb30e0a5a55b09485f157aeeccf2a2b9125c2d94d08333d3d3f",
         "viewBox": [
           950,
           650
@@ -9746,21 +10245,21 @@
         ]
       },
       "policy_attainment_pareto_caps.svg": {
-        "bytes": 6019,
+        "bytes": 6031,
         "metadata": {
           "conditions_audit_summary": {
             "all_typed": true,
             "condition_count": 16,
-            "scope_demarcation_boundary_count": 6,
-            "true_counterexample_count": 10,
+            "scope_demarcation_boundary_count": 8,
+            "true_counterexample_count": 8,
             "untyped_count": 0
           },
           "conditions_audit_types": {
             "complete_topology_flip_function_characterization": "scope_demarcation_boundary",
             "fixed_library_bounded_enumeration": "scope_demarcation_boundary",
             "fixed_library_infinite_family_obstruction": "true_counterexample",
-            "general_bellman_horizon_loss_theorem": "true_counterexample",
-            "loss_weight_sweep_verification": "true_counterexample",
+            "general_bellman_horizon_loss_theorem": "scope_demarcation_boundary",
+            "loss_weight_sweep_verification": "scope_demarcation_boundary",
             "non_candidate_infinite_query_obstruction": "true_counterexample",
             "nondeterministic_partial_control_product_bound_criterion": "true_counterexample",
             "rational_normalization_concrete_example": "scope_demarcation_boundary",
@@ -9978,7 +10477,7 @@
           "strategy_scalar_dp_all_verified": true,
           "strategy_scalar_dp_count": 12
         },
-        "sha256": "d39011fddf56eed93ece951728332117411d5c82b6bae8ea0b54c3da05f09685",
+        "sha256": "2dcf61665ee7e9872f1efa9e71772a217a843c9d77ede863362572faabb1efad",
         "viewBox": [
           950,
           800

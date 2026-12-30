@@ -21,9 +21,12 @@ def build_conditions(r):
       'minimal_failing_witness':{'kind':'scope_demarcation_boundary','excluded_scope':'ring topology','witness':sep['ring_rows'],'reason':'k4 ring separator violates complete parity invariant'}})
     add({'id':'ring_topology_local_characterization','category':'fixed_library_async','status':'theorem',
       'scope':'arbitrary finite k>=3 in Lean; k2 checked by exhaustive finite list; fixed 8-rule ring library all nonempty schedules',
-      'statement':'Ring-topology generated relations are characterized for arbitrary k>=3 by local 3-cell neighborhood invariance: flip edge at site i depends only on (s_i, s_{i-1} xor s_{i+1}) and belongs to the 8-function permitted table, with self-loop/schedule consistency; equivalently local parity-class constancy plus allowed table (Lean stage9_ring_topology_local_characterization and stage9_ring_local_parity_invariance).',
+      'statement':'Ring-topology generated relations are characterized for arbitrary k>=3 by local 3-cell neighborhood invariance: Stage-2 ring semantics applies ruleEval(r_i,x_i,neighborParity) directly (neighborParity=x_{i-1} xor x_{i+1}); flip edge at site i depends only on (x_i,neighborParity) and its truth table belongs to the ring-permitted 8-function table (including r6=s&&!p truth table [0,0,1,0], not the complete-topology self&&p table), with self-loop/schedule consistency; equivalently local parity-class constancy plus ring allowed table (Lean stage9_ring_topology_local_characterization and stage9_ring_local_parity_invariance). Witness k3 rules[6,0,0] schedule[1,0,0] rows [1,1,4,8,16,32,64,64] has flip table [0,0,1,0], allowed_ring=true, allowed_complete=false.',
       'lean_theorems':['stage9_ring_topology_local_characterization','stage9_ring_local_parity_invariance'],
       'counts':fl['relation_counts'],'all_ring_local_parity_invariant':fl['all_ring_local_parity_invariant'],
+      'ring_allowed_tables':fl['ring_allowed_tables'],'complete_allowed_tables':fl['complete_allowed_tables'],
+      'ring_rule6_k3_rows':fl['ring_rule6_k3_rows'],'ring_rule6_flip_table':fl['ring_rule6_flip_table'],
+      'ring_rule6_allowed_ring':fl['ring_rule6_allowed_ring'],'ring_rule6_allowed_complete':fl['ring_rule6_allowed_complete'],
       'k5_sample_checked':fl['k5_sample_checked'],'k5_sample_parity_invariant':fl['k5_sample_parity_invariant'],
       'minimal_satisfying_witness':{'k':3,'rules':[2,2,2],'schedule':[1,1,1],'rows':list(cl.async_rows('ring',3,[2,2,2],[1,1,1]))},
       'minimal_failing_witness':{'kind':'scope_demarcation_boundary','excluded_scope':'k=2 special-neighbor convention outside k>=3 local xor theorem','witness':list(cl.async_rows('ring',2,[2,2],[1,1]))}})
@@ -63,8 +66,8 @@ def build_conditions(r):
       'minimal_satisfying_witness':trap['base'],'minimal_failing_witness_type':'true_counterexample',
       'minimal_failing_witness':{'kind':'true_counterexample','matrix':trap['naive_full_matrix'],'determinant':trap['naive_full_determinant'],'reason':'singular when closed trap state included'}})
     add({'id':'general_nondeterministic_product_bound','category':'generalized_criteria','status':'theorem',
-      'scope':'arbitrary n1,n2 finite nondeterministic output machines; subset construction product state bound 2^(n1+n2); shortest witness <=2^(n1+n2)-1',
-      'statement':'For two n1,n2-state NFAs under union subset transitions and Boolean output masks, trace-inequivalent pairs admit a distinguishing word of length at most 2^(n1+n2)-1; n=2 exhaustive 324 machines/52,326 pairs confirms max length2<15; n=3 explicit pair attains length4<63.',
+      'scope':'arbitrary n1,n2 finite nondeterministic output machines and arbitrary output type γ (including 2-bit masks/Nat); subset product states <=2^(n1+n2); shortest witness <=2^(n1+n2)-1',
+      'statement':'For two n1,n2-state NFAs under union subset transitions and arbitrary decidable-equality-free output type γ (covers 2-bit masks/Nat), trace-inequivalent pairs admit a distinguishing word of length at most 2^(n1+n2)-1; Lean proves finite-type prefix pigeonhole theorem and subset corollary; n=2 exhaustive 324 machines/52,326 pairs max2<15; n=3 pair length4<63.',
       'lean_theorems':['stage9_nondeterministic_product_bound'],
       'n2_study':nd['n2_study'],'n3_first_separating':nd['n3_first_separating'],'formula':nd['general_bound_formula'],
       'minimal_satisfying_witness':nd['n2_study']['max_witness'],
@@ -77,8 +80,8 @@ def build_conditions(r):
       'minimal_failing_witness_type':'true_counterexample','minimal_failing_witness':{'kind':'true_counterexample','witness':nd['n3_first_separating']['witness_traces'],'reason':'distinguishes at length4>n2 max2'}})
     add({'id':'general_zero_one_repair_path_criterion','category':'generalized_criteria','status':'theorem',
       'scope':'finite directed availability graphs with 0/1 unavailable-edge costs; Dijkstra/dual potential certificate; corrected gadget and greedy counterexample',
-      'statement':'Minimum unavailable-edge repair cost equals shortest 0/1 path cost; a path attains cost d(start) if potential inequalities d(u)<=c(u,a,v)+d(v) hold with d(target)=0 and path equality. Greedy edge-count example minimal3 states: direct unavailable cost1 vs length2 cost0; corrected gadget A/B partial min repairs1; pair missing-action costs 1/2/1.',
-      'repair_graphs':rp,'lean_theorems':['stage9_potential_path_lower_bound','stage9_zero_one_repair_witness'],
+      'statement':'Minimum unavailable-edge repair cost equals shortest 0/1 path cost. Lean proves potential lower bound (pot(u)<=c+pot(v), pot(target)=0 => any valid path cost>=pot(start)) and exact optimum theorem stage9_potential_path_exact_optimum: any valid path attaining pot(start) is optimal. Greedy edge-count counterexample minimal3 states direct unavailable cost1 vs length2 cost0; corrected gadget A/B partial min repairs1; pair missing-action costs 1/2/1.',
+      'repair_graphs':rp,'lean_theorems':['stage9_potential_path_lower_bound','stage9_potential_path_exact_optimum','stage9_zero_one_repair_witness'],
       'minimal_satisfying_witness':rp['greedy_counterexample'],
       'minimal_failing_witness_type':'true_counterexample',
       'minimal_failing_witness':{'kind':'true_counterexample','greedy_shortest_edge_path':'direct action0 cost1 vs path [1,0] cost0','witness':rp['greedy_counterexample']}})
@@ -105,7 +108,7 @@ def build_conditions(r):
       'minimal_failing_witness_type':'true_counterexample','minimal_failing_witness':{'kind':'true_counterexample','t1':sg['noncandidate_caps'][0],'t13':sg['noncandidate_caps'][-1]}})
     add({'id':'conditions_table_scope_audit','category':'audit','status':'theorem',
       'scope':'all 16 Stage8 conditions audited; every minimal_failing_witness typed true_counterexample or scope_demarcation_boundary',
-      'statement':'All 16 Stage8 conditions have an audited minimal_failing_witness type and witness: 10 true_counterexample and 6 scope_demarcation_boundary, 0 untyped; typings and witnesses are recomputed/verified and covered by tamper probes.',
+      'statement':f'All 16 Stage8 conditions have an audited minimal_failing_witness type and witness: {au["true_counterexample_count"]} true_counterexample and {au["scope_demarcation_boundary_count"]} scope_demarcation_boundary, {au["untyped_count"]} untyped; theorem-scope boundary comparisons (e.g. suboptimal abstention scalar) are typed boundary, not counterexample; typings and witnesses recomputed/verified and covered by tamper probes.',
       'audit':au,
       'lean_theorems':['stage9_conditions_audit_witness'],
       'minimal_satisfying_witness':au['audit_rows'][0],
@@ -142,6 +145,9 @@ def build_results():
       'fixed_library_all_ring_invariant':fl['all_ring_local_parity_invariant'],'fixed_library_all_complete_invariant':fl['all_complete_parity_invariant'],
       'fixed_library_infinite_family_edges':{str(x['k']):x['const0_nonloop_edges'] for x in fl['infinite_family']},
       'fixed_library_k5_sample_checked':fl['k5_sample_checked'],'fixed_library_k5_parity_ok':fl['k5_sample_parity_invariant'],
+      'fixed_library_ring_allowed_tables':fl['ring_allowed_tables'],'fixed_library_complete_allowed_tables':fl['complete_allowed_tables'],
+      'fixed_library_ring_rule6_k3_rows':fl['ring_rule6_k3_rows'],'fixed_library_ring_rule6_flip_table':fl['ring_rule6_flip_table'],
+      'fixed_library_ring_rule6_allowed_ring':fl['ring_rule6_allowed_ring'],'fixed_library_ring_rule6_allowed_complete':fl['ring_rule6_allowed_complete'],
       'rational_clearing_D':rn['rational_clearing']['D'],'rational_clearing_L':rn['rational_clearing']['L'],
       'rational_clearing_cleared':rn['rational_clearing']['cleared'],'rational_clearing_normalized':rn['rational_clearing']['normalized'],
       'rational_trap_h':rn['trap_chain']['base']['h'],'rational_trap_repaired_h':rn['trap_chain']['repaired']['h'],
@@ -165,7 +171,7 @@ def build_results():
       'noncandidate_caps':sg['noncandidate_caps'],
       'conditions_audit_summary':{k:au[k] for k in ('condition_count','true_counterexample_count','scope_demarcation_boundary_count','untyped_count','all_typed')},
       'conditions_audit_types':{row['stage8_id']:row['minimal_failing_witness_type'] for row in au['audit_rows']},
-      'lean_theorem_checks':['stage9_complete_topology_invariant_characterization','stage9_ring_topology_local_characterization','stage9_ring_local_parity_invariance','stage9_separator_invariant_witness','stage9_infinite_family_witness','stage9_corrected_multisymbol_word10_distribution','stage9_corrected_threshold_and_repair_costs','stage9_trap_chain_harmonic_certificate','stage9_nondeterministic_product_bound','stage9_nondeterministic_n3_separating_witness','stage9_potential_path_lower_bound','stage9_zero_one_repair_witness','stage9_policy_tree_attained','stage9_policy_tree_lower_bound','stage9_arbitrary_loss_tree_optimal','stage9_conditions_audit_witness'],
+      'lean_theorem_checks':['stage9_complete_topology_invariant_characterization','stage9_ring_topology_local_characterization','stage9_ring_local_parity_invariance','stage9_separator_invariant_witness','stage9_infinite_family_witness','stage9_ring_rule6_semantics_witness','stage9_corrected_multisymbol_word10_distribution','stage9_corrected_threshold_and_repair_costs','stage9_trap_chain_harmonic_certificate','stage9_nondeterministic_product_bound','stage9_nondeterministic_n3_separating_witness','stage9_potential_path_lower_bound','stage9_potential_path_exact_optimum','stage9_zero_one_repair_witness','stage9_policy_tree_attained','stage9_policy_tree_lower_bound','stage9_arbitrary_loss_tree_optimal','stage9_conditions_audit_witness'],
       'raw_sha256':hashlib.sha256(json.dumps(raw,sort_keys=True,separators=(',',':')).encode()).hexdigest()}
     return {'baseline':BASELINE,'stage':9,'ok':True,'lab':'sustained_organization_stage9',
       'scope':'Stage-9 closure: ring-topology arbitrary-k local characterization and complete-topology relation invariant independent of flip definitions; corrected multi-symbol stochastic simulator and derived traces/TV/threshold/repair costs; generalized rational restricted-reachability linear criterion with singular naive counterexample; arbitrary-n nondeterministic subset-product bound with n3 first separating instance; general 0/1 repair path potential criterion; policy-tree attainment for arbitrary finite-horizon scalar loss; bounded full-trace Pareto and non-candidate query formulations; Stage8 conditions scope-typing audit; no physics/agency claims',

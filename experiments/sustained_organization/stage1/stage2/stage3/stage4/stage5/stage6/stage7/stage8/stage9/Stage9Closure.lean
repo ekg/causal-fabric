@@ -24,6 +24,26 @@ def flipRuleLib9 (r : Fin 8) (self tp : Bool) : Bool :=
   | _ => false
 def AllowedFlip9 (f : Bool → Bool → Bool) : Prop :=
   ∃ r : Fin 8, f = (fun s tp => flipRuleLib9 r s tp)
+def flipRuleRingRaw9 (r : Nat) (self neighborParity : Bool) : Bool :=
+  (ruleEval9 r self neighborParity) != self
+def flipRuleRingLib9 (r : Fin 8) (self p : Bool) : Bool :=
+  match r.val with
+  | 0 => self
+  | 1 => !self
+  | 2 => false
+  | 3 => true
+  | 4 => xor self p
+  | 5 => p
+  | 6 => self && (!p)
+  | 7 => (!self) && p
+  | _ => false
+def AllowedFlipRing9 (f : Bool → Bool → Bool) : Prop :=
+  ∃ r : Fin 8, f = (fun s p => flipRuleRingLib9 r s p)
+theorem flipRuleRingLib9_matches_raw (r : Fin 8) (s p : Bool) :
+    flipRuleRingLib9 r s p = flipRuleRingRaw9 r.val s p := by
+  have hcases : ∀ x : Fin 8, x = 0 ∨ x = 1 ∨ x = 2 ∨ x = 3 ∨ x = 4 ∨ x = 5 ∨ x = 6 ∨ x = 7 := by decide
+  rcases hcases r with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    cases s <;> cases p <;> rfl
 theorem flipRuleLib9_matches_raw (r : Fin 8) (s tp : Bool) :
     flipRuleLib9 r s tp = flipRuleRaw9 r.val s tp := by
   have hcases : ∀ x : Fin 8, x = 0 ∨ x = 1 ∨ x = 2 ∨ x = 3 ∨ x = 4 ∨ x = 5 ∨ x = 6 ∨ x = 7 := by decide
@@ -99,26 +119,36 @@ theorem stage9_complete_topology_invariant_characterization (k : Nat) (R : BV9 k
     have hh := hR x y
     simp only [hFval] at hh
     exact hh.trans (hraw rules S x y).symm
--- raw ring relation and local parity characterization for arbitrary k >= 3
+-- raw ring relation and local neighbor-parity characterization for arbitrary k >= 3
+-- Stage-2 ring semantics applies ruleEval(r, x_i, neighborParity(x)_i) directly (no second XOR by self)
 def ringRelRaw9 (k : Nat) (hk : 3 ≤ k) (rules : Fin k → Fin 8) (S : Fin k → Bool) (x y : BV9 k) : Prop :=
-  (y = x ∧ ∃ i, S i = true ∧ flipRuleRaw9 (rules i).val (x i) (ringParity9 k hk x i) = false) ∨
-  (∃ i, S i = true ∧ flipRuleRaw9 (rules i).val (x i) (ringParity9 k hk x i) = true ∧ y = flipVec9 k i x)
+  (y = x ∧ ∃ i, S i = true ∧ flipRuleRingRaw9 (rules i).val (x i) (ringParity9 k hk x i) = false) ∨
+  (∃ i, S i = true ∧ flipRuleRingRaw9 (rules i).val (x i) (ringParity9 k hk x i) = true ∧ y = flipVec9 k i x)
+def libRelRing9 (k : Nat) (parity : BV9 k → Fin k → Bool) (rules : Fin k → Fin 8)
+    (S : Fin k → Bool) (x y : BV9 k) : Prop :=
+  (y = x ∧ ∃ i, S i = true ∧ flipRuleRingLib9 (rules i) (x i) (parity x i) = false) ∨
+  (∃ i, S i = true ∧ flipRuleRingLib9 (rules i) (x i) (parity x i) = true ∧ y = flipVec9 k i x)
 def RingInvariant9 (k : Nat) (hk : 3 ≤ k) (R : BV9 k → BV9 k → Prop) : Prop :=
-  LocalInvariant9 k (fun x i => ringParity9 k hk x i) R
+  ∃ S : Fin k → Bool, ∃ F : Fin k → Bool → Bool → Bool,
+    (∃ i, S i = true) ∧
+    (∀ i, AllowedFlipRing9 (F i)) ∧
+    (∀ x y, R x y ↔
+      (y = x ∧ ∃ i, S i = true ∧ F i (x i) (ringParity9 k hk x i) = false) ∨
+      (∃ i, S i = true ∧ F i (x i) (ringParity9 k hk x i) = true ∧ y = flipVec9 k i x))
 theorem stage9_ring_topology_local_characterization (k : Nat) (hk : 3 ≤ k) (R : BV9 k → BV9 k → Prop) :
     (∃ rules : Fin k → Fin 8, ∃ S : Fin k → Bool, (∃ i, S i = true) ∧
       ∀ x y, R x y ↔ ringRelRaw9 k hk rules S x y) ↔ RingInvariant9 k hk R := by
   have hraw : ∀ (rules : Fin k → Fin 8) (S : Fin k → Bool) (x y : BV9 k),
-      ringRelRaw9 k hk rules S x y ↔ libRel9 k (fun z i => ringParity9 k hk z i) rules S x y := by
+      ringRelRaw9 k hk rules S x y ↔ libRelRing9 k (fun z i => ringParity9 k hk z i) rules S x y := by
     intro rules S x y
-    unfold ringRelRaw9 libRel9
-    have hf : ∀ i, flipRuleRaw9 (rules i).val (x i) (ringParity9 k hk x i) =
-        flipRuleLib9 (rules i) (x i) (ringParity9 k hk x i) := by
-      intro i; exact (flipRuleLib9_matches_raw (rules i) (x i) (ringParity9 k hk x i)).symm
+    unfold ringRelRaw9 libRelRing9
+    have hf : ∀ i, flipRuleRingRaw9 (rules i).val (x i) (ringParity9 k hk x i) =
+        flipRuleRingLib9 (rules i) (x i) (ringParity9 k hk x i) := by
+      intro i; exact (flipRuleRingLib9_matches_raw (rules i) (x i) (ringParity9 k hk x i)).symm
     simp only [hf]
   constructor
   · rintro ⟨rules, S, hS, hR⟩
-    refine ⟨S, (fun i s tp => flipRuleLib9 (rules i) s tp), hS, ?_⟩
+    refine ⟨S, (fun i s p => flipRuleRingLib9 (rules i) s p), hS, ?_⟩
     constructor
     · intro i; exact ⟨rules i, rfl⟩
     · intro x y; exact (hR x y).trans (hraw rules S x y)
@@ -126,8 +156,8 @@ theorem stage9_ring_topology_local_characterization (k : Nat) (hk : 3 ≤ k) (R 
     choose rules hrules using hF
     refine ⟨rules, S, hS, ?_⟩
     intro x y
-    have hFval : ∀ i s t, F i s t = flipRuleLib9 (rules i) s t := by
-      intro i s t; exact congrFun (congrFun (hrules i) s) t
+    have hFval : ∀ i s p, F i s p = flipRuleRingLib9 (rules i) s p := by
+      intro i s p; exact congrFun (congrFun (hrules i) s) p
     have hh := hR x y
     simp only [hFval] at hh
     exact hh.trans (hraw rules S x y).symm
@@ -157,6 +187,16 @@ theorem libRel9_at_flip (k : Nat) (parity : BV9 k → Fin k → Bool)
       exact ⟨hj, hf⟩
   · rintro ⟨hi, hf⟩
     right; exact ⟨i, hi, hf, rfl⟩
+theorem libRelRing9_at_flip (k : Nat) (parity : BV9 k → Fin k → Bool)
+    (rules : Fin k → Fin 8) (S : Fin k → Bool) (x : BV9 k) (i : Fin k) :
+    libRelRing9 k parity rules S x (flipVec9 k i x) ↔
+      (S i = true ∧ flipRuleRingLib9 (rules i) (x i) (parity x i) = true) := by
+  constructor
+  · rintro (⟨h, _⟩ | ⟨j, hj, hf, hflip⟩)
+    · exact absurd h (flipVec9_ne k i x)
+    · have hji : i = j := (flipVec9_eq_iff k i j x).mp hflip
+      subst hji; exact ⟨hj, hf⟩
+  · rintro ⟨hi, hf⟩; right; exact ⟨i, hi, hf, rfl⟩
 theorem stage9_ring_local_parity_invariance (k : Nat) (hk : 3 ≤ k)
     (rules : Fin k → Fin 8) (S : Fin k → Bool) (i : Fin k) (x y : BV9 k)
     (hb : x i = y i) (hp : ringParity9 k hk x i = ringParity9 k hk y i) :
@@ -164,14 +204,14 @@ theorem stage9_ring_local_parity_invariance (k : Nat) (hk : 3 ≤ k)
       ringRelRaw9 k hk rules S y (flipVec9 k i y) := by
   have hraw : ∀ (a : BV9 k),
       ringRelRaw9 k hk rules S a (flipVec9 k i a) ↔
-        libRel9 k (fun z j => ringParity9 k hk z j) rules S a (flipVec9 k i a) := by
+        libRelRing9 k (fun z j => ringParity9 k hk z j) rules S a (flipVec9 k i a) := by
     intro a
-    unfold ringRelRaw9 libRel9
-    have hf : ∀ j, flipRuleRaw9 (rules j).val (a j) (ringParity9 k hk a j) =
-        flipRuleLib9 (rules j) (a j) (ringParity9 k hk a j) := by
-      intro j; exact (flipRuleLib9_matches_raw (rules j) (a j) (ringParity9 k hk a j)).symm
+    unfold ringRelRaw9 libRelRing9
+    have hf : ∀ j, flipRuleRingRaw9 (rules j).val (a j) (ringParity9 k hk a j) =
+        flipRuleRingLib9 (rules j) (a j) (ringParity9 k hk a j) := by
+      intro j; exact (flipRuleRingLib9_matches_raw (rules j) (a j) (ringParity9 k hk a j)).symm
     simp only [hf]
-  rw [hraw x, hraw y, libRel9_at_flip, libRel9_at_flip, hb, hp]
+  rw [hraw x, hraw y, libRelRing9_at_flip, libRelRing9_at_flip, hb, hp]
 -- ===== 2. concrete fixed-library minimal witnesses =====
 def sepRows9 : List Nat := [1,2,9,8,16,32,192,160,768,512,1280,2048,12288,8192,16384,40960]
 def hasEdgeRow9 (rows : List Nat) (s t : Nat) : Bool := ((rows.getD s 0 >>> t) &&& 1) == 1
@@ -182,6 +222,27 @@ def const0K3Rows9 : List Nat := [1,3,5,14,17,50,84,104]
 theorem stage9_separator_invariant_witness :
     sepRows9.length = 16 ∧
     hasEdgeRow9 sepRows9 0 1 = false ∧ hasEdgeRow9 sepRows9 6 7 = true := by decide
+def ringWitnessParity9 (s i : Nat) : Bool :=
+  if i==0 then xor (((s>>>2)&&&1)==1) (((s>>>1)&&&1)==1)
+  else if i==1 then xor (((s>>>0)&&&1)==1) (((s>>>2)&&&1)==1)
+  else xor (((s>>>1)&&&1)==1) (((s>>>0)&&&1)==1)
+def ringWitnessRule6Row9 (s : Nat) : Nat :=
+  let self := (((s>>>0)&&&1)==1)
+  let p := ringWitnessParity9 s 0
+  let nbit := ruleEval9 6 self p
+  let ns := (s &&& 6) ||| (if nbit then 1 else 0)
+  1 <<< ns
+theorem stage9_ring_rule6_semantics_witness :
+    (List.range 8).map ringWitnessRule6Row9 = [1,1,4,8,16,32,64,64] ∧
+    (flipRuleRingRaw9 6 false false = false) ∧
+    (flipRuleRingRaw9 6 false true = false) ∧
+    (flipRuleRingRaw9 6 true false = true) ∧
+    (flipRuleRingRaw9 6 true true = false) ∧
+    AllowedFlipRing9 (fun s p => s && (!p)) := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, ?_⟩
+  refine ⟨6, ?_⟩
+  funext s p
+  rfl
 theorem stage9_infinite_family_witness :
     selfK2Rows9 = [1,2,4,8] ∧ const0K2Rows9 = [1,3,5,6] ∧
     selfK3Rows9.length = 8 ∧ const0K3Rows9.length = 8 ∧
@@ -315,6 +376,17 @@ theorem stage9_potential_path_lower_bound
     have h1 := ih e.2.2 hv
     simp only [pathCost9]
     exact Nat.le_trans h0 (Nat.add_le_add_left h1 _)
+theorem stage9_potential_path_exact_optimum
+    (cost : Nat → Nat → Nat → Nat) (pot : Nat → Nat) (target : Nat)
+    (hpot : ∀ u a v, pot u ≤ cost u a v + pot v) (htarget : pot target = 0)
+    (start : Nat) (path : List (Nat × Nat × Nat))
+    (hvalid : pathValid9 start target path) (hcost : pathCost9 cost path = pot start) :
+    pathCost9 cost path = pot start ∧
+      ∀ path2 : List (Nat × Nat × Nat), pathValid9 start target path2 →
+        pot start ≤ pathCost9 cost path2 := by
+  refine ⟨hcost, ?_⟩
+  intro path2 h2
+  exact stage9_potential_path_lower_bound cost pot target hpot htarget start path2 h2
 def greedyEdges9 : List (Nat × Nat × Nat × Nat) :=
   [(0,0,2,1),(0,1,1,0),(1,0,2,0),(1,1,1,1),(2,0,2,0),(2,1,2,0)]
 def edgeCostList9 (edges : List (Nat × Nat × Nat × Nat)) (u a v : Nat) : Nat :=
@@ -620,9 +692,9 @@ lemma runPair9_snd {α β : Type} (stepA : α → Nat → α) (stepB : β → Na
   induction w generalizing s t with
   | nil => rfl
   | cons a as ih => simp [runPair9, runA9, ih]
-theorem stage9_nondeterministic_product_bound {α β : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
+theorem stage9_nondeterministic_product_bound {α β γ : Type} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
     (stepA : α → Nat → α) (stepB : β → Nat → β)
-    (outA : α → Bool) (outB : β → Bool) (s0 : α) (t0 : β)
+    (outA : α → γ) (outB : β → γ) (s0 : α) (t0 : β)
     (hdist : ∃ w : List Nat, outA (runA9 stepA s0 w) ≠ outB (runA9 stepB t0 w))
     : ∃ w : List Nat, outA (runA9 stepA s0 w) ≠ outB (runA9 stepB t0 w) ∧
       w.length < Fintype.card α * Fintype.card β := by
@@ -706,9 +778,9 @@ theorem stage9_nondeterministic_product_bound {α β : Type} [Fintype α] [Finty
 
 
 
-theorem stage9_nondeterministic_product_bound_subset (n1 n2 : Nat)
+theorem stage9_nondeterministic_product_bound_subset (n1 n2 : Nat) {γ : Type}
     (stepA : Fin (2^n1) → Nat → Fin (2^n1)) (stepB : Fin (2^n2) → Nat → Fin (2^n2))
-    (outA : Fin (2^n1) → Bool) (outB : Fin (2^n2) → Bool)
+    (outA : Fin (2^n1) → γ) (outB : Fin (2^n2) → γ)
     (s0 : Fin (2^n1)) (t0 : Fin (2^n2))
     (hdist : ∃ w : List Nat, outA (runA9 stepA s0 w) ≠ outB (runA9 stepB t0 w)) :
     ∃ w : List Nat, outA (runA9 stepA s0 w) ≠ outB (runA9 stepB t0 w) ∧
@@ -738,11 +810,11 @@ theorem stage9_nondeterministic_n3_separating_witness :
     dfaTrace9 n3B9 n3Out9 [0,1,0,1] = [0,0,1,0,1] ∧
     [0,1,0,1].length = 4 ∧ 4 < 2^(3+3) := by decide
 -- audited Stage8 condition scope typing witness (1=true_counterexample, 2=scope_demarcation_boundary)
-def auditKinds9 : List Nat := [2,1,1,2,2,2,2,2,1,1,1,1,1,1,1,1]
+def auditKinds9 : List Nat := [2,1,1,2,2,2,2,2,2,1,2,1,1,1,1,1]
 theorem stage9_conditions_audit_witness :
     auditKinds9.length = 16 ∧
-    (auditKinds9.filter (fun x => x==1)).length = 10 ∧
-    (auditKinds9.filter (fun x => x==2)).length = 6 ∧
+    (auditKinds9.filter (fun x => x==1)).length = 8 ∧
+    (auditKinds9.filter (fun x => x==2)).length = 8 ∧
     auditKinds9.all (fun x => x==1 || x==2) = true := by decide
 
 end NecessaryOrganization.Stage9
@@ -763,3 +835,5 @@ end NecessaryOrganization.Stage9
 #print axioms NecessaryOrganization.Stage9.stage9_nondeterministic_product_bound
 #print axioms NecessaryOrganization.Stage9.stage9_nondeterministic_n3_separating_witness
 #print axioms NecessaryOrganization.Stage9.stage9_conditions_audit_witness
+#print axioms NecessaryOrganization.Stage9.stage9_ring_rule6_semantics_witness
+#print axioms NecessaryOrganization.Stage9.stage9_potential_path_exact_optimum

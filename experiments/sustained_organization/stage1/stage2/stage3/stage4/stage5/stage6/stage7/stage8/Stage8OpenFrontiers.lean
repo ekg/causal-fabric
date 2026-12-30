@@ -619,6 +619,139 @@ theorem stage8_repair_availability_witness :
     avail8 1 0 2 = false ∧ avail8 2 0 2 = true ∧
     avail8 0 0 0 = true ∧ avail8 1 0 0 = true ∧ avail8 2 0 0 = true := by decide
 
+-- policy-level Bellman optimality: every valid policy tree has scaled cost at least BellmanV8
+def getOpt8 {α : Type} : List α → Nat → Option α
+  | [], _ => none
+  | x::xs, 0 => some x
+  | x::xs, n+1 => getOpt8 xs n
+mutual
+def evalBranches8 (D : Nat) (stopCost : Nat → Nat)
+    (actions : Nat → List (Nat × List (Nat × Nat)))
+    (choice : Nat → Nat → Option Nat) : Nat → List (Nat × Nat) → Option Nat
+  | _, [] => some 0
+  | H, (w,t)::rest =>
+    match evalPol8 D stopCost actions choice H t,
+          evalBranches8 D stopCost actions choice H rest with
+    | some c, some cs => some (w * c + cs)
+    | _, _ => none
+def evalPol8 (D : Nat) (stopCost : Nat → Nat)
+    (actions : Nat → List (Nat × List (Nat × Nat)))
+    (choice : Nat → Nat → Option Nat) : Nat → Nat → Option Nat
+  | 0, s => some (stopCost s)
+  | H+1, s =>
+    match choice (H+1) s with
+    | none => some (stopCost s * D^(H+1))
+    | some idx =>
+      match getOpt8 (actions s) idx with
+      | none => none
+      | some a =>
+        match evalBranches8 D stopCost actions choice H a.2 with
+        | some c => some (a.1 * D^(H+1) + c)
+        | none => none
+end
+theorem getOpt8_mem {α : Type} (l : List α) :
+    ∀ (idx : Nat) (a : α), getOpt8 l idx = some a → a ∈ l := by
+  induction l with
+  | nil => intro idx a h; simp [getOpt8] at h
+  | cons x xs ih =>
+    intro idx a h
+    cases idx with
+    | zero =>
+      simp [getOpt8] at h
+      subst h
+      exact List.mem_cons.mpr (Or.inl rfl)
+    | succ n =>
+      simp [getOpt8] at h
+      exact List.mem_cons.mpr (Or.inr (ih n a h))
+theorem foldl_branch_add8 (branches : List (Nat × Nat)) (fv : Nat → Nat) (acc : Nat) :
+    branches.foldl (fun acc p => acc + p.1 * fv p.2) acc =
+      acc + branches.foldl (fun acc p => acc + p.1 * fv p.2) 0 := by
+  induction branches generalizing acc with
+  | nil => rfl
+  | cons b bs ih =>
+    simp only [List.foldl, Nat.zero_add]
+    rw [ih (acc + b.1 * fv b.2), ih (b.1 * fv b.2)]
+    exact Nat.add_assoc acc (b.1 * fv b.2) _
+theorem evalPol8_lower_bound (D : Nat) (stopCost : Nat → Nat)
+    (actions : Nat → List (Nat × List (Nat × Nat))) :
+    ∀ H s choice c, evalPol8 D stopCost actions choice H s = some c →
+      BellmanV8 D stopCost actions H s ≤ c := by
+  intro H
+  induction H with
+  | zero =>
+    intro s choice c h
+    simp only [evalPol8, Option.some.injEq] at h
+    subst h
+    exact Nat.le_refl _
+  | succ h ih =>
+    intro s choice c hc
+    have hbranch : ∀ branches csum,
+        evalBranches8 D stopCost actions choice h branches = some csum →
+        branches.foldl (fun acc p => acc + p.1 * BellmanV8 D stopCost actions h p.2) 0 ≤ csum := by
+      intro branches
+      induction branches with
+      | nil =>
+        intro csum hb
+        simp [evalBranches8] at hb
+        subst hb
+        simp
+      | cons b bs ihb =>
+        intro csum hb
+        unfold evalBranches8 at hb
+        cases h1 : evalPol8 D stopCost actions choice h b.2 with
+        | none => simp [h1] at hb
+        | some cb =>
+          cases h2 : evalBranches8 D stopCost actions choice h bs with
+          | none => simp [h1, h2] at hb
+          | some cs =>
+            simp only [h1, h2, Option.some.injEq] at hb
+            have hcb : BellmanV8 D stopCost actions h b.2 ≤ cb := ih b.2 choice cb h1
+            have hcs := ihb cs h2
+            have hmul : b.1 * BellmanV8 D stopCost actions h b.2 ≤ b.1 * cb :=
+              Nat.mul_le_mul_left b.1 hcb
+            have hadd := Nat.add_le_add hmul hcs
+            rw [hb] at hadd
+            simp only [List.foldl, Nat.zero_add]
+            rw [foldl_branch_add8 bs (fun t => BellmanV8 D stopCost actions h t)
+              (b.1 * BellmanV8 D stopCost actions h b.2)]
+            exact hadd
+    cases hchoice : choice (h+1) s with
+    | none =>
+      simp only [evalPol8, hchoice, Option.some.injEq] at hc
+      subst hc
+      unfold BellmanV8
+      exact minList8_le _ _ (by simp)
+    | some idx =>
+      simp only [evalPol8, hchoice] at hc
+      cases ha : getOpt8 (actions s) idx with
+      | none => simp [ha] at hc
+      | some a =>
+        simp only [ha] at hc
+        cases hbr : evalBranches8 D stopCost actions choice h a.2 with
+        | none => simp [hbr] at hc
+        | some csum =>
+          simp only [hbr, Option.some.injEq] at hc
+          subst hc
+          have hmem_action : a ∈ actions s := getOpt8_mem (actions s) idx a ha
+          have hmem_opts : (a.1 * D^(h+1) +
+              a.2.foldl (fun acc p => acc + p.1 * BellmanV8 D stopCost actions h p.2) 0) ∈
+              ((stopCost s * D^(h+1)) ::
+                (actions s).map (fun a => a.1 * D^(h+1) +
+                  a.2.foldl (fun acc p => acc + p.1 * BellmanV8 D stopCost actions h p.2) 0)) := by
+            simp only [List.mem_cons, List.mem_map]
+            exact Or.inr ⟨a, hmem_action, rfl⟩
+          have hmin := minList8_le _ _ hmem_opts
+          have hbrle := hbranch a.2 csum hbr
+          have hoptle : a.1 * D^(h+1) +
+              a.2.foldl (fun acc p => acc + p.1 * BellmanV8 D stopCost actions h p.2) 0
+              ≤ a.1 * D^(h+1) + csum := Nat.add_le_add_left hbrle _
+          have hgoal : BellmanV8 D stopCost actions (h+1) s =
+              minList8 ((stopCost s * D^(h+1)) ::
+                (actions s).map (fun a => a.1 * D^(h+1) +
+                  a.2.foldl (fun acc p => acc + p.1 * BellmanV8 D stopCost actions h p.2) 0)) := rfl
+          rw [hgoal]
+          exact Nat.le_trans hmin hoptle
+
 end NecessaryOrganization.Stage8
 #print axioms NecessaryOrganization.Stage8.stage8_nat_scaling
 #print axioms NecessaryOrganization.Stage8.stage8_rational_clearing_and_scaling
@@ -638,3 +771,4 @@ end NecessaryOrganization.Stage8
 #print axioms NecessaryOrganization.Stage8.stage8_nondeterministic_subset_equal_all_words
 #print axioms NecessaryOrganization.Stage8.stage8_nondeterministic_subset_product_bound_witness
 #print axioms NecessaryOrganization.Stage8.stage8_repair_availability_witness
+#print axioms NecessaryOrganization.Stage8.evalPol8_lower_bound

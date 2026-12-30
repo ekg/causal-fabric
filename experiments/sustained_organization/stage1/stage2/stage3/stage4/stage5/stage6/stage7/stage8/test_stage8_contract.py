@@ -38,11 +38,17 @@ def test_strategy_and_stochastic_contract():
     assert ab['repair_action1_A']['prob_from_start']=='1/2' and ab['repair_action1_B']['prob_from_start']=='1/4'
     assert ab['full_action2_A']['prob_from_start']=='1' and ab['full_action2_B']['prob_from_start']=='0'
     assert ab['partial_action0_A']['prob_from_start']=='0' and ab['partial_action0_B']['prob_from_start']=='0'
-    assert s['stochastic_repair_shortest_path_certificates']['partial_to_repair']['min_repairs']==1
+    rc=s['stochastic_repair_shortest_path_certificates']
+    assert rc['partial_to_repair']['min_repairs']==1 and rc['partial_to_full']['min_repairs']==2 and rc['repair_to_full']['min_repairs']==1
+    assert rc['one_step_target_repair']['partial']['A']['min_repairs']==1 and rc['one_step_target_repair']['enabled_edge_repair']['A']['min_repairs']==0
+    assert s['stochastic_repair_threshold']['support_only_separates_repair_A_B'] is False
+    assert s['stochastic_repair_threshold']['probability_threshold_separates_repair_A_B'] is True
 def test_verifier_and_tamper_contract():
     r=_res(); ok,info=verifier.verify_package(r); assert ok,info
     tam=verifier.verify_tamper_set(r)
     assert tam['count']>=120 and tam['unique_count']==tam['count'] and tam['all_rejected']
+    cov=tam['coverage']
+    assert cov.get('open_frontiers',0)>=20 and cov.get('conditions',0)>=10 and cov.get('summary',0)>=20 and cov.get('visual_metadata',0)>=15 and cov.get('header',0)>=4
     assert all(t['rejected'] for t in tam['tests'])
 def test_verifier_rejects_raw_tampering(tmp_path,monkeypatch):
     dst=tmp_path/'data'; shutil.copytree(DATA,dst)
@@ -53,7 +59,7 @@ def test_verifier_rejects_raw_tampering(tmp_path,monkeypatch):
     assert any(e.startswith('raw_') for e in info['errors'])
 def test_lean_and_visual_contract():
     txt=(ROOT/'experiments/sustained_organization/stage1/stage2/stage3/stage4/stage5/stage6/stage7/stage8/Stage8OpenFrontiers.lean').read_text()
-    for n in ['stage8_nat_scaling','stage8_rational_clearing_and_scaling','hit_miss_complement','stage8_flip_function_table_distinct','stage8_complete_topology_flip_characterization','stage8_separator_not_complete_generated','stage8_ring_separator_rows_derived','stage8_infinite_family_actual_async_rows','stage8_repeating_query_actual_trace_derivation','stage8_repeating_query_error_chain_derived','stage8_stochastic_gadget_exact_trace_weights','stage8_stochastic_gadget_probability_and_support','stage8_nondeterministic_subset_bound_witness','stage8_closed_invariant_equivalence_sound','stage8_bellman_general_optimality','stage8_nondeterministic_subset_equal_all_words','stage8_nondeterministic_subset_product_bound_witness','stage8_repair_availability_witness']:
+    for n in ['stage8_nat_scaling','stage8_rational_clearing_and_scaling','hit_miss_complement','stage8_flip_function_table_distinct','stage8_complete_topology_flip_characterization','stage8_separator_not_complete_generated','stage8_ring_separator_rows_derived','stage8_infinite_family_actual_async_rows','stage8_repeating_query_actual_trace_derivation','stage8_repeating_query_error_chain_derived','stage8_stochastic_gadget_exact_trace_weights','stage8_stochastic_gadget_probability_and_support','stage8_nondeterministic_subset_bound_witness','stage8_closed_invariant_equivalence_sound','stage8_bellman_general_optimality','stage8_nondeterministic_subset_equal_all_words','stage8_nondeterministic_subset_product_bound_witness','stage8_repair_availability_witness','evalPol8_lower_bound']:
         assert n in txt
     clean=re.sub(r'/-.*?-/', '', txt, flags=re.S); clean=re.sub(r'--[^\n]*','',clean)
     for tok in ['sorry','admit','native_decide','unsafe','axiom']:

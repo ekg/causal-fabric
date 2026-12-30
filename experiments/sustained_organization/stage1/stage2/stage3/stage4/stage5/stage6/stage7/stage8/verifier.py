@@ -367,24 +367,38 @@ def _markov_hitting_prob(P,target):
     sol=_solve_linear_fraction(A,b)
     return {s:sol[idx[s]] for s in non}
 
+def _policy_missing_actions8(pol_from, pol_to, states=(0,1,2), actions=(0,1,2)):
+    missing=[]
+    for st in states:
+        af=set(pol_from['avail'].get(st,[])); at=set(pol_to['avail'].get(st,[]))
+        for a in sorted(at-af): missing.append([st,a])
+    return missing
+
+def _one_step_target_repairs8(machine, avail, words):
+    out=machine['output']; delta=machine['delta']
+    targets=[]
+    for w in words:
+        if len(w)!=1: continue
+        a=int(w)
+        row=delta[a][0]
+        if any(out[t]==1 for t,_ in row):
+            cost=0 if a in avail.get(0,[]) else 1
+            targets.append((cost,w))
+    if not targets:
+        return {'reachable_single_step':False,'min_repairs':None,'target_words':[]}
+    minc=min(c for c,_ in targets)
+    return {'reachable_single_step':True,'min_repairs':minc,
+            'target_words':sorted(w for c,w in targets if c==minc)}
+
 def stochastic_control_study():
-    # stochastic machines A,B: states0,1,2 outputs 0,0,1; actions 0,1,2; delta[a][s] list weighted
-    A={'delta':{
-        0:{0:[(1,1)],1:[(1,1)],2:[(2,1)]},
-        1:{0:[(1,1),(2,1)],1:[(1,1)],2:[(2,1)]},
-        2:{0:[(2,1)],1:[(1,1)],2:[(2,1)]}},
-       'output':[0,0,1]}
-    B={'delta':{
-        0:{0:[(1,1)],1:[(1,1)],2:[(1,1)]},
-        1:{0:[(1,3),(2,1)],1:[(1,1)],2:[(2,1)]}, # action1 state0: 3/4 to1, 1/4 to2
-        2:{0:[(1,1)],1:[(1,1)],2:[(2,1)]}},
-       'output':[0,0,1]}
-    # A action1 weights [1,1] ->1/2,1/2; B [3,1] ->3/4,1/4; action2 A->2, B->1 support difference
-    policies={
-      'partial':{'description':'only action0 at state0; actions1,2 unavailable','avail':{0:[0],1:[0,1,2],2:[0,1,2]}},
-      'enabled_edge_repair':{'description':'enable action1 at state0 (repair unavailable action1); action2 still unavailable','avail':{0:[0,1],1:[0,1,2],2:[0,1,2]}},
-      'full':{'description':'all actions available at every state','avail':{0:[0,1,2],1:[0,1,2],2:[0,1,2]}}}
-    words=['0','1','2']
+    raw=raw_stage8()
+    A={'delta':raw['stochastic_machines']['A']['delta'],'output':raw['stochastic_machines']['A']['output']}
+    B={'delta':raw['stochastic_machines']['B']['delta'],'output':raw['stochastic_machines']['B']['output']}
+    descs={'partial':'only action0 at state0; actions1,2 unavailable',
+      'enabled_edge_repair':'enable action1 at state0 (repair unavailable action1); action2 still unavailable',
+      'full':'all actions available at every state'}
+    policies={name:{'description':descs[name],'avail':raw['stochastic_policies'][name]['avail']} for name in ('partial','enabled_edge_repair','full')}
+    words=list(raw['stochastic_words'])
     traces={}; dists={}
     for pat,pol in policies.items():
         traces[pat]={}; dists[pat]={}
@@ -397,59 +411,72 @@ def stochastic_control_study():
         certs[pat]={}
         for w in words:
             dA=dists[pat]['A'][w]; dB=dists[pat]['B'][w]
-            certs[pat][w]={'A':fmt(dA),'B':fmt(dB),'supports_equal':set(dA)==set(dB),'equal_distribution':dA==dB,'exact_tv':str(_dist_tv(dA,dB))}
-    support_only_sep={'mode':'enabled_edge_repair','word':'1',
-      'A':' '.join(f'{k}:{v}' for k,v in sorted(dists['enabled_edge_repair']['A']['1'].items())),
-      'B':' '.join(f'{k}:{v}' for k,v in sorted(dists['enabled_edge_repair']['B']['1'].items())),
-      'support_A':[k for k in sorted(dists['enabled_edge_repair']['A']['1'])],
-      'support_B':[k for k in sorted(dists['enabled_edge_repair']['B']['1'])],
-      'supports_equal':set(dists['enabled_edge_repair']['A']['1'])==set(dists['enabled_edge_repair']['B']['1']),
-      'tv':'1/4','probability_sensitive':True,
-      'hitting_threshold_example':{'threshold':'1/3','hitting_prob_A_one_step':'1/2','hitting_prob_B_one_step':'1/4'},
-      'reason':'same support {00,01} but rational weights 1/2 vs1/4; support-only reachability cannot separate threshold1/3'}
-    policy_dep={'partial_vs_repair_word1':{'partial_A':certs['partial']['1']['A'],'repair_A':certs['enabled_edge_repair']['1']['A'],
-        'blocked_vs_stochastic_support_distinct':True},
-      'repair_vs_full_word2':{'repair_A':certs['enabled_edge_repair']['2']['A'],'full_A':certs['full']['2']['A'],
-        'full_B':certs['full']['2']['B'],'repair_blocked_support_disjoint_from_full':True},
-      'full_control_support_only_separation_word2':{'A_support':sorted(dists['full']['A']['2']),'B_support':sorted(dists['full']['B']['2']),
-        'supports_equal':set(dists['full']['A']['2'])==set(dists['full']['B']['2'])}}
-    # exact rational hitting probabilities target2 one-step and n-step (word action distributions)
+            certs[pat][w]={'A':fmt(dA),'B':fmt(dB),'supports_equal':set(dA)==set(dB),
+              'equal_distribution':dA==dB,'exact_tv':str(_dist_tv(dA,dB))}
     def hitprob(pat,name,word):
         return sum((p for tr,p in dists[pat][name][word].items() if tr.endswith('1')),Fraction(0))
+    def support_target_words(pat,name):
+        return sorted(w for w in words if any(tr.endswith('1') for tr in dists[pat][name][w]))
+    # support-only separation fields derived from exact distributions
+    dA1=dists['enabled_edge_repair']['A']['1']; dB1=dists['enabled_edge_repair']['B']['1']
+    tv_rep=str(_dist_tv(dA1,dB1))
+    hp_rep_A=str(hitprob('enabled_edge_repair','A','1'))
+    hp_rep_B=str(hitprob('enabled_edge_repair','B','1'))
+    support_only_sep={'mode':'enabled_edge_repair','word':'1',
+      'A':'.'.join(f'{k}:{v}' for k,v in sorted(dA1.items())),
+      'B':'.'.join(f'{k}:{v}' for k,v in sorted(dB1.items())),
+      'support_A':[k for k in sorted(dA1)],'support_B':[k for k in sorted(dB1)],
+      'supports_equal':set(dA1)==set(dB1),'tv':tv_rep,
+      'probability_sensitive':(dA1!=dB1 and set(dA1)==set(dB1)),
+      'hitting_threshold_example':{'threshold':'1/3','hitting_prob_A_one_step':hp_rep_A,'hitting_prob_B_one_step':hp_rep_B},
+      'reason':f'same support {sorted(set(dA1))} but exact probabilities differ; support-only reachability cannot separate threshold 1/3'}
+    # policy dependence derived from exact distributions/supports
+    def supp(d): return set(d)
+    partial_A1=dists['partial']['A']['1']; repair_A1=dists['enabled_edge_repair']['A']['1']; repair_A2=dists['enabled_edge_repair']['A']['2']
+    full_A2=dists['full']['A']['2']; full_B2=dists['full']['B']['2']
+    policy_dep={'partial_vs_repair_word1':{'partial_A':certs['partial']['1']['A'],'repair_A':certs['enabled_edge_repair']['1']['A'],
+        'blocked_vs_stochastic_support_distinct':supp(partial_A1)!=supp(repair_A1)},
+      'repair_vs_full_word2':{'repair_A':certs['enabled_edge_repair']['2']['A'],'full_A':certs['full']['2']['A'],
+        'full_B':certs['full']['2']['B'],'repair_blocked_support_disjoint_from_full':supp(repair_A2).isdisjoint(supp(full_A2))},
+      'full_control_support_only_separation_word2':{'A_support':sorted(supp(full_A2)),'B_support':sorted(supp(full_B2)),
+        'supports_equal':supp(full_A2)==supp(full_B2)}}
     hit={'partial':{'A':str(hitprob('partial','A','1')),'B':str(hitprob('partial','B','1'))},
          'enabled_edge_repair':{'A':str(hitprob('enabled_edge_repair','A','1')),'B':str(hitprob('enabled_edge_repair','B','1'))},
          'full_action2':{'A':str(hitprob('full','A','2')),'B':str(hitprob('full','B','2'))}}
-    support_trans={
-      'partial':{'target2_support_reachable':False,'A_word1_support':sorted(dists['partial']['A']['1']),'B_word1_support':sorted(dists['partial']['B']['1'])},
-      'enabled_edge_repair':{'target2_support_reachable':True,'A_word1_support':sorted(dists['enabled_edge_repair']['A']['1']),
-        'B_word1_support':sorted(dists['enabled_edge_repair']['B']['1']),'supports_equal':set(dists['enabled_edge_repair']['A']['1'])==set(dists['enabled_edge_repair']['B']['1'])},
-      'full':{'target2_support_reachable':True,'A_word2_support':sorted(dists['full']['A']['2']),'B_word2_support':sorted(dists['full']['B']['2']),
-        'supports_equal':set(dists['full']['A']['2'])==set(dists['full']['B']['2'])}}
-    # Nondeterministic repair criterion: min repairs in support graph = shortest path cost (0 available/1 unavailable); subset product bound
-    nd={'criterion':'Nondeterministic trace-set equivalence: subset automaton construction; bisimulation/product on subsets gives exact decidable equivalence and subset-product bound; repair attainability is support-only path existence and min unavailable-edge repairs = shortest 0/1 path cost, independent of probabilities.',
-        'stochastic_repair_criterion':'For finite rational stochastic kernels, Pr_reach(T)>=p under repair set R is decided by exact rational absorbing-chain linear system; support-only decides only p>0 reachability; p=1 also requires no reachable closed recurrent class avoiding T; probability-sensitive thresholds require exact weights.'}
-    # absorbing linear-system certificates for fixed-action Markov chains (target state2)
+    # support reachability derived from exact distributions (scoped to declared single-action words)
+    support_trans={}
+    for pat in ('partial','enabled_edge_repair','full'):
+        wa=support_target_words(pat,'A'); wb=support_target_words(pat,'B')
+        entry={'target2_support_reachable':bool(wa or wb),
+          'target2_support_words_A':wa,'target2_support_words_B':wb}
+        if pat=='partial':
+            entry.update({'A_word1_support':sorted(dists[pat]['A']['1']),'B_word1_support':sorted(dists[pat]['B']['1'])})
+        elif pat=='enabled_edge_repair':
+            entry.update({'A_word1_support':sorted(dists[pat]['A']['1']),'B_word1_support':sorted(dists[pat]['B']['1']),
+              'supports_equal':set(dists[pat]['A']['1'])==set(dists[pat]['B']['1'])})
+        else:
+            entry.update({'A_word2_support':sorted(dists[pat]['A']['2']),'B_word2_support':sorted(dists[pat]['B']['2']),
+              'supports_equal':set(dists[pat]['A']['2'])==set(dists[pat]['B']['2'])})
+        support_trans[pat]=entry
+    # exact rational absorbing linear-system certificates derived via Fraction Gaussian elimination
     def chain_from_action(machine,state0_action):
-        # at state0 use state0_action; states1/2 self; target=2 absorbing
-        P=[]
-        for s in range(3):
-            if s==0:
-                row={}
-                a=state0_action
-                trans=machine['delta'][a][s]; tot=sum(w for t,w in trans)
+        n=len(machine['output']); P=[]
+        for st in range(n):
+            if st==0:
+                row={}; trans=machine['delta'][state0_action][st]; tot=sum(w for t,w in trans)
                 for t,w in trans: row[t]=row.get(t,Fraction(0))+Fraction(w,tot)
-            else:
-                row={s:Fraction(1)}
+            else: row={st:Fraction(1)}
             P.append(row)
         return P
-    linear_certs={
-      'repair_action1_A':{'target':[2],'hitting_probabilities':{str(k):str(v) for k,v in _markov_hitting_prob(chain_from_action(A,1),[2]).items()},'prob_from_start':'1/2'},
-      'repair_action1_B':{'target':[2],'hitting_probabilities':{str(k):str(v) for k,v in _markov_hitting_prob(chain_from_action(B,1),[2]).items()},'prob_from_start':'1/4'},
-      'full_action2_A':{'target':[2],'hitting_probabilities':{str(k):str(v) for k,v in _markov_hitting_prob(chain_from_action(A,2),[2]).items()},'prob_from_start':'1'},
-      'full_action2_B':{'target':[2],'hitting_probabilities':{str(k):str(v) for k,v in _markov_hitting_prob(chain_from_action(B,2),[2]).items()},'prob_from_start':'0'},
-      'partial_action0_A':{'target':[2],'hitting_probabilities':{str(k):str(v) for k,v in _markov_hitting_prob(chain_from_action(A,0),[2]).items()},'prob_from_start':'0'},
-      'partial_action0_B':{'target':[2],'hitting_probabilities':{str(k):str(v) for k,v in _markov_hitting_prob(chain_from_action(B,0),[2]).items()},'prob_from_start':'0'}}
-    # nondeterministic subset-automaton exhaustive 2-state enumeration
+    def hit_cert(machine,a):
+        target=[st for st,o in enumerate(machine['output']) if o==1]
+        hp=_markov_hitting_prob(chain_from_action(machine,a),target)
+        return {'target':target,'hitting_probabilities':{str(k):str(v) for k,v in sorted(hp.items())},
+          'prob_from_start':str(hp.get(0,Fraction(0)))}
+    linear_certs={'repair_action1_A':hit_cert(A,1),'repair_action1_B':hit_cert(B,1),
+      'full_action2_A':hit_cert(A,2),'full_action2_B':hit_cert(B,2),
+      'partial_action0_A':hit_cert(A,0),'partial_action0_B':hit_cert(B,0)}
+    # nondeterministic subset-automaton exhaustive 2-state enumeration (raw independent)
     from collections import deque
     machines_nd=[]
     for trans in product(range(1,4),repeat=4):
@@ -459,8 +486,8 @@ def stochastic_control_study():
         a0,a1,out=m; t0=[]; t1=[]; oo=[]
         for S in range(4):
             n0=n1=o=0
-            for s in (0,1):
-                if (S>>s)&1: n0|=a0[s]; n1|=a1[s]; o|=1<<out[s]
+            for st in (0,1):
+                if (S>>st)&1: n0|=a0[st]; n1|=a1[st]; o|=1<<out[st]
             t0.append(n0); t1.append(n1); oo.append(o)
         return t0,t1,oo
     M=[prep(m) for m in machines_nd]
@@ -482,20 +509,47 @@ def stochastic_control_study():
             if L is None: equal_pairs+=1
             else:
                 dist_pairs+=1
-                if L>max_len: max_len=L; max_wit={'machine_i':machines_nd[i],'machine_j':machines_nd[j],'length':L}
+                if L>max_len:
+                    max_len=L; max_wit={'machine_i':machines_nd[i],'machine_j':machines_nd[j],'length':L}
     nd_study={'machines':len(machines_nd),'pairs':pair_total,'trace_equivalent_pairs':equal_pairs,'distinguishable_pairs':dist_pairs,
-      'max_shortest_distinguishing_length':max_len,'subset_product_bound':2**4,'deterministic_pair_bound':8,
-      'max_witness':max_wit,
+      'max_shortest_distinguishing_length':max_len,'subset_product_bound':2**4,'deterministic_pair_bound':8,'max_witness':max_wit,
       'criterion':'subset automaton pairs (S1,S2) with transition sets; product has ≤2^(n1+n2) states; equal iff no output difference reachable; shortest witness ≤2^(n1+n2)-1.'}
-    repairs_shortest={'partial_to_repair':{'missing_action':[0,1],'min_repairs':1,'path':'enable action1 at state0; word1 reaches target with prob1/2'},
-      'repair_to_full':{'missing_action':[0,2],'min_repairs':1,'path':'enable action2 at state0; word2 reaches target deterministically'},
-      'partial_to_full':{'missing_actions':[[0,1],[0,2]],'min_repairs':1,'path':'minimum1 action enable for positive support target reachability'}}
+    # repair availability difference certificates and one-step support repair costs derived from raw machines/policies/words
+    miss_pr=_policy_missing_actions8(policies['partial'],policies['enabled_edge_repair'])
+    miss_pf=_policy_missing_actions8(policies['partial'],policies['full'])
+    miss_rf=_policy_missing_actions8(policies['enabled_edge_repair'],policies['full'])
+    one_step={}
+    for pat in ('partial','enabled_edge_repair','full'):
+        one_step[pat]={'A':_one_step_target_repairs8(A,policies[pat]['avail'],words),
+                       'B':_one_step_target_repairs8(B,policies[pat]['avail'],words)}
+    repairs_shortest={
+      'partial_to_repair':{'missing_actions':miss_pr,'missing_action':miss_pr[0] if len(miss_pr)==1 else None,
+        'min_repairs':len(miss_pr),'path':'enable missing state0 action(s) to obtain repair policy; one-step target repair: '+str(one_step['enabled_edge_repair'])},
+      'partial_to_full':{'missing_actions':miss_pf,'min_repairs':len(miss_pf),
+        'path':'enable both missing state0 actions [1,2] to obtain full control policy (cost 2); single-action target reachability may require only one of them and is recorded in one_step_target_repair'},
+      'repair_to_full':{'missing_actions':miss_rf,'missing_action':miss_rf[0] if len(miss_rf)==1 else None,
+        'min_repairs':len(miss_rf),'path':'enable missing action2 at state0 to obtain full control'},
+      'one_step_target_repair':one_step}
+    nd={'criterion':'Nondeterministic trace-set equivalence: subset automaton construction; bisimulation/product on subsets gives exact decidable equivalence and subset-product bound; repair attainability is support-only path existence and min unavailable-edge repairs = shortest 0/1 path cost, independent of probabilities.',
+        'stochastic_repair_criterion':'For finite rational stochastic kernels, Pr_reach(T)>=p under repair set R is decided by exact rational absorbing-chain linear system; support-only decides only p>0 reachability; p=1 also requires no reachable closed class avoiding T; probability-sensitive thresholds require exact weights.'}
+    # threshold certificate derived from exact hitting distributions
+    partial_A=str(hitprob('partial','A','1')); partial_B=str(hitprob('partial','B','1'))
+    full_A=str(hitprob('full','A','2')); full_B=str(hitprob('full','B','2'))
+    th=Fraction(1,3)
+    support_only_sep_rep=(sorted(support_trans['enabled_edge_repair']['A_word1_support'])!=sorted(support_trans['enabled_edge_repair']['B_word1_support']))
+    prob_sep=(Fraction(hp_rep_A)>=th)!=(Fraction(hp_rep_B)>=th)
+    policy_dep_flag=((dists['partial']['A']['1']!=dists['enabled_edge_repair']['A']['1']) or
+      (dists['enabled_edge_repair']['A']['2']!=dists['full']['A']['2']) or
+      (dists['partial']['B']['1']!=dists['enabled_edge_repair']['B']['1']))
+    repair_threshold={'threshold':'1/3','partial_A':partial_A,'partial_B':partial_B,'repair_A':hp_rep_A,'repair_B':hp_rep_B,
+      'full_action2_A':full_A,'full_action2_B':full_B,
+      'support_only_separates_repair_A_B':support_only_sep_rep,
+      'probability_threshold_separates_repair_A_B':prob_sep,'policy_dependent':policy_dep_flag}
     return {'machines':{'A':A,'B':B},'policies':policies,'words':words,'exact_trace_distributions':certs,
       'absorbing_linear_system_certificates':linear_certs,'nondeterministic_subset_study':nd_study,'repair_shortest_path_certificates':repairs_shortest,
       'traces_string':traces,'support_only_vs_probability_sensitive':support_only_sep,
       'policy_dependent_behavior':policy_dep,'hitting_probabilities':hit,'support_and_repair_attainability':support_trans,
-      'repair_threshold_certificate':{'threshold':'1/3','partial_A':'0','partial_B':'0','repair_A':'1/2','repair_B':'1/4','full_action2_A':'1','full_action2_B':'0',
-        'support_only_separates_repair_A_B':False,'probability_threshold_separates_repair_A_B':True,'policy_dependent':True},'criteria':nd,
+      'repair_threshold_certificate':repair_threshold,'criteria':nd,
       'required_stochastic_gadget_verified':bool(certs['partial']['1']['equal_distribution'] and not certs['enabled_edge_repair']['1']['equal_distribution']
         and certs['enabled_edge_repair']['1']['supports_equal'] and not certs['full']['2']['supports_equal']
         and certs['full']['1']['equal_distribution']==False and certs['enabled_edge_repair']['2']['equal_distribution'])}
@@ -581,11 +635,11 @@ def build_conditions(r):
     hd=sg['general_horizon_dp']; ls=sg['loss_weight_sweep']
     add({'id':'general_bellman_horizon_loss_theorem','category':'strategy_general','status':'theorem',
       'scope':'finite rational likelihood-state Bellman DP; horizons0..5 final-blind2 and0..3 full56, channels final/full-trace, patterns all/parity; 5 loss-weight pairs',
-      'statement':'For arbitrary finite horizon, finite action/query/outcome lists, arbitrary terminal stop costs and integer-scaled scalar losses with branch-weight denominator D, Lean proves the scaled Bellman equation and membership/attainment minimum principle (stage8_bellman_general_optimality). For the Stage-7 machines, exact rational Bellman recursion over posterior likelihood states gives exact optimal (queries,error,abstention) triples and policy value equality on horizons0..5 final-blind2 and0..3 full56, all channels/patterns, and five loss pairs.',
-      'horizon_dp_keys':sorted(hd.keys()),'loss_sweep':ls,'lean_theorems':['stage8_bellman_general_optimality'],
+      'statement':'For arbitrary finite horizon, finite action/query/outcome lists, arbitrary terminal stop costs and integer-scaled scalar losses with branch-weight denominator D, Lean proves the scaled Bellman equation and option-minimum principle (stage8_bellman_general_optimality) and policy lower bound evalPol8_lower_bound: every valid finite policy choice tree has scaled cost at least BellmanV8. For the Stage-7 machines, exact rational Bellman recursion over posterior likelihood states gives exact optimal (queries,error,abstention) triples and policy value equality on horizons0..5 final-blind2 and0..3 full56, all channels/patterns, and five loss pairs.',
+      'horizon_dp_keys':sorted(hd.keys()),'loss_sweep':ls,'lean_theorems':['stage8_bellman_general_optimality','evalPol8_lower_bound'],
       'lean_scope':'arbitrary horizon H, Nat state indices, finite action lists with query cost and weighted branch next-state lists, terminal stopCost function, denominator D; exact rational instance is numerator over D^H',
       'minimal_satisfying_witness':hd['final_blind2_full_trace_all']['rows'][1],
-      'minimal_failing_witness':hd['final_blind2_final_output_all']['rows'][1]})
+      'minimal_failing_witness':{'scope':'final_blind2_full_trace_all horizon1 loss(10,5)','suboptimal_policy':{'action':'abstain','expected_queries':0,'error_probability':0,'abstention_probability':1,'scalar_cost':'5'},'bellman_optimal_scalar':'7/2','reason':'immediate abstention is a valid policy with scalar cost 5 > Bellman optimum 7/2, so it is excluded by the minimum principle'}})
     add({'id':'non_candidate_infinite_query_obstruction','category':'strategy_general','status':'counterexample',
       'scope':'n=12 v0/v1 pair all control full-trace BSC; prefix100 + cycle00111 repeated odd t=1..11 (word lengths 8..58)',
       'statement':'Candidate-set-free noisy optimization can have no finite-string minimizer: words w_t=100(00111)^t have trace Hamming distance t but query cost1; exact Bayes error strictly decreases positively from1/4 to35995/1048576; infimum0 is not attained by any finite word. Lean derives machine traces/Hamming=1,3,5 from the raw n12 delta/output and computes the binomial error formula chain from the same machine definitions.',
@@ -594,7 +648,8 @@ def build_conditions(r):
     add({'id':'loss_weight_sweep_verification','category':'strategy_general','status':'theorem',
       'scope':'final-blind2, horizon2, all pattern, loss weights (10,5),(5,10),(20,2),(1,1),(50,1)',
       'statement':'Exact rational Bellman optimum varies correctly with scalar loss weights across 10 channel/weight cases (all policies verified equal DP); final-output remains uninformative scalar min(5, loss_error/2+loss_abstain) while full-trace improves where error weight dominates or matches abstention.',
-      'sweep':ls,'minimal_satisfying_witness':ls[1],'minimal_failing_witness':ls[0]})
+      'sweep':ls,'minimal_satisfying_witness':ls[1],
+      'minimal_failing_witness':{'scope':'final_blind2_full_trace_all horizon2 loss(10,5)','suboptimal_policy':{'action':'abstain','scalar_cost':'5'},'bellman_optimal_scalar':'7/2','reason':'suboptimal abstention exceeds DP optimum on the dominating-error-weight sweep case'}})
     st=sc['support_only_vs_probability_sensitive']; pd=sc['policy_dependent_behavior']
     add({'id':'stochastic_control_gadget_modes','category':'stochastic_partial_control','status':'counterexample',
       'scope':'explicit rational 3-state A/B stochastic machines, policies partial/enabled_edge_repair/full, words 0,1,2',
@@ -607,21 +662,23 @@ def build_conditions(r):
       'statement':'Support-only repair reachability cannot decide probability threshold p=1/3: repair A/B both reach target2 in support but one-step hitting probs 1/2 vs1/4; threshold separates A/B while partial both0 and full action2 separates support A1/B0; exact rational policy-dependent behavior.',
       'hitting_probabilities':sc['hitting_probabilities'],'repair_threshold_certificate':rep,'support_and_attainability':sc['support_and_repair_attainability'],
       'absorbing_linear_system_certificates':abs_cert,
-      'minimal_satisfying_witness':rep,'minimal_failing_witness':cert['partial']['1']})
+      'minimal_satisfying_witness':rep,
+      'minimal_failing_witness':{'support_only_failure':{'support_A':st['support_A'],'support_B':st['support_B'],'repair_hitting_A':rep['repair_A'],'repair_hitting_B':rep['repair_B'],'threshold':rep['threshold'],'support_only_separates_repair_A_B':rep['support_only_separates_repair_A_B'],'probability_threshold_separates_repair_A_B':rep['probability_threshold_separates_repair_A_B']}}})
     add({'id':'stochastic_repair_attainability_criterion','category':'stochastic_partial_control','status':'open',
       'scope':'general arbitrary rational stochastic repair N&S not Lean-formalized; finite gadget adjudicated by exact Fraction absorbing-chain linear system and Lean support/branch complement + rational clearing',
       'statement':'Finite rational Markov kernels under availability/repair are exactly adjudicated on the gadget by rational absorbing-chain linear equations (Gaussian elimination over Fraction): repair action1 target state2 hitting probs A=1/2, B=1/4; full action2 A=1, B=0; partial action0 A=B=0. Support-only decides only p>0 reachability; general p threshold/probability-sensitive repair criterion for arbitrary rational kernels remains open as a unified parametric theorem, with Lean scoped hitW+missW=L^n complement and rational clearing certificates.',
       'criterion':sc['criteria']['stochastic_repair_criterion'],'support_example':sc['support_and_repair_attainability'],'threshold_example':rep,
       'absorbing_linear_system_certificates':abs_cert,'repair_shortest_path_certificates':repair_cert,
-      'minimal_satisfying_witness':rep,'minimal_failing_witness':st})
+      'minimal_satisfying_witness':rep,
+      'minimal_failing_witness':{'support_only_failure':{'same_support_repair_A_B':st['supports_equal'],'repair_hitting_A':rep['repair_A'],'repair_hitting_B':rep['repair_B'],'support_only_separates_repair_A_B':rep['support_only_separates_repair_A_B']},'need_one_step_repair':{'partial':repair_cert['one_step_target_repair']['partial'],'repair':repair_cert['one_step_target_repair']['enabled_edge_repair']}}})
     add({'id':'nondeterministic_partial_control_product_bound_criterion','category':'stochastic_partial_control','status':'open',
       'scope':'general arbitrary-n subset-product bound theorem not Lean-formalized; Lean closed-invariant sound criterion + exhaustive 2-state 324-machine/52326-pair computation and concrete witnesses',
       'statement':'Any finite invariant set L of subset-machine pairs closed under actions and output-equal implies trace equivalence for all words (Lean stage8_closed_invariant_equivalence_sound; concrete 85/out0 vs85/out2 pair proved equivalent, codes101/out2 vs165/out2 distinguished at shortest length2). Exhaustive 2-state study: 324 machines, 52326 pairs, 8154 equivalent, 44172 distinguishable, max shortest distinguishing length2, subset-product bound16. General arbitrary-n product-bound proof and general 0/1 repair theorem remain open; stochastic gadget supports partial vs full support distinction.',
       'criterion':sc['criteria']['criterion'],'nondeterministic_subset_study':nd_study,'support_gadget':sc['support_and_repair_attainability'],
       'repair_shortest_path_certificates':repair_cert,
       'lean_theorems':['stage8_closed_invariant_equivalence_sound','stage8_nondeterministic_subset_equal_all_words','stage8_nondeterministic_subset_product_bound_witness','stage8_nondeterministic_subset_bound_witness'],
-      'minimal_satisfying_witness':nd_study.get('max_witness'),
-      'minimal_failing_witness':{'equivalent_witness':{'codes':[85,85],'output_codes':[0,2],'closed_pair':[1,1]} if True else None,'distinguishing_pair':{'codes':[101,165],'word':'11','length':2}}})
+      'minimal_satisfying_witness':{'equivalent_pair':{'codes':[85,85],'output_codes':[0,2],'closed_pair':[1,1]}},
+      'minimal_failing_witness':{'distinguishing_pair':{'codes':[101,165],'word':'11','length':2},'agreement_words_length_le_1':[[],[0],[1]]}})
     add({'id':'stochastic_control_policy_dependence','category':'stochastic_partial_control','status':'theorem',
       'scope':'exact availability policy map of stochastic gadget',
       'statement':'Exact rational trace distributions depend on availability policy: policy partial gives blocked identical distribution; policy enabled_edge_repair enables action1 giving probability-sensitive TV1/4; full additionally enables action2 giving support-disjoint TV1. Thus support-only, probability-sensitive and policy-dependent behaviors are separated.',
@@ -705,7 +762,7 @@ def build_results8():
         'stage8_stochastic_gadget_probability_and_support','stage8_nondeterministic_subset_bound_witness',
         'stage8_closed_invariant_equivalence_sound','stage8_bellman_general_optimality',
         'stage8_nondeterministic_subset_equal_all_words','stage8_nondeterministic_subset_product_bound_witness',
-        'stage8_repair_availability_witness'],
+        'stage8_repair_availability_witness','evalPol8_lower_bound'],
       'raw_sha256':R['raw_sha256']}
     return {'baseline':BASELINE,'stage':8,'ok':True,'lab':'sustained_organization_stage8',
       'scope':'Stage-8 open frontiers: fixed-library async relation parametric complete-topology flip characterization, k4 ring/complete separator, infinite family obstruction and exact k2/k3/k4 counts; arbitrary positive rational hitting normalization with exact row-sum product scaling certificates and Lean theorem; general exact-rational Bellman horizon/loss DP, exact policy certificates and infinite repeating-query nonattainment obstruction; stochastic/nondeterministic partial-control criteria and exact rational gadget distinguishing partial/enabled-edge-repair/full control; no physics/agency claims',
@@ -800,7 +857,11 @@ def verify_package(pkg):
         if s['rational_clearing_common_denominator_D']!=96 or s['rational_clearing_L']!=3840 or s['rational_clearing_cleared_weights']!=[[48,32],[24,24]]: errs.append('rational_clearing_fact')
         if s['fixed_library_separator_complete_invariant_holds'] is not False: errs.append('separator_invariant_fact')
         if s['stochastic_nondeterministic_subset_study'].get('machines')!=324 or s['stochastic_nondeterministic_subset_study'].get('pairs')!=52326: errs.append('nd_fact')
-        if len(s['lean_theorem_checks'])!=18: errs.append('lean_theorem_checks_fact')
+        if len(s['lean_theorem_checks'])!=19: errs.append('lean_theorem_checks_fact')
+        rc=s.get('stochastic_repair_shortest_path_certificates',{})
+        if rc.get('partial_to_full',{}).get('min_repairs')!=2 or rc.get('partial_to_repair',{}).get('min_repairs')!=1 or rc.get('repair_to_full',{}).get('min_repairs')!=1 or rc.get('one_step_target_repair',{}).get('partial',{}).get('A',{}).get('min_repairs')!=1 or rc.get('one_step_target_repair',{}).get('enabled_edge_repair',{}).get('A',{}).get('min_repairs')!=0: errs.append('repair_cert_fact')
+        if s.get('stochastic_repair_threshold',{}).get('support_only_separates_repair_A_B') is not False or s.get('stochastic_repair_threshold',{}).get('probability_threshold_separates_repair_A_B') is not True: errs.append('threshold_fact')
+        if s.get('stochastic_repair_threshold',{}).get('policy_dependent') is not True: errs.append('policy_dependent_fact')
         if s['non_candidate_strictly_decreasing'] is not True or s['non_candidate_infimum']!='0': errs.append('obstruction_fact')
         if s['stochastic_gadget_verified'] is not True or s['stochastic_repair_word1_tv']!='1/4' or s['stochastic_full_word2_tv']!='1': errs.append('stochastic_fact')
         for c in exp['conditions']:
@@ -845,13 +906,52 @@ def _collect_paths8(obj,prefix,maxdepth=5,out=None,limit=260):
             if isinstance(v,(dict,list)) and maxdepth>0: _collect_paths8(v,p,maxdepth-1,out,limit)
             else: out.append(p)
     return out
+def _sample_paths8(paths,n):
+    if len(paths)<=n: return list(paths)
+    return [paths[(i*len(paths))//n] for i in range(n)]
+def _has_path8(obj,path):
+    cur=obj
+    try:
+        for k in path: cur=cur[k]
+        return True
+    except Exception:
+        return False
 def verify_tamper_set(pkg):
+    explicit=[
+      ('conditions',0,'status'),
+      ('conditions',0,'minimal_satisfying_witness'),
+      ('summary','fixed_library_relation_counts'),
+      ('summary','fixed_library_separator_complete_invariant_holds'),
+      ('summary','fixed_library_infinite_family_rows','2','const0'),
+      ('summary','rational_clearing_common_denominator_D'),
+      ('summary','rational_clearing_normalized_scaled_weights'),
+      ('summary','rational_clearing_identities','hitting_probabilities_equal'),
+      ('summary','stochastic_absorbing_linear_certificates','repair_action1_A','prob_from_start'),
+      ('summary','stochastic_nondeterministic_subset_study','pairs'),
+      ('summary','stochastic_nondeterministic_subset_study','max_shortest_distinguishing_length'),
+      ('summary','stochastic_repair_shortest_path_certificates','partial_to_full','min_repairs'),
+      ('summary','stochastic_repair_threshold','probability_threshold_separates_repair_A_B'),
+      ('visual_metadata','stage8_svgs','fixed_library_async.svg','metadata','fixed_library_separator_complete_invariant_holds'),
+      ('visual_metadata','stage8_svgs','rational_normalization.svg','metadata','rational_clearing_L'),
+      ('visual_metadata','stage8_svgs','rational_normalization.svg','metadata','rational_clearing_identities','normalized_cross_identity_all'),
+      ('visual_metadata','stage8_svgs','strategy_general_dp.svg','metadata','lean_bellman_theorem'),
+      ('visual_metadata','stage8_svgs','strategy_general_dp.svg','metadata','non_candidate_family_errors'),
+      ('visual_metadata','stage8_svgs','stochastic_gadget_modes.svg','metadata','nondeterministic_subset_study','machines'),
+      ('visual_metadata','stage8_svgs','stochastic_gadget_modes.svg','metadata','absorbing_linear_system_certificates','repair_action1_B','prob_from_start'),
+      ('visual_metadata','stage8_svgs','stochastic_gadget_modes.svg','metadata','repair_shortest_path_certificates','partial_to_full','min_repairs'),
+      ('visual_metadata','stage8_svgs','stochastic_gadget_modes.svg','sha256'),
+      ('visual_metadata','stage8_svgs','stochastic_gadget_modes.svg','metadata','stochastic_repair_threshold','threshold')]
     paths=[('ok',),('stage',),('baseline',),('lab',),('scope',)]
-    for root in ('open_frontiers','conditions','summary','visual_metadata'):
-        if root in pkg: paths.extend(_collect_paths8(pkg[root],(root,),5,[],180))
-    tests=[]; seen=set()
+    for path in explicit:
+        if _has_path8(pkg,path): paths.append(path)
+    quotas=[('open_frontiers',95,8),('conditions',30,8),('summary',50,8),('visual_metadata',40,8)]
+    for root,q,depth in quotas:
+        if root in pkg:
+            leaves=_collect_paths8(pkg[root],(root,),depth,[],3000)
+            paths.extend(_sample_paths8(leaves,q))
+    tests=[]; seen=set(); coverage={}
     for path in paths:
-        if len(tests)>=170: break
+        if len(tests)>=230: break
         name='.'.join(str(x) for x in path)
         if name in seen: continue
         seen.add(name); bad=copy.deepcopy(pkg)
@@ -859,4 +959,7 @@ def verify_tamper_set(pkg):
         except Exception: continue
         ok,info=verify_package(bad)
         tests.append({'mutation':name,'rejected':not ok,'errors':info.get('errors',[])[:2]})
-    return {'count':len(tests),'unique_count':len(set(t['mutation'] for t in tests)),'all_rejected':all(t['rejected'] for t in tests),'tests':tests}
+        top=path[0] if path and path[0] in ('open_frontiers','conditions','summary','visual_metadata') else 'header'
+        coverage[top]=coverage.get(top,0)+1
+    return {'count':len(tests),'unique_count':len(set(t['mutation'] for t in tests)),'all_rejected':all(t['rejected'] for t in tests),
+      'coverage':coverage,'tests':tests}

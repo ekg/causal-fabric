@@ -6,7 +6,7 @@ LANE=ROOT/'experiments/sustained_organization/stage1/stage2/stage3/stage4/stage5
 NOTES=ROOT/'notes/sustained_organization/stage1/stage2/stage3/stage4/stage5/stage6/stage7/stage8'
 LEAN=LANE/'Stage8OpenFrontiers.lean'
 ALLOWED=('experiments/sustained_organization/','notes/sustained_organization/','NECESSARY_ORGANIZATION_PROGRAM_II.md','manuscript_sustained_organization.md','.pi/dialectic/runs/d-20261229T130319-f74ba1fa/discoveries/stage-8.md')
-THM=['stage8_nat_scaling','stage8_rational_clearing_and_scaling','hit_miss_complement','stage8_flip_function_table_distinct','stage8_complete_topology_flip_characterization','stage8_separator_not_complete_generated','stage8_ring_separator_rows_derived','stage8_infinite_family_actual_async_rows','stage8_repeating_query_actual_trace_derivation','stage8_repeating_query_error_chain_derived','stage8_stochastic_gadget_exact_trace_weights','stage8_stochastic_gadget_probability_and_support','stage8_nondeterministic_subset_bound_witness','stage8_closed_invariant_equivalence_sound','stage8_bellman_general_optimality','stage8_nondeterministic_subset_equal_all_words','stage8_nondeterministic_subset_product_bound_witness','stage8_repair_availability_witness']
+THM=['stage8_nat_scaling','stage8_rational_clearing_and_scaling','hit_miss_complement','stage8_flip_function_table_distinct','stage8_complete_topology_flip_characterization','stage8_separator_not_complete_generated','stage8_ring_separator_rows_derived','stage8_infinite_family_actual_async_rows','stage8_repeating_query_actual_trace_derivation','stage8_repeating_query_error_chain_derived','stage8_stochastic_gadget_exact_trace_weights','stage8_stochastic_gadget_probability_and_support','stage8_nondeterministic_subset_bound_witness','stage8_closed_invariant_equivalence_sound','stage8_bellman_general_optimality','stage8_nondeterministic_subset_equal_all_words','stage8_nondeterministic_subset_product_bound_witness','stage8_repair_availability_witness','evalPol8_lower_bound']
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def check():
     errs=[]; det={}; mp=LANE/'manifest.json'
@@ -49,7 +49,10 @@ def check():
     if nd.get('machines')!=324 or nd.get('pairs')!=52326 or nd.get('trace_equivalent_pairs')!=8154 or nd.get('distinguishable_pairs')!=44172 or nd.get('max_shortest_distinguishing_length')!=2 or nd.get('subset_product_bound')!=16: errs.append('summary:nondeterministic_subset_study')
     ab=s.get('stochastic_absorbing_linear_certificates',{})
     if ab.get('repair_action1_A',{}).get('prob_from_start')!='1/2' or ab.get('repair_action1_B',{}).get('prob_from_start')!='1/4' or ab.get('full_action2_A',{}).get('prob_from_start')!='1' or ab.get('full_action2_B',{}).get('prob_from_start')!='0': errs.append('summary:absorbing_linear_system_certificates')
-    if s.get('stochastic_repair_shortest_path_certificates',{}).get('partial_to_repair',{}).get('min_repairs')!=1: errs.append('summary:repair_shortest_path_certificates')
+    rc=s.get('stochastic_repair_shortest_path_certificates',{})
+    if rc.get('partial_to_repair',{}).get('min_repairs')!=1 or rc.get('partial_to_full',{}).get('min_repairs')!=2 or rc.get('repair_to_full',{}).get('min_repairs')!=1: errs.append('summary:repair_shortest_path_certificates')
+    if rc.get('one_step_target_repair',{}).get('partial',{}).get('A',{}).get('min_repairs')!=1 or rc.get('one_step_target_repair',{}).get('enabled_edge_repair',{}).get('A',{}).get('min_repairs')!=0: errs.append('summary:one_step_target_repair')
+    if s.get('stochastic_repair_threshold',{}).get('support_only_separates_repair_A_B') is not False or s.get('stochastic_repair_threshold',{}).get('probability_threshold_separates_repair_A_B') is not True: errs.append('summary:threshold_separation')
     if s.get('lean_theorem_checks')!=THM: errs.append('summary:lean_theorem_checks')
     try:
         v0=NOTES/'visualizations'; meta=[]
@@ -59,7 +62,7 @@ def check():
         if m0.get('fixed_library_relation_counts')!=s['fixed_library_relation_counts'] or m0.get('fixed_library_separator_rules')!=[7,6,0,0] or m0.get('fixed_library_ring_only_k4')!=5112 or m0.get('fixed_library_separator_complete_invariant_holds') is not False: errs.append('visual_meta_fixed')
         if m1.get('rational_example_L')!=10 or m1.get('rational_example_scaled_weights')!=[[6,4],[5,5]] or m1.get('rational_enumeration_checks')!=243 or m1.get('rational_clearing_common_denominator_D')!=96 or m1.get('rational_clearing_L')!=3840: errs.append('visual_meta_rational')
         if m2.get('non_candidate_family_errors')!=s['non_candidate_family_errors'] or m2.get('non_candidate_strictly_decreasing') is not True or m2.get('strategy_loss_sweep_cases')!=10 or m2.get('lean_bellman_theorem')!='stage8_bellman_general_optimality': errs.append('visual_meta_strategy')
-        if m3.get('stochastic_gadget_verified') is not True or m3.get('stochastic_repair_word1_tv')!='1/4' or m3.get('stochastic_full_word2_tv')!='1' or m3.get('nondeterministic_subset_study',{}).get('machines')!=324: errs.append('visual_meta_stochastic')
+        if m3.get('stochastic_gadget_verified') is not True or m3.get('stochastic_repair_word1_tv')!='1/4' or m3.get('stochastic_full_word2_tv')!='1' or m3.get('nondeterministic_subset_study',{}).get('machines')!=324 or m3.get('repair_shortest_path_certificates',{}).get('partial_to_full',{}).get('min_repairs')!=2: errs.append('visual_meta_stochastic')
     except Exception: errs.append('visual_meta_read')
     if len(list((NOTES/'visualizations').glob('*.svg')))<4: errs.append('visualizations')
     try:
@@ -75,7 +78,9 @@ def check():
         if not ok: errs.append('verifier:'+','.join(info.get('errors',[])[:5]))
         tam=verifier.verify_tamper_set(res)
         if not tam.get('all_rejected') or tam.get('count',0)<120 or tam.get('unique_count')!=tam.get('count'): errs.append('tamper')
-        det['tamper_probes']=tam.get('count',0)
+        cov=tam.get('coverage',{})
+        if not (cov.get('open_frontiers',0)>=20 and cov.get('conditions',0)>=10 and cov.get('summary',0)>=20 and cov.get('visual_metadata',0)>=15 and cov.get('header',0)>=4): errs.append('tamper_coverage:'+str(cov))
+        det['tamper_probes']=tam.get('count',0); det['tamper_coverage']=cov
     except Exception as e: errs.append('verifier_err:'+str(e))
     if not LEAN.exists(): errs.append('lean_missing')
     else:

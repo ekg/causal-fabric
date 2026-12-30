@@ -1372,7 +1372,8 @@
       "id": "general_bellman_horizon_loss_theorem",
       "lean_scope": "arbitrary horizon H, Nat state indices, finite action lists with query cost and weighted branch next-state lists, terminal stopCost function, denominator D; exact rational instance is numerator over D^H",
       "lean_theorems": [
-        "stage8_bellman_general_optimality"
+        "stage8_bellman_general_optimality",
+        "evalPol8_lower_bound"
       ],
       "loss_sweep": [
         {
@@ -1487,20 +1488,16 @@
         }
       ],
       "minimal_failing_witness": {
-        "abstention_probability": "1",
-        "dp_states": 3,
-        "error_probability": "0",
-        "expected_queries": "0",
-        "horizon": 1,
-        "loss_weights": {
-          "abstention": 5,
-          "error": 10
-        },
-        "policy": {
-          "action": "abstain"
-        },
-        "policy_verified_equal_dp": true,
-        "scalar_cost": "5"
+        "bellman_optimal_scalar": "7/2",
+        "reason": "immediate abstention is a valid policy with scalar cost 5 > Bellman optimum 7/2, so it is excluded by the minimum principle",
+        "scope": "final_blind2_full_trace_all horizon1 loss(10,5)",
+        "suboptimal_policy": {
+          "abstention_probability": 1,
+          "action": "abstain",
+          "error_probability": 0,
+          "expected_queries": 0,
+          "scalar_cost": "5"
+        }
       },
       "minimal_satisfying_witness": {
         "abstention_probability": "0",
@@ -1618,7 +1615,7 @@
         "scalar_cost": "7/2"
       },
       "scope": "finite rational likelihood-state Bellman DP; horizons0..5 final-blind2 and0..3 full56, channels final/full-trace, patterns all/parity; 5 loss-weight pairs",
-      "statement": "For arbitrary finite horizon, finite action/query/outcome lists, arbitrary terminal stop costs and integer-scaled scalar losses with branch-weight denominator D, Lean proves the scaled Bellman equation and membership/attainment minimum principle (stage8_bellman_general_optimality). For the Stage-7 machines, exact rational Bellman recursion over posterior likelihood states gives exact optimal (queries,error,abstention) triples and policy value equality on horizons0..5 final-blind2 and0..3 full56, all channels/patterns, and five loss pairs.",
+      "statement": "For arbitrary finite horizon, finite action/query/outcome lists, arbitrary terminal stop costs and integer-scaled scalar losses with branch-weight denominator D, Lean proves the scaled Bellman equation and option-minimum principle (stage8_bellman_general_optimality) and policy lower bound evalPol8_lower_bound: every valid finite policy choice tree has scaled cost at least BellmanV8. For the Stage-7 machines, exact rational Bellman recursion over posterior likelihood states gives exact optimal (queries,error,abstention) triples and policy value equality on horizons0..5 final-blind2 and0..3 full56, all channels/patterns, and five loss pairs.",
       "status": "theorem"
     },
     {
@@ -1751,15 +1748,13 @@
       "category": "strategy_general",
       "id": "loss_weight_sweep_verification",
       "minimal_failing_witness": {
-        "abstention_probability": "1",
-        "channel": "final_output",
-        "dp_states": 6,
-        "error_probability": "0",
-        "expected_queries": "0",
-        "loss_abstention": 5,
-        "loss_error": 10,
-        "policy_verified_equal_dp": true,
-        "scalar_cost": "5"
+        "bellman_optimal_scalar": "7/2",
+        "reason": "suboptimal abstention exceeds DP optimum on the dominating-error-weight sweep case",
+        "scope": "final_blind2_full_trace_all horizon2 loss(10,5)",
+        "suboptimal_policy": {
+          "action": "abstain",
+          "scalar_cost": "5"
+        }
       },
       "minimal_satisfying_witness": {
         "abstention_probability": "0",
@@ -2068,8 +2063,8 @@
       "statement": "Stochastic gadget exact rational trace distributions distinguish three modes: partial control blocks action1/2 (A=B 0B prob1 for words1,2); enabling unavailable action1 gives same support {00,01} with A probs 1/2 vs B 3/4 (TV1/4, probability-sensitive); full control also enables action2 giving disjoint supports A{01} vs B{00} (TV1); all 3 modes pairwise distinguishable by exact distributions.",
       "status": "counterexample",
       "support_probability": {
-        "A": "00:1/2 01:1/2",
-        "B": "00:3/4 01:1/4",
+        "A": "00:1/2.01:1/2",
+        "B": "00:3/4.01:1/4",
         "hitting_threshold_example": {
           "hitting_prob_A_one_step": "1/2",
           "hitting_prob_B_one_step": "1/4",
@@ -2077,7 +2072,7 @@
         },
         "mode": "enabled_edge_repair",
         "probability_sensitive": true,
-        "reason": "same support {00,01} but rational weights 1/2 vs1/4; support-only reachability cannot separate threshold1/3",
+        "reason": "same support ['00', '01'] but exact probabilities differ; support-only reachability cannot separate threshold 1/3",
         "support_A": [
           "00",
           "01"
@@ -2172,15 +2167,21 @@
       },
       "id": "stochastic_repair_probability_threshold",
       "minimal_failing_witness": {
-        "A": {
-          "0B": "1"
-        },
-        "B": {
-          "0B": "1"
-        },
-        "equal_distribution": true,
-        "exact_tv": "0",
-        "supports_equal": true
+        "support_only_failure": {
+          "probability_threshold_separates_repair_A_B": true,
+          "repair_hitting_A": "1/2",
+          "repair_hitting_B": "1/4",
+          "support_A": [
+            "00",
+            "01"
+          ],
+          "support_B": [
+            "00",
+            "01"
+          ],
+          "support_only_separates_repair_A_B": false,
+          "threshold": "1/3"
+        }
       },
       "minimal_satisfying_witness": {
         "full_action2_A": "1",
@@ -2220,7 +2221,13 @@
             "01"
           ],
           "supports_equal": true,
-          "target2_support_reachable": true
+          "target2_support_reachable": true,
+          "target2_support_words_A": [
+            "1"
+          ],
+          "target2_support_words_B": [
+            "1"
+          ]
         },
         "full": {
           "A_word2_support": [
@@ -2230,7 +2237,14 @@
             "00"
           ],
           "supports_equal": false,
-          "target2_support_reachable": true
+          "target2_support_reachable": true,
+          "target2_support_words_A": [
+            "1",
+            "2"
+          ],
+          "target2_support_words_B": [
+            "1"
+          ]
         },
         "partial": {
           "A_word1_support": [
@@ -2239,7 +2253,9 @@
           "B_word1_support": [
             "0B"
           ],
-          "target2_support_reachable": false
+          "target2_support_reachable": false,
+          "target2_support_words_A": [],
+          "target2_support_words_B": []
         }
       }
     },
@@ -2307,30 +2323,50 @@
         }
       },
       "category": "stochastic_partial_control",
-      "criterion": "For finite rational stochastic kernels, Pr_reach(T)>=p under repair set R is decided by exact rational absorbing-chain linear system; support-only decides only p>0 reachability; p=1 also requires no reachable closed recurrent class avoiding T; probability-sensitive thresholds require exact weights.",
+      "criterion": "For finite rational stochastic kernels, Pr_reach(T)>=p under repair set R is decided by exact rational absorbing-chain linear system; support-only decides only p>0 reachability; p=1 also requires no reachable closed class avoiding T; probability-sensitive thresholds require exact weights.",
       "id": "stochastic_repair_attainability_criterion",
       "minimal_failing_witness": {
-        "A": "00:1/2 01:1/2",
-        "B": "00:3/4 01:1/4",
-        "hitting_threshold_example": {
-          "hitting_prob_A_one_step": "1/2",
-          "hitting_prob_B_one_step": "1/4",
-          "threshold": "1/3"
+        "need_one_step_repair": {
+          "partial": {
+            "A": {
+              "min_repairs": 1,
+              "reachable_single_step": true,
+              "target_words": [
+                "1",
+                "2"
+              ]
+            },
+            "B": {
+              "min_repairs": 1,
+              "reachable_single_step": true,
+              "target_words": [
+                "1"
+              ]
+            }
+          },
+          "repair": {
+            "A": {
+              "min_repairs": 0,
+              "reachable_single_step": true,
+              "target_words": [
+                "1"
+              ]
+            },
+            "B": {
+              "min_repairs": 0,
+              "reachable_single_step": true,
+              "target_words": [
+                "1"
+              ]
+            }
+          }
         },
-        "mode": "enabled_edge_repair",
-        "probability_sensitive": true,
-        "reason": "same support {00,01} but rational weights 1/2 vs1/4; support-only reachability cannot separate threshold1/3",
-        "support_A": [
-          "00",
-          "01"
-        ],
-        "support_B": [
-          "00",
-          "01"
-        ],
-        "supports_equal": true,
-        "tv": "1/4",
-        "word": "1"
+        "support_only_failure": {
+          "repair_hitting_A": "1/2",
+          "repair_hitting_B": "1/4",
+          "same_support_repair_A_B": true,
+          "support_only_separates_repair_A_B": false
+        }
       },
       "minimal_satisfying_witness": {
         "full_action2_A": "1",
@@ -2345,8 +2381,60 @@
         "threshold": "1/3"
       },
       "repair_shortest_path_certificates": {
+        "one_step_target_repair": {
+          "enabled_edge_repair": {
+            "A": {
+              "min_repairs": 0,
+              "reachable_single_step": true,
+              "target_words": [
+                "1"
+              ]
+            },
+            "B": {
+              "min_repairs": 0,
+              "reachable_single_step": true,
+              "target_words": [
+                "1"
+              ]
+            }
+          },
+          "full": {
+            "A": {
+              "min_repairs": 0,
+              "reachable_single_step": true,
+              "target_words": [
+                "1",
+                "2"
+              ]
+            },
+            "B": {
+              "min_repairs": 0,
+              "reachable_single_step": true,
+              "target_words": [
+                "1"
+              ]
+            }
+          },
+          "partial": {
+            "A": {
+              "min_repairs": 1,
+              "reachable_single_step": true,
+              "target_words": [
+                "1",
+                "2"
+              ]
+            },
+            "B": {
+              "min_repairs": 1,
+              "reachable_single_step": true,
+              "target_words": [
+                "1"
+              ]
+            }
+          }
+        },
         "partial_to_full": {
-          "min_repairs": 1,
+          "min_repairs": 2,
           "missing_actions": [
             [
               0,
@@ -2357,7 +2445,7 @@
               2
             ]
           ],
-          "path": "minimum1 action enable for positive support target reachability"
+          "path": "enable both missing state0 actions [1,2] to obtain full control policy (cost 2); single-action target reachability may require only one of them and is recorded in one_step_target_repair"
         },
         "partial_to_repair": {
           "min_repairs": 1,
@@ -2365,7 +2453,13 @@
             0,
             1
           ],
-          "path": "enable action1 at state0; word1 reaches target with prob1/2"
+          "missing_actions": [
+            [
+              0,
+              1
+            ]
+          ],
+          "path": "enable missing state0 action(s) to obtain repair policy; one-step target repair: {'A': {'reachable_single_step': True, 'min_repairs': 0, 'target_words': ['1']}, 'B': {'reachable_single_step': True, 'min_repairs': 0, 'target_words': ['1']}}"
         },
         "repair_to_full": {
           "min_repairs": 1,
@@ -2373,7 +2467,13 @@
             0,
             2
           ],
-          "path": "enable action2 at state0; word2 reaches target deterministically"
+          "missing_actions": [
+            [
+              0,
+              2
+            ]
+          ],
+          "path": "enable missing action2 at state0 to obtain full control"
         }
       },
       "scope": "general arbitrary rational stochastic repair N&S not Lean-formalized; finite gadget adjudicated by exact Fraction absorbing-chain linear system and Lean support/branch complement + rational clearing",
@@ -2390,7 +2490,13 @@
             "01"
           ],
           "supports_equal": true,
-          "target2_support_reachable": true
+          "target2_support_reachable": true,
+          "target2_support_words_A": [
+            "1"
+          ],
+          "target2_support_words_B": [
+            "1"
+          ]
         },
         "full": {
           "A_word2_support": [
@@ -2400,7 +2506,14 @@
             "00"
           ],
           "supports_equal": false,
-          "target2_support_reachable": true
+          "target2_support_reachable": true,
+          "target2_support_words_A": [
+            "1",
+            "2"
+          ],
+          "target2_support_words_B": [
+            "1"
+          ]
         },
         "partial": {
           "A_word1_support": [
@@ -2409,7 +2522,9 @@
           "B_word1_support": [
             "0B"
           ],
-          "target2_support_reachable": false
+          "target2_support_reachable": false,
+          "target2_support_words_A": [],
+          "target2_support_words_B": []
         }
       },
       "threshold_example": {
@@ -2436,6 +2551,15 @@
         "stage8_nondeterministic_subset_bound_witness"
       ],
       "minimal_failing_witness": {
+        "agreement_words_length_le_1": [
+          [],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
         "distinguishing_pair": {
           "codes": [
             101,
@@ -2443,8 +2567,10 @@
           ],
           "length": 2,
           "word": "11"
-        },
-        "equivalent_witness": {
+        }
+      },
+      "minimal_satisfying_witness": {
+        "equivalent_pair": {
           "closed_pair": [
             1,
             1
@@ -2458,37 +2584,6 @@
             2
           ]
         }
-      },
-      "minimal_satisfying_witness": {
-        "length": 2,
-        "machine_i": [
-          [
-            1,
-            1
-          ],
-          [
-            2,
-            1
-          ],
-          [
-            0,
-            1
-          ]
-        ],
-        "machine_j": [
-          [
-            1,
-            1
-          ],
-          [
-            2,
-            2
-          ],
-          [
-            0,
-            1
-          ]
-        ]
       },
       "nondeterministic_subset_study": {
         "criterion": "subset automaton pairs (S1,S2) with transition sets; product has \u22642^(n1+n2) states; equal iff no output difference reachable; shortest witness \u22642^(n1+n2)-1.",
@@ -2532,8 +2627,60 @@
         "trace_equivalent_pairs": 8154
       },
       "repair_shortest_path_certificates": {
+        "one_step_target_repair": {
+          "enabled_edge_repair": {
+            "A": {
+              "min_repairs": 0,
+              "reachable_single_step": true,
+              "target_words": [
+                "1"
+              ]
+            },
+            "B": {
+              "min_repairs": 0,
+              "reachable_single_step": true,
+              "target_words": [
+                "1"
+              ]
+            }
+          },
+          "full": {
+            "A": {
+              "min_repairs": 0,
+              "reachable_single_step": true,
+              "target_words": [
+                "1",
+                "2"
+              ]
+            },
+            "B": {
+              "min_repairs": 0,
+              "reachable_single_step": true,
+              "target_words": [
+                "1"
+              ]
+            }
+          },
+          "partial": {
+            "A": {
+              "min_repairs": 1,
+              "reachable_single_step": true,
+              "target_words": [
+                "1",
+                "2"
+              ]
+            },
+            "B": {
+              "min_repairs": 1,
+              "reachable_single_step": true,
+              "target_words": [
+                "1"
+              ]
+            }
+          }
+        },
         "partial_to_full": {
-          "min_repairs": 1,
+          "min_repairs": 2,
           "missing_actions": [
             [
               0,
@@ -2544,7 +2691,7 @@
               2
             ]
           ],
-          "path": "minimum1 action enable for positive support target reachability"
+          "path": "enable both missing state0 actions [1,2] to obtain full control policy (cost 2); single-action target reachability may require only one of them and is recorded in one_step_target_repair"
         },
         "partial_to_repair": {
           "min_repairs": 1,
@@ -2552,7 +2699,13 @@
             0,
             1
           ],
-          "path": "enable action1 at state0; word1 reaches target with prob1/2"
+          "missing_actions": [
+            [
+              0,
+              1
+            ]
+          ],
+          "path": "enable missing state0 action(s) to obtain repair policy; one-step target repair: {'A': {'reachable_single_step': True, 'min_repairs': 0, 'target_words': ['1']}, 'B': {'reachable_single_step': True, 'min_repairs': 0, 'target_words': ['1']}}"
         },
         "repair_to_full": {
           "min_repairs": 1,
@@ -2560,7 +2713,13 @@
             0,
             2
           ],
-          "path": "enable action2 at state0; word2 reaches target deterministically"
+          "missing_actions": [
+            [
+              0,
+              2
+            ]
+          ],
+          "path": "enable missing action2 at state0 to obtain full control"
         }
       },
       "scope": "general arbitrary-n subset-product bound theorem not Lean-formalized; Lean closed-invariant sound criterion + exhaustive 2-state 324-machine/52326-pair computation and concrete witnesses",
@@ -2577,7 +2736,13 @@
             "01"
           ],
           "supports_equal": true,
-          "target2_support_reachable": true
+          "target2_support_reachable": true,
+          "target2_support_words_A": [
+            "1"
+          ],
+          "target2_support_words_B": [
+            "1"
+          ]
         },
         "full": {
           "A_word2_support": [
@@ -2587,7 +2752,14 @@
             "00"
           ],
           "supports_equal": false,
-          "target2_support_reachable": true
+          "target2_support_reachable": true,
+          "target2_support_words_A": [
+            "1",
+            "2"
+          ],
+          "target2_support_words_B": [
+            "1"
+          ]
         },
         "partial": {
           "A_word1_support": [
@@ -2596,7 +2768,9 @@
           "B_word1_support": [
             "0B"
           ],
-          "target2_support_reachable": false
+          "target2_support_reachable": false,
+          "target2_support_words_A": [],
+          "target2_support_words_B": []
         }
       }
     },
@@ -3170,7 +3344,7 @@
       },
       "criteria": {
         "criterion": "Nondeterministic trace-set equivalence: subset automaton construction; bisimulation/product on subsets gives exact decidable equivalence and subset-product bound; repair attainability is support-only path existence and min unavailable-edge repairs = shortest 0/1 path cost, independent of probabilities.",
-        "stochastic_repair_criterion": "For finite rational stochastic kernels, Pr_reach(T)>=p under repair set R is decided by exact rational absorbing-chain linear system; support-only decides only p>0 reachability; p=1 also requires no reachable closed recurrent class avoiding T; probability-sensitive thresholds require exact weights."
+        "stochastic_repair_criterion": "For finite rational stochastic kernels, Pr_reach(T)>=p under repair set R is decided by exact rational absorbing-chain linear system; support-only decides only p>0 reachability; p=1 also requires no reachable closed class avoiding T; probability-sensitive thresholds require exact weights."
       },
       "exact_trace_distributions": {
         "enabled_edge_repair": {
@@ -3579,8 +3753,60 @@
         }
       },
       "repair_shortest_path_certificates": {
+        "one_step_target_repair": {
+          "enabled_edge_repair": {
+            "A": {
+              "min_repairs": 0,
+              "reachable_single_step": true,
+              "target_words": [
+                "1"
+              ]
+            },
+            "B": {
+              "min_repairs": 0,
+              "reachable_single_step": true,
+              "target_words": [
+                "1"
+              ]
+            }
+          },
+          "full": {
+            "A": {
+              "min_repairs": 0,
+              "reachable_single_step": true,
+              "target_words": [
+                "1",
+                "2"
+              ]
+            },
+            "B": {
+              "min_repairs": 0,
+              "reachable_single_step": true,
+              "target_words": [
+                "1"
+              ]
+            }
+          },
+          "partial": {
+            "A": {
+              "min_repairs": 1,
+              "reachable_single_step": true,
+              "target_words": [
+                "1",
+                "2"
+              ]
+            },
+            "B": {
+              "min_repairs": 1,
+              "reachable_single_step": true,
+              "target_words": [
+                "1"
+              ]
+            }
+          }
+        },
         "partial_to_full": {
-          "min_repairs": 1,
+          "min_repairs": 2,
           "missing_actions": [
             [
               0,
@@ -3591,7 +3817,7 @@
               2
             ]
           ],
-          "path": "minimum1 action enable for positive support target reachability"
+          "path": "enable both missing state0 actions [1,2] to obtain full control policy (cost 2); single-action target reachability may require only one of them and is recorded in one_step_target_repair"
         },
         "partial_to_repair": {
           "min_repairs": 1,
@@ -3599,7 +3825,13 @@
             0,
             1
           ],
-          "path": "enable action1 at state0; word1 reaches target with prob1/2"
+          "missing_actions": [
+            [
+              0,
+              1
+            ]
+          ],
+          "path": "enable missing state0 action(s) to obtain repair policy; one-step target repair: {'A': {'reachable_single_step': True, 'min_repairs': 0, 'target_words': ['1']}, 'B': {'reachable_single_step': True, 'min_repairs': 0, 'target_words': ['1']}}"
         },
         "repair_to_full": {
           "min_repairs": 1,
@@ -3607,7 +3839,13 @@
             0,
             2
           ],
-          "path": "enable action2 at state0; word2 reaches target deterministically"
+          "missing_actions": [
+            [
+              0,
+              2
+            ]
+          ],
+          "path": "enable missing action2 at state0 to obtain full control"
         }
       },
       "repair_threshold_certificate": {
@@ -3634,7 +3872,13 @@
             "01"
           ],
           "supports_equal": true,
-          "target2_support_reachable": true
+          "target2_support_reachable": true,
+          "target2_support_words_A": [
+            "1"
+          ],
+          "target2_support_words_B": [
+            "1"
+          ]
         },
         "full": {
           "A_word2_support": [
@@ -3644,7 +3888,14 @@
             "00"
           ],
           "supports_equal": false,
-          "target2_support_reachable": true
+          "target2_support_reachable": true,
+          "target2_support_words_A": [
+            "1",
+            "2"
+          ],
+          "target2_support_words_B": [
+            "1"
+          ]
         },
         "partial": {
           "A_word1_support": [
@@ -3653,12 +3904,14 @@
           "B_word1_support": [
             "0B"
           ],
-          "target2_support_reachable": false
+          "target2_support_reachable": false,
+          "target2_support_words_A": [],
+          "target2_support_words_B": []
         }
       },
       "support_only_vs_probability_sensitive": {
-        "A": "00:1/2 01:1/2",
-        "B": "00:3/4 01:1/4",
+        "A": "00:1/2.01:1/2",
+        "B": "00:3/4.01:1/4",
         "hitting_threshold_example": {
           "hitting_prob_A_one_step": "1/2",
           "hitting_prob_B_one_step": "1/4",
@@ -3666,7 +3919,7 @@
         },
         "mode": "enabled_edge_repair",
         "probability_sensitive": true,
-        "reason": "same support {00,01} but rational weights 1/2 vs1/4; support-only reachability cannot separate threshold1/3",
+        "reason": "same support ['00', '01'] but exact probabilities differ; support-only reachability cannot separate threshold 1/3",
         "support_A": [
           "00",
           "01"
@@ -5946,7 +6199,8 @@
       "stage8_bellman_general_optimality",
       "stage8_nondeterministic_subset_equal_all_words",
       "stage8_nondeterministic_subset_product_bound_witness",
-      "stage8_repair_availability_witness"
+      "stage8_repair_availability_witness",
+      "evalPol8_lower_bound"
     ],
     "non_candidate_family_errors": [
       "1/4",
@@ -6128,8 +6382,60 @@
     },
     "stochastic_partial_word1_equal": true,
     "stochastic_repair_shortest_path_certificates": {
+      "one_step_target_repair": {
+        "enabled_edge_repair": {
+          "A": {
+            "min_repairs": 0,
+            "reachable_single_step": true,
+            "target_words": [
+              "1"
+            ]
+          },
+          "B": {
+            "min_repairs": 0,
+            "reachable_single_step": true,
+            "target_words": [
+              "1"
+            ]
+          }
+        },
+        "full": {
+          "A": {
+            "min_repairs": 0,
+            "reachable_single_step": true,
+            "target_words": [
+              "1",
+              "2"
+            ]
+          },
+          "B": {
+            "min_repairs": 0,
+            "reachable_single_step": true,
+            "target_words": [
+              "1"
+            ]
+          }
+        },
+        "partial": {
+          "A": {
+            "min_repairs": 1,
+            "reachable_single_step": true,
+            "target_words": [
+              "1",
+              "2"
+            ]
+          },
+          "B": {
+            "min_repairs": 1,
+            "reachable_single_step": true,
+            "target_words": [
+              "1"
+            ]
+          }
+        }
+      },
       "partial_to_full": {
-        "min_repairs": 1,
+        "min_repairs": 2,
         "missing_actions": [
           [
             0,
@@ -6140,7 +6446,7 @@
             2
           ]
         ],
-        "path": "minimum1 action enable for positive support target reachability"
+        "path": "enable both missing state0 actions [1,2] to obtain full control policy (cost 2); single-action target reachability may require only one of them and is recorded in one_step_target_repair"
       },
       "partial_to_repair": {
         "min_repairs": 1,
@@ -6148,7 +6454,13 @@
           0,
           1
         ],
-        "path": "enable action1 at state0; word1 reaches target with prob1/2"
+        "missing_actions": [
+          [
+            0,
+            1
+          ]
+        ],
+        "path": "enable missing state0 action(s) to obtain repair policy; one-step target repair: {'A': {'reachable_single_step': True, 'min_repairs': 0, 'target_words': ['1']}, 'B': {'reachable_single_step': True, 'min_repairs': 0, 'target_words': ['1']}}"
       },
       "repair_to_full": {
         "min_repairs": 1,
@@ -6156,7 +6468,13 @@
           0,
           2
         ],
-        "path": "enable action2 at state0; word2 reaches target deterministically"
+        "missing_actions": [
+          [
+            0,
+            2
+          ]
+        ],
+        "path": "enable missing action2 at state0 to obtain full control"
       }
     },
     "stochastic_repair_threshold": {
@@ -6483,7 +6801,7 @@
         ]
       },
       "stochastic_gadget_modes.svg": {
-        "bytes": 2799,
+        "bytes": 3656,
         "metadata": {
           "absorbing_linear_system_certificates": {
             "full_action2_A": {
@@ -6557,8 +6875,60 @@
             "trace_equivalent_pairs": 8154
           },
           "repair_shortest_path_certificates": {
+            "one_step_target_repair": {
+              "enabled_edge_repair": {
+                "A": {
+                  "min_repairs": 0,
+                  "reachable_single_step": true,
+                  "target_words": [
+                    "1"
+                  ]
+                },
+                "B": {
+                  "min_repairs": 0,
+                  "reachable_single_step": true,
+                  "target_words": [
+                    "1"
+                  ]
+                }
+              },
+              "full": {
+                "A": {
+                  "min_repairs": 0,
+                  "reachable_single_step": true,
+                  "target_words": [
+                    "1",
+                    "2"
+                  ]
+                },
+                "B": {
+                  "min_repairs": 0,
+                  "reachable_single_step": true,
+                  "target_words": [
+                    "1"
+                  ]
+                }
+              },
+              "partial": {
+                "A": {
+                  "min_repairs": 1,
+                  "reachable_single_step": true,
+                  "target_words": [
+                    "1",
+                    "2"
+                  ]
+                },
+                "B": {
+                  "min_repairs": 1,
+                  "reachable_single_step": true,
+                  "target_words": [
+                    "1"
+                  ]
+                }
+              }
+            },
             "partial_to_full": {
-              "min_repairs": 1,
+              "min_repairs": 2,
               "missing_actions": [
                 [
                   0,
@@ -6569,7 +6939,7 @@
                   2
                 ]
               ],
-              "path": "minimum1 action enable for positive support target reachability"
+              "path": "enable both missing state0 actions [1,2] to obtain full control policy (cost 2); single-action target reachability may require only one of them and is recorded in one_step_target_repair"
             },
             "partial_to_repair": {
               "min_repairs": 1,
@@ -6577,7 +6947,13 @@
                 0,
                 1
               ],
-              "path": "enable action1 at state0; word1 reaches target with prob1/2"
+              "missing_actions": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "path": "enable missing state0 action(s) to obtain repair policy; one-step target repair: {'A': {'reachable_single_step': True, 'min_repairs': 0, 'target_words': ['1']}, 'B': {'reachable_single_step': True, 'min_repairs': 0, 'target_words': ['1']}}"
             },
             "repair_to_full": {
               "min_repairs": 1,
@@ -6585,7 +6961,13 @@
                 0,
                 2
               ],
-              "path": "enable action2 at state0; word2 reaches target deterministically"
+              "missing_actions": [
+                [
+                  0,
+                  2
+                ]
+              ],
+              "path": "enable missing action2 at state0 to obtain full control"
             }
           },
           "stage": 8,
@@ -6608,7 +6990,7 @@
           "stochastic_repair_word1_supports_equal": true,
           "stochastic_repair_word1_tv": "1/4"
         },
-        "sha256": "7a3ed0cce2fe20304a9cafeff876bb62493d1710d03967ef086c841d605f9268",
+        "sha256": "c4e854c75a2ca48bb1680404a08fe79eb03c2d6b331906f0d4bcb18dbbb7f7b8",
         "viewBox": [
           950,
           600

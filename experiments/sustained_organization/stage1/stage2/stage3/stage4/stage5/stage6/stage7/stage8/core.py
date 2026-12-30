@@ -71,11 +71,11 @@ def build_conditions(r):
     hd=sg['general_horizon_dp']; ls=sg['loss_weight_sweep']
     add({'id':'general_bellman_horizon_loss_theorem','category':'strategy_general','status':'theorem',
       'scope':'finite rational likelihood-state Bellman DP; horizons0..5 final-blind2 and0..3 full56, channels final/full-trace, patterns all/parity; 5 loss-weight pairs',
-      'statement':'For arbitrary finite horizon, finite action/query/outcome lists, arbitrary terminal stop costs and integer-scaled scalar losses with branch-weight denominator D, Lean proves the scaled Bellman equation and membership/attainment minimum principle (stage8_bellman_general_optimality). For the Stage-7 machines, exact rational Bellman recursion over posterior likelihood states gives exact optimal (queries,error,abstention) triples and policy value equality on horizons0..5 final-blind2 and0..3 full56, all channels/patterns, and five loss pairs.',
-      'horizon_dp_keys':sorted(hd.keys()),'loss_sweep':ls,'lean_theorems':['stage8_bellman_general_optimality'],
+      'statement':'For arbitrary finite horizon, finite action/query/outcome lists, arbitrary terminal stop costs and integer-scaled scalar losses with branch-weight denominator D, Lean proves the scaled Bellman equation and option-minimum principle (stage8_bellman_general_optimality) and policy lower bound evalPol8_lower_bound: every valid finite policy choice tree has scaled cost at least BellmanV8. For the Stage-7 machines, exact rational Bellman recursion over posterior likelihood states gives exact optimal (queries,error,abstention) triples and policy value equality on horizons0..5 final-blind2 and0..3 full56, all channels/patterns, and five loss pairs.',
+      'horizon_dp_keys':sorted(hd.keys()),'loss_sweep':ls,'lean_theorems':['stage8_bellman_general_optimality','evalPol8_lower_bound'],
       'lean_scope':'arbitrary horizon H, Nat state indices, finite action lists with query cost and weighted branch next-state lists, terminal stopCost function, denominator D; exact rational instance is numerator over D^H',
       'minimal_satisfying_witness':hd['final_blind2_full_trace_all']['rows'][1],
-      'minimal_failing_witness':hd['final_blind2_final_output_all']['rows'][1]})
+      'minimal_failing_witness':{'scope':'final_blind2_full_trace_all horizon1 loss(10,5)','suboptimal_policy':{'action':'abstain','expected_queries':0,'error_probability':0,'abstention_probability':1,'scalar_cost':'5'},'bellman_optimal_scalar':'7/2','reason':'immediate abstention is a valid policy with scalar cost 5 > Bellman optimum 7/2, so it is excluded by the minimum principle'}})
     add({'id':'non_candidate_infinite_query_obstruction','category':'strategy_general','status':'counterexample',
       'scope':'n=12 v0/v1 pair all control full-trace BSC; prefix100 + cycle00111 repeated odd t=1..11 (word lengths 8..58)',
       'statement':'Candidate-set-free noisy optimization can have no finite-string minimizer: words w_t=100(00111)^t have trace Hamming distance t but query cost1; exact Bayes error strictly decreases positively from1/4 to35995/1048576; infimum0 is not attained by any finite word. Lean derives machine traces/Hamming=1,3,5 from the raw n12 delta/output and computes the binomial error formula chain from the same machine definitions.',
@@ -84,7 +84,8 @@ def build_conditions(r):
     add({'id':'loss_weight_sweep_verification','category':'strategy_general','status':'theorem',
       'scope':'final-blind2, horizon2, all pattern, loss weights (10,5),(5,10),(20,2),(1,1),(50,1)',
       'statement':'Exact rational Bellman optimum varies correctly with scalar loss weights across 10 channel/weight cases (all policies verified equal DP); final-output remains uninformative scalar min(5, loss_error/2+loss_abstain) while full-trace improves where error weight dominates or matches abstention.',
-      'sweep':ls,'minimal_satisfying_witness':ls[1],'minimal_failing_witness':ls[0]})
+      'sweep':ls,'minimal_satisfying_witness':ls[1],
+      'minimal_failing_witness':{'scope':'final_blind2_full_trace_all horizon2 loss(10,5)','suboptimal_policy':{'action':'abstain','scalar_cost':'5'},'bellman_optimal_scalar':'7/2','reason':'suboptimal abstention exceeds DP optimum on the dominating-error-weight sweep case'}})
     st=sc['support_only_vs_probability_sensitive']; pd=sc['policy_dependent_behavior']
     add({'id':'stochastic_control_gadget_modes','category':'stochastic_partial_control','status':'counterexample',
       'scope':'explicit rational 3-state A/B stochastic machines, policies partial/enabled_edge_repair/full, words 0,1,2',
@@ -97,21 +98,23 @@ def build_conditions(r):
       'statement':'Support-only repair reachability cannot decide probability threshold p=1/3: repair A/B both reach target2 in support but one-step hitting probs 1/2 vs1/4; threshold separates A/B while partial both0 and full action2 separates support A1/B0; exact rational policy-dependent behavior.',
       'hitting_probabilities':sc['hitting_probabilities'],'repair_threshold_certificate':rep,'support_and_attainability':sc['support_and_repair_attainability'],
       'absorbing_linear_system_certificates':abs_cert,
-      'minimal_satisfying_witness':rep,'minimal_failing_witness':cert['partial']['1']})
+      'minimal_satisfying_witness':rep,
+      'minimal_failing_witness':{'support_only_failure':{'support_A':st['support_A'],'support_B':st['support_B'],'repair_hitting_A':rep['repair_A'],'repair_hitting_B':rep['repair_B'],'threshold':rep['threshold'],'support_only_separates_repair_A_B':rep['support_only_separates_repair_A_B'],'probability_threshold_separates_repair_A_B':rep['probability_threshold_separates_repair_A_B']}}})
     add({'id':'stochastic_repair_attainability_criterion','category':'stochastic_partial_control','status':'open',
       'scope':'general arbitrary rational stochastic repair N&S not Lean-formalized; finite gadget adjudicated by exact Fraction absorbing-chain linear system and Lean support/branch complement + rational clearing',
       'statement':'Finite rational Markov kernels under availability/repair are exactly adjudicated on the gadget by rational absorbing-chain linear equations (Gaussian elimination over Fraction): repair action1 target state2 hitting probs A=1/2, B=1/4; full action2 A=1, B=0; partial action0 A=B=0. Support-only decides only p>0 reachability; general p threshold/probability-sensitive repair criterion for arbitrary rational kernels remains open as a unified parametric theorem, with Lean scoped hitW+missW=L^n complement and rational clearing certificates.',
       'criterion':sc['criteria']['stochastic_repair_criterion'],'support_example':sc['support_and_repair_attainability'],'threshold_example':rep,
       'absorbing_linear_system_certificates':abs_cert,'repair_shortest_path_certificates':repair_cert,
-      'minimal_satisfying_witness':rep,'minimal_failing_witness':st})
+      'minimal_satisfying_witness':rep,
+      'minimal_failing_witness':{'support_only_failure':{'same_support_repair_A_B':st['supports_equal'],'repair_hitting_A':rep['repair_A'],'repair_hitting_B':rep['repair_B'],'support_only_separates_repair_A_B':rep['support_only_separates_repair_A_B']},'need_one_step_repair':{'partial':repair_cert['one_step_target_repair']['partial'],'repair':repair_cert['one_step_target_repair']['enabled_edge_repair']}}})
     add({'id':'nondeterministic_partial_control_product_bound_criterion','category':'stochastic_partial_control','status':'open',
       'scope':'general arbitrary-n subset-product bound theorem not Lean-formalized; Lean closed-invariant sound criterion + exhaustive 2-state 324-machine/52326-pair computation and concrete witnesses',
       'statement':'Any finite invariant set L of subset-machine pairs closed under actions and output-equal implies trace equivalence for all words (Lean stage8_closed_invariant_equivalence_sound; concrete 85/out0 vs85/out2 pair proved equivalent, codes101/out2 vs165/out2 distinguished at shortest length2). Exhaustive 2-state study: 324 machines, 52326 pairs, 8154 equivalent, 44172 distinguishable, max shortest distinguishing length2, subset-product bound16. General arbitrary-n product-bound proof and general 0/1 repair theorem remain open; stochastic gadget supports partial vs full support distinction.',
       'criterion':sc['criteria']['criterion'],'nondeterministic_subset_study':nd_study,'support_gadget':sc['support_and_repair_attainability'],
       'repair_shortest_path_certificates':repair_cert,
       'lean_theorems':['stage8_closed_invariant_equivalence_sound','stage8_nondeterministic_subset_equal_all_words','stage8_nondeterministic_subset_product_bound_witness','stage8_nondeterministic_subset_bound_witness'],
-      'minimal_satisfying_witness':nd_study.get('max_witness'),
-      'minimal_failing_witness':{'equivalent_witness':{'codes':[85,85],'output_codes':[0,2],'closed_pair':[1,1]} if True else None,'distinguishing_pair':{'codes':[101,165],'word':'11','length':2}}})
+      'minimal_satisfying_witness':{'equivalent_pair':{'codes':[85,85],'output_codes':[0,2],'closed_pair':[1,1]}},
+      'minimal_failing_witness':{'distinguishing_pair':{'codes':[101,165],'word':'11','length':2},'agreement_words_length_le_1':[[],[0],[1]]}})
     add({'id':'stochastic_control_policy_dependence','category':'stochastic_partial_control','status':'theorem',
       'scope':'exact availability policy map of stochastic gadget',
       'statement':'Exact rational trace distributions depend on availability policy: policy partial gives blocked identical distribution; policy enabled_edge_repair enables action1 giving probability-sensitive TV1/4; full additionally enables action2 giving support-disjoint TV1. Thus support-only, probability-sensitive and policy-dependent behaviors are separated.',
@@ -196,7 +199,7 @@ def build_results():
         'stage8_stochastic_gadget_probability_and_support','stage8_nondeterministic_subset_bound_witness',
         'stage8_closed_invariant_equivalence_sound','stage8_bellman_general_optimality',
         'stage8_nondeterministic_subset_equal_all_words','stage8_nondeterministic_subset_product_bound_witness',
-        'stage8_repair_availability_witness'],
+        'stage8_repair_availability_witness','evalPol8_lower_bound'],
       'raw_sha256':R['raw_sha256']}
     return {'baseline':BASELINE,'stage':8,'ok':True,'lab':'sustained_organization_stage8',
       'scope':'Stage-8 open frontiers: fixed-library async relation parametric complete-topology flip characterization, k4 ring/complete separator, infinite family obstruction and exact k2/k3/k4 counts; arbitrary positive rational hitting normalization with exact row-sum product scaling certificates and Lean theorem; general exact-rational Bellman horizon/loss DP, exact policy certificates and infinite repeating-query nonattainment obstruction; stochastic/nondeterministic partial-control criteria and exact rational gadget distinguishing partial/enabled-edge-repair/full control; no physics/agency claims',

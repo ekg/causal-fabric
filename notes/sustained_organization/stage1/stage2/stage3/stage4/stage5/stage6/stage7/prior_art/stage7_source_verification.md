@@ -1,0 +1,3 @@
+# Stage 7 Prior-Art / Source Discipline
+
+No new external priority claims are made. Stage 7 is an internal mathematical/computational resolution of Stage-6 open frontiers using preserved Stage-1–6 internal artifacts and standard finite-state/graph/hypercube/absorbing-chain facts; inherited Stage-1 source ledger (26 verified external URLs/DOIs plus 3 internal/meta entries and explicit theorem-label debt) remains the source basis. No external source was added or reclassified, and all claims are scoped to declared finite models, explicit parametric Lean theorems, exact rational computations, or clearly marked open questions.

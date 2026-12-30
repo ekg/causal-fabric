@@ -9,6 +9,7 @@ def test_symbolic_stochastic_nondet_contract():
     assert s['condition_count']==10 and s['condition_status_counts']=={'counterexample':3,'open':1,'theorem':6}
     assert s['world_count']==42 and s['world_sizes']==[3,4,5,6] and s['all_formula_matches'] is True and s['formula_check_count']==42
     assert s['dead_shortcut_gaps']==[1,2,3,4]
+    assert s['parameter_variant_count']==7 and s['all_n_and_s_conditions_match'] is True and s['public_observation_schema'] is True
     assert wa['dead_shortcut_chain_n4']['all_equal'] is False and wa['copy_chain_full_n4']['all_equal'] is True and wa['guarded_slice_chain_n4']['all_equal'] is False
     # dead shortcut n5 pair witness
     m=[x for x in wa['dead_shortcut_chain_n5']['mismatch_pairs'] if x['pair']==[0,4]][0]
@@ -50,12 +51,17 @@ def test_raw_tamper_lean_visual_contract(tmp_path,monkeypatch):
 def test_claims_and_preservation_contract():
     import csv
     rows=list(csv.DictReader(open(ROOT/'notes/necessary_causal_geometry/stage3/claims.tsv'),delimiter='\t'))
-    assert len(rows)==12 and [r['id'] for r in rows]==[f'NRG3-{i:02d}' for i in range(1,13)]
+    assert len(rows)==10 and [r['id'] for r in rows]==[f'NRG3-{i:02d}' for i in range(1,11)]
     for col in ['condition_id','minimal_satisfying_witness','minimal_failing_witness','witness_minimality','status','claim']:
         assert col in rows[0]
-    assert all(r[col] for r in rows for col in ['minimal_satisfying_witness','minimal_failing_witness','witness_minimality'])
+    res=json.loads((Path(__file__).resolve().parent/'data/results.json').read_text()); cmap={c['id']:c for c in res['conditions']}
+    for r in rows:
+        c=cmap[r['condition_id']]
+        assert json.loads(r['minimal_satisfying_witness'])==c['minimal_satisfying_witness']
+        assert json.loads(r['minimal_failing_witness'])==c['minimal_failing_witness']
+        assert r['status']==c['status'] and r['witness_minimality']
     # frozen Stage1/2 manifests and root claims bytes preserved
     for p in ['experiments/necessary_causal_geometry/stage1/manifest.json','experiments/necessary_causal_geometry/stage2/manifest.json','claims.tsv']:
         assert subprocess.run(['git','show','89ac7ec5:'+p],cwd=str(ROOT),capture_output=True).stdout==(ROOT/p).read_bytes()
     liv=(ROOT/'manuscript_necessary_causal_geometry.md').read_text()+(ROOT/'NECESSARY_CAUSAL_GEOMETRY_PROGRAM.md').read_text()
-    assert 'Stage-3' in liv and '205' in liv
+    assert 'Stage-3' in liv and '211' in liv

@@ -1,11 +1,9 @@
 # Stage 3 Assumptions and Scope
 
-Baseline Stage-2 approval `89ac7ec5`; additive lane `experiments/necessary_causal_geometry/stage3/`, notes mirror `notes/necessary_causal_geometry/stage3/`; Stage-1 and Stage-2 frozen artifacts/root claims/prior manifests preserved byte-identically; only living synthesis/program docs updated.
+Baseline `89ac7ec5`; additive lane `experiments/necessary_causal_geometry/stage3/`, notes mirror `notes/necessary_causal_geometry/stage3/`; Stage-1/2 frozen artifacts/root claims/manifests preserved byte-identically; only living docs updated.
 
-- All-n symbolic families: n arbitrary >=2/3/4, local dependency structure, supplied edges, intervention/read access, gate state slice, noise/damage/repair traits, centralized/broadcast/static controls. Closed-form distance formulas verified exact BFS n=3..6; all-n proof arguments in report.
-- Distances: operational minimal event-word BFS over accessible endpoints and declared base slice; dependency essential truth-table graph; supplied graph; None means inaccessible/no path.
-- Birth-death stochastic family BD_m(r,q): m>=1, r>0, q>=0, r+q<=1; exact rational linear solve and closed-form ratio formula; q=0/r=0/r=q boundaries handled.
-- Nondeterministic repair family: finite graph chain m=1..6, damage/repair enabled or cutoff variants; guaranteed eventual repair criterion target reachable, no non-target cycle, no non-target dead-end; exact graph witness.
-- Continuous blinded class BD_m(r,q): infinitely many continuous parameters (m declared per case; r,q continuous); observer version space represented as exact ratio rho and continuum q interval; commit class/observer hash before heldout families generated; heldout families have different transition support; exact delta-ratio invariant failure detects out-of-class; never confident on behaviorally out-of-class cases without detection/certificate.
-- Stage3 Lean: arbitrary finite site type S, minimal Nat.find opDist, arbitrary Query observer equivalence, arbitrary Equiv.Perm role automorphisms; general all-n lower bound, quantitative gap, general unbounded-class separation; standard axioms only; no forbidden tokens.
-- No physical curvature/quantum-gravity/agency/priority claims; prior-art debt carried from Stage1/2.
+- Parameterized generator `symbolic_world(n,family,supplied_edges,intervention_sites,read_sites,base_state_filter,noise_mask,damage_mask,repair_mask,repair_policy,control,gate_site)` arbitrary n; 11 base families + damage_repair_chain; noise/damage/repair fixed-mask events; 7 explicit parameter variants n=5..7.
+- N&S theorem scoped to declared generator class: supplied_eq_dep & access_ok & activation_ok & extra_events_safe iff all-pair distance equality; verified 42 base +7 variants. General all-world necessity open.
+- Birth-death BD_m(r,q): exact rational closed-form/formula verification 12 models; nondet chain criterion 18 models.
+- Continuous blinded class BD_m(r,q): public m,h1,support_edges only; version spaces continuum q interval; full_hitting_vector includes non-public h2 derived; out-of-class supported by exact BD support graph violation; heldout families direct-jump/direct-repair behaviorally distinct; zero confident wrong/undetected.
+- Lean Stage3 arbitrary S/Query/Equiv.Perm; 5 theorems standard axioms; no forbidden tokens. No physical curvature/quantum-gravity/agency claims.

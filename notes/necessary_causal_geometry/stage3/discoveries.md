@@ -1,19 +1,18 @@
 # Stage 3 Discoveries — Necessary Causal Geometry
 
 ## Findings
-- All-n formulas for 11 families verified on 42 worlds n=3..6: chain v-u, cycle forward distance, dead-shortcut linear gap n-2, hidden-edge None vs n-1-u, restricted-access None, guarded-slice blocking, star 0/1/2, static/noisy/broadcast.
-- Birth-death general closed form h_i via rho=r/q verified against 12 exact Fraction linear solves; trap iff q>0, strict bounds iff r>0,q>0, monotonicity.
-- Nondeterministic repair criterion target-reachable + no non-target cycle + no non-target dead-end; 18 models 6 repair-only guaranteed.
-- Continuous hypothesis class BD_m(r,q) committed before heldout generation; in-class continuum q intervals; 4/16 hitting-vector predictions correct/12 abstain/0 wrong; heldout direct-jump/nonrenewal detected 2/2 by exact ratio-invariant failure,8/8 abstain,0 confident wrong; bd_case0/1 nonidentifiability certificate.
-- Lean Stage3 5 general theorems (Nat.find opDist lower bound, quantitative gap, no-dep-path impossibility, unbounded-class nonrecoverability, Equiv.Perm role invariance) rc0 standard axioms.
-- Verifier 205 tamper probes; pytest5; prior Stage1/2 bytes preserved; checker root/tmp.
+- Parameterized all-n generator with explicit edges/access/filters/noise/damage/repair/control params and damage_repair_chain; 42 base worlds n=3..6 exact formula matches + 7 parameter variants n=5..7.
+- N&S distance coincidence theorem for declared generator class exact on 49 records; dead-shortcut gap n-2 witness [1..n-1]; guarded gate=0 blocking; hidden-edge/restricted-access; failure condition witnesses actual computed.
+- Birth-death closed form h_i via rho=r/q verified 12 exact Fraction solves; nondet guaranteed-repair criterion 18 models 6 repair-only guaranteed.
+- Continuous BD_m(r,q) class committed before heldout; public only m,h1,support_edges; non-public full hitting vector (h2) inferred 4/4 correct,12 abstentions,0 wrong; heldout direct-jump/direct-repair support violations detected2/2,8 abstain,0 confident wrong; bd_case0/1 nonidentifiability cert.
+- Lean Stage3 5 general theorems; verifier 211 tamper probes (includes errata category), no writes; pytest5; prior Stage1/2 preserved.
 
 ## Surprises
-- Guarded truth-table dependency can be entirely blocked by a declared gate=0 slice for all n>=4 while dependency graph retains edges.
-- Continuous BD_m hypothesis class yields exact continuum version spaces and exact algebraic out-of-class detection via constant delta ratio; no confident error on heldout families.
-- Quantitative gap theorem no dep path < k => opDist d>=k captures dead-shortcut n-2 gap uniformly all n.
+- Adding support_edges to public observation makes out-of-class detection exact via forbidden transposition while retaining continuum q-interval ambiguity and non-public h2 inference.
+- N&S coincidence decomposes cleanly into supplied=dependency, access coverage, filter nonblocking, and extra-event dependency safety; damage/noise/repair trace D,R restores initial for all n.
+- Guarded gate=0 slice blocks all off-diagonal operational propagation while essential dependency edges remain.
 
 ## Open questions
-- General all-parameter necessary geometry beyond symbolic families/continuous BD_m/nondet chains.
-- General arbitrary unbounded hypothesis class calibration beyond exact rational invariant families.
-- General physical/quantum/gravity lifts require explicit extra axioms; none claimed.
+- General all-parameter necessary geometry beyond parameterized families and continuous BD_m.
+- Arbitrary unbounded hypothesis-class calibration beyond exact support/ratio invariants.
+- Physical/quantum/gravity lifts require explicit extra axioms; none claimed.

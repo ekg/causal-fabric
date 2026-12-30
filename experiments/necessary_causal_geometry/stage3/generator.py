@@ -1,4 +1,5 @@
 import hashlib,json
+from fractions import Fraction
 from pathlib import Path
 from . import families
 def _sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -15,6 +16,32 @@ def _bd_h(m,r,q):
         S=geom(0,m)
         for i in range(1,m+1): full.append(geom(i,m)/S)
     return full,rho
+def _support_bd(m,r,q):
+    from fractions import Fraction
+    dead=m+1; st=1-r-q; edges={(0,0),(dead,dead)}
+    for i in range(1,m+1):
+        if r>0: edges.add((i,i-1))
+        if q>0: edges.add((i,i+1 if i<m else dead))
+        if st>0: edges.add((i,i))
+    return sorted([list(e) for e in edges])
+def _support_rows(m,rows):
+    dead=m+1; edges={(0,0),(dead,dead)}
+    for s,row in rows.items():
+        si=int(s)
+        for t,w in row.items():
+            if Fraction(w)>0: edges.add((si,dead if t=='d' else int(t)))
+    return sorted([list(e) for e in edges])
+def _heldout_truth(m,rows):
+    dead=m+1; N=m+2; P=[[Fraction(0)]*N for _ in range(N)]
+    for s,row in rows.items():
+        si=int(s)
+        for t,w in row.items(): P[si][dead if t=='d' else int(t)]+=Fraction(w)
+    hmap=_general_hitting(rows,N,[0],dead)
+    full=[str(hmap[i]) for i in range(N)]
+    repair1=str(P[1][0])
+    damage1=str(sum(P[1][j] for j in range(N) if j not in (0,1)))
+    hit2=P[1][0]+sum(P[1][j]*P[j][0] for j in range(N) if j!=0)
+    return {'full_hitting_vector':full,'repair_prob_from_state1':repair1,'damage_prob_from_state1':damage1,'hit_within_2_from_state1':str(hit2)}
 def _frame_to_fracs(n,start,end,rep,dam,dead_idx):
     # returns rows dict state -> {target/dead/...: Fraction} for general BD or out-of-class rows strings
     pass
@@ -57,29 +84,19 @@ def generate_after_commitment(public_dir,private_dir,raw,commit_path,log_path):
     public_dir=Path(public_dir); private_dir=Path(private_dir); private_dir.mkdir(parents=True,exist_ok=True)
     cls=json.loads((public_dir/'class_commit.json').read_text()); commit=json.loads(Path(commit_path).read_text())
     if commit['class_commit_sha256']!=_canon(cls): raise RuntimeError('class commitment mismatch')
-    log=json.loads(Path(log_path).read_text())
-    public_cases={}; hidden={}
-    # in-class BD cases: public obs m + h vector; heldout truth scale-dependent + hitting vector
-    queries=raw['bd_heldout_queries']
+    log=json.loads(Path(log_path).read_text()); public_cases={}; hidden={}
     for case in raw['bd_in_class_cases']:
         cid=case['id']; m=case['m']; r=Fraction(case['r']); q=Fraction(case['q']); h,rho=_bd_h(m,r,q)
-        public_cases[cid]={'observation':{'m':m,'h':[str(x) for x in h]}}
-        truth={'hitting_probability_vector':[str(x) for x in [Fraction(1)]+h+[Fraction(0)]],
-          'repair_prob_from_state1':str(r),'damage_prob_from_state1':str(q),
-          'hit_within_2_from_state1':str(r*(1+(1-r-q)))}
-        hidden[cid]={'kind':'in_class','m':m,'r':str(r),'q':str(q),'heldout_truth':truth,'heldout_family':False}
-    # heldout out-of-class families (different transition supports)
+        public_cases[cid]={'observation':{'m':m,'h1':str(h[0]),'support_edges':_support_bd(m,r,q)}}
+        truth={'full_hitting_vector':[str(x) for x in [Fraction(1)]+h+[Fraction(0)]],
+          'repair_prob_from_state1':str(r),'damage_prob_from_state1':str(q),'hit_within_2_from_state1':str(r*(1+(1-r-q)))}
+        hidden[cid]={'kind':'in_class','m':m,'r':str(r),'q':str(q),'heldout_truth':truth,'heldout_family':False,'h1':str(h[0])}
     for fam in raw['bd_heldout_families']:
-        cid=fam['id']; m=fam['m']; N=m+2; dead=N-1; rows=fam['rows']
-        hmap=_general_hitting(rows,N,[0],dead)
-        h=[hmap[i] for i in range(1,m+1)]
-        public_cases[cid]={'observation':{'m':m,'h':[str(x) for x in h]}}
-        # heldout truth transition/hitting summaries for these families (all abstained expected)
-        truth={'hitting_probability_vector':[str(hmap[i]) for i in range(N)],
-          'repair_prob_from_state1':str(Fraction(rows['1'].get('0','0'))),
-          'damage_prob_from_state1':str(Fraction(rows['1'].get('d','0'))+Fraction(rows['1'].get('2','0'))),
-          'hit_within_2_from_state1':None}
-        hidden[cid]={'kind':'heldout_out_of_class','family_kind':fam['kind'],'m':m,'rows':rows,'heldout_truth':truth,'heldout_family':True,'h':[str(x) for x in h]}
+        cid=fam['id']; m=fam['m']; rows=fam['rows']; N=m+2; dead=N-1
+        hmap=_general_hitting(rows,N,[0],dead); h1=str(hmap[1])
+        public_cases[cid]={'observation':{'m':m,'h1':h1,'support_edges':_support_rows(m,rows)}}
+        trust=_heldout_truth(m,rows)
+        hidden[cid]={'kind':'heldout_out_of_class','family_kind':fam['kind'],'m':m,'rows':rows,'heldout_truth':trust,'heldout_family':True,'h1':h1}
     (public_dir/'public_corpus.json').write_text(json.dumps({'schema':'nrg-stage3-public-corpus-v1','cases':public_cases},indent=2,sort_keys=True)+'\n')
     (private_dir/'hidden_truth.json').write_text(json.dumps({'schema':'nrg-stage3-hidden-truth-v1','cases':hidden},indent=2,sort_keys=True)+'\n')
     log['steps'].append({'step':2,'action':'generate_heldout_continuous_lab_cases','commitment_sha256':_canon(commit),'in_class_ids':[c['id'] for c in raw['bd_in_class_cases']],'heldout_ids':[f['id'] for f in raw['bd_heldout_families']]})

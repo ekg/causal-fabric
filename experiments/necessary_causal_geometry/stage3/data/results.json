@@ -9,6 +9,7 @@
         "copy_chain_full": "for n>=2, u<v: d_op=d_dep=d_sup=v-u; u=v:0; u>v: all None (boundary const0)",
         "copy_cycle_full": "for n>=2 all u,v: d_op=d_dep=d_sup=(v-u) mod n",
         "dead_shortcut_chain": "for n>=3 all pairs equal chain distances except (0,n-1): d_sup=1, d_dep=d_op=n-1, linear gap n-2, witness word [1,2,...,n-1]",
+        "distance_coincidence_necessary_sufficient": "For declared structured parametric class: all-pair equality d_op=d_dep=d_sup iff supplied shortest-distance matrix equals essential dependency matrix, access covers all finite-dependency ordered pairs and fixed-filter sites do not block intervention, no filtered dependency-bearing rule becomes self-only under the base filter, and added noise/damage/repair/broadcast events introduce no dependency outside the essential graph (fixed-mask flip/clear safe; broadcast requires source->all deps). Proof: cone lower bound gives d_dep<=d_op; propagation along dependency path gives <=; restricted/blocked/supplied mismatch fails exact pair witness.",
         "guarded_slice_chain": "for n>=4 gate=n-1 const0 slice gate=0 blocks all off-diagonal operational influence (op None); supplied chain finite u<v; dependency finite u<v<n-1 (v-u) plus gate->i distance1; witness (0,1): sup=dep=1, op=None",
         "guarded_unrestricted_chain": "for n>=4 same rules no slice: non-gate forward u<v<n-1 dep=op=v-u; gate->v<n-1 dep=op=1; supplied chain u<v including gate targets; mismatch for gate targets/outgoing",
         "hidden_edge_chain": "for n>=3 pairs (u,n-1), u<n-1: d_sup=None, d_dep=d_op=n-1-u; others chain equal; n-1 mismatch pairs",
@@ -546,6 +547,7 @@
         "quantitative_gap_from_no_short_dep_path"
       ],
       "minimal_failing_witness": {
+        "dependency": 2,
         "operational": 2,
         "pair": [
           0,
@@ -560,18 +562,525 @@
       },
       "minimal_failing_witness_type": "scope_demarcation_boundary",
       "minimal_satisfying_witness": {
-        "distance": 2,
+        "dependency": 2,
+        "operational": 2,
         "pair": [
           0,
           2
         ],
+        "supplied": 2,
         "world": "copy_chain_full_n3"
       },
-      "scope": "11 symbolic families parameterized by arbitrary n>=2/3/4: copy chain/cycle, dead shortcut, hidden edge, restricted access, guarded slice/unrestricted, star, static, noisy, broadcast; closed-form formulas validated exact BFS n=3..6",
-      "statement": "All-n closed-form distances: chain v-u; cycle (v-u mod n); dead shortcut gap n-2; hidden edge pairs (u,n-1) None vs n-1-u; restricted op None except 0->(n-1); guarded gate=0 slice blocks all off-diagonal op; star 0/1/2; static/noisy/broadcast diagonal/star formulas. Exact BFS matches symbolic formulas for all 42 worlds n=3..6.",
+      "parameter_variant_records": [
+        {
+          "all_equal": false,
+          "damage_repair_trace": null,
+          "family": "copy_chain_full",
+          "mismatch_count": 4,
+          "mismatch_witness": {
+            "dependency": 4,
+            "op_witness": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "operational": 4,
+            "pair": [
+              0,
+              4
+            ],
+            "supplied": null
+          },
+          "n": 5,
+          "params": {
+            "base_state_filter": null,
+            "control": "local",
+            "damage_mask": 0,
+            "family": "copy_chain_full",
+            "gate_site": null,
+            "intervention_sites": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "n": 5,
+            "noise_mask": 0,
+            "read_sites": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "repair_mask": 0,
+            "repair_policy": "clear",
+            "structure": "copy_chain_full",
+            "supplied_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          },
+          "structural_conditions": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false
+          },
+          "world": "param_chain_missing_edge_n5"
+        },
+        {
+          "all_equal": false,
+          "damage_repair_trace": null,
+          "family": "dead_shortcut_chain",
+          "mismatch_count": 1,
+          "mismatch_witness": {
+            "dependency": 6,
+            "op_witness": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ],
+            "operational": 6,
+            "pair": [
+              0,
+              6
+            ],
+            "supplied": 1
+          },
+          "n": 7,
+          "params": {
+            "base_state_filter": null,
+            "control": "local",
+            "damage_mask": 0,
+            "family": "dead_shortcut_chain",
+            "gate_site": null,
+            "intervention_sites": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "n": 7,
+            "noise_mask": 0,
+            "read_sites": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "repair_mask": 0,
+            "repair_policy": "clear",
+            "structure": "dead_shortcut_chain",
+            "supplied_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                0,
+                6
+              ]
+            ]
+          },
+          "structural_conditions": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false
+          },
+          "world": "param_chain_dead_shortcut_n7"
+        },
+        {
+          "all_equal": false,
+          "damage_repair_trace": null,
+          "family": "copy_chain_full",
+          "mismatch_count": 14,
+          "mismatch_witness": {
+            "dependency": 1,
+            "op_witness": null,
+            "operational": null,
+            "pair": [
+              0,
+              1
+            ],
+            "supplied": 1
+          },
+          "n": 6,
+          "params": {
+            "base_state_filter": null,
+            "control": "local",
+            "damage_mask": 0,
+            "family": "copy_chain_full",
+            "gate_site": null,
+            "intervention_sites": [
+              0
+            ],
+            "n": 6,
+            "noise_mask": 0,
+            "read_sites": [
+              0,
+              5
+            ],
+            "repair_mask": 0,
+            "repair_policy": "clear",
+            "structure": "copy_chain_full",
+            "supplied_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          "structural_conditions": {
+            "access_ok": false,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true
+          },
+          "world": "param_chain_restricted_access_n6"
+        },
+        {
+          "all_equal": false,
+          "damage_repair_trace": null,
+          "family": "guarded_unrestricted_chain",
+          "mismatch_count": 9,
+          "mismatch_witness": {
+            "dependency": 1,
+            "op_witness": null,
+            "operational": null,
+            "pair": [
+              0,
+              1
+            ],
+            "supplied": 1
+          },
+          "n": 5,
+          "params": {
+            "base_state_filter": {
+              "site": 4,
+              "value": 0
+            },
+            "control": "local",
+            "damage_mask": 0,
+            "family": "guarded_unrestricted_chain",
+            "gate_site": null,
+            "intervention_sites": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "n": 5,
+            "noise_mask": 0,
+            "read_sites": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "repair_mask": 0,
+            "repair_policy": "clear",
+            "structure": "guarded_unrestricted_chain",
+            "supplied_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ]
+            ]
+          },
+          "structural_conditions": {
+            "access_ok": false,
+            "activation_ok": false,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true
+          },
+          "world": "param_guarded_block_override_n5"
+        },
+        {
+          "all_equal": true,
+          "damage_repair_trace": {
+            "damage_restored": true,
+            "events": [
+              "D",
+              "R"
+            ],
+            "initial": 0,
+            "states": [
+              0,
+              32,
+              0
+            ],
+            "traits": {
+              "damage_mask": 32,
+              "noise_mask": 4,
+              "repair_mask": 32,
+              "repair_policy": "clear"
+            }
+          },
+          "family": "damage_repair_chain",
+          "mismatch_count": 0,
+          "mismatch_witness": null,
+          "n": 6,
+          "params": {
+            "base_state_filter": null,
+            "control": "local",
+            "damage_mask": 32,
+            "family": "damage_repair_chain",
+            "gate_site": null,
+            "intervention_sites": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "n": 6,
+            "noise_mask": 4,
+            "read_sites": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "repair_mask": 32,
+            "repair_policy": "clear",
+            "structure": "damage_repair_chain",
+            "supplied_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          "structural_conditions": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true
+          },
+          "world": "param_damage_noise_repair_n6"
+        },
+        {
+          "all_equal": true,
+          "damage_repair_trace": null,
+          "family": "broadcast_star",
+          "mismatch_count": 0,
+          "mismatch_witness": null,
+          "n": 5,
+          "params": {
+            "base_state_filter": null,
+            "control": "broadcast",
+            "damage_mask": 0,
+            "family": "broadcast_star",
+            "gate_site": null,
+            "intervention_sites": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "n": 5,
+            "noise_mask": 0,
+            "read_sites": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "repair_mask": 0,
+            "repair_policy": "clear",
+            "structure": "broadcast_star",
+            "supplied_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                4
+              ]
+            ]
+          },
+          "structural_conditions": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true
+          },
+          "world": "param_broadcast_control_n5"
+        },
+        {
+          "all_equal": true,
+          "damage_repair_trace": null,
+          "family": "static_identity",
+          "mismatch_count": 0,
+          "mismatch_witness": null,
+          "n": 5,
+          "params": {
+            "base_state_filter": null,
+            "control": "static",
+            "damage_mask": 0,
+            "family": "static_identity",
+            "gate_site": null,
+            "intervention_sites": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "n": 5,
+            "noise_mask": 0,
+            "read_sites": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "repair_mask": 0,
+            "repair_policy": "clear",
+            "structure": "static_identity",
+            "supplied_edges": []
+          },
+          "structural_conditions": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true
+          },
+          "world": "param_static_control_n5"
+        }
+      ],
+      "scope": "parameterized symbolic_world(n,family,supplied_edges,intervention_sites,read_sites,base_state_filter,noise_mask,damage_mask,repair_mask,repair_policy,control,gate_site) for arbitrary n; 11 base families + damage_repair_chain; exact BFS n=3..6",
+      "statement": "Closed-form symbolic formulas all-n: chain v-u; cycle (v-u mod n); dead shortcut linear gap n-2; hidden edge supplied None vs dep=op n-1-u; restricted access op None except 0->n-1; guarded gate=0 blocks off-diagonal op; star/static/noisy/broadcast; damage_repair_chain noise/damage/repair traces. Exact BFS matches all 42 worlds n=3..6 and parameterized generator supports explicit overrides for all listed fields including all-n damage_repair_chain.",
       "status": "theorem"
     },
     {
+      "all_records_match": true,
       "category": "all_n_formula",
       "coincidence_worlds": [
         "copy_chain_full_n3",
@@ -626,10 +1135,10 @@
         "quantitative_gap_from_no_short_dep_path"
       ],
       "minimal_failing_witness": {
-        "dependency": 1,
-        "operational": 1,
+        "dependency": 2,
+        "operational": 2,
         "pair": [
-          1,
+          0,
           2
         ],
         "supplied": null,
@@ -638,10 +1147,1039 @@
       "minimal_failing_witness_type": "scope_demarcation_boundary",
       "minimal_satisfying_witness": {
         "all_pairs_equal": true,
-        "world": "copy_cycle_full_n3"
+        "world": "copy_chain_full_n3"
       },
-      "scope": "necessary/sufficient conditions across parametric families and general cone bound: RespectsDeps gives dep<=op; equality iff dep path is operationally realized, observer access covers endpoints, supplied graph equals essential dependency reach, and slice admits activation witnesses",
-      "statement": "General necessary condition: under RespectsDeps, if opDist=some d then dependency path length<=d (Lean); all-pair coincidence requires supplied=dependency=operational on every pair. Exact sufficient families: full-access copy chain/cycle and star where supplied=essential dependency and no blocking slice. Refutations: dead shortcut supplied1<op, hidden edge supplied None<op, restricted access op None, guarded slice op None despite finite dependency path. No equality claimed outside explicit conditions.",
+      "n_and_s_conditions": {
+        "all_records_match_exact": true,
+        "base_world_conditions": {
+          "broadcast_star_n3": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "broadcast_star",
+              "n": 3
+            }
+          },
+          "broadcast_star_n4": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "broadcast_star",
+              "n": 4
+            }
+          },
+          "broadcast_star_n5": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "broadcast_star",
+              "n": 5
+            }
+          },
+          "broadcast_star_n6": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "broadcast_star",
+              "n": 6
+            }
+          },
+          "copy_chain_full_n3": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "copy_chain_full",
+              "n": 3
+            }
+          },
+          "copy_chain_full_n4": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "copy_chain_full",
+              "n": 4
+            }
+          },
+          "copy_chain_full_n5": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "copy_chain_full",
+              "n": 5
+            }
+          },
+          "copy_chain_full_n6": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "copy_chain_full",
+              "n": 6
+            }
+          },
+          "copy_cycle_full_n3": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "copy_cycle_full",
+              "n": 3
+            }
+          },
+          "copy_cycle_full_n4": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "copy_cycle_full",
+              "n": 4
+            }
+          },
+          "copy_cycle_full_n5": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "copy_cycle_full",
+              "n": 5
+            }
+          },
+          "copy_cycle_full_n6": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "copy_cycle_full",
+              "n": 6
+            }
+          },
+          "dead_shortcut_chain_n3": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false,
+            "world_params": {
+              "family": "dead_shortcut_chain",
+              "n": 3
+            }
+          },
+          "dead_shortcut_chain_n4": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false,
+            "world_params": {
+              "family": "dead_shortcut_chain",
+              "n": 4
+            }
+          },
+          "dead_shortcut_chain_n5": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false,
+            "world_params": {
+              "family": "dead_shortcut_chain",
+              "n": 5
+            }
+          },
+          "dead_shortcut_chain_n6": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false,
+            "world_params": {
+              "family": "dead_shortcut_chain",
+              "n": 6
+            }
+          },
+          "guarded_slice_chain_n4": {
+            "access_ok": false,
+            "activation_ok": false,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false,
+            "world_params": {
+              "family": "guarded_slice_chain",
+              "n": 4
+            }
+          },
+          "guarded_slice_chain_n5": {
+            "access_ok": false,
+            "activation_ok": false,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false,
+            "world_params": {
+              "family": "guarded_slice_chain",
+              "n": 5
+            }
+          },
+          "guarded_slice_chain_n6": {
+            "access_ok": false,
+            "activation_ok": false,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false,
+            "world_params": {
+              "family": "guarded_slice_chain",
+              "n": 6
+            }
+          },
+          "guarded_unrestricted_chain_n4": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false,
+            "world_params": {
+              "family": "guarded_unrestricted_chain",
+              "n": 4
+            }
+          },
+          "guarded_unrestricted_chain_n5": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false,
+            "world_params": {
+              "family": "guarded_unrestricted_chain",
+              "n": 5
+            }
+          },
+          "guarded_unrestricted_chain_n6": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false,
+            "world_params": {
+              "family": "guarded_unrestricted_chain",
+              "n": 6
+            }
+          },
+          "hidden_edge_chain_n3": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false,
+            "world_params": {
+              "family": "hidden_edge_chain",
+              "n": 3
+            }
+          },
+          "hidden_edge_chain_n4": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false,
+            "world_params": {
+              "family": "hidden_edge_chain",
+              "n": 4
+            }
+          },
+          "hidden_edge_chain_n5": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false,
+            "world_params": {
+              "family": "hidden_edge_chain",
+              "n": 5
+            }
+          },
+          "hidden_edge_chain_n6": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false,
+            "world_params": {
+              "family": "hidden_edge_chain",
+              "n": 6
+            }
+          },
+          "noisy_flip_n3": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "noisy_flip",
+              "n": 3
+            }
+          },
+          "noisy_flip_n4": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "noisy_flip",
+              "n": 4
+            }
+          },
+          "noisy_flip_n5": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "noisy_flip",
+              "n": 5
+            }
+          },
+          "noisy_flip_n6": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "noisy_flip",
+              "n": 6
+            }
+          },
+          "restricted_access_chain_n3": {
+            "access_ok": false,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "restricted_access_chain",
+              "n": 3
+            }
+          },
+          "restricted_access_chain_n4": {
+            "access_ok": false,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "restricted_access_chain",
+              "n": 4
+            }
+          },
+          "restricted_access_chain_n5": {
+            "access_ok": false,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "restricted_access_chain",
+              "n": 5
+            }
+          },
+          "restricted_access_chain_n6": {
+            "access_ok": false,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "restricted_access_chain",
+              "n": 6
+            }
+          },
+          "star_full_n3": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "star_full",
+              "n": 3
+            }
+          },
+          "star_full_n4": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "star_full",
+              "n": 4
+            }
+          },
+          "star_full_n5": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "star_full",
+              "n": 5
+            }
+          },
+          "star_full_n6": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "star_full",
+              "n": 6
+            }
+          },
+          "static_identity_n3": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "static_identity",
+              "n": 3
+            }
+          },
+          "static_identity_n4": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "static_identity",
+              "n": 4
+            }
+          },
+          "static_identity_n5": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "static_identity",
+              "n": 5
+            }
+          },
+          "static_identity_n6": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true,
+            "world_params": {
+              "family": "static_identity",
+              "n": 6
+            }
+          }
+        },
+        "parameter_variant_count": 7,
+        "parameter_variant_records": [
+          {
+            "all_equal": false,
+            "damage_repair_trace": null,
+            "family": "copy_chain_full",
+            "mismatch_count": 4,
+            "mismatch_witness": {
+              "dependency": 4,
+              "op_witness": [
+                "1",
+                "2",
+                "3",
+                "4"
+              ],
+              "operational": 4,
+              "pair": [
+                0,
+                4
+              ],
+              "supplied": null
+            },
+            "n": 5,
+            "params": {
+              "base_state_filter": null,
+              "control": "local",
+              "damage_mask": 0,
+              "family": "copy_chain_full",
+              "gate_site": null,
+              "intervention_sites": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "n": 5,
+              "noise_mask": 0,
+              "read_sites": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "repair_mask": 0,
+              "repair_policy": "clear",
+              "structure": "copy_chain_full",
+              "supplied_edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ]
+            },
+            "structural_conditions": {
+              "access_ok": true,
+              "activation_ok": true,
+              "all_pair_coincidence_iff_conditions": false,
+              "extra_events_safe": true,
+              "matches_exact_all_equal": true,
+              "supplied_equals_dependency": false
+            },
+            "world": "param_chain_missing_edge_n5"
+          },
+          {
+            "all_equal": false,
+            "damage_repair_trace": null,
+            "family": "dead_shortcut_chain",
+            "mismatch_count": 1,
+            "mismatch_witness": {
+              "dependency": 6,
+              "op_witness": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "6"
+              ],
+              "operational": 6,
+              "pair": [
+                0,
+                6
+              ],
+              "supplied": 1
+            },
+            "n": 7,
+            "params": {
+              "base_state_filter": null,
+              "control": "local",
+              "damage_mask": 0,
+              "family": "dead_shortcut_chain",
+              "gate_site": null,
+              "intervention_sites": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "n": 7,
+              "noise_mask": 0,
+              "read_sites": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "repair_mask": 0,
+              "repair_policy": "clear",
+              "structure": "dead_shortcut_chain",
+              "supplied_edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ],
+                [
+                  5,
+                  6
+                ],
+                [
+                  0,
+                  6
+                ]
+              ]
+            },
+            "structural_conditions": {
+              "access_ok": true,
+              "activation_ok": true,
+              "all_pair_coincidence_iff_conditions": false,
+              "extra_events_safe": true,
+              "matches_exact_all_equal": true,
+              "supplied_equals_dependency": false
+            },
+            "world": "param_chain_dead_shortcut_n7"
+          },
+          {
+            "all_equal": false,
+            "damage_repair_trace": null,
+            "family": "copy_chain_full",
+            "mismatch_count": 14,
+            "mismatch_witness": {
+              "dependency": 1,
+              "op_witness": null,
+              "operational": null,
+              "pair": [
+                0,
+                1
+              ],
+              "supplied": 1
+            },
+            "n": 6,
+            "params": {
+              "base_state_filter": null,
+              "control": "local",
+              "damage_mask": 0,
+              "family": "copy_chain_full",
+              "gate_site": null,
+              "intervention_sites": [
+                0
+              ],
+              "n": 6,
+              "noise_mask": 0,
+              "read_sites": [
+                0,
+                5
+              ],
+              "repair_mask": 0,
+              "repair_policy": "clear",
+              "structure": "copy_chain_full",
+              "supplied_edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ]
+            },
+            "structural_conditions": {
+              "access_ok": false,
+              "activation_ok": true,
+              "all_pair_coincidence_iff_conditions": false,
+              "extra_events_safe": true,
+              "matches_exact_all_equal": true,
+              "supplied_equals_dependency": true
+            },
+            "world": "param_chain_restricted_access_n6"
+          },
+          {
+            "all_equal": false,
+            "damage_repair_trace": null,
+            "family": "guarded_unrestricted_chain",
+            "mismatch_count": 9,
+            "mismatch_witness": {
+              "dependency": 1,
+              "op_witness": null,
+              "operational": null,
+              "pair": [
+                0,
+                1
+              ],
+              "supplied": 1
+            },
+            "n": 5,
+            "params": {
+              "base_state_filter": {
+                "site": 4,
+                "value": 0
+              },
+              "control": "local",
+              "damage_mask": 0,
+              "family": "guarded_unrestricted_chain",
+              "gate_site": null,
+              "intervention_sites": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "n": 5,
+              "noise_mask": 0,
+              "read_sites": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "repair_mask": 0,
+              "repair_policy": "clear",
+              "structure": "guarded_unrestricted_chain",
+              "supplied_edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  2
+                ],
+                [
+                  4,
+                  3
+                ]
+              ]
+            },
+            "structural_conditions": {
+              "access_ok": false,
+              "activation_ok": false,
+              "all_pair_coincidence_iff_conditions": false,
+              "extra_events_safe": true,
+              "matches_exact_all_equal": true,
+              "supplied_equals_dependency": true
+            },
+            "world": "param_guarded_block_override_n5"
+          },
+          {
+            "all_equal": true,
+            "damage_repair_trace": {
+              "damage_restored": true,
+              "events": [
+                "D",
+                "R"
+              ],
+              "initial": 0,
+              "states": [
+                0,
+                32,
+                0
+              ],
+              "traits": {
+                "damage_mask": 32,
+                "noise_mask": 4,
+                "repair_mask": 32,
+                "repair_policy": "clear"
+              }
+            },
+            "family": "damage_repair_chain",
+            "mismatch_count": 0,
+            "mismatch_witness": null,
+            "n": 6,
+            "params": {
+              "base_state_filter": null,
+              "control": "local",
+              "damage_mask": 32,
+              "family": "damage_repair_chain",
+              "gate_site": null,
+              "intervention_sites": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "n": 6,
+              "noise_mask": 4,
+              "read_sites": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "repair_mask": 32,
+              "repair_policy": "clear",
+              "structure": "damage_repair_chain",
+              "supplied_edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  4
+                ],
+                [
+                  4,
+                  5
+                ]
+              ]
+            },
+            "structural_conditions": {
+              "access_ok": true,
+              "activation_ok": true,
+              "all_pair_coincidence_iff_conditions": true,
+              "extra_events_safe": true,
+              "matches_exact_all_equal": true,
+              "supplied_equals_dependency": true
+            },
+            "world": "param_damage_noise_repair_n6"
+          },
+          {
+            "all_equal": true,
+            "damage_repair_trace": null,
+            "family": "broadcast_star",
+            "mismatch_count": 0,
+            "mismatch_witness": null,
+            "n": 5,
+            "params": {
+              "base_state_filter": null,
+              "control": "broadcast",
+              "damage_mask": 0,
+              "family": "broadcast_star",
+              "gate_site": null,
+              "intervention_sites": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "n": 5,
+              "noise_mask": 0,
+              "read_sites": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "repair_mask": 0,
+              "repair_policy": "clear",
+              "structure": "broadcast_star",
+              "supplied_edges": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  2
+                ],
+                [
+                  0,
+                  3
+                ],
+                [
+                  0,
+                  4
+                ]
+              ]
+            },
+            "structural_conditions": {
+              "access_ok": true,
+              "activation_ok": true,
+              "all_pair_coincidence_iff_conditions": true,
+              "extra_events_safe": true,
+              "matches_exact_all_equal": true,
+              "supplied_equals_dependency": true
+            },
+            "world": "param_broadcast_control_n5"
+          },
+          {
+            "all_equal": true,
+            "damage_repair_trace": null,
+            "family": "static_identity",
+            "mismatch_count": 0,
+            "mismatch_witness": null,
+            "n": 5,
+            "params": {
+              "base_state_filter": null,
+              "control": "static",
+              "damage_mask": 0,
+              "family": "static_identity",
+              "gate_site": null,
+              "intervention_sites": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "n": 5,
+              "noise_mask": 0,
+              "read_sites": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ],
+              "repair_mask": 0,
+              "repair_policy": "clear",
+              "structure": "static_identity",
+              "supplied_edges": []
+            },
+            "structural_conditions": {
+              "access_ok": true,
+              "activation_ok": true,
+              "all_pair_coincidence_iff_conditions": true,
+              "extra_events_safe": true,
+              "matches_exact_all_equal": true,
+              "supplied_equals_dependency": true
+            },
+            "world": "param_static_control_n5"
+          }
+        ],
+        "parameterized_generator_fields": [
+          "n",
+          "family",
+          "supplied_edges",
+          "intervention_sites",
+          "read_sites",
+          "base_state_filter",
+          "noise_mask",
+          "damage_mask",
+          "repair_mask",
+          "repair_policy",
+          "control",
+          "gate_site"
+        ],
+        "theorem": "all-pair d_op=d_dep=d_sup iff supplied_eq_dep and access_ok and activation_ok and extra_events_safe"
+      },
+      "scope": "N&S theorem for declared structured parametric generator class: all-pair equality iff supplied_eq_dependency AND access_ok AND activation_ok AND extra_events_safe; verified exact across 42 base worlds and 7 parameter variants n=5..7",
+      "statement": "For the declared parameterized world class generated by symbolic_world (copy chain/cycle/star/guarded/static/noisy/broadcast and damage_repair_chain with fixed-mask noise/damage/repair events): all ordered pairs satisfy d_op=d_dep=d_sup iff supplied shortest-path matrix equals essential dependency matrix, intervention/read sets cover every finite-dependency off-diagonal pair and do not fix its source, no base filter turns a dependency-bearing local rule self-only, and extra events introduce no dependency outside the essential graph. Proof: cone lower bound d_dep<=d_op under RespectsDeps; propagation along dependency paths yields d_op<=d_dep; each failed condition gives an explicit pair witness (supplied shortcut/missing edge, restricted pair, guarded slice block, unsafe extra event). All 49 evaluated base+variant records match exact all_equal.",
       "status": "theorem"
     },
     {
@@ -740,16 +2278,16 @@
       "minimal_failing_witness_type": "true_counterexample",
       "minimal_satisfying_witness": {
         "dependency": 2,
-        "n": 3,
         "operational": 2,
         "pair": [
           0,
           2
         ],
-        "supplied": 2
+        "supplied": 2,
+        "world": "copy_chain_full_n3"
       },
-      "scope": "dead supplied shortcut 0->n-1 in copy chain for all n>=3; exact witness word 1..n-1",
-      "statement": "For all n>=3 in dead_shortcut_chain, pair (0,n-1) has d_supplied=1, d_dependency=d_operational=n-1, exact linear gap n-2 and minimal distinguishing word [1,...,n-1]; verified n=3..6 and proven by chain propagation/structure.",
+      "scope": "dead supplied shortcut 0->n-1 in copy chain all n>=3; exact witness word 1..n-1",
+      "statement": "For all n>=3 dead_shortcut_chain pair (0,n-1) has supplied1, dependency=operational n-1, linear gap n-2, minimal word [1..n-1]; verified n=3..6 and parameter variant n=7.",
       "status": "counterexample"
     },
     {
@@ -770,12 +2308,92 @@
       },
       "minimal_failing_witness_type": "true_counterexample",
       "minimal_satisfying_witness": {
-        "family": "guarded_slice_chain",
-        "n": 4,
-        "op_offdiag": "all None"
+        "all_pairs_equal": true,
+        "world": "copy_chain_full_n4"
       },
-      "scope": "guarded chain n>=4 gate=n-1 const0 with base slice gate=0; truth-table essential predecessor dependence retained",
-      "statement": "For all n>=4 guarded_slice_chain off-diagonal operational influence is blocked (op None) under gate=0 slice, while essential dependency and supplied distances can be finite (e.g., (0,1): dep=sup=1, op=None); gate dependency edges gate->1..n-2 exist in dependency graph. Witness and all formula match exact BFS n=4..6.",
+      "parameter_variant": {
+        "all_equal": false,
+        "damage_repair_trace": null,
+        "family": "guarded_unrestricted_chain",
+        "mismatch_count": 9,
+        "mismatch_witness": {
+          "dependency": 1,
+          "op_witness": null,
+          "operational": null,
+          "pair": [
+            0,
+            1
+          ],
+          "supplied": 1
+        },
+        "n": 5,
+        "params": {
+          "base_state_filter": {
+            "site": 4,
+            "value": 0
+          },
+          "control": "local",
+          "damage_mask": 0,
+          "family": "guarded_unrestricted_chain",
+          "gate_site": null,
+          "intervention_sites": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "n": 5,
+          "noise_mask": 0,
+          "read_sites": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "repair_mask": 0,
+          "repair_policy": "clear",
+          "structure": "guarded_unrestricted_chain",
+          "supplied_edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        "structural_conditions": {
+          "access_ok": false,
+          "activation_ok": false,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true
+        },
+        "world": "param_guarded_block_override_n5"
+      },
+      "scope": "guarded chain n>=4 gate=n-1 const0 base slice gate=0; truth-table essential predecessor dependence retained",
+      "statement": "For all n>=4 guarded_slice_chain off-diagonal operational influence blocked (op None) under gate=0 slice; essential dependency/supplied finite e.g. (0,1) dep=sup=1 op=None; dependency edges gate->1..n-2 retained. Exact formula verified n=4..6 and parameter variant n=5.",
       "status": "counterexample",
       "witness": {
         "family": "guarded_slice_chain",
@@ -812,21 +2430,22 @@
       },
       "id": "hidden_edge_and_restricted_access_separations",
       "minimal_failing_witness": {
-        "dependency": 1,
-        "operational": 1,
+        "dependency": 2,
+        "operational": 2,
         "pair": [
-          1,
+          0,
           2
         ],
         "supplied": null,
         "witness": [
+          "1",
           "2"
         ],
         "world": "hidden_edge_chain_n3"
       },
       "minimal_failing_witness_type": "true_counterexample",
       "minimal_satisfying_witness": {
-        "all_equal": true,
+        "all_pairs_equal": true,
         "world": "copy_chain_full_n3"
       },
       "restricted_witness": {
@@ -839,7 +2458,7 @@
         "world": "restricted_access_chain_n3"
       },
       "scope": "hidden_edge_chain n>=3 and restricted_access_chain n>=3 exact family refutations",
-      "statement": "Hidden supplied edge n-2->n-1: n-1 pairs (u,n-1) have supplied None while dep=op=n-1-u (witness (n-2,n-1) distance1). Restricted access intervention=[0], read=[0,n-1]: op None for all other off-diagonal pairs; mismatch count n(n-1)/2-1 with witness (1,2) dep=sup=1, op=None. Exact formulas n=3..6.",
+      "statement": "Hidden supplied edge gives n-1 pairs (u,n-1) supplied None vs dep=op n-1-u (witness (n-2,n-1) distance1); restricted intervention=[0],read=[0,n-1] gives op None for all other off-diagonal pairs (mismatch n(n-1)/2-1, witness (1,2) dep=sup=1,op=None). Verified n=3..6 plus parameter variants.",
       "status": "counterexample"
     },
     {
@@ -850,13 +2469,20 @@
         "op_distance_lower_bound"
       ],
       "minimal_failing_witness": {
+        "closed_form_h": [
+          "0",
+          "0"
+        ],
         "h1": "0",
         "model": "bd_m2_r0_q1/4",
         "trap_reachable": true
       },
       "minimal_failing_witness_type": "scope_demarcation_boundary",
       "minimal_satisfying_witness": {
-        "h1": "1/2",
+        "closed_form_h": [
+          "2/3"
+        ],
+        "h1": "2/3",
         "model": "bd_m1_r1/2_q1/4"
       },
       "models": [
@@ -1117,8 +2743,8 @@
           "trap_reachable": true
         }
       ],
-      "scope": "general finite birth-death repair/damage family BD_m(r,q), m>=1, r>0, q>=0, r+q<=1; exact rational linear solve grid m=1..6",
-      "statement": "Closed form h_0=1,h_{m+1}=0; q=0 => h_i=1; r=0 => h_i=0; r=q => h_i=(m+1-i)/(m+1); otherwise h_i=(sum_{k=i}^m rho^k)/(sum_{k=0}^m rho^k), rho=r/q. Necessity/sufficiency: trap state reachable iff q>0; 0<h_i<1 iff q>0 and r>0; h_i strictly decreasing in i and increasing in rho. Exact Fraction linear solves match formula on all 12 models.",
+      "scope": "BD_m(r,q) m>=1 r>0 q>=0 r+q<=1 exact Fraction linear grid m=1..6",
+      "statement": "Closed form h_0=1,h_{m+1}=0; q=0=>h=1; r=0=>h=0; r=q=>(m+1-i)/(m+1); else h_i=(sum_{k=i}^m rho^k)/(sum_{k=0}^m rho^k), rho=r/q. Trap reachable iff q>0; 0<h_i<1 iff q>0,r>0; strictly monotone. All 12 exact Fraction solves match formula.",
       "status": "theorem"
     },
     {
@@ -1136,18 +2762,19 @@
         "no_dep_path_no_operational_access"
       ],
       "minimal_failing_witness": {
-        "cycle": [
-          1,
+        "guaranteed_eventual_repair": false,
+        "model": "nd_m1_both",
+        "non_target_cycle": [
           2,
-          1
+          2
         ],
-        "guaranteed": false,
-        "model": "nd_m1_both"
+        "possible_dead_trap": true
       },
       "minimal_failing_witness_type": "scope_demarcation_boundary",
       "minimal_satisfying_witness": {
-        "guaranteed": true,
-        "model": "nd_m1_nodamage"
+        "guaranteed_eventual_repair": true,
+        "model": "nd_m1_nodamage",
+        "non_target_cycle": null
       },
       "models": [
         {
@@ -1512,18 +3139,18 @@
           ]
         }
       ],
-      "scope": "nondeterministic damage/repair chain family m=1..6, damage/repair enabled/cutoff variants 18 models",
-      "statement": "For finite nondeterministic damage/repair graph with absorbing target0 and dead trap d, guaranteed eventual repair from state1 iff target reachable, no reachable cycle in non-target states, and no non-target dead-end; necessity/sufficiency by finite graph path argument. Grid: repair-only (damage disabled) guaranteed true; all damage-enabled or repair-disabled variants false with explicit cycle/dead-trap witnesses; possible target/dead reachability reported.",
+      "scope": "nondeterministic damage/repair chain m=1..6, 18 models",
+      "statement": "Guaranteed eventual repair from state1 iff target reachable, no reachable non-target cycle, no non-target dead-end. 18 grid models: 6 repair-only guaranteed; damage-enabled/repair-disabled have explicit cycles/dead traps.",
       "status": "theorem"
     },
     {
       "category": "blinded_lab",
       "commitment": {
-        "class_commit_sha256": "f9badfde5a963a99e2ef21c9886fb2dd8fdd315029631d2984fc2a865f929dec",
+        "class_commit_sha256": "c888d07ef67cdafb6dc5d3c5540847d5c80a1b41b008f73a3e7ab329727c86dd",
         "class_name": "BD_m(r,q)",
         "committed_before_heldout_generation": true,
         "infinite_or_continuous": true,
-        "observer_sha256": "0c60cc81393b600e3fa0cb6a5af5ed004ccb6c9aa497cb2d692871b25b15f8fc",
+        "observer_sha256": "105a2d70aca4b753a04d96756d18fcfb4198fbf8806418b33e7b381f09b3f15e",
         "schema": "nrg-stage3-commitment-v1"
       },
       "evaluation": {
@@ -1535,24 +3162,24 @@
             "heldout_family": false,
             "heldout_predictions": {
               "damage_prob_from_state1": null,
-              "hit_within_2_from_state1": null,
-              "hitting_probability_vector": [
+              "full_hitting_vector": [
                 "1",
                 "6/7",
                 "4/7",
                 "0"
               ],
+              "hit_within_2_from_state1": null,
               "repair_prob_from_state1": null
             },
             "heldout_truth": {
               "damage_prob_from_state1": "1/4",
-              "hit_within_2_from_state1": "5/8",
-              "hitting_probability_vector": [
+              "full_hitting_vector": [
                 "1",
                 "6/7",
                 "4/7",
                 "0"
               ],
+              "hit_within_2_from_state1": "5/8",
               "repair_prob_from_state1": "1/2"
             },
             "out_of_class_detected": false,
@@ -1560,23 +3187,52 @@
             "version_space": {
               "compatible": true,
               "coverage_measure": "1/3",
-              "h": [
-                "6/7",
-                "4/7"
-              ],
+              "h1": "6/7",
               "m": 2,
               "out_of_class_detected": false,
               "q_interval": [
                 "0",
                 "1/3"
               ],
-              "r_interval": [
-                "0",
-                "2/3"
-              ],
+              "q_interval_open_upper": true,
               "ratio": "2",
-              "version_space_cardinality": "continuum",
-              "version_space_representation": "q in (0,1/3], r=2*q"
+              "self_loop_present": true,
+              "support_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "version_space_cardinality": "continuum_interval",
+              "version_space_representation": "q in (0,1/3), r=2*q (self loops present => s>0)"
             },
             "world_kind": "in_class",
             "wrong_cells": 0
@@ -1588,24 +3244,24 @@
             "heldout_family": false,
             "heldout_predictions": {
               "damage_prob_from_state1": null,
-              "hit_within_2_from_state1": null,
-              "hitting_probability_vector": [
+              "full_hitting_vector": [
                 "1",
                 "6/7",
                 "4/7",
                 "0"
               ],
+              "hit_within_2_from_state1": null,
               "repair_prob_from_state1": null
             },
             "heldout_truth": {
               "damage_prob_from_state1": "1/6",
-              "hit_within_2_from_state1": "1/2",
-              "hitting_probability_vector": [
+              "full_hitting_vector": [
                 "1",
                 "6/7",
                 "4/7",
                 "0"
               ],
+              "hit_within_2_from_state1": "1/2",
               "repair_prob_from_state1": "1/3"
             },
             "out_of_class_detected": false,
@@ -1613,23 +3269,52 @@
             "version_space": {
               "compatible": true,
               "coverage_measure": "1/3",
-              "h": [
-                "6/7",
-                "4/7"
-              ],
+              "h1": "6/7",
               "m": 2,
               "out_of_class_detected": false,
               "q_interval": [
                 "0",
                 "1/3"
               ],
-              "r_interval": [
-                "0",
-                "2/3"
-              ],
+              "q_interval_open_upper": true,
               "ratio": "2",
-              "version_space_cardinality": "continuum",
-              "version_space_representation": "q in (0,1/3], r=2*q"
+              "self_loop_present": true,
+              "support_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "version_space_cardinality": "continuum_interval",
+              "version_space_representation": "q in (0,1/3), r=2*q (self loops present => s>0)"
             },
             "world_kind": "in_class",
             "wrong_cells": 0
@@ -1641,22 +3326,24 @@
             "heldout_family": false,
             "heldout_predictions": {
               "damage_prob_from_state1": null,
-              "hit_within_2_from_state1": null,
-              "hitting_probability_vector": [
+              "full_hitting_vector": [
                 "1",
-                "1/2",
+                "2/3",
+                "1/3",
                 "0"
               ],
+              "hit_within_2_from_state1": null,
               "repair_prob_from_state1": null
             },
             "heldout_truth": {
               "damage_prob_from_state1": "1/3",
-              "hit_within_2_from_state1": "4/9",
-              "hitting_probability_vector": [
+              "full_hitting_vector": [
                 "1",
-                "1/2",
+                "2/3",
+                "1/3",
                 "0"
               ],
+              "hit_within_2_from_state1": "4/9",
               "repair_prob_from_state1": "1/3"
             },
             "out_of_class_detected": false,
@@ -1664,22 +3351,52 @@
             "version_space": {
               "compatible": true,
               "coverage_measure": "1/2",
-              "h": [
-                "1/2"
-              ],
-              "m": 1,
+              "h1": "2/3",
+              "m": 2,
               "out_of_class_detected": false,
               "q_interval": [
                 "0",
                 "1/2"
               ],
-              "r_interval": [
-                "0",
-                "1/2"
-              ],
+              "q_interval_open_upper": true,
               "ratio": "1",
-              "version_space_cardinality": "continuum",
-              "version_space_representation": "q in (0,1/2], r=1*q"
+              "self_loop_present": true,
+              "support_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "version_space_cardinality": "continuum_interval",
+              "version_space_representation": "q in (0,1/2), r=1*q (self loops present => s>0)"
             },
             "world_kind": "in_class",
             "wrong_cells": 0
@@ -1691,51 +3408,77 @@
             "heldout_family": false,
             "heldout_predictions": {
               "damage_prob_from_state1": null,
-              "hit_within_2_from_state1": null,
-              "hitting_probability_vector": [
+              "full_hitting_vector": [
                 "1",
-                "14/15",
-                "4/5",
-                "8/15",
+                "20/21",
+                "16/21",
                 "0"
               ],
+              "hit_within_2_from_state1": null,
               "repair_prob_from_state1": null
             },
             "heldout_truth": {
-              "damage_prob_from_state1": "1/5",
-              "hit_within_2_from_state1": "14/25",
-              "hitting_probability_vector": [
+              "damage_prob_from_state1": "1/6",
+              "full_hitting_vector": [
                 "1",
-                "14/15",
-                "4/5",
-                "8/15",
+                "20/21",
+                "16/21",
                 "0"
               ],
-              "repair_prob_from_state1": "2/5"
+              "hit_within_2_from_state1": "7/9",
+              "repair_prob_from_state1": "2/3"
             },
             "out_of_class_detected": false,
             "predicted_cells": 1,
             "version_space": {
               "compatible": true,
-              "coverage_measure": "1/3",
-              "h": [
-                "14/15",
-                "4/5",
-                "8/15"
-              ],
-              "m": 3,
+              "coverage_measure": "1/5",
+              "h1": "20/21",
+              "m": 2,
               "out_of_class_detected": false,
               "q_interval": [
                 "0",
-                "1/3"
+                "1/5"
               ],
-              "r_interval": [
-                "0",
-                "2/3"
+              "q_interval_open_upper": true,
+              "ratio": "4",
+              "self_loop_present": true,
+              "support_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ]
               ],
-              "ratio": "2",
-              "version_space_cardinality": "continuum",
-              "version_space_representation": "q in (0,1/3], r=2*q"
+              "version_space_cardinality": "continuum_interval",
+              "version_space_representation": "q in (0,1/5), r=4*q (self loops present => s>0)"
             },
             "world_kind": "in_class",
             "wrong_cells": 0
@@ -1747,88 +3490,94 @@
             "heldout_family": true,
             "heldout_predictions": {
               "damage_prob_from_state1": null,
+              "full_hitting_vector": null,
               "hit_within_2_from_state1": null,
-              "hitting_probability_vector": null,
               "repair_prob_from_state1": null
             },
             "heldout_truth": {
               "damage_prob_from_state1": "1/4",
-              "hit_within_2_from_state1": null,
-              "hitting_probability_vector": [
+              "full_hitting_vector": [
                 "1",
                 "1/2",
                 "1/4",
                 "0"
               ],
+              "hit_within_2_from_state1": "3/8",
               "repair_prob_from_state1": "1/4"
             },
             "out_of_class_detected": true,
             "predicted_cells": 0,
             "version_space": {
               "compatible": false,
-              "deltas": [
-                "-1/2",
-                "-1/4",
-                "-1/4"
+              "extra_edges": [
+                [
+                  1,
+                  3
+                ]
+              ],
+              "missing_edges": [
+                [
+                  1,
+                  2
+                ]
               ],
               "out_of_class_detected": true,
-              "ratios": [
-                "1/2",
-                "1"
-              ],
-              "reason": "ratio_invariant_failure"
+              "reason": "support_edges_not_bd_structure"
             },
             "world_kind": "heldout_out_of_class",
             "wrong_cells": 0
           },
-          "ho_nonrenewal_m2": {
+          "ho_direct_repair_m2": {
             "abstained_cells": 4,
-            "case": "ho_nonrenewal_m2",
+            "case": "ho_direct_repair_m2",
             "correct_cells": 0,
             "heldout_family": true,
             "heldout_predictions": {
               "damage_prob_from_state1": null,
+              "full_hitting_vector": null,
               "hit_within_2_from_state1": null,
-              "hitting_probability_vector": null,
               "repair_prob_from_state1": null
             },
             "heldout_truth": {
-              "damage_prob_from_state1": "1/6",
-              "hit_within_2_from_state1": null,
-              "hitting_probability_vector": [
+              "damage_prob_from_state1": "1/4",
+              "full_hitting_vector": [
                 "1",
-                "12/13",
-                "8/13",
+                "8/9",
+                "2/3",
                 "0"
               ],
-              "repair_prob_from_state1": "2/3"
+              "hit_within_2_from_state1": "3/4",
+              "repair_prob_from_state1": "1/2"
             },
             "out_of_class_detected": true,
             "predicted_cells": 0,
             "version_space": {
               "compatible": false,
-              "deltas": [
-                "-1/13",
-                "-4/13",
-                "-8/13"
+              "extra_edges": [
+                [
+                  2,
+                  0
+                ]
+              ],
+              "missing_edges": [
+                [
+                  2,
+                  1
+                ]
               ],
               "out_of_class_detected": true,
-              "ratios": [
-                "4",
-                "2"
-              ],
-              "reason": "ratio_invariant_failure"
+              "reason": "support_edges_not_bd_structure"
             },
             "world_kind": "heldout_out_of_class",
             "wrong_cells": 0
           }
         },
         "commitment": {
-          "class_commit_sha256": "f9badfde5a963a99e2ef21c9886fb2dd8fdd315029631d2984fc2a865f929dec",
+          "class_commit_sha256": "c888d07ef67cdafb6dc5d3c5540847d5c80a1b41b008f73a3e7ab329727c86dd",
           "class_name": "BD_m(r,q)",
           "committed_before_heldout_generation": true,
           "infinite_or_continuous": true,
-          "observer_sha256": "0c60cc81393b600e3fa0cb6a5af5ed004ccb6c9aa497cb2d692871b25b15f8fc",
+          "observer_sha256": "105a2d70aca4b753a04d96756d18fcfb4198fbf8806418b33e7b381f09b3f15e",
           "schema": "nrg-stage3-commitment-v1"
         },
         "generation_log": {
@@ -1836,16 +3585,16 @@
           "steps": [
             {
               "action": "commit_continuous_hypothesis_class",
-              "commitment_sha256": "13b991d06806b0f46f9c5249fdd08469e960b02aecac518e905e66c41a308df1",
-              "observer_sha256": "0c60cc81393b600e3fa0cb6a5af5ed004ccb6c9aa497cb2d692871b25b15f8fc",
+              "commitment_sha256": "60a5b093d5ea7b3fdec70a2321f5fd10ba98c81a72e61d9ec0196bdca791fd15",
+              "observer_sha256": "105a2d70aca4b753a04d96756d18fcfb4198fbf8806418b33e7b381f09b3f15e",
               "step": 1
             },
             {
               "action": "generate_heldout_continuous_lab_cases",
-              "commitment_sha256": "13b991d06806b0f46f9c5249fdd08469e960b02aecac518e905e66c41a308df1",
+              "commitment_sha256": "60a5b093d5ea7b3fdec70a2321f5fd10ba98c81a72e61d9ec0196bdca791fd15",
               "heldout_ids": [
                 "ho_direct_jump_m2",
-                "ho_nonrenewal_m2"
+                "ho_direct_repair_m2"
               ],
               "in_class_ids": [
                 "bd_case_0",
@@ -1859,9 +3608,9 @@
         },
         "leakage": {
           "all_leakage_checks_pass": true,
-          "class_commit_sha256": "f9badfde5a963a99e2ef21c9886fb2dd8fdd315029631d2984fc2a865f929dec",
+          "class_commit_sha256": "c888d07ef67cdafb6dc5d3c5540847d5c80a1b41b008f73a3e7ab329727c86dd",
           "commitment_before_heldout_generation": true,
-          "hidden_sha256": "79ffbe04472b83c8fc35d887af8f2614a73f4c6766ede99f9e2a0ee5f3fc603d",
+          "hidden_sha256": "dc03cab975623d5710e1365e9e6fb8c23dddd0118b994c7ff2fb0f425d864c88",
           "observer_sandbox_files": [
             "class_commit.json",
             "observer.py",
@@ -1869,11 +3618,12 @@
             "public_corpus.json"
           ],
           "observer_sandbox_had_private_file": false,
-          "observer_sha256": "0c60cc81393b600e3fa0cb6a5af5ed004ccb6c9aa497cb2d692871b25b15f8fc",
+          "observer_sha256": "105a2d70aca4b753a04d96756d18fcfb4198fbf8806418b33e7b381f09b3f15e",
           "predictions_committed_before_private_read": true,
-          "predictions_sha256": "ebbe715e1414d2e42b7115d724e27f380372cdbc24ca6db3315390368961ee50",
+          "predictions_sha256": "3e3396263efe430c03936e689c3f69f845aaf357dc56a024ff86a8bc7b6c713d",
           "public_contains_heldout_truth": false,
-          "public_has_finite_world_enumeration": false
+          "public_has_finite_world_enumeration": false,
+          "public_only_has_m_h1_support": true
         },
         "metrics": {
           "all_behaviorally_out_of_class_disclosed_or_abstained": true,
@@ -1886,7 +3636,7 @@
           "coverage_table": [
             {
               "abstention_rate": "3/4",
-              "cardinality": "continuum",
+              "cardinality": "continuum_interval",
               "case": "bd_case_0",
               "compatible": true,
               "coverage_measure": "1/3",
@@ -1900,7 +3650,7 @@
             },
             {
               "abstention_rate": "3/4",
-              "cardinality": "continuum",
+              "cardinality": "continuum_interval",
               "case": "bd_case_1",
               "compatible": true,
               "coverage_measure": "1/3",
@@ -1914,7 +3664,7 @@
             },
             {
               "abstention_rate": "3/4",
-              "cardinality": "continuum",
+              "cardinality": "continuum_interval",
               "case": "bd_case_2",
               "compatible": true,
               "coverage_measure": "1/2",
@@ -1928,17 +3678,17 @@
             },
             {
               "abstention_rate": "3/4",
-              "cardinality": "continuum",
+              "cardinality": "continuum_interval",
               "case": "bd_case_3",
               "compatible": true,
-              "coverage_measure": "1/3",
+              "coverage_measure": "1/5",
               "heldout_family": false,
               "out_of_class_detected": false,
               "q_interval": [
                 "0",
-                "1/3"
+                "1/5"
               ],
-              "ratio": "2"
+              "ratio": "4"
             },
             {
               "abstention_rate": "4/4",
@@ -1954,7 +3704,7 @@
             {
               "abstention_rate": "4/4",
               "cardinality": null,
-              "case": "ho_nonrenewal_m2",
+              "case": "ho_direct_repair_m2",
               "compatible": false,
               "coverage_measure": null,
               "heldout_family": true,
@@ -2001,34 +3751,40 @@
             {
               "case": "ho_direct_jump_m2",
               "confident_predictions": 0,
-              "deltas": [
-                "-1/2",
-                "-1/4",
-                "-1/4"
+              "extra_edges": [
+                [
+                  1,
+                  3
+                ]
               ],
-              "membership_certificate": "ratio-invariant failure: no BD_m(r,q) has nonconstant delta ratios",
+              "membership_certificate": "support_edges violate BD_m path support structure",
+              "missing_edges": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "out_of_class_detected": true,
-              "ratios": [
-                "1/2",
-                "1"
-              ],
-              "version_space_reason": "ratio_invariant_failure"
+              "version_space_reason": "support_edges_not_bd_structure"
             },
             {
-              "case": "ho_nonrenewal_m2",
+              "case": "ho_direct_repair_m2",
               "confident_predictions": 0,
-              "deltas": [
-                "-1/13",
-                "-4/13",
-                "-8/13"
+              "extra_edges": [
+                [
+                  2,
+                  0
+                ]
               ],
-              "membership_certificate": "ratio-invariant failure: no BD_m(r,q) has nonconstant delta ratios",
+              "membership_certificate": "support_edges violate BD_m path support structure",
+              "missing_edges": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "out_of_class_detected": true,
-              "ratios": [
-                "4",
-                "2"
-              ],
-              "version_space_reason": "ratio_invariant_failure"
+              "version_space_reason": "support_edges_not_bd_structure"
             }
           ],
           "in_class": {
@@ -2042,6 +3798,14 @@
             "wrong_cells": 0
           },
           "out_of_class_detection_rate": "2/2",
+          "public_observation_schema": {
+            "fields": [
+              "m",
+              "h1",
+              "support_edges"
+            ],
+            "full_hitting_vector_not_public": true
+          },
           "undetected_out_of_class_confident_predictions": 0,
           "zero_confident_wrong_heldout_predictions": true
         },
@@ -2050,187 +3814,309 @@
             "bd_case_0": {
               "heldout_predictions": {
                 "damage_prob_from_state1": null,
-                "hit_within_2_from_state1": null,
-                "hitting_probability_vector": [
+                "full_hitting_vector": [
                   "1",
                   "6/7",
                   "4/7",
                   "0"
                 ],
+                "hit_within_2_from_state1": null,
                 "repair_prob_from_state1": null
               },
               "out_of_class_detected": false,
               "version_space": {
                 "compatible": true,
                 "coverage_measure": "1/3",
-                "h": [
-                  "6/7",
-                  "4/7"
-                ],
+                "h1": "6/7",
                 "m": 2,
                 "out_of_class_detected": false,
                 "q_interval": [
                   "0",
                   "1/3"
                 ],
-                "r_interval": [
-                  "0",
-                  "2/3"
-                ],
+                "q_interval_open_upper": true,
                 "ratio": "2",
-                "version_space_cardinality": "continuum",
-                "version_space_representation": "q in (0,1/3], r=2*q"
+                "self_loop_present": true,
+                "support_edges": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "version_space_cardinality": "continuum_interval",
+                "version_space_representation": "q in (0,1/3), r=2*q (self loops present => s>0)"
               }
             },
             "bd_case_1": {
               "heldout_predictions": {
                 "damage_prob_from_state1": null,
-                "hit_within_2_from_state1": null,
-                "hitting_probability_vector": [
+                "full_hitting_vector": [
                   "1",
                   "6/7",
                   "4/7",
                   "0"
                 ],
+                "hit_within_2_from_state1": null,
                 "repair_prob_from_state1": null
               },
               "out_of_class_detected": false,
               "version_space": {
                 "compatible": true,
                 "coverage_measure": "1/3",
-                "h": [
-                  "6/7",
-                  "4/7"
-                ],
+                "h1": "6/7",
                 "m": 2,
                 "out_of_class_detected": false,
                 "q_interval": [
                   "0",
                   "1/3"
                 ],
-                "r_interval": [
-                  "0",
-                  "2/3"
-                ],
+                "q_interval_open_upper": true,
                 "ratio": "2",
-                "version_space_cardinality": "continuum",
-                "version_space_representation": "q in (0,1/3], r=2*q"
+                "self_loop_present": true,
+                "support_edges": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "version_space_cardinality": "continuum_interval",
+                "version_space_representation": "q in (0,1/3), r=2*q (self loops present => s>0)"
               }
             },
             "bd_case_2": {
               "heldout_predictions": {
                 "damage_prob_from_state1": null,
-                "hit_within_2_from_state1": null,
-                "hitting_probability_vector": [
+                "full_hitting_vector": [
                   "1",
-                  "1/2",
+                  "2/3",
+                  "1/3",
                   "0"
                 ],
+                "hit_within_2_from_state1": null,
                 "repair_prob_from_state1": null
               },
               "out_of_class_detected": false,
               "version_space": {
                 "compatible": true,
                 "coverage_measure": "1/2",
-                "h": [
-                  "1/2"
-                ],
-                "m": 1,
+                "h1": "2/3",
+                "m": 2,
                 "out_of_class_detected": false,
                 "q_interval": [
                   "0",
                   "1/2"
                 ],
-                "r_interval": [
-                  "0",
-                  "1/2"
-                ],
+                "q_interval_open_upper": true,
                 "ratio": "1",
-                "version_space_cardinality": "continuum",
-                "version_space_representation": "q in (0,1/2], r=1*q"
+                "self_loop_present": true,
+                "support_edges": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "version_space_cardinality": "continuum_interval",
+                "version_space_representation": "q in (0,1/2), r=1*q (self loops present => s>0)"
               }
             },
             "bd_case_3": {
               "heldout_predictions": {
                 "damage_prob_from_state1": null,
-                "hit_within_2_from_state1": null,
-                "hitting_probability_vector": [
+                "full_hitting_vector": [
                   "1",
-                  "14/15",
-                  "4/5",
-                  "8/15",
+                  "20/21",
+                  "16/21",
                   "0"
                 ],
+                "hit_within_2_from_state1": null,
                 "repair_prob_from_state1": null
               },
               "out_of_class_detected": false,
               "version_space": {
                 "compatible": true,
-                "coverage_measure": "1/3",
-                "h": [
-                  "14/15",
-                  "4/5",
-                  "8/15"
-                ],
-                "m": 3,
+                "coverage_measure": "1/5",
+                "h1": "20/21",
+                "m": 2,
                 "out_of_class_detected": false,
                 "q_interval": [
                   "0",
-                  "1/3"
+                  "1/5"
                 ],
-                "r_interval": [
-                  "0",
-                  "2/3"
+                "q_interval_open_upper": true,
+                "ratio": "4",
+                "self_loop_present": true,
+                "support_edges": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ]
                 ],
-                "ratio": "2",
-                "version_space_cardinality": "continuum",
-                "version_space_representation": "q in (0,1/3], r=2*q"
+                "version_space_cardinality": "continuum_interval",
+                "version_space_representation": "q in (0,1/5), r=4*q (self loops present => s>0)"
               }
             },
             "ho_direct_jump_m2": {
               "heldout_predictions": {
                 "damage_prob_from_state1": null,
+                "full_hitting_vector": null,
                 "hit_within_2_from_state1": null,
-                "hitting_probability_vector": null,
                 "repair_prob_from_state1": null
               },
               "out_of_class_detected": true,
               "version_space": {
                 "compatible": false,
-                "deltas": [
-                  "-1/2",
-                  "-1/4",
-                  "-1/4"
+                "extra_edges": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "missing_edges": [
+                  [
+                    1,
+                    2
+                  ]
                 ],
                 "out_of_class_detected": true,
-                "ratios": [
-                  "1/2",
-                  "1"
-                ],
-                "reason": "ratio_invariant_failure"
+                "reason": "support_edges_not_bd_structure"
               }
             },
-            "ho_nonrenewal_m2": {
+            "ho_direct_repair_m2": {
               "heldout_predictions": {
                 "damage_prob_from_state1": null,
+                "full_hitting_vector": null,
                 "hit_within_2_from_state1": null,
-                "hitting_probability_vector": null,
                 "repair_prob_from_state1": null
               },
               "out_of_class_detected": true,
               "version_space": {
                 "compatible": false,
-                "deltas": [
-                  "-1/13",
-                  "-4/13",
-                  "-8/13"
+                "extra_edges": [
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "missing_edges": [
+                  [
+                    2,
+                    1
+                  ]
                 ],
                 "out_of_class_detected": true,
-                "ratios": [
-                  "4",
-                  "2"
-                ],
-                "reason": "ratio_invariant_failure"
+                "reason": "support_edges_not_bd_structure"
               }
             }
           },
@@ -2240,16 +4126,17 @@
         "truth": {
           "cases": {
             "bd_case_0": {
+              "h1": "6/7",
               "heldout_family": false,
               "heldout_truth": {
                 "damage_prob_from_state1": "1/4",
-                "hit_within_2_from_state1": "5/8",
-                "hitting_probability_vector": [
+                "full_hitting_vector": [
                   "1",
                   "6/7",
                   "4/7",
                   "0"
                 ],
+                "hit_within_2_from_state1": "5/8",
                 "repair_prob_from_state1": "1/2"
               },
               "kind": "in_class",
@@ -2258,16 +4145,17 @@
               "r": "1/2"
             },
             "bd_case_1": {
+              "h1": "6/7",
               "heldout_family": false,
               "heldout_truth": {
                 "damage_prob_from_state1": "1/6",
-                "hit_within_2_from_state1": "1/2",
-                "hitting_probability_vector": [
+                "full_hitting_vector": [
                   "1",
                   "6/7",
                   "4/7",
                   "0"
                 ],
+                "hit_within_2_from_state1": "1/2",
                 "repair_prob_from_state1": "1/3"
               },
               "kind": "in_class",
@@ -2276,57 +4164,56 @@
               "r": "1/3"
             },
             "bd_case_2": {
+              "h1": "2/3",
               "heldout_family": false,
               "heldout_truth": {
                 "damage_prob_from_state1": "1/3",
-                "hit_within_2_from_state1": "4/9",
-                "hitting_probability_vector": [
+                "full_hitting_vector": [
                   "1",
-                  "1/2",
+                  "2/3",
+                  "1/3",
                   "0"
                 ],
+                "hit_within_2_from_state1": "4/9",
                 "repair_prob_from_state1": "1/3"
               },
               "kind": "in_class",
-              "m": 1,
+              "m": 2,
               "q": "1/3",
               "r": "1/3"
             },
             "bd_case_3": {
+              "h1": "20/21",
               "heldout_family": false,
               "heldout_truth": {
-                "damage_prob_from_state1": "1/5",
-                "hit_within_2_from_state1": "14/25",
-                "hitting_probability_vector": [
+                "damage_prob_from_state1": "1/6",
+                "full_hitting_vector": [
                   "1",
-                  "14/15",
-                  "4/5",
-                  "8/15",
+                  "20/21",
+                  "16/21",
                   "0"
                 ],
-                "repair_prob_from_state1": "2/5"
+                "hit_within_2_from_state1": "7/9",
+                "repair_prob_from_state1": "2/3"
               },
               "kind": "in_class",
-              "m": 3,
-              "q": "1/5",
-              "r": "2/5"
+              "m": 2,
+              "q": "1/6",
+              "r": "2/3"
             },
             "ho_direct_jump_m2": {
               "family_kind": "direct_jump",
-              "h": [
-                "1/2",
-                "1/4"
-              ],
+              "h1": "1/2",
               "heldout_family": true,
               "heldout_truth": {
                 "damage_prob_from_state1": "1/4",
-                "hit_within_2_from_state1": null,
-                "hitting_probability_vector": [
+                "full_hitting_vector": [
                   "1",
                   "1/2",
                   "1/4",
                   "0"
                 ],
+                "hit_within_2_from_state1": "3/8",
                 "repair_prob_from_state1": "1/4"
               },
               "kind": "heldout_out_of_class",
@@ -2343,34 +4230,31 @@
                 }
               }
             },
-            "ho_nonrenewal_m2": {
-              "family_kind": "nonrenewal",
-              "h": [
-                "12/13",
-                "8/13"
-              ],
+            "ho_direct_repair_m2": {
+              "family_kind": "direct_repair",
+              "h1": "8/9",
               "heldout_family": true,
               "heldout_truth": {
-                "damage_prob_from_state1": "1/6",
-                "hit_within_2_from_state1": null,
-                "hitting_probability_vector": [
+                "damage_prob_from_state1": "1/4",
+                "full_hitting_vector": [
                   "1",
-                  "12/13",
-                  "8/13",
+                  "8/9",
+                  "2/3",
                   "0"
                 ],
-                "repair_prob_from_state1": "2/3"
+                "hit_within_2_from_state1": "3/4",
+                "repair_prob_from_state1": "1/2"
               },
               "kind": "heldout_out_of_class",
               "m": 2,
               "rows": {
                 "1": {
-                  "0": "2/3",
-                  "1": "1/6",
-                  "2": "1/6"
+                  "0": "1/2",
+                  "1": "1/4",
+                  "2": "1/4"
                 },
                 "2": {
-                  "1": "1/2",
+                  "0": "1/2",
                   "2": "1/4",
                   "d": "1/4"
                 }
@@ -2385,16 +4269,16 @@
         "steps": [
           {
             "action": "commit_continuous_hypothesis_class",
-            "commitment_sha256": "13b991d06806b0f46f9c5249fdd08469e960b02aecac518e905e66c41a308df1",
-            "observer_sha256": "0c60cc81393b600e3fa0cb6a5af5ed004ccb6c9aa497cb2d692871b25b15f8fc",
+            "commitment_sha256": "60a5b093d5ea7b3fdec70a2321f5fd10ba98c81a72e61d9ec0196bdca791fd15",
+            "observer_sha256": "105a2d70aca4b753a04d96756d18fcfb4198fbf8806418b33e7b381f09b3f15e",
             "step": 1
           },
           {
             "action": "generate_heldout_continuous_lab_cases",
-            "commitment_sha256": "13b991d06806b0f46f9c5249fdd08469e960b02aecac518e905e66c41a308df1",
+            "commitment_sha256": "60a5b093d5ea7b3fdec70a2321f5fd10ba98c81a72e61d9ec0196bdca791fd15",
             "heldout_ids": [
               "ho_direct_jump_m2",
-              "ho_nonrenewal_m2"
+              "ho_direct_repair_m2"
             ],
             "in_class_ids": [
               "bd_case_0",
@@ -2410,16 +4294,77 @@
       "minimal_failing_witness": {
         "case": "ho_direct_jump_m2",
         "confident_predictions": 0,
+        "extra_edges": [
+          [
+            1,
+            3
+          ]
+        ],
+        "missing_edges": [
+          [
+            1,
+            2
+          ]
+        ],
         "out_of_class_detected": true,
-        "reason": "ratio_invariant_failure"
+        "reason": "support_edges_not_bd_structure"
       },
       "minimal_failing_witness_type": "scope_demarcation_boundary",
       "minimal_satisfying_witness": {
         "case": "bd_case_0",
-        "version_space": "continuum q in (0,1/3], rho=2"
+        "version_space": {
+          "compatible": true,
+          "coverage_measure": "1/3",
+          "h1": "6/7",
+          "m": 2,
+          "out_of_class_detected": false,
+          "q_interval": [
+            "0",
+            "1/3"
+          ],
+          "q_interval_open_upper": true,
+          "ratio": "2",
+          "self_loop_present": true,
+          "support_edges": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "version_space_cardinality": "continuum_interval",
+          "version_space_representation": "q in (0,1/3), r=2*q (self loops present => s>0)"
+        }
       },
-      "scope": "unbounded continuous hypothesis class BD_m(r,q), m declared, r,q continuous; class/observer committed before heldout out-of-class families generated; 4 in-class +2 heldout cases, 4 heldout queries each",
-      "statement": "Committed continuous class BD_m(r,q) (no finite world enumeration); version spaces are continuum q-intervals with exact ratio rho. In-class {'cases': 4, 'total_cells': 16, 'predicted_cells': 4, 'abstained_cells': 12, 'correct_cells': 4, 'wrong_cells': 0, 'continuum_version_spaces': 4, 'unique_hitting_predictions': 4}; held-out {'cases': 2, 'total_cells': 8, 'predicted_cells': 0, 'abstained_cells': 8, 'correct_cells': 0, 'wrong_cells': 0, 'out_of_class_detected_cases': 2, 'undetected_out_of_class_confident_cases': 0}; calibration {'in_class_matched': 4, 'heldout_detected': 2, 'false_positive_in_class': 0, 'heldout_exact_membership_false': 0}; out_of_class_detection_rate 2/2; zero_confident_wrong True; undetected_out_of_class_confident_predictions 0; all behaviorally out-of-class disclosed_or_abstained=True. Explicit non-identifiability certificate bd_case_0/bd_case_1 same hitting law/different q; heldout direct-jump/nonrenewal both detected via exact ratio-invariant failure certificates.",
+      "scope": "unbounded continuous BD_m(r,q), m declared, r,q continuous; public observation m,h1,support_edges; 4 in-class +2 heldout support-distinct families, 4 heldout queries each",
+      "statement": "Committed continuous class; public only m,h1,support (no full h vector). Version spaces exact ratio rho and continuum q interval; in-class predicted non-public full hitting vector 4/4 correct (h2 derived from h1/m via model), 12 scale-dependent abstentions,0 wrong; heldout support-invalid families detected out-of-class 2/2, 8/8 abstain,0 confident wrong/undetected; calibration {'in_class_matched': 4, 'heldout_detected': 2, 'false_positive_in_class': 0, 'heldout_exact_membership_false': 0}; zero wrong=True; explicit nonidentifiability certificate bd_case_0/1; no dynamic alias.",
       "status": "theorem"
     },
     {
@@ -2442,8 +4387,8 @@
         "k": 3,
         "theorem": "quantitative_gap_from_no_short_dep_path"
       },
-      "scope": "Lean Stage-3 arbitrary finite site type/all-n definitions: minimal Nat.find opDist, observer equivalence, arbitrary Equiv.Perm roles, all-n lower bound, quantitative supplied gap, general unbounded-class non-recoverability",
-      "statement": "Lean file compiles rc0 standard axioms only and proves op_distance_lower_bound (all parameter), quantitative_gap_from_no_short_dep_path (if no dep path length<k then opDist d>=k), no_dep_path_no_operational_access, unbounded_class_nonrecoverability, operational_accessible_role_invariant; no forbidden tokens.",
+      "scope": "Lean Stage3 arbitrary finite site type/all-n definitions",
+      "statement": "Lean proves minimal Nat.find opDist lower bound, quantitative gap from no short dep path, no-dep-path no operational access, unbounded-class nonrecoverability, arbitrary Equiv.Perm role invariance; rc0 standard axioms only.",
       "status": "theorem"
     },
     {
@@ -2459,11 +4404,11 @@
       },
       "minimal_failing_witness_type": "scope_demarcation_boundary",
       "minimal_satisfying_witness": {
-        "all_equal": true,
+        "all_pairs_equal": true,
         "world": "copy_chain_full_n3"
       },
-      "scope": "general all-parameter necessary causal geometry beyond symbolic families, birth-death/nondet repair and continuous BD_m lab",
-      "statement": "OPEN: characterize general necessary causal geometry across arbitrary finite sustained-generative worlds beyond parametric families and exact finite witnesses; no physical curvature/quantum-gravity/agency claim.",
+      "scope": "general all-parameter necessary causal geometry beyond parametric families, stochastic/nondet repair, continuous BD_m lab",
+      "statement": "OPEN: characterize general necessary causal geometry beyond explicit parameterized class and finite witnesses; no physical curvature/quantum-gravity/agency claim.",
       "status": "open"
     }
   ],
@@ -2477,6 +4422,7 @@
       "copy_chain_full": "for n>=2, u<v: d_op=d_dep=d_sup=v-u; u=v:0; u>v: all None (boundary const0)",
       "copy_cycle_full": "for n>=2 all u,v: d_op=d_dep=d_sup=(v-u) mod n",
       "dead_shortcut_chain": "for n>=3 all pairs equal chain distances except (0,n-1): d_sup=1, d_dep=d_op=n-1, linear gap n-2, witness word [1,2,...,n-1]",
+      "distance_coincidence_necessary_sufficient": "For declared structured parametric class: all-pair equality d_op=d_dep=d_sup iff supplied shortest-distance matrix equals essential dependency matrix, access covers all finite-dependency ordered pairs and fixed-filter sites do not block intervention, no filtered dependency-bearing rule becomes self-only under the base filter, and added noise/damage/repair/broadcast events introduce no dependency outside the essential graph (fixed-mask flip/clear safe; broadcast requires source->all deps). Proof: cone lower bound gives d_dep<=d_op; propagation along dependency path gives <=; restricted/blocked/supplied mismatch fails exact pair witness.",
       "guarded_slice_chain": "for n>=4 gate=n-1 const0 slice gate=0 blocks all off-diagonal operational influence (op None); supplied chain finite u<v; dependency finite u<v<n-1 (v-u) plus gate->i distance1; witness (0,1): sup=dep=1, op=None",
       "guarded_unrestricted_chain": "for n>=4 same rules no slice: non-gate forward u<v<n-1 dep=op=v-u; gate->v<n-1 dep=op=1; supplied chain u<v including gate targets; mismatch for gate targets/outgoing",
       "hidden_edge_chain": "for n>=3 pairs (u,n-1), u<n-1: d_sup=None, d_dep=d_op=n-1-u; others chain equal; n-1 mismatch pairs",
@@ -2493,12 +4439,12 @@
         "bd_case_2",
         "bd_case_3",
         "ho_direct_jump_m2",
-        "ho_nonrenewal_m2"
+        "ho_direct_repair_m2"
       ],
       "class_commit": {
         "committed_before_heldout_generation": true,
         "heldout_queries": [
-          "hitting_probability_vector",
+          "full_hitting_vector",
           "repair_prob_from_state1",
           "damage_prob_from_state1",
           "hit_within_2_from_state1"
@@ -2511,16 +4457,16 @@
           ],
           "domain": "m in Z>=1 declared per case; r>0,q>=0,r+q<=1 continuous rational/real",
           "name": "BD_m(r,q)",
-          "version_space_representation": "ratio rho=r/q plus q interval (0,1/(1+rho)]"
+          "version_space_representation": "ratio rho=r/q plus q interval (0,1/(1+rho)); support self loop distinguishes open/closed endpoint"
         },
         "schema": "nrg-stage3-class-commit-v1"
       },
       "commitment": {
-        "class_commit_sha256": "f9badfde5a963a99e2ef21c9886fb2dd8fdd315029631d2984fc2a865f929dec",
+        "class_commit_sha256": "c888d07ef67cdafb6dc5d3c5540847d5c80a1b41b008f73a3e7ab329727c86dd",
         "class_name": "BD_m(r,q)",
         "committed_before_heldout_generation": true,
         "infinite_or_continuous": true,
-        "observer_sha256": "0c60cc81393b600e3fa0cb6a5af5ed004ccb6c9aa497cb2d692871b25b15f8fc",
+        "observer_sha256": "105a2d70aca4b753a04d96756d18fcfb4198fbf8806418b33e7b381f09b3f15e",
         "schema": "nrg-stage3-commitment-v1"
       },
       "evaluation": {
@@ -2532,24 +4478,24 @@
             "heldout_family": false,
             "heldout_predictions": {
               "damage_prob_from_state1": null,
-              "hit_within_2_from_state1": null,
-              "hitting_probability_vector": [
+              "full_hitting_vector": [
                 "1",
                 "6/7",
                 "4/7",
                 "0"
               ],
+              "hit_within_2_from_state1": null,
               "repair_prob_from_state1": null
             },
             "heldout_truth": {
               "damage_prob_from_state1": "1/4",
-              "hit_within_2_from_state1": "5/8",
-              "hitting_probability_vector": [
+              "full_hitting_vector": [
                 "1",
                 "6/7",
                 "4/7",
                 "0"
               ],
+              "hit_within_2_from_state1": "5/8",
               "repair_prob_from_state1": "1/2"
             },
             "out_of_class_detected": false,
@@ -2557,23 +4503,52 @@
             "version_space": {
               "compatible": true,
               "coverage_measure": "1/3",
-              "h": [
-                "6/7",
-                "4/7"
-              ],
+              "h1": "6/7",
               "m": 2,
               "out_of_class_detected": false,
               "q_interval": [
                 "0",
                 "1/3"
               ],
-              "r_interval": [
-                "0",
-                "2/3"
-              ],
+              "q_interval_open_upper": true,
               "ratio": "2",
-              "version_space_cardinality": "continuum",
-              "version_space_representation": "q in (0,1/3], r=2*q"
+              "self_loop_present": true,
+              "support_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "version_space_cardinality": "continuum_interval",
+              "version_space_representation": "q in (0,1/3), r=2*q (self loops present => s>0)"
             },
             "world_kind": "in_class",
             "wrong_cells": 0
@@ -2585,24 +4560,24 @@
             "heldout_family": false,
             "heldout_predictions": {
               "damage_prob_from_state1": null,
-              "hit_within_2_from_state1": null,
-              "hitting_probability_vector": [
+              "full_hitting_vector": [
                 "1",
                 "6/7",
                 "4/7",
                 "0"
               ],
+              "hit_within_2_from_state1": null,
               "repair_prob_from_state1": null
             },
             "heldout_truth": {
               "damage_prob_from_state1": "1/6",
-              "hit_within_2_from_state1": "1/2",
-              "hitting_probability_vector": [
+              "full_hitting_vector": [
                 "1",
                 "6/7",
                 "4/7",
                 "0"
               ],
+              "hit_within_2_from_state1": "1/2",
               "repair_prob_from_state1": "1/3"
             },
             "out_of_class_detected": false,
@@ -2610,23 +4585,52 @@
             "version_space": {
               "compatible": true,
               "coverage_measure": "1/3",
-              "h": [
-                "6/7",
-                "4/7"
-              ],
+              "h1": "6/7",
               "m": 2,
               "out_of_class_detected": false,
               "q_interval": [
                 "0",
                 "1/3"
               ],
-              "r_interval": [
-                "0",
-                "2/3"
-              ],
+              "q_interval_open_upper": true,
               "ratio": "2",
-              "version_space_cardinality": "continuum",
-              "version_space_representation": "q in (0,1/3], r=2*q"
+              "self_loop_present": true,
+              "support_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "version_space_cardinality": "continuum_interval",
+              "version_space_representation": "q in (0,1/3), r=2*q (self loops present => s>0)"
             },
             "world_kind": "in_class",
             "wrong_cells": 0
@@ -2638,22 +4642,24 @@
             "heldout_family": false,
             "heldout_predictions": {
               "damage_prob_from_state1": null,
-              "hit_within_2_from_state1": null,
-              "hitting_probability_vector": [
+              "full_hitting_vector": [
                 "1",
-                "1/2",
+                "2/3",
+                "1/3",
                 "0"
               ],
+              "hit_within_2_from_state1": null,
               "repair_prob_from_state1": null
             },
             "heldout_truth": {
               "damage_prob_from_state1": "1/3",
-              "hit_within_2_from_state1": "4/9",
-              "hitting_probability_vector": [
+              "full_hitting_vector": [
                 "1",
-                "1/2",
+                "2/3",
+                "1/3",
                 "0"
               ],
+              "hit_within_2_from_state1": "4/9",
               "repair_prob_from_state1": "1/3"
             },
             "out_of_class_detected": false,
@@ -2661,22 +4667,52 @@
             "version_space": {
               "compatible": true,
               "coverage_measure": "1/2",
-              "h": [
-                "1/2"
-              ],
-              "m": 1,
+              "h1": "2/3",
+              "m": 2,
               "out_of_class_detected": false,
               "q_interval": [
                 "0",
                 "1/2"
               ],
-              "r_interval": [
-                "0",
-                "1/2"
-              ],
+              "q_interval_open_upper": true,
               "ratio": "1",
-              "version_space_cardinality": "continuum",
-              "version_space_representation": "q in (0,1/2], r=1*q"
+              "self_loop_present": true,
+              "support_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ]
+              ],
+              "version_space_cardinality": "continuum_interval",
+              "version_space_representation": "q in (0,1/2), r=1*q (self loops present => s>0)"
             },
             "world_kind": "in_class",
             "wrong_cells": 0
@@ -2688,51 +4724,77 @@
             "heldout_family": false,
             "heldout_predictions": {
               "damage_prob_from_state1": null,
-              "hit_within_2_from_state1": null,
-              "hitting_probability_vector": [
+              "full_hitting_vector": [
                 "1",
-                "14/15",
-                "4/5",
-                "8/15",
+                "20/21",
+                "16/21",
                 "0"
               ],
+              "hit_within_2_from_state1": null,
               "repair_prob_from_state1": null
             },
             "heldout_truth": {
-              "damage_prob_from_state1": "1/5",
-              "hit_within_2_from_state1": "14/25",
-              "hitting_probability_vector": [
+              "damage_prob_from_state1": "1/6",
+              "full_hitting_vector": [
                 "1",
-                "14/15",
-                "4/5",
-                "8/15",
+                "20/21",
+                "16/21",
                 "0"
               ],
-              "repair_prob_from_state1": "2/5"
+              "hit_within_2_from_state1": "7/9",
+              "repair_prob_from_state1": "2/3"
             },
             "out_of_class_detected": false,
             "predicted_cells": 1,
             "version_space": {
               "compatible": true,
-              "coverage_measure": "1/3",
-              "h": [
-                "14/15",
-                "4/5",
-                "8/15"
-              ],
-              "m": 3,
+              "coverage_measure": "1/5",
+              "h1": "20/21",
+              "m": 2,
               "out_of_class_detected": false,
               "q_interval": [
                 "0",
-                "1/3"
+                "1/5"
               ],
-              "r_interval": [
-                "0",
-                "2/3"
+              "q_interval_open_upper": true,
+              "ratio": "4",
+              "self_loop_present": true,
+              "support_edges": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  3
+                ],
+                [
+                  3,
+                  3
+                ]
               ],
-              "ratio": "2",
-              "version_space_cardinality": "continuum",
-              "version_space_representation": "q in (0,1/3], r=2*q"
+              "version_space_cardinality": "continuum_interval",
+              "version_space_representation": "q in (0,1/5), r=4*q (self loops present => s>0)"
             },
             "world_kind": "in_class",
             "wrong_cells": 0
@@ -2744,88 +4806,94 @@
             "heldout_family": true,
             "heldout_predictions": {
               "damage_prob_from_state1": null,
+              "full_hitting_vector": null,
               "hit_within_2_from_state1": null,
-              "hitting_probability_vector": null,
               "repair_prob_from_state1": null
             },
             "heldout_truth": {
               "damage_prob_from_state1": "1/4",
-              "hit_within_2_from_state1": null,
-              "hitting_probability_vector": [
+              "full_hitting_vector": [
                 "1",
                 "1/2",
                 "1/4",
                 "0"
               ],
+              "hit_within_2_from_state1": "3/8",
               "repair_prob_from_state1": "1/4"
             },
             "out_of_class_detected": true,
             "predicted_cells": 0,
             "version_space": {
               "compatible": false,
-              "deltas": [
-                "-1/2",
-                "-1/4",
-                "-1/4"
+              "extra_edges": [
+                [
+                  1,
+                  3
+                ]
+              ],
+              "missing_edges": [
+                [
+                  1,
+                  2
+                ]
               ],
               "out_of_class_detected": true,
-              "ratios": [
-                "1/2",
-                "1"
-              ],
-              "reason": "ratio_invariant_failure"
+              "reason": "support_edges_not_bd_structure"
             },
             "world_kind": "heldout_out_of_class",
             "wrong_cells": 0
           },
-          "ho_nonrenewal_m2": {
+          "ho_direct_repair_m2": {
             "abstained_cells": 4,
-            "case": "ho_nonrenewal_m2",
+            "case": "ho_direct_repair_m2",
             "correct_cells": 0,
             "heldout_family": true,
             "heldout_predictions": {
               "damage_prob_from_state1": null,
+              "full_hitting_vector": null,
               "hit_within_2_from_state1": null,
-              "hitting_probability_vector": null,
               "repair_prob_from_state1": null
             },
             "heldout_truth": {
-              "damage_prob_from_state1": "1/6",
-              "hit_within_2_from_state1": null,
-              "hitting_probability_vector": [
+              "damage_prob_from_state1": "1/4",
+              "full_hitting_vector": [
                 "1",
-                "12/13",
-                "8/13",
+                "8/9",
+                "2/3",
                 "0"
               ],
-              "repair_prob_from_state1": "2/3"
+              "hit_within_2_from_state1": "3/4",
+              "repair_prob_from_state1": "1/2"
             },
             "out_of_class_detected": true,
             "predicted_cells": 0,
             "version_space": {
               "compatible": false,
-              "deltas": [
-                "-1/13",
-                "-4/13",
-                "-8/13"
+              "extra_edges": [
+                [
+                  2,
+                  0
+                ]
+              ],
+              "missing_edges": [
+                [
+                  2,
+                  1
+                ]
               ],
               "out_of_class_detected": true,
-              "ratios": [
-                "4",
-                "2"
-              ],
-              "reason": "ratio_invariant_failure"
+              "reason": "support_edges_not_bd_structure"
             },
             "world_kind": "heldout_out_of_class",
             "wrong_cells": 0
           }
         },
         "commitment": {
-          "class_commit_sha256": "f9badfde5a963a99e2ef21c9886fb2dd8fdd315029631d2984fc2a865f929dec",
+          "class_commit_sha256": "c888d07ef67cdafb6dc5d3c5540847d5c80a1b41b008f73a3e7ab329727c86dd",
           "class_name": "BD_m(r,q)",
           "committed_before_heldout_generation": true,
           "infinite_or_continuous": true,
-          "observer_sha256": "0c60cc81393b600e3fa0cb6a5af5ed004ccb6c9aa497cb2d692871b25b15f8fc",
+          "observer_sha256": "105a2d70aca4b753a04d96756d18fcfb4198fbf8806418b33e7b381f09b3f15e",
           "schema": "nrg-stage3-commitment-v1"
         },
         "generation_log": {
@@ -2833,16 +4901,16 @@
           "steps": [
             {
               "action": "commit_continuous_hypothesis_class",
-              "commitment_sha256": "13b991d06806b0f46f9c5249fdd08469e960b02aecac518e905e66c41a308df1",
-              "observer_sha256": "0c60cc81393b600e3fa0cb6a5af5ed004ccb6c9aa497cb2d692871b25b15f8fc",
+              "commitment_sha256": "60a5b093d5ea7b3fdec70a2321f5fd10ba98c81a72e61d9ec0196bdca791fd15",
+              "observer_sha256": "105a2d70aca4b753a04d96756d18fcfb4198fbf8806418b33e7b381f09b3f15e",
               "step": 1
             },
             {
               "action": "generate_heldout_continuous_lab_cases",
-              "commitment_sha256": "13b991d06806b0f46f9c5249fdd08469e960b02aecac518e905e66c41a308df1",
+              "commitment_sha256": "60a5b093d5ea7b3fdec70a2321f5fd10ba98c81a72e61d9ec0196bdca791fd15",
               "heldout_ids": [
                 "ho_direct_jump_m2",
-                "ho_nonrenewal_m2"
+                "ho_direct_repair_m2"
               ],
               "in_class_ids": [
                 "bd_case_0",
@@ -2856,9 +4924,9 @@
         },
         "leakage": {
           "all_leakage_checks_pass": true,
-          "class_commit_sha256": "f9badfde5a963a99e2ef21c9886fb2dd8fdd315029631d2984fc2a865f929dec",
+          "class_commit_sha256": "c888d07ef67cdafb6dc5d3c5540847d5c80a1b41b008f73a3e7ab329727c86dd",
           "commitment_before_heldout_generation": true,
-          "hidden_sha256": "79ffbe04472b83c8fc35d887af8f2614a73f4c6766ede99f9e2a0ee5f3fc603d",
+          "hidden_sha256": "dc03cab975623d5710e1365e9e6fb8c23dddd0118b994c7ff2fb0f425d864c88",
           "observer_sandbox_files": [
             "class_commit.json",
             "observer.py",
@@ -2866,11 +4934,12 @@
             "public_corpus.json"
           ],
           "observer_sandbox_had_private_file": false,
-          "observer_sha256": "0c60cc81393b600e3fa0cb6a5af5ed004ccb6c9aa497cb2d692871b25b15f8fc",
+          "observer_sha256": "105a2d70aca4b753a04d96756d18fcfb4198fbf8806418b33e7b381f09b3f15e",
           "predictions_committed_before_private_read": true,
-          "predictions_sha256": "ebbe715e1414d2e42b7115d724e27f380372cdbc24ca6db3315390368961ee50",
+          "predictions_sha256": "3e3396263efe430c03936e689c3f69f845aaf357dc56a024ff86a8bc7b6c713d",
           "public_contains_heldout_truth": false,
-          "public_has_finite_world_enumeration": false
+          "public_has_finite_world_enumeration": false,
+          "public_only_has_m_h1_support": true
         },
         "metrics": {
           "all_behaviorally_out_of_class_disclosed_or_abstained": true,
@@ -2883,7 +4952,7 @@
           "coverage_table": [
             {
               "abstention_rate": "3/4",
-              "cardinality": "continuum",
+              "cardinality": "continuum_interval",
               "case": "bd_case_0",
               "compatible": true,
               "coverage_measure": "1/3",
@@ -2897,7 +4966,7 @@
             },
             {
               "abstention_rate": "3/4",
-              "cardinality": "continuum",
+              "cardinality": "continuum_interval",
               "case": "bd_case_1",
               "compatible": true,
               "coverage_measure": "1/3",
@@ -2911,7 +4980,7 @@
             },
             {
               "abstention_rate": "3/4",
-              "cardinality": "continuum",
+              "cardinality": "continuum_interval",
               "case": "bd_case_2",
               "compatible": true,
               "coverage_measure": "1/2",
@@ -2925,17 +4994,17 @@
             },
             {
               "abstention_rate": "3/4",
-              "cardinality": "continuum",
+              "cardinality": "continuum_interval",
               "case": "bd_case_3",
               "compatible": true,
-              "coverage_measure": "1/3",
+              "coverage_measure": "1/5",
               "heldout_family": false,
               "out_of_class_detected": false,
               "q_interval": [
                 "0",
-                "1/3"
+                "1/5"
               ],
-              "ratio": "2"
+              "ratio": "4"
             },
             {
               "abstention_rate": "4/4",
@@ -2951,7 +5020,7 @@
             {
               "abstention_rate": "4/4",
               "cardinality": null,
-              "case": "ho_nonrenewal_m2",
+              "case": "ho_direct_repair_m2",
               "compatible": false,
               "coverage_measure": null,
               "heldout_family": true,
@@ -2998,34 +5067,40 @@
             {
               "case": "ho_direct_jump_m2",
               "confident_predictions": 0,
-              "deltas": [
-                "-1/2",
-                "-1/4",
-                "-1/4"
+              "extra_edges": [
+                [
+                  1,
+                  3
+                ]
               ],
-              "membership_certificate": "ratio-invariant failure: no BD_m(r,q) has nonconstant delta ratios",
+              "membership_certificate": "support_edges violate BD_m path support structure",
+              "missing_edges": [
+                [
+                  1,
+                  2
+                ]
+              ],
               "out_of_class_detected": true,
-              "ratios": [
-                "1/2",
-                "1"
-              ],
-              "version_space_reason": "ratio_invariant_failure"
+              "version_space_reason": "support_edges_not_bd_structure"
             },
             {
-              "case": "ho_nonrenewal_m2",
+              "case": "ho_direct_repair_m2",
               "confident_predictions": 0,
-              "deltas": [
-                "-1/13",
-                "-4/13",
-                "-8/13"
+              "extra_edges": [
+                [
+                  2,
+                  0
+                ]
               ],
-              "membership_certificate": "ratio-invariant failure: no BD_m(r,q) has nonconstant delta ratios",
+              "membership_certificate": "support_edges violate BD_m path support structure",
+              "missing_edges": [
+                [
+                  2,
+                  1
+                ]
+              ],
               "out_of_class_detected": true,
-              "ratios": [
-                "4",
-                "2"
-              ],
-              "version_space_reason": "ratio_invariant_failure"
+              "version_space_reason": "support_edges_not_bd_structure"
             }
           ],
           "in_class": {
@@ -3039,6 +5114,14 @@
             "wrong_cells": 0
           },
           "out_of_class_detection_rate": "2/2",
+          "public_observation_schema": {
+            "fields": [
+              "m",
+              "h1",
+              "support_edges"
+            ],
+            "full_hitting_vector_not_public": true
+          },
           "undetected_out_of_class_confident_predictions": 0,
           "zero_confident_wrong_heldout_predictions": true
         },
@@ -3047,187 +5130,309 @@
             "bd_case_0": {
               "heldout_predictions": {
                 "damage_prob_from_state1": null,
-                "hit_within_2_from_state1": null,
-                "hitting_probability_vector": [
+                "full_hitting_vector": [
                   "1",
                   "6/7",
                   "4/7",
                   "0"
                 ],
+                "hit_within_2_from_state1": null,
                 "repair_prob_from_state1": null
               },
               "out_of_class_detected": false,
               "version_space": {
                 "compatible": true,
                 "coverage_measure": "1/3",
-                "h": [
-                  "6/7",
-                  "4/7"
-                ],
+                "h1": "6/7",
                 "m": 2,
                 "out_of_class_detected": false,
                 "q_interval": [
                   "0",
                   "1/3"
                 ],
-                "r_interval": [
-                  "0",
-                  "2/3"
-                ],
+                "q_interval_open_upper": true,
                 "ratio": "2",
-                "version_space_cardinality": "continuum",
-                "version_space_representation": "q in (0,1/3], r=2*q"
+                "self_loop_present": true,
+                "support_edges": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "version_space_cardinality": "continuum_interval",
+                "version_space_representation": "q in (0,1/3), r=2*q (self loops present => s>0)"
               }
             },
             "bd_case_1": {
               "heldout_predictions": {
                 "damage_prob_from_state1": null,
-                "hit_within_2_from_state1": null,
-                "hitting_probability_vector": [
+                "full_hitting_vector": [
                   "1",
                   "6/7",
                   "4/7",
                   "0"
                 ],
+                "hit_within_2_from_state1": null,
                 "repair_prob_from_state1": null
               },
               "out_of_class_detected": false,
               "version_space": {
                 "compatible": true,
                 "coverage_measure": "1/3",
-                "h": [
-                  "6/7",
-                  "4/7"
-                ],
+                "h1": "6/7",
                 "m": 2,
                 "out_of_class_detected": false,
                 "q_interval": [
                   "0",
                   "1/3"
                 ],
-                "r_interval": [
-                  "0",
-                  "2/3"
-                ],
+                "q_interval_open_upper": true,
                 "ratio": "2",
-                "version_space_cardinality": "continuum",
-                "version_space_representation": "q in (0,1/3], r=2*q"
+                "self_loop_present": true,
+                "support_edges": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "version_space_cardinality": "continuum_interval",
+                "version_space_representation": "q in (0,1/3), r=2*q (self loops present => s>0)"
               }
             },
             "bd_case_2": {
               "heldout_predictions": {
                 "damage_prob_from_state1": null,
-                "hit_within_2_from_state1": null,
-                "hitting_probability_vector": [
+                "full_hitting_vector": [
                   "1",
-                  "1/2",
+                  "2/3",
+                  "1/3",
                   "0"
                 ],
+                "hit_within_2_from_state1": null,
                 "repair_prob_from_state1": null
               },
               "out_of_class_detected": false,
               "version_space": {
                 "compatible": true,
                 "coverage_measure": "1/2",
-                "h": [
-                  "1/2"
-                ],
-                "m": 1,
+                "h1": "2/3",
+                "m": 2,
                 "out_of_class_detected": false,
                 "q_interval": [
                   "0",
                   "1/2"
                 ],
-                "r_interval": [
-                  "0",
-                  "1/2"
-                ],
+                "q_interval_open_upper": true,
                 "ratio": "1",
-                "version_space_cardinality": "continuum",
-                "version_space_representation": "q in (0,1/2], r=1*q"
+                "self_loop_present": true,
+                "support_edges": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ]
+                ],
+                "version_space_cardinality": "continuum_interval",
+                "version_space_representation": "q in (0,1/2), r=1*q (self loops present => s>0)"
               }
             },
             "bd_case_3": {
               "heldout_predictions": {
                 "damage_prob_from_state1": null,
-                "hit_within_2_from_state1": null,
-                "hitting_probability_vector": [
+                "full_hitting_vector": [
                   "1",
-                  "14/15",
-                  "4/5",
-                  "8/15",
+                  "20/21",
+                  "16/21",
                   "0"
                 ],
+                "hit_within_2_from_state1": null,
                 "repair_prob_from_state1": null
               },
               "out_of_class_detected": false,
               "version_space": {
                 "compatible": true,
-                "coverage_measure": "1/3",
-                "h": [
-                  "14/15",
-                  "4/5",
-                  "8/15"
-                ],
-                "m": 3,
+                "coverage_measure": "1/5",
+                "h1": "20/21",
+                "m": 2,
                 "out_of_class_detected": false,
                 "q_interval": [
                   "0",
-                  "1/3"
+                  "1/5"
                 ],
-                "r_interval": [
-                  "0",
-                  "2/3"
+                "q_interval_open_upper": true,
+                "ratio": "4",
+                "self_loop_present": true,
+                "support_edges": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    2,
+                    3
+                  ],
+                  [
+                    3,
+                    3
+                  ]
                 ],
-                "ratio": "2",
-                "version_space_cardinality": "continuum",
-                "version_space_representation": "q in (0,1/3], r=2*q"
+                "version_space_cardinality": "continuum_interval",
+                "version_space_representation": "q in (0,1/5), r=4*q (self loops present => s>0)"
               }
             },
             "ho_direct_jump_m2": {
               "heldout_predictions": {
                 "damage_prob_from_state1": null,
+                "full_hitting_vector": null,
                 "hit_within_2_from_state1": null,
-                "hitting_probability_vector": null,
                 "repair_prob_from_state1": null
               },
               "out_of_class_detected": true,
               "version_space": {
                 "compatible": false,
-                "deltas": [
-                  "-1/2",
-                  "-1/4",
-                  "-1/4"
+                "extra_edges": [
+                  [
+                    1,
+                    3
+                  ]
+                ],
+                "missing_edges": [
+                  [
+                    1,
+                    2
+                  ]
                 ],
                 "out_of_class_detected": true,
-                "ratios": [
-                  "1/2",
-                  "1"
-                ],
-                "reason": "ratio_invariant_failure"
+                "reason": "support_edges_not_bd_structure"
               }
             },
-            "ho_nonrenewal_m2": {
+            "ho_direct_repair_m2": {
               "heldout_predictions": {
                 "damage_prob_from_state1": null,
+                "full_hitting_vector": null,
                 "hit_within_2_from_state1": null,
-                "hitting_probability_vector": null,
                 "repair_prob_from_state1": null
               },
               "out_of_class_detected": true,
               "version_space": {
                 "compatible": false,
-                "deltas": [
-                  "-1/13",
-                  "-4/13",
-                  "-8/13"
+                "extra_edges": [
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "missing_edges": [
+                  [
+                    2,
+                    1
+                  ]
                 ],
                 "out_of_class_detected": true,
-                "ratios": [
-                  "4",
-                  "2"
-                ],
-                "reason": "ratio_invariant_failure"
+                "reason": "support_edges_not_bd_structure"
               }
             }
           },
@@ -3237,16 +5442,17 @@
         "truth": {
           "cases": {
             "bd_case_0": {
+              "h1": "6/7",
               "heldout_family": false,
               "heldout_truth": {
                 "damage_prob_from_state1": "1/4",
-                "hit_within_2_from_state1": "5/8",
-                "hitting_probability_vector": [
+                "full_hitting_vector": [
                   "1",
                   "6/7",
                   "4/7",
                   "0"
                 ],
+                "hit_within_2_from_state1": "5/8",
                 "repair_prob_from_state1": "1/2"
               },
               "kind": "in_class",
@@ -3255,16 +5461,17 @@
               "r": "1/2"
             },
             "bd_case_1": {
+              "h1": "6/7",
               "heldout_family": false,
               "heldout_truth": {
                 "damage_prob_from_state1": "1/6",
-                "hit_within_2_from_state1": "1/2",
-                "hitting_probability_vector": [
+                "full_hitting_vector": [
                   "1",
                   "6/7",
                   "4/7",
                   "0"
                 ],
+                "hit_within_2_from_state1": "1/2",
                 "repair_prob_from_state1": "1/3"
               },
               "kind": "in_class",
@@ -3273,57 +5480,56 @@
               "r": "1/3"
             },
             "bd_case_2": {
+              "h1": "2/3",
               "heldout_family": false,
               "heldout_truth": {
                 "damage_prob_from_state1": "1/3",
-                "hit_within_2_from_state1": "4/9",
-                "hitting_probability_vector": [
+                "full_hitting_vector": [
                   "1",
-                  "1/2",
+                  "2/3",
+                  "1/3",
                   "0"
                 ],
+                "hit_within_2_from_state1": "4/9",
                 "repair_prob_from_state1": "1/3"
               },
               "kind": "in_class",
-              "m": 1,
+              "m": 2,
               "q": "1/3",
               "r": "1/3"
             },
             "bd_case_3": {
+              "h1": "20/21",
               "heldout_family": false,
               "heldout_truth": {
-                "damage_prob_from_state1": "1/5",
-                "hit_within_2_from_state1": "14/25",
-                "hitting_probability_vector": [
+                "damage_prob_from_state1": "1/6",
+                "full_hitting_vector": [
                   "1",
-                  "14/15",
-                  "4/5",
-                  "8/15",
+                  "20/21",
+                  "16/21",
                   "0"
                 ],
-                "repair_prob_from_state1": "2/5"
+                "hit_within_2_from_state1": "7/9",
+                "repair_prob_from_state1": "2/3"
               },
               "kind": "in_class",
-              "m": 3,
-              "q": "1/5",
-              "r": "2/5"
+              "m": 2,
+              "q": "1/6",
+              "r": "2/3"
             },
             "ho_direct_jump_m2": {
               "family_kind": "direct_jump",
-              "h": [
-                "1/2",
-                "1/4"
-              ],
+              "h1": "1/2",
               "heldout_family": true,
               "heldout_truth": {
                 "damage_prob_from_state1": "1/4",
-                "hit_within_2_from_state1": null,
-                "hitting_probability_vector": [
+                "full_hitting_vector": [
                   "1",
                   "1/2",
                   "1/4",
                   "0"
                 ],
+                "hit_within_2_from_state1": "3/8",
                 "repair_prob_from_state1": "1/4"
               },
               "kind": "heldout_out_of_class",
@@ -3340,34 +5546,31 @@
                 }
               }
             },
-            "ho_nonrenewal_m2": {
-              "family_kind": "nonrenewal",
-              "h": [
-                "12/13",
-                "8/13"
-              ],
+            "ho_direct_repair_m2": {
+              "family_kind": "direct_repair",
+              "h1": "8/9",
               "heldout_family": true,
               "heldout_truth": {
-                "damage_prob_from_state1": "1/6",
-                "hit_within_2_from_state1": null,
-                "hitting_probability_vector": [
+                "damage_prob_from_state1": "1/4",
+                "full_hitting_vector": [
                   "1",
-                  "12/13",
-                  "8/13",
+                  "8/9",
+                  "2/3",
                   "0"
                 ],
-                "repair_prob_from_state1": "2/3"
+                "hit_within_2_from_state1": "3/4",
+                "repair_prob_from_state1": "1/2"
               },
               "kind": "heldout_out_of_class",
               "m": 2,
               "rows": {
                 "1": {
-                  "0": "2/3",
-                  "1": "1/6",
-                  "2": "1/6"
+                  "0": "1/2",
+                  "1": "1/4",
+                  "2": "1/4"
                 },
                 "2": {
-                  "1": "1/2",
+                  "0": "1/2",
                   "2": "1/4",
                   "d": "1/4"
                 }
@@ -3382,16 +5585,16 @@
         "steps": [
           {
             "action": "commit_continuous_hypothesis_class",
-            "commitment_sha256": "13b991d06806b0f46f9c5249fdd08469e960b02aecac518e905e66c41a308df1",
-            "observer_sha256": "0c60cc81393b600e3fa0cb6a5af5ed004ccb6c9aa497cb2d692871b25b15f8fc",
+            "commitment_sha256": "60a5b093d5ea7b3fdec70a2321f5fd10ba98c81a72e61d9ec0196bdca791fd15",
+            "observer_sha256": "105a2d70aca4b753a04d96756d18fcfb4198fbf8806418b33e7b381f09b3f15e",
             "step": 1
           },
           {
             "action": "generate_heldout_continuous_lab_cases",
-            "commitment_sha256": "13b991d06806b0f46f9c5249fdd08469e960b02aecac518e905e66c41a308df1",
+            "commitment_sha256": "60a5b093d5ea7b3fdec70a2321f5fd10ba98c81a72e61d9ec0196bdca791fd15",
             "heldout_ids": [
               "ho_direct_jump_m2",
-              "ho_nonrenewal_m2"
+              "ho_direct_repair_m2"
             ],
             "in_class_ids": [
               "bd_case_0",
@@ -3405,7 +5608,7 @@
       },
       "heldout_ids": [
         "ho_direct_jump_m2",
-        "ho_nonrenewal_m2"
+        "ho_direct_repair_m2"
       ]
     },
     "dead_shortcut_gap_law": [
@@ -3483,11 +5686,13 @@
     "definitions": {
       "all_n_formula": "symbolic functions families.formula_distances(n,family) evaluate closed-form all n>=lower bound; validated exact BFS n=3..6",
       "birth_death": "BD_m(r,q): h_i closed form via ratio rho=r/q; exact Fraction linear solve verification",
-      "continuous_hypothesis_class": "BD_m(r,q) with m declared per case, continuous r>0,q>=0,r+q<=1; version space ratio rho and q interval continuum",
+      "continuous_hypothesis_class": "BD_m(r,q) with m declared per case, continuous r>0,q>=0,r+q<=1; public observation m,h1,support_edges; version space ratio rho and q interval continuum",
       "dependency_distance": "shortest essential truth-table dependency path",
+      "necessary_sufficient_distance_theorem": "all-pair d_op=d_dep=d_sup iff supplied distance matrix equals dependency matrix AND access covers all finite dependency pairs and filtered intervention sites AND no filtered dependency-bearing rule is self-only AND extra events are dependency-safe (flip/clear masks safe; broadcast source reaches all nodes)",
       "nondet_criterion": "guaranteed eventual target iff target reachable, no reachable non-target cycle, no non-target dead-end",
       "operational_distance": "minimal event-word length for accessible intervention/read over declared base slice; None inaccessible",
-      "out_of_class_detection": "heldout family detected out-of-class iff public h-vector violates constant-delta-ratio invariant of BD_m",
+      "out_of_class_detection": "heldout family detected out-of-class iff public support_edges violate BD_m path support structure or h1 root invalid",
+      "parameterized_generator": "symbolic_world(n,family,supplied_edges,intervention_sites,read_sites,base_state_filter,noise_mask,damage_mask,repair_mask,repair_policy,control,gate_site) with damage_repair_chain family",
       "supplied_distance": "declared supplied_edges shortest path"
     },
     "formula_checks": [
@@ -4011,6 +6216,1035 @@
         "world": "broadcast_star_n6"
       }
     ],
+    "n_and_s_conditions": {
+      "all_records_match_exact": true,
+      "base_world_conditions": {
+        "broadcast_star_n3": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "broadcast_star",
+            "n": 3
+          }
+        },
+        "broadcast_star_n4": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "broadcast_star",
+            "n": 4
+          }
+        },
+        "broadcast_star_n5": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "broadcast_star",
+            "n": 5
+          }
+        },
+        "broadcast_star_n6": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "broadcast_star",
+            "n": 6
+          }
+        },
+        "copy_chain_full_n3": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "copy_chain_full",
+            "n": 3
+          }
+        },
+        "copy_chain_full_n4": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "copy_chain_full",
+            "n": 4
+          }
+        },
+        "copy_chain_full_n5": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "copy_chain_full",
+            "n": 5
+          }
+        },
+        "copy_chain_full_n6": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "copy_chain_full",
+            "n": 6
+          }
+        },
+        "copy_cycle_full_n3": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "copy_cycle_full",
+            "n": 3
+          }
+        },
+        "copy_cycle_full_n4": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "copy_cycle_full",
+            "n": 4
+          }
+        },
+        "copy_cycle_full_n5": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "copy_cycle_full",
+            "n": 5
+          }
+        },
+        "copy_cycle_full_n6": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "copy_cycle_full",
+            "n": 6
+          }
+        },
+        "dead_shortcut_chain_n3": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": false,
+          "world_params": {
+            "family": "dead_shortcut_chain",
+            "n": 3
+          }
+        },
+        "dead_shortcut_chain_n4": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": false,
+          "world_params": {
+            "family": "dead_shortcut_chain",
+            "n": 4
+          }
+        },
+        "dead_shortcut_chain_n5": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": false,
+          "world_params": {
+            "family": "dead_shortcut_chain",
+            "n": 5
+          }
+        },
+        "dead_shortcut_chain_n6": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": false,
+          "world_params": {
+            "family": "dead_shortcut_chain",
+            "n": 6
+          }
+        },
+        "guarded_slice_chain_n4": {
+          "access_ok": false,
+          "activation_ok": false,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": false,
+          "world_params": {
+            "family": "guarded_slice_chain",
+            "n": 4
+          }
+        },
+        "guarded_slice_chain_n5": {
+          "access_ok": false,
+          "activation_ok": false,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": false,
+          "world_params": {
+            "family": "guarded_slice_chain",
+            "n": 5
+          }
+        },
+        "guarded_slice_chain_n6": {
+          "access_ok": false,
+          "activation_ok": false,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": false,
+          "world_params": {
+            "family": "guarded_slice_chain",
+            "n": 6
+          }
+        },
+        "guarded_unrestricted_chain_n4": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": false,
+          "world_params": {
+            "family": "guarded_unrestricted_chain",
+            "n": 4
+          }
+        },
+        "guarded_unrestricted_chain_n5": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": false,
+          "world_params": {
+            "family": "guarded_unrestricted_chain",
+            "n": 5
+          }
+        },
+        "guarded_unrestricted_chain_n6": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": false,
+          "world_params": {
+            "family": "guarded_unrestricted_chain",
+            "n": 6
+          }
+        },
+        "hidden_edge_chain_n3": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": false,
+          "world_params": {
+            "family": "hidden_edge_chain",
+            "n": 3
+          }
+        },
+        "hidden_edge_chain_n4": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": false,
+          "world_params": {
+            "family": "hidden_edge_chain",
+            "n": 4
+          }
+        },
+        "hidden_edge_chain_n5": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": false,
+          "world_params": {
+            "family": "hidden_edge_chain",
+            "n": 5
+          }
+        },
+        "hidden_edge_chain_n6": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": false,
+          "world_params": {
+            "family": "hidden_edge_chain",
+            "n": 6
+          }
+        },
+        "noisy_flip_n3": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "noisy_flip",
+            "n": 3
+          }
+        },
+        "noisy_flip_n4": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "noisy_flip",
+            "n": 4
+          }
+        },
+        "noisy_flip_n5": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "noisy_flip",
+            "n": 5
+          }
+        },
+        "noisy_flip_n6": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "noisy_flip",
+            "n": 6
+          }
+        },
+        "restricted_access_chain_n3": {
+          "access_ok": false,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "restricted_access_chain",
+            "n": 3
+          }
+        },
+        "restricted_access_chain_n4": {
+          "access_ok": false,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "restricted_access_chain",
+            "n": 4
+          }
+        },
+        "restricted_access_chain_n5": {
+          "access_ok": false,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "restricted_access_chain",
+            "n": 5
+          }
+        },
+        "restricted_access_chain_n6": {
+          "access_ok": false,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": false,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "restricted_access_chain",
+            "n": 6
+          }
+        },
+        "star_full_n3": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "star_full",
+            "n": 3
+          }
+        },
+        "star_full_n4": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "star_full",
+            "n": 4
+          }
+        },
+        "star_full_n5": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "star_full",
+            "n": 5
+          }
+        },
+        "star_full_n6": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "star_full",
+            "n": 6
+          }
+        },
+        "static_identity_n3": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "static_identity",
+            "n": 3
+          }
+        },
+        "static_identity_n4": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "static_identity",
+            "n": 4
+          }
+        },
+        "static_identity_n5": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "static_identity",
+            "n": 5
+          }
+        },
+        "static_identity_n6": {
+          "access_ok": true,
+          "activation_ok": true,
+          "all_pair_coincidence_iff_conditions": true,
+          "extra_events_safe": true,
+          "matches_exact_all_equal": true,
+          "supplied_equals_dependency": true,
+          "world_params": {
+            "family": "static_identity",
+            "n": 6
+          }
+        }
+      },
+      "parameter_variant_count": 7,
+      "parameter_variant_records": [
+        {
+          "all_equal": false,
+          "damage_repair_trace": null,
+          "family": "copy_chain_full",
+          "mismatch_count": 4,
+          "mismatch_witness": {
+            "dependency": 4,
+            "op_witness": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "operational": 4,
+            "pair": [
+              0,
+              4
+            ],
+            "supplied": null
+          },
+          "n": 5,
+          "params": {
+            "base_state_filter": null,
+            "control": "local",
+            "damage_mask": 0,
+            "family": "copy_chain_full",
+            "gate_site": null,
+            "intervention_sites": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "n": 5,
+            "noise_mask": 0,
+            "read_sites": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "repair_mask": 0,
+            "repair_policy": "clear",
+            "structure": "copy_chain_full",
+            "supplied_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ]
+            ]
+          },
+          "structural_conditions": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false
+          },
+          "world": "param_chain_missing_edge_n5"
+        },
+        {
+          "all_equal": false,
+          "damage_repair_trace": null,
+          "family": "dead_shortcut_chain",
+          "mismatch_count": 1,
+          "mismatch_witness": {
+            "dependency": 6,
+            "op_witness": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
+            ],
+            "operational": 6,
+            "pair": [
+              0,
+              6
+            ],
+            "supplied": 1
+          },
+          "n": 7,
+          "params": {
+            "base_state_filter": null,
+            "control": "local",
+            "damage_mask": 0,
+            "family": "dead_shortcut_chain",
+            "gate_site": null,
+            "intervention_sites": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "n": 7,
+            "noise_mask": 0,
+            "read_sites": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "repair_mask": 0,
+            "repair_policy": "clear",
+            "structure": "dead_shortcut_chain",
+            "supplied_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                0,
+                6
+              ]
+            ]
+          },
+          "structural_conditions": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": false
+          },
+          "world": "param_chain_dead_shortcut_n7"
+        },
+        {
+          "all_equal": false,
+          "damage_repair_trace": null,
+          "family": "copy_chain_full",
+          "mismatch_count": 14,
+          "mismatch_witness": {
+            "dependency": 1,
+            "op_witness": null,
+            "operational": null,
+            "pair": [
+              0,
+              1
+            ],
+            "supplied": 1
+          },
+          "n": 6,
+          "params": {
+            "base_state_filter": null,
+            "control": "local",
+            "damage_mask": 0,
+            "family": "copy_chain_full",
+            "gate_site": null,
+            "intervention_sites": [
+              0
+            ],
+            "n": 6,
+            "noise_mask": 0,
+            "read_sites": [
+              0,
+              5
+            ],
+            "repair_mask": 0,
+            "repair_policy": "clear",
+            "structure": "copy_chain_full",
+            "supplied_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          "structural_conditions": {
+            "access_ok": false,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true
+          },
+          "world": "param_chain_restricted_access_n6"
+        },
+        {
+          "all_equal": false,
+          "damage_repair_trace": null,
+          "family": "guarded_unrestricted_chain",
+          "mismatch_count": 9,
+          "mismatch_witness": {
+            "dependency": 1,
+            "op_witness": null,
+            "operational": null,
+            "pair": [
+              0,
+              1
+            ],
+            "supplied": 1
+          },
+          "n": 5,
+          "params": {
+            "base_state_filter": {
+              "site": 4,
+              "value": 0
+            },
+            "control": "local",
+            "damage_mask": 0,
+            "family": "guarded_unrestricted_chain",
+            "gate_site": null,
+            "intervention_sites": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "n": 5,
+            "noise_mask": 0,
+            "read_sites": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "repair_mask": 0,
+            "repair_policy": "clear",
+            "structure": "guarded_unrestricted_chain",
+            "supplied_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                1
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                3
+              ]
+            ]
+          },
+          "structural_conditions": {
+            "access_ok": false,
+            "activation_ok": false,
+            "all_pair_coincidence_iff_conditions": false,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true
+          },
+          "world": "param_guarded_block_override_n5"
+        },
+        {
+          "all_equal": true,
+          "damage_repair_trace": {
+            "damage_restored": true,
+            "events": [
+              "D",
+              "R"
+            ],
+            "initial": 0,
+            "states": [
+              0,
+              32,
+              0
+            ],
+            "traits": {
+              "damage_mask": 32,
+              "noise_mask": 4,
+              "repair_mask": 32,
+              "repair_policy": "clear"
+            }
+          },
+          "family": "damage_repair_chain",
+          "mismatch_count": 0,
+          "mismatch_witness": null,
+          "n": 6,
+          "params": {
+            "base_state_filter": null,
+            "control": "local",
+            "damage_mask": 32,
+            "family": "damage_repair_chain",
+            "gate_site": null,
+            "intervention_sites": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "n": 6,
+            "noise_mask": 4,
+            "read_sites": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "repair_mask": 32,
+            "repair_policy": "clear",
+            "structure": "damage_repair_chain",
+            "supplied_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                3,
+                4
+              ],
+              [
+                4,
+                5
+              ]
+            ]
+          },
+          "structural_conditions": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true
+          },
+          "world": "param_damage_noise_repair_n6"
+        },
+        {
+          "all_equal": true,
+          "damage_repair_trace": null,
+          "family": "broadcast_star",
+          "mismatch_count": 0,
+          "mismatch_witness": null,
+          "n": 5,
+          "params": {
+            "base_state_filter": null,
+            "control": "broadcast",
+            "damage_mask": 0,
+            "family": "broadcast_star",
+            "gate_site": null,
+            "intervention_sites": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "n": 5,
+            "noise_mask": 0,
+            "read_sites": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "repair_mask": 0,
+            "repair_policy": "clear",
+            "structure": "broadcast_star",
+            "supplied_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                3
+              ],
+              [
+                0,
+                4
+              ]
+            ]
+          },
+          "structural_conditions": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true
+          },
+          "world": "param_broadcast_control_n5"
+        },
+        {
+          "all_equal": true,
+          "damage_repair_trace": null,
+          "family": "static_identity",
+          "mismatch_count": 0,
+          "mismatch_witness": null,
+          "n": 5,
+          "params": {
+            "base_state_filter": null,
+            "control": "static",
+            "damage_mask": 0,
+            "family": "static_identity",
+            "gate_site": null,
+            "intervention_sites": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "n": 5,
+            "noise_mask": 0,
+            "read_sites": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "repair_mask": 0,
+            "repair_policy": "clear",
+            "structure": "static_identity",
+            "supplied_edges": []
+          },
+          "structural_conditions": {
+            "access_ok": true,
+            "activation_ok": true,
+            "all_pair_coincidence_iff_conditions": true,
+            "extra_events_safe": true,
+            "matches_exact_all_equal": true,
+            "supplied_equals_dependency": true
+          },
+          "world": "param_static_control_n5"
+        }
+      ],
+      "parameterized_generator_fields": [
+        "n",
+        "family",
+        "supplied_edges",
+        "intervention_sites",
+        "read_sites",
+        "base_state_filter",
+        "noise_mask",
+        "damage_mask",
+        "repair_mask",
+        "repair_policy",
+        "control",
+        "gate_site"
+      ],
+      "theorem": "all-pair d_op=d_dep=d_sup iff supplied_eq_dep and access_ok and activation_ok and extra_events_safe"
+    },
     "nondeterministic_repair": [
       {
         "criterion": "guaranteed iff target reachable and non-target reachable graph acyclic with no dead-end",
@@ -12758,11 +15992,12 @@
       }
     }
   },
-  "scope": "Stage-3 Necessary Causal Geometry: all-n symbolic family formulas and coincidence/refutation conditions n=3..6 verified; dead-shortcut linear gap; guarded gate=0 blocking; hidden-edge/restricted-access separation; exact birth-death stochastic closed-form theorem and nondeterministic repair cycle criterion; committed continuous BD_m(r,q) hypothesis-class blinded lab with continuum version spaces, out-of-class exact detection and non-identifiability certificate; Lean all-n minimal distance/gap/unbounded separation; no physical curvature/quantum-gravity/agency claims",
+  "scope": "Stage-3 Necessary Causal Geometry: parameterized all-n generator with explicit edges/access/filters/noise/damage/repair/control params; 11 formulas+damage_repair_chain verified 42 worlds n=3..6; exact N&S coincidence theorem verified 42 base +7 parameter variants n=5..7 incl dead-shortcut linear gap, guarded gate=0 blocking, hidden-edge/restricted-access; exact birth-death stochastic closed form 12 Fraction solves and nondet repair criterion 18 models; committed continuous BD_m lab public m,h1,support only with non-public full hitting vector inference, continuum q-interval version spaces, support-invalid heldout detection2/2, zero confident wrong, nonidentifiability cert; Lean all-n gap/unbounded separation; no physical curvature/quantum-gravity/agency claims",
   "stage": 3,
   "summary": {
     "all_behaviorally_out_of_class_disclosed_or_abstained": true,
     "all_formula_matches": true,
+    "all_n_and_s_conditions_match": true,
     "blinded_heldout_family": {
       "abstained_cells": 8,
       "cases": 2,
@@ -12790,11 +16025,11 @@
       "in_class_matched": 4
     },
     "commitment": {
-      "class_commit_sha256": "f9badfde5a963a99e2ef21c9886fb2dd8fdd315029631d2984fc2a865f929dec",
+      "class_commit_sha256": "c888d07ef67cdafb6dc5d3c5540847d5c80a1b41b008f73a3e7ab329727c86dd",
       "class_name": "BD_m(r,q)",
       "committed_before_heldout_generation": true,
       "infinite_or_continuous": true,
-      "observer_sha256": "0c60cc81393b600e3fa0cb6a5af5ed004ccb6c9aa497cb2d692871b25b15f8fc",
+      "observer_sha256": "105a2d70aca4b753a04d96756d18fcfb4198fbf8806418b33e7b381f09b3f15e",
       "schema": "nrg-stage3-commitment-v1"
     },
     "condition_category_counts": {
@@ -12826,7 +16061,7 @@
     "coverage_table": [
       {
         "abstention_rate": "3/4",
-        "cardinality": "continuum",
+        "cardinality": "continuum_interval",
         "case": "bd_case_0",
         "compatible": true,
         "coverage_measure": "1/3",
@@ -12840,7 +16075,7 @@
       },
       {
         "abstention_rate": "3/4",
-        "cardinality": "continuum",
+        "cardinality": "continuum_interval",
         "case": "bd_case_1",
         "compatible": true,
         "coverage_measure": "1/3",
@@ -12854,7 +16089,7 @@
       },
       {
         "abstention_rate": "3/4",
-        "cardinality": "continuum",
+        "cardinality": "continuum_interval",
         "case": "bd_case_2",
         "compatible": true,
         "coverage_measure": "1/2",
@@ -12868,17 +16103,17 @@
       },
       {
         "abstention_rate": "3/4",
-        "cardinality": "continuum",
+        "cardinality": "continuum_interval",
         "case": "bd_case_3",
         "compatible": true,
-        "coverage_measure": "1/3",
+        "coverage_measure": "1/5",
         "heldout_family": false,
         "out_of_class_detected": false,
         "q_interval": [
           "0",
-          "1/3"
+          "1/5"
         ],
-        "ratio": "2"
+        "ratio": "4"
       },
       {
         "abstention_rate": "4/4",
@@ -12894,7 +16129,7 @@
       {
         "abstention_rate": "4/4",
         "cardinality": null,
-        "case": "ho_nonrenewal_m2",
+        "case": "ho_direct_repair_m2",
         "compatible": false,
         "coverage_measure": null,
         "heldout_family": true,
@@ -12918,34 +16153,40 @@
       {
         "case": "ho_direct_jump_m2",
         "confident_predictions": 0,
-        "deltas": [
-          "-1/2",
-          "-1/4",
-          "-1/4"
+        "extra_edges": [
+          [
+            1,
+            3
+          ]
         ],
-        "membership_certificate": "ratio-invariant failure: no BD_m(r,q) has nonconstant delta ratios",
+        "membership_certificate": "support_edges violate BD_m path support structure",
+        "missing_edges": [
+          [
+            1,
+            2
+          ]
+        ],
         "out_of_class_detected": true,
-        "ratios": [
-          "1/2",
-          "1"
-        ],
-        "version_space_reason": "ratio_invariant_failure"
+        "version_space_reason": "support_edges_not_bd_structure"
       },
       {
-        "case": "ho_nonrenewal_m2",
+        "case": "ho_direct_repair_m2",
         "confident_predictions": 0,
-        "deltas": [
-          "-1/13",
-          "-4/13",
-          "-8/13"
+        "extra_edges": [
+          [
+            2,
+            0
+          ]
         ],
-        "membership_certificate": "ratio-invariant failure: no BD_m(r,q) has nonconstant delta ratios",
+        "membership_certificate": "support_edges violate BD_m path support structure",
+        "missing_edges": [
+          [
+            2,
+            1
+          ]
+        ],
         "out_of_class_detected": true,
-        "ratios": [
-          "4",
-          "2"
-        ],
-        "version_space_reason": "ratio_invariant_failure"
+        "version_space_reason": "support_edges_not_bd_structure"
       }
     ],
     "leakage_all_pass": true,
@@ -12956,6 +16197,7 @@
       "unbounded_class_nonrecoverability",
       "operational_accessible_role_invariant"
     ],
+    "n_and_s_theorem": "all-pair d_op=d_dep=d_sup iff supplied_eq_dep and access_ok and activation_ok and extra_events_safe",
     "nondet_guaranteed_count": 6,
     "nondet_model_count": 18,
     "nonidentifiability_certificate": {
@@ -12983,10 +16225,35 @@
       }
     },
     "out_of_class_detection_rate": "2/2",
-    "raw_sha256": "fc114a5564ed042d0cbd0c4146dcf03e5b7c876af621bbbc1a49d9b4d7d4f4be",
+    "parameter_variant_count": 7,
+    "parameterized_generator_fields": [
+      "n",
+      "family",
+      "supplied_edges",
+      "intervention_sites",
+      "read_sites",
+      "base_state_filter",
+      "noise_mask",
+      "damage_mask",
+      "repair_mask",
+      "repair_policy",
+      "control",
+      "gate_site"
+    ],
+    "preservation_attestation": {
+      "allowed_living_docs": [
+        "manuscript_necessary_causal_geometry.md",
+        "NECESSARY_CAUSAL_GEOMETRY_PROGRAM.md"
+      ],
+      "root_claims_sha256": "5d27703b1dc043a7feac953c463ecc47fa9a8830c2d8c96e6cb63e04b66966dc",
+      "stage1_manifest_sha256": "a084238d04437d8421cd9f0d05c0494da42ee8a55d12d7e9d1650067783e7038",
+      "stage2_manifest_sha256": "790f49530cd1d1dd63de26134d1ed1677392cdaba4cdbfdcc765f3776519b69e"
+    },
+    "public_observation_schema": true,
+    "raw_sha256": "da6542c2171904d32e1c732115c75aff2b30b1131ffa66a8d31cadc79637e304",
     "stochastic_all_formula_match": true,
     "stochastic_model_count": 12,
-    "symbolic_family_count": 13,
+    "symbolic_family_count": 14,
     "undetected_out_of_class_confident_predictions": 0,
     "world_count": 42,
     "world_sizes": [
@@ -13013,7 +16280,7 @@
           "figure": "all_n_distance_families",
           "formula_check_count": 42,
           "stage": 3,
-          "symbolic_family_count": 13,
+          "symbolic_family_count": 14,
           "world_count": 42,
           "world_sizes": [
             3,
@@ -13022,14 +16289,14 @@
             6
           ]
         },
-        "sha256": "e1dfbc3644793b5083f8770f205689a8be807c3bf0cb18b1e7c22fff5de0e089",
+        "sha256": "38ae898e18bed1e7c66fc5aa04d8051840e885c436e9fc7d386fb1a1f7ba520f",
         "viewBox": [
           950,
           740
         ]
       },
       "continuous_blinded_coverage.svg": {
-        "bytes": 4961,
+        "bytes": 5039,
         "metadata": {
           "blinded_heldout_family": {
             "abstained_cells": 8,
@@ -13060,7 +16327,7 @@
           "coverage_table": [
             {
               "abstention_rate": "3/4",
-              "cardinality": "continuum",
+              "cardinality": "continuum_interval",
               "case": "bd_case_0",
               "compatible": true,
               "coverage_measure": "1/3",
@@ -13074,7 +16341,7 @@
             },
             {
               "abstention_rate": "3/4",
-              "cardinality": "continuum",
+              "cardinality": "continuum_interval",
               "case": "bd_case_1",
               "compatible": true,
               "coverage_measure": "1/3",
@@ -13088,7 +16355,7 @@
             },
             {
               "abstention_rate": "3/4",
-              "cardinality": "continuum",
+              "cardinality": "continuum_interval",
               "case": "bd_case_2",
               "compatible": true,
               "coverage_measure": "1/2",
@@ -13102,17 +16369,17 @@
             },
             {
               "abstention_rate": "3/4",
-              "cardinality": "continuum",
+              "cardinality": "continuum_interval",
               "case": "bd_case_3",
               "compatible": true,
-              "coverage_measure": "1/3",
+              "coverage_measure": "1/5",
               "heldout_family": false,
               "out_of_class_detected": false,
               "q_interval": [
                 "0",
-                "1/3"
+                "1/5"
               ],
-              "ratio": "2"
+              "ratio": "4"
             },
             {
               "abstention_rate": "4/4",
@@ -13128,7 +16395,7 @@
             {
               "abstention_rate": "4/4",
               "cardinality": null,
-              "case": "ho_nonrenewal_m2",
+              "case": "ho_direct_repair_m2",
               "compatible": false,
               "coverage_measure": null,
               "heldout_family": true,
@@ -13146,7 +16413,7 @@
           "stage": 3,
           "zero_confident_wrong_heldout": true
         },
-        "sha256": "810ec9d425e15685ed1b6e7eca97a61f2a0d24a8f7acae1c86292dac615284ad",
+        "sha256": "c0233b8315431551415c16b5cd849af936717179316ca6d5c68ad6253ef201e5",
         "viewBox": [
           950,
           780

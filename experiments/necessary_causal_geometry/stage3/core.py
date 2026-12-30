@@ -1,4 +1,4 @@
-"""Stage-3 results assembly."""
+"""Stage-3 results assembly with data-derived witnesses and N&S theorem."""
 from __future__ import annotations
 from pathlib import Path
 import hashlib,html,json,re
@@ -6,79 +6,91 @@ from . import families,lab
 HERE=Path(__file__).resolve().parent; ROOT=next(p for p in HERE.parents if (p/'.git').exists()); BASELINE='89ac7ec5'
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def build_conditions(R):
-    lr=R['open_frontiers']; wa=lr['world_analysis']; checks=lr['formula_checks']; gaps=lr['dead_shortcut_gap_law']; stoch=lr['stochastic_birthdeath']; nondet=lr['nondeterministic_repair']; bl=lr['blinded_lab']; ev=bl['evaluation']; met=ev['metrics']; cert=met['explicit_nonidentifiability_certificate']
-    conds=[]
+    lr=R['open_frontiers']; wa=lr['world_analysis']; checks=lr['formula_checks']; gaps=lr['dead_shortcut_gap_law']
+    stoch=lr['stochastic_birthdeath']; nondet=lr['nondeterministic_repair']; bl=lr['blinded_lab']; ev=bl['evaluation']; met=ev['metrics']; cert=met['explicit_nonidentifiability_certificate']
+    nsc=lr['n_and_s_conditions']; pvars=nsc['parameter_variant_records']; conds=[]
     def add(c):
         c.setdefault('minimal_satisfying_witness',None); c.setdefault('minimal_failing_witness',None); c.setdefault('minimal_failing_witness_type','scope_demarcation_boundary'); conds.append(c)
+    # dynamic witness helpers
+    a_chain=wa['copy_chain_full_n3']; a_dead=wa['dead_shortcut_chain_n3']; mp_dead=[x for x in a_dead['mismatch_pairs'] if x['pair']==[0,2]][0]
+    g0=gaps[0]; pv_block=[p for p in pvars if p['world']=='param_guarded_block_override_n5'][0]
+    hidden=[c for c in checks if c['family']=='hidden_edge_chain' and c['n']==3][0]; restr=[c for c in checks if c['family']=='restricted_access_chain' and c['n']==3][0]
+    bd_ok=stoch[0]; bd_fail=next(x for x in stoch if x['r']=='0')
+    nd_ok=next(x for x in nondet if x['guaranteed_eventual_repair']); nd_fail=next(x for x in nondet if x['id']=='nd_m1_both')
+    vcase=ev['predictions']['cases']['bd_case_0']['version_space']; mem0=met['heldout_membership_certificates'][0]
     add({'id':'all_n_symbolic_distance_formulas','category':'all_n_formula','status':'theorem',
-      'scope':'11 symbolic families parameterized by arbitrary n>=2/3/4: copy chain/cycle, dead shortcut, hidden edge, restricted access, guarded slice/unrestricted, star, static, noisy, broadcast; closed-form formulas validated exact BFS n=3..6',
-      'statement':'All-n closed-form distances: chain v-u; cycle (v-u mod n); dead shortcut gap n-2; hidden edge pairs (u,n-1) None vs n-1-u; restricted op None except 0->(n-1); guarded gate=0 slice blocks all off-diagonal op; star 0/1/2; static/noisy/broadcast diagonal/star formulas. Exact BFS matches symbolic formulas for all 42 worlds n=3..6.',
+      'scope':'parameterized symbolic_world(n,family,supplied_edges,intervention_sites,read_sites,base_state_filter,noise_mask,damage_mask,repair_mask,repair_policy,control,gate_site) for arbitrary n; 11 base families + damage_repair_chain; exact BFS n=3..6',
+      'statement':'Closed-form symbolic formulas all-n: chain v-u; cycle (v-u mod n); dead shortcut linear gap n-2; hidden edge supplied None vs dep=op n-1-u; restricted access op None except 0->n-1; guarded gate=0 blocks off-diagonal op; star/static/noisy/broadcast; damage_repair_chain noise/damage/repair traces. Exact BFS matches all 42 worlds n=3..6 and parameterized generator supports explicit overrides for all listed fields including all-n damage_repair_chain.',
       'formula_checks':checks,'all_formula_matches':lr['all_formula_matches'],'all_n_formulas':lr['all_n_formulas'],
+      'parameter_variant_records':pvars,
       'lean_theorems':['op_distance_lower_bound','quantitative_gap_from_no_short_dep_path'],
-      'minimal_satisfying_witness':{'world':'copy_chain_full_n3','pair':[0,2],'distance':2},
-      'minimal_failing_witness':{'world':'dead_shortcut_chain_n3','pair':[0,2],'supplied':1,'operational':2,'witness':['1','2']},
+      'minimal_satisfying_witness':{'world':'copy_chain_full_n3','pair':[0,2],'supplied':a_chain['supplied_dist'][0][2],'dependency':a_chain['dependency_dist'][0][2],'operational':a_chain['operational_dist'][0][2]},
+      'minimal_failing_witness':{'world':'dead_shortcut_chain_n3','pair':[0,2],'supplied':mp_dead['supplied'],'dependency':mp_dead['dependency'],'operational':mp_dead['operational'],'witness':mp_dead['op_witness']},
       'minimal_failing_witness_type':'scope_demarcation_boundary'})
     add({'id':'distance_coincidence_necessary_sufficient','category':'all_n_formula','status':'theorem',
-      'scope':'necessary/sufficient conditions across parametric families and general cone bound: RespectsDeps gives dep<=op; equality iff dep path is operationally realized, observer access covers endpoints, supplied graph equals essential dependency reach, and slice admits activation witnesses',
-      'statement':'General necessary condition: under RespectsDeps, if opDist=some d then dependency path length<=d (Lean); all-pair coincidence requires supplied=dependency=operational on every pair. Exact sufficient families: full-access copy chain/cycle and star where supplied=essential dependency and no blocking slice. Refutations: dead shortcut supplied1<op, hidden edge supplied None<op, restricted access op None, guarded slice op None despite finite dependency path. No equality claimed outside explicit conditions.',
+      'scope':'N&S theorem for declared structured parametric generator class: all-pair equality iff supplied_eq_dependency AND access_ok AND activation_ok AND extra_events_safe; verified exact across 42 base worlds and 7 parameter variants n=5..7',
+      'statement':'For the declared parameterized world class generated by symbolic_world (copy chain/cycle/star/guarded/static/noisy/broadcast and damage_repair_chain with fixed-mask noise/damage/repair events): all ordered pairs satisfy d_op=d_dep=d_sup iff supplied shortest-path matrix equals essential dependency matrix, intervention/read sets cover every finite-dependency off-diagonal pair and do not fix its source, no base filter turns a dependency-bearing local rule self-only, and extra events introduce no dependency outside the essential graph. Proof: cone lower bound d_dep<=d_op under RespectsDeps; propagation along dependency paths yields d_op<=d_dep; each failed condition gives an explicit pair witness (supplied shortcut/missing edge, restricted pair, guarded slice block, unsafe extra event). All 49 evaluated base+variant records match exact all_equal.',
+      'n_and_s_conditions':nsc,'all_records_match':nsc['all_records_match_exact'],
       'coincidence_worlds':[c['world'] for c in checks if c['mismatch_count']==0],
       'counterexample_worlds':[c['world'] for c in checks if c['mismatch_count']>0],
       'lean_theorems':['op_distance_lower_bound','no_dep_path_no_operational_access','quantitative_gap_from_no_short_dep_path'],
-      'minimal_satisfying_witness':{'world':'copy_cycle_full_n3','all_pairs_equal':True},
-      'minimal_failing_witness':{'world':'hidden_edge_chain_n3','pair':[1,2],'supplied':None,'dependency':1,'operational':1},
+      'minimal_satisfying_witness':{'world':'copy_chain_full_n3','all_pairs_equal':a_chain['all_equal']},
+      'minimal_failing_witness':{'world':hidden['world'],'pair':hidden['witness']['pair'],'supplied':hidden['witness']['supplied'],'dependency':hidden['witness']['dependency'],'operational':hidden['witness']['operational']},
       'minimal_failing_witness_type':'scope_demarcation_boundary'})
     add({'id':'dead_shortcut_linear_gap_law','category':'all_n_formula','status':'counterexample',
-      'scope':'dead supplied shortcut 0->n-1 in copy chain for all n>=3; exact witness word 1..n-1',
-      'statement':'For all n>=3 in dead_shortcut_chain, pair (0,n-1) has d_supplied=1, d_dependency=d_operational=n-1, exact linear gap n-2 and minimal distinguishing word [1,...,n-1]; verified n=3..6 and proven by chain propagation/structure.',
+      'scope':'dead supplied shortcut 0->n-1 in copy chain all n>=3; exact witness word 1..n-1',
+      'statement':'For all n>=3 dead_shortcut_chain pair (0,n-1) has supplied1, dependency=operational n-1, linear gap n-2, minimal word [1..n-1]; verified n=3..6 and parameter variant n=7.',
       'dead_shortcut_gap_law':gaps,'lean_theorems':['quantitative_gap_from_no_short_dep_path'],
-      'minimal_satisfying_witness':{'n':3,'pair':[0,2],'supplied':2,'dependency':2,'operational':2},
-      'minimal_failing_witness':{'n':3,'pair':[0,2],'supplied':1,'dependency':2,'operational':2,'witness':['1','2'],'gap':1},
+      'minimal_satisfying_witness':{'world':'copy_chain_full_n3','pair':[0,2],'supplied':a_chain['supplied_dist'][0][2],'dependency':a_chain['dependency_dist'][0][2],'operational':a_chain['operational_dist'][0][2]},
+      'minimal_failing_witness':{'n':g0['n'],'pair':g0['pair'],'supplied':g0['supplied'],'dependency':g0['dependency'],'operational':g0['operational'],'witness':g0['witness'],'gap':g0['gap']},
       'minimal_failing_witness_type':'true_counterexample'})
+    # guarded witness actual mismatch pair
+    a_guard=wa['guarded_slice_chain_n4']; mp_guard=next(x for x in a_guard['mismatch_pairs'] if x['pair']==[0,1])
     add({'id':'guarded_slice_all_n_blocking','category':'all_n_formula','status':'counterexample',
-      'scope':'guarded chain n>=4 gate=n-1 const0 with base slice gate=0; truth-table essential predecessor dependence retained',
-      'statement':'For all n>=4 guarded_slice_chain off-diagonal operational influence is blocked (op None) under gate=0 slice, while essential dependency and supplied distances can be finite (e.g., (0,1): dep=sup=1, op=None); gate dependency edges gate->1..n-2 exist in dependency graph. Witness and all formula match exact BFS n=4..6.',
+      'scope':'guarded chain n>=4 gate=n-1 const0 base slice gate=0; truth-table essential predecessor dependence retained',
+      'statement':'For all n>=4 guarded_slice_chain off-diagonal operational influence blocked (op None) under gate=0 slice; essential dependency/supplied finite e.g. (0,1) dep=sup=1 op=None; dependency edges gate->1..n-2 retained. Exact formula verified n=4..6 and parameter variant n=5.',
       'witness':[c for c in checks if c['family']=='guarded_slice_chain' and c['n']==4][0],
+      'parameter_variant':pv_block,
       'lean_theorems':['no_dep_path_no_operational_access'],
-      'minimal_satisfying_witness':{'family':'guarded_slice_chain','n':4,'op_offdiag':'all None'},
-      'minimal_failing_witness':{'world':'guarded_slice_chain_n4','pair':[0,1],'supplied':1,'dependency':1,'operational':None},'minimal_failing_witness_type':'true_counterexample'})
+      'minimal_satisfying_witness':{'world':'copy_chain_full_n4','all_pairs_equal':wa['copy_chain_full_n4']['all_equal']},
+      'minimal_failing_witness':{'world':'guarded_slice_chain_n4','pair':mp_guard['pair'],'supplied':mp_guard['supplied'],'dependency':mp_guard['dependency'],'operational':mp_guard['operational']},'minimal_failing_witness_type':'true_counterexample'})
     add({'id':'hidden_edge_and_restricted_access_separations','category':'all_n_formula','status':'counterexample',
       'scope':'hidden_edge_chain n>=3 and restricted_access_chain n>=3 exact family refutations',
-      'statement':'Hidden supplied edge n-2->n-1: n-1 pairs (u,n-1) have supplied None while dep=op=n-1-u (witness (n-2,n-1) distance1). Restricted access intervention=[0], read=[0,n-1]: op None for all other off-diagonal pairs; mismatch count n(n-1)/2-1 with witness (1,2) dep=sup=1, op=None. Exact formulas n=3..6.',
-      'hidden_edge_witness':[c for c in checks if c['family']=='hidden_edge_chain' and c['n']==3][0],
-      'restricted_witness':[c for c in checks if c['family']=='restricted_access_chain' and c['n']==3][0],
-      'minimal_satisfying_witness':{'world':'copy_chain_full_n3','all_equal':True},
-      'minimal_failing_witness':{'world':'hidden_edge_chain_n3','pair':[1,2],'supplied':None,'dependency':1,'operational':1,'witness':['2']},'minimal_failing_witness_type':'true_counterexample'})
+      'statement':'Hidden supplied edge gives n-1 pairs (u,n-1) supplied None vs dep=op n-1-u (witness (n-2,n-1) distance1); restricted intervention=[0],read=[0,n-1] gives op None for all other off-diagonal pairs (mismatch n(n-1)/2-1, witness (1,2) dep=sup=1,op=None). Verified n=3..6 plus parameter variants.',
+      'hidden_edge_witness':hidden,'restricted_witness':restr,
+      'minimal_satisfying_witness':{'world':'copy_chain_full_n3','all_pairs_equal':a_chain['all_equal']},
+      'minimal_failing_witness':{'world':hidden['world'],'pair':hidden['witness']['pair'],'supplied':hidden['witness']['supplied'],'dependency':hidden['witness']['dependency'],'operational':hidden['witness']['operational'],'witness':hidden['witness']['op_witness']},'minimal_failing_witness_type':'true_counterexample'})
     add({'id':'birth_death_stochastic_closed_form_theorem','category':'stochastic','status':'theorem',
-      'scope':'general finite birth-death repair/damage family BD_m(r,q), m>=1, r>0, q>=0, r+q<=1; exact rational linear solve grid m=1..6',
-      'statement':'Closed form h_0=1,h_{m+1}=0; q=0 => h_i=1; r=0 => h_i=0; r=q => h_i=(m+1-i)/(m+1); otherwise h_i=(sum_{k=i}^m rho^k)/(sum_{k=0}^m rho^k), rho=r/q. Necessity/sufficiency: trap state reachable iff q>0; 0<h_i<1 iff q>0 and r>0; h_i strictly decreasing in i and increasing in rho. Exact Fraction linear solves match formula on all 12 models.',
+      'scope':'BD_m(r,q) m>=1 r>0 q>=0 r+q<=1 exact Fraction linear grid m=1..6',
+      'statement':'Closed form h_0=1,h_{m+1}=0; q=0=>h=1; r=0=>h=0; r=q=>(m+1-i)/(m+1); else h_i=(sum_{k=i}^m rho^k)/(sum_{k=0}^m rho^k), rho=r/q. Trap reachable iff q>0; 0<h_i<1 iff q>0,r>0; strictly monotone. All 12 exact Fraction solves match formula.',
       'models':stoch,'all_formula_matches':all(s['formula_matches_exact'] for s in stoch),
       'lean_theorems':['op_distance_lower_bound'],
-      'minimal_satisfying_witness':{'model':'bd_m1_r1/2_q1/4','h1':'1/2'},
-      'minimal_failing_witness':{'model':'bd_m2_r0_q1/4','h1':'0','trap_reachable':True},'minimal_failing_witness_type':'scope_demarcation_boundary'})
+      'minimal_satisfying_witness':{'model':bd_ok['id'],'h1':bd_ok['h1'],'closed_form_h':bd_ok['closed_form_h']},
+      'minimal_failing_witness':{'model':bd_fail['id'],'h1':bd_fail['h1'],'closed_form_h':bd_fail['closed_form_h'],'trap_reachable':bd_fail['trap_reachable']},'minimal_failing_witness_type':'scope_demarcation_boundary'})
     add({'id':'nondeterministic_repair_criterion_theorem','category':'nondet','status':'theorem',
-      'scope':'nondeterministic damage/repair chain family m=1..6, damage/repair enabled/cutoff variants 18 models',
-      'statement':'For finite nondeterministic damage/repair graph with absorbing target0 and dead trap d, guaranteed eventual repair from state1 iff target reachable, no reachable cycle in non-target states, and no non-target dead-end; necessity/sufficiency by finite graph path argument. Grid: repair-only (damage disabled) guaranteed true; all damage-enabled or repair-disabled variants false with explicit cycle/dead-trap witnesses; possible target/dead reachability reported.',
+      'scope':'nondeterministic damage/repair chain m=1..6, 18 models',
+      'statement':'Guaranteed eventual repair from state1 iff target reachable, no reachable non-target cycle, no non-target dead-end. 18 grid models: 6 repair-only guaranteed; damage-enabled/repair-disabled have explicit cycles/dead traps.',
       'models':nondet,'guaranteed_models':[x['id'] for x in nondet if x['guaranteed_eventual_repair']],
       'lean_theorems':['no_dep_path_no_operational_access'],
-      'minimal_satisfying_witness':{'model':'nd_m1_nodamage','guaranteed':True},
-      'minimal_failing_witness':{'model':'nd_m1_both','guaranteed':False,'cycle':[1,2,1]},'minimal_failing_witness_type':'scope_demarcation_boundary'})
+      'minimal_satisfying_witness':{'model':nd_ok['id'],'guaranteed_eventual_repair':nd_ok['guaranteed_eventual_repair'],'non_target_cycle':nd_ok['non_target_cycle']},
+      'minimal_failing_witness':{'model':nd_fail['id'],'guaranteed_eventual_repair':nd_fail['guaranteed_eventual_repair'],'non_target_cycle':nd_fail['non_target_cycle'],'possible_dead_trap':nd_fail['possible_dead_trap']},'minimal_failing_witness_type':'scope_demarcation_boundary'})
     add({'id':'continuous_hypothesis_class_blinded_lab','category':'blinded_lab','status':'theorem',
-      'scope':'unbounded continuous hypothesis class BD_m(r,q), m declared, r,q continuous; class/observer committed before heldout out-of-class families generated; 4 in-class +2 heldout cases, 4 heldout queries each',
-      'statement':f"Committed continuous class BD_m(r,q) (no finite world enumeration); version spaces are continuum q-intervals with exact ratio rho. In-class {met['in_class']}; held-out {met['heldout_family']}; calibration {met['calibration_table']}; out_of_class_detection_rate {met['out_of_class_detection_rate']}; zero_confident_wrong {met['zero_confident_wrong_heldout_predictions']}; undetected_out_of_class_confident_predictions {met['undetected_out_of_class_confident_predictions']}; all behaviorally out-of-class disclosed_or_abstained={met['all_behaviorally_out_of_class_disclosed_or_abstained']}. Explicit non-identifiability certificate bd_case_0/bd_case_1 same hitting law/different q; heldout direct-jump/nonrenewal both detected via exact ratio-invariant failure certificates.",
+      'scope':'unbounded continuous BD_m(r,q), m declared, r,q continuous; public observation m,h1,support_edges; 4 in-class +2 heldout support-distinct families, 4 heldout queries each',
+      'statement':f"Committed continuous class; public only m,h1,support (no full h vector). Version spaces exact ratio rho and continuum q interval; in-class predicted non-public full hitting vector 4/4 correct (h2 derived from h1/m via model), 12 scale-dependent abstentions,0 wrong; heldout support-invalid families detected out-of-class 2/2, 8/8 abstain,0 confident wrong/undetected; calibration {met['calibration_table']}; zero wrong={met['zero_confident_wrong_heldout_predictions']}; explicit nonidentifiability certificate bd_case_0/1; no dynamic alias.",
       'evaluation':ev,'commitment':bl['commitment'],'generation_log':bl['generation_log'],
-      'minimal_satisfying_witness':{'case':'bd_case_0','version_space':'continuum q in (0,1/3], rho=2'},
-      'minimal_failing_witness':{'case':'ho_direct_jump_m2','out_of_class_detected':True,'reason':'ratio_invariant_failure','confident_predictions':0},'minimal_failing_witness_type':'scope_demarcation_boundary'})
+      'minimal_satisfying_witness':{'case':'bd_case_0','version_space':vcase},
+      'minimal_failing_witness':{'case':mem0['case'],'out_of_class_detected':mem0['out_of_class_detected'],'reason':mem0['version_space_reason'],'confident_predictions':mem0['confident_predictions'],'extra_edges':mem0.get('extra_edges'),'missing_edges':mem0.get('missing_edges')},'minimal_failing_witness_type':'scope_demarcation_boundary'})
     add({'id':'lean_stage3_all_n_gap_and_unbounded_separation','category':'lean','status':'theorem',
-      'scope':'Lean Stage-3 arbitrary finite site type/all-n definitions: minimal Nat.find opDist, observer equivalence, arbitrary Equiv.Perm roles, all-n lower bound, quantitative supplied gap, general unbounded-class non-recoverability',
-      'statement':'Lean file compiles rc0 standard axioms only and proves op_distance_lower_bound (all parameter), quantitative_gap_from_no_short_dep_path (if no dep path length<k then opDist d>=k), no_dep_path_no_operational_access, unbounded_class_nonrecoverability, operational_accessible_role_invariant; no forbidden tokens.',
+      'scope':'Lean Stage3 arbitrary finite site type/all-n definitions',
+      'statement':'Lean proves minimal Nat.find opDist lower bound, quantitative gap from no short dep path, no-dep-path no operational access, unbounded-class nonrecoverability, arbitrary Equiv.Perm role invariance; rc0 standard axioms only.',
       'lean_theorems':['op_distance_lower_bound','quantitative_gap_from_no_short_dep_path','no_dep_path_no_operational_access','unbounded_class_nonrecoverability','operational_accessible_role_invariant'],
       'minimal_satisfying_witness':{'theorem':'quantitative_gap_from_no_short_dep_path','k':3,'d_min':3},
       'minimal_failing_witness':{'theorem':'unbounded_class_nonrecoverability','same_Q_diff_feature':True},'minimal_failing_witness_type':'scope_demarcation_boundary'})
     add({'id':'general_geometry_necessity_open','category':'open','status':'open',
-      'scope':'general all-parameter necessary causal geometry beyond symbolic families, birth-death/nondet repair and continuous BD_m lab',
-      'statement':'OPEN: characterize general necessary causal geometry across arbitrary finite sustained-generative worlds beyond parametric families and exact finite witnesses; no physical curvature/quantum-gravity/agency claim.',
-      'minimal_satisfying_witness':{'world':'copy_chain_full_n3','all_equal':True},
-      'minimal_failing_witness':{'world':'guarded_slice_chain_n4','pair':[0,1],'operational':None},'minimal_failing_witness_type':'scope_demarcation_boundary'})
+      'scope':'general all-parameter necessary causal geometry beyond parametric families, stochastic/nondet repair, continuous BD_m lab',
+      'statement':'OPEN: characterize general necessary causal geometry beyond explicit parameterized class and finite witnesses; no physical curvature/quantum-gravity/agency claim.',
+      'minimal_satisfying_witness':{'world':'copy_chain_full_n3','all_pairs_equal':a_chain['all_equal']},
+      'minimal_failing_witness':{'world':'guarded_slice_chain_n4','pair':mp_guard['pair'],'operational':mp_guard['operational']},'minimal_failing_witness_type':'scope_demarcation_boundary'})
     return conds
 def visual_metadata():
     base=ROOT/'notes/necessary_causal_geometry/stage3/visualizations'; out={}; files={}
@@ -94,10 +106,12 @@ def build_results():
     R={'open_frontiers':lr}; conds=build_conditions(R); R['conditions']=conds
     cstat={}; ccat={}
     for c in conds: cstat[c['status']]=cstat.get(c['status'],0)+1; ccat[c['category']]=ccat.get(c['category'],0)+1
-    met=lr['blinded_lab']['evaluation']['metrics']
+    met=lr['blinded_lab']['evaluation']['metrics']; nsc=lr['n_and_s_conditions']
     summary={'condition_count':len(conds),'condition_status_counts':cstat,'condition_category_counts':ccat,'condition_ids':[c['id'] for c in conds],
       'world_count':len(lr['world_analysis']),'world_sizes':[3,4,5,6],'symbolic_family_count':len(lr['all_n_formulas']),
       'all_formula_matches':lr['all_formula_matches'],'formula_check_count':len(lr['formula_checks']),
+      'parameter_variant_count':nsc['parameter_variant_count'],'all_n_and_s_conditions_match':nsc['all_records_match_exact'],'n_and_s_theorem':nsc['theorem'],
+      'parameterized_generator_fields':nsc['parameterized_generator_fields'],
       'dead_shortcut_gaps':[g['gap'] for g in lr['dead_shortcut_gap_law']],
       'stochastic_model_count':len(lr['stochastic_birthdeath']),'stochastic_all_formula_match':all(s['formula_matches_exact'] for s in lr['stochastic_birthdeath']),
       'nondet_model_count':len(lr['nondeterministic_repair']),'nondet_guaranteed_count':sum(1 for x in lr['nondeterministic_repair'] if x['guaranteed_eventual_repair']),
@@ -108,7 +122,13 @@ def build_results():
       'nonidentifiability_certificate':met['explicit_nonidentifiability_certificate'],'heldout_membership_certificates':met['heldout_membership_certificates'],
       'coverage_table':met['coverage_table'],'commitment':lr['blinded_lab']['commitment'],'generation_log_steps':[s['action'] for s in lr['blinded_lab']['generation_log']['steps']],
       'leakage_all_pass':lr['blinded_lab']['evaluation']['leakage']['all_leakage_checks_pass'],
+      'public_observation_schema':lr['blinded_lab']['evaluation']['leakage'].get('public_only_has_m_h1_support') and not lr['blinded_lab']['evaluation']['leakage'].get('public_contains_heldout_truth'),
+      'preservation_attestation':{
+        'stage1_manifest_sha256':sha(ROOT/'experiments/necessary_causal_geometry/stage1/manifest.json'),
+        'stage2_manifest_sha256':sha(ROOT/'experiments/necessary_causal_geometry/stage2/manifest.json'),
+        'root_claims_sha256':sha(ROOT/'claims.tsv'),
+        'allowed_living_docs':['manuscript_necessary_causal_geometry.md','NECESSARY_CAUSAL_GEOMETRY_PROGRAM.md']},
       'lean_theorem_checks':['op_distance_lower_bound','quantitative_gap_from_no_short_dep_path','no_dep_path_no_operational_access','unbounded_class_nonrecoverability','operational_accessible_role_invariant'],
       'raw_sha256':hashlib.sha256(json.dumps(raw,sort_keys=True,separators=(',',':')).encode()).hexdigest()}
-    scope='Stage-3 Necessary Causal Geometry: all-n symbolic family formulas and coincidence/refutation conditions n=3..6 verified; dead-shortcut linear gap; guarded gate=0 blocking; hidden-edge/restricted-access separation; exact birth-death stochastic closed-form theorem and nondeterministic repair cycle criterion; committed continuous BD_m(r,q) hypothesis-class blinded lab with continuum version spaces, out-of-class exact detection and non-identifiability certificate; Lean all-n minimal distance/gap/unbounded separation; no physical curvature/quantum-gravity/agency claims'
+    scope='Stage-3 Necessary Causal Geometry: parameterized all-n generator with explicit edges/access/filters/noise/damage/repair/control params; 11 formulas+damage_repair_chain verified 42 worlds n=3..6; exact N&S coincidence theorem verified 42 base +7 parameter variants n=5..7 incl dead-shortcut linear gap, guarded gate=0 blocking, hidden-edge/restricted-access; exact birth-death stochastic closed form 12 Fraction solves and nondet repair criterion 18 models; committed continuous BD_m lab public m,h1,support only with non-public full hitting vector inference, continuum q-interval version spaces, support-invalid heldout detection2/2, zero confident wrong, nonidentifiability cert; Lean all-n gap/unbounded separation; no physical curvature/quantum-gravity/agency claims'
     return {'baseline':BASELINE,'stage':3,'ok':True,'lab':'necessary_causal_geometry_stage3','scope':scope,'open_frontiers':lr,'conditions':conds,'summary':summary,'visual_metadata':visual_metadata()}

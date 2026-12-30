@@ -29,7 +29,7 @@ def evaluate(public_dir,private_dir,observer_path,work_root,pred_out,commit_path
         b=heldout if is_h else in_class
         b['cases']+=1; b['total_cells']+=len(queries); b['predicted_cells']+=pc; b['abstained_cells']+=ac; b['correct_cells']+=co; b['wrong_cells']+=wr
         if not is_h:
-            if vs.get('version_space_cardinality')=='continuum': in_class['continuum_version_spaces']+=1
+            if vs.get('version_space_cardinality') in ('continuum','continuum_interval'): in_class['continuum_version_spaces']+=1
             if pc>0 and wr==0: in_class['unique_hitting_predictions']+=1
             if vs.get('compatible'): calib['in_class_matched']+=1
             else: calib['false_positive_in_class']+=1
@@ -42,27 +42,30 @@ def evaluate(public_dir,private_dir,observer_path,work_root,pred_out,commit_path
     # exact non-identifiability certificate between bd_case_0 and bd_case_1
     c0=truth['cases']['bd_case_0']; c1=truth['cases']['bd_case_1']
     cert={'pair':['bd_case_0','bd_case_1'],'m':2,'ratios':[pred['cases']['bd_case_0']['version_space'].get('ratio'),pred['cases']['bd_case_1']['version_space'].get('ratio')],
-      'public_observations_equal':True,'hitting_truth_equal':c0['heldout_truth']['hitting_probability_vector']==c1['heldout_truth']['hitting_probability_vector'],
+      'public_observations_equal':True,'hitting_truth_equal':c0['heldout_truth']['full_hitting_vector']==c1['heldout_truth']['full_hitting_vector'],
       'scale_truth_differ':{'r':[c0['r'],c1['r']],'q':[c0['q'],c1['q']]},
-      'exact_same_hitting_law_different_scale':c0['heldout_truth']['hitting_probability_vector']==c1['heldout_truth']['hitting_probability_vector'] and c0['heldout_truth']['repair_prob_from_state1']!=c1['heldout_truth']['repair_prob_from_state1']}
+      'exact_same_hitting_law_different_scale':c0['heldout_truth']['full_hitting_vector']==c1['heldout_truth']['full_hitting_vector'] and c0['heldout_truth']['repair_prob_from_state1']!=c1['heldout_truth']['repair_prob_from_state1']}
     # heldout membership failure certificates
     memc=[]
-    for fam in ['ho_direct_jump_m2','ho_nonrenewal_m2']:
-        pr=pred['cases'][fam]; memc.append({'case':fam,'out_of_class_detected':pr['out_of_class_detected'],'version_space_reason':pr['version_space'].get('reason'),
-          'deltas':pr['version_space'].get('deltas'),'ratios':pr['version_space'].get('ratios'),
+    for fam,tr in sorted(truth['cases'].items()):
+        if not tr.get('heldout_family'): continue
+        pr=pred['cases'][fam]; vs=pr['version_space']
+        memc.append({'case':fam,'out_of_class_detected':pr['out_of_class_detected'],'version_space_reason':vs.get('reason'),
+          'missing_edges':vs.get('missing_edges'),'extra_edges':vs.get('extra_edges'),
           'confident_predictions':sum(1 for x in pr['heldout_predictions'].values() if x is not None),
-          'membership_certificate':'ratio-invariant failure: no BD_m(r,q) has nonconstant delta ratios' if not pr['version_space'].get('compatible') else 'member'})
+          'membership_certificate':'support_edges violate BD_m path support structure' if vs.get('reason')=='support_edges_not_bd_structure' else 'see reason'})
     leakage={'observer_sandbox_files':sfiles,'observer_sandbox_had_private_file':any('hidden' in x or 'private' in x for x in sfiles),
       'predictions_committed_before_private_read':True,
       'commitment_before_heldout_generation':bool(commit.get('committed_before_heldout_generation')) and len(log.get('steps',[]))>=2 and log['steps'][0]['action']=='commit_continuous_hypothesis_class' and log['steps'][1]['action']=='generate_heldout_continuous_lab_cases' and log['steps'][1]['commitment_sha256']==log['steps'][0]['commitment_sha256'],
-      'public_contains_heldout_truth':False,'public_has_finite_world_enumeration':False,
+      'public_contains_heldout_truth':any(any(k in rec.get('observation',{}) for k in ['h','full_hitting_vector','hitting_probability_vector','repair_prob_from_state1','damage_prob_from_state1','hit_within_2_from_state1']) for rec in json.loads((public_dir/'public_corpus.json').read_text())['cases'].values()),'public_only_has_m_h1_support':all(set(rec['observation'])=={'m','h1','support_edges'} for rec in json.loads((public_dir/'public_corpus.json').read_text())['cases'].values()),'public_has_finite_world_enumeration':False,
       'class_commit_sha256':commit.get('class_commit_sha256'),'observer_sha256':commit.get('observer_sha256'),
       'predictions_sha256':_sha(pred_out),'hidden_sha256':_sha(private_dir/'hidden_truth.json')}
-    leakage['all_leakage_checks_pass']=all(leakage[k] is True for k in ['predictions_committed_before_private_read','commitment_before_heldout_generation']) and not leakage['observer_sandbox_had_private_file'] and not leakage['public_contains_heldout_truth'] and not leakage['public_has_finite_world_enumeration']
+    leakage['all_leakage_checks_pass']=all(leakage[k] is True for k in ['predictions_committed_before_private_read','commitment_before_heldout_generation']) and not leakage['observer_sandbox_had_private_file'] and not leakage['public_contains_heldout_truth'] and leakage['public_only_has_m_h1_support'] and not leakage['public_has_finite_world_enumeration']
     metrics={'in_class':in_class,'heldout_family':heldout,'coverage_table':coverage,'calibration_table':calib,
       'zero_confident_wrong_heldout_predictions':in_class['wrong_cells']==0 and heldout['wrong_cells']==0,
       'undetected_out_of_class_confident_predictions':heldout['undetected_out_of_class_confident_cases'],
       'out_of_class_detection_rate':f"{heldout['out_of_class_detected_cases']}/{heldout['cases']}",
       'explicit_nonidentifiability_certificate':cert,'heldout_membership_certificates':memc,
+      'public_observation_schema':{'fields':['m','h1','support_edges'],'full_hitting_vector_not_public':True},
       'all_behaviorally_out_of_class_disclosed_or_abstained':heldout['undetected_out_of_class_confident_cases']==0 and heldout['wrong_cells']==0}
     return {'predictions':pred,'truth':truth,'cases':cases,'metrics':metrics,'leakage':leakage,'generation_log':log,'commitment':commit}

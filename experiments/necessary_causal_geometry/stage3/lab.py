@@ -16,6 +16,8 @@ def apply_event(w,ev,state):
         i=ev['site']; b=eval_rule(w['rules'][i],state); return (state&~(1<<i))|(b<<i)
     if k=='broadcast_copy':
         b=(state>>ev['source'])&1; return ((1<<n)-1) if b else 0
+    if k=='flip_mask': return state ^ ev['mask']
+    if k=='clear_mask': return state & ~ev['mask']
     raise ValueError(k)
 def essential_deps(rule):
     ins=rule['inputs']; tab=rule['table']; k=len(ins); deps=set()
@@ -105,6 +107,42 @@ def _solve_hitting(m,r,q):
                 f=M[row][c]; M[row]=[M[row][j]-f*M[c][j] for j in range(n+1)]
     return [M[i][n] for i in range(n)]
 
+def _rule_self_only_under_filter(i,rule,filt):
+    inputs=rule['inputs']; table=rule['table']; k=len(inputs)
+    if i not in inputs: return False
+    ps=inputs.index(i)
+    for m in range(1<<k):
+        if filt and filt['site'] in inputs:
+            p=inputs.index(filt['site'])
+            if ((m>>p)&1)!=filt['value']: continue
+        if table[m] != ((m>>ps)&1): return False
+    return True
+def structural_conditions(w,analysis):
+    dd=analysis['dependency_dist']; n=w['n']; I=set(w['intervention_sites']); R=set(w['read_sites']); filt=w.get('base_state_filter')
+    supplied_eq_dep=analysis['supplied_dist']==dd
+    access_ok=True
+    for u in range(n):
+        for v in range(n):
+            if u!=v and dd[u][v] is not None:
+                if u not in I or v not in R: access_ok=False
+                if filt and filt.get('site')==u: access_ok=False
+    activation_ok=True
+    for i,r in enumerate(w['rules']):
+        deps_other=essential_deps(r)-{i}
+        if deps_other and _rule_self_only_under_filter(i,r,filt):
+            activation_ok=False; break
+    extra_safe=True
+    for ev in w['events']:
+        if ev['kind'] in ('local','flip_mask','clear_mask'): continue
+        if ev['kind']=='broadcast_copy':
+            src=ev['source']
+            if any(j!=src and dd[src][j] is None for j in range(n)): extra_safe=False
+        else: extra_safe=False
+    cond=bool(supplied_eq_dep and access_ok and activation_ok and extra_safe)
+    return {'supplied_equals_dependency':supplied_eq_dep,'access_ok':access_ok,
+      'activation_ok':activation_ok,'extra_events_safe':extra_safe,
+      'all_pair_coincidence_iff_conditions':cond,'matches_exact_all_equal':cond==analysis['all_equal']}
+
 def stochastic_study(raw):
     out=[]
     for mod in raw['birth_death_models']:
@@ -170,39 +208,54 @@ def compute_blinded(raw,lane):
 
 def build_stage3_lab(raw,lane):
     wa={w['id']:analyze_world(w) for w in raw['worlds']}
-    # formula checks
     checks=[]; formula_matches=True
     for w in raw['worlds']:
         n=w['n']; fam=w['family']; fd=families.formula_distances(fam,n); a=wa[w['id']]
-        ok=True
-        for u in range(n):
-            for v in range(n):
-                if (a['supplied_dist'][u][v],a['dependency_dist'][u][v],a['operational_dist'][u][v])!=fd[(u,v)]: ok=False; break
-            if not ok: break
+        ok=all((a['supplied_dist'][u][v],a['dependency_dist'][u][v],a['operational_dist'][u][v])==fd[(u,v)] for u in range(n) for v in range(n))
         if not ok: formula_matches=False
-        # witness for first mismatch pair
         wit=None
         for mp in a['mismatch_pairs']:
-            if mp['operational'] is not None:
-                wit=mp; break
+            if mp['operational'] is not None: wit=mp; break
         checks.append({'world':w['id'],'family':fam,'n':n,'formula_matches':ok,'mismatch_count':a['mismatch_count'],'witness':wit,
           'gap_example':None if not a['mismatch_pairs'] else (None if a['mismatch_pairs'][0]['supplied'] is None or a['mismatch_pairs'][0]['operational'] is None else a['mismatch_pairs'][0]['operational']-a['mismatch_pairs'][0]['supplied'])})
     dead_gaps=[]
     for n in (3,4,5,6):
-        wid=f'dead_shortcut_chain_n{n}'; a=wa[wid]
-        mp=[x for x in a['mismatch_pairs'] if x['pair']==[0,n-1]]
+        wid=f'dead_shortcut_chain_n{n}'; a=wa[wid]; mp=[x for x in a['mismatch_pairs'] if x['pair']==[0,n-1]]
         dead_gaps.append({'n':n,'pair':[0,n-1],'supplied':1 if mp else None,'dependency':n-1 if mp else None,'operational':n-1 if mp else None,
           'gap':n-2 if mp else None,'witness':mp[0]['op_witness'] if mp else None,'predicted_formula':n-2})
+    # structural N&S across base and parameter variants
+    conds_base={}
+    for wid,w in [(w['id'],w) for w in raw['worlds']]:
+        conds_base[wid]=structural_conditions(w,wa[wid])
+        conds_base[wid]['world_params']=w.get('params',{})
+    pvars=[]
+    for w in raw.get('parameter_variants',[]):
+        a=analyze_world(w); sc=structural_conditions(w,a)
+        dr=None
+        if w.get('traits'):
+            # execute damage/damage repair witness from initial
+            st=w['initial']; seq=[]; states=[st]; em={e['name']:e for e in w['events']}
+            for name in ['D','R']:
+                if name in em: st=apply_event(w,em[name],st); seq.append(name); states.append(st)
+            dr={'initial':w['initial'],'events':seq,'states':states,'damage_restored':st==w['initial'],'traits':w['traits']}
+        pvars.append({'world':w['id'],'n':w['n'],'family':w['family'],'params':w.get('params',{}),'mismatch_count':a['mismatch_count'],'all_equal':a['all_equal'],
+          'structural_conditions':sc,'damage_repair_trace':dr,'mismatch_witness':a['mismatch_pairs'][0] if a['mismatch_pairs'] else None})
+    all_cond_match=all(c['matches_exact_all_equal'] for c in conds_base.values()) and all(p['structural_conditions']['matches_exact_all_equal'] for p in pvars)
     stoch=stochastic_study(raw); nondet=nondet_study(raw); bl=compute_blinded(raw,lane)
     return {'world_analysis':wa,'formula_checks':checks,'all_formula_matches':formula_matches,
       'all_n_formulas':raw['symbolic_formulas'],'dead_shortcut_gap_law':dead_gaps,
+      'n_and_s_conditions':{'theorem':'all-pair d_op=d_dep=d_sup iff supplied_eq_dep and access_ok and activation_ok and extra_events_safe',
+        'base_world_conditions':conds_base,'parameter_variant_records':pvars,'all_records_match_exact':all_cond_match,
+        'parameter_variant_count':len(pvars),'parameterized_generator_fields':['n','family','supplied_edges','intervention_sites','read_sites','base_state_filter','noise_mask','damage_mask','repair_mask','repair_policy','control','gate_site']},
       'stochastic_birthdeath':stoch,'nondeterministic_repair':nondet,'blinded_lab':bl,
       'definitions':{
         'operational_distance':'minimal event-word length for accessible intervention/read over declared base slice; None inaccessible',
         'dependency_distance':'shortest essential truth-table dependency path',
         'supplied_distance':'declared supplied_edges shortest path',
         'all_n_formula':'symbolic functions families.formula_distances(n,family) evaluate closed-form all n>=lower bound; validated exact BFS n=3..6',
+        'parameterized_generator':'symbolic_world(n,family,supplied_edges,intervention_sites,read_sites,base_state_filter,noise_mask,damage_mask,repair_mask,repair_policy,control,gate_site) with damage_repair_chain family',
+        'necessary_sufficient_distance_theorem':'all-pair d_op=d_dep=d_sup iff supplied distance matrix equals dependency matrix AND access covers all finite dependency pairs and filtered intervention sites AND no filtered dependency-bearing rule is self-only AND extra events are dependency-safe (flip/clear masks safe; broadcast source reaches all nodes)',
         'birth_death':'BD_m(r,q): h_i closed form via ratio rho=r/q; exact Fraction linear solve verification',
         'nondet_criterion':'guaranteed eventual target iff target reachable, no reachable non-target cycle, no non-target dead-end',
-        'continuous_hypothesis_class':'BD_m(r,q) with m declared per case, continuous r>0,q>=0,r+q<=1; version space ratio rho and q interval continuum',
-        'out_of_class_detection':'heldout family detected out-of-class iff public h-vector violates constant-delta-ratio invariant of BD_m'}}
+        'continuous_hypothesis_class':'BD_m(r,q) with m declared per case, continuous r>0,q>=0,r+q<=1; public observation m,h1,support_edges; version space ratio rho and q interval continuum',
+        'out_of_class_detection':'heldout family detected out-of-class iff public support_edges violate BD_m path support structure or h1 root invalid'}}

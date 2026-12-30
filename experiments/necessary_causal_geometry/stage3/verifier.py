@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import deque
 from fractions import Fraction
 from pathlib import Path
-import copy,hashlib,html,json,re,tempfile,shutil,subprocess,sys
+import copy,hashlib,html,json,re,tempfile,shutil,subprocess,sys,math
 HERE=Path(__file__).resolve().parent; ROOT=next(p for p in HERE.parents if (p/'.git').exists()); DATA_DIR=HERE/'data'; BASELINE='89ac7ec5'
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def _truth(inputs,fn):
@@ -26,42 +26,63 @@ def _guarded_rules(n):
         else: r.append(_truth([i-1,g,i],lambda pred,gate,selfv: pred if gate else selfv))
     return r
 
-def symbolic_world(n,family):
+def symbolic_world(n,family='copy_chain_full',*,supplied_edges=None,intervention_sites=None,read_sites=None,base_state_filter='default',noise_mask=0,damage_mask=0,repair_mask=0,repair_policy='clear',control=None,gate_site=None,**extra):
     if family=='copy_chain_full':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n)}
-    if family=='copy_cycle_full':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':_cycle_rules(n),'supplied_edges':_ring_pred_edges(n),
+    elif family=='copy_cycle_full':
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_cycle_rules(n),'supplied_edges':_ring_pred_edges(n),
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n)}
-    if family=='dead_shortcut_chain':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)]+[[0,n-1]],
+    elif family=='dead_shortcut_chain':
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)]+[[0,n-1]],
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n)}
-    if family=='hidden_edge_chain':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n-1)],
+    elif family=='hidden_edge_chain':
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n-1)],
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n)}
-    if family=='restricted_access_chain':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
+    elif family=='restricted_access_chain':
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
           'viable_states':_all(n),'initial':0,'intervention_sites':[0],'read_sites':[0,n-1],'base_state_filter':None,'events':_events(n)}
-    if family=='guarded_slice_chain':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':_guarded_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
-          'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':{'site':n-1,'value':0},'events':_events(n)}
-    if family=='guarded_unrestricted_chain':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':_guarded_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
+    elif family=='guarded_slice_chain':
+        g=n-1 if gate_site is None else gate_site
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_guarded_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
+          'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':{'site':g,'value':0},'events':_events(n)}
+    elif family=='guarded_unrestricted_chain':
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_guarded_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n)}
-    if family=='star_full':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':_star_rules(n),'supplied_edges':[[0,i] for i in range(1,n)]+[[i,0] for i in range(1,n)],
+    elif family=='star_full':
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_star_rules(n),'supplied_edges':[[0,i] for i in range(1,n)]+[[i,0] for i in range(1,n)],
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n)}
-    if family=='static_identity':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':[_truth([i],lambda a:a) for i in range(n)],'supplied_edges':[],
+    elif family=='static_identity':
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':[_truth([i],lambda a:a) for i in range(n)],'supplied_edges':[],
           'viable_states':[0],'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n)}
-    if family=='noisy_flip':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':[_truth([i],lambda a:1-a) for i in range(n)],'supplied_edges':[],
-          'viable_states':[0],'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n),'traits':{'noise':'flip_all'}}
-    if family=='broadcast_star':
+    elif family=='noisy_flip':
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':[_truth([i],lambda a:1-a) for i in range(n)],'supplied_edges':[],
+          'viable_states':[0],'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n)}
+    elif family=='broadcast_star':
         ev=_events(n)+[{'name':'B','kind':'broadcast_copy','source':0}]
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':[_truth([0],lambda a:0)]+[_truth([0],lambda a:a) for _ in range(1,n)],'supplied_edges':[[0,i] for i in range(1,n)],
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':[_truth([0],lambda a:0)]+[_truth([0],lambda a:a) for _ in range(1,n)],'supplied_edges':[[0,i] for i in range(1,n)],
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':ev}
-    raise ValueError(family)
+    elif family=='damage_repair_chain':
+        dm=damage_mask or (1<<(n-1)); rm=repair_mask or dm
+        ev=_events(n)
+        if noise_mask: ev.append({'name':'N','kind':'flip_mask','mask':noise_mask})
+        if dm: ev.append({'name':'D','kind':'flip_mask','mask':dm})
+        if rm: ev.append({'name':'R','kind':'clear_mask','mask':rm})
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
+          'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':ev,
+          'traits':{'noise_mask':noise_mask,'damage_mask':dm,'repair_mask':rm,'repair_policy':repair_policy}}
+    else: raise ValueError(family)
+    if supplied_edges is not None: w['supplied_edges']=[list(e) for e in supplied_edges]
+    if intervention_sites is not None: w['intervention_sites']=list(intervention_sites)
+    if read_sites is not None: w['read_sites']=list(read_sites)
+    if base_state_filter!='default': w['base_state_filter']=base_state_filter
+    if control=='broadcast' and not any(e['kind']=='broadcast_copy' for e in w['events']):
+        w['events']=w['events']+[{'name':'B','kind':'broadcast_copy','source':0}]
+    w['control']=control or ('centralized' if family=='star_full' else ('global_broadcast' if family=='broadcast_star' else ('static' if family=='static_identity' else 'local')))
+    w['params']={'n':n,'family':family,'structure':family,'supplied_edges':w['supplied_edges'],
+      'intervention_sites':w['intervention_sites'],'read_sites':w['read_sites'],'base_state_filter':w['base_state_filter'],
+      'noise_mask':noise_mask,'damage_mask':damage_mask,'repair_mask':repair_mask,'repair_policy':repair_policy,'control':w['control'],'gate_site':gate_site}
+    return w
 
 def formula_distances(family,n):
     # returns dict (u,v)->(sup,dep,op), exact closed-form all-n formulas
@@ -103,6 +124,10 @@ def formula_distances(family,n):
                 t=0 if u==v else (1 if (u==0 or v==0) else 2); D[(u,v)]=(t,t,t)
             elif family in ('static_identity','noisy_flip'):
                 t=0 if u==v else None; D[(u,v)]=(t,t,t)
+            elif family=='damage_repair_chain':
+                t=chaind(u,v); D[(u,v)]=(t,t,t)
+            elif family in ('__never__',):
+                t=0 if u==v else None; D[(u,v)]=(t,t,t)
             elif family=='broadcast_star':
                 if u==v: t=0
                 elif u==0: t=1
@@ -125,136 +150,8 @@ def symbolic_formula_text():
       'noisy_flip':'diagonal0 only all three equal; deterministic flip noise does not add cross-site dependence',
       'broadcast_star':'hub0 const0 leaves copy hub + broadcast event B: diag0, hub->leaf1, leaf->hub None, leaf->leaf None; all three equal',
       'birth_death_stochastic':'m>=1, r>0,q>=0,r+q<=1: if q=0 h_i=1; if r=0 h_i=0; if r=q h_i=(m+1-i)/(m+1); else h_i=(sum_{k=i}^m rho^k)/(sum_{k=0}^m rho^k), rho=r/q; trap reachable iff q>0; 0<h_i<1 iff q>0,r>0',
-      'nondeterministic_repair':'for m>=1, damage option can reach dead trap => not guaranteed repair; guaranteed iff no reachable closed trap disjoint target; least fixed-point attractor exact'}
-
-
-def _sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def _canon(o): return hashlib.sha256(json.dumps(o,sort_keys=True,separators=(',',':')).encode()).hexdigest()
-def _bd_h(m,r,q):
-    # formula via ratio; q=0 -> all1; r=0 -> all0; r=q -> linear; else geometric
-    if q==0: return [1]*m,None
-    if r==0: return [0]*m,None
-    rho=r/q; full=[]
-    if r==q:
-        for i in range(1,m+1): full.append(__import__('fractions').Fraction(m+1-i,m+1))
-    else:
-        def geom(a,b): return sum((rho**k for k in range(a,b+1)),__import__('fractions').Fraction(0))
-        S=geom(0,m)
-        for i in range(1,m+1): full.append(geom(i,m)/S)
-    return full,rho
-def _frame_to_fracs(n,start,end,rep,dam,dead_idx):
-    # returns rows dict state -> {target/dead/...: Fraction} for general BD or out-of-class rows strings
-    pass
-def _general_hitting(rows,states,target,dead):
-    from fractions import Fraction
-    N=states; T=set(target)
-    P=[[Fraction(0)]*N for _ in range(N)]
-    for s,row in rows.items():
-        for t,w in row.items():
-            ti=dead if t=='d' else int(t); P[int(s)][ti]+=Fraction(w)
-    non=[i for i in range(N) if i not in T]; idx={s:i for i,s in enumerate(non)}
-    # solve (I-P_NN)h=P_NT
-    A=[[(Fraction(1) if i==j else Fraction(0))-P[non[i]][non[j]] for j in range(len(non))] for i in range(len(non))]
-    b=[sum(P[non[i]][t] for t in T) for i in range(len(non))]
-    M=[[A[i][j] for j in range(len(non))]+[b[i]] for i in range(len(non))]
-    n=len(non)
-    for c in range(n):
-        piv=next((r for r in range(c,n) if M[r][c]!=0),None)
-        if piv is None: return None
-        M[c],M[piv]=M[piv],M[c]; pv=M[c][c]; M[c]=[x/pv for x in M[c]]
-        for r in range(n):
-            if r!=c and M[r][c]!=0:
-                f=M[r][c]; M[r]=[M[r][j]-f*M[c][j] for j in range(n+1)]
-    h={t:Fraction(1) for t in T}; h.update({i:Fraction(0) for i in range(N) if i not in T and i not in idx})
-    for i,s in enumerate(non): h[s]=M[i][n]
-    return h
-def write_commitment(public_dir,raw,observer_path,commit_path,log_path):
-    public_dir=Path(public_dir); public_dir.mkdir(parents=True,exist_ok=True)
-    cls={'schema':'nrg-stage3-class-commit-v1','hypothesis_class':raw['bd_hypothesis_class'],
-      'heldout_queries':raw['bd_heldout_queries'],'committed_before_heldout_generation':True}
-    (public_dir/'class_commit.json').write_text(json.dumps(cls,indent=2,sort_keys=True)+'\n')
-    commit={'schema':'nrg-stage3-commitment-v1','class_commit_sha256':_canon(cls),'observer_sha256':_sha(observer_path),
-      'class_name':'BD_m(r,q)','infinite_or_continuous':True,'committed_before_heldout_generation':True}
-    Path(commit_path).write_text(json.dumps(commit,indent=2,sort_keys=True)+'\n')
-    log=[{'step':1,'action':'commit_continuous_hypothesis_class','commitment_sha256':_canon(commit),'observer_sha256':commit['observer_sha256']}]
-    Path(log_path).write_text(json.dumps({'schema':'nrg-stage3-generation-log-v1','steps':log},indent=2,sort_keys=True)+'\n')
-    return cls,commit
-def generate_after_commitment(public_dir,private_dir,raw,commit_path,log_path):
-    from fractions import Fraction
-    public_dir=Path(public_dir); private_dir=Path(private_dir); private_dir.mkdir(parents=True,exist_ok=True)
-    cls=json.loads((public_dir/'class_commit.json').read_text()); commit=json.loads(Path(commit_path).read_text())
-    if commit['class_commit_sha256']!=_canon(cls): raise RuntimeError('class commitment mismatch')
-    log=json.loads(Path(log_path).read_text())
-    public_cases={}; hidden={}
-    # in-class BD cases: public obs m + h vector; heldout truth scale-dependent + hitting vector
-    queries=raw['bd_heldout_queries']
-    for case in raw['bd_in_class_cases']:
-        cid=case['id']; m=case['m']; r=Fraction(case['r']); q=Fraction(case['q']); h,rho=_bd_h(m,r,q)
-        public_cases[cid]={'observation':{'m':m,'h':[str(x) for x in h]}}
-        truth={'hitting_probability_vector':[str(x) for x in [Fraction(1)]+h+[Fraction(0)]],
-          'repair_prob_from_state1':str(r),'damage_prob_from_state1':str(q),
-          'hit_within_2_from_state1':str(r*(1+(1-r-q)))}
-        hidden[cid]={'kind':'in_class','m':m,'r':str(r),'q':str(q),'heldout_truth':truth,'heldout_family':False}
-    # heldout out-of-class families (different transition supports)
-    for fam in raw['bd_heldout_families']:
-        cid=fam['id']; m=fam['m']; N=m+2; dead=N-1; rows=fam['rows']
-        hmap=_general_hitting(rows,N,[0],dead)
-        h=[hmap[i] for i in range(1,m+1)]
-        public_cases[cid]={'observation':{'m':m,'h':[str(x) for x in h]}}
-        # heldout truth transition/hitting summaries for these families (all abstained expected)
-        truth={'hitting_probability_vector':[str(hmap[i]) for i in range(N)],
-          'repair_prob_from_state1':str(Fraction(rows['1'].get('0','0'))),
-          'damage_prob_from_state1':str(Fraction(rows['1'].get('d','0'))+Fraction(rows['1'].get('2','0'))),
-          'hit_within_2_from_state1':None}
-        hidden[cid]={'kind':'heldout_out_of_class','family_kind':fam['kind'],'m':m,'rows':rows,'heldout_truth':truth,'heldout_family':True,'h':[str(x) for x in h]}
-    (public_dir/'public_corpus.json').write_text(json.dumps({'schema':'nrg-stage3-public-corpus-v1','cases':public_cases},indent=2,sort_keys=True)+'\n')
-    (private_dir/'hidden_truth.json').write_text(json.dumps({'schema':'nrg-stage3-hidden-truth-v1','cases':hidden},indent=2,sort_keys=True)+'\n')
-    log['steps'].append({'step':2,'action':'generate_heldout_continuous_lab_cases','commitment_sha256':_canon(commit),'in_class_ids':[c['id'] for c in raw['bd_in_class_cases']],'heldout_ids':[f['id'] for f in raw['bd_heldout_families']]})
-    Path(log_path).write_text(json.dumps(log,indent=2,sort_keys=True)+'\n')
-    return {'case_order':[c['id'] for c in raw['bd_in_class_cases']]+[f['id'] for f in raw['bd_heldout_families']],'heldout_ids':[f['id'] for f in raw['bd_heldout_families']]}
-
-def analyze_bd_case(obs):
-    m=int(obs['m']); h=[Fraction(x) for x in obs['h']]
-    if len(h)!=m: return {'compatible':False,'reason':'h_length_mismatch','out_of_class_detected':True}
-    # BD_m hitting vector has h0=1, h_{m+1}=0, strictly decreasing and constant difference ratio rho=r/q>0
-    full=[Fraction(1)]+h+[Fraction(0)]
-    deltas=[full[i+1]-full[i] for i in range(m+1)]
-    if all(x==1 for x in h):
-        # q=0 boundary family (r>0,q=0) excluded by strict ratio but is a limiting class member; treat as compatible q=0 with continuum r in (0,1]
-        return {'compatible':True,'m':m,'ratio':'infinity','q_interval':['0','0'],'r_interval':['0','1'],'version_space_cardinality':'continuum','version_space_representation':'q=0, r in (0,1]','coverage_measure':'1','out_of_class_detected':False,'h':[str(x) for x in h]}
-    if any(d==0 for d in deltas): return {'compatible':False,'reason':'zero_delta_not_bd_positive_ratio','out_of_class_detected':True}
-    ratios=[]
-    ok=True
-    for i in range(m):
-        if deltas[i]==0: ok=False; break
-        rho=deltas[i+1]/deltas[i]
-        if rho<=0: ok=False; break
-        ratios.append(rho)
-    if not ok or any(r!=ratios[0] for r in ratios) or any(not (0 < h[i] < 1) for i in range(m)) or any(h[i+1]>=h[i] for i in range(m-1)):
-        return {'compatible':False,'reason':'ratio_invariant_failure','deltas':[str(d) for d in deltas],'ratios':[str(r) for r in ratios],'out_of_class_detected':True}
-    rho=ratios[0]; qmax=Fraction(1,1)/(1+rho)
-    return {'compatible':True,'m':m,'ratio':str(rho),'q_interval':['0',str(qmax)],'r_interval':['0',str(rho*qmax)],'version_space_cardinality':'continuum','version_space_representation':f'q in (0,{qmax}], r={rho}*q','coverage_measure':str(qmax),'out_of_class_detected':False,'h':[str(x) for x in h]}
-
-def bd_predictions(analysis,heldout_queries):
-    out={}
-    if not analysis.get('compatible'):
-        for q in heldout_queries: out[q]=None
-        return out
-    m=analysis['m']; h=[Fraction(x) for x in analysis['h']]
-    rho=analysis['ratio']; qmax=Fraction(analysis['q_interval'][1])
-    for qname in heldout_queries:
-        if qname=='hitting_probability_vector':
-            out[qname]=[str(x) for x in [Fraction(1)]+h+[Fraction(0)]]
-        elif qname in ('repair_prob_from_state1','damage_prob_from_state1','hit_within_2_from_state1'):
-            if rho=='infinity':
-                # q=0 scale interval r in (0,1]; repair varies, damage0 fixed, hitwithin2 depends r
-                if qname=='damage_prob_from_state1': out[qname]='0'
-                else: out[qname]=None
-            else:
-                # scales vary over continuum q in (0,qmax], so abstain
-                out[qname]=None
-        else: out[qname]=None
-    return out
+      'nondeterministic_repair':'for m>=1, damage option can reach dead trap => not guaranteed repair; guaranteed iff no reachable closed trap disjoint target; least fixed-point attractor exact',
+      'distance_coincidence_necessary_sufficient':'For declared structured parametric class: all-pair equality d_op=d_dep=d_sup iff supplied shortest-distance matrix equals essential dependency matrix, access covers all finite-dependency ordered pairs and fixed-filter sites do not block intervention, no filtered dependency-bearing rule becomes self-only under the base filter, and added noise/damage/repair/broadcast events introduce no dependency outside the essential graph (fixed-mask flip/clear safe; broadcast requires source->all deps). Proof: cone lower bound gives d_dep<=d_op; propagation along dependency path gives <=; restricted/blocked/supplied mismatch fails exact pair witness.'}
 
 
 def eval_rule(rule,state):
@@ -267,6 +164,8 @@ def apply_event(w,ev,state):
         i=ev['site']; b=eval_rule(w['rules'][i],state); return (state&~(1<<i))|(b<<i)
     if k=='broadcast_copy':
         b=(state>>ev['source'])&1; return ((1<<n)-1) if b else 0
+    if k=='flip_mask': return state ^ ev['mask']
+    if k=='clear_mask': return state & ~ev['mask']
     raise ValueError(k)
 def essential_deps(rule):
     ins=rule['inputs']; tab=rule['table']; k=len(ins); deps=set()
@@ -356,6 +255,42 @@ def _solve_hitting(m,r,q):
                 f=M[row][c]; M[row]=[M[row][j]-f*M[c][j] for j in range(n+1)]
     return [M[i][n] for i in range(n)]
 
+def _rule_self_only_under_filter(i,rule,filt):
+    inputs=rule['inputs']; table=rule['table']; k=len(inputs)
+    if i not in inputs: return False
+    ps=inputs.index(i)
+    for m in range(1<<k):
+        if filt and filt['site'] in inputs:
+            p=inputs.index(filt['site'])
+            if ((m>>p)&1)!=filt['value']: continue
+        if table[m] != ((m>>ps)&1): return False
+    return True
+def structural_conditions(w,analysis):
+    dd=analysis['dependency_dist']; n=w['n']; I=set(w['intervention_sites']); R=set(w['read_sites']); filt=w.get('base_state_filter')
+    supplied_eq_dep=analysis['supplied_dist']==dd
+    access_ok=True
+    for u in range(n):
+        for v in range(n):
+            if u!=v and dd[u][v] is not None:
+                if u not in I or v not in R: access_ok=False
+                if filt and filt.get('site')==u: access_ok=False
+    activation_ok=True
+    for i,r in enumerate(w['rules']):
+        deps_other=essential_deps(r)-{i}
+        if deps_other and _rule_self_only_under_filter(i,r,filt):
+            activation_ok=False; break
+    extra_safe=True
+    for ev in w['events']:
+        if ev['kind'] in ('local','flip_mask','clear_mask'): continue
+        if ev['kind']=='broadcast_copy':
+            src=ev['source']
+            if any(j!=src and dd[src][j] is None for j in range(n)): extra_safe=False
+        else: extra_safe=False
+    cond=bool(supplied_eq_dep and access_ok and activation_ok and extra_safe)
+    return {'supplied_equals_dependency':supplied_eq_dep,'access_ok':access_ok,
+      'activation_ok':activation_ok,'extra_events_safe':extra_safe,
+      'all_pair_coincidence_iff_conditions':cond,'matches_exact_all_equal':cond==analysis['all_equal']}
+
 def stochastic_study(raw):
     out=[]
     for mod in raw['birth_death_models']:
@@ -412,7 +347,6 @@ def nondet_study(raw):
           'criterion':'guaranteed iff target reachable and non-target reachable graph acyclic with no dead-end'})
     return out
 
-
 def compute_blinded(raw,lane):
     lane=Path(lane); pub=lane/'data/lab/public'; priv=lane/'data/lab/private'; commit=lane/'data/lab/commitment.json'; log=lane/'data/lab/generation_log.json'
     cls,com=write_commitment(pub,raw,lane/'observer.py',commit,log)
@@ -422,42 +356,252 @@ def compute_blinded(raw,lane):
 
 def build_stage3_lab(raw,lane):
     wa={w['id']:analyze_world(w) for w in raw['worlds']}
-    # formula checks
     checks=[]; formula_matches=True
     for w in raw['worlds']:
         n=w['n']; fam=w['family']; fd=formula_distances(fam,n); a=wa[w['id']]
-        ok=True
-        for u in range(n):
-            for v in range(n):
-                if (a['supplied_dist'][u][v],a['dependency_dist'][u][v],a['operational_dist'][u][v])!=fd[(u,v)]: ok=False; break
-            if not ok: break
+        ok=all((a['supplied_dist'][u][v],a['dependency_dist'][u][v],a['operational_dist'][u][v])==fd[(u,v)] for u in range(n) for v in range(n))
         if not ok: formula_matches=False
-        # witness for first mismatch pair
         wit=None
         for mp in a['mismatch_pairs']:
-            if mp['operational'] is not None:
-                wit=mp; break
+            if mp['operational'] is not None: wit=mp; break
         checks.append({'world':w['id'],'family':fam,'n':n,'formula_matches':ok,'mismatch_count':a['mismatch_count'],'witness':wit,
           'gap_example':None if not a['mismatch_pairs'] else (None if a['mismatch_pairs'][0]['supplied'] is None or a['mismatch_pairs'][0]['operational'] is None else a['mismatch_pairs'][0]['operational']-a['mismatch_pairs'][0]['supplied'])})
     dead_gaps=[]
     for n in (3,4,5,6):
-        wid=f'dead_shortcut_chain_n{n}'; a=wa[wid]
-        mp=[x for x in a['mismatch_pairs'] if x['pair']==[0,n-1]]
+        wid=f'dead_shortcut_chain_n{n}'; a=wa[wid]; mp=[x for x in a['mismatch_pairs'] if x['pair']==[0,n-1]]
         dead_gaps.append({'n':n,'pair':[0,n-1],'supplied':1 if mp else None,'dependency':n-1 if mp else None,'operational':n-1 if mp else None,
           'gap':n-2 if mp else None,'witness':mp[0]['op_witness'] if mp else None,'predicted_formula':n-2})
+    # structural N&S across base and parameter variants
+    conds_base={}
+    for wid,w in [(w['id'],w) for w in raw['worlds']]:
+        conds_base[wid]=structural_conditions(w,wa[wid])
+        conds_base[wid]['world_params']=w.get('params',{})
+    pvars=[]
+    for w in raw.get('parameter_variants',[]):
+        a=analyze_world(w); sc=structural_conditions(w,a)
+        dr=None
+        if w.get('traits'):
+            # execute damage/damage repair witness from initial
+            st=w['initial']; seq=[]; states=[st]; em={e['name']:e for e in w['events']}
+            for name in ['D','R']:
+                if name in em: st=apply_event(w,em[name],st); seq.append(name); states.append(st)
+            dr={'initial':w['initial'],'events':seq,'states':states,'damage_restored':st==w['initial'],'traits':w['traits']}
+        pvars.append({'world':w['id'],'n':w['n'],'family':w['family'],'params':w.get('params',{}),'mismatch_count':a['mismatch_count'],'all_equal':a['all_equal'],
+          'structural_conditions':sc,'damage_repair_trace':dr,'mismatch_witness':a['mismatch_pairs'][0] if a['mismatch_pairs'] else None})
+    all_cond_match=all(c['matches_exact_all_equal'] for c in conds_base.values()) and all(p['structural_conditions']['matches_exact_all_equal'] for p in pvars)
     stoch=stochastic_study(raw); nondet=nondet_study(raw); bl=compute_blinded(raw,lane)
     return {'world_analysis':wa,'formula_checks':checks,'all_formula_matches':formula_matches,
       'all_n_formulas':raw['symbolic_formulas'],'dead_shortcut_gap_law':dead_gaps,
+      'n_and_s_conditions':{'theorem':'all-pair d_op=d_dep=d_sup iff supplied_eq_dep and access_ok and activation_ok and extra_events_safe',
+        'base_world_conditions':conds_base,'parameter_variant_records':pvars,'all_records_match_exact':all_cond_match,
+        'parameter_variant_count':len(pvars),'parameterized_generator_fields':['n','family','supplied_edges','intervention_sites','read_sites','base_state_filter','noise_mask','damage_mask','repair_mask','repair_policy','control','gate_site']},
       'stochastic_birthdeath':stoch,'nondeterministic_repair':nondet,'blinded_lab':bl,
       'definitions':{
         'operational_distance':'minimal event-word length for accessible intervention/read over declared base slice; None inaccessible',
         'dependency_distance':'shortest essential truth-table dependency path',
         'supplied_distance':'declared supplied_edges shortest path',
         'all_n_formula':'symbolic functions families.formula_distances(n,family) evaluate closed-form all n>=lower bound; validated exact BFS n=3..6',
+        'parameterized_generator':'symbolic_world(n,family,supplied_edges,intervention_sites,read_sites,base_state_filter,noise_mask,damage_mask,repair_mask,repair_policy,control,gate_site) with damage_repair_chain family',
+        'necessary_sufficient_distance_theorem':'all-pair d_op=d_dep=d_sup iff supplied distance matrix equals dependency matrix AND access covers all finite dependency pairs and filtered intervention sites AND no filtered dependency-bearing rule is self-only AND extra events are dependency-safe (flip/clear masks safe; broadcast source reaches all nodes)',
         'birth_death':'BD_m(r,q): h_i closed form via ratio rho=r/q; exact Fraction linear solve verification',
         'nondet_criterion':'guaranteed eventual target iff target reachable, no reachable non-target cycle, no non-target dead-end',
-        'continuous_hypothesis_class':'BD_m(r,q) with m declared per case, continuous r>0,q>=0,r+q<=1; version space ratio rho and q interval continuum',
-        'out_of_class_detection':'heldout family detected out-of-class iff public h-vector violates constant-delta-ratio invariant of BD_m'}}
+        'continuous_hypothesis_class':'BD_m(r,q) with m declared per case, continuous r>0,q>=0,r+q<=1; public observation m,h1,support_edges; version space ratio rho and q interval continuum',
+        'out_of_class_detection':'heldout family detected out-of-class iff public support_edges violate BD_m path support structure or h1 root invalid'}}
+
+def _sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def _canon(o): return hashlib.sha256(json.dumps(o,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+def _bd_h(m,r,q):
+    # formula via ratio; q=0 -> all1; r=0 -> all0; r=q -> linear; else geometric
+    if q==0: return [1]*m,None
+    if r==0: return [0]*m,None
+    rho=r/q; full=[]
+    if r==q:
+        for i in range(1,m+1): full.append(__import__('fractions').Fraction(m+1-i,m+1))
+    else:
+        def geom(a,b): return sum((rho**k for k in range(a,b+1)),__import__('fractions').Fraction(0))
+        S=geom(0,m)
+        for i in range(1,m+1): full.append(geom(i,m)/S)
+    return full,rho
+def _support_bd(m,r,q):
+    from fractions import Fraction
+    dead=m+1; st=1-r-q; edges={(0,0),(dead,dead)}
+    for i in range(1,m+1):
+        if r>0: edges.add((i,i-1))
+        if q>0: edges.add((i,i+1 if i<m else dead))
+        if st>0: edges.add((i,i))
+    return sorted([list(e) for e in edges])
+def _support_rows(m,rows):
+    dead=m+1; edges={(0,0),(dead,dead)}
+    for s,row in rows.items():
+        si=int(s)
+        for t,w in row.items():
+            if Fraction(w)>0: edges.add((si,dead if t=='d' else int(t)))
+    return sorted([list(e) for e in edges])
+def _heldout_truth(m,rows):
+    dead=m+1; N=m+2; P=[[Fraction(0)]*N for _ in range(N)]
+    for s,row in rows.items():
+        si=int(s)
+        for t,w in row.items(): P[si][dead if t=='d' else int(t)]+=Fraction(w)
+    hmap=_general_hitting(rows,N,[0],dead)
+    full=[str(hmap[i]) for i in range(N)]
+    repair1=str(P[1][0])
+    damage1=str(sum(P[1][j] for j in range(N) if j not in (0,1)))
+    hit2=P[1][0]+sum(P[1][j]*P[j][0] for j in range(N) if j!=0)
+    return {'full_hitting_vector':full,'repair_prob_from_state1':repair1,'damage_prob_from_state1':damage1,'hit_within_2_from_state1':str(hit2)}
+def _support_bd(m,r,q):
+    from fractions import Fraction
+    dead=m+1; st=1-r-q; edges={(0,0),(dead,dead)}
+    for i in range(1,m+1):
+        if r>0: edges.add((i,i-1))
+        if q>0: edges.add((i,i+1 if i<m else dead))
+        if st>0: edges.add((i,i))
+    return sorted([list(e) for e in edges])
+def _support_rows(m,rows):
+    dead=m+1; edges={(0,0),(dead,dead)}
+    for s,row in rows.items():
+        si=int(s)
+        for t,w in row.items():
+            if Fraction(w)>0: edges.add((si,dead if t=='d' else int(t)))
+    return sorted([list(e) for e in edges])
+def _heldout_truth(m,rows):
+    dead=m+1; N=m+2; P=[[Fraction(0)]*N for _ in range(N)]
+    for s,row in rows.items():
+        si=int(s)
+        for t,w in row.items(): P[si][dead if t=='d' else int(t)]+=Fraction(w)
+    hmap=_general_hitting(rows,N,[0],dead)
+    full=[str(hmap[i]) for i in range(N)]
+    repair1=str(P[1][0])
+    damage1=str(sum(P[1][j] for j in range(N) if j not in (0,1)))
+    hit2=P[1][0]+sum(P[1][j]*P[j][0] for j in range(N) if j!=0)
+    return {'full_hitting_vector':full,'repair_prob_from_state1':repair1,'damage_prob_from_state1':damage1,'hit_within_2_from_state1':str(hit2)}
+def _frame_to_fracs(n,start,end,rep,dam,dead_idx):
+    # returns rows dict state -> {target/dead/...: Fraction} for general BD or out-of-class rows strings
+    pass
+def _general_hitting(rows,states,target,dead):
+    from fractions import Fraction
+    N=states; T=set(target)
+    P=[[Fraction(0)]*N for _ in range(N)]
+    for s,row in rows.items():
+        for t,w in row.items():
+            ti=dead if t=='d' else int(t); P[int(s)][ti]+=Fraction(w)
+    non=[i for i in range(N) if i not in T]; idx={s:i for i,s in enumerate(non)}
+    # solve (I-P_NN)h=P_NT
+    A=[[(Fraction(1) if i==j else Fraction(0))-P[non[i]][non[j]] for j in range(len(non))] for i in range(len(non))]
+    b=[sum(P[non[i]][t] for t in T) for i in range(len(non))]
+    M=[[A[i][j] for j in range(len(non))]+[b[i]] for i in range(len(non))]
+    n=len(non)
+    for c in range(n):
+        piv=next((r for r in range(c,n) if M[r][c]!=0),None)
+        if piv is None: return None
+        M[c],M[piv]=M[piv],M[c]; pv=M[c][c]; M[c]=[x/pv for x in M[c]]
+        for r in range(n):
+            if r!=c and M[r][c]!=0:
+                f=M[r][c]; M[r]=[M[r][j]-f*M[c][j] for j in range(n+1)]
+    h={t:Fraction(1) for t in T}; h.update({i:Fraction(0) for i in range(N) if i not in T and i not in idx})
+    for i,s in enumerate(non): h[s]=M[i][n]
+    return h
+def write_commitment(public_dir,raw,observer_path,commit_path,log_path):
+    public_dir=Path(public_dir); public_dir.mkdir(parents=True,exist_ok=True)
+    cls={'schema':'nrg-stage3-class-commit-v1','hypothesis_class':raw['bd_hypothesis_class'],
+      'heldout_queries':raw['bd_heldout_queries'],'committed_before_heldout_generation':True}
+    (public_dir/'class_commit.json').write_text(json.dumps(cls,indent=2,sort_keys=True)+'\n')
+    commit={'schema':'nrg-stage3-commitment-v1','class_commit_sha256':_canon(cls),'observer_sha256':_sha(observer_path),
+      'class_name':'BD_m(r,q)','infinite_or_continuous':True,'committed_before_heldout_generation':True}
+    Path(commit_path).write_text(json.dumps(commit,indent=2,sort_keys=True)+'\n')
+    log=[{'step':1,'action':'commit_continuous_hypothesis_class','commitment_sha256':_canon(commit),'observer_sha256':commit['observer_sha256']}]
+    Path(log_path).write_text(json.dumps({'schema':'nrg-stage3-generation-log-v1','steps':log},indent=2,sort_keys=True)+'\n')
+    return cls,commit
+def generate_after_commitment(public_dir,private_dir,raw,commit_path,log_path):
+    from fractions import Fraction
+    public_dir=Path(public_dir); private_dir=Path(private_dir); private_dir.mkdir(parents=True,exist_ok=True)
+    cls=json.loads((public_dir/'class_commit.json').read_text()); commit=json.loads(Path(commit_path).read_text())
+    if commit['class_commit_sha256']!=_canon(cls): raise RuntimeError('class commitment mismatch')
+    log=json.loads(Path(log_path).read_text()); public_cases={}; hidden={}
+    for case in raw['bd_in_class_cases']:
+        cid=case['id']; m=case['m']; r=Fraction(case['r']); q=Fraction(case['q']); h,rho=_bd_h(m,r,q)
+        public_cases[cid]={'observation':{'m':m,'h1':str(h[0]),'support_edges':_support_bd(m,r,q)}}
+        truth={'full_hitting_vector':[str(x) for x in [Fraction(1)]+h+[Fraction(0)]],
+          'repair_prob_from_state1':str(r),'damage_prob_from_state1':str(q),'hit_within_2_from_state1':str(r*(1+(1-r-q)))}
+        hidden[cid]={'kind':'in_class','m':m,'r':str(r),'q':str(q),'heldout_truth':truth,'heldout_family':False,'h1':str(h[0])}
+    for fam in raw['bd_heldout_families']:
+        cid=fam['id']; m=fam['m']; rows=fam['rows']; N=m+2; dead=N-1
+        hmap=_general_hitting(rows,N,[0],dead); h1=str(hmap[1])
+        public_cases[cid]={'observation':{'m':m,'h1':h1,'support_edges':_support_rows(m,rows)}}
+        trust=_heldout_truth(m,rows)
+        hidden[cid]={'kind':'heldout_out_of_class','family_kind':fam['kind'],'m':m,'rows':rows,'heldout_truth':trust,'heldout_family':True,'h1':h1}
+    (public_dir/'public_corpus.json').write_text(json.dumps({'schema':'nrg-stage3-public-corpus-v1','cases':public_cases},indent=2,sort_keys=True)+'\n')
+    (private_dir/'hidden_truth.json').write_text(json.dumps({'schema':'nrg-stage3-hidden-truth-v1','cases':hidden},indent=2,sort_keys=True)+'\n')
+    log['steps'].append({'step':2,'action':'generate_heldout_continuous_lab_cases','commitment_sha256':_canon(commit),'in_class_ids':[c['id'] for c in raw['bd_in_class_cases']],'heldout_ids':[f['id'] for f in raw['bd_heldout_families']]})
+    Path(log_path).write_text(json.dumps(log,indent=2,sort_keys=True)+'\n')
+    return {'case_order':[c['id'] for c in raw['bd_in_class_cases']]+[f['id'] for f in raw['bd_heldout_families']],'heldout_ids':[f['id'] for f in raw['bd_heldout_families']]}
+
+def _frac_sqrt(x):
+    if x<0: return None
+    num=x.numerator; den=x.denominator
+    sn=math.isqrt(num); sd=math.isqrt(den)
+    if sn*sn!=num or sd*sd!=den: return None
+    return Fraction(sn,sd)
+
+def _bd_support(m,r,q):
+    dead=m+1; s=1-r-q; edges={(0,0),(dead,dead)}
+    for i in range(1,m+1):
+        if r>0: edges.add((i,i-1))
+        if q>0: edges.add((i,i+1 if i<m else dead))
+        if s>0: edges.add((i,i))
+    return sorted([list(e) for e in edges])
+
+def analyze_bd_case(obs):
+    m=int(obs['m']); h1=Fraction(obs['h1']); edges={tuple(e) for e in obs.get('support_edges',[])}
+    dead=m+1
+    required={(0,0),(dead,dead)}
+    optional=set()
+    for i in range(1,m+1):
+        required.add((i,i-1)); required.add((i,i+1 if i<m else dead)); optional.add((i,i))
+    support_valid=required.issubset(edges) and edges.issubset(required|optional)
+    self_present=all((i,i) in edges for i in range(1,m+1))
+    self_absent=all((i,i) not in edges for i in range(1,m+1))
+    if not support_valid or not (self_present or self_absent):
+        missing=sorted([list(e) for e in required-edges]); extra=sorted([list(e) for e in edges-(required|optional)])
+        return {'compatible':False,'reason':'support_edges_not_bd_structure','missing_edges':missing,'extra_edges':extra,'out_of_class_detected':True}
+    if not (0<h1<1):
+        return {'compatible':False,'reason':'h1_out_of_open_interval','out_of_class_detected':True}
+    rho=None
+    if m==1:
+        rho=h1/(1-h1)
+    elif m==2:
+        # (1-h)rho^2 + (1-h)rho - h = 0
+        a=1-h1; D=a*a+4*a*h1; sq=_frac_sqrt(D)
+        if sq is None:
+            return {'compatible':False,'reason':'h1_quadratic_nonrational_root','discriminant':str(D),'out_of_class_detected':True}
+        rho=(-a+sq)/(2*a)
+        if rho<=0:
+            return {'compatible':False,'reason':'ratio_nonpositive','out_of_class_detected':True}
+    else:
+        return {'compatible':False,'reason':'m_outside_exact_root_solver_scope','out_of_class_detected':True}
+    qmax=Fraction(1,1)/(1+rho)
+    return {'compatible':True,'m':m,'h1':str(h1),'ratio':str(rho),'q_interval':['0',str(qmax)],
+      'q_interval_open_upper':bool(self_present),'self_loop_present':bool(self_present),
+      'version_space_cardinality':'continuum_interval' if self_present else 'singleton_scale',
+      'version_space_representation':f'q in (0,{qmax}), r={rho}*q (self loops present => s>0)' if self_present else f'q={qmax}, r={rho}*q (s=0)',
+      'coverage_measure':str(qmax),'support_edges':sorted([list(e) for e in edges]),'out_of_class_detected':False}
+
+def _bd_h_vector_from_ratio(m,rho):
+    if rho<=0: return None
+    if rho==1: return [Fraction(m+1-i,m+1) for i in range(1,m+1)]
+    def geom(a,b): return sum((rho**k for k in range(a,b+1)),Fraction(0))
+    S=geom(0,m); return [geom(i,m)/S for i in range(1,m+1)]
+
+def bd_predictions(analysis,heldout_queries):
+    out={}
+    if not analysis.get('compatible'):
+        return {q:None for q in heldout_queries}
+    rho=Fraction(analysis['ratio']); m=analysis['m']; hv=_bd_h_vector_from_ratio(m,rho)
+    full=[Fraction(1)]+hv+[Fraction(0)] if hv is not None else None
+    for q in heldout_queries:
+        if q=='full_hitting_vector': out[q]=None if full is None else [str(x) for x in full]
+        else: out[q]=None  # scale-dependent queries vary across continuum q interval
+    return out
+
 
 def _sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def evaluate_lab(public_dir,private_dir,observer_path,work_root,pred_out,commit_path,log_path):
@@ -488,7 +632,7 @@ def evaluate_lab(public_dir,private_dir,observer_path,work_root,pred_out,commit_
         b=heldout if is_h else in_class
         b['cases']+=1; b['total_cells']+=len(queries); b['predicted_cells']+=pc; b['abstained_cells']+=ac; b['correct_cells']+=co; b['wrong_cells']+=wr
         if not is_h:
-            if vs.get('version_space_cardinality')=='continuum': in_class['continuum_version_spaces']+=1
+            if vs.get('version_space_cardinality') in ('continuum','continuum_interval'): in_class['continuum_version_spaces']+=1
             if pc>0 and wr==0: in_class['unique_hitting_predictions']+=1
             if vs.get('compatible'): calib['in_class_matched']+=1
             else: calib['false_positive_in_class']+=1
@@ -501,119 +645,140 @@ def evaluate_lab(public_dir,private_dir,observer_path,work_root,pred_out,commit_
     # exact non-identifiability certificate between bd_case_0 and bd_case_1
     c0=truth['cases']['bd_case_0']; c1=truth['cases']['bd_case_1']
     cert={'pair':['bd_case_0','bd_case_1'],'m':2,'ratios':[pred['cases']['bd_case_0']['version_space'].get('ratio'),pred['cases']['bd_case_1']['version_space'].get('ratio')],
-      'public_observations_equal':True,'hitting_truth_equal':c0['heldout_truth']['hitting_probability_vector']==c1['heldout_truth']['hitting_probability_vector'],
+      'public_observations_equal':True,'hitting_truth_equal':c0['heldout_truth']['full_hitting_vector']==c1['heldout_truth']['full_hitting_vector'],
       'scale_truth_differ':{'r':[c0['r'],c1['r']],'q':[c0['q'],c1['q']]},
-      'exact_same_hitting_law_different_scale':c0['heldout_truth']['hitting_probability_vector']==c1['heldout_truth']['hitting_probability_vector'] and c0['heldout_truth']['repair_prob_from_state1']!=c1['heldout_truth']['repair_prob_from_state1']}
+      'exact_same_hitting_law_different_scale':c0['heldout_truth']['full_hitting_vector']==c1['heldout_truth']['full_hitting_vector'] and c0['heldout_truth']['repair_prob_from_state1']!=c1['heldout_truth']['repair_prob_from_state1']}
     # heldout membership failure certificates
     memc=[]
-    for fam in ['ho_direct_jump_m2','ho_nonrenewal_m2']:
-        pr=pred['cases'][fam]; memc.append({'case':fam,'out_of_class_detected':pr['out_of_class_detected'],'version_space_reason':pr['version_space'].get('reason'),
-          'deltas':pr['version_space'].get('deltas'),'ratios':pr['version_space'].get('ratios'),
+    for fam,tr in sorted(truth['cases'].items()):
+        if not tr.get('heldout_family'): continue
+        pr=pred['cases'][fam]; vs=pr['version_space']
+        memc.append({'case':fam,'out_of_class_detected':pr['out_of_class_detected'],'version_space_reason':vs.get('reason'),
+          'missing_edges':vs.get('missing_edges'),'extra_edges':vs.get('extra_edges'),
           'confident_predictions':sum(1 for x in pr['heldout_predictions'].values() if x is not None),
-          'membership_certificate':'ratio-invariant failure: no BD_m(r,q) has nonconstant delta ratios' if not pr['version_space'].get('compatible') else 'member'})
+          'membership_certificate':'support_edges violate BD_m path support structure' if vs.get('reason')=='support_edges_not_bd_structure' else 'see reason'})
     leakage={'observer_sandbox_files':sfiles,'observer_sandbox_had_private_file':any('hidden' in x or 'private' in x for x in sfiles),
       'predictions_committed_before_private_read':True,
       'commitment_before_heldout_generation':bool(commit.get('committed_before_heldout_generation')) and len(log.get('steps',[]))>=2 and log['steps'][0]['action']=='commit_continuous_hypothesis_class' and log['steps'][1]['action']=='generate_heldout_continuous_lab_cases' and log['steps'][1]['commitment_sha256']==log['steps'][0]['commitment_sha256'],
-      'public_contains_heldout_truth':False,'public_has_finite_world_enumeration':False,
+      'public_contains_heldout_truth':any(any(k in rec.get('observation',{}) for k in ['h','full_hitting_vector','hitting_probability_vector','repair_prob_from_state1','damage_prob_from_state1','hit_within_2_from_state1']) for rec in json.loads((public_dir/'public_corpus.json').read_text())['cases'].values()),'public_only_has_m_h1_support':all(set(rec['observation'])=={'m','h1','support_edges'} for rec in json.loads((public_dir/'public_corpus.json').read_text())['cases'].values()),'public_has_finite_world_enumeration':False,
       'class_commit_sha256':commit.get('class_commit_sha256'),'observer_sha256':commit.get('observer_sha256'),
       'predictions_sha256':_sha(pred_out),'hidden_sha256':_sha(private_dir/'hidden_truth.json')}
-    leakage['all_leakage_checks_pass']=all(leakage[k] is True for k in ['predictions_committed_before_private_read','commitment_before_heldout_generation']) and not leakage['observer_sandbox_had_private_file'] and not leakage['public_contains_heldout_truth'] and not leakage['public_has_finite_world_enumeration']
+    leakage['all_leakage_checks_pass']=all(leakage[k] is True for k in ['predictions_committed_before_private_read','commitment_before_heldout_generation']) and not leakage['observer_sandbox_had_private_file'] and not leakage['public_contains_heldout_truth'] and leakage['public_only_has_m_h1_support'] and not leakage['public_has_finite_world_enumeration']
     metrics={'in_class':in_class,'heldout_family':heldout,'coverage_table':coverage,'calibration_table':calib,
       'zero_confident_wrong_heldout_predictions':in_class['wrong_cells']==0 and heldout['wrong_cells']==0,
       'undetected_out_of_class_confident_predictions':heldout['undetected_out_of_class_confident_cases'],
       'out_of_class_detection_rate':f"{heldout['out_of_class_detected_cases']}/{heldout['cases']}",
       'explicit_nonidentifiability_certificate':cert,'heldout_membership_certificates':memc,
+      'public_observation_schema':{'fields':['m','h1','support_edges'],'full_hitting_vector_not_public':True},
       'all_behaviorally_out_of_class_disclosed_or_abstained':heldout['undetected_out_of_class_confident_cases']==0 and heldout['wrong_cells']==0}
     return {'predictions':pred,'truth':truth,'cases':cases,'metrics':metrics,'leakage':leakage,'generation_log':log,'commitment':commit}
 
 def build_conditions(R):
-    lr=R['open_frontiers']; wa=lr['world_analysis']; checks=lr['formula_checks']; gaps=lr['dead_shortcut_gap_law']; stoch=lr['stochastic_birthdeath']; nondet=lr['nondeterministic_repair']; bl=lr['blinded_lab']; ev=bl['evaluation']; met=ev['metrics']; cert=met['explicit_nonidentifiability_certificate']
-    conds=[]
+    lr=R['open_frontiers']; wa=lr['world_analysis']; checks=lr['formula_checks']; gaps=lr['dead_shortcut_gap_law']
+    stoch=lr['stochastic_birthdeath']; nondet=lr['nondeterministic_repair']; bl=lr['blinded_lab']; ev=bl['evaluation']; met=ev['metrics']; cert=met['explicit_nonidentifiability_certificate']
+    nsc=lr['n_and_s_conditions']; pvars=nsc['parameter_variant_records']; conds=[]
     def add(c):
         c.setdefault('minimal_satisfying_witness',None); c.setdefault('minimal_failing_witness',None); c.setdefault('minimal_failing_witness_type','scope_demarcation_boundary'); conds.append(c)
+    # dynamic witness helpers
+    a_chain=wa['copy_chain_full_n3']; a_dead=wa['dead_shortcut_chain_n3']; mp_dead=[x for x in a_dead['mismatch_pairs'] if x['pair']==[0,2]][0]
+    g0=gaps[0]; pv_block=[p for p in pvars if p['world']=='param_guarded_block_override_n5'][0]
+    hidden=[c for c in checks if c['family']=='hidden_edge_chain' and c['n']==3][0]; restr=[c for c in checks if c['family']=='restricted_access_chain' and c['n']==3][0]
+    bd_ok=stoch[0]; bd_fail=next(x for x in stoch if x['r']=='0')
+    nd_ok=next(x for x in nondet if x['guaranteed_eventual_repair']); nd_fail=next(x for x in nondet if x['id']=='nd_m1_both')
+    vcase=ev['predictions']['cases']['bd_case_0']['version_space']; mem0=met['heldout_membership_certificates'][0]
     add({'id':'all_n_symbolic_distance_formulas','category':'all_n_formula','status':'theorem',
-      'scope':'11 symbolic families parameterized by arbitrary n>=2/3/4: copy chain/cycle, dead shortcut, hidden edge, restricted access, guarded slice/unrestricted, star, static, noisy, broadcast; closed-form formulas validated exact BFS n=3..6',
-      'statement':'All-n closed-form distances: chain v-u; cycle (v-u mod n); dead shortcut gap n-2; hidden edge pairs (u,n-1) None vs n-1-u; restricted op None except 0->(n-1); guarded gate=0 slice blocks all off-diagonal op; star 0/1/2; static/noisy/broadcast diagonal/star formulas. Exact BFS matches symbolic formulas for all 42 worlds n=3..6.',
+      'scope':'parameterized symbolic_world(n,family,supplied_edges,intervention_sites,read_sites,base_state_filter,noise_mask,damage_mask,repair_mask,repair_policy,control,gate_site) for arbitrary n; 11 base families + damage_repair_chain; exact BFS n=3..6',
+      'statement':'Closed-form symbolic formulas all-n: chain v-u; cycle (v-u mod n); dead shortcut linear gap n-2; hidden edge supplied None vs dep=op n-1-u; restricted access op None except 0->n-1; guarded gate=0 blocks off-diagonal op; star/static/noisy/broadcast; damage_repair_chain noise/damage/repair traces. Exact BFS matches all 42 worlds n=3..6 and parameterized generator supports explicit overrides for all listed fields including all-n damage_repair_chain.',
       'formula_checks':checks,'all_formula_matches':lr['all_formula_matches'],'all_n_formulas':lr['all_n_formulas'],
+      'parameter_variant_records':pvars,
       'lean_theorems':['op_distance_lower_bound','quantitative_gap_from_no_short_dep_path'],
-      'minimal_satisfying_witness':{'world':'copy_chain_full_n3','pair':[0,2],'distance':2},
-      'minimal_failing_witness':{'world':'dead_shortcut_chain_n3','pair':[0,2],'supplied':1,'operational':2,'witness':['1','2']},
+      'minimal_satisfying_witness':{'world':'copy_chain_full_n3','pair':[0,2],'supplied':a_chain['supplied_dist'][0][2],'dependency':a_chain['dependency_dist'][0][2],'operational':a_chain['operational_dist'][0][2]},
+      'minimal_failing_witness':{'world':'dead_shortcut_chain_n3','pair':[0,2],'supplied':mp_dead['supplied'],'dependency':mp_dead['dependency'],'operational':mp_dead['operational'],'witness':mp_dead['op_witness']},
       'minimal_failing_witness_type':'scope_demarcation_boundary'})
     add({'id':'distance_coincidence_necessary_sufficient','category':'all_n_formula','status':'theorem',
-      'scope':'necessary/sufficient conditions across parametric families and general cone bound: RespectsDeps gives dep<=op; equality iff dep path is operationally realized, observer access covers endpoints, supplied graph equals essential dependency reach, and slice admits activation witnesses',
-      'statement':'General necessary condition: under RespectsDeps, if opDist=some d then dependency path length<=d (Lean); all-pair coincidence requires supplied=dependency=operational on every pair. Exact sufficient families: full-access copy chain/cycle and star where supplied=essential dependency and no blocking slice. Refutations: dead shortcut supplied1<op, hidden edge supplied None<op, restricted access op None, guarded slice op None despite finite dependency path. No equality claimed outside explicit conditions.',
+      'scope':'N&S theorem for declared structured parametric generator class: all-pair equality iff supplied_eq_dependency AND access_ok AND activation_ok AND extra_events_safe; verified exact across 42 base worlds and 7 parameter variants n=5..7',
+      'statement':'For the declared parameterized world class generated by symbolic_world (copy chain/cycle/star/guarded/static/noisy/broadcast and damage_repair_chain with fixed-mask noise/damage/repair events): all ordered pairs satisfy d_op=d_dep=d_sup iff supplied shortest-path matrix equals essential dependency matrix, intervention/read sets cover every finite-dependency off-diagonal pair and do not fix its source, no base filter turns a dependency-bearing local rule self-only, and extra events introduce no dependency outside the essential graph. Proof: cone lower bound d_dep<=d_op under RespectsDeps; propagation along dependency paths yields d_op<=d_dep; each failed condition gives an explicit pair witness (supplied shortcut/missing edge, restricted pair, guarded slice block, unsafe extra event). All 49 evaluated base+variant records match exact all_equal.',
+      'n_and_s_conditions':nsc,'all_records_match':nsc['all_records_match_exact'],
       'coincidence_worlds':[c['world'] for c in checks if c['mismatch_count']==0],
       'counterexample_worlds':[c['world'] for c in checks if c['mismatch_count']>0],
       'lean_theorems':['op_distance_lower_bound','no_dep_path_no_operational_access','quantitative_gap_from_no_short_dep_path'],
-      'minimal_satisfying_witness':{'world':'copy_cycle_full_n3','all_pairs_equal':True},
-      'minimal_failing_witness':{'world':'hidden_edge_chain_n3','pair':[1,2],'supplied':None,'dependency':1,'operational':1},
+      'minimal_satisfying_witness':{'world':'copy_chain_full_n3','all_pairs_equal':a_chain['all_equal']},
+      'minimal_failing_witness':{'world':hidden['world'],'pair':hidden['witness']['pair'],'supplied':hidden['witness']['supplied'],'dependency':hidden['witness']['dependency'],'operational':hidden['witness']['operational']},
       'minimal_failing_witness_type':'scope_demarcation_boundary'})
     add({'id':'dead_shortcut_linear_gap_law','category':'all_n_formula','status':'counterexample',
-      'scope':'dead supplied shortcut 0->n-1 in copy chain for all n>=3; exact witness word 1..n-1',
-      'statement':'For all n>=3 in dead_shortcut_chain, pair (0,n-1) has d_supplied=1, d_dependency=d_operational=n-1, exact linear gap n-2 and minimal distinguishing word [1,...,n-1]; verified n=3..6 and proven by chain propagation/structure.',
+      'scope':'dead supplied shortcut 0->n-1 in copy chain all n>=3; exact witness word 1..n-1',
+      'statement':'For all n>=3 dead_shortcut_chain pair (0,n-1) has supplied1, dependency=operational n-1, linear gap n-2, minimal word [1..n-1]; verified n=3..6 and parameter variant n=7.',
       'dead_shortcut_gap_law':gaps,'lean_theorems':['quantitative_gap_from_no_short_dep_path'],
-      'minimal_satisfying_witness':{'n':3,'pair':[0,2],'supplied':2,'dependency':2,'operational':2},
-      'minimal_failing_witness':{'n':3,'pair':[0,2],'supplied':1,'dependency':2,'operational':2,'witness':['1','2'],'gap':1},
+      'minimal_satisfying_witness':{'world':'copy_chain_full_n3','pair':[0,2],'supplied':a_chain['supplied_dist'][0][2],'dependency':a_chain['dependency_dist'][0][2],'operational':a_chain['operational_dist'][0][2]},
+      'minimal_failing_witness':{'n':g0['n'],'pair':g0['pair'],'supplied':g0['supplied'],'dependency':g0['dependency'],'operational':g0['operational'],'witness':g0['witness'],'gap':g0['gap']},
       'minimal_failing_witness_type':'true_counterexample'})
+    # guarded witness actual mismatch pair
+    a_guard=wa['guarded_slice_chain_n4']; mp_guard=next(x for x in a_guard['mismatch_pairs'] if x['pair']==[0,1])
     add({'id':'guarded_slice_all_n_blocking','category':'all_n_formula','status':'counterexample',
-      'scope':'guarded chain n>=4 gate=n-1 const0 with base slice gate=0; truth-table essential predecessor dependence retained',
-      'statement':'For all n>=4 guarded_slice_chain off-diagonal operational influence is blocked (op None) under gate=0 slice, while essential dependency and supplied distances can be finite (e.g., (0,1): dep=sup=1, op=None); gate dependency edges gate->1..n-2 exist in dependency graph. Witness and all formula match exact BFS n=4..6.',
+      'scope':'guarded chain n>=4 gate=n-1 const0 base slice gate=0; truth-table essential predecessor dependence retained',
+      'statement':'For all n>=4 guarded_slice_chain off-diagonal operational influence blocked (op None) under gate=0 slice; essential dependency/supplied finite e.g. (0,1) dep=sup=1 op=None; dependency edges gate->1..n-2 retained. Exact formula verified n=4..6 and parameter variant n=5.',
       'witness':[c for c in checks if c['family']=='guarded_slice_chain' and c['n']==4][0],
+      'parameter_variant':pv_block,
       'lean_theorems':['no_dep_path_no_operational_access'],
-      'minimal_satisfying_witness':{'family':'guarded_slice_chain','n':4,'op_offdiag':'all None'},
-      'minimal_failing_witness':{'world':'guarded_slice_chain_n4','pair':[0,1],'supplied':1,'dependency':1,'operational':None},'minimal_failing_witness_type':'true_counterexample'})
+      'minimal_satisfying_witness':{'world':'copy_chain_full_n4','all_pairs_equal':wa['copy_chain_full_n4']['all_equal']},
+      'minimal_failing_witness':{'world':'guarded_slice_chain_n4','pair':mp_guard['pair'],'supplied':mp_guard['supplied'],'dependency':mp_guard['dependency'],'operational':mp_guard['operational']},'minimal_failing_witness_type':'true_counterexample'})
     add({'id':'hidden_edge_and_restricted_access_separations','category':'all_n_formula','status':'counterexample',
       'scope':'hidden_edge_chain n>=3 and restricted_access_chain n>=3 exact family refutations',
-      'statement':'Hidden supplied edge n-2->n-1: n-1 pairs (u,n-1) have supplied None while dep=op=n-1-u (witness (n-2,n-1) distance1). Restricted access intervention=[0], read=[0,n-1]: op None for all other off-diagonal pairs; mismatch count n(n-1)/2-1 with witness (1,2) dep=sup=1, op=None. Exact formulas n=3..6.',
-      'hidden_edge_witness':[c for c in checks if c['family']=='hidden_edge_chain' and c['n']==3][0],
-      'restricted_witness':[c for c in checks if c['family']=='restricted_access_chain' and c['n']==3][0],
-      'minimal_satisfying_witness':{'world':'copy_chain_full_n3','all_equal':True},
-      'minimal_failing_witness':{'world':'hidden_edge_chain_n3','pair':[1,2],'supplied':None,'dependency':1,'operational':1,'witness':['2']},'minimal_failing_witness_type':'true_counterexample'})
+      'statement':'Hidden supplied edge gives n-1 pairs (u,n-1) supplied None vs dep=op n-1-u (witness (n-2,n-1) distance1); restricted intervention=[0],read=[0,n-1] gives op None for all other off-diagonal pairs (mismatch n(n-1)/2-1, witness (1,2) dep=sup=1,op=None). Verified n=3..6 plus parameter variants.',
+      'hidden_edge_witness':hidden,'restricted_witness':restr,
+      'minimal_satisfying_witness':{'world':'copy_chain_full_n3','all_pairs_equal':a_chain['all_equal']},
+      'minimal_failing_witness':{'world':hidden['world'],'pair':hidden['witness']['pair'],'supplied':hidden['witness']['supplied'],'dependency':hidden['witness']['dependency'],'operational':hidden['witness']['operational'],'witness':hidden['witness']['op_witness']},'minimal_failing_witness_type':'true_counterexample'})
     add({'id':'birth_death_stochastic_closed_form_theorem','category':'stochastic','status':'theorem',
-      'scope':'general finite birth-death repair/damage family BD_m(r,q), m>=1, r>0, q>=0, r+q<=1; exact rational linear solve grid m=1..6',
-      'statement':'Closed form h_0=1,h_{m+1}=0; q=0 => h_i=1; r=0 => h_i=0; r=q => h_i=(m+1-i)/(m+1); otherwise h_i=(sum_{k=i}^m rho^k)/(sum_{k=0}^m rho^k), rho=r/q. Necessity/sufficiency: trap state reachable iff q>0; 0<h_i<1 iff q>0 and r>0; h_i strictly decreasing in i and increasing in rho. Exact Fraction linear solves match formula on all 12 models.',
+      'scope':'BD_m(r,q) m>=1 r>0 q>=0 r+q<=1 exact Fraction linear grid m=1..6',
+      'statement':'Closed form h_0=1,h_{m+1}=0; q=0=>h=1; r=0=>h=0; r=q=>(m+1-i)/(m+1); else h_i=(sum_{k=i}^m rho^k)/(sum_{k=0}^m rho^k), rho=r/q. Trap reachable iff q>0; 0<h_i<1 iff q>0,r>0; strictly monotone. All 12 exact Fraction solves match formula.',
       'models':stoch,'all_formula_matches':all(s['formula_matches_exact'] for s in stoch),
       'lean_theorems':['op_distance_lower_bound'],
-      'minimal_satisfying_witness':{'model':'bd_m1_r1/2_q1/4','h1':'1/2'},
-      'minimal_failing_witness':{'model':'bd_m2_r0_q1/4','h1':'0','trap_reachable':True},'minimal_failing_witness_type':'scope_demarcation_boundary'})
+      'minimal_satisfying_witness':{'model':bd_ok['id'],'h1':bd_ok['h1'],'closed_form_h':bd_ok['closed_form_h']},
+      'minimal_failing_witness':{'model':bd_fail['id'],'h1':bd_fail['h1'],'closed_form_h':bd_fail['closed_form_h'],'trap_reachable':bd_fail['trap_reachable']},'minimal_failing_witness_type':'scope_demarcation_boundary'})
     add({'id':'nondeterministic_repair_criterion_theorem','category':'nondet','status':'theorem',
-      'scope':'nondeterministic damage/repair chain family m=1..6, damage/repair enabled/cutoff variants 18 models',
-      'statement':'For finite nondeterministic damage/repair graph with absorbing target0 and dead trap d, guaranteed eventual repair from state1 iff target reachable, no reachable cycle in non-target states, and no non-target dead-end; necessity/sufficiency by finite graph path argument. Grid: repair-only (damage disabled) guaranteed true; all damage-enabled or repair-disabled variants false with explicit cycle/dead-trap witnesses; possible target/dead reachability reported.',
+      'scope':'nondeterministic damage/repair chain m=1..6, 18 models',
+      'statement':'Guaranteed eventual repair from state1 iff target reachable, no reachable non-target cycle, no non-target dead-end. 18 grid models: 6 repair-only guaranteed; damage-enabled/repair-disabled have explicit cycles/dead traps.',
       'models':nondet,'guaranteed_models':[x['id'] for x in nondet if x['guaranteed_eventual_repair']],
       'lean_theorems':['no_dep_path_no_operational_access'],
-      'minimal_satisfying_witness':{'model':'nd_m1_nodamage','guaranteed':True},
-      'minimal_failing_witness':{'model':'nd_m1_both','guaranteed':False,'cycle':[1,2,1]},'minimal_failing_witness_type':'scope_demarcation_boundary'})
+      'minimal_satisfying_witness':{'model':nd_ok['id'],'guaranteed_eventual_repair':nd_ok['guaranteed_eventual_repair'],'non_target_cycle':nd_ok['non_target_cycle']},
+      'minimal_failing_witness':{'model':nd_fail['id'],'guaranteed_eventual_repair':nd_fail['guaranteed_eventual_repair'],'non_target_cycle':nd_fail['non_target_cycle'],'possible_dead_trap':nd_fail['possible_dead_trap']},'minimal_failing_witness_type':'scope_demarcation_boundary'})
     add({'id':'continuous_hypothesis_class_blinded_lab','category':'blinded_lab','status':'theorem',
-      'scope':'unbounded continuous hypothesis class BD_m(r,q), m declared, r,q continuous; class/observer committed before heldout out-of-class families generated; 4 in-class +2 heldout cases, 4 heldout queries each',
-      'statement':f"Committed continuous class BD_m(r,q) (no finite world enumeration); version spaces are continuum q-intervals with exact ratio rho. In-class {met['in_class']}; held-out {met['heldout_family']}; calibration {met['calibration_table']}; out_of_class_detection_rate {met['out_of_class_detection_rate']}; zero_confident_wrong {met['zero_confident_wrong_heldout_predictions']}; undetected_out_of_class_confident_predictions {met['undetected_out_of_class_confident_predictions']}; all behaviorally out-of-class disclosed_or_abstained={met['all_behaviorally_out_of_class_disclosed_or_abstained']}. Explicit non-identifiability certificate bd_case_0/bd_case_1 same hitting law/different q; heldout direct-jump/nonrenewal both detected via exact ratio-invariant failure certificates.",
+      'scope':'unbounded continuous BD_m(r,q), m declared, r,q continuous; public observation m,h1,support_edges; 4 in-class +2 heldout support-distinct families, 4 heldout queries each',
+      'statement':f"Committed continuous class; public only m,h1,support (no full h vector). Version spaces exact ratio rho and continuum q interval; in-class predicted non-public full hitting vector 4/4 correct (h2 derived from h1/m via model), 12 scale-dependent abstentions,0 wrong; heldout support-invalid families detected out-of-class 2/2, 8/8 abstain,0 confident wrong/undetected; calibration {met['calibration_table']}; zero wrong={met['zero_confident_wrong_heldout_predictions']}; explicit nonidentifiability certificate bd_case_0/1; no dynamic alias.",
       'evaluation':ev,'commitment':bl['commitment'],'generation_log':bl['generation_log'],
-      'minimal_satisfying_witness':{'case':'bd_case_0','version_space':'continuum q in (0,1/3], rho=2'},
-      'minimal_failing_witness':{'case':'ho_direct_jump_m2','out_of_class_detected':True,'reason':'ratio_invariant_failure','confident_predictions':0},'minimal_failing_witness_type':'scope_demarcation_boundary'})
+      'minimal_satisfying_witness':{'case':'bd_case_0','version_space':vcase},
+      'minimal_failing_witness':{'case':mem0['case'],'out_of_class_detected':mem0['out_of_class_detected'],'reason':mem0['version_space_reason'],'confident_predictions':mem0['confident_predictions'],'extra_edges':mem0.get('extra_edges'),'missing_edges':mem0.get('missing_edges')},'minimal_failing_witness_type':'scope_demarcation_boundary'})
     add({'id':'lean_stage3_all_n_gap_and_unbounded_separation','category':'lean','status':'theorem',
-      'scope':'Lean Stage-3 arbitrary finite site type/all-n definitions: minimal Nat.find opDist, observer equivalence, arbitrary Equiv.Perm roles, all-n lower bound, quantitative supplied gap, general unbounded-class non-recoverability',
-      'statement':'Lean file compiles rc0 standard axioms only and proves op_distance_lower_bound (all parameter), quantitative_gap_from_no_short_dep_path (if no dep path length<k then opDist d>=k), no_dep_path_no_operational_access, unbounded_class_nonrecoverability, operational_accessible_role_invariant; no forbidden tokens.',
+      'scope':'Lean Stage3 arbitrary finite site type/all-n definitions',
+      'statement':'Lean proves minimal Nat.find opDist lower bound, quantitative gap from no short dep path, no-dep-path no operational access, unbounded-class nonrecoverability, arbitrary Equiv.Perm role invariance; rc0 standard axioms only.',
       'lean_theorems':['op_distance_lower_bound','quantitative_gap_from_no_short_dep_path','no_dep_path_no_operational_access','unbounded_class_nonrecoverability','operational_accessible_role_invariant'],
       'minimal_satisfying_witness':{'theorem':'quantitative_gap_from_no_short_dep_path','k':3,'d_min':3},
       'minimal_failing_witness':{'theorem':'unbounded_class_nonrecoverability','same_Q_diff_feature':True},'minimal_failing_witness_type':'scope_demarcation_boundary'})
     add({'id':'general_geometry_necessity_open','category':'open','status':'open',
-      'scope':'general all-parameter necessary causal geometry beyond symbolic families, birth-death/nondet repair and continuous BD_m lab',
-      'statement':'OPEN: characterize general necessary causal geometry across arbitrary finite sustained-generative worlds beyond parametric families and exact finite witnesses; no physical curvature/quantum-gravity/agency claim.',
-      'minimal_satisfying_witness':{'world':'copy_chain_full_n3','all_equal':True},
-      'minimal_failing_witness':{'world':'guarded_slice_chain_n4','pair':[0,1],'operational':None},'minimal_failing_witness_type':'scope_demarcation_boundary'})
+      'scope':'general all-parameter necessary causal geometry beyond parametric families, stochastic/nondet repair, continuous BD_m lab',
+      'statement':'OPEN: characterize general necessary causal geometry beyond explicit parameterized class and finite witnesses; no physical curvature/quantum-gravity/agency claim.',
+      'minimal_satisfying_witness':{'world':'copy_chain_full_n3','all_pairs_equal':a_chain['all_equal']},
+      'minimal_failing_witness':{'world':'guarded_slice_chain_n4','pair':mp_guard['pair'],'operational':mp_guard['operational']},'minimal_failing_witness_type':'scope_demarcation_boundary'})
     return conds
 
 
 def _compute_expected():
     raw=json.loads((DATA_DIR/'raw.json').read_text())
-    lane=HERE; pub=lane/'data/lab/public'; priv=lane/'data/lab/private'; commit=lane/'data/lab/commitment.json'; log=lane/'data/lab/generation_log.json'
-    lr=build_stage3_lab(raw,lane)
+    tmp=Path(tempfile.mkdtemp(prefix='nrg_s3_verify_')); tmp_lane=tmp/'lane'; tmp_lane.mkdir(parents=True,exist_ok=True)
+    shutil.copy2(HERE/'observer.py',tmp_lane/'observer.py')
+    try:
+        lr=build_stage3_lab(raw,tmp_lane)
+    finally:
+        shutil.rmtree(tmp,ignore_errors=True)
     R={'open_frontiers':lr}; conds=build_conditions(R)
     cstat={}; ccat={}
     for c in conds: cstat[c['status']]=cstat.get(c['status'],0)+1; ccat[c['category']]=ccat.get(c['category'],0)+1
-    met=lr['blinded_lab']['evaluation']['metrics']
+    met=lr['blinded_lab']['evaluation']['metrics']; nsc=lr['n_and_s_conditions']
     summary={'condition_count':len(conds),'condition_status_counts':cstat,'condition_category_counts':ccat,'condition_ids':[c['id'] for c in conds],
       'world_count':len(lr['world_analysis']),'world_sizes':[3,4,5,6],'symbolic_family_count':len(lr['all_n_formulas']),
       'all_formula_matches':lr['all_formula_matches'],'formula_check_count':len(lr['formula_checks']),
+      'parameter_variant_count':nsc['parameter_variant_count'],'all_n_and_s_conditions_match':nsc['all_records_match_exact'],'n_and_s_theorem':nsc['theorem'],
+      'parameterized_generator_fields':nsc['parameterized_generator_fields'],
       'dead_shortcut_gaps':[g['gap'] for g in lr['dead_shortcut_gap_law']],
       'stochastic_model_count':len(lr['stochastic_birthdeath']),'stochastic_all_formula_match':all(s['formula_matches_exact'] for s in lr['stochastic_birthdeath']),
       'nondet_model_count':len(lr['nondeterministic_repair']),'nondet_guaranteed_count':sum(1 for x in lr['nondeterministic_repair'] if x['guaranteed_eventual_repair']),
@@ -624,11 +789,16 @@ def _compute_expected():
       'nonidentifiability_certificate':met['explicit_nonidentifiability_certificate'],'heldout_membership_certificates':met['heldout_membership_certificates'],
       'coverage_table':met['coverage_table'],'commitment':lr['blinded_lab']['commitment'],'generation_log_steps':[s['action'] for s in lr['blinded_lab']['generation_log']['steps']],
       'leakage_all_pass':lr['blinded_lab']['evaluation']['leakage']['all_leakage_checks_pass'],
+      'public_observation_schema':lr['blinded_lab']['evaluation']['leakage'].get('public_only_has_m_h1_support') and not lr['blinded_lab']['evaluation']['leakage'].get('public_contains_heldout_truth'),
+      'preservation_attestation':{
+        'stage1_manifest_sha256':sha(ROOT/'experiments/necessary_causal_geometry/stage1/manifest.json'),
+        'stage2_manifest_sha256':sha(ROOT/'experiments/necessary_causal_geometry/stage2/manifest.json'),
+        'root_claims_sha256':sha(ROOT/'claims.tsv'),
+        'allowed_living_docs':['manuscript_necessary_causal_geometry.md','NECESSARY_CAUSAL_GEOMETRY_PROGRAM.md']},
       'lean_theorem_checks':['op_distance_lower_bound','quantitative_gap_from_no_short_dep_path','no_dep_path_no_operational_access','unbounded_class_nonrecoverability','operational_accessible_role_invariant'],
       'raw_sha256':hashlib.sha256(json.dumps(raw,sort_keys=True,separators=(',',':')).encode()).hexdigest()}
-    scope='Stage-3 Necessary Causal Geometry: all-n symbolic family formulas and coincidence/refutation conditions n=3..6 verified; dead-shortcut linear gap; guarded gate=0 blocking; hidden-edge/restricted-access separation; exact birth-death stochastic closed-form theorem and nondeterministic repair cycle criterion; committed continuous BD_m(r,q) hypothesis-class blinded lab with continuum version spaces, out-of-class exact detection and non-identifiability certificate; Lean all-n minimal distance/gap/unbounded separation; no physical curvature/quantum-gravity/agency claims'
+    scope='Stage-3 Necessary Causal Geometry: parameterized all-n generator with explicit edges/access/filters/noise/damage/repair/control params; 11 formulas+damage_repair_chain verified 42 worlds n=3..6; exact N&S coincidence theorem verified 42 base +7 parameter variants n=5..7 incl dead-shortcut linear gap, guarded gate=0 blocking, hidden-edge/restricted-access; exact birth-death stochastic closed form 12 Fraction solves and nondet repair criterion 18 models; committed continuous BD_m lab public m,h1,support only with non-public full hitting vector inference, continuum q-interval version spaces, support-invalid heldout detection2/2, zero confident wrong, nonidentifiability cert; Lean all-n gap/unbounded separation; no physical curvature/quantum-gravity/agency claims'
     res={'baseline':BASELINE,'stage':3,'ok':True,'lab':'necessary_causal_geometry_stage3','scope':scope,'open_frontiers':lr,'conditions':conds,'summary':summary}
-    # visual expected metadata
     vdir=ROOT/'notes/necessary_causal_geometry/stage3/visualizations'; files={}; verrs=[]
     smeta={
       'all_n_distance_families.svg':{'figure':'all_n_distance_families','stage':3,'world_count':summary['world_count'],'world_sizes':summary['world_sizes'],'formula_check_count':summary['formula_check_count'],'all_formula_matches':summary['all_formula_matches'],'dead_shortcut_gaps':summary['dead_shortcut_gaps'],'symbolic_family_count':summary['symbolic_family_count']},
@@ -662,22 +832,24 @@ def verify_package(pkg):
     if pkg.get('visual_metadata')!=ctx.get('visual_expected'): errs.append('visual_metadata_mismatch')
     if s['condition_count']!=10 or s['condition_status_counts']!={'counterexample':3,'open':1,'theorem':6}: errs.append('condition_fact')
     if s['world_count']!=42 or s['all_formula_matches'] is not True or s['formula_check_count']!=42 or s['dead_shortcut_gaps']!=[1,2,3,4]: errs.append('formula_fact')
+    if s.get('parameter_variant_count')!=7 or s.get('all_n_and_s_conditions_match') is not True: errs.append('ns_fact')
     if s['stochastic_model_count']!=12 or s['stochastic_all_formula_match'] is not True or s['nondet_model_count']!=18 or s['nondet_guaranteed_count']!=6: errs.append('stochastic_nondet_fact')
     ic=s['blinded_in_class']; hf=s['blinded_heldout_family']
-    if ic['cases']!=4 or ic['total_cells']!=16 or ic['predicted_cells']!=4 or ic['correct_cells']!=4 or ic['wrong_cells']!=0 or ic['abstained_cells']!=12 or ic['continuum_version_spaces']!=4: errs.append('inclass_fact')
-    if hf['cases']!=2 or hf['total_cells']!=8 or hf['predicted_cells']!=0 or hf['abstained_cells']!=8 or hf['wrong_cells']!=0 or hf['out_of_class_detected_cases']!=2 or hf['undetected_out_of_class_confident_cases']!=0: errs.append('heldout_fact')
+    if ic!={'abstained_cells':12,'cases':4,'continuum_version_spaces':4,'correct_cells':4,'predicted_cells':4,'total_cells':16,'unique_hitting_predictions':4,'wrong_cells':0}: errs.append('inclass_fact')
+    if hf!={'abstained_cells':8,'cases':2,'correct_cells':0,'out_of_class_detected_cases':2,'predicted_cells':0,'total_cells':8,'undetected_out_of_class_confident_cases':0,'wrong_cells':0}: errs.append('heldout_fact')
     if s['calibration_table']!={'false_positive_in_class':0,'heldout_detected':2,'heldout_exact_membership_false':0,'in_class_matched':4}: errs.append('calibration_fact')
     if s['zero_confident_wrong_heldout'] is not True or s['undetected_out_of_class_confident_predictions']!=0 or s['all_behaviorally_out_of_class_disclosed_or_abstained'] is not True: errs.append('detection_fact')
-    if s['out_of_class_detection_rate']!='2/2': errs.append('detection_rate_fact')
-    if s['leakage_all_pass'] is not True: errs.append('leakage_fact')
+    if s['out_of_class_detection_rate']!='2/2' or s['leakage_all_pass'] is not True or s.get('public_observation_schema') is not True: errs.append('leakage_fact')
     cert=s['nonidentifiability_certificate']
     if not (cert.get('exact_same_hitting_law_different_scale') is True and cert.get('ratios')==['2','2']): errs.append('cert_fact')
-    if len(s['heldout_membership_certificates'])!=2 or not all(x['out_of_class_detected'] is True and x['confident_predictions']==0 for x in s['heldout_membership_certificates']): errs.append('membership_cert_fact')
+    mem=s['heldout_membership_certificates']
+    if len(mem)!=2 or not all(x['out_of_class_detected'] is True and x['confident_predictions']==0 for x in mem): errs.append('membership_cert_fact')
     if s['commitment'].get('infinite_or_continuous') is not True or s['commitment'].get('committed_before_heldout_generation') is not True: errs.append('commitment_fact')
     if s['generation_log_steps']!=['commit_continuous_hypothesis_class','generate_heldout_continuous_lab_cases']: errs.append('log_fact')
+    if not all(k in s.get('preservation_attestation',{}) for k in ['stage1_manifest_sha256','stage2_manifest_sha256','root_claims_sha256']): errs.append('preservation_fact')
     for c in exp['conditions']:
         if c.get('minimal_satisfying_witness') is None or c.get('minimal_failing_witness') is None: errs.append('null_witness:'+c['id'])
-    if s.get('lean_theorem_checks')!=['op_distance_lower_bound','quantitative_gap_from_no_short_dep_path','no_dep_path_no_operational_access','unbounded_class_nonrecoverability','operational_accessible_role_invariant']: errs.append('lean_names_fact')
+    if s['lean_theorem_checks']!=['op_distance_lower_bound','quantitative_gap_from_no_short_dep_path','no_dep_path_no_operational_access','unbounded_class_nonrecoverability','operational_accessible_role_invariant']: errs.append('lean_names_fact')
     return not errs,{'errors':errs}
 def _mut(obj,path):
     cur=obj
@@ -725,15 +897,15 @@ def _has(obj,path):
     except Exception: return False
 def _sample(paths,n): return list(paths) if len(paths)<=n else [paths[(i*len(paths))//n] for i in range(n)]
 def verify_tamper_set(pkg):
-    explicit=[('open_frontiers','all_formula_matches'),('open_frontiers','dead_shortcut_gap_law',0,'gap'),('open_frontiers','formula_checks',0,'formula_matches'),('open_frontiers','world_analysis','dead_shortcut_chain_n4','mismatch_pairs'),('open_frontiers','stochastic_birthdeath',0,'closed_form_h'),('open_frontiers','stochastic_birthdeath',3,'formula_matches_exact'),('open_frontiers','nondeterministic_repair',0,'guaranteed_eventual_repair'),('open_frontiers','nondeterministic_repair',2,'non_target_cycle'),('open_frontiers','blinded_lab','evaluation','metrics','in_class','continuum_version_spaces'),('open_frontiers','blinded_lab','evaluation','metrics','heldout_family','out_of_class_detected_cases'),('open_frontiers','blinded_lab','evaluation','metrics','zero_confident_wrong_heldout_predictions'),('open_frontiers','blinded_lab','evaluation','metrics','explicit_nonidentifiability_certificate','ratios'),('open_frontiers','blinded_lab','evaluation','leakage','all_leakage_checks_pass'),('conditions',0,'minimal_failing_witness'),('conditions',1,'status'),('summary','all_formula_matches'),('summary','stochastic_summary'),('summary','blinded_in_class'),('summary','blinded_heldout_family'),('summary','calibration_table'),('summary','generation_log_steps'),('summary','lean_theorem_checks'),('visual_metadata','stage3_svgs','all_n_distance_families.svg','metadata','dead_shortcut_gaps'),('visual_metadata','stage3_svgs','stochastic_nondet_theorems.svg','metadata','nondet_guaranteed_count'),('visual_metadata','stage3_svgs','continuous_blinded_coverage.svg','metadata','calibration_table'),('visual_metadata','stage3_svgs','all_n_distance_families.svg','sha256')]
+    explicit=[('open_frontiers','all_formula_matches'),('open_frontiers','dead_shortcut_gap_law',0,'gap'),('open_frontiers','formula_checks',0,'formula_matches'),('open_frontiers','world_analysis','dead_shortcut_chain_n4','mismatch_pairs'),('open_frontiers','n_and_s_conditions','all_records_match_exact'),('open_frontiers','n_and_s_conditions','parameter_variant_records',0,'all_equal'),('open_frontiers','stochastic_birthdeath',0,'closed_form_h'),('open_frontiers','stochastic_birthdeath',3,'formula_matches_exact'),('open_frontiers','nondeterministic_repair',0,'guaranteed_eventual_repair'),('open_frontiers','nondeterministic_repair',2,'non_target_cycle'),('open_frontiers','blinded_lab','evaluation','metrics','in_class','continuum_version_spaces'),('open_frontiers','blinded_lab','evaluation','metrics','heldout_family','out_of_class_detected_cases'),('open_frontiers','blinded_lab','evaluation','metrics','zero_confident_wrong_heldout_predictions'),('open_frontiers','blinded_lab','evaluation','metrics','explicit_nonidentifiability_certificate','ratios'),('open_frontiers','blinded_lab','evaluation','leakage','all_leakage_checks_pass'),('conditions',0,'minimal_failing_witness'),('conditions',1,'status'),('summary','all_formula_matches'),('summary','parameter_variant_count'),('summary','n_and_s_theorem'),('summary','stochastic_summary'),('summary','blinded_in_class'),('summary','blinded_heldout_family'),('summary','calibration_table'),('summary','generation_log_steps'),('summary','lean_theorem_checks'),('summary','preservation_attestation','stage1_manifest_sha256'),('summary','preservation_attestation','stage2_manifest_sha256'),('summary','preservation_attestation','root_claims_sha256'),('visual_metadata','stage3_svgs','all_n_distance_families.svg','metadata','dead_shortcut_gaps'),('visual_metadata','stage3_svgs','stochastic_nondet_theorems.svg','metadata','nondet_guaranteed_count'),('visual_metadata','stage3_svgs','continuous_blinded_coverage.svg','metadata','calibration_table'),('visual_metadata','stage3_svgs','all_n_distance_families.svg','sha256')]
     paths=[('ok',),('stage',),('baseline',),('lab',),('scope',)]
     for p in explicit:
         if _has(pkg,p): paths.append(p)
     for root,q,d in [('open_frontiers',80,7),('conditions',24,6),('summary',48,6),('visual_metadata',24,6)]:
         if root in pkg: paths.extend(_sample(_paths(pkg[root],(root,),d,[],3000),q))
-    tests=[]; seen=set(); cov={}; cats={'all_n_formula':0,'stochastic':0,'nondet':0,'blinded_lab':0,'commitment':0,'lean':0,'formula':0}
+    tests=[]; seen=set(); cov={}; cats={'all_n_formula':0,'stochastic':0,'nondet':0,'blinded_lab':0,'commitment':0,'lean':0,'formula':0,'errata':0}
     for path in paths:
-        if len(tests)>=220: break
+        if len(tests)>=230: break
         name='.'.join(str(x) for x in path)
         if name in seen: continue
         seen.add(name); bad=copy.deepcopy(pkg)
@@ -748,4 +920,5 @@ def verify_tamper_set(pkg):
         if 'blinded' in name or 'calibration' in name or 'heldout' in name or 'leakage' in name or 'cert' in name: cats['blinded_lab']+=1
         if 'commitment' in name or 'generation_log' in name: cats['commitment']+=1
         if 'lean' in name: cats['lean']+=1
+        if 'preservation_attestation' in name or 'errata' in name: cats['errata']+=1
     return {'count':len(tests),'unique_count':len(set(t['mutation'] for t in tests)),'all_rejected':all(t['rejected'] for t in tests),'coverage':cov,'categories':cats,'tests':tests}

@@ -21,6 +21,8 @@ def check():
     if res.get('ok') is not True or res.get('stage')!=3 or res.get('baseline')!=BASE: errs.append('header')
     if s.get('condition_count')!=10 or s.get('condition_status_counts')!={'counterexample':3,'open':1,'theorem':6}: errs.append('summary:conditions')
     if s.get('world_count')!=42 or s.get('all_formula_matches') is not True or s.get('formula_check_count')!=42 or s.get('dead_shortcut_gaps')!=[1,2,3,4]: errs.append('summary:formulas')
+    if s.get('parameter_variant_count')!=7 or s.get('all_n_and_s_conditions_match') is not True: errs.append('summary:ns')
+    if s.get('public_observation_schema') is not True: errs.append('summary:public_obs')
     if s.get('stochastic_model_count')!=12 or s.get('stochastic_all_formula_match') is not True or s.get('nondet_model_count')!=18 or s.get('nondet_guaranteed_count')!=6: errs.append('summary:stoch_nondet')
     ic=s.get('blinded_in_class',{}); hf=s.get('blinded_heldout_family',{})
     if ic!={'abstained_cells':12,'cases':4,'continuum_version_spaces':4,'correct_cells':4,'predicted_cells':4,'total_cells':16,'unique_hitting_predictions':4,'wrong_cells':0}: errs.append('summary:in_class')
@@ -63,7 +65,7 @@ def check():
         if not tam.get('all_rejected') or tam.get('count',0)<180 or tam.get('unique_count')!=tam.get('count'): errs.append('tamper')
         cov=tam.get('coverage',{}); cats=tam.get('categories',{})
         if not (cov.get('open_frontiers',0)>=50 and cov.get('conditions',0)>=15 and cov.get('summary',0)>=25 and cov.get('visual_metadata',0)>=15 and cov.get('header',0)>=4): errs.append('tamper_coverage:'+str(cov))
-        if not (cats.get('all_n_formula',0)>=20 and cats.get('stochastic',0)>=5 and cats.get('nondet',0)>=5 and cats.get('blinded_lab',0)>=15 and cats.get('commitment',0)>=3 and cats.get('lean',0)>=2): errs.append('tamper_categories:'+str(cats))
+        if not (cats.get('all_n_formula',0)>=20 and cats.get('stochastic',0)>=5 and cats.get('nondet',0)>=5 and cats.get('blinded_lab',0)>=15 and cats.get('commitment',0)>=3 and cats.get('lean',0)>=2 and cats.get('errata',0)>=2): errs.append('tamper_categories:'+str(cats))
         det.update({'tamper_probes':tam.get('count',0),'tamper_coverage':cov,'tamper_categories':cats})
     except Exception as e: errs.append('verifier_err:'+str(e))
     # Lean
@@ -86,17 +88,23 @@ def check():
             if not any(k.endswith(thm) for k in found): errs.append('lean_axiom_missing:'+thm)
     # claims
     rows=list(csv.DictReader((NOTES/'claims.tsv').open(),delimiter='\t'))
-    if len(rows)!=12 or [r['id'] for r in rows]!=[f'NRG3-{i:02d}' for i in range(1,13)]: errs.append('claims_meta')
+    if len(rows)!=10 or [r['id'] for r in rows]!=[f'NRG3-{i:02d}' for i in range(1,11)]: errs.append('claims_meta')
     hdr=list(rows[0].keys()) if rows else []
     for col in ['condition_id','minimal_satisfying_witness','minimal_failing_witness','witness_minimality','status','claim']:
         if col not in hdr: errs.append('claims_col_missing:'+col)
-    cond_ids=set(s.get('condition_ids',[]))
+    cond_ids=s.get('condition_ids',[]); cmap={c['id']:c for c in res.get('conditions',[])}
+    if [r['condition_id'] for r in rows]!=cond_ids: errs.append('claims_condition_order')
+    if len({r['condition_id'] for r in rows})!=len(rows): errs.append('claims_condition_duplicate')
     for r in rows:
-        if r.get('condition_id') not in cond_ids: errs.append('claims_condition_id:'+r.get('id','?'))
-        for col in ['minimal_satisfying_witness','minimal_failing_witness','witness_minimality']:
-            if not r.get(col): errs.append(f'claims_empty:{r.get("id")}:{col}')
-        if r.get('status') not in ('theorem','counterexample','open'): errs.append('claims_status:'+r.get('id','?'))
-        if r.get('stage')!='3': errs.append('claims_stage:'+r.get('id','?'))
+        c=cmap.get(r.get('condition_id'))
+        if c is None: errs.append('claims_condition_id:'+r.get('id','?')); continue
+        if r.get('status')!=c.get('status'): errs.append('claims_status_mismatch:'+r['id'])
+        for col in ['minimal_satisfying_witness','minimal_failing_witness']:
+            try: val=json.loads(r.get(col,'null'))
+            except Exception: val=None
+            if val!=c.get(col): errs.append(f'claims_witness_mismatch:{r["id"]}:{col}')
+        if not r.get('witness_minimality'): errs.append('claims_empty:'+r['id'])
+        if r.get('stage')!='3': errs.append('claims_stage:'+r['id'])
     # docs
     req=[str(NOTES/'ASSUMPTIONS.md'),str(NOTES/'report.md'),str(NOTES/'STATUS.md'),str(NOTES/'theorem_map.tsv'),str(NOTES/'discoveries.md'),
          str(NOTES/'approaches/stage3_lab.md'),str(NOTES/'audit/adversarial_review.md'),str(NOTES/'prior_art/stage3_source_verification.md'),

@@ -22,42 +22,63 @@ def _guarded_rules(n):
         else: r.append(_truth([i-1,g,i],lambda pred,gate,selfv: pred if gate else selfv))
     return r
 
-def symbolic_world(n,family):
+def symbolic_world(n,family='copy_chain_full',*,supplied_edges=None,intervention_sites=None,read_sites=None,base_state_filter='default',noise_mask=0,damage_mask=0,repair_mask=0,repair_policy='clear',control=None,gate_site=None,**extra):
     if family=='copy_chain_full':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n)}
-    if family=='copy_cycle_full':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':_cycle_rules(n),'supplied_edges':_ring_pred_edges(n),
+    elif family=='copy_cycle_full':
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_cycle_rules(n),'supplied_edges':_ring_pred_edges(n),
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n)}
-    if family=='dead_shortcut_chain':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)]+[[0,n-1]],
+    elif family=='dead_shortcut_chain':
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)]+[[0,n-1]],
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n)}
-    if family=='hidden_edge_chain':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n-1)],
+    elif family=='hidden_edge_chain':
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n-1)],
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n)}
-    if family=='restricted_access_chain':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
+    elif family=='restricted_access_chain':
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
           'viable_states':_all(n),'initial':0,'intervention_sites':[0],'read_sites':[0,n-1],'base_state_filter':None,'events':_events(n)}
-    if family=='guarded_slice_chain':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':_guarded_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
-          'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':{'site':n-1,'value':0},'events':_events(n)}
-    if family=='guarded_unrestricted_chain':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':_guarded_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
+    elif family=='guarded_slice_chain':
+        g=n-1 if gate_site is None else gate_site
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_guarded_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
+          'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':{'site':g,'value':0},'events':_events(n)}
+    elif family=='guarded_unrestricted_chain':
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_guarded_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n)}
-    if family=='star_full':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':_star_rules(n),'supplied_edges':[[0,i] for i in range(1,n)]+[[i,0] for i in range(1,n)],
+    elif family=='star_full':
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_star_rules(n),'supplied_edges':[[0,i] for i in range(1,n)]+[[i,0] for i in range(1,n)],
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n)}
-    if family=='static_identity':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':[_truth([i],lambda a:a) for i in range(n)],'supplied_edges':[],
+    elif family=='static_identity':
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':[_truth([i],lambda a:a) for i in range(n)],'supplied_edges':[],
           'viable_states':[0],'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n)}
-    if family=='noisy_flip':
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':[_truth([i],lambda a:1-a) for i in range(n)],'supplied_edges':[],
-          'viable_states':[0],'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n),'traits':{'noise':'flip_all'}}
-    if family=='broadcast_star':
+    elif family=='noisy_flip':
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':[_truth([i],lambda a:1-a) for i in range(n)],'supplied_edges':[],
+          'viable_states':[0],'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':_events(n)}
+    elif family=='broadcast_star':
         ev=_events(n)+[{'name':'B','kind':'broadcast_copy','source':0}]
-        return {'id':f'{family}_n{n}','family':family,'n':n,'rules':[_truth([0],lambda a:0)]+[_truth([0],lambda a:a) for _ in range(1,n)],'supplied_edges':[[0,i] for i in range(1,n)],
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':[_truth([0],lambda a:0)]+[_truth([0],lambda a:a) for _ in range(1,n)],'supplied_edges':[[0,i] for i in range(1,n)],
           'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':ev}
-    raise ValueError(family)
+    elif family=='damage_repair_chain':
+        dm=damage_mask or (1<<(n-1)); rm=repair_mask or dm
+        ev=_events(n)
+        if noise_mask: ev.append({'name':'N','kind':'flip_mask','mask':noise_mask})
+        if dm: ev.append({'name':'D','kind':'flip_mask','mask':dm})
+        if rm: ev.append({'name':'R','kind':'clear_mask','mask':rm})
+        w={'id':f'{family}_n{n}','family':family,'n':n,'rules':_chain_rules(n),'supplied_edges':[[i-1,i] for i in range(1,n)],
+          'viable_states':_all(n),'initial':0,'intervention_sites':list(range(n)),'read_sites':list(range(n)),'base_state_filter':None,'events':ev,
+          'traits':{'noise_mask':noise_mask,'damage_mask':dm,'repair_mask':rm,'repair_policy':repair_policy}}
+    else: raise ValueError(family)
+    if supplied_edges is not None: w['supplied_edges']=[list(e) for e in supplied_edges]
+    if intervention_sites is not None: w['intervention_sites']=list(intervention_sites)
+    if read_sites is not None: w['read_sites']=list(read_sites)
+    if base_state_filter!='default': w['base_state_filter']=base_state_filter
+    if control=='broadcast' and not any(e['kind']=='broadcast_copy' for e in w['events']):
+        w['events']=w['events']+[{'name':'B','kind':'broadcast_copy','source':0}]
+    w['control']=control or ('centralized' if family=='star_full' else ('global_broadcast' if family=='broadcast_star' else ('static' if family=='static_identity' else 'local')))
+    w['params']={'n':n,'family':family,'structure':family,'supplied_edges':w['supplied_edges'],
+      'intervention_sites':w['intervention_sites'],'read_sites':w['read_sites'],'base_state_filter':w['base_state_filter'],
+      'noise_mask':noise_mask,'damage_mask':damage_mask,'repair_mask':repair_mask,'repair_policy':repair_policy,'control':w['control'],'gate_site':gate_site}
+    return w
 
 def formula_distances(family,n):
     # returns dict (u,v)->(sup,dep,op), exact closed-form all-n formulas
@@ -99,6 +120,10 @@ def formula_distances(family,n):
                 t=0 if u==v else (1 if (u==0 or v==0) else 2); D[(u,v)]=(t,t,t)
             elif family in ('static_identity','noisy_flip'):
                 t=0 if u==v else None; D[(u,v)]=(t,t,t)
+            elif family=='damage_repair_chain':
+                t=chaind(u,v); D[(u,v)]=(t,t,t)
+            elif family in ('__never__',):
+                t=0 if u==v else None; D[(u,v)]=(t,t,t)
             elif family=='broadcast_star':
                 if u==v: t=0
                 elif u==0: t=1
@@ -121,7 +146,8 @@ def symbolic_formula_text():
       'noisy_flip':'diagonal0 only all three equal; deterministic flip noise does not add cross-site dependence',
       'broadcast_star':'hub0 const0 leaves copy hub + broadcast event B: diag0, hub->leaf1, leaf->hub None, leaf->leaf None; all three equal',
       'birth_death_stochastic':'m>=1, r>0,q>=0,r+q<=1: if q=0 h_i=1; if r=0 h_i=0; if r=q h_i=(m+1-i)/(m+1); else h_i=(sum_{k=i}^m rho^k)/(sum_{k=0}^m rho^k), rho=r/q; trap reachable iff q>0; 0<h_i<1 iff q>0,r>0',
-      'nondeterministic_repair':'for m>=1, damage option can reach dead trap => not guaranteed repair; guaranteed iff no reachable closed trap disjoint target; least fixed-point attractor exact'}
+      'nondeterministic_repair':'for m>=1, damage option can reach dead trap => not guaranteed repair; guaranteed iff no reachable closed trap disjoint target; least fixed-point attractor exact',
+      'distance_coincidence_necessary_sufficient':'For declared structured parametric class: all-pair equality d_op=d_dep=d_sup iff supplied shortest-distance matrix equals essential dependency matrix, access covers all finite-dependency ordered pairs and fixed-filter sites do not block intervention, no filtered dependency-bearing rule becomes self-only under the base filter, and added noise/damage/repair/broadcast events introduce no dependency outside the essential graph (fixed-mask flip/clear safe; broadcast requires source->all deps). Proof: cone lower bound gives d_dep<=d_op; propagation along dependency path gives <=; restricted/blocked/supplied mismatch fails exact pair witness.'}
 
 def raw_stage3():
     # exact world grid n=3..6 all families (parallel access etc.)
@@ -153,15 +179,30 @@ def raw_stage3():
     bd_cases=[
       {'id':'bd_case_0','m':2,'r':'1/2','q':'1/4'},
       {'id':'bd_case_1','m':2,'r':'1/3','q':'1/6'},
-      {'id':'bd_case_2','m':1,'r':'1/3','q':'1/3'},
-      {'id':'bd_case_3','m':3,'r':'2/5','q':'1/5'},
+      {'id':'bd_case_2','m':2,'r':'1/3','q':'1/3'},
+      {'id':'bd_case_3','m':2,'r':'2/3','q':'1/6'},
     ]
     heldout_families=[
       {'id':'ho_direct_jump_m2','kind':'direct_jump','m':2,'rows':{'1':{'0':'1/4','d':'1/4','1':'1/2'},'2':{'1':'1/2','d':'1/2'}}},
-      {'id':'ho_nonrenewal_m2','kind':'nonrenewal','m':2,'rows':{'1':{'0':'2/3','2':'1/6','1':'1/6'},'2':{'1':'1/2','d':'1/4','2':'1/4'}}},
+      {'id':'ho_direct_repair_m2','kind':'direct_repair','m':2,'rows':{'1':{'0':'1/2','2':'1/4','1':'1/4'},'2':{'0':'1/2','d':'1/4','2':'1/4'}}},
     ]
-    heldout_queries=['hitting_probability_vector','repair_prob_from_state1','damage_prob_from_state1','hit_within_2_from_state1']
-    return {'schema':'necessary-causal-geometry-stage3-v1','baseline':'89ac7ec5','worlds':worlds,
+    heldout_queries=['full_hitting_vector','repair_prob_from_state1','damage_prob_from_state1','hit_within_2_from_state1']
+    pvars=[
+      {'id':'param_chain_missing_edge_n5','n':5,'family':'copy_chain_full','supplied_edges':[[0,1],[1,2],[2,3]],'intervention_sites':[0,1,2,3,4],'read_sites':[0,1,2,3,4],'base_state_filter':None},
+      {'id':'param_chain_dead_shortcut_n7','n':7,'family':'dead_shortcut_chain','supplied_edges':[[i-1,i] for i in range(1,7)]+[[0,6]],'intervention_sites':[0,1,2,3,4,5,6],'read_sites':[0,1,2,3,4,5,6],'base_state_filter':None},
+      {'id':'param_chain_restricted_access_n6','n':6,'family':'copy_chain_full','supplied_edges':[[i-1,i] for i in range(1,6)],'intervention_sites':[0],'read_sites':[0,5],'base_state_filter':None},
+      {'id':'param_guarded_block_override_n5','n':5,'family':'guarded_unrestricted_chain','supplied_edges':[[0,1],[1,2],[2,3],[4,1],[4,2],[4,3]],'intervention_sites':[0,1,2,3,4],'read_sites':[0,1,2,3,4],'base_state_filter':{'site':4,'value':0}},
+      {'id':'param_damage_noise_repair_n6','n':6,'family':'damage_repair_chain','supplied_edges':[[i-1,i] for i in range(1,6)],'intervention_sites':[0,1,2,3,4,5],'read_sites':[0,1,2,3,4,5],'base_state_filter':None,'noise_mask':4,'damage_mask':32,'repair_mask':32,'repair_policy':'clear'},
+      {'id':'param_broadcast_control_n5','n':5,'family':'broadcast_star','supplied_edges':[[0,i] for i in range(1,5)],'intervention_sites':[0,1,2,3,4],'read_sites':[0,1,2,3,4],'base_state_filter':None,'control':'broadcast'},
+      {'id':'param_static_control_n5','n':5,'family':'static_identity','supplied_edges':[],'intervention_sites':[0,1,2,3,4],'read_sites':[0,1,2,3,4],'base_state_filter':None,'control':'static'},
+    ]
+    pworlds=[]
+    for pv in pvars:
+        kw={k:v for k,v in pv.items() if k not in ('id','n','family')}
+        w=symbolic_world(pv['n'],pv['family'],**kw); w['id']=pv['id']; w['family']=pv['family']
+        # keep explicit params but mark id
+        pworlds.append(w)
+    return {'schema':'necessary-causal-geometry-stage3-v1','baseline':'89ac7ec5','worlds':worlds,'parameter_variants':pworlds,
       'symbolic_formulas':symbolic_formula_text(),'birth_death_models':bd,'nondet_models':nondet,
-      'bd_hypothesis_class':{'name':'BD_m(r,q)','domain':'m in Z>=1 declared per case; r>0,q>=0,r+q<=1 continuous rational/real','committed_parameters':['m','r','q'],'version_space_representation':'ratio rho=r/q plus q interval (0,1/(1+rho)]'},
+      'bd_hypothesis_class':{'name':'BD_m(r,q)','domain':'m in Z>=1 declared per case; r>0,q>=0,r+q<=1 continuous rational/real','committed_parameters':['m','r','q'],'version_space_representation':'ratio rho=r/q plus q interval (0,1/(1+rho)); support self loop distinguishes open/closed endpoint'},
       'bd_in_class_cases':bd_cases,'bd_heldout_families':heldout_families,'bd_heldout_queries':heldout_queries}

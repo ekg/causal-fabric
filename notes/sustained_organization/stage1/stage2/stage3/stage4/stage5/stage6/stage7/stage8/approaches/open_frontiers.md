@@ -1,0 +1,3 @@
+# Stage 8 Approach
+
+Detailed frontier computations: fixed 8-rule async flip-function derivation and k2..4 relation enumeration, separator/infinite family; rational row-sum product scaling and exact cross-multiplication certificates; exact rational Bellman DP over posterior likelihood states with recursive policy-value validation and repeating product-cycle word family; explicit rational stochastic gadget with exact trace distributions and threshold; nondeterministic subset-automaton/stochastic absorbing-chain criteria. All saved in open_frontiers.py/results.json and independently recomputed by verifier.py.

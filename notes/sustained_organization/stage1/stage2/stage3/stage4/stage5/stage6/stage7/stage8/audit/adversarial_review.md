@@ -1,0 +1,3 @@
+# Stage 8 Adversarial Review
+
+Independent recomputation verified fixed-library counts k2=78,k3=680,k4 ring5542/complete5790, separator rows, flip table 8 distinct classes, single-bit edges; rational scaling certificates and 81/243 exact invariance checks; Bellman DP horizon/loss policy equality and repeating error chain strict decrease; stochastic gadget exact rational distributions/support/TV/threshold; product/repair criteria and open boundaries. Verifier has no Stage-8 generator/core/visualize imports; 170/170 distinct tamper probes rejected and raw file tamper rejected; Lean bounded/parametric witnesses compile standard axioms only.

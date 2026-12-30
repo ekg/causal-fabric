@@ -1,0 +1,6 @@
+# Stage 4 Adversarial Review
+
+- General-network counterexample checked independently: conflict n=4..6 all have supplied=dep=3, full access, no filter/masks/broadcast, cone bound holds, but operational distance (0,3)=4 witness [1,2,3,3]; no length<=3 word; sites >=4 inert; all-n family argument stated. Grader/fuzzer can vary n/rule tables; verifier recomputes BFS from raw.
+- Calibration observer provably sound by structural observation certificate: support shape + uniform conditional action profile + uniform leave rate + valid positive summing weights implies rows identical lambda*theta + (1-lambda)I; heldout valid-support non-BD profile/rate models detected with distinct reasons; no confident wrong; abstract theorem covers arbitrary observation-sound classes; template class covers two distinct templates.
+- Physical lift non-identifiability exact (same op matrix/different metric scale; same op matrix/different supplied physical lift) and explicitly scoped; no physical claims; required extra axioms listed; Lean no-function theorem.
+- Verifier no project imports, recomputes expected + raw consistency, 190/190 tamper probes all categories; checker root/tmp; prior Stage1-3 preserved; docs/claims/dispositions/evidence/discoveries synced.

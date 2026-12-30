@@ -1,0 +1,3 @@
+# Stage 4 Prior-Art / Source Verification Note
+
+No new external priority claim is made in Stage 4. Stage-4 results are internal exact constructions and conditional scope results extending Stage-1/2/3 verified prior-art ledger (Müller–Masanes; Surya; Rideout–Wallden; unresolved S4–S8 full-text debt preserved explicitly). General cone lower bound is a standard dependency-cone argument scoped and formalized here; gate-conflict counterexample and generic template calibration/nonidentifiability statements are internal results, not claims of literature priority. No physical spacetime/Lorentzian/quantum-gravity/agency claim is made.

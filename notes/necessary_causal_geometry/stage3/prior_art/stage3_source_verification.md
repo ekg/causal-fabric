@@ -1,0 +1,3 @@
+# Stage 3 Prior-Art Ledger
+
+Carried from Stage-1/2 source ledger: verified URLs/DOIs/theorem labels for Müller–Masanes (Theorem1/2/Cor25), Surya (Theorem1/Thm2 §3.2), Rideout–Wallden continuum construction (no numbered label confirmed), explicit debt S3/S4–S8. Stage-3 results are exact mathematical/computational derivations of this program (closed-form distance families, birth-death hitting formula, nondet cycle criterion, continuous BD_m identifiability); no new external priority claim, no physical spacetime/quantum-gravity/agency claim. Classification: established prior art vs exact derivation/experiment vs open conjecture; reading debt explicit.

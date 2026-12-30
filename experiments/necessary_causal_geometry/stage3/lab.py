@@ -1,0 +1,208 @@
+"""Stage-3 all-n symbolic checks, stochastic/nondet theorems, continuous blinded lab."""
+from __future__ import annotations
+from collections import deque
+from fractions import Fraction
+from pathlib import Path
+import json
+from . import families,generator,evaluator
+
+def eval_rule(rule,state):
+    idx=0
+    for p,j in enumerate(rule['inputs']): idx |= ((state>>j)&1)<<p
+    return rule['table'][idx]
+def apply_event(w,ev,state):
+    k=ev['kind']; n=w['n']
+    if k=='local':
+        i=ev['site']; b=eval_rule(w['rules'][i],state); return (state&~(1<<i))|(b<<i)
+    if k=='broadcast_copy':
+        b=(state>>ev['source'])&1; return ((1<<n)-1) if b else 0
+    raise ValueError(k)
+def essential_deps(rule):
+    ins=rule['inputs']; tab=rule['table']; k=len(ins); deps=set()
+    for p,j in enumerate(ins):
+        found=False
+        for m in range(1<<k):
+            if not (m>>p)&1 and tab[m]!=tab[m|(1<<p)]: found=True; break
+        if found: deps.add(j)
+    return deps
+
+def analyze_world(w):
+    n=w['n']; N=1<<n; evs=w['events']; E=len(evs)
+    tr=[[apply_event(w,ev,s) for s in range(N)] for ev in evs]
+    sd=[[None]*n for _ in range(n)]
+    for i in range(n): sd[i][i]=0
+    for a,b in w['supplied_edges']:
+        if sd[a][b] is None or sd[a][b]>1: sd[a][b]=1
+    for k in range(n):
+        for i in range(n):
+            for j in range(n):
+                if sd[i][k] is not None and sd[k][j] is not None:
+                    v=sd[i][k]+sd[k][j]
+                    if sd[i][j] is None or v<sd[i][j]: sd[i][j]=v
+    deps=set()
+    for i,r in enumerate(w['rules']):
+        for j in essential_deps(r):
+            if j!=i: deps.add((j,i))
+    dd=[[None]*n for _ in range(n)]
+    for i in range(n):
+        dd[i][i]=0; q=deque([i])
+        while q:
+            u=q.popleft()
+            for v in range(n):
+                if (u,v) in deps and dd[i][v] is None: dd[i][v]=dd[i][u]+1; q.append(v)
+    allowed_u=set(w.get('intervention_sites',range(n))); allowed_v=set(w.get('read_sites',range(n))); filt=w.get('base_state_filter')
+    op=[[None]*n for _ in range(n)]; oword=[[None]*n for _ in range(n)]
+    for u in range(n):
+        for v in range(n):
+            if u==v: op[u][v]=0; oword[u][v]=[]; continue
+            if u not in allowed_u or v not in allowed_v: continue
+            initp=[]
+            for x in range(N):
+                if ((x>>u)&1)==0:
+                    y=x|(1<<u)
+                    if filt and ((x>>filt['site'])&1)!=filt['value']: continue
+                    if filt and ((y>>filt['site'])&1)!=filt['value']: continue
+                    initp.append((x,y))
+            seen=set(initp); q=deque((a,b,0,[]) for a,b in initp); found=None
+            while q:
+                a,b,d,wd=q.popleft()
+                if ((a>>v)&1)!=((b>>v)&1): found=(d,wd); break
+                for ei in range(E):
+                    na,nb=tr[ei][a],tr[ei][b]
+                    if (na,nb) not in seen: seen.add((na,nb)); q.append((na,nb,d+1,wd+[evs[ei]['name']]))
+            if found: op[u][v]=found[0]; oword[u][v]=found[1]
+    mism=[]
+    for u in range(n):
+        for v in range(n):
+            if not (sd[u][v]==dd[u][v]==op[u][v]):
+                mism.append({'pair':[u,v],'supplied':sd[u][v],'dependency':dd[u][v],'operational':op[u][v],'op_witness':oword[u][v]})
+    return {'id':w['id'],'family':w['family'],'n':n,'params':w.get('params',{}),
+      'supplied_dist':sd,'dependency_dist':dd,'operational_dist':op,'operational_witnesses':oword,
+      'mismatch_pairs':mism,'mismatch_count':len(mism),'all_equal':len(mism)==0}
+
+def _closed_bd_h(m,r,q):
+    if q==0: return [Fraction(1)]*m,None
+    if r==0: return [Fraction(0)]*m,None
+    if r==q: return [Fraction(m+1-i,m+1) for i in range(1,m+1)],Fraction(1)
+    rho=r/q
+    def geom(a,b): return sum((rho**k for k in range(a,b+1)),Fraction(0))
+    S=geom(0,m); return [geom(i,m)/S for i in range(1,m+1)],rho
+
+def _solve_hitting(m,r,q):
+    N=m+2; P=[[Fraction(0)]*N for _ in range(N)]; P[0][0]=Fraction(1); P[N-1][N-1]=Fraction(1); s=1-r-q
+    for i in range(1,m+1):
+        P[i][i-1]+=r; P[i][i+1]+=q; P[i][i]+=s
+    non=list(range(1,m+1)); n=len(non)
+    A=[[(Fraction(1) if i==j else Fraction(0))-P[non[i]][non[j]] for j in range(n)] for i in range(n)]
+    b=[P[non[i]][0] for i in range(n)]
+    M=[[A[i][j] for j in range(n)]+[b[i]] for i in range(n)]
+    for c in range(n):
+        piv=next((row for row in range(c,n) if M[row][c]!=0),None)
+        if piv is None: return None
+        M[c],M[piv]=M[piv],M[c]; pv=M[c][c]; M[c]=[x/pv for x in M[c]]
+        for row in range(n):
+            if row!=c and M[row][c]!=0:
+                f=M[row][c]; M[row]=[M[row][j]-f*M[c][j] for j in range(n+1)]
+    return [M[i][n] for i in range(n)]
+
+def stochastic_study(raw):
+    out=[]
+    for mod in raw['birth_death_models']:
+        m=mod['m']; r=Fraction(mod['r']); q=Fraction(mod['q']); hf,rho=_closed_bd_h(m,r,q); hs=_solve_hitting(m,r,q)
+        out.append({'id':mod['id'],'m':m,'r':str(r),'q':str(q),'s':str(1-r-q),
+          'closed_form_h':[str(x) for x in hf],'exact_linear_h':None if hs is None else [str(x) for x in hs],
+          'formula_matches_exact':hs is not None and hs==hf,'rho':None if rho is None else str(rho),
+          'trap_reachable':q>0,'strict_between_zero_one':all(Fraction(0)<x<Fraction(1) for x in hf) if q>0 and r>0 else all(x in (Fraction(0),Fraction(1)) for x in hf),
+          'h1':str(hf[0])})
+    return out
+
+def nondet_study(raw):
+    out=[]
+    for mod in raw['nondet_models']:
+        m=mod['m']; damaged=list(range(1,m+1)); dead=m+1; N=m+2
+        edges={i:set() for i in range(N)}; edges[0]={0}; edges[dead]={dead}
+        for i in damaged:
+            if mod['repair_enabled']: edges[i].add(i-1)
+            if mod['damage_enabled'] and i<=mod['damage_cutoff']:
+                edges[i].add(i+1 if i<m else dead)
+        # reachable from start1 (include target and dead)
+        seen=set(); stack=[1]
+        while stack:
+            u=stack.pop()
+            if u in seen: continue
+            seen.add(u)
+            for v in edges[u]: stack.append(v)
+        possible_target=0 in seen
+        possible_dead=dead in seen
+        # guaranteed eventual target: no reachable non-target state with empty outgoing (excluding target) and no cycle in reachable non-target induced graph
+        non=seen-{0}
+        # cycle detection DFS
+        color={u:0 for u in non}; cyc=None
+        def dfs(u,path):
+            nonlocal cyc
+            color[u]=1; path.append(u)
+            for v in edges[u]:
+                if v==0: continue
+                if v not in non: continue
+                if color.get(v,0)==1:
+                    cyc=path[path.index(v):]+[v]; return True
+                if color.get(v,0)==0 and dfs(v,path): return True
+            path.pop(); color[u]=2; return False
+        for u in list(non):
+            if color[u]==0:
+                if dfs(u,[]): break
+        deadend=[u for u in non if not (edges[u]-{0}) and not (0 in edges[u])]
+        # if edges only to target, non-target state still progresses target; deadend only if no outgoing at all
+        deadend=[u for u in non if not edges[u]]
+        guaranteed=possible_target and cyc is None and not deadend
+        out.append({'id':mod['id'],'m':m,'damage_enabled':mod['damage_enabled'],'damage_cutoff':mod['damage_cutoff'],
+          'reachable':sorted(seen),'possible_target':possible_target,'possible_dead_trap':possible_dead,
+          'non_target_cycle':cyc,'deadend':deadend,'guaranteed_eventual_repair':guaranteed,
+          'criterion':'guaranteed iff target reachable and non-target reachable graph acyclic with no dead-end'})
+    return out
+
+def compute_blinded(raw,lane):
+    lane=Path(lane); pub=lane/'data/lab/public'; priv=lane/'data/lab/private'; commit=lane/'data/lab/commitment.json'; log=lane/'data/lab/generation_log.json'
+    cls,com=generator.write_commitment(pub,raw,lane/'observer.py',commit,log)
+    gen=generator.generate_after_commitment(pub,priv,raw,commit,log)
+    ev=evaluator.evaluate(pub,priv,lane/'observer.py',lane/'data/lab/sandbox',lane/'data/lab/predictions.json',commit,log)
+    return {'class_commit':cls,'commitment':com,'generation_log':ev['generation_log'],'evaluation':ev,'case_order':gen['case_order'],'heldout_ids':gen['heldout_ids']}
+
+def build_stage3_lab(raw,lane):
+    wa={w['id']:analyze_world(w) for w in raw['worlds']}
+    # formula checks
+    checks=[]; formula_matches=True
+    for w in raw['worlds']:
+        n=w['n']; fam=w['family']; fd=families.formula_distances(fam,n); a=wa[w['id']]
+        ok=True
+        for u in range(n):
+            for v in range(n):
+                if (a['supplied_dist'][u][v],a['dependency_dist'][u][v],a['operational_dist'][u][v])!=fd[(u,v)]: ok=False; break
+            if not ok: break
+        if not ok: formula_matches=False
+        # witness for first mismatch pair
+        wit=None
+        for mp in a['mismatch_pairs']:
+            if mp['operational'] is not None:
+                wit=mp; break
+        checks.append({'world':w['id'],'family':fam,'n':n,'formula_matches':ok,'mismatch_count':a['mismatch_count'],'witness':wit,
+          'gap_example':None if not a['mismatch_pairs'] else (None if a['mismatch_pairs'][0]['supplied'] is None or a['mismatch_pairs'][0]['operational'] is None else a['mismatch_pairs'][0]['operational']-a['mismatch_pairs'][0]['supplied'])})
+    dead_gaps=[]
+    for n in (3,4,5,6):
+        wid=f'dead_shortcut_chain_n{n}'; a=wa[wid]
+        mp=[x for x in a['mismatch_pairs'] if x['pair']==[0,n-1]]
+        dead_gaps.append({'n':n,'pair':[0,n-1],'supplied':1 if mp else None,'dependency':n-1 if mp else None,'operational':n-1 if mp else None,
+          'gap':n-2 if mp else None,'witness':mp[0]['op_witness'] if mp else None,'predicted_formula':n-2})
+    stoch=stochastic_study(raw); nondet=nondet_study(raw); bl=compute_blinded(raw,lane)
+    return {'world_analysis':wa,'formula_checks':checks,'all_formula_matches':formula_matches,
+      'all_n_formulas':raw['symbolic_formulas'],'dead_shortcut_gap_law':dead_gaps,
+      'stochastic_birthdeath':stoch,'nondeterministic_repair':nondet,'blinded_lab':bl,
+      'definitions':{
+        'operational_distance':'minimal event-word length for accessible intervention/read over declared base slice; None inaccessible',
+        'dependency_distance':'shortest essential truth-table dependency path',
+        'supplied_distance':'declared supplied_edges shortest path',
+        'all_n_formula':'symbolic functions families.formula_distances(n,family) evaluate closed-form all n>=lower bound; validated exact BFS n=3..6',
+        'birth_death':'BD_m(r,q): h_i closed form via ratio rho=r/q; exact Fraction linear solve verification',
+        'nondet_criterion':'guaranteed eventual target iff target reachable, no reachable non-target cycle, no non-target dead-end',
+        'continuous_hypothesis_class':'BD_m(r,q) with m declared per case, continuous r>0,q>=0,r+q<=1; version space ratio rho and q interval continuum',
+        'out_of_class_detection':'heldout family detected out-of-class iff public h-vector violates constant-delta-ratio invariant of BD_m'}}

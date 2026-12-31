@@ -21,7 +21,9 @@ reaches the alternating-chain goal in 5 events with catalyze disabled, so final
 adjacency alone does not establish causal generation by catalysis.
 """
 from __future__ import annotations
+import itertools
 import sys
+from collections import deque
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -273,6 +275,178 @@ def growth_trace(world: AutonomyWorld, witness: Sequence[str], goal_fn) -> Dict[
     return {"steps":trace,"organized_counts":org_counts,"strictly_cumulative":all(org_counts[i+1]==org_counts[i]+1 for i in range(len(org_counts)-1)),"final_goal":goal_fn(st)}
 
 
+def _reachable_distances(world: AutonomyWorld, initial: Tuple[int, ...]) -> Dict[Tuple[int, ...], int]:
+    """Exact BFS over all states reachable from ``initial`` with unit event cost."""
+    acts = world.actions()
+    dist: Dict[Tuple[int, ...], int] = {initial: 0}
+    q = deque([initial])
+    while q:
+        st = q.popleft()
+        d = dist[st]
+        for act in acts:
+            nxt = apply_event(world, st, act)
+            if nxt is None or nxt in dist:
+                continue
+            dist[nxt] = d + 1
+            q.append(nxt)
+    return dist
+
+
+def all_reachable_goal_damage_recovery(
+    world: AutonomyWorld,
+    goal_fn,
+    active_vals: Tuple[int, ...] = (SCAF, ROLE),
+    alphabet_size: int = 4,
+    example_limit: int = 5,
+    highlight_examples: Sequence[Tuple[Tuple[int, ...], int]] = (),
+) -> Dict[str, Any]:
+    """Exact all-reachable goal-state single-site damage recovery boundary.
+
+    Enumerates every state reachable from the initial state, identifies every
+    reachable goal state, and for every active structure site in each goal state
+    applies ``disrupt_i`` and computes the exact minimum number of local events
+    to reach any goal-predicate state.  Distances are computed by multi-source
+    reverse BFS over the full finite product state space from all states
+    satisfying the goal predicate, so repair paths are not restricted to states
+    reachable from the initial state.
+    """
+    acts = world.actions()
+    reach_dist = _reachable_distances(world, world.initial)
+    reachable_states = sorted(reach_dist)
+    goal_states = [s for s in reachable_states if goal_fn(s)]
+    all_states = list(itertools.product(range(alphabet_size), repeat=world.n))
+    all_goal_states = [s for s in all_states if goal_fn(s)]
+
+    if all_goal_states:
+        rev: Dict[Tuple[int, ...], set] = {}
+        for st in all_states:
+            for act in acts:
+                nxt = apply_event(world, st, act)
+                if nxt is not None and nxt != st:
+                    rev.setdefault(nxt, set()).add(st)
+        dist: Dict[Tuple[int, ...], int] = {g: 0 for g in all_goal_states}
+        q = deque(all_goal_states)
+        while q:
+            st = q.popleft()
+            d = dist[st] + 1
+            for prev in rev.get(st, ()):
+                if prev not in dist:
+                    dist[prev] = d
+                    q.append(prev)
+    else:
+        dist = {}
+
+    total_cases = 0
+    cost1_cases = 0
+    gt1_cases = 0
+    unrecoverable_cases = 0
+    max_cost: Optional[int] = None
+    raw_examples: List[Tuple[List[int], int, int]] = []
+    for g in goal_states:
+        for site, value in enumerate(g):
+            if value not in active_vals:
+                continue
+            total_cases += 1
+            damaged = apply_event(world, g, f"disrupt_{site}")
+            if damaged is None:
+                unrecoverable_cases += 1
+                continue
+            d = dist.get(damaged)
+            if d is None:
+                unrecoverable_cases += 1
+                continue
+            max_cost = d if max_cost is None else max(max_cost, d)
+            if d == 1:
+                cost1_cases += 1
+            elif d > 1:
+                gt1_cases += 1
+                raw_examples.append((list(g), site, d))
+
+    raw_examples.sort()
+    selected: List[Tuple[List[int], int, int]] = []
+    for goal_state, site in highlight_examples:
+        match = next(
+            (
+                item
+                for item in raw_examples
+                if item[0] == list(goal_state) and item[1] == site
+            ),
+            None,
+        )
+        if match is not None and match not in selected:
+            selected.append(match)
+    for item in raw_examples:
+        if len(selected) >= example_limit:
+            break
+        if item not in selected:
+            selected.append(item)
+
+    examples: List[Dict[str, Any]] = []
+    for goal_state, site, d in selected[:example_limit]:
+        damaged = apply_event(world, tuple(goal_state), f"disrupt_{site}")
+        repair = shortest_to_goal(world, damaged, goal_fn)
+        examples.append(
+            {
+                "goal_state": list(goal_state),
+                "disrupted_site": site,
+                "damaged_state": list(damaged) if damaged is not None else None,
+                "min_repair_events": d,
+                "repair_witness": repair["witness"],
+                "repair_witness_reaches_goal": bool(repair["reachable"]),
+            }
+        )
+
+    all_recover_in_1: Optional[bool]
+    if total_cases == 0:
+        all_recover_in_1 = None
+    else:
+        all_recover_in_1 = bool(gt1_cases == 0 and unrecoverable_cases == 0)
+    if total_cases == 0:
+        lesson = (
+            "No reachable goal states exist for this graph/predicate, so no "
+            "all-reachable goal-site damage cases apply; the boundary is vacuous "
+            "and must not be reported as evidence that every goal state recovers in 1."
+        )
+    elif gt1_cases:
+        lesson = (
+            f"All-reachable boundary: {total_cases} goal-site damage cases across "
+            f"{len(goal_states)} reachable goal states; {cost1_cases} recover in 1 "
+            f"event, {gt1_cases} require more than 1 event, max repair cost "
+            f"{max_cost}. Selected-witness recovery in 1 event does NOT generalize "
+            "to all reachable goal states."
+        )
+    else:
+        lesson = (
+            f"All-reachable boundary: {total_cases} goal-site damage cases across "
+            f"{len(goal_states)} reachable goal states all recover in 1 event "
+            f"(max repair cost {max_cost}); this is an exact exhaustive statement "
+            "for this finite graph and goal predicate, not a selected-witness extrapolation."
+        )
+    return {
+        "definition": (
+            "Enumerate all states reachable from initial; identify all reachable "
+            "goal states; for every active structure site in each reachable goal "
+            "state apply disrupt_i and compute exact minimum local events to any "
+            "goal-predicate state via multi-source reverse BFS over the full "
+            "finite product state space from all goal-predicate states."
+        ),
+        "alphabet_size": alphabet_size,
+        "active_structure_values": list(active_vals),
+        "reachable_states_from_initial": len(reachable_states),
+        "reachable_goal_states": len(goal_states),
+        "full_state_space_goal_states": len(all_goal_states),
+        "total_cases": total_cases,
+        "cost1_cases": cost1_cases,
+        "more_than_1_cases": gt1_cases,
+        "unrecoverable_cases": unrecoverable_cases,
+        "max_repair_cost": max_cost,
+        "all_recover_in_1": all_recover_in_1,
+        "example_gt1_witnesses": examples,
+        "example_limit": example_limit,
+        "lesson": lesson,
+    }
+
+
 def analyze_graph(graph: str, budget: int = 5) -> Dict[str, Any]:
     info=initial_states(graph); ini=info["intact"]; prev=info["prevented"]; seed=info["seed"]
     world=build_world(graph,ini); nbs=world.neighbors
@@ -323,7 +497,13 @@ def analyze_graph(graph: str, budget: int = 5) -> Dict[str, Any]:
         ),
         "count_only_goal":{"optimal":count_res},
         "causal_enablement":{"first_scaffold_intact":first_sc,"first_role_intact":first_role,"first_role_prevented":first_prev_role,"first_role_removed_post":first_post_role,"first_role_removed_total":None if first_post_role["min_events"] is None else len(prefix)+first_post_role["min_events"]},
-        "recovery":recovery,"all_single_site_recoverable":bool(recovery) and all(r["recoverable"] for r in recovery),"max_repair_cost":max((r["min_repair_events"] for r in recovery if r["min_repair_events"] is not None),default=None),
+        "witness_final_state_recovery": recovery,
+        "witness_all_single_site_recoverable": bool(recovery) and all(r["recoverable"] for r in recovery),
+        "witness_max_repair_cost": max((r["min_repair_events"] for r in recovery if r["min_repair_events"] is not None), default=None),
+        "all_reachable_goal_damage_recovery": all_reachable_goal_damage_recovery(
+            world, goal, active_vals=(SCAF, ROLE), alphabet_size=4,
+            highlight_examples=[((3, 4, 3, 3, 4, 0), 0)],
+        ),
     }
 
 

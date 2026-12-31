@@ -1,5 +1,2297 @@
 {
+  "adaptive_topology_organization": {
+    "causal_accessibility": {
+      "each_new_persistent_edge_enables_activation": true,
+      "edge_formation_steps": [
+        {
+          "activate_enabled_after_bond": true,
+          "activate_enabled_before_bond": false,
+          "activation_writes_new_node_active": true,
+          "bond_event": "bond_01",
+          "edge": "01",
+          "edge_off_before": true,
+          "edge_on_after": true,
+          "edge_persists_to_final_goal_state": true,
+          "source_active_before": true,
+          "source_node": 0,
+          "target_inactive_before": true,
+          "target_node": 1
+        },
+        {
+          "activate_enabled_after_bond": true,
+          "activate_enabled_before_bond": false,
+          "activation_writes_new_node_active": true,
+          "bond_event": "bond_12",
+          "edge": "12",
+          "edge_off_before": true,
+          "edge_on_after": true,
+          "edge_persists_to_final_goal_state": true,
+          "source_active_before": true,
+          "source_node": 1,
+          "target_inactive_before": true,
+          "target_node": 2
+        },
+        {
+          "activate_enabled_after_bond": true,
+          "activate_enabled_before_bond": false,
+          "activation_writes_new_node_active": true,
+          "bond_event": "bond_23",
+          "edge": "23",
+          "edge_off_before": true,
+          "edge_on_after": true,
+          "edge_persists_to_final_goal_state": true,
+          "source_active_before": true,
+          "source_node": 2,
+          "target_inactive_before": true,
+          "target_node": 3
+        }
+      ],
+      "initial_active_edges": [],
+      "initial_active_nodes": [
+        0
+      ],
+      "initial_enabled_activate_events": [],
+      "initial_enabled_bond_events": [
+        "bond_01",
+        "bond_02",
+        "bond_03"
+      ],
+      "lesson": "Edge registers are topology-register sites altering causal accessibility: at the initial state and in every state reachable without any bond event, no activate event is enabled and at most node 0 is active; each persistent bond event forms an edge that enables activation of a previously inactive node.",
+      "max_active_nodes_without_any_bond_event": 1,
+      "no_activation_before_edge_formation": true,
+      "no_bond_states_enabled_activate_events": [],
+      "reachable_states_from_initial": 1024,
+      "states_reachable_without_any_bond_event": 2,
+      "zero_active_edge_reachable_states": 16,
+      "zero_edge_states_enabled_activate_events": []
+    },
+    "counterexamples": [
+      {
+        "evidence": "allow_bond=False: goal reachable=False, min_events=None, states explored=2; no edge register can turn on and no non-initial node can activate.",
+        "lesson": "Autonomous edge formation is necessary under these rules: without bond events the goal connectivity and active-edge count are unreachable.",
+        "name": "bond_disabled_unreachable"
+      },
+      {
+        "evidence": "allow_activate=False: goal reachable=False, min_events=None, states explored=16; edges can form from node 0 but no node other than node 0 ever becomes active.",
+        "lesson": "Edge formation alone is insufficient: active edge registers do not activate nodes; propagation along formed edges is required.",
+        "name": "activate_disabled_unreachable"
+      },
+      {
+        "evidence": "prefix ['bond_01', 'disrupt_edge_01'] (cost 2) returns to initial (post_equals_initial=True); remaining min 6 and total min 8 vs intact 6.",
+        "lesson": "Persistence of formed edges is load-bearing for cumulative organization; local disruption of a formed edge destroys the enabling structure.",
+        "name": "disruption_erases_formed_edge_and_costs_more"
+      },
+      {
+        "evidence": "reachable word ['bond_01', 'activate_01', 'bond_12', 'bond_02', 'activate_02', 'bond_03', 'activate_03', 'disrupt_edge_03'] yields all nodes active=[0, 1, 2, 3], active edges=['01', '02', '12'] (count=3 >= n-1), connected=False, goal=False.",
+        "lesson": "Edge count alone is insufficient: this reachable state has all 4 nodes active and 3 active edges (>=n-1=3) but the active edge graph is a triangle on nodes 0,1,2 with node 3 isolated (e03 was disrupted after activation), so the goal predicate is false. Connectivity spanning all nodes is a separate load-bearing clause.",
+        "name": "edge_count_without_connectivity_not_goal"
+      },
+      {
+        "evidence": "With only node 3 initially active in n=4, the declared i<j bond rule (node i active, node j inactive) has no enabled bond event: goal reachable=False, states explored=2.",
+        "lesson": "The declared lower-index-to-higher-index orientation is a real scope boundary of this rule family (not a supplied topology); initial node 0 is required for these scale schedules.",
+        "name": "oriented_bond_rule_highest_initial_active_unreachable"
+      }
+    ],
+    "equal_cost_control": {
+      "equal_prefix_cost": true,
+      "goal_success_at_matched_budget": {
+        "removed": false,
+        "retained": true
+      },
+      "idle_edge": "23",
+      "idle_site": 9,
+      "idle_site_initial_off": true,
+      "lesson": "Equal-cost intervention control (idle off edge register 23 at site 9, initial off=True): retained prefix ['bond_01', 'disrupt_edge_23'] (cost 2) leaves the formed edge (idle_disrupt_noop=True) with post-prefix remaining goal min 5 and total min 7; removed prefix ['bond_01', 'disrupt_edge_01'] (cost 2) returns to the initial state (post_equals_initial=True) with post-prefix remaining goal min 6 and total min 8. At matched equal-prefix budget 7, retained goal success=True and removed goal success=False. No-op initial control prefix ['disrupt_edge_23', 'disrupt_edge_23'] (cost 2) leaves initial (post_equals_initial=True) and has total min 8 (equals removed total=True). The removed-vs-retained difference is attributable to the causal intervention on the autonomously formed edge register, not to prefix cost or event type.",
+      "matched_equal_prefix_budget": 7,
+      "noop_equals_removed_total": true,
+      "noop_initial_control": {
+        "all_events_enabled": true,
+        "matches_removed_total": true,
+        "post_equals_initial": true,
+        "post_prefix_goal": {
+          "min_events": 6,
+          "reachable": true,
+          "states_explored": 155,
+          "witness": [
+            "bond_01",
+            "activate_01",
+            "bond_02",
+            "activate_02",
+            "bond_03",
+            "activate_03"
+          ]
+        },
+        "post_prefix_goal_min": 6,
+        "post_state": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prefix": [
+          "disrupt_edge_23",
+          "disrupt_edge_23"
+        ],
+        "prefix_cost": 2,
+        "steps": [
+          {
+            "event": null,
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step": 0
+          },
+          {
+            "event": "disrupt_edge_23",
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step": 1
+          },
+          {
+            "event": "disrupt_edge_23",
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step": 2
+          }
+        ],
+        "total_min_from_start": 8
+      },
+      "noop_post_active_edges": [],
+      "noop_total_min": 8,
+      "removed": {
+        "all_events_enabled": true,
+        "goal_success_at_matched_budget": false,
+        "post_equals_initial": true,
+        "post_prefix_goal": {
+          "min_events": 6,
+          "reachable": true,
+          "states_explored": 155,
+          "witness": [
+            "bond_01",
+            "activate_01",
+            "bond_02",
+            "activate_02",
+            "bond_03",
+            "activate_03"
+          ]
+        },
+        "post_prefix_goal_min": 6,
+        "post_state": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prefix": [
+          "bond_01",
+          "disrupt_edge_01"
+        ],
+        "prefix_cost": 2,
+        "steps": [
+          {
+            "event": null,
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step": 0
+          },
+          {
+            "event": "bond_01",
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step": 1
+          },
+          {
+            "event": "disrupt_edge_01",
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step": 2
+          }
+        ],
+        "total_min_from_start": 8
+      },
+      "removed_post_active_edges": [],
+      "removed_post_active_nodes": [
+        0
+      ],
+      "removed_post_goal_min": 6,
+      "removed_total_min": 8,
+      "retained": {
+        "all_events_enabled": true,
+        "formed_state_after_forming_prefix": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "goal_success_at_matched_budget": true,
+        "idle_disrupt_noop": true,
+        "post_prefix_goal": {
+          "min_events": 5,
+          "reachable": true,
+          "states_explored": 128,
+          "witness": [
+            "activate_01",
+            "bond_02",
+            "activate_02",
+            "bond_03",
+            "activate_03"
+          ]
+        },
+        "post_prefix_goal_min": 5,
+        "post_state": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prefix": [
+          "bond_01",
+          "disrupt_edge_23"
+        ],
+        "prefix_cost": 2,
+        "steps": [
+          {
+            "event": null,
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step": 0
+          },
+          {
+            "event": "bond_01",
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step": 1
+          },
+          {
+            "event": "disrupt_edge_23",
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step": 2
+          }
+        ],
+        "total_min_from_start": 7
+      },
+      "retained_post_active_edges": [
+        "01"
+      ],
+      "retained_post_active_nodes": [
+        0
+      ],
+      "retained_post_goal_min": 5,
+      "retained_total_min": 7
+    },
+    "goal": "all n nodes active and active edge graph (undirected connectivity over active edge registers) has >= n-1 active edges and is connected spanning all n nodes",
+    "initial": {
+      "active_edge_count": 0,
+      "active_edges": [],
+      "active_nodes": [
+        0
+      ],
+      "connected": false,
+      "goal": false,
+      "state": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "intact": {
+      "growth_trace": {
+        "final_goal": true,
+        "organized_site_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "steps": [
+          {
+            "active_edge_count": 0,
+            "active_edges": [],
+            "active_nodes": [
+              0
+            ],
+            "connected": false,
+            "event": null,
+            "goal": false,
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step": 0
+          },
+          {
+            "active_edge_count": 1,
+            "active_edges": [
+              "01"
+            ],
+            "active_nodes": [
+              0
+            ],
+            "connected": false,
+            "event": "bond_01",
+            "goal": false,
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step": 1
+          },
+          {
+            "active_edge_count": 1,
+            "active_edges": [
+              "01"
+            ],
+            "active_nodes": [
+              0,
+              1
+            ],
+            "connected": false,
+            "event": "activate_01",
+            "goal": false,
+            "state": [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "step": 2
+          },
+          {
+            "active_edge_count": 2,
+            "active_edges": [
+              "01",
+              "12"
+            ],
+            "active_nodes": [
+              0,
+              1
+            ],
+            "connected": false,
+            "event": "bond_12",
+            "goal": false,
+            "state": [
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "step": 3
+          },
+          {
+            "active_edge_count": 2,
+            "active_edges": [
+              "01",
+              "12"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2
+            ],
+            "connected": false,
+            "event": "activate_12",
+            "goal": false,
+            "state": [
+              1,
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "step": 4
+          },
+          {
+            "active_edge_count": 3,
+            "active_edges": [
+              "01",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2
+            ],
+            "connected": true,
+            "event": "bond_23",
+            "goal": false,
+            "state": [
+              1,
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "step": 5
+          },
+          {
+            "active_edge_count": 3,
+            "active_edges": [
+              "01",
+              "12",
+              "23"
+            ],
+            "active_nodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "connected": true,
+            "event": "activate_23",
+            "goal": true,
+            "state": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "step": 6
+          }
+        ],
+        "strictly_cumulative": true
+      },
+      "optimal": {
+        "min_events": 6,
+        "reachable": true,
+        "states_explored": 155,
+        "witness": [
+          "bond_01",
+          "activate_01",
+          "bond_12",
+          "activate_12",
+          "bond_23",
+          "activate_23"
+        ]
+      },
+      "path_witness": [
+        "bond_01",
+        "activate_01",
+        "bond_12",
+        "activate_12",
+        "bond_23",
+        "activate_23"
+      ],
+      "path_witness_all_events_enabled": true,
+      "path_witness_cost": 6,
+      "path_witness_final": {
+        "active_edge_count": 3,
+        "active_edges": [
+          "01",
+          "12",
+          "23"
+        ],
+        "active_nodes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "connected": true,
+        "goal": true,
+        "state": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "path_witness_steps": [
+        {
+          "event": null,
+          "state": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "step": 0
+        },
+        {
+          "event": "bond_01",
+          "state": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "step": 1
+        },
+        {
+          "event": "activate_01",
+          "state": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "step": 2
+        },
+        {
+          "event": "bond_12",
+          "state": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "step": 3
+        },
+        {
+          "event": "activate_12",
+          "state": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "step": 4
+        },
+        {
+          "event": "bond_23",
+          "state": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "step": 5
+        },
+        {
+          "event": "activate_23",
+          "state": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "step": 6
+        }
+      ]
+    },
+    "n": 4,
+    "prevented": {
+      "initial": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "initial_no_active_node": true,
+      "lesson": "With no active node at all, no bond/activate event is enabled and the goal is unreachable at any budget.",
+      "optimal": {
+        "min_events": null,
+        "reachable": false,
+        "states_explored": 1,
+        "witness": null
+      }
+    },
+    "removed": {
+      "all_events_enabled": true,
+      "post_equals_initial": true,
+      "post_state": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "prefix": [
+        "bond_01",
+        "disrupt_edge_01"
+      ],
+      "prefix_cost": 2,
+      "remaining_goal": {
+        "min_events": 6,
+        "reachable": true,
+        "states_explored": 155,
+        "witness": [
+          "bond_01",
+          "activate_01",
+          "bond_12",
+          "activate_12",
+          "bond_23",
+          "activate_23"
+        ]
+      },
+      "steps": [
+        {
+          "event": null,
+          "state": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "step": 0
+        },
+        {
+          "event": "bond_01",
+          "state": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "step": 1
+        },
+        {
+          "event": "disrupt_edge_01",
+          "state": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "step": 2
+        }
+      ],
+      "total_min": 8
+    },
+    "rule_summary": "Binary node-activity sites 0..n-1 and binary edge-register sites for pairs i<j (initial all off; no supplied active topology). bond_{ij} reads node i,node j,edge e_ij: if node i active, node j inactive and e_ij off -> e_ij=on; activate_{ij} reads node i,edge e_ij: if node i active and e_ij on -> node j active; disrupt_edge_{ij} -> 0; disrupt_node_i -> 0. Uniform one-site local writes only.",
+    "rule_variants": {
+      "activate_disabled": {
+        "allow_activate": false,
+        "allow_bond": true,
+        "goal_reachable": false,
+        "min_events": null,
+        "states_explored": 16,
+        "witness": null
+      },
+      "bond_disabled": {
+        "allow_activate": true,
+        "allow_bond": false,
+        "goal_reachable": false,
+        "min_events": null,
+        "states_explored": 2,
+        "witness": null
+      },
+      "disrupt_edge_returns_to_initial": {
+        "all_events_enabled": true,
+        "post_equals_initial": true,
+        "prefix": [
+          "bond_01",
+          "disrupt_edge_01"
+        ],
+        "prefix_cost": 2,
+        "remaining_goal": {
+          "min_events": 6,
+          "reachable": true,
+          "states_explored": 155,
+          "witness": [
+            "bond_01",
+            "activate_01",
+            "bond_02",
+            "activate_02",
+            "bond_03",
+            "activate_03"
+          ]
+        },
+        "total_min": 8
+      },
+      "initial_only_highest_index_active": {
+        "goal_reachable": false,
+        "initial_active_node": 3,
+        "min_events": null,
+        "states_explored": 2,
+        "witness": null
+      }
+    },
+    "scale": {
+      "all_schedules_optimal": true,
+      "checks_total": 4,
+      "exact_bfs_confirmations": [
+        {
+          "achieved_active_edge_count": 3,
+          "achieved_active_edges": [
+            "01",
+            "12",
+            "23"
+          ],
+          "achieved_active_nodes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "achieved_connected": true,
+          "achieved_goal": true,
+          "all_events_enabled": true,
+          "event_count": 6,
+          "exact_bfs_checked": true,
+          "exact_bfs_matches_lower_bound": true,
+          "exact_bfs_min_events": 6,
+          "exact_bfs_states_explored": 155,
+          "exact_bfs_witness": [
+            "bond_01",
+            "activate_01",
+            "bond_12",
+            "activate_12",
+            "bond_23",
+            "activate_23"
+          ],
+          "expected_min_events": 6,
+          "lower_bound_events": 6,
+          "lower_bound_new_edge_sites": 3,
+          "lower_bound_new_node_sites": 3,
+          "n": 4,
+          "new_active_edge_sites_in_final": 3,
+          "new_active_node_sites_in_final": 3,
+          "schedule": [
+            "bond_01",
+            "activate_01",
+            "bond_12",
+            "activate_12",
+            "bond_23",
+            "activate_23"
+          ],
+          "schedule_kind": "path_chain",
+          "schedule_optimal": true
+        },
+        {
+          "achieved_active_edge_count": 4,
+          "achieved_active_edges": [
+            "01",
+            "12",
+            "23",
+            "34"
+          ],
+          "achieved_active_nodes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "achieved_connected": true,
+          "achieved_goal": true,
+          "all_events_enabled": true,
+          "event_count": 8,
+          "exact_bfs_checked": true,
+          "exact_bfs_matches_lower_bound": true,
+          "exact_bfs_min_events": 8,
+          "exact_bfs_states_explored": 2048,
+          "exact_bfs_witness": [
+            "bond_01",
+            "activate_01",
+            "bond_12",
+            "activate_12",
+            "bond_23",
+            "activate_23",
+            "bond_34",
+            "activate_34"
+          ],
+          "expected_min_events": 8,
+          "lower_bound_events": 8,
+          "lower_bound_new_edge_sites": 4,
+          "lower_bound_new_node_sites": 4,
+          "n": 5,
+          "new_active_edge_sites_in_final": 4,
+          "new_active_node_sites_in_final": 4,
+          "schedule": [
+            "bond_01",
+            "activate_01",
+            "bond_12",
+            "activate_12",
+            "bond_23",
+            "activate_23",
+            "bond_34",
+            "activate_34"
+          ],
+          "schedule_kind": "path_chain",
+          "schedule_optimal": true
+        }
+      ],
+      "exact_n4_bfs_check": {
+        "expected_min_events": 6,
+        "matches": true,
+        "min_events": 6,
+        "n": 4,
+        "reachable": true,
+        "state_space_bits": 10,
+        "state_space_size": 1024,
+        "states_explored": 155,
+        "witness": [
+          "bond_01",
+          "activate_01",
+          "bond_12",
+          "activate_12",
+          "bond_23",
+          "activate_23"
+        ]
+      },
+      "exact_n5_bfs_check": {
+        "expected_min_events": 8,
+        "matches": true,
+        "min_events": 8,
+        "n": 5,
+        "reachable": true,
+        "states_explored": 2048,
+        "witness": [
+          "bond_01",
+          "activate_01",
+          "bond_12",
+          "activate_12",
+          "bond_23",
+          "activate_23",
+          "bond_34",
+          "activate_34"
+        ]
+      },
+      "lower_bound_argument": "Each new active node site requires its own activate write (n-1 new nodes), each new active edge register requires its own bond write (n-1 new edges), and node-activity and edge-register sites are disjoint one-site writes, so at least (n-1)+(n-1)=2(n-1) events are necessary; the explicit path-chain schedule requires exactly 2(n-1) events and reaches a connected spanning goal, so it is optimal.",
+      "min_events_formula": "2*(n-1)",
+      "principle": "For the adaptive topology-register world on n nodes with only node 0 initially active, every goal state needs at least n-1 distinct new node-activity sites active (each written by a distinct activate event) and at least n-1 distinct active edge-register sites (each written by a distinct bond event, since all edge registers start off and only bond writes 1); on a one-site-write local-event world these are 2(n-1) distinct new active sites, so at least 2(n-1) events are required. Path-chain schedules bond_0{1},activate_01,... achieve exactly 2(n-1) events for n=4,5,6,7, verified exact BFS for n=4 and n=5 and explicit schedules for all four scales.",
+      "rows": [
+        {
+          "achieved_active_edge_count": 3,
+          "achieved_active_edges": [
+            "01",
+            "12",
+            "23"
+          ],
+          "achieved_active_nodes": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "achieved_connected": true,
+          "achieved_goal": true,
+          "all_events_enabled": true,
+          "event_count": 6,
+          "exact_bfs_checked": true,
+          "exact_bfs_matches_lower_bound": true,
+          "exact_bfs_min_events": 6,
+          "exact_bfs_states_explored": 155,
+          "exact_bfs_witness": [
+            "bond_01",
+            "activate_01",
+            "bond_12",
+            "activate_12",
+            "bond_23",
+            "activate_23"
+          ],
+          "expected_min_events": 6,
+          "lower_bound_events": 6,
+          "lower_bound_new_edge_sites": 3,
+          "lower_bound_new_node_sites": 3,
+          "n": 4,
+          "new_active_edge_sites_in_final": 3,
+          "new_active_node_sites_in_final": 3,
+          "schedule": [
+            "bond_01",
+            "activate_01",
+            "bond_12",
+            "activate_12",
+            "bond_23",
+            "activate_23"
+          ],
+          "schedule_kind": "path_chain",
+          "schedule_optimal": true
+        },
+        {
+          "achieved_active_edge_count": 4,
+          "achieved_active_edges": [
+            "01",
+            "12",
+            "23",
+            "34"
+          ],
+          "achieved_active_nodes": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "achieved_connected": true,
+          "achieved_goal": true,
+          "all_events_enabled": true,
+          "event_count": 8,
+          "exact_bfs_checked": true,
+          "exact_bfs_matches_lower_bound": true,
+          "exact_bfs_min_events": 8,
+          "exact_bfs_states_explored": 2048,
+          "exact_bfs_witness": [
+            "bond_01",
+            "activate_01",
+            "bond_12",
+            "activate_12",
+            "bond_23",
+            "activate_23",
+            "bond_34",
+            "activate_34"
+          ],
+          "expected_min_events": 8,
+          "lower_bound_events": 8,
+          "lower_bound_new_edge_sites": 4,
+          "lower_bound_new_node_sites": 4,
+          "n": 5,
+          "new_active_edge_sites_in_final": 4,
+          "new_active_node_sites_in_final": 4,
+          "schedule": [
+            "bond_01",
+            "activate_01",
+            "bond_12",
+            "activate_12",
+            "bond_23",
+            "activate_23",
+            "bond_34",
+            "activate_34"
+          ],
+          "schedule_kind": "path_chain",
+          "schedule_optimal": true
+        },
+        {
+          "achieved_active_edge_count": 5,
+          "achieved_active_edges": [
+            "01",
+            "12",
+            "23",
+            "34",
+            "45"
+          ],
+          "achieved_active_nodes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "achieved_connected": true,
+          "achieved_goal": true,
+          "all_events_enabled": true,
+          "event_count": 10,
+          "exact_bfs_checked": false,
+          "exact_bfs_matches_lower_bound": null,
+          "exact_bfs_min_events": null,
+          "exact_bfs_states_explored": null,
+          "exact_bfs_witness": null,
+          "expected_min_events": 10,
+          "lower_bound_events": 10,
+          "lower_bound_new_edge_sites": 5,
+          "lower_bound_new_node_sites": 5,
+          "n": 6,
+          "new_active_edge_sites_in_final": 5,
+          "new_active_node_sites_in_final": 5,
+          "schedule": [
+            "bond_01",
+            "activate_01",
+            "bond_12",
+            "activate_12",
+            "bond_23",
+            "activate_23",
+            "bond_34",
+            "activate_34",
+            "bond_45",
+            "activate_45"
+          ],
+          "schedule_kind": "path_chain",
+          "schedule_optimal": true
+        },
+        {
+          "achieved_active_edge_count": 6,
+          "achieved_active_edges": [
+            "01",
+            "12",
+            "23",
+            "34",
+            "45",
+            "56"
+          ],
+          "achieved_active_nodes": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "achieved_connected": true,
+          "achieved_goal": true,
+          "all_events_enabled": true,
+          "event_count": 12,
+          "exact_bfs_checked": false,
+          "exact_bfs_matches_lower_bound": null,
+          "exact_bfs_min_events": null,
+          "exact_bfs_states_explored": null,
+          "exact_bfs_witness": null,
+          "expected_min_events": 12,
+          "lower_bound_events": 12,
+          "lower_bound_new_edge_sites": 6,
+          "lower_bound_new_node_sites": 6,
+          "n": 7,
+          "new_active_edge_sites_in_final": 6,
+          "new_active_node_sites_in_final": 6,
+          "schedule": [
+            "bond_01",
+            "activate_01",
+            "bond_12",
+            "activate_12",
+            "bond_23",
+            "activate_23",
+            "bond_34",
+            "activate_34",
+            "bond_45",
+            "activate_45",
+            "bond_56",
+            "activate_56"
+          ],
+          "schedule_kind": "path_chain",
+          "schedule_optimal": true
+        }
+      ],
+      "study": "adaptive_topology_scale_path_chains"
+    },
+    "scope": "Finite deterministic binary node-activity + edge-register local-event world with declared i<j bond orientation; exact BFS for n=4 and n=5, explicit path-chain schedules and one-site-write lower bound for n=4..7; no physical/quantum/gravity claim.",
+    "site_layout": {
+      "edge_register_sites": {
+        "01": 4,
+        "02": 5,
+        "03": 6,
+        "12": 7,
+        "13": 8,
+        "23": 9
+      },
+      "node_sites": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "state_space_bits": 10,
+      "state_space_size": 1024,
+      "total_sites": 10
+    },
+    "study": "adaptive_topology_register_autonomous_network"
+  },
   "cross_family": {
+    "condensation_cost_model_boundary": {
+      "all_graphs_nonempty_profiles_extra_one_event": true,
+      "all_graphs_projected_transition_relation_equals_generational_no_catalyze": true,
+      "claim": "Condensation is a relabeled/delayed projection of the non-catalyze generational rule core, not independent evidence of a broadly different organizational mechanism: DOUBLE projects to vacant, catalyst to scaffold and role to role; after hiding projected-unchanged transitions the projected condensation transition relation equals the generational relation with catalyze disabled on all four graphs; every non-empty organization count profile costs exactly one additional event (and the goal costs 6 vs 5).",
+      "classification": "cost_model_boundary_delayed_projection",
+      "evidence_note": "The full generational family additionally has catalyze transitions (extra transition counts 623/756/709/733 on path/cycle/star/grid2x3) that condensation cannot reproduce; condensation's projected relation matches the non-catalyze generational core exactly. This supports the cost-model boundary classification rather than independent-mechanism evidence.",
+      "extra_cost_per_organized_projection": 1,
+      "goal_cost_comparison": {
+        "condensation_goal_min_events": 6,
+        "extra_events": 1,
+        "generational_count_only_goal_min_events": 5,
+        "note": "Condensation's goal predicate projects to the count-only generational predicate scaffold>=3, role>=2 (not the stronger alternating-chain goal of family A)."
+      },
+      "independent_organizational_mechanism": false,
+      "per_graph": {
+        "cycle": {
+          "all_nonempty_profiles_extra_one_event": true,
+          "condensation_reachable_states": 1221,
+          "generational_full_extra_catalyze_transitions": 756,
+          "generational_no_catalyze_reachable_states": 1217,
+          "generational_no_catalyze_transition_edges": 8866,
+          "generational_reachable_states": 1217,
+          "generational_transition_edges": 9622,
+          "goal_extra_cost_events": 1,
+          "hidden_projected_unchanged_condensation_transitions": 2296,
+          "hidden_unchanged_generational_no_catalyze_transitions": 2275,
+          "hidden_unchanged_generational_transitions": 2275,
+          "min_condensation_goal_events": 6,
+          "min_generational_count_only_goal_events": 5,
+          "organization_profile_extra_cost_values": [
+            1
+          ],
+          "organization_profile_rows": [
+            {
+              "condensation_min_events": 0,
+              "extra_events": 0,
+              "generational_min_events": 0,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 4,
+              "extra_events": 1,
+              "generational_min_events": 3,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 3,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 4,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 8,
+              "extra_events": 1,
+              "generational_min_events": 7,
+              "role_count": 5,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 9,
+              "extra_events": 1,
+              "generational_min_events": 8,
+              "role_count": 6,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 2,
+              "extra_events": 1,
+              "generational_min_events": 1,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 3,
+              "extra_events": 1,
+              "generational_min_events": 2,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 4,
+              "extra_events": 1,
+              "generational_min_events": 3,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 3,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 4,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 5,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 3,
+              "extra_events": 1,
+              "generational_min_events": 2,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 4,
+              "extra_events": 1,
+              "generational_min_events": 3,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 3,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 4,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 4,
+              "extra_events": 1,
+              "generational_min_events": 3,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 3
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 3
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 3
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 3,
+              "scaffold_or_catalyst_count": 3
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 4
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 4
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 4
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 5
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 5
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 6
+            }
+          ],
+          "organization_profiles_nonempty": 27,
+          "organization_profiles_total": 28,
+          "projected_condensation_reachable_states": 1217,
+          "projected_condensation_transition_edges": 8866,
+          "projected_states_equal_generational": true,
+          "projected_states_equal_generational_no_catalyze": true,
+          "projected_transition_relation_equals_generational_full": false,
+          "projected_transition_relation_equals_generational_no_catalyze": true
+        },
+        "grid2x3": {
+          "all_nonempty_profiles_extra_one_event": true,
+          "condensation_reachable_states": 1728,
+          "generational_full_extra_catalyze_transitions": 733,
+          "generational_no_catalyze_reachable_states": 1296,
+          "generational_no_catalyze_transition_edges": 9828,
+          "generational_reachable_states": 1296,
+          "generational_transition_edges": 10561,
+          "goal_extra_cost_events": 1,
+          "hidden_projected_unchanged_condensation_transitions": 3483,
+          "hidden_unchanged_generational_no_catalyze_transitions": 2376,
+          "hidden_unchanged_generational_transitions": 2376,
+          "min_condensation_goal_events": 6,
+          "min_generational_count_only_goal_events": 5,
+          "organization_profile_extra_cost_values": [
+            1
+          ],
+          "organization_profile_rows": [
+            {
+              "condensation_min_events": 0,
+              "extra_events": 0,
+              "generational_min_events": 0,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 4,
+              "extra_events": 1,
+              "generational_min_events": 3,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 3,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 4,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 8,
+              "extra_events": 1,
+              "generational_min_events": 7,
+              "role_count": 5,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 9,
+              "extra_events": 1,
+              "generational_min_events": 8,
+              "role_count": 6,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 2,
+              "extra_events": 1,
+              "generational_min_events": 1,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 3,
+              "extra_events": 1,
+              "generational_min_events": 2,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 4,
+              "extra_events": 1,
+              "generational_min_events": 3,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 3,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 4,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 5,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 3,
+              "extra_events": 1,
+              "generational_min_events": 2,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 4,
+              "extra_events": 1,
+              "generational_min_events": 3,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 3,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 4,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 4,
+              "extra_events": 1,
+              "generational_min_events": 3,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 3
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 3
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 3
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 3,
+              "scaffold_or_catalyst_count": 3
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 4
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 4
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 4
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 5
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 5
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 6
+            }
+          ],
+          "organization_profiles_nonempty": 27,
+          "organization_profiles_total": 28,
+          "projected_condensation_reachable_states": 1296,
+          "projected_condensation_transition_edges": 9828,
+          "projected_states_equal_generational": true,
+          "projected_states_equal_generational_no_catalyze": true,
+          "projected_transition_relation_equals_generational_full": false,
+          "projected_transition_relation_equals_generational_no_catalyze": true
+        },
+        "path": {
+          "all_nonempty_profiles_extra_one_event": true,
+          "condensation_reachable_states": 987,
+          "generational_full_extra_catalyze_transitions": 623,
+          "generational_no_catalyze_reachable_states": 983,
+          "generational_no_catalyze_transition_edges": 6661,
+          "generational_reachable_states": 983,
+          "generational_transition_edges": 7284,
+          "goal_extra_cost_events": 1,
+          "hidden_projected_unchanged_condensation_transitions": 1924,
+          "hidden_unchanged_generational_no_catalyze_transitions": 1903,
+          "hidden_unchanged_generational_transitions": 1903,
+          "min_condensation_goal_events": 6,
+          "min_generational_count_only_goal_events": 5,
+          "organization_profile_extra_cost_values": [
+            1
+          ],
+          "organization_profile_rows": [
+            {
+              "condensation_min_events": 0,
+              "extra_events": 0,
+              "generational_min_events": 0,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 4,
+              "extra_events": 1,
+              "generational_min_events": 3,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 3,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 4,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 8,
+              "extra_events": 1,
+              "generational_min_events": 7,
+              "role_count": 5,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 9,
+              "extra_events": 1,
+              "generational_min_events": 8,
+              "role_count": 6,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 2,
+              "extra_events": 1,
+              "generational_min_events": 1,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 3,
+              "extra_events": 1,
+              "generational_min_events": 2,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 4,
+              "extra_events": 1,
+              "generational_min_events": 3,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 3,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 4,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 5,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 3,
+              "extra_events": 1,
+              "generational_min_events": 2,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 4,
+              "extra_events": 1,
+              "generational_min_events": 3,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 3,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 4,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 4,
+              "extra_events": 1,
+              "generational_min_events": 3,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 3
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 3
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 3
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 3,
+              "scaffold_or_catalyst_count": 3
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 4
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 4
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 4
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 5
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 5
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 6
+            }
+          ],
+          "organization_profiles_nonempty": 27,
+          "organization_profiles_total": 28,
+          "projected_condensation_reachable_states": 983,
+          "projected_condensation_transition_edges": 6661,
+          "projected_states_equal_generational": true,
+          "projected_states_equal_generational_no_catalyze": true,
+          "projected_transition_relation_equals_generational_full": false,
+          "projected_transition_relation_equals_generational_no_catalyze": true
+        },
+        "star": {
+          "all_nonempty_profiles_extra_one_event": true,
+          "condensation_reachable_states": 1404,
+          "generational_full_extra_catalyze_transitions": 709,
+          "generational_no_catalyze_reachable_states": 1296,
+          "generational_no_catalyze_transition_edges": 8788,
+          "generational_reachable_states": 1296,
+          "generational_transition_edges": 9497,
+          "goal_extra_cost_events": 1,
+          "hidden_projected_unchanged_condensation_transitions": 2727,
+          "hidden_unchanged_generational_no_catalyze_transitions": 2376,
+          "hidden_unchanged_generational_transitions": 2376,
+          "min_condensation_goal_events": 6,
+          "min_generational_count_only_goal_events": 5,
+          "organization_profile_extra_cost_values": [
+            1
+          ],
+          "organization_profile_rows": [
+            {
+              "condensation_min_events": 0,
+              "extra_events": 0,
+              "generational_min_events": 0,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 4,
+              "extra_events": 1,
+              "generational_min_events": 3,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 3,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 4,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 8,
+              "extra_events": 1,
+              "generational_min_events": 7,
+              "role_count": 5,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 9,
+              "extra_events": 1,
+              "generational_min_events": 8,
+              "role_count": 6,
+              "scaffold_or_catalyst_count": 0
+            },
+            {
+              "condensation_min_events": 2,
+              "extra_events": 1,
+              "generational_min_events": 1,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 3,
+              "extra_events": 1,
+              "generational_min_events": 2,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 4,
+              "extra_events": 1,
+              "generational_min_events": 3,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 3,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 4,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 5,
+              "scaffold_or_catalyst_count": 1
+            },
+            {
+              "condensation_min_events": 3,
+              "extra_events": 1,
+              "generational_min_events": 2,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 4,
+              "extra_events": 1,
+              "generational_min_events": 3,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 3,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 4,
+              "scaffold_or_catalyst_count": 2
+            },
+            {
+              "condensation_min_events": 4,
+              "extra_events": 1,
+              "generational_min_events": 3,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 3
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 3
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 3
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 3,
+              "scaffold_or_catalyst_count": 3
+            },
+            {
+              "condensation_min_events": 5,
+              "extra_events": 1,
+              "generational_min_events": 4,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 4
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 4
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 2,
+              "scaffold_or_catalyst_count": 4
+            },
+            {
+              "condensation_min_events": 6,
+              "extra_events": 1,
+              "generational_min_events": 5,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 5
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 1,
+              "scaffold_or_catalyst_count": 5
+            },
+            {
+              "condensation_min_events": 7,
+              "extra_events": 1,
+              "generational_min_events": 6,
+              "role_count": 0,
+              "scaffold_or_catalyst_count": 6
+            }
+          ],
+          "organization_profiles_nonempty": 27,
+          "organization_profiles_total": 28,
+          "projected_condensation_reachable_states": 1296,
+          "projected_condensation_transition_edges": 8788,
+          "projected_states_equal_generational": true,
+          "projected_states_equal_generational_no_catalyze": true,
+          "projected_transition_relation_equals_generational_full": false,
+          "projected_transition_relation_equals_generational_no_catalyze": true
+        }
+      },
+      "projection_map": {
+        "CAT": {
+          "condensation_value": 3,
+          "generational_value": 2,
+          "label": "projected_to_scaffold"
+        },
+        "DOUBLE": {
+          "condensation_value": 2,
+          "generational_value": 0,
+          "label": "projected_to_vacant"
+        },
+        "RAW": {
+          "condensation_value": 1,
+          "generational_value": 1,
+          "label": "raw"
+        },
+        "ROLE": {
+          "condensation_value": 4,
+          "generational_value": 3,
+          "label": "projected_to_role"
+        },
+        "VAC": {
+          "condensation_value": 0,
+          "generational_value": 0,
+          "label": "vacant"
+        },
+        "numeric_mapping": {
+          "0": 0,
+          "1": 1,
+          "2": 0,
+          "3": 2,
+          "4": 3
+        }
+      }
+    },
+    "counterexamples": [
+      {
+        "evidence": "DOUBLE->vacant, catalyst->scaffold, role->role projection makes projected reachable states equal on all four graphs and projected transition edges equal the generational no-catalyze relation (6661/8866/8788/9828 edges path/cycle/star/grid2x3); full generational has extra catalyze transitions (623/756/709/733); all 27 non-empty organization count profiles cost exactly +1 condensation event and goal min is 6 vs 5.",
+        "lesson": "Condensation is a cost-model boundary/delayed projection of the non-catalyze generational rule core, not independent evidence of a distinct organizational mechanism.",
+        "name": "condensation_delayed_projection_not_independent_mechanism"
+      },
+      {
+        "evidence": "Condensation path6 all-reachable goal damage recovery: 560 cases, 387 cost 1, 53 cost >1, max 3, example goal [3,4,3,3,4,0] disrupt_0 needs 3 events (disrupt_1,grow_catalyst_1,organize_0); selected optimal-witness final state recovers all active sites in 1 event.",
+        "lesson": "Single-site recovery in 1 event is qualified to the selected witness final state; all reachable goal states have a nontrivial >1-event recovery boundary.",
+        "name": "recovery_selected_witness_does_not_generalize"
+      },
+      {
+        "evidence": "n=4 allow_bond=False: goal unreachable, min_events None, states explored 2; no edge register can turn on.",
+        "lesson": "Autonomous edge formation is necessary for connectivity and node activation under this rule family.",
+        "name": "adaptive_topology_bond_disabled_unreachable"
+      },
+      {
+        "evidence": "n=4 allow_activate=False: goal unreachable, min_events None, states explored 16; node 0 bonds edges but no other node becomes active.",
+        "lesson": "Edge formation alone is insufficient; propagation along formed edges is required.",
+        "name": "adaptive_topology_activate_disabled_unreachable"
+      },
+      {
+        "evidence": "Reachable word bond_01,activate_01,bond_12,bond_02,activate_02,bond_03,activate_03,disrupt_edge_03 gives all nodes active and 3 active edges (>=n-1) but triangle {01,02,12} isolates node 3: connected=False, goal=False.",
+        "lesson": "The goal's spanning connectivity clause is load-bearing; edge count alone is insufficient.",
+        "name": "adaptive_topology_edge_count_not_connectivity"
+      },
+      {
+        "evidence": "n=4 initial only node 3 active: i<j bond rule has no enabled bond event (no higher-index inactive target), goal unreachable, states explored 2.",
+        "lesson": "The declared lower-index-to-higher-index bond orientation is a scope boundary of this rule family; initial node 0 is required for the scale schedules.",
+        "name": "adaptive_topology_oriented_bond_rule_boundary"
+      }
+    ],
     "equal_cost_control": {
       "family_A_role_catalyzed_generations": {
         "lesson": "Equal-cost intervention control (idle vacant site 5): retained prefix ['nucleate_1', 'disrupt_5'] (cost 2) leaves the formed structure (idle_disrupt_noop=True) with post-prefix remaining goal min 4 and total min 6; removed prefix ['nucleate_1', 'disrupt_1'] (cost 2) returns to the initial state (post_equals_initial=True) with post-prefix remaining goal min 5 and total min 7. At matched equal-prefix budget 6, retained goal success=True and removed goal success=False. No-op initial control prefix ['disrupt_5', 'disrupt_5'] (cost 2) leaves initial (post_equals_initial=True) and has total min 7 (equals removed total=True). The removed-vs-retained difference is thus attributable to the causal intervention on the formed structure, not to prefix cost or event type.",
@@ -442,13 +2734,170 @@
         ],
         "retained_total_min": 7
       },
+      "family_C_adaptive_topology_network": {
+        "lesson": "Equal-cost intervention control (idle off edge register 23 at site 9, initial off=True): retained prefix ['bond_01', 'disrupt_edge_23'] (cost 2) leaves the formed edge (idle_disrupt_noop=True) with post-prefix remaining goal min 5 and total min 7; removed prefix ['bond_01', 'disrupt_edge_01'] (cost 2) returns to the initial state (post_equals_initial=True) with post-prefix remaining goal min 6 and total min 8. At matched equal-prefix budget 7, retained goal success=True and removed goal success=False. No-op initial control prefix ['disrupt_edge_23', 'disrupt_edge_23'] (cost 2) leaves initial (post_equals_initial=True) and has total min 8 (equals removed total=True). The removed-vs-retained difference is attributable to the causal intervention on the autonomously formed edge register, not to prefix cost or event type.",
+        "matched_equal_prefix_budget": 7,
+        "noop_equals_removed_total": true,
+        "noop_prefix": [
+          "disrupt_edge_23",
+          "disrupt_edge_23"
+        ],
+        "noop_total_min": 8,
+        "note": "Single n=4 adaptive topology-register world with idle off edge register 23 at site 9: retained prefix [bond_01, disrupt_edge_23] leaves active edge e01 (active_edges=['01'], active_nodes=[0]); removed prefix [bond_01, disrupt_edge_01] returns to initial; matched budget 7 separates them; no-op initial control has total 8 equal to removed total.",
+        "per_graph": {
+          "n4": {
+            "equal_prefix_cost": true,
+            "idle_site": 9,
+            "lesson": "Equal-cost intervention control (idle off edge register 23 at site 9, initial off=True): retained prefix ['bond_01', 'disrupt_edge_23'] (cost 2) leaves the formed edge (idle_disrupt_noop=True) with post-prefix remaining goal min 5 and total min 7; removed prefix ['bond_01', 'disrupt_edge_01'] (cost 2) returns to the initial state (post_equals_initial=True) with post-prefix remaining goal min 6 and total min 8. At matched equal-prefix budget 7, retained goal success=True and removed goal success=False. No-op initial control prefix ['disrupt_edge_23', 'disrupt_edge_23'] (cost 2) leaves initial (post_equals_initial=True) and has total min 8 (equals removed total=True). The removed-vs-retained difference is attributable to the causal intervention on the autonomously formed edge register, not to prefix cost or event type.",
+            "matched_equal_prefix_budget": 7,
+            "noop_equals_removed_total": true,
+            "noop_post_equals_initial": true,
+            "noop_prefix": [
+              "disrupt_edge_23",
+              "disrupt_edge_23"
+            ],
+            "noop_total_min": 8,
+            "prefix_cost": 2,
+            "removed_goal_success_at_matched_budget": false,
+            "removed_post_equals_initial": true,
+            "removed_post_goal_min": 6,
+            "removed_post_state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "removed_prefix": [
+              "bond_01",
+              "disrupt_edge_01"
+            ],
+            "removed_total_min": 8,
+            "retained_goal_success_at_matched_budget": true,
+            "retained_idle_disrupt_noop": true,
+            "retained_post_goal_min": 5,
+            "retained_post_state": [
+              1,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "retained_prefix": [
+              "bond_01",
+              "disrupt_edge_23"
+            ],
+            "retained_total_min": 7
+          }
+        },
+        "prefix_cost": 2,
+        "removed_goal_success_at_matched_budget": false,
+        "removed_post_goal_min": 6,
+        "removed_prefix": [
+          "bond_01",
+          "disrupt_edge_01"
+        ],
+        "removed_total_min": 8,
+        "retained_goal_success_at_matched_budget": true,
+        "retained_post_goal_min": 5,
+        "retained_prefix": [
+          "bond_01",
+          "disrupt_edge_23"
+        ],
+        "retained_total_min": 7
+      },
       "idle_site": 5,
-      "lesson": "Equal-cost intervention controls hold prefix cost fixed and compare retaining the formed structure (idle disrupt on vacant site 5) with removing it (disrupt the seed) and with a no-op initial control. Generational path/cycle/grid: retained post remaining 4 vs removed 5; retained total 6 vs removed 7; at matched equal-prefix budget 6 retained success=True and removed success=False; no-op total 7 equals removed total. Condensation all four graphs: retained post remaining 4 vs removed 6; retained total 7 vs removed 9; at matched equal-prefix budget 7 retained success=True and removed success=False; no-op total 9 equals removed total. The difference is attributable to the causal intervention on the formed structure, not to prefix cost or event type."
+      "lesson": "Equal-cost intervention controls hold prefix cost fixed and compare retaining the formed structure (idle disrupt on a vacant/off site) with removing it and with a no-op initial control. Generational path/cycle/grid: retained post remaining 4 vs removed 5; retained total 6 vs removed 7; matched budget 6 retained success=True removed success=False; no-op total 7 equals removed total. Condensation all four graphs: retained post remaining 4 vs removed 6; retained total 7 vs removed 9; matched budget 7 retained success=True removed success=False; no-op total 9 equals removed total. Adaptive topology n=4: retained post remaining 5 vs removed 6; retained total 7 vs removed 8; matched budget 7 retained success=True removed success=False; no-op total 8 equals removed total. Each difference is attributable to the causal intervention on the formed structure, not to prefix cost or event type."
     },
     "family_A_role_catalyzed_generations": {
+      "all_reachable_goal_damage_recovery_by_graph": {
+        "cycle": {
+          "active_structure_values": [
+            2,
+            3
+          ],
+          "all_recover_in_1": true,
+          "cost1_cases": 204,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [],
+          "full_state_space_goal_states": 56,
+          "lesson": "All-reachable boundary: 240 goal-site damage cases across 44 reachable goal states all recover in 1 event (max repair cost 1); this is an exact exhaustive statement for this finite graph and goal predicate, not a selected-witness extrapolation.",
+          "max_repair_cost": 1,
+          "more_than_1_cases": 0,
+          "reachable_goal_states": 44,
+          "reachable_states_from_initial": 1217,
+          "total_cases": 240,
+          "unrecoverable_cases": 0
+        },
+        "grid2x3": {
+          "active_structure_values": [
+            2,
+            3
+          ],
+          "all_recover_in_1": true,
+          "cost1_cases": 250,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [],
+          "full_state_space_goal_states": 68,
+          "lesson": "All-reachable boundary: 294 goal-site damage cases across 54 reachable goal states all recover in 1 event (max repair cost 1); this is an exact exhaustive statement for this finite graph and goal predicate, not a selected-witness extrapolation.",
+          "max_repair_cost": 1,
+          "more_than_1_cases": 0,
+          "reachable_goal_states": 54,
+          "reachable_states_from_initial": 1296,
+          "total_cases": 294,
+          "unrecoverable_cases": 0
+        },
+        "path": {
+          "active_structure_values": [
+            2,
+            3
+          ],
+          "all_recover_in_1": true,
+          "cost1_cases": 117,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [],
+          "full_state_space_goal_states": 32,
+          "lesson": "All-reachable boundary: 137 goal-site damage cases across 25 reachable goal states all recover in 1 event (max repair cost 1); this is an exact exhaustive statement for this finite graph and goal predicate, not a selected-witness extrapolation.",
+          "max_repair_cost": 1,
+          "more_than_1_cases": 0,
+          "reachable_goal_states": 25,
+          "reachable_states_from_initial": 983,
+          "total_cases": 137,
+          "unrecoverable_cases": 0
+        },
+        "star": {
+          "active_structure_values": [
+            2,
+            3
+          ],
+          "all_recover_in_1": null,
+          "cost1_cases": 0,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [],
+          "full_state_space_goal_states": 0,
+          "lesson": "No reachable goal states exist for this graph/predicate, so no all-reachable goal-site damage cases apply; the boundary is vacuous and must not be reported as evidence that every goal state recovers in 1.",
+          "max_repair_cost": null,
+          "more_than_1_cases": 0,
+          "reachable_goal_states": 0,
+          "reachable_states_from_initial": 1296,
+          "total_cases": 0,
+          "unrecoverable_cases": 0
+        }
+      },
       "first_role_intact": 2,
       "first_role_removed_total": 4,
       "goal": "scaffold>=3, role>=2, simple alternating SCAFFOLD-ROLE-SCAFFOLD-ROLE chain length4",
+      "mechanism_classification": "independent_role_catalyzed_generational_scaffold_mechanism",
       "path_intact_min_events": 5,
       "path_prevented_reachable": false,
       "path_removed_total_min": 7,
@@ -457,50 +2906,761 @@
       "scale_all_optimal": true,
       "scale_checks": 24,
       "scale_formula": "Role-catalyzed alternating generations of even length L>=4 under goal scaffold>=3, role>=2 require minimum local events max(L,5) and capacity n>=max(L,5) on path/cycle: each of the L chain sites must be written at least once (>=L events), and the goal counts require >=3 scaffold + >=2 role = 5 distinct structure sites (>=5 events), so >=max(L,5). Explicit local schedules achieve max(L,5): for L=4 the chain has only 2 scaffolds so a third scaffold site is added (5 events, n>=5, witness nucleate_1,role_2,catalyze_3,role_4,grow_0); for even L>=6 the chain itself supplies L/2>=3 scaffolds and L/2>=2 roles, so L events on n=L (L=6 n=6: nucleate_1,role_0,role_2,catalyze_3,role_4,catalyze_5; L=8 n=8: nucleate_1,role_0,role_2,catalyze_3,role_4,catalyze_5,role_6,catalyze_7).",
+      "selected_witness_final_state_recovery": {
+        "qualified_note": "This refers ONLY to the selected optimal-witness final goal state; it is not an all-goal-state claim.",
+        "witness_all_single_site_recoverable": true,
+        "witness_max_repair_cost": 1
+      },
       "star_alternating_goal_reachable": false,
       "star_count_only_min": 5
     },
     "family_B_resource_condensation": {
+      "all_reachable_goal_damage_recovery_by_graph": {
+        "cycle": {
+          "active_structure_values": [
+            3,
+            4
+          ],
+          "all_recover_in_1": false,
+          "cost1_cases": 456,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [
+            {
+              "damaged_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "disrupted_site": 0,
+              "goal_state": [
+                3,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                0,
+                0,
+                4,
+                3,
+                3,
+                4
+              ],
+              "disrupted_site": 1,
+              "goal_state": [
+                0,
+                3,
+                4,
+                3,
+                3,
+                4
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_2",
+                "grow_catalyst_2",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "disrupted_site": 5,
+              "goal_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                1,
+                0,
+                4,
+                3,
+                3,
+                4
+              ],
+              "disrupted_site": 1,
+              "goal_state": [
+                1,
+                3,
+                4,
+                3,
+                3,
+                4
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_2",
+                "grow_catalyst_2",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                1,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "disrupted_site": 5,
+              "goal_state": [
+                1,
+                4,
+                3,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            }
+          ],
+          "full_state_space_goal_states": 215,
+          "lesson": "All-reachable boundary: 610 goal-site damage cases across 115 reachable goal states; 456 recover in 1 event, 34 require more than 1 event, max repair cost 3. Selected-witness recovery in 1 event does NOT generalize to all reachable goal states.",
+          "max_repair_cost": 3,
+          "more_than_1_cases": 34,
+          "reachable_goal_states": 115,
+          "reachable_states_from_initial": 1221,
+          "total_cases": 610,
+          "unrecoverable_cases": 0
+        },
+        "grid2x3": {
+          "active_structure_values": [
+            3,
+            4
+          ],
+          "all_recover_in_1": false,
+          "cost1_cases": 520,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [
+            {
+              "damaged_state": [
+                0,
+                4,
+                3,
+                0,
+                4,
+                3
+              ],
+              "disrupted_site": 3,
+              "goal_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                1,
+                4,
+                3,
+                0,
+                4,
+                3
+              ],
+              "disrupted_site": 3,
+              "goal_state": [
+                1,
+                4,
+                3,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                3,
+                3,
+                4,
+                4,
+                4,
+                0
+              ],
+              "disrupted_site": 5,
+              "goal_state": [
+                3,
+                3,
+                4,
+                4,
+                4,
+                3
+              ],
+              "min_repair_events": 2,
+              "repair_witness": [
+                "disrupt_2",
+                "grow_catalyst_2"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                3,
+                4,
+                0,
+                3,
+                4,
+                0
+              ],
+              "disrupted_site": 5,
+              "goal_state": [
+                3,
+                4,
+                0,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_2"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                3,
+                4,
+                1,
+                3,
+                4,
+                0
+              ],
+              "disrupted_site": 5,
+              "goal_state": [
+                3,
+                4,
+                1,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_2"
+              ],
+              "repair_witness_reaches_goal": true
+            }
+          ],
+          "full_state_space_goal_states": 215,
+          "lesson": "All-reachable boundary: 660 goal-site damage cases across 125 reachable goal states; 520 recover in 1 event, 20 require more than 1 event, max repair cost 3. Selected-witness recovery in 1 event does NOT generalize to all reachable goal states.",
+          "max_repair_cost": 3,
+          "more_than_1_cases": 20,
+          "reachable_goal_states": 125,
+          "reachable_states_from_initial": 1728,
+          "total_cases": 660,
+          "unrecoverable_cases": 0
+        },
+        "path": {
+          "active_structure_values": [
+            3,
+            4
+          ],
+          "all_recover_in_1": false,
+          "cost1_cases": 387,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [
+            {
+              "damaged_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "disrupted_site": 0,
+              "goal_state": [
+                3,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                0,
+                0,
+                4,
+                3,
+                3,
+                4
+              ],
+              "disrupted_site": 1,
+              "goal_state": [
+                0,
+                3,
+                4,
+                3,
+                3,
+                4
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_2",
+                "grow_catalyst_2",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                0,
+                0,
+                4,
+                3,
+                4,
+                3
+              ],
+              "disrupted_site": 1,
+              "goal_state": [
+                0,
+                3,
+                4,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_2",
+                "grow_catalyst_2",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                0,
+                0,
+                4,
+                4,
+                3,
+                3
+              ],
+              "disrupted_site": 1,
+              "goal_state": [
+                0,
+                3,
+                4,
+                4,
+                3,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_3",
+                "grow_catalyst_3",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "disrupted_site": 5,
+              "goal_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            }
+          ],
+          "full_state_space_goal_states": 215,
+          "lesson": "All-reachable boundary: 560 goal-site damage cases across 105 reachable goal states; 387 recover in 1 event, 53 require more than 1 event, max repair cost 3. Selected-witness recovery in 1 event does NOT generalize to all reachable goal states.",
+          "max_repair_cost": 3,
+          "more_than_1_cases": 53,
+          "reachable_goal_states": 105,
+          "reachable_states_from_initial": 987,
+          "total_cases": 560,
+          "unrecoverable_cases": 0
+        },
+        "star": {
+          "active_structure_values": [
+            3,
+            4
+          ],
+          "all_recover_in_1": false,
+          "cost1_cases": 376,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [
+            {
+              "damaged_state": [
+                4,
+                0,
+                0,
+                3,
+                3,
+                4
+              ],
+              "disrupted_site": 2,
+              "goal_state": [
+                4,
+                0,
+                3,
+                3,
+                3,
+                4
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_0",
+                "grow_catalyst_0",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                4,
+                0,
+                3,
+                0,
+                3,
+                4
+              ],
+              "disrupted_site": 3,
+              "goal_state": [
+                4,
+                0,
+                3,
+                3,
+                3,
+                4
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_0",
+                "grow_catalyst_0",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                4,
+                0,
+                3,
+                3,
+                0,
+                4
+              ],
+              "disrupted_site": 4,
+              "goal_state": [
+                4,
+                0,
+                3,
+                3,
+                3,
+                4
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_0",
+                "grow_catalyst_0",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                4,
+                0,
+                0,
+                3,
+                4,
+                3
+              ],
+              "disrupted_site": 2,
+              "goal_state": [
+                4,
+                0,
+                3,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_0",
+                "grow_catalyst_0",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                4,
+                0,
+                3,
+                0,
+                4,
+                3
+              ],
+              "disrupted_site": 3,
+              "goal_state": [
+                4,
+                0,
+                3,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_0",
+                "grow_catalyst_0",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            }
+          ],
+          "full_state_space_goal_states": 215,
+          "lesson": "All-reachable boundary: 610 goal-site damage cases across 115 reachable goal states; 376 recover in 1 event, 114 require more than 1 event, max repair cost 3. Selected-witness recovery in 1 event does NOT generalize to all reachable goal states.",
+          "max_repair_cost": 3,
+          "more_than_1_cases": 114,
+          "reachable_goal_states": 115,
+          "reachable_states_from_initial": 1404,
+          "total_cases": 610,
+          "unrecoverable_cases": 0
+        }
+      },
       "all_topologies_intact_cost6": true,
       "all_topologies_prevented_unreachable": true,
       "all_topologies_removed_total9": true,
       "first_catalyst_intact": 2,
       "first_role_intact": 3,
       "first_role_removed_total": 6,
+      "independent_organizational_mechanism": false,
+      "mechanism_classification": "cost_model_boundary_delayed_projection",
       "path_intact_min_events": 6,
       "path_prevented_reachable": false,
       "path_removed_total_min": 9,
       "rule_family": "gather 0 -> 2 if >=2 raw neighbors; condense 2 -> 3 if >=2 raw neighbors; grow_catalyst 0/1/2 -> 3 if adjacent catalyst; organize 0/1/2 -> 4 if adjacent catalyst or role (raw 1 permitted); disrupt -> 0; one-site local writes only.",
       "scale_all_optimal": true,
       "scale_checks": 189,
-      "scale_formula": "For condensation rule family, reaching k catalyst sites and r role sites from initial raw pair requires at least k+r+1 events (first catalyst needs gather write plus condense write =2 on one site; each other final catalyst/role site at least one write), and explicit local schedules achieve k+r+1 when k>=1 and capacity holds."
+      "scale_formula": "For condensation rule family, reaching k catalyst sites and r role sites from initial raw pair requires at least k+r+1 events (first catalyst needs gather write plus condense write =2 on one site; each other final catalyst/role site at least one write), and explicit local schedules achieve k+r+1 when k>=1 and capacity holds.",
+      "selected_witness_final_state_recovery": {
+        "qualified_note": "This refers ONLY to the selected optimal-witness final goal state; all-reachable goal damage recovery has >1-event cases.",
+        "witness_all_single_site_recoverable": true,
+        "witness_max_repair_cost": 1
+      }
     },
-    "scope": "Finite deterministic exact local-event systems; no physical/quantum/gravity claim; broad stochastic/infinite/general shared-fabric laws remain future work.",
+    "family_C_adaptive_topology_network": {
+      "activate_disabled_goal_reachable": false,
+      "bond_disabled_goal_reachable": false,
+      "distinctness_evidence": "Edge registers are topology-register sites altering causal accessibility, not site-colour states: activate_{ij} reads node i and edge e_{ij} and writes node j, so no colour update on nodes alone reproduces activation enablement. Before any bond event no activate event is enabled and at most node 0 is active; each persistent bond enables activation of a previously inactive node; disabling bond or activate makes the goal unreachable. This is structurally distinct from scaffold/catalyst/role site-colour baselines.",
+      "each_new_persistent_edge_enables_activation": true,
+      "exact_n4_bfs_matches": true,
+      "exact_n4_bfs_min_events": 6,
+      "goal": "all n nodes active and active edge graph (undirected connectivity over active edge registers) has >= n-1 active edges and is connected spanning all n nodes",
+      "independent_organizational_mechanism": true,
+      "isomorphic_to_site_color_baselines": false,
+      "mechanism_classification": "distinct_autonomous_topology_register_mechanism",
+      "n": 4,
+      "n4_equal_cost_matched_budget": 7,
+      "n4_equal_cost_removed_post_equals_initial": true,
+      "n4_equal_cost_removed_post_goal_min": 6,
+      "n4_equal_cost_removed_total_min": 8,
+      "n4_equal_cost_retained_post_active_edges": [
+        "01"
+      ],
+      "n4_equal_cost_retained_post_active_nodes": [
+        0
+      ],
+      "n4_equal_cost_retained_post_goal_min": 5,
+      "n4_equal_cost_retained_total_min": 7,
+      "n4_intact_min_events": 6,
+      "n4_intact_witness": [
+        "bond_01",
+        "activate_01",
+        "bond_12",
+        "activate_12",
+        "bond_23",
+        "activate_23"
+      ],
+      "n4_matched_budget_removed_success": false,
+      "n4_matched_budget_retained_success": true,
+      "n4_noop_equals_removed_total": true,
+      "n4_noop_total_min": 8,
+      "n4_path_witness": [
+        "bond_01",
+        "activate_01",
+        "bond_12",
+        "activate_12",
+        "bond_23",
+        "activate_23"
+      ],
+      "n4_path_witness_cost": 6,
+      "n4_prevented_reachable": false,
+      "n4_removed_post_equals_initial": true,
+      "n4_removed_total_min": 8,
+      "no_activation_before_edge_formation": true,
+      "rule_family": "Binary node-activity sites 0..n-1 and binary edge-register sites for pairs i<j (initial all off; no supplied active topology). bond_{ij} reads node i,node j,edge e_ij: if node i active, node j inactive and e_ij off -> e_ij=on; activate_{ij} reads node i,edge e_ij: if node i active and e_ij on -> node j active; disrupt_edge_{ij} -> 0; disrupt_node_i -> 0. Uniform one-site local writes only.",
+      "scale_all_optimal": true,
+      "scale_checks": 4,
+      "scale_formula": "2*(n-1)",
+      "scale_n_values": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "scale_principle": "For the adaptive topology-register world on n nodes with only node 0 initially active, every goal state needs at least n-1 distinct new node-activity sites active (each written by a distinct activate event) and at least n-1 distinct active edge-register sites (each written by a distinct bond event, since all edge registers start off and only bond writes 1); on a one-site-write local-event world these are 2(n-1) distinct new active sites, so at least 2(n-1) events are required. Path-chain schedules bond_0{1},activate_01,... achieve exactly 2(n-1) events for n=4,5,6,7, verified exact BFS for n=4 and n=5 and explicit schedules for all four scales.",
+      "site_layout": {
+        "edge_register_sites": {
+          "01": 4,
+          "02": 5,
+          "03": 6,
+          "12": 7,
+          "13": 8,
+          "23": 9
+        },
+        "node_sites": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "state_space_bits": 10,
+        "state_space_size": 1024,
+        "total_sites": 10
+      },
+      "state_space_size_n4": 1024
+    },
+    "scope": "Finite deterministic exact local-event systems; no physical/quantum/gravity claim; family B condensation is a cost-model delayed projection boundary, not independent mechanism evidence; broad stochastic/infinite/general shared-fabric laws remain future work.",
     "shared_principles": [
-      "Autonomous onset: no scaffold/catalyst/role is supplied or installed; local raw interactions alone nucleate persistent structure.",
-      "Cumulative organization: intact histories write increasingly many distinct persistent structure sites (generational alternating chain / condensation catalysts+roles), not a static or noisy scalar.",
-      "Matched intact/prevented/removed on path/cycle/grid2x3 in both families (and on star in condensation): intact reaches goal at minimum budget, prevented single-raw world is unreachable at any budget, removed world returns to initial after local disruption and requires extra total budget; matched-budget removal fails. Equal-cost intervention control (idle vacant site 5, equal prefix cost): generational retained post remaining 4 vs removed 5 (retained total 6 vs removed 7; matched budget 6 retained succeeds, removed fails) and condensation retained post remaining 4 vs removed 6 (retained total 7 vs removed 9; matched budget 7 retained succeeds, removed fails); no-op initial control prefixes leave initial and have total 7 (generational) and 9 (condensation), equal to the removed totals, so the difference is attributable to the causal intervention on the formed structure rather than prefix cost/event type. Star exception in the generational family: the alternating length4 goal is unreachable because star6 has no 4-vertex simple path (star max simple path 3 vertices), not because roles cannot neighbor scaffolds; star_role_scaffold_adjacency_witness shows role0 adjacent to newly catalyzed scaffold3 with alternating chain length3 [1,0,3] and chain length4 None. Condensation pattern holds on all four fabrics including star.",
-      "Structure enables further organization: first role cost is lower intact than total after removal on all tested fabrics; prevented role unreachable in both families.",
-      "Single-site recovery: every goal scaffold/catalyst/role site recovers in 1 event via local neighbor rule on path/cycle/grid2x3 in generational and on all four fabrics including star in condensation; generational star has empty recovery because its alternating-chain goal is unreachable (no 4-vertex simple path).",
-      "Cross-topology boundary: condensation counts invariant across path/cycle/star/grid; generational alternating-chain goal blocked on star due to absence of a 4-vertex simple path (star max simple path 3 vertices) while count-only goal reachable in 5 events and a role still neighbors newly catalyzed scaffolds (chain length3 witness), showing topology path structure matters for length4 cumulative adjacency. Grid2x3 reaches the alternating goal in 5 events with catalyze disabled (intact_no_catalyze_grid, witness nucleate_1,grow_0,grow_3,role_2,role_4), so final adjacency does not establish causal generation by catalysis.",
-      "Scale/lower-bound: one-site-write local first-writer bound k structure sites >=k events; verified explicit schedules are tight for generational minimum events max(L,5) (24 path/cycle checks over even L in {4,6,8} and n>=max(L,5), with exact n=6 BFS checks matching 5 for L=4 and 6 for L=6) and for condensation k+r+1 (189 checks, exact n=6 BFS matches).",
+      "Distinct tested mechanisms: family A (role-catalyzed generational scaffold/role organization) and family C (adaptive topology-register autonomous edge formation) are treated as distinct organizational mechanisms. Family B (resource condensation) is explicitly classified as cost_model_boundary_delayed_projection, NOT an independent organizational mechanism: projecting DOUBLE->vacant and catalyst/role -> scaffold/role reproduces the non-catalyze generational reachable transition relation on all four graphs, and every non-empty organization count profile costs exactly one additional event.",
+      "Autonomous onset: no scaffold/catalyst/role or active edge/topology is supplied or installed; family A/B nucleate persistent structure from local raw interactions and family C forms edges autonomously from node activity via uniform local bond events.",
+      "Cumulative organization: intact family A histories write increasingly many distinct persistent structure sites (alternating chain), family C histories write increasingly many active node and edge-register sites (n=4: 1->2->...->7 active sites along the 6-event path witness), and family B retains its exact catalyst+role growth data as a delayed projection boundary rather than separate mechanism evidence.",
+      "Matched intact/prevented/removed: family A path/cycle/grid2x3 intact 5, prevented unreachable, removed total 7; family B path/cycle/star/grid2x3 intact 6, prevented unreachable, removed total 9 (kept as delayed-projection data); family C n=4 intact 6, prevented (no active node) unreachable, removed prefix [bond_01,disrupt_edge_01] returns to initial and total min 8. Equal-cost intervention controls (equal prefix cost): generational retained remaining 4/total 6 vs removed 5/total 7 (matched budget 6); condensation retained 4/total 7 vs removed 6/total 9 (matched budget 7); adaptive topology retained remaining 5/total 7 vs removed 6/total 8 (matched budget 7, retained succeeds, removed fails); no-op initial control totals equal the removed totals (7, 9, 8). Star exception in family A: alternating length4 goal unreachable (star6 has no 4-vertex simple path, max simple path 3 vertices), not because roles cannot neighbor scaffolds (star_role_scaffold_adjacency_witness: role0 neighbors newly catalyzed scaffold3, chain length3 [1,0,3], chain length4 None); condensation pattern holds on all four fabrics including star.",
+      "Structure enables further organization: family A first role cost is lower intact than total after removal on all tested fabrics and prevented role is unreachable; family B same data as delayed projection; family C causal accessibility is exact: no activate event is enabled and at most node 0 is active in any state reachable without a bond event, while each persistent bond event enables activation of a previously inactive node (bond_01->node1, bond_12->node2, bond_23->node3).",
+      "Recovery boundary (qualified): the selected optimal-witness final state recovers every active structure site in 1 event for family A path/cycle/grid2x3 and family B all four fabrics (star family A has no reachable alternating-chain goal). This selected-witness statement must NOT be generalized: all-reachable goal-state damage recovery shows family B path6 has 560 damage cases across 105 reachable goal states, of which 53 require >1 event (max 3; example goal state [3,4,3,3,4,0] with disrupt_0 needs 3 events: disrupt_1, grow_catalyst_1, organize_0). Family B cycle 610 cases/34 >1, star 610/114, grid2x3 660/20; family A all-reachable cases all recover in 1 (path 137, cycle 240, grid2x3 294; star 0 cases).",
+      "Cross-topology boundary: condensation counts invariant across path/cycle/star/grid as delayed projection data; generational alternating-chain goal blocked on star due to absence of a 4-vertex simple path (max 3 vertices) while count-only goal reachable in 5 events; grid2x3 reaches the alternating goal in 5 events with catalyze disabled (intact_no_catalyze_grid witness nucleate_1,grow_0,grow_3,role_2,role_4), so final adjacency does not establish causal generation by catalysis. Adaptive topology connectivity clause is load-bearing: a reachable state with all 4 nodes active and 3 active edges is not a goal when node 3 is isolated (triangle on 0,1,2 after disrupt_edge_03).",
+      "Scale/lower-bound: one-site-write local first-writer bound k new structure sites >= k events; verified explicit schedules are tight for generational minimum events max(L,5) (24 path/cycle checks over even L in {4,6,8} and n>=max(L,5), exact n=6 BFS 5 for L=4 and 6 for L=6), condensation k+r+1 (189 checks, exact n=6 BFS matches; exact data kept), and adaptive topology 2(n-1) for n=4,5,6,7 (4/4 schedules optimal, exact n=4 BFS over 1024 states min 6 and n=5 BFS min 8).",
       "Representation relabeling invariance verified in generational family.",
-      "Rule boundaries/counterexamples: thresholds, missing growth/organization, and disruption change costs/necessity in these stage-1 families; no unconditional scaffold necessity claimed. Path6 no_catalyze min is 7 vs base 5, while grid2x3 no_catalyze reaches the goal in 5 (final adjacency != causal generation). Condensation organize explicitly accepts old states 0/1/2 (vacant/raw/double; raw permitted; organize_allowed_old_states=[0,1,2]). The direct raw-role boundary is preserved from the parent autonomous-organization counterexample (notes/autonomous_organization/claims.tsv AA-06: direct_raw role rule gives first role in 1 event without scaffold), not retested in stage 1."
+      "Rule boundaries/counterexamples: thresholds, missing growth/organization, and disruption change costs/necessity; family C bond disabled and activate disabled both make the goal unreachable (states explored 2 and 16), and the declared i<j orientation makes only-highest-index initial activity unreachable. Condensation organize explicitly accepts old states 0/1/2 (vacant/raw/double; raw permitted; organize_allowed_old_states=[0,1,2]). Direct raw-role boundary preserved from parent notes/autonomous_organization/claims.tsv AA-06 (not retested here). Condensation is a cost-model delayed projection boundary, not a separate mechanism."
     ],
     "study": "cross_family_synthesis_autonomous_cumulative_organization",
     "tensions_resolved_scoped": {
-      "autonomous_vs_supplied": "resolved: all structures arise from uniform local rules and initial raw monomers; disruption is a local uniform event, not supply/install.",
-      "cumulative_not_isolated": "resolved on path/cycle/grid2x3: 5-event generational alternating chain and 6-event condensation catalyst+role growth; not isolated repair/shortcut; star generational alternating-chain goal is a recorded boundary due to absence of a 4-vertex simple path; grid2x3 reaches the alternating goal without catalysis so final adjacency is not itself evidence of causal generation.",
-      "intact_prevented_removed": "resolved on path/cycle/grid2x3 in both families and on star in condensation; star generational alternating-chain exception recorded (no 4-vertex simple path, not lack of role-scaffold adjacency). Equal-cost intervention controls (idle site5): generational retained remaining4/total6/success at budget6 vs removed5/7/fail; condensation retained4/7/success at budget7 vs removed6/9/fail; no-op totals 7 and 9 equal removed totals, isolating the causal effect of disrupting the formed structure from prefix cost.",
+      "autonomous_vs_supplied": "resolved: family A/B structures arise from uniform local rules and initial raw monomers; family C forms edge-register sites from node activity with all edge registers initially off and no supplied active topology; disruption/disrupt_edge are uniform local events, not supply/install.",
+      "cumulative_not_isolated": "resolved for the distinct mechanisms: family A 5-event alternating chain on path/cycle/grid and 6-event adaptive topology path witness activating 4 nodes and 3 persistent edges (7 active sites); family B's 6-event catalyst+role growth is exact data but classified as a delayed projection of the non-catalyze generational core, not independent mechanism evidence. Star family A alternating goal is a recorded boundary; grid2x3 no-catalyze reaches the alternating goal in 5 events.",
+      "intact_prevented_removed": "resolved on path/cycle/grid2x3 in family A and all four fabrics in family B (kept as delayed-projection data), and for n=4 in family C (intact 6, prevented unreachable, removed total 8). Equal-cost intervention controls hold prefix cost fixed: generational retained remaining4/total6/success at budget6 vs removed5/7/fail; condensation retained4/7/success at budget7 vs removed6/9/fail; adaptive retained 5/7/success at budget7 vs removed6/8/fail; no-op totals 7, 9, 8 equal the removed totals. Star generational alternating-chain exception recorded (no 4-vertex simple path, not lack of role-scaffold adjacency).",
       "physical_lifts": "unclaimed: no relativity/quantum/gravity/agency/selection claims; finite deterministic local-event theory only.",
-      "rules_topology_representation_scale": "partially resolved/scoped: explicit cross-topology, rule variant, representation and scale results with boundary counterexamples; star obstruction is a graph simple-path limit (max 3 vertices); condensation organize rule accepts old states 0/1/2 (raw 1 permitted); grid2x3 no-catalyze reaches the goal in 5 events.",
-      "universal_necessity": "scoped: no universal scaffold/catalysis necessity; rules and topology matter; final adjacency != causal generation (grid2x3 no-catalyze); general all-rule/infinite/stochastic theory remains open."
+      "rules_topology_representation_scale": "partially resolved/scoped: explicit cross-topology, rule variant, representation and scale results with boundary counterexamples; star obstruction is a graph simple-path limit (max 3 vertices); adaptive topology has bond/activate necessity boundaries, oriented-bond boundary, connectivity counterexample and 2(n-1) scale tightness for n=4..7 (exact BFS n=4 and n=5); condensation organize rule accepts old states 0/1/2 (raw permitted) and is a cost-model projection boundary.",
+      "universal_necessity": "scoped: no universal scaffold/catalysis/topology necessity; rules and topology matter; final adjacency != causal generation (grid2x3 no-catalyze); condensation not independent mechanism; selected-witness recovery does not generalize to all reachable goal states; general all-rule/infinite/stochastic theory remains open."
     }
   },
   "generational_organization": {
     "by_graph": {
       "cycle": {
-        "all_single_site_recoverable": true,
+        "all_reachable_goal_damage_recovery": {
+          "active_structure_values": [
+            2,
+            3
+          ],
+          "all_recover_in_1": true,
+          "alphabet_size": 4,
+          "cost1_cases": 204,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [],
+          "example_limit": 5,
+          "full_state_space_goal_states": 56,
+          "lesson": "All-reachable boundary: 240 goal-site damage cases across 44 reachable goal states all recover in 1 event (max repair cost 1); this is an exact exhaustive statement for this finite graph and goal predicate, not a selected-witness extrapolation.",
+          "max_repair_cost": 1,
+          "more_than_1_cases": 0,
+          "reachable_goal_states": 44,
+          "reachable_states_from_initial": 1217,
+          "total_cases": 240,
+          "unrecoverable_cases": 0
+        },
         "budget": 5,
         "causal_enablement": {
           "first_role_intact": {
@@ -930,7 +4090,6 @@
             ]
           }
         },
-        "max_repair_cost": 1,
         "prevented": {
           "optimal": {
             "min_events": null,
@@ -939,7 +4098,36 @@
             "witness": null
           }
         },
-        "recovery": [
+        "removed": {
+          "at_matched_budget": {
+            "goal_reached": false,
+            "max_role": 2,
+            "max_scaffold": 3,
+            "states": 32
+          },
+          "post_equals_initial": true,
+          "prefix": [
+            "nucleate_1",
+            "disrupt_1"
+          ],
+          "prefix_cost": 2,
+          "remaining_goal": {
+            "min_events": 5,
+            "reachable": true,
+            "states_explored": 176,
+            "witness": [
+              "nucleate_1",
+              "grow_0",
+              "role_2",
+              "catalyze_3",
+              "role_4"
+            ]
+          },
+          "total_min": 7
+        },
+        "seed": 1,
+        "witness_all_single_site_recoverable": true,
+        "witness_final_state_recovery": [
           {
             "min_repair_events": 1,
             "recoverable": true,
@@ -986,37 +4174,29 @@
             "value": 3
           }
         ],
-        "removed": {
-          "at_matched_budget": {
-            "goal_reached": false,
-            "max_role": 2,
-            "max_scaffold": 3,
-            "states": 32
-          },
-          "post_equals_initial": true,
-          "prefix": [
-            "nucleate_1",
-            "disrupt_1"
-          ],
-          "prefix_cost": 2,
-          "remaining_goal": {
-            "min_events": 5,
-            "reachable": true,
-            "states_explored": 176,
-            "witness": [
-              "nucleate_1",
-              "grow_0",
-              "role_2",
-              "catalyze_3",
-              "role_4"
-            ]
-          },
-          "total_min": 7
-        },
-        "seed": 1
+        "witness_max_repair_cost": 1
       },
       "grid2x3": {
-        "all_single_site_recoverable": true,
+        "all_reachable_goal_damage_recovery": {
+          "active_structure_values": [
+            2,
+            3
+          ],
+          "all_recover_in_1": true,
+          "alphabet_size": 4,
+          "cost1_cases": 250,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [],
+          "example_limit": 5,
+          "full_state_space_goal_states": 68,
+          "lesson": "All-reachable boundary: 294 goal-site damage cases across 54 reachable goal states all recover in 1 event (max repair cost 1); this is an exact exhaustive statement for this finite graph and goal predicate, not a selected-witness extrapolation.",
+          "max_repair_cost": 1,
+          "more_than_1_cases": 0,
+          "reachable_goal_states": 54,
+          "reachable_states_from_initial": 1296,
+          "total_cases": 294,
+          "unrecoverable_cases": 0
+        },
         "budget": 5,
         "causal_enablement": {
           "first_role_intact": {
@@ -1446,7 +4626,6 @@
             ]
           }
         },
-        "max_repair_cost": 1,
         "prevented": {
           "optimal": {
             "min_events": null,
@@ -1455,7 +4634,36 @@
             "witness": null
           }
         },
-        "recovery": [
+        "removed": {
+          "at_matched_budget": {
+            "goal_reached": false,
+            "max_role": 2,
+            "max_scaffold": 3,
+            "states": 56
+          },
+          "post_equals_initial": true,
+          "prefix": [
+            "nucleate_1",
+            "disrupt_1"
+          ],
+          "prefix_cost": 2,
+          "remaining_goal": {
+            "min_events": 5,
+            "reachable": true,
+            "states_explored": 352,
+            "witness": [
+              "nucleate_1",
+              "grow_0",
+              "grow_3",
+              "role_2",
+              "role_4"
+            ]
+          },
+          "total_min": 7
+        },
+        "seed": 1,
+        "witness_all_single_site_recoverable": true,
+        "witness_final_state_recovery": [
           {
             "min_repair_events": 1,
             "recoverable": true,
@@ -1502,37 +4710,29 @@
             "value": 3
           }
         ],
-        "removed": {
-          "at_matched_budget": {
-            "goal_reached": false,
-            "max_role": 2,
-            "max_scaffold": 3,
-            "states": 56
-          },
-          "post_equals_initial": true,
-          "prefix": [
-            "nucleate_1",
-            "disrupt_1"
-          ],
-          "prefix_cost": 2,
-          "remaining_goal": {
-            "min_events": 5,
-            "reachable": true,
-            "states_explored": 352,
-            "witness": [
-              "nucleate_1",
-              "grow_0",
-              "grow_3",
-              "role_2",
-              "role_4"
-            ]
-          },
-          "total_min": 7
-        },
-        "seed": 1
+        "witness_max_repair_cost": 1
       },
       "path": {
-        "all_single_site_recoverable": true,
+        "all_reachable_goal_damage_recovery": {
+          "active_structure_values": [
+            2,
+            3
+          ],
+          "all_recover_in_1": true,
+          "alphabet_size": 4,
+          "cost1_cases": 117,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [],
+          "example_limit": 5,
+          "full_state_space_goal_states": 32,
+          "lesson": "All-reachable boundary: 137 goal-site damage cases across 25 reachable goal states all recover in 1 event (max repair cost 1); this is an exact exhaustive statement for this finite graph and goal predicate, not a selected-witness extrapolation.",
+          "max_repair_cost": 1,
+          "more_than_1_cases": 0,
+          "reachable_goal_states": 25,
+          "reachable_states_from_initial": 983,
+          "total_cases": 137,
+          "unrecoverable_cases": 0
+        },
         "budget": 5,
         "causal_enablement": {
           "first_role_intact": {
@@ -1962,7 +5162,6 @@
             ]
           }
         },
-        "max_repair_cost": 1,
         "prevented": {
           "optimal": {
             "min_events": null,
@@ -1971,7 +5170,36 @@
             "witness": null
           }
         },
-        "recovery": [
+        "removed": {
+          "at_matched_budget": {
+            "goal_reached": false,
+            "max_role": 2,
+            "max_scaffold": 3,
+            "states": 28
+          },
+          "post_equals_initial": true,
+          "prefix": [
+            "nucleate_1",
+            "disrupt_1"
+          ],
+          "prefix_cost": 2,
+          "remaining_goal": {
+            "min_events": 5,
+            "reachable": true,
+            "states_explored": 98,
+            "witness": [
+              "nucleate_1",
+              "grow_0",
+              "role_2",
+              "catalyze_3",
+              "role_4"
+            ]
+          },
+          "total_min": 7
+        },
+        "seed": 1,
+        "witness_all_single_site_recoverable": true,
+        "witness_final_state_recovery": [
           {
             "min_repair_events": 1,
             "recoverable": true,
@@ -2018,37 +5246,29 @@
             "value": 3
           }
         ],
-        "removed": {
-          "at_matched_budget": {
-            "goal_reached": false,
-            "max_role": 2,
-            "max_scaffold": 3,
-            "states": 28
-          },
-          "post_equals_initial": true,
-          "prefix": [
-            "nucleate_1",
-            "disrupt_1"
-          ],
-          "prefix_cost": 2,
-          "remaining_goal": {
-            "min_events": 5,
-            "reachable": true,
-            "states_explored": 98,
-            "witness": [
-              "nucleate_1",
-              "grow_0",
-              "role_2",
-              "catalyze_3",
-              "role_4"
-            ]
-          },
-          "total_min": 7
-        },
-        "seed": 1
+        "witness_max_repair_cost": 1
       },
       "star": {
-        "all_single_site_recoverable": false,
+        "all_reachable_goal_damage_recovery": {
+          "active_structure_values": [
+            2,
+            3
+          ],
+          "all_recover_in_1": null,
+          "alphabet_size": 4,
+          "cost1_cases": 0,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [],
+          "example_limit": 5,
+          "full_state_space_goal_states": 0,
+          "lesson": "No reachable goal states exist for this graph/predicate, so no all-reachable goal-site damage cases apply; the boundary is vacuous and must not be reported as evidence that every goal state recovers in 1.",
+          "max_repair_cost": null,
+          "more_than_1_cases": 0,
+          "reachable_goal_states": 0,
+          "reachable_states_from_initial": 1296,
+          "total_cases": 0,
+          "unrecoverable_cases": 0
+        },
         "budget": 5,
         "causal_enablement": {
           "first_role_intact": {
@@ -2335,7 +5555,6 @@
             "witness": null
           }
         },
-        "max_repair_cost": null,
         "prevented": {
           "optimal": {
             "min_events": null,
@@ -2344,7 +5563,6 @@
             "witness": null
           }
         },
-        "recovery": [],
         "removed": {
           "at_matched_budget": {
             "goal_reached": false,
@@ -2366,7 +5584,10 @@
           },
           "total_min": null
         },
-        "seed": 0
+        "seed": 0,
+        "witness_all_single_site_recoverable": false,
+        "witness_final_state_recovery": [],
+        "witness_max_repair_cost": null
       }
     },
     "counterexamples": [
@@ -3886,7 +7107,157 @@
   "resource_condensation": {
     "by_graph": {
       "cycle": {
-        "all_single_site_recoverable": true,
+        "all_reachable_goal_damage_recovery": {
+          "active_structure_values": [
+            3,
+            4
+          ],
+          "all_recover_in_1": false,
+          "alphabet_size": 5,
+          "cost1_cases": 456,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [
+            {
+              "damaged_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "disrupted_site": 0,
+              "goal_state": [
+                3,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                0,
+                0,
+                4,
+                3,
+                3,
+                4
+              ],
+              "disrupted_site": 1,
+              "goal_state": [
+                0,
+                3,
+                4,
+                3,
+                3,
+                4
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_2",
+                "grow_catalyst_2",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "disrupted_site": 5,
+              "goal_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                1,
+                0,
+                4,
+                3,
+                3,
+                4
+              ],
+              "disrupted_site": 1,
+              "goal_state": [
+                1,
+                3,
+                4,
+                3,
+                3,
+                4
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_2",
+                "grow_catalyst_2",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                1,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "disrupted_site": 5,
+              "goal_state": [
+                1,
+                4,
+                3,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            }
+          ],
+          "example_limit": 5,
+          "full_state_space_goal_states": 215,
+          "lesson": "All-reachable boundary: 610 goal-site damage cases across 115 reachable goal states; 456 recover in 1 event, 34 require more than 1 event, max repair cost 3. Selected-witness recovery in 1 event does NOT generalize to all reachable goal states.",
+          "max_repair_cost": 3,
+          "more_than_1_cases": 34,
+          "reachable_goal_states": 115,
+          "reachable_states_from_initial": 1221,
+          "total_cases": 610,
+          "unrecoverable_cases": 0
+        },
         "budget": 7,
         "causal_enablement": {
           "first_catalyst_intact": {
@@ -4350,7 +7721,6 @@
             ]
           }
         },
-        "max_repair_cost": 1,
         "prevented": {
           "optimal": {
             "min_events": null,
@@ -4359,7 +7729,38 @@
             "witness": null
           }
         },
-        "recovery": [
+        "removed": {
+          "at_matched_budget": {
+            "goal_reached": false,
+            "max_catalyst": 3,
+            "max_role": 2,
+            "states": 34
+          },
+          "post_equals_initial": true,
+          "prefix": [
+            "gather_1",
+            "condense_1",
+            "disrupt_1"
+          ],
+          "prefix_cost": 3,
+          "remaining_goal": {
+            "min_events": 6,
+            "reachable": true,
+            "states_explored": 129,
+            "witness": [
+              "gather_1",
+              "condense_1",
+              "grow_catalyst_0",
+              "grow_catalyst_2",
+              "organize_3",
+              "organize_4"
+            ]
+          },
+          "total_min": 9
+        },
+        "seed": 1,
+        "witness_all_single_site_recoverable": true,
+        "witness_final_state_recovery": [
           {
             "min_repair_events": 1,
             "recoverable": true,
@@ -4406,39 +7807,159 @@
             "value": 4
           }
         ],
-        "removed": {
-          "at_matched_budget": {
-            "goal_reached": false,
-            "max_catalyst": 3,
-            "max_role": 2,
-            "states": 34
-          },
-          "post_equals_initial": true,
-          "prefix": [
-            "gather_1",
-            "condense_1",
-            "disrupt_1"
-          ],
-          "prefix_cost": 3,
-          "remaining_goal": {
-            "min_events": 6,
-            "reachable": true,
-            "states_explored": 129,
-            "witness": [
-              "gather_1",
-              "condense_1",
-              "grow_catalyst_0",
-              "grow_catalyst_2",
-              "organize_3",
-              "organize_4"
-            ]
-          },
-          "total_min": 9
-        },
-        "seed": 1
+        "witness_max_repair_cost": 1
       },
       "grid2x3": {
-        "all_single_site_recoverable": true,
+        "all_reachable_goal_damage_recovery": {
+          "active_structure_values": [
+            3,
+            4
+          ],
+          "all_recover_in_1": false,
+          "alphabet_size": 5,
+          "cost1_cases": 520,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [
+            {
+              "damaged_state": [
+                0,
+                4,
+                3,
+                0,
+                4,
+                3
+              ],
+              "disrupted_site": 3,
+              "goal_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                1,
+                4,
+                3,
+                0,
+                4,
+                3
+              ],
+              "disrupted_site": 3,
+              "goal_state": [
+                1,
+                4,
+                3,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                3,
+                3,
+                4,
+                4,
+                4,
+                0
+              ],
+              "disrupted_site": 5,
+              "goal_state": [
+                3,
+                3,
+                4,
+                4,
+                4,
+                3
+              ],
+              "min_repair_events": 2,
+              "repair_witness": [
+                "disrupt_2",
+                "grow_catalyst_2"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                3,
+                4,
+                0,
+                3,
+                4,
+                0
+              ],
+              "disrupted_site": 5,
+              "goal_state": [
+                3,
+                4,
+                0,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_2"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                3,
+                4,
+                1,
+                3,
+                4,
+                0
+              ],
+              "disrupted_site": 5,
+              "goal_state": [
+                3,
+                4,
+                1,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_2"
+              ],
+              "repair_witness_reaches_goal": true
+            }
+          ],
+          "example_limit": 5,
+          "full_state_space_goal_states": 215,
+          "lesson": "All-reachable boundary: 660 goal-site damage cases across 125 reachable goal states; 520 recover in 1 event, 20 require more than 1 event, max repair cost 3. Selected-witness recovery in 1 event does NOT generalize to all reachable goal states.",
+          "max_repair_cost": 3,
+          "more_than_1_cases": 20,
+          "reachable_goal_states": 125,
+          "reachable_states_from_initial": 1728,
+          "total_cases": 660,
+          "unrecoverable_cases": 0
+        },
         "budget": 7,
         "causal_enablement": {
           "first_catalyst_intact": {
@@ -4902,7 +8423,6 @@
             ]
           }
         },
-        "max_repair_cost": 1,
         "prevented": {
           "optimal": {
             "min_events": null,
@@ -4911,7 +8431,38 @@
             "witness": null
           }
         },
-        "recovery": [
+        "removed": {
+          "at_matched_budget": {
+            "goal_reached": false,
+            "max_catalyst": 3,
+            "max_role": 2,
+            "states": 56
+          },
+          "post_equals_initial": true,
+          "prefix": [
+            "gather_1",
+            "condense_1",
+            "disrupt_1"
+          ],
+          "prefix_cost": 3,
+          "remaining_goal": {
+            "min_events": 6,
+            "reachable": true,
+            "states_explored": 298,
+            "witness": [
+              "gather_1",
+              "condense_1",
+              "grow_catalyst_0",
+              "grow_catalyst_2",
+              "organize_3",
+              "organize_4"
+            ]
+          },
+          "total_min": 9
+        },
+        "seed": 1,
+        "witness_all_single_site_recoverable": true,
+        "witness_final_state_recovery": [
           {
             "min_repair_events": 1,
             "recoverable": true,
@@ -4958,39 +8509,160 @@
             "value": 4
           }
         ],
-        "removed": {
-          "at_matched_budget": {
-            "goal_reached": false,
-            "max_catalyst": 3,
-            "max_role": 2,
-            "states": 56
-          },
-          "post_equals_initial": true,
-          "prefix": [
-            "gather_1",
-            "condense_1",
-            "disrupt_1"
-          ],
-          "prefix_cost": 3,
-          "remaining_goal": {
-            "min_events": 6,
-            "reachable": true,
-            "states_explored": 298,
-            "witness": [
-              "gather_1",
-              "condense_1",
-              "grow_catalyst_0",
-              "grow_catalyst_2",
-              "organize_3",
-              "organize_4"
-            ]
-          },
-          "total_min": 9
-        },
-        "seed": 1
+        "witness_max_repair_cost": 1
       },
       "path": {
-        "all_single_site_recoverable": true,
+        "all_reachable_goal_damage_recovery": {
+          "active_structure_values": [
+            3,
+            4
+          ],
+          "all_recover_in_1": false,
+          "alphabet_size": 5,
+          "cost1_cases": 387,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [
+            {
+              "damaged_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "disrupted_site": 0,
+              "goal_state": [
+                3,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                0,
+                0,
+                4,
+                3,
+                3,
+                4
+              ],
+              "disrupted_site": 1,
+              "goal_state": [
+                0,
+                3,
+                4,
+                3,
+                3,
+                4
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_2",
+                "grow_catalyst_2",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                0,
+                0,
+                4,
+                3,
+                4,
+                3
+              ],
+              "disrupted_site": 1,
+              "goal_state": [
+                0,
+                3,
+                4,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_2",
+                "grow_catalyst_2",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                0,
+                0,
+                4,
+                4,
+                3,
+                3
+              ],
+              "disrupted_site": 1,
+              "goal_state": [
+                0,
+                3,
+                4,
+                4,
+                3,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_3",
+                "grow_catalyst_3",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "disrupted_site": 5,
+              "goal_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            }
+          ],
+          "example_limit": 5,
+          "full_state_space_goal_states": 215,
+          "lesson": "All-reachable boundary: 560 goal-site damage cases across 105 reachable goal states; 387 recover in 1 event, 53 require more than 1 event, max repair cost 3. Selected-witness recovery in 1 event does NOT generalize to all reachable goal states.",
+          "max_repair_cost": 3,
+          "more_than_1_cases": 53,
+          "reachable_goal_states": 105,
+          "reachable_states_from_initial": 987,
+          "total_cases": 560,
+          "unrecoverable_cases": 0
+        },
         "budget": 7,
         "causal_enablement": {
           "first_catalyst_intact": {
@@ -5454,7 +9126,6 @@
             ]
           }
         },
-        "max_repair_cost": 1,
         "prevented": {
           "optimal": {
             "min_events": null,
@@ -5463,7 +9134,38 @@
             "witness": null
           }
         },
-        "recovery": [
+        "removed": {
+          "at_matched_budget": {
+            "goal_reached": false,
+            "max_catalyst": 3,
+            "max_role": 2,
+            "states": 31
+          },
+          "post_equals_initial": true,
+          "prefix": [
+            "gather_1",
+            "condense_1",
+            "disrupt_1"
+          ],
+          "prefix_cost": 3,
+          "remaining_goal": {
+            "min_events": 6,
+            "reachable": true,
+            "states_explored": 84,
+            "witness": [
+              "gather_1",
+              "condense_1",
+              "grow_catalyst_0",
+              "grow_catalyst_2",
+              "organize_3",
+              "organize_4"
+            ]
+          },
+          "total_min": 9
+        },
+        "seed": 1,
+        "witness_all_single_site_recoverable": true,
+        "witness_final_state_recovery": [
           {
             "min_repair_events": 1,
             "recoverable": true,
@@ -5510,39 +9212,160 @@
             "value": 4
           }
         ],
-        "removed": {
-          "at_matched_budget": {
-            "goal_reached": false,
-            "max_catalyst": 3,
-            "max_role": 2,
-            "states": 31
-          },
-          "post_equals_initial": true,
-          "prefix": [
-            "gather_1",
-            "condense_1",
-            "disrupt_1"
-          ],
-          "prefix_cost": 3,
-          "remaining_goal": {
-            "min_events": 6,
-            "reachable": true,
-            "states_explored": 84,
-            "witness": [
-              "gather_1",
-              "condense_1",
-              "grow_catalyst_0",
-              "grow_catalyst_2",
-              "organize_3",
-              "organize_4"
-            ]
-          },
-          "total_min": 9
-        },
-        "seed": 1
+        "witness_max_repair_cost": 1
       },
       "star": {
-        "all_single_site_recoverable": true,
+        "all_reachable_goal_damage_recovery": {
+          "active_structure_values": [
+            3,
+            4
+          ],
+          "all_recover_in_1": false,
+          "alphabet_size": 5,
+          "cost1_cases": 376,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [
+            {
+              "damaged_state": [
+                4,
+                0,
+                0,
+                3,
+                3,
+                4
+              ],
+              "disrupted_site": 2,
+              "goal_state": [
+                4,
+                0,
+                3,
+                3,
+                3,
+                4
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_0",
+                "grow_catalyst_0",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                4,
+                0,
+                3,
+                0,
+                3,
+                4
+              ],
+              "disrupted_site": 3,
+              "goal_state": [
+                4,
+                0,
+                3,
+                3,
+                3,
+                4
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_0",
+                "grow_catalyst_0",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                4,
+                0,
+                3,
+                3,
+                0,
+                4
+              ],
+              "disrupted_site": 4,
+              "goal_state": [
+                4,
+                0,
+                3,
+                3,
+                3,
+                4
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_0",
+                "grow_catalyst_0",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                4,
+                0,
+                0,
+                3,
+                4,
+                3
+              ],
+              "disrupted_site": 2,
+              "goal_state": [
+                4,
+                0,
+                3,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_0",
+                "grow_catalyst_0",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                4,
+                0,
+                3,
+                0,
+                4,
+                3
+              ],
+              "disrupted_site": 3,
+              "goal_state": [
+                4,
+                0,
+                3,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_0",
+                "grow_catalyst_0",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            }
+          ],
+          "example_limit": 5,
+          "full_state_space_goal_states": 215,
+          "lesson": "All-reachable boundary: 610 goal-site damage cases across 115 reachable goal states; 376 recover in 1 event, 114 require more than 1 event, max repair cost 3. Selected-witness recovery in 1 event does NOT generalize to all reachable goal states.",
+          "max_repair_cost": 3,
+          "more_than_1_cases": 114,
+          "reachable_goal_states": 115,
+          "reachable_states_from_initial": 1404,
+          "total_cases": 610,
+          "unrecoverable_cases": 0
+        },
         "budget": 7,
         "causal_enablement": {
           "first_catalyst_intact": {
@@ -6006,7 +9829,6 @@
             ]
           }
         },
-        "max_repair_cost": 1,
         "prevented": {
           "optimal": {
             "min_events": null,
@@ -6015,7 +9837,38 @@
             "witness": null
           }
         },
-        "recovery": [
+        "removed": {
+          "at_matched_budget": {
+            "goal_reached": false,
+            "max_catalyst": 3,
+            "max_role": 2,
+            "states": 88
+          },
+          "post_equals_initial": true,
+          "prefix": [
+            "gather_0",
+            "condense_0",
+            "disrupt_0"
+          ],
+          "prefix_cost": 3,
+          "remaining_goal": {
+            "min_events": 6,
+            "reachable": true,
+            "states_explored": 460,
+            "witness": [
+              "gather_0",
+              "condense_0",
+              "grow_catalyst_1",
+              "grow_catalyst_2",
+              "organize_3",
+              "organize_4"
+            ]
+          },
+          "total_min": 9
+        },
+        "seed": 0,
+        "witness_all_single_site_recoverable": true,
+        "witness_final_state_recovery": [
           {
             "min_repair_events": 1,
             "recoverable": true,
@@ -6062,36 +9915,7 @@
             "value": 4
           }
         ],
-        "removed": {
-          "at_matched_budget": {
-            "goal_reached": false,
-            "max_catalyst": 3,
-            "max_role": 2,
-            "states": 88
-          },
-          "post_equals_initial": true,
-          "prefix": [
-            "gather_0",
-            "condense_0",
-            "disrupt_0"
-          ],
-          "prefix_cost": 3,
-          "remaining_goal": {
-            "min_events": 6,
-            "reachable": true,
-            "states_explored": 460,
-            "witness": [
-              "gather_0",
-              "condense_0",
-              "grow_catalyst_1",
-              "grow_catalyst_2",
-              "organize_3",
-              "organize_4"
-            ]
-          },
-          "total_min": 9
-        },
-        "seed": 0
+        "witness_max_repair_cost": 1
       }
     },
     "counterexamples": [

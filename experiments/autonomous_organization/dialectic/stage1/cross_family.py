@@ -1,16 +1,40 @@
 """Stage-1 cross-family synthesis and adversarial comparison.
 
-Includes equal-cost retained/removed/no-op intervention controls for both
-families, the corrected star6 role-scaffold adjacency/path-obstruction result,
-the grid2x3 no-catalyze control, and the explicit condensation organize rule
-(old states 0/1/2 accepted, raw 1 permitted).
+Families:
+- A: role-catalyzed generational scaffold/role organization (distinct mechanism).
+- B: resource condensation, explicitly classified as
+  ``cost_model_boundary_delayed_projection`` rather than an independent
+  organizational mechanism: projecting DOUBLE->vacant and catalyst/role ->
+  scaffold/role exposes it as a delayed projection of the non-catalyze
+  generational rule core (with one extra event per organized count profile).
+- C: adaptive topology-register autonomous network (distinct mechanism): node
+  activity sites plus edge-register sites with no supplied active topology;
+  edges are causal-accessibility registers rather than site colours.
+
+Also carries the all-reachable goal-damage recovery boundary, corrected star6
+role-scaffold adjacency/path-obstruction result, grid2x3 no-catalyze control,
+condensation organize rule (old states 0/1/2 accepted, raw 1 permitted), and
+equal-cost retained/removed/no-op intervention controls for all families.
 """
 from __future__ import annotations
-from pathlib import Path
-from typing import Any, Dict
-import generational_organization as gen
-import resource_condensation as con
 
+import sys
+from collections import defaultdict, deque
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+import generational_organization as gen  # noqa: E402
+import resource_condensation as con  # noqa: E402
+import adaptive_topology_organization as ada  # noqa: E402
+from autonomy_core import apply_event  # noqa: E402
+
+GRAPHS = ("path", "cycle", "star", "grid2x3")
+PROJECTION_MAP = {0: 0, 1: 1, 2: 0, 3: 2, 4: 3}
+COST_MODEL_CLASSIFICATION = "cost_model_boundary_delayed_projection"
 
 _EC_FIELDS = (
     "retained_prefix",
@@ -72,25 +96,259 @@ def _ec_key(summary: Dict[str, Any]) -> tuple:
     return tuple(summary[k] for k in _EC_OUTCOME_FIELDS)
 
 
+def _recovery_compact(recovery: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "definition": recovery["definition"],
+        "reachable_states_from_initial": recovery["reachable_states_from_initial"],
+        "reachable_goal_states": recovery["reachable_goal_states"],
+        "full_state_space_goal_states": recovery["full_state_space_goal_states"],
+        "active_structure_values": recovery["active_structure_values"],
+        "total_cases": recovery["total_cases"],
+        "cost1_cases": recovery["cost1_cases"],
+        "more_than_1_cases": recovery["more_than_1_cases"],
+        "unrecoverable_cases": recovery["unrecoverable_cases"],
+        "max_repair_cost": recovery["max_repair_cost"],
+        "all_recover_in_1": recovery["all_recover_in_1"],
+        "example_gt1_witnesses": recovery["example_gt1_witnesses"],
+        "lesson": recovery["lesson"],
+    }
+
+
+def _reachable_distances(world) -> Dict[Tuple[int, ...], int]:
+    acts = world.actions()
+    dist: Dict[Tuple[int, ...], int] = {world.initial: 0}
+    q = deque([world.initial])
+    while q:
+        st = q.popleft()
+        d = dist[st]
+        for act in acts:
+            nxt = apply_event(world, st, act)
+            if nxt is None or nxt in dist:
+                continue
+            dist[nxt] = d + 1
+            q.append(nxt)
+    return dist
+
+
+def _project_state(state: Sequence[int]) -> Tuple[int, ...]:
+    return tuple(PROJECTION_MAP[int(v)] for v in state)
+
+
+def _transition_edges(
+    world, dist: Dict[Tuple[int, ...], int], project: bool = False
+) -> Tuple[set, int]:
+    edges = set()
+    hidden_unchanged = 0
+    acts = world.actions()
+    for st in dist:
+        src = _project_state(st) if project else st
+        for act in acts:
+            nxt = apply_event(world, st, act)
+            if nxt is None:
+                continue
+            dst = _project_state(nxt) if project else nxt
+            if dst == src:
+                hidden_unchanged += 1
+            elif nxt != st:
+                edges.add((src, dst))
+    return edges, hidden_unchanged
+
+
+def _condensation_projection_evidence() -> Dict[str, Any]:
+    """Exhaustive cost-model-boundary projection evidence on all four fabrics.
+
+    Projects condensation states via DOUBLE->vacant, catalyst->scaffold,
+    role->role.  Compares projected reachable states and the projected
+    transition relation (after hiding projected-unchanged transitions) to the
+    generational rule family with and without the catalyze rule, and compares
+    the minimum event count for every attainable organization count profile.
+    """
+    per_graph: Dict[str, Any] = {}
+    for graph in GRAPHS:
+        g_init = gen.initial_states(graph)["intact"]
+        c_init = con.initial_states(graph)["intact"]
+        gw = gen.build_world(graph, g_init)
+        gwnc = gen.build_world(graph, g_init, allow_catalyze=False)
+        cw = con.build_world(graph, c_init)
+        gd = _reachable_distances(gw)
+        gdnc = _reachable_distances(gwnc)
+        cd = _reachable_distances(cw)
+        projected_states = {_project_state(s) for s in cd}
+        gen_edges, gen_hidden = _transition_edges(gw, gd, project=False)
+        genc_edges, genc_hidden = _transition_edges(gwnc, gdnc, project=False)
+        conproj_edges, con_hidden = _transition_edges(cw, cd, project=True)
+
+        g_profiles: Dict[Tuple[int, int], int] = {}
+        for st, d in gd.items():
+            key = (st.count(gen.SCAF), st.count(gen.ROLE))
+            g_profiles[key] = min(g_profiles.get(key, 10 ** 9), d)
+        c_profiles: Dict[Tuple[int, int], int] = {}
+        for st, d in cd.items():
+            key = (st.count(con.CAT), st.count(con.ROLE))
+            c_profiles[key] = min(c_profiles.get(key, 10 ** 9), d)
+        keys = sorted(set(g_profiles) | set(c_profiles))
+        profile_rows: List[Dict[str, Any]] = []
+        nonempty = 0
+        extra_values = set()
+        all_nonempty_extra_one = True
+        for key in keys:
+            g_min = g_profiles.get(key)
+            c_min = c_profiles.get(key)
+            extra = (
+                c_min - g_min
+                if g_min is not None and c_min is not None
+                else None
+            )
+            profile_rows.append(
+                {
+                    "scaffold_or_catalyst_count": key[0],
+                    "role_count": key[1],
+                    "generational_min_events": g_min,
+                    "condensation_min_events": c_min,
+                    "extra_events": extra,
+                }
+            )
+            if key != (0, 0):
+                nonempty += 1
+                if extra is not None:
+                    extra_values.add(extra)
+                if extra != 1:
+                    all_nonempty_extra_one = False
+
+        gen_count_goal_min = min(
+            (d for st, d in gd.items() if st.count(gen.SCAF) >= 3 and st.count(gen.ROLE) >= 2),
+            default=None,
+        )
+        con_goal_min = min(
+            (d for st, d in cd.items() if con.goal(st)),
+            default=None,
+        )
+        per_graph[graph] = {
+            "generational_reachable_states": len(gd),
+            "generational_no_catalyze_reachable_states": len(gdnc),
+            "condensation_reachable_states": len(cd),
+            "projected_condensation_reachable_states": len(projected_states),
+            "projected_states_equal_generational": projected_states == set(gd),
+            "projected_states_equal_generational_no_catalyze": projected_states == set(gdnc),
+            "generational_transition_edges": len(gen_edges),
+            "generational_no_catalyze_transition_edges": len(genc_edges),
+            "projected_condensation_transition_edges": len(conproj_edges),
+            "projected_transition_relation_equals_generational_no_catalyze": conproj_edges == genc_edges,
+            "projected_transition_relation_equals_generational_full": conproj_edges == gen_edges,
+            "generational_full_extra_catalyze_transitions": len(gen_edges - genc_edges),
+            "hidden_projected_unchanged_condensation_transitions": con_hidden,
+            "hidden_unchanged_generational_transitions": gen_hidden,
+            "hidden_unchanged_generational_no_catalyze_transitions": genc_hidden,
+            "organization_profiles_total": len(profile_rows),
+            "organization_profiles_nonempty": nonempty,
+            "organization_profile_extra_cost_values": sorted(extra_values),
+            "all_nonempty_profiles_extra_one_event": all_nonempty_extra_one,
+            "min_generational_count_only_goal_events": gen_count_goal_min,
+            "min_condensation_goal_events": con_goal_min,
+            "goal_extra_cost_events": (
+                con_goal_min - gen_count_goal_min
+                if con_goal_min is not None and gen_count_goal_min is not None
+                else None
+            ),
+            "organization_profile_rows": profile_rows,
+        }
+
+    all_match_nocat = all(
+        v["projected_transition_relation_equals_generational_no_catalyze"]
+        for v in per_graph.values()
+    )
+    all_extra_one = all(
+        v["all_nonempty_profiles_extra_one_event"] and v["goal_extra_cost_events"] == 1
+        for v in per_graph.values()
+    )
+    return {
+        "classification": COST_MODEL_CLASSIFICATION,
+        "independent_organizational_mechanism": False,
+        "claim": (
+            "Condensation is a relabeled/delayed projection of the non-catalyze "
+            "generational rule core, not independent evidence of a broadly "
+            "different organizational mechanism: DOUBLE projects to vacant, "
+            "catalyst to scaffold and role to role; after hiding projected-"
+            "unchanged transitions the projected condensation transition relation "
+            "equals the generational relation with catalyze disabled on all four "
+            "graphs; every non-empty organization count profile costs exactly one "
+            "additional event (and the goal costs 6 vs 5)."
+        ),
+        "projection_map": {
+            "VAC": {"condensation_value": 0, "generational_value": 0, "label": "vacant"},
+            "RAW": {"condensation_value": 1, "generational_value": 1, "label": "raw"},
+            "DOUBLE": {"condensation_value": 2, "generational_value": 0, "label": "projected_to_vacant"},
+            "CAT": {"condensation_value": 3, "generational_value": 2, "label": "projected_to_scaffold"},
+            "ROLE": {"condensation_value": 4, "generational_value": 3, "label": "projected_to_role"},
+            "numeric_mapping": {str(k): v for k, v in PROJECTION_MAP.items()},
+        },
+        "per_graph": per_graph,
+        "all_graphs_projected_transition_relation_equals_generational_no_catalyze": all_match_nocat,
+        "all_graphs_nonempty_profiles_extra_one_event": all_extra_one,
+        "extra_cost_per_organized_projection": 1,
+        "goal_cost_comparison": {
+            "generational_count_only_goal_min_events": 5,
+            "condensation_goal_min_events": 6,
+            "extra_events": 1,
+            "note": (
+                "Condensation's goal predicate projects to the count-only "
+                "generational predicate scaffold>=3, role>=2 (not the stronger "
+                "alternating-chain goal of family A)."
+            ),
+        },
+        "evidence_note": (
+            "The full generational family additionally has catalyze transitions "
+            "(extra transition counts 623/756/709/733 on path/cycle/star/grid2x3) "
+            "that condensation cannot reproduce; condensation's projected relation "
+            "matches the non-catalyze generational core exactly. This supports the "
+            "cost-model boundary classification rather than independent-mechanism "
+            "evidence."
+        ),
+    }
+
+
 def build_study() -> Dict[str, Any]:
     g = gen.build_study()
     c = con.build_study()
-    gpath = g["by_graph"]["path"]; gstar = g["by_graph"]["star"]
+    a = ada.build_study()
+    gpath = g["by_graph"]["path"]
+    gstar = g["by_graph"]["star"]
     cpath = c["by_graph"]["path"]
-    graphs = ("path", "cycle", "star", "grid2x3")
-    g_ec = {graph: _equal_cost_summary(g["by_graph"][graph]["equal_cost_control"]) for graph in graphs}
-    c_ec = {graph: _equal_cost_summary(c["by_graph"][graph]["equal_cost_control"]) for graph in graphs}
-    g_path = g_ec["path"]
-    c_path = c_ec["path"]
+
+    g_ec = {
+        graph: _equal_cost_summary(g["by_graph"][graph]["equal_cost_control"])
+        for graph in GRAPHS
+    }
+    c_ec = {
+        graph: _equal_cost_summary(c["by_graph"][graph]["equal_cost_control"])
+        for graph in GRAPHS
+    }
+    a_ec = _equal_cost_summary(a["equal_cost_control"])
+    g_path_ec = g_ec["path"]
+    c_path_ec = c_ec["path"]
+
     g_consistent = all(
-        _ec_key(g_ec[graph]) == _ec_key(g_path) for graph in ("path", "cycle", "grid2x3")
+        _ec_key(g_ec[graph]) == _ec_key(g_path_ec)
+        for graph in ("path", "cycle", "grid2x3")
     )
-    c_consistent = all(_ec_key(c_ec[graph]) == _ec_key(c_path) for graph in graphs)
+    c_consistent = all(_ec_key(c_ec[graph]) == _ec_key(c_path_ec) for graph in GRAPHS)
+
+    g_recovery = {
+        graph: _recovery_compact(g["by_graph"][graph]["all_reachable_goal_damage_recovery"])
+        for graph in GRAPHS
+    }
+    c_recovery = {
+        graph: _recovery_compact(c["by_graph"][graph]["all_reachable_goal_damage_recovery"])
+        for graph in GRAPHS
+    }
+    projection_evidence = _condensation_projection_evidence()
+
     return {
         "study": "cross_family_synthesis_autonomous_cumulative_organization",
         "family_A_role_catalyzed_generations": {
             "rule_family": g["rule_summary"],
             "goal": g["goal"],
+            "mechanism_classification": "independent_role_catalyzed_generational_scaffold_mechanism",
             "path_intact_min_events": gpath["intact"]["optimal"]["min_events"],
             "path_removed_total_min": gpath["removed"]["total_min"],
             "path_prevented_reachable": gpath["prevented"]["optimal"]["reachable"],
@@ -102,28 +360,142 @@ def build_study() -> Dict[str, Any]:
             "scale_checks": g["scale"]["checks_total"],
             "scale_all_optimal": g["scale"]["all_schedules_optimal"],
             "representation_invariant": g["representation_variant"]["representation_invariant"],
+            "selected_witness_final_state_recovery": {
+                "witness_all_single_site_recoverable": gpath[
+                    "witness_all_single_site_recoverable"
+                ],
+                "witness_max_repair_cost": gpath["witness_max_repair_cost"],
+                "qualified_note": (
+                    "This refers ONLY to the selected optimal-witness final goal "
+                    "state; it is not an all-goal-state claim."
+                ),
+            },
+            "all_reachable_goal_damage_recovery_by_graph": g_recovery,
         },
         "family_B_resource_condensation": {
             "rule_family": c["rule_summary"],
+            "mechanism_classification": COST_MODEL_CLASSIFICATION,
+            "independent_organizational_mechanism": False,
             "path_intact_min_events": cpath["intact"]["optimal"]["min_events"],
             "path_removed_total_min": cpath["removed"]["total_min"],
             "path_prevented_reachable": cpath["prevented"]["optimal"]["reachable"],
             "first_catalyst_intact": cpath["causal_enablement"]["first_catalyst_intact"]["min_events"],
             "first_role_intact": cpath["causal_enablement"]["first_role_intact"]["min_events"],
             "first_role_removed_total": cpath["causal_enablement"]["first_role_removed_total"],
-            "all_topologies_intact_cost6": all(c["by_graph"][k]["intact"]["optimal"]["min_events"] == 6 for k in ("path","cycle","star","grid2x3")),
-            "all_topologies_prevented_unreachable": all(c["by_graph"][k]["prevented"]["optimal"]["reachable"] is False for k in ("path","cycle","star","grid2x3")),
-            "all_topologies_removed_total9": all(c["by_graph"][k]["removed"]["total_min"] == 9 for k in ("path","cycle","star","grid2x3")),
+            "all_topologies_intact_cost6": all(
+                c["by_graph"][k]["intact"]["optimal"]["min_events"] == 6 for k in GRAPHS
+            ),
+            "all_topologies_prevented_unreachable": all(
+                c["by_graph"][k]["prevented"]["optimal"]["reachable"] is False for k in GRAPHS
+            ),
+            "all_topologies_removed_total9": all(
+                c["by_graph"][k]["removed"]["total_min"] == 9 for k in GRAPHS
+            ),
             "scale_formula": c["scale"]["principle"],
             "scale_checks": c["scale"]["checks_total"],
             "scale_all_optimal": c["scale"]["all_schedules_optimal"],
+            "selected_witness_final_state_recovery": {
+                "witness_all_single_site_recoverable": cpath[
+                    "witness_all_single_site_recoverable"
+                ],
+                "witness_max_repair_cost": cpath["witness_max_repair_cost"],
+                "qualified_note": (
+                    "This refers ONLY to the selected optimal-witness final goal "
+                    "state; all-reachable goal damage recovery has >1-event cases."
+                ),
+            },
+            "all_reachable_goal_damage_recovery_by_graph": c_recovery,
         },
+        "family_C_adaptive_topology_network": {
+            "rule_family": a["rule_summary"],
+            "goal": a["goal"],
+            "mechanism_classification": "distinct_autonomous_topology_register_mechanism",
+            "independent_organizational_mechanism": True,
+            "isomorphic_to_site_color_baselines": False,
+            "distinctness_evidence": (
+                "Edge registers are topology-register sites altering causal "
+                "accessibility, not site-colour states: activate_{ij} reads node i "
+                "and edge e_{ij} and writes node j, so no colour update on nodes "
+                "alone reproduces activation enablement. Before any bond event no "
+                "activate event is enabled and at most node 0 is active; each "
+                "persistent bond enables activation of a previously inactive node; "
+                "disabling bond or activate makes the goal unreachable. This is "
+                "structurally distinct from scaffold/catalyst/role site-colour "
+                "baselines."
+            ),
+            "n": a["n"],
+            "site_layout": a["site_layout"],
+            "n4_intact_min_events": a["intact"]["optimal"]["min_events"],
+            "n4_intact_witness": a["intact"]["optimal"]["witness"],
+            "n4_path_witness": a["intact"]["path_witness"],
+            "n4_path_witness_cost": a["intact"]["path_witness_cost"],
+            "n4_prevented_reachable": a["prevented"]["optimal"]["reachable"],
+            "n4_removed_total_min": a["removed"]["total_min"],
+            "n4_removed_post_equals_initial": a["removed"]["post_equals_initial"],
+            "n4_equal_cost_retained_post_goal_min": a["equal_cost_control"][
+                "retained_post_goal_min"
+            ],
+            "n4_equal_cost_retained_post_active_edges": a["equal_cost_control"][
+                "retained_post_active_edges"
+            ],
+            "n4_equal_cost_retained_post_active_nodes": a["equal_cost_control"][
+                "retained_post_active_nodes"
+            ],
+            "n4_equal_cost_removed_post_equals_initial": a["equal_cost_control"][
+                "removed"
+            ]["post_equals_initial"],
+            "n4_equal_cost_removed_post_goal_min": a["equal_cost_control"][
+                "removed_post_goal_min"
+            ],
+            "n4_equal_cost_retained_total_min": a["equal_cost_control"][
+                "retained_total_min"
+            ],
+            "n4_equal_cost_removed_total_min": a["equal_cost_control"][
+                "removed_total_min"
+            ],
+            "n4_equal_cost_matched_budget": a["equal_cost_control"][
+                "matched_equal_prefix_budget"
+            ],
+            "n4_matched_budget_retained_success": a["equal_cost_control"][
+                "goal_success_at_matched_budget"
+            ]["retained"],
+            "n4_matched_budget_removed_success": a["equal_cost_control"][
+                "goal_success_at_matched_budget"
+            ]["removed"],
+            "n4_noop_total_min": a["equal_cost_control"]["noop_total_min"],
+            "n4_noop_equals_removed_total": a["equal_cost_control"][
+                "noop_equals_removed_total"
+            ],
+            "no_activation_before_edge_formation": a["causal_accessibility"][
+                "no_activation_before_edge_formation"
+            ],
+            "each_new_persistent_edge_enables_activation": a["causal_accessibility"][
+                "each_new_persistent_edge_enables_activation"
+            ],
+            "bond_disabled_goal_reachable": a["rule_variants"]["bond_disabled"][
+                "goal_reachable"
+            ],
+            "activate_disabled_goal_reachable": a["rule_variants"][
+                "activate_disabled"
+            ]["goal_reachable"],
+            "scale_formula": a["scale"]["min_events_formula"],
+            "scale_principle": a["scale"]["principle"],
+            "scale_checks": a["scale"]["checks_total"],
+            "scale_all_optimal": a["scale"]["all_schedules_optimal"],
+            "scale_n_values": [row["n"] for row in a["scale"]["rows"]],
+            "exact_n4_bfs_min_events": a["scale"]["exact_n4_bfs_check"]["min_events"],
+            "exact_n4_bfs_matches": a["scale"]["exact_n4_bfs_check"]["matches"],
+            "state_space_size_n4": a["site_layout"]["state_space_size"],
+        },
+        "condensation_cost_model_boundary": projection_evidence,
         "equal_cost_control": {
             "idle_site": 5,
             "family_A_role_catalyzed_generations": {
-                **{k: g_path[k] for k in _EC_FIELDS},
+                **{k: g_path_ec[k] for k in _EC_FIELDS},
                 "path_cycle_grid_consistent": g_consistent,
-                "star_matched_equal_prefix_budget": g_ec["star"]["matched_equal_prefix_budget"],
+                "star_matched_equal_prefix_budget": g_ec["star"][
+                    "matched_equal_prefix_budget"
+                ],
                 "star_note": (
                     "star6 alternating length4 goal is unreachable because star6 has "
                     "no 4-vertex simple path (max simple path 3 vertices), so its "
@@ -132,65 +504,305 @@ def build_study() -> Dict[str, Any]:
                     "newly catalyzed scaffolds."
                 ),
                 "per_graph": g_ec,
-                "lesson": g_path["lesson"],
+                "lesson": g_path_ec["lesson"],
             },
             "family_B_resource_condensation": {
-                **{k: c_path[k] for k in _EC_FIELDS},
+                **{k: c_path_ec[k] for k in _EC_FIELDS},
                 "all_four_graphs_consistent": c_consistent,
                 "per_graph": c_ec,
-                "lesson": c_path["lesson"],
+                "lesson": c_path_ec["lesson"],
+            },
+            "family_C_adaptive_topology_network": {
+                **{k: a_ec[k] for k in _EC_FIELDS},
+                "per_graph": {"n4": a_ec},
+                "note": (
+                    "Single n=4 adaptive topology-register world with idle off edge "
+                    "register 23 at site 9: retained prefix [bond_01, disrupt_edge_23] "
+                    "leaves active edge e01 (active_edges="
+                    f"{a['equal_cost_control']['retained_post_active_edges']}, "
+                    "active_nodes="
+                    f"{a['equal_cost_control']['retained_post_active_nodes']}); removed prefix "
+                    "[bond_01, disrupt_edge_01] returns to initial; matched budget 7 "
+                    "separates them; no-op initial control has total 8 equal to removed total."
+                ),
+                "lesson": a_ec["lesson"],
             },
             "lesson": (
-                "Equal-cost intervention controls hold prefix cost fixed and "
-                "compare retaining the formed structure (idle disrupt on vacant "
-                "site 5) with removing it (disrupt the seed) and with a no-op "
-                "initial control. Generational path/cycle/grid: retained post "
-                f"remaining {g_path['retained_post_goal_min']} vs removed "
-                f"{g_path['removed_post_goal_min']}; retained total "
-                f"{g_path['retained_total_min']} vs removed "
-                f"{g_path['removed_total_min']}; at matched equal-prefix budget "
-                f"{g_path['matched_equal_prefix_budget']} retained success="
-                f"{g_path['retained_goal_success_at_matched_budget']} and removed "
-                f"success={g_path['removed_goal_success_at_matched_budget']}; "
-                f"no-op total {g_path['noop_total_min']} equals removed total. "
+                "Equal-cost intervention controls hold prefix cost fixed and compare "
+                "retaining the formed structure (idle disrupt on a vacant/off site) "
+                "with removing it and with a no-op initial control. Generational "
+                "path/cycle/grid: retained post remaining "
+                f"{g_path_ec['retained_post_goal_min']} vs removed "
+                f"{g_path_ec['removed_post_goal_min']}; retained total "
+                f"{g_path_ec['retained_total_min']} vs removed "
+                f"{g_path_ec['removed_total_min']}; matched budget "
+                f"{g_path_ec['matched_equal_prefix_budget']} retained success="
+                f"{g_path_ec['retained_goal_success_at_matched_budget']} removed "
+                f"success={g_path_ec['removed_goal_success_at_matched_budget']}; "
+                f"no-op total {g_path_ec['noop_total_min']} equals removed total. "
                 "Condensation all four graphs: retained post remaining "
-                f"{c_path['retained_post_goal_min']} vs removed "
-                f"{c_path['removed_post_goal_min']}; retained total "
-                f"{c_path['retained_total_min']} vs removed "
-                f"{c_path['removed_total_min']}; at matched equal-prefix budget "
-                f"{c_path['matched_equal_prefix_budget']} retained success="
-                f"{c_path['retained_goal_success_at_matched_budget']} and removed "
-                f"success={c_path['removed_goal_success_at_matched_budget']}; "
-                f"no-op total {c_path['noop_total_min']} equals removed total. "
-                "The difference is attributable to the causal intervention on the "
+                f"{c_path_ec['retained_post_goal_min']} vs removed "
+                f"{c_path_ec['removed_post_goal_min']}; retained total "
+                f"{c_path_ec['retained_total_min']} vs removed "
+                f"{c_path_ec['removed_total_min']}; matched budget "
+                f"{c_path_ec['matched_equal_prefix_budget']} retained success="
+                f"{c_path_ec['retained_goal_success_at_matched_budget']} removed "
+                f"success={c_path_ec['removed_goal_success_at_matched_budget']}; "
+                f"no-op total {c_path_ec['noop_total_min']} equals removed total. "
+                "Adaptive topology n=4: retained post remaining "
+                f"{a_ec['retained_post_goal_min']} vs removed "
+                f"{a_ec['removed_post_goal_min']}; retained total "
+                f"{a_ec['retained_total_min']} vs removed "
+                f"{a_ec['removed_total_min']}; matched budget "
+                f"{a_ec['matched_equal_prefix_budget']} retained success="
+                f"{a_ec['retained_goal_success_at_matched_budget']} removed "
+                f"success={a_ec['removed_goal_success_at_matched_budget']}; "
+                f"no-op total {a_ec['noop_total_min']} equals removed total. "
+                "Each difference is attributable to the causal intervention on the "
                 "formed structure, not to prefix cost or event type."
             ),
         },
         "shared_principles": [
-            "Autonomous onset: no scaffold/catalyst/role is supplied or installed; local raw interactions alone nucleate persistent structure.",
-            "Cumulative organization: intact histories write increasingly many distinct persistent structure sites (generational alternating chain / condensation catalysts+roles), not a static or noisy scalar.",
             (
-                "Matched intact/prevented/removed on path/cycle/grid2x3 in both families (and on star in condensation): intact reaches goal at minimum budget, prevented single-raw world is unreachable at any budget, removed world returns to initial after local disruption and requires extra total budget; matched-budget removal fails. "
-                "Equal-cost intervention control (idle vacant site 5, equal prefix cost): generational retained post remaining 4 vs removed 5 (retained total 6 vs removed 7; matched budget 6 retained succeeds, removed fails) and condensation retained post remaining 4 vs removed 6 (retained total 7 vs removed 9; matched budget 7 retained succeeds, removed fails); no-op initial control prefixes leave initial and have total 7 (generational) and 9 (condensation), equal to the removed totals, so the difference is attributable to the causal intervention on the formed structure rather than prefix cost/event type. "
-                "Star exception in the generational family: the alternating length4 goal is unreachable because star6 has no 4-vertex simple path (star max simple path 3 vertices), not because roles cannot neighbor scaffolds; star_role_scaffold_adjacency_witness shows role0 adjacent to newly catalyzed scaffold3 with alternating chain length3 [1,0,3] and chain length4 None. Condensation pattern holds on all four fabrics including star."
+                "Distinct tested mechanisms: family A (role-catalyzed generational "
+                "scaffold/role organization) and family C (adaptive topology-register "
+                "autonomous edge formation) are treated as distinct organizational "
+                "mechanisms. Family B (resource condensation) is explicitly classified "
+                "as cost_model_boundary_delayed_projection, NOT an independent "
+                "organizational mechanism: projecting DOUBLE->vacant and catalyst/role "
+                "-> scaffold/role reproduces the non-catalyze generational reachable "
+                "transition relation on all four graphs, and every non-empty "
+                "organization count profile costs exactly one additional event."
             ),
-            "Structure enables further organization: first role cost is lower intact than total after removal on all tested fabrics; prevented role unreachable in both families.",
-            "Single-site recovery: every goal scaffold/catalyst/role site recovers in 1 event via local neighbor rule on path/cycle/grid2x3 in generational and on all four fabrics including star in condensation; generational star has empty recovery because its alternating-chain goal is unreachable (no 4-vertex simple path).",
-            "Cross-topology boundary: condensation counts invariant across path/cycle/star/grid; generational alternating-chain goal blocked on star due to absence of a 4-vertex simple path (star max simple path 3 vertices) while count-only goal reachable in 5 events and a role still neighbors newly catalyzed scaffolds (chain length3 witness), showing topology path structure matters for length4 cumulative adjacency. Grid2x3 reaches the alternating goal in 5 events with catalyze disabled (intact_no_catalyze_grid, witness nucleate_1,grow_0,grow_3,role_2,role_4), so final adjacency does not establish causal generation by catalysis.",
-            "Scale/lower-bound: one-site-write local first-writer bound k structure sites >=k events; verified explicit schedules are tight for generational minimum events max(L,5) (24 path/cycle checks over even L in {4,6,8} and n>=max(L,5), with exact n=6 BFS checks matching 5 for L=4 and 6 for L=6) and for condensation k+r+1 (189 checks, exact n=6 BFS matches).",
-            "Representation relabeling invariance verified in generational family.",
-            "Rule boundaries/counterexamples: thresholds, missing growth/organization, and disruption change costs/necessity in these stage-1 families; no unconditional scaffold necessity claimed. Path6 no_catalyze min is 7 vs base 5, while grid2x3 no_catalyze reaches the goal in 5 (final adjacency != causal generation). Condensation organize explicitly accepts old states 0/1/2 (vacant/raw/double; raw permitted; organize_allowed_old_states=[0,1,2]). The direct raw-role boundary is preserved from the parent autonomous-organization counterexample (notes/autonomous_organization/claims.tsv AA-06: direct_raw role rule gives first role in 1 event without scaffold), not retested in stage 1.",
+            (
+                "Autonomous onset: no scaffold/catalyst/role or active edge/topology "
+                "is supplied or installed; family A/B nucleate persistent structure "
+                "from local raw interactions and family C forms edges autonomously "
+                "from node activity via uniform local bond events."
+            ),
+            (
+                "Cumulative organization: intact family A histories write increasingly "
+                "many distinct persistent structure sites (alternating chain), family C "
+                "histories write increasingly many active node and edge-register sites "
+                "(n=4: 1->2->...->7 active sites along the 6-event path witness), and "
+                "family B retains its exact catalyst+role growth data as a delayed "
+                "projection boundary rather than separate mechanism evidence."
+            ),
+            (
+                "Matched intact/prevented/removed: family A path/cycle/grid2x3 intact 5, "
+                "prevented unreachable, removed total 7; family B path/cycle/star/grid2x3 "
+                "intact 6, prevented unreachable, removed total 9 (kept as delayed-"
+                "projection data); family C n=4 intact 6, prevented (no active node) "
+                "unreachable, removed prefix [bond_01,disrupt_edge_01] returns to "
+                "initial and total min 8. Equal-cost intervention controls (equal "
+                "prefix cost): generational retained remaining 4/total 6 vs removed "
+                "5/total 7 (matched budget 6); condensation retained 4/total 7 vs "
+                "removed 6/total 9 (matched budget 7); adaptive topology retained "
+                "remaining 5/total 7 vs removed 6/total 8 (matched budget 7, retained "
+                "succeeds, removed fails); no-op initial control totals equal the "
+                "removed totals (7, 9, 8). Star exception in family A: alternating "
+                "length4 goal unreachable (star6 has no 4-vertex simple path, max "
+                "simple path 3 vertices), not because roles cannot neighbor scaffolds "
+                "(star_role_scaffold_adjacency_witness: role0 neighbors newly "
+                "catalyzed scaffold3, chain length3 [1,0,3], chain length4 None); "
+                "condensation pattern holds on all four fabrics including star."
+            ),
+            (
+                "Structure enables further organization: family A first role cost is "
+                "lower intact than total after removal on all tested fabrics and "
+                "prevented role is unreachable; family B same data as delayed "
+                "projection; family C causal accessibility is exact: no activate event "
+                "is enabled and at most node 0 is active in any state reachable "
+                "without a bond event, while each persistent bond event enables "
+                "activation of a previously inactive node (bond_01->node1, "
+                "bond_12->node2, bond_23->node3)."
+            ),
+            (
+                "Recovery boundary (qualified): the selected optimal-witness final "
+                "state recovers every active structure site in 1 event for family A "
+                "path/cycle/grid2x3 and family B all four fabrics (star family A has "
+                "no reachable alternating-chain goal). This selected-witness statement "
+                "must NOT be generalized: all-reachable goal-state damage recovery "
+                "shows family B path6 has 560 damage cases across 105 reachable goal "
+                "states, of which 53 require >1 event (max 3; example goal state "
+                "[3,4,3,3,4,0] with disrupt_0 needs 3 events: disrupt_1, "
+                "grow_catalyst_1, organize_0). Family B cycle 610 cases/34 >1, star "
+                "610/114, grid2x3 660/20; family A all-reachable cases all recover "
+                "in 1 (path 137, cycle 240, grid2x3 294; star 0 cases)."
+            ),
+            (
+                "Cross-topology boundary: condensation counts invariant across "
+                "path/cycle/star/grid as delayed projection data; generational "
+                "alternating-chain goal blocked on star due to absence of a 4-vertex "
+                "simple path (max 3 vertices) while count-only goal reachable in 5 "
+                "events; grid2x3 reaches the alternating goal in 5 events with catalyze "
+                "disabled (intact_no_catalyze_grid witness nucleate_1,grow_0,grow_3,"
+                "role_2,role_4), so final adjacency does not establish causal "
+                "generation by catalysis. Adaptive topology connectivity clause is "
+                "load-bearing: a reachable state with all 4 nodes active and 3 active "
+                "edges is not a goal when node 3 is isolated (triangle on 0,1,2 after "
+                "disrupt_edge_03)."
+            ),
+            (
+                "Scale/lower-bound: one-site-write local first-writer bound k new "
+                "structure sites >= k events; verified explicit schedules are tight for "
+                "generational minimum events max(L,5) (24 path/cycle checks over even "
+                "L in {4,6,8} and n>=max(L,5), exact n=6 BFS 5 for L=4 and 6 for L=6), "
+                "condensation k+r+1 (189 checks, exact n=6 BFS matches; exact data "
+                "kept), and adaptive topology 2(n-1) for n=4,5,6,7 (4/4 schedules "
+                "optimal, exact n=4 BFS over 1024 states min 6 and n=5 BFS min 8)."
+            ),
+            (
+                "Representation relabeling invariance verified in generational family."
+            ),
+            (
+                "Rule boundaries/counterexamples: thresholds, missing growth/"
+                "organization, and disruption change costs/necessity; family C bond "
+                "disabled and activate disabled both make the goal unreachable "
+                "(states explored 2 and 16), and the declared i<j orientation makes "
+                "only-highest-index initial activity unreachable. Condensation organize "
+                "explicitly accepts old states 0/1/2 (vacant/raw/double; raw "
+                "permitted; organize_allowed_old_states=[0,1,2]). Direct raw-role "
+                "boundary preserved from parent notes/autonomous_organization/claims.tsv "
+                "AA-06 (not retested here). Condensation is a cost-model delayed "
+                "projection boundary, not a separate mechanism."
+            ),
+        ],
+        "counterexamples": [
+            {
+                "name": "condensation_delayed_projection_not_independent_mechanism",
+                "evidence": (
+                    "DOUBLE->vacant, catalyst->scaffold, role->role projection makes "
+                    "projected reachable states equal on all four graphs and projected "
+                    "transition edges equal the generational no-catalyze relation "
+                    "(6661/8866/8788/9828 edges path/cycle/star/grid2x3); full "
+                    "generational has extra catalyze transitions (623/756/709/733); "
+                    "all 27 non-empty organization count profiles cost exactly +1 "
+                    "condensation event and goal min is 6 vs 5."
+                ),
+                "lesson": (
+                    "Condensation is a cost-model boundary/delayed projection of the "
+                    "non-catalyze generational rule core, not independent evidence of "
+                    "a distinct organizational mechanism."
+                ),
+            },
+            {
+                "name": "recovery_selected_witness_does_not_generalize",
+                "evidence": (
+                    "Condensation path6 all-reachable goal damage recovery: 560 cases, "
+                    "387 cost 1, 53 cost >1, max 3, example goal [3,4,3,3,4,0] "
+                    "disrupt_0 needs 3 events (disrupt_1,grow_catalyst_1,organize_0); "
+                    "selected optimal-witness final state recovers all active sites "
+                    "in 1 event."
+                ),
+                "lesson": (
+                    "Single-site recovery in 1 event is qualified to the selected "
+                    "witness final state; all reachable goal states have a nontrivial "
+                    ">1-event recovery boundary."
+                ),
+            },
+            {
+                "name": "adaptive_topology_bond_disabled_unreachable",
+                "evidence": (
+                    "n=4 allow_bond=False: goal unreachable, min_events None, states "
+                    "explored 2; no edge register can turn on."
+                ),
+                "lesson": (
+                    "Autonomous edge formation is necessary for connectivity and node "
+                    "activation under this rule family."
+                ),
+            },
+            {
+                "name": "adaptive_topology_activate_disabled_unreachable",
+                "evidence": (
+                    "n=4 allow_activate=False: goal unreachable, min_events None, states "
+                    "explored 16; node 0 bonds edges but no other node becomes active."
+                ),
+                "lesson": (
+                    "Edge formation alone is insufficient; propagation along formed "
+                    "edges is required."
+                ),
+            },
+            {
+                "name": "adaptive_topology_edge_count_not_connectivity",
+                "evidence": (
+                    "Reachable word bond_01,activate_01,bond_12,bond_02,activate_02,"
+                    "bond_03,activate_03,disrupt_edge_03 gives all nodes active and "
+                    "3 active edges (>=n-1) but triangle {01,02,12} isolates node 3: "
+                    "connected=False, goal=False."
+                ),
+                "lesson": (
+                    "The goal's spanning connectivity clause is load-bearing; edge "
+                    "count alone is insufficient."
+                ),
+            },
+            {
+                "name": "adaptive_topology_oriented_bond_rule_boundary",
+                "evidence": (
+                    "n=4 initial only node 3 active: i<j bond rule has no enabled bond "
+                    "event (no higher-index inactive target), goal unreachable, states "
+                    "explored 2."
+                ),
+                "lesson": (
+                    "The declared lower-index-to-higher-index bond orientation is a scope "
+                    "boundary of this rule family; initial node 0 is required for the "
+                    "scale schedules."
+                ),
+            },
         ],
         "tensions_resolved_scoped": {
-            "autonomous_vs_supplied": "resolved: all structures arise from uniform local rules and initial raw monomers; disruption is a local uniform event, not supply/install.",
-            "intact_prevented_removed": (
-                "resolved on path/cycle/grid2x3 in both families and on star in condensation; star generational alternating-chain exception recorded (no 4-vertex simple path, not lack of role-scaffold adjacency). "
-                "Equal-cost intervention controls (idle site5): generational retained remaining4/total6/success at budget6 vs removed5/7/fail; condensation retained4/7/success at budget7 vs removed6/9/fail; no-op totals 7 and 9 equal removed totals, isolating the causal effect of disrupting the formed structure from prefix cost."
+            "autonomous_vs_supplied": (
+                "resolved: family A/B structures arise from uniform local rules and "
+                "initial raw monomers; family C forms edge-register sites from node "
+                "activity with all edge registers initially off and no supplied active "
+                "topology; disruption/disrupt_edge are uniform local events, not "
+                "supply/install."
             ),
-            "cumulative_not_isolated": "resolved on path/cycle/grid2x3: 5-event generational alternating chain and 6-event condensation catalyst+role growth; not isolated repair/shortcut; star generational alternating-chain goal is a recorded boundary due to absence of a 4-vertex simple path; grid2x3 reaches the alternating goal without catalysis so final adjacency is not itself evidence of causal generation.",
-            "rules_topology_representation_scale": "partially resolved/scoped: explicit cross-topology, rule variant, representation and scale results with boundary counterexamples; star obstruction is a graph simple-path limit (max 3 vertices); condensation organize rule accepts old states 0/1/2 (raw 1 permitted); grid2x3 no-catalyze reaches the goal in 5 events.",
-            "universal_necessity": "scoped: no universal scaffold/catalysis necessity; rules and topology matter; final adjacency != causal generation (grid2x3 no-catalyze); general all-rule/infinite/stochastic theory remains open.",
-            "physical_lifts": "unclaimed: no relativity/quantum/gravity/agency/selection claims; finite deterministic local-event theory only.",
+            "intact_prevented_removed": (
+                "resolved on path/cycle/grid2x3 in family A and all four fabrics in "
+                "family B (kept as delayed-projection data), and for n=4 in family C "
+                "(intact 6, prevented unreachable, removed total 8). Equal-cost "
+                "intervention controls hold prefix cost fixed: generational retained "
+                "remaining4/total6/success at budget6 vs removed5/7/fail; condensation "
+                "retained4/7/success at budget7 vs removed6/9/fail; adaptive retained "
+                "5/7/success at budget7 vs removed6/8/fail; no-op totals 7, 9, 8 equal "
+                "the removed totals. Star generational alternating-chain exception "
+                "recorded (no 4-vertex simple path, not lack of role-scaffold adjacency)."
+            ),
+            "cumulative_not_isolated": (
+                "resolved for the distinct mechanisms: family A 5-event alternating "
+                "chain on path/cycle/grid and 6-event adaptive topology path witness "
+                "activating 4 nodes and 3 persistent edges (7 active sites); family B's "
+                "6-event catalyst+role growth is exact data but classified as a delayed "
+                "projection of the non-catalyze generational core, not independent "
+                "mechanism evidence. Star family A alternating goal is a recorded "
+                "boundary; grid2x3 no-catalyze reaches the alternating goal in 5 events."
+            ),
+            "rules_topology_representation_scale": (
+                "partially resolved/scoped: explicit cross-topology, rule variant, "
+                "representation and scale results with boundary counterexamples; star "
+                "obstruction is a graph simple-path limit (max 3 vertices); adaptive "
+                "topology has bond/activate necessity boundaries, oriented-bond "
+                "boundary, connectivity counterexample and 2(n-1) scale tightness for "
+                "n=4..7 (exact BFS n=4 and n=5); condensation organize rule accepts old "
+                "states 0/1/2 (raw permitted) and is a cost-model projection boundary."
+            ),
+            "universal_necessity": (
+                "scoped: no universal scaffold/catalysis/topology necessity; rules and "
+                "topology matter; final adjacency != causal generation (grid2x3 "
+                "no-catalyze); condensation not independent mechanism; selected-witness "
+                "recovery does not generalize to all reachable goal states; general "
+                "all-rule/infinite/stochastic theory remains open."
+            ),
+            "physical_lifts": (
+                "unclaimed: no relativity/quantum/gravity/agency/selection claims; finite "
+                "deterministic local-event theory only."
+            ),
         },
-        "scope": "Finite deterministic exact local-event systems; no physical/quantum/gravity claim; broad stochastic/infinite/general shared-fabric laws remain future work.",
+        "scope": (
+            "Finite deterministic exact local-event systems; no physical/quantum/gravity "
+            "claim; family B condensation is a cost-model delayed projection boundary, "
+            "not independent mechanism evidence; broad stochastic/infinite/general "
+            "shared-fabric laws remain future work."
+        ),
     }

@@ -1,10 +1,172 @@
 {
   "data_files": {
-    "raw.json": "6fcff0f7b94e1404fa3bf9900f21077d098db37c9a88cacf8171f631125ca116"
+    "raw.json": "7302ed6d4ab9917b3e4487f82c234c8229a854c849abeb0cfef31659e83f818f"
   },
   "schema": "autonomous_dialectic_stage1_results_v1",
   "summary": {
+    "adaptive_topology_organization": {
+      "causal_accessibility": {
+        "each_new_persistent_edge_enables_activation": true,
+        "initial_enabled_activate_events": [],
+        "initial_enabled_bond_events": [
+          "bond_01",
+          "bond_02",
+          "bond_03"
+        ],
+        "max_active_nodes_without_any_bond_event": 1,
+        "no_activation_before_edge_formation": true,
+        "states_reachable_without_any_bond_event": 2
+      },
+      "counterexample_names": [
+        "bond_disabled_unreachable",
+        "activate_disabled_unreachable",
+        "disruption_erases_formed_edge_and_costs_more",
+        "edge_count_without_connectivity_not_goal",
+        "oriented_bond_rule_highest_initial_active_unreachable"
+      ],
+      "equal_cost_control": {
+        "matched_equal_prefix_budget": 7,
+        "noop_equals_removed_total": true,
+        "noop_prefix": [
+          "disrupt_edge_23",
+          "disrupt_edge_23"
+        ],
+        "noop_total_min": 8,
+        "prefix_cost": 2,
+        "removed_goal_success_at_matched_budget": false,
+        "removed_post_active_edges": [],
+        "removed_post_goal_min": 6,
+        "removed_prefix": [
+          "bond_01",
+          "disrupt_edge_01"
+        ],
+        "removed_total_min": 8,
+        "retained_goal_success_at_matched_budget": true,
+        "retained_post_active_edges": [
+          "01"
+        ],
+        "retained_post_active_nodes": [
+          0
+        ],
+        "retained_post_goal_min": 5,
+        "retained_prefix": [
+          "bond_01",
+          "disrupt_edge_23"
+        ],
+        "retained_total_min": 7
+      },
+      "goal": "all n nodes active and active edge graph (undirected connectivity over active edge registers) has >= n-1 active edges and is connected spanning all n nodes",
+      "intact_min_events": 6,
+      "intact_witness": [
+        "bond_01",
+        "activate_01",
+        "bond_12",
+        "activate_12",
+        "bond_23",
+        "activate_23"
+      ],
+      "n": 4,
+      "path_witness": [
+        "bond_01",
+        "activate_01",
+        "bond_12",
+        "activate_12",
+        "bond_23",
+        "activate_23"
+      ],
+      "path_witness_all_events_enabled": true,
+      "path_witness_cost": 6,
+      "prevented_reachable": false,
+      "removed_post_equals_initial": true,
+      "removed_prefix": [
+        "bond_01",
+        "disrupt_edge_01"
+      ],
+      "removed_total_min": 8,
+      "rule_summary": "Binary node-activity sites 0..n-1 and binary edge-register sites for pairs i<j (initial all off; no supplied active topology). bond_{ij} reads node i,node j,edge e_ij: if node i active, node j inactive and e_ij off -> e_ij=on; activate_{ij} reads node i,edge e_ij: if node i active and e_ij on -> node j active; disrupt_edge_{ij} -> 0; disrupt_node_i -> 0. Uniform one-site local writes only.",
+      "rule_variants": {
+        "activate_disabled": {
+          "goal_reachable": false,
+          "min_events": null,
+          "post_equals_initial": null,
+          "states_explored": 16,
+          "total_min": null
+        },
+        "bond_disabled": {
+          "goal_reachable": false,
+          "min_events": null,
+          "post_equals_initial": null,
+          "states_explored": 2,
+          "total_min": null
+        },
+        "disrupt_edge_returns_to_initial": {
+          "goal_reachable": null,
+          "min_events": null,
+          "post_equals_initial": true,
+          "states_explored": null,
+          "total_min": 8
+        },
+        "initial_only_highest_index_active": {
+          "goal_reachable": false,
+          "min_events": null,
+          "post_equals_initial": null,
+          "states_explored": 2,
+          "total_min": null
+        }
+      },
+      "scale": {
+        "all_schedules_optimal": true,
+        "checks_total": 4,
+        "exact_n4_bfs_matches": true,
+        "exact_n4_bfs_min_events": 6,
+        "exact_n4_bfs_states_explored": 155,
+        "exact_n5_bfs_matches": true,
+        "exact_n5_bfs_min_events": 8,
+        "min_events_formula": "2*(n-1)",
+        "n_values": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "principle": "For the adaptive topology-register world on n nodes with only node 0 initially active, every goal state needs at least n-1 distinct new node-activity sites active (each written by a distinct activate event) and at least n-1 distinct active edge-register sites (each written by a distinct bond event, since all edge registers start off and only bond writes 1); on a one-site-write local-event world these are 2(n-1) distinct new active sites, so at least 2(n-1) events are required. Path-chain schedules bond_0{1},activate_01,... achieve exactly 2(n-1) events for n=4,5,6,7, verified exact BFS for n=4 and n=5 and explicit schedules for all four scales."
+      },
+      "site_layout": {
+        "edge_register_sites": {
+          "01": 4,
+          "02": 5,
+          "03": 6,
+          "12": 7,
+          "13": 8,
+          "23": 9
+        },
+        "node_sites": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "state_space_bits": 10,
+        "state_space_size": 1024,
+        "total_sites": 10
+      }
+    },
     "cross_family": {
+      "condensation_cost_model_boundary": {
+        "all_graphs_nonempty_profiles_extra_one_event": true,
+        "all_graphs_projected_transition_relation_equals_generational_no_catalyze": true,
+        "classification": "cost_model_boundary_delayed_projection",
+        "extra_cost_per_organized_projection": 1,
+        "independent_organizational_mechanism": false
+      },
+      "counterexample_names": [
+        "condensation_delayed_projection_not_independent_mechanism",
+        "recovery_selected_witness_does_not_generalize",
+        "adaptive_topology_bond_disabled_unreachable",
+        "adaptive_topology_activate_disabled_unreachable",
+        "adaptive_topology_edge_count_not_connectivity",
+        "adaptive_topology_oriented_bond_rule_boundary"
+      ],
       "equal_cost_control": {
         "family_A_role_catalyzed_generations": {
           "lesson": "Equal-cost intervention control (idle vacant site 5): retained prefix ['nucleate_1', 'disrupt_5'] (cost 2) leaves the formed structure (idle_disrupt_noop=True) with post-prefix remaining goal min 4 and total min 6; removed prefix ['nucleate_1', 'disrupt_1'] (cost 2) returns to the initial state (post_equals_initial=True) with post-prefix remaining goal min 5 and total min 7. At matched equal-prefix budget 6, retained goal success=True and removed goal success=False. No-op initial control prefix ['disrupt_5', 'disrupt_5'] (cost 2) leaves initial (post_equals_initial=True) and has total min 7 (equals removed total=True). The removed-vs-retained difference is thus attributable to the causal intervention on the formed structure, not to prefix cost or event type.",
@@ -447,12 +609,95 @@
           ],
           "retained_total_min": 7
         },
+        "family_C_adaptive_topology_network": {
+          "lesson": "Equal-cost intervention control (idle off edge register 23 at site 9, initial off=True): retained prefix ['bond_01', 'disrupt_edge_23'] (cost 2) leaves the formed edge (idle_disrupt_noop=True) with post-prefix remaining goal min 5 and total min 7; removed prefix ['bond_01', 'disrupt_edge_01'] (cost 2) returns to the initial state (post_equals_initial=True) with post-prefix remaining goal min 6 and total min 8. At matched equal-prefix budget 7, retained goal success=True and removed goal success=False. No-op initial control prefix ['disrupt_edge_23', 'disrupt_edge_23'] (cost 2) leaves initial (post_equals_initial=True) and has total min 8 (equals removed total=True). The removed-vs-retained difference is attributable to the causal intervention on the autonomously formed edge register, not to prefix cost or event type.",
+          "matched_equal_prefix_budget": 7,
+          "noop_equals_removed_total": true,
+          "noop_prefix": [
+            "disrupt_edge_23",
+            "disrupt_edge_23"
+          ],
+          "noop_total_min": 8,
+          "note": "Single n=4 adaptive topology-register world with idle off edge register 23 at site 9: retained prefix [bond_01, disrupt_edge_23] leaves active edge e01 (active_edges=['01'], active_nodes=[0]); removed prefix [bond_01, disrupt_edge_01] returns to initial; matched budget 7 separates them; no-op initial control has total 8 equal to removed total.",
+          "per_graph": {
+            "n4": {
+              "equal_prefix_cost": true,
+              "idle_site": 9,
+              "lesson": "Equal-cost intervention control (idle off edge register 23 at site 9, initial off=True): retained prefix ['bond_01', 'disrupt_edge_23'] (cost 2) leaves the formed edge (idle_disrupt_noop=True) with post-prefix remaining goal min 5 and total min 7; removed prefix ['bond_01', 'disrupt_edge_01'] (cost 2) returns to the initial state (post_equals_initial=True) with post-prefix remaining goal min 6 and total min 8. At matched equal-prefix budget 7, retained goal success=True and removed goal success=False. No-op initial control prefix ['disrupt_edge_23', 'disrupt_edge_23'] (cost 2) leaves initial (post_equals_initial=True) and has total min 8 (equals removed total=True). The removed-vs-retained difference is attributable to the causal intervention on the autonomously formed edge register, not to prefix cost or event type.",
+              "matched_equal_prefix_budget": 7,
+              "noop_equals_removed_total": true,
+              "noop_post_equals_initial": true,
+              "noop_prefix": [
+                "disrupt_edge_23",
+                "disrupt_edge_23"
+              ],
+              "noop_total_min": 8,
+              "prefix_cost": 2,
+              "removed_goal_success_at_matched_budget": false,
+              "removed_post_equals_initial": true,
+              "removed_post_goal_min": 6,
+              "removed_post_state": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "removed_prefix": [
+                "bond_01",
+                "disrupt_edge_01"
+              ],
+              "removed_total_min": 8,
+              "retained_goal_success_at_matched_budget": true,
+              "retained_idle_disrupt_noop": true,
+              "retained_post_goal_min": 5,
+              "retained_post_state": [
+                1,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "retained_prefix": [
+                "bond_01",
+                "disrupt_edge_23"
+              ],
+              "retained_total_min": 7
+            }
+          },
+          "prefix_cost": 2,
+          "removed_goal_success_at_matched_budget": false,
+          "removed_post_goal_min": 6,
+          "removed_prefix": [
+            "bond_01",
+            "disrupt_edge_01"
+          ],
+          "removed_total_min": 8,
+          "retained_goal_success_at_matched_budget": true,
+          "retained_post_goal_min": 5,
+          "retained_prefix": [
+            "bond_01",
+            "disrupt_edge_23"
+          ],
+          "retained_total_min": 7
+        },
         "idle_site": 5,
-        "lesson": "Equal-cost intervention controls hold prefix cost fixed and compare retaining the formed structure (idle disrupt on vacant site 5) with removing it (disrupt the seed) and with a no-op initial control. Generational path/cycle/grid: retained post remaining 4 vs removed 5; retained total 6 vs removed 7; at matched equal-prefix budget 6 retained success=True and removed success=False; no-op total 7 equals removed total. Condensation all four graphs: retained post remaining 4 vs removed 6; retained total 7 vs removed 9; at matched equal-prefix budget 7 retained success=True and removed success=False; no-op total 9 equals removed total. The difference is attributable to the causal intervention on the formed structure, not to prefix cost or event type."
+        "lesson": "Equal-cost intervention controls hold prefix cost fixed and compare retaining the formed structure (idle disrupt on a vacant/off site) with removing it and with a no-op initial control. Generational path/cycle/grid: retained post remaining 4 vs removed 5; retained total 6 vs removed 7; matched budget 6 retained success=True removed success=False; no-op total 7 equals removed total. Condensation all four graphs: retained post remaining 4 vs removed 6; retained total 7 vs removed 9; matched budget 7 retained success=True removed success=False; no-op total 9 equals removed total. Adaptive topology n=4: retained post remaining 5 vs removed 6; retained total 7 vs removed 8; matched budget 7 retained success=True removed success=False; no-op total 8 equals removed total. Each difference is attributable to the causal intervention on the formed structure, not to prefix cost or event type."
       },
       "family_A_invariants": {
         "first_role_intact": 2,
         "first_role_removed_total": 4,
+        "mechanism_classification": "independent_role_catalyzed_generational_scaffold_mechanism",
         "path_intact_min_events": 5,
         "path_prevented_reachable": false,
         "path_removed_total_min": 7,
@@ -469,13 +714,294 @@
         "first_catalyst_intact": 2,
         "first_role_intact": 3,
         "first_role_removed_total": 6,
+        "independent_organizational_mechanism": false,
+        "mechanism_classification": "cost_model_boundary_delayed_projection",
         "path_intact_min_events": 6,
         "path_prevented_reachable": false,
         "path_removed_total_min": 9,
         "scale_all_optimal": true,
         "scale_checks": 189
       },
-      "shared_principles_count": 9,
+      "family_C_invariants": {
+        "activate_disabled_goal_reachable": false,
+        "bond_disabled_goal_reachable": false,
+        "each_new_persistent_edge_enables_activation": true,
+        "exact_n4_bfs_matches": true,
+        "exact_n4_bfs_min_events": 6,
+        "independent_organizational_mechanism": true,
+        "isomorphic_to_site_color_baselines": false,
+        "mechanism_classification": "distinct_autonomous_topology_register_mechanism",
+        "n4_equal_cost_matched_budget": 7,
+        "n4_equal_cost_removed_post_goal_min": 6,
+        "n4_equal_cost_removed_total_min": 8,
+        "n4_equal_cost_retained_post_goal_min": 5,
+        "n4_equal_cost_retained_total_min": 7,
+        "n4_intact_min_events": 6,
+        "n4_matched_budget_removed_success": false,
+        "n4_matched_budget_retained_success": true,
+        "n4_noop_equals_removed_total": true,
+        "n4_noop_total_min": 8,
+        "n4_path_witness": [
+          "bond_01",
+          "activate_01",
+          "bond_12",
+          "activate_12",
+          "bond_23",
+          "activate_23"
+        ],
+        "n4_path_witness_cost": 6,
+        "n4_prevented_reachable": false,
+        "n4_removed_total_min": 8,
+        "no_activation_before_edge_formation": true,
+        "scale_all_optimal": true,
+        "scale_checks": 4,
+        "scale_formula": "2*(n-1)",
+        "scale_n_values": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "state_space_size_n4": 1024
+      },
+      "recovery_boundary": {
+        "family_A_all_graphs": {
+          "cycle": {
+            "all_recover_in_1": true,
+            "cost1_cases": 204,
+            "max_repair_cost": 1,
+            "more_than_1_cases": 0,
+            "reachable_goal_states": 44,
+            "total_cases": 240
+          },
+          "grid2x3": {
+            "all_recover_in_1": true,
+            "cost1_cases": 250,
+            "max_repair_cost": 1,
+            "more_than_1_cases": 0,
+            "reachable_goal_states": 54,
+            "total_cases": 294
+          },
+          "path": {
+            "all_recover_in_1": true,
+            "cost1_cases": 117,
+            "max_repair_cost": 1,
+            "more_than_1_cases": 0,
+            "reachable_goal_states": 25,
+            "total_cases": 137
+          },
+          "star": {
+            "all_recover_in_1": null,
+            "cost1_cases": 0,
+            "max_repair_cost": null,
+            "more_than_1_cases": 0,
+            "reachable_goal_states": 0,
+            "total_cases": 0
+          }
+        },
+        "family_A_path6": {
+          "active_structure_values": [
+            2,
+            3
+          ],
+          "all_recover_in_1": true,
+          "cost1_cases": 117,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [],
+          "full_state_space_goal_states": 32,
+          "lesson": "All-reachable boundary: 137 goal-site damage cases across 25 reachable goal states all recover in 1 event (max repair cost 1); this is an exact exhaustive statement for this finite graph and goal predicate, not a selected-witness extrapolation.",
+          "max_repair_cost": 1,
+          "more_than_1_cases": 0,
+          "reachable_goal_states": 25,
+          "reachable_states_from_initial": 983,
+          "total_cases": 137,
+          "unrecoverable_cases": 0
+        },
+        "family_B_all_graphs": {
+          "cycle": {
+            "all_recover_in_1": false,
+            "cost1_cases": 456,
+            "max_repair_cost": 3,
+            "more_than_1_cases": 34,
+            "reachable_goal_states": 115,
+            "total_cases": 610
+          },
+          "grid2x3": {
+            "all_recover_in_1": false,
+            "cost1_cases": 520,
+            "max_repair_cost": 3,
+            "more_than_1_cases": 20,
+            "reachable_goal_states": 125,
+            "total_cases": 660
+          },
+          "path": {
+            "all_recover_in_1": false,
+            "cost1_cases": 387,
+            "max_repair_cost": 3,
+            "more_than_1_cases": 53,
+            "reachable_goal_states": 105,
+            "total_cases": 560
+          },
+          "star": {
+            "all_recover_in_1": false,
+            "cost1_cases": 376,
+            "max_repair_cost": 3,
+            "more_than_1_cases": 114,
+            "reachable_goal_states": 115,
+            "total_cases": 610
+          }
+        },
+        "family_B_path6": {
+          "active_structure_values": [
+            3,
+            4
+          ],
+          "all_recover_in_1": false,
+          "cost1_cases": 387,
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+          "example_gt1_witnesses": [
+            {
+              "damaged_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "disrupted_site": 0,
+              "goal_state": [
+                3,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                0,
+                0,
+                4,
+                3,
+                3,
+                4
+              ],
+              "disrupted_site": 1,
+              "goal_state": [
+                0,
+                3,
+                4,
+                3,
+                3,
+                4
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_2",
+                "grow_catalyst_2",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                0,
+                0,
+                4,
+                3,
+                4,
+                3
+              ],
+              "disrupted_site": 1,
+              "goal_state": [
+                0,
+                3,
+                4,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_2",
+                "grow_catalyst_2",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                0,
+                0,
+                4,
+                4,
+                3,
+                3
+              ],
+              "disrupted_site": 1,
+              "goal_state": [
+                0,
+                3,
+                4,
+                4,
+                3,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_3",
+                "grow_catalyst_3",
+                "organize_1"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damaged_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                0
+              ],
+              "disrupted_site": 5,
+              "goal_state": [
+                0,
+                4,
+                3,
+                3,
+                4,
+                3
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_1",
+                "grow_catalyst_1",
+                "organize_0"
+              ],
+              "repair_witness_reaches_goal": true
+            }
+          ],
+          "full_state_space_goal_states": 215,
+          "lesson": "All-reachable boundary: 560 goal-site damage cases across 105 reachable goal states; 387 recover in 1 event, 53 require more than 1 event, max repair cost 3. Selected-witness recovery in 1 event does NOT generalize to all reachable goal states.",
+          "max_repair_cost": 3,
+          "more_than_1_cases": 53,
+          "reachable_goal_states": 105,
+          "reachable_states_from_initial": 987,
+          "total_cases": 560,
+          "unrecoverable_cases": 0
+        }
+      },
+      "shared_principles_count": 10,
       "study": "cross_family_synthesis_autonomous_cumulative_organization",
       "tensions_keys": [
         "autonomous_vs_supplied",
@@ -489,7 +1015,16 @@
     "generational_organization": {
       "by_graph": {
         "cycle": {
-          "all_single_site_recoverable": true,
+          "all_reachable_goal_damage_recovery": {
+            "all_recover_in_1": true,
+            "cost1_cases": 204,
+            "max_repair_cost": 1,
+            "more_than_1_cases": 0,
+            "reachable_goal_states": 44,
+            "reachable_states_from_initial": 1217,
+            "total_cases": 240,
+            "unrecoverable_cases": 0
+          },
           "equal_cost_control": {
             "matched_equal_prefix_budget": 6,
             "noop_equals_removed_total": true,
@@ -528,13 +1063,70 @@
             "role_4"
           ],
           "matched_budget_goal_reached": false,
-          "max_repair_cost": 1,
           "prevented_reachable": false,
           "removed_post_equals_initial": true,
-          "removed_total_min": 7
+          "removed_total_min": 7,
+          "witness_all_single_site_recoverable": true,
+          "witness_final_state_recovery": [
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "catalyze_5"
+              ],
+              "site": 0,
+              "value": 2
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "catalyze_1"
+              ],
+              "site": 1,
+              "value": 2
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "role_2"
+              ],
+              "site": 2,
+              "value": 3
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "catalyze_3"
+              ],
+              "site": 3,
+              "value": 2
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "role_4"
+              ],
+              "site": 4,
+              "value": 3
+            }
+          ],
+          "witness_max_repair_cost": 1
         },
         "grid2x3": {
-          "all_single_site_recoverable": true,
+          "all_reachable_goal_damage_recovery": {
+            "all_recover_in_1": true,
+            "cost1_cases": 250,
+            "max_repair_cost": 1,
+            "more_than_1_cases": 0,
+            "reachable_goal_states": 54,
+            "reachable_states_from_initial": 1296,
+            "total_cases": 294,
+            "unrecoverable_cases": 0
+          },
           "equal_cost_control": {
             "matched_equal_prefix_budget": 6,
             "noop_equals_removed_total": true,
@@ -573,13 +1165,70 @@
             "role_4"
           ],
           "matched_budget_goal_reached": false,
-          "max_repair_cost": 1,
           "prevented_reachable": false,
           "removed_post_equals_initial": true,
-          "removed_total_min": 7
+          "removed_total_min": 7,
+          "witness_all_single_site_recoverable": true,
+          "witness_final_state_recovery": [
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "catalyze_5"
+              ],
+              "site": 0,
+              "value": 2
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "catalyze_1"
+              ],
+              "site": 1,
+              "value": 2
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "role_2"
+              ],
+              "site": 2,
+              "value": 3
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "catalyze_3"
+              ],
+              "site": 3,
+              "value": 2
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "role_4"
+              ],
+              "site": 4,
+              "value": 3
+            }
+          ],
+          "witness_max_repair_cost": 1
         },
         "path": {
-          "all_single_site_recoverable": true,
+          "all_reachable_goal_damage_recovery": {
+            "all_recover_in_1": true,
+            "cost1_cases": 117,
+            "max_repair_cost": 1,
+            "more_than_1_cases": 0,
+            "reachable_goal_states": 25,
+            "reachable_states_from_initial": 983,
+            "total_cases": 137,
+            "unrecoverable_cases": 0
+          },
           "equal_cost_control": {
             "matched_equal_prefix_budget": 6,
             "noop_equals_removed_total": true,
@@ -618,13 +1267,70 @@
             "role_4"
           ],
           "matched_budget_goal_reached": false,
-          "max_repair_cost": 1,
           "prevented_reachable": false,
           "removed_post_equals_initial": true,
-          "removed_total_min": 7
+          "removed_total_min": 7,
+          "witness_all_single_site_recoverable": true,
+          "witness_final_state_recovery": [
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "catalyze_5"
+              ],
+              "site": 0,
+              "value": 2
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "catalyze_1"
+              ],
+              "site": 1,
+              "value": 2
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "role_2"
+              ],
+              "site": 2,
+              "value": 3
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "catalyze_3"
+              ],
+              "site": 3,
+              "value": 2
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "role_4"
+              ],
+              "site": 4,
+              "value": 3
+            }
+          ],
+          "witness_max_repair_cost": 1
         },
         "star": {
-          "all_single_site_recoverable": false,
+          "all_reachable_goal_damage_recovery": {
+            "all_recover_in_1": null,
+            "cost1_cases": 0,
+            "max_repair_cost": null,
+            "more_than_1_cases": 0,
+            "reachable_goal_states": 0,
+            "reachable_states_from_initial": 1296,
+            "total_cases": 0,
+            "unrecoverable_cases": 0
+          },
           "equal_cost_control": {
             "matched_equal_prefix_budget": null,
             "noop_equals_removed_total": true,
@@ -657,10 +1363,12 @@
           "intact_reachable": false,
           "intact_witness": null,
           "matched_budget_goal_reached": false,
-          "max_repair_cost": null,
           "prevented_reachable": false,
           "removed_post_equals_initial": true,
-          "removed_total_min": null
+          "removed_total_min": null,
+          "witness_all_single_site_recoverable": false,
+          "witness_final_state_recovery": [],
+          "witness_max_repair_cost": null
         }
       },
       "counterexample_names": [
@@ -878,12 +1586,23 @@
     "lean_theorems": [
       "first_writer_necessity",
       "autonomous_accumulation_lower_bound",
-      "combined_structure_growth_lower_bound"
+      "combined_structure_growth_lower_bound",
+      "condensation_priming_lower_bound",
+      "adaptive_topology_spanning_lower_bound"
     ],
     "resource_condensation": {
       "by_graph": {
         "cycle": {
-          "all_single_site_recoverable": true,
+          "all_reachable_goal_damage_recovery": {
+            "all_recover_in_1": false,
+            "cost1_cases": 456,
+            "max_repair_cost": 3,
+            "more_than_1_cases": 34,
+            "reachable_goal_states": 115,
+            "reachable_states_from_initial": 1221,
+            "total_cases": 610,
+            "unrecoverable_cases": 0
+          },
           "equal_cost_control": {
             "matched_equal_prefix_budget": 7,
             "noop_equals_removed_total": true,
@@ -926,13 +1645,70 @@
             "organize_4"
           ],
           "matched_budget_goal_reached": false,
-          "max_repair_cost": 1,
           "prevented_reachable": false,
           "removed_post_equals_initial": true,
-          "removed_total_min": 9
+          "removed_total_min": 9,
+          "witness_all_single_site_recoverable": true,
+          "witness_final_state_recovery": [
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "grow_catalyst_0"
+              ],
+              "site": 0,
+              "value": 3
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "grow_catalyst_1"
+              ],
+              "site": 1,
+              "value": 3
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "grow_catalyst_2"
+              ],
+              "site": 2,
+              "value": 3
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "organize_3"
+              ],
+              "site": 3,
+              "value": 4
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "organize_4"
+              ],
+              "site": 4,
+              "value": 4
+            }
+          ],
+          "witness_max_repair_cost": 1
         },
         "grid2x3": {
-          "all_single_site_recoverable": true,
+          "all_reachable_goal_damage_recovery": {
+            "all_recover_in_1": false,
+            "cost1_cases": 520,
+            "max_repair_cost": 3,
+            "more_than_1_cases": 20,
+            "reachable_goal_states": 125,
+            "reachable_states_from_initial": 1728,
+            "total_cases": 660,
+            "unrecoverable_cases": 0
+          },
           "equal_cost_control": {
             "matched_equal_prefix_budget": 7,
             "noop_equals_removed_total": true,
@@ -975,13 +1751,70 @@
             "organize_4"
           ],
           "matched_budget_goal_reached": false,
-          "max_repair_cost": 1,
           "prevented_reachable": false,
           "removed_post_equals_initial": true,
-          "removed_total_min": 9
+          "removed_total_min": 9,
+          "witness_all_single_site_recoverable": true,
+          "witness_final_state_recovery": [
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "grow_catalyst_0"
+              ],
+              "site": 0,
+              "value": 3
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "grow_catalyst_1"
+              ],
+              "site": 1,
+              "value": 3
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "grow_catalyst_2"
+              ],
+              "site": 2,
+              "value": 3
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "organize_3"
+              ],
+              "site": 3,
+              "value": 4
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "organize_4"
+              ],
+              "site": 4,
+              "value": 4
+            }
+          ],
+          "witness_max_repair_cost": 1
         },
         "path": {
-          "all_single_site_recoverable": true,
+          "all_reachable_goal_damage_recovery": {
+            "all_recover_in_1": false,
+            "cost1_cases": 387,
+            "max_repair_cost": 3,
+            "more_than_1_cases": 53,
+            "reachable_goal_states": 105,
+            "reachable_states_from_initial": 987,
+            "total_cases": 560,
+            "unrecoverable_cases": 0
+          },
           "equal_cost_control": {
             "matched_equal_prefix_budget": 7,
             "noop_equals_removed_total": true,
@@ -1024,13 +1857,70 @@
             "organize_4"
           ],
           "matched_budget_goal_reached": false,
-          "max_repair_cost": 1,
           "prevented_reachable": false,
           "removed_post_equals_initial": true,
-          "removed_total_min": 9
+          "removed_total_min": 9,
+          "witness_all_single_site_recoverable": true,
+          "witness_final_state_recovery": [
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "grow_catalyst_0"
+              ],
+              "site": 0,
+              "value": 3
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "grow_catalyst_1"
+              ],
+              "site": 1,
+              "value": 3
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "grow_catalyst_2"
+              ],
+              "site": 2,
+              "value": 3
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "organize_3"
+              ],
+              "site": 3,
+              "value": 4
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "organize_4"
+              ],
+              "site": 4,
+              "value": 4
+            }
+          ],
+          "witness_max_repair_cost": 1
         },
         "star": {
-          "all_single_site_recoverable": true,
+          "all_reachable_goal_damage_recovery": {
+            "all_recover_in_1": false,
+            "cost1_cases": 376,
+            "max_repair_cost": 3,
+            "more_than_1_cases": 114,
+            "reachable_goal_states": 115,
+            "reachable_states_from_initial": 1404,
+            "total_cases": 610,
+            "unrecoverable_cases": 0
+          },
           "equal_cost_control": {
             "matched_equal_prefix_budget": 7,
             "noop_equals_removed_total": true,
@@ -1073,10 +1963,58 @@
             "organize_4"
           ],
           "matched_budget_goal_reached": false,
-          "max_repair_cost": 1,
           "prevented_reachable": false,
           "removed_post_equals_initial": true,
-          "removed_total_min": 9
+          "removed_total_min": 9,
+          "witness_all_single_site_recoverable": true,
+          "witness_final_state_recovery": [
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "grow_catalyst_0"
+              ],
+              "site": 0,
+              "value": 3
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "grow_catalyst_1"
+              ],
+              "site": 1,
+              "value": 3
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "grow_catalyst_2"
+              ],
+              "site": 2,
+              "value": 3
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "organize_3"
+              ],
+              "site": 3,
+              "value": 4
+            },
+            {
+              "min_repair_events": 1,
+              "recoverable": true,
+              "repair_witness": [
+                "organize_4"
+              ],
+              "site": 4,
+              "value": 4
+            }
+          ],
+          "witness_max_repair_cost": 1
         }
       },
       "counterexample_names": [
@@ -1085,6 +2023,8 @@
         "no_catalyst_growth_stops_goal",
         "no_role_rule_blocks_product"
       ],
+      "independent_organizational_mechanism": false,
+      "mechanism_classification": "cost_model_boundary_delayed_projection",
       "organize_allowed_old_states": [
         0,
         1,
@@ -1115,7 +2055,7 @@
         "exact_n6_all_match": true
       }
     },
-    "scope": "Finite deterministic exact local-event systems; no physical/quantum/gravity claim; broad stochastic/infinite/general shared-fabric laws remain future work.",
+    "scope": "Finite deterministic exact local-event systems; no physical/quantum/gravity claim; family B condensation is a cost-model delayed projection boundary, not independent mechanism evidence; broad stochastic/infinite/general shared-fabric laws remain future work.",
     "study": "autonomous_organization_dialectic_stage1"
   }
 }

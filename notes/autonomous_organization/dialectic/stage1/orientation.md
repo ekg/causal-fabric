@@ -1,80 +1,52 @@
-# Autonomous Organization Dialectic — Stage 1 Rework Orientation
+# Stage 1 orientation record — Autonomous Organization Dialectic (rework)
 
-Run `d-20261231T092855-86b69918`, stage 1. Governing reads completed before
-this rework: `AGENTS.md`, `DIRECTION.md` (in full), `AUTONOMOUS_ORGANIZATION_AGENDA.md`,
-`manuscript_necessary_fabric.md`, and the revised Stage-1 code, data, verifier,
-contract tests, checker, Lean file, visualizations and notes.
+Read in full before this rework: `AGENTS.md`, `DIRECTION.md`,
+`AUTONOMOUS_ORGANIZATION_AGENDA.md`, `manuscript_necessary_fabric.md`.
 
-**Process correction.** The initial Stage-1 pass (commit `6aa4133b`) did not
-have a pre-work orientation record; the independent auditor identified that
-omission as a process defect. This rework orientation is written at the start
-of the documentation rework, before editing the Stage-1 notes, and is the
-orientation record for the rework. No retrospective orientation is claimed for
-the initial pass.
+This orientation is written at the start of the Stage-1 rework addressing the
+independent auditor's second rejection, before any substantive code, data, or
+documentation edits in this rework. The earlier first-pass orientation record
+was created after initial model development; that process defect is recorded in
+the audit history and is not repeated here.
 
-1. **Conceptual question from `DIRECTION.md`.** `DIRECTION.md` asks what
-   computation's existence requires of the world's causal fabric, starting from
-   operational distinctions, transformations, dependencies and composition
-   rather than a primitive global clock, foliation, spatial lattice, metric,
-   dimension or physical substrate. This stage asks whether persistent
-   structures form autonomously from local one-site-write events, whether their
-   formation changes causal accessibility and resource requirements for further
-   organization, and which principles survive changes of local rules,
-   topology, representation and scale. It separates observable
-   behaviour/interventions, causal realization and geometric or other
-   representation, and distinguishes supplied, recoverable, intrinsic,
-   necessary, emergent and representation-invariant structure.
-2. **Alternative explanations, competing formulations and assumptions.**
-   Apparent organization might be supplied or installed, merely static, noisy,
-   or an isolated repair event. Both declared rule families therefore start
-   from raw monomers only, exclude installation actions, require cumulative
-   growth of distinct persistent sites and single-site recovery, and the
-   generational goal additionally requires a simple alternating
-   SCAFFOLD-ROLE-SCAFFOLD-ROLE chain so counts alone cannot substitute for
-   adjacency. Structural necessity could also be an artifact of elapsed prefix
-   cost: both families therefore include equal-cost retained/removed/no-op
-   controls (same prefix cost, idle vacant site 5) to isolate the effect of
-   disrupting the formed structure from prefix cost. Star6 tests whether an
-   alternating-chain obstruction is a role-scaffold adjacency failure or an
-   absence of a four-vertex simple path; a legal star witness checks adjacency
-   directly. Grid2x3 with catalysis disabled tests whether final adjacency
-   establishes causal generation by catalysis. Condensation's organize rule is
-   taken explicitly as old states `0/1/2` (raw permitted), matching the code.
-   Two rule families, four topologies including low-diameter star/grid,
-   rule variants, relabeling and explicit scale schedules test transfer; event
-   count is the cost, not a clock, and low diameter is not equated with spatial
-   dimension.
-3. **Conceptual advance, boundary result or failure.** An advance is
-   independently reproducible exact finite evidence that uniform local
-   one-site-write rules form persistent structures from raw monomers, grow a
-   cumulative organization profile, recover single-site damage, and show
-   retained-versus-removed resource and causal-accessibility enablement at
-   matched equal-prefix cost across two rule families, topologies,
-   representation relabeling and scale, supported by Lean first-writer and
-   accumulation necessity. A boundary result is a rule or topology where
-   necessity fails or costs change (star simple-path obstruction, grid
-   no-catalyze final adjacency, threshold/no-grow/no-organize variants, and the
-   explicit refutations of the old `L+1`/`n>=L+2` scale formula). Failure is
-   hidden installation, a static/noisy/single-repair proxy, no retained-versus-
-   removed difference beyond prefix cost, or non-reproducible numbers.
-4. **Avoiding theorem, tamper-probe, certificate or checklist progress.**
-   Lean theorem counts, schedule counts, tamper probes, contract tests and
-   checker checklists are validation scaffolding, not progress on the central
-   question. Progress is judged by whether autonomous formation, cumulative
-   organization, causal/resource enablement and honest boundary counterexamples
-   are actually demonstrated under `DIRECTION.md`, not by passing gate counts.
-   The auditor's scientific objections and the prior reviewer's corrections are
-   addressed as substantive corrections, not as checklist entries.
-5. **Unresolved questions and possible redirection.** General arbitrary-rule,
-   stochastic, continuous, infinite-state and asymptotic organization theory,
-   adaptive topologies, observer-relative discovery, universal shared-fabric
-   laws, family-specific Lean transition-rule formalization and all
-   physical/quantum/gravity/agency/evolutionary-selection lifts remain open and
-   unclaimed; any lift requires explicit additional axioms. The star
-   path-structure boundary, the grid no-catalyze final-adjacency boundary, and
-   the equal-cost intervention controls redirect the next stage toward
-   rule- and topology-conditioned principles (adjacency/generation versus
-   counts, simple-path capacity, threshold capacity, and structural versus
-   prefix-cost contributions). Rework itself is limited to making the
-   scientific record, claims and final manifest accurate for the revised
-   Stage-1 artifacts and its final gate results.
+1. **Conceptual question from `DIRECTION.md`.** What must a causal fabric
+   support for persistent structures to form autonomously from local
+   interactions, alter causal accessibility and resource requirements, and
+   enable further persistent organization to persist, repair, and accumulate,
+   without a primitive global clock, metric, lattice, fixed graph topology,
+   substrate, or structure-installation action? Which principles survive
+   changes in rules, topology, representation, and scale, and which are
+   contingent on cost models, observation access, or rule assumptions?
+2. **Alternative explanations and assumptions.** Apparent accumulation could be
+   a delayed/relabeled version of the same site-color mechanism under a
+   different cost model (condensation is to be treated as a cost-model boundary,
+   not independent evidence); could come from supplied starting resources,
+   scheduling, or selected histories (equal-cost controls and all-reachable
+   goal-state recovery tests are required); final adjacency need not equal causal
+   generation (grid no-catalysis control); topology may block organization for
+   structural path reasons (star simple-path obstruction) rather than local
+   neighbor impossibility; physical/quantum/gravity lifts require extra axioms
+   and remain unclaimed.
+3. **Conceptual advance, boundary result, failure.** Advance is an exact
+   demonstration of autonomous cumulative organization in at least two
+   genuinely distinct mechanisms (site-color generational organization and a
+   topology-register adaptive network where edges themselves are formed and
+   alter causal accessibility), with matched intact/prevented/removed and
+   equal-cost-prefix controls, witness-relative recovery plus all-reachable
+   goal-state boundary counts, scale/topology/representation tests, and Lean
+   proofs of load-bearing lower bounds including condensation priming and
+   adaptive-network spanning cost. Failure/boundary is any apparent effect
+   explained by rule relabeling, initial resources, elapsed prefix cost, or a
+   selected goal history; these are recorded as counterexamples or scoped cost
+   boundaries.
+4. **Avoiding count/checklist progress.** Theorem, tamper-probe, test, and
+   certificate counts are verification scaffolding. Progress is whether the
+   experiments distinguish autonomous cumulative enablement from alternative
+   explanations and identify honest assumptions/boundaries, not how many checks
+   pass.
+5. **Unresolved and redirecting.** General arbitrary-rule/stochastic/continuous/
+   infinite-state/asymptotic organization theory, universal scaffold/catalyst
+   necessity, shared universal fabric response laws, and all physical lifts
+   remain open/unclaimed. Rework findings should redirect later objectives
+   toward genuinely distinct mechanisms and assumption/condition classifications
+   rather than more local variants of the same site-color process.

@@ -72,6 +72,7 @@ REQUIRED_CODE = tuple(
     for name in (
         "generational_organization.py",
         "resource_condensation.py",
+        "adaptive_topology_organization.py",
         "cross_family.py",
         "AutonomousDialecticStage1.lean",
         "run_all.py",
@@ -98,8 +99,19 @@ LEAN_THEOREMS = (
     "first_writer_necessity",
     "autonomous_accumulation_lower_bound",
     "combined_structure_growth_lower_bound",
+    "condensation_priming_lower_bound",
+    "adaptive_topology_spanning_lower_bound",
 )
+LEAN_STATEMENT_TOKENS = {
+    "first_writer_necessity": "∃ e ∈ word, e.write = i",
+    "autonomous_accumulation_lower_bound": "(activeSites active y \\ activeSites active x).card ≤ word.length",
+    "combined_structure_growth_lower_bound": "((structureSites p q y) \\ (structureSites p q x)).card ≤ word.length",
+    "condensation_priming_lower_bound": "k + 1 ≤ word.length",
+    "adaptive_topology_spanning_lower_bound": "2 * (Nnodes.card - 1) ≤ word.length",
+}
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+MIN_TAMPER_PROBES = 300
+MIN_TAMPER_CATEGORIES = 9
 RAW_SCHEMA = "autonomous_dialectic_stage1_v1"
 RESULTS_SCHEMA = "autonomous_dialectic_stage1_results_v1"
 
@@ -286,9 +298,9 @@ def check_manifest(errors: List[str]) -> None:
     else:
         total_floor = floor.get("total")
         cat_floor = floor.get("categories")
-        if not isinstance(total_floor, int) or total_floor < 25:
+        if not isinstance(total_floor, int) or total_floor < MIN_TAMPER_PROBES:
             errors.append(f"manifest_verifier_tamper_total_floor:{total_floor}")
-        if not isinstance(cat_floor, int) or cat_floor < 5:
+        if not isinstance(cat_floor, int) or cat_floor < MIN_TAMPER_CATEGORIES:
             errors.append(f"manifest_verifier_tamper_category_floor:{cat_floor}")
 
 
@@ -296,34 +308,44 @@ def check_manifest(errors: List[str]) -> None:
 # Preservation of prior tracked files against baseline
 # ---------------------------------------------------------------------------
 
+def _preservation_errors(diff_stdout: str, status_stdout: str) -> List[str]:
+    """Pure preservation-allowlist check over git diff/status output."""
+    errors: List[str] = []
+    for line in diff_stdout.strip().splitlines():
+        rel = line.strip()
+        if not rel:
+            continue
+        if not _path_allowed(rel):
+            errors.append(f"prior_tracked_changed:{rel}")
+    for line in status_stdout.splitlines():
+        if not line.strip():
+            continue
+        rel = line[3:].strip() if len(line) > 3 else line.strip()
+        if " -> " in rel:
+            rel = rel.split(" -> ", 1)[1].strip()
+        rel = rel.strip('"')
+        if not _path_allowed(rel):
+            errors.append(f"unexpected_new_or_changed:{rel}")
+    return errors
+
+
 def check_preservation(errors: List[str]) -> None:
     verify = _git(["rev-parse", "--verify", f"{BASELINE}^{{commit}}"])
     if verify.returncode != 0:
         errors.append("baseline_commit_missing")
         return
     diff = _git(["diff", "--name-only", BASELINE])
+    status = _git(["status", "--porcelain=v1", "--untracked-files=all"])
     if diff.returncode != 0:
         errors.append("git_diff_failed")
-    else:
-        for line in diff.stdout.strip().splitlines():
-            rel = line.strip()
-            if not rel:
-                continue
-            if not _path_allowed(rel):
-                errors.append(f"prior_tracked_changed:{rel}")
-    status = _git(["status", "--porcelain=v1", "--untracked-files=all"])
     if status.returncode != 0:
         errors.append("git_status_failed")
-    else:
-        for line in status.stdout.splitlines():
-            if not line.strip():
-                continue
-            rel = line[3:].strip() if len(line) > 3 else line.strip()
-            if " -> " in rel:
-                rel = rel.split(" -> ", 1)[1].strip()
-            rel = rel.strip('"')
-            if not _path_allowed(rel):
-                errors.append(f"unexpected_new_or_changed:{rel}")
+    errors.extend(
+        _preservation_errors(
+            diff.stdout if diff.returncode == 0 else "",
+            status.stdout if status.returncode == 0 else "",
+        )
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -356,9 +378,9 @@ def check_gates(errors: List[str], details: Dict[str, Any]) -> None:
             }
             if r.get("status") != "PASS" or r.get("errors") or r.get("tamper_failures"):
                 errors.append("verifier_not_pass")
-            if r.get("tamper_probes", 0) < 25:
+            if r.get("tamper_probes", 0) < MIN_TAMPER_PROBES:
                 errors.append("verifier_tamper_probe_floor")
-            if len(r.get("tamper_categories", [])) < 5:
+            if len(r.get("tamper_categories", [])) < MIN_TAMPER_CATEGORIES:
                 errors.append("verifier_tamper_category_floor")
 
     # 2. Pytest contract tests.
@@ -411,6 +433,13 @@ def check_gates(errors: List[str], details: Dict[str, Any]) -> None:
             errors.append(f"lean_forbidden:{tok}")
     if "namespace AutonomousOrganization.DialecticStage1" not in src:
         errors.append("lean_namespace_missing")
+    normalized_src = re.sub(r"\s+", " ", src)
+    for thm in LEAN_THEOREMS:
+        if not re.search(r"\btheorem\s+" + re.escape(thm) + r"\b", src):
+            errors.append(f"lean_theorem_missing:{thm}")
+        token = LEAN_STATEMENT_TOKENS[thm]
+        if token not in normalized_src:
+            errors.append(f"lean_statement_token_missing:{thm}")
     lean_cwd = ROOT / "proofs" / "lean_mathlib"
     if not lean_cwd.exists():
         errors.append("lean_mathlib_dir_missing")

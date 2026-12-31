@@ -1,10 +1,11 @@
 """Deterministic accessible SVG visualizations for Autonomous Organization Dialectic Stage 1.
 
 Reads ``data/raw.json`` when present and otherwise deterministically rebuilds the
-same three study sections from the stage-1 Python modules.  Writes exactly three
+same four study sections from the stage-1 Python modules.  Writes exactly three
 accessible SVG documents plus ``metadata.json`` whose ``semantic_values`` carry
-the exact raw sections for ``generational_organization``, ``resource_condensation``
-and ``cross_family``.
+the exact raw sections for ``generational_organization``,
+``resource_condensation``, ``adaptive_topology_organization`` and
+``cross_family``.
 
 CLI::
 
@@ -56,6 +57,7 @@ FIGURE_ORDER = (
 SECTION_KEYS = (
     "generational_organization",
     "resource_condensation",
+    "adaptive_topology_organization",
     "cross_family",
 )
 METADATA_FILENAME = "metadata.json"
@@ -275,17 +277,20 @@ def _module_outputs_raw() -> Dict[str, Any]:
         sys.path.insert(0, module_dir)
     import generational_organization as gen  # type: ignore
     import resource_condensation as con  # type: ignore
+    import adaptive_topology_organization as ada  # type: ignore
     import cross_family as cross  # type: ignore
 
     # Call each build_study() directly with no monkeypatching or aliases.
     gen_study = gen.build_study()
     con_study = con.build_study()
+    ada_study = ada.build_study()
     cross_study = cross.build_study()
 
     return {
         "schema": "autonomous_dialectic_stage1_v1",
         "generational_organization": gen_study,
         "resource_condensation": con_study,
+        "adaptive_topology_organization": ada_study,
         "cross_family": cross_study,
     }
 
@@ -356,9 +361,11 @@ def _render_generational(sections: Mapping[str, Any]) -> Tuple[str, str, str, Di
         "Path6 local-event growth trace from raw monomers to a scaffold>=3, role>=2 "
         "alternating SCAFFOLD-ROLE-SCAFFOLD-ROLE chain, with exact intact/prevented/"
         "removed costs, equal-cost retained-vs-removed intervention controls, first-role "
-        "causal enablement, corrected star role-scaffold adjacency witness and 4-vertex "
-        "simple-path obstruction, grid2x3 no-catalyze control, rule variants, "
-        "representation relabeling invariance and scale lower-bound checks."
+        "causal enablement, selected-witness recovery qualified against the exhaustive "
+        "all-reachable goal-damage recovery boundary, corrected star role-scaffold "
+        "adjacency witness and 4-vertex simple-path obstruction, grid2x3 no-catalyze "
+        "control, rule variants, representation relabeling invariance and scale "
+        "lower-bound checks."
     )
 
     embedded = {
@@ -372,8 +379,13 @@ def _render_generational(sections: Mapping[str, Any]) -> Tuple[str, str, str, Di
                 "removed": _dget(data, "removed"),
                 "causal_enablement": _dget(data, "causal_enablement"),
                 "equal_cost_control": _dget(data, "equal_cost_control"),
-                "all_single_site_recoverable": _dget(data, "all_single_site_recoverable"),
-                "max_repair_cost": _dget(data, "max_repair_cost"),
+                "witness_all_single_site_recoverable": _dget(
+                    data, "witness_all_single_site_recoverable"
+                ),
+                "witness_max_repair_cost": _dget(data, "witness_max_repair_cost"),
+                "all_reachable_goal_damage_recovery": _dget(
+                    data, "all_reachable_goal_damage_recovery"
+                ),
             }
             for graph, data in by_graph.items()
         },
@@ -547,14 +559,48 @@ def _render_generational(sections: Mapping[str, Any]) -> Tuple[str, str, str, Di
                 f"removed total={_fmt(_dget(data, 'removed', 'total_min'))}, "
                 f"count-only={_fmt(_dget(data, 'count_only_goal', 'optimal', 'min_events'))}, "
                 f"first-role intact={_fmt(_dget(data, 'causal_enablement', 'first_role_intact', 'min_events'))}, "
-                f"recoverable={_fmt(_dget(data, 'all_single_site_recoverable'))}, "
-                f"max repair={_fmt(_dget(data, 'max_repair_cost'))}",
+                f"witness recoverable={_fmt(_dget(data, 'witness_all_single_site_recoverable'))}, "
+                f"witness max repair={_fmt(_dget(data, 'witness_max_repair_cost'))}, "
+                f"all-reachable recovery cases={_fmt(_dget(data, 'all_reachable_goal_damage_recovery', 'total_cases'))} "
+                f"({_fmt(_dget(data, 'all_reachable_goal_damage_recovery', 'more_than_1_cases'))} >1, max "
+                f"{_fmt(_dget(data, 'all_reachable_goal_damage_recovery', 'max_repair_cost'))})",
                 size=10,
                 fill="#1f2937",
             )
         )
         y += 15
     y += 6
+
+    # All-reachable goal-damage recovery boundary.
+    parts.append(
+        _text(
+            24,
+            y,
+            "Recovery boundary: selected witness vs ALL reachable goal states",
+            size=13,
+            weight="bold",
+        )
+    )
+    y += 18
+    for graph in ("path", "cycle", "star", "grid2x3"):
+        rec = _dget(by_graph, graph, "all_reachable_goal_damage_recovery", default={})
+        y = _add_wrapped(
+            parts,
+            y,
+            f"{graph}: reachable_goal_states={_fmt(_dget(rec, 'reachable_goal_states'))}, "
+            f"total_cases={_fmt(_dget(rec, 'total_cases'))}, "
+            f"cost1={_fmt(_dget(rec, 'cost1_cases'))}, "
+            f">1={_fmt(_dget(rec, 'more_than_1_cases'))}, "
+            f"max={_fmt(_dget(rec, 'max_repair_cost'))}, "
+            f"all_recover_in_1={_fmt(_dget(rec, 'all_recover_in_1'))}; "
+            f"lesson: {_dget(rec, 'lesson', default='')}",
+            x=34,
+            size=9,
+            fill="#1f2937",
+            max_chars=155,
+            leading=13,
+        )
+    y += 4
 
     # Equal-cost intervention controls.
     parts.append(_text(24, y, "Equal-cost intervention controls (idle vacant site 5; retained vs removed vs no-op)", size=13, weight="bold"))
@@ -735,23 +781,36 @@ def _render_family_comparison(
 ) -> Tuple[str, str, str, Dict[str, Any], int]:
     gen = sections["generational_organization"]
     con = sections["resource_condensation"]
+    ada = sections["adaptive_topology_organization"]
     cross = sections["cross_family"]
     gen_by = _dget(gen, "by_graph", default={})
     con_by = _dget(con, "by_graph", default={})
 
-    title = "Cross-family comparison: generational organization vs resource condensation"
+    title = (
+        "Cross-family comparison: generational organization, condensation "
+        "delayed-projection boundary, and adaptive topology-register network"
+    )
     desc = (
-        "Side-by-side comparison of two independent autonomous local-event rule "
-        "families across path, cycle, star and grid2x3 fabrics: intact, prevented "
-        "and removed organization costs, equal-cost retained-vs-removed intervention "
-        "controls, first-role enablement, corrected star path obstruction and "
-        "condensation rule clarification, topology invariance and the cross-family "
-        "shared principles and scope limits."
+        "Side-by-side comparison of the distinct generational and adaptive "
+        "topology-register local-event mechanisms plus the resource-condensation "
+        "cost-model delayed-projection boundary across path, cycle, star and "
+        "grid2x3 fabrics: intact, prevented and removed organization costs, "
+        "equal-cost retained-vs-removed intervention controls, first-role "
+        "enablement, qualified selected-witness vs all-reachable goal-damage "
+        "recovery boundary, corrected star path obstruction and condensation "
+        "projection evidence (DOUBLE->vacant, catalyst/role->scaffold/role, "
+        "extra cost 1), topology invariance and the cross-family shared "
+        "principles and scope limits."
     )
     embedded = {
         "figure": "family_comparison",
         "stage": STAGE,
-        "sections": ["generational_organization", "resource_condensation", "cross_family"],
+        "sections": [
+            "generational_organization",
+            "resource_condensation",
+            "adaptive_topology_organization",
+            "cross_family",
+        ],
         "generational_by_graph": {
             g: {
                 "intact": _dget(d, "intact", "optimal"),
@@ -759,6 +818,13 @@ def _render_family_comparison(
                 "removed": _dget(d, "removed"),
                 "equal_cost_control": _dget(d, "equal_cost_control"),
                 "causal_enablement": _dget(d, "causal_enablement"),
+                "witness_all_single_site_recoverable": _dget(
+                    d, "witness_all_single_site_recoverable"
+                ),
+                "witness_max_repair_cost": _dget(d, "witness_max_repair_cost"),
+                "all_reachable_goal_damage_recovery": _dget(
+                    d, "all_reachable_goal_damage_recovery"
+                ),
             }
             for g, d in gen_by.items()
         },
@@ -769,9 +835,17 @@ def _render_family_comparison(
                 "removed": _dget(d, "removed"),
                 "equal_cost_control": _dget(d, "equal_cost_control"),
                 "causal_enablement": _dget(d, "causal_enablement"),
+                "witness_all_single_site_recoverable": _dget(
+                    d, "witness_all_single_site_recoverable"
+                ),
+                "witness_max_repair_cost": _dget(d, "witness_max_repair_cost"),
+                "all_reachable_goal_damage_recovery": _dget(
+                    d, "all_reachable_goal_damage_recovery"
+                ),
             }
             for g, d in con_by.items()
         },
+        "adaptive_topology_organization": ada,
         "condensation_rule_summary": _dget(con, "rule_summary"),
         "condensation_organize_allowed_old_states": _dget(con, "organize_allowed_old_states"),
         "cross_family": cross,
@@ -782,9 +856,13 @@ def _render_family_comparison(
     y = _add_wrapped(
         parts,
         y,
-        "Two rule families built from one-site local-event writes and raw initial monomers; "
-        "no scaffold/catalyst/role is supplied or installed. Each panel compares the same "
-        "path/cycle/star/grid2x3 fabrics and matched intact/prevented/removed budgets.",
+        "Distinct mechanisms tested: family A (role-catalyzed generational scaffold/role) "
+        "and family C (adaptive topology-register edge formation). Family B (resource "
+        "condensation) is explicitly classified as cost_model_boundary_delayed_projection, "
+        "not an independent organizational mechanism. Each panel compares the same "
+        "path/cycle/star/grid2x3 fabrics for A/B and the n=4 adaptive topology world "
+        "for C; all structures/edges start from local initial conditions with no "
+        "supplied scaffold/catalyst/role/active edge.",
         size=10,
         fill="#334155",
         max_chars=150,
@@ -824,7 +902,7 @@ def _render_family_comparison(
             parts,
             34,
             y,
-            f"{g} condensation (B)",
+            f"{g} condensation (B, delayed projection)",
             cval if isinstance(cval, (int, float)) else None,
             f"{_fmt(cval)}" if cval is not None else "unreachable",
             max_cost,
@@ -834,6 +912,21 @@ def _render_family_comparison(
             label_size=10,
         )
         y += 24
+    ada_intact = _dget(ada, "intact", "optimal", "min_events")
+    _bar(
+        parts,
+        34,
+        y,
+        "n=4 adaptive topology (C, distinct)",
+        ada_intact if isinstance(ada_intact, (int, float)) else None,
+        f"{_fmt(ada_intact)}" if ada_intact is not None else "unreachable",
+        max(max_cost, int(ada_intact) if isinstance(ada_intact, (int, float)) else 1),
+        330,
+        260,
+        color="#7c3aed",
+        label_size=10,
+    )
+    y += 24
     y += 4
 
     # Removed total cost bars.
@@ -881,7 +974,7 @@ def _render_family_comparison(
     # First-role and prevention facts.
     parts.append(_text(24, y, "Causal enablement, prevention and recovery by fabric", size=13, weight="bold"))
     y += 18
-    for label, by in (("Family A generational", gen_by), ("Family B condensation", con_by)):
+    for label, by in (("Family A generational", gen_by), ("Family B condensation (delayed projection)", con_by)):
         y = _add_wrapped(parts, y, label, x=34, size=11, weight="bold", max_chars=145, leading=14)
         for g in topologies:
             data = _dget(by, g, default={})
@@ -893,6 +986,7 @@ def _render_family_comparison(
                 first_role_removed = int(_dget(data, "removed", "prefix_cost", default=0)) + int(
                     _dget(ce, "first_role_removed_post", "min_events")
                 )
+            rec = _dget(data, "all_reachable_goal_damage_recovery", default={})
             parts.append(
                 _text(
                     44,
@@ -901,14 +995,33 @@ def _render_family_comparison(
                     f"prevented reachable={_fmt(_dget(data, 'prevented', 'optimal', 'reachable'))}, "
                     f"removed total={_fmt(removed_total)}, first role intact={_fmt(first_role)}, "
                     f"first role removed total={_fmt(first_role_removed)}, "
-                    f"recoverable={_fmt(_dget(data, 'all_single_site_recoverable'))}, "
-                    f"max repair={_fmt(_dget(data, 'max_repair_cost'))}",
+                    f"witness recoverable={_fmt(_dget(data, 'witness_all_single_site_recoverable'))}, "
+                    f"witness max repair={_fmt(_dget(data, 'witness_max_repair_cost'))}, "
+                    f"all-reachable cases={_fmt(_dget(rec, 'total_cases'))} "
+                    f"(>1={_fmt(_dget(rec, 'more_than_1_cases'))}, max={_fmt(_dget(rec, 'max_repair_cost'))})",
                     size=9,
                     fill="#1f2937",
                 )
             )
             y += 13
         y += 4
+    y = _add_wrapped(
+        parts,
+        y,
+        f"Family C adaptive topology (n=4): intact={_fmt(_dget(ada, 'intact', 'optimal', 'min_events'))}, "
+        f"path witness={_fmt(_dget(ada, 'intact', 'path_witness'))} cost={_fmt(_dget(ada, 'intact', 'path_witness_cost'))}, "
+        f"prevented reachable={_fmt(_dget(ada, 'prevented', 'optimal', 'reachable'))}, "
+        f"removed total={_fmt(_dget(ada, 'removed', 'total_min'))}, "
+        f"no_activation_before_edge_formation={_fmt(_dget(ada, 'causal_accessibility', 'no_activation_before_edge_formation'))}, "
+        f"each_new_persistent_edge_enables_activation={_fmt(_dget(ada, 'causal_accessibility', 'each_new_persistent_edge_enables_activation'))}, "
+        f"bond_disabled reachable={_fmt(_dget(ada, 'rule_variants', 'bond_disabled', 'goal_reachable'))}, "
+        f"activate_disabled reachable={_fmt(_dget(ada, 'rule_variants', 'activate_disabled', 'goal_reachable'))}.",
+        x=34,
+        size=9,
+        fill="#1f2937",
+        max_chars=155,
+        leading=13,
+    )
     y += 4
 
     # Equal-cost intervention controls.
@@ -952,8 +1065,11 @@ def _render_family_comparison(
     # Cross-family invariant booleans and shared principles.
     fam_a = _dget(cross, "family_A_role_catalyzed_generations", default={})
     fam_b = _dget(cross, "family_B_resource_condensation", default={})
+    fam_c = _dget(cross, "family_C_adaptive_topology_network", default={})
+    proj = _dget(cross, "condensation_cost_model_boundary", default={})
     ec_a = _dget(cross, "equal_cost_control", "family_A_role_catalyzed_generations", default={})
     ec_b = _dget(cross, "equal_cost_control", "family_B_resource_condensation", default={})
+    ec_c = _dget(cross, "equal_cost_control", "family_C_adaptive_topology_network", default={})
     parts.append(_text(24, y, "Cross-family key invariants and shared principles", size=13, weight="bold"))
     y += 18
     invariant_lines = [
@@ -967,7 +1083,9 @@ def _render_family_comparison(
         f"scale checks={_fmt(_dget(fam_a, 'scale_checks'))}, "
         f"all optimal={_fmt(_dget(fam_a, 'scale_all_optimal'))}, "
         f"representation invariant={_fmt(_dget(fam_a, 'representation_invariant'))}",
-        f"Family B: path intact={_fmt(_dget(fam_b, 'path_intact_min_events'))}, "
+        f"Family B: mechanism_classification={_fmt(_dget(fam_b, 'mechanism_classification'))}, "
+        f"independent={_fmt(_dget(fam_b, 'independent_organizational_mechanism'))}, "
+        f"path intact={_fmt(_dget(fam_b, 'path_intact_min_events'))}, "
         f"removed total={_fmt(_dget(fam_b, 'path_removed_total_min'))}, "
         f"prevented reachable={_fmt(_dget(fam_b, 'path_prevented_reachable'))}, "
         f"first catalyst intact={_fmt(_dget(fam_b, 'first_catalyst_intact'))}, "
@@ -978,6 +1096,33 @@ def _render_family_comparison(
         f"removed total9={_fmt(_dget(fam_b, 'all_topologies_removed_total9'))}, "
         f"scale checks={_fmt(_dget(fam_b, 'scale_checks'))}, "
         f"all optimal={_fmt(_dget(fam_b, 'scale_all_optimal'))}",
+        f"Family C adaptive topology (distinct): classification={_fmt(_dget(fam_c, 'mechanism_classification'))}, "
+        f"independent={_fmt(_dget(fam_c, 'independent_organizational_mechanism'))}, "
+        f"isomorphic_to_site_color_baselines={_fmt(_dget(fam_c, 'isomorphic_to_site_color_baselines'))}, "
+        f"n4 intact={_fmt(_dget(fam_c, 'n4_intact_min_events'))}, "
+        f"path witness cost={_fmt(_dget(fam_c, 'n4_path_witness_cost'))}, "
+        f"prevented reachable={_fmt(_dget(fam_c, 'n4_prevented_reachable'))}, "
+        f"removed total={_fmt(_dget(fam_c, 'n4_removed_total_min'))}, "
+        f"no_activation_before_edge_formation={_fmt(_dget(fam_c, 'no_activation_before_edge_formation'))}, "
+        f"each_persistent_edge_enables_activation={_fmt(_dget(fam_c, 'each_new_persistent_edge_enables_activation'))}, "
+        f"scale formula={_fmt(_dget(fam_c, 'scale_formula'))}, checks={_fmt(_dget(fam_c, 'scale_checks'))}, "
+        f"all optimal={_fmt(_dget(fam_c, 'scale_all_optimal'))}, "
+        f"exact n4 BFS min={_fmt(_dget(fam_c, 'exact_n4_bfs_min_events'))}, "
+        f"matches={_fmt(_dget(fam_c, 'exact_n4_bfs_matches'))}",
+        f"Condensation projection boundary: classification={_fmt(_dget(proj, 'classification'))}, "
+        f"independent={_fmt(_dget(proj, 'independent_organizational_mechanism'))}, "
+        f"all graphs projected transition relation equals generational no-catalyze="
+        f"{_fmt(_dget(proj, 'all_graphs_projected_transition_relation_equals_generational_no_catalyze'))}, "
+        f"all non-empty organization profiles extra cost one="
+        f"{_fmt(_dget(proj, 'all_graphs_nonempty_profiles_extra_one_event'))}, "
+        f"extra cost per organized projection={_fmt(_dget(proj, 'extra_cost_per_organized_projection'))}",
+        f"Recovery boundary: A path all-reachable cases={_fmt(_dget(fam_a, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'total_cases'))} "
+        f">1={_fmt(_dget(fam_a, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'more_than_1_cases'))}; "
+        f"B path all-reachable cases={_fmt(_dget(fam_b, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'total_cases'))} "
+        f">1={_fmt(_dget(fam_b, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'more_than_1_cases'))}, "
+        f"max={_fmt(_dget(fam_b, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'max_repair_cost'))}; "
+        f"selected witness recovers in 1 in both families but does not generalize (example goal "
+        f"[3,4,3,3,4,0] disrupt_0 needs 3 events)",
         f"Equal-cost control A: retained remaining={_fmt(_dget(ec_a, 'retained_post_goal_min'))}, "
         f"removed remaining={_fmt(_dget(ec_a, 'removed_post_goal_min'))}, "
         f"retained total={_fmt(_dget(ec_a, 'retained_total_min'))}, "
@@ -995,6 +1140,14 @@ def _render_family_comparison(
         f"retained success={_fmt(_dget(ec_b, 'retained_goal_success_at_matched_budget'))}, "
         f"removed success={_fmt(_dget(ec_b, 'removed_goal_success_at_matched_budget'))}, "
         f"no-op total={_fmt(_dget(ec_b, 'noop_total_min'))}",
+        f"Equal-cost control C: retained remaining={_fmt(_dget(ec_c, 'retained_post_goal_min'))}, "
+        f"removed remaining={_fmt(_dget(ec_c, 'removed_post_goal_min'))}, "
+        f"retained total={_fmt(_dget(ec_c, 'retained_total_min'))}, "
+        f"removed total={_fmt(_dget(ec_c, 'removed_total_min'))}, "
+        f"matched budget={_fmt(_dget(ec_c, 'matched_equal_prefix_budget'))}, "
+        f"retained success={_fmt(_dget(ec_c, 'retained_goal_success_at_matched_budget'))}, "
+        f"removed success={_fmt(_dget(ec_c, 'removed_goal_success_at_matched_budget'))}, "
+        f"no-op total={_fmt(_dget(ec_c, 'noop_total_min'))}",
     ]
     for line in invariant_lines:
         y = _add_wrapped(parts, y, line, x=34, size=10, fill="#1f2937", max_chars=145, leading=14)
@@ -1047,37 +1200,56 @@ def _render_rule_scale_boundaries(
 ) -> Tuple[str, str, str, Dict[str, Any], int]:
     gen = sections["generational_organization"]
     con = sections["resource_condensation"]
+    ada = sections["adaptive_topology_organization"]
     cross = sections["cross_family"]
     gen_by = _dget(gen, "by_graph", default={})
     con_by = _dget(con, "by_graph", default={})
     gen_variants = _dget(gen, "rule_variants_path6", default={})
     con_variants = _dget(con, "rule_variants_path6", default={})
+    ada_variants = _dget(ada, "rule_variants", default={})
     gen_scale = _dget(gen, "scale", default={})
     con_scale = _dget(con, "scale", default={})
+    ada_scale = _dget(ada, "scale", default={})
     representation = _dget(gen, "representation_variant", default={})
     gen_counterexamples = _dget(gen, "counterexamples", default=[])
     con_counterexamples = _dget(con, "counterexamples", default=[])
+    ada_counterexamples = _dget(ada, "counterexamples", default=[])
     star_witness = _dget(gen, "star_role_scaffold_adjacency_witness", default={})
     grid_no_catalyze = _dget(gen, "intact_no_catalyze_grid", default={})
     con_rule_summary = _dget(con, "rule_summary", default="")
     con_organize_allowed = _dget(con, "organize_allowed_old_states", default=[])
 
-    title = "Rule, representation and scale boundaries across both autonomous families"
+    title = (
+        "Rule, representation and scale boundaries across the distinct mechanisms "
+        "and condensation projection boundary"
+    )
     desc = (
         "Rule-variant reachability and exact costs, corrected star simple-path obstruction "
         "and role-scaffold adjacency witness, grid2x3 no-catalyze control, explicit "
-        "condensation organize rule (old states 0/1/2; raw permitted), representation "
-        "relabeling invariance, scale lower-bound schedules and counterexample boundaries "
-        "for generational organization and resource condensation, with explicit scope limits."
+        "condensation organize rule (old states 0/1/2; raw permitted), condensation "
+        "cost-model delayed-projection classification and projection evidence, adaptive "
+        "topology bond/activate necessity variants, connectivity counterexample and "
+        "2(n-1) path-chain scale for n=4..7, representation relabeling invariance, "
+        "scale lower-bound schedules and counterexample boundaries with explicit scope limits."
     )
     embedded = {
         "figure": "rule_scale_boundaries",
         "stage": STAGE,
-        "sections": ["generational_organization", "resource_condensation", "cross_family"],
+        "sections": [
+            "generational_organization",
+            "resource_condensation",
+            "adaptive_topology_organization",
+            "cross_family",
+        ],
         "generational_rule_variants": gen_variants,
         "condensation_rule_variants": con_variants,
+        "adaptive_rule_variants": ada_variants,
+        "adaptive_causal_accessibility": _dget(ada, "causal_accessibility", default={}),
         "condensation_rule_summary": con_rule_summary,
         "condensation_organize_allowed_old_states": con_organize_allowed,
+        "condensation_cost_model_boundary": _dget(
+            cross, "condensation_cost_model_boundary", default={}
+        ),
         "star_role_scaffold_adjacency_witness": star_witness,
         "intact_no_catalyze_grid": grid_no_catalyze,
         "representation_variant": representation,
@@ -1091,6 +1263,15 @@ def _render_rule_scale_boundaries(
             "exact_n6_L6_check": _dget(gen_scale, "exact_n6_L6_check"),
             "counterexamples": _dget(gen_scale, "counterexamples"),
         },
+        "adaptive_scale": {
+            "principle": _dget(ada_scale, "principle"),
+            "min_events_formula": _dget(ada_scale, "min_events_formula"),
+            "checks_total": _dget(ada_scale, "checks_total"),
+            "all_schedules_optimal": _dget(ada_scale, "all_schedules_optimal"),
+            "rows": _dget(ada_scale, "rows"),
+            "exact_n4_bfs_check": _dget(ada_scale, "exact_n4_bfs_check"),
+            "exact_n5_bfs_check": _dget(ada_scale, "exact_n5_bfs_check"),
+        },
         "condensation_scale": {
             "principle": _dget(con_scale, "principle"),
             "checks_total": _dget(con_scale, "checks_total"),
@@ -1101,6 +1282,7 @@ def _render_rule_scale_boundaries(
         "counterexamples": {
             "generational_organization": gen_counterexamples,
             "resource_condensation": con_counterexamples,
+            "adaptive_topology_organization": ada_counterexamples,
         },
         "scope": _dget(cross, "scope"),
     }
@@ -1111,8 +1293,11 @@ def _render_rule_scale_boundaries(
         parts,
         y,
         "Boundary controls vary nucleation thresholds, scaffold/catalyst growth, role rules "
-        "and disruption; scale schedules check the one-site-write first-writer lower bound "
-        "(k new structure sites require >= k local events).",
+        "and disruption, and for the adaptive topology-register world vary bond/activate "
+        "availability and connectivity; scale schedules check the one-site-write "
+        "first-writer lower bound (k new structure/edge sites require >= k local events). "
+        "Condensation is classified as a cost-model delayed projection, not an independent "
+        "organizational mechanism.",
         size=10,
         fill="#334155",
         max_chars=150,
@@ -1120,13 +1305,18 @@ def _render_rule_scale_boundaries(
     )
     y += 8
 
-    # Condensation rule clarification.
+    # Condensation rule clarification and cost-model boundary.
     y = _add_wrapped(
         parts,
         y,
         "Condensation rule clarification: " + str(con_rule_summary)
         + f" organize_allowed_old_states={_fmt(con_organize_allowed)} "
-        "(old states 0=vacant, 1=raw, 2=double are all accepted; raw is permitted).",
+        "(old states 0=vacant, 1=raw, 2=double are all accepted; raw is permitted). "
+        "Cost-model classification: cost_model_boundary_delayed_projection, independent "
+        "organizational mechanism=false; projecting DOUBLE->vacant and catalyst/role->"
+        "scaffold/role makes projected reachable states equal and projected transition "
+        "edges equal to the generational no-catalyze relation on all four graphs, with "
+        "extra cost 1 for every non-empty organization count profile.",
         x=34,
         size=10,
         fill="#334155",
@@ -1307,10 +1497,38 @@ def _render_rule_scale_boundaries(
         max_chars=155,
         leading=13,
     )
+    ada_exact4 = _dget(ada_scale, "exact_n4_bfs_check", default={})
+    ada_exact5 = _dget(ada_scale, "exact_n5_bfs_check", default={})
+    y = _add_wrapped(
+        parts,
+        y,
+        f"Adaptive topology scale: checks={_fmt(_dget(ada_scale, 'checks_total'))}, "
+        f"n values={_fmt([_dget(row, 'n') for row in _dget(ada_scale, 'rows', default=[])] if isinstance(_dget(ada_scale, 'rows', default=[]), list) else [])}, "
+        f"all_schedules_optimal={_fmt(_dget(ada_scale, 'all_schedules_optimal'))}, "
+        f"min_events=2*(n-1), exact n=4 BFS min={_fmt(_dget(ada_exact4, 'min_events'))} "
+        f"(matches={_fmt(_dget(ada_exact4, 'matches'))}, states={_fmt(_dget(ada_exact4, 'states_explored'))}), "
+        f"exact n=5 BFS min={_fmt(_dget(ada_exact5, 'min_events'))} "
+        f"(matches={_fmt(_dget(ada_exact5, 'matches'))})",
+        x=34,
+        size=10,
+        fill="#1f2937",
+        max_chars=145,
+        leading=14,
+    )
+    y = _add_wrapped(
+        parts,
+        y,
+        "Adaptive topology scale principle: " + str(_dget(ada_scale, "principle", default="")),
+        x=34,
+        size=9,
+        fill="#475569",
+        max_chars=155,
+        leading=13,
+    )
     y += 4
 
-    # Exact BFS rows for condensation and generational.
-    parts.append(_text(24, y, "Exact BFS scale checks (n=6 path)", size=13, weight="bold"))
+    # Exact BFS rows for condensation, generational and adaptive topology.
+    parts.append(_text(24, y, "Exact BFS scale checks (n=6 path; adaptive n=4,5)", size=13, weight="bold"))
     y += 18
     if isinstance(con_exact, list):
         for row in con_exact:
@@ -1340,6 +1558,19 @@ def _render_rule_scale_boundaries(
             )
         )
         y += 13
+    for label, exact in (("n=4", ada_exact4), ("n=5", ada_exact5)):
+        parts.append(
+            _text(
+                34,
+                y,
+                f"adaptive topology {label}: min_events={_dget(exact, 'min_events')}, "
+                f"expected 2*(n-1)={_dget(exact, 'expected_min_events')}, "
+                f"matches={_dget(exact, 'matches')}, witness={_fmt(_dget(exact, 'witness'))}",
+                size=9,
+                fill="#1f2937",
+            )
+        )
+        y += 13
 
     # Counterexamples and scope.
     parts.append(_text(24, y, "Counterexamples delimiting rule/topology assumptions", size=13, weight="bold"))
@@ -1347,6 +1578,7 @@ def _render_rule_scale_boundaries(
     for family_label, items in (
         ("A", gen_counterexamples),
         ("B", con_counterexamples),
+        ("C", ada_counterexamples),
     ):
         for item in items:
             y = _add_wrapped(
@@ -1406,11 +1638,13 @@ def _summary_key_values(sections: Mapping[str, Any]) -> Dict[str, Any]:
     rep = _dget(gen, "representation_variant", default={})
     fam_a = _dget(cross, "family_A_role_catalyzed_generations", default={})
     fam_b = _dget(cross, "family_B_resource_condensation", default={})
+    fam_c = _dget(cross, "family_C_adaptive_topology_network", default={})
     star_witness = _dget(gen, "star_role_scaffold_adjacency_witness", default={})
     grid_no_catalyze = _dget(gen, "intact_no_catalyze_grid", default={})
     con_rule_summary = _dget(con, "rule_summary", default="")
     con_organize_allowed = _dget(con, "organize_allowed_old_states", default=[])
     cross_equal_cost = _dget(cross, "equal_cost_control", default={})
+    proj_boundary = _dget(cross, "condensation_cost_model_boundary", default={})
 
     return {
         "generational_organization": {
@@ -1423,8 +1657,13 @@ def _summary_key_values(sections: Mapping[str, Any]) -> Dict[str, Any]:
             "path_first_role_removed_total": _dget(
                 gen_path, "causal_enablement", "first_role_removed_total"
             ),
-            "path_all_single_site_recoverable": _dget(gen_path, "all_single_site_recoverable"),
-            "path_max_repair_cost": _dget(gen_path, "max_repair_cost"),
+            "path_witness_all_single_site_recoverable": _dget(
+                gen_path, "witness_all_single_site_recoverable"
+            ),
+            "path_witness_max_repair_cost": _dget(gen_path, "witness_max_repair_cost"),
+            "path_all_reachable_goal_damage_recovery": _dget(
+                gen_path, "all_reachable_goal_damage_recovery"
+            ),
             "star_intact_reachable": _dget(gen_star, "intact", "optimal", "reachable"),
             "star_count_only_min": _dget(gen_star, "count_only_goal", "optimal", "min_events"),
             "star_role_scaffold_adjacency_witness": star_witness,
@@ -1464,8 +1703,16 @@ def _summary_key_values(sections: Mapping[str, Any]) -> Dict[str, Any]:
             "path_first_role_removed_total": _dget(
                 con_path, "causal_enablement", "first_role_removed_total"
             ),
-            "path_all_single_site_recoverable": _dget(con_path, "all_single_site_recoverable"),
-            "path_max_repair_cost": _dget(con_path, "max_repair_cost"),
+            "path_witness_all_single_site_recoverable": _dget(
+                con_path, "witness_all_single_site_recoverable"
+            ),
+            "path_witness_max_repair_cost": _dget(con_path, "witness_max_repair_cost"),
+            "path_all_reachable_goal_damage_recovery": _dget(
+                con_path, "all_reachable_goal_damage_recovery"
+            ),
+            "mechanism_classification": _dget(
+                con, "mechanism_classification", default="cost_model_boundary_delayed_projection"
+            ),
             "rule_summary": con_rule_summary,
             "organize_allowed_old_states": con_organize_allowed,
             "path_equal_cost_control": _dget(con_path, "equal_cost_control", default={}),
@@ -1491,7 +1738,100 @@ def _summary_key_values(sections: Mapping[str, Any]) -> Dict[str, Any]:
             "exact_n6_all_match": _dget(con_scale, "exact_n6_all_match"),
             "goal": "catalyst>=3 and role>=2",
         },
+        "adaptive_topology_organization": {
+            "n": _dget(sections["adaptive_topology_organization"], "n"),
+            "intact_min_events": _dget(
+                sections["adaptive_topology_organization"], "intact", "optimal", "min_events"
+            ),
+            "path_witness": _dget(
+                sections["adaptive_topology_organization"], "intact", "path_witness"
+            ),
+            "path_witness_cost": _dget(
+                sections["adaptive_topology_organization"], "intact", "path_witness_cost"
+            ),
+            "prevented_reachable": _dget(
+                sections["adaptive_topology_organization"], "prevented", "optimal", "reachable"
+            ),
+            "removed_total_min": _dget(
+                sections["adaptive_topology_organization"], "removed", "total_min"
+            ),
+            "removed_post_equals_initial": _dget(
+                sections["adaptive_topology_organization"], "removed", "post_equals_initial"
+            ),
+            "equal_cost_control": _dget(
+                sections["adaptive_topology_organization"], "equal_cost_control", default={}
+            ),
+            "no_activation_before_edge_formation": _dget(
+                sections["adaptive_topology_organization"], "causal_accessibility", "no_activation_before_edge_formation"
+            ),
+            "each_new_persistent_edge_enables_activation": _dget(
+                sections["adaptive_topology_organization"], "causal_accessibility", "each_new_persistent_edge_enables_activation"
+            ),
+            "bond_disabled_goal_reachable": _dget(
+                sections["adaptive_topology_organization"], "rule_variants", "bond_disabled", "goal_reachable"
+            ),
+            "activate_disabled_goal_reachable": _dget(
+                sections["adaptive_topology_organization"], "rule_variants", "activate_disabled", "goal_reachable"
+            ),
+            "scale_checks": _dget(
+                sections["adaptive_topology_organization"], "scale", "checks_total"
+            ),
+            "scale_all_schedules_optimal": _dget(
+                sections["adaptive_topology_organization"], "scale", "all_schedules_optimal"
+            ),
+            "scale_min_events_formula": _dget(
+                sections["adaptive_topology_organization"], "scale", "min_events_formula"
+            ),
+            "exact_n4_bfs_min_events": _dget(
+                sections["adaptive_topology_organization"], "scale", "exact_n4_bfs_check", "min_events"
+            ),
+            "exact_n4_bfs_matches": _dget(
+                sections["adaptive_topology_organization"], "scale", "exact_n4_bfs_check", "matches"
+            ),
+            "goal": _dget(sections["adaptive_topology_organization"], "goal"),
+        },
         "cross_family": {
+            "family_A_mechanism_classification": _dget(fam_a, "mechanism_classification"),
+            "family_B_mechanism_classification": _dget(fam_b, "mechanism_classification"),
+            "family_B_independent_organizational_mechanism": _dget(
+                fam_b, "independent_organizational_mechanism"
+            ),
+            "family_C_mechanism_classification": _dget(fam_c, "mechanism_classification"),
+            "family_C_independent_organizational_mechanism": _dget(
+                fam_c, "independent_organizational_mechanism"
+            ),
+            "family_C_isomorphic_to_site_color_baselines": _dget(
+                fam_c, "isomorphic_to_site_color_baselines"
+            ),
+            "family_C_n4_intact_min_events": _dget(fam_c, "n4_intact_min_events"),
+            "family_C_n4_removed_total_min": _dget(fam_c, "n4_removed_total_min"),
+            "family_C_n4_prevented_reachable": _dget(fam_c, "n4_prevented_reachable"),
+            "family_C_no_activation_before_edge_formation": _dget(
+                fam_c, "no_activation_before_edge_formation"
+            ),
+            "family_C_each_new_persistent_edge_enables_activation": _dget(
+                fam_c, "each_new_persistent_edge_enables_activation"
+            ),
+            "family_C_scale_checks": _dget(fam_c, "scale_checks"),
+            "family_C_scale_all_optimal": _dget(fam_c, "scale_all_optimal"),
+            "family_C_scale_formula": _dget(fam_c, "scale_formula"),
+            "condensation_projection_classification": _dget(proj_boundary, "classification"),
+            "condensation_projection_all_graphs_match_no_catalyze": _dget(
+                proj_boundary,
+                "all_graphs_projected_transition_relation_equals_generational_no_catalyze",
+            ),
+            "condensation_projection_all_nonempty_extra_one": _dget(
+                proj_boundary, "all_graphs_nonempty_profiles_extra_one_event"
+            ),
+            "condensation_projection_extra_cost": _dget(
+                proj_boundary, "extra_cost_per_organized_projection"
+            ),
+            "family_A_path_all_reachable_recovery": _dget(
+                fam_a, "all_reachable_goal_damage_recovery_by_graph", "path"
+            ),
+            "family_B_path_all_reachable_recovery": _dget(
+                fam_b, "all_reachable_goal_damage_recovery_by_graph", "path"
+            ),
             "family_A_path_intact_min_events": _dget(fam_a, "path_intact_min_events"),
             "family_A_path_removed_total_min": _dget(fam_a, "path_removed_total_min"),
             "family_A_path_prevented_reachable": _dget(fam_a, "path_prevented_reachable"),

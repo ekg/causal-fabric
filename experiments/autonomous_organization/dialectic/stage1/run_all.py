@@ -1,13 +1,13 @@
 """Run the Autonomous Organization Dialectic Stage-1 studies and write data.
 
-Aggregates ``build_study()`` from the three Stage-1 modules into one raw
+Aggregates ``build_study()`` from the four Stage-1 modules into one raw
 artifact with schema ``autonomous_dialectic_stage1_v1`` and writes a concise
 results artifact with schema ``autonomous_dialectic_stage1_results_v1`` plus the
 SHA-256 of the raw file.
 
-All three module studies are called directly with no monkeypatching or
-compatibility aliases; each family module exposes ``first_role_removed_total``
-which ``cross_family.build_study()`` reads directly.
+All four module studies are called directly with no monkeypatching or
+compatibility aliases: generational_organization, resource_condensation,
+adaptive_topology_organization and cross_family.
 """
 from __future__ import annotations
 
@@ -26,6 +26,7 @@ for _p in (str(HERE), str(BASE), str(ROOT)):
 
 import generational_organization  # noqa: E402
 import resource_condensation  # noqa: E402
+import adaptive_topology_organization  # noqa: E402
 import cross_family  # noqa: E402
 
 RAW_SCHEMA = "autonomous_dialectic_stage1_v1"
@@ -35,6 +36,8 @@ LEAN_THEOREMS = [
     "first_writer_necessity",
     "autonomous_accumulation_lower_bound",
     "combined_structure_growth_lower_bound",
+    "condensation_priming_lower_bound",
+    "adaptive_topology_spanning_lower_bound",
 ]
 
 
@@ -61,6 +64,19 @@ def _ec_compact(row: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def _recovery_compact(recovery: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "reachable_states_from_initial": recovery["reachable_states_from_initial"],
+        "reachable_goal_states": recovery["reachable_goal_states"],
+        "total_cases": recovery["total_cases"],
+        "cost1_cases": recovery["cost1_cases"],
+        "more_than_1_cases": recovery["more_than_1_cases"],
+        "unrecoverable_cases": recovery["unrecoverable_cases"],
+        "max_repair_cost": recovery["max_repair_cost"],
+        "all_recover_in_1": recovery["all_recover_in_1"],
+    }
+
+
 def _gen_summary(study: Dict[str, Any]) -> Dict[str, Any]:
     by_graph: Dict[str, Any] = {}
     for graph in GRAPHS:
@@ -78,8 +94,14 @@ def _gen_summary(study: Dict[str, Any]) -> Dict[str, Any]:
             "first_role_intact": ce["first_role_intact"]["min_events"],
             "first_role_prevented_reachable": ce["first_role_prevented"]["reachable"],
             "first_role_removed_total": ce["first_role_removed_total"],
-            "all_single_site_recoverable": row["all_single_site_recoverable"],
-            "max_repair_cost": row["max_repair_cost"],
+            "witness_all_single_site_recoverable": row[
+                "witness_all_single_site_recoverable"
+            ],
+            "witness_max_repair_cost": row["witness_max_repair_cost"],
+            "witness_final_state_recovery": row["witness_final_state_recovery"],
+            "all_reachable_goal_damage_recovery": _recovery_compact(
+                row["all_reachable_goal_damage_recovery"]
+            ),
             "matched_budget_goal_reached": row["removed"]["at_matched_budget"]["goal_reached"],
             "equal_cost_control": _ec_compact(row),
         }
@@ -131,8 +153,14 @@ def _con_summary(study: Dict[str, Any]) -> Dict[str, Any]:
             "first_role_intact": ce["first_role_intact"]["min_events"],
             "first_role_prevented_reachable": ce["first_role_prevented"]["reachable"],
             "first_role_removed_total": ce["first_role_removed_total"],
-            "all_single_site_recoverable": row["all_single_site_recoverable"],
-            "max_repair_cost": row["max_repair_cost"],
+            "witness_all_single_site_recoverable": row[
+                "witness_all_single_site_recoverable"
+            ],
+            "witness_max_repair_cost": row["witness_max_repair_cost"],
+            "witness_final_state_recovery": row["witness_final_state_recovery"],
+            "all_reachable_goal_damage_recovery": _recovery_compact(
+                row["all_reachable_goal_damage_recovery"]
+            ),
             "matched_budget_goal_reached": row["removed"]["at_matched_budget"]["goal_reached"],
             "equal_cost_control": _ec_compact(row),
         }
@@ -144,6 +172,8 @@ def _con_summary(study: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "rule_summary": study["rule_summary"],
         "organize_allowed_old_states": study["organize_allowed_old_states"],
+        "mechanism_classification": "cost_model_boundary_delayed_projection",
+        "independent_organizational_mechanism": False,
         "by_graph": by_graph,
         "rule_variants": rule_variants,
         "scale": {
@@ -155,10 +185,101 @@ def _con_summary(study: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def _ada_summary(study: Dict[str, Any]) -> Dict[str, Any]:
+    ec = study["equal_cost_control"]
+    ca = study["causal_accessibility"]
+    scale = study["scale"]
+    return {
+        "rule_summary": study["rule_summary"],
+        "goal": study["goal"],
+        "n": study["n"],
+        "site_layout": study["site_layout"],
+        "intact_min_events": study["intact"]["optimal"]["min_events"],
+        "intact_witness": study["intact"]["optimal"]["witness"],
+        "path_witness": study["intact"]["path_witness"],
+        "path_witness_cost": study["intact"]["path_witness_cost"],
+        "path_witness_all_events_enabled": study["intact"][
+            "path_witness_all_events_enabled"
+        ],
+        "prevented_reachable": study["prevented"]["optimal"]["reachable"],
+        "removed_prefix": study["removed"]["prefix"],
+        "removed_post_equals_initial": study["removed"]["post_equals_initial"],
+        "removed_total_min": study["removed"]["total_min"],
+        "equal_cost_control": {
+            "retained_prefix": ec["retained"]["prefix"],
+            "removed_prefix": ec["removed"]["prefix"],
+            "noop_prefix": ec["noop_initial_control"]["prefix"],
+            "prefix_cost": ec["retained"]["prefix_cost"],
+            "retained_post_goal_min": ec["retained_post_goal_min"],
+            "retained_post_active_edges": ec["retained_post_active_edges"],
+            "retained_post_active_nodes": ec["retained_post_active_nodes"],
+            "removed_post_goal_min": ec["removed_post_goal_min"],
+            "removed_post_active_edges": ec["removed_post_active_edges"],
+            "retained_total_min": ec["retained_total_min"],
+            "removed_total_min": ec["removed_total_min"],
+            "matched_equal_prefix_budget": ec["matched_equal_prefix_budget"],
+            "retained_goal_success_at_matched_budget": ec[
+                "goal_success_at_matched_budget"
+            ]["retained"],
+            "removed_goal_success_at_matched_budget": ec[
+                "goal_success_at_matched_budget"
+            ]["removed"],
+            "noop_total_min": ec["noop_total_min"],
+            "noop_equals_removed_total": ec["noop_equals_removed_total"],
+        },
+        "causal_accessibility": {
+            "initial_enabled_activate_events": ca[
+                "initial_enabled_activate_events"
+            ],
+            "initial_enabled_bond_events": ca["initial_enabled_bond_events"],
+            "states_reachable_without_any_bond_event": ca[
+                "states_reachable_without_any_bond_event"
+            ],
+            "max_active_nodes_without_any_bond_event": ca[
+                "max_active_nodes_without_any_bond_event"
+            ],
+            "no_activation_before_edge_formation": ca[
+                "no_activation_before_edge_formation"
+            ],
+            "each_new_persistent_edge_enables_activation": ca[
+                "each_new_persistent_edge_enables_activation"
+            ],
+        },
+        "rule_variants": {
+            label: {
+                "goal_reachable": v.get("goal_reachable"),
+                "min_events": v.get("min_events"),
+                "states_explored": v.get("states_explored"),
+                "post_equals_initial": v.get("post_equals_initial"),
+                "total_min": v.get("total_min"),
+            }
+            for label, v in study["rule_variants"].items()
+        },
+        "scale": {
+            "principle": scale["principle"],
+            "min_events_formula": scale["min_events_formula"],
+            "checks_total": scale["checks_total"],
+            "all_schedules_optimal": scale["all_schedules_optimal"],
+            "n_values": [row["n"] for row in scale["rows"]],
+            "exact_n4_bfs_min_events": scale["exact_n4_bfs_check"]["min_events"],
+            "exact_n4_bfs_matches": scale["exact_n4_bfs_check"]["matches"],
+            "exact_n4_bfs_states_explored": scale["exact_n4_bfs_check"][
+                "states_explored"
+            ],
+            "exact_n5_bfs_min_events": scale["exact_n5_bfs_check"]["min_events"],
+            "exact_n5_bfs_matches": scale["exact_n5_bfs_check"]["matches"],
+        },
+        "counterexample_names": [c["name"] for c in study["counterexamples"]],
+    }
+
+
 def _cross_summary(study: Dict[str, Any]) -> Dict[str, Any]:
     fa = study["family_A_role_catalyzed_generations"]
     fb = study["family_B_resource_condensation"]
+    fc = study["family_C_adaptive_topology_network"]
+    proj = study["condensation_cost_model_boundary"]
     fa_keys = (
+        "mechanism_classification",
         "path_intact_min_events",
         "path_removed_total_min",
         "path_prevented_reachable",
@@ -171,6 +292,8 @@ def _cross_summary(study: Dict[str, Any]) -> Dict[str, Any]:
         "representation_invariant",
     )
     fb_keys = (
+        "mechanism_classification",
+        "independent_organizational_mechanism",
         "path_intact_min_events",
         "path_removed_total_min",
         "path_prevented_reachable",
@@ -183,12 +306,92 @@ def _cross_summary(study: Dict[str, Any]) -> Dict[str, Any]:
         "scale_checks",
         "scale_all_optimal",
     )
+    fc_keys = (
+        "mechanism_classification",
+        "independent_organizational_mechanism",
+        "isomorphic_to_site_color_baselines",
+        "n4_intact_min_events",
+        "n4_removed_total_min",
+        "n4_prevented_reachable",
+        "n4_path_witness",
+        "n4_path_witness_cost",
+        "n4_equal_cost_retained_post_goal_min",
+        "n4_equal_cost_removed_post_goal_min",
+        "n4_equal_cost_retained_total_min",
+        "n4_equal_cost_removed_total_min",
+        "n4_equal_cost_matched_budget",
+        "n4_matched_budget_retained_success",
+        "n4_matched_budget_removed_success",
+        "n4_noop_total_min",
+        "n4_noop_equals_removed_total",
+        "no_activation_before_edge_formation",
+        "each_new_persistent_edge_enables_activation",
+        "bond_disabled_goal_reachable",
+        "activate_disabled_goal_reachable",
+        "scale_formula",
+        "scale_checks",
+        "scale_all_optimal",
+        "scale_n_values",
+        "exact_n4_bfs_min_events",
+        "exact_n4_bfs_matches",
+        "state_space_size_n4",
+    )
+    recovery_boundary = {
+        "family_A_path6": fa["all_reachable_goal_damage_recovery_by_graph"]["path"],
+        "family_B_path6": fb["all_reachable_goal_damage_recovery_by_graph"]["path"],
+        "family_A_all_graphs": {
+            g: {
+                k: fa["all_reachable_goal_damage_recovery_by_graph"][g][k]
+                for k in (
+                    "reachable_goal_states",
+                    "total_cases",
+                    "cost1_cases",
+                    "more_than_1_cases",
+                    "max_repair_cost",
+                    "all_recover_in_1",
+                )
+            }
+            for g in GRAPHS
+        },
+        "family_B_all_graphs": {
+            g: {
+                k: fb["all_reachable_goal_damage_recovery_by_graph"][g][k]
+                for k in (
+                    "reachable_goal_states",
+                    "total_cases",
+                    "cost1_cases",
+                    "more_than_1_cases",
+                    "max_repair_cost",
+                    "all_recover_in_1",
+                )
+            }
+            for g in GRAPHS
+        },
+    }
     return {
         "study": study["study"],
         "family_A_invariants": {k: fa[k] for k in fa_keys},
         "family_B_invariants": {k: fb[k] for k in fb_keys},
+        "family_C_invariants": {k: fc[k] for k in fc_keys},
+        "condensation_cost_model_boundary": {
+            "classification": proj["classification"],
+            "independent_organizational_mechanism": proj[
+                "independent_organizational_mechanism"
+            ],
+            "all_graphs_projected_transition_relation_equals_generational_no_catalyze": proj[
+                "all_graphs_projected_transition_relation_equals_generational_no_catalyze"
+            ],
+            "all_graphs_nonempty_profiles_extra_one_event": proj[
+                "all_graphs_nonempty_profiles_extra_one_event"
+            ],
+            "extra_cost_per_organized_projection": proj[
+                "extra_cost_per_organized_projection"
+            ],
+        },
+        "recovery_boundary": recovery_boundary,
         "equal_cost_control": study["equal_cost_control"],
         "shared_principles_count": len(study["shared_principles"]),
+        "counterexample_names": [c["name"] for c in study["counterexamples"]],
         "tensions_keys": sorted(study["tensions_resolved_scoped"].keys()),
     }
 
@@ -196,12 +399,14 @@ def _cross_summary(study: Dict[str, Any]) -> Dict[str, Any]:
 def build_summary(
     gen_study: Dict[str, Any],
     con_study: Dict[str, Any],
+    ada_study: Dict[str, Any],
     cross_study: Dict[str, Any],
 ) -> Dict[str, Any]:
     return {
         "study": "autonomous_organization_dialectic_stage1",
         "generational_organization": _gen_summary(gen_study),
         "resource_condensation": _con_summary(con_study),
+        "adaptive_topology_organization": _ada_summary(ada_study),
         "cross_family": _cross_summary(cross_study),
         "lean_theorems": list(LEAN_THEOREMS),
         "scope": cross_study["scope"],
@@ -211,11 +416,13 @@ def build_summary(
 def build_raw() -> Dict[str, Any]:
     gen_study = generational_organization.build_study()
     con_study = resource_condensation.build_study()
+    ada_study = adaptive_topology_organization.build_study()
     cross_study = cross_family.build_study()
     return {
         "schema": RAW_SCHEMA,
         "generational_organization": gen_study,
         "resource_condensation": con_study,
+        "adaptive_topology_organization": ada_study,
         "cross_family": cross_study,
     }
 
@@ -230,6 +437,7 @@ def main() -> None:
     summary = build_summary(
         raw["generational_organization"],
         raw["resource_condensation"],
+        raw["adaptive_topology_organization"],
         raw["cross_family"],
     )
     results = {

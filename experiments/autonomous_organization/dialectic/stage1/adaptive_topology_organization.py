@@ -1397,8 +1397,12 @@ def all_reachable_goal_damage_recovery(
         f"{unrecoverable_node0} node-0 disruptions); max recoverable repair cost "
         f"{max_cost}; all_recover_in_1={all_recover_in_1}. Node 0 has no lower-index "
         "source so disrupt_node_0 is irrecoverable; bridge-edge disruption needs 3 "
-        "events because bond_{ij} requires the target node inactive. Selected-witness "
-        "or uniform one-step recovery does NOT generalize."
+        "events because bond_{ij} requires the target node inactive. The selected "
+        "optimal-witness endpoint is NOT one-step: it has the same 3 cost-1, 3 cost-3 "
+        "and 1 irrecoverable node-0 disruption profile as all 6 length-6 optimal "
+        "endpoints; exhaustive all-reachable recovery is not harsher than the selected "
+        "witness (it contains the same per-goal profile for those endpoints). Uniform "
+        "one-step recovery is false."
     )
 
     return {
@@ -1472,7 +1476,418 @@ def all_reachable_goal_damage_recovery(
                 and forward_reachability_discrepancies == 0
             ),
         },
+        "verification_method": {
+            "all_reachable_cases": (
+                "Exact multi-source reverse BFS over the full finite product state "
+                "space from all goal-predicate states for all cases, plus exhaustive "
+                "independent forward BFS from the damaged state for every case."
+            ),
+            "forward_bfs_scope": (
+                "Exhaustive forward-BFS confirmation for all "
+                f"{total_cases} all-reachable cases "
+                f"({forward_checked_recoverable} recoverable + "
+                f"{forward_checked_unrecoverable} unrecoverable), as recorded in "
+                "forward_bfs_independent_check."
+            ),
+            "all_reachable_case_count": total_cases,
+            "recoverable_cases_forward_bfs_checked": forward_checked_recoverable,
+            "unrecoverable_cases_forward_bfs_checked": forward_checked_unrecoverable,
+            "exhaustive_forward_bfs_all_cases": True,
+            "forward_bfs_independent_check_passed": bool(
+                forward_checked_recoverable
+                + forward_checked_unrecoverable
+                == total_cases
+                and forward_distance_discrepancies == 0
+                and forward_reachability_discrepancies == 0
+            ),
+            "note": (
+                "Adaptive family C all-reachable recovery is verified by exact reverse "
+                "BFS for all cases and exhaustive forward BFS for all 296 cases "
+                "(258 recoverable + 38 unrecoverable). This differs from families A/B, "
+                "where all-reachable recovery is reverse-BFS exact for all cases but "
+                "forward BFS is only a selected-example cross-check."
+            ),
+        },
         "lesson": lesson,
+    }
+
+
+def _profile_signature(cost_hist: Dict[str, int]) -> str:
+    """Canonical signature of nonzero cost buckets for a damage-recovery profile."""
+    order = ("0", "1", "2", "3", "4", "unrecoverable")
+    parts: List[str] = []
+    for key in order:
+        count = cost_hist.get(key, 0)
+        if count:
+            label = "unrecoverable" if key == "unrecoverable" else f"cost{key}"
+            parts.append(f"{label}={count}")
+    for key in sorted(k for k in cost_hist if k not in order):
+        if cost_hist[key]:
+            parts.append(f"cost{key}={cost_hist[key]}")
+    return ",".join(parts)
+
+
+def _damage_recovery_profile_for_goal_state(
+    world: AutonomyWorld,
+    n: int,
+    goal_state: Sequence[int],
+    goal_fn,
+) -> Dict[str, Any]:
+    """Exact single-site damage recovery profile for one reachable goal state.
+
+    For each active node/edge-register site, apply its local disruption and run
+    exact forward BFS (``shortest_to_goal``) to any goal-predicate state.  The
+    returned profile records explicit cost-1, cost-3 and irrecoverable cases
+    with repair witnesses.
+    """
+    goal_tuple = tuple(goal_state)
+    active_sites = [i for i, v in enumerate(goal_tuple) if v == ACTIVE]
+    cases: List[Dict[str, Any]] = []
+    cost_hist: Dict[str, int] = {}
+    for site in active_sites:
+        site_label, damage_event = _site_damage_spec(n, site)
+        damaged = apply_event(world, goal_tuple, damage_event)
+        repair = (
+            shortest_to_goal(world, damaged, goal_fn)
+            if damaged is not None
+            else {"reachable": False, "min_events": None, "witness": None}
+        )
+        repaired_state = (
+            run_word(world, damaged, repair["witness"])
+            if damaged is not None and repair["reachable"]
+            else None
+        )
+        recoverable = bool(repair["reachable"])
+        d = repair["min_events"] if recoverable else None
+        key = "unrecoverable" if not recoverable else str(d)
+        cost_hist[key] = cost_hist.get(key, 0) + 1
+        cases.append(
+            {
+                "site": site,
+                "site_label": site_label,
+                "damage_event": damage_event,
+                "damaged_state": list(damaged) if damaged is not None else None,
+                "recoverable": recoverable,
+                "min_repair_events": d,
+                "repair_witness": repair["witness"] if recoverable else None,
+                "repair_witness_reaches_goal": bool(
+                    repaired_state is not None and goal_fn(repaired_state)
+                ),
+            }
+        )
+
+    cost1 = [c for c in cases if c["recoverable"] and c["min_repair_events"] == 1]
+    cost2 = [c for c in cases if c["recoverable"] and c["min_repair_events"] == 2]
+    cost3 = [c for c in cases if c["recoverable"] and c["min_repair_events"] == 3]
+    unrecoverable = [c for c in cases if not c["recoverable"]]
+    max_repair_cost = max(
+        (c["min_repair_events"] for c in cases if c["recoverable"]), default=None
+    )
+    node_0_irrecoverable = any(c["site"] == 0 and not c["recoverable"] for c in cases)
+
+    return {
+        "goal_state": list(goal_tuple),
+        "active_structure_sites": len(active_sites),
+        "active_structure_site_count": len(active_sites),
+        "node_sites": [i for i in active_sites if i < n],
+        "edge_site_indices": [i for i in active_sites if i >= n],
+        "edge_labels": [
+            _site_damage_spec(n, i)[0].replace("edge_", "")
+            for i in active_sites
+            if i >= n
+        ],
+        "damage_cases": cases,
+        "cost0_cases": sum(1 for c in cases if c["recoverable"] and c["min_repair_events"] == 0),
+        "cost1_cases": len(cost1),
+        "cost2_cases": len(cost2),
+        "cost3_cases": len(cost3),
+        "unrecoverable_cases": len(unrecoverable),
+        "cost_histogram": {k: cost_hist[k] for k in sorted(cost_hist)},
+        "profile_signature": _profile_signature(cost_hist),
+        "cost1_site_labels": [c["site_label"] for c in cost1],
+        "cost3_site_labels": [c["site_label"] for c in cost3],
+        "cost1_damage_events": [c["damage_event"] for c in cost1],
+        "cost3_damage_events": [c["damage_event"] for c in cost3],
+        "irrecoverable_site_labels": [c["site_label"] for c in unrecoverable],
+        "irrecoverable_damage_events": [c["damage_event"] for c in unrecoverable],
+        "cost1_repairs": [
+            {
+                "site": c["site"],
+                "site_label": c["site_label"],
+                "damage_event": c["damage_event"],
+                "repair_witness": c["repair_witness"],
+                "repair_witness_reaches_goal": c["repair_witness_reaches_goal"],
+            }
+            for c in cost1
+        ],
+        "cost3_repairs": [
+            {
+                "site": c["site"],
+                "site_label": c["site_label"],
+                "damage_event": c["damage_event"],
+                "repair_witness": c["repair_witness"],
+                "repair_witness_reaches_goal": c["repair_witness_reaches_goal"],
+            }
+            for c in cost3
+        ],
+        "irrecoverable_cases": [
+            {
+                "site": c["site"],
+                "site_label": c["site_label"],
+                "damage_event": c["damage_event"],
+                "damaged_state": c["damaged_state"],
+                "recoverable": False,
+                "min_repair_events": None,
+                "reason": (
+                    "node 0 has no lower-index source; only disrupt_node_0 writes "
+                    "node 0, no event can set node 0 active once inactive, and every "
+                    "goal state requires node 0 active"
+                ),
+            }
+            for c in unrecoverable
+        ],
+        "node_0_irrecoverable": node_0_irrecoverable,
+        "explicit_node_0_irrecoverable": node_0_irrecoverable,
+        "max_repair_cost": max_repair_cost,
+        "all_active_structure_sites_recover_in_1": bool(
+            len(active_sites) > 0
+            and len(cost1) == len(active_sites)
+            and len(unrecoverable) == 0
+        ),
+        "all_active_structure_sites_recover": bool(len(unrecoverable) == 0),
+    }
+
+
+def selected_witness_damage_recovery(
+    n: int = DEFAULT_N, witness: Sequence[str] = PATH_WITNESS
+) -> Dict[str, Any]:
+    """Damage recovery profile for the selected adaptive optimal-witness endpoint."""
+    world = build_world(n)
+    goal_fn = lambda st: goal(st, n)
+    final, all_enabled, steps = _run_prefix(world, world.initial, witness)
+    if final is None or not all_enabled:
+        raise RuntimeError("selected adaptive witness prefix is disabled")
+    profile = _damage_recovery_profile_for_goal_state(world, n, final, goal_fn)
+    profile.update(
+        {
+            "definition": (
+                "For the selected optimal path-witness final goal state, apply "
+                "disrupt_node_i to each active node site and disrupt_edge_{ij} to "
+                "each active edge-register site, and compute exact forward-BFS "
+                "minimum local events to any goal-predicate state; record explicit "
+                "cost-1, cost-3 and irrecoverable repairs."
+            ),
+            "witness_word": list(witness),
+            "witness_word_cost": len(witness),
+            "witness_all_events_enabled": bool(all_enabled),
+            "witness_final_state": list(final),
+            "witness_final_is_goal": bool(goal_fn(final)),
+            "witness_final_summary": _state_summary(final, n),
+            "verification_method": {
+                "per_site_repair": (
+                    "Forward BFS (shortest_to_goal) from each of the 7 damaged "
+                    "active-structure-site states of the selected optimal-witness "
+                    "endpoint; repair witnesses verified by run_word to reach the "
+                    "goal predicate."
+                ),
+                "cases_checked": profile["active_structure_sites"],
+                "exhaustive_forward_bfs_for_selected_profile": True,
+            },
+            "prior_interpretation_refuted": {
+                "selected_witness_adaptive_recovery_is_one_step": False,
+                "exhaustive_recovery_harsher_than_selected_witness": False,
+                "explanation": (
+                    "The selected optimal-witness adaptive endpoint has 3 cost-1 "
+                    "repairs, 3 cost-3 repairs and 1 irrecoverable node-0 disruption; "
+                    "it is NOT one-step. The same 3/3/1 per-goal profile holds for "
+                    "all 6 optimal endpoints, and exhaustive all-reachable recovery "
+                    "(38 goals, 296 cases) contains these profiles rather than being "
+                    "harsher than the selected witness."
+                ),
+            },
+            "lesson": (
+                f"Selected adaptive optimal-witness endpoint has "
+                f"{profile['active_structure_sites']} active structure sites "
+                f"(nodes {profile['node_sites']}, edges {profile['edge_labels']}): "
+                f"{profile['cost1_cases']} cost-1 repairs "
+                f"({profile['cost1_damage_events']}), "
+                f"{profile['cost3_cases']} cost-3 repairs "
+                f"({profile['cost3_damage_events']}), and "
+                f"{profile['unrecoverable_cases']} irrecoverable case(s) "
+                f"({profile['irrecoverable_damage_events']}, node_0_irrecoverable="
+                f"{profile['node_0_irrecoverable']}). Selected-witness adaptive "
+                "recovery is not one-step; exhaustive recovery is not harsher than "
+                "the selected witness at the per-goal profile level."
+            ),
+        }
+    )
+    return profile
+
+
+def all_optimal_goal_endpoints_recovery(n: int = DEFAULT_N) -> Dict[str, Any]:
+    """Enumerate all exact optimal endpoints/words and their recovery profiles.
+
+    Enumerates every fully enabled action word of the optimal length reaching
+    the adaptive goal from the initial state, groups them by distinct endpoint
+    state, and computes the complete single-site damage recovery profile for
+    every endpoint.
+    """
+    world = build_world(n)
+    goal_fn = lambda st: goal(st, n)
+    acts = sorted(world.actions())
+    optimal_len = shortest_to_goal(
+        world, world.initial, goal_fn, actions=_path_ordered_actions(world, n)
+    )["min_events"]
+    if optimal_len is None:
+        raise RuntimeError("adaptive goal unreachable")
+
+    endpoint_words: Dict[Tuple[int, ...], List[Tuple[str, ...]]] = {}
+
+    def dfs(state: Tuple[int, ...], word: List[str]) -> None:
+        if len(word) == optimal_len:
+            if goal_fn(state):
+                endpoint_words.setdefault(state, []).append(tuple(word))
+            return
+        for act in acts:
+            nxt = apply_event(world, state, act)
+            if nxt is not None:
+                dfs(nxt, word + [act])
+
+    dfs(world.initial, [])
+
+    selected_final, _enabled, _steps = _run_prefix(world, world.initial, PATH_WITNESS)
+    if selected_final is None:
+        raise RuntimeError("selected adaptive witness prefix is disabled")
+
+    endpoints: List[Dict[str, Any]] = []
+    profiles: List[Dict[str, Any]] = []
+    for idx, endpoint_state in enumerate(sorted(endpoint_words)):
+        words = sorted(endpoint_words[endpoint_state])
+        profile = _damage_recovery_profile_for_goal_state(
+            world, n, endpoint_state, goal_fn
+        )
+        profiles.append(profile)
+        endpoints.append(
+            {
+                "endpoint_index": idx,
+                "endpoint_state": list(endpoint_state),
+                "active_structure_site_count": profile["active_structure_sites"],
+                "optimal_word_count": len(words),
+                "example_optimal_words": [list(w) for w in words[:3]],
+                "profile_signature": profile["profile_signature"],
+                "cost0_cases": profile["cost0_cases"],
+                "cost1_cases": profile["cost1_cases"],
+                "cost2_cases": profile["cost2_cases"],
+                "cost3_cases": profile["cost3_cases"],
+                "unrecoverable_cases": profile["unrecoverable_cases"],
+                "cost_histogram": profile["cost_histogram"],
+                "cost1_site_labels": profile["cost1_site_labels"],
+                "cost3_site_labels": profile["cost3_site_labels"],
+                "irrecoverable_site_labels": profile["irrecoverable_site_labels"],
+                "node_0_irrecoverable": profile["node_0_irrecoverable"],
+                "max_repair_cost": profile["max_repair_cost"],
+                "all_active_structure_sites_recover_in_1": profile[
+                    "all_active_structure_sites_recover_in_1"
+                ],
+                "site_profiles": [
+                    {
+                        "site": c["site"],
+                        "site_label": c["site_label"],
+                        "damage_event": c["damage_event"],
+                        "recoverable": c["recoverable"],
+                        "min_repair_events": c["min_repair_events"],
+                        "repair_witness": c["repair_witness"],
+                        "repair_witness_reaches_goal": c[
+                            "repair_witness_reaches_goal"
+                        ],
+                    }
+                    for c in profile["damage_cases"]
+                ],
+            }
+        )
+
+    signatures = [ep["profile_signature"] for ep in endpoints]
+    first_signature = signatures[0] if signatures else None
+    deviations = sum(1 for sig in signatures if sig != first_signature)
+    signature_hist: Dict[str, int] = {}
+    for sig in signatures:
+        signature_hist[sig] = signature_hist.get(sig, 0) + 1
+    selected_index = next(
+        (
+            ep["endpoint_index"]
+            for ep in endpoints
+            if ep["endpoint_state"] == list(selected_final)
+        ),
+        None,
+    )
+    expected_signature = "cost1=3,cost3=3,unrecoverable=1"
+    return {
+        "definition": (
+            f"Enumerate all fully enabled {optimal_len}-event action words from the "
+            "initial state that reach the adaptive goal, group them by distinct "
+            "optimal endpoint state, and compute exact forward-BFS single-site "
+            "damage recovery for every active node/edge-register site in each "
+            "endpoint."
+        ),
+        "optimal_word_length": optimal_len,
+        "total_optimal_words": sum(ep["optimal_word_count"] for ep in endpoints),
+        "total_optimal_endpoints": len(endpoints),
+        "distinct_optimal_endpoint_states": len(endpoints),
+        "endpoint_profiles_same": bool(deviations == 0 and len(endpoints) > 0),
+        "profile_deviations": deviations,
+        "distinct_profile_signatures": sorted(signature_hist),
+        "profile_histogram": signature_hist,
+        "all_endpoints_have_3_cost1_3_cost3_1_irrecoverable": bool(
+            len(endpoints) > 0
+            and all(
+                sig == expected_signature for sig in signatures
+            )
+        ),
+        "expected_profile_signature": expected_signature,
+        "zero_profile_deviations": bool(deviations == 0),
+        "selected_witness_endpoint_in_optimal_endpoints": selected_index is not None,
+        "selected_witness_endpoint_index": selected_index,
+        "verification_method": {
+            "per_site_repair": (
+                "Exact forward BFS (shortest_to_goal) for every active structure "
+                "site of every distinct optimal endpoint (6 endpoints x 7 sites); "
+                "repair witnesses verified by run_word to reach the goal predicate. "
+                "This is distinct from the all-reachable compact check, which is "
+                "reverse-BFS exact for all 296 cases plus exhaustive forward-BFS "
+                "confirmation of all 296 cases."
+            ),
+            "endpoints_checked": len(endpoints),
+            "site_cases_checked": sum(ep["active_structure_site_count"] for ep in endpoints),
+            "exhaustive_forward_bfs_for_optimal_endpoints": True,
+        },
+        "endpoints": endpoints,
+        "lesson": (
+            f"All {len(endpoints)} distinct exact {optimal_len}-event optimal "
+            f"endpoints (from {sum(ep['optimal_word_count'] for ep in endpoints)} "
+            f"optimal words) have the same recovery profile "
+            f"{first_signature} (deviations={deviations}): 3 cost-1 repairs, 3 "
+            "cost-3 repairs, and 1 irrecoverable node-0 disruption. Selected-witness "
+            "adaptive recovery is not one-step; exhaustive all-reachable recovery "
+            "(38 goals/296 cases) is not harsher than the selected witness at the "
+            "per-goal profile level."
+        ),
+        "refuted_prior_interpretations": {
+            "selected_witness_adaptive_recovery_is_one_step": False,
+            "exhaustive_recovery_harsher_than_selected_witness": False,
+            "all_six_optimal_endpoints_share_3_3_1_profile": bool(
+                len(endpoints) == 6
+                and deviations == 0
+                and all(sig == expected_signature for sig in signatures)
+            ),
+            "explanation": (
+                "The auditor-identified selected adaptive endpoint and all six "
+                "optimal endpoints have three cost-1 repairs, three cost-3 repairs "
+                "and one irrecoverable node-0 disruption. The earlier claim that "
+                "selected-witness adaptive recovery is one-step is therefore false, "
+                "and exhaustive recovery is not harsher than the selected witness "
+                "at the per-goal profile level."
+            ),
+        },
     }
 
 
@@ -1529,6 +1944,8 @@ def build_study() -> Dict[str, Any]:
     scale = scale_study()
     encoding = site_local_node_colour_encoding(n)
     recovery = all_reachable_goal_damage_recovery(n)
+    selected_recovery = selected_witness_damage_recovery(n)
+    all_optimal_recovery = all_optimal_goal_endpoints_recovery(n)
     potential_interaction_structure = "all_pairs_complete_supplied"
     potential_interaction_structure_lesson = (
         "The adaptive world declares one binary edge register and bond/activate/"
@@ -1675,12 +2092,22 @@ def build_study() -> Dict[str, Any]:
                 f"cost1={recovery['cost1_cases']}, cost2={recovery['cost2_cases']}, "
                 f"cost3={recovery['cost3_cases']}, unrecoverable={recovery['unrecoverable_cases']}); "
                 "e.g. goal [1,1,1,1,0,0,1,0,1,1] disrupt_edge_03 -> "
-                "[1,1,1,1,0,0,0,0,1,1], repair disrupt_node_1,bond_01,activate_01."
+                "[1,1,1,1,0,0,0,0,1,1], repair disrupt_node_1,bond_01,activate_01. "
+                f"The selected optimal-witness endpoint has "
+                f"{selected_recovery['cost1_cases']} cost-1, "
+                f"{selected_recovery['cost3_cases']} cost-3 and "
+                f"{selected_recovery['unrecoverable_cases']} irrecoverable cases; "
+                f"all {all_optimal_recovery['total_optimal_endpoints']} optimal "
+                "endpoints share the same 3/3/1 profile "
+                f"(deviations={all_optimal_recovery['profile_deviations']})."
             ),
             "lesson": (
                 "All-reachable adaptive recovery is not uniformly one-step: bridge-edge "
                 "disruption needs 3 events because bond_{ij} requires the target node "
-                "inactive (disrupt target, bond, reactivate)."
+                "inactive (disrupt target, bond, reactivate). Selected-witness adaptive "
+                "recovery is NOT one-step either (3 cost-1, 3 cost-3, 1 irrecoverable "
+                "node-0 disruption), and exhaustive recovery is not harsher than the "
+                "selected witness at the per-goal profile level."
             ),
         },
     ]
@@ -1749,6 +2176,20 @@ def build_study() -> Dict[str, Any]:
         "emergent_active_links": emergent_active_links,
         "site_local_node_colour_encoding": encoding,
         "all_reachable_goal_damage_recovery": recovery,
+        "selected_witness_damage_recovery": selected_recovery,
+        "all_optimal_goal_endpoints_recovery": all_optimal_recovery,
+        "refuted_prior_interpretations": {
+            "selected_witness_adaptive_recovery_is_one_step": False,
+            "exhaustive_recovery_harsher_than_selected_witness": False,
+            "explanation": (
+                "The selected adaptive optimal-witness endpoint and all six distinct "
+                "optimal endpoints each have three cost-1 repairs, three cost-3 "
+                "repairs and one irrecoverable node-0 disruption. Selected-witness "
+                "adaptive recovery is therefore not one-step, and exhaustive "
+                "all-reachable recovery is not harsher than the selected witness at "
+                "the per-goal profile level."
+            ),
+        },
         "rule_variants": variants,
         "scale": scale,
         "counterexamples": counterexamples,
@@ -1760,9 +2201,15 @@ def build_study() -> Dict[str, Any]:
             "n=5, explicit path-chain schedules and one-site-write lower bound for "
             "n=4..7; exact representation equivalence of a site-local richer "
             "node-colour encoding (22,528 state/action pairs, 0 discrepancies, max 1 "
-            "node colour changed); exhaustive all-reachable goal-damage recovery "
-            "boundary (38 reachable goal states, 296 cases, 38 irrecoverable node-0 "
-            "disruptions, 60 cost 3); no physical/quantum/gravity claim."
+            "node colour changed); selected adaptive optimal-witness endpoint damage "
+            "profile 3 cost-1/3 cost-3/1 irrecoverable node-0 disruption, and all 6 "
+            "optimal endpoints (142 optimal words) share the same 3/3/1 profile "
+            "(0 deviations); exhaustive all-reachable goal-damage recovery boundary "
+            "(38 reachable goal states, 296 cases {0:84,1:96,2:18,3:60,"
+            "unrecoverable:38}, 38 irrecoverable node-0 disruptions, 60 cost 3) with "
+            "reverse BFS all cases plus exhaustive forward-BFS confirmation all 296 "
+            "cases (258 recoverable+38 unrecoverable); no physical/quantum/gravity "
+            "claim."
         ),
     }
 

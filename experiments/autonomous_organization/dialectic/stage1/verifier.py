@@ -7,12 +7,25 @@ retained/removed/no-op intervention controls, all-reachable goal-damage
 recovery boundaries, condensation delayed-projection evidence, rule variants,
 representation relabelling, scale schedules, star role-scaffold adjacency path
 obstruction, grid2x3 no-catalyze control, condensation organize-on-raw
-legality, and cross-family invariants) before comparing them against
-``data/raw.json`` and ``data/results.json``.  It also independently recomputes
-the site-local richer node-colour encoding (all 22,528 state/action pairs) and
-the adaptive all-reachable goal-damage recovery boundary (296 cases, 38
-goals).  It applies 940 tamper probes across 14 categories (including
-auditor_rework, auditor_rework2 and auditor_rework3) and rejects every one.
+legality, generational schedule dependence, adaptive selected-witness and
+all-optimal-endpoint recovery, and cross-family invariants) before comparing
+them against ``data/raw.json`` and ``data/results.json``.  It also independently
+recomputes the site-local richer node-colour encoding (all 22,528 state/action
+pairs), the adaptive all-reachable goal-damage recovery boundary (296 cases, 38
+goals), and the adaptive selected-witness / six-optimal-endpoint recovery
+profiles (7 active sites each, 3/3/1 cost histogram, 142 optimal words).
+
+Recovery verification scope is explicit and matches the documented method:
+for families A and B, all-reachable distances and counts are computed by exact
+multi-source reverse BFS over the full product state space, while forward BFS
+is run only for selected example_gt1_witnesses (0 selected examples for A, 5
+for B) and selected-witness final-state active sites; ``exhaustive_forward_bfs
+_all_cases`` is false for A/B.  For family C adaptive all-reachable recovery,
+all 296 cases are checked by exact reverse BFS AND exhaustive independent
+forward BFS.  No exhaustive independent forward-BFS across all families is
+claimed.  The verifier applies tamper probes across the categories recorded in
+``tamper_categories`` (including auditor_rework, auditor_rework2,
+auditor_rework3 and auditor_rework4) and rejects every one.
 """
 from __future__ import annotations
 
@@ -145,9 +158,9 @@ LEAN_THEOREM_FORBIDDEN_TOKENS = {
     ),
 }
 LEAN_FORBIDDEN_TOKENS = ("sorry", "admit", "native_decide", "unsafe", "axiom")
-EXPECTED_RAW_SHA256 = "ebf33f303df927116a39fe266e05e3c804d5206df4136a33c51ec6d0cf189188"
-MIN_TAMPER_PROBES = 940
-MIN_TAMPER_CATEGORIES = 14
+EXPECTED_RAW_SHA256 = "274dcc821e2c36ac040138e764fd9f98f270fde3af0f4a798a7dcc05da08ef44"
+MIN_TAMPER_PROBES = 1080
+MIN_TAMPER_CATEGORIES = 15
 
 # Exact operational rule summaries asserted against raw.rule_summary.
 GEN_RULE_SUMMARY = (
@@ -180,6 +193,8 @@ GEN_COUNTEREXAMPLES = [
     "L6_n8_refutes_L_plus_1",
     "L8_n9_refutes_L_plus_1_and_capacity",
     "L4_n5_refutes_n_ge_L_plus_2_capacity",
+    "schedule_dependence_path6_only_10_of_80_words_reach_goal",
+    "schedule_dead_end_all_scaffold_no_non_disruption_action",
 ]
 GEN_SCALE_STUDY = "generational_organization_scale_schedules"
 GEN_SCALE_MIN_FORMULA = "max(L,5)"
@@ -243,6 +258,7 @@ GEN_RAW_KEYS = {
     "rule_variants_path6",
     "representation_variant",
     "scale",
+    "scheduling_dependence",
     "counterexamples",
     "scope",
     "star_role_scaffold_adjacency_witness",
@@ -284,6 +300,11 @@ CROSS_KEYS = {
     "shared_principles",
     "counterexamples",
     "tensions_resolved_scoped",
+    "scheduling_dependence",
+    "scheduling_dependence_summary",
+    "carried_question_dispositions",
+    "recovery_verification_method",
+    "refuted_prior_interpretations",
     "scope",
 }
 CROSS_FA_KEYS = {
@@ -339,6 +360,10 @@ CROSS_FC_KEYS = {
     "representation_refuted_claim",
     "site_local_node_colour_encoding",
     "all_reachable_goal_damage_recovery",
+    "selected_witness_damage_recovery",
+    "all_optimal_goal_endpoints_recovery",
+    "recovery_verification_method",
+    "refuted_prior_interpretations",
     "distinctness_evidence",
     "n",
     "site_layout",
@@ -795,7 +820,8 @@ ADA_RAW_KEYS = {
     "prevented", "removed", "equal_cost_control", "causal_accessibility",
     "potential_interaction_structure", "potential_interaction_structure_lesson",
     "emergent_active_links", "site_local_node_colour_encoding",
-    "all_reachable_goal_damage_recovery",
+    "all_reachable_goal_damage_recovery", "selected_witness_damage_recovery",
+    "all_optimal_goal_endpoints_recovery", "refuted_prior_interpretations",
     "rule_variants", "scale", "counterexamples", "scope",
 }
 
@@ -833,7 +859,7 @@ ENCODING_GOAL_EQUIV_KEYS = {
     "encoded_intact_witness_matches_original",
 }
 
-# Adaptive recovery boundary key sets (auditor rework 3).
+# Adaptive recovery boundary key sets (auditor rework 3/4).
 ADA_RECOVERY_FULL_KEYS = {
     "definition", "alphabet_size", "active_structure_values", "damage_rule",
     "reachable_states_from_initial", "full_state_space_size",
@@ -848,7 +874,8 @@ ADA_RECOVERY_FULL_KEYS = {
     "activate_events_writing_node_0", "node0_activation_exhaustive_witnesses",
     "node0_irrecoverability_exhaustive_check_passed",
     "forward_bfs_independent_check", "example_gt1_witnesses",
-    "irrecoverable_examples", "example_limit", "lesson",
+    "irrecoverable_examples", "example_limit", "verification_method",
+    "lesson",
 }
 ADA_RECOVERY_COMPACT_KEYS = {
     "definition", "reachable_states_from_initial", "full_state_space_size",
@@ -860,8 +887,8 @@ ADA_RECOVERY_COMPACT_KEYS = {
     "max_repair_cost", "all_recover_in_1", "cost_counts_by_site",
     "goal_edge_count_distribution", "combinatorial_cross_check",
     "node0_irrecoverability_exhaustive_check_passed",
-    "forward_bfs_independent_check", "example_gt1_witnesses",
-    "irrecoverable_examples", "lesson",
+    "forward_bfs_independent_check", "verification_method",
+    "example_gt1_witnesses", "irrecoverable_examples", "lesson",
 }
 ADA_RECOVERY_COMBINATORIAL_KEYS = {
     "connected_spanning_edge_subsets_of_K4_by_edge_count",
@@ -897,13 +924,47 @@ RECOVERY_COMPARISON_KEYS = {
     "family_B_resource_condensation",
     "family_C_adaptive_topology_n4",
     "shared_principle_qualification",
+    "verification_method",
+    "refuted_prior_interpretations",
 }
-RECOVERY_COMPARISON_A_KEYS = {"principle", "by_graph", "all_recover_in_1"}
+RECOVERY_COMPARISON_A_KEYS = {
+    "principle", "by_graph", "all_recover_in_1", "selected_witness",
+    "all_reachable_summary", "verification_method",
+}
 RECOVERY_COMPARISON_B_KEYS = {
-    "principle", "by_graph", "path6_cost1_cases", "path6_total_cases",
-    "path6_more_than_1_cases", "path6_max_repair_cost",
+    "principle", "by_graph", "path6_cost0_cases", "path6_cost1_cases",
+    "path6_total_cases", "path6_more_than_1_cases", "path6_unrecoverable_cases",
+    "path6_reachable_goal_states", "path6_max_repair_cost", "selected_witness",
+    "verification_method",
 }
-RECOVERY_COMPARISON_C_KEYS = {"principle", "summary"}
+RECOVERY_COMPARISON_C_KEYS = {
+    "principle", "summary", "cost_histogram", "selected_witness_damage_recovery",
+    "all_optimal_goal_endpoints_summary", "verification_method",
+    "refuted_prior_interpretations",
+}
+SELECTED_WITNESS_PROFILE_KEYS = {
+    "active_structure_sites", "active_structure_site_indices",
+    "all_single_site_recoverable", "max_repair_cost", "cost1_count",
+    "site_recovery",
+}
+RBC_ALL_REACHABLE_SUMMARY_KEYS = {
+    "reachable_goal_states", "total_cases", "cost0_cases", "cost1_cases",
+    "more_than_1_cases", "unrecoverable_cases", "max_repair_cost",
+    "all_recover_in_1",
+}
+RBC_ALL_OPTIMAL_SUMMARY_KEYS = {
+    "optimal_word_length", "total_optimal_words", "total_optimal_endpoints",
+    "distinct_optimal_endpoint_states", "endpoint_profiles_same",
+    "profile_deviations", "distinct_profile_signatures", "profile_histogram",
+    "all_endpoints_have_3_cost1_3_cost3_1_irrecoverable",
+    "selected_witness_endpoint_in_optimal_endpoints",
+    "selected_witness_endpoint_index", "endpoints",
+}
+RBC_ALL_OPTIMAL_ENDPOINT_KEYS = {
+    "endpoint_index", "endpoint_state", "optimal_word_count",
+    "profile_signature", "cost1_cases", "cost3_cases", "unrecoverable_cases",
+    "node_0_irrecoverable",
+}
 SUMMARY_RECOVERY_BOUNDARY_KEYS = {
     "family_A_path6", "family_B_path6", "family_C_adaptive_topology_n4",
     "family_A_all_graphs", "family_B_all_graphs",
@@ -918,7 +979,9 @@ CROSS_FC_SUMMARY_KEYS = {
     "potential_interaction_structure", "potential_interaction_structure_lesson",
     "emergent_active_links", "representation_claim",
     "representation_refuted_claim", "site_local_node_colour_encoding",
-    "all_reachable_goal_damage_recovery",
+    "all_reachable_goal_damage_recovery", "selected_witness_damage_recovery",
+    "all_optimal_goal_endpoints_recovery", "recovery_verification_method",
+    "refuted_prior_interpretations",
     "n4_intact_min_events", "n4_removed_total_min", "n4_prevented_reachable",
     "n4_path_witness", "n4_path_witness_cost",
     "n4_equal_cost_retained_post_goal_min",
@@ -939,14 +1002,16 @@ CROSS_FC_SUMMARY_KEYS = {
 RECOVERY_FULL_KEYS = {
     "definition", "alphabet_size", "active_structure_values",
     "reachable_states_from_initial", "reachable_goal_states",
-    "full_state_space_goal_states", "total_cases", "cost1_cases",
-    "more_than_1_cases", "unrecoverable_cases", "max_repair_cost",
-    "all_recover_in_1", "example_gt1_witnesses", "example_limit", "lesson",
+    "full_state_space_goal_states", "total_cases", "cost0_cases",
+    "cost1_cases", "more_than_1_cases", "unrecoverable_cases",
+    "max_repair_cost", "all_recover_in_1", "example_gt1_witnesses",
+    "example_limit", "verification_method", "lesson",
 }
 RECOVERY_COMPACT_KEYS = {
     "reachable_states_from_initial", "reachable_goal_states", "total_cases",
-    "cost1_cases", "more_than_1_cases", "unrecoverable_cases",
-    "max_repair_cost", "all_recover_in_1",
+    "cost0_cases", "cost1_cases", "more_than_1_cases",
+    "unrecoverable_cases", "max_repair_cost", "all_recover_in_1",
+    "verification_method",
 }
 RECOVERY_CROSS_KEYS = RECOVERY_FULL_KEYS - {"alphabet_size", "example_limit"}
 RECOVERY_EXAMPLE_KEYS = {
@@ -958,7 +1023,172 @@ WITNESS_RECOVERY_ITEM_KEYS = {
 }
 SELECTED_WITNESS_KEYS = {
     "witness_all_single_site_recoverable", "witness_max_repair_cost",
-    "qualified_note",
+    "qualified_note", "selected_witness_damage_recovery", "verification_method",
+}
+
+# Adaptive selected-witness and all-optimal-endpoint recovery profiles.
+ADAPTIVE_SELECTED_RECOVERY_KEYS = {
+    "active_structure_site_count", "active_structure_sites",
+    "all_active_structure_sites_recover",
+    "all_active_structure_sites_recover_in_1", "cost0_cases", "cost1_cases",
+    "cost1_damage_events", "cost1_repairs", "cost1_site_labels",
+    "cost2_cases", "cost3_cases", "cost3_damage_events", "cost3_repairs",
+    "cost3_site_labels", "cost_histogram", "damage_cases", "definition",
+    "edge_labels", "edge_site_indices", "explicit_node_0_irrecoverable",
+    "goal_state", "irrecoverable_cases", "irrecoverable_damage_events",
+    "irrecoverable_site_labels", "lesson", "max_repair_cost",
+    "node_0_irrecoverable", "node_sites", "prior_interpretation_refuted",
+    "profile_signature", "unrecoverable_cases", "verification_method",
+    "witness_all_events_enabled", "witness_final_is_goal",
+    "witness_final_state", "witness_final_summary", "witness_word",
+    "witness_word_cost",
+}
+ADAPTIVE_SELECTED_DAMAGE_CASE_KEYS = {
+    "damage_event", "damaged_state", "min_repair_events", "recoverable",
+    "repair_witness", "repair_witness_reaches_goal", "site", "site_label",
+}
+ADAPTIVE_SELECTED_REPAIR_KEYS = {
+    "damage_event", "repair_witness", "repair_witness_reaches_goal", "site",
+    "site_label",
+}
+ADAPTIVE_SELECTED_IRRECOVERABLE_KEYS = {
+    "damage_event", "damaged_state", "min_repair_events", "reason",
+    "recoverable", "site", "site_label",
+}
+ADAPTIVE_SELECTED_VERIFY_KEYS = {
+    "cases_checked", "exhaustive_forward_bfs_for_selected_profile",
+    "per_site_repair",
+}
+ADAPTIVE_ALL_OPTIMAL_KEYS = {
+    "all_endpoints_have_3_cost1_3_cost3_1_irrecoverable", "definition",
+    "distinct_optimal_endpoint_states", "distinct_profile_signatures",
+    "endpoint_profiles_same", "endpoints", "expected_profile_signature",
+    "lesson", "optimal_word_length", "profile_deviations",
+    "profile_histogram", "refuted_prior_interpretations",
+    "selected_witness_endpoint_in_optimal_endpoints",
+    "selected_witness_endpoint_index", "total_optimal_endpoints",
+    "total_optimal_words", "verification_method", "zero_profile_deviations",
+}
+ADAPTIVE_ALL_OPTIMAL_ENDPOINT_KEYS = {
+    "active_structure_site_count", "all_active_structure_sites_recover_in_1",
+    "cost0_cases", "cost1_cases", "cost1_site_labels", "cost2_cases",
+    "cost3_cases", "cost3_site_labels", "cost_histogram", "endpoint_index",
+    "endpoint_state", "example_optimal_words", "irrecoverable_site_labels",
+    "max_repair_cost", "node_0_irrecoverable", "optimal_word_count",
+    "profile_signature", "site_profiles", "unrecoverable_cases",
+}
+ADAPTIVE_ALL_OPTIMAL_SITE_PROFILE_KEYS = {
+    "damage_event", "min_repair_events", "recoverable", "repair_witness",
+    "repair_witness_reaches_goal", "site", "site_label",
+}
+ADAPTIVE_ALL_OPTIMAL_VERIFY_KEYS = {
+    "endpoints_checked", "exhaustive_forward_bfs_for_optimal_endpoints",
+    "per_site_repair", "site_cases_checked",
+}
+REFUTED_PRIOR_KEYS = {
+    "selected_witness_adaptive_recovery_is_one_step",
+    "exhaustive_recovery_harsher_than_selected_witness",
+    "explanation",
+}
+ALL_OPTIMAL_REFUTED_KEYS = {
+    "selected_witness_adaptive_recovery_is_one_step",
+    "exhaustive_recovery_harsher_than_selected_witness",
+    "all_six_optimal_endpoints_share_3_3_1_profile",
+    "explanation",
+}
+
+# Verification-method field schemas.
+AB_VERIFICATION_METHOD_KEYS = {
+    "all_reachable_case_count", "all_reachable_cases",
+    "exhaustive_forward_bfs_all_cases", "forward_bfs_scope", "note",
+    "selected_example_forward_bfs_count",
+    "selected_witness_final_state_recovery_forward_bfs",
+}
+ADAPTIVE_VERIFICATION_METHOD_KEYS = {
+    "all_reachable_case_count", "all_reachable_cases",
+    "exhaustive_forward_bfs_all_cases", "forward_bfs_independent_check_passed",
+    "forward_bfs_scope", "note", "recoverable_cases_forward_bfs_checked",
+    "unrecoverable_cases_forward_bfs_checked",
+}
+CROSS_VERIFICATION_METHOD_KEYS = {
+    "family_A_and_B_all_reachable", "family_C_all_reachable",
+    "cross_family_statement", "family_A", "family_B", "family_C",
+}
+
+# Generational scheduling-dependence field schemas.
+SCHEDULING_KEYS = {
+    "all_scaffold_dead_end_witness", "carried_question_disposition",
+    "definition", "existence_vs_schedule_independence", "lesson",
+    "path6_auditor_counts_match",
+    "path6_enabled_disruption_free_length5_total",
+    "path6_goal_endpoints_all", "path6_goal_words_all",
+    "path6_goal_words_count", "path6_initial_state", "per_topology",
+    "schedule_dependence_examples", "study",
+}
+SCHEDULING_PER_TOPOLOGY_KEYS = {
+    "disruption_free", "distinct_goal_endpoint_count", "distinct_goal_endpoints",
+    "failing_word_example", "goal_word_count", "goal_word_examples",
+    "goal_word_fraction", "graph", "initial_state",
+    "total_enabled_disruption_free_words", "word_length",
+}
+SCHEDULING_FAILING_EXAMPLE_KEYS = {"final_state", "goal_reached", "word"}
+SCHEDULING_SAME_BUDGET_EXAMPLE_KEYS = {
+    "both_all_events_enabled", "both_disruption_free", "budget",
+    "failing_final_state", "failing_goal_reached", "failing_word",
+    "goal_final_state", "goal_reached", "goal_word", "initial_state", "kind",
+    "lesson",
+}
+SCHEDULING_DEAD_END_EXAMPLE_KEYS = {
+    "budget", "enabled_all_actions", "enabled_non_disruption_actions",
+    "final_state", "goal_reached", "initial_state", "kind", "lesson",
+    "word",
+}
+SCHEDULING_DEAD_END_WITNESS_KEYS = {
+    "dead_end_history_count_same_length", "dead_end_words_same_length",
+    "enabled_all_actions", "enabled_non_disruption_actions",
+    "final_all_scaffolds", "final_state", "final_structure_counts",
+    "legal_all_events_enabled", "lesson",
+    "no_further_non_disruption_action_enabled", "word", "word_length",
+}
+SCHEDULING_EXISTENCE_KEYS = {
+    "existential_local_formation", "schedule_independence_claim_refuted",
+    "schedule_independent_organization", "statement",
+}
+SCHEDULING_CARRIED_KEYS = {
+    "disposition", "question", "schedule_independent_claim_refuted", "source",
+    "status",
+}
+SCHEDULING_SUMMARY_KEYS = SCHEDULING_KEYS
+SCHEDULING_SUMMARY_PER_TOPOLOGY_KEYS = {
+    "distinct_goal_endpoint_count", "distinct_goal_endpoints",
+    "failing_word_example", "goal_word_count", "goal_word_examples",
+    "goal_word_fraction", "graph", "initial_state",
+    "total_enabled_disruption_free_words",
+}
+SCHEDULING_RUN_SUMMARY_KEYS = (
+    SCHEDULING_KEYS - {"definition", "per_topology"}
+) | {"per_topology_counts"}
+SCHEDULING_RUN_PER_TOPOLOGY_KEYS = {
+    "distinct_goal_endpoint_count", "goal_word_count", "goal_word_fraction",
+    "total_enabled_disruption_free_words",
+}
+CARRIED_QUESTION_KEYS = {
+    "notes/autonomous_organization/discoveries.md:34-36",
+}
+SUMMARY_ALL_OPTIMAL_KEYS = {
+    "optimal_word_length", "total_optimal_words", "total_optimal_endpoints",
+    "distinct_optimal_endpoint_states", "endpoint_profiles_same",
+    "profile_deviations", "distinct_profile_signatures", "profile_histogram",
+    "all_endpoints_have_3_cost1_3_cost3_1_irrecoverable",
+    "selected_witness_endpoint_in_optimal_endpoints",
+    "selected_witness_endpoint_index", "endpoints",
+    "refuted_prior_interpretations", "lesson",
+}
+SUMMARY_ALL_OPTIMAL_ENDPOINT_KEYS = {
+    "endpoint_index", "endpoint_state", "active_structure_site_count",
+    "optimal_word_count", "profile_signature", "cost1_cases", "cost3_cases",
+    "unrecoverable_cases", "cost1_site_labels", "cost3_site_labels",
+    "irrecoverable_site_labels", "node_0_irrecoverable", "max_repair_cost",
 }
 
 # Condensation cost-model boundary / projection key sets.
@@ -1017,6 +1247,8 @@ CROSS_COUNTEREXAMPLES = [
     "separate_edge_register_sites_not_intrinsically_necessary",
     "adaptive_node_0_disruption_irrecoverable",
     "adaptive_bridge_edge_disruption_requires_three_events",
+    "schedule_dependence_path6_only_10_of_80_words_reach_goal",
+    "schedule_dead_end_all_scaffold_no_non_disruption_action",
 ]
 CROSS_FA_MECHANISM = "independent_role_catalyzed_generational_scaffold_mechanism"
 CROSS_FC_MECHANISM = "distinct_autonomous_topology_register_mechanism"
@@ -1026,9 +1258,10 @@ TENSIONS_KEYS = [
     "intact_prevented_removed",
     "physical_lifts",
     "rules_topology_representation_scale",
+    "scheduling_dependence_boundary",
     "universal_necessity",
 ]
-SHARED_PRINCIPLES_COUNT = 11
+SHARED_PRINCIPLES_COUNT = 12
 SUMMARY_BY_GRAPH_KEYS = {
     "intact_reachable", "intact_min_events", "intact_witness",
     "prevented_reachable", "removed_post_equals_initial", "removed_total_min",
@@ -1048,15 +1281,18 @@ SUMMARY_ADA_KEYS = {
     "removed_prefix", "removed_post_equals_initial", "removed_total_min",
     "potential_interaction_structure", "potential_interaction_structure_lesson",
     "emergent_active_links", "site_local_node_colour_encoding",
-    "all_reachable_goal_damage_recovery",
+    "all_reachable_goal_damage_recovery", "selected_witness_damage_recovery",
+    "all_optimal_goal_endpoints_recovery", "refuted_prior_interpretations",
     "equal_cost_control", "causal_accessibility", "rule_variants", "scale",
     "counterexample_names",
 }
 SUMMARY_CROSS_KEYS = {
     "study", "family_A_invariants", "family_B_invariants",
     "family_C_invariants", "condensation_cost_model_boundary",
-    "recovery_boundary", "equal_cost_control", "shared_principles_count",
-    "counterexample_names", "tensions_keys",
+    "recovery_boundary", "scheduling_dependence",
+    "carried_question_dispositions", "recovery_verification_method",
+    "refuted_prior_interpretations", "equal_cost_control",
+    "shared_principles_count", "counterexample_names", "tensions_keys",
 }
 SUMMARY_ADA_ECC_KEYS = {
     "retained_prefix", "removed_prefix", "noop_prefix", "prefix_cost",
@@ -2101,7 +2337,9 @@ def _ada_encoding_expected() -> Dict[str, Any]:
 
 
 def _ada_recovery_expected(n: int = 4, example_limit: int = 5) -> Dict[str, Any]:
-    """Independent exact all-reachable goal damage recovery for adaptive world C."""
+    """Independent adaptive family-C recovery: reverse BFS all cases PLUS
+    exhaustive independent forward BFS for all 296 (258 recoverable + 38
+    unrecoverable) all-reachable cases, matching the documented method."""
     init, acts = ada_initial(n)
     step = lambda st, a: ada_step(n, st, a)
     goal_fn = lambda st: ada_goal(st, n)
@@ -2418,6 +2656,335 @@ def _ada_recovery_expected(n: int = 4, example_limit: int = 5) -> Dict[str, Any]
         "example_gt1_witnesses": examples,
         "irrecoverable_examples": irrecoverable_examples,
         "example_limit": example_limit,
+        "verification_method": {
+            "all_reachable_cases": (
+                "Exact multi-source reverse BFS over the full finite product state "
+                "space from all goal-predicate states for all cases, plus exhaustive "
+                "independent forward BFS from the damaged state for every case."
+            ),
+            "forward_bfs_scope": (
+                "Exhaustive forward-BFS confirmation for all "
+                f"{total_cases} all-reachable cases "
+                f"({forward_checked_recoverable} recoverable + "
+                f"{forward_checked_unrecoverable} unrecoverable), as recorded in "
+                "forward_bfs_independent_check."
+            ),
+            "all_reachable_case_count": total_cases,
+            "recoverable_cases_forward_bfs_checked": forward_checked_recoverable,
+            "unrecoverable_cases_forward_bfs_checked": forward_checked_unrecoverable,
+            "exhaustive_forward_bfs_all_cases": True,
+            "forward_bfs_independent_check_passed": bool(
+                forward_checked_recoverable
+                + forward_checked_unrecoverable
+                == total_cases
+                and forward_distance_discrepancies == 0
+                and forward_reachability_discrepancies == 0
+            ),
+            "note": (
+                "Adaptive family C all-reachable recovery is verified by exact reverse "
+                "BFS for all cases and exhaustive forward BFS for all 296 cases "
+                "(258 recoverable + 38 unrecoverable). This differs from families A/B, "
+                "where all-reachable recovery is reverse-BFS exact for all cases but "
+                "forward BFS is only a selected-example cross-check."
+            ),
+        },
+    }
+
+
+def _ada_profile_signature(cost_hist: Dict[str, int]) -> str:
+    order = ("0", "1", "2", "3", "4", "unrecoverable")
+    parts: List[str] = []
+    for key in order:
+        count = cost_hist.get(key, 0)
+        if count:
+            label = "unrecoverable" if key == "unrecoverable" else f"cost{key}"
+            parts.append(f"{label}={count}")
+    for key in sorted(k for k in cost_hist if k not in order):
+        if cost_hist[key]:
+            parts.append(f"cost{key}={cost_hist[key]}")
+    return ",".join(parts)
+
+
+def _ada_damage_profile_expected(
+    state: Tuple[int, ...],
+    n: int,
+    goal_fn: Callable[[Tuple[int, ...]], bool],
+    step: Callable[[Tuple[int, ...], str], Optional[Tuple[int, ...]]],
+    actions: Sequence[str],
+) -> Dict[str, Any]:
+    """Exact forward-BFS single-site damage profile for one adaptive goal state."""
+    pairs = ada_pairs(n)
+    active_sites = [i for i, v in enumerate(state) if v == ADA_ACTIVE]
+    cases: List[Dict[str, Any]] = []
+    cost_hist: Dict[str, int] = {}
+    for site in active_sites:
+        if site < n:
+            site_label = f"node_{site}"
+            damage_event = f"disrupt_node_{site}"
+        else:
+            i, j = pairs[site - n]
+            label = ada_label(i, j)
+            site_label = f"edge_{label}"
+            damage_event = f"disrupt_edge_{label}"
+        damaged = step(state, damage_event)
+        repair = (
+            _bfs(step, actions, damaged, goal_fn)
+            if damaged is not None
+            else {"reachable": False, "min_events": None, "witness": None}
+        )
+        recoverable = bool(damaged is not None and repair["reachable"])
+        reached = False
+        if recoverable:
+            cur: Optional[Tuple[int, ...]] = damaged
+            for act in repair["witness"]:
+                if cur is None:
+                    break
+                cur = step(cur, act)
+            reached = bool(cur is not None and goal_fn(cur))
+        d = repair["min_events"] if recoverable else None
+        cost_key = "unrecoverable" if not recoverable else str(d)
+        cost_hist[cost_key] = cost_hist.get(cost_key, 0) + 1
+        cases.append(
+            {
+                "site": site,
+                "site_label": site_label,
+                "damage_event": damage_event,
+                "damaged_state": list(damaged) if damaged is not None else None,
+                "recoverable": recoverable,
+                "min_repair_events": d,
+                "repair_witness": repair["witness"] if recoverable else None,
+                "repair_witness_reaches_goal": reached,
+            }
+        )
+    cost1 = [c for c in cases if c["recoverable"] and c["min_repair_events"] == 1]
+    cost2 = [c for c in cases if c["recoverable"] and c["min_repair_events"] == 2]
+    cost3 = [c for c in cases if c["recoverable"] and c["min_repair_events"] == 3]
+    unrecoverable = [c for c in cases if not c["recoverable"]]
+    max_cost = max(
+        (c["min_repair_events"] for c in cases if c["recoverable"]), default=None
+    )
+    node_0_irrecoverable = any(c["site"] == 0 and not c["recoverable"] for c in cases)
+    cost1_repairs = [
+        {
+            "site": c["site"],
+            "site_label": c["site_label"],
+            "damage_event": c["damage_event"],
+            "repair_witness": c["repair_witness"],
+            "repair_witness_reaches_goal": c["repair_witness_reaches_goal"],
+        }
+        for c in cost1
+    ]
+    cost3_repairs = [
+        {
+            "site": c["site"],
+            "site_label": c["site_label"],
+            "damage_event": c["damage_event"],
+            "repair_witness": c["repair_witness"],
+            "repair_witness_reaches_goal": c["repair_witness_reaches_goal"],
+        }
+        for c in cost3
+    ]
+    return {
+        "goal_state": list(state),
+        "active_structure_sites": len(active_sites),
+        "active_structure_site_count": len(active_sites),
+        "node_sites": [i for i in active_sites if i < n],
+        "edge_site_indices": [i for i in active_sites if i >= n],
+        "edge_labels": [
+            f"{pairs[i - n][0]}{pairs[i - n][1]}"
+            for i in active_sites
+            if i >= n
+        ],
+        "damage_cases": cases,
+        "cost0_cases": sum(
+            1 for c in cases if c["recoverable"] and c["min_repair_events"] == 0
+        ),
+        "cost1_cases": len(cost1),
+        "cost2_cases": len(cost2),
+        "cost3_cases": len(cost3),
+        "unrecoverable_cases": len(unrecoverable),
+        "cost_histogram": {k: cost_hist[k] for k in sorted(cost_hist)},
+        "profile_signature": _ada_profile_signature(cost_hist),
+        "cost1_site_labels": [c["site_label"] for c in cost1],
+        "cost3_site_labels": [c["site_label"] for c in cost3],
+        "cost1_damage_events": [c["damage_event"] for c in cost1],
+        "cost3_damage_events": [c["damage_event"] for c in cost3],
+        "irrecoverable_site_labels": [c["site_label"] for c in unrecoverable],
+        "irrecoverable_damage_events": [c["damage_event"] for c in unrecoverable],
+        "cost1_repairs": cost1_repairs,
+        "cost3_repairs": cost3_repairs,
+        "irrecoverable_cases": [
+            {
+                "site": c["site"],
+                "site_label": c["site_label"],
+                "damage_event": c["damage_event"],
+                "damaged_state": c["damaged_state"],
+                "recoverable": False,
+                "min_repair_events": None,
+            }
+            for c in unrecoverable
+        ],
+        "node_0_irrecoverable": node_0_irrecoverable,
+        "explicit_node_0_irrecoverable": node_0_irrecoverable,
+        "max_repair_cost": max_cost,
+        "all_active_structure_sites_recover_in_1": bool(
+            len(active_sites) > 0
+            and len(cost1) == len(active_sites)
+            and len(unrecoverable) == 0
+        ),
+        "all_active_structure_sites_recover": bool(len(unrecoverable) == 0),
+    }
+
+
+def _ada_selected_recovery_expected() -> Dict[str, Any]:
+    """Independent selected optimal-witness damage-recovery profile."""
+    n = 4
+    init, actions = ada_initial(n)
+    step = lambda st, a: ada_step(n, st, a)
+    goal_fn = lambda st: ada_goal(st, n)
+    final, all_enabled, _steps = _run_prefix(step, init, ADA_PATH_WITNESS)
+    if final is None:
+        raise RuntimeError("selected adaptive witness prefix is disabled")
+    profile = _ada_damage_profile_expected(final, n, goal_fn, step, actions)
+    profile.update(
+        {
+            "witness_word": list(ADA_PATH_WITNESS),
+            "witness_word_cost": len(ADA_PATH_WITNESS),
+            "witness_all_events_enabled": bool(all_enabled),
+            "witness_final_state": list(final),
+            "witness_final_is_goal": bool(goal_fn(final)),
+            "witness_final_summary": ada_summary(final, n),
+            "verification_method": {
+                "cases_checked": profile["active_structure_sites"],
+                "exhaustive_forward_bfs_for_selected_profile": True,
+            },
+            "prior_interpretation_refuted": {
+                "selected_witness_adaptive_recovery_is_one_step": False,
+                "exhaustive_recovery_harsher_than_selected_witness": False,
+            },
+        }
+    )
+    return profile
+
+
+def _ada_all_optimal_recovery_expected() -> Dict[str, Any]:
+    """Independent exhaustive enumeration of optimal adaptive goal endpoints."""
+    n = 4
+    init, actions = ada_initial(n)
+    step = lambda st, a: ada_step(n, st, a)
+    goal_fn = lambda st: ada_goal(st, n)
+    acts_sorted = sorted(actions)
+    optimal = _bfs(step, ada_path_ordered_actions(n, actions), init, goal_fn)
+    optimal_len = optimal["min_events"]
+    if optimal_len is None:
+        raise RuntimeError("adaptive goal unreachable")
+    endpoint_words: Dict[Tuple[int, ...], List[Tuple[str, ...]]] = {}
+
+    def dfs(state: Tuple[int, ...], word: List[str]) -> None:
+        if len(word) == optimal_len:
+            if goal_fn(state):
+                endpoint_words.setdefault(state, []).append(tuple(word))
+            return
+        for act in acts_sorted:
+            nxt = step(state, act)
+            if nxt is not None:
+                dfs(nxt, word + [act])
+
+    dfs(init, [])
+    selected_final, _enabled, _steps = _run_prefix(step, init, ADA_PATH_WITNESS)
+    endpoints: List[Dict[str, Any]] = []
+    signatures: List[str] = []
+    for idx, endpoint_state in enumerate(sorted(endpoint_words)):
+        words = sorted(endpoint_words[endpoint_state])
+        profile = _ada_damage_profile_expected(
+            endpoint_state, n, goal_fn, step, actions
+        )
+        signatures.append(profile["profile_signature"])
+        endpoints.append(
+            {
+                "endpoint_index": idx,
+                "endpoint_state": list(endpoint_state),
+                "active_structure_site_count": profile["active_structure_sites"],
+                "optimal_word_count": len(words),
+                "example_optimal_words": [list(w) for w in words[:3]],
+                "profile_signature": profile["profile_signature"],
+                "cost0_cases": profile["cost0_cases"],
+                "cost1_cases": profile["cost1_cases"],
+                "cost2_cases": profile["cost2_cases"],
+                "cost3_cases": profile["cost3_cases"],
+                "unrecoverable_cases": profile["unrecoverable_cases"],
+                "cost_histogram": profile["cost_histogram"],
+                "cost1_site_labels": profile["cost1_site_labels"],
+                "cost3_site_labels": profile["cost3_site_labels"],
+                "irrecoverable_site_labels": profile["irrecoverable_site_labels"],
+                "node_0_irrecoverable": profile["node_0_irrecoverable"],
+                "max_repair_cost": profile["max_repair_cost"],
+                "all_active_structure_sites_recover_in_1": profile[
+                    "all_active_structure_sites_recover_in_1"
+                ],
+                "site_profiles": [
+                    {
+                        "site": c["site"],
+                        "site_label": c["site_label"],
+                        "damage_event": c["damage_event"],
+                        "recoverable": c["recoverable"],
+                        "min_repair_events": c["min_repair_events"],
+                        "repair_witness": c["repair_witness"],
+                        "repair_witness_reaches_goal": c[
+                            "repair_witness_reaches_goal"
+                        ],
+                    }
+                    for c in profile["damage_cases"]
+                ],
+            }
+        )
+    first_signature = signatures[0] if signatures else None
+    deviations = sum(1 for sig in signatures if sig != first_signature)
+    signature_hist: Dict[str, int] = {}
+    for sig in signatures:
+        signature_hist[sig] = signature_hist.get(sig, 0) + 1
+    selected_index = next(
+        (
+            ep["endpoint_index"]
+            for ep in endpoints
+            if ep["endpoint_state"] == list(selected_final)
+        ),
+        None,
+    )
+    expected_signature = "cost1=3,cost3=3,unrecoverable=1"
+    return {
+        "optimal_word_length": optimal_len,
+        "total_optimal_words": sum(ep["optimal_word_count"] for ep in endpoints),
+        "total_optimal_endpoints": len(endpoints),
+        "distinct_optimal_endpoint_states": len(endpoints),
+        "endpoint_profiles_same": bool(deviations == 0 and len(endpoints) > 0),
+        "profile_deviations": deviations,
+        "distinct_profile_signatures": sorted(signature_hist),
+        "profile_histogram": signature_hist,
+        "all_endpoints_have_3_cost1_3_cost3_1_irrecoverable": bool(
+            len(endpoints) > 0 and all(sig == expected_signature for sig in signatures)
+        ),
+        "expected_profile_signature": expected_signature,
+        "zero_profile_deviations": bool(deviations == 0),
+        "selected_witness_endpoint_in_optimal_endpoints": selected_index is not None,
+        "selected_witness_endpoint_index": selected_index,
+        "verification_method": {
+            "endpoints_checked": len(endpoints),
+            "site_cases_checked": sum(
+                ep["active_structure_site_count"] for ep in endpoints
+            ),
+            "exhaustive_forward_bfs_for_optimal_endpoints": True,
+        },
+        "endpoints": endpoints,
+        "refuted_prior_interpretations": {
+            "selected_witness_adaptive_recovery_is_one_step": False,
+            "exhaustive_recovery_harsher_than_selected_witness": False,
+            "all_six_optimal_endpoints_share_3_3_1_profile": bool(
+                len(endpoints) == 6
+                and deviations == 0
+                and all(sig == expected_signature for sig in signatures)
+            ),
+        },
     }
 
 
@@ -2457,7 +3024,15 @@ def _all_reachable_goal_damage_recovery(
     example_limit: int = 5,
     highlight: Sequence[Tuple[Tuple[int, ...], int]] = (),
 ) -> Dict[str, Any]:
-    """Independent all-reachable goal-site damage recovery boundary."""
+    """Independent all-reachable goal-site damage recovery boundary.
+
+    Exact multi-source reverse BFS over the full finite product state space
+    for every case.  Forward BFS is run only for the selected
+    example_gt1_witnesses (0 for family A, up to example_limit=5 for family
+    B); this function does NOT perform or claim exhaustive forward BFS across
+    all A/B cases.  Selected-witness final-state active sites are separately
+    forward-BFS checked by ``_recovery``.
+    """
     reach_dist = _reachable_distances_full(step, actions, init)
     reachable_states = sorted(reach_dist)
     goal_states = [st for st in reachable_states if goal(st)]
@@ -2555,6 +3130,7 @@ def _all_reachable_goal_damage_recovery(
         "reachable_goal_states": len(goal_states),
         "full_state_space_goal_states": len(all_goal_states),
         "total_cases": total_cases,
+        "cost0_cases": total_cases - cost1_cases - gt1_cases - unrecoverable_cases,
         "cost1_cases": cost1_cases,
         "more_than_1_cases": gt1_cases,
         "unrecoverable_cases": unrecoverable_cases,
@@ -2562,6 +3138,29 @@ def _all_reachable_goal_damage_recovery(
         "all_recover_in_1": all_recover_in_1,
         "example_gt1_witnesses": examples,
         "example_limit": example_limit,
+        "verification_method": {
+            "all_reachable_cases": (
+                "Exact multi-source reverse BFS over the full finite product state "
+                "space from all goal-predicate states; computes exact minimum "
+                "repair events for every reachable goal-state active-site damage "
+                "case."
+            ),
+            "forward_bfs_scope": (
+                "Forward BFS (shortest_to_goal) is run only on the selected "
+                "example_gt1_witnesses (d>1 selected examples, up to example_limit); "
+                "it is NOT an exhaustive all-case forward-BFS confirmation."
+            ),
+            "all_reachable_case_count": total_cases,
+            "selected_example_forward_bfs_count": len(examples),
+            "exhaustive_forward_bfs_all_cases": False,
+            "selected_witness_final_state_recovery_forward_bfs": True,
+            "note": (
+                "All-reachable counts and minimum repair distances are exact from "
+                "reverse BFS over the full product state space. Forward BFS is a "
+                "selected-example cross-check only for this family; no exhaustive "
+                "all-case forward-BFS claim is made for A/B all-reachable recovery."
+            ),
+        },
     }
 
 
@@ -3234,6 +3833,12 @@ def _expected_adaptive() -> Dict[str, Any]:
         },
         "site_local_node_colour_encoding": _ada_encoding_expected(),
         "all_reachable_goal_damage_recovery": _ada_recovery_expected(),
+        "selected_witness_damage_recovery": _ada_selected_recovery_expected(),
+        "all_optimal_goal_endpoints_recovery": _ada_all_optimal_recovery_expected(),
+        "refuted_prior_interpretations": {
+            "selected_witness_adaptive_recovery_is_one_step": False,
+            "exhaustive_recovery_harsher_than_selected_witness": False,
+        },
         "rule_variants": rule_variants,
         "scale": scale,
     }
@@ -3253,6 +3858,417 @@ def _gen_schedule(L: int) -> List[str]:
         ("catalyze_" if site % 2 == 1 else "role_") + str(site)
         for site in range(3, L)
     ]
+
+
+def _gen_scheduling_expected() -> Dict[str, Any]:
+    """Independent exact schedule-dependence boundary for generational worlds."""
+    length = 5
+    n = 6
+    per_topology: Dict[str, Any] = {}
+    path_records: List[Tuple[Tuple[str, ...], Tuple[int, ...]]] = []
+    path_goal_records: List[Tuple[Tuple[str, ...], Tuple[int, ...]]] = []
+    path_fail_records: List[Tuple[Tuple[str, ...], Tuple[int, ...]]] = []
+    path_initial: Tuple[int, ...] = ()
+    for graph in GRAPHS:
+        ini, _prev, _seed = gen_initial(graph)
+        step = lambda st, a, g=graph: gen_step(st, a, g, n)
+        goal_fn = lambda st, g=graph: gen_goal(st, g, n, 4)
+        acts = [
+            a for a in gen_actions(n) if not a.startswith("disrupt_")
+        ]
+        records: List[Tuple[Tuple[str, ...], Tuple[int, ...]]] = []
+
+        def dfs(state: Tuple[int, ...], word: List[str]) -> None:
+            if len(word) == length:
+                records.append((tuple(word), state))
+                return
+            for act in acts:
+                nxt = step(state, act)
+                if nxt is not None:
+                    dfs(nxt, word + [act])
+
+        dfs(ini, [])
+        goal_records = [(w, st) for w, st in records if goal_fn(st)]
+        fail_records = [(w, st) for w, st in records if not goal_fn(st)]
+        goal_endpoints = sorted({tuple(st) for _w, st in goal_records})
+        goal_words = sorted(w for w, _st in goal_records)
+        fail_words = sorted(w for w, _st in fail_records)
+        first_fail_word = fail_words[0] if fail_words else None
+        first_fail_state = next(
+            (st for w, st in fail_records if w == first_fail_word), None
+        )
+        per_topology[graph] = {
+            "graph": graph,
+            "initial_state": list(ini),
+            "word_length": length,
+            "disruption_free": True,
+            "total_enabled_disruption_free_words": len(records),
+            "goal_word_count": len(goal_records),
+            "distinct_goal_endpoint_count": len(goal_endpoints),
+            "goal_word_fraction": f"{len(goal_records)}/{len(records)}",
+            "distinct_goal_endpoints": [list(st) for st in goal_endpoints],
+            "goal_word_examples": [list(w) for w in goal_words[:3]],
+            "failing_word_example": (
+                {
+                    "word": list(first_fail_word) if first_fail_word is not None else None,
+                    "final_state": (
+                        list(first_fail_state)
+                        if first_fail_state is not None
+                        else None
+                    ),
+                    "goal_reached": bool(
+                        first_fail_state is not None and goal_fn(first_fail_state)
+                    ),
+                }
+                if first_fail_word is not None
+                else None
+            ),
+        }
+        if graph == "path":
+            path_records = records
+            path_goal_records = goal_records
+            path_fail_records = fail_records
+            path_initial = ini
+
+    path_step = lambda st, a: gen_step(st, a, "path", n)
+    path_goal = lambda st: gen_goal(st, "path", n, 4)
+    path_acts_non = [a for a in gen_actions(n) if not a.startswith("disrupt_")]
+    path_all_acts = list(gen_actions(n))
+    path_goal_words = sorted(w for w, _st in path_goal_records)
+    path_fail_words = sorted(w for w, _st in path_fail_records)
+    path_goal_word = path_goal_words[0]
+    path_goal_state = next(st for w, st in path_goal_records if w == path_goal_word)
+    path_fail_word = path_fail_words[0]
+    path_fail_state = next(st for w, st in path_fail_records if w == path_fail_word)
+
+    dead_ends: List[Tuple[Tuple[str, ...], Tuple[int, ...]]] = []
+
+    def dfs_dead(state: Tuple[int, ...], word: List[str]) -> None:
+        if len(word) == 6:
+            if all(v == SCAF for v in state):
+                enabled_non_disrupt = [
+                    a
+                    for a in path_acts_non
+                    if path_step(state, a) is not None
+                ]
+                if not enabled_non_disrupt:
+                    dead_ends.append((tuple(word), state))
+            return
+        for act in path_acts_non:
+            nxt = path_step(state, act)
+            if nxt is not None:
+                dfs_dead(nxt, word + [act])
+
+    dfs_dead(path_initial, [])
+    dead_ends.sort()
+    dead_word, dead_state = dead_ends[0]
+    dead_enabled_non_disrupt = [
+        a for a in path_acts_non if path_step(dead_state, a) is not None
+    ]
+    dead_enabled_all = [
+        a for a in path_all_acts if path_step(dead_state, a) is not None
+    ]
+    dead_counts = gen_counts(dead_state)
+    dead_witness = {
+        "word": list(dead_word),
+        "word_length": len(dead_word),
+        "legal_all_events_enabled": bool(
+            _run_prefix(path_step, path_initial, dead_word)[1]
+        ),
+        "final_state": list(dead_state),
+        "final_structure_counts": dead_counts,
+        "final_all_scaffolds": all(v == SCAF for v in dead_state),
+        "enabled_non_disruption_actions": dead_enabled_non_disrupt,
+        "enabled_all_actions": dead_enabled_all,
+        "no_further_non_disruption_action_enabled": len(
+            dead_enabled_non_disrupt
+        )
+        == 0,
+        "dead_end_history_count_same_length": len(dead_ends),
+        "dead_end_words_same_length": [list(w) for w, _st in dead_ends],
+        "lesson": (
+            "This legal six-event disruption-free growth history nucleates and "
+            "grows scaffolds on every site, reaching [2,2,2,2,2,2]. In that state "
+            "nucleate/grow/role/catalyze are all disabled (every site is scaffold), "
+            "so enabled non-disruption actions = []; only disrupt_i actions remain. "
+            "Schedule-dependent growth can therefore dead-end and eliminate further "
+            "non-disruption organization."
+        ),
+    }
+
+    path_total = len(path_records)
+    path_goals = len(path_goal_records)
+    schedule_examples = [
+        {
+            "kind": "same_budget_goal_vs_failing_word",
+            "budget": length,
+            "initial_state": list(path_initial),
+            "goal_word": list(path_goal_word),
+            "goal_final_state": list(path_goal_state),
+            "goal_reached": bool(path_goal(path_goal_state)),
+            "failing_word": list(path_fail_word),
+            "failing_final_state": list(path_fail_state),
+            "failing_goal_reached": bool(path_goal(path_fail_state)),
+            "both_disruption_free": True,
+            "both_all_events_enabled": True,
+            "lesson": (
+                "Two fully enabled disruption-free length-5 schedules from the same "
+                "path6 intact initial state differ: one reaches the alternating "
+                f"goal ({list(path_goal_word)} -> {list(path_goal_state)}) while the other "
+                f"does not ({list(path_fail_word)} -> {list(path_fail_state)}). Existence "
+                "of one successful schedule is existential local formation, not "
+                "schedule-independent organization."
+            ),
+        },
+        {
+            "kind": "legal_growth_history_dead_end",
+            "budget": len(dead_word),
+            "initial_state": list(path_initial),
+            "word": list(dead_word),
+            "final_state": list(dead_state),
+            "goal_reached": bool(path_goal(dead_state)),
+            "enabled_non_disruption_actions": dead_enabled_non_disrupt,
+            "enabled_all_actions": dead_enabled_all,
+            "lesson": dead_witness["lesson"],
+        },
+    ]
+    return {
+        "study": "generational_scheduling_dependence_boundary",
+        "definition": (
+            "From each topology's intact initial state, enumerate all fully enabled "
+            "word sequences of length 5 using only non-disruption actions "
+            "(nucleate/grow/role/catalyze); count how many reach the alternating "
+            "chain goal. Also enumerate legal six-event disruption-free growth "
+            "histories on path6 ending with all sites scaffold and no further "
+            "non-disruption action enabled."
+        ),
+        "path6_initial_state": list(path_initial),
+        "path6_enabled_disruption_free_length5_total": path_total,
+        "path6_goal_words_count": path_goals,
+        "path6_auditor_counts_match": bool(path_total == 80 and path_goals == 10),
+        "path6_goal_words_all": [list(w) for w in path_goal_words],
+        "path6_goal_endpoints_all": [
+            list(st)
+            for st in sorted({tuple(st) for _w, st in path_goal_records})
+        ],
+        "per_topology": per_topology,
+        "schedule_dependence_examples": schedule_examples,
+        "all_scaffold_dead_end_witness": dead_witness,
+        "existence_vs_schedule_independence": {
+            "existential_local_formation": True,
+            "schedule_independent_organization": False,
+            "schedule_independence_claim_refuted": True,
+            "statement": (
+                "The results establish existential local formation under some legal "
+                "schedules, NOT schedule-independent organization. On path6 only "
+                f"{path_goals}/{path_total} enabled disruption-free length-5 words "
+                "reach the alternating goal, and a legal six-event growth history "
+                "can end in an all-scaffold state with no further non-disruption "
+                "action enabled. Schedule-independent organization is refuted for "
+                "these finite worlds."
+            ),
+        },
+        "carried_question_disposition": {
+            "source": "notes/autonomous_organization/discoveries.md:34-36",
+            "question": (
+                "Whether local self-assembly + cumulative role/scaffold growth "
+                "transfers to asynchronous concurrent scheduling, adaptive graph "
+                "topologies and resource-constrained distributed systems; planned "
+                "next work under revised agenda."
+            ),
+            "disposition": (
+                "dispositioned as boundary: Stage-1 exact results establish "
+                "existential local formation under some legal schedules, not "
+                "schedule-independent organization; schedule independence is "
+                "refuted by the path6 10/80 goal-word count and the legal "
+                "all-scaffold dead-end history. Adaptive graph topologies and "
+                "resource-constrained distributed systems remain planned next work."
+            ),
+            "status": "dispositioned_boundary_schedule_dependence",
+            "schedule_independent_claim_refuted": True,
+        },
+        "lesson": (
+            "Schedule dependence is an explicit boundary: path6 has "
+            f"{path_goals}/{path_total} enabled disruption-free length-5 goal words "
+            f"({path_total - path_goals} failing), per-topology goal counts are "
+            + ", ".join(
+                f"{g}: {per_topology[g]['goal_word_count']}/"
+                f"{per_topology[g]['total_enabled_disruption_free_words']}"
+                for g in ("path", "cycle", "star", "grid2x3")
+            )
+            + "; a legal six-event growth history ends in all scaffolds with enabled "
+            "non-disruption actions []. Existential local formation is supported; "
+            "schedule-independent organization is false."
+        ),
+    }
+
+
+def _scheduling_summary_expected(sched: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "study": sched["study"],
+        "definition": sched["definition"],
+        "path6_initial_state": sched["path6_initial_state"],
+        "path6_enabled_disruption_free_length5_total": sched[
+            "path6_enabled_disruption_free_length5_total"
+        ],
+        "path6_goal_words_count": sched["path6_goal_words_count"],
+        "path6_auditor_counts_match": sched["path6_auditor_counts_match"],
+        "path6_goal_words_all": sched["path6_goal_words_all"],
+        "path6_goal_endpoints_all": sched["path6_goal_endpoints_all"],
+        "per_topology": {
+            graph: {
+                "graph": row["graph"],
+                "initial_state": row["initial_state"],
+                "total_enabled_disruption_free_words": row[
+                    "total_enabled_disruption_free_words"
+                ],
+                "goal_word_count": row["goal_word_count"],
+                "distinct_goal_endpoint_count": row["distinct_goal_endpoint_count"],
+                "goal_word_fraction": row["goal_word_fraction"],
+                "distinct_goal_endpoints": row["distinct_goal_endpoints"],
+                "goal_word_examples": row["goal_word_examples"],
+                "failing_word_example": row["failing_word_example"],
+            }
+            for graph, row in sched["per_topology"].items()
+        },
+        "schedule_dependence_examples": sched["schedule_dependence_examples"],
+        "all_scaffold_dead_end_witness": sched["all_scaffold_dead_end_witness"],
+        "existence_vs_schedule_independence": sched[
+            "existence_vs_schedule_independence"
+        ],
+        "carried_question_disposition": sched["carried_question_disposition"],
+        "lesson": sched["lesson"],
+    }
+
+
+def _scheduling_run_summary_expected(sched: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "study": sched["study"],
+        "path6_initial_state": sched["path6_initial_state"],
+        "path6_enabled_disruption_free_length5_total": sched[
+            "path6_enabled_disruption_free_length5_total"
+        ],
+        "path6_goal_words_count": sched["path6_goal_words_count"],
+        "path6_auditor_counts_match": sched["path6_auditor_counts_match"],
+        "path6_goal_words_all": sched["path6_goal_words_all"],
+        "path6_goal_endpoints_all": sched["path6_goal_endpoints_all"],
+        "per_topology_counts": {
+            graph: {
+                "total_enabled_disruption_free_words": row[
+                    "total_enabled_disruption_free_words"
+                ],
+                "goal_word_count": row["goal_word_count"],
+                "distinct_goal_endpoint_count": row["distinct_goal_endpoint_count"],
+                "goal_word_fraction": row["goal_word_fraction"],
+            }
+            for graph, row in sched["per_topology"].items()
+        },
+        "schedule_dependence_examples": sched["schedule_dependence_examples"],
+        "all_scaffold_dead_end_witness": sched["all_scaffold_dead_end_witness"],
+        "existence_vs_schedule_independence": sched[
+            "existence_vs_schedule_independence"
+        ],
+        "carried_question_disposition": sched["carried_question_disposition"],
+        "lesson": sched["lesson"],
+    }
+
+
+def _selected_witness_profile_summary_expected(
+    recovery_list: Sequence[Dict[str, Any]],
+) -> Dict[str, Any]:
+    sites = [item["site"] for item in recovery_list]
+    costs = [item["min_repair_events"] for item in recovery_list]
+    return {
+        "active_structure_sites": len(recovery_list),
+        "active_structure_site_indices": sites,
+        "all_single_site_recoverable": bool(recovery_list)
+        and all(item["recoverable"] for item in recovery_list),
+        "max_repair_cost": max((c for c in costs if c is not None), default=None),
+        "cost1_count": sum(1 for c in costs if c == 1),
+        "site_recovery": list(recovery_list),
+    }
+
+
+def _all_optimal_summary_expected(full: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "optimal_word_length": full["optimal_word_length"],
+        "total_optimal_words": full["total_optimal_words"],
+        "total_optimal_endpoints": full["total_optimal_endpoints"],
+        "distinct_optimal_endpoint_states": full[
+            "distinct_optimal_endpoint_states"
+        ],
+        "endpoint_profiles_same": full["endpoint_profiles_same"],
+        "profile_deviations": full["profile_deviations"],
+        "distinct_profile_signatures": full["distinct_profile_signatures"],
+        "profile_histogram": full["profile_histogram"],
+        "all_endpoints_have_3_cost1_3_cost3_1_irrecoverable": full[
+            "all_endpoints_have_3_cost1_3_cost3_1_irrecoverable"
+        ],
+        "selected_witness_endpoint_in_optimal_endpoints": full[
+            "selected_witness_endpoint_in_optimal_endpoints"
+        ],
+        "selected_witness_endpoint_index": full[
+            "selected_witness_endpoint_index"
+        ],
+        "endpoints": [
+            {
+                "endpoint_index": ep["endpoint_index"],
+                "endpoint_state": ep["endpoint_state"],
+                "active_structure_site_count": ep[
+                    "active_structure_site_count"
+                ],
+                "optimal_word_count": ep["optimal_word_count"],
+                "profile_signature": ep["profile_signature"],
+                "cost1_cases": ep["cost1_cases"],
+                "cost3_cases": ep["cost3_cases"],
+                "unrecoverable_cases": ep["unrecoverable_cases"],
+                "cost1_site_labels": ep["cost1_site_labels"],
+                "cost3_site_labels": ep["cost3_site_labels"],
+                "irrecoverable_site_labels": ep["irrecoverable_site_labels"],
+                "node_0_irrecoverable": ep["node_0_irrecoverable"],
+                "max_repair_cost": ep["max_repair_cost"],
+            }
+            for ep in full["endpoints"]
+        ],
+        "refuted_prior_interpretations": full["refuted_prior_interpretations"],
+    }
+
+
+def _rbc_all_optimal_summary_expected(full: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "optimal_word_length": full["optimal_word_length"],
+        "total_optimal_words": full["total_optimal_words"],
+        "total_optimal_endpoints": full["total_optimal_endpoints"],
+        "distinct_optimal_endpoint_states": full[
+            "distinct_optimal_endpoint_states"
+        ],
+        "endpoint_profiles_same": full["endpoint_profiles_same"],
+        "profile_deviations": full["profile_deviations"],
+        "distinct_profile_signatures": full["distinct_profile_signatures"],
+        "profile_histogram": full["profile_histogram"],
+        "all_endpoints_have_3_cost1_3_cost3_1_irrecoverable": full[
+            "all_endpoints_have_3_cost1_3_cost3_1_irrecoverable"
+        ],
+        "selected_witness_endpoint_in_optimal_endpoints": full[
+            "selected_witness_endpoint_in_optimal_endpoints"
+        ],
+        "selected_witness_endpoint_index": full[
+            "selected_witness_endpoint_index"
+        ],
+        "endpoints": [
+            {
+                "endpoint_index": ep["endpoint_index"],
+                "endpoint_state": ep["endpoint_state"],
+                "optimal_word_count": ep["optimal_word_count"],
+                "profile_signature": ep["profile_signature"],
+                "cost1_cases": ep["cost1_cases"],
+                "cost3_cases": ep["cost3_cases"],
+                "unrecoverable_cases": ep["unrecoverable_cases"],
+                "node_0_irrecoverable": ep["node_0_irrecoverable"],
+            }
+            for ep in full["endpoints"]
+        ],
+    }
 
 
 def _gen_eval_schedule(graph: str, n: int, L: int, word: Sequence[str]) -> Dict[str, Any]:
@@ -3868,6 +4884,7 @@ def _expected_gen() -> Dict[str, Any]:
         "intact_no_catalyze_grid": _grid_no_catalyze_expected(),
         "representation_variant": representation_variant,
         "scale": scale,
+        "scheduling_dependence": _gen_scheduling_expected(),
     }
 
 
@@ -4098,11 +5115,13 @@ def _recovery_compact_expected(full: Dict[str, Any]) -> Dict[str, Any]:
         "reachable_states_from_initial": full["reachable_states_from_initial"],
         "reachable_goal_states": full["reachable_goal_states"],
         "total_cases": full["total_cases"],
+        "cost0_cases": full["cost0_cases"],
         "cost1_cases": full["cost1_cases"],
         "more_than_1_cases": full["more_than_1_cases"],
         "unrecoverable_cases": full["unrecoverable_cases"],
         "max_repair_cost": full["max_repair_cost"],
         "all_recover_in_1": full["all_recover_in_1"],
+        "verification_method": full["verification_method"],
     }
 
 
@@ -4129,6 +5148,52 @@ def _expected_cross(
         lambda st, a: ada_step(4, st, a),
         lambda st: ada_goal(st, 4),
     )
+    g_path_vm = g_path["all_reachable_goal_damage_recovery"][
+        "verification_method"
+    ]
+    c_path_vm = c_path["all_reachable_goal_damage_recovery"][
+        "verification_method"
+    ]
+    a_vm = ada_exp["all_reachable_goal_damage_recovery"]["verification_method"]
+    selected_witness_verification = (
+        "Selected-witness final-state active sites are each damaged and repaired "
+        "by exact forward BFS (shortest_to_goal). This is separate from the "
+        "all-reachable computation (reverse BFS exact all cases; forward BFS "
+        "selected examples only)."
+    )
+    g_selected_witness_summary = _selected_witness_profile_summary_expected(
+        g_path["witness_final_state_recovery"]
+    )
+    c_selected_witness_summary = _selected_witness_profile_summary_expected(
+        c_path["witness_final_state_recovery"]
+    )
+    recovery_verification_method = {
+        "family_A_and_B_all_reachable": (
+            "Reverse BFS exact for all cases; forward BFS confirmation only on "
+            "selected examples (A: example_gt1_witnesses empty because 0 >1 "
+            "cases; B: selected example_gt1_witnesses up to example_limit=5) and "
+            "separately on selected-witness final-state active sites. No "
+            "exhaustive independent forward-BFS across all A/B cases is claimed."
+        ),
+        "family_C_all_reachable": (
+            "Reverse BFS exact for all 296 cases plus exhaustive forward-BFS "
+            "confirmation all 296 cases (258 recoverable + 38 unrecoverable); "
+            "forward_bfs_independent_check.passed=true."
+        ),
+        "cross_family_statement": (
+            "A/B all-reachable recovery: reverse BFS exact all cases plus forward "
+            "BFS selected examples only; C: reverse BFS all cases plus exhaustive "
+            "forward-BFS all cases. No exhaustive independent forward-BFS across "
+            "all families is claimed."
+        ),
+        "family_A": g_path_vm,
+        "family_B": c_path_vm,
+        "family_C": a_vm,
+    }
+    cross_refuted_flags = {
+        "selected_witness_adaptive_recovery_is_one_step": False,
+        "exhaustive_recovery_harsher_than_selected_witness": False,
+    }
     fa = {
         "rule_family": GEN_RULE_SUMMARY,
         "goal": GEN_GOAL,
@@ -4148,6 +5213,8 @@ def _expected_cross(
                 "witness_all_single_site_recoverable"
             ],
             "witness_max_repair_cost": g_path["witness_max_repair_cost"],
+            "selected_witness_damage_recovery": g_selected_witness_summary,
+            "verification_method": selected_witness_verification,
         },
         "all_reachable_goal_damage_recovery_by_graph": {
             g: _cross_recovery_expected(gb[g]["all_reachable_goal_damage_recovery"])
@@ -4180,6 +5247,8 @@ def _expected_cross(
                 "witness_all_single_site_recoverable"
             ],
             "witness_max_repair_cost": c_path["witness_max_repair_cost"],
+            "selected_witness_damage_recovery": c_selected_witness_summary,
+            "verification_method": selected_witness_verification,
         },
         "all_reachable_goal_damage_recovery_by_graph": {
             g: _cross_recovery_expected(cb[g]["all_reachable_goal_damage_recovery"])
@@ -4265,6 +5334,16 @@ def _expected_cross(
         "all_reachable_goal_damage_recovery": _adaptive_recovery_compact_expected(
             ada_exp["all_reachable_goal_damage_recovery"]
         ),
+        "selected_witness_damage_recovery": ada_exp[
+            "selected_witness_damage_recovery"
+        ],
+        "all_optimal_goal_endpoints_recovery": ada_exp[
+            "all_optimal_goal_endpoints_recovery"
+        ],
+        "recovery_verification_method": a_vm,
+        "refuted_prior_interpretations": ada_exp[
+            "refuted_prior_interpretations"
+        ],
     }
 
     g_ec = {
@@ -4318,19 +5397,67 @@ def _expected_cross(
         "family_A_role_catalyzed_generations": {
             "by_graph": g_recovery_compact,
             "all_recover_in_1": True,
+            "selected_witness": g_selected_witness_summary,
+            "all_reachable_summary": {
+                graph: {
+                    k: gb[graph]["all_reachable_goal_damage_recovery"][k]
+                    for k in (
+                        "reachable_goal_states",
+                        "total_cases",
+                        "cost0_cases",
+                        "cost1_cases",
+                        "more_than_1_cases",
+                        "unrecoverable_cases",
+                        "max_repair_cost",
+                        "all_recover_in_1",
+                    )
+                }
+                for graph in GRAPHS
+            },
+            "verification_method": g_path_vm,
         },
         "family_B_resource_condensation": {
             "by_graph": c_recovery_compact,
+            "path6_cost0_cases": c_recovery_compact["path"]["cost0_cases"],
             "path6_cost1_cases": c_recovery_compact["path"]["cost1_cases"],
             "path6_total_cases": c_recovery_compact["path"]["total_cases"],
             "path6_more_than_1_cases": c_recovery_compact["path"][
                 "more_than_1_cases"
             ],
+            "path6_unrecoverable_cases": c_recovery_compact["path"][
+                "unrecoverable_cases"
+            ],
+            "path6_reachable_goal_states": c_recovery_compact["path"][
+                "reachable_goal_states"
+            ],
             "path6_max_repair_cost": c_recovery_compact["path"][
                 "max_repair_cost"
             ],
+            "selected_witness": c_selected_witness_summary,
+            "verification_method": c_path_vm,
         },
-        "family_C_adaptive_topology_n4": {"summary": a_recovery_compact},
+        "family_C_adaptive_topology_n4": {
+            "summary": a_recovery_compact,
+            "cost_histogram": {
+                "0": ada_exp["all_reachable_goal_damage_recovery"]["cost0_cases"],
+                "1": ada_exp["all_reachable_goal_damage_recovery"]["cost1_cases"],
+                "2": ada_exp["all_reachable_goal_damage_recovery"]["cost2_cases"],
+                "3": ada_exp["all_reachable_goal_damage_recovery"]["cost3_cases"],
+                "unrecoverable": ada_exp["all_reachable_goal_damage_recovery"][
+                    "unrecoverable_cases"
+                ],
+            },
+            "selected_witness_damage_recovery": ada_exp[
+                "selected_witness_damage_recovery"
+            ],
+            "all_optimal_goal_endpoints_summary": _rbc_all_optimal_summary_expected(
+                ada_exp["all_optimal_goal_endpoints_recovery"]
+            ),
+            "verification_method": a_vm,
+            "refuted_prior_interpretations": cross_refuted_flags,
+        },
+        "verification_method": recovery_verification_method,
+        "refuted_prior_interpretations": cross_refuted_flags,
     }
     return {
         "study": CROSS_STUDY,
@@ -4340,6 +5467,17 @@ def _expected_cross(
         "condensation_cost_model_boundary": _projection_expected(),
         "equal_cost_control": equal_cost_control,
         "recovery_boundary_comparison": recovery_comparison,
+        "scheduling_dependence": gen_exp["scheduling_dependence"],
+        "scheduling_dependence_summary": _scheduling_summary_expected(
+            gen_exp["scheduling_dependence"]
+        ),
+        "carried_question_dispositions": {
+            "notes/autonomous_organization/discoveries.md:34-36": gen_exp[
+                "scheduling_dependence"
+            ]["carried_question_disposition"]
+        },
+        "recovery_verification_method": recovery_verification_method,
+        "refuted_prior_interpretations": cross_refuted_flags,
     }
 
 
@@ -4405,6 +5543,9 @@ def _expected_summary(
             "exact_n6_L6_min_events": gen_exp["scale"]["exact_n6_L6_check"]["min_events"],
             "exact_n6_L6_matches": gen_exp["scale"]["exact_n6_L6_check"]["matches"],
         },
+        "scheduling_dependence": _scheduling_run_summary_expected(
+            gen_exp["scheduling_dependence"]
+        ),
         "counterexample_names": list(GEN_COUNTEREXAMPLES),
     }
     con_by: Dict[str, Any] = {}
@@ -4481,6 +5622,15 @@ def _expected_summary(
         "all_reachable_goal_damage_recovery": _adaptive_recovery_compact_expected(
             ada_exp["all_reachable_goal_damage_recovery"]
         ),
+        "selected_witness_damage_recovery": ada_exp[
+            "selected_witness_damage_recovery"
+        ],
+        "all_optimal_goal_endpoints_recovery": _all_optimal_summary_expected(
+            ada_exp["all_optimal_goal_endpoints_recovery"]
+        ),
+        "refuted_prior_interpretations": ada_exp[
+            "refuted_prior_interpretations"
+        ],
         "equal_cost_control": {
             "retained_prefix": ada_ec["retained"]["prefix"],
             "removed_prefix": ada_ec["removed"]["prefix"],
@@ -4598,6 +5748,10 @@ def _expected_summary(
         "representation_refuted_claim",
         "site_local_node_colour_encoding",
         "all_reachable_goal_damage_recovery",
+        "selected_witness_damage_recovery",
+        "all_optimal_goal_endpoints_recovery",
+        "recovery_verification_method",
+        "refuted_prior_interpretations",
         "n4_intact_min_events",
         "n4_removed_total_min",
         "n4_prevented_reachable",
@@ -4691,6 +5845,18 @@ def _expected_summary(
             ],
         },
         "recovery_boundary": recovery_boundary,
+        "scheduling_dependence": _scheduling_run_summary_expected(
+            gen_exp["scheduling_dependence"]
+        ),
+        "carried_question_dispositions": cross_exp[
+            "carried_question_dispositions"
+        ],
+        "recovery_verification_method": cross_exp[
+            "recovery_verification_method"
+        ],
+        "refuted_prior_interpretations": cross_exp[
+            "refuted_prior_interpretations"
+        ],
         "equal_cost_control": cross_exp["equal_cost_control"],
         "shared_principles_count": SHARED_PRINCIPLES_COUNT,
         "counterexample_names": list(CROSS_COUNTEREXAMPLES),
@@ -5293,6 +6459,607 @@ def _check_potential_interaction_fields(
     )
 
 
+def _check_ab_verification_method(
+    actual: Any, expected: Any, path: str, err: List[str]
+) -> None:
+    """Validate honest A/B recovery verification-method fields."""
+    _check_key_set(actual, AB_VERIFICATION_METHOD_KEYS, path, err)
+    if not isinstance(actual, dict):
+        return
+    if actual.get("exhaustive_forward_bfs_all_cases") is not False:
+        err.append(
+            f"{path}.exhaustive_forward_bfs_all_cases: expected False for A/B "
+            "(forward BFS is selected-example only)"
+        )
+    if actual.get("selected_witness_final_state_recovery_forward_bfs") is not True:
+        err.append(
+            f"{path}.selected_witness_final_state_recovery_forward_bfs: expected True"
+        )
+    if isinstance(expected, dict):
+        for key in (
+            "all_reachable_case_count",
+            "selected_example_forward_bfs_count",
+        ):
+            if actual.get(key) != expected.get(key):
+                err.append(
+                    f"{path}.{key}: expected {expected.get(key)!r} got {actual.get(key)!r}"
+                )
+    selected = actual.get("selected_example_forward_bfs_count")
+    if not isinstance(selected, int) or selected not in (0, 5):
+        err.append(f"{path}.selected_example_forward_bfs_count: expected 0 or 5")
+    all_cases = actual.get("all_reachable_cases")
+    for needle in (
+        "Exact multi-source reverse BFS",
+        "full finite product state space",
+        "all goal-predicate states",
+    ):
+        if not _nonempty_str(all_cases) or needle not in all_cases:
+            err.append(f"{path}.all_reachable_cases: missing {needle!r}")
+    scope = actual.get("forward_bfs_scope")
+    for needle in (
+        "only on the selected example_gt1_witnesses",
+        "NOT an exhaustive all-case forward-BFS confirmation",
+    ):
+        if not _nonempty_str(scope) or needle not in scope:
+            err.append(f"{path}.forward_bfs_scope: missing {needle!r}")
+    note = actual.get("note")
+    for needle in (
+        "exact from reverse BFS over the full product state space",
+        "selected-example cross-check only",
+        "no exhaustive all-case forward-BFS claim is made for A/B all-reachable recovery",
+    ):
+        if not _nonempty_str(note) or needle not in note:
+            err.append(f"{path}.note: missing {needle!r}")
+
+
+def _check_adaptive_verification_method(
+    actual: Any, expected: Any, path: str, err: List[str]
+) -> None:
+    """Validate honest family-C adaptive verification-method fields."""
+    _check_key_set(actual, ADAPTIVE_VERIFICATION_METHOD_KEYS, path, err)
+    if not isinstance(actual, dict):
+        return
+    if actual.get("exhaustive_forward_bfs_all_cases") is not True:
+        err.append(f"{path}.exhaustive_forward_bfs_all_cases: expected True for family C")
+    if actual.get("forward_bfs_independent_check_passed") is not True:
+        err.append(f"{path}.forward_bfs_independent_check_passed: expected True")
+    if isinstance(expected, dict):
+        for key in (
+            "all_reachable_case_count",
+            "recoverable_cases_forward_bfs_checked",
+            "unrecoverable_cases_forward_bfs_checked",
+        ):
+            if actual.get(key) != expected.get(key):
+                err.append(
+                    f"{path}.{key}: expected {expected.get(key)!r} got {actual.get(key)!r}"
+                )
+    else:
+        for key, value in (
+            ("all_reachable_case_count", 296),
+            ("recoverable_cases_forward_bfs_checked", 258),
+            ("unrecoverable_cases_forward_bfs_checked", 38),
+        ):
+            if actual.get(key) != value:
+                err.append(f"{path}.{key}: expected {value} got {actual.get(key)!r}")
+    all_cases = actual.get("all_reachable_cases")
+    for needle in (
+        "multi-source reverse BFS",
+        "all goal-predicate states",
+        "exhaustive independent forward BFS from the damaged state for every case",
+    ):
+        if not _nonempty_str(all_cases) or needle not in all_cases:
+            err.append(f"{path}.all_reachable_cases: missing {needle!r}")
+    scope = actual.get("forward_bfs_scope")
+    for needle in (
+        "Exhaustive forward-BFS confirmation for all",
+        "all-reachable cases",
+        "recoverable +",
+        "unrecoverable",
+    ):
+        if not _nonempty_str(scope) or needle not in scope:
+            err.append(f"{path}.forward_bfs_scope: missing {needle!r}")
+    note = actual.get("note")
+    for needle in (
+        "exact reverse BFS",
+        "exhaustive forward BFS for all 296 cases",
+        "258 recoverable + 38 unrecoverable",
+        "families A/B, where all-reachable recovery is reverse-BFS exact for all cases "
+        "but forward BFS is only a selected-example cross-check",
+    ):
+        if not _nonempty_str(note) or needle not in note:
+            err.append(f"{path}.note: missing {needle!r}")
+
+
+def _check_cross_verification_method(
+    actual: Any, expected: Any, path: str, err: List[str]
+) -> None:
+    _check_key_set(actual, CROSS_VERIFICATION_METHOD_KEYS, path, err)
+    if not isinstance(actual, dict):
+        return
+    if isinstance(expected, dict):
+        _subset(expected, actual, path, err)
+    statement = actual.get("cross_family_statement")
+    for needle in (
+        "A/B all-reachable recovery: reverse BFS exact all cases plus forward BFS "
+        "selected examples only",
+        "C: reverse BFS all cases plus exhaustive forward-BFS all cases",
+        "No exhaustive independent forward-BFS across all families is claimed",
+    ):
+        if not _nonempty_str(statement) or needle not in statement:
+            err.append(f"{path}.cross_family_statement: missing {needle!r}")
+    ab = actual.get("family_A_and_B_all_reachable")
+    for needle in (
+        "No exhaustive independent forward-BFS across all A/B cases is claimed",
+        "selected-witness final-state active sites",
+    ):
+        if not _nonempty_str(ab) or needle not in ab:
+            err.append(f"{path}.family_A_and_B_all_reachable: missing {needle!r}")
+    c_all = actual.get("family_C_all_reachable")
+    for needle in (
+        "exhaustive forward-BFS confirmation all 296 cases",
+        "258 recoverable + 38 unrecoverable",
+        "forward_bfs_independent_check.passed=true",
+    ):
+        if not _nonempty_str(c_all) or needle not in c_all:
+            err.append(f"{path}.family_C_all_reachable: missing {needle!r}")
+    _check_ab_verification_method(
+        actual.get("family_A"),
+        expected.get("family_A") if isinstance(expected, dict) else None,
+        f"{path}.family_A",
+        err,
+    )
+    _check_ab_verification_method(
+        actual.get("family_B"),
+        expected.get("family_B") if isinstance(expected, dict) else None,
+        f"{path}.family_B",
+        err,
+    )
+    _check_adaptive_verification_method(
+        actual.get("family_C"),
+        expected.get("family_C") if isinstance(expected, dict) else None,
+        f"{path}.family_C",
+        err,
+    )
+
+
+def _check_ada_refuted(actual: Any, path: str, err: List[str], all_optimal: bool = False) -> None:
+    keys = ALL_OPTIMAL_REFUTED_KEYS if all_optimal else REFUTED_PRIOR_KEYS
+    _check_key_set(actual, keys, path, err)
+    if not isinstance(actual, dict):
+        return
+    if actual.get("selected_witness_adaptive_recovery_is_one_step") is not False:
+        err.append(
+            f"{path}.selected_witness_adaptive_recovery_is_one_step: expected False"
+        )
+    if actual.get("exhaustive_recovery_harsher_than_selected_witness") is not False:
+        err.append(
+            f"{path}.exhaustive_recovery_harsher_than_selected_witness: expected False"
+        )
+    if all_optimal and actual.get("all_six_optimal_endpoints_share_3_3_1_profile") is not True:
+        err.append(
+            f"{path}.all_six_optimal_endpoints_share_3_3_1_profile: expected True"
+        )
+    exp = actual.get("explanation")
+    if not _nonempty_str(exp):
+        err.append(f"{path}.explanation: expected non-empty string")
+    else:
+        for variants in (
+            ("3 cost-1", "three cost-1"),
+            ("3 cost-3", "three cost-3"),
+            ("1 irrecoverable node-0 disruption", "one irrecoverable node-0 disruption"),
+        ):
+            if not any(v in exp for v in variants):
+                err.append(f"{path}.explanation: missing one of {variants!r}")
+        if "not harsher than the selected witness" not in exp and "rather than being harsher than the selected witness" not in exp:
+            err.append(f"{path}.explanation: missing not-harsher qualification")
+
+
+def _check_ada_selected_recovery(
+    actual: Any, expected: Any, path: str, err: List[str]
+) -> None:
+    _check_key_set(actual, ADAPTIVE_SELECTED_RECOVERY_KEYS, path, err)
+    if not isinstance(actual, dict):
+        return
+    if isinstance(expected, dict):
+        _subset(expected, actual, path, err)
+    if actual.get("active_structure_site_count") != 7 or actual.get("active_structure_sites") != 7:
+        err.append(f"{path}: expected 7 active structure sites")
+    if actual.get("cost1_cases") != 3 or actual.get("cost3_cases") != 3 or actual.get("unrecoverable_cases") != 1:
+        err.append(f"{path}: expected cost1=3, cost3=3, unrecoverable=1")
+    if actual.get("cost_histogram") != {"1": 3, "3": 3, "unrecoverable": 1}:
+        err.append(f"{path}.cost_histogram: expected 3/3/1")
+    if actual.get("profile_signature") != "cost1=3,cost3=3,unrecoverable=1":
+        err.append(f"{path}.profile_signature: expected cost1=3,cost3=3,unrecoverable=1")
+    if actual.get("node_0_irrecoverable") is not True or actual.get("explicit_node_0_irrecoverable") is not True:
+        err.append(f"{path}: expected node-0 irrecoverability flagged")
+    if actual.get("all_active_structure_sites_recover") is not False or actual.get("all_active_structure_sites_recover_in_1") is not False:
+        err.append(f"{path}: expected all-recover flags False")
+    if actual.get("max_repair_cost") != 3:
+        err.append(f"{path}.max_repair_cost: expected 3")
+    for key, expected_labels in (
+        ("cost1_site_labels", ["node_1", "node_2", "node_3"]),
+        ("cost3_site_labels", ["edge_01", "edge_12", "edge_23"]),
+        ("irrecoverable_site_labels", ["node_0"]),
+    ):
+        if actual.get(key) != expected_labels:
+            err.append(f"{path}.{key}: expected {expected_labels!r}")
+    cases = actual.get("damage_cases")
+    if not isinstance(cases, list) or len(cases) != 7:
+        err.append(f"{path}.damage_cases: expected list of length 7")
+    else:
+        for idx, item in enumerate(cases):
+            _check_key_set(
+                item,
+                ADAPTIVE_SELECTED_DAMAGE_CASE_KEYS,
+                f"{path}.damage_cases[{idx}]",
+                err,
+            )
+    for field in ("cost1_repairs", "cost3_repairs"):
+        rows = actual.get(field)
+        if not isinstance(rows, list) or len(rows) != 3:
+            err.append(f"{path}.{field}: expected list of length 3")
+        else:
+            for idx, item in enumerate(rows):
+                _check_key_set(
+                    item,
+                    ADAPTIVE_SELECTED_REPAIR_KEYS,
+                    f"{path}.{field}[{idx}]",
+                    err,
+                )
+    irrecoverable = actual.get("irrecoverable_cases")
+    if not isinstance(irrecoverable, list) or len(irrecoverable) != 1:
+        err.append(f"{path}.irrecoverable_cases: expected list of length 1")
+    else:
+        for idx, item in enumerate(irrecoverable):
+            _check_key_set(
+                item,
+                ADAPTIVE_SELECTED_IRRECOVERABLE_KEYS,
+                f"{path}.irrecoverable_cases[{idx}]",
+                err,
+            )
+            reason = item.get("reason") if isinstance(item, dict) else None
+            for needle in ("node 0", "no lower-index source", "no event can set node 0 active"):
+                if not _nonempty_str(reason) or needle not in reason:
+                    err.append(f"{path}.irrecoverable_cases[{idx}].reason: missing {needle!r}")
+    definition = actual.get("definition")
+    for needle in ("disrupt_node_i", "disrupt_edge_{ij}", "exact forward-BFS", "cost-1, cost-3 and irrecoverable"):
+        if not _nonempty_str(definition) or needle not in definition:
+            err.append(f"{path}.definition: missing {needle!r}")
+    lesson = actual.get("lesson")
+    if not _nonempty_str(lesson):
+        err.append(f"{path}.lesson: expected non-empty string")
+    else:
+        for needle in (
+            "7 active structure sites",
+            "3 cost-1 repairs",
+            "3 cost-3 repairs",
+            "1 irrecoverable case",
+        ):
+            if needle not in lesson:
+                err.append(f"{path}.lesson: missing {needle!r}")
+        low = lesson.lower()
+        for phrase in ("not one-step", "not harsher than the selected witness"):
+            if phrase not in low:
+                err.append(f"{path}.lesson: missing {phrase!r}")
+    vm = actual.get("verification_method")
+    _check_key_set(vm, ADAPTIVE_SELECTED_VERIFY_KEYS, f"{path}.verification_method", err)
+    if isinstance(vm, dict):
+        if vm.get("cases_checked") != 7:
+            err.append(f"{path}.verification_method.cases_checked: expected 7")
+        if vm.get("exhaustive_forward_bfs_for_selected_profile") is not True:
+            err.append(
+                f"{path}.verification_method.exhaustive_forward_bfs_for_selected_profile: expected True"
+            )
+        repair_text = vm.get("per_site_repair")
+        for needle in ("Forward BFS (shortest_to_goal)", "7 damaged", "run_word"):
+            if not _nonempty_str(repair_text) or needle not in repair_text:
+                err.append(f"{path}.verification_method.per_site_repair: missing {needle!r}")
+    _check_ada_refuted(
+        actual.get("prior_interpretation_refuted"),
+        f"{path}.prior_interpretation_refuted",
+        err,
+        all_optimal=False,
+    )
+
+
+def _check_ada_all_optimal_recovery(
+    actual: Any, expected: Any, path: str, err: List[str]
+) -> None:
+    _check_key_set(actual, ADAPTIVE_ALL_OPTIMAL_KEYS, path, err)
+    if not isinstance(actual, dict):
+        return
+    if isinstance(expected, dict):
+        _subset(expected, actual, path, err)
+    if actual.get("distinct_optimal_endpoint_states") != 6 or actual.get("total_optimal_endpoints") != 6:
+        err.append(f"{path}: expected 6 distinct optimal endpoint states")
+    if actual.get("total_optimal_words") != 142:
+        err.append(f"{path}.total_optimal_words: expected 142")
+    if actual.get("profile_deviations") != 0:
+        err.append(f"{path}.profile_deviations: expected 0")
+    if actual.get("selected_witness_endpoint_index") != 0:
+        err.append(f"{path}.selected_witness_endpoint_index: expected 0")
+    if actual.get("selected_witness_endpoint_in_optimal_endpoints") is not True:
+        err.append(f"{path}.selected_witness_endpoint_in_optimal_endpoints: expected True")
+    if actual.get("all_endpoints_have_3_cost1_3_cost3_1_irrecoverable") is not True:
+        err.append(f"{path}.all_endpoints_have_3_cost1_3_cost3_1_irrecoverable: expected True")
+    if actual.get("endpoint_profiles_same") is not True or actual.get("zero_profile_deviations") is not True:
+        err.append(f"{path}: expected endpoint_profiles_same and zero_profile_deviations True")
+    if actual.get("distinct_profile_signatures") != ["cost1=3,cost3=3,unrecoverable=1"]:
+        err.append(f"{path}.distinct_profile_signatures: expected the single 3/3/1 signature")
+    endpoints = actual.get("endpoints")
+    if not isinstance(endpoints, list) or len(endpoints) != 6:
+        err.append(f"{path}.endpoints: expected list of length 6")
+    else:
+        for idx, ep in enumerate(endpoints):
+            epath = f"{path}.endpoints[{idx}]"
+            _check_key_set(ep, ADAPTIVE_ALL_OPTIMAL_ENDPOINT_KEYS, epath, err)
+            if not isinstance(ep, dict):
+                continue
+            if ep.get("profile_signature") != "cost1=3,cost3=3,unrecoverable=1":
+                err.append(f"{epath}.profile_signature: expected 3/3/1")
+            if ep.get("cost1_cases") != 3 or ep.get("cost3_cases") != 3 or ep.get("unrecoverable_cases") != 1:
+                err.append(f"{epath}: expected cost1=3 cost3=3 unrecoverable=1")
+            if ep.get("node_0_irrecoverable") is not True:
+                err.append(f"{epath}.node_0_irrecoverable: expected True")
+            profiles = ep.get("site_profiles")
+            if not isinstance(profiles, list) or len(profiles) != 7:
+                err.append(f"{epath}.site_profiles: expected list of length 7")
+            else:
+                for pidx, prof in enumerate(profiles):
+                    _check_key_set(
+                        prof,
+                        ADAPTIVE_ALL_OPTIMAL_SITE_PROFILE_KEYS,
+                        f"{epath}.site_profiles[{pidx}]",
+                        err,
+                    )
+    definition = actual.get("definition")
+    for needle in (
+        "Enumerate all fully enabled 6-event action words",
+        "group them by distinct optimal endpoint state",
+        "exact forward-BFS single-site damage recovery",
+    ):
+        if not _nonempty_str(definition) or needle not in definition:
+            err.append(f"{path}.definition: missing {needle!r}")
+    lesson = actual.get("lesson")
+    for needle in (
+        "6 distinct exact 6-event optimal endpoints",
+        "142 optimal words",
+        "cost1=3,cost3=3,unrecoverable=1",
+        "deviations=0",
+        "not harsher than the selected witness",
+    ):
+        if not _nonempty_str(lesson) or needle not in lesson:
+            err.append(f"{path}.lesson: missing {needle!r}")
+    vm = actual.get("verification_method")
+    _check_key_set(vm, ADAPTIVE_ALL_OPTIMAL_VERIFY_KEYS, f"{path}.verification_method", err)
+    if isinstance(vm, dict):
+        if vm.get("endpoints_checked") != 6:
+            err.append(f"{path}.verification_method.endpoints_checked: expected 6")
+        if vm.get("site_cases_checked") != 42:
+            err.append(f"{path}.verification_method.site_cases_checked: expected 42")
+        if vm.get("exhaustive_forward_bfs_for_optimal_endpoints") is not True:
+            err.append(
+                f"{path}.verification_method.exhaustive_forward_bfs_for_optimal_endpoints: expected True"
+            )
+        repair_text = vm.get("per_site_repair")
+        for needle in (
+            "6 endpoints x 7 sites",
+            "exhaustive forward-BFS confirmation of all 296 cases",
+            "run_word",
+        ):
+            if not _nonempty_str(repair_text) or needle not in repair_text:
+                err.append(f"{path}.verification_method.per_site_repair: missing {needle!r}")
+    _check_ada_refuted(
+        actual.get("refuted_prior_interpretations"),
+        f"{path}.refuted_prior_interpretations",
+        err,
+        all_optimal=True,
+    )
+
+
+def _check_scheduling_dependence(
+    actual: Any, expected: Any, path: str, err: List[str]
+) -> None:
+    _check_key_set(actual, SCHEDULING_KEYS, path, err)
+    if not isinstance(actual, dict):
+        return
+    if isinstance(expected, dict):
+        _subset(expected, actual, path, err)
+    if actual.get("study") != "generational_scheduling_dependence_boundary":
+        err.append(f"{path}.study: unexpected study id")
+    if actual.get("path6_enabled_disruption_free_length5_total") != 80:
+        err.append(f"{path}: expected path6 total 80")
+    if actual.get("path6_goal_words_count") != 10:
+        err.append(f"{path}: expected path6 goal count 10")
+    if actual.get("path6_auditor_counts_match") is not True:
+        err.append(f"{path}.path6_auditor_counts_match: expected True")
+    per = actual.get("per_topology")
+    expected_counts = {
+        "path": (80, 10),
+        "cycle": (256, 26),
+        "star": (1920, 0),
+        "grid2x3": (1040, 172),
+    }
+    if not isinstance(per, dict) or set(per.keys()) != set(GRAPHS):
+        err.append(f"{path}.per_topology: expected graphs {GRAPHS}")
+    else:
+        for graph, row in per.items():
+            rpath = f"{path}.per_topology.{graph}"
+            _check_key_set(row, SCHEDULING_PER_TOPOLOGY_KEYS, rpath, err)
+            if not isinstance(row, dict):
+                continue
+            total, goals = expected_counts[graph]
+            if row.get("total_enabled_disruption_free_words") != total:
+                err.append(f"{rpath}: expected total {total}")
+            if row.get("goal_word_count") != goals:
+                err.append(f"{rpath}: expected goal count {goals}")
+            if row.get("goal_word_fraction") != f"{goals}/{total}":
+                err.append(f"{rpath}.goal_word_fraction: expected {goals}/{total}")
+            _check_key_set(
+                row.get("failing_word_example"),
+                SCHEDULING_FAILING_EXAMPLE_KEYS,
+                f"{rpath}.failing_word_example",
+                err,
+            )
+    examples = actual.get("schedule_dependence_examples")
+    if not isinstance(examples, list) or len(examples) != 2:
+        err.append(f"{path}.schedule_dependence_examples: expected list of length 2")
+    else:
+        for idx, ex in enumerate(examples):
+            if not isinstance(ex, dict):
+                err.append(f"{path}.schedule_dependence_examples[{idx}]: expected dict")
+                continue
+            kind = ex.get("kind")
+            expected_keys = (
+                SCHEDULING_SAME_BUDGET_EXAMPLE_KEYS
+                if kind == "same_budget_goal_vs_failing_word"
+                else SCHEDULING_DEAD_END_EXAMPLE_KEYS
+            )
+            _check_key_set(
+                ex,
+                expected_keys,
+                f"{path}.schedule_dependence_examples[{idx}]",
+                err,
+            )
+    dead = actual.get("all_scaffold_dead_end_witness")
+    _check_key_set(dead, SCHEDULING_DEAD_END_WITNESS_KEYS, f"{path}.all_scaffold_dead_end_witness", err)
+    if isinstance(dead, dict):
+        if dead.get("word") != [
+            "nucleate_1", "grow_0", "grow_2", "grow_3", "grow_4", "grow_5"
+        ]:
+            err.append(f"{path}.all_scaffold_dead_end_witness.word: expected canonical dead-end word")
+        if dead.get("final_state") != [2, 2, 2, 2, 2, 2]:
+            err.append(f"{path}.all_scaffold_dead_end_witness.final_state: expected all scaffolds")
+        if dead.get("final_all_scaffolds") is not True:
+            err.append(f"{path}.all_scaffold_dead_end_witness.final_all_scaffolds: expected True")
+        if dead.get("enabled_non_disruption_actions") != []:
+            err.append(f"{path}.all_scaffold_dead_end_witness.enabled_non_disruption_actions: expected []")
+        expected_all = [f"disrupt_{i}" for i in range(6)]
+        if dead.get("enabled_all_actions") != expected_all:
+            err.append(f"{path}.all_scaffold_dead_end_witness.enabled_all_actions: expected only disrupt_0..5")
+        if dead.get("dead_end_history_count_same_length") != 5:
+            err.append(f"{path}.all_scaffold_dead_end_witness.dead_end_history_count_same_length: expected 5")
+        words = dead.get("dead_end_words_same_length")
+        if not isinstance(words, list) or len(words) != 5:
+            err.append(f"{path}.all_scaffold_dead_end_witness.dead_end_words_same_length: expected 5 words")
+        counts = dead.get("final_structure_counts")
+        if counts != {"raw": 0, "role": 0, "scaffold": 6, "vacant": 0}:
+            err.append(f"{path}.all_scaffold_dead_end_witness.final_structure_counts: expected 6 scaffolds")
+        if dead.get("no_further_non_disruption_action_enabled") is not True:
+            err.append(f"{path}.all_scaffold_dead_end_witness.no_further_non_disruption_action_enabled: expected True")
+        if dead.get("legal_all_events_enabled") is not True:
+            err.append(f"{path}.all_scaffold_dead_end_witness.legal_all_events_enabled: expected True")
+    existence = actual.get("existence_vs_schedule_independence")
+    _check_key_set(existence, SCHEDULING_EXISTENCE_KEYS, f"{path}.existence_vs_schedule_independence", err)
+    if isinstance(existence, dict):
+        if existence.get("existential_local_formation") is not True:
+            err.append(f"{path}.existence_vs_schedule_independence.existential_local_formation: expected True")
+        if existence.get("schedule_independent_organization") is not False:
+            err.append(f"{path}.existence_vs_schedule_independence.schedule_independent_organization: expected False")
+        if existence.get("schedule_independence_claim_refuted") is not True:
+            err.append(f"{path}.existence_vs_schedule_independence.schedule_independence_claim_refuted: expected True")
+        statement = existence.get("statement")
+        for needle in ("NOT schedule-independent organization", "10/80", "all-scaffold"):
+            if not _nonempty_str(statement) or needle not in statement:
+                err.append(f"{path}.existence_vs_schedule_independence.statement: missing {needle!r}")
+    carried = actual.get("carried_question_disposition")
+    _check_key_set(carried, SCHEDULING_CARRIED_KEYS, f"{path}.carried_question_disposition", err)
+    if isinstance(carried, dict):
+        if carried.get("source") != "notes/autonomous_organization/discoveries.md:34-36":
+            err.append(f"{path}.carried_question_disposition.source: expected notes/autonomous_organization/discoveries.md:34-36")
+        if carried.get("status") != "dispositioned_boundary_schedule_dependence":
+            err.append(f"{path}.carried_question_disposition.status: unexpected")
+        if carried.get("schedule_independent_claim_refuted") is not True:
+            err.append(f"{path}.carried_question_disposition.schedule_independent_claim_refuted: expected True")
+        disposition = carried.get("disposition")
+        for needle in ("dispositioned as boundary", "10/80", "all-scaffold dead-end"):
+            if not _nonempty_str(disposition) or needle not in disposition:
+                err.append(f"{path}.carried_question_disposition.disposition: missing {needle!r}")
+    lesson = actual.get("lesson")
+    for needle in (
+        "10/80",
+        "70 failing",
+        "path: 10/80",
+        "cycle: 26/256",
+        "star: 0/1920",
+        "grid2x3: 172/1040",
+        "schedule-independent organization is false",
+    ):
+        if not _nonempty_str(lesson) or needle not in lesson:
+            err.append(f"{path}.lesson: missing {needle!r}")
+
+
+def _check_scheduling_summary(
+    actual: Any, expected: Any, path: str, err: List[str], raw_summary: bool
+) -> None:
+    keys = SCHEDULING_SUMMARY_KEYS if raw_summary else SCHEDULING_RUN_SUMMARY_KEYS
+    _check_key_set(actual, keys, path, err)
+    if not isinstance(actual, dict):
+        return
+    if isinstance(expected, dict):
+        _subset(expected, actual, path, err)
+    if actual.get("path6_enabled_disruption_free_length5_total") != 80 or actual.get("path6_goal_words_count") != 10:
+        err.append(f"{path}: expected path6 10/80")
+    if raw_summary:
+        per = actual.get("per_topology")
+        if not isinstance(per, dict) or set(per.keys()) != set(GRAPHS):
+            err.append(f"{path}.per_topology: expected graphs {GRAPHS}")
+        else:
+            for graph, row in per.items():
+                _check_key_set(
+                    row,
+                    SCHEDULING_SUMMARY_PER_TOPOLOGY_KEYS,
+                    f"{path}.per_topology.{graph}",
+                    err,
+                )
+    else:
+        per = actual.get("per_topology_counts")
+        if not isinstance(per, dict) or set(per.keys()) != set(GRAPHS):
+            err.append(f"{path}.per_topology_counts: expected graphs {GRAPHS}")
+        else:
+            for graph, row in per.items():
+                _check_key_set(
+                    row,
+                    SCHEDULING_RUN_PER_TOPOLOGY_KEYS,
+                    f"{path}.per_topology_counts.{graph}",
+                    err,
+                )
+    existence = actual.get("existence_vs_schedule_independence")
+    if isinstance(existence, dict):
+        if existence.get("existential_local_formation") is not True or existence.get("schedule_independent_organization") is not False:
+            err.append(f"{path}.existence_vs_schedule_independence: expected true/false existence schedule flags")
+    carried = actual.get("carried_question_disposition")
+    if isinstance(carried, dict) and carried.get("source") != "notes/autonomous_organization/discoveries.md:34-36":
+        err.append(f"{path}.carried_question_disposition.source: wrong source")
+
+
+def _check_rbc_all_optimal_summary(
+    actual: Any, expected: Any, path: str, err: List[str]
+) -> None:
+    _check_key_set(actual, RBC_ALL_OPTIMAL_SUMMARY_KEYS, path, err)
+    if not isinstance(actual, dict):
+        return
+    if isinstance(expected, dict):
+        _subset(expected, actual, path, err)
+    if actual.get("total_optimal_words") != 142 or actual.get("total_optimal_endpoints") != 6:
+        err.append(f"{path}: expected 6 endpoints/142 words")
+    if actual.get("profile_deviations") != 0 or actual.get("endpoint_profiles_same") is not True:
+        err.append(f"{path}: expected 0 profile deviations")
+    if actual.get("selected_witness_endpoint_index") != 0:
+        err.append(f"{path}.selected_witness_endpoint_index: expected 0")
+    endpoints = actual.get("endpoints")
+    if not isinstance(endpoints, list) or len(endpoints) != 6:
+        err.append(f"{path}.endpoints: expected list of length 6")
+    else:
+        for idx, ep in enumerate(endpoints):
+            _check_key_set(
+                ep,
+                RBC_ALL_OPTIMAL_ENDPOINT_KEYS,
+                f"{path}.endpoints[{idx}]",
+                err,
+            )
+
+
 def _check_ada_recovery(
     actual: Any, path: str, err: List[str], compact: bool = False
 ) -> None:
@@ -5345,10 +7112,18 @@ def _check_ada_recovery(
         "all_recover_in_1=False",
         "Node 0 has no lower-index source so disrupt_node_0 is irrecoverable",
         "bridge-edge disruption needs 3 events",
-        "Selected-witness or uniform one-step recovery does NOT generalize",
+        "The selected optimal-witness endpoint is NOT one-step",
+        "exhaustive all-reachable recovery is not harsher than the selected witness",
+        "Uniform one-step recovery is false",
     ):
         if not _nonempty_str(lesson) or needle not in lesson:
             err.append(f"{path}.lesson: missing {needle!r}")
+    _check_adaptive_verification_method(
+        actual.get("verification_method"),
+        None,
+        f"{path}.verification_method",
+        err,
+    )
     examples = actual.get("example_gt1_witnesses")
     if not isinstance(examples, list) or len(examples) != 5:
         err.append(f"{path}.example_gt1_witnesses: expected list of length 5")
@@ -5435,6 +7210,14 @@ def _text_claim_errors(value: Any, label: str) -> List[str]:
             err.append(f"{path}: stale unqualified node-colour-impossible claim")
         if "cannot reproduce activation enablement" in low and "refut" not in low:
             err.append(f"{path}: stale unqualified node-colour-impossible claim")
+        if "exhaustive forward-bfs across all families" in low and "no exhaustive" not in low:
+            err.append(
+                f"{path}: overstates verification by claiming exhaustive forward-BFS across all families"
+            )
+        if "exhaustive independent forward-bfs across all families" in low and "no exhaustive" not in low:
+            err.append(
+                f"{path}: overstates verification by claiming exhaustive independent forward-BFS across all families"
+            )
     return err
 
 
@@ -5451,12 +7234,17 @@ def _check_recovery_boundary_comparison(
     if not isinstance(actual, dict):
         return
     a_block = actual.get("family_A_role_catalyzed_generations")
+    a_exp = expected["family_A_role_catalyzed_generations"]
     _check_key_set(a_block, RECOVERY_COMPARISON_A_KEYS, f"{path}.family_A_role_catalyzed_generations", err)
     if isinstance(a_block, dict):
         if a_block.get("all_recover_in_1") is not True:
             err.append(f"{path}.family_A_role_catalyzed_generations.all_recover_in_1: expected True")
         principle = a_block.get("principle")
-        for needle in ("<=1 event", "star", "vacuous"):
+        for needle in (
+            "<=1 event", "star", "vacuous", "Selected optimal-witness",
+            "reverse BFS exact all cases", "forward BFS only on selected examples",
+            "no exhaustive all-case forward-BFS claim for A",
+        ):
             if not _nonempty_str(principle) or needle not in principle:
                 err.append(f"{path}.family_A_role_catalyzed_generations.principle: missing {needle!r}")
         a_by = a_block.get("by_graph")
@@ -5464,7 +7252,7 @@ def _check_recovery_boundary_comparison(
             err.append(f"{path}.family_A_role_catalyzed_generations.by_graph: wrong graph keys")
         else:
             for g in GRAPHS:
-                exp_row = expected["family_A_role_catalyzed_generations"]["by_graph"][g]
+                exp_row = a_exp["by_graph"][g]
                 _subset(
                     exp_row,
                     a_by[g],
@@ -5478,11 +7266,37 @@ def _check_recovery_boundary_comparison(
                     err,
                     compact_cross=True,
                 )
+        sw = a_block.get("selected_witness")
+        _check_key_set(sw, SELECTED_WITNESS_PROFILE_KEYS, f"{path}.family_A_role_catalyzed_generations.selected_witness", err)
+        if isinstance(sw, dict):
+            _subset(
+                a_exp["selected_witness"], sw,
+                f"{path}.family_A_role_catalyzed_generations.selected_witness", err,
+            )
+        ars = a_block.get("all_reachable_summary")
+        if not isinstance(ars, dict) or set(ars.keys()) != set(GRAPHS):
+            err.append(f"{path}.family_A_role_catalyzed_generations.all_reachable_summary: wrong graph keys")
+        else:
+            for g in GRAPHS:
+                _check_key_set(ars[g], RBC_ALL_REACHABLE_SUMMARY_KEYS, f"{path}.family_A_role_catalyzed_generations.all_reachable_summary.{g}", err)
+                _subset(a_exp["all_reachable_summary"][g], ars[g], f"{path}.family_A_role_catalyzed_generations.all_reachable_summary.{g}", err)
+        _check_ab_verification_method(
+            a_block.get("verification_method"),
+            a_exp["verification_method"],
+            f"{path}.family_A_role_catalyzed_generations.verification_method",
+            err,
+        )
     b_block = actual.get("family_B_resource_condensation")
+    b_exp = expected["family_B_resource_condensation"]
     _check_key_set(b_block, RECOVERY_COMPARISON_B_KEYS, f"{path}.family_B_resource_condensation", err)
     if isinstance(b_block, dict):
         principle = b_block.get("principle")
-        for needle in ("560 cases", "105 reachable goal states", "387 cost 1", "53 >1", "max 3", "0 unrecoverable"):
+        for needle in (
+            "105 reachable goal states", "560 cases", "cost1:387", ">1:53",
+            "max repair cost 3", "unrecoverable:0", "Selected optimal-witness",
+            "reverse BFS exact all cases", "forward BFS only on selected example_gt1_witnesses",
+            "no exhaustive all-case forward-BFS claim for B",
+        ):
             if not _nonempty_str(principle) or needle not in principle:
                 err.append(f"{path}.family_B_resource_condensation.principle: missing {needle!r}")
         b_by = b_block.get("by_graph")
@@ -5490,7 +7304,7 @@ def _check_recovery_boundary_comparison(
             err.append(f"{path}.family_B_resource_condensation.by_graph: wrong graph keys")
         else:
             for g in GRAPHS:
-                exp_row = expected["family_B_resource_condensation"]["by_graph"][g]
+                exp_row = b_exp["by_graph"][g]
                 _subset(
                     exp_row,
                     b_by[g],
@@ -5504,19 +7318,40 @@ def _check_recovery_boundary_comparison(
                     err,
                     compact_cross=True,
                 )
-        for field in ("path6_cost1_cases", "path6_total_cases", "path6_more_than_1_cases", "path6_max_repair_cost"):
-            exp_val = expected["family_B_resource_condensation"][field]
+        for field in (
+            "path6_cost0_cases", "path6_cost1_cases", "path6_total_cases",
+            "path6_more_than_1_cases", "path6_unrecoverable_cases",
+            "path6_reachable_goal_states", "path6_max_repair_cost",
+        ):
+            exp_val = b_exp[field]
             if b_block.get(field) != exp_val:
                 err.append(f"{path}.family_B_resource_condensation.{field}: expected {exp_val!r}")
+        sw = b_block.get("selected_witness")
+        _check_key_set(sw, SELECTED_WITNESS_PROFILE_KEYS, f"{path}.family_B_resource_condensation.selected_witness", err)
+        if isinstance(sw, dict):
+            _subset(
+                b_exp["selected_witness"], sw,
+                f"{path}.family_B_resource_condensation.selected_witness", err,
+            )
+        _check_ab_verification_method(
+            b_block.get("verification_method"),
+            b_exp["verification_method"],
+            f"{path}.family_B_resource_condensation.verification_method",
+            err,
+        )
     c_block = actual.get("family_C_adaptive_topology_n4")
+    c_exp = expected["family_C_adaptive_topology_n4"]
     _check_key_set(c_block, RECOVERY_COMPARISON_C_KEYS, f"{path}.family_C_adaptive_topology_n4", err)
     if isinstance(c_block, dict):
         principle = c_block.get("principle")
         for needle in (
+            "7 active structure sites", "3 cost-1 repairs", "3 cost-3 repairs",
+            "1 irrecoverable node-0 disruption", "6 distinct length-6 optimal endpoints",
+            "142 optimal words", "profile_deviations=0",
             "38 reachable goal states, 296 damage cases",
-            "84 cost 0, 96 cost 1, 18 cost 2, 60 cost 3, 38 irrecoverable node-0 disruptions",
-            "max recoverable repair cost 3",
-            "all_recover_in_1 false",
+            "cost0:84, cost1:96, cost2:18, cost3:60, unrecoverable:38 all node-0 disruptions",
+            "max recoverable repair cost 3", "all_recover_in_1=false",
+            "exhaustive forward-BFS confirmation all 296 cases",
         ):
             if not _nonempty_str(principle) or needle not in principle:
                 err.append(f"{path}.family_C_adaptive_topology_n4.principle: missing {needle!r}")
@@ -5525,19 +7360,64 @@ def _check_recovery_boundary_comparison(
             c_summary, f"{path}.family_C_adaptive_topology_n4.summary", err, compact=True
         )
         _subset(
-            expected["family_C_adaptive_topology_n4"]["summary"],
+            c_exp["summary"],
             c_summary,
             f"{path}.family_C_adaptive_topology_n4.summary",
             err,
         )
+        if c_block.get("cost_histogram") != {
+            "0": 84, "1": 96, "2": 18, "3": 60, "unrecoverable": 38
+        }:
+            err.append(f"{path}.family_C_adaptive_topology_n4.cost_histogram: expected 84/96/18/60/38")
+        _check_ada_selected_recovery(
+            c_block.get("selected_witness_damage_recovery"),
+            c_exp["selected_witness_damage_recovery"],
+            f"{path}.family_C_adaptive_topology_n4.selected_witness_damage_recovery",
+            err,
+        )
+        _check_rbc_all_optimal_summary(
+            c_block.get("all_optimal_goal_endpoints_summary"),
+            c_exp["all_optimal_goal_endpoints_summary"],
+            f"{path}.family_C_adaptive_topology_n4.all_optimal_goal_endpoints_summary",
+            err,
+        )
+        _check_adaptive_verification_method(
+            c_block.get("verification_method"),
+            c_exp["verification_method"],
+            f"{path}.family_C_adaptive_topology_n4.verification_method",
+            err,
+        )
+        _check_ada_refuted(
+            c_block.get("refuted_prior_interpretations"),
+            f"{path}.family_C_adaptive_topology_n4.refuted_prior_interpretations",
+            err,
+            all_optimal=False,
+        )
+    _check_cross_verification_method(
+        actual.get("verification_method"),
+        expected["verification_method"],
+        f"{path}.verification_method",
+        err,
+    )
+    _check_ada_refuted(
+        actual.get("refuted_prior_interpretations"),
+        f"{path}.refuted_prior_interpretations",
+        err,
+        all_optimal=False,
+    )
     qual = actual.get("shared_principle_qualification")
     for needle in (
-        "One-step selected-witness recovery does NOT generalize",
-        "Family A all-reachable cases recover in <=1 event",
-        "Family B path6 has 387/560 cost1 with 53 >1",
-        "Family C has 38 reachable goal states/296 cases",
-        "38 irrecoverable node-0 disruptions",
-        "60 cost-3 cases",
+        "A vs B vs C recovery boundaries are explicitly distinct",
+        "path 25 goals/137 cases {cost0:20, cost1:117, >1:0, unrecoverable:0}",
+        "cycle 44/240", "grid2x3 54/294", "star vacuous 0 goals/0 cases",
+        "105 goals/560 cases {cost0:120, cost1:387, >1:53, max 3, unrecoverable:0}",
+        "cycle/star/grid2x3 also have >1 cases (34/114/20)",
+        "all 6 optimal endpoints (142 words) each have 3 cost-1 repairs, 3 cost-3 repairs and 1 irrecoverable node-0 disruption (deviations=0)",
+        "exhaustive 38 goals/296 cases {0:84, 1:96, 2:18, 3:60, unrecoverable:38}",
+        "A/B all-reachable recovery is reverse-BFS exact all cases plus forward-BFS on selected examples only",
+        "C is reverse-BFS exact all cases plus exhaustive forward-BFS confirmation all 296 cases (258 recoverable + 38 unrecoverable)",
+        "No exhaustive independent forward-BFS across all families is claimed",
+        "prior claim that selected adaptive recovery is one-step, and any claim that exhaustive adaptive recovery is harsher than the selected witness, are refuted",
     ):
         if not _nonempty_str(qual) or needle not in qual:
             err.append(f"{path}.shared_principle_qualification: missing {needle!r}")
@@ -5577,6 +7457,12 @@ def _check_recovery_full(
     else:
         for idx, ex in enumerate(examples):
             _check_key_set(ex, RECOVERY_EXAMPLE_KEYS, f"{path}.example_gt1_witnesses[{idx}]", err)
+    _check_ab_verification_method(
+        actual.get("verification_method"),
+        expected.get("verification_method"),
+        f"{path}.verification_method",
+        err,
+    )
 
 
 def _check_selected_witness_recovery(
@@ -5595,6 +7481,38 @@ def _check_selected_witness_recovery(
             err.append(f"{path}.qualified_note: missing not-an-all-goal-state clause")
         if note_kind == "B" and ">1-event cases" not in note:
             err.append(f"{path}.qualified_note: missing all-reachable >1-event boundary")
+    summary = actual.get("selected_witness_damage_recovery")
+    _check_key_set(
+        summary,
+        SELECTED_WITNESS_PROFILE_KEYS,
+        f"{path}.selected_witness_damage_recovery",
+        err,
+    )
+    if isinstance(summary, dict):
+        site_recovery = summary.get("site_recovery")
+        if not isinstance(site_recovery, list) or len(site_recovery) != summary.get("active_structure_sites"):
+            err.append(f"{path}.selected_witness_damage_recovery.site_recovery: length mismatch")
+        else:
+            for idx, item in enumerate(site_recovery):
+                _check_key_set(
+                    item,
+                    WITNESS_RECOVERY_ITEM_KEYS,
+                    f"{path}.selected_witness_damage_recovery.site_recovery[{idx}]",
+                    err,
+                )
+        if summary.get("all_single_site_recoverable") is not True:
+            err.append(f"{path}.selected_witness_damage_recovery: expected all sites recoverable")
+        if summary.get("max_repair_cost") != 1 or summary.get("cost1_count") != summary.get("active_structure_sites"):
+            err.append(f"{path}.selected_witness_damage_recovery: expected max cost 1 and all cost1")
+    vm = actual.get("verification_method")
+    for needle in (
+        "Selected-witness final-state active sites are each damaged and repaired "
+        "by exact forward BFS (shortest_to_goal)",
+        "separate from the all-reachable computation",
+        "reverse BFS exact all cases; forward BFS selected examples only",
+    ):
+        if not _nonempty_str(vm) or needle not in vm:
+            err.append(f"{path}.verification_method: missing {needle!r}")
 
 
 def _check_projection(actual: Any, expected: Dict[str, Any], path: str, err: List[str]) -> None:
@@ -5676,7 +7594,9 @@ def _check_shared_principles(principles: Any, path: str, err: List[str]) -> None
     if not any(
         "selected optimal-witness" in p
         and "all-reachable" in p
-        and "must NOT be generalized" in p
+        and "NOT one-step" in p
+        and "No exhaustive independent forward-BFS across all families is claimed" in p
+        and "NOT harsher than the selected witness" in p
         for p in principles
     ):
         err.append(f"{path}: missing selected-witness vs all-reachable qualification")
@@ -5699,10 +7619,20 @@ def _check_shared_principles(principles: Any, path: str, err: List[str]) -> None
     if not any(
         "38 reachable goal states, 296 damage cases" in p
         and "38 irrecoverable node-0 disruptions" in p
-        and "60 cost 3" in p
+        and "3:60" in p
         for p in principles
     ):
         err.append(f"{path}: missing adaptive recovery boundary qualification")
+    if not any(
+        "Schedule dependence boundary" in p
+        and "10 of 80" in p
+        and "26/256" in p
+        and "0/1920" in p
+        and "172/1040" in p
+        and "notes/autonomous_organization/discoveries.md:34-36" in p
+        for p in principles
+    ):
+        err.append(f"{path}: missing schedule-dependence boundary qualification")
 
 
 def _check_cross_equal_cost_control(actual: Any, path: str, err: List[str]) -> None:
@@ -5848,6 +7778,24 @@ def validate(
         "raw.ada.all_reachable_goal_damage_recovery",
         err,
     )
+    _check_ada_selected_recovery(
+        ada_raw.get("selected_witness_damage_recovery"),
+        exp["ada"]["selected_witness_damage_recovery"],
+        "raw.ada.selected_witness_damage_recovery",
+        err,
+    )
+    _check_ada_all_optimal_recovery(
+        ada_raw.get("all_optimal_goal_endpoints_recovery"),
+        exp["ada"]["all_optimal_goal_endpoints_recovery"],
+        "raw.ada.all_optimal_goal_endpoints_recovery",
+        err,
+    )
+    _check_ada_refuted(
+        ada_raw.get("refuted_prior_interpretations"),
+        "raw.ada.refuted_prior_interpretations",
+        err,
+        all_optimal=False,
+    )
     _check_potential_interaction_fields(
         ada_raw, "raw.ada", err
     )
@@ -5939,6 +7887,12 @@ def validate(
         err.append("raw.con.scale: expected dict")
     _check_counterexamples(gen_raw.get("counterexamples"), GEN_COUNTEREXAMPLES, "raw.gen.counterexamples", err)
     _check_counterexamples(con_raw.get("counterexamples"), CON_COUNTEREXAMPLES, "raw.con.counterexamples", err)
+    _check_scheduling_dependence(
+        gen_raw.get("scheduling_dependence"),
+        exp["gen"]["scheduling_dependence"],
+        "raw.gen.scheduling_dependence",
+        err,
+    )
     for label, section in (("gen", gen_raw), ("con", con_raw), ("ada", ada_raw)):
         if not _nonempty_str(section.get("rule_summary")):
             err.append(f"raw.{label}.rule_summary: expected non-empty string")
@@ -6080,6 +8034,38 @@ def validate(
             err,
             compact=True,
         )
+        _check_ada_selected_recovery(
+            fc.get("selected_witness_damage_recovery"),
+            exp["ada"]["selected_witness_damage_recovery"],
+            "raw.cross.family_C.selected_witness_damage_recovery",
+            err,
+        )
+        _check_ada_all_optimal_recovery(
+            fc.get("all_optimal_goal_endpoints_recovery"),
+            exp["ada"]["all_optimal_goal_endpoints_recovery"],
+            "raw.cross.family_C.all_optimal_goal_endpoints_recovery",
+            err,
+        )
+        _check_adaptive_verification_method(
+            fc.get("recovery_verification_method"),
+            ada_raw.get("all_reachable_goal_damage_recovery", {}).get("verification_method"),
+            "raw.cross.family_C.recovery_verification_method",
+            err,
+        )
+        _check_ada_refuted(
+            fc.get("refuted_prior_interpretations"),
+            "raw.cross.family_C.refuted_prior_interpretations",
+            err,
+            all_optimal=False,
+        )
+        if fc.get("selected_witness_damage_recovery") != ada_raw.get("selected_witness_damage_recovery"):
+            err.append("raw.cross.family_C.selected_witness_damage_recovery != raw.ada")
+        if fc.get("all_optimal_goal_endpoints_recovery") != ada_raw.get("all_optimal_goal_endpoints_recovery"):
+            err.append("raw.cross.family_C.all_optimal_goal_endpoints_recovery != raw.ada")
+        if fc.get("refuted_prior_interpretations") != ada_raw.get("refuted_prior_interpretations"):
+            err.append("raw.cross.family_C.refuted_prior_interpretations != raw.ada")
+        if fc.get("recovery_verification_method") != ada_raw.get("all_reachable_goal_damage_recovery", {}).get("verification_method"):
+            err.append("raw.cross.family_C.recovery_verification_method != raw.ada all-reachable verification_method")
         if fc.get("emergent_active_links") != ada_raw.get("emergent_active_links"):
             err.append("raw.cross.family_C.emergent_active_links != raw.ada.emergent_active_links")
         if fc.get("site_local_node_colour_encoding") != ada_raw.get("site_local_node_colour_encoding"):
@@ -6112,6 +8098,38 @@ def validate(
     )
     _check_shared_principles(cross_raw.get("shared_principles"), "raw.cross.shared_principles", err)
     _check_counterexamples(cross_raw.get("counterexamples"), CROSS_COUNTEREXAMPLES, "raw.cross.counterexamples", err)
+    _check_scheduling_dependence(
+        cross_raw.get("scheduling_dependence"),
+        exp["cross"]["scheduling_dependence"],
+        "raw.cross.scheduling_dependence",
+        err,
+    )
+    if cross_raw.get("scheduling_dependence") != gen_raw.get("scheduling_dependence"):
+        err.append("raw.cross.scheduling_dependence != raw.gen.scheduling_dependence")
+    _check_scheduling_summary(
+        cross_raw.get("scheduling_dependence_summary"),
+        exp["cross"]["scheduling_dependence_summary"],
+        "raw.cross.scheduling_dependence_summary",
+        err,
+        raw_summary=True,
+    )
+    carried = cross_raw.get("carried_question_dispositions")
+    _check_key_set(carried, CARRIED_QUESTION_KEYS, "raw.cross.carried_question_dispositions", err)
+    if isinstance(carried, dict) and isinstance(gen_raw.get("scheduling_dependence"), dict):
+        if carried.get("notes/autonomous_organization/discoveries.md:34-36") != gen_raw["scheduling_dependence"].get("carried_question_disposition"):
+            err.append("raw.cross.carried_question_dispositions value != raw.gen carried_question_disposition")
+    _check_cross_verification_method(
+        cross_raw.get("recovery_verification_method"),
+        exp["cross"]["recovery_verification_method"],
+        "raw.cross.recovery_verification_method",
+        err,
+    )
+    _check_ada_refuted(
+        cross_raw.get("refuted_prior_interpretations"),
+        "raw.cross.refuted_prior_interpretations",
+        err,
+        all_optimal=False,
+    )
     tr = cross_raw.get("tensions_resolved_scoped")
     if not isinstance(tr, dict):
         err.append("raw.cross.tensions_resolved_scoped: expected dict")
@@ -6133,6 +8151,9 @@ def validate(
         "raw.cross.recovery_boundary_comparison",
         err,
     )
+    if isinstance(cross_raw.get("recovery_boundary_comparison"), dict):
+        if cross_raw["recovery_boundary_comparison"].get("verification_method") != cross_raw.get("recovery_verification_method"):
+            err.append("raw.cross.recovery_boundary_comparison.verification_method != raw.cross.recovery_verification_method")
     raw_ada_compact = _adaptive_recovery_compact_from_raw(
         ada_raw.get("all_reachable_goal_damage_recovery")
     )
@@ -6168,6 +8189,13 @@ def validate(
                 err.append("results.summary.gen.star_witness != raw.gen.star_witness")
             if gen_summary.get("intact_no_catalyze_grid") != gen_raw.get("intact_no_catalyze_grid"):
                 err.append("results.summary.gen.grid_nocat != raw.gen.grid_nocat")
+            _check_scheduling_summary(
+                gen_summary.get("scheduling_dependence"),
+                exp["summary"]["generational_organization"]["scheduling_dependence"],
+                "results.summary.gen.scheduling_dependence",
+                err,
+                raw_summary=False,
+            )
             gs_by = gen_summary.get("by_graph")
             if isinstance(gs_by, dict):
                 for g in GRAPHS:
@@ -6207,6 +8235,61 @@ def validate(
                 err,
                 compact=True,
             )
+            _check_ada_selected_recovery(
+                ada_summary.get("selected_witness_damage_recovery"),
+                exp["summary"]["adaptive_topology_organization"][
+                    "selected_witness_damage_recovery"
+                ],
+                "results.summary.ada.selected_witness_damage_recovery",
+                err,
+            )
+            ao_summary = ada_summary.get("all_optimal_goal_endpoints_recovery")
+            _check_key_set(
+                ao_summary,
+                SUMMARY_ALL_OPTIMAL_KEYS,
+                "results.summary.ada.all_optimal_goal_endpoints_recovery",
+                err,
+            )
+            if isinstance(ao_summary, dict):
+                _subset(
+                    exp["summary"]["adaptive_topology_organization"][
+                        "all_optimal_goal_endpoints_recovery"
+                    ],
+                    ao_summary,
+                    "results.summary.ada.all_optimal_goal_endpoints_recovery",
+                    err,
+                )
+                if ao_summary.get("total_optimal_words") != 142 or ao_summary.get("total_optimal_endpoints") != 6:
+                    err.append("results.summary.ada.all_optimal: expected 6 endpoints/142 words")
+                if ao_summary.get("profile_deviations") != 0:
+                    err.append("results.summary.ada.all_optimal.profile_deviations: expected 0")
+                if ao_summary.get("selected_witness_endpoint_index") != 0:
+                    err.append("results.summary.ada.all_optimal.selected_witness_endpoint_index: expected 0")
+                if not _nonempty_str(ao_summary.get("lesson")):
+                    err.append("results.summary.ada.all_optimal.lesson: expected non-empty")
+                for idx, ep in enumerate(ao_summary.get("endpoints", [])):
+                    _check_key_set(
+                        ep,
+                        SUMMARY_ALL_OPTIMAL_ENDPOINT_KEYS,
+                        f"results.summary.ada.all_optimal.endpoints[{idx}]",
+                        err,
+                    )
+                _check_ada_refuted(
+                    ao_summary.get("refuted_prior_interpretations"),
+                    "results.summary.ada.all_optimal.refuted_prior_interpretations",
+                    err,
+                    all_optimal=True,
+                )
+            _check_ada_refuted(
+                ada_summary.get("refuted_prior_interpretations"),
+                "results.summary.ada.refuted_prior_interpretations",
+                err,
+                all_optimal=False,
+            )
+            if ada_summary.get("selected_witness_damage_recovery") != ada_raw.get("selected_witness_damage_recovery"):
+                err.append("results.summary.ada.selected_witness_damage_recovery != raw.ada")
+            if ada_summary.get("refuted_prior_interpretations") != ada_raw.get("refuted_prior_interpretations"):
+                err.append("results.summary.ada.refuted_prior_interpretations != raw.ada")
             _check_potential_interaction_fields(
                 ada_summary, "results.summary.ada", err
             )
@@ -6240,6 +8323,27 @@ def validate(
             _check_key_set(cross_summary, SUMMARY_CROSS_KEYS, "results.summary.cross", err)
             if cross_summary.get("equal_cost_control") != cross_raw.get("equal_cost_control"):
                 err.append("results.summary.cross.equal_cost_control != raw.cross.equal_cost_control")
+            _check_scheduling_summary(
+                cross_summary.get("scheduling_dependence"),
+                exp["summary"]["cross_family"]["scheduling_dependence"],
+                "results.summary.cross.scheduling_dependence",
+                err,
+                raw_summary=False,
+            )
+            if cross_summary.get("carried_question_dispositions") != cross_raw.get("carried_question_dispositions"):
+                err.append("results.summary.cross.carried_question_dispositions != raw.cross")
+            _check_cross_verification_method(
+                cross_summary.get("recovery_verification_method"),
+                exp["summary"]["cross_family"]["recovery_verification_method"],
+                "results.summary.cross.recovery_verification_method",
+                err,
+            )
+            _check_ada_refuted(
+                cross_summary.get("refuted_prior_interpretations"),
+                "results.summary.cross.refuted_prior_interpretations",
+                err,
+                all_optimal=False,
+            )
             cfc_summary = cross_summary.get("family_C_invariants")
             _check_key_set(cfc_summary, CROSS_FC_SUMMARY_KEYS, "results.summary.cross.family_C_invariants", err)
             if isinstance(cfc_summary, dict) and isinstance(fc, dict):
@@ -7086,7 +9190,7 @@ def _mutations() -> List[Tuple[str, str, Callable[[Dict[str, Any], Dict[str, Any
     add("condensation_projection", "summary nonempty extra", _set_results(["summary", "cross_family", "condensation_cost_model_boundary", "all_graphs_nonempty_profiles_extra_one_event"], False))
     add("condensation_projection", "summary extra cost", _set_results(["summary", "cross_family", "condensation_cost_model_boundary", "extra_cost_per_organized_projection"], 2))
     add("condensation_projection", "shared principles missing non-independent", _mutate_shared_principles("NOT an independent organizational mechanism", "an independent organizational mechanism"))
-    add("condensation_projection", "shared principles missing selected qualification", _mutate_shared_principles("must NOT be generalized", "may be generalized"))
+    add("condensation_projection", "shared principles missing selected qualification", _mutate_shared_principles("Selected-witness adaptive recovery is NOT one-step", "selected-witness adaptive recovery recovers in one step"))
     add("condensation_projection", "shared principles missing all-reachable", _mutate_shared_principles("all-reachable", "some"))
     add("condensation_projection", "shared principles empty", _set_path(["cross_family", "shared_principles"], []))
     add("condensation_projection", "shared principles short", _set_path(["cross_family", "shared_principles"], ["one"]))
@@ -7319,6 +9423,168 @@ def _mutations() -> List[Tuple[str, str, Callable[[Dict[str, Any], Dict[str, Any
     add("auditor_rework3", "lean record prefix four", _set_results(["summary", "lean_theorems"], list(LEAN_THEOREMS[:4])))
     add("auditor_rework3", "lean record swap order", _set_results(["summary", "lean_theorems"], [LEAN_THEOREMS[0], LEAN_THEOREMS[2], LEAN_THEOREMS[1], LEAN_THEOREMS[3], LEAN_THEOREMS[4]]))
     add("auditor_rework3", "lean record witness only", _set_results(["summary", "lean_theorems"], ["cond_run_witness", "ada_run_witness"]))
+
+    # =====================================================================
+    # Auditor-rework 4 probes: scheduling dependence, adaptive selected-
+    # witness and all-optimal-endpoint recovery, and verification-method
+    # honesty fields (reverse BFS all cases + selected forward BFS for A/B;
+    # adaptive reverse BFS + exhaustive forward BFS all 296).
+    # =====================================================================
+    gsched = ["generational_organization", "scheduling_dependence"]
+    csched = ["cross_family", "scheduling_dependence"]
+    cschedsum = ["cross_family", "scheduling_dependence_summary"]
+    add("auditor_rework4", "sched path total", _set_path(gsched + ["per_topology", "path", "total_enabled_disruption_free_words"], 79))
+    add("auditor_rework4", "sched path goals", _set_path(gsched + ["per_topology", "path", "goal_word_count"], 11))
+    add("auditor_rework4", "sched cycle total", _set_path(gsched + ["per_topology", "cycle", "total_enabled_disruption_free_words"], 255))
+    add("auditor_rework4", "sched cycle goals", _set_path(gsched + ["per_topology", "cycle", "goal_word_count"], 27))
+    add("auditor_rework4", "sched star total", _set_path(gsched + ["per_topology", "star", "total_enabled_disruption_free_words"], 1919))
+    add("auditor_rework4", "sched star goals", _set_path(gsched + ["per_topology", "star", "goal_word_count"], 1))
+    add("auditor_rework4", "sched grid total", _set_path(gsched + ["per_topology", "grid2x3", "total_enabled_disruption_free_words"], 1039))
+    add("auditor_rework4", "sched grid goals", _set_path(gsched + ["per_topology", "grid2x3", "goal_word_count"], 173))
+    add("auditor_rework4", "sched path6 total top", _set_path(gsched + ["path6_enabled_disruption_free_length5_total"], 81))
+    add("auditor_rework4", "sched path6 goals top", _set_path(gsched + ["path6_goal_words_count"], 9))
+    add("auditor_rework4", "sched auditor match false", _set_path(gsched + ["path6_auditor_counts_match"], False))
+    add("auditor_rework4", "sched dead word", _set_path(gsched + ["all_scaffold_dead_end_witness", "word"], ["nucleate_1"]))
+    add("auditor_rework4", "sched dead final state", _set_path(gsched + ["all_scaffold_dead_end_witness", "final_state"], [2, 2, 2, 2, 2, 0]))
+    add("auditor_rework4", "sched dead enabled non-disrupt", _set_path(gsched + ["all_scaffold_dead_end_witness", "enabled_non_disruption_actions"], ["grow_0"]))
+    add("auditor_rework4", "sched dead enabled all", _set_path(gsched + ["all_scaffold_dead_end_witness", "enabled_all_actions"], ["disrupt_0"]))
+    add("auditor_rework4", "sched dead count", _set_path(gsched + ["all_scaffold_dead_end_witness", "dead_end_history_count_same_length"], 4))
+    add("auditor_rework4", "sched existence existential false", _set_path(gsched + ["existence_vs_schedule_independence", "existential_local_formation"], False))
+    add("auditor_rework4", "sched existence independent true", _set_path(gsched + ["existence_vs_schedule_independence", "schedule_independent_organization"], True))
+    add("auditor_rework4", "sched carried source", _set_path(gsched + ["carried_question_disposition", "source"], "notes/autonomous_organization/discoveries.md:1-2"))
+    add("auditor_rework4", "sched carried status", _set_path(gsched + ["carried_question_disposition", "status"], "open"))
+    add("auditor_rework4", "sched carried refuted false", _set_path(gsched + ["carried_question_disposition", "schedule_independent_claim_refuted"], False))
+    add("auditor_rework4", "cross sched path total", _set_path(csched + ["per_topology", "path", "total_enabled_disruption_free_words"], 79))
+    add("auditor_rework4", "cross sched legacy differs", _set_path(csched + ["lesson"], "Schedule dependence is not a boundary."))
+    add("auditor_rework4", "cross sched summary path total", _set_path(cschedsum + ["per_topology", "path", "total_enabled_disruption_free_words"], 79))
+    add("auditor_rework4", "cross carried key missing", _del_path(["cross_family", "carried_question_dispositions", "notes/autonomous_organization/discoveries.md:34-36"]))
+    add("auditor_rework4", "cross shared principles schedule missing", _mutate_shared_principles("Schedule dependence boundary", "Schedule boundary"))
+    add("auditor_rework4", "cross shared principles count", _set_path(["cross_family", "shared_principles"], ["one"]))
+    add("auditor_rework4", "cross tension schedule key missing", _del_path(["cross_family", "tensions_resolved_scoped", "scheduling_dependence_boundary"]))
+    add("auditor_rework4", "cross counterexample schedule missing", _set_path(["cross_family", "counterexamples", 9, "name"], "wrong_schedule_counterexample"))
+    add("auditor_rework4", "gen schedule counterexample missing", _set_path(["generational_organization", "counterexamples", 7, "name"], "wrong_schedule_counterexample"))
+
+    swr = ap + ["selected_witness_damage_recovery"]
+    add("auditor_rework4", "selected active count", _set_path(swr + ["active_structure_site_count"], 6))
+    add("auditor_rework4", "selected active sites", _set_path(swr + ["active_structure_sites"], 8))
+    add("auditor_rework4", "selected cost1", _set_path(swr + ["cost1_cases"], 2))
+    add("auditor_rework4", "selected cost3", _set_path(swr + ["cost3_cases"], 4))
+    add("auditor_rework4", "selected unrec", _set_path(swr + ["unrecoverable_cases"], 2))
+    add("auditor_rework4", "selected histogram", _set_path(swr + ["cost_histogram"], {"1": 2, "3": 4, "unrecoverable": 1}))
+    add("auditor_rework4", "selected signature", _set_path(swr + ["profile_signature"], "cost1=2,cost3=3,unrecoverable=1"))
+    add("auditor_rework4", "selected node0 false", _set_path(swr + ["node_0_irrecoverable"], False))
+    add("auditor_rework4", "selected all recover true", _set_path(swr + ["all_active_structure_sites_recover"], True))
+    add("auditor_rework4", "selected max cost", _set_path(swr + ["max_repair_cost"], 2))
+    add("auditor_rework4", "selected cost1 label", _set_path(swr + ["cost1_site_labels"], ["node_1"]))
+    add("auditor_rework4", "selected cost3 label", _set_path(swr + ["cost3_site_labels"], ["edge_01"]))
+    add("auditor_rework4", "selected irrecoverable label", _set_path(swr + ["irrecoverable_site_labels"], ["node_1"]))
+    add("auditor_rework4", "selected damage cases length", _set_path(swr + ["damage_cases"], []))
+    add("auditor_rework4", "selected damage case reaches", _set_path(swr + ["damage_cases", 1, "repair_witness_reaches_goal"], False))
+    add("auditor_rework4", "selected repair cost1 witness", _set_path(swr + ["cost1_repairs", 0, "repair_witness"], []))
+    add("auditor_rework4", "selected repair cost3 witness", _set_path(swr + ["cost3_repairs", 0, "repair_witness"], []))
+    add("auditor_rework4", "selected irrecoverable reason", _set_path(swr + ["irrecoverable_cases", 0, "reason"], ""))
+    add("auditor_rework4", "selected definition", _set_path(swr + ["definition"], ""))
+    add("auditor_rework4", "selected lesson", _set_path(swr + ["lesson"], "All active sites recover in one step."))
+    add("auditor_rework4", "selected verify cases", _set_path(swr + ["verification_method", "cases_checked"], 6))
+    add("auditor_rework4", "selected verify exhaustive false", _set_path(swr + ["verification_method", "exhaustive_forward_bfs_for_selected_profile"], False))
+    add("auditor_rework4", "selected prior one-step", _set_path(swr + ["prior_interpretation_refuted", "selected_witness_adaptive_recovery_is_one_step"], True))
+    add("auditor_rework4", "selected prior harsher", _set_path(swr + ["prior_interpretation_refuted", "exhaustive_recovery_harsher_than_selected_witness"], True))
+    add("auditor_rework4", "selected witness word", _set_path(swr + ["witness_word"], []))
+    add("auditor_rework4", "selected goal state", _set_path(swr + ["goal_state"], [0] * 10))
+
+    aor = ap + ["all_optimal_goal_endpoints_recovery"]
+    add("auditor_rework4", "allopt distinct endpoints", _set_path(aor + ["distinct_optimal_endpoint_states"], 5))
+    add("auditor_rework4", "allopt total endpoints", _set_path(aor + ["total_optimal_endpoints"], 5))
+    add("auditor_rework4", "allopt total words", _set_path(aor + ["total_optimal_words"], 141))
+    add("auditor_rework4", "allopt deviations", _set_path(aor + ["profile_deviations"], 1))
+    add("auditor_rework4", "allopt zero deviations false", _set_path(aor + ["zero_profile_deviations"], False))
+    add("auditor_rework4", "allopt selected index", _set_path(aor + ["selected_witness_endpoint_index"], 1))
+    add("auditor_rework4", "allopt selected in false", _set_path(aor + ["selected_witness_endpoint_in_optimal_endpoints"], False))
+    add("auditor_rework4", "allopt all flag false", _set_path(aor + ["all_endpoints_have_3_cost1_3_cost3_1_irrecoverable"], False))
+    add("auditor_rework4", "allopt profiles same false", _set_path(aor + ["endpoint_profiles_same"], False))
+    add("auditor_rework4", "allopt distinct sigs", _set_path(aor + ["distinct_profile_signatures"], ["cost1=2,cost3=3,unrecoverable=1"]))
+    add("auditor_rework4", "allopt expected sig", _set_path(aor + ["expected_profile_signature"], "wrong"))
+    add("auditor_rework4", "allopt endpoints empty", _set_path(aor + ["endpoints"], []))
+    add("auditor_rework4", "allopt endpoint state", _set_path(aor + ["endpoints", 0, "endpoint_state"], [0] * 10))
+    add("auditor_rework4", "allopt endpoint word count", _set_path(aor + ["endpoints", 0, "optimal_word_count"], 2))
+    add("auditor_rework4", "allopt endpoint sig", _set_path(aor + ["endpoints", 0, "profile_signature"], "wrong"))
+    add("auditor_rework4", "allopt endpoint cost1", _set_path(aor + ["endpoints", 0, "cost1_cases"], 2))
+    add("auditor_rework4", "allopt endpoint cost3", _set_path(aor + ["endpoints", 0, "cost3_cases"], 4))
+    add("auditor_rework4", "allopt endpoint unrec", _set_path(aor + ["endpoints", 0, "unrecoverable_cases"], 0))
+    add("auditor_rework4", "allopt endpoint node0 false", _set_path(aor + ["endpoints", 0, "node_0_irrecoverable"], False))
+    add("auditor_rework4", "allopt endpoint examples", _set_path(aor + ["endpoints", 0, "example_optimal_words"], []))
+    add("auditor_rework4", "allopt endpoint profiles len", _set_path(aor + ["endpoints", 0, "site_profiles"], []))
+    add("auditor_rework4", "allopt endpoint profile min", _set_path(aor + ["endpoints", 0, "site_profiles", 1, "min_repair_events"], 3))
+    add("auditor_rework4", "allopt definition", _set_path(aor + ["definition"], ""))
+    add("auditor_rework4", "allopt lesson", _set_path(aor + ["lesson"], "All endpoints recover in one step."))
+    add("auditor_rework4", "allopt verify endpoints", _set_path(aor + ["verification_method", "endpoints_checked"], 5))
+    add("auditor_rework4", "allopt verify site cases", _set_path(aor + ["verification_method", "site_cases_checked"], 41))
+    add("auditor_rework4", "allopt verify exhaustive false", _set_path(aor + ["verification_method", "exhaustive_forward_bfs_for_optimal_endpoints"], False))
+    add("auditor_rework4", "allopt refuted six false", _set_path(aor + ["refuted_prior_interpretations", "all_six_optimal_endpoints_share_3_3_1_profile"], False))
+    add("auditor_rework4", "allopt refuted one-step true", _set_path(aor + ["refuted_prior_interpretations", "selected_witness_adaptive_recovery_is_one_step"], True))
+    add("auditor_rework4", "ada refuted one-step true", _set_path(ap + ["refuted_prior_interpretations", "selected_witness_adaptive_recovery_is_one_step"], True))
+
+    # Verification-method honesty fields.
+    add("auditor_rework4", "gen path verify exhaustive true", _set_path(gp + ["path", "all_reachable_goal_damage_recovery", "verification_method", "exhaustive_forward_bfs_all_cases"], True))
+    add("auditor_rework4", "gen path verify selected count", _set_path(gp + ["path", "all_reachable_goal_damage_recovery", "verification_method", "selected_example_forward_bfs_count"], 1))
+    add("auditor_rework4", "gen path verify scope overclaims", _set_path(gp + ["path", "all_reachable_goal_damage_recovery", "verification_method", "forward_bfs_scope"], "Exhaustive forward BFS for all cases."))
+    add("auditor_rework4", "gen path verify note empty", _set_path(gp + ["path", "all_reachable_goal_damage_recovery", "verification_method", "note"], ""))
+    add("auditor_rework4", "gen cycle verify exhaustive true", _set_path(gp + ["cycle", "all_reachable_goal_damage_recovery", "verification_method", "exhaustive_forward_bfs_all_cases"], True))
+    add("auditor_rework4", "con path verify exhaustive true", _set_path(cp + ["path", "all_reachable_goal_damage_recovery", "verification_method", "exhaustive_forward_bfs_all_cases"], True))
+    add("auditor_rework4", "con path verify selected count", _set_path(cp + ["path", "all_reachable_goal_damage_recovery", "verification_method", "selected_example_forward_bfs_count"], 4))
+    add("auditor_rework4", "con path verify cases empty", _set_path(cp + ["path", "all_reachable_goal_damage_recovery", "verification_method", "all_reachable_cases"], ""))
+    add("auditor_rework4", "con cycle verify scope", _set_path(cp + ["cycle", "all_reachable_goal_damage_recovery", "verification_method", "forward_bfs_scope"], "Exhaustive forward BFS all cases."))
+    add("auditor_rework4", "ada verify exhaustive false", _set_path(ar + ["verification_method", "exhaustive_forward_bfs_all_cases"], False))
+    add("auditor_rework4", "ada verify rec checked", _set_path(ar + ["verification_method", "recoverable_cases_forward_bfs_checked"], 257))
+    add("auditor_rework4", "ada verify unrec checked", _set_path(ar + ["verification_method", "unrecoverable_cases_forward_bfs_checked"], 37))
+    add("auditor_rework4", "ada verify passed false", _set_path(ar + ["verification_method", "forward_bfs_independent_check_passed"], False))
+    add("auditor_rework4", "ada verify note", _set_path(ar + ["verification_method", "note"], ""))
+    add("auditor_rework4", "cross rec verify A exhaustive true", _set_path(["cross_family", "recovery_verification_method", "family_A", "exhaustive_forward_bfs_all_cases"], True))
+    add("auditor_rework4", "cross rec verify B selected count", _set_path(["cross_family", "recovery_verification_method", "family_B", "selected_example_forward_bfs_count"], 4))
+    add("auditor_rework4", "cross rec verify C exhaustive false", _set_path(["cross_family", "recovery_verification_method", "family_C", "exhaustive_forward_bfs_all_cases"], False))
+    add("auditor_rework4", "cross rec verify statement", _set_path(["cross_family", "recovery_verification_method", "cross_family_statement"], "All families confirmed by forward BFS."))
+    add("auditor_rework4", "cross rec verify A note", _set_path(["cross_family", "recovery_verification_method", "family_A", "note"], ""))
+    add("auditor_rework4", "cross rec verify exists key", _del_path(["cross_family", "recovery_verification_method", "family_C_all_reachable"]))
+    add("auditor_rework4", "rbc verify A exhaustive true", _set_path(["cross_family", "recovery_boundary_comparison", "family_A_role_catalyzed_generations", "verification_method", "exhaustive_forward_bfs_all_cases"], True))
+    add("auditor_rework4", "rbc verify C rec checked", _set_path(["cross_family", "recovery_boundary_comparison", "family_C_adaptive_topology_n4", "verification_method", "recoverable_cases_forward_bfs_checked"], 257))
+    add("auditor_rework4", "rbc verify mismatch", _set_path(["cross_family", "recovery_boundary_comparison", "verification_method", "family_B", "selected_example_forward_bfs_count"], 4))
+    add("auditor_rework4", "cross FC verify rec checked", _set_path(["cross_family", "family_C_adaptive_topology_network", "recovery_verification_method", "recoverable_cases_forward_bfs_checked"], 257))
+    add("auditor_rework4", "cross FC selected cost1", _set_path(["cross_family", "family_C_adaptive_topology_network", "selected_witness_damage_recovery", "cost1_site_labels"], ["node_1"]))
+    add("auditor_rework4", "cross FC allopt words", _set_path(["cross_family", "family_C_adaptive_topology_network", "all_optimal_goal_endpoints_recovery", "total_optimal_words"], 141))
+    add("auditor_rework4", "cross FC refuted one-step", _set_path(["cross_family", "family_C_adaptive_topology_network", "refuted_prior_interpretations", "selected_witness_adaptive_recovery_is_one_step"], True))
+    add("auditor_rework4", "rbc C selected active count", _set_path(["cross_family", "recovery_boundary_comparison", "family_C_adaptive_topology_n4", "selected_witness_damage_recovery", "active_structure_site_count"], 6))
+    add("auditor_rework4", "rbc C allopt selected index", _set_path(["cross_family", "recovery_boundary_comparison", "family_C_adaptive_topology_n4", "all_optimal_goal_endpoints_summary", "selected_witness_endpoint_index"], 1))
+    add("auditor_rework4", "rbc A selected max", _set_path(["cross_family", "recovery_boundary_comparison", "family_A_role_catalyzed_generations", "selected_witness", "max_repair_cost"], 2))
+    add("auditor_rework4", "rbc B selected cost1", _set_path(["cross_family", "recovery_boundary_comparison", "family_B_resource_condensation", "selected_witness", "cost1_count"], 4))
+    add("auditor_rework4", "rbc A summary path total", _set_path(["cross_family", "recovery_boundary_comparison", "family_A_role_catalyzed_generations", "all_reachable_summary", "path", "total_cases"], 136))
+    add("auditor_rework4", "rbc B path cost0", _set_path(["cross_family", "recovery_boundary_comparison", "family_B_resource_condensation", "path6_cost0_cases"], 119))
+    add("auditor_rework4", "rbc C cost histogram", _set_path(["cross_family", "recovery_boundary_comparison", "family_C_adaptive_topology_n4", "cost_histogram", "3"], 59))
+
+    # Results-summary copies of the new fields.
+    sa4 = ["summary", "adaptive_topology_organization"]
+    sx4 = ["summary", "cross_family"]
+    sg4 = ["summary", "generational_organization"]
+    add("auditor_rework4", "summary ada selected cost1", _set_results(sa4 + ["selected_witness_damage_recovery", "cost1_cases"], 2))
+    add("auditor_rework4", "summary ada selected signature", _set_results(sa4 + ["selected_witness_damage_recovery", "profile_signature"], "wrong"))
+    add("auditor_rework4", "summary ada allopt words", _set_results(sa4 + ["all_optimal_goal_endpoints_recovery", "total_optimal_words"], 141))
+    add("auditor_rework4", "summary ada allopt deviations", _set_results(sa4 + ["all_optimal_goal_endpoints_recovery", "profile_deviations"], 1))
+    add("auditor_rework4", "summary ada allopt endpoint key", _set_results(sa4 + ["all_optimal_goal_endpoints_recovery", "endpoints", 0, "profile_signature"], "wrong"))
+    add("auditor_rework4", "summary ada refuted one-step", _set_results(sa4 + ["refuted_prior_interpretations", "selected_witness_adaptive_recovery_is_one_step"], True))
+    add("auditor_rework4", "summary gen sched path total", _set_results(sg4 + ["scheduling_dependence", "per_topology_counts", "path", "total_enabled_disruption_free_words"], 79))
+    add("auditor_rework4", "summary gen sched cycle goals", _set_results(sg4 + ["scheduling_dependence", "per_topology_counts", "cycle", "goal_word_count"], 27))
+    add("auditor_rework4", "summary gen sched existence", _set_results(sg4 + ["scheduling_dependence", "existence_vs_schedule_independence", "schedule_independent_organization"], True))
+    add("auditor_rework4", "summary cross sched path total", _set_results(sx4 + ["scheduling_dependence", "per_topology_counts", "path", "total_enabled_disruption_free_words"], 79))
+    add("auditor_rework4", "summary cross sched dead state", _set_results(sx4 + ["scheduling_dependence", "all_scaffold_dead_end_witness", "final_state"], [2, 2, 2, 2, 2, 0]))
+    add("auditor_rework4", "summary cross carried key", _del_results(sx4 + ["carried_question_dispositions", "notes/autonomous_organization/discoveries.md:34-36"]))
+    add("auditor_rework4", "summary cross rec verify C exhaustive", _set_results(sx4 + ["recovery_verification_method", "family_C", "exhaustive_forward_bfs_all_cases"], False))
+    add("auditor_rework4", "summary cross rec verify B count", _set_results(sx4 + ["recovery_verification_method", "family_B", "selected_example_forward_bfs_count"], 4))
+    add("auditor_rework4", "summary cross refuted one-step", _set_results(sx4 + ["refuted_prior_interpretations", "selected_witness_adaptive_recovery_is_one_step"], True))
+    add("auditor_rework4", "summary cross fc selected cost1", _set_results(sx4 + ["family_C_invariants", "selected_witness_damage_recovery", "cost1_cases"], 2))
+    add("auditor_rework4", "summary cross fc allopt words", _set_results(sx4 + ["family_C_invariants", "all_optimal_goal_endpoints_recovery", "total_optimal_words"], 141))
+    add("auditor_rework4", "summary cross fc rec verify rec checked", _set_results(sx4 + ["family_C_invariants", "recovery_verification_method", "recoverable_cases_forward_bfs_checked"], 257))
+    add("auditor_rework4", "summary cross rb C cost3", _set_results(sx4 + ["recovery_boundary", "family_C_adaptive_topology_n4", "cost3_cases"], 59))
+    add("auditor_rework4", "summary cross rb C verify", _set_results(sx4 + ["recovery_boundary", "family_C_adaptive_topology_n4", "verification_method", "exhaustive_forward_bfs_all_cases"], False))
+
     return muts
 
 
@@ -7389,11 +9655,12 @@ def main() -> int:
         "checks": [
             "raw_schema",
             "generational_independent_bfs_topology_repair",
+            "generational_schedule_dependence_recomputed",
             "generational_rule_representation_scale",
             "star_role_scaffold_adjacency_witness_recomputed",
             "grid_no_catalyze_control_recomputed",
             "equal_cost_controls_recomputed",
-            "all_reachable_recovery_boundaries_recomputed",
+            "ab_all_reachable_recovery_reverse_bfs_all_cases_selected_forward_only",
             "condensation_independent_bfs_topology_repair",
             "condensation_rule_scale",
             "condensation_organize_raw_recomputed",
@@ -7401,7 +9668,10 @@ def main() -> int:
             "adaptive_topology_bfs_controls_recomputed",
             "adaptive_rule_variants_and_scale_recomputed",
             "site_local_node_colour_encoding_recomputed",
-            "adaptive_all_reachable_goal_damage_recovery_recomputed",
+            "adaptive_all_reachable_recovery_reverse_bfs_all_cases_and_exhaustive_forward_bfs_all_296",
+            "adaptive_selected_witness_recovery_recomputed",
+            "adaptive_all_optimal_endpoint_recovery_recomputed",
+            "recovery_verification_method_fields_checked",
             "potential_interaction_structure_qualifications_checked",
             "recovery_boundary_comparison_checked",
             "adaptive_cross_family_invariants_recomputed",

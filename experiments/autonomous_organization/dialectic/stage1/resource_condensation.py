@@ -371,6 +371,7 @@ def all_reachable_goal_damage_recovery(
         "reachable_goal_states": len(goal_states),
         "full_state_space_goal_states": len(all_goal_states),
         "total_cases": total_cases,
+        "cost0_cases": total_cases - cost1_cases - gt1_cases - unrecoverable_cases,
         "cost1_cases": cost1_cases,
         "more_than_1_cases": gt1_cases,
         "unrecoverable_cases": unrecoverable_cases,
@@ -378,6 +379,29 @@ def all_reachable_goal_damage_recovery(
         "all_recover_in_1": all_recover_in_1,
         "example_gt1_witnesses": examples,
         "example_limit": example_limit,
+        "verification_method": {
+            "all_reachable_cases": (
+                "Exact multi-source reverse BFS over the full finite product state "
+                "space from all goal-predicate states; computes exact minimum "
+                "repair events for every reachable goal-state active-site damage "
+                "case."
+            ),
+            "forward_bfs_scope": (
+                "Forward BFS (shortest_to_goal) is run only on the selected "
+                "example_gt1_witnesses (d>1 selected examples, up to example_limit); "
+                "it is NOT an exhaustive all-case forward-BFS confirmation."
+            ),
+            "all_reachable_case_count": total_cases,
+            "selected_example_forward_bfs_count": len(examples),
+            "exhaustive_forward_bfs_all_cases": False,
+            "selected_witness_final_state_recovery_forward_bfs": True,
+            "note": (
+                "All-reachable counts and minimum repair distances are exact from "
+                "reverse BFS over the full product state space. Forward BFS is a "
+                "selected-example cross-check only for this family; no exhaustive "
+                "all-case forward-BFS claim is made for A/B all-reachable recovery."
+            ),
+        },
         "lesson": lesson,
     }
 

@@ -26,7 +26,7 @@ import visualize  # noqa: E402
 DATA = HERE / "data"
 VIZ = ROOT / "notes" / "autonomous_organization" / "dialectic" / "stage1" / "visualizations"
 EXPECTED_RAW_SHA256 = (
-    "ebf33f303df927116a39fe266e05e3c804d5206df4136a33c51ec6d0cf189188"
+    "274dcc821e2c36ac040138e764fd9f98f270fde3af0f4a798a7dcc05da08ef44"
 )
 GEN_RULE_SUMMARY = (
     "nucleate raw-pair-2 -> scaffold; grow scaffold neighbor -> scaffold; "
@@ -66,6 +66,11 @@ CROSS_KEYS = {
     "shared_principles",
     "counterexamples",
     "tensions_resolved_scoped",
+    "scheduling_dependence",
+    "scheduling_dependence_summary",
+    "carried_question_dispositions",
+    "recovery_verification_method",
+    "refuted_prior_interpretations",
     "scope",
 }
 GEN_COUNTEREXAMPLES = [
@@ -76,6 +81,8 @@ GEN_COUNTEREXAMPLES = [
     "L6_n8_refutes_L_plus_1",
     "L8_n9_refutes_L_plus_1_and_capacity",
     "L4_n5_refutes_n_ge_L_plus_2_capacity",
+    "schedule_dependence_path6_only_10_of_80_words_reach_goal",
+    "schedule_dead_end_all_scaffold_no_non_disruption_action",
 ]
 CON_COUNTEREXAMPLES = [
     "threshold_exceeds_local_degree",
@@ -103,6 +110,8 @@ CROSS_COUNTEREXAMPLES = [
     "separate_edge_register_sites_not_intrinsically_necessary",
     "adaptive_node_0_disruption_irrecoverable",
     "adaptive_bridge_edge_disruption_requires_three_events",
+    "schedule_dependence_path6_only_10_of_80_words_reach_goal",
+    "schedule_dead_end_all_scaffold_no_non_disruption_action",
 ]
 CROSS_FA_KEYS = {
     "rule_family",
@@ -157,6 +166,10 @@ CROSS_FC_KEYS = {
     "representation_refuted_claim",
     "site_local_node_colour_encoding",
     "all_reachable_goal_damage_recovery",
+    "selected_witness_damage_recovery",
+    "all_optimal_goal_endpoints_recovery",
+    "recovery_verification_method",
+    "refuted_prior_interpretations",
     "distinctness_evidence",
     "n",
     "site_layout",
@@ -218,6 +231,7 @@ RECOVERY_FULL_KEYS = {
     "reachable_goal_states",
     "full_state_space_goal_states",
     "total_cases",
+    "cost0_cases",
     "cost1_cases",
     "more_than_1_cases",
     "unrecoverable_cases",
@@ -225,6 +239,7 @@ RECOVERY_FULL_KEYS = {
     "all_recover_in_1",
     "example_gt1_witnesses",
     "example_limit",
+    "verification_method",
     "lesson",
 }
 RECOVERY_CROSS_KEYS = RECOVERY_FULL_KEYS - {"alphabet_size", "example_limit"}
@@ -337,12 +352,14 @@ def test_module_exactness_and_schemas():
     assert fb["all_topologies_prevented_unreachable"] is True
     assert fb["all_topologies_removed_total9"] is True
     assert fa["scale_checks"] == 24 and fb["scale_checks"] == 189
-    assert len(cross["shared_principles"]) == 11
+    assert len(cross["shared_principles"]) == 12
     assert set(cross["recovery_boundary_comparison"]) == {
         "family_A_role_catalyzed_generations",
         "family_B_resource_condensation",
         "family_C_adaptive_topology_n4",
         "shared_principle_qualification",
+        "verification_method",
+        "refuted_prior_interpretations",
     }
     assert any(
         "potential_interaction_structure=all_pairs_complete_supplied" in p
@@ -440,7 +457,7 @@ def test_direct_cross_family_and_corrected_scale_values():
     assert rbc["family_C_adaptive_topology_n4"]["summary"]["unrecoverable_cases"] == 38
     assert rbc["family_C_adaptive_topology_n4"]["summary"]["cost3_cases"] == 60
     assert rbc["shared_principle_qualification"].strip()
-    assert len(cross["shared_principles"]) == 11
+    assert len(cross["shared_principles"]) == 12
     assert any(
         "38 reachable goal states, 296 damage cases" in p
         and "38 irrecoverable node-0 disruptions" in p
@@ -467,6 +484,7 @@ def test_direct_cross_family_and_corrected_scale_values():
         "intact_prevented_removed",
         "physical_lifts",
         "rules_topology_representation_scale",
+        "scheduling_dependence_boundary",
         "universal_necessity",
     ]
 
@@ -545,7 +563,9 @@ def test_adaptive_topology_organization_and_connectivity_boundary():
         "causal_accessibility", "rule_variants", "scale", "counterexamples",
         "potential_interaction_structure", "potential_interaction_structure_lesson",
         "emergent_active_links", "site_local_node_colour_encoding",
-        "all_reachable_goal_damage_recovery", "scope",
+        "all_reachable_goal_damage_recovery", "selected_witness_damage_recovery",
+        "all_optimal_goal_endpoints_recovery", "refuted_prior_interpretations",
+        "scope",
     }
     assert ada["n"] == 4
     assert ada["site_layout"] == {
@@ -856,22 +876,24 @@ def test_recovery_boundary_and_cost_model_classification():
     assert "Selected-witness recovery in 1 event does NOT generalize" in path_rec["lesson"]
 
     # Selected-witness qualification vs all-reachable boundary.
-    assert fa["selected_witness_final_state_recovery"] == {
-        "qualified_note": (
-            "This refers ONLY to the selected optimal-witness final goal state; "
-            "it is not an all-goal-state claim."
-        ),
-        "witness_all_single_site_recoverable": True,
-        "witness_max_repair_cost": 1,
-    }
-    assert fb["selected_witness_final_state_recovery"] == {
-        "qualified_note": (
-            "This refers ONLY to the selected optimal-witness final goal state; "
-            "all-reachable goal damage recovery has >1-event cases."
-        ),
-        "witness_all_single_site_recoverable": True,
-        "witness_max_repair_cost": 1,
-    }
+    fa_sw = fa["selected_witness_final_state_recovery"]
+    assert set(fa_sw) == verifier.SELECTED_WITNESS_KEYS
+    assert fa_sw["qualified_note"] == (
+        "This refers ONLY to the selected optimal-witness final goal state; "
+        "it is not an all-goal-state claim."
+    )
+    assert fa_sw["witness_all_single_site_recoverable"] is True
+    assert fa_sw["witness_max_repair_cost"] == 1
+    assert fa_sw["selected_witness_damage_recovery"]["active_structure_sites"] == 5
+    assert fa_sw["selected_witness_damage_recovery"]["cost1_count"] == 5
+    assert "exact forward BFS (shortest_to_goal)" in fa_sw["verification_method"]
+    fb_sw = fb["selected_witness_final_state_recovery"]
+    assert set(fb_sw) == verifier.SELECTED_WITNESS_KEYS
+    assert fb_sw["qualified_note"] == (
+        "This refers ONLY to the selected optimal-witness final goal state; "
+        "all-reachable goal damage recovery has >1-event cases."
+    )
+    assert fb_sw["witness_all_single_site_recoverable"] is True
     assert set(fa["all_reachable_goal_damage_recovery_by_graph"]["path"]) == RECOVERY_CROSS_KEYS
     assert fa["all_reachable_goal_damage_recovery_by_graph"]["path"]["total_cases"] == 137
     assert fb["all_reachable_goal_damage_recovery_by_graph"]["path"]["total_cases"] == 560
@@ -909,7 +931,7 @@ def test_recovery_boundary_and_cost_model_classification():
         assert row["organization_profile_rows"][0]["extra_events"] == 0
         assert all(r["extra_events"] == 1 for r in row["organization_profile_rows"][1:])
     sp = cross["shared_principles"]
-    assert len(sp) == 11
+    assert len(sp) == 12
     assert any(
         "cost_model_boundary_delayed_projection" in p
         and "NOT an independent organizational mechanism" in p
@@ -918,7 +940,8 @@ def test_recovery_boundary_and_cost_model_classification():
     assert any(
         "selected optimal-witness" in p
         and "all-reachable" in p
-        and "must NOT be generalized" in p
+        and "NOT one-step" in p
+        and "No exhaustive independent forward-BFS across all families is claimed" in p
         for p in sp
     )
     assert any(
@@ -937,7 +960,7 @@ def test_recovery_boundary_and_cost_model_classification():
     assert any(
         "38 reachable goal states, 296 damage cases" in p
         and "38 irrecoverable node-0 disruptions" in p
-        and "60 cost 3" in p
+        and "3:60" in p
         for p in sp
     )
 
@@ -959,7 +982,7 @@ def test_recovery_boundary_and_cost_model_classification():
     assert rbc["family_C_adaptive_topology_n4"]["summary"]["cost_histogram"] == {
         "0": 84, "1": 96, "2": 18, "3": 60, "unrecoverable": 38
     }
-    assert "38 irrecoverable node-0 disruptions" in rbc[
+    assert "38 goals/296 cases {0:84, 1:96, 2:18, 3:60, unrecoverable:38}" in rbc[
         "shared_principle_qualification"
     ]
 
@@ -990,8 +1013,8 @@ def test_verifier_and_tamper_contract():
     results = _results()
     assert verifier.validate(raw, results, DATA) == []
     probes, categories, failures = verifier.tamper_test(raw, results, DATA)
-    assert probes == 940
-    assert len(categories) == 14
+    assert probes == 1080
+    assert len(categories) == 15
     assert probes >= verifier.MIN_TAMPER_PROBES
     assert len(categories) >= verifier.MIN_TAMPER_CATEGORIES
     assert failures == []
@@ -1010,6 +1033,7 @@ def test_verifier_and_tamper_contract():
         "lean_theorems",
         "auditor_rework2",
         "auditor_rework3",
+        "auditor_rework4",
     } <= set(categories)
 
     # verifier.py must be stdlib-only and import no project modules.
@@ -1105,7 +1129,7 @@ def test_verifier_and_tamper_contract():
 
     raw_copy = json.loads(json.dumps(raw))
     raw_copy["cross_family"]["shared_principles"] = [
-        p.replace("must NOT be generalized", "may be generalized")
+        p.replace("Selected-witness adaptive recovery is NOT one-step", "selected-witness adaptive recovery recovers in one step")
         for p in raw_copy["cross_family"]["shared_principles"]
     ]
     assert verifier.validate(raw_copy, results, DATA, hash_check=False) != []
@@ -1701,6 +1725,8 @@ def test_auditor_rework3_representation_recovery_and_lean_contract():
         "family_B_resource_condensation",
         "family_C_adaptive_topology_n4",
         "shared_principle_qualification",
+        "verification_method",
+        "refuted_prior_interpretations",
     }
     ra = rbc["family_A_role_catalyzed_generations"]
     assert ra["all_recover_in_1"] is True
@@ -1719,11 +1745,13 @@ def test_auditor_rework3_representation_recovery_and_lean_contract():
     rc = rbc["family_C_adaptive_topology_n4"]["summary"]
     assert rc == fc["all_reachable_goal_damage_recovery"]
     assert rc["total_cases"] == 296 and rc["unrecoverable_cases"] == 38
-    assert "38 irrecoverable node-0 disruptions" in rbc[
+    assert "38 goals/296 cases {0:84, 1:96, 2:18, 3:60, unrecoverable:38}" in rbc[
         "shared_principle_qualification"
     ]
-    assert "60 cost-3 cases" in rbc["shared_principle_qualification"]
-    assert "One-step selected-witness recovery does NOT generalize" in rbc[
+    assert "No exhaustive independent forward-BFS across all families is claimed" in rbc[
+        "shared_principle_qualification"
+    ]
+    assert "prior claim that selected adaptive recovery is one-step" in rbc[
         "shared_principle_qualification"
     ]
 
@@ -1789,6 +1817,244 @@ def test_auditor_rework3_representation_recovery_and_lean_contract():
     assert verifier.validate(raw, results, DATA, hash_check=True) == []
 
 
+def test_auditor_rework4_scheduling_and_adaptive_witness_recovery():
+    raw = _raw()
+    results = _results()
+    ada = raw["adaptive_topology_organization"]
+    cross = raw["cross_family"]
+    gen = raw["generational_organization"]
+
+    # Independent-builder copies equal stored raw.
+    assert ada == adaptive_topology_organization.build_study()
+    assert gen == generational_organization.build_study()
+    assert cross == cross_family.build_study()
+
+    # Adaptive selected optimal-witness damage recovery: 7 active sites,
+    # cost1=3, cost3=3, unrecoverable=1 (node 0), explicit repairs.
+    sw = ada["selected_witness_damage_recovery"]
+    assert set(sw) == verifier.ADAPTIVE_SELECTED_RECOVERY_KEYS
+    assert sw["active_structure_site_count"] == 7
+    assert sw["active_structure_sites"] == 7
+    assert sw["node_sites"] == [0, 1, 2, 3]
+    assert sw["edge_labels"] == ["01", "12", "23"]
+    assert sw["edge_site_indices"] == [4, 7, 9]
+    assert sw["cost0_cases"] == 0 and sw["cost1_cases"] == 3
+    assert sw["cost2_cases"] == 0 and sw["cost3_cases"] == 3
+    assert sw["unrecoverable_cases"] == 1
+    assert sw["cost_histogram"] == {"1": 3, "3": 3, "unrecoverable": 1}
+    assert sw["profile_signature"] == "cost1=3,cost3=3,unrecoverable=1"
+    assert sw["node_0_irrecoverable"] is True
+    assert sw["explicit_node_0_irrecoverable"] is True
+    assert sw["irrecoverable_site_labels"] == ["node_0"]
+    assert sw["irrecoverable_damage_events"] == ["disrupt_node_0"]
+    assert sw["all_active_structure_sites_recover"] is False
+    assert sw["all_active_structure_sites_recover_in_1"] is False
+    assert sw["max_repair_cost"] == 3
+    assert [r["site_label"] for r in sw["cost1_repairs"]] == [
+        "node_1", "node_2", "node_3"
+    ]
+    assert [r["repair_witness"] for r in sw["cost1_repairs"]] == [
+        ["activate_01"], ["activate_12"], ["activate_23"]
+    ]
+    assert [r["site_label"] for r in sw["cost3_repairs"]] == [
+        "edge_01", "edge_12", "edge_23"
+    ]
+    assert [r["repair_witness"] for r in sw["cost3_repairs"]] == [
+        ["disrupt_node_1", "bond_01", "activate_01"],
+        ["disrupt_node_2", "bond_02", "activate_02"],
+        ["disrupt_node_3", "bond_03", "activate_03"],
+    ]
+    assert sw["prior_interpretation_refuted"][
+        "selected_witness_adaptive_recovery_is_one_step"
+    ] is False
+    assert sw["prior_interpretation_refuted"][
+        "exhaustive_recovery_harsher_than_selected_witness"
+    ] is False
+    world = adaptive_topology_organization.build_world(4)
+    for case in sw["damage_cases"]:
+        state = tuple(case["damaged_state"])
+        if case["recoverable"]:
+            for act in case["repair_witness"]:
+                state = adaptive_topology_organization.apply_event(world, state, act)
+                assert state is not None
+            assert adaptive_topology_organization.goal(state, 4) is True
+    assert sw["verification_method"]["cases_checked"] == 7
+    assert sw["verification_method"][
+        "exhaustive_forward_bfs_for_selected_profile"
+    ] is True
+
+    # Adaptive all-optimal-endpoint recovery: 6 states, 142 words, 3/3/1 each,
+    # 0 deviations, selected endpoint index 0.
+    ao = ada["all_optimal_goal_endpoints_recovery"]
+    assert set(ao) == verifier.ADAPTIVE_ALL_OPTIMAL_KEYS
+    assert ao["optimal_word_length"] == 6
+    assert ao["total_optimal_endpoints"] == 6
+    assert ao["distinct_optimal_endpoint_states"] == 6
+    assert len(ao["endpoints"]) == 6
+    assert ao["total_optimal_words"] == 142
+    assert sum(ep["optimal_word_count"] for ep in ao["endpoints"]) == 142
+    assert ao["endpoint_profiles_same"] is True
+    assert ao["zero_profile_deviations"] is True
+    assert ao["profile_deviations"] == 0
+    assert ao["distinct_profile_signatures"] == ["cost1=3,cost3=3,unrecoverable=1"]
+    assert ao["profile_histogram"] == {"cost1=3,cost3=3,unrecoverable=1": 6}
+    assert ao["all_endpoints_have_3_cost1_3_cost3_1_irrecoverable"] is True
+    assert ao["selected_witness_endpoint_in_optimal_endpoints"] is True
+    assert ao["selected_witness_endpoint_index"] == 0
+    for idx, ep in enumerate(ao["endpoints"]):
+        assert set(ep) == verifier.ADAPTIVE_ALL_OPTIMAL_ENDPOINT_KEYS
+        assert ep["endpoint_index"] == idx
+        assert ep["active_structure_site_count"] == 7
+        assert ep["profile_signature"] == "cost1=3,cost3=3,unrecoverable=1"
+        assert (ep["cost1_cases"], ep["cost3_cases"], ep["unrecoverable_cases"]) == (3, 3, 1)
+        assert ep["node_0_irrecoverable"] is True
+        assert len(ep["site_profiles"]) == 7
+    assert ao["verification_method"]["endpoints_checked"] == 6
+    assert ao["verification_method"]["site_cases_checked"] == 42
+    assert ao["verification_method"][
+        "exhaustive_forward_bfs_for_optimal_endpoints"
+    ] is True
+
+    # Exhaustive adaptive all-reachable recovery histogram unchanged (296 cases).
+    rec = ada["all_reachable_goal_damage_recovery"]
+    assert rec["total_cases"] == 296
+    assert rec["cost_histogram"] == {
+        "0": 84, "1": 96, "2": 18, "3": 60, "unrecoverable": 38
+    }
+    assert rec["verification_method"]["exhaustive_forward_bfs_all_cases"] is True
+    assert rec["verification_method"]["recoverable_cases_forward_bfs_checked"] == 258
+    assert rec["verification_method"]["unrecoverable_cases_forward_bfs_checked"] == 38
+
+    # Generational scheduling dependence: path 10/80, cycle 26/256,
+    # star 0/1920, grid2x3 172/1040; 5 same-length all-scaffold dead ends.
+    sched = gen["scheduling_dependence"]
+    assert set(sched) == verifier.SCHEDULING_KEYS
+    per = sched["per_topology"]
+    assert per["path"]["total_enabled_disruption_free_words"] == 80
+    assert per["path"]["goal_word_count"] == 10
+    assert per["path"]["total_enabled_disruption_free_words"] - per["path"]["goal_word_count"] == 70
+    assert per["cycle"]["total_enabled_disruption_free_words"] == 256
+    assert per["cycle"]["goal_word_count"] == 26
+    assert per["star"]["total_enabled_disruption_free_words"] == 1920
+    assert per["star"]["goal_word_count"] == 0
+    assert per["grid2x3"]["total_enabled_disruption_free_words"] == 1040
+    assert per["grid2x3"]["goal_word_count"] == 172
+    assert sched["path6_enabled_disruption_free_length5_total"] == 80
+    assert sched["path6_goal_words_count"] == 10
+    assert sched["path6_auditor_counts_match"] is True
+    assert len(sched["path6_goal_words_all"]) == 10
+    assert len(sched["path6_goal_endpoints_all"]) == 4
+    dead = sched["all_scaffold_dead_end_witness"]
+    assert dead["word"] == [
+        "nucleate_1", "grow_0", "grow_2", "grow_3", "grow_4", "grow_5"
+    ]
+    assert dead["final_state"] == [2, 2, 2, 2, 2, 2]
+    assert dead["final_all_scaffolds"] is True
+    assert dead["enabled_non_disruption_actions"] == []
+    assert dead["enabled_all_actions"] == [f"disrupt_{i}" for i in range(6)]
+    assert dead["dead_end_history_count_same_length"] == 5
+    assert len(dead["dead_end_words_same_length"]) == 5
+    assert dead["no_further_non_disruption_action_enabled"] is True
+    assert len(sched["schedule_dependence_examples"]) == 2
+    ex0, ex1 = sched["schedule_dependence_examples"]
+    assert ex0["kind"] == "same_budget_goal_vs_failing_word"
+    assert ex0["goal_reached"] is True and ex0["failing_goal_reached"] is False
+    assert ex0["failing_final_state"] == [2, 2, 2, 2, 2, 0]
+    assert ex1["kind"] == "legal_growth_history_dead_end"
+    assert ex1["enabled_non_disruption_actions"] == []
+    assert ex1["final_state"] == [2, 2, 2, 2, 2, 2]
+    assert sched["existence_vs_schedule_independence"] == {
+        "existential_local_formation": True,
+        "schedule_independent_organization": False,
+        "schedule_independence_claim_refuted": True,
+        "statement": sched["existence_vs_schedule_independence"]["statement"],
+    }
+    assert sched["carried_question_disposition"]["source"] == (
+        "notes/autonomous_organization/discoveries.md:34-36"
+    )
+    assert sched["carried_question_disposition"]["status"] == (
+        "dispositioned_boundary_schedule_dependence"
+    )
+
+    # Cross-family scheduling fields, carried-question disposition, counts.
+    assert cross["scheduling_dependence"] == sched
+    assert cross["scheduling_dependence_summary"]["per_topology"]["path"][
+        "total_enabled_disruption_free_words"
+    ] == 80
+    assert list(cross["carried_question_dispositions"]) == [
+        "notes/autonomous_organization/discoveries.md:34-36"
+    ]
+    assert cross["carried_question_dispositions"][
+        "notes/autonomous_organization/discoveries.md:34-36"
+    ] == sched["carried_question_disposition"]
+    assert cross["scheduling_dependence"]["existence_vs_schedule_independence"][
+        "existential_local_formation"
+    ] is True
+    assert cross["scheduling_dependence"]["existence_vs_schedule_independence"][
+        "schedule_independent_organization"
+    ] is False
+    assert len(cross["shared_principles"]) == 12
+    assert len(cross["counterexamples"]) == 11
+    assert sorted(cross["tensions_resolved_scoped"]) == [
+        "autonomous_vs_supplied",
+        "cumulative_not_isolated",
+        "intact_prevented_removed",
+        "physical_lifts",
+        "rules_topology_representation_scale",
+        "scheduling_dependence_boundary",
+        "universal_necessity",
+    ]
+
+    # Verification-method honesty: A/B reverse-BFS all cases + selected forward
+    # BFS only (exhaustive_forward_bfs_all_cases=false); C reverse-BFS all cases
+    # + exhaustive forward BFS all 296; cross-family recovery method matches.
+    for fam_key in ("generational_organization", "resource_condensation"):
+        for graph in ("path", "cycle", "star", "grid2x3"):
+            vm = raw[fam_key]["by_graph"][graph]["all_reachable_goal_damage_recovery"][
+                "verification_method"
+            ]
+            assert set(vm) == verifier.AB_VERIFICATION_METHOD_KEYS
+            assert vm["exhaustive_forward_bfs_all_cases"] is False
+            assert vm["selected_witness_final_state_recovery_forward_bfs"] is True
+            assert vm["all_reachable_case_count"] == raw[fam_key]["by_graph"][graph][
+                "all_reachable_goal_damage_recovery"
+            ]["total_cases"]
+            assert vm["selected_example_forward_bfs_count"] == len(
+                raw[fam_key]["by_graph"][graph][
+                    "all_reachable_goal_damage_recovery"
+                ]["example_gt1_witnesses"]
+            )
+    assert rec["verification_method"] == cross["recovery_verification_method"][
+        "family_C"
+    ]
+    assert cross["recovery_verification_method"] == cross[
+        "recovery_boundary_comparison"
+    ]["verification_method"]
+    rvm = cross["recovery_verification_method"]
+    assert rvm["family_A"]["exhaustive_forward_bfs_all_cases"] is False
+    assert rvm["family_B"]["exhaustive_forward_bfs_all_cases"] is False
+    assert rvm["family_C"]["exhaustive_forward_bfs_all_cases"] is True
+    assert "No exhaustive independent forward-BFS across all families is claimed" in rvm[
+        "cross_family_statement"
+    ]
+    assert "No exhaustive independent forward-BFS across all A/B cases is claimed" in rvm[
+        "family_A_and_B_all_reachable"
+    ]
+    assert "exhaustive forward-BFS confirmation all 296 cases" in rvm[
+        "family_C_all_reachable"
+    ]
+
+    # Verifier/tamper and checker floor updates.
+    assert verifier.MIN_TAMPER_PROBES == 1080
+    assert verifier.MIN_TAMPER_CATEGORIES == 15
+    assert check_stage1.MIN_TAMPER_PROBES == 1080
+    assert check_stage1.MIN_TAMPER_CATEGORIES == 15
+    assert "No exhaustive independent forward-BFS across all families is claimed" in (
+        HERE / "verifier.py"
+    ).read_text()
+    assert verifier.validate(raw, results, DATA, hash_check=True) == []
+
+
 def test_checker_preservation_allowlist_and_cwd_independence():
     disc = check_stage1.DISCOVERY_REL
     assert disc == (
@@ -1850,8 +2116,8 @@ def test_checker_preservation_allowlist_and_cwd_independence():
         "condensation_priming_lower_bound",
         "adaptive_topology_spanning_lower_bound",
     }
-    assert check_stage1.MIN_TAMPER_PROBES == 940
-    assert check_stage1.MIN_TAMPER_CATEGORIES == 14
+    assert check_stage1.MIN_TAMPER_PROBES == 1080
+    assert check_stage1.MIN_TAMPER_CATEGORIES == 15
     facts = verifier.lean_source_facts()
     assert facts["declared"] == list(check_stage1.LEAN_THEOREMS)
     assert facts["declared_order"] == list(check_stage1.LEAN_THEOREMS)

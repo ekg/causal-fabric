@@ -206,8 +206,8 @@ LEAN_THEOREM_FORBIDDEN_TOKENS = {
     ),
 }
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-MIN_TAMPER_PROBES = 940
-MIN_TAMPER_CATEGORIES = 14
+MIN_TAMPER_PROBES = 1080
+MIN_TAMPER_CATEGORIES = 15
 RAW_SCHEMA = "autonomous_dialectic_stage1_v1"
 RESULTS_SCHEMA = "autonomous_dialectic_stage1_results_v1"
 

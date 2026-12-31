@@ -110,12 +110,20 @@ def _recovery_compact(recovery: Dict[str, Any]) -> Dict[str, Any]:
         "full_state_space_goal_states": recovery["full_state_space_goal_states"],
         "active_structure_values": recovery["active_structure_values"],
         "total_cases": recovery["total_cases"],
+        "cost0_cases": recovery.get(
+            "cost0_cases",
+            recovery["total_cases"]
+            - recovery["cost1_cases"]
+            - recovery["more_than_1_cases"]
+            - recovery["unrecoverable_cases"],
+        ),
         "cost1_cases": recovery["cost1_cases"],
         "more_than_1_cases": recovery["more_than_1_cases"],
         "unrecoverable_cases": recovery["unrecoverable_cases"],
         "max_repair_cost": recovery["max_repair_cost"],
         "all_recover_in_1": recovery["all_recover_in_1"],
         "example_gt1_witnesses": recovery["example_gt1_witnesses"],
+        "verification_method": recovery.get("verification_method"),
         "lesson": recovery["lesson"],
     }
 
@@ -150,9 +158,64 @@ def _adaptive_recovery_compact(recovery: Dict[str, Any]) -> Dict[str, Any]:
             "node0_irrecoverability_exhaustive_check_passed"
         ],
         "forward_bfs_independent_check": recovery["forward_bfs_independent_check"],
+        "verification_method": recovery.get("verification_method"),
         "example_gt1_witnesses": recovery["example_gt1_witnesses"],
         "irrecoverable_examples": recovery["irrecoverable_examples"][:1],
         "lesson": recovery["lesson"],
+    }
+
+
+def _scheduling_dependence_summary(sched: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "study": sched["study"],
+        "definition": sched["definition"],
+        "path6_initial_state": sched["path6_initial_state"],
+        "path6_enabled_disruption_free_length5_total": sched[
+            "path6_enabled_disruption_free_length5_total"
+        ],
+        "path6_goal_words_count": sched["path6_goal_words_count"],
+        "path6_auditor_counts_match": sched["path6_auditor_counts_match"],
+        "path6_goal_words_all": sched["path6_goal_words_all"],
+        "path6_goal_endpoints_all": sched["path6_goal_endpoints_all"],
+        "per_topology": {
+            graph: {
+                "graph": row["graph"],
+                "initial_state": row["initial_state"],
+                "total_enabled_disruption_free_words": row[
+                    "total_enabled_disruption_free_words"
+                ],
+                "goal_word_count": row["goal_word_count"],
+                "distinct_goal_endpoint_count": row["distinct_goal_endpoint_count"],
+                "goal_word_fraction": row["goal_word_fraction"],
+                "distinct_goal_endpoints": row["distinct_goal_endpoints"],
+                "goal_word_examples": row["goal_word_examples"],
+                "failing_word_example": row["failing_word_example"],
+            }
+            for graph, row in sched["per_topology"].items()
+        },
+        "schedule_dependence_examples": sched["schedule_dependence_examples"],
+        "all_scaffold_dead_end_witness": sched["all_scaffold_dead_end_witness"],
+        "existence_vs_schedule_independence": sched[
+            "existence_vs_schedule_independence"
+        ],
+        "carried_question_disposition": sched["carried_question_disposition"],
+        "lesson": sched["lesson"],
+    }
+
+
+def _selected_witness_profile_summary(recovery_list: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    sites = [item["site"] for item in recovery_list]
+    costs = [item["min_repair_events"] for item in recovery_list]
+    return {
+        "active_structure_sites": len(recovery_list),
+        "active_structure_site_indices": sites,
+        "all_single_site_recoverable": bool(recovery_list)
+        and all(item["recoverable"] for item in recovery_list),
+        "max_repair_cost": max(
+            (c for c in costs if c is not None), default=None
+        ),
+        "cost1_count": sum(1 for c in costs if c == 1),
+        "site_recovery": list(recovery_list),
     }
 
 
@@ -385,8 +448,15 @@ def build_study() -> Dict[str, Any]:
     }
     a_recovery = a["all_reachable_goal_damage_recovery"]
     a_recovery_compact = _adaptive_recovery_compact(a_recovery)
+    a_selected = a["selected_witness_damage_recovery"]
+    a_all_optimal = a["all_optimal_goal_endpoints_recovery"]
     encoding = a["site_local_node_colour_encoding"]
     projection_evidence = _condensation_projection_evidence()
+    scheduling = g["scheduling_dependence"]
+    scheduling_summary = _scheduling_dependence_summary(scheduling)
+    g_path_verif = gpath["all_reachable_goal_damage_recovery"].get("verification_method")
+    c_path_verif = cpath["all_reachable_goal_damage_recovery"].get("verification_method")
+    a_verif = a_recovery.get("verification_method")
 
     return {
         "study": "cross_family_synthesis_autonomous_cumulative_organization",
@@ -410,6 +480,15 @@ def build_study() -> Dict[str, Any]:
                     "witness_all_single_site_recoverable"
                 ],
                 "witness_max_repair_cost": gpath["witness_max_repair_cost"],
+                "selected_witness_damage_recovery": _selected_witness_profile_summary(
+                    gpath["witness_final_state_recovery"]
+                ),
+                "verification_method": (
+                    "Selected-witness final-state active sites are each damaged and "
+                    "repaired by exact forward BFS (shortest_to_goal). This is "
+                    "separate from the all-reachable computation (reverse BFS exact "
+                    "all cases; forward BFS selected examples only)."
+                ),
                 "qualified_note": (
                     "This refers ONLY to the selected optimal-witness final goal "
                     "state; it is not an all-goal-state claim."
@@ -444,6 +523,15 @@ def build_study() -> Dict[str, Any]:
                     "witness_all_single_site_recoverable"
                 ],
                 "witness_max_repair_cost": cpath["witness_max_repair_cost"],
+                "selected_witness_damage_recovery": _selected_witness_profile_summary(
+                    cpath["witness_final_state_recovery"]
+                ),
+                "verification_method": (
+                    "Selected-witness final-state active sites are each damaged and "
+                    "repaired by exact forward BFS (shortest_to_goal). This is "
+                    "separate from the all-reachable computation (reverse BFS exact "
+                    "all cases; forward BFS selected examples only)."
+                ),
                 "qualified_note": (
                     "This refers ONLY to the selected optimal-witness final goal "
                     "state; all-reachable goal damage recovery has >1-event cases."
@@ -558,45 +646,243 @@ def build_study() -> Dict[str, Any]:
             "exact_n4_bfs_matches": a["scale"]["exact_n4_bfs_check"]["matches"],
             "state_space_size_n4": a["site_layout"]["state_space_size"],
             "all_reachable_goal_damage_recovery": a_recovery_compact,
+            "selected_witness_damage_recovery": a_selected,
+            "all_optimal_goal_endpoints_recovery": a_all_optimal,
+            "recovery_verification_method": a_verif,
+            "refuted_prior_interpretations": a["refuted_prior_interpretations"],
         },
         "recovery_boundary_comparison": {
             "family_A_role_catalyzed_generations": {
                 "principle": (
-                    "All reachable goal-state damage cases recover within <=1 event "
-                    "on path/cycle/grid2x3 (max repair cost 1, 0 >1, 0 unrecoverable); "
-                    "star family A alternating goal is vacuous (0 cases)."
+                    "Selected optimal-witness final state (5 active structure sites) "
+                    "recovers every active site in 1 event (forward BFS). All "
+                    "reachable goal-state damage cases recover within <=1 event on "
+                    "path/cycle/grid2x3: path 25 goals/137 cases {cost0:20, cost1:117, "
+                    ">1:0, unrecoverable:0}; cycle 44 goals/240 cases; grid2x3 54 "
+                    "goals/294 cases; max repair cost 1; 0 unrecoverable; star family "
+                    "A alternating goal is vacuous (0 goals/0 cases). Verification: "
+                    "reverse BFS exact all cases; forward BFS only on selected "
+                    "examples (A has 0 >1 examples) plus selected-witness active "
+                    "sites; no exhaustive all-case forward-BFS claim for A."
                 ),
                 "by_graph": g_recovery,
                 "all_recover_in_1": True,
+                "selected_witness": _selected_witness_profile_summary(
+                    gpath["witness_final_state_recovery"]
+                ),
+                "all_reachable_summary": {
+                    graph: {
+                        "reachable_goal_states": g_recovery[graph]["reachable_goal_states"],
+                        "total_cases": g_recovery[graph]["total_cases"],
+                        "cost0_cases": g_recovery[graph]["cost0_cases"],
+                        "cost1_cases": g_recovery[graph]["cost1_cases"],
+                        "more_than_1_cases": g_recovery[graph]["more_than_1_cases"],
+                        "unrecoverable_cases": g_recovery[graph]["unrecoverable_cases"],
+                        "max_repair_cost": g_recovery[graph]["max_repair_cost"],
+                        "all_recover_in_1": g_recovery[graph]["all_recover_in_1"],
+                    }
+                    for graph in GRAPHS
+                },
+                "verification_method": g_path_verif,
             },
             "family_B_resource_condensation": {
                 "principle": (
-                    "Path6: 560 cases across 105 reachable goal states: 387 cost 1, "
-                    "53 >1 (max 3), 120 cost 0, 0 unrecoverable; all four graphs have "
-                    ">1-event cases with max repair cost 3."
+                    "Selected optimal-witness final state (5 active structure sites) "
+                    "recovers every active site in 1 event (forward BFS, max repair "
+                    "cost 1). All-reachable path6: 105 reachable goal states, 560 "
+                    "cases {cost0:120, cost1:387, >1:53, max repair cost 3, "
+                    "unrecoverable:0}; cycle 610 cases/34 >1, star 610/114, grid2x3 "
+                    "660/20; all four graphs have >1-event cases with max repair cost "
+                    "3. Verification: reverse BFS exact all cases; forward BFS only on "
+                    "selected example_gt1_witnesses (up to example_limit=5 selected >1 "
+                    "examples) plus selected-witness active sites; no exhaustive "
+                    "all-case forward-BFS claim for B."
                 ),
                 "by_graph": c_recovery,
+                "path6_cost0_cases": c_recovery["path"]["cost0_cases"],
                 "path6_cost1_cases": c_recovery["path"]["cost1_cases"],
                 "path6_total_cases": c_recovery["path"]["total_cases"],
                 "path6_more_than_1_cases": c_recovery["path"]["more_than_1_cases"],
+                "path6_unrecoverable_cases": c_recovery["path"]["unrecoverable_cases"],
+                "path6_reachable_goal_states": c_recovery["path"]["reachable_goal_states"],
                 "path6_max_repair_cost": c_recovery["path"]["max_repair_cost"],
+                "selected_witness": _selected_witness_profile_summary(
+                    cpath["witness_final_state_recovery"]
+                ),
+                "verification_method": c_path_verif,
             },
             "family_C_adaptive_topology_n4": {
                 "principle": (
-                    "38 reachable goal states, 296 damage cases: 84 cost 0, 96 cost 1, "
-                    "18 cost 2, 60 cost 3, 38 irrecoverable node-0 disruptions; max "
-                    "recoverable repair cost 3; all_recover_in_1 false."
+                    "Selected optimal-witness endpoint has 7 active structure sites "
+                    "(nodes 0-3; edges 01,12,23): 3 cost-1 repairs "
+                    "(disrupt_node_1/2/3 -> activate_01/12/23), 3 cost-3 repairs "
+                    "(disrupt_edge_01/12/23 -> disrupt_node_i,bond_0i,activate_0i), "
+                    "and 1 irrecoverable node-0 disruption. All 6 distinct length-6 "
+                    "optimal endpoints (from 142 optimal words) have the exact same "
+                    "3/3/1 profile, profile_deviations=0. Exhaustive all-reachable: "
+                    "38 reachable goal states, 296 damage cases {cost0:84, cost1:96, "
+                    "cost2:18, cost3:60, unrecoverable:38 all node-0 disruptions}; "
+                    "max recoverable repair cost 3; all_recover_in_1=false. Selected "
+                    "adaptive recovery is NOT one-step, and exhaustive recovery is "
+                    "NOT harsher than the selected witness at the per-goal profile "
+                    "level (the selected endpoint's 3/3/1 profile is one of the "
+                    "exhaustive profiles). Verification: reverse BFS exact all 296 "
+                    "cases plus exhaustive forward-BFS confirmation all 296 cases "
+                    "(258 recoverable + 38 unrecoverable; "
+                    "forward_bfs_independent_check.passed=true)."
                 ),
                 "summary": a_recovery_compact,
+                "cost_histogram": {
+                    "0": a_recovery["cost0_cases"],
+                    "1": a_recovery["cost1_cases"],
+                    "2": a_recovery["cost2_cases"],
+                    "3": a_recovery["cost3_cases"],
+                    "unrecoverable": a_recovery["unrecoverable_cases"],
+                },
+                "selected_witness_damage_recovery": a_selected,
+                "all_optimal_goal_endpoints_summary": {
+                    "optimal_word_length": a_all_optimal["optimal_word_length"],
+                    "total_optimal_words": a_all_optimal["total_optimal_words"],
+                    "total_optimal_endpoints": a_all_optimal["total_optimal_endpoints"],
+                    "distinct_optimal_endpoint_states": a_all_optimal[
+                        "distinct_optimal_endpoint_states"
+                    ],
+                    "endpoint_profiles_same": a_all_optimal["endpoint_profiles_same"],
+                    "profile_deviations": a_all_optimal["profile_deviations"],
+                    "distinct_profile_signatures": a_all_optimal[
+                        "distinct_profile_signatures"
+                    ],
+                    "profile_histogram": a_all_optimal["profile_histogram"],
+                    "all_endpoints_have_3_cost1_3_cost3_1_irrecoverable": a_all_optimal[
+                        "all_endpoints_have_3_cost1_3_cost3_1_irrecoverable"
+                    ],
+                    "selected_witness_endpoint_in_optimal_endpoints": a_all_optimal[
+                        "selected_witness_endpoint_in_optimal_endpoints"
+                    ],
+                    "selected_witness_endpoint_index": a_all_optimal[
+                        "selected_witness_endpoint_index"
+                    ],
+                    "endpoints": [
+                        {
+                            "endpoint_index": ep["endpoint_index"],
+                            "endpoint_state": ep["endpoint_state"],
+                            "optimal_word_count": ep["optimal_word_count"],
+                            "profile_signature": ep["profile_signature"],
+                            "cost1_cases": ep["cost1_cases"],
+                            "cost3_cases": ep["cost3_cases"],
+                            "unrecoverable_cases": ep["unrecoverable_cases"],
+                            "node_0_irrecoverable": ep["node_0_irrecoverable"],
+                        }
+                        for ep in a_all_optimal["endpoints"]
+                    ],
+                },
+                "verification_method": a_verif,
+                "refuted_prior_interpretations": a["refuted_prior_interpretations"],
+            },
+            "verification_method": {
+                "family_A_and_B_all_reachable": (
+                    "Reverse BFS exact for all cases; forward BFS confirmation only "
+                    "on selected examples (A: example_gt1_witnesses empty because 0 "
+                    ">1 cases; B: selected example_gt1_witnesses up to example_limit=5) "
+                    "and separately on selected-witness final-state active sites. No "
+                    "exhaustive independent forward-BFS across all A/B cases is claimed."
+                ),
+                "family_C_all_reachable": (
+                    "Reverse BFS exact for all 296 cases plus exhaustive forward-BFS "
+                    "confirmation all 296 cases (258 recoverable + 38 unrecoverable); "
+                    "forward_bfs_independent_check.passed=true."
+                ),
+                "cross_family_statement": (
+                    "A/B all-reachable recovery: reverse BFS exact all cases plus "
+                    "forward BFS selected examples only; C: reverse BFS all cases "
+                    "plus exhaustive forward-BFS all cases. No exhaustive independent "
+                    "forward-BFS across all families is claimed."
+                ),
+                "family_A": g_path_verif,
+                "family_B": c_path_verif,
+                "family_C": a_verif,
+            },
+            "refuted_prior_interpretations": {
+                "selected_witness_adaptive_recovery_is_one_step": False,
+                "exhaustive_recovery_harsher_than_selected_witness": False,
+                "explanation": (
+                    "The selected adaptive optimal-witness endpoint and all six "
+                    "optimal endpoints each have 3 cost-1 repairs, 3 cost-3 repairs "
+                    "and 1 irrecoverable node-0 disruption. Selected-witness adaptive "
+                    "recovery is therefore not one-step, and exhaustive all-reachable "
+                    "recovery is not harsher than the selected witness at the "
+                    "per-goal profile level (the selected 3/3/1 profile is one of "
+                    "the exhaustive profiles)."
+                ),
             },
             "shared_principle_qualification": (
-                "One-step selected-witness recovery does NOT generalize. Family A "
-                "all-reachable cases recover in <=1 event (path 117/137 cost1, 20 "
-                "cost0, 0 >1; star vacuous). Family B path6 has 387/560 cost1 with "
-                "53 >1 (max 3; example goal [3,4,3,3,4,0] disrupt_0 needs "
-                "disrupt_1,grow_catalyst_1,organize_0). Family C has 38 reachable "
-                "goal states/296 cases: 38 irrecoverable node-0 disruptions, 60 "
-                "cost-3 cases, 96 cost1, 18 cost2, 84 cost0, max recoverable cost 3."
+                "A vs B vs C recovery boundaries are explicitly distinct. "
+                "Family A: selected optimal-witness final state (5 active structure "
+                "sites) recovers every active site in 1 event; all reachable goal "
+                "damage cases recover in <=1 event on path/cycle/grid2x3 (path 25 "
+                "goals/137 cases {cost0:20, cost1:117, >1:0, unrecoverable:0}; cycle "
+                "44/240; grid2x3 54/294; max 1; star vacuous 0 goals/0 cases). "
+                "Family B: selected optimal-witness final state (5 active sites) "
+                "recovers every active site in 1 event (max 1); all-reachable path6 "
+                "has 105 goals/560 cases {cost0:120, cost1:387, >1:53, max 3, "
+                "unrecoverable:0} (example goal [3,4,3,3,4,0] disrupt_0 needs "
+                "disrupt_1,grow_catalyst_1,organize_0), and cycle/star/grid2x3 also "
+                "have >1 cases (34/114/20). Family C: selected optimal-witness "
+                "endpoint and all 6 optimal endpoints (142 words) each have 3 "
+                "cost-1 repairs, 3 cost-3 repairs and 1 irrecoverable node-0 "
+                "disruption (deviations=0); exhaustive 38 goals/296 cases "
+                "{0:84, 1:96, 2:18, 3:60, unrecoverable:38} with max recoverable 3 "
+                "and all_recover_in_1=false. Verification method: A/B all-reachable "
+                "recovery is reverse-BFS exact all cases plus forward-BFS on selected "
+                "examples only (A: 0 >1 examples; B: up to 5 selected >1 examples) "
+                "and selected-witness active sites; C is reverse-BFS exact all cases "
+                "plus exhaustive forward-BFS confirmation all 296 cases (258 "
+                "recoverable + 38 unrecoverable). No exhaustive independent "
+                "forward-BFS across all families is claimed. The prior claim that "
+                "selected adaptive recovery is one-step, and any claim that "
+                "exhaustive adaptive recovery is harsher than the selected witness, "
+                "are refuted."
+            ),
+        },
+        "scheduling_dependence": scheduling,
+        "scheduling_dependence_summary": scheduling_summary,
+        "carried_question_dispositions": {
+            "notes/autonomous_organization/discoveries.md:34-36": scheduling[
+                "carried_question_disposition"
+            ],
+        },
+        "recovery_verification_method": {
+            "family_A_and_B_all_reachable": (
+                "Reverse BFS exact for all cases; forward BFS confirmation only on "
+                "selected examples (A: example_gt1_witnesses empty because 0 >1 "
+                "cases; B: selected example_gt1_witnesses up to example_limit=5) and "
+                "separately on selected-witness final-state active sites. No "
+                "exhaustive independent forward-BFS across all A/B cases is claimed."
+            ),
+            "family_C_all_reachable": (
+                "Reverse BFS exact for all 296 cases plus exhaustive forward-BFS "
+                "confirmation all 296 cases (258 recoverable + 38 unrecoverable); "
+                "forward_bfs_independent_check.passed=true."
+            ),
+            "cross_family_statement": (
+                "A/B all-reachable recovery: reverse BFS exact all cases plus forward "
+                "BFS selected examples only; C: reverse BFS all cases plus exhaustive "
+                "forward-BFS all cases. No exhaustive independent forward-BFS across "
+                "all families is claimed."
+            ),
+            "family_A": g_path_verif,
+            "family_B": c_path_verif,
+            "family_C": a_verif,
+        },
+        "refuted_prior_interpretations": {
+            "selected_witness_adaptive_recovery_is_one_step": False,
+            "exhaustive_recovery_harsher_than_selected_witness": False,
+            "explanation": (
+                "The selected adaptive optimal-witness endpoint and all six optimal "
+                "endpoints each have 3 cost-1 repairs, 3 cost-3 repairs and 1 "
+                "irrecoverable node-0 disruption. Selected-witness adaptive recovery "
+                "is therefore not one-step, and exhaustive all-reachable recovery is "
+                "not harsher than the selected witness at the per-goal profile level."
             ),
         },
         "condensation_cost_model_boundary": projection_evidence,
@@ -717,7 +1003,10 @@ def build_study() -> Dict[str, Any]:
                 "histories write increasingly many active node and edge-register sites "
                 "(n=4: 1->2->...->7 active sites along the 6-event path witness), and "
                 "family B retains its exact catalyst+role growth data as a delayed "
-                "projection boundary rather than separate mechanism evidence."
+                "projection boundary rather than separate mechanism evidence. This is "
+                "existential local formation under chosen legal schedules, NOT "
+                "schedule-independent organization: schedule dependence is an explicit "
+                "boundary below."
             ),
             (
                 "Matched intact/prevented/removed: family A path/cycle/grid2x3 intact 5, "
@@ -749,22 +1038,52 @@ def build_study() -> Dict[str, Any]:
                 "bond_12->node2, bond_23->node3)."
             ),
             (
-                "Recovery boundary (qualified): the selected optimal-witness final "
-                "state recovers every active structure site in 1 event for family A "
-                "path/cycle/grid2x3 and family B all four fabrics (star family A has "
-                "no reachable alternating-chain goal). This selected-witness statement "
-                "must NOT be generalized: all-reachable goal-state damage recovery "
-                "shows family B path6 has 560 damage cases across 105 reachable goal "
-                "states (387 cost 1, 53 >1, max 3; example goal state [3,4,3,3,4,0] "
-                "with disrupt_0 needs 3 events: disrupt_1, grow_catalyst_1, "
-                "organize_0; 120 cost 0, 0 unrecoverable). Family B cycle 610 cases/"
-                "34 >1, star 610/114, grid2x3 660/20; family A all-reachable cases "
-                "all recover in 1 (path 137 [117 cost1, 20 cost0], cycle 240, grid2x3 "
-                "294; star 0 cases). Family C adaptive topology n=4 has an explicit "
-                "hard boundary: 38 reachable goal states, 296 damage cases: 84 cost 0, "
-                "96 cost 1, 18 cost 2, 60 cost 3, and 38 irrecoverable node-0 "
-                "disruptions (node 0 has no lower-index source); max recoverable "
-                "repair cost 3, all_recover_in_1 false."
+                "Recovery boundary (qualified; A/B/C distinct): Family A selected "
+                "optimal-witness final state (5 active structure sites) recovers every "
+                "active site in 1 event, and all reachable goal-state damage cases "
+                "recover in <=1 event on path/cycle/grid2x3 (path 25 goals/137 cases "
+                "{cost0:20, cost1:117, >1:0, unrecoverable:0}; cycle 44/240; grid2x3 "
+                "54/294; max 1; star vacuous 0 goals/0 cases). Family B selected "
+                "optimal-witness final state (5 active sites) recovers every active "
+                "site in 1 event (max repair cost 1), but all-reachable path6 has 105 "
+                "reachable goal states and 560 cases {cost0:120, cost1:387, >1:53, max "
+                "repair cost 3, unrecoverable:0} (example goal [3,4,3,3,4,0] disrupt_0 "
+                "needs disrupt_1,grow_catalyst_1,organize_0); cycle 610/34 >1, star "
+                "610/114, grid2x3 660/20. Family C adaptive topology n=4: the "
+                "selected optimal-witness endpoint and all 6 optimal endpoints "
+                "(142 optimal words) each have 7 active structure sites with 3 cost-1 "
+                "repairs (disrupt_node_1/2/3 -> activate_01/12/23), 3 cost-3 repairs "
+                "(disrupt_edge_01/12/23 -> disrupt_node_i,bond_0i,activate_0i), and 1 "
+                "irrecoverable node-0 disruption (profile_deviations=0); exhaustive "
+                "all-reachable has 38 reachable goal states, 296 damage cases "
+                "{0:84, 1:96, 2:18, 3:60, unrecoverable:38}, and 38 irrecoverable "
+                "node-0 disruptions, max recoverable repair cost 3, "
+                "all_recover_in_1 false. Verification method: A/B all-reachable "
+                "recovery is exact reverse BFS for all cases plus forward BFS on "
+                "selected examples only (A: 0 >1 examples; B: up to 5 selected >1 "
+                "examples) and selected-witness active sites; C is exact reverse BFS "
+                "for all 296 cases plus exhaustive forward-BFS confirmation all 296 "
+                "cases (258 recoverable + 38 unrecoverable). No exhaustive independent "
+                "forward-BFS across all families is claimed. Selected-witness adaptive "
+                "recovery is NOT one-step, and exhaustive adaptive recovery is NOT "
+                "harsher than the selected witness at the per-goal profile level; "
+                "both prior claims are refuted."
+            ),
+            (
+                "Schedule dependence boundary (carried scheduling question "
+                "dispositioned): on path6 intact initial state only 10 of 80 fully "
+                "enabled disruption-free length-5 words reach the alternating goal "
+                "(70 fail); per-topology counts are path 10/80, cycle 26/256, star "
+                "0/1920, grid2x3 172/1040. A legal six-event disruption-free growth "
+                "history nucleate_1,grow_0,grow_2,grow_3,grow_4,grow_5 ends in "
+                "[2,2,2,2,2,2] (all scaffolds) with enabled non-disruption actions [] "
+                "(only disrupt_i remains). The results establish existential local "
+                "formation under some legal schedules, NOT schedule-independent "
+                "organization; schedule-independent organization is refuted. This "
+                "explicitly dispositions the carried question at "
+                "notes/autonomous_organization/discoveries.md:34-36 as a boundary; "
+                "adaptive graph topologies and resource-constrained distributed "
+                "systems remain planned next work."
             ),
             (
                 "Cross-topology boundary: condensation counts invariant across "
@@ -833,16 +1152,26 @@ def build_study() -> Dict[str, Any]:
             {
                 "name": "recovery_selected_witness_does_not_generalize",
                 "evidence": (
-                    "Condensation path6 all-reachable goal damage recovery: 560 cases, "
-                    "387 cost 1, 53 cost >1, max 3, example goal [3,4,3,3,4,0] "
-                    "disrupt_0 needs 3 events (disrupt_1,grow_catalyst_1,organize_0); "
-                    "selected optimal-witness final state recovers all active sites "
-                    "in 1 event."
+                    "A: selected optimal-witness final state recovers all 5 active "
+                    "sites in 1 event, and all-reachable path/cycle/grid2x3 cases "
+                    "recover in <=1 (path 25 goals/137 cases: 117 cost1, 20 cost0, 0 "
+                    ">1; star vacuous). B: selected optimal-witness final state "
+                    "recovers all 5 active sites in 1 event, but path6 all-reachable "
+                    "has 105 goals/560 cases {cost0:120, cost1:387, >1:53, max 3, "
+                    "unrecoverable:0} (example goal [3,4,3,3,4,0] disrupt_0 needs "
+                    "disrupt_1,grow_catalyst_1,organize_0). C: selected adaptive "
+                    "optimal-witness endpoint has 3 cost-1, 3 cost-3 and 1 "
+                    "irrecoverable node-0 disruption; all 6 optimal endpoints share "
+                    "this 3/3/1 profile; exhaustive 38 goals/296 cases {0:84,1:96,"
+                    "2:18,3:60,unrecoverable:38}."
                 ),
                 "lesson": (
-                    "Single-site recovery in 1 event is qualified to the selected "
-                    "witness final state; all reachable goal states have a nontrivial "
-                    ">1-event recovery boundary."
+                    "Selected-witness recovery in 1 event is qualified to the "
+                    "selected witness final state in A/B; B all-reachable recovery "
+                    "has >1-event cases. In C the selected witness itself is not "
+                    "one-step (3/3/1), all 6 optimal endpoints share that profile, "
+                    "and exhaustive recovery is not harsher than the selected witness "
+                    "at the per-goal profile level."
                 ),
             },
             {
@@ -916,14 +1245,17 @@ def build_study() -> Dict[str, Any]:
                 "evidence": (
                     "All 38 reachable adaptive goal states: disrupt_node_0 is "
                     "irrecoverable in 38/296 damage cases (one per goal state); "
-                    "node 0 has no lower-index source and no event sets node 0 active "
-                    "once inactive; exhaustive check over states with node 0 inactive "
-                    "finds no activating event."
+                    "the selected optimal-witness endpoint and all 6 optimal endpoints "
+                    "also have node-0 disruption irrecoverable (1 of 7 active sites "
+                    "each); node 0 has no lower-index source and no event sets node 0 "
+                    "active once inactive; exhaustive check over states with node 0 "
+                    "inactive finds no activating event."
                 ),
                 "lesson": (
                     "The declared i<j orientation makes node-0 activity a one-way "
                     "recovery boundary: the adaptive goal is unreachable after node-0 "
-                    "disruption under these rules."
+                    "disruption under these rules, including for the selected optimal "
+                    "witness endpoint."
                 ),
             },
             {
@@ -933,12 +1265,52 @@ def build_study() -> Dict[str, Any]:
                     "goal states (84 cost 0, 96 cost 1, 18 cost 2, 60 cost 3, 38 "
                     "irrecoverable); example goal [1,1,1,1,0,0,1,0,1,1] "
                     "disrupt_edge_03 -> [1,1,1,1,0,0,0,0,1,1] requires 3 events "
-                    "disrupt_node_1,bond_01,activate_01; max recoverable cost 3."
+                    "disrupt_node_1,bond_01,activate_01; max recoverable cost 3. "
+                    "Selected optimal-witness endpoint has 3 cost-1, 3 cost-3 and 1 "
+                    "irrecoverable node-0 disruption; all 6 optimal endpoints share "
+                    "the same 3/3/1 profile (deviations=0)."
                 ),
                 "lesson": (
                     "Uniform one-step recovery is false for family C: bridge-edge "
                     "disruption needs 3 events because bond_{ij} requires the target "
-                    "node inactive (disrupt target, bond, reactivate)."
+                    "node inactive (disrupt target, bond, reactivate). Selected-witness "
+                    "adaptive recovery is not one-step and exhaustive recovery is not "
+                    "harsher than the selected witness at the per-goal profile level."
+                ),
+            },
+            {
+                "name": "schedule_dependence_path6_only_10_of_80_words_reach_goal",
+                "evidence": (
+                    "Path6 intact initial state [1,0,1,0,0,0]: 80 fully enabled "
+                    "disruption-free length-5 words, only 10 reach the alternating "
+                    "goal (70 fail); per topology path 10/80, cycle 26/256, star "
+                    "0/1920, grid2x3 172/1040. Goal example "
+                    "nucleate_1,grow_0,role_2,catalyze_3,role_4 -> [2,2,3,2,3,0]; "
+                    "failing example nucleate_1,grow_0,grow_2,grow_3,grow_4 -> "
+                    "[2,2,2,2,2,0]."
+                ),
+                "lesson": (
+                    "Existential local formation under one legal schedule does not "
+                    "imply schedule-independent organization; the carried scheduling "
+                    "question (notes/autonomous_organization/discoveries.md:34-36) "
+                    "is dispositioned as a boundary and schedule independence is "
+                    "refuted."
+                ),
+            },
+            {
+                "name": "schedule_dead_end_all_scaffold_no_non_disruption_action",
+                "evidence": (
+                    "Legal six-event disruption-free growth history "
+                    "nucleate_1,grow_0,grow_2,grow_3,grow_4,grow_5 ends in "
+                    "[2,2,2,2,2,2] (6 scaffolds, 0 roles); enabled non-disruption "
+                    "actions=[], enabled all actions=[disrupt_0,disrupt_1,disrupt_2,"
+                    "disrupt_3,disrupt_4,disrupt_5]; 5 such six-event dead-end words "
+                    "exist."
+                ),
+                "lesson": (
+                    "A legal longer growth history can fill every site with scaffold "
+                    "and eliminate all further non-disruption actions, leaving only "
+                    "disrupt moves; schedule dependence can dead-end organization."
                 ),
             },
         ],
@@ -985,16 +1357,33 @@ def build_study() -> Dict[str, Any]:
                 "potential interaction index vs emergent active links qualification, "
                 "and 2(n-1) scale tightness for n=4..7 (exact BFS n=4 and n=5); "
                 "condensation organize rule accepts old states 0/1/2 (raw permitted) "
-                "and is a cost-model projection boundary."
+                "and is a cost-model projection boundary; schedule dependence boundary "
+                "is explicit (path6 10/80 goal words; all-scaffold dead-end history)."
+            ),
+            "scheduling_dependence_boundary": (
+                "dispositioned as boundary: results establish existential local "
+                "formation under some legal schedules, NOT schedule-independent "
+                "organization. On path6 only 10/80 fully enabled disruption-free "
+                "length-5 words reach the alternating goal; cycle 26/256, star 0/1920, "
+                "grid2x3 172/1040. A legal six-event growth history "
+                "(nucleate_1,grow_0,grow_2,grow_3,grow_4,grow_5) ends in all scaffolds "
+                "[2,2,2,2,2,2] with enabled non-disruption actions []; schedule "
+                "independence is refuted. Carried question at "
+                "notes/autonomous_organization/discoveries.md:34-36 is thus explicitly "
+                "dispositioned; adaptive graph topologies and resource-constrained "
+                "distributed systems remain planned next work."
             ),
             "universal_necessity": (
                 "scoped: no universal scaffold/catalysis/topology necessity; rules and "
                 "topology matter; final adjacency != causal generation (grid2x3 "
                 "no-catalyze); condensation not independent mechanism; separate "
                 "edge-register sites not intrinsically necessary (richer node-colour "
-                "encoding reproduces activation enablement); selected-witness recovery "
-                "does not generalize to all reachable goal states (family C: 38 "
-                "irrecoverable node-0 disruptions and 60 cost-3 cases out of 296); "
+                "encoding reproduces activation enablement); schedule-independent "
+                "organization false (path6 10/80 goal words; all-scaffold dead-end); "
+                "selected-witness recovery does not generalize to all reachable goal "
+                "states (A/B selected witness 1 but B path6 53 >1 cases; C selected "
+                "witness and all 6 optimal endpoints 3/3/1, exhaustive 38 goals/296 "
+                "cases with 38 irrecoverable node-0 disruptions and 60 cost-3 cases); "
                 "general all-rule/infinite/stochastic theory remains open."
             ),
             "physical_lifts": (
@@ -1009,8 +1398,18 @@ def build_study() -> Dict[str, Any]:
             "interaction index is a declared supplied specialization while active "
             "links/topology are emergent; separate edge-register sites are not "
             "intrinsically necessary (site-local richer node-colour encoding "
-            "equivalent); family C all-reachable recovery boundary has 38 irrecoverable "
-            "node-0 disruptions and 60 cost-3 cases of 296; broad stochastic/infinite/"
-            "general shared-fabric laws remain future work."
+            "equivalent); schedule dependence boundary explicit (results establish "
+            "existential local formation, not schedule-independent organization; "
+            "path6 10/80 enabled disruption-free length-5 goal words and legal "
+            "all-scaffold six-event dead-end history with no further non-disruption "
+            "action); recovery verification method honest: A/B all-reachable reverse "
+            "BFS exact all cases plus forward BFS selected examples only, C reverse "
+            "BFS all cases plus exhaustive forward-BFS all 296 cases (258 recoverable "
+            "+ 38 unrecoverable); selected adaptive optimal-witness endpoint and all 6 "
+            "optimal endpoints share 3 cost-1/3 cost-3/1 irrecoverable node-0 profile "
+            "(0 deviations), exhaustive 38 goals/296 cases {0:84,1:96,2:18,3:60,"
+            "unrecoverable:38}, 38 irrecoverable node-0 disruptions and 60 cost-3 "
+            "cases; broad stochastic/infinite/general shared-fabric laws remain "
+            "future work."
         ),
     }

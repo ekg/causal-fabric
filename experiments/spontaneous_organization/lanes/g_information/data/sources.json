@@ -1,0 +1,123 @@
+{
+  "retrieved_utc": "2026-12-31",
+  "lane": "G_information",
+  "evidence_label_conventions": {
+    "primary_fetched": "full text fetched and read in this session",
+    "primary_metadata_only": "bibliographic metadata/abstract fetched; original full PDF not retrievable",
+    "secondary_formula_check": "formula checked in a fetched scholarly/software source, attributed to the primary"
+  },
+  "sources": [
+    {
+      "id": "ABU79",
+      "citation": "A. V. Aho, C. Beeri, J. D. Ullman, 'The Theory of Joins in Relational Data Bases (Extended Abstract)', Proc. ACM SIGMOD 1979, pp. 107-112.",
+      "url": "https://harrymoreno.com/assets/greatPapersInCompSci/7.1_-_The_theory_of_joins_in_relational_databases-A._V._Aho%2C_C._Beeri%2CJ.D._Ullman.pdf",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "Section 2 formal model defines projection pi_Y(f) and natural join; lossless join property: join of projections equals projection onto union; otherwise lossy join (pp. 108-109).",
+        "Theorem 1: O(n^4) algorithm to test lossless join given functional dependencies (p. 109).",
+        "Corollary 1: R join S lossless iff R cap S -> R or R cap S -> S (p. 110).",
+        "Section 5 defines multivalued dependency X ->> Y by tuple interchange: if w1[X]=w2[X], then w1[X]w1[Y]w2[Z] and w1[X]w2[Y]w1[Z] are in the instance (p. 112).",
+        "Theorem 4: with multivalued dependencies, a set of relation schemes has a subset with a lossy join iff it contains a pair with a lossy join (p. 112)."
+      ],
+      "use_in_lane": "Prior art for J_1(E_q)=box(E_q) as lossless join / join dependency; our r-wise closure is its r-decomposability generalization. No novelty claimed for box criterion or lossless join theory."
+    },
+    {
+      "id": "CIK16",
+      "citation": "S. Chandran, D. Issac, A. Karrenbauer, 'On the Parameterized Complexity of Biclique Cover and Partition', LIPIcs IPEC 2016, vol. 63, article 11, pp. 11:1-11:13, DOI 10.4230/LIPIcs.IPEC.2016.11.",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol063-ipec2016/LIPIcs.IPEC.2016.11/LIPIcs.IPEC.2016.11.pdf",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "p. 11:1: BicliqueCover asks whether edges of a bipartite graph can be covered by at most k complete bipartite subgraphs; BicliquePartition requires each edge in exactly one biclique; both NP-complete; Orlin 1977 result cited.",
+        "p. 11:2: biclique cover number equals Boolean rank: minimum k with A = B C over Boolean arithmetic; biclique partition number equals binary rank over GF(2) arithmetic.",
+        "p. 11:2: minimum number of bicliques covering a graph is called bipartite dimension; Orlin called partition minimum bicontent."
+      ],
+      "use_in_lane": "Establishes Boolean rank = biclique cover number and its NP-completeness context; supports our exact small box-cover computations and no-claim of novelty for Boolean rank itself."
+    },
+    {
+      "id": "OUM05",
+      "citation": "S.-i. Oum, 'Rank-width and vertex-minors', Journal of Combinatorial Theory, Series B 95(1) (2005) 79-100, DOI 10.1016/j.jctb.2005.03.003.",
+      "url": "https://mathsci.kaist.ac.kr/~sangil/pdf/vminor1.pdf",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "Definition 2.1: cut-rank cutrk_G(A) = rank of adjacency submatrix M_{V-A}^A(G) over Z_2; rank-width is the minimum width of a rank-decomposition.",
+        "Section 3 defines binary matroid Bin(G,A,B) represented by (I_A M_B^A(G)); Proposition 3.1: lambda_M(X) = cutrk_G(X) + 1 for all X subset V.",
+        "Corollary 3.2: branch-width of M = Bin(G,A,B) equals rank-width of G + 1.",
+        "Proposition 2.5: local complementation preserves every cut-rank of G."
+      ],
+      "use_in_lane": "Prior art connecting matroid connectivity lambda_M and cut-rank; used only as boundary/relaxation context. Our support-family non-matroid example shows matroid rank axioms are not an exact characterization of lossless support layouts."
+    },
+    {
+      "id": "MS08",
+      "citation": "I. L. Markov, Y. Shi, 'Simulating Quantum Computation by Contracting Tensor Networks', SIAM J. Comput. 38(3) (2008) 963-981, DOI 10.1137/050644756; arXiv:quant-ph/0511069.",
+      "url": "https://arxiv.org/abs/quant-ph/0511069",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "Abstract theorem: a quantum circuit with T gates whose underlying graph has treewidth d can be simulated deterministically in T^{O(1)} exp[O(d)] time, polynomial in T if d = O(log T)."
+      ],
+      "use_in_lane": "Context for tensor-network contraction/treewidth as resource geometry; no new treewidth theorem claimed."
+    },
+    {
+      "id": "WAT60",
+      "citation": "S. Watanabe, 'Information Theoretical Analysis of Multivariate Correlation', IBM Journal of Research and Development 4(1) (1960) 66-82, DOI 10.1147/rd.41.0066.",
+      "url": "https://doi.org/10.1147/rd.41.0066",
+      "evidence": "primary_metadata_only",
+      "loaded_content": [
+        "DOI and bibliographic metadata verified via web search.",
+        "Original PDF at bitsavers returned HTTP 403 and was not retrieved; formula verified in dit documentation and in search snippet of the original abstract."
+      ],
+      "secondary_checks": [
+        {
+          "url": "https://github.com/dit/dit/blob/main/docs/measures/multivariate/total_correlation.rst",
+          "evidence": "primary_fetched",
+          "content": "T{X_{0:n}} = sum H(X_i) - H(X_{0:n}) = sum p log2(p / prod p(x_i)); non-negative; zero iff variables are all independent; attributed to watanabe1960information."
+        },
+        {
+          "url": "https://www.neuralmachines.com/references/correlation.pdf",
+          "evidence": "search_snippet_only",
+          "content": "Original abstract snippet: C = sum S(mu_i) - S(lambda); total correlation is the maximum when each subset contains one variable."
+        }
+      ],
+      "use_in_lane": "Definition of total correlation and conditional total correlation; our Theorem G3 relates it to projection loss under uniform-on-relation distributions and gives exact parity/diagonal separations."
+    },
+    {
+      "id": "DIT_TC",
+      "citation": "dit documentation, 'Total Correlation', GitHub dit/dit docs/measures/multivariate/total_correlation.rst (accessed 2026-12-31).",
+      "url": "https://github.com/dit/dit/blob/main/docs/measures/multivariate/total_correlation.rst",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "Formula and zero-iff-independence property as above; giant-bit and parity examples."
+      ],
+      "use_in_lane": "Formula verification for Watanabe total correlation."
+    },
+    {
+      "id": "SJ13",
+      "citation": "H. Sun, S. A. Jafar, 'Index Coding Capacity: How far can one go with only Shannon Inequalities?', arXiv:1303.7000 (2013).",
+      "url": "https://arxiv.org/abs/1303.7000",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "Abstract: simplest multiple-unicast index coding instances need non-Shannon information inequalities; Shannon outer bound 2/5 tightened to 11/28 by the Zhang-Yeung non-Shannon inequality; linear capacity 5/13 using the Ingleton inequality."
+      ],
+      "use_in_lane": "Evidence that entropy/polymatroid/matroid inequalities are outer relaxations in distributed coding; consistent with our Round-32 static-shadow audit (no entropy obstruction though operational gap exists)."
+    },
+    {
+      "id": "KA20",
+      "citation": "D. Krakauer, N. Bertschinger, E. Olbrich, J. C. Flack, N. Ay, 'The information theory of individuality', Theory in Biosciences 139 (2020) 209-223; arXiv:1412.2447.",
+      "url": "https://arxiv.org/abs/1412.2447",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "Abstract: individuality framed via information-theoretic and graphical principles; algorithmic decomposition yields coarse-grained/quantized description inducing partitions; legitimate individual partitions propagate information from past to future, spurious aggregations do not; individuals are ongoing bounded information-processing units."
+      ],
+      "use_in_lane": "Conceptual prior art for coarse-grained partitions and information propagation as individuality criteria; not a theorem used load-bearingly."
+    },
+    {
+      "id": "RC18",
+      "citation": "A. T. Rupe, J. P. Crutchfield, 'Local causal states and discrete coherent structures', Chaos 28(7) 075312 (2018), DOI 10.1063/1.5021130; arXiv:1801.00515.",
+      "url": "https://arxiv.org/abs/1801.00515",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "Abstract: formal theory of coherent structures in fully discrete dynamical field theories, generalizing computational-mechanics structure to a local spatiotemporal setting; behavior-driven, relying only on generated spatiotemporal fields."
+      ],
+      "use_in_lane": "Prior art for behavior-driven discovery of persistent structures; our lane only treats static snapshot vs operational reachability blindness."
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "commands_run": [
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=experiments/spontaneous_organization/lanes/c_self_maintenance:experiments/autonomous_organization python experiments/spontaneous_organization/lanes/c_self_maintenance/build_study.py",
+      "result": "passed",
+      "summary": "Exact study built; raw_sha256 fd3be82d..., results_sha256 33d9f8a5...; law_symmetry_n4_equivariant true, seed_profiles_identical true, cycle_restore 8/8"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=experiments/spontaneous_organization/lanes/c_self_maintenance:experiments/autonomous_organization python experiments/spontaneous_organization/lanes/c_self_maintenance/visualize.py && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=experiments/spontaneous_organization/lanes/c_self_maintenance:experiments/autonomous_organization python experiments/spontaneous_organization/lanes/c_self_maintenance/visualize.py --check",
+      "result": "passed",
+      "summary": "SVG generated; raw sha256 match=True; figure accessible_tokens=True; metadata check PASS"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=experiments/spontaneous_organization/lanes/c_self_maintenance:experiments/autonomous_organization python -m pytest -q -p no:cacheprovider experiments/spontaneous_organization/lanes/c_self_maintenance/test_c_lane.py",
+      "result": "passed",
+      "summary": "9 passed in 34.87s"
+    },
+    {
+      "command": "python - <<'PY' (verify manifest files_sha256 against disk and git diff --cached empty)",
+      "result": "passed",
+      "summary": "hash mismatches [], noStagedFiles true"
+    }
+  ],
+  "compute_budget": {
+    "build_study_wall_clock_seconds_approx": 36,
+    "full_test_wall_clock_seconds_reported": "34.87",
+    "notes": "Exact BFS/enumeration only; no Monte Carlo."
+  },
+  "date": "2026-12-31",
+  "deviations": [
+    {
+      "affected_claims": [
+        "all"
+      ],
+      "deviation": "Single-team unblinded run; G/M/E roles held by same researcher; no three-role separation or held-out split.",
+      "id": "D1",
+      "rationale": "Single research-worker lane execution; claims labelled provisional/unblinded.",
+      "recorded": "prereg.json registration_status; manifest"
+    },
+    {
+      "affected_claims": [
+        "all"
+      ],
+      "deviation": "prereg.json is a post-hoc unblinded protocol record written alongside the exact enumeration, not before a discovery-world run.",
+      "id": "D2",
+      "rationale": "No separate blind preregistration step available in single-worker run; exact deterministic enumeration has no held-out labels.",
+      "recorded": "prereg.json"
+    },
+    {
+      "affected_claims": [
+        "C-EXACT-01",
+        "C-EXACT-08"
+      ],
+      "deviation": "No randomized simple-rule ensemble run.",
+      "id": "D3",
+      "rationale": "Lane C is a mechanism-specific symmetric construction and read-only comparison to saved adaptive model, not a claim of rule search discovery.",
+      "recorded": "controls.randomized_rule_search_deviation"
+    },
+    {
+      "affected_claims": [
+        "all"
+      ],
+      "deviation": "No Lean formalization in this lane.",
+      "id": "D4",
+      "rationale": "Results are finite exact Python enumerations; load-bearing conceptual claims are finite-model certificates; Lean deferred to program formalization lane.",
+      "recorded": "manifest; C-OPEN-01"
+    },
+    {
+      "affected_claims": [
+        "C-EXACT-01"
+      ],
+      "deviation": "Non-complete supplied potentials C4/P4 have only Aut(P) symmetry, not S_n; reported D4/order-2 groups and node orbits.",
+      "id": "D5",
+      "rationale": "Symmetry accounting: supplied potential graph is additional supplied structure.",
+      "recorded": "prereg.json amendment_log; results law_symmetry"
+    },
+    {
+      "affected_claims": [
+        "C-EXACT-06",
+        "C-EXACT-07",
+        "C-REF-02"
+      ],
+      "deviation": "all-actions repair sensitivity added after primary constructive-only analysis.",
+      "id": "D6",
+      "rationale": "Measurement sensitivity; reveals decay-as-repair achieves cost 1 by shrinking active set and erases potential separation.",
+      "recorded": "prereg.json amendment_log"
+    }
+  ],
+  "files_sha256": {
+    "experiments/spontaneous_organization/lanes/c_self_maintenance/LITERATURE.md": "5fc6e51a0b0153302f516348eb3a78787f2b6833db5dcd7432f542634b8f554e",
+    "experiments/spontaneous_organization/lanes/c_self_maintenance/ORIENTATION.md": "5a2a0cc82cd8c07623603d4b4cbd18b06033f77afb491039cb196d89e18c369b",
+    "experiments/spontaneous_organization/lanes/c_self_maintenance/build_study.py": "0bc551101cc36e12f1c6a0f7cde737ab68774ebe6e7a8eb985e8961f829a230c",
+    "experiments/spontaneous_organization/lanes/c_self_maintenance/c_world.py": "74f9e52fb9fe36456081ee98f19e21511aba12888b7d11fc2174495e48a22232",
+    "experiments/spontaneous_organization/lanes/c_self_maintenance/claims.tsv": "148b784b5ab474b74de626a7737dcf5c0c5a5f83036b950d555a7241a73fa24b",
+    "experiments/spontaneous_organization/lanes/c_self_maintenance/data/raw.json": "fd3be82da3108b170da06aab167db7c22b80db2cc772b13323bb4decc6ab8c22",
+    "experiments/spontaneous_organization/lanes/c_self_maintenance/data/results.json": "33d9f8a587fc7c2c84960de1646f9c5d59c43d7ebc5da8348827ddbd5b718def",
+    "experiments/spontaneous_organization/lanes/c_self_maintenance/dispositions.md": "15691602e8216deceaf660f73d1832b9d6f153d44d037b60d11fd442ffd975c7",
+    "experiments/spontaneous_organization/lanes/c_self_maintenance/evidence_record.md": "643c211752c05922d488a8f357dbe78226dffa8d7b6c018ea80fbfa7f53a2be1",
+    "experiments/spontaneous_organization/lanes/c_self_maintenance/prereg.json": "ab526822deec4bcb70356937a0832af67ce5603a5e7cdf7afb9e635ae3c9c536",
+    "experiments/spontaneous_organization/lanes/c_self_maintenance/test_c_lane.py": "5dd28a348b2f887d2820158f41dfbb43c9865203a64ac2a355da4360b230353f",
+    "experiments/spontaneous_organization/lanes/c_self_maintenance/visualizations/lane_c_self_maintenance.svg": "0f0e00908c07ec86197235d380cf7807122b24e02fd80d8d69d77333d68a7e31",
+    "experiments/spontaneous_organization/lanes/c_self_maintenance/visualizations/metadata.json": "201846c139dd96cbaea7cffe3b72b7bda87a9355c124116213195b3d05b6b962",
+    "experiments/spontaneous_organization/lanes/c_self_maintenance/visualize.py": "3a5750a7f288da7b4fbaed55cdaa55c6ef8a7e1b5615f64871b0763853f226cb",
+    "notes/spontaneous_organization/programs/C_self_maintenance_team1.md": "a90884760a880fbccff331949c9be190695895fc5378f2d4d9b98d67e858a9bc"
+  },
+  "lane": "C_self_maintenance",
+  "literature": {
+    "abstract_only_qualified": [
+      "Mont\u00e9vil & Mossio 2015 (PubMed abstract; full PDF endpoints failed)"
+    ],
+    "file": "experiments/spontaneous_organization/lanes/c_self_maintenance/LITERATURE.md",
+    "full_text_primary_sources": [
+      "Varela, Maturana & Uribe 1974",
+      "McMullin & Varela 1997",
+      "Fontana & Buss 1994",
+      "Dittrich & Speroni di Fenizio 2007 preprint",
+      "Hordijk, Hein & Steel 2010",
+      "Ruiz-Mirazo & Moreno 2004",
+      "Dijkstra 1974"
+    ]
+  },
+  "noStagedFiles": true,
+  "orientation_file": "experiments/spontaneous_organization/lanes/c_self_maintenance/ORIENTATION.md",
+  "owner": "research-worker",
+  "program_report": "notes/spontaneous_organization/programs/C_self_maintenance_team1.md",
+  "program_report_word_count": 247,
+  "protocol": "notes/spontaneous_organization/protocol.md",
+  "protocol_version": "v1",
+  "residual_risks": [
+    "Unblinded single-team run; no independent replication or blind analysis.",
+    "Finite n=3,4 L=2 worlds; no fair-schedule, infinite-horizon, or asymptotic persistence claim.",
+    "Primary repair restriction to constructive events is a modelling choice; all-actions sensitivity shows alternative reading shrinks active set and erases potential separation.",
+    "Non-complete supplied potentials only Aut(P)-symmetric; supplied potential asymmetry is labelled, not eliminated.",
+    "Mont\u00e9vil & Mossio 2015 engaged at abstract level only; full-text claims not verified.",
+    "No randomized simple-rule ensemble and no Lean formalization.",
+    "Adaptive model comparison is read-only and calibration only, not a refutation."
+  ],
+  "roles_and_leakage_checklist": {
+    "adaptive_inputs_edited_by_lane": false,
+    "files_read_by_role": {
+      "E": [
+        "same as G (unblinded)"
+      ],
+      "G": [
+        "AGENTS.md",
+        "DIRECTION.md",
+        "SPONTANEOUS_ORGANIZATION_PROGRAM.md",
+        "notes/spontaneous_organization/orientation.md",
+        "notes/spontaneous_organization/protocol.md",
+        "experiments/autonomous_organization/dialectic/stage1/adaptive_topology_organization.py (read-only)",
+        "autonomy_core.py",
+        "literature sources in LITERATURE.md"
+      ],
+      "M": [
+        "same as G (unblinded)"
+      ]
+    },
+    "frozen_input_hashes": {
+      "adaptive_results.json": "dcfb7d10c851b7d588d5990d02a21f1dbf4ff3caa9c4aabc3b8d7dde70198d84",
+      "adaptive_topology_organization.py": "bf7da4e00304134886ab3b9ad01f180eb35ddc80b55c148148b224af97c75a2e"
+    },
+    "held_out_split": "none",
+    "predictions_predate_reveal": "not applicable (unblinded post-hoc record)",
+    "roles": "single researcher held Generator, Measurement/Observer and Evaluator/Adversary roles; labelled unblinded, cannot support independent reproduction claim"
+  },
+  "schema": "spontaneous_organization_lane_manifest_v1",
+  "stagedFiles": [],
+  "status": "unblinded_single_team_lane_complete_exact_finite_study",
+  "team": "team1",
+  "validation": {
+    "K4_damage_all_actions": {
+      "0": 2550,
+      "1": 3048,
+      "3": 54
+    },
+    "K4_damage_constructive": {
+      "0": 2550,
+      "1": 2760,
+      "3": 54,
+      "unrecoverable": 288
+    },
+    "adaptive_read_only_probes": {
+      "actions_with_renew_or_decay": [],
+      "higher_active_lower_inactive_bond_01_enabled": false,
+      "highest_seed_3_goal_reachable": false,
+      "highest_seed_states_explored": 2,
+      "lower_active_higher_inactive_bond_01_enabled": true
+    },
+    "cycle_exact_restore": "8/8",
+    "law_symmetry_n4_all_24_permutations": true,
+    "no_renew_vs_L1_isomorphic": true,
+    "potential_damaged_all_actions_min": {
+      "complete": 3,
+      "path": 3,
+      "ring": 3,
+      "two_pairs": 3
+    },
+    "potential_damaged_constructive_min": {
+      "complete": 3,
+      "path": null,
+      "ring": 5,
+      "two_pairs": null
+    },
+    "seed_profiles_identical": true,
+    "tests_passed": 9
+  }
+}

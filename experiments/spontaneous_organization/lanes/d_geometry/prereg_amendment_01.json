@@ -1,0 +1,41 @@
+{
+  "schema": "d_emergent_geometry_prereg_amendment_v1",
+  "amendment_id": "A01",
+  "date": "2026-12-31",
+  "status": "post-hoc amendment; all original prereg fields retained unchanged in prereg.json",
+  "reason": "Structural preprocessing and sensitivity inspection produced four clarifications; outcomes are reported as preregistered or as post-hoc supplementary with labels.",
+  "amendments": [
+    {
+      "id": "A01-1",
+      "affects": "C8_degree_diameter_matched_pair",
+      "finding": "cube_Q4 and torus4x4 are graph-isomorphic (C4 square C4 = K2^4 = Q4); explicit bijection (r,c) -> (Gray(r),Gray(c)) with Gray {0:00,1:01,2:11,3:10} maps torus edges exactly onto cube edges.",
+      "consequence": "The pre-registered C8 expected difference is a NULL / representation-equivalence result: two externally named geometric presentations (2D torus vs 4D cube) yield identical behaviorally derived operational profiles. External embedding labels are not operationally recoverable at this pair.",
+      "post_hoc_successor": "C8b: compare cube_Q4/torus4x4 against circulant16_4reg_1_2 (n=16, 4-regular, 32 edges, diameter 4, lambda=4, kappa=4). Test: differ in ball profile at k=2,3 and m=8 min edge boundary. Labelled post-hoc."
+    },
+    {
+      "id": "A01-2",
+      "affects": "C6_low_diameter_not_dimension",
+      "finding": "Original C6 text referred to binary_tree63 and to a non-computed m=16 boundary minimum; actual constructed tree is binary_tree64 and exact n=64 subset enumeration is only feasible at m=4 (exact) plus all n=16 exact profiles.",
+      "consequence": "C6 is evaluated on exact quantities: n=64 diameter and exact ball profiles, exact n=64 m=4 minimum boundary, exact lambda, and exact n=16 subset profiles. Any m=16 boundary statements are not used as exact minima; explicit block candidates, if reported, are labelled candidate values only.",
+      "post_hoc_note": "At n=64 star64 and complete64 saturate at depth 1/2; cube_Q6 (diam 6) has strictly larger mean ball sizes than torus8x8 (diam 8) at k=1,2,3 and larger exact m=4 boundary; binary_tree64 has diameter 11 and lambda=1; expander64 has diameter 7 and lambda=3."
+    },
+    {
+      "id": "A01-3",
+      "affects": "C7_ordered_vs_nongeometric_boundaries",
+      "finding": "At n=16, expander16_3regular min edge boundary at m=8 is 6: it exceeds grid4x4 (4) but is below torus4x4/Q4 (8), so the original wording 'exceeding grid and torus' is expected to fail.",
+      "consequence": "Report the partial reversal explicitly. Add supplementary post-hoc n=20 exact subset enumeration (grid4x5, torus4x5, expander20_3regular) to test whether a finite expansion contrast appears at larger n; all n=20 results are labelled supplementary. Asymptotic linear-expansion statements are cited to Hoory-Linial-Wigderson, not claimed from finite n alone."
+    },
+    {
+      "id": "A01-4",
+      "affects": "redundancy and measurement sensitivity",
+      "finding": "Canonical-witness producer_count depends on which optimal goal state is selected; all budget-5 goal states at n=6/n=8 are 5-site cores (3 scaffold + 2 role) because five events can organize at most five sites.",
+      "consequence": "Add post-hoc sensitivity measure: number of distinct goal states reachable within budget 5, and the distribution of producer_sum over ALL such goal states (exact enumeration), for every n=6/n=8 topology. Canonical-witness producer counts remain reported for comparison."
+    },
+    {
+      "id": "A01-5",
+      "affects": "roles / blinding",
+      "finding": "This lane is executed by one research-worker agent; generator, measurement and evaluator are not independent.",
+      "consequence": "Whole lane is labelled unblinded and provisional per protocol section 1; independent replication is a residual risk. All calculations are exact and independently re-derived by verify_study.py in the same lane; no claim of blinded reproduction is made."
+    }
+  ]
+}

@@ -1,0 +1,725 @@
+# Hierarchy Team 1 — Seven central levels for local-event systems
+
+Status: research note (additive, 2026-12-31). Governed by `DIRECTION.md`,
+`SPONTANEOUS_ORGANIZATION_PROGRAM.md`,
+`notes/spontaneous_organization/orientation.md`, and
+`notes/spontaneous_organization/protocol.md`. This note defines the seven
+levels, maps their implication structure, gives explicit counterexamples, and
+lists Lean-ready statements. It makes no physical, quantum or gravity claim.
+
+## 0. Orientation record
+
+1. **Question (from `DIRECTION.md`).** Under what conditions can a universe of
+   locally interacting, initially interchangeable components spontaneously
+   develop persistent, differentiated, cumulative organisation that becomes
+   necessary for its own continued existence; what does this require of its
+   causal fabric? This note addresses the ordered comparison of seven proposed
+   levels and, in particular, whether they form a total hierarchy.
+2. **Alternatives/assumptions.** A “planner with unrestricted event selection”
+   over legal events is exactly existential legal reachability unless the
+   planner has exogenous powers (extra interventions, chosen initial state,
+   partial observation or effectivity constraints). “Typical” has no meaning
+   without a declared endogenous probability law; positive probability is not
+   almost-sure typicality. Fairness is granular (weak/strong; event/site/
+   process; causal trace vs linearisation). A finite state space cannot support
+   unbounded cumulative capability; unbounded event count or infinite recurrence
+   is not accumulation.
+3. **Advance/boundary/failure.** Advance is a precise implication/counterexample
+   map with weakest explicit side conditions, finite/infinite collapses and
+   separations, and non-total-hierarchy witnesses. Boundary results are the
+   non-implications and the failure of a single fairness/typicality hierarchy.
+   Failure would be to treat linearisation counts, site counts, event counts,
+   noisy recurrence, or externally installed structure as organisation.
+4. **Against count/checklist progress.** Counterexamples are load-bearing only
+   because each separates a conceptual level; no theorem or test count is used
+   as a progress measure.
+5. **Unresolved.** A general, representation-invariant formal measure of
+   “capability” for Level 7 beyond declared behavioural profiles; a theorem
+   relating scheduler information bits to the probability of reaching L2 from a
+   homogeneous initial ensemble (Lane B); non-trivial homogeneous instances of
+   L5–L7 (Lanes A/C/E); physical lifts require additional axioms and remain
+   unclaimed.
+
+## 1. Explicit local-event systems without a global clock
+
+### 1.1 Local-event system (LES)
+
+A **local-event system** is a tuple `U = (V, (X_v)_{v∈V}, A, (R_a, W_a, r_a)_{a∈A}, x_0)`:
+
+- `V` is a set of sites (finite or infinite); `X_v` is the nonempty local state
+  set at `v`; `X = ∏_{v∈V} X_v` is the configuration set.
+- `A` is an event vocabulary (finite or infinite). Each event `a` has a finite
+  **read footprint** `R_a ⊆ V` and a nonempty finite **write footprint**
+  `W_a ⊆ V`. The one-site-write specialisation is `W_a = {w_a}`.
+- `r_a : ∏_{v∈R_a ∪ W_a} X_v ⇀ ∏_{v∈W_a} X_v` is a partial deterministic local
+  rule (for a local stochastic rule, `r_a` is a probability distribution over
+  local outputs). No adjacency, metric, lattice, dimension or global time
+  coordinate is assumed. Site adjacency, when used experimentally, is a declared
+  supplied potential-interaction specialisation.
+- `x_0 ∈ X` is the initial configuration. **Enabledness**:
+  `En_a(x)` holds iff `x` restricted to `R_a ∪ W_a` is in `dom(r_a)`.
+  A legal step `x →_a x'` updates exactly `W_a` by `r_a` and leaves every
+  `v ∉ W_a` unchanged.
+
+An **event occurrence** is a pair `(a, context)`; parameterised families
+`a_n` (e.g. a site-indexed event) are distinct occurrences/events. An event
+history is a word `w = a_1...a_n` with `x_{i-1} →_{a_i} x_i`. `run(w)` is the
+endpoint. A history is **terminal** if no event is enabled at its endpoint.
+An infinite legal history is `h = (x_i, a_i)_{i∈ℕ}` with every step legal.
+
+The prefix index `i` is mathematical bookkeeping, not a physical clock. There is
+no requirement that independent events occur in any particular order.
+
+**Finite / bounded / unbounded.** Call `U` **finite-state** when `V`, every
+`X_v`, and `A` are finite (hence `X` is finite and every state has finitely many
+enabled events). Call it **bounded-site/unbounded-state** when `V` is finite but
+some `X_v`, the event vocabulary, or the reachable local values are unbounded
+(e.g. an unbounded counter). Call it **unbounded/growing** when `V` is infinite
+or state/capability capacity is unbounded. A fixed event budget `B` is a fourth,
+orthogonal restriction: with one-site writes, a word of length `B` writes at
+most `B` sites, so newly active sites are at most `B` (the existing Lean theorem
+`autonomous_accumulation_lower_bound` in
+`experiments/autonomous_organization/AutonomousOrganization.lean`). Infinite
+legal history (e.g. a finite cycle running forever) is none of these by itself.
+
+### 1.2 Causal order and trace equivalence
+
+For two event occurrences `e, f`, define **dependence**:
+`Dep(e,f)` iff `W_e ∩ (R_f ∪ W_f) ≠ ∅` or `W_f ∩ (R_e ∪ W_e) ≠ ∅`.
+Occurrences `i < j` in a history are directly causally ordered when
+`Dep(a_i, a_j)`; the causal order is its transitive closure. `Indep(e,f)` is
+`¬Dep(e,f)`. Two finite histories are **causally equivalent** (same
+Mazurkiewicz trace) iff one is obtained from the other by swapping adjacent
+independent events. A physical causal history is a trace; its linearisations
+are the words in the equivalence class.
+
+**Lemma 1.1 (commutation).** If `a, b` are independent, both are enabled at `x`,
+and both orders are legal, then `b` is enabled after `a`, `a` is enabled after
+`b`, and the two endpoints are equal. Consequently finite reachability and
+endpoint properties are invariant under trace equivalence; only causal traces,
+not the number of linearisations, should be counted as distinct physical
+histories. (Proof: disjoint write footprints; neither reads the other's writes.)
+
+For an infinite trace, fairness can differ between linearisations unless it is
+defined on the causal occurrence order. This note defines fairness directly for
+linear histories and quantifies over all linearisations of a trace (conservative
+version); a trace is `F`-fair iff every infinite linearisation is `F`-fair. For
+strictly non-interleaving fairness theory see Kwiatkowska (1989), where fairness
+is shown to depend on causal independence and process/event granularity.
+
+### 1.3 Fairness without a global clock
+
+Fix a granularity `γ`: event types, event occurrences per site, write sites, or
+an explicitly declared process decomposition. Along an infinite legal history
+`h`, say an event/site `e` is **enabled cofinitely often** if enabled at all but
+finitely many prefixes, and **enabled infinitely often** if enabled at infinitely
+many prefixes.
+
+- **Weak fairness `WF_γ`**: if `e` is enabled cofinitely often, it occurs
+  infinitely often (Apt & Olderog 1983, p. 68: “if `B_i` is almost always true
+  then `S_i` is infinitely often chosen”).
+- **Strong fairness `SF_γ`**: if `e` is enabled infinitely often, it occurs
+  infinitely often (Apt & Olderog 1983, p. 68: “if `B_i` is infinitely often
+  true then `S_i` is infinitely often chosen”).
+
+Finite maximal (terminating or failing/deadlocked) histories count as both
+weakly and strongly fair (Apt & Olderog 1983, p. 68, cases (1) and (2)).
+`SF_γ`-fair histories are a subset of `WF_γ`-fair histories; therefore requiring
+organisation on **every** weakly fair history is strictly stronger than requiring
+it on every strongly fair history. Granularity is substantive: Kwiatkowska
+(1989, pp. 14–15) shows event fairness and process fairness differ (a process
+choosing between two prints may starve one print forever yet be process-fair).
+All fairness claims below are explicitly relative to a declared `(γ, WF/SF)`;
+`F` denotes a chosen fair class.
+
+### 1.4 Organisation predicates and outcome modes
+
+An **organisation predicate** is a declared `O ⊆ X` (a state property; history
+properties are generated from it). Nonvacuity requires `x_0 ∉ O` for a
+formation claim unless explicitly noted. For a history, define three outcome
+modes `m`:
+
+- `hit`: `∃n, O(x_n)`;
+- `persist`: `∃N, ∀n≥N, O(x_n)`;
+- `recur`: infinitely many `n` with `O(x_n)`.
+
+`hit` is the default for “organization is achieved”; `persist` is the relevant
+mode for sustained/self-maintaining organisation. The distinction matters: W7
+below (a two-state cycle) is fair-robust `hit`/`recur` but not `persist`.
+
+## 2. The seven levels
+
+Fix `U`, initial `x_0`, organisation target `O` (or `O₁,O₂` for Level 6),
+fair class `F`, endogenous law `μ` and disturbance family `D` when used. A level
+is a property of this explicitly specified package, never of a trajectory plot
+or a site count alone.
+
+### L1 — Planner-achievable
+
+`PlannerAchievable(U,O) :≡ ∃ finite legal word w from x_0, run(w) ∈ O`, where
+the planner knows the state and target and may select any enabled legal event.
+
+**Finding L1 ≡ L2.** With unrestricted selection restricted to legal events,
+L1 is literally existential legal reachability. It separates from L2 only if
+“planner” is granted exogenous powers not in `U`: an intervention class `C` of
+non-endogenous actions (direct site writes, resets, chosen initial state), an
+observation restriction, or an effectivity requirement. Define
+`L1^C :≡ ∃ finite plan using legal events plus C-interventions reaching O`; this
+is an external-control notion (calibration/engineering), not a level of
+endogenous organisation. For example `C = {write O directly}` makes every
+nonempty `O` planner-achievable in a world with empty legal reachability. The
+seven-level map below uses `L1 := L1^ev ≡ L2`; `L1^C` is recorded separately.
+
+### L2 — Legally reachable
+
+`LegallyReachable(U,O) :≡ ∃ finite legal history w from x_0 with run(w) ∈ O`.
+No probability, fairness, robustness, repair or repeatability is required. This
+is the existential-schedule level (the path6 calibration world is L2 for its
+alternating goal while most schedules fail).
+
+### L3 — Endogenous-typical
+
+An endogenous law `μ` assigns to every state `x` a probability distribution
+`μ_x` over its enabled events (if infinitely many are enabled, an explicit
+probability law is required; there is no uniform law on a countable set).
+`μ` induces a probability measure `P_μ` on finite/infinite legal histories.
+**Full support** means `μ_x(a) > 0` for every `a` enabled at `x`. Define:
+
+- `Typ^+_μ(O,m) :≡ P_μ(m holds for O) > 0`;
+- `Typ^{a.s.}_μ(O,m) :≡ P_μ(m holds for O) = 1`.
+
+The central level **L3 is `Typ^{a.s.}_μ`**, with the mode declared (`hit` unless
+stated). Rationale: under full support, for finite-time `hit` organisation,
+`Typ^+ ⇔ L2` (§6 item 3), so positive probability adds no level; almost-sure is the
+first genuinely typical notion. Any threshold `≥ p` can be added but must be
+declared; no threshold is canonical. The law `μ` must be justified and compared:
+uniform over enabled events is the minimal-information discrete-event
+specialisation (an event-indexed stochastic kernel is itself a declared
+specialisation, not forced by the absence of a global clock); product of local
+stochastic rules is an alternative. If probabilities are assigned to traces,
+the pushforward/reweighting from linearisations must be declared; weighting
+traces by their number of linearisations is not canonical.
+
+### L4 — Fair-schedule robust
+
+For a declared fair class `F` (granularity and WF/SF):
+
+`FR_F(O,m) :≡ (F-nonempty from x_0) ∧ (∀ F-fair causal histories h from x_0,`
+`m holds for O along h)`.
+
+Nonvacuity is essential: if no fair history exists, universal quantification is
+vacuous. `FR_F` is trace-level: fairness must hold for every linearisation of
+the causal history, and no count of linearisations enters. Because `SF ⊆ WF`,
+`FR_WF ⇒ FR_SF`; the converse fails even in finite systems (W11). Thus L4 is a
+family, not one property; the two canonical members are `FR_SF` and `FR_WF`.
+
+### L5 — Self-maintaining
+
+A **local disturbance family** `D` is a set of partial maps `d : X ⇀ X`, each
+changing at most `r` declared sites (`r`-local), representing decay or damage;
+disturbances are not endogenous legal events and are not repair interventions.
+Let `Reach_O` be the set of states reachable by finite legal endogenous
+histories from `x_0` ending in `O`. A **mixed history** alternates legal
+endogenous events and arbitrary finite disturbance applications.
+
+Weak (existential-repair) self-maintenance. Define the **legal attractor** of
+`O`: `Attr_U(O) := {x ∈ X | some finite legal endogenous word from x ends in
+O}` (the empty word puts `O ⊆ Attr_U(O)`). Define
+
+`SM_∃(U,D,O) :≡ x_0 ∉ O ∧ Reach_O ≠ ∅ ∧ affectedness ∧ D-closure of Attr_U(O)`,
+
+where **affectedness** says some admissible disturbance maps some state in
+`Reach_O` outside `O` (so maintenance is not vacuous insensitivity), and
+**D-closure** says `∀x ∈ Attr_U(O), ∀d ∈ D`, `d(x) ∈ Attr_U(O)` whenever `d`
+is defined at `x`. This is the weakest repair guarantee: from every repairable
+state, and after any further local disturbance (including during repair), a
+legal endogenous repair word to `O` exists; the controller may choose the word,
+and no external repair action is allowed. It does not require every endogenous
+event choice to stay repairable (that is a stronger fairness/closure condition).
+A structure that no disturbance can affect is reported separately as
+**insensitive/static persistence**, not active self-maintenance.
+
+Strengthenings (kept separate): `SM_F` requires every `F`-fair endogenous
+continuation from every state in `Attr_U(O)` (after a finite disturbance
+prefix) to reach/persist in `O`; `SM_μ` requires the corresponding
+`P_μ`-almost-sure property under a declared disturbance kernel.
+The central L5 is `SM_∃`; it is the weakest level that says “repair is possible
+without external intervention”.
+
+### L6 — Self-enabling
+
+For organisation predicates `O₁, O₂` (or `O₁` and a newly enabled capability
+profile):
+
+`SE(U,O₁,O₂) :≡ x_0 ∉ O₁ ∪ O₂ ∧ O₁ ∩ Reach ≠ ∅ ∧`
+`(∃ legal word from x_0 to O₂ passing through O₁) ∧ (no-bypass gateway) ∧`
+`(new capability)`,
+
+where **no-bypass gateway** says there is no legal word from `x_0` to `O₂` all
+of whose prefixes avoid `O₁`; and **new capability** says some declared
+observable transition/outcome/behaviour available after `O₁` is unavailable in
+every `O₁`-avoiding reachable state (not merely an extra site or event count).
+A weaker `SE_weak` omits no-bypass (some path through `O₁` suffices); L6 is the
+strong gateway notion because “constructs conditions for further organisation”
+requires that `O₁` actually enables rather than merely accompanies. L6 is
+pairwise; unbounded chains of such pairs are treated in L7.
+
+### L7 — Sustained unbounded cumulative development
+
+A **development chain** is a family `(O_k)_{k∈ℕ}` of organisation predicates, a
+declared behavioural capability profile `Cap : X → P(T)` (equivalence classes
+of observable transformations/outcomes, not `|V|` or event count), and an
+infinite legal history `h` with prefix indices `n_0 < n_1 < ...` (indices are
+bookkeeping) such that for every `k`:
+
+1. `x_{n_k} ∈ O_k`, and `O_0` is not present at `x_0`;
+2. **cumulative gateway**: every legal path from `x_0` to `O_{k+1}` passes
+   through `O_k` (and hence through all earlier stages); `O_{k+1}` is
+   self-enabled by `O_k` in the sense of L6;
+3. **retention**: `O_k` is functionally retained at stage `k+1` — either its
+   supporting structure is still present or its role is realized in `O_{k+1}`
+   as expressed by a declared retention predicate `Ret(O_k, x_{n_{k+1}})`;
+4. **unbounded non-count capacity**: `Cap(x_{n_k}) ⊊ Cap(x_{n_{k+1}})` (or a
+   declared monotone behavioural preorder) and `⋃_k Cap(x_{n_k})` is unbounded
+   in distinct behavioural/transformation classes. Strictly increasing total
+   event count, active-site count, or noisy recurrence does not count.
+
+`Cum-∃(U)` is existence of such an infinite legal history/chain. Robust modes
+`Cum-F` (every `F`-fair history admits an unbounded cumulative chain; or no fair
+history caps out below some bound) and `Cum-μ` (`P_μ(unbounded chain)=1` or
+`>0`) are distinct strengthenings. The central L7 is `Cum-∃`; it already
+implies unbounded construction depth `n_k → ∞` and an unbounded state/capability
+space. A finite state space supports at most finitely many `Cap` values, so
+`Cum-∃` is impossible there. Conversely unbounded state space does not imply
+`Cum-∃` (W2, W6, W7).
+
+## 3. Implication structure and weakest extra conditions
+
+Let `T` abbreviate `Typ^{a.s.}_μ` and `T+` abbreviate `Typ^+_μ`. “Weakest extra
+condition” below means an exact necessary-and-sufficient condition where the
+definition gives one (repair closure, gateway, unbounded chain) or the finite
+end-component/bottom-SCC condition; where no such simple condition exists in
+infinite systems this is stated explicitly.
+
+### 3.1 Unconditional implications (by definition)
+
+| Implication | Holds | Reason |
+|---|---|---|
+| L1 → L2 and L2 → L1 | yes | unrestricted legal-event planner equals existential legal history |
+| `T+ → L2`, `T → L2` | yes | a positive-probability finite-time hit contains a finite legal prefix; a.s. implies positive |
+| `FR_F → L2` | yes | F-nonempty plus the fair witness hits `O` in a finite prefix |
+| L5 → L2 | yes | nonvacuous formation clause `Reach_O ≠ ∅` |
+| L6 → L2 | yes | `O₁` and `O₂` are both on a legal path from `x_0` |
+| L7 → L6 → L2 | yes | clauses 1–2 of L7 give the gateway/self-enabling pair at every stage |
+| L7 → L2 for every finite milestone | yes | each `O_k` lies on the chain |
+
+### 3.2 Non-implications and exact/sufficient side conditions
+
+| From → To | Universal? | Weakest condition / obstruction | Witness |
+|---|---|---|---|
+| L2 → T+ | yes if full support | automatic: every finite legal word has positive probability | — |
+| T+ → T | no | need `P_μ(avoid O)=0`; finite: no reachable closed end component disjoint from `O`; infinite: no simple trap criterion (positive hazards can kill a.s.) | W1, W6 |
+| L2 → T | no | finite: no reachable closed end component disjoint from `O`; infinite: eliminate all positive-probability avoiding recurrent classes; a uniform finite-time reach bound suffices | W1 |
+| L2 → FR_SF | no | finite: no reachable closed end component disjoint from `O`; infinite: no SF-fair causal history avoiding `O` | W1 |
+| L2 → FR_WF | no | much stronger: no WF-fair avoiding cycle; not implied by a.s. typicality | W1, W11 |
+| T → FR_SF | yes in finite full-support finite branching | finite end-component theorem (F1); infinite: fails (W2) | W2 |
+| T → FR_WF | no | finite failure already; need exclusion of WF-fair intermittent avoiders | W11 |
+| FR_SF → T | yes if `μ` is a.s. fair | automatic under finite branching, stationary full support; otherwise fail when μ puts positive probability on unfair paths | W9 |
+| FR_WF → FR_SF | yes | `SF ⊆ WF` | — |
+| FR_SF → FR_WF | no | need every WF-fair history constrained | W11 |
+| L2 → L5 | no | `D`-closure of the legal attractor `Attr_U(O)` + affectedness; structural sufficient: regenerating resource, reversible/redundant encoding, or idempotent repair enabled on damaged states | W3 |
+| L5 → FR/T | no (base `SM_∃`) | need fair/typical formation plus `SM_F`/`SM_μ` repair, and no fair O-avoiding formation trap | W8 |
+| FR/T → L5 | no | disturbance closure of the legal attractor is needed even if formation is robust | W3 |
+| L2 → L6 | no | need a no-bypass gateway `O₁` and a new behavioural capability; independent/terminal targets do not qualify | W3, W4 |
+| L5 → L6 | no | need a further capability inaccessible without `O` | W4 |
+| L6 → L5 | no | need repair closure at or after `O₁`/`O₂` | W5 |
+| L6 → FR/T | no | need fair/a.s. non-capped continuation; a competing fair abort defeats it | W6 |
+| L5 ∧ L6 → L7 | no | need unbounded Cap/resource supply and no finite cap; finite two-stage repair-and-enable systems cap | W10 |
+| L6 → L7 | no | bounded/finite chain of enablements | W5, W10 |
+| L4/T → L7 | no | fair recurrence or typical hitting of a fixed `O` has no unbounded capability growth; W7 cycles forever | W7, W2 |
+| L7 → L5 | no | one-way growth can be irreparably damaged | W6 |
+| L7 → FR_F | no | a fair abort path (deadlock/burn) may exist at some stage | W6 |
+| L7 → T | no | positive per-stage abort hazard makes long survival have probability 0 | W6 |
+| L5/L6/L7 → L1 | yes | all finite/chain formation clauses yield a legal witness; for L7 each finite stage does | — |
+
+### 3.3 Finite-state collapse (Thm F1–F4; proof sketch)
+
+Let `U` be finite-state (hence finite branching), `μ` full support, `x_0 ∉ O`
+for the hit mode, and include maximal finite deadlocks as fair. Then:
+
+**(F1, hit).** `T(hit) ⇔ FR_SF(hit) ⇔` no reachable closed end component `C`
+(nonempty, closed under every enabled event) with `C ∩ O = ∅`.
+
+Proof. `T(hit)` fails iff some bottom SCC disjoint from `O` is reachable with
+positive probability (finite Markov chain); with full support that bottom SCC is
+a closed end component and supports an SF-fair round-robin history, so
+`FR_SF(hit)` fails. Conversely an SF-fair history avoiding `O` has a set of
+states visited infinitely often that is closed under all enabled actions (else
+an enabled action is taken infinitely often or violates SF); it contains a
+closed end component disjoint from `O`. ∎
+
+**(F2, persist).** `T(persist) ⇔ FR_SF(persist) ⇔` every reachable bottom SCC
+is contained in `O` (equivalently, no reachable bottom SCC meets `X \ O`).
+
+**(F3, weak fairness).** Finite does **not** make WF-robust equivalent to
+a.s. typicality: `FR_WF ⇒ FR_SF`, strictly (W11). A WF-fair path may cycle
+through a non-closed recurrent region while an exit action is enabled only
+intermittently, never continuously; strong fairness forbids this. Hence the
+finite collapse is to **strong** fairness (and the end-component condition), not
+to all fair schedules.
+
+**(F4, infinite boundary).** In infinite systems neither direction is automatic
+without extra hypotheses: `T ⇏ FR_SF` (W2: the one-shot offer is a.s. taken
+under uniform μ, yet the fair history `inc^ω` avoids it) and `FR_SF ⇏ T` when
+`μ` is not a.s. fair (W9). If `μ` is a.s. fair (e.g. finite branching
+stationary full support), `FR_SF ⇒ T`.
+
+Thus **the finite-state hierarchy is not the general hierarchy**: L3 and L4_SF
+coincide in finite systems, while L4_WF remains strictly stronger even there;
+in infinite systems typicality probability and fairness come apart in both
+directions.
+
+## 4. Explicit counterexamples
+
+All finite examples are exact finite local-event systems in the sense of §1;
+`O` is the stated organisation predicate. “Uniform μ” means uniform over
+currently enabled events. `Typ+` denotes `Typ^+`; `T` denotes `Typ^{a.s.}`.
+
+### W1 — `branch_deadlock` (finite; L2, not typical/fair/self-maintaining)
+
+Sites `s0,s1`, values `{0,1}`, `x_0=(0,0)`. Events:
+`l`: `(0,0)↦s0:=1`; `r`: `(0,0)↦s1:=1`; `g`: `(1,0)↦s1:=1`.
+`O = {(1,1)}`. Legal: `l g` reaches `O`; `r` reaches terminal `(0,1)`.
+Uniform μ: hit probability `1/2`; `Typ+` true, `T` false, `FR_SF`/`FR_WF`
+false (`r` is a fair deadlock), `SM∃` false (disturbance `(1,1)↦(0,1)` has no
+repair), L6/L7 false. This is also `L1=L2` and shows `L2 ⇏ T/FR`; it is the
+minimal abstract version of the path6 schedule-dependence calibration.
+
+### W2 — `sudden_chance` (infinite sites; T true, fair-robust false)
+
+Sites `S:ℕ` and `G_k:{0,1}, k∈ℕ`; `x_0` all `0`. Events:
+`inc`: `S:=S+1` (always enabled); `hit_k`: enabled iff `S=k` and `G_k=0`,
+writes `G_k:=1`. `O :≡ ∃k, G_k=1`. Uniform μ at state `S=k`: enabled events are
+`inc` and `hit_k` (if `G_k=0`), so the chance to hit at stage `k` is `1/2`;
+`P_μ(no hit in first n stages)=2^{-n} → 0`, hence `T(hit)` and `T(persist)`
+true. Yet `inc^ω` is private: every `hit_k` is enabled at only one prefix, so it
+is neither cofinitely nor infinitely often enabled; `inc` is chosen infinitely
+often. `inc^ω` is therefore WF- and SF-fair (event and write-site granularity:
+site `G_k` is enabled once; site `S` acts), and avoids `O`. So `FR_WF`/`FR_SF`
+false. L6/L7 false. (`SM∃` can still hold here: advance to an unmarked future
+site and hit it; this example is only a typicality/fairness separator.) Shows
+`T ⇏ FR` in infinite systems.
+
+### W3 — `fragile_success` (finite; T/FR true, self-maintenance false)
+
+Single site `s∈{0,1,2}`, `x_0=1`; event `e`: `s=1 ↦ s:=2`; `O={2}`; disturbance
+`d`: `s=2 ↦ 0`. Endogenous dynamics has the unique finite history `e` to `2`, so
+L1/L2, `T`, `FR_WF`, `FR_SF` (hit and persist) all true. `d` sends `O` to `0`
+with no enabled endogenous event (e requires `1`): `SM∃` false; L6/L7 false.
+Shows `T/FR ⇏ L5` and `L2 ⇏ L5`.
+
+### W4 — `repair_static` (finite; self-maintaining, not self-enabling)
+
+Single site `s∈{0,1}`, `x_0=0`; event `e`: `0↦1`; disturbance `d`: `1↦0`;
+`O={1}`. `e` forms `O`; `Attr_U(O)={0,1}`, and `d` maps `1` to `0` (defined
+on `0` as well as the identity), so `Attr_U(O)` is `D`-closed and repair is
+possible after every disturbance. Thus `SM∃`, `SM_F`, `SM_μ` and L1/L2,
+`T`/`FR` hold. No further organisation/capability exists: L6 false, L7 false.
+Shows L5 ⇏ L6 and L4/T ⇏ L6.
+
+### W5 — `consume_pipeline` (finite; self-enabling, not self-maintaining)
+
+Sites `s0,s1∈{0,1,2}`, `x_0=(1,0)`; events `e1`: `(1,0)↦s0:=2`;
+`e2`: `(2,0)↦s1:=1`. `O₁={(2,0)}`, `O₂={(2,1)}`; disturbance `d`:
+`s0=2 ↦ s0:=0`. `e1` reaches `O₁`, `e2` enabled only at `O₁` reaches `O₂`;
+without `O₁` no path to `O₂` (`NewCap` = activation of `e2`/`O₂`), so
+`SE(U,O₁,O₂)` true. `d(O₂)=(0,1)` has no enabled event (`e1` needs `1`; `e2`
+needs `2`): `SM∃` false; finite so no L7. Endogenous dynamics is deterministic,
+so `T`/`FR` for `O₂` hold. Shows L6 ⇏ L5 and L6 ⇏ L7.
+
+### W6 — `one_way_unbounded` (infinite; L7, not L5/FR/T)
+
+Site `S : ℕ ∪ {dead}` plus readout site `R : ℕ`, `x_0: S=0`. For each `k∈ℕ`:
+`advance_k`: `S=k ↦ S:=k+1`; `burn_k`: `S=k ↦ S:=dead`;
+`cap_{k,j}` (`j<k`): `S=k ↦ R:=j` (distinct observable outcomes);
+`stutter`: `S=dead ↦ S:=dead`. Milestones `O_k = {S=k+1}`; `Cap(k+1)` is the
+set of observable outcomes `j<k+1` achievable by a single enabled event from
+stage `k+1`; `Cap(k+1) ⊊ Cap(k+2)` unbounded. Along
+`advance_0 advance_1 ...`, `x_0` is not in any `O_k`, every `O_{k+1}` is
+reachable only through `O_k`, and `Cap` is strictly increasing and retained
+(every earlier outcome remains reproducible at later stages). Hence `Cum-∃`
+true, so L6/L2 true for every finite stage. `burn_0 stutter^ω` is WF/SF-fair
+and avoids every `O_k`; at each stage `k` uniform μ chooses `advance` or `burn`
+with equal probability (the `cap` events loop without changing `S`), so
+`P(reach O_k)=2^{-(k+1)}` and `P(unbounded chain)=0`. Disturbance
+`S=m ↦ S:=dead` (m≥1) is irreparable, so no milestone `O_k` is self-maintaining.
+Hence L7 ⇏ L5, L7 ⇏ FR, L7 ⇏ T. This also shows unboundedness is non-count:
+`Cap` is a behavioural outcome profile, not `|V|` or event count.
+
+### W7 — `tick_tock` (finite; recurrence without accumulation)
+
+Single site `s∈{0,1}`, `x_0=0`; events `t0:0↦1`, `t1:1↦0`; `O={1}`. Every
+fair infinite history alternates forever and visits `O` infinitely often:
+`FR` hit/recur true (for appropriate modes), `persist` false, `T` hit/recur
+true, `persist` false. No capability grows; finite state; `Cum-∃` false. Shows
+unbounded time/event count and fair recurrence are not L7; finite systems cannot
+satisfy L7.
+
+### W8 — `repair_with_bad_seed` (finite; SM∃, not FR/T)
+
+Sites `s0,s1∈{0,1}`, `x_0=(0,0)`; events `form`: `(0,0)↦s0:=1` (reaches
+`O={(1,0)}`); `bad`: `(0,0)↦s1:=1` (reaches terminal `(0,1)`); disturbance `d`:
+`s0=1↦s0:=0`. From `O`, `d` returns to `(0,0)`, and `form` repairs to `O`, so
+`SM∃` true (repair path exists); but `bad` is a fair terminal trap and uniform
+μ fails with probability `1/2`. So `T` and `FR_SF/FR_WF` false. Shows
+`L5 ⇏ L4/T` even in finite systems for base existential repair.
+
+### W9 — `summable_offer` (infinite; FR true, a.s. typical false)
+
+Sites `C:ℕ`, `G:{0,1}`, `x_0=(0,0)`; events `inc`: `C:=C+1` always;
+`h`: enabled iff `G=0`, writes `G:=1`. `O={G=1}`. Let the endogenous kernel at
+counter value `C=n` choose `h` with probability `2^{-(n+2)}` and `inc` with the
+remaining probability. Every WF/SF-fair history must take `h` at some finite
+time (if not, `h` is cofinitely enabled and chosen finitely often, violating
+WF), so `FR_WF` and `FR_SF` true. But
+`P_μ(never h)=∏_{n≥0}(1-2^{-(n+2)}) > 0` (since `∑ 2^{-(n+2)}=1/2`), so
+`T` false (while `T+` true). This counter-indexed kernel is an explicitly
+declared non-autonomous law (flagged, not a canonical homogeneous stochastic
+rule); it separates fair robustness from μ-almost-sure typicality and shows the
+extra hypothesis “μ is a.s. fair” in `FR⇒T` is not redundant.
+
+### W10 — `repairable_two_stage` (finite; L5 ∧ L6, not L7)
+
+Sites `s0,s1∈{0,1,2,3}`, `x_0=(0,0)`. Events: `seed`: `(0,0)↦s0:=1` (`O₁`);
+`advance`: `(1,0)↦s0:=2`; `build2`: `(2,0)↦s1:=1` (`O₂`);
+`fix_s0`: `(0,1)↦s0:=2`; `fix_s1`: `(1,1)↦s0:=2`. Disturbances can reset
+either site to `0`. Every one of the six reachable states has a legal path to
+`O₂=(2,1)` (the listed transitions are deterministic to `O₂`), and resetting a
+site to `0` lands in one of those six states; hence `Attr_U(O₂)` is `D`-closed
+and `SM∃`/`SM_F`/`SM_μ` hold for target `O₂`. `seed` makes `O₁` reachable;
+`build2` is enabled only after `O₁` and `advance`, and no path reaches `O₂`
+without `O₁`; hence `SE(O₁,O₂)` holds. Finite state and bounded capability ⇒ no L7. Shows `L5 ∧ L6 ⇏ L7`; the
+missing requirement is unbounded capacity/generative closure, not merely repair
+plus one-shot enablement.
+
+### W11 — `intermittent_offer` (finite; FR_SF true, FR_WF false, T true)
+
+Site `S∈{0,1}`, `G∈{0,1}`, `x_0=(0,0)`; events `b`: `S=0↦S:=1`; `c`:
+`S=1,G=0↦S:=0`; `a`: `S=1,G=0↦G:=1`; `O={G=1}`. The infinite history
+`b c b c ...` never chooses `a`. `a` is enabled at infinitely many prefixes
+(every visit to `S=1`) but not cofinitely (disabled at `S=0`); `b,c` are chosen
+infinitely often, so this history is WF-fair but not SF-fair. Every SF-fair
+history must choose `a` (if it never does, `a` is enabled infinitely often but
+chosen finitely), hence `FR_SF` true while `FR_WF` false. Uniform μ chooses `a`
+or `c` equiprobably at each visit to `S=1`, so `P(never a)=0`: `T` hit/persist
+true. Thus finite systems already separate `T` from full `FR_WF`; the
+finite equivalence is with strong fairness only.
+
+## 5. Is the hierarchy total?
+
+No. The partial order (ignoring the definitional L1≡L2 collapse) has:
+
+```
+                L7 (Cum-∃)
+                 │  (by definition: gateway + retention + unbounded Cap)
+                 ▼
+                L6 (SE)
+                 │
+                 ▼
+L1 ≡ L2 (legal reach) ◄── L3 (Typ^a.s.)  [finite: L3 ⇔ FR_SF]
+        ▲                    ▲
+        │                    │ (strictly stronger in finite: W11)
+        ├── L4_SF ───────────┘
+        ├── L4_WF (strictly implies L4_SF; not implied by T even finite)
+        ├── L5 (SM∃)  [incomparable with L6, L4, L3; W3/W4/W5/W8]
+        └── L7 ──► L6, L2, but not L5/L4/L3 (W6)
+```
+
+Key incomparabilities/witnesses:
+
+- **L5 vs L6**: W4 (L5, not L6) and W5 (L6, not L5).
+- **L5 vs L3/L4**: W3 (L3/FR, not L5), W8 (L5, not T/FR).
+- **L4 vs L6**: W4 (L4, not L6), W6 (L6, not L4).
+- **L7 vs L5/L4/L3**: W6 (L7, not any of them); L5/L4/T do not give L7
+  (W4, W7).
+- **L3 vs L4**: finite T ⇔ FR_SF under full support, but T ⇏ FR_WF (W11);
+  infinite incomparable (W2, W9).
+- **L5 ∧ L6 vs L7**: W10 (both, not L7); need unbounded capacity and
+  non-capping generative depth.
+
+**Finite / bounded / unbounded.**
+
+- *Finite-state*: L1≡L2; `T+`≡L2; T(hit)⇔FR_SF(hit)⇔no closed end component
+  disjoint from `O`; T(persist)⇔FR_SF(persist)⇔all bottom SCCs ⊆ `O`;
+  `FR_WF` strictly stronger (W11); L7 impossible; L5/L6 realisable and
+  incomparable (W4, W5, W8, W10).
+- *Bounded-site/unbounded-state*: finite sites but unbounded counters/event
+  families can make X infinite. L7 possible only if there is an unbounded
+  non-count capability chain and unbounded construction depth; finite capacity
+  or fixed event budget forbids L7 (local-write lower bound). Unbounded state
+  alone does not give L7 (W2, W6, W7).
+- *Unbounded/growing*: L7 realisable (W6); positive probability of each finite
+  stage does not imply positive probability of the unbounded chain
+  (`P(Cum)` may be 0, W6); unbounded event count/recurrence is not cumulative
+  (W7); probability and fairness separate (W2, W9). “Sustained” is an
+  order-theoretic/infinite-history condition (every finite prefix has its
+  inherited past; no global clock), not a claim about an external time
+  parameter.
+
+## 6. Lean-ready theorem and counterexample list
+
+The finite core is directly encodable using the existing `LocalEvent` /
+`LocalState` / `applyEvent` / `runLocal` pattern in
+`experiments/autonomous_organization/AutonomousOrganization.lean` augmented with
+states, enabledness, outcomes and fairness. Infinite probabilistic claims need a
+separate measure-theoretic layer (Mathlib `MeasureTheory` or exact finite
+truncations); this note flags which statements are first-pass finite Lean
+targets. No `sorry`/`admit`/`native_decide`/`unsafe`/custom axioms.
+
+### 6.1 Definitions (Lean-ready)
+
+- `LocalUniverse (V X A : Type)` with `read write : A → Finset V`, `rule`,
+  `init : ∀ v, X v`; `Enabled x a`; `Step x a x'`; `LegalWord x w`; `Run`.
+- `Independent a b : Prop` (from footprints); `TraceEquiv w w'` (adjacent
+  independent swaps); `CausalTrace`.
+- `FairStrong γ h`, `FairWeak γ h` for `h : ℕ → Option (A × X)` (with `∀ᶠ`
+  / `Frequently` or explicit `∃^∞` predicates); finite maximal histories
+  included as fair; `FairTrace F τ`.
+- `Org : X → Prop`; `Hit O h`, `Persist O h`, `Recur O h`.
+- `PlannerAchievable U O`, `LegallyReachable U O` (definitionally equal);
+  `TypA.s. μ O m`, `TypPos μ O m`; `FR F O m`;
+  `SelfMaint U D O` (with legal attractor `Attr_O`, `Reach_O`, `Affected`,
+  `DClose Attr_O`);
+  `SelfEnabling U O1 O2` (`NoBypass`, `NewCap`);
+  `Cumulative U O Cap Ret` (infinite history, monotone prefix milestones,
+  gateway, retention, unbounded `Cap`).
+
+### 6.2 Theorems (finite core first, then infinite statements)
+
+1. **`planner_iff_legal`**: `PlannerAchievable U O ↔ LegallyReachable U O`.
+2. **`commute_independent`**: independent enabled events commute; finite
+   `TraceEquiv` words have equal endpoints; endpoint reachability is
+   trace-invariant.
+3. **`pos_typ_iff_legal`**: full-support `μ` ⇒ `TypPos μ O hit ↔
+   LegallyReachable U O`.
+4. **`typ_implies_legal`**: `TypA.s. μ O m → LegallyReachable U O` (for
+   nonempty `m`).
+5. **`fair_implies_legal`**: `FairNonempty F → (∀ h ∈ F, Hit O h) →
+   LegallyReachable U O`.
+6. **`finite_end_component_hit`** (F1): finite `U`, full-support `μ`, `x_0 ∉ O`
+   ⇒ `TypA.s. μ O hit ↔ FR FairStrong O ↔ ∀ C, ClosedEndComponent C →
+   Reachable C → C ∩ O ≠ ∅`.
+7. **`finite_bottom_scc_persist`** (F2): finite `U`, full support ⇒
+   `TypA.s. μ O persist ↔ FR FairStrong O persist ↔ ∀ C, BottomSCC C →
+   Reachable C → C ⊆ O`.
+8. **`wf_strictly_stronger`**: `FR FairWeak O m → FR FairStrong O m`;
+   `¬ (FR FairStrong O hit → FR FairWeak O hit)` (W11).
+9. **`infinite_boundaries`**: infinite deterministic constructions W2 and W6
+   satisfy the legal/fair predicates; with a declared `μ`, W2 gives
+   `TypA.s. ∧ ¬FR_SF`; W9 (explicit kernel) gives `FR_SF ∧ ¬TypA.s.`.
+10. **`selfMaint_implies_legal`**, **`selfEnabling_implies_legal`**;
+    **`sm_not_se`** (W4), **`se_not_sm`** (W5), **`sm_not_fr_or_typ`** (W8),
+    **`se_not_fr`** (W6), **`cum_not_sm`** (W6), **`sm_and_se_not_cum`**
+    (W10).
+11. **`finite_not_cumulative`**: `[Fintype X]` (or finitely many `Cap`
+    values) ⇒ `¬ Cumulative U O Cap Ret`.
+12. **`bounded_budget_not_cumulative`**: a chain with unbounded milestones
+    needs unbounded prefix length; one-site-write lower bound (`first_writer_necessity`,
+    `autonomous_accumulation_lower_bound`) gives `k` newly active sites requiring
+    `≥ k` events; hence no fixed budget supports unbounded new structure.
+13. **`representation_invariance`**: bijective site/value/event relabelling and
+    trace quotient transport all levels; pushforward `μ` on traces (not raw
+    linearisation counts) is the invariant probability object.
+14. **`selfMaint_modes`**: `SM_F → SM_∃` and `SM_μ → SM_∃`; W8 shows the
+    converses fail.
+
+### 6.3 Counterexample list (formalisation targets)
+
+Finite, kernel-decidable (no `native_decide`; explicit case proofs):
+`W1 branch_deadlock`, `W3 fragile_success`, `W4 repair_static`,
+`W5 consume_pipeline`, `W7 tick_tock`, `W8 repair_with_bad_seed`,
+`W10 repairable_two_stage`, `W11 intermittent_offer`. Infinite/measure
+counterexamples: `W2 sudden_chance` (fair vs a.s. typical), `W6 one_way_unbounded`
+(L7 vs repair/fairness/typicality; stagewise finite truncations are decidable),
+`W9 summable_offer` (a.s.-unfair kernel; requires probability layer).
+
+## 7. Prior art and evidence record
+
+Searches used sparingly: fairness/weak-strong definitions, Mazurkiewicz trace /
+non-interleaving fairness, finite-MDP almost-sure/fair reachability, autopoiesis
+and open-ended evolution. Primary sources actually read:
+
+1. **K. R. Apt and E.-R. Olderog**, “Proof Rules and Transformations Dealing
+   with Fairness,” *Science of Computer Programming* **3** (1983), 65–100.
+   Definitions of weak and strong fairness on p. 68: finite terminating (1) and
+   failing (2) computation sequences are fair; weak fairness: if guard `B_i` is
+   almost always true then `S_i` is chosen infinitely often; strong fairness:
+   if `B_i` is infinitely often true then `S_i` is chosen infinitely often.
+   URL: https://ir.cwi.nl/pub/10274/10274D.pdf (PDF pp. 3–4; printed pp. 67–68).
+   Used for Def. 1.3 and finite-deadlock convention; no claim imported beyond
+   these definitions.
+2. **M. Z. Kwiatkowska**, *Fairness for Non-Interleaving Concurrency*, PhD
+   thesis, University of Leicester, 1989. Abstract p. i; Introduction pp. 2–5
+   (no global clock and no centralised scheduler); pp. 14–15 (process vs event
+   fairness do not coincide; the `print('a')/print('b')/print('c')` example);
+   Chapter 4, pp. 119–130 (“Fairness for Non-Interleaving Concurrency”; trace
+   semantics, anomalies of naive interleaving fairness, event/process fairness
+   hierarchy). URL:
+   https://wcl.cs.rpi.edu/pilots/library/papers/consensus/1989kwiatkowskamzphd.pdf.
+   Used for causal-independence/trace framing and fairness-granularity caveat.
+   Our finite end-component theorem (F1/F2) is proved here directly; the thesis is
+   prior art for the non-interleaving problem, not a source for that theorem.
+3. **W. Banzhaf, B. Baumgaertner, G. Beslon, R. Doursat, J. A. Foster,
+   B. McMullin, V. V. de Melo, T. Miconi, L. Spector, S. Stepney and R. White**,
+   “Defining and simulating open-ended novelty: requirements, guidelines, and
+   challenges,” *Theory in Biosciences* **135** (2016), 131–161,
+   doi:10.1007/s12064-016-0229-7. pp. 133–134 distinguish open-endedness as
+   continual novelty/unbounded evolution/complexity and warn that “absence of
+   time limit within a small set of possible outcomes … is the hallmark of
+   attractor dynamics … it has nevertheless reached an end state”; Taylor's
+   criterion requires an indefinite variety of phenotypes rather than cycling
+   through a finite set. URL:
+   https://www.cs.mun.ca/~banzhaf/papers/OEE_2016.pdf. Used to motivate L7's
+   non-count, non-cycle, unbounded-capability clauses.
+4. **C. Rider**, “Closure of Constraints as a Theoretical Model,”
+   *Philosophy of Science* **92**(3) (2025), 548–565 (secondary discussion of
+   Moreno–Mossio–Montévil–Bich autonomy theory). Section 3 describes
+   organisational closure as self-regulation, self-maintenance and self-repair
+   through mutually constraining components whose boundary conditions are
+   maintained by the system, while remaining thermodynamically open; it
+   distinguishes such closure from a feedback loop or externally held
+   structure. URL:
+   https://www.cambridge.org/core/journals/philosophy-of-science/article/closure-of-constraints-as-a-theoretical-model/66F5B26F146D1DF12CB1B3019B50734A.
+   Used only as conceptual motivation for L5's D-closure/affectedness
+   conditions; the primary formalisation here is our own.
+5. **Baier–Katoen**, *Principles of Model Checking* (MIT Press, 2008), Chapter
+   10.6.5 “Fairness,” p. 883 ff. (TOC verified: §10.6.5 at p. 883; §10.6.4
+   at p. 880). Standard finite-MDP fair-scheduler/end-component theory is
+   neighbouring prior art for F1/F2; exact Theorem 10.133 was not verified from a
+   readable page in this session, so no theorem number is claimed here and F1/F2
+   are proved directly under our stated hypotheses.
+
+Established versus new: fairness definitions, non-interleaving fairness
+granularity, open-endedness cautions and organisational-closure motivation are
+established prior art. The explicit seven-level LES definitions, L1≡L2
+collapse, finite T⇔FR_SF end-component collapse with FR_WF strictness
+(W11), infinite separations W2/W6/W9, non-total-hierarchy witnesses W3–W11,
+and the Lean-ready theorem/counterexample list are this note's contribution.
+All finite/nonexistence claims are proved by construction above; the infinite
+probabilistic claims W2/W6/W9 are exact statements about the declared kernels.
+
+## 8. Risks and open items
+
+- The L7 capability profile `Cap` must ultimately be defined observably
+  (generator/observer separation), not by an event-label list; W6's `R:=j`
+  outcomes are a stand-in for a behavioural profile. A general representation-
+  invariant capability order remains open.
+- The self-maintenance definition quantifies over all finite local disturbance
+  sequences; under an infinite adversarial disturbance stream, `SM_F`/`SM_μ`
+  need a separate disturbance fairness/measure assumption, not yet fixed.
+- `L1^C` exogenous planner power is a calibration/control notion; experiments
+  must report separately whether a trajectory used non-endogenous interventions.
+- Infinite-system typicality requires choosing a trace-level probability law;
+  uniform-over-enabled-events weights linearisations and must be compared with
+  trace-reweighted and local-stochastic alternatives.
+- All physical/quantum/gravity lifts remain conditional and unclaimed.

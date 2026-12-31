@@ -1,0 +1,164 @@
+{
+  "checks": {
+    "Q4_torus_explicit_isomorphism": {
+      "detail": {
+        "bijection": true,
+        "edges_preserved": true
+      },
+      "ok": true
+    },
+    "Q4_torus_identical_operational_profiles": {
+      "detail": {
+        "boundary_minima_equal": true,
+        "diameter": [
+          4,
+          4
+        ]
+      },
+      "ok": true
+    },
+    "all_finite_topologies_present": {
+      "detail": [
+        "K3_3",
+        "complete6",
+        "complete8",
+        "cube_Q3",
+        "cycle6",
+        "cycle8",
+        "grid2x3",
+        "grid2x4",
+        "path6",
+        "path8",
+        "star6",
+        "star8",
+        "wagner_M8"
+      ],
+      "ok": true
+    },
+    "behavioral_influence_equals_declared_n6": {
+      "detail": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ok": true
+    },
+    "contrast_outcomes_match_derived_expectations": {
+      "detail": {
+        "C10_sensitivity_relabel_and_rules": true,
+        "C1_formation_matched": true,
+        "C2_prevented_inert": true,
+        "C3_removed_budget": true,
+        "C4_damage_invariance": true,
+        "C5_behavioral_equals_declared": true,
+        "C6_low_diameter_not_dimension": false,
+        "C7_ordered_vs_nongeometric_boundaries": false,
+        "C8_degree_diameter_matched_pair": false,
+        "C8b_degree_diameter_matched_noniso": true,
+        "C9_single_raw_ablation_realized_horizon": true
+      },
+      "ok": true
+    },
+    "cube_Q6_lower_diameter_larger_early_balls_than_torus8x8": {
+      "detail": {
+        "cube_diam": 6,
+        "torus_diam": 8
+      },
+      "ok": true
+    },
+    "finite_goal_state_multiplicity_varies": {
+      "detail": {
+        "complete8": 560,
+        "path6": 3,
+        "path8": 3,
+        "star8": 210
+      },
+      "ok": true
+    },
+    "formation_min_5_independent": {
+      "detail": [],
+      "ok": true
+    },
+    "n16_m8_isoperimetry_independent": {
+      "detail": [],
+      "ok": true
+    },
+    "n64_m4_isoperimetry_independent": {
+      "detail": [],
+      "ok": true
+    },
+    "relabeling_all_invariant": {
+      "detail": {
+        "cube_Q3": true,
+        "grid2x4": true,
+        "path6": true,
+        "star6": true
+      },
+      "ok": true
+    },
+    "single_damage_and_extinction_independent": {
+      "detail": [],
+      "ok": true
+    },
+    "star_complete_saturation": {
+      "detail": {
+        "complete_diam": 1,
+        "star_diam": 2
+      },
+      "ok": true
+    }
+  },
+  "failed_checks": [],
+  "passed": true,
+  "results_file": "data/results.json",
+  "results_sha256": "f0bce4c1bca0f17a4e5564947b2ad7ff2735841012e8d4a02383d81511c2ef63",
+  "schema": "d_emergent_geometry_verification_v1",
+  "tamper_probes": {
+    "all_probes_caught": true,
+    "probes": [
+      {
+        "caught": true,
+        "failed_checks": [],
+        "name": "baseline"
+      },
+      {
+        "caught": true,
+        "must_fail": "formation_min_5_independent",
+        "name": "formation_min_edited_to_4"
+      },
+      {
+        "caught": true,
+        "must_fail": "single_damage_and_extinction_independent",
+        "name": "single_damage_edited_to_2"
+      },
+      {
+        "caught": true,
+        "must_fail": "n16_m8_isoperimetry_independent",
+        "name": "n16_isoperimetry_edited"
+      },
+      {
+        "caught": true,
+        "must_fail": "Q4_torus_identical_operational_profiles",
+        "name": "Q4_torus_profile_edited"
+      },
+      {
+        "caught": true,
+        "must_fail": "n64_m4_isoperimetry_independent",
+        "name": "n64_m4_edited"
+      },
+      {
+        "caught": true,
+        "must_fail": "relabeling_all_invariant",
+        "name": "relabeling_flag_edited"
+      },
+      {
+        "caught": true,
+        "must_fail": "contrast_outcomes_match_derived_expectations",
+        "name": "contrast_flag_edited"
+      }
+    ]
+  }
+}

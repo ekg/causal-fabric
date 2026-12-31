@@ -1,0 +1,45 @@
+{
+  "lane": "B_scheduling_team1",
+  "status": "retrospective_protocol_record_unblinded_calibration_only",
+  "governing_docs": [
+    "DIRECTION.md",
+    "SPONTANEOUS_ORGANIZATION_PROGRAM.md",
+    "notes/spontaneous_organization/orientation.md",
+    "notes/spontaneous_organization/protocol.md"
+  ],
+  "blinded": false,
+  "discovery_worlds": false,
+  "held_out_split": false,
+  "question": "What scheduler information (intervention cost, selection bias, rarity) is needed to produce the Stage-1 organization goal on path6/cycle6, and how do uniform-history, uniform-enabled-event, uniform-enabled-site, local-stochastic, trace-class and adversarial-fairness baselines compare?",
+  "seven_levels_addressed": [
+    "planner-achievable",
+    "legally reachable",
+    "typical endogenous",
+    "fair-schedule robust"
+  ],
+  "world_class": "Stage-1 predefined path6 and cycle6 intact generational worlds; finite deterministic one-site-write local events; declared non-disrupt (24) and full (30, including disrupt) action sets; fixed lengths 5 and 6 and all terminal disruption-free histories.",
+  "measures": [
+    "exact counts and rarities P_UH, P_UE, P_US, P_UC",
+    "exact branch products b(w) and plan self-information c=min_goal log2 b(w)",
+    "exact word-level and trace-class total variation and likelihood ratios",
+    "exact forcing-intervention number via finite-horizon game DP",
+    "exact non-goal SCC classification under weak, event-strong and Gouda-transition fairness",
+    "exact selection-information sandwich log2(1/p) <= c <= log2(1/p)+log2 N_G"
+  ],
+  "decision_rule": "Exact rational/integer recomputation; pass if exact values agree and exact inequality checks hold; no statistical test, no rounded value used as claim evidence.",
+  "planned_controls": [
+    "four history laws P_UH/P_UE/P_US/P_UC on the same worlds and budgets",
+    "growth-only vs full actions",
+    "fixed length 5 vs terminal/length 6",
+    "event clocks vs site clocks",
+    "adversarial weak/strong/Gouda fairness vs uniform stochastic policies"
+  ],
+  "negative_examples": [
+    "do-nothing all-VAC static persistence (fair lasso)",
+    "extinction via disrupt_0,disrupt_2",
+    "supplied-structure Stage-1 calibration world",
+    "planner-achievable low-probability organization under full actions",
+    "non-goal terminal dead ends in disruption-free process"
+  ],
+  "post_hoc_note": "Recorded retrospectively after exploratory exact calculations; claims scoped as calibration, theorem, counterexample, refuted and open; no discovery-world claims."
+}

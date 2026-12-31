@@ -1,0 +1,96 @@
+{
+  "id": "lane_c_self_maintenance_team1_prereg",
+  "program": "Spontaneous Organization",
+  "lane": "C. Self-maintaining causal fabric",
+  "owner": "research-worker (team 1)",
+  "date": "2026-12-31",
+  "registration_status": "unblinded_single_team_post_hoc_protocol_record",
+  "registration_note": "This is an unblinded single-team mechanism study. It was not three-role blinded and no held-out split was created; the record documents the question, exact protocol, deviations and decision rules alongside the exact enumeration. Protocol deviations are listed in manifest.json and the amendment_log below.",
+  "question": "Can a finite symmetric local-event world create and maintain pathways/structures through the operations they enable, with local decay/unavailability unless maintained, without a privileged node or index-directed activation; and what exact separation exists between supplied potential connectivity and genuinely generated connectivity at matched budgets?",
+  "levels_addressed": {
+    "2_legally_reachable": "exact reachability from each single-seed initial state and from all-inactive",
+    "3_typical_endogenous": "finite-horizon exact rational probabilities under uniform enabled-event choice only (n=3 K3, H<=4); no infinite-horizon claim",
+    "5_self_maintaining": "exact single-site and finite-burst constructive repair closure with local decay; one-step exact restoration at full lifetime",
+    "not_claimed": [
+      "4_fair_schedule_robust",
+      "6_self_enabling",
+      "7_sustained_unbounded_cumulative_development"
+    ]
+  },
+  "world_class": {
+    "n": [3, 4],
+    "potential_connectivity": ["complete_K4", "ring_C4", "path_P4", "two_pairs_2K2"],
+    "sites": "binary node activity a_i in {0,1}; edge lifetime l_ij in {0..L} for supplied potential pairs P",
+    "events": {
+      "grow": "l=0 and exactly one endpoint active -> l=1 (symmetric XOR boundary)",
+      "conduct": "both ordered directions per pair; source active, target inactive, l>0 -> target active",
+      "renew": "both endpoints active, 0<l<L -> l=L (interior pathway maintenance)",
+      "decay_node": "a=1 -> 0 (local disturbance)",
+      "decay_edge": "l>0 -> l-1 (local disturbance/unavailability)"
+    },
+    "writes_per_event": 1,
+    "initial_conditions": "each single-seed state (one active node, all edges 0) plus all-inactive control; law is uniform across indices"
+  },
+  "disturbance_model": {
+    "disturbance_events": ["decay_node_i", "decay_edge_ij"],
+    "constructive_events": ["grow_ij", "conduct_a_to_b", "renew_ij"],
+    "primary_repair_discipline": "repair words restricted to constructive events; no self-destruction as repair",
+    "sensitivity": "all-actions repair including decay events also computed and reported; it can shrink the active set and is not counted as self-maintenance"
+  },
+  "budget_horizon_stopping": {
+    "state_spaces": "full finite products: K4 L2 = 11,664 states; C4 L2 = 1,296; P4 L2 = 432; 2K2 L2 = 144; n=3 K3 L2 = 216",
+    "enumerations": "exact exhaustive state/action enumeration and multi-source reverse BFS",
+    "bursts": "all distinct-active-site decay subsets k=1..8 for canonical ring state; k=1..7 for canonical tree",
+    "uniform_control_horizon": [1, 2, 3, 4],
+    "stopping_rule": "complete enumeration; no sampling"
+  },
+  "operational_measures": {
+    "collective": "|A|>=2 active nodes connected via interior active edges",
+    "closed_collective": "collective with no active boundary (one active endpoint) or orphan (zero active endpoints) edge",
+    "cycle_core": "closed_collective with every active node interior degree >= 2",
+    "single_damage_repair": "for every reachable closed collective and every active site local decay, exact minimum constructive events to any closed collective (or unrecoverable)",
+    "exact_restoration": "for canonical full-lifetime closed collectives, exact minimum constructive word restoring the identical state",
+    "burst": "simultaneous distinct-site single decays; exact constructive reachability to goal",
+    "supplied_vs_generated": "P = declared potential pair index; E(s) = active edge registers subset P; report both and compare identical damaged state across P"
+  },
+  "decision_rules": {
+    "pass": "all exact assertions in test_c_lane.py pass and released data/raw.json, data/results.json and visualization metadata hashes verify",
+    "supported": "exact counts/probabilities reported with denominators; no qualitative claim beyond enumerated worlds",
+    "abstain": "any infinite-horizon/fair-schedule/typical long-horizon claim"
+  },
+  "planned_controls": {
+    "shuffling": "all 24 S4 permutations on K4 (exhaustive equivariance; 0 mismatches expected); graph automorphism groups for C4/P4",
+    "matched_cost": [
+      "equal prefix cost 2: retain formed interior pathway vs locally decay it",
+      "equal prefix cost 3: renew maintained pathway vs decay it after use",
+      "matched rule ablation: no_renew at L=2 vs base at L=1 (isomorphic reachable systems)",
+      "matched potential connectivity: same n, L, rules, seed, budget, identical damaged state, P in {K4,C4,P4,2K2}"
+    ],
+    "ablations": ["no_grow", "no_conduct", "no_renew", "grow_both_active", "no_node_decay", "no_edge_decay", "no_decay"],
+    "negatives": [
+      "do-nothing static persistence: no_decay world, 0 damage cases",
+      "noisy non-generative: no_conduct (grow only boundaries; 0 closed collectives)",
+      "extinction/death: all-inactive absorbing state; uniform death probability 1/3 after one event",
+      "supplied-structure calibration: supplied potential P is a priori, compared across four P sets; adaptive model read-only calibration contrast",
+      "planner-achievable low-typicality: min 2 events vs exact uniform finite-horizon hit 1/6 at H=2 and death 1/3 at H=1",
+      "cost-matched/rule ablation controls as above; randomized simple-rule ensemble not run (deviation)"
+    ]
+  },
+  "amendment_log": [
+    {
+      "date": "2026-12-31",
+      "amendment": "Recorded protocol as unblinded single-team post-hoc record; no three-role blinding, no held-out split.",
+      "reason": "Single research-worker lane execution."
+    },
+    {
+      "date": "2026-12-31",
+      "amendment": "Added all-actions repair sensitivity after primary constructive-only analysis showed supplied-potential separation; reported that allowing decay as repair equalizes repaired-state cost at 3 across K4/C4/P4/2K2 and turns 288 K4 unrecoverable cases into cost-1 active-set shrinking.",
+      "reason": "Measurement sensitivity discipline; distinguishes self-maintenance from self-destruction/shrinking."
+    },
+    {
+      "date": "2026-12-31",
+      "amendment": "Non-complete supplied potentials (C4, P4) have only Aut(P) symmetry, not S_n; reported D4 / order-2 groups and node orbits separately from the fully S4-symmetric K4 world.",
+      "reason": "Correct symmetry accounting: supplied potential connectivity is additional supplied structure."
+    }
+  ]
+}

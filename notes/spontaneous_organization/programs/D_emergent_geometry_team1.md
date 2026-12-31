@@ -1,0 +1,9 @@
+# Lane D — Emergent Geometry Team 1
+
+**Orientation.** `DIRECTION.md` asks what sustained organization requires of a causal fabric and what geometry it generates. Alternatives: self-maintenance success may be topology-invariant; geometry may be recoverable only as an intervention-profile vector; low diameter may be mistaken for dimension; external labels may be operationally unrecoverable. Advance is an exact matched-budget map; failure is inferring geometry from success or a scalar; counts are scaffolding.
+
+**Exact results (unblinded, provisional).** Across 13 finite n=6/8 worlds (path, cycle, grid, star, complete, K3,3, cube_Q3, Wagner), base-rule formation is exactly 5 events, single repair 1, double repair 2, environment-ablated repairs 1/2, removal total 7, triple-scaffold extinction unreachable — topology-invariant. Single-raw initials enable zero non-disrupt events despite connected potential adjacency. Yet budget-5 goal states range 3 (path) to 560 (complete8), producer redundancy 6 (star8) to 14 (complete8).
+
+**Geometry.** Diameter is not dimension: star64 (diam 2) and complete64 (diam 1) saturate; cube_Q6 (diam 6) has larger balls (7,22,42) and m=4 boundary (15,16) than torus8x8 (diam 8; 5,13,25; (8,8)); binary_tree64 has diam 11 but λ=1. cube_Q4 and torus4x4 are isomorphic (Gray bijection), profiles identical; matched circulant16(1,2) differs (m8 boundary (4,6) vs (6,8)). At n=16, expander m8 edge boundary 6 exceeds grid (4), not torus/Q4 (8). k=1..3 log-log slopes (grid 1.45, Q6 1.76, expander 1.71) are not dimension.
+
+**Boundary.** Rule-degree thresholds matter (path τ=3 fails; three-raw grid/star/complete reach goal in 5). Relabeling invariance holds 10/10 checks on four worlds. Generated connectivity, asymptotic expansion, typicality and blinded replication remain open. Artifacts: `experiments/spontaneous_organization/lanes/d_geometry/`.

@@ -1,0 +1,444 @@
+"""Stage-1 dialogue study: role-catalyzed cumulative generations of scaffold.
+
+Local rules (one-site writes, no supplied structure/install action):
+- nucleate: vacant site with >=2 raw neighbors -> scaffold (raw interaction)
+- grow: vacant/raw site with adjacent scaffold -> scaffold
+- role: vacant/raw site with adjacent scaffold or role -> role
+- catalyze: vacant site with adjacent role -> scaffold (role reproduces next scaffold generation)
+- disrupt: site -> vacant
+
+Goal requires both structure counts and an actual alternating simple chain
+SCAFFOLD-ROLE-SCAFFOLD-ROLE (length 4), so counts alone cannot substitute for
+cumulative organization topology.
+"""
+from __future__ import annotations
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+ROOT = Path(__file__).resolve().parents[3]
+BASE = Path(__file__).resolve().parents[2]
+for p in (str(ROOT), str(BASE)):
+    if p not in sys.path: sys.path.append(p)
+from autonomy_core import AutonomyEvent, AutonomyWorld, apply_event, reachable_within, shortest_to_goal, state_structure_counts  # noqa: E402
+
+VAC, RAW, SCAF, ROLE = 0, 1, 2, 3
+
+
+def topology(graph: str, n: int = 6) -> Tuple[int, List[Tuple[int, int]], Tuple[Tuple[int, ...], ...]]:
+    if graph == "path": edges = [(i, i+1) for i in range(n-1)]
+    elif graph == "cycle": edges = [(i, (i+1) % n) for i in range(n)]
+    elif graph == "star": edges = [(0, i) for i in range(1, n)]
+    elif graph == "grid2x3": edges = [(0,1),(1,2),(3,4),(4,5),(0,3),(1,4),(2,5)]
+    else: raise ValueError(graph)
+    adj = [set() for _ in range(n)]
+    for u,v in edges: adj[u].add(v); adj[v].add(u)
+    return n, edges, tuple(tuple(sorted(a)) for a in adj)
+
+
+def build_world(graph: str, init: Tuple[int,...], allow_catalyze: bool = True, allow_grow: bool = True, role_rule: str = "scaffold_or_role") -> AutonomyWorld:
+    n, _edges, neigh = topology(graph, len(init))
+    events: Dict[str, AutonomyEvent] = {}
+    for i in range(n):
+        nb = neigh[i]
+        events[f"nucleate_{i}"] = AutonomyEvent(f"nucleate_{i}", nb, i,
+            lambda reads, old: SCAF if (old == VAC and sum(1 for v in reads if v == RAW) >= 2) else None)
+        if allow_grow:
+            events[f"grow_{i}"] = AutonomyEvent(f"grow_{i}", nb, i,
+                lambda reads, old: SCAF if (old in (VAC, RAW) and any(v == SCAF for v in reads)) else None)
+        if role_rule == "scaffold_or_role":
+            events[f"role_{i}"] = AutonomyEvent(f"role_{i}", nb, i,
+                lambda reads, old: ROLE if (old in (VAC, RAW) and any(v in (SCAF, ROLE) for v in reads)) else None)
+        elif role_rule == "scaffold_only":
+            events[f"role_{i}"] = AutonomyEvent(f"role_{i}", nb, i,
+                lambda reads, old: ROLE if (old == VAC and any(v == SCAF for v in reads)) else None)
+        else: raise ValueError(role_rule)
+        if allow_catalyze:
+            events[f"catalyze_{i}"] = AutonomyEvent(f"catalyze_{i}", nb, i,
+                lambda reads, old: SCAF if (old == VAC and any(v == ROLE for v in reads)) else None)
+        events[f"disrupt_{i}"] = AutonomyEvent(f"disrupt_{i}", (), i, lambda reads, old: VAC)
+    return AutonomyWorld(n=n, initial=init, events=events, neighbors=neigh, description=f"{graph} generational intact")
+
+
+def alternating_chain(state: Tuple[int,...], neighbors: Tuple[Tuple[int,...],...], length: int = 4) -> Optional[List[int]]:
+    """Find simple path of distinct vertices with states alternating SCAF, ROLE, ... (either start)."""
+    n = len(state)
+    def dfs(path: List[int]) -> Optional[List[int]]:
+        if len(path) == length:
+            return path[:]
+        last = path[-1]
+        want = ROLE if state[last] == SCAF else SCAF if state[last] == ROLE else None
+        if want is None:
+            return None
+        for v in neighbors[last]:
+            if v in path or state[v] != want:
+                continue
+            r = dfs(path + [v])
+            if r is not None:
+                return r
+        return None
+    for start in range(n):
+        if state[start] in (SCAF, ROLE):
+            r = dfs([start])
+            if r is not None:
+                return r
+    return None
+
+
+def generational_goal(state: Tuple[int,...], neighbors: Tuple[Tuple[int,...],...], chain_len: int = 4) -> bool:
+    c = state_structure_counts(state)
+    return c["scaffold"] >= 3 and c["role"] >= 2 and alternating_chain(state, neighbors, chain_len) is not None
+
+
+def initial_states(graph: str) -> Dict[str, Any]:
+    if graph == "star":
+        ini = [0]*6; ini[1]=RAW; ini[2]=RAW; prev=[0]*6; prev[2]=RAW; seed=0
+    else:
+        ini = [0]*6; ini[0]=RAW; ini[2]=RAW; prev=[0]*6; prev[2]=RAW; seed=1
+    return {"intact": tuple(ini), "prevented": tuple(prev), "seed": seed}
+
+
+def growth_trace(world: AutonomyWorld, witness: Sequence[str], goal_fn) -> Dict[str, Any]:
+    st = world.initial; trace=[{"step":0,"event":None,"state":list(st),**state_structure_counts(st),"chain":alternating_chain(st,world.neighbors)}]
+    org_counts=[trace[0]["scaffold"]+trace[0]["role"]]
+    for k,a in enumerate(witness,1):
+        st = apply_event(world, st, a)
+        if st is None: raise RuntimeError(f"disabled {a}")
+        c=state_structure_counts(st); oc=c["scaffold"]+c["role"]; org_counts.append(oc)
+        trace.append({"step":k,"event":a,"state":list(st),**c,"chain":alternating_chain(st,world.neighbors)})
+    return {"steps":trace,"organized_counts":org_counts,"strictly_cumulative":all(org_counts[i+1]==org_counts[i]+1 for i in range(len(org_counts)-1)),"final_goal":goal_fn(st)}
+
+
+def analyze_graph(graph: str, budget: int = 5) -> Dict[str, Any]:
+    info=initial_states(graph); ini=info["intact"]; prev=info["prevented"]; seed=info["seed"]
+    world=build_world(graph,ini); nbs=world.neighbors
+    goal=lambda st: generational_goal(st,nbs,4)
+    res=shortest_to_goal(world,ini,goal)
+    wit=res["witness"] or []
+    trace=growth_trace(world,wit,goal) if res["reachable"] else None
+    # prevented
+    wp=build_world(graph,prev); resp=shortest_to_goal(wp,prev,lambda st: generational_goal(st,wp.neighbors,4))
+    # removed
+    prefix=[f"nucleate_{seed}",f"disrupt_{seed}"]
+    mid=apply_event(world,ini,prefix[0]); post=apply_event(world,mid,prefix[1]) if mid is not None else None
+    remres=shortest_to_goal(world,post,goal)
+    rem_within=reachable_within(world,post,max(0,budget-len(prefix)))
+    rem_goal=False; max_sc=0; max_role=0
+    for st in rem_within:
+        c=state_structure_counts(st); max_sc=max(max_sc,c["scaffold"]); max_role=max(max_role,c["role"])
+        if goal(st): rem_goal=True
+    # count-only goal for star comparison
+    count_goal=lambda st: state_structure_counts(st)["scaffold"]>=3 and state_structure_counts(st)["role"]>=2
+    count_res=shortest_to_goal(world,ini,count_goal)
+    # causal enablement
+    first_sc=shortest_to_goal(world,ini,lambda st: state_structure_counts(st)["scaffold"]>=1)
+    first_role=shortest_to_goal(world,ini,lambda st: state_structure_counts(st)["role"]>=1)
+    first_prev_role=shortest_to_goal(wp,prev,lambda st: state_structure_counts(st)["role"]>=1)
+    first_post_role=shortest_to_goal(world,post,lambda st: state_structure_counts(st)["role"]>=1)
+    # recovery from final goal state
+    recovery=[]
+    if trace:
+        final=tuple(trace["steps"][-1]["state"])
+        for i in range(6):
+            if final[i] in (SCAF,ROLE):
+                dmg=apply_event(world,final,f"disrupt_{i}")
+                rep=shortest_to_goal(world,dmg,goal)
+                recovery.append({"site":i,"value":final[i],"recoverable":rep["reachable"],"min_repair_events":rep["min_events"],"repair_witness":rep["witness"]})
+    return {
+        "graph":graph,"initial":list(ini),"seed":seed,"goal":"scaffold>=3, role>=2, simple alternating SCAFFOLD-ROLE-SCAFFOLD-ROLE chain length4","budget":budget,
+        "intact":{"optimal":res,"growth_trace":trace},
+        "prevented":{"optimal":resp},
+        "removed":{"prefix":prefix,"prefix_cost":len(prefix),"post_equals_initial":post==ini,"remaining_goal":remres,"total_min":None if remres["min_events"] is None else len(prefix)+remres["min_events"],"at_matched_budget":{"goal_reached":rem_goal,"max_scaffold":max_sc,"max_role":max_role,"states":len(rem_within)}},
+        "count_only_goal":{"optimal":count_res},
+        "causal_enablement":{"first_scaffold_intact":first_sc,"first_role_intact":first_role,"first_role_prevented":first_prev_role,"first_role_removed_post":first_post_role,"first_role_removed_total":None if first_post_role["min_events"] is None else len(prefix)+first_post_role["min_events"]},
+        "recovery":recovery,"all_single_site_recoverable":bool(recovery) and all(r["recoverable"] for r in recovery),"max_repair_cost":max((r["min_repair_events"] for r in recovery if r["min_repair_events"] is not None),default=None),
+    }
+
+
+def rule_variants() -> Dict[str, Any]:
+    info=initial_states("path"); ini=info["intact"]; prev=info["prevented"]; w=build_world("path",ini)
+    out={}
+    for label, kw in (("no_catalyze",{"allow_catalyze":False}),("no_grow",{"allow_grow":False}),("role_scaffold_only",{"role_rule":"scaffold_only"})):
+        wv=build_world("path",ini,**kw); nbs=wv.neighbors
+        r=shortest_to_goal(wv,ini,lambda st: generational_goal(st,nbs,4))
+        out[f"intact_{label}"]={"goal_reachable":r["reachable"],"min_events":r["min_events"],"witness":r["witness"]}
+    # no_catalyze count-only goal on path
+    wn=build_world("path",ini,allow_catalyze=False)
+    rc=shortest_to_goal(wn,ini,lambda st: state_structure_counts(st)["scaffold"]>=3 and state_structure_counts(st)["role"]>=2)
+    out["intact_no_catalyze_count_only"]={"goal_reachable":rc["reachable"],"min_events":rc["min_events"],"witness":rc["witness"]}
+    return out
+
+
+def _path_cycle_neighbors(graph: str, n: int) -> Tuple[Tuple[int, ...], ...]:
+    if graph == "path":
+        edges = [(i, i + 1) for i in range(n - 1)]
+    elif graph == "cycle":
+        edges = [(i, (i + 1) % n) for i in range(n)]
+    else:
+        raise ValueError(graph)
+    adj = [set() for _ in range(n)]
+    for u, v in edges:
+        adj[u].add(v)
+        adj[v].add(u)
+    return tuple(tuple(sorted(a)) for a in adj)
+
+
+def _apply_local_rule(state: Tuple[int, ...], nbs, kind: str, i: int) -> Optional[Tuple[int, ...]]:
+    arr = list(state)
+    old = state[i]
+    reads = [state[j] for j in nbs[i]]
+    if kind == "nucleate":
+        if old == VAC and sum(1 for v in reads if v == RAW) >= 2:
+            arr[i] = SCAF
+            return tuple(arr)
+    elif kind == "grow":
+        if old in (VAC, RAW) and any(v == SCAF for v in reads):
+            arr[i] = SCAF
+            return tuple(arr)
+    elif kind == "role":
+        if old in (VAC, RAW) and any(v in (SCAF, ROLE) for v in reads):
+            arr[i] = ROLE
+            return tuple(arr)
+    elif kind == "catalyze":
+        if old == VAC and any(v == ROLE for v in reads):
+            arr[i] = SCAF
+            return tuple(arr)
+    return None
+
+
+def _schedule_for_chain_length(L: int) -> List[str]:
+    """Return an explicit optimal schedule for even chain length L>=4.
+
+    L=4: the alternating chain itself has only 2 scaffolds, so a third scaffold
+    site is added by growing site 0 from the scaffold at site 1 (5 events,
+    requires n>=5).
+    Even L>=6: the chain 0..L-1 itself supplies L/2>=3 scaffolds and L/2>=2
+    roles, so L events on n>=L suffice (nucleate_1, role_0, role_2, then
+    alternating catalyze/role writes through site L-1).
+    """
+    if L == 4:
+        return ["nucleate_1", "role_2", "catalyze_3", "role_4", "grow_0"]
+    if L < 6 or L % 2 != 0:
+        raise ValueError("scale study supports even chain lengths L>=4")
+    return ["nucleate_1", "role_0", "role_2"] + [
+        ("catalyze_" if site % 2 == 1 else "role_") + str(site)
+        for site in range(3, L)
+    ]
+
+
+def _eval_schedule(graph: str, n: int, L: int, word: Sequence[str]) -> Dict[str, Any]:
+    nbs = _path_cycle_neighbors(graph, n)
+    ini = [VAC] * n
+    ini[0] = RAW
+    ini[2] = RAW
+    st = tuple(ini)
+    ok = True
+    for act in word:
+        kind, i_s = act.rsplit("_", 1)
+        ns = _apply_local_rule(st, nbs, kind, int(i_s))
+        if ns is None:
+            ok = False
+            break
+        st = ns
+    c = state_structure_counts(st)
+    chain = alternating_chain(st, nbs, L)
+    achieved = bool(
+        ok and chain is not None and c["scaffold"] >= 3 and c["role"] >= 2
+    )
+    return {
+        "achieved": achieved,
+        "achieved_counts": {"scaffold": c["scaffold"], "role": c["role"]},
+        "chain": chain,
+        "final_state": list(st),
+    }
+
+
+def scale_study() -> Dict[str, Any]:
+    """Exact verified scale law for even alternating chain length L>=4.
+
+    Under goal scaffold>=3, role>=2 on path/cycle, minimum events =
+    max(L,5) and capacity is n >= max(L,5).  Earlier L+1 / n>=L+2 formula was
+    false: for even L>=6 the chain itself has L/2>=3 scaffolds, so L events
+    on n=L suffice; for L=4 the chain has only 2 scaffolds, requiring a third
+    scaffold site and 5 events on n>=5.
+    """
+    rows: List[Dict[str, Any]] = []
+    for graph in ("path", "cycle"):
+        for n in (5, 6, 8, 10, 12):
+            for L in (4, 6, 8):
+                if n < max(L, 5):
+                    continue
+                word = _schedule_for_chain_length(L)
+                res = _eval_schedule(graph, n, L, word)
+                expected = max(L, 5)
+                rows.append(
+                    {
+                        "graph": graph,
+                        "n": n,
+                        "chain_length": L,
+                        "events": word,
+                        "event_count": len(word),
+                        "expected_min_events": expected,
+                        "capacity_n_ge_max_L_5": n >= expected,
+                        "achieved": res["achieved"],
+                        "achieved_counts": res["achieved_counts"],
+                        "chain": res["chain"],
+                        "final_state": res["final_state"],
+                        "schedule_optimal": bool(
+                            res["achieved"] and len(word) == expected
+                        ),
+                    }
+                )
+
+    def _counterexample(
+        name: str, n: int, L: int, old_formula_min: int, lesson: str
+    ) -> Dict[str, Any]:
+        word = _schedule_for_chain_length(L)
+        by_graph = {
+            g: _eval_schedule(g, n, L, word) for g in ("path", "cycle")
+        }
+        return {
+            "name": name,
+            "graphs": ["path", "cycle"],
+            "n": n,
+            "chain_length": L,
+            "events": word,
+            "event_count": len(word),
+            "expected_min_events": max(L, 5),
+            "old_formula_min_events": old_formula_min,
+            "old_capacity_n_ge_L_plus_2": n >= L + 2,
+            "achieved_by_graph": by_graph,
+            "achieved": all(v["achieved"] for v in by_graph.values()),
+            "lesson": lesson,
+        }
+
+    counterexamples = [
+        _counterexample(
+            "L6_n8_refutes_L_plus_1",
+            8,
+            6,
+            7,
+            "Old formula L+1 predicted 7 events for L=6; explicit 6-event word "
+            "achieves scaffold>=3, role>=2 alternating chain length 6 on path/cycle "
+            "n=8 (and n=6), so minimum events is max(L,5)=6.",
+        ),
+        _counterexample(
+            "L8_n9_refutes_L_plus_1_and_capacity",
+            9,
+            8,
+            9,
+            "Old formula predicted L+1=9 events and capacity n>=L+2=10; explicit "
+            "8-event word on path/cycle n=9 achieves alternating chain length 8, so "
+            "minimum events is max(L,5)=8 and capacity is n>=max(L,5)=8.",
+        ),
+        _counterexample(
+            "L4_n5_refutes_n_ge_L_plus_2_capacity",
+            5,
+            4,
+            5,
+            "Old capacity n>=L+2=6 rejected n=5; explicit 5-event word "
+            "nucleate_1,role_2,catalyze_3,role_4,grow_0 achieves scaffold>=3, "
+            "role>=2 alternating chain length 4 on path/cycle n=5, so capacity "
+            "is n>=max(L,5)=5.",
+        ),
+    ]
+
+    # Exact BFS checks on n=6 path for L=4 and L=6 (feasible state spaces).
+    info = initial_states("path")
+    world = build_world("path", info["intact"])
+    nbs = world.neighbors
+    exact_checks: Dict[int, Dict[str, Any]] = {}
+    for L in (4, 6):
+        bfs = shortest_to_goal(
+            world,
+            info["intact"],
+            lambda st, L=L: generational_goal(st, nbs, L),
+        )
+        expected = max(L, 5)
+        exact_checks[L] = {
+            "graph": "path",
+            "n": 6,
+            "chain_length": L,
+            "reachable": bfs["reachable"],
+            "min_events": bfs["min_events"],
+            "witness": bfs["witness"],
+            "expected_min_events": expected,
+            "matches": bool(bfs["reachable"] and bfs["min_events"] == expected),
+        }
+
+    return {
+        "study": "generational_organization_scale_schedules",
+        "principle": (
+            "Role-catalyzed alternating generations of even length L>=4 under goal "
+            "scaffold>=3, role>=2 require minimum local events max(L,5) and capacity "
+            "n>=max(L,5) on path/cycle: each of the L chain sites must be written at "
+            "least once (>=L events), and the goal counts require >=3 scaffold + >=2 "
+            "role = 5 distinct structure sites (>=5 events), so >=max(L,5). Explicit "
+            "local schedules achieve max(L,5): for L=4 the chain has only 2 scaffolds "
+            "so a third scaffold site is added (5 events, n>=5, witness "
+            "nucleate_1,role_2,catalyze_3,role_4,grow_0); for even L>=6 the chain "
+            "itself supplies L/2>=3 scaffolds and L/2>=2 roles, so L events on n=L "
+            "(L=6 n=6: nucleate_1,role_0,role_2,catalyze_3,role_4,catalyze_5; "
+            "L=8 n=8: nucleate_1,role_0,role_2,catalyze_3,role_4,catalyze_5,"
+            "role_6,catalyze_7)."
+        ),
+        "min_events_formula": "max(L,5)",
+        "capacity_formula": "n >= max(L,5)",
+        "rows": rows,
+        "checks_total": len(rows),
+        "all_schedules_optimal": all(r["schedule_optimal"] for r in rows),
+        "exact_n6_L4_check": exact_checks[4],
+        "exact_n6_L6_check": exact_checks[6],
+        "counterexamples": counterexamples,
+    }
+
+
+def representation_variant() -> Dict[str, Any]:
+    info=initial_states("path"); ini=info["intact"]; can=build_world("path",ini)
+    fwd={VAC:"vacant",RAW:"raw",SCAF:"scaffold",ROLE:"role"}; inv={v:k for k,v in fwd.items()}
+    init_s=tuple(fwd[v] for v in ini); events={}
+    for name,ev in can.events.items():
+        def make_rule(rule):
+            return lambda reads,old: None if (r:=rule(tuple(inv[x] for x in reads),inv[old])) is None else fwd[r]
+        events[name]=AutonomyEvent(name,ev.reads,ev.write,make_rule(ev.rule))
+    sym=AutonomyWorld(n=can.n,initial=init_s,events=events,neighbors=can.neighbors)
+    def goal_sym(st):
+        vals=tuple(inv[v] for v in st); return generational_goal(vals,can.neighbors,4)
+    rc=shortest_to_goal(can,ini,lambda st:generational_goal(st,can.neighbors,4))
+    rs=shortest_to_goal(sym,init_s,goal_sym)
+    return {"canonical_min_events":rc["min_events"],"symbolic_min_events":rs["min_events"],"witnesses_equal":rc["witness"]==rs["witness"],"representation_invariant":rc["min_events"]==rs["min_events"] and rc["witness"]==rs["witness"],"witness":rc["witness"]}
+
+
+def build_study() -> Dict[str, Any]:
+    by_graph={g:analyze_graph(g) for g in ("path","cycle","star","grid2x3")}
+    # exact BFS star count-only comparison and exact scale checks are inside scale_study()
+    scale=scale_study()
+    counterexamples=[
+            {"name":"star_topology_blocks_alternating_chain","evidence":f"star6 count-only goal reachable in {by_graph['star']['count_only_goal']['optimal']['min_events']} events but alternating-chain goal unreachable","lesson":"structure counts alone miss cumulative adjacency/generation; star roles cannot be adjacent to a new scaffold."},
+            {"name":"no_catalyze_costs_extra_disrupt","evidence":f"path no_catalyze min_events={rule_variants()['intact_no_catalyze']['min_events']} vs base5; witness uses disrupt to free a site","lesson":"role-to-scaffold catalysis lowers cumulative generation cost by2 and avoids disruption, but is not strictly necessary when disrupt can free a site."},
+            {"name":"no_grow_substitutable_by_catalyze","evidence":f"path no_grow min_events={rule_variants()['intact_no_grow']['min_events']}","lesson":"scaffold growth is not necessary when role-catalyzed scaffold creation can produce alternating generations."},
+            {"name":"role_scaffold_only_still_reaches_goal","evidence":f"path role_scaffold_only min_events={rule_variants()['intact_role_scaffold_only']['min_events']}","lesson":"role propagation rule is not a boundary for this alternating-chain goal because catalyzed scaffolds provide adjacency."},
+        ]
+    # Explicit counterexamples to the refuted L+1 / n>=L+2 scale formula.
+    for ce in scale["counterexamples"]:
+        counts = ce["achieved_by_graph"]["path"]["achieved_counts"]
+        if ce["old_capacity_n_ge_L_plus_2"]:
+            capacity_note = f"old n>=L+2 capacity held at n={ce['n']}"
+        else:
+            capacity_note = (
+                f"old n>=L+2 capacity failed at n={ce['n']} "
+                f"(needs {ce['chain_length'] + 2})"
+            )
+        counterexamples.append({
+            "name": ce["name"],
+            "evidence": (
+                f"path/cycle n={ce['n']} L={ce['chain_length']}: "
+                f"{ce['event_count']}-event word achieves alternating chain with "
+                f"scaffold={counts['scaffold']}, role={counts['role']}; "
+                f"{capacity_note}; old L+1 formula predicted "
+                f"{ce['old_formula_min_events']} events; correct "
+                f"expected_min_events=max(L,5)={ce['expected_min_events']}"
+            ),
+            "lesson": ce["lesson"],
+        })
+    return {"study":"role_catalyzed_generational_cumulative_organization","rule_summary":"nucleate raw-pair-2 -> scaffold; grow scaffold neighbor -> scaffold; role scaffold/role neighbor -> role; catalyze role neighbor -> scaffold (new generation); disrupt -> vacant; one-site local writes only, no supplied structure.","goal":"scaffold>=3, role>=2, simple alternating SCAFFOLD-ROLE-SCAFFOLD-ROLE chain length4","by_graph":by_graph,"rule_variants_path6":rule_variants(),"representation_variant":representation_variant(),"scale":scale,"counterexamples":counterexamples,"scope":"Finite exact local-event graph worlds; deterministic; no physical/quantum/gravity claim."}

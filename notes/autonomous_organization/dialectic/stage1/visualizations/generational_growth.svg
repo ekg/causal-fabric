@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1052" viewBox="0 0 960 1052" role="img" aria-label="Generational organization: autonomous cumulative scaffold/role growth and matched controls" font-family="sans-serif">
+<title>Generational organization: autonomous cumulative scaffold/role growth and matched controls</title>
+<desc>Path6 local-event growth trace from raw monomers to a scaffold&gt;=3, role&gt;=2 alternating SCAFFOLD-ROLE-SCAFFOLD-ROLE chain, with exact intact/prevented/removed costs, first-role causal enablement, star topology boundary, rule variants, representation relabeling invariance and scale lower-bound checks.</desc>
+<metadata>{"by_graph_summary":{"cycle":{"all_single_site_recoverable":true,"causal_enablement":{"first_role_intact":{"min_events":2,"reachable":true,"states_explored":10,"witness":["nucleate_1","role_0"]},"first_role_prevented":{"min_events":null,"reachable":false,"states_explored":2,"witness":null},"first_role_removed_post":{"min_events":2,"reachable":true,"states_explored":10,"witness":["nucleate_1","role_0"]},"first_role_removed_total":4,"first_scaffold_intact":{"min_events":1,"reachable":true,"states_explored":4,"witness":["nucleate_1"]}},"intact_optimal":{"min_events":5,"reachable":true,"states_explored":176,"witness":["nucleate_1","grow_0","role_2","catalyze_3","role_4"]},"max_repair_cost":1,"prevented_optimal":{"min_events":null,"reachable":false,"states_explored":2,"witness":null},"removed":{"at_matched_budget":{"goal_reached":false,"max_role":2,"max_scaffold":3,"states":32},"post_equals_initial":true,"prefix":["nucleate_1","disrupt_1"],"prefix_cost":2,"remaining_goal":{"min_events":5,"reachable":true,"states_explored":176,"witness":["nucleate_1","grow_0","role_2","catalyze_3","role_4"]},"total_min":7}},"grid2x3":{"all_single_site_recoverable":true,"causal_enablement":{"first_role_intact":{"min_events":2,"reachable":true,"states_explored":11,"witness":["nucleate_1","role_0"]},"first_role_prevented":{"min_events":null,"reachable":false,"states_explored":2,"witness":null},"first_role_removed_post":{"min_events":2,"reachable":true,"states_explored":11,"witness":["nucleate_1","role_0"]},"first_role_removed_total":4,"first_scaffold_intact":{"min_events":1,"reachable":true,"states_explored":4,"witness":["nucleate_1"]}},"intact_optimal":{"min_events":5,"reachable":true,"states_explored":352,"witness":["nucleate_1","grow_0","grow_3","role_2","role_4"]},"max_repair_cost":1,"prevented_optimal":{"min_events":null,"reachable":false,"states_explored":2,"witness":null},"removed":{"at_matched_budget":{"goal_reached":false,"max_role":2,"max_scaffold":3,"states":56},"post_equals_initial":true,"prefix":["nucleate_1","disrupt_1"],"prefix_cost":2,"remaining_goal":{"min_events":5,"reachable":true,"states_explored":352,"witness":["nucleate_1","grow_0","grow_3","role_2","role_4"]},"total_min":7}},"path":{"all_single_site_recoverable":true,"causal_enablement":{"first_role_intact":{"min_events":2,"reachable":true,"states_explored":10,"witness":["nucleate_1","role_0"]},"first_role_prevented":{"min_events":null,"reachable":false,"states_explored":2,"witness":null},"first_role_removed_post":{"min_events":2,"reachable":true,"states_explored":10,"witness":["nucleate_1","role_0"]},"first_role_removed_total":4,"first_scaffold_intact":{"min_events":1,"reachable":true,"states_explored":4,"witness":["nucleate_1"]}},"intact_optimal":{"min_events":5,"reachable":true,"states_explored":98,"witness":["nucleate_1","grow_0","role_2","catalyze_3","role_4"]},"max_repair_cost":1,"prevented_optimal":{"min_events":null,"reachable":false,"states_explored":2,"witness":null},"removed":{"at_matched_budget":{"goal_reached":false,"max_role":2,"max_scaffold":3,"states":28},"post_equals_initial":true,"prefix":["nucleate_1","disrupt_1"],"prefix_cost":2,"remaining_goal":{"min_events":5,"reachable":true,"states_explored":98,"witness":["nucleate_1","grow_0","role_2","catalyze_3","role_4"]},"total_min":7}},"star":{"all_single_site_recoverable":false,"causal_enablement":{"first_role_intact":{"min_events":2,"reachable":true,"states_explored":13,"witness":["nucleate_0","role_1"]},"first_role_prevented":{"min_events":null,"reachable":false,"states_explored":2,"witness":null},"first_role_removed_post":{"min_events":2,"reachable":true,"states_explored":13,"witness":["nucleate_0","role_1"]},"first_role_removed_total":4,"first_scaffold_intact":{"min_events":1,"reachable":true,"states_explored":4,"witness":["nucleate_0"]}},"intact_optimal":{"min_events":null,"reachable":false,"states_explored":1296,"witness":null},"max_repair_cost":null,"prevented_optimal":{"min_events":null,"reachable":false,"states_explored":2,"witness":null},"removed":{"at_matched_budget":{"goal_reached":false,"max_role":2,"max_scaffold":3,"states":84},"post_equals_initial":true,"prefix":["nucleate_0","disrupt_0"],"prefix_cost":2,"remaining_goal":{"min_events":null,"reachable":false,"states_explored":1296,"witness":null},"total_min":null}}},"counterexamples":[{"evidence":"star6 count-only goal reachable in 5 events but alternating-chain goal unreachable","lesson":"structure counts alone miss cumulative adjacency/generation; star roles cannot be adjacent to a new scaffold.","name":"star_topology_blocks_alternating_chain"},{"evidence":"path no_catalyze min_events=7 vs base5; witness uses disrupt to free a site","lesson":"role-to-scaffold catalysis lowers cumulative generation cost by2 and avoids disruption, but is not strictly necessary when disrupt can free a site.","name":"no_catalyze_costs_extra_disrupt"},{"evidence":"path no_grow min_events=5","lesson":"scaffold growth is not necessary when role-catalyzed scaffold creation can produce alternating generations.","name":"no_grow_substitutable_by_catalyze"},{"evidence":"path role_scaffold_only min_events=5","lesson":"role propagation rule is not a boundary for this alternating-chain goal because catalyzed scaffolds provide adjacency.","name":"role_scaffold_only_still_reaches_goal"},{"evidence":"path/cycle n=8 L=6: 6-event word achieves alternating chain with scaffold=3, role=3; old n&gt;=L+2 capacity held at n=8; old L+1 formula predicted 7 events; correct expected_min_events=max(L,5)=6","lesson":"Old formula L+1 predicted 7 events for L=6; explicit 6-event word achieves scaffold&gt;=3, role&gt;=2 alternating chain length 6 on path/cycle n=8 (and n=6), so minimum events is max(L,5)=6.","name":"L6_n8_refutes_L_plus_1"},{"evidence":"path/cycle n=9 L=8: 8-event word achieves alternating chain with scaffold=4, role=4; old n&gt;=L+2 capacity failed at n=9 (needs 10); old L+1 formula predicted 9 events; correct expected_min_events=max(L,5)=8","lesson":"Old formula predicted L+1=9 events and capacity n&gt;=L+2=10; explicit 8-event word on path/cycle n=9 achieves alternating chain length 8, so minimum events is max(L,5)=8 and capacity is n&gt;=max(L,5)=8.","name":"L8_n9_refutes_L_plus_1_and_capacity"},{"evidence":"path/cycle n=5 L=4: 5-event word achieves alternating chain with scaffold=3, role=2; old n&gt;=L+2 capacity failed at n=5 (needs 6); old L+1 formula predicted 5 events; correct expected_min_events=max(L,5)=5","lesson":"Old capacity n&gt;=L+2=6 rejected n=5; explicit 5-event word nucleate_1,role_2,catalyze_3,role_4,grow_0 achieves scaffold&gt;=3, role&gt;=2 alternating chain length 4 on path/cycle n=5, so capacity is n&gt;=max(L,5)=5.","name":"L4_n5_refutes_n_ge_L_plus_2_capacity"}],"figure":"generational_growth","path_growth_trace":[{"chain":null,"event":null,"raw":2,"role":0,"scaffold":0,"state":[1,0,1,0,0,0],"step":0,"vacant":4},{"chain":null,"event":"nucleate_1","raw":2,"role":0,"scaffold":1,"state":[1,2,1,0,0,0],"step":1,"vacant":3},{"chain":null,"event":"grow_0","raw":1,"role":0,"scaffold":2,"state":[2,2,1,0,0,0],"step":2,"vacant":3},{"chain":null,"event":"role_2","raw":0,"role":1,"scaffold":2,"state":[2,2,3,0,0,0],"step":3,"vacant":3},{"chain":null,"event":"catalyze_3","raw":0,"role":1,"scaffold":3,"state":[2,2,3,2,0,0],"step":4,"vacant":2},{"chain":[1,2,3,4],"event":"role_4","raw":0,"role":2,"scaffold":3,"state":[2,2,3,2,3,0],"step":5,"vacant":1}],"representation_variant":{"canonical_min_events":5,"representation_invariant":true,"symbolic_min_events":5,"witness":["nucleate_1","grow_0","role_2","catalyze_3","role_4"],"witnesses_equal":true},"rule_variants_path6":{"intact_no_catalyze":{"goal_reachable":true,"min_events":7,"witness":["nucleate_1","grow_0","grow_2","grow_3","disrupt_2","role_2","role_4"]},"intact_no_catalyze_count_only":{"goal_reachable":true,"min_events":5,"witness":["nucleate_1","grow_0","grow_2","role_3","role_4"]},"intact_no_grow":{"goal_reachable":true,"min_events":5,"witness":["nucleate_1","role_2","catalyze_3","role_4","catalyze_5"]},"intact_role_scaffold_only":{"goal_reachable":true,"min_events":5,"witness":["nucleate_1","grow_2","role_3","catalyze_4","role_5"]}},"scale_summary":{"all_schedules_optimal":true,"capacity_formula":"n &gt;= max(L,5)","checks_total":24,"counterexamples":[{"achieved":true,"achieved_by_graph":{"cycle":{"achieved":true,"achieved_counts":{"role":3,"scaffold":3},"chain":[0,1,2,3,4,5],"final_state":[3,2,3,2,3,2,0,0]},"path":{"achieved":true,"achieved_counts":{"role":3,"scaffold":3},"chain":[0,1,2,3,4,5],"final_state":[3,2,3,2,3,2,0,0]}},"chain_length":6,"event_count":6,"events":["nucleate_1","role_0","role_2","catalyze_3","role_4","catalyze_5"],"expected_min_events":6,"graphs":["path","cycle"],"lesson":"Old formula L+1 predicted 7 events for L=6; explicit 6-event word achieves scaffold&gt;=3, role&gt;=2 alternating chain length 6 on path/cycle n=8 (and n=6), so minimum events is max(L,5)=6.","n":8,"name":"L6_n8_refutes_L_plus_1","old_capacity_n_ge_L_plus_2":true,"old_formula_min_events":7},{"achieved":true,"achieved_by_graph":{"cycle":{"achieved":true,"achieved_counts":{"role":4,"scaffold":4},"chain":[0,1,2,3,4,5,6,7],"final_state":[3,2,3,2,3,2,3,2,0]},"path":{"achieved":true,"achieved_counts":{"role":4,"scaffold":4},"chain":[0,1,2,3,4,5,6,7],"final_state":[3,2,3,2,3,2,3,2,0]}},"chain_length":8,"event_count":8,"events":["nucleate_1","role_0","role_2","catalyze_3","role_4","catalyze_5","role_6","catalyze_7"],"expected_min_events":8,"graphs":["path","cycle"],"lesson":"Old formula predicted L+1=9 events and capacity n&gt;=L+2=10; explicit 8-event word on path/cycle n=9 achieves alternating chain length 8, so minimum events is max(L,5)=8 and capacity is n&gt;=max(L,5)=8.","n":9,"name":"L8_n9_refutes_L_plus_1_and_capacity","old_capacity_n_ge_L_plus_2":false,"old_formula_min_events":9},{"achieved":true,"achieved_by_graph":{"cycle":{"achieved":true,"achieved_counts":{"role":2,"scaffold":3},"chain":[0,4,3,2],"final_state":[2,2,3,2,3]},"path":{"achieved":true,"achieved_counts":{"role":2,"scaffold":3},"chain":[1,2,3,4],"final_state":[2,2,3,2,3]}},"chain_length":4,"event_count":5,"events":["nucleate_1","role_2","catalyze_3","role_4","grow_0"],"expected_min_events":5,"graphs":["path","cycle"],"lesson":"Old capacity n&gt;=L+2=6 rejected n=5; explicit 5-event word nucleate_1,role_2,catalyze_3,role_4,grow_0 achieves scaffold&gt;=3, role&gt;=2 alternating chain length 4 on path/cycle n=5, so capacity is n&gt;=max(L,5)=5.","n":5,"name":"L4_n5_refutes_n_ge_L_plus_2_capacity","old_capacity_n_ge_L_plus_2":false,"old_formula_min_events":5}],"exact_n6_L4_check":{"chain_length":4,"expected_min_events":5,"graph":"path","matches":true,"min_events":5,"n":6,"reachable":true,"witness":["nucleate_1","grow_0","role_2","catalyze_3","role_4"]},"exact_n6_L6_check":{"chain_length":6,"expected_min_events":6,"graph":"path","matches":true,"min_events":6,"n":6,"reachable":true,"witness":["nucleate_1","role_0","role_2","catalyze_3","role_4","catalyze_5"]},"min_events_formula":"max(L,5)"},"section":"generational_organization","stage":"autonomous_organization_dialectic_stage1"}</metadata>
+<rect x="0" y="0" width="960" height="1052" fill="#f8fafc"/>
+<text x="24" y="34" font-size="15" font-weight="bold" fill="#0f172a">Generational organization: autonomous cumulative scaffold/role growth and matched controls</text>
+<text x="32" y="62" font-family="sans-serif" font-size="10" fill="#334155">Rule: nucleate raw-pair-2 -&gt; scaffold; grow scaffold neighbor -&gt; scaffold; role scaffold/role neighbor -&gt; role; catalyze role neighbor -&gt; scaffold</text>
+<text x="32" y="76" font-family="sans-serif" font-size="10" fill="#334155">(new generation); disrupt -&gt; vacant; one-site local writes only, no supplied structure.</text>
+<text x="32" y="90" font-family="sans-serif" font-size="10" fill="#334155">Goal: scaffold&gt;=3, role&gt;=2, simple alternating SCAFFOLD-ROLE-SCAFFOLD-ROLE chain length4</text>
+<text x="24" y="112" font-family="sans-serif" font-size="12" fill="#111827" font-weight="bold">Site-state legend</text>
+<rect x="160" y="101" width="14" height="14" rx="2" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="179" y="112" font-family="sans-serif" font-size="10" fill="#334155">0 vacant</text>
+<rect x="265" y="101" width="14" height="14" rx="2" fill="#f59e0b" stroke="#94a3b8"/>
+<text x="284" y="112" font-family="sans-serif" font-size="10" fill="#334155">1 raw</text>
+<rect x="370" y="101" width="14" height="14" rx="2" fill="#2563eb" stroke="#94a3b8"/>
+<text x="389" y="112" font-family="sans-serif" font-size="10" fill="#334155">2 scaffold</text>
+<rect x="475" y="101" width="14" height="14" rx="2" fill="#16a34a" stroke="#94a3b8"/>
+<text x="494" y="112" font-family="sans-serif" font-size="10" fill="#334155">3 role</text>
+<text x="24" y="132" font-family="sans-serif" font-size="13" fill="#111827" font-weight="bold">Path6 intact growth trace (6 steps; strictly cumulative=true)</text>
+<text x="34" y="164" font-family="sans-serif" font-size="10" fill="#1f2937">step 0: event=null scaffold=0 role=0 raw=2 organized=0</text>
+<rect x="560" y="152" width="22" height="22" rx="3" fill="#f59e0b" stroke="#94a3b8"/>
+<text x="571" y="167" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">1</text>
+<rect x="584" y="152" width="22" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="595" y="167" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">0</text>
+<rect x="608" y="152" width="22" height="22" rx="3" fill="#f59e0b" stroke="#94a3b8"/>
+<text x="619" y="167" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">1</text>
+<rect x="632" y="152" width="22" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="643" y="167" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">0</text>
+<rect x="656" y="152" width="22" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="667" y="167" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">0</text>
+<rect x="680" y="152" width="22" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="691" y="167" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">0</text>
+<rect x="740" y="153" width="100" height="14" rx="2" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="740" y="153" width="1.0" height="14" rx="2" fill="#0f766e"/>
+<text x="846" y="164" font-family="sans-serif" font-size="9" fill="#475569">chain=null</text>
+<text x="34" y="192" font-family="sans-serif" font-size="10" fill="#1f2937">step 1: event=nucleate_1 scaffold=1 role=0 raw=2 organized=1</text>
+<rect x="560" y="180" width="22" height="22" rx="3" fill="#f59e0b" stroke="#94a3b8"/>
+<text x="571" y="195" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">1</text>
+<rect x="584" y="180" width="22" height="22" rx="3" fill="#2563eb" stroke="#94a3b8"/>
+<text x="595" y="195" font-family="sans-serif" font-size="9" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="608" y="180" width="22" height="22" rx="3" fill="#f59e0b" stroke="#94a3b8"/>
+<text x="619" y="195" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">1</text>
+<rect x="632" y="180" width="22" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="643" y="195" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">0</text>
+<rect x="656" y="180" width="22" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="667" y="195" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">0</text>
+<rect x="680" y="180" width="22" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="691" y="195" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">0</text>
+<rect x="740" y="181" width="100" height="14" rx="2" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="740" y="181" width="20.0" height="14" rx="2" fill="#0f766e"/>
+<text x="846" y="192" font-family="sans-serif" font-size="9" fill="#475569">chain=null</text>
+<text x="34" y="220" font-family="sans-serif" font-size="10" fill="#1f2937">step 2: event=grow_0 scaffold=2 role=0 raw=1 organized=2</text>
+<rect x="560" y="208" width="22" height="22" rx="3" fill="#2563eb" stroke="#94a3b8"/>
+<text x="571" y="223" font-family="sans-serif" font-size="9" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="584" y="208" width="22" height="22" rx="3" fill="#2563eb" stroke="#94a3b8"/>
+<text x="595" y="223" font-family="sans-serif" font-size="9" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="608" y="208" width="22" height="22" rx="3" fill="#f59e0b" stroke="#94a3b8"/>
+<text x="619" y="223" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">1</text>
+<rect x="632" y="208" width="22" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="643" y="223" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">0</text>
+<rect x="656" y="208" width="22" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="667" y="223" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">0</text>
+<rect x="680" y="208" width="22" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="691" y="223" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">0</text>
+<rect x="740" y="209" width="100" height="14" rx="2" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="740" y="209" width="40.0" height="14" rx="2" fill="#0f766e"/>
+<text x="846" y="220" font-family="sans-serif" font-size="9" fill="#475569">chain=null</text>
+<text x="34" y="248" font-family="sans-serif" font-size="10" fill="#1f2937">step 3: event=role_2 scaffold=2 role=1 raw=0 organized=3</text>
+<rect x="560" y="236" width="22" height="22" rx="3" fill="#2563eb" stroke="#94a3b8"/>
+<text x="571" y="251" font-family="sans-serif" font-size="9" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="584" y="236" width="22" height="22" rx="3" fill="#2563eb" stroke="#94a3b8"/>
+<text x="595" y="251" font-family="sans-serif" font-size="9" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="608" y="236" width="22" height="22" rx="3" fill="#16a34a" stroke="#94a3b8"/>
+<text x="619" y="251" font-family="sans-serif" font-size="9" fill="#ffffff" text-anchor="middle">3</text>
+<rect x="632" y="236" width="22" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="643" y="251" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">0</text>
+<rect x="656" y="236" width="22" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="667" y="251" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">0</text>
+<rect x="680" y="236" width="22" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="691" y="251" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">0</text>
+<rect x="740" y="237" width="100" height="14" rx="2" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="740" y="237" width="60.0" height="14" rx="2" fill="#0f766e"/>
+<text x="846" y="248" font-family="sans-serif" font-size="9" fill="#475569">chain=null</text>
+<text x="34" y="276" font-family="sans-serif" font-size="10" fill="#1f2937">step 4: event=catalyze_3 scaffold=3 role=1 raw=0 organized=4</text>
+<rect x="560" y="264" width="22" height="22" rx="3" fill="#2563eb" stroke="#94a3b8"/>
+<text x="571" y="279" font-family="sans-serif" font-size="9" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="584" y="264" width="22" height="22" rx="3" fill="#2563eb" stroke="#94a3b8"/>
+<text x="595" y="279" font-family="sans-serif" font-size="9" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="608" y="264" width="22" height="22" rx="3" fill="#16a34a" stroke="#94a3b8"/>
+<text x="619" y="279" font-family="sans-serif" font-size="9" fill="#ffffff" text-anchor="middle">3</text>
+<rect x="632" y="264" width="22" height="22" rx="3" fill="#2563eb" stroke="#94a3b8"/>
+<text x="643" y="279" font-family="sans-serif" font-size="9" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="656" y="264" width="22" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="667" y="279" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">0</text>
+<rect x="680" y="264" width="22" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="691" y="279" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">0</text>
+<rect x="740" y="265" width="100" height="14" rx="2" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="740" y="265" width="80.0" height="14" rx="2" fill="#0f766e"/>
+<text x="846" y="276" font-family="sans-serif" font-size="9" fill="#475569">chain=null</text>
+<text x="34" y="304" font-family="sans-serif" font-size="10" fill="#1f2937">step 5: event=role_4 scaffold=3 role=2 raw=0 organized=5</text>
+<rect x="560" y="292" width="22" height="22" rx="3" fill="#2563eb" stroke="#94a3b8"/>
+<text x="571" y="307" font-family="sans-serif" font-size="9" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="584" y="292" width="22" height="22" rx="3" fill="#2563eb" stroke="#94a3b8"/>
+<text x="595" y="307" font-family="sans-serif" font-size="9" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="608" y="292" width="22" height="22" rx="3" fill="#16a34a" stroke="#94a3b8"/>
+<text x="619" y="307" font-family="sans-serif" font-size="9" fill="#ffffff" text-anchor="middle">3</text>
+<rect x="632" y="292" width="22" height="22" rx="3" fill="#2563eb" stroke="#94a3b8"/>
+<text x="643" y="307" font-family="sans-serif" font-size="9" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="656" y="292" width="22" height="22" rx="3" fill="#16a34a" stroke="#94a3b8"/>
+<text x="667" y="307" font-family="sans-serif" font-size="9" fill="#ffffff" text-anchor="middle">3</text>
+<rect x="680" y="292" width="22" height="22" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>
+<text x="691" y="307" font-family="sans-serif" font-size="9" fill="#0f172a" text-anchor="middle">0</text>
+<rect x="740" y="293" width="100" height="14" rx="2" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="740" y="293" width="100.0" height="14" rx="2" fill="#0f766e"/>
+<text x="846" y="304" font-family="sans-serif" font-size="9" fill="#475569">chain=[1, 2, 3, 4]</text>
+<text x="24" y="324" font-family="sans-serif" font-size="13" fill="#111827" font-weight="bold">Matched intact / prevented / removed and causal enablement</text>
+<text x="34" y="356" font-family="sans-serif" font-size="11" fill="#1f2937">path intact min events</text>
+<rect x="320" y="344" width="280" height="16" rx="2" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="320" y="344" width="200.0" height="16" rx="2" fill="#2563eb"/>
+<text x="526" y="356" font-family="sans-serif" font-size="10" fill="#334155">5</text>
+<text x="34" y="380" font-family="sans-serif" font-size="11" fill="#1f2937">path removed total min</text>
+<rect x="320" y="368" width="280" height="16" rx="2" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="320" y="368" width="280.0" height="16" rx="2" fill="#dc2626"/>
+<text x="606" y="380" font-family="sans-serif" font-size="10" fill="#334155">7</text>
+<text x="34" y="404" font-family="sans-serif" font-size="11" fill="#1f2937">path first role intact</text>
+<rect x="320" y="392" width="280" height="16" rx="2" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="320" y="392" width="80.0" height="16" rx="2" fill="#16a34a"/>
+<text x="406" y="404" font-family="sans-serif" font-size="10" fill="#334155">2</text>
+<text x="34" y="428" font-family="sans-serif" font-size="11" fill="#1f2937">path first role removed total</text>
+<rect x="320" y="416" width="280" height="16" rx="2" fill="#e2e8f0" stroke="#cbd5e1"/>
+<rect x="320" y="416" width="160.0" height="16" rx="2" fill="#9333ea"/>
+<text x="486" y="428" font-family="sans-serif" font-size="10" fill="#334155">4</text>
+<text x="34" y="450" font-family="sans-serif" font-size="10" fill="#334155">path prevented goal reachable=false; matched budget=5; removed matched-budget goal_reached=false</text>
+<text x="24" y="466" font-family="sans-serif" font-size="13" fill="#111827" font-weight="bold">Topology outcomes</text>
+<text x="34" y="484" font-family="sans-serif" font-size="10" fill="#1f2937">path: intact=5 (reachable=true), prevented=false, removed total=7, count-only=5, first-role intact=2, recoverable=true, max repair=1</text>
+<text x="34" y="499" font-family="sans-serif" font-size="10" fill="#1f2937">cycle: intact=5 (reachable=true), prevented=false, removed total=7, count-only=5, first-role intact=2, recoverable=true, max repair=1</text>
+<text x="34" y="514" font-family="sans-serif" font-size="10" fill="#1f2937">star: intact=null (reachable=false), prevented=false, removed total=null, count-only=5, first-role intact=2, recoverable=false, max repair=null</text>
+<text x="34" y="529" font-family="sans-serif" font-size="10" fill="#1f2937">grid2x3: intact=5 (reachable=true), prevented=false, removed total=7, count-only=5, first-role intact=2, recoverable=true, max repair=1</text>
+<text x="24" y="550" font-family="sans-serif" font-size="13" fill="#111827" font-weight="bold">Rule variants (path6) and representation invariance</text>
+<text x="34" y="568" font-family="sans-serif" font-size="10" fill="#1f2937">intact_no_catalyze: reachable=true, min_events=7, witness=['nucleate_1', 'grow_0', 'grow_2', 'grow_3', 'disrupt_2', 'role_2', 'role_4']</text>
+<text x="34" y="582" font-family="sans-serif" font-size="10" fill="#1f2937">intact_no_catalyze_count_only: reachable=true, min_events=5, witness=['nucleate_1', 'grow_0', 'grow_2', 'role_3', 'role_4']</text>
+<text x="34" y="596" font-family="sans-serif" font-size="10" fill="#1f2937">intact_no_grow: reachable=true, min_events=5, witness=['nucleate_1', 'role_2', 'catalyze_3', 'role_4', 'catalyze_5']</text>
+<text x="34" y="610" font-family="sans-serif" font-size="10" fill="#1f2937">intact_role_scaffold_only: reachable=true, min_events=5, witness=['nucleate_1', 'grow_2', 'role_3', 'catalyze_4', 'role_5']</text>
+<text x="34" y="624" font-family="sans-serif" font-size="10" fill="#1f2937">representation invariant=true; canonical=5; symbolic=5; witnesses_equal=true</text>
+<text x="24" y="642" font-family="sans-serif" font-size="13" fill="#111827" font-weight="bold">Scale checks and counterexamples</text>
+<text x="34" y="660" font-family="sans-serif" font-size="10" fill="#1f2937">scale checks=24; all_schedules_optimal=true; formula min_events=max(L,5), capacity n&gt;=max(L,5); exact n6 L4 BFS min=5, expected max(L,5)=5,</text>
+<text x="34" y="674" font-family="sans-serif" font-size="10" fill="#1f2937">matches=true; exact n6 L6 BFS min=6, expected max(L,5)=6, matches=true</text>
+<text x="34" y="688" font-family="sans-serif" font-size="10" fill="#475569">Scale principle: Role-catalyzed alternating generations of even length L&gt;=4 under goal scaffold&gt;=3, role&gt;=2 require minimum local events max(L,5)</text>
+<text x="34" y="702" font-family="sans-serif" font-size="10" fill="#475569">and capacity n&gt;=max(L,5) on path/cycle: each of the L chain sites must be written at least once (&gt;=L events), and the goal counts require &gt;=3</text>
+<text x="34" y="716" font-family="sans-serif" font-size="10" fill="#475569">scaffold + &gt;=2 role = 5 distinct structure sites (&gt;=5 events), so &gt;=max(L,5). Explicit local schedules achieve max(L,5): for L=4 the chain has</text>
+<text x="34" y="730" font-family="sans-serif" font-size="10" fill="#475569">only 2 scaffolds so a third scaffold site is added (5 events, n&gt;=5, witness nucleate_1,role_2,catalyze_3,role_4,grow_0); for even L&gt;=6 the chain</text>
+<text x="34" y="744" font-family="sans-serif" font-size="10" fill="#475569">itself supplies L/2&gt;=3 scaffolds and L/2&gt;=2 roles, so L events on n=L (L=6 n=6: nucleate_1,role_0,role_2,catalyze_3,role_4,catalyze_5; L=8 n=8:</text>
+<text x="34" y="758" font-family="sans-serif" font-size="10" fill="#475569">nucleate_1,role_0,role_2,catalyze_3,role_4,catalyze_5,role_6,catalyze_7).</text>
+<text x="34" y="774" font-family="sans-serif" font-size="9" fill="#7c2d12">counterexample star_topology_blocks_alternating_chain: star6 count-only goal reachable in 5 events but alternating-chain goal unreachable -- structure</text>
+<text x="34" y="787" font-family="sans-serif" font-size="9" fill="#7c2d12">counts alone miss cumulative adjacency/generation; star roles cannot be adjacent to a new scaffold.</text>
+<text x="34" y="800" font-family="sans-serif" font-size="9" fill="#7c2d12">counterexample no_catalyze_costs_extra_disrupt: path no_catalyze min_events=7 vs base5; witness uses disrupt to free a site -- role-to-scaffold catalysis</text>
+<text x="34" y="813" font-family="sans-serif" font-size="9" fill="#7c2d12">lowers cumulative generation cost by2 and avoids disruption, but is not strictly necessary when disrupt can free a site.</text>
+<text x="34" y="826" font-family="sans-serif" font-size="9" fill="#7c2d12">counterexample no_grow_substitutable_by_catalyze: path no_grow min_events=5 -- scaffold growth is not necessary when role-catalyzed scaffold creation can</text>
+<text x="34" y="839" font-family="sans-serif" font-size="9" fill="#7c2d12">produce alternating generations.</text>
+<text x="34" y="852" font-family="sans-serif" font-size="9" fill="#7c2d12">counterexample role_scaffold_only_still_reaches_goal: path role_scaffold_only min_events=5 -- role propagation rule is not a boundary for this</text>
+<text x="34" y="865" font-family="sans-serif" font-size="9" fill="#7c2d12">alternating-chain goal because catalyzed scaffolds provide adjacency.</text>
+<text x="34" y="878" font-family="sans-serif" font-size="9" fill="#7c2d12">counterexample L6_n8_refutes_L_plus_1: path/cycle n=8 L=6: 6-event word achieves alternating chain with scaffold=3, role=3; old n&gt;=L+2 capacity held at</text>
+<text x="34" y="891" font-family="sans-serif" font-size="9" fill="#7c2d12">n=8; old L+1 formula predicted 7 events; correct expected_min_events=max(L,5)=6 -- Old formula L+1 predicted 7 events for L=6; explicit 6-event word</text>
+<text x="34" y="904" font-family="sans-serif" font-size="9" fill="#7c2d12">achieves scaffold&gt;=3, role&gt;=2 alternating chain length 6 on path/cycle n=8 (and n=6), so minimum events is max(L,5)=6.</text>
+<text x="34" y="917" font-family="sans-serif" font-size="9" fill="#7c2d12">counterexample L8_n9_refutes_L_plus_1_and_capacity: path/cycle n=9 L=8: 8-event word achieves alternating chain with scaffold=4, role=4; old n&gt;=L+2</text>
+<text x="34" y="930" font-family="sans-serif" font-size="9" fill="#7c2d12">capacity failed at n=9 (needs 10); old L+1 formula predicted 9 events; correct expected_min_events=max(L,5)=8 -- Old formula predicted L+1=9 events and</text>
+<text x="34" y="943" font-family="sans-serif" font-size="9" fill="#7c2d12">capacity n&gt;=L+2=10; explicit 8-event word on path/cycle n=9 achieves alternating chain length 8, so minimum events is max(L,5)=8 and capacity is</text>
+<text x="34" y="956" font-family="sans-serif" font-size="9" fill="#7c2d12">n&gt;=max(L,5)=8.</text>
+<text x="34" y="969" font-family="sans-serif" font-size="9" fill="#7c2d12">counterexample L4_n5_refutes_n_ge_L_plus_2_capacity: path/cycle n=5 L=4: 5-event word achieves alternating chain with scaffold=3, role=2; old n&gt;=L+2</text>
+<text x="34" y="982" font-family="sans-serif" font-size="9" fill="#7c2d12">capacity failed at n=5 (needs 6); old L+1 formula predicted 5 events; correct expected_min_events=max(L,5)=5 -- Old capacity n&gt;=L+2=6 rejected n=5;</text>
+<text x="34" y="995" font-family="sans-serif" font-size="9" fill="#7c2d12">explicit 5-event word nucleate_1,role_2,catalyze_3,role_4,grow_0 achieves scaffold&gt;=3, role&gt;=2 alternating chain length 4 on path/cycle n=5, so capacity is</text>
+<text x="34" y="1008" font-family="sans-serif" font-size="9" fill="#7c2d12">n&gt;=max(L,5)=5.</text>
+<text x="34" y="1021" font-family="sans-serif" font-size="9" fill="#475569">Scope: Finite exact local-event graph worlds; deterministic; no physical/quantum/gravity claim.</text>
+</svg>

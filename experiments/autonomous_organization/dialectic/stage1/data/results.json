@@ -1,0 +1,298 @@
+{
+  "data_files": {
+    "raw.json": "de53f795b1c01f88bf3aba7ab66b490008f8555d5e0888caf4a72079058c8fc2"
+  },
+  "schema": "autonomous_dialectic_stage1_results_v1",
+  "summary": {
+    "cross_family": {
+      "family_A_invariants": {
+        "first_role_intact": 2,
+        "first_role_removed_total": 4,
+        "path_intact_min_events": 5,
+        "path_prevented_reachable": false,
+        "path_removed_total_min": 7,
+        "representation_invariant": true,
+        "scale_all_optimal": true,
+        "scale_checks": 24,
+        "star_alternating_goal_reachable": false,
+        "star_count_only_min": 5
+      },
+      "family_B_invariants": {
+        "all_topologies_intact_cost6": true,
+        "all_topologies_prevented_unreachable": true,
+        "all_topologies_removed_total9": true,
+        "first_catalyst_intact": 2,
+        "first_role_intact": 3,
+        "first_role_removed_total": 6,
+        "path_intact_min_events": 6,
+        "path_prevented_reachable": false,
+        "path_removed_total_min": 9,
+        "scale_all_optimal": true,
+        "scale_checks": 189
+      },
+      "shared_principles_count": 9,
+      "study": "cross_family_synthesis_autonomous_cumulative_organization",
+      "tensions_keys": [
+        "autonomous_vs_supplied",
+        "cumulative_not_isolated",
+        "intact_prevented_removed",
+        "physical_lifts",
+        "rules_topology_representation_scale",
+        "universal_necessity"
+      ]
+    },
+    "generational_organization": {
+      "by_graph": {
+        "cycle": {
+          "all_single_site_recoverable": true,
+          "first_role_intact": 2,
+          "first_role_prevented_reachable": false,
+          "first_role_removed_total": 4,
+          "first_scaffold_intact": 1,
+          "intact_min_events": 5,
+          "intact_reachable": true,
+          "intact_witness": [
+            "nucleate_1",
+            "grow_0",
+            "role_2",
+            "catalyze_3",
+            "role_4"
+          ],
+          "matched_budget_goal_reached": false,
+          "max_repair_cost": 1,
+          "prevented_reachable": false,
+          "removed_post_equals_initial": true,
+          "removed_total_min": 7
+        },
+        "grid2x3": {
+          "all_single_site_recoverable": true,
+          "first_role_intact": 2,
+          "first_role_prevented_reachable": false,
+          "first_role_removed_total": 4,
+          "first_scaffold_intact": 1,
+          "intact_min_events": 5,
+          "intact_reachable": true,
+          "intact_witness": [
+            "nucleate_1",
+            "grow_0",
+            "grow_3",
+            "role_2",
+            "role_4"
+          ],
+          "matched_budget_goal_reached": false,
+          "max_repair_cost": 1,
+          "prevented_reachable": false,
+          "removed_post_equals_initial": true,
+          "removed_total_min": 7
+        },
+        "path": {
+          "all_single_site_recoverable": true,
+          "first_role_intact": 2,
+          "first_role_prevented_reachable": false,
+          "first_role_removed_total": 4,
+          "first_scaffold_intact": 1,
+          "intact_min_events": 5,
+          "intact_reachable": true,
+          "intact_witness": [
+            "nucleate_1",
+            "grow_0",
+            "role_2",
+            "catalyze_3",
+            "role_4"
+          ],
+          "matched_budget_goal_reached": false,
+          "max_repair_cost": 1,
+          "prevented_reachable": false,
+          "removed_post_equals_initial": true,
+          "removed_total_min": 7
+        },
+        "star": {
+          "all_single_site_recoverable": false,
+          "first_role_intact": 2,
+          "first_role_prevented_reachable": false,
+          "first_role_removed_total": 4,
+          "first_scaffold_intact": 1,
+          "intact_min_events": null,
+          "intact_reachable": false,
+          "intact_witness": null,
+          "matched_budget_goal_reached": false,
+          "max_repair_cost": null,
+          "prevented_reachable": false,
+          "removed_post_equals_initial": true,
+          "removed_total_min": null
+        }
+      },
+      "counterexample_names": [
+        "star_topology_blocks_alternating_chain",
+        "no_catalyze_costs_extra_disrupt",
+        "no_grow_substitutable_by_catalyze",
+        "role_scaffold_only_still_reaches_goal",
+        "L6_n8_refutes_L_plus_1",
+        "L8_n9_refutes_L_plus_1_and_capacity",
+        "L4_n5_refutes_n_ge_L_plus_2_capacity"
+      ],
+      "goal": "scaffold>=3, role>=2, simple alternating SCAFFOLD-ROLE-SCAFFOLD-ROLE chain length4",
+      "representation_canonical_min_events": 5,
+      "representation_invariant": true,
+      "representation_symbolic_min_events": 5,
+      "representation_witnesses_equal": true,
+      "rule_variants": {
+        "intact_no_catalyze": {
+          "goal_reachable": true,
+          "min_events": 7
+        },
+        "intact_no_catalyze_count_only": {
+          "goal_reachable": true,
+          "min_events": 5
+        },
+        "intact_no_grow": {
+          "goal_reachable": true,
+          "min_events": 5
+        },
+        "intact_role_scaffold_only": {
+          "goal_reachable": true,
+          "min_events": 5
+        }
+      },
+      "scale": {
+        "all_schedules_optimal": true,
+        "capacity_formula": "n >= max(L,5)",
+        "checks_total": 24,
+        "exact_n6_L4_matches": true,
+        "exact_n6_L4_min_events": 5,
+        "exact_n6_L6_matches": true,
+        "exact_n6_L6_min_events": 6,
+        "min_events_formula": "max(L,5)",
+        "principle": "Role-catalyzed alternating generations of even length L>=4 under goal scaffold>=3, role>=2 require minimum local events max(L,5) and capacity n>=max(L,5) on path/cycle: each of the L chain sites must be written at least once (>=L events), and the goal counts require >=3 scaffold + >=2 role = 5 distinct structure sites (>=5 events), so >=max(L,5). Explicit local schedules achieve max(L,5): for L=4 the chain has only 2 scaffolds so a third scaffold site is added (5 events, n>=5, witness nucleate_1,role_2,catalyze_3,role_4,grow_0); for even L>=6 the chain itself supplies L/2>=3 scaffolds and L/2>=2 roles, so L events on n=L (L=6 n=6: nucleate_1,role_0,role_2,catalyze_3,role_4,catalyze_5; L=8 n=8: nucleate_1,role_0,role_2,catalyze_3,role_4,catalyze_5,role_6,catalyze_7)."
+      }
+    },
+    "lean_theorems": [
+      "first_writer_necessity",
+      "autonomous_accumulation_lower_bound",
+      "combined_structure_growth_lower_bound"
+    ],
+    "resource_condensation": {
+      "by_graph": {
+        "cycle": {
+          "all_single_site_recoverable": true,
+          "first_catalyst_intact": 2,
+          "first_role_intact": 3,
+          "first_role_prevented_reachable": false,
+          "first_role_removed_total": 6,
+          "intact_min_events": 6,
+          "intact_reachable": true,
+          "intact_witness": [
+            "gather_1",
+            "condense_1",
+            "grow_catalyst_0",
+            "grow_catalyst_2",
+            "organize_3",
+            "organize_4"
+          ],
+          "matched_budget_goal_reached": false,
+          "max_repair_cost": 1,
+          "prevented_reachable": false,
+          "removed_post_equals_initial": true,
+          "removed_total_min": 9
+        },
+        "grid2x3": {
+          "all_single_site_recoverable": true,
+          "first_catalyst_intact": 2,
+          "first_role_intact": 3,
+          "first_role_prevented_reachable": false,
+          "first_role_removed_total": 6,
+          "intact_min_events": 6,
+          "intact_reachable": true,
+          "intact_witness": [
+            "gather_1",
+            "condense_1",
+            "grow_catalyst_0",
+            "grow_catalyst_2",
+            "organize_3",
+            "organize_4"
+          ],
+          "matched_budget_goal_reached": false,
+          "max_repair_cost": 1,
+          "prevented_reachable": false,
+          "removed_post_equals_initial": true,
+          "removed_total_min": 9
+        },
+        "path": {
+          "all_single_site_recoverable": true,
+          "first_catalyst_intact": 2,
+          "first_role_intact": 3,
+          "first_role_prevented_reachable": false,
+          "first_role_removed_total": 6,
+          "intact_min_events": 6,
+          "intact_reachable": true,
+          "intact_witness": [
+            "gather_1",
+            "condense_1",
+            "grow_catalyst_0",
+            "grow_catalyst_2",
+            "organize_3",
+            "organize_4"
+          ],
+          "matched_budget_goal_reached": false,
+          "max_repair_cost": 1,
+          "prevented_reachable": false,
+          "removed_post_equals_initial": true,
+          "removed_total_min": 9
+        },
+        "star": {
+          "all_single_site_recoverable": true,
+          "first_catalyst_intact": 2,
+          "first_role_intact": 3,
+          "first_role_prevented_reachable": false,
+          "first_role_removed_total": 6,
+          "intact_min_events": 6,
+          "intact_reachable": true,
+          "intact_witness": [
+            "gather_0",
+            "condense_0",
+            "grow_catalyst_1",
+            "grow_catalyst_2",
+            "organize_3",
+            "organize_4"
+          ],
+          "matched_budget_goal_reached": false,
+          "max_repair_cost": 1,
+          "prevented_reachable": false,
+          "removed_post_equals_initial": true,
+          "removed_total_min": 9
+        }
+      },
+      "counterexample_names": [
+        "threshold_exceeds_local_degree",
+        "single_raw_seeds_under_threshold1",
+        "no_catalyst_growth_stops_goal",
+        "no_role_rule_blocks_product"
+      ],
+      "rule_variants": {
+        "path_no_grow_intact": {
+          "goal_reachable": false,
+          "min_events": null
+        },
+        "path_no_organize_intact": {
+          "goal_reachable": false,
+          "min_events": null
+        },
+        "path_threshold1_prevented": {
+          "goal_reachable": true,
+          "min_events": 6
+        },
+        "path_threshold3_intact": {
+          "goal_reachable": false,
+          "min_events": null
+        }
+      },
+      "scale": {
+        "all_schedules_optimal": true,
+        "checks_total": 189,
+        "exact_n6_all_match": true
+      }
+    },
+    "scope": "Finite deterministic exact local-event systems; no physical/quantum/gravity claim; broad stochastic/infinite/general shared-fabric laws remain future work.",
+    "study": "autonomous_organization_dialectic_stage1"
+  }
+}

@@ -1,0 +1,491 @@
+#!/usr/bin/env python3
+"""Cwd-independent contract checker for Autonomous Organization Dialectic Stage 1.
+
+Verifies required docs/code/data/visualizations, manifest hashes and coverage
+(with claim_sha256 + claim_count), preservation of all prior tracked files
+against git baseline 5277dc49, the stage-1 discovery note, verifier PASS with
+tamper floor, pytest, visualize.py --check, and Lean compile + axiom audit.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any, Dict, List, Tuple
+
+
+def _find_root() -> Path:
+    here = Path(__file__).resolve()
+    for parent in here.parents:
+        if (parent / ".git").exists():
+            return parent
+    raise RuntimeError("repository root (.git) not found")
+
+
+ROOT = _find_root()
+BASE = ROOT / "experiments" / "autonomous_organization"
+S1 = BASE / "dialectic" / "stage1"
+NOTES = ROOT / "notes" / "autonomous_organization" / "dialectic" / "stage1"
+VIZ = NOTES / "visualizations"
+DATA = S1 / "data"
+LEAN = S1 / "AutonomousDialecticStage1.lean"
+MANIFEST = S1 / "manifest.json"
+BASELINE = "5277dc49"
+RUN_ID = "d-20261231T092855-86b69918"
+DISCOVERY = ROOT / ".pi" / "dialectic" / "runs" / RUN_ID / "discoveries" / "stage-1.md"
+AGENDA = "AUTONOMOUS_ORGANIZATION_AGENDA.md"
+ALLOWED_PREFIXES = (
+    "experiments/autonomous_organization/dialectic/",
+    "notes/autonomous_organization/dialectic/",
+)
+
+REQUIRED_DOCS = tuple(
+    f"notes/autonomous_organization/dialectic/stage1/{name}"
+    for name in (
+        "orientation.md",
+        "report.md",
+        "STATUS.md",
+        "ASSUMPTIONS.md",
+        "dispositions.md",
+        "evidence_record.md",
+        "claims.tsv",
+        "theorem_map.tsv",
+        "discoveries.md",
+    )
+)
+REQUIRED_CODE = tuple(
+    f"experiments/autonomous_organization/dialectic/stage1/{name}"
+    for name in (
+        "generational_organization.py",
+        "resource_condensation.py",
+        "cross_family.py",
+        "AutonomousDialecticStage1.lean",
+        "run_all.py",
+        "verifier.py",
+        "visualize.py",
+        "check_stage1.py",
+        "test_stage1_contract.py",
+    )
+)
+REQUIRED_DATA = (
+    "experiments/autonomous_organization/dialectic/stage1/data/raw.json",
+    "experiments/autonomous_organization/dialectic/stage1/data/results.json",
+)
+FIGURES = (
+    "generational_growth.svg",
+    "family_comparison.svg",
+    "rule_scale_boundaries.svg",
+)
+VIZ_FILES = tuple(
+    f"notes/autonomous_organization/dialectic/stage1/visualizations/{name}"
+    for name in (*FIGURES, "metadata.json")
+)
+LEAN_THEOREMS = (
+    "first_writer_necessity",
+    "autonomous_accumulation_lower_bound",
+    "combined_structure_growth_lower_bound",
+)
+ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+RAW_SCHEMA = "autonomous_dialectic_stage1_v1"
+RESULTS_SCHEMA = "autonomous_dialectic_stage1_results_v1"
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _run(cmd: List[str], cwd: Path | None = None) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        list(cmd),
+        cwd=str(cwd) if cwd else None,
+        capture_output=True,
+        text=True,
+    )
+
+
+def _git(args: List[str]) -> subprocess.CompletedProcess:
+    return _run(["git", *args], cwd=ROOT)
+
+
+# ---------------------------------------------------------------------------
+# Required artifacts and document contents
+# ---------------------------------------------------------------------------
+
+def check_required(errors: List[str]) -> None:
+    for rel in REQUIRED_DOCS + REQUIRED_CODE + REQUIRED_DATA + VIZ_FILES:
+        if not (ROOT / rel).exists():
+            errors.append(f"missing_required:{rel}")
+    if not (ROOT / AGENDA).exists():
+        errors.append("agenda_missing")
+
+    if (DATA / "raw.json").exists():
+        try:
+            raw_schema = json.loads((DATA / "raw.json").read_text()).get("schema")
+        except Exception as exc:
+            errors.append(f"raw_parse:{exc}")
+        else:
+            if raw_schema != RAW_SCHEMA:
+                errors.append(f"raw_schema_mismatch:{raw_schema}")
+    if (DATA / "results.json").exists():
+        try:
+            results_schema = json.loads((DATA / "results.json").read_text()).get("schema")
+        except Exception as exc:
+            errors.append(f"results_parse:{exc}")
+        else:
+            if results_schema != RESULTS_SCHEMA:
+                errors.append(f"results_schema_mismatch:{results_schema}")
+
+    # Non-empty core narrative docs.
+    for rel in REQUIRED_DOCS:
+        p = ROOT / rel
+        if not p.exists():
+            continue
+        if rel.endswith(".md") and len(p.read_text().strip()) < 40:
+            errors.append(f"doc_too_short:{rel}")
+
+    claims_path = NOTES / "claims.tsv"
+    if claims_path.exists():
+        try:
+            with claims_path.open() as fh:
+                rows = list(csv.DictReader(fh, delimiter="\t"))
+        except Exception as exc:
+            errors.append(f"claims_parse:{exc}")
+        else:
+            if not rows:
+                errors.append("claims_empty")
+            for idx, row in enumerate(rows, 1):
+                for col in ("id", "status", "claim"):
+                    if not (row.get(col) or "").strip():
+                        errors.append(f"claims_row_missing_field:{idx}:{col}")
+
+    theorem_map = NOTES / "theorem_map.tsv"
+    if theorem_map.exists():
+        txt = theorem_map.read_text()
+        for thm in LEAN_THEOREMS:
+            if thm not in txt:
+                errors.append(f"theorem_map_missing:{thm}")
+
+    orientation = NOTES / "orientation.md"
+    if orientation.exists():
+        txt = orientation.read_text()
+        if "DIRECTION.md" not in txt:
+            errors.append("orientation_missing_direction_citation")
+        # AGENTS.md orientation requires a five-point record (numbered list).
+        for marker in ("1.", "2.", "3.", "4.", "5."):
+            if marker not in txt:
+                errors.append(f"orientation_missing_point:{marker}")
+
+    # Discovery note: existence, headings, and non-empty sections.
+    if not DISCOVERY.exists():
+        errors.append("discovery_note_missing")
+    else:
+        txt = DISCOVERY.read_text()
+        headings = ("## Findings", "## Surprises", "## Open questions")
+        positions: Dict[str, int] = {}
+        for h in headings:
+            idx = txt.find(h)
+            if idx < 0:
+                errors.append(f"discovery_note_missing_heading:{h}")
+            else:
+                positions[h] = idx
+        present = [h for h in headings if h in positions]
+        for i, h in enumerate(present):
+            start = positions[h] + len(h)
+            end = (
+                positions[present[i + 1]]
+                if i + 1 < len(present)
+                else len(txt)
+            )
+            body = txt[start:end].strip()
+            if not body:
+                errors.append(f"discovery_note_empty_section:{h}")
+
+
+# ---------------------------------------------------------------------------
+# Manifest hashes and coverage
+# ---------------------------------------------------------------------------
+
+def check_manifest(errors: List[str]) -> None:
+    if not MANIFEST.exists():
+        errors.append("manifest_missing")
+        return
+    try:
+        man = json.loads(MANIFEST.read_text())
+    except Exception as exc:
+        errors.append(f"manifest_parse:{exc}")
+        return
+    if not isinstance(man, dict):
+        errors.append("manifest_not_object")
+        return
+
+    maps: Dict[str, Dict[str, Any]] = {}
+    for key, value in man.items():
+        if key in ("file_hashes", "data_files", "visualization_hashes") or (
+            (key.endswith("_hashes") or key.endswith("_sha256")) and isinstance(value, dict)
+        ):
+            if isinstance(value, dict):
+                maps[key] = value
+    all_hashed = {rel for mapping in maps.values() for rel in mapping}
+    for key, mapping in maps.items():
+        for rel, expected in mapping.items():
+            p = ROOT / rel
+            if not p.exists():
+                errors.append(f"manifest_missing:{key}:{rel}")
+            elif _sha(p) != str(expected).lower():
+                errors.append(f"manifest_hash_mismatch:{key}:{rel}")
+
+    required = list(REQUIRED_DOCS + REQUIRED_CODE + REQUIRED_DATA + VIZ_FILES)
+    required.append(AGENDA)
+    missing = [rel for rel in required if rel not in all_hashed]
+    if missing:
+        errors.append(f"manifest_coverage_missing:{missing[:12]}")
+
+    claims_path = NOTES / "claims.tsv"
+    if not claims_path.exists():
+        errors.append("manifest_claims_missing")
+        return
+    claim_sha = man.get("claim_sha256")
+    if not claim_sha:
+        errors.append("manifest_claim_sha256_missing")
+    elif str(claim_sha).lower() != _sha(claims_path):
+        errors.append("manifest_claim_sha256_mismatch")
+    try:
+        claim_count = len(list(csv.DictReader(claims_path.open(), delimiter="\t")))
+    except Exception as exc:
+        errors.append(f"manifest_claim_count_parse:{exc}")
+        claim_count = None
+    if "claim_count" not in man:
+        errors.append("manifest_claim_count_missing")
+    elif claim_count is not None and man.get("claim_count") != claim_count:
+        errors.append("manifest_claim_count_mismatch")
+    if man.get("baseline") != BASELINE:
+        errors.append(f"manifest_baseline_mismatch:{man.get('baseline')}")
+    if man.get("run_id") != RUN_ID:
+        errors.append(f"manifest_run_id_mismatch:{man.get('run_id')}")
+    if man.get("stage") != "autonomous_organization_dialectic_stage1":
+        errors.append(f"manifest_stage_mismatch:{man.get('stage')}")
+    if list(man.get("theorems", [])) != list(LEAN_THEOREMS):
+        errors.append(f"manifest_theorems_mismatch:{man.get('theorems')}")
+    floor = man.get("verifier_tamper_floor")
+    if not isinstance(floor, dict):
+        errors.append("manifest_verifier_tamper_floor_missing")
+    else:
+        total_floor = floor.get("total")
+        cat_floor = floor.get("categories")
+        if not isinstance(total_floor, int) or total_floor < 25:
+            errors.append(f"manifest_verifier_tamper_total_floor:{total_floor}")
+        if not isinstance(cat_floor, int) or cat_floor < 5:
+            errors.append(f"manifest_verifier_tamper_category_floor:{cat_floor}")
+
+
+# ---------------------------------------------------------------------------
+# Preservation of prior tracked files against baseline
+# ---------------------------------------------------------------------------
+
+def check_preservation(errors: List[str]) -> None:
+    verify = _git(["rev-parse", "--verify", f"{BASELINE}^{{commit}}"])
+    if verify.returncode != 0:
+        errors.append("baseline_commit_missing")
+        return
+    diff = _git(["diff", "--name-only", BASELINE])
+    if diff.returncode != 0:
+        errors.append("git_diff_failed")
+    else:
+        for line in diff.stdout.strip().splitlines():
+            rel = line.strip()
+            if not rel:
+                continue
+            if not rel.startswith(ALLOWED_PREFIXES):
+                errors.append(f"prior_tracked_changed:{rel}")
+    status = _git(["status", "--porcelain=v1", "--untracked-files=all"])
+    if status.returncode != 0:
+        errors.append("git_status_failed")
+    else:
+        for line in status.stdout.splitlines():
+            if not line.strip():
+                continue
+            rel = line[3:].strip() if len(line) > 3 else line.strip()
+            if " -> " in rel:
+                rel = rel.split(" -> ", 1)[1].strip()
+            rel = rel.strip('"')
+            if not rel.startswith(ALLOWED_PREFIXES):
+                errors.append(f"unexpected_new_or_changed:{rel}")
+
+
+# ---------------------------------------------------------------------------
+# Verifier, pytest, visualization and Lean gates
+# ---------------------------------------------------------------------------
+
+def _normalize_axioms(raw: str) -> List[str]:
+    return sorted(
+        {item.strip() for item in raw.replace("\n", " ").split(",") if item.strip()}
+    )
+
+
+def check_gates(errors: List[str], details: Dict[str, Any]) -> None:
+    # 1. Independent verifier (JSON report; --json accepted for symmetry).
+    p = _run([sys.executable, str(S1 / "verifier.py"), "--json"], cwd=ROOT)
+    if p.returncode != 0:
+        errors.append("verifier_failed")
+    else:
+        try:
+            r = json.loads(p.stdout)
+        except Exception as exc:
+            errors.append(f"verifier_json:{exc}")
+        else:
+            details["verifier"] = {
+                "status": r.get("status"),
+                "errors": r.get("errors"),
+                "tamper_probes": r.get("tamper_probes"),
+                "tamper_categories": r.get("tamper_categories"),
+                "tamper_failures": r.get("tamper_failures"),
+            }
+            if r.get("status") != "PASS" or r.get("errors") or r.get("tamper_failures"):
+                errors.append("verifier_not_pass")
+            if r.get("tamper_probes", 0) < 25:
+                errors.append("verifier_tamper_probe_floor")
+            if len(r.get("tamper_categories", [])) < 5:
+                errors.append("verifier_tamper_category_floor")
+
+    # 2. Pytest contract tests.
+    p = _run(
+        [sys.executable, "-m", "pytest", "-q", str(S1 / "test_stage1_contract.py")],
+        cwd=ROOT,
+    )
+    details["pytest"] = {
+        "rc": p.returncode,
+        "tail": p.stdout.strip().splitlines()[-5:],
+    }
+    if p.returncode != 0:
+        errors.append("pytest_failed")
+
+    # 3. Visualization determinism / accessibility check.
+    p = _run(
+        [sys.executable, str(S1 / "visualize.py"), "--check", "--json"],
+        cwd=ROOT,
+    )
+    if p.returncode != 0:
+        errors.append("visualize_check_failed")
+    else:
+        try:
+            vr = json.loads(p.stdout)
+        except Exception as exc:
+            errors.append(f"visualize_json_error:{exc}")
+        else:
+            details["visualizations"] = {
+                "ok": vr.get("ok"),
+                "checked_svg_count": vr.get("checked_svg_count"),
+                "errors": vr.get("errors"),
+                "raw_source": vr.get("raw_source"),
+            }
+            if vr.get("ok") is not True or vr.get("errors"):
+                errors.append("visualize_not_ok")
+            if vr.get("checked_svg_count") != 3:
+                errors.append("visualize_svg_count")
+
+    # 4. Lean compile and axiom audit.
+    if not LEAN.exists():
+        errors.append("lean_file_missing")
+        return
+    src = LEAN.read_text()
+    cleaned = re.sub(r"/-.*?-/", "", src, flags=re.S)
+    cleaned = re.sub(r"--[^\n]*", "", cleaned)
+    forbidden_found = []
+    for tok in ("sorry", "admit", "native_decide", "unsafe", "axiom"):
+        if re.search(r"\b" + tok + r"\b", cleaned):
+            forbidden_found.append(tok)
+            errors.append(f"lean_forbidden:{tok}")
+    if "namespace AutonomousOrganization.DialecticStage1" not in src:
+        errors.append("lean_namespace_missing")
+    lean_cwd = ROOT / "proofs" / "lean_mathlib"
+    if not lean_cwd.exists():
+        errors.append("lean_mathlib_dir_missing")
+        return
+    p = _run(["lake", "env", "lean", str(LEAN.resolve())], cwd=lean_cwd)
+    out = p.stdout + p.stderr
+    if p.returncode != 0 or "error:" in out:
+        errors.append("lean_compile_failed:" + out[:300])
+        details["lean"] = {
+            "compile_rc": p.returncode,
+            "compile_output": out.strip().splitlines()[-5:],
+            "forbidden_tokens": forbidden_found,
+        }
+        return
+
+    tmp = Path(tempfile.mkstemp(suffix=".lean", prefix="ad_stage1_ax_")[1])
+    try:
+        tmp.write_text(
+            src
+            + "".join(
+                f"\n#print axioms AutonomousOrganization.DialecticStage1.{t}\n"
+                for t in LEAN_THEOREMS
+            )
+        )
+        p2 = _run(["lake", "env", "lean", str(tmp)], cwd=lean_cwd)
+        out2 = p2.stdout + p2.stderr
+        parsed: Dict[str, List[str]] = {}
+        if p2.returncode != 0 or "error:" in out2:
+            errors.append("lean_axioms_probe_failed:" + out2[:250])
+        else:
+            for thm in LEAN_THEOREMS:
+                match = re.search(
+                    r"'([^']*" + re.escape(thm) + r")' "
+                    r"(does not depend on any axioms|depends on axioms: \[([^\]]*)\])",
+                    out2,
+                    flags=re.S,
+                )
+                if not match:
+                    errors.append(f"lean_axioms_missing:{thm}")
+                    continue
+                axioms = [] if match.group(3) is None else _normalize_axioms(match.group(3))
+                parsed[thm] = axioms
+                extra = set(axioms) - ALLOWED_AXIOMS
+                if extra:
+                    errors.append(f"lean_bad_axioms:{thm}:{sorted(extra)}")
+        details["lean"] = {
+            "compile_rc": p.returncode,
+            "axioms_rc": p2.returncode,
+            "axioms": parsed,
+            "forbidden_tokens": forbidden_found,
+        }
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--json", action="store_true")
+    parser.parse_args()
+    errors: List[str] = []
+    details: Dict[str, Any] = {}
+    check_required(errors)
+    check_manifest(errors)
+    check_preservation(errors)
+    check_gates(errors, details)
+    report = {
+        "overall": "PASS" if not errors else "FAIL",
+        "errors": errors,
+        "details": details,
+        "checks": [
+            "required_docs_code_data_visualizations",
+            "manifest_hashes_coverage_claim_sha_count",
+            "prior_tracked_preservation_baseline_5277dc49",
+            "discovery_note_headings_content",
+            "verifier_pass_tamper_floor",
+            "pytest_contract",
+            "visualize_check",
+            "lean_compile_namespace_axioms",
+        ],
+    }
+    print(json.dumps(report, indent=2, sort_keys=True))
+    return 0 if report["overall"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

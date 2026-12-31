@@ -246,3 +246,17 @@ Results:
   validated on disk (main thread must force-add if committing); historical
   orientation exceptions remain archived and are not claimed cured; no
   operator acceptance and no commit.
+
+## Twelfth-auditor correction
+
+The twelfth audit confirmed the three recent workers' mandatory reads and the
+removal of the 55 targeted 5070a627/aaa1c410 edit blocks, but found additional
+retained noncompliant historical contributions: `d53e8104`
+(`adaptive_topology_organization.py` 826–1132), `4e611e9f` (`verifier.py`
+2283–2504, `check_stage1.py` 111–211, `test_stage1_contract.py` 1560–1732),
+`9180a705` (entire submitted Lean file) and `404df630` (all 18 `claims.tsv`
+edit blocks). The claim that the replacement is comprehensively
+orientation-compliant is therefore withdrawn. Scientific results remain
+verified; mandatory orientation compliance still requires explicit operator
+acceptance of the documented historical exceptions or a comprehensive
+compliant replacement.

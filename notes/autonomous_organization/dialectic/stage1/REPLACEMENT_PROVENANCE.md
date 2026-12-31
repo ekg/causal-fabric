@@ -315,3 +315,22 @@ performed):
   ordinary `git status` (main thread must force-add it if committing);
   historical orientation exceptions remain archived and are not claimed cured;
   no operator acceptance is claimed; no commit was made.
+
+## Twelfth-auditor correction — historical orientation blocker remains open
+
+The twelfth independent audit confirmed the three recent reconstruction workers
+read the four mandatory documents first and that the 55 previously targeted
+5070a627/aaa1c410 edit blocks are gone. It also identified other retained
+historical contributions whose reading order does not satisfy the mandatory
+rule: `d53e8104` (node-colour implementation in
+`adaptive_topology_organization.py` approximately lines 826–1132),
+`4e611e9f` (implementation ranges in `verifier.py` approximately 2283–2504,
+`check_stage1.py` 111–211 and `test_stage1_contract.py` 1560–1732),
+`9180a705` (the submitted Lean file reproduces its recorded writes/edits), and
+`404df630` (all 18 `claims.tsv` edit blocks remain). This record therefore
+**withdraws** any claim that no retained noncompliant contributor remains and
+that the current tree is a comprehensive compliant replacement. Scientific
+verification remains substantiated, but mandatory orientation compliance is
+unresolved: resolution requires explicit operator acceptance of the documented
+historical exceptions or a comprehensive orientation-compliant replacement,
+neither of which has been obtained. No operator acceptance is fabricated.

@@ -120,6 +120,12 @@ def _adaptive_recovery_compact(recovery: Dict[str, Any]) -> Dict[str, Any]:
         "verification_method": recovery.get("verification_method"),
         "example_gt1_witnesses": recovery["example_gt1_witnesses"],
         "irrecoverable_examples": recovery["irrecoverable_examples"][:1],
+        "all_reachable_seven_site_goal_profiles": recovery.get(
+            "all_reachable_seven_site_goal_profiles"
+        ),
+        "prior_interpretation_refuted": recovery.get(
+            "prior_interpretation_refuted"
+        ),
         "lesson": recovery["lesson"],
     }
 
@@ -135,6 +141,46 @@ def _sched_summary(sched: Dict[str, Any]) -> Dict[str, Any]:
         "path6_auditor_counts_match": sched["path6_auditor_counts_match"],
         "path6_goal_words_all": sched["path6_goal_words_all"],
         "path6_goal_endpoints_all": sched["path6_goal_endpoints_all"],
+        "path6_enabled_disruption_free_length6_total": sched[
+            "path6_enabled_disruption_free_length6_total"
+        ],
+        "path6_length6_terminal_without_disruption_count": sched[
+            "path6_length6_terminal_without_disruption_count"
+        ],
+        "path6_length6_all_terminal_without_disruption": sched[
+            "path6_length6_all_terminal_without_disruption"
+        ],
+        "path6_length6_goal_words_count": sched[
+            "path6_length6_goal_words_count"
+        ],
+        "path6_length6_goal_failing_count": sched[
+            "path6_length6_goal_failing_count"
+        ],
+        "path6_length6_all_scaffold_dead_end_count": sched[
+            "path6_length6_all_scaffold_dead_end_count"
+        ],
+        "path6_length6_distinct_endpoint_count": sched[
+            "path6_length6_distinct_endpoint_count"
+        ],
+        "path6_length6_distinct_goal_endpoint_count": sched[
+            "path6_length6_distinct_goal_endpoint_count"
+        ],
+        "path6_length6_endpoint_breakdown": sched[
+            "path6_length6_endpoint_breakdown"
+        ],
+        "path6_length6_structure_histogram": sched[
+            "path6_length6_structure_histogram"
+        ],
+        "path6_length6_goal_words_all": sched["path6_length6_goal_words_all"],
+        "path6_length6_goal_endpoints_all": sched[
+            "path6_length6_goal_endpoints_all"
+        ],
+        "path6_length6_expected_auditor_counts_match": sched[
+            "path6_length6_expected_auditor_counts_match"
+        ],
+        "path6_length6_dead_end_subset_qualification": sched[
+            "path6_length6_dead_end_subset_qualification"
+        ],
         "per_topology_counts": {
             graph: {
                 "total_enabled_disruption_free_words": row[
@@ -165,11 +211,32 @@ def _all_optimal_summary(all_optimal: Dict[str, Any]) -> Dict[str, Any]:
             "distinct_optimal_endpoint_states"
         ],
         "endpoint_profiles_same": all_optimal["endpoint_profiles_same"],
+        "profile_counts_identical_across_endpoints": all_optimal[
+            "profile_counts_identical_across_endpoints"
+        ],
         "profile_deviations": all_optimal["profile_deviations"],
         "distinct_profile_signatures": all_optimal["distinct_profile_signatures"],
         "profile_histogram": all_optimal["profile_histogram"],
         "all_endpoints_have_3_cost1_3_cost3_1_irrecoverable": all_optimal[
             "all_endpoints_have_3_cost1_3_cost3_1_irrecoverable"
+        ],
+        "all_endpoints_share_identical_repair_actions": all_optimal[
+            "all_endpoints_share_identical_repair_actions"
+        ],
+        "repair_actions_depend_on_active_edge_topology": all_optimal[
+            "repair_actions_depend_on_active_edge_topology"
+        ],
+        "distinct_repair_action_mapping_count": all_optimal[
+            "distinct_repair_action_mapping_count"
+        ],
+        "active_edge_sets_across_endpoints": all_optimal[
+            "active_edge_sets_across_endpoints"
+        ],
+        "node2_repair_action_dependence_evidence": all_optimal[
+            "node2_repair_action_dependence_evidence"
+        ],
+        "all_reachable_seven_site_goal_profiles_summary": all_optimal[
+            "all_reachable_seven_site_goal_profiles_summary"
         ],
         "selected_witness_endpoint_in_optimal_endpoints": all_optimal[
             "selected_witness_endpoint_in_optimal_endpoints"
@@ -181,9 +248,13 @@ def _all_optimal_summary(all_optimal: Dict[str, Any]) -> Dict[str, Any]:
             {
                 "endpoint_index": ep["endpoint_index"],
                 "endpoint_state": ep["endpoint_state"],
+                "active_edge_labels": ep["active_edge_labels"],
+                "active_edge_set": ep["active_edge_set"],
                 "active_structure_site_count": ep["active_structure_site_count"],
                 "optimal_word_count": ep["optimal_word_count"],
                 "profile_signature": ep["profile_signature"],
+                "sorted_recovery_profile": ep["sorted_recovery_profile"],
+                "cost_histogram": ep["cost_histogram"],
                 "cost1_cases": ep["cost1_cases"],
                 "cost3_cases": ep["cost3_cases"],
                 "unrecoverable_cases": ep["unrecoverable_cases"],
@@ -192,6 +263,13 @@ def _all_optimal_summary(all_optimal: Dict[str, Any]) -> Dict[str, Any]:
                 "irrecoverable_site_labels": ep["irrecoverable_site_labels"],
                 "node_0_irrecoverable": ep["node_0_irrecoverable"],
                 "max_repair_cost": ep["max_repair_cost"],
+                "repair_actions_by_damage_event": ep[
+                    "repair_actions_by_damage_event"
+                ],
+                "explicit_repair_actions": ep["explicit_repair_actions"],
+                "node2_disruption_repair_evidence": ep[
+                    "node2_disruption_repair_evidence"
+                ],
             }
             for ep in all_optimal["endpoints"]
         ],
@@ -341,13 +419,22 @@ def _ada_summary(study: Dict[str, Any]) -> Dict[str, Any]:
         "all_reachable_goal_damage_recovery": _adaptive_recovery_compact(
             study["all_reachable_goal_damage_recovery"]
         ),
+        "all_reachable_seven_site_goal_profiles": study.get(
+            "all_reachable_seven_site_goal_profiles"
+        ),
         "selected_witness_damage_recovery": study[
             "selected_witness_damage_recovery"
         ],
         "all_optimal_goal_endpoints_recovery": _all_optimal_summary(
             study["all_optimal_goal_endpoints_recovery"]
         ),
+        "node2_repair_action_dependence_evidence": study.get(
+            "node2_repair_action_dependence_evidence"
+        ),
         "refuted_prior_interpretations": study["refuted_prior_interpretations"],
+        "prior_interpretation_refuted": study.get(
+            "prior_interpretation_refuted", study["refuted_prior_interpretations"]
+        ),
         "equal_cost_control": {
             "retained_prefix": ec["retained"]["prefix"],
             "removed_prefix": ec["removed"]["prefix"],
@@ -465,6 +552,8 @@ def _cross_summary(study: Dict[str, Any]) -> Dict[str, Any]:
         "representation_refuted_claim",
         "site_local_node_colour_encoding",
         "all_reachable_goal_damage_recovery",
+        "all_reachable_seven_site_goal_profiles",
+        "node2_repair_action_dependence_evidence",
         "n4_intact_min_events",
         "n4_removed_total_min",
         "n4_prevented_reachable",
@@ -554,6 +643,9 @@ def _cross_summary(study: Dict[str, Any]) -> Dict[str, Any]:
         "carried_question_dispositions": study["carried_question_dispositions"],
         "recovery_verification_method": study["recovery_verification_method"],
         "refuted_prior_interpretations": study["refuted_prior_interpretations"],
+        "prior_interpretation_refuted": study.get(
+            "prior_interpretation_refuted", study["refuted_prior_interpretations"]
+        ),
         "equal_cost_control": study["equal_cost_control"],
         "shared_principles_count": len(study["shared_principles"]),
         "counterexample_names": [c["name"] for c in study["counterexamples"]],

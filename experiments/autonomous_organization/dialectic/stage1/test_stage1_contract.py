@@ -26,7 +26,7 @@ import visualize  # noqa: E402
 DATA = HERE / "data"
 VIZ = ROOT / "notes" / "autonomous_organization" / "dialectic" / "stage1" / "visualizations"
 EXPECTED_RAW_SHA256 = (
-    "274dcc821e2c36ac040138e764fd9f98f270fde3af0f4a798a7dcc05da08ef44"
+    "152adab04e99498e97f19dfd1a7aee4724a51744de3ca5ecbc89aa6f8af1d018"
 )
 GEN_RULE_SUMMARY = (
     "nucleate raw-pair-2 -> scaffold; grow scaffold neighbor -> scaffold; "
@@ -57,6 +57,7 @@ ADA_GOAL = (
 )
 CROSS_KEYS = {
     "study",
+    "prior_interpretation_refuted",
     "family_A_role_catalyzed_generations",
     "family_B_resource_condensation",
     "family_C_adaptive_topology_network",
@@ -166,8 +167,10 @@ CROSS_FC_KEYS = {
     "representation_refuted_claim",
     "site_local_node_colour_encoding",
     "all_reachable_goal_damage_recovery",
+    "all_reachable_seven_site_goal_profiles",
     "selected_witness_damage_recovery",
     "all_optimal_goal_endpoints_recovery",
+    "node2_repair_action_dependence_evidence",
     "recovery_verification_method",
     "refuted_prior_interpretations",
     "distinctness_evidence",
@@ -459,7 +462,9 @@ def test_direct_cross_family_and_corrected_scale_values():
     assert rbc["shared_principle_qualification"].strip()
     assert len(cross["shared_principles"]) == 12
     assert any(
-        "38 reachable goal states, 296 damage cases" in p
+        "16 reachable seven-site goals" in p
+        and "10 strictly worse" in p
+        and "296 cases {0:84, 1:96, 2:18, 3:60, unrecoverable:38}" in p
         and "38 irrecoverable node-0 disruptions" in p
         for p in cross["shared_principles"]
     )
@@ -563,8 +568,13 @@ def test_adaptive_topology_organization_and_connectivity_boundary():
         "causal_accessibility", "rule_variants", "scale", "counterexamples",
         "potential_interaction_structure", "potential_interaction_structure_lesson",
         "emergent_active_links", "site_local_node_colour_encoding",
-        "all_reachable_goal_damage_recovery", "selected_witness_damage_recovery",
-        "all_optimal_goal_endpoints_recovery", "refuted_prior_interpretations",
+        "all_reachable_goal_damage_recovery",
+        "all_reachable_seven_site_goal_profiles",
+        "prior_interpretation_refuted",
+        "selected_witness_damage_recovery",
+        "all_optimal_goal_endpoints_recovery",
+        "node2_repair_action_dependence_evidence",
+        "refuted_prior_interpretations",
         "scope",
     }
     assert ada["n"] == 4
@@ -942,6 +952,8 @@ def test_recovery_boundary_and_cost_model_classification():
         and "all-reachable" in p
         and "NOT one-step" in p
         and "No exhaustive independent forward-BFS across all families is claimed" in p
+        and "prior claim that exhaustive recovery is not harsher at the per-goal level is refuted by the 10/16 strictly worse seven-site goal profiles" in p
+        and "6 distinct repair-action mappings" in p
         for p in sp
     )
     assert any(
@@ -958,7 +970,10 @@ def test_recovery_boundary_and_cost_model_classification():
         for p in sp
     )
     assert any(
-        "38 reachable goal states, 296 damage cases" in p
+        "16 reachable seven-site goals" in p
+        and "10 strictly worse" in p
+        and "6 distinct repair-action mappings" in p
+        and "296 cases {0:84, 1:96, 2:18, 3:60, unrecoverable:38}" in p
         and "38 irrecoverable node-0 disruptions" in p
         and "3:60" in p
         for p in sp
@@ -982,7 +997,13 @@ def test_recovery_boundary_and_cost_model_classification():
     assert rbc["family_C_adaptive_topology_n4"]["summary"]["cost_histogram"] == {
         "0": 84, "1": 96, "2": 18, "3": 60, "unrecoverable": 38
     }
-    assert "38 goals/296 cases {0:84, 1:96, 2:18, 3:60, unrecoverable:38}" in rbc[
+    assert "296 cases {0:84, 1:96, 2:18, 3:60, unrecoverable:38}" in rbc[
+        "shared_principle_qualification"
+    ]
+    assert "10 have strictly worse sorted recovery profiles" in rbc[
+        "shared_principle_qualification"
+    ]
+    assert "prior claim that exhaustive recovery is not harsher than the selected witness at the per-goal level is refuted" in rbc[
         "shared_principle_qualification"
     ]
 
@@ -1013,8 +1034,8 @@ def test_verifier_and_tamper_contract():
     results = _results()
     assert verifier.validate(raw, results, DATA) == []
     probes, categories, failures = verifier.tamper_test(raw, results, DATA)
-    assert probes == 1080
-    assert len(categories) == 15
+    assert probes == 1252
+    assert len(categories) == 16
     assert probes >= verifier.MIN_TAMPER_PROBES
     assert len(categories) >= verifier.MIN_TAMPER_CATEGORIES
     assert failures == []
@@ -1034,6 +1055,7 @@ def test_verifier_and_tamper_contract():
         "auditor_rework2",
         "auditor_rework3",
         "auditor_rework4",
+        "auditor_rework5",
     } <= set(categories)
 
     # verifier.py must be stdlib-only and import no project modules.
@@ -1708,15 +1730,12 @@ def test_auditor_rework3_representation_recovery_and_lean_contract():
         and ex["forward_bfs_reachable"] is False
         for ex in rec["irrecoverable_examples"]
     )
-    assert fc["all_reachable_goal_damage_recovery"] == {
-        k: rec[k]
-        for k in verifier.ADA_RECOVERY_COMPACT_KEYS
-        if k in ("definition", "lesson")
-    } | {
-        k: rec[k]
-        for k in verifier.ADA_RECOVERY_COMPACT_KEYS
-        if k not in ("definition", "lesson", "irrecoverable_examples")
-    } | {"irrecoverable_examples": rec["irrecoverable_examples"][:1]}
+    assert fc["all_reachable_goal_damage_recovery"] == (
+        verifier._adaptive_recovery_compact_from_raw(rec, compact_seven=True)
+    )
+    assert fc["all_reachable_goal_damage_recovery"]["all_reachable_seven_site_goal_profiles"] == verifier._compact_seven_section(
+        ada["all_reachable_seven_site_goal_profiles"]
+    )
 
     # Cross-family A/B/C recovery boundary comparison and shared qualification.
     rbc = cross["recovery_boundary_comparison"]
@@ -1745,13 +1764,19 @@ def test_auditor_rework3_representation_recovery_and_lean_contract():
     rc = rbc["family_C_adaptive_topology_n4"]["summary"]
     assert rc == fc["all_reachable_goal_damage_recovery"]
     assert rc["total_cases"] == 296 and rc["unrecoverable_cases"] == 38
-    assert "38 goals/296 cases {0:84, 1:96, 2:18, 3:60, unrecoverable:38}" in rbc[
+    assert "296 cases {0:84, 1:96, 2:18, 3:60, unrecoverable:38}" in rbc[
         "shared_principle_qualification"
     ]
     assert "No exhaustive independent forward-BFS across all families is claimed" in rbc[
         "shared_principle_qualification"
     ]
-    assert "prior claim that selected adaptive recovery is one-step" in rbc[
+    assert "prior claim that selected adaptive recovery is one-step is refuted" in rbc[
+        "shared_principle_qualification"
+    ]
+    assert "10 have strictly worse sorted recovery profiles" in rbc[
+        "shared_principle_qualification"
+    ]
+    assert "prior claim that exhaustive recovery is not harsher than the selected witness at the per-goal level is refuted" in rbc[
         "shared_principle_qualification"
     ]
 
@@ -1759,8 +1784,11 @@ def test_auditor_rework3_representation_recovery_and_lean_contract():
     summary = results["summary"]
     sa = summary["adaptive_topology_organization"]
     assert sa["site_local_node_colour_encoding"] == enc
-    assert sa["all_reachable_goal_damage_recovery"] == fc[
-        "all_reachable_goal_damage_recovery"
+    assert sa["all_reachable_goal_damage_recovery"] == (
+        verifier._adaptive_recovery_compact_from_raw(rec, compact_seven=False)
+    )
+    assert sa["all_reachable_goal_damage_recovery"]["all_reachable_seven_site_goal_profiles"] == ada[
+        "all_reachable_seven_site_goal_profiles"
     ]
     assert sa["potential_interaction_structure"] == ada[
         "potential_interaction_structure"
@@ -1869,7 +1897,13 @@ def test_auditor_rework4_scheduling_and_adaptive_witness_recovery():
     ] is False
     assert sw["prior_interpretation_refuted"][
         "exhaustive_recovery_harsher_than_selected_witness"
-    ] is False
+    ] is True
+    assert sw["prior_interpretation_refuted"][
+        "exhaustive_recovery_not_harsher_claim_refuted"
+    ] is True
+    assert sw["prior_interpretation_refuted"][
+        "exhaustive_per_goal_profiles_can_be_strictly_worse_than_selected_witness"
+    ] is True
     world = adaptive_topology_organization.build_world(4)
     for case in sw["damage_cases"]:
         state = tuple(case["damaged_state"])
@@ -2045,14 +2079,340 @@ def test_auditor_rework4_scheduling_and_adaptive_witness_recovery():
     ]
 
     # Verifier/tamper and checker floor updates.
-    assert verifier.MIN_TAMPER_PROBES == 1080
-    assert verifier.MIN_TAMPER_CATEGORIES == 15
-    assert check_stage1.MIN_TAMPER_PROBES == 1080
-    assert check_stage1.MIN_TAMPER_CATEGORIES == 15
+    assert verifier.MIN_TAMPER_PROBES == 1252
+    assert verifier.MIN_TAMPER_CATEGORIES == 16
+    assert check_stage1.MIN_TAMPER_PROBES == 1252
+    assert check_stage1.MIN_TAMPER_CATEGORIES == 16
     assert "No exhaustive independent forward-BFS across all families is claimed" in (
         HERE / "verifier.py"
     ).read_text()
     assert verifier.validate(raw, results, DATA, hash_check=True) == []
+
+
+def test_auditor_rework5_seven_site_goal_profiles_endpoint_actions_and_length6_scheduling():
+    """Fifth-auditor rework: independently check all three corrected scopes."""
+    raw = _raw()
+    results = _results()
+    ada = raw["adaptive_topology_organization"]
+    cross = raw["cross_family"]
+    gen = raw["generational_organization"]
+    fc = cross["family_C_adaptive_topology_network"]
+
+    # Independent builders equal stored raw (no aliases/monkeypatching).
+    assert ada == adaptive_topology_organization.build_study()
+    assert gen == generational_organization.build_study()
+    assert cross == cross_family.build_study()
+    assert verifier.validate(raw, results, DATA, hash_check=True) == []
+
+    # --- 1. Per-goal adaptive recovery: all 16 reachable seven-site goals ---
+    seven = ada["all_reachable_seven_site_goal_profiles"]
+    assert set(seven) == verifier.SEVEN_SITE_KEYS
+    assert seven == ada["all_reachable_goal_damage_recovery"][
+        "all_reachable_seven_site_goal_profiles"
+    ]
+    assert seven == verifier._ada_recovery_expected()[
+        "all_reachable_seven_site_goal_profiles"
+    ]
+    assert seven["total_seven_site_goals"] == 16
+    assert seven["matches_expected_seven_site_goals"] is True
+    assert seven["strictly_worse_than_selected"] == 10
+    assert seven["equal_to_selected"] == 6
+    assert seven["strictly_better_than_selected"] == 0
+    assert seven["incomparable_to_selected"] == 0
+    assert seven["comparison_counts"] == {
+        "strictly_worse": 10, "equal": 6, "strictly_better": 0, "incomparable": 0
+    }
+    assert seven["strictly_worse_expected_auditor_count"] == 10
+    assert seven["strictly_worse_count_matches_auditor"] is True
+    assert seven["selected_witness_sorted_profile"] == [
+        1, 1, 1, 3, 3, 3, "unrecoverable"
+    ]
+    assert seven["selected_witness_active_edges"] == ["01", "12", "23"]
+    assert seven["worst_sorted_profile"] == [
+        1, 2, 2, 3, 3, 3, "unrecoverable"
+    ]
+    assert seven["worst_profile_goal_count"] == 1
+    assert seven["worst_profile_example_active_edges"] == ["03", "13", "23"]
+    assert seven["worst_profile_example_goal_state"] == [
+        1, 1, 1, 1, 0, 0, 1, 0, 1, 1
+    ]
+    assert seven["example_worse_state"] == {
+        "goal_state": [1, 1, 1, 1, 0, 0, 1, 0, 1, 1],
+        "active_edges": ["03", "13", "23"],
+        "active_structure_sites": 7,
+        "sorted_recovery_profile": [1, 2, 2, 3, 3, 3, "unrecoverable"],
+        "comparison_to_selected_witness": "strictly_worse",
+    }
+    assert len(seven["profiles"]) == 16
+    assert seven["sorted_profile_histogram"] == {
+        "1,1,1,3,3,3,unrecoverable": 6,
+        "1,1,2,3,3,3,unrecoverable": 9,
+        "1,2,2,3,3,3,unrecoverable": 1,
+    }
+    # Independent recomputation: enumerate all 16 seven-site goal profiles.
+    world_ada = adaptive_topology_organization.build_world(4)
+    init_ada = world_ada.initial
+    # all 16 tree goals are reachable; verify the raw profile table against
+    # independently built damage profiles and the documented sorted ordering.
+    for row in seven["profiles"]:
+        assert set(row) == verifier.SEVEN_SITE_PROFILE_KEYS
+        assert row["active_structure_sites"] == 7
+        assert len(row["per_site_damage_cases"]) == 7
+        finite = sorted(
+            c["min_repair_events"]
+            for c in row["per_site_damage_cases"]
+            if c["recoverable"]
+        )
+        unrec = sum(1 for c in row["per_site_damage_cases"] if not c["recoverable"])
+        assert row["sorted_recovery_profile"] == finite + ["unrecoverable"] * unrec
+        assert row["cost_histogram"] == verifier._cost_hist_from_cases(
+            row["per_site_damage_cases"]
+        )
+    # 38-goal distinction: 16 tree goals vs 22 extra-edge goals, 84 cost0.
+    scope = seven["all_reachable_scope_distinction"]
+    assert set(scope) == verifier.SEVEN_SITE_SCOPE_KEYS
+    assert scope["all_reachable_goal_states"] == 38
+    assert scope["all_reachable_goal_damage_cases"] == 296
+    assert scope["seven_site_goal_states"] == 16
+    assert scope["seven_site_goal_damage_cases"] == 112
+    assert scope["extra_edge_goal_states"] == 22
+    assert scope["extra_edge_goal_damage_cases"] == 184
+    assert scope["zero_cost_cases_total"] == 84
+    assert scope["zero_cost_cases_in_seven_site_goals"] == 0
+    assert scope["zero_cost_cases_in_extra_edge_goals"] == 84
+    assert scope["all_reachable_cost_histogram"] == {
+        "0": 84, "1": 96, "2": 18, "3": 60, "unrecoverable": 38
+    }
+    assert scope["seven_site_cost_histogram"] == {
+        "1": 37, "2": 11, "3": 48, "unrecoverable": 16
+    }
+    assert scope["extra_edge_cost_histogram"] == {
+        "0": 84, "1": 59, "2": 7, "3": 12, "unrecoverable": 22
+    }
+    assert "strict subset" in scope["statement"]
+    assert "22 reachable goal states" in scope["statement"]
+    assert "84 cost-0" in scope["statement"]
+    assert "zero cost-0" in scope["statement"]
+    # Selected 7-site 3/3/1 profile and exhaustive 296 histogram preserved.
+    assert ada["selected_witness_damage_recovery"]["cost_histogram"] == {
+        "1": 3, "3": 3, "unrecoverable": 1
+    }
+    assert ada["all_reachable_goal_damage_recovery"]["total_cases"] == 296
+    assert ada["all_reachable_goal_damage_recovery"]["cost_histogram"] == {
+        "0": 84, "1": 96, "2": 18, "3": 60, "unrecoverable": 38
+    }
+    # Corrected prior interpretation: exhaustive per-goal can be harsher.
+    for record in (
+        ada["refuted_prior_interpretations"],
+        ada["selected_witness_damage_recovery"]["prior_interpretation_refuted"],
+        ada["all_optimal_goal_endpoints_recovery"]["refuted_prior_interpretations"],
+        cross["refuted_prior_interpretations"],
+        cross["prior_interpretation_refuted"],
+    ):
+        assert record["exhaustive_recovery_harsher_than_selected_witness"] is True
+        assert record["exhaustive_recovery_not_harsher_claim_refuted"] is True
+        assert record["exhaustive_per_goal_profiles_can_be_strictly_worse_than_selected_witness"] is True
+    assert seven["prior_interpretation_refuted"][
+        "strictly_worse_seven_site_goals"
+    ] == 10
+    assert "10 are strictly worse" in ada["all_reachable_goal_damage_recovery"]["lesson"]
+    assert "not harsher" in ada["all_reachable_goal_damage_recovery"]["lesson"]
+    assert "refuted" in ada["all_reachable_goal_damage_recovery"]["lesson"]
+
+    # --- 2. Endpoint-specific repair actions across six optimal endpoints ---
+    ao = ada["all_optimal_goal_endpoints_recovery"]
+    assert set(ao) == verifier.ADAPTIVE_ALL_OPTIMAL_KEYS
+    assert ao == verifier._ada_all_optimal_recovery_expected(seven)
+    assert ao["total_optimal_words"] == 142
+    assert ao["total_optimal_endpoints"] == 6
+    assert ao["distinct_repair_action_mapping_count"] == 6
+    assert len(ao["distinct_repair_action_mappings"]) == 6
+    assert ao["all_endpoints_share_identical_repair_actions"] is False
+    assert ao["repair_actions_depend_on_active_edge_topology"] is True
+    assert ao["active_edge_sets_across_endpoints"] == [
+        ["01", "12", "23"],
+        ["01", "12", "13"],
+        ["01", "03", "12"],
+        ["01", "02", "23"],
+        ["01", "02", "13"],
+        ["01", "02", "03"],
+    ]
+    endpoint_by_edges = {tuple(ep["active_edge_set"]): ep for ep in ao["endpoints"]}
+    ep_010203 = endpoint_by_edges[("01", "02", "03")]
+    ep_selected = endpoint_by_edges[("01", "12", "23")]
+    n2_selected = ep_selected["node2_disruption_repair_evidence"]
+    n2_alt = ep_010203["node2_disruption_repair_evidence"]
+    assert n2_selected["repair_witness"] == ["activate_12"]
+    assert n2_selected["activate_12_enabled_after_disruption"] is True
+    assert n2_selected["activate_02_enabled_after_disruption"] is False
+    assert n2_alt["repair_witness"] == ["activate_02"]
+    assert n2_alt["activate_02_enabled_after_disruption"] is True
+    assert n2_alt["activate_12_enabled_after_disruption"] is False
+    assert n2_alt["activate_12_disabled_reason"]
+    assert n2_alt["enabled_activate_events_after_disruption"] == [
+        "activate_01", "activate_02", "activate_03"
+    ]
+    assert n2_alt["min_repair_events"] == 1
+    assert n2_alt["repair_witness_reaches_goal"] is True
+    assert ao["node2_repair_action_dependence_evidence"][
+        "selected_path_uses_activate_12"
+    ] is True
+    assert ao["node2_repair_action_dependence_evidence"][
+        "edges_01_02_03_uses_activate_02"
+    ] is True
+    assert ao["node2_repair_action_dependence_evidence"][
+        "edges_01_02_03_activate_12_disabled"
+    ] is True
+    assert ada["node2_repair_action_dependence_evidence"] == ao[
+        "node2_repair_action_dependence_evidence"
+    ]
+    assert fc["node2_repair_action_dependence_evidence"] == (
+        ao["node2_repair_action_dependence_evidence"]
+    )
+    # Every endpoint has 7 active sites, 3/3/1 count profile, explicit actions.
+    maps = set()
+    for ep in ao["endpoints"]:
+        assert set(ep) == verifier.ADAPTIVE_ALL_OPTIMAL_ENDPOINT_KEYS
+        assert ep["active_structure_site_count"] == 7
+        assert ep["sorted_recovery_profile"] == [
+            1, 1, 1, 3, 3, 3, "unrecoverable"
+        ]
+        assert ep["repair_actions_by_damage_event"]["disrupt_node_2"] in (
+            ["activate_02"], ["activate_12"], ["activate_23"]
+        )
+        assert len(ep["explicit_repair_actions"]) == 7
+        assert ep["full_damage_profile"]["per_site_damage_profile"] == ep[
+            "explicit_repair_actions"
+        ]
+        # Independent witness execution: every recoverable repair reaches goal.
+        for action in ep["explicit_repair_actions"]:
+            if action["recoverable"]:
+                state = adaptive_topology_organization.apply_event(
+                    world_ada, tuple(ep["endpoint_state"]), action["damage_event"]
+                )
+                assert state is not None
+                for act in action["repair_witness"]:
+                    state = adaptive_topology_organization.apply_event(
+                        world_ada, state, act
+                    )
+                    assert state is not None
+                assert adaptive_topology_organization.goal(state, 4) is True
+        maps.add(
+            tuple(
+                (k, tuple(v) if v else None)
+                for k, v in sorted(
+                    ep["repair_actions_by_damage_event"].items()
+                )
+            )
+        )
+    assert len(maps) == 6
+    # Selected path endpoint uses activate_12 for node-2; selected old action
+    # must not be generalized to endpoints with edge set {01,02,03}.
+    assert ep_selected["repair_actions_by_damage_event"][
+        "disrupt_node_2"
+    ] == ["activate_12"]
+    assert ep_010203["repair_actions_by_damage_event"][
+        "disrupt_node_2"
+    ] == ["activate_02"]
+    assert "do not generalize" in ao["lesson"].lower() or "Do not generalize" in ao["lesson"]
+    assert "identical repair actions" in ao["lesson"]
+    assert "do NOT imply identical repair actions" in ao["lesson"]
+
+    # --- 3. Six-event path6 scheduling: all-terminal vs all-scaffold subset ---
+    sched = gen["scheduling_dependence"]
+    assert set(sched) == verifier.SCHEDULING_KEYS
+    assert sched == verifier._gen_scheduling_expected()
+    assert sched["path6_enabled_disruption_free_length5_total"] == 80
+    assert sched["path6_goal_words_count"] == 10
+    assert sched["path6_enabled_disruption_free_length6_total"] == 160
+    assert sched["path6_length6_terminal_without_disruption_count"] == 160
+    assert sched["path6_length6_nonterminal_without_disruption_count"] == 0
+    assert sched["path6_length6_all_terminal_without_disruption"] is True
+    assert sched["path6_length6_goal_words_count"] == 35
+    assert sched["path6_length6_goal_reaching_count"] == 35
+    assert sched["path6_length6_goal_failing_count"] == 125
+    assert sched["path6_length6_all_scaffold_dead_end_count"] == 5
+    assert sched["path6_length6_distinct_endpoint_count"] == 32
+    assert sched["path6_length6_distinct_goal_endpoint_count"] == 7
+    assert sched["path6_length6_expected_auditor_counts_match"] is True
+    assert len(sched["path6_length6_goal_words_all"]) == 35
+    assert len(sched["path6_length6_goal_endpoints_all"]) == 7
+    breakdown = sched["path6_length6_endpoint_breakdown"]
+    assert len(breakdown) == 32
+    assert all(row["word_count"] == 5 for row in breakdown)
+    assert sum(row["word_count"] for row in breakdown) == 160
+    assert sum(1 for row in breakdown if row["goal_reached"]) == 7
+    assert sum(1 for row in breakdown if row["all_scaffolds"]) == 1
+    assert all(row["terminal_without_disruption"] is True for row in breakdown)
+    assert all(row["enabled_non_disruption_actions"] == [] for row in breakdown)
+    assert sched["path6_length6_structure_histogram"][
+        "scaffold=6,role=0,raw=0,vacant=0"
+    ] == 5
+    assert sum(sched["path6_length6_structure_histogram"].values()) == 160
+    dead = sched["all_scaffold_dead_end_witness"]
+    assert dead["dead_end_history_count_same_length"] == 5
+    assert dead["length6_total_enabled_disruption_free_words"] == 160
+    assert dead["length6_terminal_without_disruption_count"] == 160
+    assert dead["length6_goal_reaching_count"] == 35
+    assert dead["length6_goal_failing_count"] == 125
+    assert dead["length6_all_scaffold_dead_end_count"] == 5
+    assert "only a subset" in dead["dead_end_subset_qualification"]
+    assert "only a subset" in sched["path6_length6_dead_end_subset_qualification"]
+    # Independent enumeration from the raw path6 initial state.
+    init6 = tuple(sched["path6_initial_state"])
+    path_world = generational_organization.build_world("path", init6)
+    non_disrupt = [a for a in path_world.actions() if not a.startswith("disrupt_")]
+    sixth: list[tuple[tuple[str, ...], tuple[int, ...]]] = []
+
+    def _dfs(st, word):
+        if len(word) == 6:
+            sixth.append((tuple(word), tuple(st)))
+            return
+        for a in non_disrupt:
+            nxt = generational_organization.apply_event(path_world, st, a)
+            if nxt is not None:
+                _dfs(nxt, word + [a])
+
+    _dfs(init6, [])
+    assert len(sixth) == 160
+    terminal = 0
+    all_scaffold = 0
+    failing = 0
+    reaching = 0
+    for word, st in sixth:
+        enabled_non = [
+            a for a in non_disrupt
+            if generational_organization.apply_event(path_world, st, a) is not None
+        ]
+        if not enabled_non:
+            terminal += 1
+        if all(v == 2 for v in st):
+            all_scaffold += 1
+        if generational_organization.generational_goal(st, path_world.neighbors, 4):
+            reaching += 1
+        else:
+            failing += 1
+    assert (terminal, all_scaffold, reaching, failing) == (160, 5, 35, 125)
+    # Length-5 per-topology counts preserved, and subset fields distinguished.
+    per = sched["per_topology"]
+    assert (per["path"]["total_enabled_disruption_free_words"], per["path"]["goal_word_count"]) == (80, 10)
+    assert (per["cycle"]["total_enabled_disruption_free_words"], per["cycle"]["goal_word_count"]) == (256, 26)
+    assert (per["star"]["total_enabled_disruption_free_words"], per["star"]["goal_word_count"]) == (1920, 0)
+    assert (per["grid2x3"]["total_enabled_disruption_free_words"], per["grid2x3"]["goal_word_count"]) == (1040, 172)
+    assert sched["path6_length6_all_scaffold_dead_end_count"] != sched["path6_length6_terminal_without_disruption_count"]
+    assert sched["path6_length6_all_terminal_without_disruption"] is True
+    assert "all 160 are terminal without disruption" in sched[
+        "existence_vs_schedule_independence"
+    ]["statement"]
+    assert "5 all-scaffold dead-end words as a subset" in sched[
+        "existence_vs_schedule_independence"
+    ]["statement"]
+    assert cross["scheduling_dependence"] == sched
+    assert cross["scheduling_dependence_summary"]["path6_length6_terminal_without_disruption_count"] == 160
+    summary_sched = results["summary"]["generational_organization"]["scheduling_dependence"]
+    assert summary_sched["path6_length6_terminal_without_disruption_count"] == 160
+    assert summary_sched["path6_length6_goal_failing_count"] == 125
+    assert summary_sched["path6_length6_all_scaffold_dead_end_count"] == 5
 
 
 def test_checker_preservation_allowlist_and_cwd_independence():
@@ -2116,8 +2476,8 @@ def test_checker_preservation_allowlist_and_cwd_independence():
         "condensation_priming_lower_bound",
         "adaptive_topology_spanning_lower_bound",
     }
-    assert check_stage1.MIN_TAMPER_PROBES == 1080
-    assert check_stage1.MIN_TAMPER_CATEGORIES == 15
+    assert check_stage1.MIN_TAMPER_PROBES == 1252
+    assert check_stage1.MIN_TAMPER_CATEGORIES == 16
     facts = verifier.lean_source_facts()
     assert facts["declared"] == list(check_stage1.LEAN_THEOREMS)
     assert facts["declared_order"] == list(check_stage1.LEAN_THEOREMS)

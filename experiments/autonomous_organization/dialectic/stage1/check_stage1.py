@@ -3,8 +3,11 @@
 
 Verifies required docs/code/data/visualizations, manifest hashes and coverage
 (with claim_sha256 + claim_count), preservation of all prior tracked files
-against git baseline 5277dc49, the stage-1 discovery note, verifier PASS with
-tamper floor, pytest, visualize.py --check, and Lean compile + axiom audit.
+against git baseline 5277dc49 (only AO Dialectic Stage-1 paths, the exact
+stage-1 discovery note, and additive Spontaneous Organization successor paths
+from the 2026-12-31 operator redirection may be new/changed; successor files
+are not part of the Stage-1 manifest/results), verifier PASS with tamper
+floor, pytest, visualize.py --check, and Lean compile + axiom audit.
 """
 from __future__ import annotations
 
@@ -41,13 +44,29 @@ RUN_ID = "d-20261231T092855-86b69918"
 DISCOVERY_REL = f".pi/dialectic/runs/{RUN_ID}/discoveries/stage-1.md"
 DISCOVERY = ROOT / DISCOVERY_REL
 AGENDA = "AUTONOMOUS_ORGANIZATION_AGENDA.md"
+# Baseline 5277dc49 frozen prior trees/root claims remain byte-identical.
+# Allowed prefixes cover the AO Dialectic Stage-1 trees plus the additive
+# Spontaneous Organization successor program opened by the 2026-12-31 operator
+# redirection. Successor files are additive artifacts outside the Stage-1
+# manifest/results and are not verified as Stage-1 deliverables here.
 ALLOWED_PREFIXES = (
     "experiments/autonomous_organization/dialectic/",
     "notes/autonomous_organization/dialectic/",
+    "experiments/spontaneous_organization/",
+    "notes/spontaneous_organization/",
 )
 # The mandatory stage-1 discovery note is tracked in the stage commit and must
 # be allowed exactly; every other .pi change remains a preservation failure.
-ALLOWED_EXACT_PATHS = (DISCOVERY_REL,)
+# SPONTANEOUS_ORGANIZATION_PROGRAM.md is the exact additive successor root
+# brief (2026-12-31 operator redirection).
+# manuscript_spontaneous_organization.md is optionally allowed as the future
+# exact living-doc path (absent today; if added, likewise outside the Stage-1
+# manifest/results).
+ALLOWED_EXACT_PATHS = (
+    DISCOVERY_REL,
+    "SPONTANEOUS_ORGANIZATION_PROGRAM.md",
+    "manuscript_spontaneous_organization.md",
+)
 
 
 def _path_allowed(rel: str) -> bool:
@@ -206,8 +225,8 @@ LEAN_THEOREM_FORBIDDEN_TOKENS = {
     ),
 }
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-MIN_TAMPER_PROBES = 1080
-MIN_TAMPER_CATEGORIES = 15
+MIN_TAMPER_PROBES = 1252
+MIN_TAMPER_CATEGORIES = 16
 RAW_SCHEMA = "autonomous_dialectic_stage1_v1"
 RESULTS_SCHEMA = "autonomous_dialectic_stage1_results_v1"
 

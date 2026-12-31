@@ -400,14 +400,61 @@ def validate(r, cert34):
         req(row["uniform_TC_matches_one_bit"] is True, f"parity k={k} matches one bit")
         req(row["uniform_TC_decimal_12dp"] == "1.000000000000", f"parity k={k} TC decimal")
     prod = cat["product_support_non_product_weights"]
-    req(prod["support_is_full_box"] is True and prod["is_product"] is False, "product-support example")
+    req(prod["support_is_full_box"] is True and prod["is_product"] is False,
+        "non-product full-box example support/product flags")
     pmat = [[Fraction(2, 5), Fraction(1, 10)], [Fraction(1, 10), Fraction(2, 5)]]
     joint = {(i, j): pmat[i][j] for i in range(2) for j in range(2)}
     exp_prod_tc = _weighted_tc_expr(joint, 2)
-    req(exp_prod_tc == {2: Fraction(13, 5), 5: Fraction(-1)}, "independent product example TC expression")
-    req(_coeffs(prod["total_correlation_exact"]) == exp_prod_tc, "product example exact TC")
-    req(prod["exact_tc_positive"] is True, "product example TC positive")
-    req(prod["total_correlation_decimal_12dp"] == _decimal_expr(exp_prod_tc), "product example decimal")
+    req(exp_prod_tc == {2: Fraction(13, 5), 5: Fraction(-1)},
+        "independent non-product full-box TC expression")
+    req(_coeffs(prod["total_correlation_exact"]) == exp_prod_tc, "non-product full-box exact TC")
+    req(prod["exact_tc_positive"] is True and prod["exact_tc_zero"] is False,
+        "non-product full-box TC positive flags")
+    req(prod["total_correlation_decimal_12dp"] == _decimal_expr(exp_prod_tc),
+        "non-product full-box decimal")
+    req(prod["product_mismatches"] == [[0, 0], [0, 1], [1, 0], [1, 1]],
+        "non-product full-box all entries mismatch product")
+    req(prod["marginals"] == {"row": ["1/2", "1/2"], "col": ["1/2", "1/2"]},
+        "non-product full-box marginals")
+
+    prod0 = cat["product_support_product_weights"]
+    req(prod0["support_is_full_box"] is True and prod0["is_product"] is True,
+        "full-box product example support/product flags")
+    pmat0 = [[Fraction(1, 3), Fraction(1, 3)], [Fraction(1, 6), Fraction(1, 6)]]
+    joint0 = {(i, j): pmat0[i][j] for i in range(2) for j in range(2)}
+    exp_prod0_tc = _weighted_tc_expr(joint0, 2)
+    req(exp_prod0_tc == {}, "independent full-box product example TC must be exactly zero")
+    req(_coeffs(prod0["total_correlation_exact"]) == {}, "full-box product example exact TC zero")
+    req(prod0["exact_tc_zero"] is True and prod0["exact_tc_positive"] is False,
+        "full-box product example zero flags")
+    req(prod0["total_correlation_decimal_12dp"] == _decimal_expr(exp_prod0_tc),
+        "full-box product example decimal")
+    req(prod0["total_correlation_decimal_12dp"] == "0.000000000000",
+        "full-box product example zero decimal text")
+    req(prod0["product_mismatches"] == [], "full-box product example no product mismatches")
+    req(prod0["marginals"] == {"row": ["2/3", "1/3"], "col": ["1/2", "1/2"]},
+        "full-box product example marginals")
+    for i in range(2):
+        for j in range(2):
+            row_m = sum(pmat0[i])
+            col_m = sum(pmat0[k][j] for k in range(2))
+            req(pmat0[i][j] == row_m * col_m, "full-box product independent factorization check")
+
+    defs = r["definitions"]
+    req("full_box_total_correlation_criterion" in defs,
+        "full-box TC criterion definition present")
+    req("factorizes" in defs["full_box_total_correlation_criterion"],
+        "full-box TC criterion states factorization")
+    g3 = next(t for t in r["proposed_theorems"] if t["id"] == "G3")["statement"]
+    req("Arbitrary nonuniform weights on a full box have" not in g3,
+        "obsolete arbitrary-nonuniform full-box positive-TC claim absent")
+    req("factorizes as the product of its coordinate marginals" in g3,
+        "G3 contains full-box factorization criterion")
+    req("[[1/3,1/3],[1/6,1/6]]" in g3 and "TC=0" in g3,
+        "G3 contains exact zero-TC product instance")
+    req("arbitrary nonuniform weights on a full box have l_1=0 but positive tc"
+        not in json.dumps(r).lower(),
+        "obsolete full-box positive-TC claim absent from all results")
 
     req(r["uniform_tc_exhaustive"] == _uniform_tc_census(), "uniform TC exhaustive census mismatch")
 
@@ -553,6 +600,13 @@ def tamper_mutations(r):
         "log2_prime_coefficients", {"2": "12"}))
     add("product_tc_tamper", lambda x: x["catalog"]["product_support_non_product_weights"].__setitem__(
         "exact_tc_positive", False))
+    add("product_zero_tc_flag_tamper", lambda x: x["catalog"]["product_support_product_weights"].__setitem__(
+        "exact_tc_zero", False))
+    add("product_zero_tc_expr_tamper", lambda x: x["catalog"]["product_support_product_weights"]["total_correlation_exact"].__setitem__(
+        "log2_prime_coefficients", {"2": "1"}))
+    add("g3_old_full_box_claim_tamper", lambda x: next(
+        t for t in x["proposed_theorems"] if t["id"] == "G3"
+    ).__setitem__("statement", "Arbitrary nonuniform weights on a full box have L_1=0 but positive TC."))
     add("uniform_tc_census_tamper", lambda x: x["uniform_tc_exhaustive"]["2x2"].__setitem__(
         "exact_identity_failures", 1))
     add("schedule_goal_tamper", lambda x: x["stage1_scheduling_evidence"]["extracted_counts"].__setitem__(

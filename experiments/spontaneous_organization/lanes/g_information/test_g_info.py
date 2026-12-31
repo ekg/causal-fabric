@@ -163,8 +163,24 @@ def test_product_support_correlated_weights():
     assert p["support_is_full_box"] is True
     assert p["is_product"] is False
     assert p["exact_tc_positive"] is True
+    assert p["exact_tc_zero"] is False
     assert p["total_correlation_exact"]["log2_prime_coefficients"] == {"2": "13/5", "5": "-1"}
     assert p["total_correlation_decimal_12dp"] == "0.278071905113"
+
+
+def test_product_support_product_weights():
+    p = g.product_support_product_weights()
+    assert p["support_is_full_box"] is True
+    assert p["is_product"] is True
+    assert p["product_mismatches"] == []
+    assert p["marginals"] == {"row": ["2/3", "1/3"], "col": ["1/2", "1/2"]}
+    assert p["total_correlation_exact"]["log2_prime_coefficients"] == {}
+    assert p["total_correlation_exact"]["form"] == "0"
+    assert p["exact_tc_zero"] is True
+    assert p["exact_tc_positive"] is False
+    assert p["total_correlation_decimal_12dp"] == "0.000000000000"
+    r = json.loads(RESULTS.read_text())
+    assert r["catalog"]["product_support_product_weights"] == p
 
 
 def test_stage1_schedule_evidence():
@@ -204,6 +220,9 @@ def test_svg_accessible():
     assert 'role="img"' in text
     assert "Round-32" in text
     assert "0.251629" in text and "0.415037" in text
+    assert "factorizes" in text
+    assert "Full box: TC=0 iff product" in text
+    assert "1/3,1/3" in text and "1/6,1/6" in text
 
 
 if __name__ == "__main__":

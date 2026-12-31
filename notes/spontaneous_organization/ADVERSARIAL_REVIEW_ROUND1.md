@@ -4,13 +4,27 @@
 this file is the sole artifact written. No experiments were re-run and no other
 file was edited.*
 
-*Correction-sync note (later worker, 2026-12-31): the review text above and
+*Seventh-auditor sync note (later worker, 2026-12-31): **original
+agent/reviewer read compliance was not documented and is NOT relied upon**. The current
+review has been freshly revalidated by a worker who read `AGENTS.md`,
+`DIRECTION.md`, `AUTONOMOUS_ORGANIZATION_AGENDA.md`, and
+`manuscript_necessary_fabric.md` in full before reading any prior notes (this
+sync did so), with all retained claims rechecked against the corrected
+lane/hierarchy evidence. Prior inventories below are historical records only
+and are not relied upon. See §8 for the seventh-auditor corrections (G
+full-box `TC=0` iff product criterion and verification counts; scheduling
+probabilities; run-level GF vs event/site SF; general binary-event KL bound;
+mandatory-orientation evidence). Only the nine permitted notes files were
+edited in this sync.*
+
+*Prior correction-sync note (historical, 2026-12-31): the review text above and
 through §6 is retained as the prior reviewer's record. A later sync added the
 reading inventory and correction addendum in §7; it read AGENTS.md,
 DIRECTION.md, AUTONOMOUS_ORGANIZATION_AGENDA.md and
 manuscript_necessary_fabric.md in full before that sync (see §7), and did not
-attribute those reads to the original reviewer. Only the eight permitted notes
-files were edited.*
+attribute those reads to the original reviewer. That prior sync edited only
+eight permitted notes files; the seventh-auditor sync edited nine (including
+`theorem_map.tsv`).*
 
 ## 0. Evidence read and scope
 
@@ -150,7 +164,7 @@ definition-dependent.
 | L1 Planner | `PlannerAchievable` = ∃ legal word; findings **L1≡L2** unless exogenous intervention class `C` is declared (`L1^C`) | `P`: ∃x∈I, x→*O (`I` preparation; `I={x0}⇒P=R`; `I=X⇒P⇔O≠∅`) | H2 SROS `P` external sequence; program brief lists planner-achievable separately from legally reachable | Decide whether L1 means legal existential reachability (collapse) or exogenous preparation/intervention (`P` with declared `I`/`C`). Do not use both silently. |
 | L2 Reach | ∃ finite legal history x0→*O | `R`: finite x0→*O | Common | Agree; assign `L1^C` separately if used. |
 | L3 Typical | `Typ^{a.s.}_μ` central; `Typ^+` = positive; finite full-support `Typ^+⇔L2` | `T`: `P_K(limsup X_t∈O)>0` (positive recurrence/limsup) | H2 typical: hit>0 or a.s.; team2 warning T ignores rarity/cost; H1 stochastic classes | Align `Typ^+` vs `Typ^{a.s.}` vs `limsup>0`; the same word "typical" currently names three different properties. |
-| L4 Fair | `FR_F`: all F-fair causal histories; finite `T(hit)⇔FR_SF`, `FR_WF` strictly stronger (W11); trace-level | `F`: all fair maximal runs; fairness granularity parameter; Gouda sufficient for finite closed O | H1 ND/WF/SF; B2 Gouda transition-fair; B1 weak/strong/Gouda/event/site; H2 weak/strong/unfair | Publish one fairness lattice with granularity, weak/strong/Gouda/trace, and finite-run convention. Do not call "fair robust" without the subscript. |
+| L4 Fair | `FR_F`: all F-fair causal histories; finite `T(hit)⇔FR^{run}_{GF}` (run-level Gouda transition fairness), event/site SF gives only `FR_SF ⇒ T`, `FR_WF ⇒ FR_SF ⇒ FR_GF` strict at both steps (W11; W12/T8); trace-level convention separate (T7) | `F`: all fair maximal runs; fairness granularity parameter; Gouda transition fairness sufficient for finite closed O | H1 ND/WF/SF; B2 Gouda transition-fair; B1 weak/strong/Gouda/event/site; H2 weak/strong/unfair | Publish one fairness lattice with granularity, weak/strong/Gouda/trace, and finite-run convention. Do not call "fair robust" without the subscript; no GF collapse transfer to every-linearization traces (T7). |
 | L5 Self-maintaining | `SM_∃`: `D`-closure of `Attr_U(O)` + affectedness; `SM_F`, `SM_μ` strengthenings | `M`: ∃ nonempty C⊆O, ∀c∈C,d∈δ, ∃d(c)→*C (∃ repair; C may be unreachable) | C2: `Guarded`, `RepairClosed` (existential), `FairRepairClosed`, `LocalPolicyRepair`; H1 productive self-maintaining execution; H2 D4 guaranteed all-outcome restoration, fair/μ variants; D2 `∀h∈O` restoration under (D,S) | These are genuinely inequivalent: existential repair vs guaranteed all-outcome repair vs fair-robust vs guarded production vs productive recurrence. Need a crosswalk and separating counterexamples; do not let one stand for all. |
 | L6 Self-enabling | `SE(U,O1,O2)` = gateway through O1 + no-bypass + new declared capability | `S`: ∃C⊆O,q∈O′: x0→*C→*q, q∉Reach_{U\C}(x0); team2 warns conduit-trivial if O,O′ arbitrary | H1 self-enabling support extension; H2 SROS enablement gain; team1 §2 | No-bypass helps, but "new capability" is declared; team2's S can be trivial by arbitrary O′. Need a non-triviality condition (capability profile refinement/operational independence) and a shared witness. |
 | L7 Unbounded cumulative | `Cum-∃`: infinite chain with gateway, retention, unbounded `Cap`; **W6 shows L7 ⇏ L5** (one-way growth irreparably damaged) | `U`: infinite run with nested **M-sets** C1⊊C2⊊..., unbounded repair-depth ρ, each S-conduit to next; **U⇒M,S,R** | E1/E2 capacity/open-ended family; H1 Prop 5 finite-type bound; H2 nested M/S sets; F1 statistical/asymptotic | **Direct contradiction:** team1's L7 does not imply L5; team2's U implies M by definition. Resolve by naming two variants: (a) *capability cumulative development* (may be maintenance-free, team1 W6) and (b) *maintained cumulative development* (requires nested M-sets, team2 U). Then state implications for each; do not report "L7 vs L5" as one result. |
@@ -397,8 +411,9 @@ it.
 
 ## 7. Sync addendum (reading inventory and corrections)
 
-**Prior-review inventory (retained as prior; §0 above).** The original reviewer
-recorded reading `AGENTS.md`; `DIRECTION.md`;
+**Prior-review inventory (historical record only; original read compliance not
+documented and not relied upon; §0 above).** The original reviewer stated
+reading `AGENTS.md`; `DIRECTION.md`;
 `SPONTANEOUS_ORGANIZATION_PROGRAM.md`; `orientation.md` and `protocol.md`;
 `programs/*.md` (A–E, G, H; F note then absent); hierarchy `team1.md` and
 `team2.md`; all three `literature/*.md` notes;
@@ -408,7 +423,8 @@ files, plus selected source lines. That inventory did **not** include
 its “sole artifact written” statement describes that earlier review; I do not
 retroactively add reads to it.
 
-**This sync's full reads (later worker, before editing).** I read in full:
+**Prior correction sync's full reads (historical, later worker, before
+editing).** That worker read in full:
 `AGENTS.md`, `DIRECTION.md`, `AUTONOMOUS_ORGANIZATION_AGENDA.md`,
 `manuscript_necessary_fabric.md`, `SPONTANEOUS_ORGANIZATION_PROGRAM.md`, and
 `notes/spontaneous_organization/orientation.md`. I also read in full
@@ -433,21 +449,25 @@ review's record).**
    Correct: for uniform-on-support `p` on nonempty `E`,
    `TC(E)=Σ_i H(p_i)−log2|E| = log2(|box(E)|/|E|) − Σ_i D_KL(p_i||Uniform(π_i(E)))
    ≤ log2(1+L_1(E)/|E|)`, equality iff every coordinate marginal is uniform
-   on its projection; `TC=0` iff `E=box(E)` iff `L_1=0`. L-shape has `L_1=1`,
-   `TC=log2 3−4/3=0.251629167388...` bits vs
-   `log2(4/3)=2−log2 3=0.415037499279...` bits (gap `10/3−2log2 3>0`,
-   certified by `3^6=729<1024=2^10`). Parity/diagonal/zero-loss examples remain.
-   G re-verified: `verifier.py` PASS (26 tamper probes, 26 caught,
-   `missed=[]`), pytest `14 passed`, `run_all.py` deterministic results
-   SHA-256 `b0b2ec5b9e6ff1be77b5fe3a8b6aa3a9d31f7d44378be1737c6bce98999be04e`
-   and SVG SHA-256
-   `8b79e354d9f49d277be33e4b1676c8fca93250b7ed8cd0ead8c5446e9582643a`,
+   on its projection; **for uniform-on-support laws** `TC=0` iff `E=box(E)`
+   iff `L_1=0`. L-shape has `L_1=1`, `TC=log2 3−4/3=0.251629167388...`
+   bits vs `log2(4/3)=2−log2 3=0.415037499279...` bits (gap
+   `10/3−2log2 3>0`, certified by `3^6=729<1024=2^10`). For **arbitrary
+   weights on a full box**, `TC=0` iff the distribution factorizes as its
+   coordinate marginals: nonuniform product `[[1/3,1/3],[1/6,1/6]]` has exact
+   `TC=0`; non-product `[[2/5,1/10],[1/10,2/5]]` has `TC=13/5−log2 5>0`; any
+   non-full-box support forces `TC>0`. Parity/diagonal examples remain. Prior
+   G verification (11 tests/16 tamper probes) is historical; seventh-auditor
+   sync re-verified G:
+   verifier PASS 29 tamper probes, pytest 15 passed, deterministic results
+   SHA-256 `82f109b56b10ab9dcdb8176ca63505d5f778a2314c2770f475c298311e6ddba5`,
+   SVG SHA-256
+   `8994e3ec88915d88a7d7ed17390203fa2cc35b69233b9fe171af074627e26fc3`,
    identical to committed files.
 2. **Path6 six-event counts.** The correct enumeration is `35/160`
    goal-reaching (125 fail; all 160 terminal without disruption; 5 all-scaffold
-   dead ends); length 5 is `10/80`. Any zero-of-160/all-160-fail reading is
-   obsolete and appears in no permitted note as an asserted claim after this
-   sync.
+   dead ends); length 5 is `10/80`. Any all-fail reading is obsolete and
+   appears in no permitted note as an asserted claim after this sync.
 3. **Finite hierarchy fairness/bottom-SCC criterion.** The unqualified “every
    reachable bottom SCC meets `T`” is false in the unstopped chain: Model D
    (`x₀→c→q⇒q`, `T={c}`) hits `T` deterministically before entering the
@@ -455,12 +475,78 @@ review's record).**
    disjoint from `T` is reachable from `x₀` by a positive-probability path
    staying in `X\T` (equivalently, after stopping/absorbing at `T`, every
    reachable bottom SCC meets `T`; every state in `Reach_avoid(T)` can reach
-   `T`). Fairness direction corrected: `FR_WF ⇒ FR_SF`; W11 shows
-   `FR_SF ⇏ FR_WF` even in finite systems (finite collapse is to strong/Gouda
-   fairness/end components, not weak fairness).
+   `T`). Fairness direction corrected: `FR_WF ⇒ FR_SF ⇒ FR_GF` in finite full
+   support, strict at both steps (W11 shows `FR_SF ⇏ FR_WF`; W12/T8 shows
+   `FR_GF ⇏ FR_SF`); event/site SF gives only `FR_SF ⇒ T`, not the finite
+   equivalence, and the run-level GF collapse is not transferred to the
+   every-linearization trace convention (T7).
 4. **Status discipline.** All statuses remain calibration/prototype/boundary,
    theorem/counterexample where scoped, or open; no physical/quantum/gravity
    lift is claimed. The prior 85 lane tests and Lean rc0 described in
    `VERIFICATION_ROUND1.md` remain prior verification results and were not
    rerun in this sync; only G was re-verified, so no new combined total is
    claimed.
+
+---
+
+## 8. Seventh-auditor addendum (later worker, 2026-12-31)
+
+**Mandatory-orientation evidence.** Original reviewer read compliance was not
+documented and is **NOT relied upon**; the prior inventories in §0 and §7 are
+historical records only. The current review has been freshly revalidated by a
+worker who read `AGENTS.md`, `DIRECTION.md`,
+`AUTONOMOUS_ORGANIZATION_AGENDA.md`, and `manuscript_necessary_fabric.md` in
+full before reading any prior notes (this sync did so), then read the
+corrected `programs/G_information_team1.md`,
+`programs/B_scheduling_team1.md`, `programs/B_scheduling_team2.md`,
+`hierarchy/{team1.md,team2.md,SYNTHESIS_AND_COUNTEREXAMPLES.md}`, the nine
+permitted Round-1 notes files, and the G lane verifier/tests/run_all
+read-only; all retained claims were rechecked against the corrected
+lane/hierarchy evidence.
+
+**Corrections applied in this sync.**
+
+1. **Scheduling probabilities.** Exact independent enumeration and lane data
+   give: path6 L5 word/event/site `10/80=1/8`; path6 L6 word-uniform
+   `35/160=7/32` and enabled-event `7/32` (coincide); cycle6 L5 word/event/site
+   `26/256=13/128`; cycle6 L6 word-uniform `212/624=53/156`, enabled-event and
+   enabled-site `11/32` (distinct from the word value); grid2x3 L5 word/event/
+   site `43/260`, `2123/12960`, `107/648` (F data: goal/total 172/1040, L6
+   1054/2456=527/1228). All reversed fractions and any identification of the
+   cycle6 L6 word value 212/624 with the enabled-event value 11/32 (or
+   obsolete all-fail readings) are removed from the permitted notes.
+2. **Full-box total correlation.** The full-box characterization is
+   corrected; the former universal claim is not asserted. For arbitrary
+   distributions on a full box, `TC=0` iff the distribution factorizes as the
+   product of its coordinate marginals; the product example
+   `[[1/3,1/3],[1/6,1/6]]` (marginals `(2/3,1/3)` and `(1/2,1/2)`) has exact
+   `TC=0`, while non-product `[[2/5,1/10],[1/10,2/5]]` has
+   `TC=13/5−log2 5>0`. For uniform-on-support laws, `TC=0` iff the support is
+   the full box; any non-full-box support forces `TC>0`. G verification now:
+   `verifier.py` PASS `29` tamper probes (29 caught, `missed=[]`), pytest `15
+   passed`, deterministic `run_all.py` results SHA-256
+   `82f109b56b10ab9dcdb8176ca63505d5f778a2314c2770f475c298311e6ddba5` and SVG
+   SHA-256
+   `8994e3ec88915d88a7d7ed17390203fa2cc35b69233b9fe171af074627e26fc3`,
+   identical to committed files (two redirection runs). Prior G runs (11
+   tests/16 tamper) and prior 85-test total are historical and were not
+   rerun; no new combined total is claimed.
+3. **Fairness equivalence.** The finite collapse `T(hit) ⇔ FR^{run}_{GF} ⇔` no
+   avoid-`T` reachable closed end component is asserted only for **run-level
+   Gouda transition strong fairness** (every transition from a recurring state
+   occurs infinitely often), under finite full-support branching, absorbing/
+   capped target, and finite maximal deadlocks fair. Event/site/process strong
+   fairness gives only `FR^{run}_{SF} ⇒ T`; the converse is false (W12/T8:
+   event-label-SF avoiding run with `T=1`, `FR_GF` true, `FR_SF` false).
+   `FR_WF ⇒ FR_SF ⇒ FR_GF` strict at both steps (W11; W12/T8). No event-SF
+   closure claim; no transfer of the transition-level GF collapse to the
+   every-linearization trace convention (T7).
+4. **Scheduler information.** B Team 2 Lemma 3.3 now gives the general
+   binary-event KL bound `D_KL(P_sigma||P) ≥ d_2(p||q)` for arbitrary success
+   probability `p=P_sigma(G)`, with `I_sel=log2(1/q)` only the `p=1` forcing
+   special case. The general KL lower bound/minimum is **not** a condition
+   equivalent to almost-sure success (exact `p=q=1/2`, success `1/2`, 1-bit
+   non-a.s. counterexample, Remark 3.4; T4). Theorem 7.1's equivalence list
+   contains only `P_E(G)=1`/no avoid-`G` bottom SCC/weak stabilization/GF-fair
+   robustness/zero selection information; the conditional KL bound is
+   separate (Prop 7.2) and excluded from that list.

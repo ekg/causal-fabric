@@ -792,6 +792,7 @@
   ],
   "product_support_non_product_weights": {
    "exact_tc_positive": true,
+   "exact_tc_zero": false,
    "is_product": false,
    "marginals": {
     "col": [
@@ -840,11 +841,44 @@
      "2/5"
     ]
    ]
+  },
+  "product_support_product_weights": {
+   "exact_tc_positive": false,
+   "exact_tc_zero": true,
+   "is_product": true,
+   "marginals": {
+    "col": [
+     "1/2",
+     "1/2"
+    ],
+    "row": [
+     "2/3",
+     "1/3"
+    ]
+   },
+   "product_mismatches": [],
+   "support_is_full_box": true,
+   "total_correlation_decimal_12dp": "0.000000000000",
+   "total_correlation_exact": {
+    "form": "0",
+    "log2_prime_coefficients": {}
+   },
+   "weights": [
+    [
+     "1/3",
+     "1/3"
+    ],
+    [
+     "1/6",
+     "1/6"
+    ]
+   ]
   }
  },
  "definitions": {
   "boolean_rank": "minimum number of Cartesian boxes whose union is E (equals biclique cover number for k=2)",
   "exact_log2_expression": "Q-linear combination of log2(p) over primes p stored as {'form': str, 'log2_prime_coefficients': {str(prime): str(Fraction)}}; coefficient of p=2 is the rational constant because log2(2)=1; equality is exact by unique factorization of primes",
+  "full_box_total_correlation_criterion": "For any distribution p on a full box (all entries positive, L_1=0), TC(p) = sum_i H(p_i) - H(p) = D_KL(p || prod_i p_i) >= 0, with TC=0 iff p(t)=prod_i p_i(t_i): p factorizes as the product of its coordinate marginals (coordinates independent). Nonuniform product laws have TC=0 (e.g. [[1/3,1/3],[1/6,1/6]]); non-product full-box laws have TC>0 (e.g. [[2/5,1/10],[1/10,2/5]]). Any law whose support E is not a full box (E != box(E)) has TC>0. For uniform-on-support laws, TC=0 iff the support is the full box (L_1=0).",
   "projection_loss_L1": "|prod_i pi_i(E)| - |E|",
   "rwise_closure_Jr": "tuples whose every r-coordinate projection occurs in E",
   "support_box_log_ratio": "log2(|box(E)|/|E|) = sum_i log2|pi_i(E)| - log2|E|",
@@ -1540,7 +1574,7 @@
   },
   {
    "id": "G3",
-   "statement": "For nonempty finite support E with uniform distribution p(t)=1/|E|, let p_i be coordinate marginals with fiber counts n_i(x). Then TC(E) = sum_i H(p_i) - log2|E| = log2(|box(E)|/|E|) - sum_i D_KL(p_i || Uniform(pi_i(E))) <= log2(1 + L_1(E)/|E|). Equality holds iff every coordinate marginal is uniform on its projection (each value in pi_i(E) occurs equally often in E), NOT for every uniform-on-relation law. TC(E)=0 iff E=box(E) iff L_1(E)=0 for nonempty E. Exact L-shape counterexample: E={(0,0),(0,1),(1,0)}, L_1=1, TC=log2(3)-4/3=0.251629167388... bits while log2(|box(E)|/|E|)=log2(4/3)=2-log2(3)=0.415037499279... bits; difference 2*log2(3)-10/3<0 certified by 3^6=729<1024=2^10. Balanced families attain equality: parity E_k has L_1=2^(k-1) and TC=1 bit for k>=2; diagonal m has L_1=m^2-m and TC=log2 m. Arbitrary nonuniform weights on a full box have L_1=0 but positive TC (2x2 example TC=13/5-log2(5)>0). Support-box log ratio, Shannon TC, and Boolean rank are distinct notions.",
+   "statement": "For nonempty finite support E with uniform distribution p(t)=1/|E|, let p_i be coordinate marginals with fiber counts n_i(x). Then TC(E) = sum_i H(p_i) - log2|E| = log2(|box(E)|/|E|) - sum_i D_KL(p_i || Uniform(pi_i(E))) <= log2(1 + L_1(E)/|E|). Equality holds iff every coordinate marginal is uniform on its projection (each value in pi_i(E) occurs equally often in E), NOT for every uniform-on-relation law. For this uniform-on-support law, TC(E)=0 iff E=box(E) iff L_1(E)=0 for nonempty E. Exact L-shape counterexample: E={(0,0),(0,1),(1,0)}, L_1=1, TC=log2(3)-4/3=0.251629167388... bits while log2(|box(E)|/|E|)=log2(4/3)=2-log2(3)=0.415037499279... bits; difference 2*log2(3)-10/3<0 certified by 3^6=729<1024=2^10. Balanced families attain equality: parity E_k has L_1=2^(k-1) and TC=1 bit for k>=2; diagonal m has L_1=m^2-m and TC=log2 m. For arbitrary distributions on a full box (L_1=0), TC = sum_i H(p_i) - H(p) = D_KL(p || prod_i p_i) = 0 iff p factorizes as the product of its coordinate marginals (independent coordinates); non-product full-box laws have TC>0, so full-box support alone does not force TC>0 or TC=0. Any law whose support E is not a full box (E != box(E)) has TC>0. Exact nonuniform product full-box example [[1/3,1/3],[1/6,1/6]] has marginals (2/3,1/3),(1/2,1/2), is a product, and has TC=0. Exact non-product full-box example [[2/5,1/10],[1/10,2/5]] has TC=13/5-log2(5)>0. The uniform-on-support zero equivalence TC(E)=0 iff E=box(E) iff L_1(E)=0 is a special case for uniform laws, not a general criterion for arbitrary full-box weights. Support-box log ratio, Shannon TC, and Boolean rank are distinct notions.",
    "status": "proved_exact_identity_bound_and_counterexample"
   },
   {

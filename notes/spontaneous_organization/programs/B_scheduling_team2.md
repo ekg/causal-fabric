@@ -269,34 +269,58 @@ state). Coding-dependent and not equal to either quantity above.
 
 **Lemma 3.3 (KL/selection bound and reachability equivalence).** *Let \(P\)
 have full support on enabled events at every reachable state (e.g. \(P_E\) or
-\(P_{\mathrm{race}}\)), and let \(\Gamma\) be a goal event with \(P(\Gamma)>0\).*
+\(P_{\mathrm{race}}\)), and let \(\Gamma\) be a goal event with
+\(q:=P(\Gamma)>0\) (the boundary \(q=0\) is handled in item 4).*
 
-1. *For every policy \(\sigma\) with \(P_\sigma(\Gamma)=1\),
+1. *For every policy \(\sigma\) with \(P_\sigma(\Gamma)=1\) (i.e. \(\sigma\)
+   organizes almost surely),
    \(D_{\mathrm{KL}}(P_\sigma\Vert P)\ge -\log_2 P(\Gamma)=I_{\mathrm{sel}}(\Gamma;P)\),
-   with equality iff \(P_\sigma=P(\,\cdot\mid\Gamma)\).*
-2. *The minimum is attained, so selection information is exactly the minimum
-   expected KL cost of a scheduler that organizes almost surely.*
+   with equality iff \(P_\sigma=P(\,\cdot\mid\Gamma)\). More generally, for
+   every policy \(\sigma\) with \(p:=P_\sigma(\Gamma)\in[0,1]\),
+   \[
+   D_{\mathrm{KL}}(P_\sigma\Vert P)\ge
+   d_2(p\Vert q):=p\log_2\frac{p}{q}+(1-p)\log_2\frac{1-p}{1-q},
+   \]
+   with \(0\log_2 0=0\) and extended-real conventions for \(q\in\{0,1\}\)
+   (if \(q=0<p\), or \(q=1>p\), the right side is \(+\infty\)). The a.s. bound
+   is the special case \(p=1\); it does not hold with right side
+   \(I_{\mathrm{sel}}\) for \(p<1\) (e.g. at \(p=q<1\), \(d_2(p\Vert q)=0\),
+   attained by \(\sigma=P\)).*
+2. *The minimum of \(D_{\mathrm{KL}}(P_\sigma\Vert P)\) over policies with
+   \(P_\sigma(\Gamma)=1\) is attained and equals \(I_{\mathrm{sel}}(\Gamma;P)\),
+   attained by \(P_\sigma=P(\,\cdot\mid\Gamma)\) (absolute continuity holds
+   because \(P\) has full support). This minimum is conditional on the
+   almost-sure forcing constraint \(P_\sigma(\Gamma)=1\); it does not assert
+   that the baseline \(P\) itself organizes almost surely.*
 3. *There exists a policy with \(P_\sigma(\Gamma)=1\) and finite
    \(C_{\mathrm{KL}}\) iff \(\Gamma\) is reachable from \(x_0\). Moreover, any
    reachable witness history \(h\) of length \(L\) gives a deterministic policy
    with \(C_{\mathrm{KL}}=-\log_2 P(h)\le L\log_2|A|\).*
-4. *\(I_{\mathrm{sel}}(\Gamma;P)=0\) iff \(P(\Gamma)=1\); if
-   \(P(\Gamma)<1\), every a.s.-organizing policy has strictly positive expected
-   KL cost.*
+4. *\(I_{\mathrm{sel}}(\Gamma;P)=0\) iff \(P(\Gamma)=1\) (in particular
+   \(q=0\) gives \(I_{\mathrm{sel}}=\infty\)); if \(P(\Gamma)<1\), every
+   a.s.-organizing policy has strictly positive expected KL cost. If \(q=0\),
+   no policy with \(P_\sigma(\Gamma)=1\) exists (the minimum over the empty
+   class is undefined/infinite); if \(q>0\) the minimum in item 2 exists.*
 
-*Proof.* (1) For any event \(\Gamma\) with \(P_\sigma(\Gamma)=1\),
+*Proof.* (1) For the a.s. case \(P_\sigma(\Gamma)=1\),
 \[
 D_{\mathrm{KL}}(P_\sigma\Vert P)
 =\sum_{h\in\Gamma}P_\sigma(h)\log_2\frac{P_\sigma(h)}{P(h)}
 \ge -\log_2\sum_{h\in\Gamma}P(h)=-\log_2 P(\Gamma),
 \]
 by Gibbs' inequality; equality iff \(P_\sigma(h)=P(h)/P(\Gamma)\) on
-\(\Gamma\). (2) follows by taking \(P_\sigma=P(\cdot\mid\Gamma)\) (absolute
-continuity holds because \(P\) has full support). (3) If \(\Gamma\) is
-reachable, a legal witness has positive \(P\)-probability, so a deterministic
-policy selecting its next letter has \(D_{\mathrm{KL}}=-\log_2P(h)<\infty\);
-conversely finite KL requires support inside the support of \(P\). (4) is
-immediate from (1). \(\square\)
+\(\Gamma\). For general \(p=P_\sigma(\Gamma)\), apply the log-sum inequality
+separately to \(\Gamma\) and \(\Gamma^c\):
+\[
+\sum_{h\in\Gamma}P_\sigma(h)\log_2\frac{P_\sigma(h)}{P(h)}\ge p\log_2\frac p q,\qquad
+\sum_{h\notin\Gamma}P_\sigma(h)\log_2\frac{P_\sigma(h)}{P(h)}\ge (1-p)\log_2\frac{1-p}{1-q},
+\]
+whose sum is \(d_2(p\Vert q)\). (2) follows by taking
+\(P_\sigma=P(\cdot\mid\Gamma)\) (absolute continuity holds because \(P\) has
+full support). (3) If \(\Gamma\) is reachable, a legal witness has positive
+\(P\)-probability, so a deterministic policy selecting its next letter has
+\(D_{\mathrm{KL}}=-\log_2P(h)<\infty\); conversely finite KL requires support
+inside the support of \(P\). (4) is immediate from (1)–(2). \(\square\)
 
 Thus the three scheduler-info notions do not coincide. Example W1 (T1 with
 \(k=2\)): \(I_{\mathrm{sel}}(E)=\log_2 3\approx1.585\) bits; the goal-conditioned
@@ -310,6 +334,33 @@ indexing one of those costs \(\log_2 2=1\) bit in that restricted code (or
 hit a goal-achieving one). Any claim about "bits of scheduler information"
 must specify which of \(I_{\mathrm{sel}}\), \(C_{\mathrm{KL}}\), or code length
 is meant, under which law and which policy class.
+
+**Remark 3.4 (KL lower bound is conditional on \(P_\sigma(\Gamma)=1\); exact
+\(p=1/2\), 1-bit non-a.s. counterexample).** Consider the finite event world
+\(X=\{x_0,x_a,x_b,g_1,g_2,f_1,f_2\}\) with complete histories
+\(ac,ad,be,bf\): \(a:x_0\to x_a\), \(b:x_0\to x_b\);
+\(c:x_a\to g_1\), \(d:x_a\to g_2\); \(e:x_b\to f_1\), \(f:x_b\to f_2\);
+\(G=\{g_1,g_2\}\) and \(\Gamma=\{ac,ad\}\) (endpoint in \(G\)). Under the
+enabled-event baseline \(P_E\), \(P_E(ac)=P_E(ad)=P_E(be)=P_E(bf)=1/4\), so
+\(q=P_E(\Gamma)=1/2\) and \(I_{\mathrm{sel}}(\Gamma;P_E)=1\) bit. Define
+\(\sigma^*\): at \(x_0\) choose \(a,b\) with probabilities \(1/2,1/2\); at
+\(x_a\) choose \(c\) with probability 1; at \(x_b\) choose \(e\) with
+probability 1. Then \(P_{\sigma^*}(\Gamma)=1/2\) (not almost sure), while
+\[
+D_{\mathrm{KL}}(P_{\sigma^*}\Vert P_E)
+=\tfrac12\log_2\frac{1/2}{1/4}+\tfrac12\log_2\frac{1/2}{1/4}=1\text{ bit}.
+\]
+Thus a policy with success probability \(1/2\) can pay \(I_{\mathrm{sel}}=1\)
+bit and still fail a.s. success. Conversely, the baseline \(P_E\) itself has
+success probability \(1/2\) and cost \(0\), so a universal claim "every policy
+pays \(D_{\mathrm{KL}}\ge I_{\mathrm{sel}}\)" is false without the forcing
+condition \(P_\sigma(\Gamma)=1\); the correct general lower bound is
+\(d_2(p\Vert q)\) (here \(d_2(1/2\Vert1/2)=0\)). The conditional policy
+\(P_E(\cdot\mid\Gamma)\) has success probability 1 and cost exactly 1 bit,
+attaining the a.s. minimum; the deterministic policy selecting \(ac\) has
+success probability 1 and cost \(2\) bits. Hence the existence/attainment of
+the positive KL minimum \(I_{\mathrm{sel}}>0\) is not equivalent to baseline
+almost-sure success.
 
 ## 4. Tiny exact counterexamples: linearization counts distort rarity
 
@@ -482,7 +533,10 @@ induced state sequence.
   Dubois–Tixeuil Def. 5). This is transition-level and strictly stronger than
   label/process strong fairness (Dubois–Tixeuil Proposition 2:
   \(\mathcal{GF}\subsetneq\mathcal{SF}\subsetneq\mathcal{WF}\subsetneq\mathcal{D}\);
-  T8 below separates label-level from transition-level).
+  T8 below separates label-level from transition-level). In particular,
+  event/site strong fairness does **not** force every transition from a
+  recurring state (T8): the finite equivalence theorems below must use Gouda
+  transition granularity (H4), not event/site SF.
 - **Bounded fairness:** every event/site occurs in every window of \(B\) steps
   (prior Lean `BoundedFair`, stronger than site fairness); **bounded-delay
   fairness**, **extreme fairness**, and **equifairness** are reviewed in
@@ -566,7 +620,10 @@ goal is avoided; transition-level Gouda fairness fails because transition
 \((q,G)\) is enabled at recurring \(q\) and never taken. Gouda's finite theorem
 hypotheses hold (finite, \(G\) closed, weak stabilization), so Gouda fairness
 (not label-level strong fairness) is the appropriate fairness granularity for
-the finite equivalence.
+the finite equivalence. This is an exact counterexample to any claim that
+event-label/site strong fairness forces every transition from a recurring
+state: under label SF the recurring set \(\{q,q'\}\) need not be closed under
+the enabled transition \((q,e,G)\).
 
 **T7 (finite-trace linearizations traverse different intermediate causal
 prefixes; linearization-level fairness is not trace-invariant).** Two bits
@@ -577,12 +634,16 @@ intermediate states: \(aabb\) visits \((1,0),(0,0),(0,1)\), whereas \(abab\)
 visits \((1,0),(1,1),(0,1)\). They also traverse different intermediate prefix
 traces (\([aa]\) vs \([ab]\)). Thus a fairness predicate referring to
 intermediate states, enablings or trace headings (e.g. "event \(e\) is enabled
-at a recurring intermediate state") can hold for one linearization of a trace
-and fail for another. Fairness for causal histories must be defined on the
+at a recurring intermediate state", or Gouda recurrence of a transition from
+\((1,1)\)) can hold for one linearization of a trace and fail for another. Fairness for causal histories must be defined on the
 trace transition system/prefix lattice (or proven invariant under the
-commutation congruence), not on arbitrary linearizations. (Repeated infinite
-words \(aabbaabb\cdots\) and \(abababab\cdots\) are distinct infinite traces;
-the point here is the finite trace's different maximal chains.)
+commutation congruence), not on arbitrary linearizations. If one instead uses
+the every-linearization convention, it is a distinct stronger fairness
+restriction and must not be identified with run-level Gouda fairness; no
+transfer of Theorem 7.1 to an every-linearization trace convention is claimed.
+(Repeated infinite words \(aabbaabb\cdots\) and \(abababab\cdots\) are distinct
+infinite traces; the point here is the finite trace's different maximal
+chains.)
 
 ## 6. Finite fair-trap and absorption facts
 
@@ -649,17 +710,39 @@ Then the following are equivalent:
 4. every maximal run that is fair under Gouda transition-level strong fairness
    (with finite maximal runs included per H3) reaches \(G\);
 5. the selection information \(I_{\mathrm{sel}}(G;P_E)=0\), and the
-   zero-information endogenous policy \(\sigma=P_E\) organizes a.s.;
-6. every policy that organizes a.s. pays expected KL cost
-   \(D_{\mathrm{KL}}(P_\sigma\Vert P_E)\ge I_{\mathrm{sel}}(G;P_E)\), with
-   minimum attained by \(P_E(\cdot\mid\text{reach }G)\); if (1) fails this
-   minimum is strictly positive (\(\infty\) if \(G\) is unreachable).
+   zero-information endogenous policy \(\sigma=P_E\) organizes a.s.
 
 *Proof.* (1)\(\Leftrightarrow\)(2) is finite Markov absorption (positive
 probability for every enabled transition). (2)\(\Leftrightarrow\)(3) is the
 bottom-SCC argument of Proposition 6.1. (2)\(\Leftrightarrow\)(4) is
 Proposition 6.1. (1)\(\Leftrightarrow\)(5) follows from Lemma 3.3(4).
-(6) is Lemma 3.3(1)–(2). \(\square\)
+\(\square\)
+
+*Note on KL bounds.* The KL/selection lower bound of Lemma 3.3 is **not** a
+condition equivalent to items 1–5, because it is conditional on the
+forcing constraint \(P_\sigma(\Gamma)=1\) and holds even when the baseline
+success probability is below 1. It is recorded separately as Proposition 7.2.
+
+**Proposition 7.2 (conditional KL information bound; not an absorption
+condition).** Let \(P\) be full support on a finite event world, \(\Gamma\) a
+goal event with \(q=P(\Gamma)>0\) (under H1–H4, \(\Gamma=\text{reach }G\)).
+
+- (a) Every policy with \(P_\sigma(\Gamma)=1\) satisfies
+  \(D_{\mathrm{KL}}(P_\sigma\Vert P)\ge I_{\mathrm{sel}}(\Gamma;P)\), with
+  equality iff \(P_\sigma=P(\,\cdot\mid\Gamma)\); the minimum over
+  a.s.-organizing policies is attained and equals \(I_{\mathrm{sel}}(\Gamma;P)\).
+- (b) For any policy with \(p=P_\sigma(\Gamma)\),
+  \(D_{\mathrm{KL}}(P_\sigma\Vert P)\ge d_2(p\Vert q)\), which is \(0\) at
+  \(p=q\) (attained by \(P\)) and is not the a.s. bound unless \(p=1\).
+- (c) Consequently a positive minimum \(I_{\mathrm{sel}}>0\) or the existence of
+  a finite-KL a.s.-organizing policy is not equivalent to (1). In T4,
+  \(P_E(G)=1/2\) and \(I_{\mathrm{sel}}=1\) bit; in the exact four-history
+  world of Remark 3.4, \(P_E(\Gamma)=1/2\), the non-a.s. policy \(\sigma^*\)
+  has success \(1/2\) and cost \(1\) bit, the baseline \(P_E\) has success
+  \(1/2\) and cost \(0\), and \(P_E(\cdot\mid\Gamma)\) has success \(1\) and
+  attains the a.s. minimum \(1\) bit. If (1) fails but \(G\) is reachable, the
+  a.s.-organizing policy is a different policy from \(P_E\); if \(G\) is
+  unreachable \(q=0\) and no a.s.-organizing policy exists.
 
 **Why the hypotheses are close to weakest.** Each dropped hypothesis admits an
 exact finite/infinite counterexample:
@@ -711,9 +794,11 @@ state rarity at all.
 ### 7.1 What the theorem does and does not say about the seven levels
 
 - **Levels 1–2 (planner/existential reachability):** under full-support \(P_E\),
-  \(G\) is reachable iff a finite-information deterministic policy exists
-  (Lemma 3.3(3)); its KL cost is the negative log probability of a chosen
-  witness, at most \(L\log_2|A|\).
+  \(G\) is reachable iff a finite-information deterministic a.s.-organizing
+  policy exists (Lemma 3.3(3)); its KL cost is the negative log probability of
+  a chosen witness, at most \(L\log_2|A|\). This constructs a forcing policy
+  conditional on \(P_\sigma(G)=1\); it does not make baseline \(P_E\) a.s.
+  (Proposition 7.2).
 - **Level 3 (typical endogenous) vs level 4 (fair-schedule robust):** in
   finite absorbing worlds with full-support law and Gouda fairness they
   coincide (Theorem 7.1). Without finiteness they separate (infinite one-shot
@@ -857,6 +942,14 @@ this session; no file other than this note was created or modified.
 - **T7:** printed state sequences for \(aabb\) and \(abab\): \((1,1)\) occurs
   only in \(abab\); endpoints both \((0,0)\); same finite trace (two \(a\)'s,
   two \(b\)'s in a free commutative monoid).
+- **Remark 3.4 KL counterexample:** verified exact four-history world
+  \(P_E(ac)=P_E(ad)=P_E(be)=P_E(bf)=1/4\), \(\Gamma=\{ac,ad\}\),
+  \(q=1/2\), \(I_{\mathrm{sel}}=1\) bit; \(\sigma^*\) probabilities
+  \((1/2,1/2)\) at \(x_0\), deterministic \(c\) at \(x_a\), deterministic
+  \(e\) at \(x_b\), giving \(P_{\sigma^*}(\Gamma)=1/2\) and
+  \(D_{\mathrm{KL}}=(1/2)\log_2 2+(1/2)\log_2 2=1\); baseline cost 0,
+  conditional \(P_E(\cdot\mid\Gamma)\) success 1 and minimum cost 1 bit,
+  deterministic \(ac\) success 1 and cost 2 bits.
 - **Path-6:** imported `generational_organization.py`/`autonomy_core.py`
   read-only; enumerated disruption-free words L=5 (80 words, 10 goal) and
   L=6 (160 words, 35 goal, 32 endpoints), reproducing Stage-1 totals. Defined

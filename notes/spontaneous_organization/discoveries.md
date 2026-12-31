@@ -2,7 +2,13 @@
 
 *Fresh cross-lane synthesis, 2026-12-31. Additive. The authoritative detailed
 record is `SYNTHESIS_ROUND1.md`; exact claim pointers are in `claims.tsv` and
-`theorem_map.tsv`.*
+`theorem_map.tsv`. Seventh-auditor sync (later worker, 2026-12-31): original
+agent read compliance was not documented and is NOT relied upon; the current
+synthesis was freshly revalidated by a worker who read `AGENTS.md`,
+`DIRECTION.md`, `AUTONOMOUS_ORGANIZATION_AGENDA.md`, and
+`manuscript_necessary_fabric.md` in full before reading any prior notes (this
+sync did so), with retained claims rechecked against corrected lane/hierarchy
+evidence.*
 
 ## Status in one paragraph
 
@@ -28,11 +34,14 @@ gravity lift is claimed or earned.
    (Team 1 L7 permits one-way unmaintainable growth W6; Team 2 U includes
    M,S,R). These are definitional choices, not empirical discoveries.
 2. **Scheduling information is baseline-relative and quantitatively tied to
-   rarity.** For finite prefix-free histories, any scheduler supported on the
-   goal pays `D_KL(P‖P_UE) ≥ log2(1/p)`, with equality at `P_UE(·|G)`; minimal
-   deterministic plan information satisfies
-   `log2(1/p) ≤ c ≤ log2(1/p)+log2 N_G`. Exact path6/cycle6 certificates hold
-   (`b_min·p=14` path, `176` cycle). Aggregate rarity coincidences hide large
+   rarity.** For finite prefix-free histories with `q=P_UE(G)` and any policy
+   with success `p'=P_sigma(G)`, `D_KL(P_sigma‖P_UE) ≥ d_2(p'‖q)`; the
+   a.s.-forcing case `p'=1` gives `D_KL ≥ log2(1/q)` with equality at
+   `P_sigma=P_UE(·|G)`. Minimal deterministic plan information satisfies
+   `log2(1/q) ≤ c ≤ log2(1/q)+log2 N_G`. Exact path6/cycle6 certificates hold
+   (`b_min·p=14` path, `176` cycle). The general binary-event KL lower
+   bound/minimum is not equivalent to almost-sure success (exact `p'=q=1/2`,
+   success `1/2`, 1-bit non-a.s. counterexample, B2 Remark 3.4; T4). Aggregate rarity coincidences hide large
    causal-history weightings: path6 length-5 all rarities are `1/8`, yet
    enabled-event puts `15/16` of goal mass on size-4 trace classes versus
    `1/2` for trace-uniform and `4/5` for word-uniform. In T1(k), word-uniform
@@ -46,9 +55,13 @@ gravity lift is claimed or earned.
    absorbing at `T`, every reachable bottom SCC meets `T`). Model D
    (`x₀→c→q⇒q`, `T={c}`) hits `T` deterministically before entering the
    disjoint closed class `{q}`, so the unqualified “every reachable bottom SCC
-   meets `T`” criterion is false. `FR_WF ⇒ FR_SF`; W11 shows `FR_SF ⇏ FR_WF`
-   even in finite worlds (the finite collapse is to strong/Gouda fairness/end
-   components, not weak fairness). Without closure, weak/strong/Gouda/event/
+   meets `T`” criterion is false. The finite collapse is for **run-level
+   Gouda transition strong fairness** (GF: every transition from a recurring
+   state occurs infinitely often); event/site/process strong fairness gives
+   only `FR_SF ⇒ T`, converse false (W12/T8: event-label-SF avoiding run with
+   `T=1`, `FR_GF` true, `FR_SF` false). `FR_WF ⇒ FR_SF ⇒ FR_GF` strict at both
+   steps (W11; W12/T8); no transfer to the every-linearization trace
+   convention (T7). Without closure, weak/strong/Gouda/event/
    site fairness all admit avoiding runs (all-VAC lasso; 706/690-state non-goal
    SCCs; T3/T5/T8; finite dead ends).
 4. **A rootless finite decay/repair fabric exists, within scope.** Lane C's K4
@@ -88,8 +101,10 @@ gravity lift is claimed or earned.
    disruption-free run terminates ≤n events; star goal is
    0 for every n (no 4-vertex simple path), with exact total polynomials;
    complete goal fraction tends to 43/136 (L5) and 45/88 (L6). Path6's three
-   natural laws coincide; cycle6 L6 splits (53/156 vs 11/32); grid2x3 L5
-   splits (43/260, 2123/12960, 107/648). Contact processes on finite graphs
+   natural laws coincide (path6 L5 10/80=1/8; L6 35/160=7/32 word=event=site);
+   cycle6 L5 26/256=13/128; cycle6 L6 word-uniform 212/624=53/156 vs
+   enabled-event/site 11/32 (distinct); grid2x3 L5 splits word/event/site
+   (43/260, 2123/12960, 107/648). Contact processes on finite graphs
    absorb a.s.; complete-graph `λ=c/n` gives subcritical bounded lifetime,
    critical Θ(log n), supercritical exp(g(c)n); nucleation gives stationary
    organized mass but finite recurrence includes extinction episodes; no sharp
@@ -102,21 +117,27 @@ gravity lift is claimed or earned.
    operational 6 < lossless 9 < replicated 14. **Uniform-support TC correction:**
    `TC(E)=Σ_i H(p_i)−log2|E| = log2(|box(E)|/|E|) − Σ_i D_KL(p_i||Uniform(π_i(E)))
    ≤ log2(1+L_1(E)/|E|)`, equality iff every coordinate marginal is uniform on
-   its projection, and `TC=0` iff `E=box(E)`; the earlier general equality
-   the earlier claim that TC equals the log support-box ratio and the L-shape
+   its projection, and for uniform-on-support laws `TC=0` iff `E=box(E)`; the
+   earlier claim that TC equals the log support-box ratio and the L-shape
    exponential-box claim are refuted. L-shape has
    `L_1=1` and `TC=log2 3−4/3=0.251629167388...` bits, strictly below
    `log2(4/3)=2−log2 3=0.415037499279...` bits (gap `10/3−2log2 3>0`).
    Magnitudes still separate: parity `L_1=2^{k−1}` but TC=1 bit for all `k≥2`;
-   diagonal `L_1=m²−m`, TC=`log2 m`; full-box weights `[[2/5,1/10],[1/10,2/5]]`
-   have `L_1=0` but `TC=13/5−log2 5>0`. Boolean rank and loss spectrum are
-   logically independent; Round-32 support faces fail matroid exchange in 40
-   cases; lossless budget region is nonconvex with Pareto minima (6,3),(3,6).
+   diagonal `L_1=m²−m`, TC=`log2 m`. For arbitrary weights on a full box,
+   `TC=0` iff the distribution factorizes as the product of its marginal
+   coordinate laws: nonuniform product `[[1/3,1/3],[1/6,1/6]]` (marginals
+   `(2/3,1/3)` and `(1/2,1/2)`) has exact `TC=0`, while non-product
+   `[[2/5,1/10],[1/10,2/5]]` has `TC=13/5−log2 5>0`; any non-full-box support
+   forces `TC>0`. Boolean rank and loss spectrum are logically independent;
+   Round-32 support faces fail matroid exchange in 40 cases; lossless budget
+   region is nonconvex with Pareto minima (6,3),(3,6).
    Independent Team 2 counterexamples seal entropy/matroid/tensor/sheaf/
    bisimulation insufficiency without declared frames and transition data.
-   G re-verified in correction sync: verifier PASS 26 tamper probes, pytest
-   14 passed, `run_all.py` deterministic results/SVG hashes identical to
-   committed files (`b0b2ec5b...`/`8b79e354...`).
+   G re-verified in seventh-auditor sync: verifier PASS 29 tamper probes,
+   pytest 15 passed, `run_all.py` deterministic results SHA
+   `82f109b56b10ab9dcdb8176ca63505d5f778a2314c2770f475c298311e6ddba5`/SVG
+   `8994e3ec88915d88a7d7ed17390203fa2cc35b69233b9fe171af074627e26fc3`,
+   identical to committed files (prior G 11 tests/16 tamper historical).
 9. **Competing formalisms disagree in instructive, exact ways.** H1 DEW gives
    COT organizations as static financing relaxations and W_loop (COT org
    {a,b} unreachable from {s}); W0 has WF support {a,b} vs SF/stochastic
@@ -207,10 +228,12 @@ Round 2, not resolved results.
   homogeneous discovery run.
 - **Verification:** concurrent/unblinded scaffolding only; see
   `VERIFICATION_ROUND1.md` and `STATUS.md`; do not treat counts as progress or
-  as an acceptance gate. Correction-sync G re-verification: verifier PASS 26
-  tamper probes, pytest 14 passed, `run_all.py` deterministic hashes identical
-  to committed files; prior 85 lane tests + Lean rc0 remain prior results and
-  were not rerun.
+  as an acceptance gate. Seventh-auditor G re-verification: verifier PASS 29
+  tamper probes, pytest 15 passed, `run_all.py` deterministic results SHA
+  `82f109b56b10ab9dcdb8176ca63505d5f778a2314c2770f475c298311e6ddba5`/SVG
+  `8994e3ec88915d88a7d7ed17390203fa2cc35b69233b9fe171af074627e26fc3` identical
+  to committed files; prior G (11 tests/16 tamper) and prior 85 lane tests +
+  Lean rc0 remain prior results and were not rerun.
 
 ## Open questions
 

@@ -5,7 +5,36 @@ reports on Round 1 lane artifacts; it does not edit any lane, orientation,
 program brief, Stage-1 or frozen prior artifact. No commit was made and no
 file was staged.*
 
-*Correction-sync note (later worker, 2026-12-31): this file was updated to
+*Seventh-auditor sync note (later worker, 2026-12-31): **original agent read
+compliance was not documented and is NOT relied upon**. The current
+synthesis has been freshly revalidated by a worker who read `AGENTS.md`,
+`DIRECTION.md`, `AUTONOMOUS_ORGANIZATION_AGENDA.md`, and
+`manuscript_necessary_fabric.md` in full before reading any prior notes (this
+sync did so), with all retained claims rechecked against the corrected
+lane/hierarchy evidence. Prior inventories are historical records only and
+are not relied upon. This sync corrected (i) cycle6/path6/grid2x3 scheduling
+probabilities and law labels (cycle6 L6 word-uniform 212/624=53/156 is
+reported separately from enabled-event 11/32; no reversed fraction), (ii)
+the arbitrary-weight full-box total-correlation criterion (`TC=0` iff the
+distribution factorizes as its marginals; product
+`[[1/3,1/3],[1/6,1/6]]` has exact `TC=0`; non-product
+`[[2/5,1/10],[1/10,2/5]]` has `TC=13/5−log2 5>0`; uniform-on-support `TC=0`
+iff support is the full box, and non-full-box support forces `TC>0`) plus G
+verification counts (verifier PASS 29 tamper probes, pytest 15 passed,
+deterministic results SHA-256
+`82f109b56b10ab9dcdb8176ca63505d5f778a2314c2770f475c298311e6ddba5`, SVG
+SHA-256 `8994e3ec88915d88a7d7ed17390203fa2cc35b69233b9fe171af074627e26fc3`),
+(iii) the fairness distinction (finite collapse is for run-level Gouda
+transition strong fairness GF; event/site SF gives only `FR_SF ⇒ T`, not the
+converse; no transfer to the every-linearization trace convention;
+`FR_WF ⇒ FR_SF ⇒ FR_GF` strict at both steps), and (iv) the
+scheduler-information theorem's general binary-event bound
+`D_KL(P_sigma||P) ≥ d_2(p||q)` for arbitrary success probability `p`, with
+`log2(1/p)` only the `p=1` forcing special case and not equivalent to a.s.
+success. Only the nine permitted notes files were edited in this sync
+(including `theorem_map.tsv`); no commit.*
+
+*Prior correction-sync note (historical, 2026-12-31): this file was updated to
 synchronize the corrected Lane G uniform-total-correlation identity/upper bound
 and L-shape counterexample, the corrected path6 six-event counts (35/160 goal,
 125 fail, 160 terminal, 5 all-scaffold), and the corrected finite hierarchy
@@ -19,7 +48,8 @@ retroactively amended.*
 Round 1 is exact but largely calibration-based; no blinded homogeneous
 discovery-world run exists yet. A gives finite symmetry boundaries and a G36
 search on supplied K_n/C_n, not self-maintenance. B gives the
-selection-information/KL theorem (D_KL ≥ log2(1/p), sandwich
+conditional selection-information/KL theorem (general D_KL ≥ d_2(p||q);
+D_KL ≥ log2(1/p) only at a.s. forcing p=1; sandwich
 log2(1/p) ≤ c ≤ log2(1/p)+log2 N_G), exact path6/cycle6 rarities and fairness
 failures; a concurrent adversarial review finds B2's global trace-independence
 definition unsound as stated, though path6/cycle6 footprint quotients remain
@@ -31,8 +61,9 @@ Q4≅torus and diameter≠dimension. E separates accumulation from
 replication/differentiation/computation/retention ablation. F gives exact
 family/scaling results, law-dependent typicality and finite-absorption
 warnings. G proves L1 coarse-graining monotonicity, r≥2 failures, zero static
-premium, the corrected uniform-support TC decomposition/upper bound (with an
-L-shape counterexample refuting the earlier equality), and no single scalar.
+premium, the corrected uniform-support TC decomposition/upper bound, the
+full-box `TC=0` iff product-marginals criterion, an L-shape counterexample,
+and no single scalar.
 H gives DEW and SROS formalisms. The seven
 levels are not total; team1/team2 disagree on preparation (L1), positive vs
 a.s. typicality (L3), repair reachability (L5), and maintenance in L7. No
@@ -89,9 +120,25 @@ discovery worlds, trace repair, and A/F/G artifacts.
    six-site calibration world toward genuinely homogeneous discovery worlds
    and cross-lane shared benchmarks.
 
-### 0.1 Reading inventory (correction sync)
+### 0.1 Reading inventory (historical records; not relied upon for orientation compliance)
 
-**This sync (later worker, 2026-12-31).** Before editing, I read in full:
+**Mandatory-orientation status (seventh-auditor sync, 2026-12-31).**
+Original agent read compliance was not documented (the original inventory
+below did not list `AUTONOMOUS_ORGANIZATION_AGENDA.md` or
+`manuscript_necessary_fabric.md`) and is **NOT relied upon**. The current
+synthesis has been freshly revalidated by a worker who read `AGENTS.md`,
+`DIRECTION.md`, `AUTONOMOUS_ORGANIZATION_AGENDA.md`, and
+`manuscript_necessary_fabric.md` in full before reading any prior notes (this
+sync did so), then read the corrected `programs/G_information_team1.md`,
+`programs/B_scheduling_team1.md`, `programs/B_scheduling_team2.md`,
+`hierarchy/{team1.md,team2.md,SYNTHESIS_AND_COUNTEREXAMPLES.md}`, the nine
+permitted Round-1 notes files, and the G lane verifier/tests/run_all
+read-only; all retained claims were rechecked against the corrected
+lane/hierarchy evidence. The prior inventories below are historical records
+only and are not relied upon.
+
+**Prior correction sync (historical, later worker, 2026-12-31).** Before
+editing, that worker read in full:
 `AGENTS.md`, `DIRECTION.md`, `AUTONOMOUS_ORGANIZATION_AGENDA.md`,
 `manuscript_necessary_fabric.md`, `SPONTANEOUS_ORGANIZATION_PROGRAM.md`, and
 `notes/spontaneous_organization/orientation.md`. I also read in full all
@@ -105,8 +152,9 @@ G re-verification I read `g_information/{verifier.py,test_g_info.py,run_all.py}`
 in full and inspected `data/results.json` via exact SHA-256 and a deterministic
 redirection rerun (no lane file written).
 
-**Prior-round inventory (retained honestly as prior).** `evidence_record.md`
-§2 records the original synthesis's mandatory reads: `AGENTS.md`;
+**Prior-round inventory (historical record only; original read compliance not
+documented and not relied upon).** `evidence_record.md` §2 records the
+original synthesis's stated reads: `AGENTS.md`;
 `DIRECTION.md`; `SPONTANEOUS_ORGANIZATION_PROGRAM.md`;
 `notes/spontaneous_organization/orientation.md`, `protocol.md`,
 `HISTORICAL_CORRECTION_NOISY_PROBE.md`, `VERIFICATION_ROUND1.md`; hierarchy
@@ -244,26 +292,35 @@ is consistent with that note; parent should reconcile the two before Round 2.
    *unbounded one-way growth* vs *unbounded self-maintaining cumulative
    development*. Both agree counts are not capacity and finite state forbids
    L7/nesting.
-5. **Fairness convention.** Team 1 quantifies conservatively over all
-   linearizations of a trace ("every linearization F-fair"); Team 2 defines
+5. **Fairness convention.** Team 1 defines both run-level fairness and a
+   separate every-linearization trace convention (`FR^{tr}`); Team 2 defines
    trace-fairness directly on Mazurkiewicz classes. Both agree fairness
    granularity is substantive; B Team 2 T7 proves linearization-level
    fairness is not trace-invariant, and B T3/T5/T8 give exact finite
-   separations of site/weak/label-strong/Gouda.
-6. **Finite conversion statements.** Team 1: finite full-support branching
-   `T(hit) ⇔ FR_SF ⇔` no bottom SCC (closed recurrent class) disjoint from
-   `O` is reachable from `x₀` by a positive-probability path avoiding `O`
-   (equivalently, after stopping/absorbing at `O`, every reachable bottom SCC
-   meets `O`); `T(persist) ⇔ all reachable bottom SCCs ⊆ O` in the unstopped
-   chain; `FR_WF ⇒ FR_SF` strictly (W11 shows `FR_SF ⇏ FR_WF`). Team 2:
-   `R→T` iff reachable bottom class meets O; `R→F` iff no fair trap outside O
-   (O closed; every reachable state can reach O; Gouda fairness suffices);
-   `M→R` needs `C∩Reach(x0)≠∅`; `S→U` needs unbounded `ρ`. Model D
-   (`x₀→c→q⇒q`, `O={c}`) hits the target deterministically before entering
-   the disjoint closed class `{q}`, so the unqualified criterion “every
-   reachable bottom SCC meets O” is false; the `O`-avoiding-path qualifier is
-   essential. These are compatible once Team 2's positive-probability T is
-   distinguished from Team 1's a.s. T; direct combination is provisional.
+   separations of site/weak/label-strong/Gouda. Transition-level Gouda
+   fairness is defined on runs; no transfer of a run-level GF collapse to
+   the every-linearization trace convention is claimed (T7).
+6. **Finite conversion statements.** Team 1: finite full-support branching,
+   for **run-level Gouda transition strong fairness** GF (every transition
+   from a recurring state occurs infinitely often),
+   `T(hit) ⇔ FR^{run}_{GF} ⇔` no bottom SCC (closed recurrent class) disjoint
+   from `O` is reachable from `x₀` by a positive-probability path avoiding
+   `O` (equivalently, after stopping/absorbing at `O`, every reachable bottom
+   SCC meets `O`); `T(persist) ⇔ FR^{run}_{GF}(persist) ⇔` all reachable
+   bottom SCCs `⊆ O` in the unstopped chain. Event/site/process strong
+   fairness is strictly weaker as a run condition: it gives only
+   `FR^{run}_{SF} ⇒ T`, and the converse is false even in finite full support
+   (W12/T8 label-strong avoiding run). `FR^{run}_{WF} ⇒ FR^{run}_{SF} ⇒
+   FR^{run}_{GF}` strict at both steps (W11; W12/T8). Team 2: `R→T` iff
+   reachable bottom class meets O; `R→F` iff no fair trap outside O (O
+   closed; every reachable state can reach O; finite sufficient condition is
+   transition-level Gouda fairness, not event/site SF); `M→R` needs
+   `C∩Reach(x0)≠∅`; `S→U` needs unbounded `ρ`. Model D (`x₀→c→q⇒q`,
+   `O={c}`) hits the target deterministically before entering the disjoint
+   closed class `{q}`, so the unqualified criterion “every reachable bottom
+   SCC meets O” is false; the `O`-avoiding-path qualifier is essential. These
+   are compatible once Team 2's positive-probability T is distinguished from
+   Team 1's a.s. T; direct combination is provisional.
 
 ### 2.3 Provisional implication/counterexample map
 
@@ -275,9 +332,10 @@ is consistent with that note; parent should reconcile the two before Round 2.
 | L1 ↔ L2 | ✓ definition (unless exogenous C) | P vs R distinct (preparation) | **open/definitional**; declare preparation class; report `L1^C` separately |
 | L2 → Typ+ | ✓ under full support | — | ✓; positive finite-hit probability adds no level |
 | L2 → L3(a.s.) | ✗ | R→T only reachable bottom class meets O | **cond**: finite full-support no bottom SCC/closed class disjoint from O reachable from x₀ by a positive-probability path avoiding O (Model D: deterministic target hit before a disjoint closed class; unqualified “every reachable bottom SCC meets O” false); infinite trap criteria fail (W1, W2, W6, W9) |
-| L3(a.s.) ↔ FR_SF | ✓ finite full-support (F1); ✗ infinite (W2) | finite Gouda equivalence under absorbing G | **cond**: finite + full support + target closure/Gouda transition fairness + no avoid-O reachable closed end component; `FR_WF ⇒ FR_SF` strictly (W11 shows converse fails); `T⇏FR` infinite (W2) |
-| FR_SF → L3 | ✗ if μ not a.s. fair (W9) | — | **cond**: require μ a.s. fair |
+| L3(a.s.) ↔ FR^{run}_{GF} | ✓ finite full-support (F1); ✗ infinite (W2) | finite Gouda equivalence under absorbing G | **cond**: finite + full support + target closure + run-level Gouda transition strong fairness (every transition from recurring state occurs infinitely often) + no avoid-O reachable closed end component; event/site SF gives only `FR_SF ⇒ T` with converse false (W12/T8); `FR_WF ⇒ FR_SF ⇒ FR_GF` strict at both steps (W11; W12/T8); no transfer to every-linearization trace convention (T7); `T⇏FR` infinite (W2) |
+| FR^{run}_{SF} → L3 | ✓ finite full support (implication only); ✗ if μ not a.s. fair (W9) | — | **cond**: finite full support gives `FR_SF ⇒ T`; converse false (W12/T8); for general μ require a.s. fairness (W9's `inc^ω` is GF-fair, so not a GF separation) |
 | FR_WF → FR_SF | ✓ | — | ✓ (`SF ⊆ WF`); `FR_SF ⇏ FR_WF` even finite (W11, T5) |
+| FR_SF → FR_GF | ✓ finite full support | finite Gouda sufficient | ✓ (GF-fair runs are event/site SF in finite state); strict: W12/T8 has `FR_GF` true and `FR_SF` false; no transfer to every-linearization convention (T7) |
 | FR → organization | ✗ without closure | ✗ | **cond**: closed target + weak stabilization (Gouda Thm 8) or fair repair closure; all-VAC lasso/T3/T5/T8/W8 |
 | L5 → L2 | ✓ by definition | M→R needs C∩Reach | **disagreement**: Team 1 includes reachability; Team 2 M allows unreachable static C |
 | L2 → L5 | ✗ | — | **cond**: D-closure + affectedness; W3; no_decay static persistence excluded |
@@ -298,7 +356,9 @@ is consistent with that note; parent should reconcile the two before Round 2.
 | representation invariance | ✓ item 13 | trace quotient | finite relabeling/trace transport ✓; general intrinsic simulation open |
 
 **Seven-level statuses.** Exact theorem/counterexample: non-total hierarchy,
-finite end-component collapse, FR_WF strictness, W2/W6/W9 infinite
+finite end-component collapse for run-level GF, `FR_WF ⇒ FR_SF ⇒ FR_GF`
+strictness (event/site SF only `FR_SF ⇒ T`; no every-linearization transfer),
+W2/W6/W9 infinite
 separations, W3–W11, team2 models. Open: canonical definitions; general
 asymptotic L7 and fair/typical repair. This map supersedes no frozen file.
 
@@ -370,8 +430,9 @@ al.; Linial; Earman; Fraser; SEP). No code; no novelty claim.
 `Fraction` calibration on path6/cycle6 (supplied graphs; declared read/write
 independence). Stage-1 counts reproduced: path6 L5 10/80=1/8; L6 35/160=7/32
 (125 fail; all 160 terminal without disruption; 5 all-scaffold dead ends);
-cycle6 L5 256/26=13/128, L6 624/212=11/32. All disruption-free L6 words
-terminal; goal monotone. Trace classes: path6 L5 32 (16×1, 16×4; 4 goal), L6
+cycle6 L5 26/256=13/128; L6 word-uniform 212/624=53/156 (enabled-event and
+enabled-site 11/32, distinct from the word-uniform value). All
+disruption-free L6 words terminal; goal monotone. Trace classes: path6 L5 32 (16×1, 16×4; 4 goal), L6
 32 (all×5; 7 goal), class↔endpoint bijection; cycle6 L5 80 (goal 9), L6 184
 (80×4,64×1,40×6; goal 63), endpoints 32, bijection fails. Per-word
 `P_UE=P_US` disruption-free; with disrupt actions they diverge (path n=5
@@ -381,14 +442,19 @@ non-goal SCCs with explicit closed walks (lengths 306/246); all-VAC lasso
 after `disrupt_0,disrupt_2` is weakly, strongly and Gouda-transition fair and
 avoids goal; disruption-free finite dead ends 125/412. Forcing interventions:
 3 controlled steps growth-only, 5 full-actions. Theorem 1: for finite
-prefix-free histories and `p=P_UE(G)`, any goal-supported scheduler
-`D_KL(P||P_UE) ≥ log2(1/p)` with equality iff `P=P_UE(.|G)`;
-`E_P[I]≥log2(1/p)+H(P)`; deterministic plan info
-`log2(1/p) ≤ c ≤ log2(1/p)+log2 N_G`; exact certificates `b_min·p=14` (path6
+prefix-free histories, baseline `q=P_UE(G)` and any policy with success
+probability `p'=P_sigma(G)`, `D_KL(P_sigma||P_UE) ≥ d_2(p'||q) =
+p'log2(p'/q)+(1−p')log2((1−p')/(1−q))`; the a.s.-forcing case `p'=1` gives
+`D_KL ≥ log2(1/q)` with equality iff `P_sigma=P_UE(.|G)`, and
+`E_P[I]≥log2(1/q)+H(P)`; deterministic plan info
+`log2(1/q) ≤ c ≤ log2(1/q)+log2 N_G`; exact certificates `b_min·p=14` (path6
 terminal), `176` (cycle6); asymptotic rarity-dominates-multiplicity conjecture
-open. Proposition 2: scalar rarity does not determine scheduler information
-(path6 n=5 all 1/8 yet word TV 7/20, class TV 7/16; cycle6 n=6 11/32 vs
-53/156 vs 63/184). Proposition 3: fairness alone insufficient.
+open. The general KL lower bound/minimum is not equivalent to a.s. success
+(exact `p'=q=1/2`, success `1/2`, 1-bit non-a.s. counterexample, B2 Remark
+3.4; T4). Proposition 2: scalar rarity does not determine scheduler
+information (path6 n=5 all 1/8 yet word TV 7/20, class TV 7/16; cycle6 n=6
+enabled-event 11/32 vs word-uniform 53/156 vs class-uniform 63/184).
+Proposition 3: fairness alone insufficient.
 
 **Team 2** (`B_scheduling_team2.md`): exact trace quotient on path6: L5 32
 classes (16×1, 16×4; 4 goal); L6 32 classes (all×5; 7 goal); L5 P_E class
@@ -402,11 +468,15 @@ missed by Gouda fairness; T5 weak vs strong; T6 distinct sites need not
 commute (`(0,1)→(1,1)` vs `(0,0)`); T7 linearization fairness not
 trace-invariant (`aabb` vs `abab`); T8 label-strong vs Gouda. Candidate
 Theorem 7.1: finite absorption–information–fairness equivalence under
-H1–H4 (finiteness; full-support P_E; finite maximal runs fair; Gouda
-transition strong fairness); drops of each hypothesis give exact
+H1–H4 (finiteness; full-support P_E; finite maximal runs fair; **run-level**
+Gouda transition strong fairness); drops of each hypothesis give exact
 counterexamples (infinite one-shot garden, non-absorbing G, biased baseline,
 terminal failure, site/weak/label-strong/T8, unsound syntactic independence).
-Path6 trace classes↔endpoints at fixed L5/L6 is calibration-specific.
+The KL bound is a separate conditional statement (Prop 7.2; general binary
+bound `d_2(p'||q)`, `I_sel` at `p'=1`) and is not an absorption-equivalence
+condition; no run-level GF collapse is transferred to every-linearization
+trace fairness (T7). Path6 trace classes↔endpoints at fixed L5/L6 is
+calibration-specific.
 
 **Concurrent-review blocker (B2 Definition 1.2/Lemma 1.1).** Defining
 `(a,b)∈I_W` iff `a,b` commute at every reachable state at which both are
@@ -587,10 +657,12 @@ integer/rational/symbolic study, no Monte Carlo.
   (L5) and `32(n−1)…(n−5)=3840·C(n−1,5)` (L6); complete exact degree-5/6
   polynomials, goal fractions →43/136≈0.3162 (L5) and 45/88≈0.5114 (L6)
   (decreasing with n at L6: 0.6474 n=6, 0.6085 n=8, 0.5601 n=12); grid2x3 L5
-  1040/172=43/260, L6 2456/1054=527/1228.
-- Typicality laws: path6 L5/L6 word=event=site (1/8,7/32); cycle6 L6 splits
-  53/156 vs 11/32 vs 11/32; grid2x3 L5 splits 43/260, 2123/12960, 107/648;
-  grid2x3 L6 527/1228, 327853/777600, 13109/31104. Negative regimes: θ=3,
+  goal/total 172/1040=43/260, L6 1054/2456=527/1228.
+- Typicality laws: path6 L5/L6 word=event=site (1/8,7/32); cycle6 L5
+  26/256=13/128; cycle6 L6 word-uniform 212/624=53/156 vs enabled-event and
+  enabled-site 11/32 (distinct); grid2x3 L5 splits word/event/site 43/260,
+  2123/12960, 107/648; grid2x3 L6 527/1228, 327853/777600, 13109/31104.
+  Negative regimes: θ=3,
   single raw inert; no catalysis goal 0; scaffold_only 17/1, 25/5.
 - Disturbance: path4 reduced goal exact harmonic probabilities; h(1/4)≈.6451,
   h(1/2)≈.4525, h(1)=6139/23860≈.2573, monotone decreasing, d*∈(1/4,1/2).
@@ -634,26 +706,33 @@ relations `E⊆∏S_i`, `J_r` closures, `L_r=|J_r(E)|−|E|`, Boolean box-cover
   coordinate marginals `p_i` and `U_i=Uniform(π_i(E))`,
   `TC(E)=Σ_i H(p_i)−log2|E| = log2(|box(E)|/|E|) − Σ_i D_KL(p_i||U_i)
   ≤ log2(1+L_1(E)/|E|)`. Equality holds iff every coordinate marginal is
-  uniform on its projection; `TC(E)=0` iff `E=box(E)` iff `L_1(E)=0` (for
-  nonempty `E`). The earlier general equality of `TC` with the log
-  support-box ratio, and its L-shape exponential-box instance, are **false
-  and refuted**: L-shape
+  uniform on its projection; for this **uniform-on-support** law,
+  `TC(E)=0` iff `E=box(E)` iff `L_1(E)=0` (for nonempty `E`). The earlier
+  general equality of `TC` with the log support-box ratio, and its L-shape
+  exponential-box instance, are **false and refuted**: L-shape
   `E={(0,0),(0,1),(1,0)}` has `L_1=1` and
   `TC=log2 3−4/3=0.251629167388...` bits, strictly below
   `log2(4/3)=2−log2 3=0.415037499279...` bits; the gap is
   `10/3−2log2 3=0.163408331891...` bits >0 (`3^6=729<1024=2^10`). Magnitudes
   still separate: parity `E_k` has `L_1=2^{k−1}` and depth k but `TC=1` bit
-  for all k≥2 (verified k=2..6); diagonal m has `L_1=m²−m` and `TC=log2 m`;
-  zero support loss does not imply product independence (full 2×2 box weights
-  `[[2/5,1/10],[1/10,2/5]]` have `L_1=0` but `TC=13/5−log2 5≈0.278071905113`
-  >0). Exhaustive uniform-TC checks on 15 (2×2), 255 (2×2×2), 4095 (3×2×2)
-  nonempty relations have 0 identity/equality/zero-mismatches; equality counts
-  are 11/15, 55/255, 173/4095. Re-verified in the correction sync: G
-  `verifier.py` reports PASS (26 tamper probes, 26 caught, missed=[]); G
-  pytest `14 passed`; `run_all.py` reproduced results SHA-256
-  `b0b2ec5b9e6ff1be77b5fe3a8b6aa3a9d31f7d44378be1737c6bce98999be04e` and SVG
-  SHA-256 `8b79e354d9f49d277be33e4b1676c8fca93250b7ed8cd0ead8c5446e9582643a`
-  deterministically, identical to the committed files.
+  for all k≥2 (verified k=2..6); diagonal m has `L_1=m²−m` and `TC=log2 m`.
+  For **arbitrary weights on a full box**, `TC=0` iff the distribution
+  factorizes as the product of its coordinate marginals: the nonuniform
+  product law `[[1/3,1/3],[1/6,1/6]]` (marginals `(2/3,1/3)` and
+  `(1/2,1/2)`, all four entries equal to row×column products) has `L_1=0`
+  and exact `TC=0`; the non-product law `[[2/5,1/10],[1/10,2/5]]` (all four
+  entries mismatch product marginals `1/4`) has `L_1=0` and exact
+  `TC=13/5−log2 5≈0.278071905113>0`. Thus full-box support alone does not
+  force positive TC; any distribution whose support `E` is not a full box
+  (`E≠box(E)`) forces `TC>0`. Exhaustive uniform-TC checks on 15 (2×2), 255
+  (2×2×2), 4095 (3×2×2) nonempty relations have 0
+  identity/equality/zero-mismatches; equality counts are 11/15, 55/255,
+  173/4095. Re-verified in the seventh-auditor sync: G `verifier.py` reports
+  PASS (29 tamper probes, 29 caught, missed=[]); G pytest `15 passed`;
+  `run_all.py` reproduced results SHA-256
+  `82f109b56b10ab9dcdb8176ca63505d5f778a2314c2770f475c298311e6ddba5` and SVG
+  SHA-256 `8994e3ec88915d88a7d7ed17390203fa2cc35b69233b9fe171af074627e26fc3`
+  deterministically (both runs), identical to the committed files.
 - **G4:** `L_1=0` iff nonempty relation single box (Boolean rank 1); on 2³,
   `(L_1,L_2,depth)=(4,0,2)` occurs with Boolean rank 2 and 3; Boolean rank 2
   occurs with `L_1=1..6`; Round-32 component-0 support faces
@@ -986,14 +1065,14 @@ origin of organization.
 
 ## 8. Verification scaffolding, preservation, and residual risks
 
-- **Preservation:** this correction sync edited only the eight permitted
+- **Preservation:** this seventh-auditor sync edited only the nine permitted
   notes files: `SYNTHESIS_ROUND1.md`, `ADVERSARIAL_REVIEW_ROUND1.md`,
   `STATUS.md`, `claims.tsv`, `evidence_record.md`, `discoveries.md`,
-  `dispositions.md`, `VERIFICATION_ROUND1.md`. No lane code/data/notes,
-  hierarchy note, program brief, orientation, Stage-1 file, `next_cycle`
-  file, `theorem_map.tsv`, or frozen prior tree was edited; no commit; no
-  files staged. The original synthesis wrote seven files (including
-  `theorem_map.tsv`); `theorem_map.tsv` is unchanged in this sync.
+  `dispositions.md`, `VERIFICATION_ROUND1.md`, and `theorem_map.tsv`. No lane
+  code/data/notes, hierarchy note, program brief, orientation, Stage-1 file,
+  `next_cycle` file, or frozen prior tree was edited; no commit; no files
+  staged. The original synthesis wrote seven files; prior correction syncs
+  are historical records; this sync updates `theorem_map.tsv` as well.
 - **Verification status:** `VERIFICATION_ROUND1.md` is an unblinded execution
   check. It reports lane tests/checkers green, Lean
   `SpontaneousOrganization.lean` rc 0 with only standard axioms, and clean
@@ -1001,18 +1080,23 @@ origin of organization.
   verification. Current filesystem re-check confirms A/F/G missing protocol
   artifacts and E missing prereg. These are scaffolding results, not gate
   totals or conceptual acceptance; no counts are invented here.
-  In the correction sync, only Lane G was re-verified: `verifier.py` PASS
-  (26 tamper probes, 26 caught, missed=[]), G pytest `14 passed` in 4.57s,
-  and `run_all.py` deterministic results/SVG hashes identical to committed
-  files (both runs, see §3 G3 and `VERIFICATION_ROUND1.md`). The prior
-  verification's 85 pytest total and Lean rc 0 are retained as prior results
-  and were not rerun in this sync; no new combined total is claimed.
+  In the seventh-auditor sync, only Lane G was re-verified: `verifier.py`
+  PASS (29 tamper probes, 29 caught, missed=[]), G pytest `15 passed` in
+  4.58s, and `run_all.py` deterministic results SHA-256
+  `82f109b56b10ab9dcdb8176ca63505d5f778a2314c2770f475c298311e6ddba5`/SVG
+  SHA-256
+  `8994e3ec88915d88a7d7ed17390203fa2cc35b69233b9fe171af074627e26fc3`
+  identical to committed files (both runs, see §3 G3 and
+  `VERIFICATION_ROUND1.md`). The prior verification's 85 pytest total and
+  Lean rc 0 are retained as prior results and were not rerun in this sync;
+  prior G (11 tests/16 tamper probes) is historical; no new combined total is
+  claimed.
   `ADVERSARIAL_REVIEW_ROUND1.md` is the prior concurrent review (retained
   with a sync addendum); its B2 trace-definition blocker, central-necessity
   gap and other cautions are incorporated above. Its "F program note absent"
   observation is stale: the note exists now and was read.
 - **Other concurrent records:** `hierarchy/SYNTHESIS_AND_COUNTEREXAMPLES.md`
-  (833 lines; read in full in this correction sync) independently aligns
+  (998 lines; read in full in this seventh-auditor sync) independently aligns
   team1/team2 and proposes provisional canonical readings C-L1..C-L7_+
   consistent with this synthesis; `next_cycle/scheduling_theorem_plan.md`
   (647 lines) and `next_cycle/self_maintenance_plan.md` (626 lines) were read
@@ -1218,10 +1302,10 @@ origin of organization.
 All evaluation was read-only with respect to lane files and frozen trees. The
 original synthesis wrote seven files: `SYNTHESIS_ROUND1.md`, `STATUS.md`,
 `dispositions.md`, `claims.tsv`, `evidence_record.md`, `discoveries.md`, and
-`theorem_map.tsv`. The correction sync edited only the eight permitted notes
-files (`SYNTHESIS_ROUND1.md`, `ADVERSARIAL_REVIEW_ROUND1.md`, `STATUS.md`,
-`claims.tsv`, `evidence_record.md`, `discoveries.md`, `dispositions.md`,
-`VERIFICATION_ROUND1.md`); `theorem_map.tsv` was not edited and no lane
+`theorem_map.tsv`. The seventh-auditor sync edited only the nine permitted
+notes files (`SYNTHESIS_ROUND1.md`, `ADVERSARIAL_REVIEW_ROUND1.md`,
+`STATUS.md`, `claims.tsv`, `evidence_record.md`, `discoveries.md`,
+`dispositions.md`, `VERIFICATION_ROUND1.md`, `theorem_map.tsv`); no lane
 code/data, hierarchy note, program brief, orientation, Stage-1 or `next_cycle`
 file was touched. No commit was made; `git diff --cached --name-only` is
 empty. Pre-existing working-tree changes under

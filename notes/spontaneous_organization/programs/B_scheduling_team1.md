@@ -21,9 +21,15 @@ Exact prototype (all `Fraction`; code/JSON in
 
 Theorem: for goal rarity `p=P_UE(G)`, `N_G` goal histories and
 `c=min_{goal w} log2 b(w)`, `log2(1/p) ≤ c ≤ log2(1/p)+log2 N_G`; every goal-forcing policy
-has `D_KL(P||P_UE) ≥ log2(1/p)`, equality at `P_UE(·|G)`. Conjecture: where rarity decays
-faster than goal-history multiplicity grows, `c/log2(1/p)→1`.
+(i.e. `P(G)=1`, almost-sure organizing) has `D_KL(P||P_UE) ≥ log2(1/p)`, equality at
+`P_UE(·|G)`. The KL bound is conditional on `P(G)=1`: for a general policy with success
+`p'=P(G)`, the valid bound is `D_KL(P||P_UE) ≥ d_2(p'||p)=p'log2(p'/p)+(1-p')log2((1-p')/(1-p))`,
+which is 0 at `p'=p`; a positive selection-information minimum is not equivalent to
+a.s. success (exact `p=1/2`, success `1/2`, 1-bit non-a.s. counterexample in B Team 2
+Remark 3.4). Conjecture: where rarity decays faster than goal-history multiplicity
+grows, `c/log2(1/p)→1`.
 
 Fairness fails: `disrupt_0,disrupt_2` plus no-op disrupt loop is weakly/strongly/Gouda fair
 and avoids goal; non-goal event-strong-fair SCCs have 706/690 states, though only the
-all-VAC SCC is Gouda-transition fair. Full details: lane `REPORT.md`.
+all-VAC SCC is Gouda-transition fair. Event/site strong fairness is strictly weaker than
+Gouda transition fairness (B Team 2 T8). Full details: lane `REPORT.md`.

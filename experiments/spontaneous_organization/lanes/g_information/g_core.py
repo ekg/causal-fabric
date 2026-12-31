@@ -489,33 +489,57 @@ def l_shape_relation() -> Tuple[Relation, Domains]:
     return frozenset({(0, 0), (0, 1), (1, 0)}), doms
 
 
-def product_support_correlated_weights() -> Dict[str, object]:
-    """2x2 box support with a non-product rational distribution."""
-    p = [
-        [Fraction(2, 5), Fraction(1, 10)],
-        [Fraction(1, 10), Fraction(2, 5)],
-    ]
+def full_box_weight_record(p: Sequence[Sequence[Fraction]]) -> Dict[str, object]:
+    """Exact record for a positive rational 2x2 full-box distribution.
+
+    For arbitrary weights on a full box, total correlation is
+    D_KL(p || prod_i p_i), so TC=0 iff p factorizes as the product of its
+    coordinate marginals; support being a full box is necessary but not
+    sufficient for TC=0.
+    """
+    p = tuple(tuple(Fraction(x) for x in row) for row in p)
+    if len(p) != 2 or any(len(row) != 2 for row in p):
+        raise ValueError("full_box_weight_record expects a 2x2 matrix")
+    if any(x <= 0 for row in p for x in row):
+        raise ValueError("full_box_weight_record requires positive entries")
     row = [sum(p[i]) for i in range(2)]
     col = [sum(p[i][j] for i in range(2)) for j in range(2)]
+    if sum(row) != 1 or sum(col) != 1:
+        raise ValueError("full_box_weight_record weights must sum to 1")
     mismatches = []
     for i in range(2):
         for j in range(2):
             if p[i][j] != row[i] * col[j]:
                 mismatches.append([i, j])
-    assert sum(row) == 1 and sum(col) == 1
-    joint = {(i, j): p[i][j] for i in range(2) for j in range(2) if p[i][j] > 0}
+    joint = {(i, j): p[i][j] for i in range(2) for j in range(2)}
     tc = weighted_total_correlation_exact(joint, 2)
-    assert (tc != {}) == (len(mismatches) > 0)
+    is_product = len(mismatches) == 0
+    assert (tc == {}) == is_product
     return {
         "weights": [[str(x) for x in r] for r in p],
         "marginals": {"row": [str(x) for x in row], "col": [str(x) for x in col]},
         "support_is_full_box": all(p[i][j] > 0 for i in range(2) for j in range(2)),
         "product_mismatches": mismatches,
-        "is_product": len(mismatches) == 0,
+        "is_product": is_product,
         "total_correlation_exact": log2_expr_json(tc),
         "total_correlation_decimal_12dp": log2_expr_decimal(tc),
         "exact_tc_positive": tc != {},
+        "exact_tc_zero": tc == {},
     }
+
+
+def product_support_product_weights() -> Dict[str, object]:
+    """Nonuniform product distribution on the full 2x2 box; exact TC=0."""
+    return full_box_weight_record(
+        [[Fraction(1, 3), Fraction(1, 3)], [Fraction(1, 6), Fraction(1, 6)]]
+    )
+
+
+def product_support_correlated_weights() -> Dict[str, object]:
+    """Non-product distribution on the full 2x2 box; exact TC>0."""
+    return full_box_weight_record(
+        [[Fraction(2, 5), Fraction(1, 10)], [Fraction(1, 10), Fraction(2, 5)]]
+    )
 
 
 # ---------------------------------------------------------------------------

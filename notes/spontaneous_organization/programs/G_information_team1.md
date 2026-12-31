@@ -18,14 +18,17 @@
    of residual-class identification, (c) a static-support shadow of dynamics
    that the snapshot cannot see, or (d) a genuine operational obstruction.
    Assumptions audited: finite local alphabets, exact Boolean/set-theoretic
-   supports, uniform-on-relation only for the entropy comparison, and read-only
-   reuse of the committed Round-32/34 all-shared two-component certificates.
+   supports, uniform-on-relation for the support-box entropy comparison, exact
+   weighted rational distributions for the full-box product/non-product TC
+   separation, and read-only reuse of the committed Round-32/34 all-shared
+   two-component certificates.
 3. **Advance, boundary or failure.** Advance: exact monotonicity calculus for
    projection loss under representation/coarse-graining operations, with
    counterexamples separating `L_1` from higher `L_r`; static-premium
    trivialization; exact uniform-support Shannon total-correlation
    decomposition/upper bound and L-shape counterexample separating it from the
-   support-box log ratio; resource-geometry audit of the certified premium. Boundary:
+   support-box log ratio; full-box product (`TC=0`) vs non-product (`TC>0`)
+   separation; resource-geometry audit of the certified premium. Boundary:
    matroid exchange failure of support families; snapshot blindness to
    legality/reachability. Failure would be a single scalar claimed to measure
    organization independent of frame.
@@ -136,11 +139,20 @@ L-shape), support box loss total 1, and support intersection at pair `(2,2)` is
 
 ### G3. Support loss vs Shannon total correlation (corrected)
 
-**Correction record.** An earlier version of this memo asserted that
-uniform-on-relation total correlation equals the log support-box ratio
-`log_2(|box(E)|/|E|)` for every relation. That general equality is false; the
-L-shape below is an explicit counterexample, and the corrected exact
+**Correction record (uniform-on-support).** An earlier version of this memo
+asserted that uniform-on-relation total correlation equals the log support-box
+ratio `log_2(|box(E)|/|E|)` for every relation. That general equality is false;
+the L-shape below is an explicit counterexample, and the corrected exact
 identity/inequality is derived here.
+
+**Correction record (full-box weights).** An earlier version of the G3
+theorem/statement also asserted that arbitrary nonuniform weights on a full box
+have positive total correlation. That universal claim is false: the nonuniform
+product distribution `[[1/3,1/3],[1/6,1/6]]` has a full-box support and exact
+`TC=0`. For an arbitrary distribution on a full box, `TC=0` iff it factorizes as
+the product of its coordinate marginals; non-product full-box laws have
+positive TC. The uniform-on-support equivalence `TC(E)=0 iff E=box(E)` is a
+special case for uniform laws, not a general statement about all weights.
 
 For a nonempty finite support `E ⊆ ∏_{i=1}^k S_i` with uniform law
 `p(t)=1/|E|`:
@@ -165,8 +177,12 @@ TC(E) = log_2(|box(E)|/|E|) − Σ_i D_KL(p_i || U_i).
    `π_i(E)` occurs equally often in `E` (coordinate-balanced). Thus
    `TC(E)=Σ_i log_2|π_i(E)| − log_2|E|` holds only for coordinate-balanced
    laws, not for every uniform-on-support law.
-2. `TC(E)=0` iff `p=∏_i p_i` iff `E=box(E)` iff `L_1(E)=0` (for nonempty
-   `E`). The zero equivalence survives; equality of magnitudes does not.
+2. For the uniform-on-support law on nonempty `E`, `TC(E)=0` iff
+   `p=∏_i p_i` iff `E=box(E)` iff `L_1(E)=0`. The zero equivalence survives
+   for uniform-on-support laws; equality of magnitudes does not. For an
+   arbitrary distribution, `TC=0` iff `p=∏_i p_i` (factorization /
+   independence); a full-box support is necessary but not sufficient, and any
+   law whose support `E` is not a full box (`E≠box(E)`) has `TC>0`.
 3. **Exact L-shape counterexample.** `E={(0,0),(0,1),(1,0)}` has `|E|=3`,
    `π_i(E)={0,1}`, `|box(E)|=4`, `L_1=1`; both coordinate fiber counts are
    `(2,1)`, so
@@ -181,16 +197,23 @@ TC(E) = log_2(|box(E)|/|E|) − Σ_i D_KL(p_i || U_i).
 4. **Balanced families (equality holds).** Even parity `E_k` has
    `L_1=2^{k-1}` for all `r<k`, depth `k`, and uniform TC = 1 bit for every
    `k≥2` (verified `k=2..6`). Diagonal `m` has `L_1=m²−m` and uniform
-   TC `= log_2 m` (`m=1..6`). Zero support loss does not imply statistical
-   independence for arbitrary nonuniform weights: the full `2×2` box weights
-   `[[2/5,1/10],[1/10,2/5]]` are non-product and have `L_1=0`, exactly
+   TC `= log_2 m` (`m=1..6`). For arbitrary nonuniform weights on a full box,
+   zero support loss does not determine TC: the criterion is factorization
+   `p=∏_i p_i`. The nonuniform product law `[[1/3,1/3],[1/6,1/6]]`
+   (marginals `(2/3,1/3)` and `(1/2,1/2)`, all four entries matching
+   row×column products) has `L_1=0` and exactly `TC=0`; the non-product law
+   `[[2/5,1/10],[1/10,2/5]]` has `L_1=0` and exactly
    `TC=13/5 − log_2 5 = 0.278071905113... > 0` (all four entries mismatch the
    product of marginals `1/4`).
 
 Exhaustive exact checks on all nonempty relations of 2×2 (15), 2×2×2 (255),
 and 3×2×2 (4095) give 0 identity failures, 0 equality-vs-marginal-uniformity
 mismatches, and 0 zero-vs-box mismatches; equality occurs exactly on the
-coordinate-balanced relations (11/15, 55/255, 173/4095 respectively).
+coordinate-balanced relations (11/15, 55/255, 173/4095 respectively). The exact
+weighted full-box examples are certified in `data/results.json`
+(`product_support_product_weights`: exact `TC=0`;
+`product_support_non_product_weights`: exact `TC=13/5 − log_2 5 > 0`) and
+independently recomputed by `verifier.py`.
 
 Thus support loss, Shannon TC, and Boolean rank are three different notions;
 none is a monotone rescaling of another. The corrected exact statement is the
@@ -306,9 +329,10 @@ separation.
 - **Proved here:** G1 monotonicity calculus and r≥2 counterexamples; G2 static
   trivialization and SSR bound; G3 exact uniform-TC decomposition/upper bound,
   refutation of equating TC with the log support-box ratio by the L-shape
-  counterexample, and parity/diagonal balanced-family separations; G4
-  `L_1=0⟺br≤1` and independence examples; G5 matroid exchange failure; G6
-  one-way minimal-loss implication.
+  counterexample, parity/diagonal balanced-family separations, and corrected
+  full-box criterion `TC=0 iff p=∏_i p_i` separating product (`TC=0`) from
+  non-product (`TC>0`) weights; G4 `L_1=0⟺br≤1` and independence examples; G5
+  matroid exchange failure; G6 one-way minimal-loss implication.
 - **Open/conjecture G7:** no static invariant of snapshot fibers (all `L_r`,
   Boolean rank, class-count entropy) determines the operational state-count
   premium; transitions/guards/reachability must enter. Related: no
@@ -324,11 +348,11 @@ separation.
 ## 6. Verification and nonclaims
 
 Commands: `run_all` (deterministic results + SVG; two consecutive runs gave
-identical `results.json` SHA-256 `b0b2ec5b9e6ff1be77b5fe3a8b6aa3a9d31f7d44378be1737c6bce98999be04e`
+identical `results.json` SHA-256 `82f109b56b10ab9dcdb8176ca63505d5f778a2314c2770f475c298311e6ddba5`
 and identical SVG SHA-256
-`8b79e354d9f49d277be33e4b1676c8fca93250b7ed8cd0ead8c5446e9582643a`),
-`verifier` (`independent validation PASS (26 tamper probes, 26 caught,
-missed=[])`), and `pytest` (`14 passed`). All claims are finite exact
+`8994e3ec88915d88a7d7ed17390203fa2cc35b69233b9fe171af074627e26fc3`),
+`verifier` (`independent validation PASS (29 tamper probes, 29 caught,
+missed=[])`), and `pytest` (`15 passed`). All claims are finite exact
 relational facts. No physical, quantum, gravitational, evolutionary-selection,
 priority, or complexity-hardness claim is made. Round-32/34 and Stage-1
 historical files are untouched (read-only source hashes recorded in

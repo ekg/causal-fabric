@@ -1,0 +1,2097 @@
+{
+  "adaptive_policy_synthesis": {
+    "exact_method": "Finite belief-state AND-OR reachability closure; belief=(set of (original,current) pairs consistent with observation history); actions must have all observed successor beliefs winning; least fixed point yields exact solvability and minimal worst-case depth.",
+    "lean_theorems": [
+      "history_policy_collapsed_prefix_cannot_restore_distinguishable"
+    ],
+    "lesson": "Active probing with observation history succeeds where no common word or one-step sensor policy exists; pre-damage observation memory can recover a collapsed state if it distinguishes originals before damage; post-damage memory cannot recover distinctions erased by damage when observations coincide.",
+    "scope": "finite deterministic local-event worlds and exact finite observation-history controllers; arbitrary stochastic/continuous controllers open",
+    "study": "adaptive_belief_state_policy_synthesis",
+    "summary": {
+      "active_probe": {
+        "adaptive_post_full_history_possible": true,
+        "adaptive_post_sensor_history_possible": true,
+        "adaptive_pre_and_post_sensor_history_possible": true,
+        "common_word_possible": false,
+        "one_step_full_state_feedback_possible": true,
+        "one_step_sensor_policy_possible": false
+      },
+      "collapsing": {
+        "adaptive_post_coarse_history_possible": false,
+        "adaptive_post_full_history_possible": false,
+        "adaptive_pre_and_post_coarse_history_possible": false,
+        "adaptive_pre_and_post_full_history_possible": true,
+        "common_word_possible": false,
+        "one_step_coarse_observation_possible": false,
+        "one_step_full_observation_possible": false
+      },
+      "common_repair": {
+        "adaptive_post_coarse_history_possible": true,
+        "adaptive_post_full_history_possible": true,
+        "adaptive_pre_and_post_coarse_history_possible": true,
+        "adaptive_pre_and_post_full_history_possible": true,
+        "common_word_possible": true,
+        "one_step_coarse_observation_possible": true,
+        "one_step_full_observation_possible": true
+      },
+      "noncollapsing": {
+        "adaptive_post_coarse_history_possible": false,
+        "adaptive_post_full_history_possible": true,
+        "adaptive_pre_and_post_coarse_history_possible": false,
+        "adaptive_pre_and_post_full_history_possible": true,
+        "common_word_possible": false,
+        "one_step_coarse_observation_possible": false,
+        "one_step_full_observation_possible": true
+      }
+    },
+    "worlds": {
+      "active_probe": {
+        "adaptive_post_full_history_possible": true,
+        "adaptive_post_sensor_history": {
+          "initial_group_count": 1,
+          "initial_roots": {
+            "(0,)": {
+              "policy_tree": {
+                "action": "probe",
+                "belief": [
+                  [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0
+                    ]
+                  ],
+                  [
+                    [
+                      1,
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      0,
+                      0
+                    ]
+                  ]
+                ],
+                "branches": {
+                  "(0,)": {
+                    "belief": [
+                      [
+                        [
+                          0,
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          0,
+                          0
+                        ]
+                      ]
+                    ],
+                    "stop": true
+                  },
+                  "(1,)": {
+                    "action": "set1",
+                    "belief": [
+                      [
+                        [
+                          1,
+                          1,
+                          0
+                        ],
+                        [
+                          1,
+                          0,
+                          1
+                        ]
+                      ]
+                    ],
+                    "branches": {
+                      "(1,)": {
+                        "belief": [
+                          [
+                            [
+                              1,
+                              1,
+                              0
+                            ],
+                            [
+                              1,
+                              1,
+                              1
+                            ]
+                          ]
+                        ],
+                        "stop": true
+                      }
+                    }
+                  }
+                }
+              },
+              "winning": true,
+              "worst_case_depth": 2
+            }
+          },
+          "possible": true,
+          "reachable_belief_count": 26,
+          "winning_belief_count": 18,
+          "worst_case_actions": 2
+        },
+        "adaptive_post_sensor_history_possible": true,
+        "adaptive_pre_and_post_sensor_history": {
+          "initial_group_count": 2,
+          "initial_roots": {
+            "((0, 0, 0), (0,))": {
+              "policy_tree": {
+                "belief": [
+                  [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0,
+                      0
+                    ]
+                  ]
+                ],
+                "stop": true
+              },
+              "winning": true,
+              "worst_case_depth": 0
+            },
+            "((1, 1, 0), (0,))": {
+              "policy_tree": {
+                "action": "set1",
+                "belief": [
+                  [
+                    [
+                      1,
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      0,
+                      0
+                    ]
+                  ]
+                ],
+                "branches": {
+                  "(0,)": {
+                    "belief": [
+                      [
+                        [
+                          1,
+                          1,
+                          0
+                        ],
+                        [
+                          1,
+                          1,
+                          0
+                        ]
+                      ]
+                    ],
+                    "stop": true
+                  }
+                }
+              },
+              "winning": true,
+              "worst_case_depth": 1
+            }
+          },
+          "possible": true,
+          "reachable_belief_count": 16,
+          "winning_belief_count": 16,
+          "worst_case_actions": 1
+        },
+        "adaptive_pre_and_post_sensor_history_possible": true,
+        "common_word_possible": false,
+        "damaged_states": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        "one_step_full_state_feedback_possible": true,
+        "one_step_sensor_policy_possible": false,
+        "states": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ]
+        ],
+        "world": "three-site active probe: role sites0,1; sensor site2 copies site0 on probe"
+      },
+      "collapsing": {
+        "adaptive_post_coarse_history_possible": false,
+        "adaptive_post_full_history": {
+          "initial_group_count": 1,
+          "initial_roots": {
+            "(0, 0)": {
+              "policy_tree": {
+                "unwinnable": true
+              },
+              "winning": false,
+              "worst_case_depth": null
+            }
+          },
+          "possible": false,
+          "reachable_belief_count": 4,
+          "winning_belief_count": 0,
+          "worst_case_actions": null
+        },
+        "adaptive_post_full_history_possible": false,
+        "adaptive_pre_and_post_coarse_history_possible": false,
+        "adaptive_pre_and_post_full_history": {
+          "initial_group_count": 2,
+          "initial_roots": {
+            "((0, 0), (0, 0))": {
+              "policy_tree": {
+                "belief": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                ],
+                "stop": true
+              },
+              "winning": true,
+              "worst_case_depth": 0
+            },
+            "((1, 0), (0, 0))": {
+              "policy_tree": {
+                "action": "set0",
+                "belief": [
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                ],
+                "branches": {
+                  "(1, 0)": {
+                    "belief": [
+                      [
+                        [
+                          1,
+                          0
+                        ],
+                        [
+                          1,
+                          0
+                        ]
+                      ]
+                    ],
+                    "stop": true
+                  }
+                }
+              },
+              "winning": true,
+              "worst_case_depth": 1
+            }
+          },
+          "possible": true,
+          "reachable_belief_count": 8,
+          "winning_belief_count": 8,
+          "worst_case_actions": 1
+        },
+        "adaptive_pre_and_post_full_history_possible": true,
+        "common_word_possible": false,
+        "damaged_states": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "one_step_coarse_observation_possible": false,
+        "one_step_full_observation_possible": false,
+        "states": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "world": "collapsing damage pair: erase0 maps both distinguishable states to (0,0)"
+      },
+      "common_repair": {
+        "adaptive_post_coarse_history_possible": true,
+        "adaptive_post_full_history": {
+          "initial_group_count": 2,
+          "initial_roots": {
+            "(0, 0)": {
+              "policy_tree": {
+                "belief": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                ],
+                "stop": true
+              },
+              "winning": true,
+              "worst_case_depth": 0
+            },
+            "(1, 1)": {
+              "policy_tree": {
+                "action": "clear1",
+                "belief": [
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ]
+                ],
+                "branches": {
+                  "(1, 0)": {
+                    "belief": [
+                      [
+                        [
+                          1,
+                          0
+                        ],
+                        [
+                          1,
+                          0
+                        ]
+                      ]
+                    ],
+                    "stop": true
+                  }
+                }
+              },
+              "winning": true,
+              "worst_case_depth": 1
+            }
+          },
+          "possible": true,
+          "reachable_belief_count": 8,
+          "winning_belief_count": 8,
+          "worst_case_actions": 1
+        },
+        "adaptive_post_full_history_possible": true,
+        "adaptive_pre_and_post_coarse_history_possible": true,
+        "adaptive_pre_and_post_full_history": {
+          "initial_group_count": 2,
+          "initial_roots": {
+            "((0, 0), (0, 0))": {
+              "policy_tree": {
+                "belief": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ]
+                ],
+                "stop": true
+              },
+              "winning": true,
+              "worst_case_depth": 0
+            },
+            "((1, 0), (1, 1))": {
+              "policy_tree": {
+                "action": "clear1",
+                "belief": [
+                  [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ]
+                ],
+                "branches": {
+                  "(1, 0)": {
+                    "belief": [
+                      [
+                        [
+                          1,
+                          0
+                        ],
+                        [
+                          1,
+                          0
+                        ]
+                      ]
+                    ],
+                    "stop": true
+                  }
+                }
+              },
+              "winning": true,
+              "worst_case_depth": 1
+            }
+          },
+          "possible": true,
+          "reachable_belief_count": 8,
+          "winning_belief_count": 8,
+          "worst_case_actions": 1
+        },
+        "adaptive_pre_and_post_full_history_possible": true,
+        "common_word_possible": true,
+        "damaged_states": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "one_step_coarse_observation_possible": true,
+        "one_step_full_observation_possible": true,
+        "states": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "world": "common-repair control (scramble1/clear1)"
+      },
+      "noncollapsing": {
+        "adaptive_post_coarse_history_possible": false,
+        "adaptive_post_full_history": {
+          "initial_group_count": 2,
+          "initial_roots": {
+            "(0, 1)": {
+              "policy_tree": {
+                "action": "clear1",
+                "belief": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ]
+                ],
+                "branches": {
+                  "(0, 0)": {
+                    "belief": [
+                      [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          0
+                        ]
+                      ]
+                    ],
+                    "stop": true
+                  }
+                }
+              },
+              "winning": true,
+              "worst_case_depth": 1
+            },
+            "(1, 1)": {
+              "policy_tree": {
+                "belief": [
+                  [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ]
+                ],
+                "stop": true
+              },
+              "winning": true,
+              "worst_case_depth": 0
+            }
+          },
+          "possible": true,
+          "reachable_belief_count": 8,
+          "winning_belief_count": 8,
+          "worst_case_actions": 1
+        },
+        "adaptive_post_full_history_possible": true,
+        "adaptive_pre_and_post_coarse_history_possible": false,
+        "adaptive_pre_and_post_full_history": {
+          "initial_group_count": 2,
+          "initial_roots": {
+            "((0, 0), (0, 1))": {
+              "policy_tree": {
+                "action": "clear1",
+                "belief": [
+                  [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      1
+                    ]
+                  ]
+                ],
+                "branches": {
+                  "(0, 0)": {
+                    "belief": [
+                      [
+                        [
+                          0,
+                          0
+                        ],
+                        [
+                          0,
+                          0
+                        ]
+                      ]
+                    ],
+                    "stop": true
+                  }
+                }
+              },
+              "winning": true,
+              "worst_case_depth": 1
+            },
+            "((1, 1), (1, 1))": {
+              "policy_tree": {
+                "belief": [
+                  [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      1,
+                      1
+                    ]
+                  ]
+                ],
+                "stop": true
+              },
+              "winning": true,
+              "worst_case_depth": 0
+            }
+          },
+          "possible": true,
+          "reachable_belief_count": 8,
+          "winning_belief_count": 8,
+          "worst_case_actions": 1
+        },
+        "adaptive_pre_and_post_full_history_possible": true,
+        "common_word_possible": false,
+        "damaged_states": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "one_step_coarse_observation_possible": false,
+        "one_step_full_observation_possible": true,
+        "states": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "world": "noncollapsing damage pair: distinct damaged states, no common repair word"
+      }
+    }
+  },
+  "fabric_families": {
+    "families": {
+      "complete6": {
+        "base": {
+          "all_pairs_sum": 30,
+          "diameter": 1,
+          "matrix": [
+            [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          ],
+          "reachable_fraction": "30/30",
+          "source0_distances": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "source0_max": 1,
+          "source0_sum": 5
+        },
+        "edges_base": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "n": 6,
+        "response": {
+          "source0_delta": 0,
+          "source0_sum_base": 5,
+          "source0_sum_shortcut": 5
+        },
+        "shortcut": [
+          0,
+          5
+        ],
+        "shortcut_metrics": {
+          "all_pairs_sum": 30,
+          "diameter": 1,
+          "matrix": [
+            [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          ],
+          "reachable_fraction": "30/30",
+          "source0_distances": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "source0_max": 1,
+          "source0_sum": 5
+        }
+      },
+      "grid2x3_bidir": {
+        "base": {
+          "all_pairs_sum": 50,
+          "diameter": 3,
+          "matrix": [
+            [
+              0,
+              1,
+              2,
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              0,
+              1,
+              2,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              0,
+              3,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              3,
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              2,
+              1,
+              0,
+              1
+            ],
+            [
+              3,
+              2,
+              1,
+              2,
+              1,
+              0
+            ]
+          ],
+          "reachable_fraction": "30/30",
+          "source0_distances": [
+            0,
+            1,
+            2,
+            1,
+            2,
+            3
+          ],
+          "source0_max": 3,
+          "source0_sum": 9
+        },
+        "edges_base": [
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "n": 6,
+        "response": {
+          "source0_delta": 2,
+          "source0_sum_base": 9,
+          "source0_sum_shortcut": 7
+        },
+        "shortcut": [
+          0,
+          5
+        ],
+        "shortcut_metrics": {
+          "all_pairs_sum": 48,
+          "diameter": 3,
+          "matrix": [
+            [
+              0,
+              1,
+              2,
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              2,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              0,
+              3,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              3,
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              1,
+              2,
+              1,
+              0,
+              1
+            ],
+            [
+              3,
+              2,
+              1,
+              2,
+              1,
+              0
+            ]
+          ],
+          "reachable_fraction": "30/30",
+          "source0_distances": [
+            0,
+            1,
+            2,
+            1,
+            2,
+            1
+          ],
+          "source0_max": 2,
+          "source0_sum": 7
+        }
+      },
+      "path6": {
+        "base": {
+          "all_pairs_sum": 35,
+          "diameter": 5,
+          "matrix": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              null,
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              null,
+              null,
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              null,
+              null,
+              null,
+              0,
+              1,
+              2
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              0,
+              1
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0
+            ]
+          ],
+          "reachable_fraction": "15/30",
+          "source0_distances": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "source0_max": 5,
+          "source0_sum": 15
+        },
+        "edges_base": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "n": 6,
+        "response": {
+          "source0_delta": 4,
+          "source0_sum_base": 15,
+          "source0_sum_shortcut": 11
+        },
+        "shortcut": [
+          0,
+          5
+        ],
+        "shortcut_metrics": {
+          "all_pairs_sum": 31,
+          "diameter": 4,
+          "matrix": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              1
+            ],
+            [
+              null,
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              null,
+              null,
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              null,
+              null,
+              null,
+              0,
+              1,
+              2
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              0,
+              1
+            ],
+            [
+              null,
+              null,
+              null,
+              null,
+              null,
+              0
+            ]
+          ],
+          "reachable_fraction": "15/30",
+          "source0_distances": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            1
+          ],
+          "source0_max": 4,
+          "source0_sum": 11
+        }
+      },
+      "ring6": {
+        "base": {
+          "all_pairs_sum": 90,
+          "diameter": 5,
+          "matrix": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              5,
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              4,
+              5,
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              3,
+              4,
+              5,
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              3,
+              4,
+              5,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              3,
+              4,
+              5,
+              0
+            ]
+          ],
+          "reachable_fraction": "30/30",
+          "source0_distances": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "source0_max": 5,
+          "source0_sum": 15
+        },
+        "edges_base": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "n": 6,
+        "response": {
+          "source0_delta": 6,
+          "source0_sum_base": 15,
+          "source0_sum_shortcut": 9
+        },
+        "shortcut": [
+          0,
+          3
+        ],
+        "shortcut_metrics": {
+          "all_pairs_sum": 78,
+          "diameter": 5,
+          "matrix": [
+            [
+              0,
+              1,
+              2,
+              1,
+              2,
+              3
+            ],
+            [
+              5,
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              4,
+              5,
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              3,
+              4,
+              5,
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              3,
+              4,
+              3,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              3,
+              2,
+              3,
+              0
+            ]
+          ],
+          "reachable_fraction": "30/30",
+          "source0_distances": [
+            0,
+            1,
+            2,
+            1,
+            2,
+            3
+          ],
+          "source0_max": 3,
+          "source0_sum": 9
+        }
+      },
+      "star6": {
+        "base": {
+          "all_pairs_sum": 50,
+          "diameter": 2,
+          "matrix": [
+            [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              0,
+              2,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              2,
+              0,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              2,
+              2,
+              0,
+              2
+            ],
+            [
+              1,
+              2,
+              2,
+              2,
+              2,
+              0
+            ]
+          ],
+          "reachable_fraction": "30/30",
+          "source0_distances": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "source0_max": 1,
+          "source0_sum": 5
+        },
+        "edges_base": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "n": 6,
+        "response": {
+          "hub_source_delta": 0,
+          "leaf1_source_base_sum": 9,
+          "leaf1_source_delta": 1,
+          "leaf1_source_short_sum": 8
+        },
+        "shortcut": [
+          1,
+          2
+        ],
+        "shortcut_metrics": {
+          "all_pairs_sum": 49,
+          "diameter": 2,
+          "matrix": [
+            [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              2,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              0,
+              2,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              2,
+              0,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              2,
+              2,
+              0,
+              2
+            ],
+            [
+              1,
+              2,
+              2,
+              2,
+              2,
+              0
+            ]
+          ],
+          "reachable_fraction": "30/30",
+          "source0_distances": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "source0_max": 1,
+          "source0_sum": 5
+        }
+      }
+    },
+    "family_summary": {
+      "complete6": {
+        "diameter_base": 1,
+        "diameter_shortcut": 1,
+        "response": {
+          "source0_delta": 0,
+          "source0_sum_base": 5,
+          "source0_sum_shortcut": 5
+        }
+      },
+      "grid2x3_bidir": {
+        "diameter_base": 3,
+        "diameter_shortcut": 3,
+        "response": {
+          "source0_delta": 2,
+          "source0_sum_base": 9,
+          "source0_sum_shortcut": 7
+        }
+      },
+      "path6": {
+        "diameter_base": 5,
+        "diameter_shortcut": 4,
+        "response": {
+          "source0_delta": 4,
+          "source0_sum_base": 15,
+          "source0_sum_shortcut": 11
+        }
+      },
+      "ring6": {
+        "diameter_base": 5,
+        "diameter_shortcut": 5,
+        "response": {
+          "source0_delta": 6,
+          "source0_sum_base": 15,
+          "source0_sum_shortcut": 9
+        }
+      },
+      "star6": {
+        "diameter_base": 2,
+        "diameter_shortcut": 2,
+        "response": {
+          "hub_source_delta": 0,
+          "leaf1_source_base_sum": 9,
+          "leaf1_source_delta": 1,
+          "leaf1_source_short_sum": 8
+        }
+      }
+    },
+    "interface_scaling": {
+      "flag_interface": "non-equivalent relation size 1 witness [] for all tested n",
+      "full_interface": "non-equivalent relation size 4 witness ['short_forward'] for all tested n",
+      "restricted_relation_formula": "3*n for all tested n=4..10",
+      "rows": [
+        {
+          "flag_equivalent": false,
+          "flag_relation_size": 1,
+          "flag_witness_word": [],
+          "full_equivalent": false,
+          "full_relation_size": 4,
+          "full_witness_word": [
+            "short_forward"
+          ],
+          "min_actions": {
+            "flag_reading": 0,
+            "full_actions": 1,
+            "restricted_signals_only": null
+          },
+          "n": 4,
+          "restricted_equivalent": true,
+          "restricted_formula_3n": true,
+          "restricted_relation_size": 12
+        },
+        {
+          "flag_equivalent": false,
+          "flag_relation_size": 1,
+          "flag_witness_word": [],
+          "full_equivalent": false,
+          "full_relation_size": 4,
+          "full_witness_word": [
+            "short_forward"
+          ],
+          "min_actions": {
+            "flag_reading": 0,
+            "full_actions": 1,
+            "restricted_signals_only": null
+          },
+          "n": 5,
+          "restricted_equivalent": true,
+          "restricted_formula_3n": true,
+          "restricted_relation_size": 15
+        },
+        {
+          "flag_equivalent": false,
+          "flag_relation_size": 1,
+          "flag_witness_word": [],
+          "full_equivalent": false,
+          "full_relation_size": 4,
+          "full_witness_word": [
+            "short_forward"
+          ],
+          "min_actions": {
+            "flag_reading": 0,
+            "full_actions": 1,
+            "restricted_signals_only": null
+          },
+          "n": 6,
+          "restricted_equivalent": true,
+          "restricted_formula_3n": true,
+          "restricted_relation_size": 18
+        },
+        {
+          "flag_equivalent": false,
+          "flag_relation_size": 1,
+          "flag_witness_word": [],
+          "full_equivalent": false,
+          "full_relation_size": 4,
+          "full_witness_word": [
+            "short_forward"
+          ],
+          "min_actions": {
+            "flag_reading": 0,
+            "full_actions": 1,
+            "restricted_signals_only": null
+          },
+          "n": 7,
+          "restricted_equivalent": true,
+          "restricted_formula_3n": true,
+          "restricted_relation_size": 21
+        },
+        {
+          "flag_equivalent": false,
+          "flag_relation_size": 1,
+          "flag_witness_word": [],
+          "full_equivalent": false,
+          "full_relation_size": 4,
+          "full_witness_word": [
+            "short_forward"
+          ],
+          "min_actions": {
+            "flag_reading": 0,
+            "full_actions": 1,
+            "restricted_signals_only": null
+          },
+          "n": 8,
+          "restricted_equivalent": true,
+          "restricted_formula_3n": true,
+          "restricted_relation_size": 24
+        },
+        {
+          "flag_equivalent": false,
+          "flag_relation_size": 1,
+          "flag_witness_word": [],
+          "full_equivalent": false,
+          "full_relation_size": 4,
+          "full_witness_word": [
+            "short_forward"
+          ],
+          "min_actions": {
+            "flag_reading": 0,
+            "full_actions": 1,
+            "restricted_signals_only": null
+          },
+          "n": 9,
+          "restricted_equivalent": true,
+          "restricted_formula_3n": true,
+          "restricted_relation_size": 27
+        },
+        {
+          "flag_equivalent": false,
+          "flag_relation_size": 1,
+          "flag_witness_word": [],
+          "full_equivalent": false,
+          "full_relation_size": 4,
+          "full_witness_word": [
+            "short_forward"
+          ],
+          "min_actions": {
+            "flag_reading": 0,
+            "full_actions": 1,
+            "restricted_signals_only": null
+          },
+          "n": 10,
+          "restricted_equivalent": true,
+          "restricted_formula_3n": true,
+          "restricted_relation_size": 30
+        }
+      ]
+    },
+    "scope": "Finite graph-operational distance computations corresponding to one-site propagation local-event fabrics; no physical geometry claim; universal shared-fabric laws remain open/scoped.",
+    "shared_fabric_lesson": "Five finite directed signal fabrics show heterogeneous shortcut response: ring/path/grid show graded source-distance reductions; star hub response 0 with leaf response 1; complete6 already diameter 1 gives 0; low-diameter saturation is not a universal shared law for all fabrics, and no universal fabric-response law is claimed beyond these exact finite controls. Restricted interface relation size follows 3n for n=4..10.",
+    "study": "multi_family_shared_fabric_response_and_interface_scaling"
+  },
+  "infinite_boundary": {
+    "consequences": {
+      "all_n_resource_bound_scope": "Stage-1 Lean resource lower bounds quantify over arbitrary finite site count n and arbitrary site value type Q (including unbounded Nat values), so they apply to unbounded local values for finite sites; unbounded/infinite site sets remain open/scoped.",
+      "finite_state_vs_unbounded": "Finite-state exact algorithms do not identify arbitrary unbounded bounds from bounded observation; extra finiteness/compactness or access assumptions are required.",
+      "no_global_clock": "Counter increments are events; depth B is an observation budget, not a primitive global time coordinate."
+    },
+    "counter_family": "W_m has one local site with value 0..m; event inc increments if <m else stays; observer reads at_bound=(value==m).",
+    "for_all_B_statement": "For every finite observation-depth bound B, W_{B+1} and W_{B+2} have identical at_bound traces for all words of length <=B; their minimal separating length is B+1 (witness inc repeated B+1 times). Therefore no uniform finite observation depth identifies arbitrary unbounded counter bound m.",
+    "pairs": [
+      {
+        "m": 2,
+        "m_plus_1": 3,
+        "minimal_separating_word_length": 2,
+        "observer_depth_bound_B": 1,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 3,
+        "m_plus_1": 4,
+        "minimal_separating_word_length": 3,
+        "observer_depth_bound_B": 2,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 4,
+        "m_plus_1": 5,
+        "minimal_separating_word_length": 4,
+        "observer_depth_bound_B": 3,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 5,
+        "m_plus_1": 6,
+        "minimal_separating_word_length": 5,
+        "observer_depth_bound_B": 4,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 6,
+        "m_plus_1": 7,
+        "minimal_separating_word_length": 6,
+        "observer_depth_bound_B": 5,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 7,
+        "m_plus_1": 8,
+        "minimal_separating_word_length": 7,
+        "observer_depth_bound_B": 6,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 8,
+        "m_plus_1": 9,
+        "minimal_separating_word_length": 8,
+        "observer_depth_bound_B": 7,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 9,
+        "m_plus_1": 10,
+        "minimal_separating_word_length": 9,
+        "observer_depth_bound_B": 8,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      }
+    ],
+    "scope": "Exact deterministic single-counter family; not a claim about all infinite-state systems.",
+    "study": "bounded_counter_observation_indistinguishability"
+  },
+  "schema": "necessary_fabric_stage3_v1",
+  "stochastic_local": {
+    "contrasts": {
+      "noisy_persistence": "noisy_decay survival probabilities decay (1/2,1/4,1/16) and eventual recovery probability 0 (failure absorbs).",
+      "pathwise_resource_bound": "Every branch in stochastic_growth writes one site; both roles must be written, so prob target within 1 event = 0, optimal 2-event word prob 1/4; this agrees with the one-site-write pathwise lower bound.",
+      "positive_vs_almost_sure": "risky_repair has positive eventual recovery 1/2 but not almost-sure; retry_repair has eventual recovery 1 (almost-sure) with finite-horizon probabilities 1/2,3/4,15/16."
+    },
+    "scope": "Finite rational stochastic local-event worlds (each branch is a Stage-1 one-site-write LocalEvent); exact eventual hitting probabilities solve finite rational linear systems; arbitrary adaptive stochastic controllers/infinite-state stochastic theory remain open.",
+    "stochastic_growth": {
+      "all_branches_one_site_write": true,
+      "description": "stochastic accumulation 3 roles: each probabilistic step writes at most one site",
+      "initial": [
+        1,
+        0,
+        0
+      ],
+      "pathwise_event_lower_bound": 2,
+      "prob_after_optimal_2_step_word": "1/4",
+      "prob_within_1_step": "0",
+      "word_probabilities": {
+        "len0": "0",
+        "step1_only": "0",
+        "step1_then_step2": "1/4",
+        "step1_twice": "0",
+        "step2_only": "0"
+      }
+    },
+    "study": "exact_finite_stochastic_local_event_semantics",
+    "worlds": {
+      "deterministic_repair": {
+        "action": "attempt",
+        "almost_sure_recovery": true,
+        "description": "deterministic repair control p=1",
+        "eventual_hitting_probability": "1",
+        "initial": [
+          0,
+          0
+        ],
+        "positive_probability_recovery": true,
+        "reachable_state_count": 2,
+        "step_probabilities": {
+          "1": "1",
+          "2": "1"
+        },
+        "target": "state predicate declared in study"
+      },
+      "noisy_decay": {
+        "action": "noise",
+        "active_survival_step_probabilities": {
+          "1": "1/2",
+          "2": "1/4",
+          "4": "1/16"
+        },
+        "almost_sure_failure": true,
+        "description": "noisy persistence: active marker survives each step with p=1/2, fails forever with p=1",
+        "eventual_active_persistence_probability": "0",
+        "eventual_failure_probability": "1",
+        "failure_step_probabilities": {
+          "1": "1/2",
+          "2": "3/4",
+          "4": "15/16"
+        },
+        "initial": [
+          1,
+          0
+        ],
+        "positive_probability_failure": true,
+        "reachable_state_count": 2,
+        "target": "state predicate declared in study"
+      },
+      "retry_repair": {
+        "action": "attempt",
+        "almost_sure_recovery": true,
+        "description": "retry repair: p=1/2 per attempt, almost-sure eventual repair",
+        "eventual_hitting_probability": "1",
+        "initial": [
+          0,
+          0
+        ],
+        "positive_probability_recovery": true,
+        "reachable_state_count": 2,
+        "step_probabilities": {
+          "1": "1/2",
+          "2": "3/4",
+          "4": "15/16"
+        },
+        "target": "state predicate declared in study"
+      },
+      "risky_repair": {
+        "action": "attempt",
+        "almost_sure_recovery": false,
+        "description": "risky repair: p=1/2 success, p=1/2 absorbing fatal failure",
+        "eventual_hitting_probability": "1/2",
+        "initial": [
+          0,
+          0
+        ],
+        "positive_probability_recovery": true,
+        "reachable_state_count": 3,
+        "step_probabilities": {
+          "1": "1/2",
+          "2": "1/2",
+          "4": "1/2"
+        },
+        "target": "state predicate declared in study"
+      }
+    }
+  }
+}

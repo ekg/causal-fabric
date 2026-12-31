@@ -1,0 +1,479 @@
+{
+  "checksums": {
+    "raw.json": "16776fa083d3e1e3590c709ba91cd46c751c1df7bfd40ae25c65beeeda120b5b"
+  },
+  "figures": {
+    "adaptive_policy.svg": {
+      "role": "img",
+      "title": "Stage-3 adaptive policy synthesis"
+    },
+    "infinite_fabric_boundary.svg": {
+      "role": "img",
+      "title": "Stage-3 infinite boundary and multi-family response"
+    },
+    "stochastic_probabilities.svg": {
+      "role": "img",
+      "title": "Stage-3 stochastic local-event probabilities"
+    }
+  },
+  "schema": "necessary_fabric_stage3_visual_metadata_v1",
+  "semantic_values": {
+    "adaptive_lesson": "Active probing with observation history succeeds where no common word or one-step sensor policy exists; pre-damage observation memory can recover a collapsed state if it distinguishes originals before damage; post-damage memory cannot recover distinctions erased by damage when observations coincide.",
+    "adaptive_policy_summary": {
+      "active_probe": {
+        "adaptive_post_full_history_possible": true,
+        "adaptive_post_sensor_history_possible": true,
+        "adaptive_pre_and_post_sensor_history_possible": true,
+        "common_word_possible": false,
+        "one_step_full_state_feedback_possible": true,
+        "one_step_sensor_policy_possible": false
+      },
+      "collapsing": {
+        "adaptive_post_coarse_history_possible": false,
+        "adaptive_post_full_history_possible": false,
+        "adaptive_pre_and_post_coarse_history_possible": false,
+        "adaptive_pre_and_post_full_history_possible": true,
+        "common_word_possible": false,
+        "one_step_coarse_observation_possible": false,
+        "one_step_full_observation_possible": false
+      },
+      "common_repair": {
+        "adaptive_post_coarse_history_possible": true,
+        "adaptive_post_full_history_possible": true,
+        "adaptive_pre_and_post_coarse_history_possible": true,
+        "adaptive_pre_and_post_full_history_possible": true,
+        "common_word_possible": true,
+        "one_step_coarse_observation_possible": true,
+        "one_step_full_observation_possible": true
+      },
+      "noncollapsing": {
+        "adaptive_post_coarse_history_possible": false,
+        "adaptive_post_full_history_possible": true,
+        "adaptive_pre_and_post_coarse_history_possible": false,
+        "adaptive_pre_and_post_full_history_possible": true,
+        "common_word_possible": false,
+        "one_step_coarse_observation_possible": false,
+        "one_step_full_observation_possible": true
+      }
+    },
+    "fabric_family_summary": {
+      "complete6": {
+        "diameter_base": 1,
+        "diameter_shortcut": 1,
+        "response": {
+          "source0_delta": 0,
+          "source0_sum_base": 5,
+          "source0_sum_shortcut": 5
+        }
+      },
+      "grid2x3_bidir": {
+        "diameter_base": 3,
+        "diameter_shortcut": 3,
+        "response": {
+          "source0_delta": 2,
+          "source0_sum_base": 9,
+          "source0_sum_shortcut": 7
+        }
+      },
+      "path6": {
+        "diameter_base": 5,
+        "diameter_shortcut": 4,
+        "response": {
+          "source0_delta": 4,
+          "source0_sum_base": 15,
+          "source0_sum_shortcut": 11
+        }
+      },
+      "ring6": {
+        "diameter_base": 5,
+        "diameter_shortcut": 5,
+        "response": {
+          "source0_delta": 6,
+          "source0_sum_base": 15,
+          "source0_sum_shortcut": 9
+        }
+      },
+      "star6": {
+        "diameter_base": 2,
+        "diameter_shortcut": 2,
+        "response": {
+          "hub_source_delta": 0,
+          "leaf1_source_base_sum": 9,
+          "leaf1_source_delta": 1,
+          "leaf1_source_short_sum": 8
+        }
+      }
+    },
+    "infinite_boundary_pairs": [
+      {
+        "m": 2,
+        "m_plus_1": 3,
+        "minimal_separating_word_length": 2,
+        "observer_depth_bound_B": 1,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 3,
+        "m_plus_1": 4,
+        "minimal_separating_word_length": 3,
+        "observer_depth_bound_B": 2,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 4,
+        "m_plus_1": 5,
+        "minimal_separating_word_length": 4,
+        "observer_depth_bound_B": 3,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 5,
+        "m_plus_1": 6,
+        "minimal_separating_word_length": 5,
+        "observer_depth_bound_B": 4,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 6,
+        "m_plus_1": 7,
+        "minimal_separating_word_length": 6,
+        "observer_depth_bound_B": 5,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 7,
+        "m_plus_1": 8,
+        "minimal_separating_word_length": 7,
+        "observer_depth_bound_B": 6,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 8,
+        "m_plus_1": 9,
+        "minimal_separating_word_length": 8,
+        "observer_depth_bound_B": 7,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 9,
+        "m_plus_1": 10,
+        "minimal_separating_word_length": 9,
+        "observer_depth_bound_B": 8,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      }
+    ],
+    "infinite_boundary_statement": "For every finite observation-depth bound B, W_{B+1} and W_{B+2} have identical at_bound traces for all words of length <=B; their minimal separating length is B+1 (witness inc repeated B+1 times). Therefore no uniform finite observation depth identifies arbitrary unbounded counter bound m.",
+    "interface_scaling": {
+      "flag_interface": "non-equivalent relation size 1 witness [] for all tested n",
+      "full_interface": "non-equivalent relation size 4 witness ['short_forward'] for all tested n",
+      "restricted_relation_formula": "3*n for all tested n=4..10",
+      "rows": [
+        {
+          "flag_equivalent": false,
+          "flag_relation_size": 1,
+          "flag_witness_word": [],
+          "full_equivalent": false,
+          "full_relation_size": 4,
+          "full_witness_word": [
+            "short_forward"
+          ],
+          "min_actions": {
+            "flag_reading": 0,
+            "full_actions": 1,
+            "restricted_signals_only": null
+          },
+          "n": 4,
+          "restricted_equivalent": true,
+          "restricted_formula_3n": true,
+          "restricted_relation_size": 12
+        },
+        {
+          "flag_equivalent": false,
+          "flag_relation_size": 1,
+          "flag_witness_word": [],
+          "full_equivalent": false,
+          "full_relation_size": 4,
+          "full_witness_word": [
+            "short_forward"
+          ],
+          "min_actions": {
+            "flag_reading": 0,
+            "full_actions": 1,
+            "restricted_signals_only": null
+          },
+          "n": 5,
+          "restricted_equivalent": true,
+          "restricted_formula_3n": true,
+          "restricted_relation_size": 15
+        },
+        {
+          "flag_equivalent": false,
+          "flag_relation_size": 1,
+          "flag_witness_word": [],
+          "full_equivalent": false,
+          "full_relation_size": 4,
+          "full_witness_word": [
+            "short_forward"
+          ],
+          "min_actions": {
+            "flag_reading": 0,
+            "full_actions": 1,
+            "restricted_signals_only": null
+          },
+          "n": 6,
+          "restricted_equivalent": true,
+          "restricted_formula_3n": true,
+          "restricted_relation_size": 18
+        },
+        {
+          "flag_equivalent": false,
+          "flag_relation_size": 1,
+          "flag_witness_word": [],
+          "full_equivalent": false,
+          "full_relation_size": 4,
+          "full_witness_word": [
+            "short_forward"
+          ],
+          "min_actions": {
+            "flag_reading": 0,
+            "full_actions": 1,
+            "restricted_signals_only": null
+          },
+          "n": 7,
+          "restricted_equivalent": true,
+          "restricted_formula_3n": true,
+          "restricted_relation_size": 21
+        },
+        {
+          "flag_equivalent": false,
+          "flag_relation_size": 1,
+          "flag_witness_word": [],
+          "full_equivalent": false,
+          "full_relation_size": 4,
+          "full_witness_word": [
+            "short_forward"
+          ],
+          "min_actions": {
+            "flag_reading": 0,
+            "full_actions": 1,
+            "restricted_signals_only": null
+          },
+          "n": 8,
+          "restricted_equivalent": true,
+          "restricted_formula_3n": true,
+          "restricted_relation_size": 24
+        },
+        {
+          "flag_equivalent": false,
+          "flag_relation_size": 1,
+          "flag_witness_word": [],
+          "full_equivalent": false,
+          "full_relation_size": 4,
+          "full_witness_word": [
+            "short_forward"
+          ],
+          "min_actions": {
+            "flag_reading": 0,
+            "full_actions": 1,
+            "restricted_signals_only": null
+          },
+          "n": 9,
+          "restricted_equivalent": true,
+          "restricted_formula_3n": true,
+          "restricted_relation_size": 27
+        },
+        {
+          "flag_equivalent": false,
+          "flag_relation_size": 1,
+          "flag_witness_word": [],
+          "full_equivalent": false,
+          "full_relation_size": 4,
+          "full_witness_word": [
+            "short_forward"
+          ],
+          "min_actions": {
+            "flag_reading": 0,
+            "full_actions": 1,
+            "restricted_signals_only": null
+          },
+          "n": 10,
+          "restricted_equivalent": true,
+          "restricted_formula_3n": true,
+          "restricted_relation_size": 30
+        }
+      ]
+    },
+    "lean_theorems": [
+      "history_policy_collapsed_prefix_cannot_restore_distinguishable"
+    ],
+    "stochastic_growth": {
+      "all_branches_one_site_write": true,
+      "description": "stochastic accumulation 3 roles: each probabilistic step writes at most one site",
+      "initial": [
+        1,
+        0,
+        0
+      ],
+      "pathwise_event_lower_bound": 2,
+      "prob_after_optimal_2_step_word": "1/4",
+      "prob_within_1_step": "0",
+      "word_probabilities": {
+        "len0": "0",
+        "step1_only": "0",
+        "step1_then_step2": "1/4",
+        "step1_twice": "0",
+        "step2_only": "0"
+      }
+    },
+    "stochastic_worlds": {
+      "deterministic_repair": {
+        "action": "attempt",
+        "almost_sure_recovery": true,
+        "description": "deterministic repair control p=1",
+        "eventual_hitting_probability": "1",
+        "initial": [
+          0,
+          0
+        ],
+        "positive_probability_recovery": true,
+        "reachable_state_count": 2,
+        "step_probabilities": {
+          "1": "1",
+          "2": "1"
+        },
+        "target": "state predicate declared in study"
+      },
+      "noisy_decay": {
+        "action": "noise",
+        "active_survival_step_probabilities": {
+          "1": "1/2",
+          "2": "1/4",
+          "4": "1/16"
+        },
+        "almost_sure_failure": true,
+        "description": "noisy persistence: active marker survives each step with p=1/2, fails forever with p=1",
+        "eventual_active_persistence_probability": "0",
+        "eventual_failure_probability": "1",
+        "failure_step_probabilities": {
+          "1": "1/2",
+          "2": "3/4",
+          "4": "15/16"
+        },
+        "initial": [
+          1,
+          0
+        ],
+        "positive_probability_failure": true,
+        "reachable_state_count": 2,
+        "target": "state predicate declared in study"
+      },
+      "retry_repair": {
+        "action": "attempt",
+        "almost_sure_recovery": true,
+        "description": "retry repair: p=1/2 per attempt, almost-sure eventual repair",
+        "eventual_hitting_probability": "1",
+        "initial": [
+          0,
+          0
+        ],
+        "positive_probability_recovery": true,
+        "reachable_state_count": 2,
+        "step_probabilities": {
+          "1": "1/2",
+          "2": "3/4",
+          "4": "15/16"
+        },
+        "target": "state predicate declared in study"
+      },
+      "risky_repair": {
+        "action": "attempt",
+        "almost_sure_recovery": false,
+        "description": "risky repair: p=1/2 success, p=1/2 absorbing fatal failure",
+        "eventual_hitting_probability": "1/2",
+        "initial": [
+          0,
+          0
+        ],
+        "positive_probability_recovery": true,
+        "reachable_state_count": 3,
+        "step_probabilities": {
+          "1": "1/2",
+          "2": "1/2",
+          "4": "1/2"
+        },
+        "target": "state predicate declared in study"
+      }
+    }
+  },
+  "semantic_values_sha256": "960eef578b646003695ba446f73cb793acf235259dde439bfeece9a2f1dfc1c2",
+  "stage": "necessary_fabric_stage3",
+  "svg_count": 3
+}

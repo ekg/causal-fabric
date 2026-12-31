@@ -251,3 +251,71 @@ Stage-2 gates: verifier PASS (30 tamper probes/6 categories); checker PASS root
 and `/tmp`; pytest 4; Lean Stage-2 rc0 no axioms; 3 accessible SVGs matching
 raw; Stage-1 checker PASS with only living-doc hash refresh; Stage-1 frozen
 files and prior artifacts preserved.
+
+---
+
+# Stage 3 Addendum — Adaptive History, Stochastic Boundaries, and Multi-Family Response
+
+Stage-3 workspaces: `experiments/necessary_fabric/stage1/stage2/stage3/`,
+`notes/necessary_fabric/stage1/stage2/stage3/`; Stage-1/Stage-2 frozen files
+preserved. All six carried tensions/open questions are disposed in
+`dispositions.md`.
+
+## Adaptive policy synthesis
+
+Exact finite belief-state AND-OR reachability yields:
+- common_repair control: common word and all adaptive observation-history
+  policies possible;
+- noncollapsing pair: common word false; adaptive post full/site observation
+  possible, coarse observation false;
+- collapsing pair: all post-damage deterministic policies false, but
+  pre+post full observation history policy possible (pre-damage observation
+  memory), pre+post coarse false;
+- active_probe world (role sites 0,1; sensor site2 copies site0 on `probe`):
+  common word false, one-step sensor policy false, state-feedback true,
+  adaptive post-damage sensor-history policy true; adaptive full history true,
+  pre+post sensor history true.
+
+Lean `NecessaryFabricStage3.lean` proves
+`history_policy_collapsed_prefix_cannot_restore_distinguishable` (no axioms):
+if two distinguishable states share the same pre-damage observation and same
+damaged state, no deterministic policy using that observation history can
+restore both. Observation history is itself an access resource.
+
+## Stochastic local-event boundary study
+
+Every stochastic branch is a Stage-1 one-site-write local event; exact rational
+probabilities:
+- deterministic repair: step1/2=1, eventual1, almost-sure;
+- retry repair: step 1/2, 3/4, 15/16; eventual1 almost-sure;
+- risky repair: step 1/2,2=1/2,4=1/2; eventual1/2 positive but not almost-sure
+  (absorbing failure);
+- noisy decay: failure steps 1/2,3/4,15/16; active survival 1/2,1/4,1/16;
+  eventual failure1, eventual active persistence0;
+- stochastic growth: prob target within1=0, optimal two-step word prob1/4,
+  pathwise event lower bound2.
+
+## Infinite/bounded observation and multi-family response
+
+Bounded counter W_m: for every B=1..8, W_{B+1} and W_{B+2} have identical
+`at_bound` traces for all words length <=B and minimal separating length B+1
+(witness `inc` repeated B+1); hence no uniform finite observation depth
+identifies arbitrary unbounded bound without extra assumptions. Stage-1 all-n
+resource lower bounds apply to unbounded local values with finite site count;
+infinite-site theory remains open.
+
+Multi-family n=6 fabric responses: ring6 source delta6 (15->9), path6 delta4
+(15->11), grid2x3 bidir delta2 (9->7), star6 hub delta0/leaf delta1 (9->8),
+complete6 delta0 (5->5). Restricted ring interface relation size is exactly 3n
+for n=4..10 (12..30), full interface relation4 witness `["short_forward"]`,
+flag reading relation1 witness `[]`, min actions None/1/0. These show
+heterogeneous finite responses and identify low-diameter saturation as a
+boundary pattern, not a universal shared law; all physical/quantum/gravity
+claims remain unclaimed.
+
+## Verification
+
+Stage-3 verifier PASS 32 tamper probes/6 categories; `check_stage3.py --json`
+PASS root and `/tmp`; pytest 5 passed; Stage-3 Lean rc0/no axioms; 3 accessible
+SVGs matching raw; Stage-1 and Stage-2 checkers PASS; Stage-1/2 frozen files
+preserved.

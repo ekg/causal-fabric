@@ -178,3 +178,33 @@ Stage 2 nests under `experiments/necessary_fabric/stage1/stage2/` and
 - **Dispositions:** `notes/necessary_fabric/stage1/stage2/dispositions.md`
   explicitly disposes every carried-forward tension and open question. No
   physical/quantum/gravity claim.
+
+## Stage-3 addendum — adaptive policies, stochastic local events, bounded observation, multi-family response
+
+Stage 3 nests under `experiments/necessary_fabric/stage1/stage2/stage3/` and
+`notes/necessary_fabric/stage1/stage2/stage3/`, preserving Stage-1/Stage-2
+frozen files (Stage-1 manifest living-doc hashes refreshed only).
+
+- **Adaptive observation-history synthesis:** exact belief-state AND-OR
+  reachability; active_probe world admits adaptive sensor-history policy where
+  common-word and one-step sensor policies fail; collapsing pair recoverable
+  with pre-damage observation memory but not post-damage deterministic policy;
+  Lean `history_policy_collapsed_prefix_cannot_restore_distinguishable`
+  (no axioms).
+- **Stochastic local events:** exact rational probabilities distinguish
+  positive recovery (risky 1/2), almost-sure recovery (retry eventual1,
+  steps 1/2,3/4,15/16), failure absorption (noisy survival 1/2,1/4,1/16,
+  eventual failure1), and pathwise accumulation lower bound (growth within1=0,
+  optimal 2-step prob1/4, bound2).
+- **Bounded counter boundary:** for every B=1..8, W_{B+1} and W_{B+2} have
+  identical at_bound traces up to length B and minimal distinguishing length
+  B+1; no uniform finite observation depth identifies arbitrary unbounded bound
+  without extra assumptions.
+- **Multi-family response/interface scaling:** n=6 responses ring delta6,
+  path delta4, grid2x3 delta2, star hub0/leaf1 delta1, complete delta0;
+  restricted ring interface relation size =3n for n=4..10 (12..30), full
+  relation4 witness `["short_forward"]`, flag relation1 witness `[]`, min
+  actions None/1/0.
+- **Dispositions:** every carried Stage-2 tension/open question addressed or
+  explicitly scoped/open in `notes/necessary_fabric/stage1/stage2/stage3/dispositions.md`;
+  no physical/quantum/gravity claim.

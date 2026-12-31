@@ -1,0 +1,263 @@
+{
+  "data_files": {
+    "raw.json": "16776fa083d3e1e3590c709ba91cd46c751c1df7bfd40ae25c65beeeda120b5b"
+  },
+  "schema": "necessary_fabric_stage3_results_v1",
+  "summary": {
+    "adaptive_lesson": "Active probing with observation history succeeds where no common word or one-step sensor policy exists; pre-damage observation memory can recover a collapsed state if it distinguishes originals before damage; post-damage memory cannot recover distinctions erased by damage when observations coincide.",
+    "adaptive_policy_summary": {
+      "active_probe": {
+        "adaptive_post_full_history_possible": true,
+        "adaptive_post_sensor_history_possible": true,
+        "adaptive_pre_and_post_sensor_history_possible": true,
+        "common_word_possible": false,
+        "one_step_full_state_feedback_possible": true,
+        "one_step_sensor_policy_possible": false
+      },
+      "collapsing": {
+        "adaptive_post_coarse_history_possible": false,
+        "adaptive_post_full_history_possible": false,
+        "adaptive_pre_and_post_coarse_history_possible": false,
+        "adaptive_pre_and_post_full_history_possible": true,
+        "common_word_possible": false,
+        "one_step_coarse_observation_possible": false,
+        "one_step_full_observation_possible": false
+      },
+      "common_repair": {
+        "adaptive_post_coarse_history_possible": true,
+        "adaptive_post_full_history_possible": true,
+        "adaptive_pre_and_post_coarse_history_possible": true,
+        "adaptive_pre_and_post_full_history_possible": true,
+        "common_word_possible": true,
+        "one_step_coarse_observation_possible": true,
+        "one_step_full_observation_possible": true
+      },
+      "noncollapsing": {
+        "adaptive_post_coarse_history_possible": false,
+        "adaptive_post_full_history_possible": true,
+        "adaptive_pre_and_post_coarse_history_possible": false,
+        "adaptive_pre_and_post_full_history_possible": true,
+        "common_word_possible": false,
+        "one_step_coarse_observation_possible": false,
+        "one_step_full_observation_possible": true
+      }
+    },
+    "bounded_counter_pairs": [
+      {
+        "m": 2,
+        "m_plus_1": 3,
+        "minimal_separating_word_length": 2,
+        "observer_depth_bound_B": 1,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 3,
+        "m_plus_1": 4,
+        "minimal_separating_word_length": 3,
+        "observer_depth_bound_B": 2,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 4,
+        "m_plus_1": 5,
+        "minimal_separating_word_length": 4,
+        "observer_depth_bound_B": 3,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 5,
+        "m_plus_1": 6,
+        "minimal_separating_word_length": 5,
+        "observer_depth_bound_B": 4,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 6,
+        "m_plus_1": 7,
+        "minimal_separating_word_length": 6,
+        "observer_depth_bound_B": 5,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 7,
+        "m_plus_1": 8,
+        "minimal_separating_word_length": 7,
+        "observer_depth_bound_B": 6,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 8,
+        "m_plus_1": 9,
+        "minimal_separating_word_length": 8,
+        "observer_depth_bound_B": 7,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      },
+      {
+        "m": 9,
+        "m_plus_1": 10,
+        "minimal_separating_word_length": 9,
+        "observer_depth_bound_B": 8,
+        "separating_word_length_gt_B": true,
+        "traces_equal_up_to_B": true,
+        "witness_word": [
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc",
+          "inc"
+        ]
+      }
+    ],
+    "bounded_counter_statement": "For every finite observation-depth bound B, W_{B+1} and W_{B+2} have identical at_bound traces for all words of length <=B; their minimal separating length is B+1 (witness inc repeated B+1 times). Therefore no uniform finite observation depth identifies arbitrary unbounded counter bound m.",
+    "fabric_family_summary": {
+      "complete6": {
+        "diameter_base": 1,
+        "diameter_shortcut": 1,
+        "response": {
+          "source0_delta": 0,
+          "source0_sum_base": 5,
+          "source0_sum_shortcut": 5
+        }
+      },
+      "grid2x3_bidir": {
+        "diameter_base": 3,
+        "diameter_shortcut": 3,
+        "response": {
+          "source0_delta": 2,
+          "source0_sum_base": 9,
+          "source0_sum_shortcut": 7
+        }
+      },
+      "path6": {
+        "diameter_base": 5,
+        "diameter_shortcut": 4,
+        "response": {
+          "source0_delta": 4,
+          "source0_sum_base": 15,
+          "source0_sum_shortcut": 11
+        }
+      },
+      "ring6": {
+        "diameter_base": 5,
+        "diameter_shortcut": 5,
+        "response": {
+          "source0_delta": 6,
+          "source0_sum_base": 15,
+          "source0_sum_shortcut": 9
+        }
+      },
+      "star6": {
+        "diameter_base": 2,
+        "diameter_shortcut": 2,
+        "response": {
+          "hub_source_delta": 0,
+          "leaf1_source_base_sum": 9,
+          "leaf1_source_delta": 1,
+          "leaf1_source_short_sum": 8
+        }
+      }
+    },
+    "interface_scaling_summary": {
+      "all_rows_restricted_3n": true,
+      "flag_relation_sizes": [
+        1
+      ],
+      "full_interface_sizes": [
+        4
+      ],
+      "full_witnesses": [
+        "['short_forward']"
+      ],
+      "restricted_formula": "3*n for all tested n=4..10"
+    },
+    "lean_theorems": [
+      "history_policy_collapsed_prefix_cannot_restore_distinguishable"
+    ],
+    "scope": "Finite exact Stage-3 policy/stochastic/bounded-boundary/fabric computations; no physical/quantum/gravity claim; general infinite-state/stochastic/adaptive/shared-fabric laws remain open/scoped.",
+    "stage": "necessary_fabric_stage3",
+    "stochastic_contrasts": {
+      "noisy_persistence": "noisy_decay survival probabilities decay (1/2,1/4,1/16) and eventual recovery probability 0 (failure absorbs).",
+      "pathwise_resource_bound": "Every branch in stochastic_growth writes one site; both roles must be written, so prob target within 1 event = 0, optimal 2-event word prob 1/4; this agrees with the one-site-write pathwise lower bound.",
+      "positive_vs_almost_sure": "risky_repair has positive eventual recovery 1/2 but not almost-sure; retry_repair has eventual recovery 1 (almost-sure) with finite-horizon probabilities 1/2,3/4,15/16."
+    },
+    "stochastic_growth": {
+      "all_branches_one_site_write": true,
+      "description": "stochastic accumulation 3 roles: each probabilistic step writes at most one site",
+      "initial": [
+        1,
+        0,
+        0
+      ],
+      "pathwise_event_lower_bound": 2,
+      "prob_after_optimal_2_step_word": "1/4",
+      "prob_within_1_step": "0",
+      "word_probabilities": {
+        "len0": "0",
+        "step1_only": "0",
+        "step1_then_step2": "1/4",
+        "step1_twice": "0",
+        "step2_only": "0"
+      }
+    }
+  }
+}

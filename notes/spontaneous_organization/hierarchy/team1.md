@@ -100,15 +100,17 @@ endpoint properties are invariant under trace equivalence; only causal traces,
 not the number of linearisations, should be counted as distinct physical
 histories. (Proof: disjoint write footprints; neither reads the other's writes.)
 
-For an infinite trace, fairness can differ between linearisations unless it is
-defined on the causal occurrence order. This note defines run-level fairness
-first and records a separate every-linearisation trace convention below; a
-trace is `F`-fair in the every-linearisation convention iff every infinite
-linearisation is `F`-fair. For strictly non-interleaving fairness theory see
-Kwiatkowska (1989), where fairness is shown to depend on causal independence
-and process/event granularity; state-transition fairness is not trace-invariant
-because recurrence of intermediate states depends on the linearisation (T7 in
-`programs/B_scheduling_team2.md`).
+This note defines run-level fairness first and records a separate
+every-linearisation trace convention below; a trace is `F`-fair in the
+every-linearisation convention iff every infinite linearisation is `F`-fair.
+For strictly non-interleaving fairness theory see Kwiatkowska (1989), where
+fairness is shown to depend on causal independence and process/event
+granularity. State-transition (Gouda) fairness is defined on infinite runs, so
+the every-linearisation convention is a genuinely separate definition; the
+finite T7 words in `programs/B_scheduling_team2.md` show that linearisations of
+a finite trace can visit different intermediate states and prefixes, but they do
+not establish that infinite linearisations can differ in Gouda fairness (both
+periodic repetitions are Gouda-unfair; see §2 L4 and item 15 in §6.2).
 
 ### 1.3 Fairness without a global clock
 
@@ -234,22 +236,26 @@ fairness), and an explicit history convention, define:
 Nonvacuity is essential in both: if no fair history exists, universal
 quantification is vacuous. For fixed `γ` and either convention, `SF_γ ⊆ WF_γ`
 gives `FR_WF ⇒ FR_SF`; the converse fails even in finite systems (W11). The
-`tr` convention is stronger on the fairness side than run-level and is not
-equivalent to it; fairness of a run need not be preserved by linearisation
-swaps (Kwiatkowska 1989; T7 in B Team 2). In particular, state-transition
-(`GF`) fairness is defined on runs and is **not trace-invariant**: a trace can
-have one Gouda-fair and one non-Gouda-fair linearisation (T7: in the two
-independent-toggle world from `(0,0)`, the finite trace `[aabb]=[abab]` has
-`abab` visiting `(1,1)` while `aabb` visits `(1,0),(0,0),(0,1)` and never
-`(1,1)`, so recurrence of `(1,1)` and its outgoing transitions is
-linearisation-dependent), and the every-linearisation convention is a
-separate, generally stronger restriction.
-The finite collapse F1–F4 below is therefore stated for **run-level `GF`**; we
-do not transfer it to every-linearisation `GF` traces, and for event/site `SF`
-finite-state full support gives only the implication
-`FR^{run}_{SF}(m) ⇒ T(m)` (T8/W12). Thus L4 is a family, not one property;
-canonical members are `FR^{run}_{GF}`, `FR^{run}_{SF,γ}`, `FR^{run}_{WF,γ}` and
-their explicitly labelled trace-level counterparts.
+`tr` convention is a separate definition, not a theorem of equivalence with
+run-level fairness. T7 in B Team 2 supplies the trace-equivalent finite words
+`aabb ≡ abab` in the two-independent-toggle world from `(0,0)`: `aabb` visits
+`(1,0),(0,0),(0,1)` and `abab` visits `(1,0),(1,1),(0,1)`, so they traverse
+different intermediate states and prefix traces. This is a finite prefix
+difference only, **not** an infinite-run fairness difference: the periodic
+repetitions `(aabb)^ω` and `(abab)^ω` are both Gouda-unfair (the first recurs
+at `(1,0)` and `(0,1)` while never taking their transitions to `(1,1)`; the
+second recurs at all four states while taking only four of the eight enabled
+transitions, e.g. never taking `b` from `(0,0)`). Whether one infinite trace
+can have two infinite linearisations that differ in Gouda transition fairness
+remains open here; no genuine infinite-run counterexample is constructed in
+this note. State-transition (`GF`) fairness is defined on infinite runs, and
+the every-linearisation convention is a distinct restriction; the finite
+collapse F1–F4 below is therefore stated for **run-level `GF`**, and we do not
+transfer it to every-linearisation `GF` traces. For event/site `SF`,
+finite-state full support gives only the implication `FR^{run}_{SF}(m) ⇒ T(m)`
+(T8/W12). Thus L4 is a family, not one property; canonical members are
+`FR^{run}_{GF}`, `FR^{run}_{SF,γ}`, `FR^{run}_{WF,γ}` and their explicitly
+labelled trace-level counterparts.
 
 ### L5 — Self-maintaining
 
@@ -367,7 +373,7 @@ strong fairness and `FR_SF`/`FR_WF` are event/site/process granularities.
 | T → FR_GF | yes in finite full-support finite branching | finite end-component theorem (F1); infinite: fails (W2) | W2 |
 | T → FR_SF | no in general | event/site SF is weaker than Gouda transition fairness: T can hold while an event-SF avoiding run exists (W12/T8); `T ⇒ FR_GF` only in finite full support | W12; W2 |
 | T → FR_WF | no | finite failure already; need exclusion of WF-fair intermittent avoiders | W11 |
-| FR_SF → T | yes if `μ` is a.s. fair | for event/site `SF` automatic under finite branching stationary full support; for `GF`, yes if μ is a.s. GF-fair; otherwise fail when μ puts positive probability on unfair paths (W9 is event/site; its `inc^ω` is GF-fair, so W9 does not separate GF) | W9 |
+| FR_SF → T | yes if `μ` is a.s. fair | need `μ` a.s. event/site-`SF`-fair; finite-state state-based (time-homogeneous) full support suffices (uniform positive minimum selection), and more generally a uniform lower bound `μ_x(a) ≥ ε > 0` over reachable enabled `(x,a)` suffices (conditional Borel–Cantelli); finite branching plus state-based full support alone is **not** sufficient (W9: `P(never h)=∏(1-2^{-(n+2)})≈0.577576>0`, selection probabilities along `inc^ω` sum to `1/2`); for `GF`, yes if `μ` is a.s. GF-fair (state-based full support suffices on countable reachable graphs); otherwise fail when `μ` puts positive probability on unfair paths (W9 is event/site; its `inc^ω` is GF-fair, so W9 does not separate GF) | W9, F4 |
 | FR_WF → FR_SF | yes | `SF_γ ⊆ WF_γ` (run-level or trace-level) | — |
 | FR_SF → FR_WF | no | need every WF-fair history constrained | W11 |
 | FR_WF → FR_GF | yes in finite state | finite `GF`-fair runs are event/site SF and hence WF-fair; so `FR_WF ⇒ FR_SF ⇒ FR_GF`; strict at both steps (W11; W12/T8) | W11, W12 |
@@ -456,20 +462,43 @@ kept separate:
 - `T ⇏ FR^{run}_{SF_γ}` and `T ⇏ FR^{run}_{GF}`: W2 has `T(hit/persist)=1`
   under uniform μ, yet the run `inc^ω` avoids `O`; it has no recurring state, so
   it is even GF-fair as well as event/site WF/SF.
-- `FR^{run}_{SF_γ} ⇏ T` when `μ` is not a.s. fair: W9 (positive product
-  `∏(1-2^{-(n+2)})>0`) has event/site `FR_WF/SF` true and `T` false. But W9's
+- `FR^{run}_{SF_γ} ⇏ T` when `μ` is not a.s. fair: W9
+  (`P(never h)=∏_{n≥0}(1-2^{-(n+2)})≈0.577576>0`, since
+  `∑_n 2^{-(n+2)}=1/2`) has event/site `FR_WF/SF` true and `T` false. But W9's
   `inc^ω` has no recurring state and is therefore GF-fair; W9 does **not**
   show `FR^{run}_{GF} ⇏ T`. For the GF boundary use the two-state non-full-support
   kernel: states `0,O`, events `h:0→O`, `r:0→0`, `μ_0(r)=1`, `μ_0(h)=0`, `O`
   absorbing stutter. Every GF-fair run from `0` must take `h` (state `0` recurs
   and `(0,h,O)` is enabled at `0`), so `FR^{run}_{GF}(hit)` is true, while
-  `P_μ(hit O)=0`. With state-based full support on finite recurrent classes,
-  the exit transition has positive probability on every visit and occurs a.s.;
-  a non-full-support or history-dependent kernel is needed for this separation.
-- If `μ` is a.s. F-fair (e.g. event/site `SF` under finite branching stationary
-  full support, or GF under finite-state full support), then `FR^{run}_F ⇒ T`.
-  The hypothesis is not redundant (W9 for event/site; the two-state kernel above
-  for GF).
+  `P_μ(hit O)=0`. With state-based full support on a countable reachable
+  graph, every enabled transition from a recurring state has a fixed positive
+  probability on each visit and occurs a.s.; a non-full-support or
+  history-dependent kernel is needed for this separation.
+- **No automatic a.s. fairness from finite branching + full support.** W9 is
+  finite branching (two enabled events at each `(n,0)` state) and has a
+  state-based (time-homogeneous in the full state `(C,G)`) full-support kernel,
+  yet it is **not** a.s. event/site-`SF`-fair: `h` is continuously enabled
+  along `inc^ω` but `P(never h)≈0.577576>0`. The conditional selection
+  probabilities for `h` along that run sum to `∑_n 2^{-(n+2)}=1/2<∞`, so
+  divergence fails and the product of failure probabilities is positive. Thus
+  the claim that finite branching plus state-based full support automatically
+  gives a.s. event/site fairness is false. Additional sufficient conditions: a
+  finite state space with state-based full support (finitely many enabled
+  `(state,event)` pairs yield a uniform positive minimum selection probability);
+  more generally a uniform lower bound `μ_x(a) ≥ ε > 0` over all reachable
+  enabled pairs `(x,a)` (for a countable reachable graph) yields a.s. event/site
+  `SF` and `GF` by conditional Borel–Cantelli. A more general sufficient
+  condition for a given event is divergence of the sum of its conditional
+  selection probabilities at its enabling occurrences, which W9 violates. For
+  `GF`, state-based full support itself suffices on countable reachable graphs
+  because each recurring `(state,transition)` pair has a fixed positive
+  probability per visit.
+- If `μ` is a.s. F-fair (finite-state state-based full support suffices for
+  event/site `SF` and `GF`; for event/site `SF` on infinite state a uniform lower
+  bound or the divergence condition above is needed, while state-based full
+  support suffices for `GF` on countable reachable graphs), then
+  `FR^{run}_F ⇒ T`. The hypothesis is not redundant (W9 for event/site; the
+  two-state kernel above for GF).
 
 Thus **the finite-state hierarchy is not the general hierarchy**: in finite
 full-support systems `T` and run-level `FR_GF` coincide, event/site `FR_SF` is
@@ -577,19 +606,25 @@ in finite systems for base existential repair.
 ### W9 — `summable_offer` (infinite; FR true, a.s. typical false)
 
 Sites `C:ℕ`, `G:{0,1}`, `x_0=(0,0)`; events `inc`: `C:=C+1` always;
-`h`: enabled iff `G=0`, writes `G:=1`. `O={G=1}`. Let the endogenous kernel at
-counter value `C=n` choose `h` with probability `2^{-(n+2)}` and `inc` with the
-remaining probability. Every WF/SF-fair history must take `h` at some finite
-time (if not, `h` is cofinitely enabled and chosen finitely often, violating
-WF), so `FR_WF` and `FR_SF` true. But
-`P_μ(never h)=∏_{n≥0}(1-2^{-(n+2)}) > 0` (since `∑ 2^{-(n+2)}=1/2`), so
-`T` false (while `T+` true). This counter-indexed kernel is an explicitly
-declared non-autonomous law (flagged, not a canonical homogeneous stochastic
-rule); it separates fair robustness from μ-almost-sure typicality and shows the
-extra hypothesis “μ is a.s. fair” in `FR⇒T` is not redundant. Because `inc^ω`
-visits no state twice, it is also Gouda transition-fair; thus W9 separates
-event/site WF/SF from `T` but does **not** separate `FR^{run}_{GF}` from `T`
-(see F4 and the two-state GF witness).
+`h`: enabled iff `G=0`, writes `G:=1`. `O={G=1}`. Let the state-dependent
+kernel at full state `(C=n,G=0)` choose `h` with probability `2^{-(n+2)}` and
+`inc` with the remaining probability (at `G=1`, only `inc` is enabled, with
+probability `1`). This is a time-homogeneous kernel on states `(C,G)`, finite
+branching and full support at every state, but infinite-state. Every WF/SF-fair
+history must take `h` at some finite time (if not, `h` is continuously enabled
+and chosen finitely often, violating WF), so `FR_WF` and `FR_SF` (event and
+site) true. But `P_μ(never h)=∏_{n≥0}(1-2^{-(n+2)})≈0.577576190173>0`
+(exact numerical value; since `∑ 2^{-(n+2)}=1/2` the product converges to a
+positive constant), so `T` false (while `T+` true). In particular, W9 refutes
+the claim that finite branching plus state-based full support automatically
+makes `μ` a.s. event/site-fair: the sum of selection probabilities for the
+continuously enabled event `h` along `inc^ω` is `1/2<∞`. This state-dependent
+(counter-indexed) kernel is flagged as a hand-declared law, not a canonical
+uniform rule; it separates fair robustness from μ-almost-sure typicality and
+shows the extra hypothesis “μ is a.s. fair” in `FR⇒T` is not redundant. Because
+`inc^ω` visits no state twice, it is also Gouda transition-fair; thus W9
+separates event/site WF/SF from `T` but does **not** separate
+`FR^{run}_{GF}` from `T` (see F4 and the two-state GF witness).
 
 ### W10 — `repairable_two_stage` (finite; L5 ∧ L6, not L7)
 
@@ -777,11 +812,14 @@ targets. No `sorry`/`admit`/`native_decide`/`unsafe`/custom axioms.
     linearisation counts) is the invariant probability object.
 14. **`selfMaint_modes`**: `SM_F → SM_∃` and `SM_μ → SM_∃`; W8 shows the
     converses fail.
-15. **`gouda_not_trace_invariant`**: W12/T8 shows event/site strong fairness
-    does not imply Gouda transition fairness; T7 (B Team 2) shows a finite
-    trace with one Gouda-fair and one non-Gouda-fair linearisation. No
-    transfer of F1/F2 to the every-linearisation `FR^{tr}_{GF}` convention is
-    claimed.
+15. **`gouda_vs_event_sf_and_open_trace_transfer`**: W12/T8 shows event/site
+    strong fairness does not imply Gouda transition fairness. T7 (B Team 2)
+    supplies trace-equivalent finite words `aabb` and `abab` with different
+    intermediate states, but they do **not** witness a Gouda fairness
+    difference: their periodic repetitions `(aabb)^ω` and `(abab)^ω` are both
+    Gouda-unfair. Whether one infinite trace admits linearisations with
+    different Gouda fairness remains open; no transfer of F1/F2 to the
+    every-linearisation `FR^{tr}_{GF}` convention is claimed.
 
 ### 6.3 Counterexample list (formalisation targets)
 
@@ -791,8 +829,8 @@ Finite, kernel-decidable (no `native_decide`; explicit case proofs):
 `W10 repairable_two_stage`, `W11 intermittent_offer`, `W12 label_vs_transition`
 (T8). Infinite/measure counterexamples: `W2 sudden_chance` (fair vs a.s.
 typical), `W6 one_way_unbounded` (L7 vs repair/fairness/typicality; stagewise
-finite truncations are decidable), `W9 summable_offer` (a.s.-unfair kernel;
-requires probability layer; event/site only, not GF), plus the two-state
+finite truncations are decidable), `W9 summable_offer` (not a.s.
+event/site-fair; requires probability layer; event/site only, not GF), plus the two-state
 non-full-support GF kernel in F4.
 
 ## 7. Prior art and evidence record
@@ -894,6 +932,8 @@ declared kernels.
   trace-reweighted and local-stochastic alternatives.
 - Fairness trace convention remains open: F1–F4 are proved for run-level Gouda
   transition fairness; every-linearisation trace fairness and transition
-  fairness on the trace quotient are not claimed (T7/T8, W12), and event/site
-  SF is strictly weaker than GF.
+  fairness on the trace quotient are not claimed (T8/W12; T7's finite words
+  only witness different intermediate states, and both periodic repetitions
+  are Gouda-unfair, so a genuine infinite-run trace-noninvariance witness is
+  still open), and event/site SF is strictly weaker than GF.
 - All physical/quantum/gravity lifts remain conditional and unclaimed.

@@ -10,6 +10,15 @@ counting are established literature; the work here is an organization-specific
 synthesis, a small set of exact boundary counterexamples, and a candidate
 theorem with explicit weakest hypotheses (§6–§8).
 
+*Eighth-auditor correction (current edit): the \(L\log_2|A|\) forcing-cost
+bound in Lemma 3.3(3) and §7.1 is valid only for baselines with per-step
+probability at least \(1/|A|\) (e.g. \(P_E\), specialized form \(L\log_2 M\le
+L\log_2|A|\)), not for arbitrary full-support baselines. Remark 3.3a gives
+the corrected \(q_{\min}\)-bounds and the exact one-step counterexample
+\(A=\{a,b\}\), \(Q(a)=1/4\), \(Q(b)=3/4\). The general binary-event bound
+\(D_{\mathrm{KL}}(P_\sigma\Vert P)\ge d_2(p\Vert q)\) is unchanged and remains
+separate from a.s.-success equivalence.*
+
 ## 0. Orientation record (AGENTS.md / DIRECTION.md)
 
 1. **Conceptual question.** Under what conditions does a world of locally
@@ -259,6 +268,9 @@ C_{\mathrm{KL}}(\sigma;P):=\mathbb{E}_{P_\sigma}\!\left[
 \sum_{t}\log_2\frac{\sigma(e_t\mid h_{<t})}{P(e_t\mid x_{t-1})}\right]
 =D_{\mathrm{KL}}(P_\sigma\Vert P).
 \]
+For a history-dependent baseline replace \(P(e_t\mid x_{t-1})\) by
+\(P(e_t\mid h_{<t})\); the state-based laws used below are the special case
+where the conditional depends only on the current state.
 The per-step KL form is the discrete-time KL control cost of Todorov (2009,
 eq. (2)); the information-theoretic control bound of Touchette and Lloyd
 (2000, Theorem 2, eq. (3)) gives the analogous closed-loop entropy inequality
@@ -268,24 +280,27 @@ specify \(\sigma\) in a declared code/class (e.g. a table of actions per
 state). Coding-dependent and not equal to either quantity above.
 
 **Lemma 3.3 (KL/selection bound and reachability equivalence).** *Let \(P\)
-have full support on enabled events at every reachable state (e.g. \(P_E\) or
-\(P_{\mathrm{race}}\)), and let \(\Gamma\) be a goal event with
-\(q:=P(\Gamma)>0\) (the boundary \(q=0\) is handled in item 4).*
+have full support (not necessarily uniform) on enabled events at every
+reachable state (e.g. \(P_E\) or \(P_{\mathrm{race}}\)), and let \(\Gamma\) be
+a goal event with \(q:=P(\Gamma)>0\) (the boundary \(q=0\) is handled in item
+4).*
 
 1. *For every policy \(\sigma\) with \(P_\sigma(\Gamma)=1\) (i.e. \(\sigma\)
    organizes almost surely),
    \(D_{\mathrm{KL}}(P_\sigma\Vert P)\ge -\log_2 P(\Gamma)=I_{\mathrm{sel}}(\Gamma;P)\),
-   with equality iff \(P_\sigma=P(\,\cdot\mid\Gamma)\). More generally, for
-   every policy \(\sigma\) with \(p:=P_\sigma(\Gamma)\in[0,1]\),
+   with equality iff \(P_\sigma=P(\,\cdot\mid\Gamma)\) (the right side is
+   \(\log_2(1/q)\) with \(q=P(\Gamma)\), not \(\log_2(1/p)\)). More
+   generally, for every policy \(\sigma\) with
+   \(p:=P_\sigma(\Gamma)\in[0,1]\),
    \[
    D_{\mathrm{KL}}(P_\sigma\Vert P)\ge
    d_2(p\Vert q):=p\log_2\frac{p}{q}+(1-p)\log_2\frac{1-p}{1-q},
    \]
    with \(0\log_2 0=0\) and extended-real conventions for \(q\in\{0,1\}\)
    (if \(q=0<p\), or \(q=1>p\), the right side is \(+\infty\)). The a.s. bound
-   is the special case \(p=1\); it does not hold with right side
-   \(I_{\mathrm{sel}}\) for \(p<1\) (e.g. at \(p=q<1\), \(d_2(p\Vert q)=0\),
-   attained by \(\sigma=P\)).*
+   is the special case \(p=1\), giving \(\log_2(1/q)\); it does not hold with
+   right side \(I_{\mathrm{sel}}\) for \(p<1\) (e.g. at \(p=q<1\),
+   \(d_2(p\Vert q)=0\), attained by \(\sigma=P\)).*
 2. *The minimum of \(D_{\mathrm{KL}}(P_\sigma\Vert P)\) over policies with
    \(P_\sigma(\Gamma)=1\) is attained and equals \(I_{\mathrm{sel}}(\Gamma;P)\),
    attained by \(P_\sigma=P(\,\cdot\mid\Gamma)\) (absolute continuity holds
@@ -295,7 +310,13 @@ have full support on enabled events at every reachable state (e.g. \(P_E\) or
 3. *There exists a policy with \(P_\sigma(\Gamma)=1\) and finite
    \(C_{\mathrm{KL}}\) iff \(\Gamma\) is reachable from \(x_0\). Moreover, any
    reachable witness history \(h\) of length \(L\) gives a deterministic policy
-   with \(C_{\mathrm{KL}}=-\log_2 P(h)\le L\log_2|A|\).*
+   with \(C_{\mathrm{KL}}=-\log_2 P(h)\le L\log_2(1/q_{\min}(P))\), where
+   \(q_{\min}(P)>0\) is the minimum positive one-step conditional probability
+   of \(P\) defined in Remark 3.3a. For \(P_E\),
+   \(q_{\min}(P_E)=1/M\ge1/|A|\) with
+   \(M:=\max_{x\text{ reachable},\,\mathrm{En}(x)\ne\varnothing}|\mathrm{En}(x)|\le|A|\),
+   so \(L\log_2 M\le L\log_2|A|\); the \(L\log_2|A|\) form is not valid for
+   arbitrary full-support \(P\) (Remark 3.3a).*
 4. *\(I_{\mathrm{sel}}(\Gamma;P)=0\) iff \(P(\Gamma)=1\) (in particular
    \(q=0\) gives \(I_{\mathrm{sel}}=\infty\)); if \(P(\Gamma)<1\), every
    a.s.-organizing policy has strictly positive expected KL cost. If \(q=0\),
@@ -319,8 +340,62 @@ whose sum is \(d_2(p\Vert q)\). (2) follows by taking
 \(P_\sigma=P(\cdot\mid\Gamma)\) (absolute continuity holds because \(P\) has
 full support). (3) If \(\Gamma\) is reachable, a legal witness has positive
 \(P\)-probability, so a deterministic policy selecting its next letter has
-\(D_{\mathrm{KL}}=-\log_2P(h)<\infty\); conversely finite KL requires support
-inside the support of \(P\). (4) is immediate from (1)–(2). \(\square\)
+\(D_{\mathrm{KL}}=-\log_2 P(h)=\sum_{t=1}^{L}-\log_2 P(a_t\mid h_{<t})\le L\log_2(1/q_{\min}(P))<\infty\);
+conversely finite KL requires support inside the support of \(P\). (4) is
+immediate from (1)–(2). \(\square\)
+
+**Remark 3.3a (forcing-cost bounds for arbitrary full-support baselines; correction of the \(L\log_2|A|\) bound).** Let \(P\) be any baseline law on histories that assigns strictly positive conditional probability to every enabled event at every reachable legal prefix, and write \(q:=P(\Gamma)\) for the goal probability (so item 1's \(p:=P_\sigma(\Gamma)\) is the policy success probability, not the baseline probability). Define the minimum positive one-step conditional probability
+\[
+q_{\min}(P):=\min\bigl\{P(e\mid h_{<t}):h_{<t}\text{ a reachable legal prefix},\ e\in\mathrm{En}(x(h_{<t}))\bigr\}>0,
+\]
+replacing \(\min\) by \(\inf\) if the reachable prefix set is infinite (assuming the infimum is positive). For the state-based baselines used in this note, \(q_{\min}(P)=\min_{x\text{ reachable},\,e\in\mathrm{En}(x)}P(e\mid x)\); for a one-step full-support law \(Q\) on \(A\), this is \(q_{\min}(Q)=\min_{a:Q(a)>0}Q(a)\). (An event with \(Q(a)=0\) is outside the support, so forcing it requires infinite KL.)
+
+1. *Deterministic one-step forcing.* For \(\Gamma=\{a\}\) and \(P_\sigma=\delta_a\), \(P_\sigma(\Gamma)=1\) and
+   \[
+   C_{\mathrm{KL}}(\sigma;Q)=-\log_2 Q(a)\le\log_2\frac{1}{q_{\min}(Q)},
+   \]
+   with equality iff \(Q(a)=q_{\min}(Q)\). The exact cost is law-determined and can exceed \(\log_2|A|\) (the \(L\log_2|A|\) expression at \(L=1\)).
+2. *Deterministic length-\(L\) witness.* If \(h=a_1\cdots a_L\) is a legal witness and \(\sigma_h\) is the deterministic policy selecting its letters (stopping at \(h\) under the declared history convention), then \(P_{\sigma_h}=\delta_h\) and
+   \[
+   C_{\mathrm{KL}}(\sigma_h;P)=-\log_2 P(h)
+   =\sum_{t=1}^{L}-\log_2 P(a_t\mid h_{<t})
+   \le L\log_2\frac{1}{q_{\min}(P)}.
+   \]
+   For a state-based baseline \(P(e\mid x)\), the summands are \(-\log_2 P(a_t\mid x_{t-1})\). The exact worst deterministic cost over all reachable legal histories of length at most \(L\) is \(-\log_2\min_{h\text{ legal},\,|h|\le L}P(h)\le L\log_2(1/q_{\min}(P))\), with equality whenever a legal length-\(L\) history takes a \(q_{\min}(P)\)-probability transition at every step (for a fixed goal event \(\Gamma\), the exact worst is \(-\log_2\min_{h\in\Gamma}P(h)\), item 3). For an i.i.d. full-support \(Q\) on length-\(L\) sequences, \(\min_{w\in A^L}Q^{\otimes L}(w)=q_{\min}(Q)^L\), so the worst sequence cost is exactly
+   \[
+   -\log_2\bigl(q_{\min}(Q)^L\bigr)=L\log_2\frac{1}{q_{\min}(Q)}.
+   \]
+3. *Randomized forcing policies.* In the unrestricted history-dependent policy class of Lemma 3.3, for every policy \(\sigma\) with \(P_\sigma(\Gamma)=1\) whose histories have length at most \(L\),
+   \[
+   D_{\mathrm{KL}}(P_\sigma\Vert P)
+   =-H(P_\sigma)+\mathbb{E}_{P_\sigma}\bigl[-\log_2 P(h)\bigr]
+   \le L\log_2\frac{1}{q_{\min}(P)},
+   \]
+   where \(H\) is base-2 entropy. The exact lower endpoint is
+   \(I_{\mathrm{sel}}(\Gamma;P)=-\log_2 q\), attained by \(P(\cdot\mid\Gamma)\); the exact upper endpoint is
+   \[
+   \max_{h\in\Gamma}\bigl(-\log_2 P(h)\bigr)=-\log_2\min_{h\in\Gamma}P(h),
+   \]
+   attained by a deterministic point mass on a least-probable goal history. Randomization cannot exceed the deterministic maximum: \(P_\sigma\mapsto D_{\mathrm{KL}}(P_\sigma\Vert P)\) is convex, so the maximum over the simplex of distributions supported on \(\Gamma\) is at a vertex, while \(-H(P_\sigma)\le0\) lowers every nondegenerate mixture. If histories are not uniformly bounded in length, the \(L\) bounds do not apply and deterministic forcing cost can be unbounded.
+4. *Uniform-baseline specialization and scope of \(L\log_2|A|\).* If \(P(e\mid h_{<t})\ge1/|A|\) for every reachable prefix and enabled event (in particular \(P_E\)), then \(q_{\min}(P)\ge1/|A|\) and
+   \[
+   -\log_2 P(h)\le L\log_2\frac{1}{q_{\min}(P)}\le L\log_2|A|.
+   \]
+   For \(P_E\), \(q_{\min}(P_E)=1/M\) with \(M:=\max_{x\text{ reachable},\,\mathrm{En}(x)\ne\varnothing}|\mathrm{En}(x)|\le|A|\), so the exact \(q_{\min}\)-form \(P_E\) bound is \(L\log_2 M\le L\log_2|A|\). Thus \(L\log_2|A|\) remains valid for \(P_E\) and for any baseline uniformly bounded below by \(1/|A|\), but it is not a bound for an arbitrary full-support baseline.
+5. *Exact one-step counterexample.* Let \(A=\{a,b\}\) and \(Q(a)=\tfrac14\), \(Q(b)=\tfrac34\). Then \(q_{\min}(Q)=\tfrac14\) and \(\log_2(1/q_{\min})=2\) bits, while the old uniform bound would be \(L\log_2|A|=\log_2 2=1\) bit at \(L=1\). Forcing \(a\) (\(\Gamma=\{a\}\), \(P_\sigma(\Gamma)=1\)) gives
+   \[
+   C_{\mathrm{KL}}=-\log_2 Q(a)=2\text{ bits}>1\text{ bit},
+   \]
+   and \(I_{\mathrm{sel}}(\{a\};Q)=2\) bits as well; forcing \(b\) gives \(C_{\mathrm{KL}}=-\log_2 Q(b)=\log_2(4/3)\approx0.4150\) bits \(<1\). For \(\Gamma=A\), \(I_{\mathrm{sel}}=0\) is attained by the baseline \(Q\), while the deterministic policy \(\delta_a\) still pays \(2\) bits; over unrestricted policies with \(P_\sigma(A)=1\) the exact range is \([0,2]\) bits (minimum \(0\) at \(Q\), maximum \(2\) at \(\delta_a\); over deterministic policies it is \(\{\log_2(4/3),2\}\)). For \(L\) i.i.d. draws, the least-probable sequence \(a^L\) has probability \((1/4)^L\) and cost \(-\log_2((1/4)^L)=2L\) bits \(>L=L\log_2|A|\); a mixture \(\lambda\delta_{a^L}+(1-\lambda)\delta_{b^L}\) has
+   \[
+   D_{\mathrm{KL}}=L\bigl[2\lambda+(1-\lambda)\log_2(4/3)\bigr]-H_2(\lambda)\le2L,
+   \]
+   with equality only at \(\lambda=1\) (a nondegenerate randomization strictly lowers the cost).
+6. *Separation from a.s. success and the \(p\)-versus-\(q\) distinction.* Lemma 3.3(1)'s binary-event bound
+   \[
+   D_{\mathrm{KL}}(P_\sigma\Vert P)\ge d_2(p\Vert q),\qquad p:=P_\sigma(\Gamma),\quad q:=P(\Gamma),
+   \]
+   holds for every full-support \(P\) and does not assume a uniform alphabet or the \(L\log_2|A|\) bound. Its a.s.-forcing case is \(p=1\), where \(d_2(1\Vert q)=-\log_2 q\): the lower bound is \(\log_2(1/q)\), using the baseline goal probability \(q\), never \(\log_2(1/p)\) with \(p=1\). For length-\(L\) histories with \(q<|A|^{-L}\), the minimum forcing cost \(I_{\mathrm{sel}}=\log_2(1/q)\) exceeds \(L\log_2|A|\) (at \(L=1\), \(q=1/4<1/2\) gives \(2>1\)). Conversely \(I_{\mathrm{sel}}=0\iff q=1\), so \(I_{\mathrm{sel}}>0\) iff the baseline does not organize almost surely (for \(q>0\)). What is *not* equivalent to baseline a.s. success is the existence of a finite-KL a.s.-organizing policy (reachability), nor does the forcing lower bound apply to a policy of success probability \(p<1\); the conditional KL minimum and the general bound \(d_2(p\Vert q)\) are therefore separated from the absorption equivalence (Theorem 7.1, Proposition 7.2; Remark 3.4, T4). The quantity \(d_2(p\Vert q)\) is a lower bound for a given policy success probability \(p\), not an upper bound on forcing cost; at \(p=q\) it is \(0\), attained by the baseline \(P\).
 
 Thus the three scheduler-info notions do not coincide. Example W1 (T1 with
 \(k=2\)): \(I_{\mathrm{sel}}(E)=\log_2 3\approx1.585\) bits; the goal-conditioned
@@ -795,9 +870,14 @@ state rarity at all.
 
 - **Levels 1–2 (planner/existential reachability):** under full-support \(P_E\),
   \(G\) is reachable iff a finite-information deterministic a.s.-organizing
-  policy exists (Lemma 3.3(3)); its KL cost is the negative log probability of
-  a chosen witness, at most \(L\log_2|A|\). This constructs a forcing policy
-  conditional on \(P_\sigma(G)=1\); it does not make baseline \(P_E\) a.s.
+  policy exists (Lemma 3.3(3)); the deterministic witness policy's KL cost is
+  \(-\log_2 P_E(h)\le L\log_2 M\le L\log_2|A|\), where
+  \(M=\max_{x\text{ reachable},\,\mathrm{En}(x)\ne\varnothing}|\mathrm{En}(x)|\)
+  (Remark 3.3a). For an
+  arbitrary full-support baseline \(P\), the corresponding bound is
+  \(-\log_2 P(h)\le L\log_2(1/q_{\min}(P))\), which can be strictly larger
+  than \(L\log_2|A|\). This constructs a forcing policy conditional on
+  \(P_\sigma(G)=1\); it does not make baseline \(P_E\) a.s.
   (Proposition 7.2).
 - **Level 3 (typical endogenous) vs level 4 (fair-schedule robust):** in
   finite absorbing worlds with full-support law and Gouda fairness they
@@ -950,6 +1030,18 @@ this session; no file other than this note was created or modified.
   \(D_{\mathrm{KL}}=(1/2)\log_2 2+(1/2)\log_2 2=1\); baseline cost 0,
   conditional \(P_E(\cdot\mid\Gamma)\) success 1 and minimum cost 1 bit,
   deterministic \(ac\) success 1 and cost 2 bits.
+- **Arbitrary-baseline forcing bounds (eighth-auditor correction):** for
+  \(A=\{a,b\}\), \(Q(a)=1/4\), \(Q(b)=3/4\), exact rational checks give
+  \(q_{\min}=1/4\), \(-\log_2 Q(a)=2>\log_2 2=1\), and
+  \(-\log_2 Q(b)=\log_2(4/3)<1\) (exact inequality \(3/4>1/2\)); for
+  \(L\) i.i.d. draws \(Q(a^L)=4^{-L}\) gives \(-\log_2 Q(a^L)=2L>L\);
+  the two-sequence mixture identity
+  \(D_{\mathrm{KL}}=L[2\lambda+(1-\lambda)\log_2(4/3)]-H_2(\lambda)\)
+  was checked numerically against the direct sum for \(L=1,2,3,10\) and
+  \(\lambda\in\{0,1/4,1/2,1\}\) (always \(\le2L\)); and the \(P_E\)
+  specialization \(q_{\min}(P_E)=1/M\ge1/|A|\) gives
+  \(L\log_2 M\le L\log_2|A|\). No experiment/code/data file was modified
+  by this correction.
 - **Path-6:** imported `generational_organization.py`/`autonomy_core.py`
   read-only; enumerated disruption-free words L=5 (80 words, 10 goal) and
   L=6 (160 words, 35 goal, 32 endpoints), reproducing Stage-1 totals. Defined
@@ -961,7 +1053,9 @@ this session; no file other than this note was created or modified.
   under swaps (0 illegal targets, 0 endpoint mismatches); exact `Fraction`
   per-class enabled-event weights: L=5 singletons \(1/256\), size-4
   \(15/256\); L=6 all \(1/32\).
-- No staged files; this note is the sole changed path.
+- No staged files. The original validation above was confined to this note;
+  the eighth-auditor correction additionally edits `theorem_map.tsv` rows
+  TM-18/TM-19, and no other file was edited by this correction.
 
 ## 10. Open questions and residual risks
 

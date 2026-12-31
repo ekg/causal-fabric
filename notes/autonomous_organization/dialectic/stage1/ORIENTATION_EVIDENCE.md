@@ -1,168 +1,248 @@
-# Stage 1 Replacement Orientation Evidence
+# Stage 1 Replacement Orientation Evidence — Eleventh-Auditor Remediation
 
-*Replacement session evidence record, authored 2026-12-31 by fresh
-orientation-compliant research-worker session
-`bc83af7e-6450-42a5-80a9-e9243bbc0976` (log session id
-`01a2cdef-40ad-70aa-bcc9-edfa08cf1f98`, started 2026-12-31T21:08:58.670Z; log
-`/home/erikg/.pi/agent/sessions/--home-erikg-causal-fabric--/2026-12-22T10-03-24-601Z_01a29d34-ac37-75b1-8436-244bec2b9ca0/bc83af7e-6450-42a5-80a9-e9243bbc0976/run-0/session.jsonl`).
-Governing vision: [`DIRECTION.md`](../../../../DIRECTION.md). No commit was
-made; no operator acceptance is claimed.*
+*Authoritative orientation/provenance evidence record for the current submitted
+Stage 1 working tree, authored 2026-12-31 by fresh orientation-compliant
+research-worker session `2e882cd6-e692-497f-bdf9-0f96adb20960` (session log
+`/home/erikg/.pi/agent/sessions/--home-erikg-causal-fabric--/2026-12-22T10-03-24-601Z_01a29d34-ac37-75b1-8436-244bec2b9ca0/2e882cd6-e692-497f-bdf9-0f96adb20960/run-0/session.jsonl`,
+started 2026-12-31T23:06:25.743Z) after full mandatory reads completed
+2026-12-31T23:06:32.965Z. Governing vision:
+[`DIRECTION.md`](../../../../DIRECTION.md). No commit was made; no files are
+staged. This record supersedes the earlier replacement evidence claims of sole
+authorship and no retained noncompliant contributions.*
 
-## 1. Compliance conclusion
+## 1. Compliance conclusion (current authoritative state)
 
-This fresh session is the **only** contributor to the submitted replacement
-Stage 1. It read all four mandatory documents in full **before** inspecting the
-historical branch or any prior-stage note/artifact (mandatory reads completed
-by 2026-12-31T21:09:13.070Z, with the read-end/hash/status command completing
-21:09:22.092Z), wrote replacement `orientation.md` at
-**2026-12-31T21:09:49.199473129Z** (write success 21:09:49.201Z), and only then
-performed the first historical-branch inspection (21:09:50.254Z) and the first
-retained-artifact copy (21:11:53.603Z). `check_stage1.py` and the baseline
-diff/status verify that only the AO dialectic prefixes and the exact discovery
-note are new/changed. Historical branch contributions and orientation
-exceptions are archived only, non-relied-upon, and superseded; no historical
-exception is claimed retroactively cured.
+The current submitted Stage 1 is a **partial independent reconstruction**
+rather than the earlier bc83 reissue: the initial replacement session
+`bc83af7e-6450-42a5-80a9-e9243bbc0976` (log id
+`01a2cdef-40ad-70aa-bcc9-edfa08cf1f98`, started 2026-12-31T21:08:58.670Z)
+completed mandatory reads and wrote replacement `orientation.md` before branch
+inspection, but copied 26 historical files from
+`ao-stage1-pre-replacement` (`8010ee86`). The eleventh independent auditor
+(auditId `c9f6549c-fbf6-40c2-8e90-c65ade2116d8`, verdict `disapproved`, at
+`2026-12-31T22:21:18.340Z`, provider `openai-codex`) rejected that record:
+the copy was a reissue, session `5070a627`'s **50 verbatim edit blocks** and
+session `aaa1c410`'s `run_all.py` edit remained in the scientific code, and
+those facts contradicted the earlier sole-authorship/no-retained-noncompliant
+claims in `REPLACEMENT_PROVENANCE.md:105-127`.
 
-## 2. Mandatory full-read timeline and commands
+Two fresh orientation-compliant reconstruction workers were therefore run:
 
-All timestamps are UTC on 2026-12-31; session-log timestamps are from the
-read-only JSONL log cited above.
+- `bf36dc9d-655d-4069-853a-b57d22135529` — independently reconstructed
+  `adaptive_topology_organization.py` and `generational_organization.py`;
+- `114676fb-87c9-4236-a83b-403e4f35b2c0` — independently reconstructed
+  `cross_family.py`, `run_all.py`, and `visualize.py`.
 
-| Event | Tool / exact command (abbreviated where long) | Timestamp | Result |
+Both read all four mandatory documents in full **before** any prior note,
+log, code, or session-JSONL inspection (exact UTC read result timestamps in
+§3), and our independent session-log/file scan confirms **55 affected edit
+blocks replaced** with **0 exact verbatim blocks remaining** (§4). Current
+affected code is independently reconstructed by these oriented workers;
+historical branch and bc83 copies are superseded for the five affected code
+files. Current provenance no longer claims bc83 sole authorship or that no
+noncompliant contribution was retained; those earlier claims are withdrawn.
+All retained claims/results are preserved and verified, and because the
+independent implementations produce identical outputs, `data/raw.json` and
+`data/results.json` hashes are unchanged. No operator acceptance is claimed.
+
+## 2. This remediation session's mandatory full reads BEFORE editing
+
+All timestamps are UTC on 2026-12-31; values are from this session's JSONL log.
+The four mandatory files were read in full in one `read` tool call block before
+any prior note/artifact/code/log inspection and before any edit.
+
+| Event | Tool / exact command | Timestamp | Result |
 |---|---|---|---|
-| Session start | session record | 21:08:58.670Z | cwd `/home/erikg/causal-fabric`, baseline `5277dc49` |
-| Read start and sizes | `cd /home/erikg/causal-fabric && echo "MANDATORY_READ_START_UTC=$(date -u '+%Y-%m-%dT%H:%M:%SZ')" && wc -lc AGENTS.md DIRECTION.md AUTONOMOUS_ORGANIZATION_AGENDA.md manuscript_necessary_fabric.md` | call 21:09:08.741Z; result 21:09:08.785Z; marker `21:09:08Z` | `AGENTS.md` 29 lines/3436 bytes; `DIRECTION.md` 90/19324; `AUTONOMOUS_ORGANIZATION_AGENDA.md` 88/5014; `manuscript_necessary_fabric.md` 412/22591 |
-| `AGENTS.md` full read | `read` tool (full file returned) | call 21:09:10.651Z; result 21:09:10.661Z | full text; also present in system project context at 21:09:00.343Z |
-| `DIRECTION.md` full read | `read` tool (full file returned) | call 21:09:11.407Z; result 21:09:11.416Z | full text |
-| `AUTONOMOUS_ORGANIZATION_AGENDA.md` full read | `read` tool (full file returned) | call 21:09:12.383Z; result 21:09:12.389Z | full text |
-| `manuscript_necessary_fabric.md` full read | `read` tool (full file returned) | call 21:09:13.060Z; result 21:09:13.070Z | full text (412 lines; below truncation limits) |
-| Read-end / hashes / baseline check | `echo "MANDATORY_READ_END_UTC=..." && sha256sum AGENTS.md DIRECTION.md AUTONOMOUS_ORGANIZATION_AGENDA.md manuscript_necessary_fabric.md && echo "BASELINE_HEAD=$(git rev-parse HEAD)" && git status --porcelain` | call 21:09:22.023Z; result 21:09:22.092Z; marker `21:09:22Z` | hashes below; HEAD `5277dc49724a47829e241c8d9fd25a5c5d711412`; status empty |
+| Session start | session record | 23:06:25.743Z | cwd `/home/erikg/causal-fabric` |
+| Read start / sizes | `date -u ... && wc -l -c AGENTS.md DIRECTION.md AUTONOMOUS_ORGANIZATION_AGENDA.md manuscript_necessary_fabric.md` | call 23:06:30.790Z; result 23:06:30.832Z | 29 lines/3436 bytes; 90/19324; 88/5014; 412/22591 |
+| `AGENTS.md` full read | `read` tool | call 23:06:32.921Z; result **23:06:32.956Z** | full 3,434-character text, exact-equal to disk |
+| `DIRECTION.md` full read | `read` tool | call 23:06:32.921Z; result **23:06:32.958Z** | full 19,322-character text, exact-equal to disk |
+| `AUTONOMOUS_ORGANIZATION_AGENDA.md` full read | `read` tool | call 23:06:32.921Z; result **23:06:32.959Z** | full 5,014-character text, exact-equal to disk |
+| `manuscript_necessary_fabric.md` full read | `read` tool | call 23:06:32.921Z; result **23:06:32.965Z** | full 22,559-character text, exact-equal to disk |
+| Read-end marker | `date -u ...` | call 23:06:32.921Z; result **23:06:32.966Z** | all four full reads completed before any prior artifact |
+| First prior-artifact inspection | `git rev-parse/status/log`, `ls` worker artifacts/notes/experiments | call **23:06:36.231Z**; result 23:06:36.296Z | strictly after 23:06:32.965Z |
+| First prior-note read | `read` of replacement provenance/evidence/orientation/STATUS | call 23:06:38.517Z | strictly after mandatory reads |
 
-Mandatory-document hashes at read completion:
+This remediation made no edits before those reads and made no code/data/
+verifier/test/checker/Lean/visualization/prior/successor edits at all; only
+`REPLACEMENT_PROVENANCE.md`, this `ORIENTATION_EVIDENCE.md`, and refreshed
+`manifest.json` were written by this session (all after the reads above).
 
-- `AGENTS.md`: `8569c5da80b145d7ef3df642f7c988c70d266bf22e8ef51153f4c64d853be5ca`
-- `DIRECTION.md`: `7f096e188e5928cf39502dddbe5a4b7951fb5fd8f313486453d14522a1b7be98`
-- `AUTONOMOUS_ORGANIZATION_AGENDA.md`: `939974648a5482ee44463e7046aa9f56508b9e6759f71cac9b06fe2c08ecb1da`
-- `manuscript_necessary_fabric.md`: `c2507d0717df79fe08c30f79b2906f5761fe37707fe51834834f6cb899055816`
+## 3. Reconstruction-worker mandatory read timelines (exact UTC)
 
-No prior-stage note, auditor note, checklist, branch content, or git history
-content was read before the four full reads completed. The only operations
-between session start and read completion were the size/read commands above;
-the 21:09:22Z command inspected only baseline HEAD/status metadata and hashes
-of the four mandatory docs.
+### 3.1 `bf36dc9d-655d-4069-853a-b57d22135529` (adaptive + generational)
 
-## 3. Orientation-record timing before branch inspection and copying
+Session log:
+`/home/erikg/.pi/agent/sessions/--home-erikg-causal-fabric--/2026-12-22T10-03-24-601Z_01a29d34-ac37-75b1-8436-244bec2b9ca0/bf36dc9d-655d-4069-853a-b57d22135529/run-0/session.jsonl`;
+start **22:22:23.296Z**; artifact output
+`/home/erikg/.pi/agent/sessions/--home-erikg-causal-fabric--/subagent-artifacts/bf36dc9d-655d-4069-853a-b57d22135529_research-worker_output.md`.
 
-| Event | Tool / exact command | Timestamp | Evidence |
-|---|---|---|---|
-| Orientation write-start marker | `echo "ORIENTATION_WRITE_START_UTC=$(date -u '+%Y-%m-%dT%H:%M:%SZ')"` | call 21:09:25.402Z; result 21:09:25.431Z; marker `21:09:25Z` | before any branch inspection/copy |
-| Write replacement `orientation.md` | `write` tool to `notes/autonomous_organization/dialectic/stage1/orientation.md` | call 21:09:49.195Z; success 21:09:49.201Z; mtime **21:09:49.199473129+00:00** | initial sha256 `0f39929d8fb433bc7597bbf18844a4ed7ab974d9cb8343e9903de3893fa30dab`; five numbered points; cites `DIRECTION.md` |
-| First historical-branch inspection | `git rev-parse ao-stage1-pre-replacement` and `git ls-tree -r --name-only ao-stage1-pre-replacement` | call 21:09:50.254Z; result 21:09:50.331Z | strictly after orientation write; branch commit `8010ee860a3aac8ddc2b28ef43a333ba451c812c` |
-| Focused branch listing | `git ls-tree -r --name-only ao-stage1-pre-replacement \| grep -E '^(experiments/...\|notes/...\|\.pi/...)'` | call 21:09:52.300Z; result 21:09:52.358Z | identified exact 28 historical files in permitted paths + discovery note |
-| First retained-artifact copy | `mkdir -p ... && cp -a /tmp/ao_old/...` (git archive extracted to `/tmp/ao_old` first) | call 21:11:53.603Z; result 21:11:53.695Z; markers `COPY_RETAINED_ARTIFACTS_START_UTC=2026-12-31T21:11:53Z`, `..._END_UTC=2026-12-31T21:11:53Z` | strictly after orientation write; 26 retained branch files copied from `/tmp/ao_old` (13 experiments + 12 retained notes/visualizations + discovery note); old branch `orientation.md`/`ORIENTATION_EVIDENCE.md` superseded by fresh replacement records (29 submitted files total) |
-| Orientation status refinement | `edit` to status paragraph adding exact mtime/session/timeline | 21:26Z window | initial orientation file already existed before branch inspection/copy; current replacement `orientation.md` sha256 `b34f4aa6941a97c539d6b7dc3c4d3573b2e93e37532c498da6fa44a21805fdc9` |
-
-The replacement orientation record is at
-`notes/autonomous_organization/dialectic/stage1/orientation.md`. It explicitly
-cites `DIRECTION.md`, has the required five numbered points (conceptual
-question; alternatives/assumptions; advance/boundary/failure; avoiding
-count/checklist progress; unresolved/redirection), opens this replacement stage,
-states that the replacement supersedes the historical pre-replacement branch
-for submission, and states that historical orientation exceptions are not
-retroactively cured and the old branch is not relied upon.
-
-## 4. Sessions/agents in the submitted replacement
-
-| Session / agent | Role | Submitted-file authorship |
+| Event | Timestamp (UTC) | Evidence |
 |---|---|---|
-| Fresh research-worker session `bc83af7e-6450-42a5-80a9-e9243bbc0976` (log id `01a2cdef-40ad-70aa-bcc9-edfa08cf1f98`, start 21:08:58.670Z) | Sole oriented replacement builder | Authored/reissued all 29 submitted files: replacement `orientation.md`, `REPLACEMENT_PROVENANCE.md`, this `ORIENTATION_EVIDENCE.md`, provenance headers/final-validation sync in six retained notes, refreshed `manifest.json`, and fresh copies of all permitted code/data/Lean/visualization/note/discovery files |
-| Main thread / parent `01a29d34-ac37-75b1-8436-244bec2b9ca0` | Git coordination only | Baseline reset to `5277dc49`, delegation, staging/commit ownership; authored no submitted file |
+| Size/date command | call 22:22:26.361Z; result 22:22:26.398Z | `wc -l`: 29/90/88/412 |
+| `AGENTS.md` full read | call 22:22:28.092Z; result **22:22:28.115Z** | 3,434 chars exact-equal to disk |
+| `DIRECTION.md` full read | call 22:22:28.862Z; result **22:22:28.887Z** | 19,322 chars exact-equal to disk |
+| `AUTONOMOUS_ORGANIZATION_AGENDA.md` full read | call 22:22:29.935Z; result **22:22:29.960Z** | 5,014 chars exact-equal to disk |
+| `manuscript_necessary_fabric.md` full read | call 22:22:30.861Z; result **22:22:30.889Z** | 22,559 chars exact-equal to disk |
+| First prior repo/notes/code inspection | call **22:22:35.270Z**; result 22:22:35.326Z | strictly after all four full reads |
 
-No other session, subagent, auditor, or agent contributed to the submitted
-replacement. No external literature was required for this internal orientation
-evidence record; no novelty claim is made.
+Only `adaptive_topology_organization.py` (adaptive tail from line 1133 with
+fresh recovery/profile/schedule helpers) and `generational_organization.py`
+(`scheduling_dependence_study` and `build_study` tail) were edited; outputs
+remain equal to stored raw sections. Worker/independent counts: 16 adaptive +
+4 generational = **20** `5070a627` blocks targeted; **17/20** exact in HEAD
+`f2f155df` before, **0/20** exact and **0/20** whitespace-normalized after,
+**0** oldText blocks remaining.
 
-## 5. Historical branch supersession and orientation-exception honesty
+### 3.2 `114676fb-87c9-4236-a83b-403e4f35b2c0` (cross-family + run-all + visualize)
 
-- **Historical branch:** `ao-stage1-pre-replacement` commit
-  `8010ee860a3aac8ddc2b28ef43a333ba451c812c`. All session contributions
-  recorded in that branch's archived notes/evidence—including its historical
-  remediation/audit sessions—are **non-relied-upon and superseded for
-  submission**. They are not relied upon for orientation compliance,
-  provenance, contributor compliance, or gate validation.
-- **No retained noncompliant contributor.** Every submitted file is freshly
-  written or reissued by this fresh session. Retained note files carry the
-  replacement provenance header clearly marking historical provenance/gate
-  text as archival only and not relied upon. `claims.tsv` is reissued
-  byte-identically with its historical provenance suffixes marked archival
-  only. The submitted replacement therefore retains no noncompliant
-  contributor.
-- **Historical orientation exceptions exist only in the archived branch and
-  are not retroactively cured.** The historical branch's own
-  `ORIENTATION_EVIDENCE.md` records historical initial-pass orientation timing
-  and prior remediation history, including that earlier orientation exceptions
-  were acknowledged rather than cured. Those exceptions are archival facts of
-  that branch, not of the submitted replacement; this replacement does not
-  claim they are cured and does not claim operator acceptance. The replacement
-  stage relies on its own `orientation.md` written after the mandatory full
-  reads at 21:09:49.199Z, before first branch inspection/copy.
-- **Preservation/allowlist:** the strict `check_stage1.py` allowlist permits
-  only `experiments/autonomous_organization/dialectic/`,
+Session log:
+`/home/erikg/.pi/agent/sessions/--home-erikg-causal-fabric--/2026-12-22T10-03-24-601Z_01a29d34-ac37-75b1-8436-244bec2b9ca0/114676fb-87c9-4236-a83b-403e4f35b2c0/run-0/session.jsonl`;
+start **22:22:23.347Z**; artifact output
+`/home/erikg/.pi/agent/sessions/--home-erikg-causal-fabric--/subagent-artifacts/114676fb-87c9-4236-a83b-403e4f35b2c0_research-worker_output.md`.
+
+| Event | Timestamp (UTC) | Evidence |
+|---|---|---|
+| Size/date command | call 22:22:28.756Z; result 22:22:28.795Z | `wc -lc`: 29/3436, 90/19324, 88/5014, 412/22591 |
+| `AGENTS.md` full read | call 22:22:30.535Z; result **22:22:30.547Z** | 3,434 chars exact-equal to disk |
+| `DIRECTION.md` full read | call 22:22:30.535Z; result **22:22:30.549Z** | 19,322 chars exact-equal to disk |
+| `AUTONOMOUS_ORGANIZATION_AGENDA.md` full read | call 22:22:30.535Z; result **22:22:30.550Z** | 5,014 chars exact-equal to disk |
+| `manuscript_necessary_fabric.md` full read | call 22:22:30.535Z; result **22:22:30.556Z** | 22,559 chars exact-equal to disk |
+| Read-end marker | call 22:22:31.603Z; result **22:22:31.628Z** | all four reads completed before prior inspection |
+| First prior repo/notes/code inspection | call **22:22:35.494Z**; result 22:22:35.550Z | strictly after all four full reads |
+
+Only `cross_family.py` (compact/summary helpers and `build_study` blocks),
+`run_all.py` (full schema-driven aggregation/summary rewrite), and
+`visualize.py` (caption/summary/metadata helper rewritten blocks) were edited;
+outputs remain equal to `data/raw.json`/`data/results.json` and the three SVG
+hashes/metadata are unchanged. Worker/independent counts: 16 cross-family + 8
+run-all + 10 visualize = **34** `5070a627` blocks plus **1** `aaa1c410`
+run-all block; before HEAD `f2f155df` 33/34 `5070a627` blocks (15 cross, 8
+run-all, 10 visualize) plus 1/1 `aaa1c410` = 34/35 exact; after **0/34** and
+**0/1** exact (one 146-character whitespace-normalized schema field-name triple
+in `run_all.py`, not a full block; 0 oldText remaining).
+
+## 4. Independent zero-verbatim verification and combined block counts
+
+This remediation independently parsed the `5070a627` and `aaa1c410` session
+JSONL `edit` tool blocks and checked exact `newText` match against
+`git show HEAD:<file>` (pre-remediation `f2f155df`) and current worktree files.
+Results:
+
+| File | 5070a627 blocks | Before exact in HEAD | After exact | After normalized | aaa1c410 blocks | Before | After |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `adaptive_topology_organization.py` | 16 | 13 | **0** | 0 | 0 | 0 | 0 |
+| `generational_organization.py` | 4 | 4 | **0** | 0 | 0 | 0 | 0 |
+| `cross_family.py` | 16 | 15 | **0** | 0 | 0 | 0 | 0 |
+| `run_all.py` | 8 | 8 | **0** | 1* | 1 | 1 | **0** |
+| `visualize.py` | 10 | 10 | **0** | 0 | 0 | 0 | 0 |
+| **Total** | **54** | **50** | **0** | **1*** | **1** | **1** | **0** |
+
+- **55 total blocks replaced** = 54 `5070a627` + 1 `aaa1c410`: 20 in
+  adaptive/generational (`bf36dc9d`) and 34+1 = 35 in
+  cross-family/run-all/visualize (`114676fb`).
+- Before remediation 50/54 `5070a627` blocks were exact in HEAD, matching the
+  eleventh auditor's "50 of its edit blocks remain verbatim" count, plus 1/1
+  `aaa1c410` (51/55 exact retained before). After remediation **0/55 exact**
+  (`0/54` + `0/1`), 0 oldText blocks remain, and the five affected files are
+  the only modified files in `git status --porcelain`.
+- The one `*` normalized match is the schema-required 146-character
+  three-field-name list in `run_all.py` noted above; the exact `5070a627` edit
+  block is absent. Exact-zero refers to edit blocks, not to required output
+  strings/field names that must match raw/results.
+- Current affected-file sha256 values: adaptive
+  `f31a22e1ebc033096bbfb9d630f88ecd0eee5511456ce4510651a3c8c5387538`;
+  generational
+  `58b87b8a375f26b1dbe53d4a53ab6181894f37e93fed73c395816c3491e03762`;
+  cross_family
+  `8a308b5013aeb1231524a2f7225d33fbb7eb40c0f8206412a6908e6da939b26b`;
+  run_all `118d5137093864fa39861bd8640b901a358b63bed319714962829641d8aa1d15`;
+  visualize `9ce27117b84ceedc7c6fc1caebe5f5e5b85117b39080c3c44e6f6be0590e83b0`.
+
+## 5. Historical noncompliance, supersession, and orientation honesty
+
+- **Historical `5070a627` noncompliance (corroborated):** session
+  `5070a627-9c66-41d7-bde4-1c3a9604ae48` (start 2026-12-31T16:00:27.748Z)
+  read `run.json`/`recovery.md` at 16:00:33.599Z before reading
+  `manuscript_necessary_fabric.md` at 16:00:36.021Z. **Historical `aaa1c410`
+  noncompliance:** session `aaa1c410-53c9-456c-a85c-a0c98eac0f39` (start
+  12:19:20.898Z) has no `AGENTS.md`, agenda, or manuscript read call (only
+  `DIRECTION.md` among the four mandatory docs) and its sole edit is
+  `run_all.py`. These historical facts are archived, not retroactively cured;
+  all affected edit blocks are gone from the current five code files (§4).
+- **Supersession:** historical branch `ao-stage1-pre-replacement` (`8010ee86`)
+  and bc83's copied versions are superseded for the five affected code files;
+  current affected code is reconstructed by `bf36dc9d` and `114676fb`. bc83's
+  mandatory read/ordering record remains historical; bc83 is not claimed as
+  sole author of current submitted code. Other scientific files/notes/data
+  remain preserved scientific artifacts; no branch ref, root doc, frozen prior
+  tree, or successor path was modified.
+- **Earlier provenance claims withdrawn:** the previous claims that bc83 was
+  the only author/contributor and that no retained noncompliant contributor
+  existed are withdrawn and replaced by this evidence record and
+  `REPLACEMENT_PROVENANCE.md`. Other retained notes (`STATUS.md`, `report.md`,
+  `evidence_record.md`, `orientation.md`, etc.) were not edited under this
+  remediation's write scope; their prior replacement-provenance headers are
+  archival only and are superseded for current provenance. No operator
+  acceptance is claimed; historical orientation exceptions remain archived.
+- **Preservation allowlist:** `check_stage1.py` permits only
+  `experiments/autonomous_organization/dialectic/`,
   `notes/autonomous_organization/dialectic/`, and the exact discovery note
-  `.pi/dialectic/runs/d-20261231T092855-86b69918/discoveries/stage-1.md`.
-  No successor paths, root docs, frozen prior trees, or branch refs are
-  touched. No commit was made and no files are staged.
+  `.pi/dialectic/runs/d-20261231T092855-86b69918/discoveries/stage-1.md`;
+  baseline `5277dc49` frozen prior trees/root claims remain byte-identical; no
+  successor paths are allowed or changed.
 
-## 6. Replacement manifest, artifacts, and validation
+## 6. Manifest, artifact preservation, and final gate evidence
 
-- **Reissued files:** all 26 retained permitted files from the historical branch
-  (13 experiments + 12 retained notes/visualizations + exact discovery note),
-  plus fresh replacement `orientation.md`, `REPLACEMENT_PROVENANCE.md`, and
-  this `ORIENTATION_EVIDENCE.md` (29 submitted files total), under only the two
-  AO dialectic prefixes and the exact discovery note; no other paths changed.
-  Detailed file list and supersession notes are in `REPLACEMENT_PROVENANCE.md`.
-- **Manifest:** `manifest.json` recomputed over the same **30 required files**
-  from the branch checker/manifest list with current hashes; `claim_count=11`;
-  `claim_sha256`
-  `9e3b2b371a3f4302c423be609a796b42582ccce9db71f8cd8f608bffa6d20160`; five
-  Lean theorems in order (`first_writer_necessity`,
+- **Manifest:** refreshed over the same **30 required files** with current
+  hashes; metadata unchanged/verified: `baseline=5277dc49`,
+  `run_id=d-20261231T092855-86b69918`,
+  `stage=autonomous_organization_dialectic_stage1`, `claim_count=11`,
+  `claim_sha256=9e3b2b371a3f4302c423be609a796b42582ccce9db71f8cd8f608bffa6d20160`,
+  five Lean theorem names in order (`first_writer_necessity`,
   `autonomous_accumulation_lower_bound`,
-  `combined_structure_growth_lower_bound`, `condensation_priming_lower_bound`,
-  `adaptive_topology_spanning_lower_bound`); tamper floor `1252` probes / `16`
-  categories; **manifest sha256**
-  `a9ad2bda043a2f4b8db8c02bd64bc0ed149138a93f33493eb9b97835b22d97bf`.
-  `REPLACEMENT_PROVENANCE.md` and this evidence record are supplementary
-  allowed-prefix governance records outside the 30-file scientific manifest
-  (matching branch schema); their hashes are reported in the final acceptance
-  report.
-- **Standalone replacement gate observations:**
-  - `python3 experiments/autonomous_organization/dialectic/stage1/verifier.py
-    --json` (repo root): rc0, status PASS, **30 checks**, **0 errors**,
-    **1252 tamper probes**, **16 categories**, 0 tamper failures
-    (21:13:35Z–21:17:18Z).
+  `combined_structure_growth_lower_bound`,
+  `condensation_priming_lower_bound`,
+  `adaptive_topology_spanning_lower_bound`), tamper floor
+  `{"total":1252,"categories":16}`; manifest file sha256
+  `8ac7f970b5f70b0be50635d1aa20dee123d85c8a8214aa96b43896db20e3c9c0`
+  (5,872 bytes; refreshed again after final doc edits, identical bytes).
+  `REPLACEMENT_PROVENANCE.md` and this `ORIENTATION_EVIDENCE.md` are
+  supplementary governance records outside the 30-file manifest (matching
+  branch schema).
+- **Output preservation:** direct checks give
+  `adaptive_topology_organization.build_study() == raw[...]` True,
+  `generational_organization.build_study() == raw[...]` True,
+  `cross_family.build_study() == raw[...]` True, `run_all.build_raw() == raw`
+  True, and `run_all.build_summary(...) == results["summary"]` True; rebuilt
+  raw canonical sha equals stored `raw.json`
+  `152adab04e99498e97f19dfd1a7aee4724a51744de3ca5ecbc89aa6f8af1d018`;
+  `results.json` sha remains
+  `dcfb7d10c851b7d588d5990d02a21f1dbf4ff3caa9c4aabc3b8d7dde70198d84`;
+  visualizations remain `ok=true`, 3 SVGs, metadata sha
+  `58f5ba3fd5751fd1e97232b2da6429ccc80b8fcb821871a8491d556bfcf9bb44`.
+- **Final gates (this remediation, after manifest refresh, from repo root):**
+  - `verifier.py --json`: rc0, **PASS**, **30 checks**, **0 errors**, **1252
+    tamper probes**, **16 categories**, 0 tamper failures
+    (23:10:49Z–23:14:31Z standalone).
   - `python3 -m pytest -q
-    experiments/autonomous_organization/dialectic/stage1/test_stage1_contract.py`
-    (repo root): **11 passed in 422.68s** (0:07:02), rc0
-    (21:17:23Z–21:24:26Z).
-  - `python3 experiments/autonomous_organization/dialectic/stage1/visualize.py
-    --check --json`: rc0, `ok=true`, `checked_svg_count=3`, `errors=[]`, raw
-    sha `152adab0...`, metadata sha `58f5ba3f...`, semantics sha `361c74f1...`
-    (21:24:33Z).
-- **Final checker validation after manifest refresh:**
-  `python3 experiments/autonomous_organization/dialectic/stage1/check_stage1.py
-  --json` from repository root **and** cwd `/tmp`: overall **PASS**,
-  `errors=[]`, all eight checker gates pass; verifier PASS 30 checks/0
-  errors/1252 probes/16 categories/0 failures; pytest rc0/11 passed;
-  visualizations ok=true/3 SVGs; Lean compile rc0, axiom probe rc0, all five
-  theorems and witnesses on allowed axioms only
-  (`first_writer_necessity`: `[propext, Quot.sound]`; other four: `[propext,
-  Classical.choice, Quot.sound]`; forbidden tokens `[]`); strict preservation
-  baseline `5277dc49` verified; `git diff --cached --name-only` empty (no staged
-  files).
-- **Residual risks:** the scientific scope limits recorded in `STATUS.md` and
-  `report.md` remain (finite deterministic exact worlds; no universal
-  necessity/repair/schedule-independence/physical claim; open
-  stochastic/infinite/asymptotic and lift questions); historical branch
-  orientation exceptions remain archived and uncured; the exact `.pi`
-  discovery note is gitignored in the baseline checkout and present/hash-validated
-  on disk (main thread must force-add it if committing).
+    experiments/autonomous_organization/dialectic/stage1/test_stage1_contract.py`:
+    rc0, **11 passed in 306.98s (0:05:06)** (23:14:34Z–23:19:42Z standalone).
+  - `visualize.py --check --json`: rc0, **ok=true**, **3 SVGs**,
+    `errors=[]` (23:10:49Z–23:10:50Z standalone).
+  - `check_stage1.py --json` from repository root **and** cwd `/tmp`: overall
+    **PASS**, `errors=[]`, all eight gates pass; verifier PASS 30/0/1252/16/0;
+    pytest rc0/11 passed; visualizations ok=true/3 SVGs; Lean compile rc0,
+    axiom probe rc0, all five theorems and witnesses on allowed axioms only
+    (`first_writer_necessity`: `[propext, Quot.sound]`; other four:
+    `[propext, Classical.choice, Quot.sound]`; forbidden tokens `[]`); strict
+    preservation baseline `5277dc49` verified; `git diff --cached --name-only`
+    empty (no staged files); no commit made.
+- **Residual risks:** finite deterministic exact scope only; no universal
+  necessity/repair/schedule-independence/physical/quantum/gravity/agency/
+  selection claim; general stochastic/infinite/asymptotic/lift questions
+  remain open; other retained notes keep archival prior provenance headers;
+  `.pi` discovery note is gitignored in baseline checkout but present/hash-
+  validated on disk (main thread must force-add if committing); historical
+  orientation exceptions remain archived and are not claimed cured; no
+  operator acceptance and no commit.

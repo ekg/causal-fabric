@@ -907,158 +907,148 @@ def _enumerate_enabled_words(
 
 
 def scheduling_dependence_study() -> Dict[str, Any]:
-    """Exact schedule-dependence boundary for disruption-free growth words.
+    """Independent schedule-dependence enumeration for finite generational worlds."""
+    horizon5 = 5
+    topology_table: Dict[str, Any] = {}
+    path_bundle = None
 
-    Enumerates all fully enabled disruption-free length-5 words from each
-    topology's intact initial state (path6 state/init matching the generational
-    intact path6 world), counts how many reach the alternating-chain goal, and
-    records an explicit legal six-event disruption-free growth history ending
-    in all scaffolds with no further non-disruption action enabled.
-    """
-    length = 5
-    per_topology: Dict[str, Any] = {}
-    path_records: List[Tuple[Tuple[str, ...], Tuple[int, ...]]] = []
-    path_goal_records: List[Tuple[Tuple[str, ...], Tuple[int, ...]]] = []
-    path_fail_records: List[Tuple[Tuple[str, ...], Tuple[int, ...]]] = []
-    path_world = None
-    path_initial = None
-    path_goal_fn = None
-
-    for graph in ("path", "cycle", "star", "grid2x3"):
-        info = initial_states(graph)
-        ini = info["intact"]
-        world = build_world(graph, ini)
-        goal_fn = lambda st, w=world: generational_goal(st, w.neighbors, 4)
-        records = _enumerate_enabled_words(world, ini, length, non_disrupt_only=True)
-        goal_records = [(w, st) for w, st in records if goal_fn(st)]
-        goal_endpoints = sorted({tuple(st) for _w, st in goal_records})
-        goal_words_sorted = sorted(w for w, _st in goal_records)
-        fail_records = [(w, st) for w, st in records if not goal_fn(st)]
-        fail_words_sorted = sorted(w for w, _st in fail_records)
-        first_fail_word = fail_words_sorted[0] if fail_words_sorted else None
-        first_fail_state = next(
-            (st for w, st in fail_records if w == first_fail_word), None
+    for graph_name in ("path", "cycle", "star", "grid2x3"):
+        start = initial_states(graph_name)["intact"]
+        world = build_world(graph_name, start)
+        goal_check = lambda st, w=world: generational_goal(st, w.neighbors, 4)
+        rec5 = _enumerate_enabled_words(world, start, horizon5, non_disrupt_only=True)
+        good5 = [(word, st) for word, st in rec5 if goal_check(st)]
+        bad5 = [(word, st) for word, st in rec5 if not goal_check(st)]
+        good_words = sorted(word for word, _ in good5)
+        bad_words = sorted(word for word, _ in bad5)
+        endpoint_set = sorted({tuple(st) for _, st in good5})
+        first_bad = bad_words[0] if bad_words else None
+        first_bad_state = next(
+            (st for word, st in bad5 if word == first_bad), None
         )
-        per_topology[graph] = {
-            "graph": graph,
-            "initial_state": list(ini),
-            "word_length": length,
+        topology_table[graph_name] = {
+            "graph": graph_name,
+            "initial_state": list(start),
+            "word_length": horizon5,
             "disruption_free": True,
-            "total_enabled_disruption_free_words": len(records),
-            "goal_word_count": len(goal_records),
-            "distinct_goal_endpoint_count": len(goal_endpoints),
-            "goal_word_fraction": f"{len(goal_records)}/{len(records)}",
-            "distinct_goal_endpoints": [list(st) for st in goal_endpoints],
-            "goal_word_examples": [list(w) for w in goal_words_sorted[:3]],
-            "failing_word_example": {
-                "word": list(first_fail_word) if first_fail_word is not None else None,
-                "final_state": list(first_fail_state) if first_fail_state is not None else None,
-                "goal_reached": bool(first_fail_state is not None and goal_fn(first_fail_state)),
-            } if first_fail_word is not None else None,
+            "total_enabled_disruption_free_words": len(rec5),
+            "goal_word_count": len(good5),
+            "distinct_goal_endpoint_count": len(endpoint_set),
+            "goal_word_fraction": f"{len(good5)}/{len(rec5)}",
+            "distinct_goal_endpoints": [list(st) for st in endpoint_set],
+            "goal_word_examples": [list(word) for word in good_words[:3]],
+            "failing_word_example": (
+                {
+                    "word": list(first_bad),
+                    "final_state": list(first_bad_state),
+                    "goal_reached": bool(
+                        first_bad_state is not None and goal_check(first_bad_state)
+                    ),
+                }
+                if first_bad is not None
+                else None
+            ),
         }
-        if graph == "path":
-            path_records = records
-            path_goal_records = goal_records
-            path_fail_records = fail_records
-            path_world = world
-            path_initial = ini
-            path_goal_fn = goal_fn
+        if graph_name == "path":
+            path_bundle = {
+                "world": world,
+                "start": start,
+                "goal_check": goal_check,
+                "rec5": rec5,
+                "good5": good5,
+                "bad5": bad5,
+            }
 
-    assert path_world is not None and path_initial is not None and path_goal_fn is not None
-    path_goal_words_sorted = sorted(w for w, _st in path_goal_records)
-    path_fail_words_sorted = sorted(w for w, _st in path_fail_records)
-    path_goal_word = path_goal_words_sorted[0]
-    path_goal_state = next(st for w, st in path_goal_records if w == path_goal_word)
-    path_fail_word = path_fail_words_sorted[0]
-    path_fail_state = next(st for w, st in path_fail_records if w == path_fail_word)
+    assert path_bundle is not None
+    p_world = path_bundle["world"]
+    p_start = path_bundle["start"]
+    p_goal = path_bundle["goal_check"]
+    p_good5 = path_bundle["good5"]
+    p_bad5 = path_bundle["bad5"]
+    p_rec5 = path_bundle["rec5"]
 
-    # Exact enumeration of all enabled disruption-free length-6 path6 words,
-    # including terminal-without-disruption status and all-scaffold dead ends.
-    length6_records = _enumerate_enabled_words(
-        path_world, path_initial, 6, non_disrupt_only=True
-    )
-    length6_goal_records = [
-        (w, st) for w, st in length6_records if path_goal_fn(st)
-    ]
-    length6_fail_records = [
-        (w, st) for w, st in length6_records if not path_goal_fn(st)
-    ]
-    length6_terminal_records: List[Tuple[Tuple[str, ...], Tuple[int, ...]]] = []
-    length6_nonterminal_records: List[Tuple[Tuple[str, ...], Tuple[int, ...]]] = []
-    length6_all_scaffold_records: List[Tuple[Tuple[str, ...], Tuple[int, ...]]] = []
-    for word, state in length6_records:
-        enabled_non_disrupt = _enabled_actions_at(
-            path_world, state, non_disrupt_only=True
-        )
-        if enabled_non_disrupt:
-            length6_nonterminal_records.append((word, state))
+    p_good_words = sorted(word for word, _ in p_good5)
+    p_bad_words = sorted(word for word, _ in p_bad5)
+    p_good_word = p_good_words[0]
+    p_good_state = next(st for word, st in p_good5 if word == p_good_word)
+    p_bad_word = p_bad_words[0]
+    p_bad_state = next(st for word, st in p_bad5 if word == p_bad_word)
+
+    rec6 = _enumerate_enabled_words(p_world, p_start, 6, non_disrupt_only=True)
+    good6 = [(word, st) for word, st in rec6 if p_goal(st)]
+    bad6 = [(word, st) for word, st in rec6 if not p_goal(st)]
+    terminal6 = []
+    live6 = []
+    scaffold6 = []
+    for word, st in rec6:
+        enabled_live = _enabled_actions_at(p_world, st, non_disrupt_only=True)
+        if enabled_live:
+            live6.append((word, st))
         else:
-            length6_terminal_records.append((word, state))
-        if all(v == SCAF for v in state):
-            length6_all_scaffold_records.append((word, state))
+            terminal6.append((word, st))
+        if all(val == SCAF for val in st):
+            scaffold6.append((word, st))
 
-    length6_endpoint_words: Dict[Tuple[int, ...], List[Tuple[str, ...]]] = {}
-    for word, state in length6_records:
-        length6_endpoint_words.setdefault(state, []).append(word)
-    length6_endpoint_breakdown: List[Dict[str, Any]] = []
-    for state in sorted(length6_endpoint_words):
-        words = sorted(length6_endpoint_words[state])
-        enabled_non_disrupt = _enabled_actions_at(
-            path_world, state, non_disrupt_only=True
-        )
-        length6_endpoint_breakdown.append(
+    endpoint_words6: Dict[Tuple[int, ...], List[Tuple[str, ...]]] = {}
+    for word, st in rec6:
+        endpoint_words6.setdefault(st, []).append(word)
+    endpoint_rows6: List[Dict[str, Any]] = []
+    for st in sorted(endpoint_words6):
+        words_here = sorted(endpoint_words6[st])
+        enabled_live = _enabled_actions_at(p_world, st, non_disrupt_only=True)
+        endpoint_rows6.append(
             {
-                "final_state": list(state),
-                "word_count": len(words),
-                "goal_reached": bool(path_goal_fn(state)),
-                "all_scaffolds": all(v == SCAF for v in state),
-                "terminal_without_disruption": len(enabled_non_disrupt) == 0,
-                "enabled_non_disruption_actions": enabled_non_disrupt,
-                "example_words": [list(w) for w in words[:2]],
+                "final_state": list(st),
+                "word_count": len(words_here),
+                "goal_reached": bool(p_goal(st)),
+                "all_scaffolds": all(val == SCAF for val in st),
+                "terminal_without_disruption": len(enabled_live) == 0,
+                "enabled_non_disruption_actions": enabled_live,
+                "example_words": [list(word) for word in words_here[:2]],
             }
         )
-    length6_structure_histogram: Dict[str, int] = {}
-    for _word, state in length6_records:
-        counts = state_structure_counts(state)
-        key = (
+
+    hist6: Dict[str, int] = {}
+    for _word, st in rec6:
+        counts = state_structure_counts(st)
+        label = (
             f"scaffold={counts['scaffold']},role={counts['role']},"
             f"raw={counts['raw']},vacant={counts['vacant']}"
         )
-        length6_structure_histogram[key] = length6_structure_histogram.get(key, 0) + 1
-    length6_goal_words_sorted = sorted(w for w, _st in length6_goal_records)
-    length6_goal_endpoints = sorted({tuple(st) for _w, st in length6_goal_records})
-    length6_goal_count = len(length6_goal_records)
-    length6_fail_count = len(length6_fail_records)
-    length6_terminal_count = len(length6_terminal_records)
-    length6_total_count = len(length6_records)
-    length6_dead_end_count = len(length6_all_scaffold_records)
+        hist6[label] = hist6.get(label, 0) + 1
 
-    dead_ends = sorted(length6_all_scaffold_records)
-    dead_word, dead_state = dead_ends[0]
-    dead_enabled_non_disrupt = _enabled_actions_at(
-        path_world, dead_state, non_disrupt_only=True
-    )
-    dead_enabled_all = _enabled_actions_at(path_world, dead_state, non_disrupt_only=False)
-    dead_counts = state_structure_counts(dead_state)
-    dead_witness = {
-        "word": list(dead_word),
-        "word_length": len(dead_word),
+    good_words6 = sorted(word for word, _ in good6)
+    good_endpoints6 = sorted({tuple(st) for _, st in good6})
+    n_total6 = len(rec6)
+    n_good6 = len(good6)
+    n_bad6 = len(bad6)
+    n_terminal6 = len(terminal6)
+    n_scaffold6 = len(scaffold6)
+
+    scaffold_histories = sorted(scaffold6)
+    s_word, s_state = scaffold_histories[0]
+    s_live_actions = _enabled_actions_at(p_world, s_state, non_disrupt_only=True)
+    s_all_actions = _enabled_actions_at(p_world, s_state, non_disrupt_only=False)
+    s_counts = state_structure_counts(s_state)
+    dead_record = {
+        "word": list(s_word),
+        "word_length": len(s_word),
         "legal_all_events_enabled": bool(
-            _run_prefix(path_world, path_initial, dead_word)[1]
+            _run_prefix(p_world, p_start, s_word)[1]
         ),
-        "final_state": list(dead_state),
-        "final_structure_counts": dead_counts,
-        "final_all_scaffolds": all(v == SCAF for v in dead_state),
-        "enabled_non_disruption_actions": dead_enabled_non_disrupt,
-        "enabled_all_actions": dead_enabled_all,
-        "no_further_non_disruption_action_enabled": len(dead_enabled_non_disrupt) == 0,
-        "dead_end_history_count_same_length": length6_dead_end_count,
-        "dead_end_words_same_length": [list(w) for w, _st in dead_ends],
-        "length6_total_enabled_disruption_free_words": length6_total_count,
-        "length6_terminal_without_disruption_count": length6_terminal_count,
-        "length6_goal_reaching_count": length6_goal_count,
-        "length6_goal_failing_count": length6_fail_count,
-        "length6_all_scaffold_dead_end_count": length6_dead_end_count,
+        "final_state": list(s_state),
+        "final_structure_counts": s_counts,
+        "final_all_scaffolds": all(val == SCAF for val in s_state),
+        "enabled_non_disruption_actions": s_live_actions,
+        "enabled_all_actions": s_all_actions,
+        "no_further_non_disruption_action_enabled": len(s_live_actions) == 0,
+        "dead_end_history_count_same_length": n_scaffold6,
+        "dead_end_words_same_length": [list(word) for word, _ in scaffold_histories],
+        "length6_total_enabled_disruption_free_words": n_total6,
+        "length6_terminal_without_disruption_count": n_terminal6,
+        "length6_goal_reaching_count": n_good6,
+        "length6_goal_failing_count": n_bad6,
+        "length6_all_scaffold_dead_end_count": n_scaffold6,
         "dead_end_subset_qualification": (
             "The five all-scaffold dead-end words are only a subset of the exact "
             "length-6 enumeration: all 160 enabled disruption-free six-event path6 "
@@ -1081,43 +1071,48 @@ def scheduling_dependence_study() -> Dict[str, Any]:
         ),
     }
 
-    path_total = len(path_records)
-    path_goals = len(path_goal_records)
-    schedule_examples = [
+    examples = [
         {
             "kind": "same_budget_goal_vs_failing_word",
-            "budget": length,
-            "initial_state": list(path_initial),
-            "goal_word": list(path_goal_word),
-            "goal_final_state": list(path_goal_state),
-            "goal_reached": bool(path_goal_fn(path_goal_state)),
-            "failing_word": list(path_fail_word),
-            "failing_final_state": list(path_fail_state),
-            "failing_goal_reached": bool(path_goal_fn(path_fail_state)),
+            "budget": horizon5,
+            "initial_state": list(p_start),
+            "goal_word": list(p_good_word),
+            "goal_final_state": list(p_good_state),
+            "goal_reached": bool(p_goal(p_good_state)),
+            "failing_word": list(p_bad_word),
+            "failing_final_state": list(p_bad_state),
+            "failing_goal_reached": bool(p_goal(p_bad_state)),
             "both_disruption_free": True,
             "both_all_events_enabled": True,
             "lesson": (
                 "Two fully enabled disruption-free length-5 schedules from the same "
                 "path6 intact initial state differ: one reaches the alternating "
-                f"goal ({list(path_goal_word)} -> {list(path_goal_state)}) while the other "
-                f"does not ({list(path_fail_word)} -> {list(path_fail_state)}). Existence "
+                f"goal ({list(p_good_word)} -> {list(p_good_state)}) while the other "
+                f"does not ({list(p_bad_word)} -> {list(p_bad_state)}). Existence "
                 "of one successful schedule is existential local formation, not "
                 "schedule-independent organization."
             ),
         },
         {
             "kind": "legal_growth_history_dead_end",
-            "budget": len(dead_word),
-            "initial_state": list(path_initial),
-            "word": list(dead_word),
-            "final_state": list(dead_state),
-            "goal_reached": bool(path_goal_fn(dead_state)),
-            "enabled_non_disruption_actions": dead_enabled_non_disrupt,
-            "enabled_all_actions": dead_enabled_all,
-            "lesson": dead_witness["lesson"],
+            "budget": len(s_word),
+            "initial_state": list(p_start),
+            "word": list(s_word),
+            "final_state": list(s_state),
+            "goal_reached": bool(p_goal(s_state)),
+            "enabled_non_disruption_actions": s_live_actions,
+            "enabled_all_actions": s_all_actions,
+            "lesson": dead_record["lesson"],
         },
     ]
 
+    p_total5 = len(p_rec5)
+    p_good5_count = len(p_good5)
+    top_string = ", ".join(
+        f"{g}: {topology_table[g]['goal_word_count']}/"
+        f"{topology_table[g]['total_enabled_disruption_free_words']}"
+        for g in ("path", "cycle", "star", "grid2x3")
+    )
     return {
         "study": "generational_scheduling_dependence_boundary",
         "definition": (
@@ -1129,42 +1124,42 @@ def scheduling_dependence_study() -> Dict[str, Any]:
             "status, goal/failing counts, endpoint breakdown and the subset of "
             "all-scaffold dead-end words."
         ),
-        "path6_initial_state": list(path_initial),
-        "path6_enabled_disruption_free_length5_total": path_total,
-        "path6_goal_words_count": path_goals,
-        "path6_auditor_counts_match": bool(path_total == 80 and path_goals == 10),
-        "path6_goal_words_all": [list(w) for w in path_goal_words_sorted],
+        "path6_initial_state": list(p_start),
+        "path6_enabled_disruption_free_length5_total": p_total5,
+        "path6_goal_words_count": p_good5_count,
+        "path6_auditor_counts_match": bool(
+            p_total5 == 80 and p_good5_count == 10
+        ),
+        "path6_goal_words_all": [list(word) for word in p_good_words],
         "path6_goal_endpoints_all": [
-            list(st) for st in sorted({tuple(st) for _w, st in path_goal_records})
+            list(st) for st in sorted({tuple(st) for _, st in p_good5})
         ],
-        "path6_enabled_disruption_free_length6_total": length6_total_count,
-        "path6_length6_terminal_without_disruption_count": length6_terminal_count,
-        "path6_length6_nonterminal_without_disruption_count": len(
-            length6_nonterminal_records
-        ),
+        "path6_enabled_disruption_free_length6_total": n_total6,
+        "path6_length6_terminal_without_disruption_count": n_terminal6,
+        "path6_length6_nonterminal_without_disruption_count": len(live6),
         "path6_length6_all_terminal_without_disruption": bool(
-            length6_terminal_count == length6_total_count and length6_total_count > 0
+            n_terminal6 == n_total6 and n_total6 > 0
         ),
-        "path6_length6_goal_words_count": length6_goal_count,
-        "path6_length6_goal_reaching_count": length6_goal_count,
-        "path6_length6_goal_failing_count": length6_fail_count,
-        "path6_length6_all_scaffold_dead_end_count": length6_dead_end_count,
-        "path6_length6_distinct_endpoint_count": len(length6_endpoint_breakdown),
-        "path6_length6_distinct_goal_endpoint_count": len(length6_goal_endpoints),
+        "path6_length6_goal_words_count": n_good6,
+        "path6_length6_goal_reaching_count": n_good6,
+        "path6_length6_goal_failing_count": n_bad6,
+        "path6_length6_all_scaffold_dead_end_count": n_scaffold6,
+        "path6_length6_distinct_endpoint_count": len(endpoint_rows6),
+        "path6_length6_distinct_goal_endpoint_count": len(good_endpoints6),
         "path6_length6_goal_endpoints_all": [
-            list(st) for st in length6_goal_endpoints
+            list(st) for st in good_endpoints6
         ],
         "path6_length6_goal_words_all": [
-            list(w) for w in length6_goal_words_sorted
+            list(word) for word in good_words6
         ],
-        "path6_length6_endpoint_breakdown": length6_endpoint_breakdown,
-        "path6_length6_structure_histogram": length6_structure_histogram,
+        "path6_length6_endpoint_breakdown": endpoint_rows6,
+        "path6_length6_structure_histogram": hist6,
         "path6_length6_expected_auditor_counts_match": bool(
-            length6_total_count == 160
-            and length6_terminal_count == 160
-            and length6_fail_count == 125
-            and length6_goal_count == 35
-            and length6_dead_end_count == 5
+            n_total6 == 160
+            and n_terminal6 == 160
+            and n_bad6 == 125
+            and n_good6 == 35
+            and n_scaffold6 == 5
         ),
         "path6_length6_dead_end_subset_qualification": (
             "The five all-scaffold dead-end words are only a subset of the exact "
@@ -1173,9 +1168,9 @@ def scheduling_dependence_study() -> Dict[str, Any]:
             "action remains); 125 fail the organization goal and 35 reach it; only "
             "5 end in all scaffolds."
         ),
-        "per_topology": per_topology,
-        "schedule_dependence_examples": schedule_examples,
-        "all_scaffold_dead_end_witness": dead_witness,
+        "per_topology": topology_table,
+        "schedule_dependence_examples": examples,
+        "all_scaffold_dead_end_witness": dead_record,
         "existence_vs_schedule_independence": {
             "existential_local_formation": True,
             "schedule_independent_organization": False,
@@ -1183,7 +1178,7 @@ def scheduling_dependence_study() -> Dict[str, Any]:
             "statement": (
                 "The results establish existential local formation under some legal "
                 "schedules, NOT schedule-independent organization. On path6 only "
-                f"{path_goals}/{path_total} enabled disruption-free length-5 words "
+                f"{p_good5_count}/{p_total5} enabled disruption-free length-5 words "
                 "reach the alternating goal; of all 160 enabled disruption-free "
                 "six-event path6 words, all 160 are terminal without disruption "
                 "(no enabled non-disruption action remains), 125 fail the "
@@ -1216,12 +1211,9 @@ def scheduling_dependence_study() -> Dict[str, Any]:
         },
         "lesson": (
             "Schedule dependence is an explicit boundary: path6 has "
-            f"{path_goals}/{path_total} enabled disruption-free length-5 goal words "
+            f"{p_good5_count}/{p_total5} enabled disruption-free length-5 goal words "
             "(70 failing), per-topology length-5 goal counts are "
-            + ", ".join(
-                f"{g}: {per_topology[g]['goal_word_count']}/{per_topology[g]['total_enabled_disruption_free_words']}"
-                for g in ("path", "cycle", "star", "grid2x3")
-            )
+            + top_string
             + "; exact length-6 path6 enumeration gives 160 enabled disruption-free "
             "words, all 160 terminal without disruption, 125 goal-failing and 35 "
             "goal-reaching; the 5 all-scaffold dead-end words are only a subset of "
@@ -1232,21 +1224,71 @@ def scheduling_dependence_study() -> Dict[str, Any]:
 
 
 def build_study() -> Dict[str, Any]:
-    """Build generational study with star adjacency witness and grid no-catalyze control."""
-    by_graph={g:analyze_graph(g) for g in ("path","cycle","star","grid2x3")}
-    # exact BFS star count-only comparison and exact scale checks are inside scale_study()
-    scale=scale_study()
-    variants=rule_variants()
-    star_witness=star_role_scaffold_adjacency_witness()
-    grid_nocat=grid_no_catalyze_control()
-    sched=scheduling_dependence_study()
-    counterexamples=[
-            {"name":"star_topology_blocks_alternating_chain","evidence":f"star6 count-only goal reachable in {by_graph['star']['count_only_goal']['optimal']['min_events']} events but alternating-chain goal unreachable (1296 states explored); star6 max simple path is {star_witness['star_max_simple_path_vertices']} vertices so no 4-vertex simple path exists; witness nucleate_0,grow_1,disrupt_0,role_0,catalyze_3 has role site {star_witness['role_sites']} adjacent to newly catalyzed scaffold site {star_witness['newly_catalyzed_scaffold_sites']} (role_scaffold_adjacency={star_witness['role_scaffold_adjacency']}) and alternating chain length3 {star_witness['alternating_chain_length3']}, chain length4 {star_witness['alternating_chain_length4']}","lesson":"structure counts alone miss cumulative adjacency/generation; the star obstruction is absence of a 4-vertex simple path (star max simple path 3 vertices), not inability of a role to neighbor a scaffold."},
-            {"name":"no_catalyze_costs_extra_disrupt","evidence":f"path no_catalyze min_events={variants['intact_no_catalyze']['min_events']} vs base5; witness uses disrupt to free a site","lesson":"On path6, role-to-scaffold catalysis lowers cumulative generation cost by2 and avoids disruption, but is not strictly necessary when disrupt can free a site; contrast grid2x3 reaching the alternating goal in 5 events with catalysis disabled, so final adjacency does not establish causal generation by catalysis."},
-            {"name":"no_grow_substitutable_by_catalyze","evidence":f"path no_grow min_events={variants['intact_no_grow']['min_events']}","lesson":"scaffold growth is not necessary when role-catalyzed scaffold creation can produce alternating generations."},
-            {"name":"role_scaffold_only_still_reaches_goal","evidence":f"path role_scaffold_only min_events={variants['intact_role_scaffold_only']['min_events']}","lesson":"role propagation rule is not a boundary for this alternating-chain goal because catalyzed scaffolds provide adjacency."},
-        ]
-    # Explicit counterexamples to the refuted L+1 / n>=L+2 scale formula.
+    """Build the generational study and its boundary records."""
+    by_graph = {g: analyze_graph(g) for g in ("path", "cycle", "star", "grid2x3")}
+    scale = scale_study()
+    variants = rule_variants()
+    star_witness = star_role_scaffold_adjacency_witness()
+    grid_nocat = grid_no_catalyze_control()
+    sched = scheduling_dependence_study()
+    counterexamples = [
+        {
+            "name": "star_topology_blocks_alternating_chain",
+            "evidence": (
+                f"star6 count-only goal reachable in "
+                f"{by_graph['star']['count_only_goal']['optimal']['min_events']} events "
+                "but alternating-chain goal unreachable (1296 states explored); "
+                f"star6 max simple path is {star_witness['star_max_simple_path_vertices']} "
+                "vertices so no 4-vertex simple path exists; witness "
+                f"nucleate_0,grow_1,disrupt_0,role_0,catalyze_3 has role site "
+                f"{star_witness['role_sites']} adjacent to newly catalyzed scaffold site "
+                f"{star_witness['newly_catalyzed_scaffold_sites']} "
+                f"(role_scaffold_adjacency={star_witness['role_scaffold_adjacency']}) "
+                f"and alternating chain length3 {star_witness['alternating_chain_length3']}, "
+                f"chain length4 {star_witness['alternating_chain_length4']}"
+            ),
+            "lesson": (
+                "structure counts alone miss cumulative adjacency/generation; the star "
+                "obstruction is absence of a 4-vertex simple path (star max simple path "
+                "3 vertices), not inability of a role to neighbor a scaffold."
+            ),
+        },
+        {
+            "name": "no_catalyze_costs_extra_disrupt",
+            "evidence": (
+                f"path no_catalyze min_events={variants['intact_no_catalyze']['min_events']} "
+                "vs base5; witness uses disrupt to free a site"
+            ),
+            "lesson": (
+                "On path6, role-to-scaffold catalysis lowers cumulative generation cost "
+                "by2 and avoids disruption, but is not strictly necessary when disrupt "
+                "can free a site; contrast grid2x3 reaching the alternating goal in 5 "
+                "events with catalysis disabled, so final adjacency does not establish "
+                "causal generation by catalysis."
+            ),
+        },
+        {
+            "name": "no_grow_substitutable_by_catalyze",
+            "evidence": (
+                f"path no_grow min_events={variants['intact_no_grow']['min_events']}"
+            ),
+            "lesson": (
+                "scaffold growth is not necessary when role-catalyzed scaffold creation "
+                "can produce alternating generations."
+            ),
+        },
+        {
+            "name": "role_scaffold_only_still_reaches_goal",
+            "evidence": (
+                f"path role_scaffold_only min_events="
+                f"{variants['intact_role_scaffold_only']['min_events']}"
+            ),
+            "lesson": (
+                "role propagation rule is not a boundary for this alternating-chain "
+                "goal because catalyzed scaffolds provide adjacency."
+            ),
+        },
+    ]
     for ce in scale["counterexamples"]:
         counts = ce["achieved_by_graph"]["path"]["achieved_counts"]
         if ce["old_capacity_n_ge_L_plus_2"]:
@@ -1256,69 +1298,82 @@ def build_study() -> Dict[str, Any]:
                 f"old n>=L+2 capacity failed at n={ce['n']} "
                 f"(needs {ce['chain_length'] + 2})"
             )
-        counterexamples.append({
-            "name": ce["name"],
+        counterexamples.append(
+            {
+                "name": ce["name"],
+                "evidence": (
+                    f"path/cycle n={ce['n']} L={ce['chain_length']}: "
+                    f"{ce['event_count']}-event word achieves alternating chain with "
+                    f"scaffold={counts['scaffold']}, role={counts['role']}; "
+                    f"{capacity_note}; old L+1 formula predicted "
+                    f"{ce['old_formula_min_events']} events; correct "
+                    f"expected_min_events=max(L,5)={ce['expected_min_events']}"
+                ),
+                "lesson": ce["lesson"],
+            }
+        )
+    counterexamples.append(
+        {
+            "name": "schedule_dependence_path6_only_10_of_80_words_reach_goal",
             "evidence": (
-                f"path/cycle n={ce['n']} L={ce['chain_length']}: "
-                f"{ce['event_count']}-event word achieves alternating chain with "
-                f"scaffold={counts['scaffold']}, role={counts['role']}; "
-                f"{capacity_note}; old L+1 formula predicted "
-                f"{ce['old_formula_min_events']} events; correct "
-                f"expected_min_events=max(L,5)={ce['expected_min_events']}"
+                f"From path6 intact initial state {sched['path6_initial_state']}, "
+                f"{sched['path6_enabled_disruption_free_length5_total']} fully enabled "
+                "disruption-free length-5 words exist; only "
+                f"{sched['path6_goal_words_count']} reach the alternating goal. "
+                f"Goal example {sched['schedule_dependence_examples'][0]['goal_word']} -> "
+                f"{sched['schedule_dependence_examples'][0]['goal_final_state']}; "
+                f"failing example {sched['schedule_dependence_examples'][0]['failing_word']} -> "
+                f"{sched['schedule_dependence_examples'][0]['failing_final_state']}."
             ),
-            "lesson": ce["lesson"],
-        })
-    counterexamples.append({
-        "name": "schedule_dependence_path6_only_10_of_80_words_reach_goal",
-        "evidence": (
-            f"From path6 intact initial state {sched['path6_initial_state']}, "
-            f"{sched['path6_enabled_disruption_free_length5_total']} fully enabled "
-            "disruption-free length-5 words exist; only "
-            f"{sched['path6_goal_words_count']} reach the alternating goal. "
-            f"Goal example {sched['schedule_dependence_examples'][0]['goal_word']} -> "
-            f"{sched['schedule_dependence_examples'][0]['goal_final_state']}; "
-            f"failing example {sched['schedule_dependence_examples'][0]['failing_word']} -> "
-            f"{sched['schedule_dependence_examples'][0]['failing_final_state']}."
-        ),
-        "lesson": (
-            "Existential local formation under one legal schedule does not imply "
-            "schedule-independent organization: most enabled disruption-free "
-            "length-5 words fail to reach the alternating goal, so schedule "
-            "independence is false for this finite world."
-        ),
-    })
-    counterexamples.append({
-        "name": "schedule_dead_end_all_scaffold_no_non_disruption_action",
-        "evidence": (
-            f"Legal six-event disruption-free growth history "
-            f"{sched['all_scaffold_dead_end_witness']['word']} ends in "
-            f"{sched['all_scaffold_dead_end_witness']['final_state']} (all scaffolds); "
-            "enabled non-disruption actions="
-            f"{sched['all_scaffold_dead_end_witness']['enabled_non_disruption_actions']}, "
-            "enabled all actions="
-            f"{sched['all_scaffold_dead_end_witness']['enabled_all_actions']}. "
-            "Five all-scaffold dead-end words are only a subset of the exact "
-            f"six-event enumeration: {sched['path6_enabled_disruption_free_length6_total']} "
-            f"enabled disruption-free length-6 words, all "
-            f"{sched['path6_length6_terminal_without_disruption_count']} terminal "
-            "without disruption, "
-            f"{sched['path6_length6_goal_failing_count']} goal-failing and "
-            f"{sched['path6_length6_goal_words_count']} goal-reaching."
-        ),
-        "lesson": (
-            "A legal longer growth history can fill every site with scaffold and "
-            "eliminate all further non-disruption actions, leaving only disrupt "
-            "moves; schedule choice can dead-end organization. Qualification: the "
-            "five all-scaffold dead-end words are only a subset; all 160 enabled "
-            "disruption-free six-event path6 histories are terminal without "
-            "disruption (no enabled non-disruption action remains) and 125 fail "
-            "the organization goal (35 reach it)."
-        ),
-    })
+            "lesson": (
+                "Existential local formation under one legal schedule does not imply "
+                "schedule-independent organization: most enabled disruption-free "
+                "length-5 words fail to reach the alternating goal, so schedule "
+                "independence is false for this finite world."
+            ),
+        }
+    )
+    dead = sched["all_scaffold_dead_end_witness"]
+    counterexamples.append(
+        {
+            "name": "schedule_dead_end_all_scaffold_no_non_disruption_action",
+            "evidence": (
+                "Legal six-event disruption-free growth history "
+                f"{dead['word']} ends in {dead['final_state']} (all scaffolds); "
+                f"enabled non-disruption actions={dead['enabled_non_disruption_actions']}, "
+                f"enabled all actions={dead['enabled_all_actions']}. "
+                "Five all-scaffold dead-end words are only a subset of the exact "
+                f"six-event enumeration: "
+                f"{sched['path6_enabled_disruption_free_length6_total']} enabled "
+                "disruption-free length-6 words, all "
+                f"{sched['path6_length6_terminal_without_disruption_count']} terminal "
+                "without disruption, "
+                f"{sched['path6_length6_goal_failing_count']} goal-failing and "
+                f"{sched['path6_length6_goal_words_count']} goal-reaching."
+            ),
+            "lesson": (
+                "A legal longer growth history can fill every site with scaffold and "
+                "eliminate all further non-disruption actions, leaving only disrupt "
+                "moves; schedule choice can dead-end organization. Qualification: the "
+                "five all-scaffold dead-end words are only a subset; all 160 enabled "
+                "disruption-free six-event path6 histories are terminal without "
+                "disruption (no enabled non-disruption action remains) and 125 fail "
+                "the organization goal (35 reach it)."
+            ),
+        }
+    )
     return {
         "study": "role_catalyzed_generational_cumulative_organization",
-        "rule_summary": "nucleate raw-pair-2 -> scaffold; grow scaffold neighbor -> scaffold; role scaffold/role neighbor -> role; catalyze role neighbor -> scaffold (new generation); disrupt -> vacant; one-site local writes only, no supplied structure.",
-        "goal": "scaffold>=3, role>=2, simple alternating SCAFFOLD-ROLE-SCAFFOLD-ROLE chain length4",
+        "rule_summary": (
+            "nucleate raw-pair-2 -> scaffold; grow scaffold neighbor -> scaffold; "
+            "role scaffold/role neighbor -> role; catalyze role neighbor -> scaffold "
+            "(new generation); disrupt -> vacant; one-site local writes only, no "
+            "supplied structure."
+        ),
+        "goal": (
+            "scaffold>=3, role>=2, simple alternating SCAFFOLD-ROLE-SCAFFOLD-ROLE "
+            "chain length4"
+        ),
         "by_graph": by_graph,
         "rule_variants_path6": variants,
         "star_role_scaffold_adjacency_witness": star_witness,
@@ -1327,13 +1382,15 @@ def build_study() -> Dict[str, Any]:
         "scale": scale,
         "scheduling_dependence": sched,
         "counterexamples": counterexamples,
-        "scope": (
-            "Finite exact local-event graph worlds; deterministic; no physical/"
-            "quantum/gravity claim; schedule dependence explicitly bounded: results "
-            "establish existential local formation under some legal schedules, not "
-            "schedule-independent organization (path6 10/80 length-5 goal words; "
-            "exact length-6 path6 enumeration: all 160 enabled disruption-free "
-            "six-event words terminal without disruption, 125 goal-failing, 35 "
-            "goal-reaching, with only 5 all-scaffold dead-end words as a subset)."
+        "scope": "".join(
+            (
+                "Finite exact local-event graph worlds; deterministic; no physical/",
+                "quantum/gravity claim; schedule dependence explicitly bounded: results ",
+                "establish existential local formation under some legal schedules, not ",
+                "schedule-independent organization (path6 10/80 length-5 goal words; ",
+                "exact length-6 path6 enumeration: all 160 enabled disruption-free ",
+                "six-event words terminal without disruption, 125 goal-failing, 35 ",
+                "goal-reaching, with only 5 all-scaffold dead-end words as a subset).",
+            )
         ),
     }

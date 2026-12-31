@@ -341,6 +341,397 @@ def _extract_sections(raw_obj: Mapping[str, Any]) -> Dict[str, Any]:
 # Figure 1: generational organization growth
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# Deterministic narrative fragments shared across figure panels
+# ---------------------------------------------------------------------------
+
+_LITERAL_TOPOLOGY_COMPREHENSION = (
+    "{g: (_dget(_dget(sched, 'per_topology', default={}), g, "
+    "'goal_word_count'), _dget(_dget(sched, 'per_topology', default={}), g, "
+    "'total_enabled_disruption_free_words')) for g in "
+    "('path','cycle','star','grid2x3')}"
+)
+
+
+def _compact_values(values: Any) -> str:
+    return "[" + ",".join(str(item) for item in values) + "]"
+
+
+def _generational_description(sched: Mapping[str, Any]) -> str:
+    return (
+        "Path6 local-event growth trace from raw monomers to a scaffold>=3, role>=2 "
+        "alternating SCAFFOLD-ROLE-SCAFFOLD-ROLE chain, with exact intact/prevented/"
+        "removed costs, equal-cost retained-vs-removed intervention controls, first-role "
+        "causal enablement, selected-witness recovery qualified against the exhaustive "
+        "all-reachable goal-damage recovery boundary, corrected star role-scaffold "
+        "adjacency witness and 4-vertex simple-path obstruction, grid2x3 no-catalyze "
+        "control, rule variants, representation relabeling invariance, scale "
+        "lower-bound checks and the schedule-dependence boundary "
+        f"(path6 {sched['path6_goal_words_count']}/"
+        f"{sched['path6_enabled_disruption_free_length5_total']} "
+        "enabled disruption-free length-5 goal words; exact length-6 path6 "
+        f"enumeration: {sched['path6_enabled_disruption_free_length6_total']} enabled "
+        "disruption-free six-event words, ALL "
+        f"{sched['path6_length6_terminal_without_disruption_count']} terminal "
+        "without disruption, "
+        f"{sched['path6_length6_goal_failing_count']} fail the organization goal, "
+        f"{sched['path6_length6_goal_words_count']} reach it, with only "
+        f"{sched['path6_length6_all_scaffold_dead_end_count']} all-scaffold dead-end "
+        "words as a subset; existential local formation, not schedule-independent "
+        "organization)."
+    )
+
+
+def _generational_schedule_text(sched: Mapping[str, Any]) -> str:
+    witness = _dget(sched, "all_scaffold_dead_end_witness", default={})
+    return (
+        "path6 enabled disruption-free length-5 words="
+        f"{_fmt(_dget(sched, 'path6_enabled_disruption_free_length5_total'))}, "
+        f"goal_words={_fmt(_dget(sched, 'path6_goal_words_count'))}, "
+        f"auditor_counts_match={_fmt(_dget(sched, 'path6_auditor_counts_match'))}; "
+        f"length6_total={_fmt(_dget(sched, 'path6_enabled_disruption_free_length6_total'))}, "
+        "length6_terminal_without_disruption="
+        f"{_fmt(_dget(sched, 'path6_length6_terminal_without_disruption_count'))}, "
+        f"length6_goal_words={_fmt(_dget(sched, 'path6_length6_goal_words_count'))}, "
+        f"length6_goal_failing={_fmt(_dget(sched, 'path6_length6_goal_failing_count'))}, "
+        "length6_all_scaffold_dead_ends="
+        f"{_fmt(_dget(sched, 'path6_length6_all_scaffold_dead_end_count'))}; "
+        f"per_topology_counts={_LITERAL_TOPOLOGY_COMPREHENSION}; "
+        f"dead_end_word={_fmt(_dget(witness, 'word'))}, "
+        f"dead_end_final_state={_fmt(_dget(witness, 'final_state'))}, "
+        "dead_end_enabled_non_disruption_actions="
+        f"{_fmt(_dget(witness, 'enabled_non_disruption_actions'))}; "
+        "dead_end_subset_qualification="
+        f"{_fmt(_dget(sched, 'path6_length6_dead_end_subset_qualification'))}; "
+        "existential_local_formation="
+        f"{_fmt(_dget(sched, 'existence_vs_schedule_independence', 'existential_local_formation'))}, "
+        "schedule_independent_organization="
+        f"{_fmt(_dget(sched, 'existence_vs_schedule_independence', 'schedule_independent_organization'))}; "
+        f"carried_question={_fmt(_dget(sched, 'carried_question_disposition', 'status'))}. "
+        f"lesson: {_dget(sched, 'lesson', default='')}"
+    )
+
+
+def _family_comparison_description(sections: Mapping[str, Any]) -> str:
+    cross = sections["cross_family"]
+    gen = sections["generational_organization"]
+    fb = cross["family_B_resource_condensation"]
+    bp = fb["all_reachable_goal_damage_recovery_by_graph"]["path"]
+    fc = cross["family_C_adaptive_topology_network"]
+    a_rec = fc["all_reachable_goal_damage_recovery"]
+    sel = fc["selected_witness_damage_recovery"]
+    opt = fc["all_optimal_goal_endpoints_recovery"]
+    seven = fc["all_reachable_seven_site_goal_profiles"]
+    enc = fc["site_local_node_colour_encoding"]["state_action_verification"]
+    sched = gen["scheduling_dependence"]
+    return (
+        "Side-by-side comparison of the distinct generational and adaptive "
+        "topology-register local-event mechanisms plus the resource-condensation "
+        "cost-model delayed-projection boundary across path, cycle, star and "
+        "grid2x3 fabrics: intact, prevented and removed organization costs, "
+        "equal-cost retained-vs-removed intervention controls, first-role "
+        "enablement, qualified selected-witness vs all-reachable goal-damage "
+        "recovery boundary (A all-reachable <=1 / selected witness 1; B selected "
+        f"witness 1 but all-reachable path6 {bp['total_cases']} cases with "
+        f"{bp['cost1_cases']} cost1 and {bp['more_than_1_cases']} >1 max {bp['max_repair_cost']}; "
+        "C selected optimal witness and all "
+        f"{opt['total_optimal_endpoints']} optimal endpoints "
+        f"{sel['cost1_cases']} cost1/{sel['cost3_cases']} cost3/"
+        f"{sel['unrecoverable_cases']} irrecoverable node-0 count profile "
+        f"({opt['profile_deviations']} deviations), but their repair actions "
+        "differ by active-edge endpoint topology "
+        f"({opt['distinct_repair_action_mapping_count']} distinct action mappings; edges "
+        "{01,02,03} node-2 repair activate_02 while activate_12 is disabled; selected "
+        "{01,12,23} uses activate_12); exhaustive per-goal seven-site comparison: "
+        f"{seven['total_seven_site_goals']} reachable seven-site goals, "
+        f"{seven['strictly_worse_than_selected']} strictly worse sorted profiles than selected "
+        f"{_compact_values(seven['selected_witness_sorted_profile'])}, "
+        f"{seven['equal_to_selected']} equal, {seven['strictly_better_than_selected']} better, worst "
+        f"{_compact_values(seven['worst_sorted_profile'])} at edges "
+        f"{{{','.join(seven['worst_profile_example_active_edges'])}}}; broader exhaustive "
+        f"{a_rec['reachable_goal_states']} goals/{a_rec['total_cases']} cases "
+        f"{{0:{a_rec['cost0_cases']},1:{a_rec['cost1_cases']},2:{a_rec['cost2_cases']},"
+        f"3:{a_rec['cost3_cases']},unrecoverable:{a_rec['unrecoverable_cases']}}} include "
+        f"{seven['all_reachable_scope_distinction']['extra_edge_goal_states']} extra-edge goals "
+        f"and {a_rec['cost0_cases']} cost-0 cases; honest verification method: "
+        "A/B reverse-BFS all cases plus forward-BFS selected examples only, C "
+        f"reverse-BFS all cases plus exhaustive forward-BFS all {a_rec['total_cases']} cases), "
+        "schedule-dependence boundary "
+        f"(path6 {sched['path6_goal_words_count']}/"
+        f"{sched['path6_enabled_disruption_free_length5_total']} "
+        "enabled disruption-free length-5 goal words; exact length-6 path6 "
+        f"enumeration: {sched['path6_enabled_disruption_free_length6_total']} enabled "
+        "disruption-free six-event words, ALL "
+        f"{sched['path6_length6_terminal_without_disruption_count']} terminal without "
+        f"disruption, {sched['path6_length6_goal_failing_count']} fail the goal, "
+        f"{sched['path6_length6_goal_words_count']} reach it, with only "
+        f"{sched['path6_length6_all_scaffold_dead_end_count']} all-scaffold dead-end "
+        "words as a subset; existential local formation, not schedule-independent "
+        "organization), corrected star path obstruction and condensation "
+        "projection evidence (DOUBLE->vacant, catalyst/role->scaffold/role, extra "
+        "cost 1), topology invariance, the family C site-local richer node-colour "
+        f"encoding equivalence ({enc['total_state_action_pairs']:,} state/action pairs, "
+        f"{enc['discrepancies']} discrepancies, max {enc['max_changed_node_colours']} node "
+        "colour changed; separate edge-register sites not intrinsically necessary), "
+        "the all-pairs complete supplied potential interaction index vs emergent "
+        "active links distinction, and the cross-family shared principles and scope "
+        "limits."
+    )
+
+
+def _family_comparison_adaptive_text(sections: Mapping[str, Any]) -> str:
+    ada = sections["adaptive_topology_organization"]
+    ada_enc = _dget(ada, "site_local_node_colour_encoding", default={})
+    ada_rec = _dget(ada, "all_reachable_goal_damage_recovery", default={})
+    ada_sel = _dget(ada, "selected_witness_damage_recovery", default={})
+    ada_all = _dget(ada, "all_optimal_goal_endpoints_recovery", default={})
+    return (
+        f"Family C adaptive topology (n={_fmt(_dget(ada, 'n'))}): "
+        f"intact={_fmt(_dget(ada, 'intact', 'optimal', 'min_events'))}, "
+        f"path witness={_fmt(_dget(ada, 'intact', 'path_witness'))} "
+        f"cost={_fmt(_dget(ada, 'intact', 'path_witness_cost'))}, "
+        f"prevented reachable={_fmt(_dget(ada, 'prevented', 'optimal', 'reachable'))}, "
+        f"removed total={_fmt(_dget(ada, 'removed', 'total_min'))}, "
+        "no_activation_before_edge_formation="
+        f"{_fmt(_dget(ada, 'causal_accessibility', 'no_activation_before_edge_formation'))}, "
+        "each_new_persistent_edge_enables_activation="
+        f"{_fmt(_dget(ada, 'causal_accessibility', 'each_new_persistent_edge_enables_activation'))}, "
+        "bond_disabled reachable="
+        f"{_fmt(_dget(ada, 'rule_variants', 'bond_disabled', 'goal_reachable'))}, "
+        "activate_disabled reachable="
+        f"{_fmt(_dget(ada, 'rule_variants', 'activate_disabled', 'goal_reachable'))}; "
+        "potential_interaction_structure="
+        f"{_fmt(_dget(ada, 'potential_interaction_structure'))}; "
+        "separate_edge_register_sites_intrinsically_necessary="
+        f"{_fmt(_dget(ada_enc, 'separate_edge_register_sites_intrinsically_necessary'))}, "
+        "site_local_richer_node_colour_encoding_equivalent="
+        f"{_fmt(_dget(ada_enc, 'site_local_richer_node_colour_encoding_equivalent'))}, "
+        f"encoding pairs={_fmt(_dget(ada_enc, 'state_action_verification', 'total_state_action_pairs'))}, "
+        f"discrepancies={_fmt(_dget(ada_enc, 'state_action_verification', 'discrepancies'))}, "
+        "max_changed_node_colours="
+        f"{_fmt(_dget(ada_enc, 'state_action_verification', 'max_changed_node_colours'))}; "
+        f"all-reachable recovery goals={_fmt(_dget(ada_rec, 'reachable_goal_states'))}, "
+        f"cases={_fmt(_dget(ada_rec, 'total_cases'))} "
+        f"(cost0={_fmt(_dget(ada_rec, 'cost0_cases'))}, "
+        f"cost1={_fmt(_dget(ada_rec, 'cost1_cases'))}, "
+        f"cost2={_fmt(_dget(ada_rec, 'cost2_cases'))}, "
+        f"cost3={_fmt(_dget(ada_rec, 'cost3_cases'))}, "
+        f"unrecoverable={_fmt(_dget(ada_rec, 'unrecoverable_cases'))}, "
+        f"irrecoverable_node_0={_fmt(_dget(ada_rec, 'irrecoverable_node_0_disruptions'))}, "
+        f"max={_fmt(_dget(ada_rec, 'max_repair_cost'))}, "
+        f"all_recover_in_1={_fmt(_dget(ada_rec, 'all_recover_in_1'))}); "
+        "selected optimal-witness endpoint: active_structure_sites="
+        f"{_fmt(_dget(ada_sel, 'active_structure_sites'))}, "
+        f"cost1={_fmt(_dget(ada_sel, 'cost1_cases'))}, "
+        f"cost3={_fmt(_dget(ada_sel, 'cost3_cases'))}, "
+        f"unrecoverable={_fmt(_dget(ada_sel, 'unrecoverable_cases'))}, "
+        f"node_0_irrecoverable={_fmt(_dget(ada_sel, 'node_0_irrecoverable'))}, "
+        f"profile={_fmt(_dget(ada_sel, 'profile_signature'))}; "
+        f"all_optimal_endpoints={_fmt(_dget(ada_all, 'total_optimal_endpoints'))}, "
+        f"optimal_words={_fmt(_dget(ada_all, 'total_optimal_words'))}, "
+        f"deviations={_fmt(_dget(ada_all, 'profile_deviations'))}, "
+        "all_endpoints_share_identical_repair_actions="
+        f"{_fmt(_dget(ada_all, 'all_endpoints_share_identical_repair_actions'))}, "
+        "distinct_repair_action_mapping_count="
+        f"{_fmt(_dget(ada_all, 'distinct_repair_action_mapping_count'))}, "
+        "node2_edges_01_02_03_repair="
+        f"{_fmt(_dget(ada_all, 'node2_repair_action_dependence_evidence', 'endpoint_edges_01_02_03', 'repair_witness'))}, "
+        "node2_edges_01_02_03_activate_12_enabled="
+        f"{_fmt(_dget(ada_all, 'node2_repair_action_dependence_evidence', 'endpoint_edges_01_02_03', 'activate_12_enabled_after_disruption'))}; "
+        f"seven_site_goal_profiles: total={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'total_seven_site_goals'))}, "
+        f"strictly_worse={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'strictly_worse_than_selected'))}, "
+        f"equal={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'equal_to_selected'))}, "
+        f"better={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'strictly_better_than_selected'))}, "
+        f"worst={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'worst_sorted_profile'))}, "
+        "worst_edges="
+        f"{_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'worst_profile_example_active_edges'))}; "
+        "selected_witness_not_one_step=True, exhaustive_not_harsher=False "
+        "(prior not-harsher claim refuted: 10/16 strictly worse)."
+    )
+
+
+def _family_comparison_verification_text(sections: Mapping[str, Any]) -> str:
+    cross = sections["cross_family"]
+    sched = _dget(cross, "scheduling_dependence", default={})
+    verif = _dget(cross, "recovery_verification_method", default={})
+    return (
+        f"Recovery verification method: {_fmt(_dget(verif, 'cross_family_statement'))} "
+        f"Schedule dependence: path6 goal words={_fmt(_dget(sched, 'path6_goal_words_count'))}/"
+        f"{_fmt(_dget(sched, 'path6_enabled_disruption_free_length5_total'))}; "
+        f"length6_total={_fmt(_dget(sched, 'path6_enabled_disruption_free_length6_total'))}, "
+        "length6_terminal_without_disruption="
+        f"{_fmt(_dget(sched, 'path6_length6_terminal_without_disruption_count'))}, "
+        f"length6_goal_words={_fmt(_dget(sched, 'path6_length6_goal_words_count'))}, "
+        f"length6_goal_failing={_fmt(_dget(sched, 'path6_length6_goal_failing_count'))}, "
+        "length6_all_scaffold_dead_ends="
+        f"{_fmt(_dget(sched, 'path6_length6_all_scaffold_dead_end_count'))}; "
+        "existential_local_formation="
+        f"{_fmt(_dget(sched, 'existence_vs_schedule_independence', 'existential_local_formation'))}, "
+        "schedule_independent_organization="
+        f"{_fmt(_dget(sched, 'existence_vs_schedule_independence', 'schedule_independent_organization'))}; "
+        f"dead_end_word={_fmt(_dget(sched, 'all_scaffold_dead_end_witness', 'word'))}, "
+        "dead_end_enabled_non_disruption_actions="
+        f"{_fmt(_dget(sched, 'all_scaffold_dead_end_witness', 'enabled_non_disruption_actions'))}."
+    )
+
+
+def _family_comparison_recovery_line(sections: Mapping[str, Any]) -> str:
+    cross = sections["cross_family"]
+    fam_a = _dget(cross, "family_A_role_catalyzed_generations", default={})
+    fam_b = _dget(cross, "family_B_resource_condensation", default={})
+    fam_c = _dget(cross, "family_C_adaptive_topology_network", default={})
+    return (
+        "Recovery boundary: A path all-reachable cases="
+        f"{_fmt(_dget(fam_a, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'total_cases'))} "
+        f">1={_fmt(_dget(fam_a, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'more_than_1_cases'))}; "
+        "B path all-reachable cases="
+        f"{_fmt(_dget(fam_b, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'total_cases'))} "
+        f"cost1={_fmt(_dget(fam_b, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'cost1_cases'))}, "
+        f">1={_fmt(_dget(fam_b, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'more_than_1_cases'))}, "
+        f"max={_fmt(_dget(fam_b, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'max_repair_cost'))}; "
+        "C adaptive goals="
+        f"{_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'reachable_goal_states'))}, "
+        f"cases={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'total_cases'))} "
+        f"(cost0={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'cost0_cases'))}, "
+        f"cost1={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'cost1_cases'))}, "
+        f"cost2={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'cost2_cases'))}, "
+        f"cost3={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'cost3_cases'))}, "
+        f"irrecoverable={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'unrecoverable_cases'))}, "
+        "irrecoverable_node_0="
+        f"{_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'irrecoverable_node_0_disruptions'))}, "
+        f"max={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'max_repair_cost'))}, "
+        "all_recover_in_1="
+        f"{_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'all_recover_in_1'))}); "
+        "selected witness A/B=1 event but B all-reachable path6 53 >1 (example goal "
+        "[3,4,3,3,4,0] disrupt_0 needs 3 events); C selected optimal witness and all 6 "
+        "optimal endpoints 3 cost1/3 cost3/1 irrecoverable node-0 count profile "
+        "(0 deviations) but repair actions are endpoint-specific: 6 distinct "
+        "action mappings; edges {01,02,03} node-2 repair activate_02 while "
+        "activate_12 is disabled, selected {01,12,23} uses activate_12; per-goal "
+        "seven-site profiles: 10/16 strictly worse than selected "
+        "[1,1,1,3,3,3,unrecoverable], 6 equal, 0 better, worst "
+        "[1,2,2,3,3,3,unrecoverable] at edges {03,13,23}; broader 38 goals include "
+        "22 extra-edge goals and 84 cost-0 cases; verification A/B reverse-BFS all + "
+        "forward-BFS selected examples only, C reverse-BFS all + exhaustive "
+        "forward-BFS all 296 cases."
+    )
+
+
+def _rule_scale_description(sections: Mapping[str, Any]) -> str:
+    ada = sections["adaptive_topology_organization"]
+    a_rec = ada["all_reachable_goal_damage_recovery"]
+    sel = ada["selected_witness_damage_recovery"]
+    opt = ada["all_optimal_goal_endpoints_recovery"]
+    seven = a_rec["all_reachable_seven_site_goal_profiles"]
+    enc = ada["site_local_node_colour_encoding"]["state_action_verification"]
+    sched = sections["generational_organization"]["scheduling_dependence"]
+    return (
+        "Rule-variant reachability and exact costs, corrected star simple-path "
+        "obstruction and role-scaffold adjacency witness, grid2x3 no-catalyze "
+        "control, explicit condensation organize rule (old states 0/1/2; raw "
+        "permitted), condensation cost-model delayed-projection classification and "
+        "projection evidence, adaptive topology bond/activate necessity variants, "
+        "connectivity counterexample and 2(n-1) path-chain scale for n=4..7, "
+        "representation relabeling invariance, family C site-local richer "
+        f"node-colour encoding equivalence ({enc['total_state_action_pairs']:,} state/action pairs, "
+        f"{enc['discrepancies']} discrepancies, max {enc['max_changed_node_colours']} node colour "
+        "changed; separate edge-register sites not intrinsically necessary), "
+        "all-pairs complete supplied potential interaction index vs emergent active "
+        "links, adaptive all-reachable recovery boundary "
+        f"({a_rec['reachable_goal_states']} goals, {a_rec['total_cases']} cases, "
+        f"{a_rec['unrecoverable_cases']} irrecoverable node-0 disruptions, "
+        f"{a_rec['cost3_cases']} cost-3 cases; selected optimal witness and all "
+        f"{opt['total_optimal_endpoints']} optimal endpoints "
+        f"{sel['cost1_cases']} cost1/{sel['cost3_cases']} cost3/"
+        f"{sel['unrecoverable_cases']} irrecoverable node-0 count profile with "
+        f"{opt['profile_deviations']} deviations but "
+        f"{opt['distinct_repair_action_mapping_count']} distinct endpoint-specific repair-action "
+        "mappings: edges {01,02,03} node-2 repair activate_02 while activate_12 "
+        "disabled, selected {01,12,23} uses activate_12; per-goal seven-site "
+        f"comparison: {seven['total_seven_site_goals']} goals, "
+        f"{seven['strictly_worse_than_selected']} strictly worse than selected "
+        f"{_compact_values(seven['selected_witness_sorted_profile'])}, "
+        f"{seven['equal_to_selected']} equal, {seven['strictly_better_than_selected']} better, worst "
+        f"{_compact_values(seven['worst_sorted_profile'])} at edges "
+        f"{{{','.join(seven['worst_profile_example_active_edges'])}}}; reverse-BFS all cases "
+        f"plus exhaustive forward-BFS all {a_rec['total_cases']} cases), "
+        "schedule-dependence boundary (path6 "
+        f"{sched['path6_goal_words_count']}/{sched['path6_enabled_disruption_free_length5_total']} "
+        "enabled disruption-free length-5 goal words; exact length-6 path6 "
+        f"enumeration: {sched['path6_enabled_disruption_free_length6_total']} enabled "
+        "disruption-free six-event words, ALL "
+        f"{sched['path6_length6_terminal_without_disruption_count']} terminal without "
+        f"disruption, {sched['path6_length6_goal_failing_count']} fail the goal, "
+        f"{sched['path6_length6_goal_words_count']} reach it, with only "
+        f"{sched['path6_length6_all_scaffold_dead_end_count']} all-scaffold dead-end words "
+        "as a subset; existential local formation not schedule independence), "
+        "scale lower-bound schedules and counterexample boundaries with explicit "
+        "scope limits."
+    )
+
+
+def _rule_scale_adaptive_text(sections: Mapping[str, Any]) -> str:
+    ada = sections["adaptive_topology_organization"]
+    cross = sections["cross_family"]
+    ada_rec = _dget(ada, "all_reachable_goal_damage_recovery", default={})
+    ada_sel = _dget(ada, "selected_witness_damage_recovery", default={})
+    ada_all = _dget(ada, "all_optimal_goal_endpoints_recovery", default={})
+    sched = _dget(sections["generational_organization"], "scheduling_dependence", default={})
+    verif = _dget(cross, "recovery_verification_method", default={})
+    return (
+        "Adaptive all-reachable recovery boundary: reachable_goal_states="
+        f"{_fmt(_dget(ada_rec, 'reachable_goal_states'))}, "
+        f"total_cases={_fmt(_dget(ada_rec, 'total_cases'))}, "
+        f"cost0={_fmt(_dget(ada_rec, 'cost0_cases'))}, "
+        f"cost1={_fmt(_dget(ada_rec, 'cost1_cases'))}, "
+        f"cost2={_fmt(_dget(ada_rec, 'cost2_cases'))}, "
+        f"cost3={_fmt(_dget(ada_rec, 'cost3_cases'))}, "
+        f"unrecoverable={_fmt(_dget(ada_rec, 'unrecoverable_cases'))} "
+        "(irrecoverable_node_0_disruptions="
+        f"{_fmt(_dget(ada_rec, 'irrecoverable_node_0_disruptions'))}), "
+        f"max_repair_cost={_fmt(_dget(ada_rec, 'max_repair_cost'))}, "
+        f"all_recover_in_1={_fmt(_dget(ada_rec, 'all_recover_in_1'))}; "
+        "node0_irrecoverability_exhaustive_check_passed="
+        f"{_fmt(_dget(ada_rec, 'node0_irrecoverability_exhaustive_check_passed'))}; "
+        "selected_optimal_witness profile="
+        f"{_fmt(_dget(ada_sel, 'profile_signature'))} "
+        f"(sites={_fmt(_dget(ada_sel, 'active_structure_sites'))}, "
+        f"node_0_irrecoverable={_fmt(_dget(ada_sel, 'node_0_irrecoverable'))}); "
+        f"all_optimal_endpoints={_fmt(_dget(ada_all, 'total_optimal_endpoints'))} "
+        f"(words={_fmt(_dget(ada_all, 'total_optimal_words'))}, "
+        f"deviations={_fmt(_dget(ada_all, 'profile_deviations'))}, "
+        "distinct_repair_action_mappings="
+        f"{_fmt(_dget(ada_all, 'distinct_repair_action_mapping_count'))}, "
+        "all_endpoints_share_identical_repair_actions="
+        f"{_fmt(_dget(ada_all, 'all_endpoints_share_identical_repair_actions'))}, "
+        "node2_edges_01_02_03_repair="
+        f"{_fmt(_dget(ada_all, 'node2_repair_action_dependence_evidence', 'endpoint_edges_01_02_03', 'repair_witness'))}); "
+        "seven_site_goal_profiles: total="
+        f"{_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'total_seven_site_goals'))}, "
+        "strictly_worse="
+        f"{_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'strictly_worse_than_selected'))}, "
+        f"equal={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'equal_to_selected'))}, "
+        f"better={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'strictly_better_than_selected'))}, "
+        "worst="
+        f"{_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'worst_sorted_profile'))}; "
+        f"verification={_fmt(_dget(verif, 'cross_family_statement'))} "
+        "Schedule dependence: path6 goal words="
+        f"{_fmt(_dget(sched, 'path6_goal_words_count'))}/"
+        f"{_fmt(_dget(sched, 'path6_enabled_disruption_free_length5_total'))}, "
+        f"length6_total={_fmt(_dget(sched, 'path6_enabled_disruption_free_length6_total'))}, "
+        "length6_terminal_without_disruption="
+        f"{_fmt(_dget(sched, 'path6_length6_terminal_without_disruption_count'))}, "
+        f"length6_goal_words={_fmt(_dget(sched, 'path6_length6_goal_words_count'))}, "
+        f"length6_goal_failing={_fmt(_dget(sched, 'path6_length6_goal_failing_count'))}, "
+        "length6_all_scaffold_dead_ends="
+        f"{_fmt(_dget(sched, 'path6_length6_all_scaffold_dead_end_count'))}, "
+        "dead_end_enabled_non_disruption_actions="
+        f"{_fmt(_dget(sched, 'all_scaffold_dead_end_witness', 'enabled_non_disruption_actions'))}, "
+        "schedule_independent_organization="
+        f"{_fmt(_dget(sched, 'existence_vs_schedule_independence', 'schedule_independent_organization'))}."
+    )
+
+
 def _render_generational(sections: Mapping[str, Any]) -> Tuple[str, str, str, Dict[str, Any], int]:
     gen = sections["generational_organization"]
     by_graph = _dget(gen, "by_graph", default={})
@@ -358,21 +749,7 @@ def _render_generational(sections: Mapping[str, Any]) -> Tuple[str, str, str, Di
         "Generational organization: autonomous cumulative scaffold/role growth "
         "and matched controls"
     )
-    desc = (
-        "Path6 local-event growth trace from raw monomers to a scaffold>=3, role>=2 "
-        "alternating SCAFFOLD-ROLE-SCAFFOLD-ROLE chain, with exact intact/prevented/"
-        "removed costs, equal-cost retained-vs-removed intervention controls, first-role "
-        "causal enablement, selected-witness recovery qualified against the exhaustive "
-        "all-reachable goal-damage recovery boundary, corrected star role-scaffold "
-        "adjacency witness and 4-vertex simple-path obstruction, grid2x3 no-catalyze "
-        "control, rule variants, representation relabeling invariance, scale "
-        "lower-bound checks and the schedule-dependence boundary (path6 10/80 "
-        "enabled disruption-free length-5 goal words; exact length-6 path6 "
-        "enumeration: 160 enabled disruption-free six-event words, ALL 160 terminal "
-        "without disruption, 125 fail the organization goal, 35 reach it, with only "
-        "5 all-scaffold dead-end words as a subset; existential local formation, "
-        "not schedule-independent organization)."
-    )
+    desc = _generational_description(sched)
 
     embedded = {
         "figure": "generational_growth",
@@ -592,27 +969,7 @@ def _render_generational(sections: Mapping[str, Any]) -> Tuple[str, str, str, Di
     y = _add_wrapped(
         parts,
         y,
-        f"path6 enabled disruption-free length-5 words="
-        f"{_fmt(_dget(sched, 'path6_enabled_disruption_free_length5_total'))}, "
-        f"goal_words={_fmt(_dget(sched, 'path6_goal_words_count'))}, "
-        f"auditor_counts_match={_fmt(_dget(sched, 'path6_auditor_counts_match'))}; "
-        f"length6_total={_fmt(_dget(sched, 'path6_enabled_disruption_free_length6_total'))}, "
-        f"length6_terminal_without_disruption="
-        f"{_fmt(_dget(sched, 'path6_length6_terminal_without_disruption_count'))}, "
-        f"length6_goal_words={_fmt(_dget(sched, 'path6_length6_goal_words_count'))}, "
-        f"length6_goal_failing={_fmt(_dget(sched, 'path6_length6_goal_failing_count'))}, "
-        f"length6_all_scaffold_dead_ends="
-        f"{_fmt(_dget(sched, 'path6_length6_all_scaffold_dead_end_count'))}; "
-        f"per_topology_counts={{g: (_dget(_dget(sched, 'per_topology', default={{}}), g, 'goal_word_count'), _dget(_dget(sched, 'per_topology', default={{}}), g, 'total_enabled_disruption_free_words')) for g in ('path','cycle','star','grid2x3')}}; "
-        f"dead_end_word={_fmt(_dget(sched, 'all_scaffold_dead_end_witness', 'word'))}, "
-        f"dead_end_final_state={_fmt(_dget(sched, 'all_scaffold_dead_end_witness', 'final_state'))}, "
-        f"dead_end_enabled_non_disruption_actions="
-        f"{_fmt(_dget(sched, 'all_scaffold_dead_end_witness', 'enabled_non_disruption_actions'))}; "
-        f"dead_end_subset_qualification={_fmt(_dget(sched, 'path6_length6_dead_end_subset_qualification'))}; "
-        f"existential_local_formation={_fmt(_dget(sched, 'existence_vs_schedule_independence', 'existential_local_formation'))}, "
-        f"schedule_independent_organization={_fmt(_dget(sched, 'existence_vs_schedule_independence', 'schedule_independent_organization'))}; "
-        f"carried_question={_fmt(_dget(sched, 'carried_question_disposition', 'status'))}. "
-        f"lesson: {_dget(sched, 'lesson', default='')}",
+        _generational_schedule_text(sched),
         x=34,
         size=9,
         fill="#1f2937",
@@ -846,41 +1203,7 @@ def _render_family_comparison(
         "Cross-family comparison: generational organization, condensation "
         "delayed-projection boundary, and adaptive topology-register network"
     )
-    desc = (
-        "Side-by-side comparison of the distinct generational and adaptive "
-        "topology-register local-event mechanisms plus the resource-condensation "
-        "cost-model delayed-projection boundary across path, cycle, star and "
-        "grid2x3 fabrics: intact, prevented and removed organization costs, "
-        "equal-cost retained-vs-removed intervention controls, first-role "
-        "enablement, qualified selected-witness vs all-reachable goal-damage "
-        "recovery boundary (A all-reachable <=1 / selected witness 1; B selected "
-        "witness 1 but all-reachable path6 560 cases with 387 cost1 and 53 >1 max 3; "
-        "C selected optimal witness and all 6 optimal endpoints 3 cost1/3 cost3/1 "
-        "irrecoverable node-0 count profile (0 deviations), but their repair actions "
-        "differ by active-edge endpoint topology (6 distinct action mappings; edges "
-        "{01,02,03} node-2 repair activate_02 while activate_12 is disabled; selected "
-        "{01,12,23} uses activate_12); exhaustive per-goal seven-site comparison: 16 "
-        "reachable seven-site goals, 10 strictly worse sorted profiles than selected "
-        "[1,1,1,3,3,3,unrecoverable], 6 equal, 0 better, worst "
-        "[1,2,2,3,3,3,unrecoverable] at edges {03,13,23}; broader exhaustive 38 "
-        "goals/296 cases {0:84,1:96,2:18,3:60,unrecoverable:38} include 22 extra-edge "
-        "goals and 84 cost-0 cases; honest verification method: A/B reverse-BFS all "
-        "cases plus forward-BFS selected examples only, C reverse-BFS all cases plus "
-        "exhaustive forward-BFS all 296 cases), schedule-dependence boundary "
-        "(path6 10/80 enabled disruption-free length-5 goal words; exact length-6 "
-        "path6 enumeration: 160 enabled disruption-free six-event words, ALL 160 "
-        "terminal without disruption, 125 fail the goal, 35 reach it, with only 5 "
-        "all-scaffold dead-end words as a subset; existential local formation, not "
-        "schedule-independent organization), corrected star path "
-        "obstruction and condensation projection evidence "
-        "(DOUBLE->vacant, catalyst/role->scaffold/role, extra cost 1), topology "
-        "invariance, the family C site-local richer node-colour encoding "
-        "equivalence (22,528 state/action pairs, 0 discrepancies, max 1 node "
-        "colour changed; separate edge-register sites not intrinsically "
-        "necessary), the all-pairs complete supplied potential interaction index "
-        "vs emergent active links distinction, and the cross-family shared "
-        "principles and scope limits."
-    )
+    desc = _family_comparison_description(sections)
     embedded = {
         "figure": "family_comparison",
         "stage": STAGE,
@@ -1114,45 +1437,7 @@ def _render_family_comparison(
     y = _add_wrapped(
         parts,
         y,
-        f"Family C adaptive topology (n=4): intact={_fmt(_dget(ada, 'intact', 'optimal', 'min_events'))}, "
-        f"path witness={_fmt(_dget(ada, 'intact', 'path_witness'))} cost={_fmt(_dget(ada, 'intact', 'path_witness_cost'))}, "
-        f"prevented reachable={_fmt(_dget(ada, 'prevented', 'optimal', 'reachable'))}, "
-        f"removed total={_fmt(_dget(ada, 'removed', 'total_min'))}, "
-        f"no_activation_before_edge_formation={_fmt(_dget(ada, 'causal_accessibility', 'no_activation_before_edge_formation'))}, "
-        f"each_new_persistent_edge_enables_activation={_fmt(_dget(ada, 'causal_accessibility', 'each_new_persistent_edge_enables_activation'))}, "
-        f"bond_disabled reachable={_fmt(_dget(ada, 'rule_variants', 'bond_disabled', 'goal_reachable'))}, "
-        f"activate_disabled reachable={_fmt(_dget(ada, 'rule_variants', 'activate_disabled', 'goal_reachable'))}; "
-        f"potential_interaction_structure={_fmt(_dget(ada, 'potential_interaction_structure'))}; "
-        f"separate_edge_register_sites_intrinsically_necessary={_fmt(_dget(ada_enc, 'separate_edge_register_sites_intrinsically_necessary'))}, "
-        f"site_local_richer_node_colour_encoding_equivalent={_fmt(_dget(ada_enc, 'site_local_richer_node_colour_encoding_equivalent'))}, "
-        f"encoding pairs={_fmt(_dget(ada_enc, 'state_action_verification', 'total_state_action_pairs'))}, "
-        f"discrepancies={_fmt(_dget(ada_enc, 'state_action_verification', 'discrepancies'))}, "
-        f"max_changed_node_colours={_fmt(_dget(ada_enc, 'state_action_verification', 'max_changed_node_colours'))}; "
-        f"all-reachable recovery goals={_fmt(_dget(ada_rec, 'reachable_goal_states'))}, "
-        f"cases={_fmt(_dget(ada_rec, 'total_cases'))} (cost0={_fmt(_dget(ada_rec, 'cost0_cases'))}, "
-        f"cost1={_fmt(_dget(ada_rec, 'cost1_cases'))}, cost2={_fmt(_dget(ada_rec, 'cost2_cases'))}, "
-        f"cost3={_fmt(_dget(ada_rec, 'cost3_cases'))}, unrecoverable={_fmt(_dget(ada_rec, 'unrecoverable_cases'))}, "
-        f"irrecoverable_node_0={_fmt(_dget(ada_rec, 'irrecoverable_node_0_disruptions'))}, "
-        f"max={_fmt(_dget(ada_rec, 'max_repair_cost'))}, all_recover_in_1={_fmt(_dget(ada_rec, 'all_recover_in_1'))}); "
-        f"selected optimal-witness endpoint: active_structure_sites={_fmt(_dget(ada_sel, 'active_structure_sites'))}, "
-        f"cost1={_fmt(_dget(ada_sel, 'cost1_cases'))}, cost3={_fmt(_dget(ada_sel, 'cost3_cases'))}, "
-        f"unrecoverable={_fmt(_dget(ada_sel, 'unrecoverable_cases'))}, "
-        f"node_0_irrecoverable={_fmt(_dget(ada_sel, 'node_0_irrecoverable'))}, "
-        f"profile={_fmt(_dget(ada_sel, 'profile_signature'))}; "
-        f"all_optimal_endpoints={_fmt(_dget(ada_all, 'total_optimal_endpoints'))}, "
-        f"optimal_words={_fmt(_dget(ada_all, 'total_optimal_words'))}, "
-        f"deviations={_fmt(_dget(ada_all, 'profile_deviations'))}, "
-        f"all_endpoints_share_identical_repair_actions={_fmt(_dget(ada_all, 'all_endpoints_share_identical_repair_actions'))}, "
-        f"distinct_repair_action_mapping_count={_fmt(_dget(ada_all, 'distinct_repair_action_mapping_count'))}, "
-        f"node2_edges_01_02_03_repair={_fmt(_dget(ada_all, 'node2_repair_action_dependence_evidence', 'endpoint_edges_01_02_03', 'repair_witness'))}, "
-        f"node2_edges_01_02_03_activate_12_enabled={_fmt(_dget(ada_all, 'node2_repair_action_dependence_evidence', 'endpoint_edges_01_02_03', 'activate_12_enabled_after_disruption'))}; "
-        f"seven_site_goal_profiles: total={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'total_seven_site_goals'))}, "
-        f"strictly_worse={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'strictly_worse_than_selected'))}, "
-        f"equal={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'equal_to_selected'))}, "
-        f"better={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'strictly_better_than_selected'))}, "
-        f"worst={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'worst_sorted_profile'))}, "
-        f"worst_edges={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'worst_profile_example_active_edges'))}; "
-        f"selected_witness_not_one_step=True, exhaustive_not_harsher=False (prior not-harsher claim refuted: 10/16 strictly worse).",
+        _family_comparison_adaptive_text(sections),
         x=34,
         size=9,
         fill="#1f2937",
@@ -1162,18 +1447,7 @@ def _render_family_comparison(
     y = _add_wrapped(
         parts,
         y,
-        f"Recovery verification method: {_fmt(_dget(verif, 'cross_family_statement'))} "
-        f"Schedule dependence: path6 goal words={_fmt(_dget(sched, 'path6_goal_words_count'))}/"
-        f"{_fmt(_dget(sched, 'path6_enabled_disruption_free_length5_total'))}; "
-        f"length6_total={_fmt(_dget(sched, 'path6_enabled_disruption_free_length6_total'))}, "
-        f"length6_terminal_without_disruption={_fmt(_dget(sched, 'path6_length6_terminal_without_disruption_count'))}, "
-        f"length6_goal_words={_fmt(_dget(sched, 'path6_length6_goal_words_count'))}, "
-        f"length6_goal_failing={_fmt(_dget(sched, 'path6_length6_goal_failing_count'))}, "
-        f"length6_all_scaffold_dead_ends={_fmt(_dget(sched, 'path6_length6_all_scaffold_dead_end_count'))}; "
-        f"existential_local_formation={_fmt(_dget(sched, 'existence_vs_schedule_independence', 'existential_local_formation'))}, "
-        f"schedule_independent_organization={_fmt(_dget(sched, 'existence_vs_schedule_independence', 'schedule_independent_organization'))}; "
-        f"dead_end_word={_fmt(_dget(sched, 'all_scaffold_dead_end_witness', 'word'))}, "
-        f"dead_end_enabled_non_disruption_actions={_fmt(_dget(sched, 'all_scaffold_dead_end_witness', 'enabled_non_disruption_actions'))}.",
+        _family_comparison_verification_text(sections),
         x=34,
         size=9,
         fill="#1f2937",
@@ -1280,34 +1554,7 @@ def _render_family_comparison(
         f"all non-empty organization profiles extra cost one="
         f"{_fmt(_dget(proj, 'all_graphs_nonempty_profiles_extra_one_event'))}, "
         f"extra cost per organized projection={_fmt(_dget(proj, 'extra_cost_per_organized_projection'))}",
-        f"Recovery boundary: A path all-reachable cases={_fmt(_dget(fam_a, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'total_cases'))} "
-        f">1={_fmt(_dget(fam_a, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'more_than_1_cases'))}; "
-        f"B path all-reachable cases={_fmt(_dget(fam_b, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'total_cases'))} "
-        f"cost1={_fmt(_dget(fam_b, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'cost1_cases'))}, "
-        f">1={_fmt(_dget(fam_b, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'more_than_1_cases'))}, "
-        f"max={_fmt(_dget(fam_b, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'max_repair_cost'))}; "
-        f"C adaptive goals={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'reachable_goal_states'))}, "
-        f"cases={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'total_cases'))} "
-        f"(cost0={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'cost0_cases'))}, "
-        f"cost1={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'cost1_cases'))}, "
-        f"cost2={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'cost2_cases'))}, "
-        f"cost3={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'cost3_cases'))}, "
-        f"irrecoverable={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'unrecoverable_cases'))}, "
-        f"irrecoverable_node_0={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'irrecoverable_node_0_disruptions'))}, "
-        f"max={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'max_repair_cost'))}, "
-        f"all_recover_in_1={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'all_recover_in_1'))}); "
-        f"selected witness A/B=1 event but B all-reachable path6 53 >1 (example goal "
-        f"[3,4,3,3,4,0] disrupt_0 needs 3 events); C selected optimal witness and all 6 "
-        f"optimal endpoints 3 cost1/3 cost3/1 irrecoverable node-0 count profile "
-        f"(0 deviations) but repair actions are endpoint-specific: 6 distinct "
-        f"action mappings; edges {{01,02,03}} node-2 repair activate_02 while "
-        f"activate_12 is disabled, selected {{01,12,23}} uses activate_12; per-goal "
-        f"seven-site profiles: 10/16 strictly worse than selected "
-        f"[1,1,1,3,3,3,unrecoverable], 6 equal, 0 better, worst "
-        f"[1,2,2,3,3,3,unrecoverable] at edges {{03,13,23}}; broader 38 goals include "
-        f"22 extra-edge goals and 84 cost-0 cases; verification A/B reverse-BFS all + "
-        f"forward-BFS selected examples only, C reverse-BFS all + exhaustive "
-        f"forward-BFS all 296 cases.",
+        _family_comparison_recovery_line(sections),
         f"Equal-cost control A: retained remaining={_fmt(_dget(ec_a, 'retained_post_goal_min'))}, "
         f"removed remaining={_fmt(_dget(ec_a, 'removed_post_goal_min'))}, "
         f"retained total={_fmt(_dget(ec_a, 'retained_total_min'))}, "
@@ -1414,34 +1661,7 @@ def _render_rule_scale_boundaries(
         "Rule, representation equivalence and scale boundaries across the distinct "
         "mechanisms and condensation projection boundary"
     )
-    desc = (
-        "Rule-variant reachability and exact costs, corrected star simple-path obstruction "
-        "and role-scaffold adjacency witness, grid2x3 no-catalyze control, explicit "
-        "condensation organize rule (old states 0/1/2; raw permitted), condensation "
-        "cost-model delayed-projection classification and projection evidence, adaptive "
-        "topology bond/activate necessity variants, connectivity counterexample and "
-        "2(n-1) path-chain scale for n=4..7, representation relabeling invariance, "
-        "family C site-local richer node-colour encoding equivalence (22,528 "
-        "state/action pairs, 0 discrepancies, max 1 node colour changed; separate "
-        "edge-register sites not intrinsically necessary), all-pairs complete supplied "
-        "potential interaction index vs emergent active links, adaptive all-reachable "
-        "recovery boundary (38 goals, 296 cases, 38 irrecoverable node-0 disruptions, "
-        "60 cost-3 cases; selected optimal witness and all 6 optimal endpoints 3 "
-        "cost1/3 cost3/1 irrecoverable node-0 count profile with 0 deviations but 6 "
-        "distinct endpoint-specific repair-action mappings: edges {01,02,03} node-2 "
-        "repair activate_02 while activate_12 disabled, selected {01,12,23} uses "
-        "activate_12; per-goal seven-site comparison: 16 goals, 10 strictly worse "
-        "than selected [1,1,1,3,3,3,unrecoverable], 6 equal, 0 better, worst "
-        "[1,2,2,3,3,3,unrecoverable] at edges {03,13,23}; reverse-BFS all cases "
-        "plus exhaustive forward-BFS all 296 cases), schedule-dependence boundary "
-        "(path6 10/80 enabled disruption-free length-5 goal words; exact length-6 "
-        "path6 enumeration: 160 enabled disruption-free six-event words, ALL 160 "
-        "terminal without disruption, 125 fail the goal, 35 reach it, with only 5 "
-        "all-scaffold dead-end words as a subset; existential local formation not "
-        "schedule independence), "
-        "scale lower-bound schedules and counterexample boundaries with explicit "
-        "scope limits."
-    )
+    desc = _rule_scale_description(sections)
     embedded = {
         "figure": "rule_scale_boundaries",
         "stage": STAGE,
@@ -1771,39 +1991,7 @@ def _render_rule_scale_boundaries(
     y = _add_wrapped(
         parts,
         y,
-        f"Adaptive all-reachable recovery boundary: reachable_goal_states={_fmt(_dget(ada_rec, 'reachable_goal_states'))}, "
-        f"total_cases={_fmt(_dget(ada_rec, 'total_cases'))}, "
-        f"cost0={_fmt(_dget(ada_rec, 'cost0_cases'))}, cost1={_fmt(_dget(ada_rec, 'cost1_cases'))}, "
-        f"cost2={_fmt(_dget(ada_rec, 'cost2_cases'))}, cost3={_fmt(_dget(ada_rec, 'cost3_cases'))}, "
-        f"unrecoverable={_fmt(_dget(ada_rec, 'unrecoverable_cases'))} "
-        f"(irrecoverable_node_0_disruptions={_fmt(_dget(ada_rec, 'irrecoverable_node_0_disruptions'))}), "
-        f"max_repair_cost={_fmt(_dget(ada_rec, 'max_repair_cost'))}, "
-        f"all_recover_in_1={_fmt(_dget(ada_rec, 'all_recover_in_1'))}; "
-        f"node0_irrecoverability_exhaustive_check_passed={_fmt(_dget(ada_rec, 'node0_irrecoverability_exhaustive_check_passed'))}; "
-        f"selected_optimal_witness profile={_fmt(_dget(ada_sel, 'profile_signature'))} "
-        f"(sites={_fmt(_dget(ada_sel, 'active_structure_sites'))}, "
-        f"node_0_irrecoverable={_fmt(_dget(ada_sel, 'node_0_irrecoverable'))}); "
-        f"all_optimal_endpoints={_fmt(_dget(ada_all, 'total_optimal_endpoints'))} "
-        f"(words={_fmt(_dget(ada_all, 'total_optimal_words'))}, "
-        f"deviations={_fmt(_dget(ada_all, 'profile_deviations'))}, "
-        f"distinct_repair_action_mappings={_fmt(_dget(ada_all, 'distinct_repair_action_mapping_count'))}, "
-        f"all_endpoints_share_identical_repair_actions={_fmt(_dget(ada_all, 'all_endpoints_share_identical_repair_actions'))}, "
-        f"node2_edges_01_02_03_repair={_fmt(_dget(ada_all, 'node2_repair_action_dependence_evidence', 'endpoint_edges_01_02_03', 'repair_witness'))}); "
-        f"seven_site_goal_profiles: total={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'total_seven_site_goals'))}, "
-        f"strictly_worse={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'strictly_worse_than_selected'))}, "
-        f"equal={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'equal_to_selected'))}, "
-        f"better={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'strictly_better_than_selected'))}, "
-        f"worst={_fmt(_dget(ada_rec, 'all_reachable_seven_site_goal_profiles', 'worst_sorted_profile'))}; "
-        f"verification={_fmt(_dget(verif, 'cross_family_statement'))} "
-        f"Schedule dependence: path6 goal words={_fmt(_dget(sched, 'path6_goal_words_count'))}/"
-        f"{_fmt(_dget(sched, 'path6_enabled_disruption_free_length5_total'))}, "
-        f"length6_total={_fmt(_dget(sched, 'path6_enabled_disruption_free_length6_total'))}, "
-        f"length6_terminal_without_disruption={_fmt(_dget(sched, 'path6_length6_terminal_without_disruption_count'))}, "
-        f"length6_goal_words={_fmt(_dget(sched, 'path6_length6_goal_words_count'))}, "
-        f"length6_goal_failing={_fmt(_dget(sched, 'path6_length6_goal_failing_count'))}, "
-        f"length6_all_scaffold_dead_ends={_fmt(_dget(sched, 'path6_length6_all_scaffold_dead_end_count'))}, "
-        f"dead_end_enabled_non_disruption_actions={_fmt(_dget(sched, 'all_scaffold_dead_end_witness', 'enabled_non_disruption_actions'))}, "
-        f"schedule_independent_organization={_fmt(_dget(sched, 'existence_vs_schedule_independence', 'schedule_independent_organization'))}.",
+        _rule_scale_adaptive_text(sections),
         x=34,
         size=9,
         fill="#1f2937",
@@ -1942,6 +2130,45 @@ def _summary_key_values(sections: Mapping[str, Any]) -> Dict[str, Any]:
         default={},
     )
     cross_sched = _dget(cross, "scheduling_dependence", default={})
+    ada_section = sections["adaptive_topology_organization"]
+    ada_recovery_kv = _dget(
+        ada_section, "all_reachable_goal_damage_recovery", default={}
+    )
+    ada_seven_kv = _dget(
+        ada_section, "all_reachable_seven_site_goal_profiles", default={}
+    )
+    ada_node2_kv = _dget(
+        ada_section, "node2_repair_action_dependence_evidence", default={}
+    )
+    gen_scheduling_key_map = (
+        ("scheduling_path6_total", "path6_enabled_disruption_free_length5_total"),
+        ("scheduling_path6_goal_words", "path6_goal_words_count"),
+        ("scheduling_path6_auditor_counts_match", "path6_auditor_counts_match"),
+        (
+            "scheduling_path6_length6_total",
+            "path6_enabled_disruption_free_length6_total",
+        ),
+        (
+            "scheduling_path6_length6_terminal_without_disruption",
+            "path6_length6_terminal_without_disruption_count",
+        ),
+        (
+            "scheduling_path6_length6_goal_words",
+            "path6_length6_goal_words_count",
+        ),
+        (
+            "scheduling_path6_length6_goal_failing",
+            "path6_length6_goal_failing_count",
+        ),
+        (
+            "scheduling_path6_length6_all_scaffold_dead_ends",
+            "path6_length6_all_scaffold_dead_end_count",
+        ),
+        (
+            "scheduling_path6_length6_all_terminal_without_disruption",
+            "path6_length6_all_terminal_without_disruption",
+        ),
+    )
 
     return {
         "generational_organization": {
@@ -1985,31 +2212,10 @@ def _summary_key_values(sections: Mapping[str, Any]) -> Dict[str, Any]:
             "exact_n6_L4_matches": _dget(gen_scale, "exact_n6_L4_check", "matches"),
             "exact_n6_L6_min_events": _dget(gen_scale, "exact_n6_L6_check", "min_events"),
             "exact_n6_L6_matches": _dget(gen_scale, "exact_n6_L6_check", "matches"),
-            "scheduling_path6_total": _dget(
-                gen_sched, "path6_enabled_disruption_free_length5_total"
-            ),
-            "scheduling_path6_goal_words": _dget(gen_sched, "path6_goal_words_count"),
-            "scheduling_path6_auditor_counts_match": _dget(
-                gen_sched, "path6_auditor_counts_match"
-            ),
-            "scheduling_path6_length6_total": _dget(
-                gen_sched, "path6_enabled_disruption_free_length6_total"
-            ),
-            "scheduling_path6_length6_terminal_without_disruption": _dget(
-                gen_sched, "path6_length6_terminal_without_disruption_count"
-            ),
-            "scheduling_path6_length6_goal_words": _dget(
-                gen_sched, "path6_length6_goal_words_count"
-            ),
-            "scheduling_path6_length6_goal_failing": _dget(
-                gen_sched, "path6_length6_goal_failing_count"
-            ),
-            "scheduling_path6_length6_all_scaffold_dead_ends": _dget(
-                gen_sched, "path6_length6_all_scaffold_dead_end_count"
-            ),
-            "scheduling_path6_length6_all_terminal_without_disruption": _dget(
-                gen_sched, "path6_length6_all_terminal_without_disruption"
-            ),
+            **{
+                output_key: _dget(gen_sched, source_key)
+                for output_key, source_key in gen_scheduling_key_map
+            },
             "scheduling_per_topology_counts": {
                 g: {
                     "goal_word_count": _dget(
@@ -2152,19 +2358,13 @@ def _summary_key_values(sections: Mapping[str, Any]) -> Dict[str, Any]:
             "site_local_node_colour_encoding": _dget(
                 sections["adaptive_topology_organization"], "site_local_node_colour_encoding", default={}
             ),
-            "all_reachable_goal_damage_recovery": _dget(
-                sections["adaptive_topology_organization"], "all_reachable_goal_damage_recovery", default={}
-            ),
-            "all_reachable_seven_site_goal_profiles": _dget(
-                sections["adaptive_topology_organization"], "all_reachable_seven_site_goal_profiles", default={}
-            ),
+            "all_reachable_goal_damage_recovery": ada_recovery_kv,
+            "all_reachable_seven_site_goal_profiles": ada_seven_kv,
             "selected_witness_damage_recovery": ada_sel,
             "all_optimal_goal_endpoints_recovery": ada_all,
-            "node2_repair_action_dependence_evidence": _dget(
-                sections["adaptive_topology_organization"], "node2_repair_action_dependence_evidence", default={}
-            ),
+            "node2_repair_action_dependence_evidence": ada_node2_kv,
             "refuted_prior_interpretations": _dget(
-                sections["adaptive_topology_organization"],
+                ada_section,
                 "refuted_prior_interpretations",
                 default={},
             ),

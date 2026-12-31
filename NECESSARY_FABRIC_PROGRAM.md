@@ -208,3 +208,30 @@ frozen files (Stage-1 manifest living-doc hashes refreshed only).
 - **Dispositions:** every carried Stage-2 tension/open question addressed or
   explicitly scoped/open in `notes/necessary_fabric/stage1/stage2/stage3/dispositions.md`;
   no physical/quantum/gravity claim.
+
+## Stage-4 addendum — finite-horizon stochastic POMDP, infinite-site nonuniformity, bounded-eccentricity response law
+
+Stage 4 nests under `experiments/necessary_fabric/stage1/stage2/stage3/stage4/`
+and `notes/necessary_fabric/stage1/stage2/stage3/stage4/`, preserving Stage-1–3
+frozen files (Stage-1 manifest living-doc hashes refreshed only).
+
+- **Stochastic POMDP:** exact rational finite-horizon belief-DP over
+  `(orig_role0,current_role1,sensor)` with sensor observation and restoration
+  goal `current_role1==orig_role0`; deterministic probe H0..4 optimal success
+  `1/2,1/2,1,1,1`; noisy p=1/4 `1/2,1/2,3/4,3/4,27/32`; p=1/2 all `1/2`;
+  pre-damage observation memory p=1/4 gives H2/3/4=`1` vs no-memory
+  `3/4,3/4,27/32`.
+- **Infinite-site uniformity:** line repair min events `n-1` for n=2..12; for
+  every finite budget B choose n=B+2 to require B+1>B, so per-n recoverability
+  does not imply a finite uniform repair budget over unbounded site families.
+- **Bounded-eccentricity response law:** source eccentricity <=2 plus one
+  directed shortcut decreases source distance sum by at most1; exhaustive all
+  directed graphs n=2,3,4 gives 8292 eccentricity<=2 source cases, 24772 checks,
+  0 violations, max delta1. Eccentricity>2 counterexamples ring6 delta6,
+  ring8 delta12, path6 delta4 show no universal cap1 law.
+- **Lean:** `NecessaryFabricStage4.lean` proves bounded-counter
+  `bounded_counter_no_uniform_finite_depth` and
+  `bounded_counter_separating_word` (standard axioms only).
+- All six carried Stage-3 tensions/open questions disposed in Stage-4
+  `dispositions.md`; general infinite-state/stochastic/shared-fabric laws remain
+  open/scoped, all physical/quantum/gravity lifts unclaimed.

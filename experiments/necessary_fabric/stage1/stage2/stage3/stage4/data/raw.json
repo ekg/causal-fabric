@@ -1,0 +1,834 @@
+{
+  "fabric_response_law": {
+    "disposition": "Partial resolution of shared-fabric response-law tension: exact structural cap-1 law for source eccentricity <=2 (exhaustively verified n<=4; graph-geometric proof), and explicit large-response counterexamples for eccentricity >2; general universal response laws remain open/scoped.",
+    "eccentricity_gt_2_counterexamples": {
+      "lesson": "Source eccentricity >2 permits large persistent-structure response (ring6 delta6, ring8 delta12, path6 delta4); the cap-1 law is genuinely bounded-eccentricity/low-diameter, not universal.",
+      "path6_shortcut_0_to_5": {
+        "base_distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "eccentricity": 5,
+        "n": 6,
+        "new_distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          1
+        ],
+        "shortcut": [
+          0,
+          5
+        ],
+        "source_sum_delta": 4
+      },
+      "ring6_shortcut_0_to_3": {
+        "base_distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "eccentricity": 5,
+        "n": 6,
+        "new_distances": [
+          0,
+          1,
+          2,
+          1,
+          2,
+          3
+        ],
+        "shortcut": [
+          0,
+          3
+        ],
+        "source_sum_delta": 6
+      },
+      "ring8_shortcut_0_to_4": {
+        "base_distances": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "eccentricity": 7,
+        "n": 8,
+        "new_distances": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          4
+        ],
+        "shortcut": [
+          0,
+          4
+        ],
+        "source_sum_delta": 12
+      }
+    },
+    "exhaustive_small_graphs": {
+      "eccentricity_le_2_source_cases": 8292,
+      "graphs_per_n": [
+        {
+          "directed_edges": 2,
+          "graphs": 4,
+          "n": 2
+        },
+        {
+          "directed_edges": 6,
+          "graphs": 64,
+          "n": 3
+        },
+        {
+          "directed_edges": 12,
+          "graphs": 4096,
+          "n": 4
+        }
+      ],
+      "max_observed_delta": 1,
+      "n_values": [
+        2,
+        3,
+        4
+      ],
+      "source_target_checks": 24772,
+      "violation_count": 0,
+      "violations": []
+    },
+    "scope": "Exact finite graph short-cut response, corresponding to one-site local-event propagation fabrics; no physical geometry claim.",
+    "study": "diameter_two_single_shortcut_response_bound_and_counterexamples",
+    "theorem_statement": "For any finite simple directed graph and source s with finite source eccentricity <=2, adding one directed shortcut edge s->t (t != s) cannot increase any shortest-path distance and decreases the source distance sum by at most 1; only the shortcut target can drop, from distance 2 to 1 (or no drop if already adjacent)."
+  },
+  "infinite_site_uniformity": {
+    "all_n_resource_scope": "Stage-1 Lean one-site-write resource lower bounds quantify over arbitrary finite n and site value type Q (including unbounded local values); infinite/unbounded site sets do not admit those finite-state guarantees without extra uniformity assumptions.",
+    "disposition": "Partial resolution/scoped: finite-n exact line costs and per-n recoverability; infinite-site uniform organization/resource theory remains open and requires explicit uniformity/finiteness assumptions.",
+    "formula": "minimum repair events = n-1 for line n sites (local propagation from preserved source site0 to damaged far role site n-1)",
+    "line_repair_rows": [
+      {
+        "formula_n_minus_1": true,
+        "min_repair_events": 1,
+        "min_repair_word": [
+          0
+        ],
+        "n": 2,
+        "target_role_site": 1
+      },
+      {
+        "formula_n_minus_1": true,
+        "min_repair_events": 2,
+        "min_repair_word": [
+          0,
+          1
+        ],
+        "n": 3,
+        "target_role_site": 2
+      },
+      {
+        "formula_n_minus_1": true,
+        "min_repair_events": 3,
+        "min_repair_word": [
+          0,
+          1,
+          2
+        ],
+        "n": 4,
+        "target_role_site": 3
+      },
+      {
+        "formula_n_minus_1": true,
+        "min_repair_events": 4,
+        "min_repair_word": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "n": 5,
+        "target_role_site": 4
+      },
+      {
+        "formula_n_minus_1": true,
+        "min_repair_events": 5,
+        "min_repair_word": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "n": 6,
+        "target_role_site": 5
+      },
+      {
+        "formula_n_minus_1": true,
+        "min_repair_events": 6,
+        "min_repair_word": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "n": 7,
+        "target_role_site": 6
+      },
+      {
+        "formula_n_minus_1": true,
+        "min_repair_events": 7,
+        "min_repair_word": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "n": 8,
+        "target_role_site": 7
+      },
+      {
+        "formula_n_minus_1": true,
+        "min_repair_events": 8,
+        "min_repair_word": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "n": 9,
+        "target_role_site": 8
+      },
+      {
+        "formula_n_minus_1": true,
+        "min_repair_events": 9,
+        "min_repair_word": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "n": 10,
+        "target_role_site": 9
+      },
+      {
+        "formula_n_minus_1": true,
+        "min_repair_events": 10,
+        "min_repair_word": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "n": 11,
+        "target_role_site": 10
+      },
+      {
+        "formula_n_minus_1": true,
+        "min_repair_events": 11,
+        "min_repair_word": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "n": 12,
+        "target_role_site": 11
+      }
+    ],
+    "no_uniform_budget_statement": "For every finite budget B, choose n=B+2; then min repair events = B+1 > B. Each finite-n world is recoverable, but there is no single finite uniform repair budget across the unbounded site family.",
+    "scope": "Exact finite line worlds n=2..12; parametric statement follows from local propagation length n-1; no claim about all infinite networks.",
+    "study": "infinite_site_uniform_repair_budget_nonuniformity"
+  },
+  "schema": "necessary_fabric_stage4_v1",
+  "stochastic_pomdp": {
+    "actions": [
+      "clear1",
+      "noop",
+      "probe",
+      "set1"
+    ],
+    "exact_method": "Finite-horizon belief-state dynamic programming over rational belief simplexes; observation-conditioned branches; exact Fractions.",
+    "lesson": "Finite-horizon adaptive stochastic probing improves restoration probability with horizon; noisy probe p=1/4 yields 3/4 at H=2 and higher with more observations; deterministic probe p=0 reaches 1; pre-damage observation memory gives probability 1 at H=1 while no-memory finite-horizon remains below 1.",
+    "pre_memory_comparison_p1_4": [
+      {
+        "horizon": 2,
+        "no_pre_memory_success": "3/4",
+        "pre_memory_strictly_better": true,
+        "with_pre_memory_success": "1"
+      },
+      {
+        "horizon": 3,
+        "no_pre_memory_success": "3/4",
+        "pre_memory_strictly_better": true,
+        "with_pre_memory_success": "1"
+      },
+      {
+        "horizon": 4,
+        "no_pre_memory_success": "27/32",
+        "pre_memory_strictly_better": true,
+        "with_pre_memory_success": "1"
+      }
+    ],
+    "scope": "Finite horizon, finite rational POMDP, deterministic observation-history policies; infinite-horizon/continuous-observation/undiscounted general stochastic controllers remain open/scoped.",
+    "study": "finite_horizon_stochastic_pomdp_policy_synthesis",
+    "world_model": "state=(orig_role0,current_role1,sensor); observation=sensor; goal=(current_role1==orig_role0); initial belief class0/class1 each 1/2 with current_role1=0; probe noisy copy of orig_role0 to sensor with flip probability p.",
+    "worlds": {
+      "deterministic_probe": {
+        "H3_detail": {
+          "belief_state_count": 6,
+          "horizon": 3,
+          "initial_belief": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              "1/2"
+            ],
+            [
+              [
+                1,
+                0,
+                0
+              ],
+              "1/2"
+            ]
+          ],
+          "optimal_success_probability": "1",
+          "policy_tree": {
+            "action": "clear1",
+            "branches": {
+              "0": {
+                "belief": [
+                  [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    "1/2"
+                  ],
+                  [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    "1/2"
+                  ]
+                ],
+                "mass": "1",
+                "observation": 0,
+                "policy": {
+                  "action": "probe",
+                  "branches": {
+                    "0": {
+                      "belief": [
+                        [
+                          [
+                            0,
+                            0,
+                            0
+                          ],
+                          "1"
+                        ]
+                      ],
+                      "mass": "1/2",
+                      "observation": 0,
+                      "policy": {
+                        "action": "clear1",
+                        "branches": {
+                          "0": {
+                            "belief": [
+                              [
+                                [
+                                  0,
+                                  0,
+                                  0
+                                ],
+                                "1"
+                              ]
+                            ],
+                            "mass": "1",
+                            "observation": 0,
+                            "policy": {
+                              "goal_probability": "1",
+                              "horizon": 0,
+                              "stop": true
+                            }
+                          }
+                        },
+                        "remaining_horizon": 1,
+                        "value": "1"
+                      }
+                    },
+                    "1": {
+                      "belief": [
+                        [
+                          [
+                            1,
+                            0,
+                            1
+                          ],
+                          "1"
+                        ]
+                      ],
+                      "mass": "1/2",
+                      "observation": 1,
+                      "policy": {
+                        "action": "set1",
+                        "branches": {
+                          "1": {
+                            "belief": [
+                              [
+                                [
+                                  1,
+                                  1,
+                                  1
+                                ],
+                                "1"
+                              ]
+                            ],
+                            "mass": "1",
+                            "observation": 1,
+                            "policy": {
+                              "goal_probability": "1",
+                              "horizon": 0,
+                              "stop": true
+                            }
+                          }
+                        },
+                        "remaining_horizon": 1,
+                        "value": "1"
+                      }
+                    }
+                  },
+                  "remaining_horizon": 2,
+                  "value": "1"
+                }
+              }
+            },
+            "remaining_horizon": 3,
+            "value": "1"
+          }
+        },
+        "flip_probability": "0",
+        "horizon_values": [
+          {
+            "belief_state_count": 1,
+            "horizon": 0,
+            "optimal_success_probability": "1/2"
+          },
+          {
+            "belief_state_count": 4,
+            "horizon": 1,
+            "optimal_success_probability": "1/2"
+          },
+          {
+            "belief_state_count": 6,
+            "horizon": 2,
+            "optimal_success_probability": "1"
+          },
+          {
+            "belief_state_count": 6,
+            "horizon": 3,
+            "optimal_success_probability": "1"
+          },
+          {
+            "belief_state_count": 6,
+            "horizon": 4,
+            "optimal_success_probability": "1"
+          }
+        ]
+      },
+      "noisy_probe_p1_2": {
+        "H3_detail": {
+          "belief_state_count": 4,
+          "horizon": 3,
+          "initial_belief": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              "1/2"
+            ],
+            [
+              [
+                1,
+                0,
+                0
+              ],
+              "1/2"
+            ]
+          ],
+          "optimal_success_probability": "1/2",
+          "policy_tree": {
+            "action": "clear1",
+            "branches": {
+              "0": {
+                "belief": [
+                  [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    "1/2"
+                  ],
+                  [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    "1/2"
+                  ]
+                ],
+                "mass": "1",
+                "observation": 0,
+                "policy": {
+                  "action": "clear1",
+                  "branches": {
+                    "0": {
+                      "belief": [
+                        [
+                          [
+                            0,
+                            0,
+                            0
+                          ],
+                          "1/2"
+                        ],
+                        [
+                          [
+                            1,
+                            0,
+                            0
+                          ],
+                          "1/2"
+                        ]
+                      ],
+                      "mass": "1",
+                      "observation": 0,
+                      "policy": {
+                        "action": "clear1",
+                        "branches": {
+                          "0": {
+                            "belief": [
+                              [
+                                [
+                                  0,
+                                  0,
+                                  0
+                                ],
+                                "1/2"
+                              ],
+                              [
+                                [
+                                  1,
+                                  0,
+                                  0
+                                ],
+                                "1/2"
+                              ]
+                            ],
+                            "mass": "1",
+                            "observation": 0,
+                            "policy": {
+                              "goal_probability": "1/2",
+                              "horizon": 0,
+                              "stop": true
+                            }
+                          }
+                        },
+                        "remaining_horizon": 1,
+                        "value": "1/2"
+                      }
+                    }
+                  },
+                  "remaining_horizon": 2,
+                  "value": "1/2"
+                }
+              }
+            },
+            "remaining_horizon": 3,
+            "value": "1/2"
+          }
+        },
+        "flip_probability": "1/2",
+        "horizon_values": [
+          {
+            "belief_state_count": 1,
+            "horizon": 0,
+            "optimal_success_probability": "1/2"
+          },
+          {
+            "belief_state_count": 3,
+            "horizon": 1,
+            "optimal_success_probability": "1/2"
+          },
+          {
+            "belief_state_count": 4,
+            "horizon": 2,
+            "optimal_success_probability": "1/2"
+          },
+          {
+            "belief_state_count": 4,
+            "horizon": 3,
+            "optimal_success_probability": "1/2"
+          },
+          {
+            "belief_state_count": 4,
+            "horizon": 4,
+            "optimal_success_probability": "1/2"
+          }
+        ]
+      },
+      "noisy_probe_p1_4": {
+        "H3_detail": {
+          "belief_state_count": 16,
+          "horizon": 3,
+          "initial_belief": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              "1/2"
+            ],
+            [
+              [
+                1,
+                0,
+                0
+              ],
+              "1/2"
+            ]
+          ],
+          "optimal_success_probability": "3/4",
+          "policy_tree": {
+            "action": "clear1",
+            "branches": {
+              "0": {
+                "belief": [
+                  [
+                    [
+                      0,
+                      0,
+                      0
+                    ],
+                    "1/2"
+                  ],
+                  [
+                    [
+                      1,
+                      0,
+                      0
+                    ],
+                    "1/2"
+                  ]
+                ],
+                "mass": "1",
+                "observation": 0,
+                "policy": {
+                  "action": "probe",
+                  "branches": {
+                    "0": {
+                      "belief": [
+                        [
+                          [
+                            0,
+                            0,
+                            0
+                          ],
+                          "3/4"
+                        ],
+                        [
+                          [
+                            1,
+                            0,
+                            0
+                          ],
+                          "1/4"
+                        ]
+                      ],
+                      "mass": "1/2",
+                      "observation": 0,
+                      "policy": {
+                        "action": "clear1",
+                        "branches": {
+                          "0": {
+                            "belief": [
+                              [
+                                [
+                                  0,
+                                  0,
+                                  0
+                                ],
+                                "3/4"
+                              ],
+                              [
+                                [
+                                  1,
+                                  0,
+                                  0
+                                ],
+                                "1/4"
+                              ]
+                            ],
+                            "mass": "1",
+                            "observation": 0,
+                            "policy": {
+                              "goal_probability": "3/4",
+                              "horizon": 0,
+                              "stop": true
+                            }
+                          }
+                        },
+                        "remaining_horizon": 1,
+                        "value": "3/4"
+                      }
+                    },
+                    "1": {
+                      "belief": [
+                        [
+                          [
+                            0,
+                            0,
+                            1
+                          ],
+                          "1/4"
+                        ],
+                        [
+                          [
+                            1,
+                            0,
+                            1
+                          ],
+                          "3/4"
+                        ]
+                      ],
+                      "mass": "1/2",
+                      "observation": 1,
+                      "policy": {
+                        "action": "set1",
+                        "branches": {
+                          "1": {
+                            "belief": [
+                              [
+                                [
+                                  0,
+                                  1,
+                                  1
+                                ],
+                                "1/4"
+                              ],
+                              [
+                                [
+                                  1,
+                                  1,
+                                  1
+                                ],
+                                "3/4"
+                              ]
+                            ],
+                            "mass": "1",
+                            "observation": 1,
+                            "policy": {
+                              "goal_probability": "3/4",
+                              "horizon": 0,
+                              "stop": true
+                            }
+                          }
+                        },
+                        "remaining_horizon": 1,
+                        "value": "3/4"
+                      }
+                    }
+                  },
+                  "remaining_horizon": 2,
+                  "value": "3/4"
+                }
+              }
+            },
+            "remaining_horizon": 3,
+            "value": "3/4"
+          }
+        },
+        "flip_probability": "1/4",
+        "horizon_values": [
+          {
+            "belief_state_count": 1,
+            "horizon": 0,
+            "optimal_success_probability": "1/2"
+          },
+          {
+            "belief_state_count": 4,
+            "horizon": 1,
+            "optimal_success_probability": "1/2"
+          },
+          {
+            "belief_state_count": 9,
+            "horizon": 2,
+            "optimal_success_probability": "3/4"
+          },
+          {
+            "belief_state_count": 16,
+            "horizon": 3,
+            "optimal_success_probability": "3/4"
+          },
+          {
+            "belief_state_count": 24,
+            "horizon": 4,
+            "optimal_success_probability": "27/32"
+          }
+        ]
+      }
+    }
+  }
+}

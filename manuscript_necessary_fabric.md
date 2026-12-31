@@ -319,3 +319,50 @@ Stage-3 verifier PASS 32 tamper probes/6 categories; `check_stage3.py --json`
 PASS root and `/tmp`; pytest 5 passed; Stage-3 Lean rc0/no axioms; 3 accessible
 SVGs matching raw; Stage-1 and Stage-2 checkers PASS; Stage-1/2 frozen files
 preserved.
+
+---
+
+# Stage 4 Addendum — Stochastic POMDP Horizon, Infinite-Site Nonuniformity, and Bounded-Eccentricity Law
+
+Stage-4 workspaces: `experiments/necessary_fabric/stage1/stage2/stage3/stage4/`
+and `notes/necessary_fabric/stage1/stage2/stage3/stage4/`; Stage-1–3 frozen
+files preserved. All carried Stage-3 tensions/open questions are disposed in
+`dispositions.md`.
+
+## Stochastic POMDP horizon and pre-damage memory
+
+State is `(orig_role0,current_role1,sensor)`; observation is sensor only;
+restoration goal is `current_role1==orig_role0`; initial belief has class0 and
+class1 each probability1/2 with current_role1=0; probe copies orig_role0 to
+sensor with flip probability p. Exact rational belief-DP yields:
+- deterministic probe (p=0): H0..4 optimal success `1/2,1/2,1,1,1`;
+- noisy probe p=1/4: `1/2,1/2,3/4,3/4,27/32`;
+- noisy probe p=1/2: all horizons `1/2`;
+- pre-damage observation memory p=1/4: H2/3/4 success `1` vs no-memory
+  `3/4,3/4,27/32`.
+
+## Infinite-site budget nonuniformity and Lean boundary
+
+Line worlds n=2..12 require `n-1` repair events (propagation along path); for
+any finite budget B choosing n=B+2 requires B+1>B, so finite-n recoverability
+does not yield a uniform finite repair budget across unbounded site families.
+Lean `NecessaryFabricStage4.lean` formalizes bounded-counter observation-depth
+theorems: for every B, W_{B+1}/W_{B+2} identical at_bound observations up to
+length B, and length B+1 separates them (`bounded_counter_no_uniform_finite_depth`,
+`bounded_counter_separating_word`; standard Mathlib axioms only).
+
+## Bounded-eccentricity shortcut-response law
+
+For any finite simple directed graph and source s with finite source
+eccentricity <=2, adding one directed shortcut s->t reduces source distance sum
+by at most1 and only the target can drop 2->1. Exhaustive check all directed
+graphs n=2,3,4: 8292 eccentricity<=2 source cases, 24772 source-target checks,
+0 violations, max delta1. Counterexamples with eccentricity>2: ring6 delta6,
+ring8 delta12, path6 delta4. No universal cap1 law beyond bounded eccentricity;
+all physical/quantum/gravity lifts remain unclaimed.
+
+## Verification
+
+Stage-4 verifier PASS 22 tamper probes/4 categories; `check_stage4.py --json`
+PASS root and `/tmp`; pytest 4 passed; Lean rc0/standard axioms; 3 accessible
+SVGs matching raw; Stage-1/2/3 checkers PASS; prior frozen stages preserved.

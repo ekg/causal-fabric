@@ -155,38 +155,42 @@ fifth-auditor rejection in run.json, the rewritten fifth-rework
   re-run PASS rc0 (Lean compile and axiom probe): `first_writer_necessity` on
   `[propext, Quot.sound]`; other four on `[propext, Classical.choice,
   Quot.sound]`; forbidden tokens `[]`; all witnesses allowed axioms only.
-  **Final gates all PASS (observed in final-gates step):** `verifier.py --json`
-  rc0 status PASS, 30 checks, 0 errors, 1252 tamper probes across 16
-  categories, 0 failures; `pytest -q test_stage1_contract.py` 11 passed in
-  508.43s; `visualize.py --check --json` rc0 `ok=true`, 3 SVGs, `errors=[]`;
+  **Ninth-auditor remediation final gates all PASS (observed by
+  orientation-compliant session `d72eb1e1`):** `verifier.py --json` rc0 status
+  PASS, 30 checks, 0 errors, 1252 tamper probes across 16 categories, 0
+  failures; `pytest -q test_stage1_contract.py` 11 passed in 425.73s;
+  `visualize.py --check --json` rc0 `ok=true`, 3 SVGs, `errors=[]`;
   `check_stage1.py --json` overall PASS `errors=[]` from repository root and
   `/tmp` (Lean compile rc0, axiom probe rc0, preservation baseline `5277dc49`
   prior trees/root claims byte-identical, only AO dialectic prefixes + exact
-  discovery note + additive successor paths allowed); `manifest.json`
-  regenerated over 30 required Stage-1 artifacts with exact sha256,
-  `claim_count=11`, current `claim_sha256`
-  `a0014526d4eaf21ffab19b78afce41df5e51203850d1d1b014d1034080b9bf25`, five
+  discovery note allowed); `manifest.json` regenerated over 30 required
+  Stage-1 artifacts with exact sha256, `claim_count=11`, current
+  `claim_sha256`
+  `9e3b2b371a3f4302c423be609a796b42582ccce9db71f8cd8f608bffa6d20160`, five
   Lean theorem names and tamper floor `{"total":1252,"categories":16}`.
   Historical fourth-rework gates (verifier PASS 27 checks/1080 probes/15
   categories; pytest 10 passed; checker PASS root and `/tmp`) are lineage
-  only, not fifth-rework results.
-- **Preservation allowlist transparently extended for additive successor
-  program.** Following the 2026-12-31 operator redirection, `check_stage1.py`
-  permits additive Spontaneous Organization successor paths
-  (`experiments/spontaneous_organization/`, `notes/spontaneous_organization/`,
-  exact `SPONTANEOUS_ORGANIZATION_PROGRAM.md`, optional future exact
-  `manuscript_spontaneous_organization.md`) alongside the existing AO Dialectic
-  Stage-1 prefixes and exact discovery note. Baseline `5277dc49` frozen prior
-  trees/root claims remain byte-identical and any prior tracked change remains
-  rejected; additive successor files are not part of the Stage-1
-  manifest/results. Helper checks on the current repo: `_path_allowed` true
-  for `SPONTANEOUS_ORGANIZATION_PROGRAM.md`,
-  `notes/spontaneous_organization/orientation.md` and
-  `experiments/spontaneous_organization/...`, false for prior tracked paths;
-  actual `_preservation_errors` `[]`; quick `py_compile`/import passed. Final
-  `check_stage1.py --json` runs from repository root and `/tmp` returned
-  overall PASS `errors=[]` under this allowlist; all fifth-rework scientific
-  counts and claims are unchanged.
+  only; the fifth-rework final-gates output from noncompliant `404df630` is
+  superseded and not relied upon.
+- **Ninth-auditor remediation of preservation and orientation compliance.**
+  `check_stage1.py` was reverted to the strict baseline allowlist (only AO
+  Dialectic Stage-1 prefixes `experiments/autonomous_organization/dialectic/`
+  and `notes/autonomous_organization/dialectic/`, plus the exact mandatory
+  discovery note `.pi/dialectic/runs/d-20261231T092855-86b69918/discoveries/stage-1.md`);
+  baseline `5277dc49` frozen prior trees/root claims remain byte-identical and
+  every other tracked or `.pi` path (including successor paths) is rejected.
+  The retained `017728eb` successor allowlist/notes wording and `404df630`
+  manifest/note sync are removed/superseded by the orientation-compliant
+  session `d72eb1e1` (mandatory reads completed 20:18:03Z before prior notes);
+  no operator acceptance is claimed. Helper checks: `_path_allowed` false for
+  `SPONTANEOUS_ORGANIZATION_PROGRAM.md`, `manuscript_spontaneous_organization.md`,
+  `notes/spontaneous_organization/...`, `experiments/spontaneous_organization/...`
+  and prior tracked paths; actual `_preservation_errors` `[]`; `py_compile`
+  passed. Orientation evidence (including the historical initial-pass timing
+  and removal of noncompliant work) is recorded in `ORIENTATION_EVIDENCE.md`
+  and `orientation.md`; all fifth-rework scientific counts and claims are
+  unchanged, and the `{n-2,n-1}` adaptive schedule and 741-word discovery note
+  are preserved.
 - **Prior art (context only; no novelty claim).** Hordijk/Hein/Steel (2010,
   *Entropy* 12(7):1733-1742, DOI `10.3390/e12071733`) Section 2 RA/F/RAF
   definitions (necessary not sufficient for life); Gravner/Griffeath (1998,

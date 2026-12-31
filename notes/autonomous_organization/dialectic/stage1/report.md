@@ -3,9 +3,12 @@
 Run `d-20261231T092855-86b69918`, stage 1. Governing vision: `DIRECTION.md`
 (read in full with `AGENTS.md`, `AUTONOMOUS_ORGANIZATION_AGENDA.md` and
 `manuscript_necessary_fabric.md`). Pre-work orientation record:
-`notes/autonomous_organization/dialectic/stage1/orientation.md`, the rewritten
-compliant fifth-rework pre-work orientation retaining the five required points.
-It is retained unaltered by this notes rework.
+`notes/autonomous_organization/dialectic/stage1/orientation.md`, which preserves
+the compliant fifth-rework pre-work orientation retaining the five required
+points and adds the ninth-auditor remediation orientation and disposition by
+orientation-compliant session `d72eb1e1` (mandatory reads completed
+2026-12-31T20:18:03Z before any prior note). The `{n-2,n-1}` adaptive scale
+schedule and the condensed 741-word discovery note are preserved.
 
 ## Rework basis and fifth-auditor corrections
 
@@ -293,20 +296,20 @@ interpretation corrections above:
   `checked_svg_count=3`, `errors=[]`, raw sha `152adab0...`, semantics sha
   `361c74f12b3c3fe8eb9bfe21b14e24eb1c2a964e614789acbe0c3f9ecf4e52a8`.
 - `orientation.md` sha256
-  `980fe827264fef835ca3dfbede6cf869028333c464c5dd71151871adfc1c069c`
-  (rewritten fifth-rework pre-work record, retained unchanged);
-  `theorem_map.tsv` sha256
+  `30871b02e62ca6549213ab3885646b585fd16a030f1f122909b492d32ee75989`
+  (fifth-rework pre-work record preserved plus ninth-auditor remediation
+  orientation/disposition); `theorem_map.tsv` sha256
   `4cd6c805fbf18d01edb2f235e84aab02ac4e877876665d877241da66310553a4`
   (unchanged five rows).
-- **Final gate files (verified):** `verifier.py` sha256
-  `266d8840e249b070dcdaef3e162d2aef731ffdd42fb701b677c7bc0ea1b6a91d`
+- **Current gate files (verified in ninth-auditor remediation):** `verifier.py`
+  sha256 `266d8840e249b070dcdaef3e162d2aef731ffdd42fb701b677c7bc0ea1b6a91d`
   (620872 bytes), `test_stage1_contract.py`
   `e4ba34103a5bbb1607c48d199bb231bac700fec6736036abf23b3fcd85658b0c`
   (119783 bytes), `check_stage1.py`
-  `96e8023ac036dea5f4213ef297768afa88f24891f1d4997af53a138b66a3675c`
-  (26098 bytes). `manifest.json` was regenerated over all 30 required Stage-1
+  `36706b4853481c40190673b57862b7bffa6ae41db4644081871245103d2eb818`
+  (25341 bytes). `manifest.json` is regenerated over all 30 required Stage-1
   artifacts with `claim_count=11`, current `claim_sha256`
-  `a0014526d4eaf21ffab19b78afce41df5e51203850d1d1b014d1034080b9bf25`, five
+  `9e3b2b371a3f4302c423be609a796b42582ccce9db71f8cd8f608bffa6d20160`, five
   theorem names and verifier tamper floor `{"total":1252,"categories":16}`;
   its file sha256 is recorded in the final acceptance report (not embedded
   here because embedding it would change this hashed report). Prior
@@ -537,8 +540,8 @@ registers.
   `[1,1,1,1,1,1,0,1,0,0]`: all 4 nodes active, 3 active edges
   `["01","02","12"]` (>=n-1=3), but triangle on {0,1,2} isolates node 3, so
   `connected=false`, `goal=false`; edge count alone is insufficient.
-- **Scale:** path-chain schedule `bond_01,activate_01,...,bond_{n-1,n},
-  activate_{n-1,n}` for n=4,5,6,7 has event counts 6,8,10,12 = `2(n-1)`,
+- **Scale:** path-chain schedule `bond_01,activate_01,...,bond_{n-2,n-1},
+  activate_{n-2,n-1}` for n=4,5,6,7 has event counts 6,8,10,12 = `2(n-1)`,
   all 4/4 schedules optimal. Exact BFS confirms n=4 min 6 (155 states explored
   within the 1024-state space) and n=5 min 8 (2048 states explored). Lower
   bound: n-1 new node-activity sites plus n-1 new edge-register sites, each
@@ -967,40 +970,48 @@ no edits to code/data/Lean/visualizer/verifier/tests/checker):
 - `results.data_files.raw.json` equals current raw sha; summary records all
   five Lean theorem names, shared count 12, counterexample count 11, tensions
   count 7.
-- **Preservation allowlist follow-up (checker/notes step, not the earlier
-  read-only documentation step):** `_path_allowed` verified true for
-  `SPONTANEOUS_ORGANIZATION_PROGRAM.md`,
-  `manuscript_spontaneous_organization.md`,
-  `notes/spontaneous_organization/orientation.md`,
-  `experiments/spontaneous_organization/...` and existing AO Dialectic/exact
-  discovery paths, and false for prior tracked paths (`AGENTS.md`, `DIRECTION.md`,
+- **Ninth-auditor remediation preservation state (current, strict):**
+  `check_stage1.py` allows new/changed paths only under the AO Dialectic
+  Stage-1 prefixes (`experiments/autonomous_organization/dialectic/`,
+  `notes/autonomous_organization/dialectic/`) and the exact mandatory
+  discovery note `.pi/dialectic/runs/d-20261231T092855-86b69918/discoveries/stage-1.md`;
+  every other tracked or `.pi` path is rejected. Baseline `5277dc49` frozen
+  prior trees/root claims remain byte-identical. The successor allowlist
+  entries/comments from `017728eb` are removed/reverted; `_path_allowed` is
+  true only for the AO Dialectic prefixes and exact discovery note and false
+  for prior tracked paths (`AGENTS.md`, `DIRECTION.md`,
   `manuscript_necessary_fabric.md`,
   `experiments/autonomous_organization/autonomy_core.py`,
   `.pi/dialectic/state.json`,
-  `.pi/dialectic/runs/other/discoveries/stage-1.md`). Actual
-  `_preservation_errors` over baseline `5277dc49` diff/status returned `[]`;
-  prior tracked changes remain rejected. Additive successor files are not part
-  of the Stage-1 manifest/results. Final `check_stage1.py --json` runs from
-  repository root and `/tmp` returned overall PASS with `errors=[]` and
-  verified this allowlist.
+  `.pi/dialectic/runs/other/discoveries/stage-1.md`) as well as for
+  `SPONTANEOUS_ORGANIZATION_PROGRAM.md`,
+  `manuscript_spontaneous_organization.md`,
+  `notes/spontaneous_organization/...` and
+  `experiments/spontaneous_organization/...`. Actual `_preservation_errors`
+  over baseline `5277dc49` diff/status returned `[]`. `017728eb`
+  allowlist/notes work and `404df630` manifest/note sync are removed /
+  superseded by this orientation-compliant remediation; no operator
+  acceptance is claimed.
 
-**Final fifth-rework gates (all PASS; observed in the final-gates step):**
+**Ninth-auditor remediation final gates (all PASS; observed by
+orientation-compliant session `d72eb1e1`):**
 `verifier.py --json` rc0 status PASS, 30 checks, 0 errors, 1252 tamper probes
 across 16 categories, 0 tamper failures (categories include
 `auditor_rework`..`auditor_rework5`, `adaptive_topology`,
 `recovery_boundary`, `condensation_projection`, `cross_family`, `results`,
 `results_hash`, `lean_theorems` and the rule/topology categories);
-`pytest -q test_stage1_contract.py` 11 passed in 508.43s; `visualize.py
+`pytest -q test_stage1_contract.py` 11 passed in 425.73s; `visualize.py
 --check --json` rc0 `ok=true`, `checked_svg_count=3`, `errors=[]`;
 `check_stage1.py --json` overall PASS `errors=[]` from repository root AND
 `/tmp` (Lean compile rc0, axiom probe rc0, all five theorems and witnesses on
 allowed axioms only; preservation baseline `5277dc49` frozen prior
  tracked/root claims byte-identical, only AO dialectic prefixes + exact
-discovery note + additive successor paths allowed); `manifest.json`
-regenerated over 30 required Stage-1 artifacts, exact sha256 per file,
-`claim_count=11`, current `claim_sha256`
-`a0014526d4eaf21ffab19b78afce41df5e51203850d1d1b014d1034080b9bf25`, five
-Lean theorem names, tamper floor `{"total":1252,"categories":16}`.
+discovery note allowed); `manifest.json` regenerated over 30 required Stage-1
+artifacts, exact sha256 per file, `claim_count=11`, current `claim_sha256`
+`9e3b2b371a3f4302c423be609a796b42582ccce9db71f8cd8f608bffa6d20160`, five
+Lean theorem names, tamper floor `{"total":1252,"categories":16}`. The
+fifth-rework final-gates output attributed to the noncompliant `404df630` is
+superseded and not relied upon.
 
 ## Prior-art context (context only; no novelty claim)
 
@@ -1073,34 +1084,34 @@ scaffolding, not conceptual progress measures.
   `notes/autonomous_organization/dialectic/stage1/visualizations/`.
   `resource_condensation.py` and `AutonomousDialecticStage1.lean` are
   unchanged (`142d181b...`, `9764ee33...`).
-- **Preservation allowlist update (this checker/notes follow-up):**
-  `check_stage1.py` now allows additive Spontaneous Organization successor
-  paths (`experiments/spontaneous_organization/`,
-  `notes/spontaneous_organization/`, exact
-  `SPONTANEOUS_ORGANIZATION_PROGRAM.md`, optional future exact
-  `manuscript_spontaneous_organization.md`) in addition to existing AO
-  Dialectic Stage-1 prefixes and the exact discovery note. Baseline `5277dc49`
-  frozen prior trees/root claims remain byte-identical and any prior tracked
-  change remains rejected; additive successor files are not part of the
-  Stage-1 manifest/results. Permitted notes/discovery preservation wording was
-  updated accordingly; no Stage-1 code, data, Lean, visualizations, verifier,
-  tests, manifest or prior files were edited by this follow-up.
-- **Final-gates sync — COMPLETED, all PASS.** Final-gates worker regenerated
-  `manifest.json` over all 30 required Stage-1 artifacts (exact sha256,
-  `claim_count=11`, current `claim_sha256`
-  `a0014526d4eaf21ffab19b78afce41df5e51203850d1d1b014d1034080b9bf25`, five
-  Lean theorem names, verifier tamper floor `{"total":1252,"categories":16}`;
-  additive successor files excluded) and synced permitted Stage-1
+- **Ninth-auditor remediation (current orientation-compliant session
+  `d72eb1e1`):** removed/superseded the retained `017728eb` checker
+  allowlist/notes wording and `404df630` manifest/note sync. Reverted
+  `check_stage1.py` to strict baseline preservation (only AO Dialectic
+  Stage-1 prefixes and the exact discovery note; prior/root files
+  byte-identical). Rewrote/refreshed `orientation.md`, `ORIENTATION_EVIDENCE.md`,
+  `report.md`, `STATUS.md`, `evidence_record.md`, `dispositions.md`,
+  `discoveries.md`, `ASSUMPTIONS.md`, `claims.tsv`, and the discovery note
+  (741 words preserved); regenerated `manifest.json`. No Stage-1 code, data,
+  Lean, visualizations, verifier, tests or prior files were edited by this
+  remediation.
+- **Final-gates sync — COMPLETED by ninth-auditor remediation, all PASS.**
+  Orientation-compliant session `d72eb1e1` regenerated `manifest.json` over
+  all 30 required Stage-1 artifacts (exact sha256, `claim_count=11`, current
+  `claim_sha256` `9e3b2b371a3f4302c423be609a796b42582ccce9db71f8cd8f608bffa6d20160`,
+  five Lean theorem names, verifier tamper floor
+  `{"total":1252,"categories":16}`) and synced permitted Stage-1
   notes/discovery to final counts. Verification results: `verifier.py --json`
   PASS rc0, 30 checks, 0 errors, 1252 tamper probes/16 categories, 0 failures;
-  `pytest -q test_stage1_contract.py` 11 passed in 508.43s; `visualize.py
+  `pytest -q test_stage1_contract.py` 11 passed in 425.73s; `visualize.py
   --check --json` ok=true/3 SVGs/errors=[]; `check_stage1.py --json` overall
   PASS `errors=[]` from repository root AND `/tmp` (Lean compile rc0, axiom
   probe rc0 all five theorems allowed axioms only, preservation baseline
   `5277dc49` frozen prior trees/root claims byte-identical with only AO
-  dialectic prefixes + exact discovery note + additive successor paths
-  allowed). Historical fourth-rework gates (27 checks/1080 probes/15
-  categories/10 passed) remain lineage only and are not fifth-rework results.
-  The final-gates worker wrote only `manifest.json` and permitted Stage-1
-  notes/discovery text; no code, data, Lean, visualizations, verifier, tests,
-  checker or prior files were edited.
+  dialectic prefixes + exact discovery note allowed). Historical
+  fourth-rework gates (27 checks/1080 probes/15 categories/10 passed) remain
+  lineage only and are not fifth-rework results; the `404df630` final-gates
+  output is superseded and not relied upon. The remediation wrote only the
+  listed notes, discovery note, `check_stage1.py` and `manifest.json`; no
+  code, data, Lean, visualizations, verifier, tests or prior files were
+  edited.

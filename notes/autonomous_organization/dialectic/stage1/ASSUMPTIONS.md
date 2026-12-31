@@ -12,9 +12,14 @@ adaptive theorem and binary witness, richer node-colour encoding equivalence,
 supplied all-pairs potential interaction index vs emergent links, condensation
 cost boundary, equal-cost controls, star/grid/scale/organize, adaptive 296
 histogram, recovery A/B/C boundaries, verification-method honesty, scheduling
-disposition) remain in force. The verifier worker refreshed verifier/tests and
-the final-gates worker regenerated `manifest.json` and ran fifth-rework final
-gates from repository root and `/tmp` (all PASS; exact counts below).
+disposition) remain in force. The verifier worker refreshed verifier/tests; the
+fifth-rework final-gates worker regenerated `manifest.json` and ran gates
+(superseded). Orientation-compliant remediation session `d72eb1e1` (all four
+mandatory AO docs read in full 2026-12-31T20:18:03Z before prior notes)
+removed/superseded the retained noncompliant `017728eb` and `404df630` outputs,
+restored strict preservation, refreshed notes/claims, regenerated
+`manifest.json`, and ran fresh final gates from repository root and `/tmp` (all
+PASS; exact counts below). No operator acceptance is claimed.
 
 - **Local-event semantics.** Finite deterministic asynchronous local-event
   worlds from `experiments/autonomous_organization/autonomy_core.py`: an event
@@ -379,30 +384,35 @@ gates from repository root and `/tmp` (all PASS; exact counts below).
   `carried_question_dispositions` are present and match the assumptions above;
   `prior_interpretation_refuted`/`refuted_prior_interpretations` record the
   not-harsher and identical-action generalizations as false.
-- **Manifest and gates (fifth-rework final-gates sync COMPLETED, all PASS).**
-  Final gate files: `verifier.py` sha256
+- **Manifest and gates (ninth-auditor remediation final-gates sync COMPLETED,
+  all PASS).** Orientation-compliant session `d72eb1e1` (mandatory reads
+  completed 2026-12-31T20:18:03Z before prior notes) removed/superseded the
+  retained noncompliant `017728eb` successor allowlist/notes wording and
+  `404df630` manifest/note sync; no operator acceptance is claimed. Current
+  gate files: `verifier.py` sha256
   `266d8840e249b070dcdaef3e162d2aef731ffdd42fb701b677c7bc0ea1b6a91d`
   (620872 bytes), `test_stage1_contract.py`
   `e4ba34103a5bbb1607c48d199bb231bac700fec6736036abf23b3fcd85658b0c`
   (119783), `check_stage1.py`
-  `96e8023ac036dea5f4213ef297768afa88f24891f1d4997af53a138b66a3675c`
-  (26098). `manifest.json` was regenerated over all 30 required Stage-1
+  `36706b4853481c40190673b57862b7bffa6ae41db4644081871245103d2eb818`
+  (25341). `manifest.json` was regenerated over all 30 required Stage-1
   artifacts with exact sha256 per file, `claim_count=11`, current
   `claim_sha256`
-  `a0014526d4eaf21ffab19b78afce41df5e51203850d1d1b014d1034080b9bf25`, five
+  `9e3b2b371a3f4302c423be609a796b42582ccce9db71f8cd8f608bffa6d20160`, five
   theorem names in order and tamper floor `{"total":1252,"categories":16}`
   (manifest file sha256 recorded in the final acceptance report). Validation:
   `verifier.py --json` PASS rc0, 30 checks, 0 errors, 1252 tamper probes/16
   categories, 0 failures; `pytest -q test_stage1_contract.py` 11 passed
-  (508.43s); `visualize.py --check --json` ok=true/3 SVGs/errors=[];
+  (425.73s); `visualize.py --check --json` ok=true/3 SVGs/errors=[];
   `check_stage1.py --json` overall PASS `errors=[]` from repository root and
   `/tmp` (Lean compile rc0, axiom probe rc0, all five theorems allowed axioms
   only; preservation baseline `5277dc49` frozen prior trees/root claims
-  byte-identical, allowed paths only AO dialectic prefixes + exact discovery
-  note + additive successor paths). Historical fourth-rework gates (verifier
-  PASS 27 checks/1080 probes/15 categories, pytest 10 passed, checker PASS
-  root and `/tmp`, manifest 30 files) are superseded/historical only.
-  Gate/probe counts are validation scaffolding, not progress measures.
+  byte-identical, strict allowed paths only AO dialectic prefixes + exact
+  discovery note; successor paths rejected). Historical fourth-rework gates
+  (verifier PASS 27 checks/1080 probes/15 categories, pytest 10 passed,
+  checker PASS root and `/tmp`, manifest 30 files) and the fifth-rework
+  final-gates output from noncompliant `404df630` are superseded/historical
+  only. Gate/probe counts are validation scaffolding, not progress measures.
 - **Scope exclusions.** No physical curvature, relativity, quantum, gravity,
   agency, evolutionary-selection or spatial-dimension claim; low-diameter
   star/grid topologies not equated with dimension. Prior local threshold

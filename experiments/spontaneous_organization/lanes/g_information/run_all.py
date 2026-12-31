@@ -27,6 +27,14 @@ ROUND34_CERT = (
     REPO / "experiments" / "round26_round32" / "round33" / "round34" / "data"
     / "synthesis_certificate.json"
 )
+STAGE1_RESULTS = (
+    REPO / "experiments" / "autonomous_organization" / "dialectic"
+    / "stage1" / "data" / "results.json"
+)
+STAGE1_RAW = (
+    REPO / "experiments" / "autonomous_organization" / "dialectic"
+    / "stage1" / "data" / "raw.json"
+)
 
 
 def sha256_file(path: Path) -> str:
@@ -340,47 +348,174 @@ def catalog_checks() -> dict:
     diag = []
     for m in range(1, 7):
         E, d = g.diagonal_relation(m)
-        diag.append({
+        rec = g.uniform_tc_record(E, d)
+        expected_log2_m = g.log2_expr_json(g.log2_int_exact(m))
+        row = {
             "m": m,
-            "size": len(E),
-            "box_size": len(g.box_closure(E, d)),
             "loss_L1": g.projection_loss(E, d, 1),
             "formula_m2_minus_m": m * m - m,
             "boolean_rank": g.box_cover_number(E, d),
-            "exp2_uniform_TC": str(Fraction(len(g.box_closure(E, d)), len(E))),
-        })
+            "uniform_TC_expected_log2_m_exact": expected_log2_m,
+            "uniform_TC_matches_log2_m": rec["uniform_TC_exact"] == expected_log2_m,
+        }
+        row.update(rec)
+        diag.append(row)
     out["diagonal"] = diag
 
     parity = []
     for k in range(2, 7):
         E, d = g.parity_even_relation(k)
         prof = g.loss_profile(E, d)
-        parity.append({
+        rec = g.uniform_tc_record(E, d)
+        row = {
             "k": k,
-            "size": len(E),
-            "box_size": len(g.box_closure(E, d)),
             "loss_profile": {str(r): v for r, v in prof.items()},
             "depth": g.decomposable_depth(E, d),
             "boolean_rank": g.box_cover_number(E, d),
-            "exp2_uniform_TC": str(Fraction(len(g.box_closure(E, d)), len(E))),
-            "uniform_TC_bits_exact": "1" if len(g.box_closure(E, d)) == 2 * len(E) else None,
-        })
+            "uniform_TC_expected_one_bit_exact": g.log2_expr_json(g.log2_int_exact(2)),
+            "uniform_TC_matches_one_bit": rec["uniform_TC_exact"] == g.log2_expr_json(g.log2_int_exact(2)),
+        }
+        row.update(rec)
+        parity.append(row)
     out["parity_even"] = parity
 
     E, d = g.l_shape_relation()
-    out["l_shape"] = {
+    rec = g.uniform_tc_record(E, d)
+    tc_expr = g.uniform_total_correlation_exact(E, d)
+    logbox_expr = g.log2_support_box_ratio_exact(E, d)
+    diff_expr = g.add_log2_exact(tc_expr, logbox_expr, -1)
+    lhs, rhs = 3 ** 6, 2 ** 10
+    assert tc_expr == {3: Fraction(1), 2: Fraction(-4, 3)}
+    assert logbox_expr == {2: Fraction(2), 3: Fraction(-1)}
+    assert diff_expr == {3: Fraction(2), 2: Fraction(-10, 3)}
+    assert lhs < rhs
+    lrow = {
         "E": sorted(E),
-        "size": len(E),
         "projections": [sorted(p) for p in g.projections(E, d)],
-        "box_size": len(g.box_closure(E, d)),
         "loss_L1": g.projection_loss(E, d, 1),
         "boolean_rank": g.box_cover_number(E, d),
         "loss_profile": {str(r): v for r, v in g.loss_profile(E, d).items()},
-        "exp2_uniform_TC": str(Fraction(len(g.box_closure(E, d)), len(E))),
+        "uniform_TC_strictly_below_log2_box_over_E": diff_expr == g.add_log2_exact(tc_expr, logbox_expr, -1) and lhs < rhs,
+        "strict_inequality_integer_witness": {
+            "condition": "3^6 < 2^10",
+            "lhs": lhs,
+            "rhs": rhs,
+            "explanation": "TC - log2(|box(E)|/|E|) = 2*log2(3) - 10/3 = (1/3)*log2(3^6/2^10) < 0",
+        },
     }
+    lrow.update(rec)
+    out["l_shape"] = lrow
 
     out["product_support_non_product_weights"] = g.product_support_correlated_weights()
     return out
+
+
+def uniform_tc_checks() -> dict:
+    """Exhaustive checks of the exact uniform-on-support TC identity on small spaces."""
+    out = {}
+    for name, doms in [
+        ("2x2", ((0, 1), (0, 1))),
+        ("2x2x2", ((0, 1), (0, 1), (0, 1))),
+        ("3x2x2", ((0, 1, 2), (0, 1), (0, 1))),
+    ]:
+        tuples = list(product(*doms))
+        n = 0
+        identity_fail = 0
+        equality_mismatch = 0
+        zero_mismatch = 0
+        marg_uniform_count = 0
+        equal_count = 0
+        tc_zero_count = 0
+        for mask in range(1 << len(tuples)):
+            E = frozenset(tuples[i] for i in range(len(tuples)) if (mask >> i) & 1)
+            if not E:
+                continue
+            n += 1
+            tc = g.uniform_total_correlation_exact(E, doms)
+            logbox = g.log2_support_box_ratio_exact(E, doms)
+            kl = g.marginal_uniformity_kl_sum_exact(E, doms)
+            if g.add_log2_exact(g.add_log2_exact(tc, logbox, -1), kl) != {}:
+                identity_fail += 1
+            marg_u = g.marginals_uniform_on_projections(E, doms)
+            if (tc == logbox) != marg_u:
+                equality_mismatch += 1
+            box_size = len(g.box_closure(E, doms))
+            if (tc == {}) != (box_size == len(E)):
+                zero_mismatch += 1
+            marg_uniform_count += int(marg_u)
+            equal_count += int(tc == logbox)
+            tc_zero_count += int(tc == {})
+        out[name] = {
+            "nonempty_relations": n,
+            "exact_identity_failures": identity_fail,
+            "equality_iff_marginals_uniform_failures": equality_mismatch,
+            "tc_zero_iff_box_failures": zero_mismatch,
+            "marginals_uniform_count": marg_uniform_count,
+            "tc_equals_logbox_count": equal_count,
+            "tc_zero_count": tc_zero_count,
+        }
+    return out
+
+
+def stage1_schedule_evidence() -> dict:
+    """Read-only extraction of the committed Stage-1 path6 schedule enumeration."""
+    stage1_results = json.loads(STAGE1_RESULTS.read_text())
+    raw = json.loads(STAGE1_RAW.read_text())
+    xfam = stage1_results["summary"]["cross_family"]["scheduling_dependence"]
+    gen = stage1_results["summary"]["generational_organization"]["scheduling_dependence"]
+    raw_xfam = raw["cross_family"]["scheduling_dependence"]
+
+    def extract(d: dict) -> dict:
+        return {
+            "length5_enabled_disruption_free_total": d["path6_enabled_disruption_free_length5_total"],
+            "length5_goal_reaching": d["path6_goal_words_count"],
+            "length5_goal_words_list_length": len(d["path6_goal_words_all"]),
+            "length6_enabled_disruption_free_total": d["path6_enabled_disruption_free_length6_total"],
+            "length6_terminal_without_disruption": d["path6_length6_terminal_without_disruption_count"],
+            "length6_goal_reaching": d["path6_length6_goal_words_count"],
+            "length6_goal_words_list_length": len(d["path6_length6_goal_words_all"]),
+            "length6_goal_failing": d["path6_length6_goal_failing_count"],
+            "length6_all_scaffold_dead_end_subset": d["path6_length6_all_scaffold_dead_end_count"],
+            "length6_distinct_endpoints": d["path6_length6_distinct_endpoint_count"],
+            "length6_distinct_goal_endpoints": d["path6_length6_distinct_goal_endpoint_count"],
+            "length6_all_terminal_without_disruption": d["path6_length6_all_terminal_without_disruption"],
+        }
+
+    sx, sg, sr = extract(xfam), extract(gen), extract(raw_xfam)
+    raw_sha = sha256_file(STAGE1_RAW)
+    res_sha = sha256_file(STAGE1_RESULTS)
+    recorded_raw_sha = stage1_results.get("data_files", {}).get("raw.json")
+    counts = sx
+    expected_match = (
+        counts["length5_enabled_disruption_free_total"] == 80
+        and counts["length5_goal_reaching"] == 10
+        and counts["length5_goal_words_list_length"] == 10
+        and counts["length6_enabled_disruption_free_total"] == 160
+        and counts["length6_terminal_without_disruption"] == 160
+        and counts["length6_all_terminal_without_disruption"] is True
+        and counts["length6_goal_reaching"] == 35
+        and counts["length6_goal_words_list_length"] == 35
+        and counts["length6_goal_failing"] == 125
+        and counts["length6_all_scaffold_dead_end_subset"] == 5
+    )
+    return {
+        "source_results_path": str(STAGE1_RESULTS.relative_to(REPO)),
+        "source_results_sha256": res_sha,
+        "source_raw_path": str(STAGE1_RAW.relative_to(REPO)),
+        "source_raw_sha256": raw_sha,
+        "stage1_results_recorded_raw_sha256": recorded_raw_sha,
+        "raw_sha256_matches_stage1_results_data_files": recorded_raw_sha == raw_sha,
+        "extracted_counts": counts,
+        "cross_section_consistency": sx == sg == sr,
+        "expected_counts_match": expected_match,
+        "interpretation": (
+            "Stage-1 independent exact enumeration: path6 has 10/80 enabled disruption-free "
+            "length-5 schedules reaching the alternating goal; at length 6 there are 160 "
+            "enabled disruption-free histories, all 160 terminal without disruption, with "
+            "35/160 goal-reaching and 125 failing. Terminality is not goal failure: only 5 "
+            "all-scaffold dead ends are a subset of the 125 failures."
+        ),
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -672,7 +807,7 @@ def write_svg(res: dict) -> None:
     b = res["round32_round34_audit"]["budget_region_geometry"]
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" role="img" aria-labelledby="title desc">
 <title id="title">Lane G representation calculus and Round-32/34 resource region</title>
-<desc id="desc">Left: coarse-graining operations that cannot increase L_1 (local quotient, marginalization, conditioning; all L_r under conditioning) and operations that can increase L_1 (residual merging, coordinate duplication); caveat: L_r for r at least 2 fails quotient/marginalization monotonicity. Right: unrestricted feasible budget region b1,b2 at least 3 and lossless region b1 at least 6 or b2 at least 6; Pareto minima (3,3), (6,3), (3,6); premium 3 states; non-convex midpoint excluded.</desc>
+<desc id="desc">Left: coarse-graining operations that cannot increase L_1 (local quotient, marginalization, conditioning; all L_r under conditioning) and operations that can increase L_1 (residual merging, coordinate duplication); caveat: L_r for r at least 2 fails quotient/marginalization monotonicity. Uniform total correlation identity: TC = log2 box ratio - sum marginal KL, equality only when marginals are uniform on projections; L-shape has L_1 = 1, TC 0.251629 bits below log2(4/3) 0.415037 bits. Right: unrestricted feasible budget region b1,b2 at least 3 and lossless region b1 at least 6 or b2 at least 6; Pareto minima (3,3), (6,3), (3,6); premium 3 states; non-convex midpoint excluded.</desc>
 <rect width="900" height="420" fill="#ffffff"/>
 <text x="20" y="30" font-family="sans-serif" font-size="18" font-weight="bold">Representation calculus (256 ternary binary relations, exhaustive)</text>
 <rect x="20" y="50" width="390" height="60" rx="6" fill="#e8f4ea" stroke="#2e7d32"/>
@@ -689,7 +824,8 @@ def write_svg(res: dict) -> None:
 <text x="20" y="282" font-family="sans-serif" font-size="13">SSR static snapshot: 5   Operational: 6   Lossless: 9   Replicated: 14</text>
 <text x="20" y="304" font-family="sans-serif" font-size="13">Minimal operational projection loss L_1 = 1; state premium = 3</text>
 <text x="20" y="326" font-family="sans-serif" font-size="13">Diagonal m presentation: L_1 = m^2-m unbounded, premium = 0</text>
-<text x="20" y="348" font-family="sans-serif" font-size="13">Uniform parity k: L_1 = 2^(k-1), Shannon total correlation = 1 bit constant</text>
+<text x="20" y="348" font-family="sans-serif" font-size="13">Uniform parity k: L_1 = 2^(k-1), TC = 1 bit (marginals uniform on projections)</text>
+<text x="20" y="366" font-family="sans-serif" font-size="13">L-shape: L_1 = 1, TC = 0.251629 bits &lt; log2(4/3) = 0.415037 bits</text>
 <text x="470" y="30" font-family="sans-serif" font-size="18" font-weight="bold">Budget up-sets (b1+b2 at most 14, {b['budget_row_count']} rows)</text>
 <line x1="500" y1="300" x2="760" y2="300" stroke="#333" stroke-width="1"/>
 <line x1="500" y1="300" x2="500" y2="80" stroke="#333" stroke-width="1"/>
@@ -713,19 +849,24 @@ def write_svg(res: dict) -> None:
 def main() -> None:
     res = {
         "lane": "G_information",
-        "schema": "spontaneous_organization_lane_g_v1",
-        "exact_arithmetic": "Python int and fractions.Fraction only; no floats in certificates",
+        "schema": "spontaneous_organization_lane_g_v2",
+        "exact_arithmetic": "Symbolic entropy certificates use Python int and fractions.Fraction in exact log2-prime linear form; decimal_12dp strings are >50-digit Decimal display approximations only, never exact proof; no binary floats in certificates",
         "definitions": {
             "projection_loss_L1": "|prod_i pi_i(E)| - |E|",
             "rwise_closure_Jr": "tuples whose every r-coordinate projection occurs in E",
             "boolean_rank": "minimum number of Cartesian boxes whose union is E (equals biclique cover number for k=2)",
             "support_matroid": "exchange axiom test on the simplicial complex generated by maximal support faces",
+            "uniform_total_correlation": "TC(p) = sum_i H(p_i) - H(p) = D_KL(p || prod_i p_i) >= 0 for a finite discrete law; for uniform p on nonempty E, H(p)=log2|E| and p_i(x)=|{t in E: t_i=x}|/|E|",
+            "support_box_log_ratio": "log2(|box(E)|/|E|) = sum_i log2|pi_i(E)| - log2|E|",
+            "exact_log2_expression": "Q-linear combination of log2(p) over primes p stored as {'form': str, 'log2_prime_coefficients': {str(prime): str(Fraction)}}; coefficient of p=2 is the rational constant because log2(2)=1; equality is exact by unique factorization of primes",
         },
         "exhaustive": exhaustive_checks(),
+        "uniform_tc_exhaustive": uniform_tc_checks(),
         "catalog": catalog_checks(),
         "static_premium_trivialization": static_trivialization(),
         "round32_round34_audit": round32_round34_audit(),
         "diagonal_premium_zero_witness": diagonal_premium_zero_witness(),
+        "stage1_scheduling_evidence": stage1_schedule_evidence(),
         "proposed_theorems": [
             {
                 "id": "G1",
@@ -739,8 +880,8 @@ def main() -> None:
             },
             {
                 "id": "G3",
-                "status": "proved_exact_finite_example",
-                "statement": "For uniform-on-relation distributions, conditional total correlation equals log2(|box(E)|/|E|) = log2(1 + L_1(E)/|E|), so L_1=0 iff conditional TC=0; but L_1 and Shannon TC are not monotone transforms of each other: parity E_k has L_1=2^(k-1) and TC=1 bit for all k>=2, and diagonal m has L_1=m^2-m and TC=log2 m. Zero support loss does not imply statistical independence for arbitrary weights.",
+                "status": "proved_exact_identity_bound_and_counterexample",
+                "statement": "For nonempty finite support E with uniform distribution p(t)=1/|E|, let p_i be coordinate marginals with fiber counts n_i(x). Then TC(E) = sum_i H(p_i) - log2|E| = log2(|box(E)|/|E|) - sum_i D_KL(p_i || Uniform(pi_i(E))) <= log2(1 + L_1(E)/|E|). Equality holds iff every coordinate marginal is uniform on its projection (each value in pi_i(E) occurs equally often in E), NOT for every uniform-on-relation law. TC(E)=0 iff E=box(E) iff L_1(E)=0 for nonempty E. Exact L-shape counterexample: E={(0,0),(0,1),(1,0)}, L_1=1, TC=log2(3)-4/3=0.251629167388... bits while log2(|box(E)|/|E|)=log2(4/3)=2-log2(3)=0.415037499279... bits; difference 2*log2(3)-10/3<0 certified by 3^6=729<1024=2^10. Balanced families attain equality: parity E_k has L_1=2^(k-1) and TC=1 bit for k>=2; diagonal m has L_1=m^2-m and TC=log2 m. Arbitrary nonuniform weights on a full box have L_1=0 but positive TC (2x2 example TC=13/5-log2(5)>0). Support-box log ratio, Shannon TC, and Boolean rank are distinct notions.",
             },
             {
                 "id": "G4",
@@ -764,7 +905,7 @@ def main() -> None:
             },
         ],
         "spontaneous_organization_implications": {
-            "levels_1_2_3_blindness": "Snapshot tensor/entropy/matroid invariants cannot distinguish planner-achievable, legally reachable, or fair-schedule robust organization: all schedules of the path6 calibration world share the same snapshot world, while reachability differs (10/80 five-event enabled schedules vs 0/160 six-event terminal schedules from the committed Stage-1 discovery).",
+            "levels_1_2_3_blindness": "Snapshot tensor/entropy/matroid invariants cannot distinguish planner-achievable, legally reachable, or fair-schedule robust organization: all schedules of the path6 calibration world share the same static snapshot, while goal reachability differs across schedules and budgets (10/80 enabled disruption-free five-event path6 schedules reach the alternating goal; among the 160 enabled disruption-free terminal six-event path6 histories, 35/160 reach the goal and 125 fail, Stage-1). Terminality is not goal failure; an earlier reading that treated all 160 terminal histories as failing was erroneous.",
             "necessity_scope": "Any claim that sustained organization requires a correlation premium must declare (i) the local alphabet frame, (ii) the residual/behavioral partition, and (iii) whether transition/reachability semantics is included; otherwise local coarse-graining drives L_r to 0 and residual merging can raise it without changing the dynamics.",
             "no_physical_claim": "Tensor/matroid/entropy statements here are finite relational facts, not physical, quantum, or gravitational claims.",
         },

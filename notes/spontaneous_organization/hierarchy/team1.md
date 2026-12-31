@@ -318,9 +318,9 @@ infinite systems this is stated explicitly.
 | From → To | Universal? | Weakest condition / obstruction | Witness |
 |---|---|---|---|
 | L2 → T+ | yes if full support | automatic: every finite legal word has positive probability | — |
-| T+ → T | no | need `P_μ(avoid O)=0`; finite: no reachable closed end component disjoint from `O`; infinite: no simple trap criterion (positive hazards can kill a.s.) | W1, W6 |
-| L2 → T | no | finite: no reachable closed end component disjoint from `O`; infinite: eliminate all positive-probability avoiding recurrent classes; a uniform finite-time reach bound suffices | W1 |
-| L2 → FR_SF | no | finite: no reachable closed end component disjoint from `O`; infinite: no SF-fair causal history avoiding `O` | W1 |
+| T+ → T | no | need `P_μ(avoid O)=0`; finite: no bottom SCC (or closed end component) disjoint from `O` reachable from `x_0` by a path avoiding `O` (F1; §3.3); infinite: no simple trap criterion (positive hazards can kill a.s.) | W1, W6 |
+| L2 → T | no | finite: no bottom SCC (or closed end component) disjoint from `O` reachable from `x_0` by a path avoiding `O` (F1; §3.3); infinite: eliminate all positive-probability avoiding recurrent classes; a uniform finite-time reach bound suffices | W1 |
+| L2 → FR_SF | no | finite: no nonempty closed end component disjoint from `O` reachable from `x_0` by a path avoiding `O` (F1; §3.3); infinite: no SF-fair causal history avoiding `O` | W1 |
 | L2 → FR_WF | no | much stronger: no WF-fair avoiding cycle; not implied by a.s. typicality | W1, W11 |
 | T → FR_SF | yes in finite full-support finite branching | finite end-component theorem (F1); infinite: fails (W2) | W2 |
 | T → FR_WF | no | finite failure already; need exclusion of WF-fair intermittent avoiders | W11 |
@@ -345,18 +345,30 @@ infinite systems this is stated explicitly.
 ### 3.3 Finite-state collapse (Thm F1–F4; proof sketch)
 
 Let `U` be finite-state (hence finite branching), `μ` full support, `x_0 ∉ O`
-for the hit mode, and include maximal finite deadlocks as fair. Then:
+for the hit mode, include maximal finite deadlocks as fair, and complete
+terminal states by absorbing stutter when evaluating `T`. Then:
 
-**(F1, hit).** `T(hit) ⇔ FR_SF(hit) ⇔` no reachable closed end component `C`
-(nonempty, closed under every enabled event) with `C ∩ O = ∅`.
+**(F1, hit).** `T(hit) ⇔ FR_SF(hit) ⇔` no nonempty closed end component `C`
+(closed under every enabled event) with `C ∩ O = ∅` is reachable from `x_0` by
+a path all of whose states lie in `X \ O` (equivalently, no bottom SCC disjoint
+from `O` reachable avoiding `O`; or, after making `O` absorbing/stopping, every
+reachable bottom SCC meets `O`). The avoid-`O` qualifier is essential: a bottom
+SCC disjoint from `O` reachable only after passing through `O` does not prevent
+`P_μ(hit O)=1` (three-state witness `x_0→c→q⇒q` with `O={c}`).
 
-Proof. `T(hit)` fails iff some bottom SCC disjoint from `O` is reachable with
-positive probability (finite Markov chain); with full support that bottom SCC is
-a closed end component and supports an SF-fair round-robin history, so
-`FR_SF(hit)` fails. Conversely an SF-fair history avoiding `O` has a set of
-states visited infinitely often that is closed under all enabled actions (else
-an enabled action is taken infinitely often or violates SF); it contains a
-closed end component disjoint from `O`. ∎
+Proof. `T(hit)` fails iff with positive probability the chain stays in the
+finite set `X \ O` forever. By finite-state recurrence this happens iff a
+bottom SCC `C ⊆ X \ O` is reachable from `x_0` by a positive-probability path
+inside `X \ O` (⇐: follow the path into the closed class `C`; ⇒: the states
+visited infinitely often on an avoiding run contain such a bottom SCC). With
+full support that bottom SCC is a closed end component and supports an SF-fair
+round-robin history (or a fair terminal deadlock), so `FR_SF(hit)` fails.
+Conversely, an SF-fair history avoiding `O` has a nonempty set of states
+visited infinitely often; that set is closed under all enabled actions (any
+enabled action at an infinitely recurring state is enabled infinitely often,
+hence must be taken infinitely often by SF) and is contained in `X \ O`,
+giving a closed end component disjoint from `O` reachable through the avoiding
+prefix. ∎
 
 **(F2, persist).** `T(persist) ⇔ FR_SF(persist) ⇔` every reachable bottom SCC
 is contained in `O` (equivalently, no reachable bottom SCC meets `X \ O`).
@@ -550,8 +562,10 @@ Key incomparabilities/witnesses:
 **Finite / bounded / unbounded.**
 
 - *Finite-state*: L1≡L2; `T+`≡L2; T(hit)⇔FR_SF(hit)⇔no closed end component
-  disjoint from `O`; T(persist)⇔FR_SF(persist)⇔all bottom SCCs ⊆ `O`;
-  `FR_WF` strictly stronger (W11); L7 impossible; L5/L6 realisable and
+  disjoint from `O` reachable from `x_0` by a path avoiding `O` (equivalently,
+  after stopping at `O`, every reachable bottom SCC meets `O`); T(persist)⇔
+  FR_SF(persist)⇔all reachable bottom SCCs ⊆ `O` in the unstopped chain;
+  `FR_WF ⇒ FR_SF` strictly (W11); L7 impossible; L5/L6 realisable and
   incomparable (W4, W5, W8, W10).
 - *Bounded-site/unbounded-state*: finite sites but unbounded counters/event
   families can make X infinite. L7 possible only if there is an unbounded
@@ -608,7 +622,10 @@ targets. No `sorry`/`admit`/`native_decide`/`unsafe`/custom axioms.
    LegallyReachable U O`.
 6. **`finite_end_component_hit`** (F1): finite `U`, full-support `μ`, `x_0 ∉ O`
    ⇒ `TypA.s. μ O hit ↔ FR FairStrong O ↔ ∀ C, ClosedEndComponent C →
-   Reachable C → C ∩ O ≠ ∅`.
+   ReachableAvoiding O C → C ∩ O ≠ ∅`, where `ReachableAvoiding O C` means
+   `C` is reachable from `x_0` by a legal path staying in `X \ O` (not mere
+   `Reachable C`; equivalently, after stopping at `O`, the stopped chain has
+   no reachable bottom SCC disjoint from `O`).
 7. **`finite_bottom_scc_persist`** (F2): finite `U`, full support ⇒
    `TypA.s. μ O persist ↔ FR FairStrong O persist ↔ ∀ C, BottomSCC C →
    Reachable C → C ⊆ O`.

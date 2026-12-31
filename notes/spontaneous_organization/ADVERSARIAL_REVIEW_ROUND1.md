@@ -4,6 +4,14 @@
 this file is the sole artifact written. No experiments were re-run and no other
 file was edited.*
 
+*Correction-sync note (later worker, 2026-12-31): the review text above and
+through §6 is retained as the prior reviewer's record. A later sync added the
+reading inventory and correction addendum in §7; it read AGENTS.md,
+DIRECTION.md, AUTONOMOUS_ORGANIZATION_AGENDA.md and
+manuscript_necessary_fabric.md in full before that sync (see §7), and did not
+attribute those reads to the original reviewer. Only the eight permitted notes
+files were edited.*
+
 ## 0. Evidence read and scope
 
 Read: `AGENTS.md`; `DIRECTION.md`; `SPONTANEOUS_ORGANIZATION_PROGRAM.md`;
@@ -384,3 +392,75 @@ it.
 - All scope statements in the lane notes were taken at face value where they
   explicitly label calibration, suppression, or unblinded status; where they do
   not, this review flags the risk.
+
+---
+
+## 7. Sync addendum (reading inventory and corrections)
+
+**Prior-review inventory (retained as prior; §0 above).** The original reviewer
+recorded reading `AGENTS.md`; `DIRECTION.md`;
+`SPONTANEOUS_ORGANIZATION_PROGRAM.md`; `orientation.md` and `protocol.md`;
+`programs/*.md` (A–E, G, H; F note then absent); hierarchy `team1.md` and
+`team2.md`; all three `literature/*.md` notes;
+`HISTORICAL_CORRECTION_NOISY_PROBE.md`; and lane README/FINDINGS/REPORT/report
+files, plus selected source lines. That inventory did **not** include
+`AUTONOMOUS_ORGANIZATION_AGENDA.md` or `manuscript_necessary_fabric.md`, and
+its “sole artifact written” statement describes that earlier review; I do not
+retroactively add reads to it.
+
+**This sync's full reads (later worker, before editing).** I read in full:
+`AGENTS.md`, `DIRECTION.md`, `AUTONOMOUS_ORGANIZATION_AGENDA.md`,
+`manuscript_necessary_fabric.md`, `SPONTANEOUS_ORGANIZATION_PROGRAM.md`, and
+`notes/spontaneous_organization/orientation.md`. I also read in full
+`programs/G_information_team1.md`;
+`hierarchy/{SYNTHESIS_AND_COUNTEREXAMPLES.md,team1.md,team2.md}`;
+the eight Round-1 notes files `SYNTHESIS_ROUND1.md`, this file, `STATUS.md`,
+`claims.tsv`, `evidence_record.md`, `discoveries.md`, `dispositions.md`,
+`VERIFICATION_ROUND1.md`; and both `next_cycle/*.md` plans. For G
+re-verification I read `g_information/{verifier.py,test_g_info.py,run_all.py}`
+in full and checked `data/results.json` by SHA-256 and a deterministic
+redirection rerun. This satisfies the AGENTS.md / program-brief / orientation
+requirement that `DIRECTION.md` and the mandatory orientation/reading inputs
+be read before acting; the §0 orientation record remains the prior reviewer's,
+while `SYNTHESIS_ROUND1.md` §0.1 records this sync's reading inventory.
+
+**Superseding corrections made in this sync (without deleting the prior
+review's record).**
+
+1. **G3 representation theorem was asserted with a false equality.** The old
+   claim equating `TC` with the log support-box ratio
+   `log2(1+L_1/|E|)` (and the L-shape exponential-box instance) is refuted.
+   Correct: for uniform-on-support `p` on nonempty `E`,
+   `TC(E)=Σ_i H(p_i)−log2|E| = log2(|box(E)|/|E|) − Σ_i D_KL(p_i||Uniform(π_i(E)))
+   ≤ log2(1+L_1(E)/|E|)`, equality iff every coordinate marginal is uniform
+   on its projection; `TC=0` iff `E=box(E)` iff `L_1=0`. L-shape has `L_1=1`,
+   `TC=log2 3−4/3=0.251629167388...` bits vs
+   `log2(4/3)=2−log2 3=0.415037499279...` bits (gap `10/3−2log2 3>0`,
+   certified by `3^6=729<1024=2^10`). Parity/diagonal/zero-loss examples remain.
+   G re-verified: `verifier.py` PASS (26 tamper probes, 26 caught,
+   `missed=[]`), pytest `14 passed`, `run_all.py` deterministic results
+   SHA-256 `b0b2ec5b9e6ff1be77b5fe3a8b6aa3a9d31f7d44378be1737c6bce98999be04e`
+   and SVG SHA-256
+   `8b79e354d9f49d277be33e4b1676c8fca93250b7ed8cd0ead8c5446e9582643a`,
+   identical to committed files.
+2. **Path6 six-event counts.** The correct enumeration is `35/160`
+   goal-reaching (125 fail; all 160 terminal without disruption; 5 all-scaffold
+   dead ends); length 5 is `10/80`. Any zero-of-160/all-160-fail reading is
+   obsolete and appears in no permitted note as an asserted claim after this
+   sync.
+3. **Finite hierarchy fairness/bottom-SCC criterion.** The unqualified “every
+   reachable bottom SCC meets `T`” is false in the unstopped chain: Model D
+   (`x₀→c→q⇒q`, `T={c}`) hits `T` deterministically before entering the
+   disjoint closed class `{q}`. Correct criterion: no bottom SCC/closed class
+   disjoint from `T` is reachable from `x₀` by a positive-probability path
+   staying in `X\T` (equivalently, after stopping/absorbing at `T`, every
+   reachable bottom SCC meets `T`; every state in `Reach_avoid(T)` can reach
+   `T`). Fairness direction corrected: `FR_WF ⇒ FR_SF`; W11 shows
+   `FR_SF ⇏ FR_WF` even in finite systems (finite collapse is to strong/Gouda
+   fairness/end components, not weak fairness).
+4. **Status discipline.** All statuses remain calibration/prototype/boundary,
+   theorem/counterexample where scoped, or open; no physical/quantum/gravity
+   lift is claimed. The prior 85 lane tests and Lean rc0 described in
+   `VERIFICATION_ROUND1.md` remain prior verification results and were not
+   rerun in this sync; only G was re-verified, so no new combined total is
+   claimed.

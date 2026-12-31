@@ -66,10 +66,11 @@ gravity claim.
   traces can have linearizations differing in fairness (Kwiatkowska 1989).
 - **A5 — Finite-state collapse is conditional.** Team 1 proves the finite
   full-support collapse of almost-sure typicality with **strong** fairness to
-  the absence of a reachable closed end component disjoint from `O` (F1), and
-  strictness of weak fairness (W11). Team 2 states the corresponding finite
-  `R → F` condition via Gouda fairness and cites Gouda (2001, Thm. 8). Both
-  locate a finite-state ceiling for Level 7/U.
+  the absence of a non-target bottom SCC/closed end component reachable from
+  `x₀` by a path avoiding `O` (F1; corrected avoid-`O` reachability qualifier
+  in §4.1), and strictness of weak fairness (W11). Team 2 states the
+  corresponding finite `R → F` condition via Gouda fairness and cites Gouda
+  (2001, Thm. 8). Both locate a finite-state ceiling for Level 7/U.
 - **A6 — Typicality is not fairness and positive probability is not
   almost-sure typicality.** Both have `R ↛ T/F`, `T ↛ F`, `F ↛ T` (with
   different reasons depending on definitions), and both preserve separate
@@ -330,13 +331,13 @@ in infinite systems. `T_a := Typ^{a.s.}`, `T+ := Typ⁺`, `T2 := P_K(limsup∈O)
 | `L1^ev ↔ L2` | definitional | Planner restricted to legal events at known state; no exogenous actions | Team 1 §2; `L1^C` separate. |
 | `T+ → L2`, `T_a → L2`, `FR_F → L2` | yes (nonempty mode, `F`-nonempty) | Definitional prefix/witness extraction; `FR_F→L2` needs `F`-nonempty | Team 1 §3.1. |
 | `L2 → T+(hit)` | yes if `μ` full support | Every finite legal word has positive probability; without full support, need a positive-probability legal witness | Team 1 §3.2; Team 2 warns `K` must be declared. |
-| `L2 → T_a(hit)` | not universal | **Finite full support:** no reachable closed end component disjoint from `O` (equiv. every reachable bottom SCC meets `O`). **Infinite:** `P_μ(avoid O)=0`; sufficient: uniform finite-time hit bound/positive-hazard ranking eliminating avoiding recurrent classes | Failure W1; W2 shows `T_a` still not fair-robust. |
-| `L2 → T_a(persist)` | not universal | **Finite full support:** every reachable bottom SCC `⊆ O`. **Infinite:** every reachable recurrent class is `μ`-a.s. contained in `O` | W1 fails persist; W7 recur but not persist; W11 persist a.s. true. |
+| `L2 → T_a(hit)` | not universal | **Finite full support:** no bottom SCC (closed recurrent class) disjoint from `O` is reachable from `x₀` by a positive-probability path avoiding `O` (equiv. every state reachable from `x₀` without hitting `O` can reach `O`; or, after stopping/absorbing at `O`, every reachable bottom SCC meets `O`; §4.1). **Infinite:** `P_μ(avoid O)=0`; sufficient: uniform finite-time hit bound/positive-hazard ranking eliminating avoiding recurrent classes | Failure W1; W2 shows `T_a` still not fair-robust. |
+| `L2 → T_a(persist)` | not universal | **Finite full support:** every reachable bottom SCC `⊆ O` in the unstopped chain. **Infinite:** every reachable recurrent class is `μ`-a.s. contained in `O` | W1 fails persist; W7 recur but not persist; W11 persist a.s. true. |
 | `L2 → T2` (Team 2 `T`) | not universal | **Finite `K>0`/full support:** some reachable bottom class meets `O` (positive probability of `limsup∈O`); otherwise require positive-probability reachability of a bottom class meeting `O`. Terminal states need stutter/padding | Team 2 B (`T2` true, `T_a` false); D (`T2` false, `T_a` hit true); W8, W9 (`T2` true, `T_a` false); W1 under stutter. |
-| `L2 → FR_SF(hit)` | not universal | **Finite full support:** no reachable closed end component disjoint from `O` (F1). **Infinite:** no SF-fair causal history avoiding `O`. Finite sufficient: `O` closed, all reachable states can reach `O`, strong/Gouda transition fairness (Gouda 2001, Thm. 8); weak transition fairness is insufficient | W1, W2; W11 shows weak strict. Team 2's finite condition should read strong/Gouda, not weak. |
-| `L2 → FR_WF(hit)` | not universal | **Finite:** no WF-fair avoiding cycle; necessarily every reachable bottom SCC meets `O`, but that is not sufficient because of intermittent-exit avoiders (W11); strictly stronger than the SF condition. **Infinite:** no WF-fair avoiding causal history | W11 (`FR_SF` true, `FR_WF` false); W1, W8 fail both. |
-| `T_a ↔ FR_SF` | finite full support: yes (hit F1; persist F2); infinite: no | Finite: `T_a(hit) ⇔ FR_SF(hit)` iff no reachable closed end component disjoint `O`; `T_a(persist) ⇔ FR_SF(persist)` iff every reachable bottom SCC `⊆O`. Infinite: `T_a ⇏ FR_SF` (W2); `FR_SF ⇒ T_a` if `μ` is a.s.-fair (automatic for finite-branching stationary full support); otherwise fails (W9) | W2, W9, W11; Hart–Sharir–Pnueli 1983 Thm. 2.1/zero-one law for finite MDPs. |
-| `FR_SF → FR_WF` | yes | `SF-fair ⊆ WF-fair`; the stronger universal requirement is WF | W11 shows strict converse fails. |
+| `L2 → FR_SF(hit)` | not universal | **Finite full support:** no nonempty closed end component (closed under every enabled event) disjoint from `O` reachable from `x₀` by a path avoiding `O` (F1; §4.1). **Infinite:** no SF-fair causal history avoiding `O`. Finite sufficient: `O` closed, all reachable states can reach `O`, strong/Gouda transition fairness (Gouda 2001, Thm. 8); weak transition fairness is insufficient | W1, W2; W11 shows weak strict. Team 2's finite condition should read strong/Gouda, not weak. |
+| `L2 → FR_WF(hit)` | not universal | **Finite:** no WF-fair avoiding cycle; necessarily no bottom SCC disjoint from `O` is reachable by a path avoiding `O`, but that is not sufficient because of intermittent-exit avoiders (W11); strictly stronger than the SF condition. **Infinite:** no WF-fair avoiding causal history | W11 (`FR_SF` true, `FR_WF` false); W1, W8 fail both. |
+| `T_a ↔ FR_SF` | finite full support: yes (hit F1; persist F2); infinite: no | Finite: `T_a(hit) ⇔ FR_SF(hit)` iff no bottom SCC/closed end component disjoint from `O` is reachable from `x₀` by a path avoiding `O` (§4.1); `T_a(persist) ⇔ FR_SF(persist)` iff every reachable bottom SCC `⊆O` in the unstopped chain. Infinite: `T_a ⇏ FR_SF` (W2); `FR_SF ⇒ T_a` if `μ` is a.s.-fair (automatic for finite-branching stationary full support); otherwise fails (W9) | W2, W9, W11; Hart–Sharir–Pnueli 1983 Thm. 2.1/zero-one law for finite MDPs. |
+| `FR_WF → FR_SF` | yes | `SF-fair ⊆ WF-fair`; requiring hit on the larger WF-fair class is stronger, so `FR_WF ⇒ FR_SF` | W11 shows strict converse fails: `FR_SF ⇏ FR_WF`. |
 | `L2 → L5` | not universal | Exact: `x₀∉O` ∧ `Reach_O≠∅` ∧ affectedness ∧ `D`-closure of `Attr_U(O)`. Structural sufficient: repair transition enabled on every damaged repairable state, reversible/redundant encoding, regenerating resource, idempotent repair | W3 (`R/T/FR`, not `L5`); W1; W5 fails. |
 | `L5 → L2`, `L5 → L5_loc` | yes (definitional) | `Reach_O≠∅`; `L5⇒M` with `C=O∩Attr_U(O)` as proved in D4 | Team 1 §3.1; proof in §2.2 D4. |
 | `L5_loc → L2` | no | Need `C∩Reach(x₀)≠∅` (or some other path `x₀→*O`); `C` reachable is sufficient for deriving `R` from `M` alone, not necessary for `M∧R` if `O` is reachable outside `C` | Team 2 A (`M`, `¬R`); Team 2's stated condition is correct as sufficient, should not be read as necessary for `M∧R`. |
@@ -350,22 +351,107 @@ in infinite systems. `T_a := Typ^{a.s.}`, `T+ := Typ⁺`, `T2 := P_K(limsup∈O)
 | `L7_M → L5_loc/S/R` | yes | `U` has nested M-sets, `S`-conduits and an infinite run; `M` from one `C_k`, `S/R` from conduits | Team 2's transition `U⇒M,S,R`; does **not** give strong `L5` or behavioural `L7`. |
 | `L7_M → L7` | no as written | Need a behavioural `Cap` strictly increasing/unbounded and retention; `ρ` alone is structural | W6 is converse `L7` not `U`; E lacks `Cap`. |
 | `L4/T → L7` | no | Need unbounded capability growth and gateway depth; fair recurrence/typical hitting of fixed `O` is insufficient; finite state forbids | W7 (fair recurrence, no accumulation); W4 (static repair). |
-| `T2 → FR_SF` / `FR_SF → T2` | no | Positive recurrence does not exclude a fair avoiding trap (B); fair hit can be transient/one-way so `limsup O` false (D); under finite full support, `T_a(hit) ⇒ T2` (with stutter), but `FR_SF(hit)` alone need not imply `T2` if runs may leave `O` forever | Team 2 B, D; W8/W9 (`T2` true, `T_a` false); W6/W7. |
+| `T2 → FR_SF` / `FR_SF → T2` | no | Positive recurrence does not exclude a fair avoiding trap (B); fair hit can be transient/one-way so `limsup O` false (D); without absorbing/stopping at `O`, even `T_a(hit)` need not imply `T2` (D: deterministic hit of `c`, then escape to `q`), and `FR_SF(hit)` alone need not imply `T2` if runs may leave `O` forever; with `O` made absorbing under finite full support, `T_a(hit) ⇔ FR_SF(hit) ⇒ T2` | Team 2 B, D; W8/W9 (`T2` true, `T_a` false); W6/W7. |
+
+### 4.1 Finite-chain hitting criterion (correction) and checklist
+
+Let `(X,P)` be a finite Markov chain (or finite local-event system with a
+declared kernel and terminal states completed by absorbing stutter), `T⊆X` a
+target, `x₀∈X∖T`, and write `x→_+y` iff
+`P(x,y)>0` (a positive-probability transition; equivalently an enabled event
+with positive probability). Let `Reach_avoid(T)` be the states reachable from
+`x₀` by a finite `→_+`-path all of whose states lie in `X∖T`. Then
+
+`P(ever hit T)=1`
+⇔ no bottom SCC (closed recurrent class) `C⊆X∖T` of the full support graph is
+  reachable from `x₀` by a `→_+`-path inside `X∖T`
+⇔ every state in `Reach_avoid(T)` has a `→_+`-path to `T`.
+
+This is the Markov-chain form of Hart–Sharir–Pnueli (1983, p. 361): with goal
+set `X` and initial state `i₀`, their avoid-`X` set (states reachable from
+`i₀` before a state in `X` is reached) is our `Reach_avoid(T)` with `X`
+playing the role of `T`, and their Theorem 2.1 characterizes `h=1` by the
+absence of `K`-ergodic subsets of that avoid set.
+
+If target states are made absorbing (stopping on first hit), the first
+condition is equivalently: every bottom SCC reachable in the stopped chain is
+contained in `T` (meets `T`). The avoid-`T` qualifier is essential in the
+unstopped chain: a bottom SCC `C⊆X∖T` reachable only along a path that first
+passes through `T` does not violate `P(ever hit T)=1`, because the hitting
+event has already occurred before the chain can enter `C`.
+
+**Exact counterexample (Model D below).** On `x₀→c→q⇒q` with `T=O={c}`, the
+only bottom SCC is `{q}`, disjoint from `O`; but `{q}` is reachable from `x₀`
+only through `c∈O`. Since `x₀→c` is deterministic, `P(hit c)=1` and the event
+“ever hit `T`” is decided at the first transition. Hence `T_a(hit)` and
+`FR_SF(hit)` are true even though the unqualified condition “every reachable
+bottom SCC meets `O`” fails. This is why Model D is consistent: the disjoint
+bottom SCC is post-target, not reachable by an `O`-avoiding path.
+
+Proof. If a bottom SCC `C⊆X∖T` is reachable within `X∖T`, all transitions on
+that finite path and inside `C` have positive probability, and `C` is closed;
+thus there is positive probability of following the path and staying in
+`C⊆X∖T` forever, so `P(never hit T)>0`. Conversely, if `P(never hit T)>0`,
+then on that positive-probability event the chain remains in the finite set
+`X∖T` forever and therefore enters a bottom SCC `C⊆X∖T`; the finite prefix to
+`C` lies in `X∖T`. For the third form, a state `y∈Reach_avoid(T)` with no
+positive-probability path to `T` has all states reachable from `y` within
+`X∖T` closed and disjoint from `T`, hence contains such a bottom SCC. ∎
+
+For `FR_SF(hit)` under finite full support (maximal deadlocks fair), replace
+“bottom SCC” by “nonempty closed end component (closed under every enabled
+event)”; a closed end component `C⊆X∖T` reachable within `X∖T` supports an
+SF-fair round-robin avoiding history, and any SF-fair avoiding history has its
+set of infinitely recurring states closed under all enabled events and
+contained in `X∖T`. `FR_WF(hit)` is stronger and is not equivalent to this
+condition: W11 has no disjoint bottom SCC reachable avoiding `O`, yet its
+WF-fair `bcbc…` history avoids `O` because `a` is enabled only intermittently.
+For `persist`, keep the unstopped chain: `P(persist in T)=1` iff every
+reachable bottom SCC of the unstopped chain is contained in `T`; a post-target
+escape to a disjoint bottom SCC does violate persistence.
+
+**Finite-chain checklist.**
+
+1. Declare `x₀`, target `T` (with `x₀∉T` for formation), kernel support
+   (`P(x,y)>0` transitions), terminal/stopping convention, mode
+   `hit`/`persist`/`recur`, and fairness class if used.
+2. For `hit`: either stop/absorb at `T` and check every reachable bottom SCC
+   of the stopped chain is contained in `T`, or in the raw support graph
+   compute `Reach_avoid(T)` and check that no bottom SCC disjoint from `T` is
+   reachable within `X∖T` (equivalently every state in `Reach_avoid(T)` can
+   reach `T` by a positive-probability path).
+3. Do not count a bottom SCC disjoint from `T` that is reachable only through
+   `T` (Model D's `{q}`) as an a.s.-hitting obstruction.
+4. For `persist`: keep the unstopped chain and check every reachable bottom SCC
+   is contained in `T`; post-target escapes matter.
+5. For `FR_SF(hit)` in finite full support: check no nonempty closed end
+   component inside `X∖T` is reachable within `X∖T`; for `FR_WF(hit)` also
+   exclude intermittent-exit WF-fair avoiding cycles (W11). `FR_WF ⇒ FR_SF`,
+   not conversely.
+6. Record the finite-state, kernel-support, deadlock/stopping and full-support
+   hypotheses; the finite collapse does not extend automatically to infinite
+   state spaces (W2, W9).
 
 **Finite-state collapse (Team 1 F1–F4, reconciled with Team 2).** Let `U` be
-finite-state, `μ` full support and include maximal finite deadlocks as fair.
-Then for `x₀∉O`:
+finite-state, `μ` full support, include maximal finite deadlocks as fair, and
+complete terminal states by absorbing stutter when applying the Markov-chain
+hitting criterion. Then for `x₀∉O`:
 
-1. `T_a(hit) ⇔ FR_SF(hit) ⇔` every reachable closed end component meets `O`
-   (no reachable closed end component disjoint from `O`).
+1. `T_a(hit) ⇔ FR_SF(hit) ⇔` no bottom SCC / closed end component disjoint from
+   `O` is reachable from `x₀` by a path avoiding `O` (equivalently, after
+   stopping/absorbing `O`, every reachable bottom SCC meets `O`; proof and
+   checklist in §4.1). The unqualified “every reachable bottom SCC meets `O`”
+   is false in the unstopped chain (Model D).
 2. `T_a(persist) ⇔ FR_SF(persist) ⇔` every reachable bottom SCC is contained
-   in `O`.
-3. `FR_WF` is strictly stronger than `FR_SF` (W11); finite collapse is to
-   strong fairness/end components, not to weak fairness.
+   in `O` in the unstopped chain (post-target escapes matter for persistence).
+3. `FR_WF ⇒ FR_SF`, strictly (W11); finite collapse is to strong
+   fairness/end components, not to weak fairness.
 4. Team 2's `T2` finite condition “some reachable bottom class meets `O`” is
    the finite criterion for positive-probability `limsup∈O` under full-support
-   `K`, not for `T_a(hit)` or `FR_SF`. It is strictly weaker than F1 and
-   neither implies nor is implied by `FR_SF(hit)` in general.
+   `K`, not for `T_a(hit)` or `FR_SF`. It is incomparable with corrected F1:
+   W1 under absorbing stutter gives `T2` true while `T_a(hit)`/F1 fail, and
+   Model D gives `T_a(hit)`/F1 true while `T2` false. Thus `T2` neither implies
+   nor is implied by `FR_SF(hit)` in general.
 
 **Infinite boundary.** None of F1/F2 transfers automatically: W2 gives
 `T_a(hit/persist)` true but `FR_SF/WF` false; W9 gives `FR_SF` true but
@@ -588,7 +674,7 @@ witness; all unconditional arrows are definitional or proved in the notes.
                  C-L6 ──[NewCap]──► C-L6_gw   C-L5_loc
                     │                             │ [C∩Reach]
                     ▼                             ▼
- L3^{a.s.} ◄─finite─► C-L4_SF ──[strict]──► C-L4_WF
+ L3^{a.s.} ◄─finite─► C-L4_SF ◄─[strict]── C-L4_WF
       │                    │
       │ infinite W2/W9     │
       ▼                    ▼
@@ -610,7 +696,8 @@ Key arrows and non-arrows (all witnesses detailed in §6.3):
   `L5 → L2` by definition.
 - `L5 ↛ L6` (W4); `L6 ↛ L5` (W5); `L2 ↛ L5` (W1, W3); `L2 ↛ L6` (W3, W4).
 - `L2 ↛ L3^{a.s.}/L4` (W1, W2); `T_a(hit) ⇔ FR_SF(hit)` finite full support
-  (F1); `T_a(persist) ⇔ FR_SF(persist)` (F2); `FR_SF ↛ FR_WF` (W11);
+  (F1 with the avoid-`O` reachability qualifier; §4.1); `T_a(persist) ⇔
+  FR_SF(persist)` (F2); `FR_WF ⇒ FR_SF` and `FR_SF ↛ FR_WF` (W11);
   `T_a ↛ FR_SF` infinite (W2); `FR_SF ↛ T_a` unless `μ` a.s.-fair (W9).
 - `T2 ↛ FR`, `FR ↛ T2` (Team 2 B, D; W8/W9); `L3⁺`/`T2` ignore rarity/cost.
 - `L7 ↛ FR/T` (W6); `FR/T ↛ L7` (W7); `L5 ∧ L6 ↛ L7` (W10);
@@ -639,7 +726,7 @@ repeated for self-containment):
 | **W8** `repair_with_bad_seed` | `s0,s1∈{0,1}`, `x₀=(0,0)`; `form:(0,0)→s0=1` (`O={(1,0)}`); `bad:(0,0)→s1=1` terminal `(0,1)`; `d:s0=1→0`; uniform `μ` | `L5` true (`form` repair); `T_a`, `FR_SF/WF` false (`bad` fair terminal trap, fail prob `1/2`); `L2` true | `L5 ⇏ T/FR` even finite. Under absorbing stutter, Team 2 `T2` true (`1/2>0`); `F` false; `M` true. |
 | **W9** `summable_offer` | `C:ℕ`, `G:{0,1}`, `x₀=(0,0)`; `inc:C:=C+1` always; `h` iff `G=0` writes `G:=1`; `O={G=1}`; kernel at `C=n`: `h` prob `2^{-(n+2)}`, else `inc` | `FR_WF/SF` true; `T_a` false; `T+` true (`P(never h)=∏(1-2^{-(n+2)})>0`) | Non-autonomous kernel; `FR ⇏ T_a` without a.s.-fair `μ`. Team 2 `T2` true (`O` absorbing once hit); shows definition/measure split. |
 | **W10** `repairable_two_stage` | `s0,s1∈{0,1,2,3}`, `x₀=(0,0)`; `seed:(0,0)→s0=1` (`O₁`); `advance:(1,0)→s0=2`; `build2:(2,0)→s1=1` (`O₂`); `fix_s0:(0,1)→s0=2`; `fix_s1:(1,1)→s0=2`; disturbances reset sites to 0 | `SM_∃/SM_F/SM_μ` for `O₂`, `SE(O₁,O₂)`, `L2/T/FR` true; `L7` false (finite) | `L5 ∧ L6 ⇏ L7`; missing unbounded capacity. Team 2 F (`M,S` not `U`). |
-| **W11** `intermittent_offer` | `S,G∈{0,1}`, `x₀=(0,0)`; `b:S=0→1`; `c:S=1,G=0→0`; `a:S=1,G=0→G=1`; `O={G=1}`; uniform choose `a`/`c` at `S=1,G=0` | `FR_SF` hit/persist true; `FR_WF` false (`bcbc…`); `T_a` hit/persist true; `L7` false | Finite strict separation: `T_a ⇔ FR_SF` but `FR_WF` fails; `FR_SF` does not imply `FR_WF`. |
+| **W11** `intermittent_offer` | `S,G∈{0,1}`, `x₀=(0,0)`; `b:S=0→1`; `c:S=1,G=0→0`; `a:S=1,G=0→G=1`; `O={G=1}`; uniform choose `a`/`c` at `S=1,G=0` | `FR_SF` hit/persist true; `FR_WF` false (`bcbc…`); `T_a` hit/persist true; `L7` false | Finite strict separation: `FR_WF ⇒ FR_SF` holds, and here `T_a ⇔ FR_SF` holds, while `FR_WF` fails. Corrected F1 holds: no bottom SCC disjoint from `O` is reachable avoiding `O` (under absorbing stutter the bottom SCC `{(1,1)}` meets `O`); the `bcbc…` history is WF-fair but not SF-fair. Thus `FR_SF ⇏ FR_WF` (not the converse). |
 
 **Team 2 models A–F** (as stated in `team2.md`; `⊤→c` and `K(fail)=1` are
 unexplained shorthand, flagged):
@@ -648,7 +735,7 @@ unexplained shorthand, flagged):
 |---|---|---|---|
 | **A** | `x₀→z⇒z`; `c↔d`; `δ(c/d)=⊤→c`; `O={c,d}`; preparation `I` includes `c`/`d` | `P,M`; `¬R,T,F,S,U` | Team 1: `Prep(I)` true, `L2` false, `T_a`/`FR` false, `SM_∃` false (`Reach_O=∅`), `L6/L7` false. **Direct conflict:** `M` true vs `L5` false. Shows unreachable repair set and `P↛R`. |
 | **B** | `x₀→{g,z}`, `g⇒g`, `z⇒z`; `O={g}`, uniform `K`, `δ(g)=z` | `R,T`; `¬F,M` | Team 1: `L2` true; `T_a(hit)` false (`P=1/2`), `T+` true; `FR` false (`z^ω`); `SM_∃` false (`δ(g)=z` dead). **Direct conflict:** `T2` true vs `T_a` false. Shows positive recurrence ≠ a.s. typicality and `T2 ↛ F`. |
-| **D** | `x₀→c→q⇒q`; `O={c}`, `O′={q}`, `δ(c)=q` | `S,R,F`; `¬M,T` | Team 1: `L2` true; `T_a(hit)` true (deterministic hit of `c`); `FR(hit)` true, `FR(persist)` false; `SM_∃` false (`Attr={x₀,c}`, `δ(c)=q` not repairable); gateway true but `NewCap` false/trivial (`q` terminal). **Conflicts:** `S` true vs canonical `L6`; `T2` false vs `T_a` true. Shows conduit-trivial `S` and `F↛T2`. |
+| **D** | `x₀→c→q⇒q`; `O={c}`, `O′={q}`, `δ(c)=q` | `S,R,F`; `¬M,T` | Team 1: `L2` true; `T_a(hit)` true (deterministic hit of `c`); `FR(hit)` true, `FR(persist)` false; `SM_∃` false (`Attr={x₀,c}`, `δ(c)=q` not repairable); gateway true but `NewCap` false/trivial (`q` terminal). **F1 check:** `{q}` is a bottom SCC disjoint from `O`, but it is reachable from `x₀` only through `c∈O`; there is no `O`-avoiding path to `{q}`, so corrected F1 holds and `T_a(hit)=1` (stopping at `c`). This is the exact witness that the unqualified “every reachable bottom SCC meets `O`” criterion is false (§4.1). **Conflicts:** `S` true vs canonical `L6`; `T2` false vs `T_a` true. Shows conduit-trivial `S` and `F↛T2`. |
 | **F** | `x₀→c`; `c↔d`; `c→q⇒q`; `δ(c/d)=⊤→c`; `O={c,d}`, `O′={q}`, uniform `K` | `R,F,M,S`; `¬T,U` | Team 1: `L2` true; `T_a(hit)` true (`x₀→c∈O`), `T_a(persist)` false (escape to `q`); `FR(hit)` true, `FR(persist)` false; `SM_∃` depends on `δ` being total/closed on `Attr`; `L6` gateway but `q` terminal/no independent `NewCap`; `L7` false. **Conflicts:** `T2` false vs `T_a(hit)` true; `S` true vs canonical `L6` likely false. Shows `M∧S` finite but not `U`, and mode sensitivity. |
 | **E** | Sketch: `s₀→f⇒f`, `s_n→s_{n+1}`; `δ(s_n)=s_{n−1}`, `s_{n−1}→s_n`; `O={s_n}`, `K(fail)=1` | `U`; `¬F,T` | **Under-specified.** Needs state index set, whether `O` is all `s_n` or a stage, `C_k` definitions, `δ` domain, and meaning of `K(fail)=1`. Intended: infinite repair ladder with fair/positive failure branch. Team 1 `L7` would additionally require a behavioural `Cap`; `U⇒M,S,R` is intended, not `U⇒L5` strong or `U⇒L7`. |
 
@@ -731,13 +818,18 @@ checked against primary pages; unverified secondary claims are marked):
 5. **S. Hart, M. Sharir and A. Pnueli**, “Termination of Probabilistic
    Concurrent Programs,” *ACM Transactions on Programming Languages and
    Systems* **5**(3) (July 1983), 356–380. p. 360: strictly fair schedule (all
-   execution paths fair) and fair schedule (`μ^σ`-almost every path fair);
-   Theorem 2.1, p. 361: finite-state characterization via absence of
-   `K`-ergodic sets; Theorem 2.2 (zero-one law), p. 362; remark p. 362:
-   convergence depends only on transition topology, not positive probability
-   values. URL: <https://math.huji.ac.il/hart/papers/term-pr.pdf>. Used for
-   finite fair-schedule convergence and a.s.-fairness prior art; no transfer to
-   infinite state spaces claimed.
+   execution paths fair) and fair schedule (`μ^σ`-almost every path fair).
+   p. 361: with initial state `i₀` and goal `X` (`i₀∉X`), `I` is defined as
+   the set of all states reachable with positive probability from `i₀`
+   **before a state in `X` is reached** (`i₀∈I`, `I∩X=∅`); Theorem 2.1 states
+   that, for finite `I`, `h_{i₀,X}=1` iff `I` does not contain any
+   `K`-ergodic set (with equivalent conditions (2)–(4) stated there). Theorem
+   2.2 (zero-one law), p. 362; remark p. 362: convergence depends only on
+   transition topology, not positive probability values. URL:
+   <https://math.huji.ac.il/hart/papers/term-pr.pdf>. Used for finite
+   fair-schedule convergence and a.s.-fairness prior art; the avoid-`X`
+   definition of `I` is the primary-source form of the avoid-`O` reachability
+   qualifier in §4.1; no transfer to infinite state spaces claimed.
 6. **A. M. Adams, H. Zenil, P. C. W. Davies and S. I. Walker**, “Formal
    Definitions of Unbounded Evolution and Innovation Reveal Universal
    Mechanisms for Open-Ended Evolution in Dynamical Systems,” *Scientific

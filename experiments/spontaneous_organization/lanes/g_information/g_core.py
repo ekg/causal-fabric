@@ -1,7 +1,7 @@
 """Exact relational / information-theoretic core for Lane G (spontaneous organization).
 
 Scope: finite relations E subset of a product of finite local alphabets.
-No probabilities unless explicitly declared; no floating point; no external deps.
+No probabilities unless explicitly declared; no binary floating point; no external deps.
 
 Definitions (all exact, finite):
   projections(E, domains)       pi_i(E)
@@ -19,9 +19,17 @@ Representation operations:
   restrict_coordinate conditioning/slicing
   duplicate_coord    coordinated redundancy (copy of a coordinate)
   union_relation     residual/behavioral-class merging (E cup F)
+
+Information quantities:
+  For a finite discrete distribution with rational probabilities, Shannon
+  entropies and total correlation lie in the Q-linear span of log2(p) over
+  primes p.  They are represented exactly as canonical dicts {prime: Fraction};
+  log2 primes are Q-linearly independent by unique factorization, so dict
+  equality is exact equality.  Decimal strings are display approximations only.
 """
 from __future__ import annotations
 
+from decimal import Decimal, ROUND_HALF_EVEN, localcontext
 from fractions import Fraction
 from itertools import combinations, product
 from functools import lru_cache
@@ -29,6 +37,7 @@ from typing import Dict, FrozenSet, Iterable, List, Sequence, Tuple
 
 Relation = FrozenSet[Tuple[int, ...]]
 Domains = Tuple[Tuple[int, ...], ...]
+Log2Expr = Dict[int, Fraction]
 
 
 # ---------------------------------------------------------------------------
@@ -209,6 +218,258 @@ def union_relation(E: Relation, F: Relation) -> Relation:
 
 
 # ---------------------------------------------------------------------------
+# Exact log2-linear expressions and uniform-support entropy / total correlation
+# ---------------------------------------------------------------------------
+
+def factorize_int(n: int) -> Dict[int, int]:
+    if not isinstance(n, int) or isinstance(n, bool) or n < 1:
+        raise ValueError(f"factorize_int expects a positive int, got {n!r}")
+    out: Dict[int, int] = {}
+    x = n
+    d = 2
+    while d * d <= x:
+        while x % d == 0:
+            out[d] = out.get(d, 0) + 1
+            x //= d
+        d = 3 if d == 2 else d + 2
+    if x > 1:
+        out[x] = out.get(x, 0) + 1
+    return out
+
+
+def log2_int_exact(n: int) -> Log2Expr:
+    """Exact log2(n) as canonical prime-coefficient dict (log2(1) = {})."""
+    return {p: Fraction(e) for p, e in factorize_int(n).items()}
+
+
+def add_log2_exact(a: Log2Expr, b: Log2Expr, sign: int = 1) -> Log2Expr:
+    out: Log2Expr = dict(a)
+    s = Fraction(sign)
+    for p, c in b.items():
+        v = out.get(p, Fraction(0)) + s * Fraction(c)
+        if v:
+            out[p] = v
+        elif p in out:
+            del out[p]
+    return out
+
+
+def scale_log2_exact(a: Log2Expr, c: Fraction) -> Log2Expr:
+    c = Fraction(c)
+    return {p: Fraction(v) * c for p, v in a.items() if Fraction(v) * c != 0}
+
+
+def log2_rational_exact(q: Fraction) -> Log2Expr:
+    q = Fraction(q)
+    if q <= 0:
+        raise ValueError("log2_rational_exact requires a positive rational")
+    return add_log2_exact(
+        log2_int_exact(q.numerator), log2_int_exact(q.denominator), -1
+    )
+
+
+def format_log2_exact(expr: Log2Expr) -> str:
+    """Deterministic human-readable form; coefficient of log2(2) is a constant."""
+    items = {p: Fraction(c) for p, c in expr.items() if Fraction(c) != 0}
+    if not items:
+        return "0"
+    parts: List[Tuple[str, str]] = []
+    for p in sorted(k for k in items if k != 2):
+        c = items[p]
+        sign = "+" if c > 0 else "-"
+        mag = abs(c)
+        body = f"log2({p})" if mag == 1 else f"{mag}*log2({p})"
+        parts.append((sign, body))
+    const = items.get(2, Fraction(0))
+    if const:
+        parts.append(("+" if const > 0 else "-", str(abs(const))))
+    out = ""
+    for sign, body in parts:
+        if not out:
+            out = body if sign == "+" else f"-{body}"
+        else:
+            out += f" {sign} {body}"
+    return out
+
+
+def log2_expr_decimal_value(expr: Log2Expr, precision: int = 60) -> Decimal:
+    """High-precision Decimal value of an exact log2-linear expression."""
+    with localcontext() as ctx:
+        ctx.prec = precision
+        ln2 = Decimal(2).ln()
+        total = Decimal(0)
+        for p, c in expr.items():
+            c = Fraction(c)
+            term = Decimal(c.numerator) / Decimal(c.denominator)
+            total += term * (Decimal(p).ln() / ln2)
+        return +total
+
+
+def log2_expr_decimal(expr: Log2Expr, digits: int = 12) -> str:
+    """Fixed-point display approximation (never used as an exact proof)."""
+    precision = max(50, digits + 35)
+    with localcontext() as ctx:
+        ctx.prec = precision
+        ln2 = Decimal(2).ln()
+        total = Decimal(0)
+        for p, c in expr.items():
+            c = Fraction(c)
+            term = Decimal(c.numerator) / Decimal(c.denominator)
+            total += term * (Decimal(p).ln() / ln2)
+        quant = Decimal(1).scaleb(-digits)
+        return format(total.quantize(quant, rounding=ROUND_HALF_EVEN), "f")
+
+
+def log2_expr_json(expr: Log2Expr) -> Dict[str, object]:
+    return {
+        "form": format_log2_exact(expr),
+        "log2_prime_coefficients": {
+            str(p): str(Fraction(c)) for p, c in sorted(expr.items()) if Fraction(c) != 0
+        },
+    }
+
+
+def coordinate_value_counts(E: Relation, domains: Domains, i: int) -> Tuple[int, ...]:
+    """Positive fiber counts n_i(x) of coordinate i over the support E."""
+    if not E:
+        return tuple()
+    counts: Dict[int, int] = {}
+    for t in E:
+        counts[t[i]] = counts.get(t[i], 0) + 1
+    return tuple(counts[v] for v in sorted(counts))
+
+
+def entropy_exact_from_counts(counts: Sequence[int]) -> Log2Expr:
+    """Exact Shannon entropy (bits) of a categorical law with integer counts."""
+    positive = [int(c) for c in counts if c > 0]
+    total = sum(positive)
+    if total <= 0:
+        raise ValueError("entropy requires at least one positive count")
+    expr = log2_int_exact(total)
+    for c in positive:
+        term = scale_log2_exact(log2_int_exact(c), Fraction(c, total))
+        expr = add_log2_exact(expr, term, -1)
+    return expr
+
+
+def uniform_marginal_entropy_exact(E: Relation, domains: Domains, i: int) -> Log2Expr:
+    return entropy_exact_from_counts(coordinate_value_counts(E, domains, i))
+
+
+def uniform_total_correlation_exact(E: Relation, domains: Domains) -> Log2Expr:
+    """Exact TC = sum_i H(p_i) - H(p) = sum_i H(p_i) - log2|E| for uniform p on E."""
+    if not E:
+        raise ValueError("uniform total correlation is undefined on empty support")
+    expr: Log2Expr = {}
+    for i in range(len(domains)):
+        expr = add_log2_exact(expr, uniform_marginal_entropy_exact(E, domains, i))
+    return add_log2_exact(expr, log2_int_exact(len(E)), -1)
+
+
+def log2_support_box_ratio_exact(E: Relation, domains: Domains) -> Log2Expr:
+    """Exact log2(|box(E)|/|E|) = sum_i log2|pi_i(E)| - log2|E| for nonempty E."""
+    if not E:
+        raise ValueError("support-box ratio is undefined on empty support")
+    box = box_closure(E, domains)
+    return add_log2_exact(log2_int_exact(len(box)), log2_int_exact(len(E)), -1)
+
+
+def marginal_uniformity_kl_sum_exact(E: Relation, domains: Domains) -> Log2Expr:
+    """Exact sum_i D_KL(p_i || Uniform(pi_i(E))) = sum_i (log2|pi_i(E)| - H(p_i))."""
+    if not E:
+        raise ValueError("marginal KL sum is undefined on empty support")
+    expr: Log2Expr = {}
+    for i in range(len(domains)):
+        counts = coordinate_value_counts(E, domains, i)
+        h = entropy_exact_from_counts(counts)
+        kl = add_log2_exact(log2_int_exact(len(counts)), h, -1)
+        expr = add_log2_exact(expr, kl)
+    return expr
+
+
+def marginals_uniform_on_projections(E: Relation, domains: Domains) -> bool:
+    """True iff every coordinate value in pi_i(E) occurs equally often in E."""
+    if not E:
+        raise ValueError("marginals are undefined on empty support")
+    for i in range(len(domains)):
+        counts = coordinate_value_counts(E, domains, i)
+        if len(set(counts)) != 1:
+            return False
+    return True
+
+
+def uniform_tc_record(E: Relation, domains: Domains) -> Dict[str, object]:
+    """Exact identity plus display certificate for uniform-on-E total correlation.
+
+    Exact decomposition checked by construction:
+      TC(E) = log2(|box(E)|/|E|) - sum_i D_KL(p_i || Uniform(pi_i(E))).
+    """
+    if not E:
+        raise ValueError("uniform_tc_record requires nonempty support")
+    tc = uniform_total_correlation_exact(E, domains)
+    logbox = log2_support_box_ratio_exact(E, domains)
+    kl = marginal_uniformity_kl_sum_exact(E, domains)
+    residual = add_log2_exact(add_log2_exact(tc, logbox, -1), kl)
+    box_size = len(box_closure(E, domains))
+    diff = add_log2_exact(tc, logbox, -1)
+    return {
+        "size": len(E),
+        "box_size": box_size,
+        "support_box_over_E_ratio": str(Fraction(box_size, len(E))),
+        "coordinate_value_counts": [
+            list(coordinate_value_counts(E, domains, i)) for i in range(len(domains))
+        ],
+        "marginals_uniform_on_projections": marginals_uniform_on_projections(E, domains),
+        "uniform_TC_exact": log2_expr_json(tc),
+        "uniform_TC_decimal_12dp": log2_expr_decimal(tc),
+        "log2_box_over_E_exact": log2_expr_json(logbox),
+        "log2_box_over_E_decimal_12dp": log2_expr_decimal(logbox),
+        "marginal_KL_sum_exact": log2_expr_json(kl),
+        "marginal_KL_sum_decimal_12dp": log2_expr_decimal(kl),
+        "uniform_TC_minus_log2_box_over_E_exact": log2_expr_json(diff),
+        "identity_residual_exact": log2_expr_json(residual),
+        "identity_holds": residual == {},
+        "uniform_TC_equals_log2_box_over_E": tc == logbox,
+    }
+
+
+def weighted_entropy_exact(weights: Dict[object, Fraction]) -> Log2Expr:
+    """Exact Shannon entropy (bits) of a finite rational distribution."""
+    expr: Log2Expr = {}
+    for p in weights.values():
+        p = Fraction(p)
+        if p < 0:
+            raise ValueError("negative probability")
+        if p == 0:
+            continue
+        term = log2_rational_exact(Fraction(1, 1) / p)
+        expr = add_log2_exact(expr, scale_log2_exact(term, p))
+    return expr
+
+
+def weighted_total_correlation_exact(
+    joint: Dict[Tuple[int, ...], Fraction], k: int
+) -> Log2Expr:
+    """Exact TC = sum_i H(p_i) - H(p) for a rational joint distribution."""
+    if not joint:
+        raise ValueError("weighted_total_correlation_exact requires nonempty support")
+    joint_frac = {t: Fraction(p) for t, p in joint.items()}
+    if any(p < 0 for p in joint_frac.values()):
+        raise ValueError("negative probability")
+    if sum(joint_frac.values(), Fraction(0)) != 1:
+        raise ValueError("joint weights must sum to 1")
+    joint_h = weighted_entropy_exact(joint_frac)
+    expr: Log2Expr = {}
+    for i in range(k):
+        marg: Dict[int, Fraction] = {}
+        for t, p in joint_frac.items():
+            if p:
+                marg[t[i]] = marg.get(t[i], Fraction(0)) + p
+        expr = add_log2_exact(expr, weighted_entropy_exact(marg))
+    return add_log2_exact(expr, joint_h, -1)
+
+
+# ---------------------------------------------------------------------------
 # Catalog families
 # ---------------------------------------------------------------------------
 
@@ -242,13 +503,18 @@ def product_support_correlated_weights() -> Dict[str, object]:
             if p[i][j] != row[i] * col[j]:
                 mismatches.append([i, j])
     assert sum(row) == 1 and sum(col) == 1
+    joint = {(i, j): p[i][j] for i in range(2) for j in range(2) if p[i][j] > 0}
+    tc = weighted_total_correlation_exact(joint, 2)
+    assert (tc != {}) == (len(mismatches) > 0)
     return {
         "weights": [[str(x) for x in r] for r in p],
         "marginals": {"row": [str(x) for x in row], "col": [str(x) for x in col]},
         "support_is_full_box": all(p[i][j] > 0 for i in range(2) for j in range(2)),
         "product_mismatches": mismatches,
         "is_product": len(mismatches) == 0,
-        "exact_tc_positive": len(mismatches) > 0,
+        "total_correlation_exact": log2_expr_json(tc),
+        "total_correlation_decimal_12dp": log2_expr_decimal(tc),
+        "exact_tc_positive": tc != {},
     }
 
 

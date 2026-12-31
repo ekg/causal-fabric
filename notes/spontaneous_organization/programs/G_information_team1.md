@@ -23,8 +23,9 @@
 3. **Advance, boundary or failure.** Advance: exact monotonicity calculus for
    projection loss under representation/coarse-graining operations, with
    counterexamples separating `L_1` from higher `L_r`; static-premium
-   trivialization; exact separation between support loss and Shannon total
-   correlation; resource-geometry audit of the certified premium. Boundary:
+   trivialization; exact uniform-support Shannon total-correlation
+   decomposition/upper bound and L-shape counterexample separating it from the
+   support-box log ratio; resource-geometry audit of the certified premium. Boundary:
    matroid exchange failure of support families; snapshot blindness to
    legality/reachability. Failure would be a single scalar claimed to measure
    organization independent of frame.
@@ -55,9 +56,12 @@ tuples at a residual `q`):
   quotients, coordinate marginalization, conditioning/slicing, coordinate
   duplication, and residual merging `E ∪ F`.
 
-All arithmetic is exact (`int`, `fractions.Fraction`). The committed Round-32
-and Round-34 certificates are read only; hashes are recorded in
-`data/results.json`.
+All exact arithmetic uses `int` and `fractions.Fraction`; entropies are kept
+as exact Q-linear combinations of `log_2(p)` over primes (canonical dicts;
+equality is exact by unique factorization), with >50-digit Decimal strings
+used only for display. The committed Round-32 and Round-34 certificates and
+the committed Stage-1 path6 schedule results are read only; hashes are
+recorded in `data/results.json`.
 
 ## 2. Exact results
 
@@ -130,22 +134,68 @@ The operational minimum's fiber loss is `L_1=1` (only fiber `q=5`, the
 L-shape), support box loss total 1, and support intersection at pair `(2,2)` is
 `{5,6}` while the realized residual is 6.
 
-### G3. Support loss vs Shannon total correlation
+### G3. Support loss vs Shannon total correlation (corrected)
 
-For the uniform distribution on each fiber `E_q` (weight `1/|E_q|` per tuple),
-conditional total correlation is
-`TC(S_1;…;S_k | Q=q) = log_2(|box(E_q)|/|E_q|) = log_2(1 + L_1(E_q)/|E_q|)`.
-Hence `L_1=0` iff conditional TC=0 for this law. But the magnitudes separate:
-- Even parity `E_k` has `L_1=2^{k-1}` for all `r<k` and depth `k`, while
-  uniform TC = 1 bit for every `k≥2` (verified `k=2..6`).
-- Diagonal `m` has `L_1=m²−m` and uniform TC `= log_2 m` (`m=1..6`).
-- L-shape has `L_1=1`, `2^{TC}=4/3`.
-- Zero support loss does not imply statistical independence: full `2×2` box
-  weights `[[2/5,1/10],[1/10,2/5]]` are non-product (all four entries mismatch
-  the product of marginals `1/4`).
+**Correction record.** An earlier version of this memo asserted that
+uniform-on-relation total correlation equals the log support-box ratio
+`log_2(|box(E)|/|E|)` for every relation. That general equality is false; the
+L-shape below is an explicit counterexample, and the corrected exact
+identity/inequality is derived here.
+
+For a nonempty finite support `E ⊆ ∏_{i=1}^k S_i` with uniform law
+`p(t)=1/|E|`:
+- `H(p)=log_2|E|`, and coordinate marginals are
+  `p_i(x)=n_i(x)/|E|`, where `n_i(x)=|{t∈E:t_i=x}|`, so
+  `H(p_i)=log_2|E| − (1/|E|)Σ_x n_i(x) log_2 n_i(x)`.
+- Total correlation is `TC(E)=Σ_i H(p_i) − H(p) = D_KL(p || ∏_i p_i) ≥ 0`
+  (standard definition/identity; Watanabe 1960; `dit` documentation).
+- Support-box log ratio `= log_2(|box(E)|/|E|) = Σ_i log_2|π_i(E)| − log_2|E|`.
+
+**Exact decomposition.** Let `U_i` be uniform on `π_i(E)`. Since
+`D_KL(p_i || U_i) = log_2|π_i(E)| − H(p_i) ≥ 0` (equality iff `p_i=U_i`),
+```
+TC(E) = log_2(|box(E)|/|E|) − Σ_i D_KL(p_i || U_i).
+```
+*Proof.* `Σ_i H(p_i) = Σ_i log_2|π_i(E)| − Σ_i D_KL(p_i || U_i)`; subtract
+`H(p)=log_2|E|`. ∎
+
+**Consequences.**
+1. `TC(E) ≤ log_2(|box(E)|/|E|) = log_2(1 + L_1(E)/|E|)`, with equality iff
+   every coordinate marginal is uniform on its projection, i.e. every value in
+   `π_i(E)` occurs equally often in `E` (coordinate-balanced). Thus
+   `TC(E)=Σ_i log_2|π_i(E)| − log_2|E|` holds only for coordinate-balanced
+   laws, not for every uniform-on-support law.
+2. `TC(E)=0` iff `p=∏_i p_i` iff `E=box(E)` iff `L_1(E)=0` (for nonempty
+   `E`). The zero equivalence survives; equality of magnitudes does not.
+3. **Exact L-shape counterexample.** `E={(0,0),(0,1),(1,0)}` has `|E|=3`,
+   `π_i(E)={0,1}`, `|box(E)|=4`, `L_1=1`; both coordinate fiber counts are
+   `(2,1)`, so
+   `TC = 2[log_2 3 − 2/3] − log_2 3 = log_2 3 − 4/3 = 0.251629167388... bits`,
+   whereas `log_2(|box(E)|/|E|) = log_2(4/3) = 2 − log_2 3 = 0.415037499279...
+   bits`. The gap is
+   `2 D_KL((2/3,1/3) || (1/2,1/2)) = 10/3 − 2log_2 3 = 0.163408331891... bits > 0`;
+   strict negativity of `TC − log_2(|box|/|E|) = 2log_2 3 − 10/3`
+   is certified by `3^6=729<1024=2^10`. The earlier claim that `2^{TC}`
+   equals the box ratio `4/3` is refuted; only `2^{log_2(|box|/|E|)}=4/3`
+   holds.
+4. **Balanced families (equality holds).** Even parity `E_k` has
+   `L_1=2^{k-1}` for all `r<k`, depth `k`, and uniform TC = 1 bit for every
+   `k≥2` (verified `k=2..6`). Diagonal `m` has `L_1=m²−m` and uniform
+   TC `= log_2 m` (`m=1..6`). Zero support loss does not imply statistical
+   independence for arbitrary nonuniform weights: the full `2×2` box weights
+   `[[2/5,1/10],[1/10,2/5]]` are non-product and have `L_1=0`, exactly
+   `TC=13/5 − log_2 5 = 0.278071905113... > 0` (all four entries mismatch the
+   product of marginals `1/4`).
+
+Exhaustive exact checks on all nonempty relations of 2×2 (15), 2×2×2 (255),
+and 3×2×2 (4095) give 0 identity failures, 0 equality-vs-marginal-uniformity
+mismatches, and 0 zero-vs-box mismatches; equality occurs exactly on the
+coordinate-balanced relations (11/15, 55/255, 173/4095 respectively).
 
 Thus support loss, Shannon TC, and Boolean rank are three different notions;
-none is a monotone rescaling of another.
+none is a monotone rescaling of another. The corrected exact statement is the
+decomposition/upper bound above: the zero equivalence is exact, while equality
+of TC with the log support-box ratio is conditional on coordinate balance.
 
 ### G4. Boolean rank and matroidal boundary
 
@@ -178,12 +228,17 @@ every minimum realization).
 
 - **Levels 1–3 (planner-achievable, legally reachable, typical/fair-schedule).**
   Snapshot tensor/entropy/matroid invariants cannot separate them: all
-  schedules of the path6 calibration world share the same snapshot, while
-  reachability differs (10/80 enabled disruption-free five-event schedules vs
-  0/160 six-event terminal schedules in the committed Stage-1 discovery).
-  Round-32's snapshot merges residuals 1,2 and 3,4 that transitions
-  distinguish; SSR minimum 5 vs operational 6 is a direct exact witness of
-  snapshot blindness to dynamics.
+  schedules of the path6 calibration world share the same static snapshot,
+  while goal reachability differs across schedules and budgets. Committed
+  Stage-1 exact enumeration: 10/80 enabled disruption-free five-event path6
+  schedules reach the alternating goal (70 fail); at six events there are 160
+  enabled disruption-free path6 histories, all 160 terminal without
+  disruption, of which 35/160 reach the goal and 125 fail (32 endpoints, 7
+  goal endpoints; only 5 all-scaffold dead-end words, a subset of failures).
+  Terminality is not goal failure; an earlier reading that treated the 160
+  terminal histories as all failing is corrected here. Round-32's snapshot
+  merges residuals 1,2 and 3,4 that transitions distinguish; SSR minimum 5 vs
+  operational 6 is a direct exact witness of snapshot blindness to dynamics.
 - **Levels 4–7 (robust, self-maintaining, self-enabling, cumulative).** These
   require transition/repair/closure structure absent from static relations;
   static invariants at best give outer state-count bounds. Any claim that
@@ -221,6 +276,13 @@ every minimum realization).
   correlation formula and zero-iff-independence property were verified in the
   fetched `dit` documentation (`docs/measures/multivariate/total_correlation.rst`)
   and an abstract snippet; flagged as secondary formula check.
+- **Tomassoli (2016)**, *Information Theory for Machine Learning* (tutorial,
+  49 pp.; primary PDF fetched): §7 Maximum Entropy, p. 17 gives
+  `H(p) ≤ log_2 n` with equality iff `p` is uniform; §13.4 KL Divergence and
+  Total Correlation, p. 37 gives
+  `TC = KL(p || ∏_i p_i) = Σ_i H(p_i) − H(p) ≥ 0`, zero iff mutually
+  independent. Fetched confirmation of the standard identities and support
+  bound used in corrected G3; no novelty claimed.
 - **Sun and Jafar (2013)**, arXiv:1303.7000 (abstract fetched): non-Shannon and
   Ingleton inequalities strictly tighten distributed index-coding outer bounds
   (2/5→11/28; linear capacity 5/13), supporting the view that entropy/matroid
@@ -242,9 +304,11 @@ Round-32/34 resource-geometry audit, and the support-loss vs Shannon-TC
 separation.
 
 - **Proved here:** G1 monotonicity calculus and r≥2 counterexamples; G2 static
-  trivialization and SSR bound; G3 uniform-TC formula and parity/diagonal
-  separations; G4 `L_1=0⟺br≤1` and independence examples; G5 matroid exchange
-  failure; G6 one-way minimal-loss implication.
+  trivialization and SSR bound; G3 exact uniform-TC decomposition/upper bound,
+  refutation of equating TC with the log support-box ratio by the L-shape
+  counterexample, and parity/diagonal balanced-family separations; G4
+  `L_1=0⟺br≤1` and independence examples; G5 matroid exchange failure; G6
+  one-way minimal-loss implication.
 - **Open/conjecture G7:** no static invariant of snapshot fibers (all `L_r`,
   Boolean rank, class-count entropy) determines the operational state-count
   premium; transitions/guards/reachability must enter. Related: no
@@ -259,8 +323,13 @@ separation.
 
 ## 6. Verification and nonclaims
 
-Commands: `run_all` (deterministic results + SVG), `verifier` (independent
-recomputation, 14 tamper probes all caught), `pytest` (11 tests passed).
-All claims are finite exact relational facts. No physical, quantum,
-gravitational, evolutionary-selection, priority, or complexity-hardness claim
-is made. Round-32/34 historical files are untouched.
+Commands: `run_all` (deterministic results + SVG; two consecutive runs gave
+identical `results.json` SHA-256 `b0b2ec5b9e6ff1be77b5fe3a8b6aa3a9d31f7d44378be1737c6bce98999be04e`
+and identical SVG SHA-256
+`8b79e354d9f49d277be33e4b1676c8fca93250b7ed8cd0ead8c5446e9582643a`),
+`verifier` (`independent validation PASS (26 tamper probes, 26 caught,
+missed=[])`), and `pytest` (`14 passed`). All claims are finite exact
+relational facts. No physical, quantum, gravitational, evolutionary-selection,
+priority, or complexity-hardness claim is made. Round-32/34 and Stage-1
+historical files are untouched (read-only source hashes recorded in
+`data/results.json`).

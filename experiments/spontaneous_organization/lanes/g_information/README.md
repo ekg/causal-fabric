@@ -20,13 +20,16 @@ legality/reachability/robustness).
 - `g_core.py` — exact finite relational core: r-wise closures `J_r`,
   projection loss `L_r = |J_r(E)|-|E|`, exact box-cover/Boolean rank, local
   relabelings, surjective local quotients, marginalization, conditioning,
-  coordinate duplication, residual union, matroid exchange test.
+  coordinate duplication, residual union, matroid exchange test, plus exact
+  log2-prime symbolic Shannon entropy, uniform-support total correlation, and
+  the exact support-box/marginal-KL decomposition.
 - `run_all.py` — deterministic computation of `data/results.json` and
   `visualizations/lane_g_map.svg`; reads the committed Round-32/34 certificates
-  read-only.
-- `verifier.py` — independent recomputation of key checks + 14 tamper probes.
-- `test_g_info.py` — 11 tests.
-- `data/results.json` — exact certificates (ints/Fractions only).
+  and the committed Stage-1 path6 schedule results read-only (hashes recorded).
+- `verifier.py` — independent recomputation of key checks + 26 tamper probes.
+- `test_g_info.py` — 14 tests.
+- `data/results.json` — schema v2 exact certificates (ints/Fractions in
+  log2-prime linear form; `decimal_12dp` fields are display approximations).
 - `data/sources.json` — external literature ledger with URLs, theorem/page
   labels and retrieval status.
 - `visualizations/lane_g_map.svg` — accessible summary diagram.
@@ -50,12 +53,22 @@ legality/reachability/robustness).
    Round-32 spec's static snapshot has 5 distinct `(output,mask)` classes and
    SSR minimum total 5 (`(2,3)` witness independently checked with 0 errors),
    while operational minimum is 6 and lossless minimum 9 (replicated 14).
-3. **Loss vs Shannon TC (proved finite).** For uniform-on-relation
-   distributions, `TC(S_i | Q=q) = log2(|box(E_q)|/|E_q|) = log2(1+L_1/|E_q|)`,
-   so `L_1=0` iff conditional TC = 0. Magnitudes separate: even parity `E_k`
-   has `L_1=2^(k-1)` but TC = 1 bit for all `k>=2`; diagonal `m` has
-   `L_1=m^2-m` and TC = log2 m. Zero support loss does not imply statistical
-   independence for nonuniform weights (exact 2x2 counterexample).
+3. **Loss vs Shannon TC (corrected exact identity/bound).** For a nonempty
+   uniform-on-support law `p(t)=1/|E|`, `H(p)=log2|E|`, coordinate marginals
+   `p_i(x)=n_i(x)/|E|` are fiber-weighted, and
+   `TC(E)=sum_i H(p_i)-log2|E| = log2(|box(E)|/|E|) - sum_i D_KL(p_i || Uniform(pi_i(E)))`
+   `= D_KL(p || prod_i p_i) >= 0`. Hence
+   `TC(E) <= log2(|box(E)|/|E|)=log2(1+L_1/|E|)`, with equality iff every
+   coordinate marginal is uniform on its projection (coordinate-balanced),
+   not for every uniform-on-relation law. The zero equivalence `TC=0 iff E=box(E)
+   iff L_1=0` remains exact. The L-shape `{(0,0),(0,1),(1,0)}` has `L_1=1`,
+   `TC=log2(3)-4/3=0.251629167388...` bits while
+   `log2(|box|/|E|)=log2(4/3)=2-log2(3)=0.415037499279...` bits; the difference
+   is `2log2(3)-10/3<0` (certified by `3^6=729<1024=2^10`). Balanced families
+   attain equality: even parity `E_k` has `L_1=2^(k-1)` and TC=1 bit for all
+   `k>=2`; diagonal `m` has `L_1=m^2-m` and TC=log2 m. Zero support loss does
+   not imply statistical independence for arbitrary nonuniform weights (exact
+   2x2 example `[[2/5,1/10],[1/10,2/5]]`: `L_1=0`, `TC=13/5-log2(5)>0`).
 4. **Boolean rank vs loss spectrum.** `L_1=0` iff nonempty relation is a single
    box (Boolean rank 1). Exhaustive census on 2x2 (16) and 2x3 (64) relations;
    on 2^3, equal `(L_1,L_2,depth)=(4,0,2)` occurs with Boolean rank 2 and 3,
@@ -69,6 +82,14 @@ legality/reachability/robustness).
 6. **Support families are not matroids.** The committed Round-32 component-0
    support family `{0,3,4},{2,5},{1,5,6}` fails matroid exchange (40 violations
    among subsets; e.g. `I={2,5}, J={0,3,4}`) and is non-uniform.
+7. **Stage-1 schedule evidence (corrected count).** Committed Stage-1 exact
+   enumeration: path6 has 10/80 enabled disruption-free length-5 goal-reaching
+   schedules; at length 6 there are 160 enabled disruption-free histories, all
+   160 terminal without disruption, with 35/160 goal-reaching and 125 failing
+   (only 5 all-scaffold dead ends as a subset; 32 endpoints, 7 goal endpoints).
+   Terminality is not goal failure; the values and source hashes are recorded
+   in `data/results.json` (`stage1_scheduling_evidence`) and checked by
+   `verifier.py`.
 
 ## Commands
 

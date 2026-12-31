@@ -4,28 +4,44 @@ Date: 2026-12-31. Fresh synthesis worker. Additive record only; no lane file,
 orientation, program brief, Stage-1 file, or frozen prior tree was edited.
 No commit; no staged files (`git diff --cached --name-only` empty).
 
+*Correction-sync note (later worker, 2026-12-31): this record was updated for
+the corrected Lane G uniform-TC identity/upper bound and L-shape counterexample,
+corrected path6 counts (L5 10/80; L6 35/160 goal, 125 fail, 160 terminal,
+5 all-scaffold), corrected finite fairness/bottom-SCC criterion (avoid-O path;
+Model D; `FR_WF ⇒ FR_SF`, W11 shows `FR_SF ⇏ FR_WF`), and G re-verification.
+This sync edited only the eight permitted notes files; it did not edit lane
+code/data/notes, hierarchy notes, program brief, orientation, Stage-1,
+`next_cycle/*`, or `theorem_map.tsv`. The prior-round read record and commands
+below are retained as prior records; corrected-sync additions are labelled.*
+
 ## 1. Files written by this synthesis
+
+*Hashes below are refreshed by the correction sync; `theorem_map.tsv` is not
+edited by this sync and its prior hash is retained. `evidence_record.md`
+self-hash is omitted by construction.*
 
 | path | lines | sha256 |
 |---|---:|---|
-| `notes/spontaneous_organization/SYNTHESIS_ROUND1.md` | 1143 | `208d7011d4f9f0b92ed2640dacf1d822f495b57676cb69eb082f4ea94e84c3f6` |
-| `notes/spontaneous_organization/STATUS.md` | 96 | `8afd264753f81404e702fb8c628850f06e5c179b64c948892a470008e3bff19f` |
-| `notes/spontaneous_organization/dispositions.md` | 80 | `efd4562e9a696e24cc1b267086a62ad19e45e5ed9af38d8fd031136de58f5bcc` |
-| `notes/spontaneous_organization/claims.tsv` | 44 | `12afd5dcabb84786745b413f2588962e15a0430e7463ade8a5262ba40376c912` |
-| `notes/spontaneous_organization/discoveries.md` | 217 | `243ae263872002d72f08f927c10188f45f0b5e50ab7c6cfb361def8de0cda5cb` |
-| `notes/spontaneous_organization/theorem_map.tsv` | 42 | `8bfebf9d95501e4abbc7ae11562b2967638e23e882d386abbd322af95b10ad88` |
-| `notes/spontaneous_organization/evidence_record.md` | 329 | self-hash omitted by construction (final observed hash before this line update `293b3cae5d6b3ce694fd03cfedb1b30c930b7dae67a1c2ad2e9a7b4b9778b54e`) |
+| `notes/spontaneous_organization/SYNTHESIS_ROUND1.md` | 1230 | `0c8a3ced37620aa386f73bdb972d76be9e1fbbea7dbc89704050b276b59bfd64` |
+| `notes/spontaneous_organization/ADVERSARIAL_REVIEW_ROUND1.md` | 466 | `a8a86d09552f119a0fbaf9707d625e5cb720ffdb873e56ac6274bcb5a790580e` |
+| `notes/spontaneous_organization/STATUS.md` | 137 | `506ba55ffca7e32652036ab2aeb6ba2c696f8907afbc8e3cbf2a2b5e38893316` |
+| `notes/spontaneous_organization/dispositions.md` | 82 | `cdbc7a74a0c968765dad14a0d1a70c99a6df687492eca77e1717f809c51970c6` |
+| `notes/spontaneous_organization/claims.tsv` | 45 | `18a803f9180cec4b189cd8356a276b83cff8ab4d68a18222ad34ce92f58d7c0b` |
+| `notes/spontaneous_organization/discoveries.md` | 239 | `938415bbf6b2d125308375aee84a51cb29065b515d05df00d6b06d8af28bf857` |
+| `notes/spontaneous_organization/VERIFICATION_ROUND1.md` | 120 | `077b74dc17b6afb22db15532153952b179dbe0c0b891b4ebc40205f4de7b5bcb` |
+| `notes/spontaneous_organization/evidence_record.md` | 401 | self-hash omitted by construction |
+| `notes/spontaneous_organization/theorem_map.tsv` | 42 (unchanged) | `8bfebf9d95501e4abbc7ae11562b2967638e23e882d386abbd322af95b10ad88` |
 
-Note: `SYNTHESIS_ROUND1.md`, `STATUS.md` and `evidence_record.md` were edited
-to incorporate the concurrent `ADVERSARIAL_REVIEW_ROUND1.md` and
-`hierarchy/SYNTHESIS_AND_COUNTEREXAMPLES.md`; hashes above are the final
-observed values at this record's creation (before only this hash-table update).
-`claims.tsv` has 9 fields on all 44 lines (header + 43 claims);
-`theorem_map.tsv` has 9 fields on all 42 lines (header + 41 rows).
+Note: original synthesis wrote seven files and its hashes are superseded by the
+correction sync for the eight permitted notes files; see the §1 hash table
+above for final line counts/hashes. `claims.tsv` has 9 fields on all 45 lines
+(header + 44 claims after this sync); `theorem_map.tsv` has 9 fields on all 42
+lines (header + 41 rows).
 
 ## 2. Read-only inputs inspected
 
-Mandatory set read in full or in relevant complete sections:
+**Prior-round read record (retained honestly as prior).** The original synthesis
+recorded: mandatory set read in full or in relevant complete sections:
 `AGENTS.md`; `DIRECTION.md` (full); `SPONTANEOUS_ORGANIZATION_PROGRAM.md`;
 `notes/spontaneous_organization/orientation.md`, `protocol.md`,
 `HISTORICAL_CORRECTION_NOISY_PROBE.md`, `VERIFICATION_ROUND1.md`;
@@ -40,25 +56,33 @@ claims/dispositions/evidence; D README/FINDINGS/claims/dispositions/evidence;
 E README/report/claims/dispositions; F README; G README); lane results JSON
 inspected by Python (`a_homogeneous`, `f_statistical`, `g_information`);
 `experiments/spontaneous_organization/lean/SpontaneousOrganization.lean`.
+That record also says concurrent `ADVERSARIAL_REVIEW_ROUND1.md` was read;
+`hierarchy/SYNTHESIS_AND_COUNTEREXAMPLES.md` was read in sections 1, 2 and 6;
+and `next_cycle/scheduling_theorem_plan.md` (647 lines) and
+`next_cycle/self_maintenance_plan.md` (626 lines) were skimmed at headings only.
+It did not list `AUTONOMOUS_ORGANIZATION_AGENDA.md` or
+`manuscript_necessary_fabric.md`.
 
-Concurrent extra files read: `notes/spontaneous_organization/ADVERSARIAL_REVIEW_ROUND1.md`
-(created 17:53 by another worker; read-only, not edited by synthesis). Its
-findings are incorporated in the seven synthesis files.
-`hierarchy/SYNTHESIS_AND_COUNTEREXAMPLES.md` (created 17:57, 833 lines) was
-read in sections 1, 2 and 6 for consistency with the team1/team2 map and
-proposes provisional canonical readings C-L1..C-L7_+; it is not in the original
-mandatory input list and was not edited. `next_cycle/scheduling_theorem_plan.md`
-(647 lines) and `next_cycle/self_maintenance_plan.md` (626 lines) were skimmed
-at headings only (created 17:57–18:00).
-
-`ADVERSARIAL_REVIEW_ROUND1.md` was written concurrently by another worker; it
-states no experiments were re-run and no other file edited. It flags: B2
-Definition 1.2/Lemma 1.1 global trace-independence unsoundness (blocker);
-L7→L5 team1/team2 conflict; no operational necessity/self-necessitation test;
-A/E/F/G missing protocol artifacts; D1 lower-bound artifact; E2 unverified
-obstruction citations. Its claim that F's program note is absent is stale:
-`notes/spontaneous_organization/programs/F_statistical_team1.md` exists
-(17:49) and was read.
+**Correction-sync full reads (later worker, before editing).** Read in full:
+`AGENTS.md`, `DIRECTION.md`, `AUTONOMOUS_ORGANIZATION_AGENDA.md`,
+`manuscript_necessary_fabric.md`, `SPONTANEOUS_ORGANIZATION_PROGRAM.md`, and
+`notes/spontaneous_organization/orientation.md`; also in full
+`programs/G_information_team1.md`;
+`hierarchy/{SYNTHESIS_AND_COUNTEREXAMPLES.md,team1.md,team2.md}`; the eight
+Round-1 note files `SYNTHESIS_ROUND1.md`, `ADVERSARIAL_REVIEW_ROUND1.md`,
+`STATUS.md`, `claims.tsv`, `evidence_record.md`, `discoveries.md`,
+`dispositions.md`, `VERIFICATION_ROUND1.md`; both `next_cycle/*.md` plans; and
+`g_information/{verifier.py,test_g_info.py,run_all.py}`. I inspected G
+`data/results.json` via SHA-256 and a deterministic redirection rerun. I do not
+attribute the full reads of `AUTONOMOUS_ORGANIZATION_AGENDA.md`,
+`manuscript_necessary_fabric.md`, the full hierarchy synthesis, or the full
+next_cycle plans to the prior round; they were read in full in this sync. The
+prior adversarial review's `ADVERSARIAL_REVIEW_ROUND1.md` was written
+concurrently by another worker and flags B2 Definition 1.2/Lemma 1.1 global
+trace-independence unsoundness (blocker); L7→L5 conflict; no operational
+necessity test; A/E/F/G missing protocol artifacts; D1 lower-bound artifact;
+E2 unverified obstruction citations. Its claim that F's program note is
+absent is stale: `F_statistical_team1.md` exists (17:49) and was read.
 
 ## 3. Commands run and exact observed results
 
@@ -185,20 +209,55 @@ standard axioms only; this synthesis did not rerun Lean.
 awk -F'\t' '{print NR": "NF}' claims.tsv | sort | uniq -c
 awk -F'\t' '{print NR": "NF}' theorem_map.tsv | sort | uniq -c
 ```
-After edits: all lines `9` fields; `wc -l` claims 44, theorem_map 42.
-The edit-tool initially rejected a malformed JSON call; retry succeeded; no
-lane file touched.
+At the original synthesis: all lines `9` fields; `wc -l` claims 44,
+theorem_map 42. Correction-sync recheck: `awk -F'\t' '{print NF}'
+notes/spontaneous_organization/claims.tsv | sort | uniq -c` → `45 9`;
+`wc -l` → 45 (header + 44 claims after adding SO-R1-44); theorem_map unchanged
+42 lines, 9 fields each.
 
 ### 3.6 Hashes
 
 ```
 sha256sum notes/spontaneous_organization/SYNTHESIS_ROUND1.md STATUS.md dispositions.md claims.tsv discoveries.md theorem_map.tsv
 ```
-Result: hashes in §1. Lane data hashes observed:
+Result: hashes in §1 (original synthesis; superseded for the eight edited files
+by the sync hash table below; `theorem_map.tsv` unchanged). Lane data hashes
+observed:
 `b_scheduling/data/results.json d0d01482e1b367ecd380f232d517a9f66ef7ddf7c08551d06031062b7797fdd2`;
 `c_self_maintenance/data/results.json 33d9f8a587fc7c2c84960de1646f9c5d59c43d7ebc5da8348827ddbd5b718def`;
 `d_geometry/data/results.json f0bce4c1bca0f17a4e5564947b2ad7ff2735841012e8d4a02383d81511c2ef63`;
 `d_geometry/data/verification.json af60302daed5770fd608175670138e87d84a76e7490a9e60ba9244da41aaf276`.
+
+### 3.7 Correction-sync validation (G lane, read-only)
+
+All commands executed in `/home/erikg/causal-fabric` with
+`PYTHONDONTWRITEBYTECODE=1`; no lane/file was written.
+
+```
+python3 experiments/spontaneous_organization/lanes/g_information/verifier.py
+```
+Exact result: `independent validation PASS (26 tamper probes, 26 caught, missed=[])`.
+
+```
+PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider experiments/spontaneous_organization/lanes/g_information/test_g_info.py
+```
+Exact result: `14 passed in 4.57s`.
+
+```
+# deterministic run_all in-process, redirected outputs (twice)
+m.OUT = Path('/tmp/g_detN/data/results.json'); m.SVG = Path('/tmp/g_detN/visualizations/lane_g_map.svg'); m.main()
+```
+Both runs: results SHA-256
+`b0b2ec5b9e6ff1be77b5fe3a8b6aa3a9d31f7d44378be1737c6bce98999be04e`; SVG
+SHA-256 `8b79e354d9f49d277be33e4b1676c8fca93250b7ed8cd0ead8c5446e9582643a`;
+both byte-identical to committed files. Direct `sha256sum` of committed
+`data/results.json` and `visualizations/lane_g_map.svg` gave the same two hashes.
+
+### 3.8 Sync hashes
+
+See the §1 hash table above (final observed line counts and hashes after all
+eight permitted notes edits; `evidence_record.md` self-hash omitted by
+construction).
 
 ## 4. Web search and primary-source evidence
 
@@ -301,8 +360,8 @@ some E2 citations) are preserved, and no global novelty claim is made.
 | C | K4 S4 24 perms 9,517,824 checks 0; C4 D4 order 8, 248,832 checks 0; P4 order 2, 16,416 checks 0; K4 single seeds 11,664 reachable/716 closed/min 2; ring restore 8/8, tree 7/7; k=4 1/70, k=8 1/1 unrecoverable; potential repair K4 3, C4 5, P4/2K2 None; all-actions all 3; K4 damage {0:2550,1:2760,3:54,unrec:288} vs all-actions {0:2550,1:3048,3:54}; n=3 K3 hit 0,1/6,1/6,29/126; all-inactive 1/3,1/3,5/9,5/9 | `lanes/c_self_maintenance/{claims.tsv,data/results.json,ORIENTATION.md,LITERATURE.md}`; C TEAM2 T1/T2 |
 | D | 13 worlds formation 5, single 1, double 2, ablated 1/2, removal 7, triple-scaffold unreachable; single raw inert all 13; goal states n=8 path 3→complete 560; producer_sum star {6:210}→complete {14:560}; Q4≅torus Gray code; circulant16 balls (5,9,13) vs (5,11,15), m=8 boundary (4,6) vs (6,8); expander16 m=8 edge 6 vs grid 4/torus 8; n=64 cube_Q6 (15,16) vs torus8x8 (8,8), balls 7,22,42 vs 5,13,25; slopes 1.45/1.76/1.71 | `lanes/d_geometry/{FINDINGS.md,claims.tsv,data/results.json,data/verification.json}`; D TEAM2 Geo_O |
 | E | chain(3) vs copies(3) cost 3: target4 cost 1 vs 3 (raw 4), novel {4} vs {2}, frontier +3 vs +1, bundle 4 vs 2; replication 64 states/max distinct 1; differentiation 46,656 states/novel 0; Mealy residual 4/296 traces L=10; retention breadth 1,3,6,10,15 vs 1..5, recovery up to k vs 1; rewire coverage (K−2)!/K^{K−1} (2/64,6/625,24/7776); random top 299/9000 and 1/300; fixed K=5 saturates; open family d=1..6 gain d | `lanes/e_cumulative/{claims.tsv,report.md,data/results.json}`; E TEAM2 |
-| F | path6 L5 80/10, L6 160/35, 5 all-scaffold; termination ≤n; star goal 0 all n, totals 384·C(n−1,4), 3840·C(n−1,5); complete goal fractions→43/136 (L5), 45/88 (L6); cycle6 L6 53/156 vs 11/32; grid2x3 L5 43/260, 2123/12960, 107/648; h(1)=6139/23860, d*∈(1/4,1/2); complete E1 n=6=(120λ^5+144λ^4+90λ^3+40λ^2+15λ+6)/6; c=1/2 n=6 1705/486; scaling limits; star Jo exponent; stationary π(k≥3)=984503/38784503; thresholds drift 0.560881→0.624503 | `lanes/f_statistical/{results.json,README.md}`; `F_statistical_team1.md` R1–R11 |
-| G | L1 non-increase; r≥2 quotient violations 240/4096; L2 0→1; duplication 675 increases/0 decreases; merging 28/96/132; static premium 0 (R=7→6); SSR 5, operational 6, lossless 9, replicated 14; fiber L1=1; parity L1=2^{k−1}, TC=1 bit; diagonal L1=m²−m, TC=log2 m; matroid exchange 40 violations; budget 45 vs 36 feasible, Pareto (3,3) vs (6,3),(3,6), premium 3 | `lanes/g_information/{README.md,data/results.json,data/sources.json}`; G TEAM1 G1–G6; G TEAM2 counterexamples |
+| F | path6 L5 10/80, L6 35/160 (125 fail; 160 terminal; 5 all-scaffold); termination ≤n; star goal 0 all n, totals 384·C(n−1,4), 3840·C(n−1,5); complete goal fractions→43/136 (L5), 45/88 (L6); cycle6 L6 53/156 vs 11/32; grid2x3 L5 43/260, 2123/12960, 107/648; h(1)=6139/23860, d*∈(1/4,1/2); complete E1 n=6=(120λ^5+144λ^4+90λ^3+40λ^2+15λ+6)/6; c=1/2 n=6 1705/486; scaling limits; star Jo exponent; stationary π(k≥3)=984503/38784503; thresholds drift 0.560881→0.624503 | `lanes/f_statistical/{results.json,README.md}`; `F_statistical_team1.md` R1–R11 |
+| G | L1 non-increase; r≥2 quotient violations 240/4096; L2 0→1; duplication 675 increases/0 decreases; merging 28/96/132; static premium 0 (R=7→6); SSR 5, operational 6, lossless 9, replicated 14; fiber L1=1; corrected uniform-TC `TC(E)=Σ_i H(p_i)−log2|E|=log2(|box(E)|/|E|)−Σ_i D_KL(p_i||Uniform(π_i(E)))≤log2(1+L1/|E|)`, equality iff marginals uniform on projections, TC=0 iff box; L-shape L1=1, TC=log2(3)−4/3=0.251629... vs log2(4/3)=0.415037... (old log-box equality/exponential-box claim refuted); parity L1=2^{k−1}, TC=1 bit; diagonal L1=m²−m, TC=log2 m; matroid exchange 40 violations; budget 45 vs 36 feasible, Pareto (3,3) vs (6,3),(3,6), premium 3; verifier PASS 26 tamper, pytest 14 passed, deterministic run_all hashes b0b2.../8b79... | `lanes/g_information/{README.md,data/results.json,data/sources.json}`; G TEAM1 G1–G6; G TEAM2 counterexamples; re-verify in `VERIFICATION_ROUND1.md` |
 | H | W0 47 reachable/27 bottom SCC; SF {a,b,c} vs WF {a,b}; COT orgs ∅,{c},{a,b,c}; repair 15/15,25/25,18/18 from 6 balanced buffers; all 27: 60/62, 84/89, 65/81; fatal 5c; W1 118/80, chain to {a,b,c,d}; W_loop unreachable {a,b}; H2 M0+ P 1−2^{-t}/1−3^{-t}, C1+ consensus, C2 index fail, C4 T not weak-fair | `H_foundations_team1.md` Props1–5; `H_foundations_team2.md` §§2–4 |
 | Historical | No a.s.-terminating zero-error policy; α=0⇒β=1; sup=1 not attained for p≠1/2; p=1/2 max 1/2; Stage-4 p=1/4 values 1/2,1/2,3/4,3/4,27/32; Stage-5 majority n=15 131895783/134217728 | `HISTORICAL_CORRECTION_NOISY_PROBE.md`; `VERIFICATION_ROUND1.md`; Polyanskiy–Wu Thm7.7(a) p.95 (recorded), Bell–Rodgers Thm2.3 p.3/Cor2.10 p.9 (read) |
 
@@ -312,19 +371,31 @@ some E2 citations) are preserved, and no global novelty claim is made.
   B 16 tests + byte-identical prototype rerun, C 9 tests + SVG check,
   D 11 tests + 13 checks/8 tamper + SVG check, E 16 tests + verifier/figures,
   F 11 tests + 49 checks/15 tamper, G 11 tests + 16 tamper; total 85 pytest
-  passed; Lean rc 0; preservation clean. This synthesis did **not** rerun these
-  commands and does not treat the totals as a gate or conceptual audit. The
-  note itself reports A/F/G missing protocol artifacts, F mutating during
-  verification, and D manifest `.pytest_cache` entries; B scheduler_info ROOT
-  depth caveat.
-- `ADVERSARIAL_REVIEW_ROUND1.md` (concurrent, read-only) is a reviewer
-  judgment, not an execution check; it explicitly did not rerun tests/compute
-  numbers and accepts the corpus as calibration/boundary/synthesis with major
-  revisions (B2 trace blocker, level crosswalk especially L7/L5, necessity
-  test, missing artifacts, downgrade unblinded claims).
-- **No staged files**; **no commit**; **no lane/frozen edits**.
+  passed; Lean rc 0; preservation clean. At the correction sync only G was
+  rerun: verifier `PASS (26 tamper probes, 26 caught, missed=[])`, G pytest
+  `14 passed in 4.57s`, and two deterministic `run_all.py` redirection runs
+  reproduced committed results SHA-256
+  `b0b2ec5b9e6ff1be77b5fe3a8b6aa3a9d31f7d44378be1737c6bce98999be04e` and SVG
+  SHA-256 `8b79e354d9f49d277be33e4b1676c8fca93250b7ed8cd0ead8c5446e9582643a`.
+  The prior 85 lane tests and Lean rc 0 remain prior verification results and
+  were not rerun; no new combined total is claimed. The note itself reports
+  A/F/G missing protocol artifacts, F mutating during verification, and D
+  manifest `.pytest_cache` entries; B scheduler_info ROOT depth caveat.
+- `ADVERSARIAL_REVIEW_ROUND1.md` (prior concurrent read-only review; retained
+  with a sync addendum) is a reviewer judgment, not an execution check; it
+  explicitly did not rerun tests/compute numbers and accepts the corpus as
+  calibration/boundary/synthesis with major revisions (B2 trace blocker, level
+  crosswalk especially L7/L5, necessity test, missing artifacts, downgrade
+  unblinded claims).
+- **No staged files**; **no commit**. This correction sync edited only the eight
+  permitted notes files; no lane code/data/notes, hierarchy note, program
+  brief, orientation, Stage-1, `next_cycle/*`, or `theorem_map.tsv` was edited.
+  Pre-existing working-tree modifications in Lane G and hierarchy/program notes
+  were made by other workers and left untouched.
 - Residual risks: definitional ambiguity across team1/team2; unblinded lanes;
   supplied topology/potential/type ladders; finite-n extrapolation; missing
   trace-weighted probabilities; unverified E2 leads; read-status gaps in
   literature; no operational necessity/self-necessitation test; no justified
-  endogenous law; no physical/quantum/gravity lift.
+  endogenous law; no physical/quantum/gravity lift; `theorem_map.tsv` TM-04/TM-05
+  still omit the `O`-avoiding positive-probability path qualifier (non-permitted
+  file, reported not edited).

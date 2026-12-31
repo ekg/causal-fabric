@@ -40,10 +40,16 @@ gravity lift is claimed or earned.
    enabled-event `1/(k+1)`. Word counts are not physical uncertainties.
 3. **Fairness needs granularity and target closure.** In finite full-support
    worlds with absorbing/capped target and Gouda transition strong fairness,
-   almost-sure hit and fair-schedule robustness coincide iff no reachable
-   closed end component avoids the target; weak fairness is strictly weaker
-   even in finite worlds. Without closure, weak/strong/Gouda/event/site
-   fairness all admit avoiding runs (all-VAC lasso; 706/690-state non-goal
+   almost-sure hit and fair-schedule robustness coincide iff no bottom
+   SCC/closed end component disjoint from target `T` is reachable from `x₀` by
+   a positive-probability path avoiding `T` (equivalently, after stopping/
+   absorbing at `T`, every reachable bottom SCC meets `T`). Model D
+   (`x₀→c→q⇒q`, `T={c}`) hits `T` deterministically before entering the
+   disjoint closed class `{q}`, so the unqualified “every reachable bottom SCC
+   meets `T`” criterion is false. `FR_WF ⇒ FR_SF`; W11 shows `FR_SF ⇏ FR_WF`
+   even in finite worlds (the finite collapse is to strong/Gouda fairness/end
+   components, not weak fairness). Without closure, weak/strong/Gouda/event/
+   site fairness all admit avoiding runs (all-VAC lasso; 706/690-state non-goal
    SCCs; T3/T5/T8; finite dead ends).
 4. **A rootless finite decay/repair fabric exists, within scope.** Lane C's K4
    world is S4-equivariant (24 permutations, 9,517,824 checks, 0 mismatches),
@@ -77,8 +83,9 @@ gravity lift is claimed or earned.
    (2/64, 6/625, 24/7776); uniform random constructive play reaches the top
    type only 299/9000 (n=5,K=4) and 1/300 (n=5,K=5); fixed K=5 saturates.
 7. **Statistical typicality is law- and family-dependent.** Path6 reproduces
-   Stage 1 exactly (L5 80/10=1/8; L6 160/35=7/32; all 160 terminal, 5
-   all-scaffold); every disruption-free run terminates ≤n events; star goal is
+   Stage 1 exactly (L5 10/80=1/8; L6 35/160=7/32 goal-reaching, 125 failing;
+   all 160 terminal without disruption; 5 all-scaffold); every
+   disruption-free run terminates ≤n events; star goal is
    0 for every n (no 4-vertex simple path), with exact total polynomials;
    complete goal fraction tends to 43/136 (L5) and 45/88 (L6). Path6's three
    natural laws coincide; cycle6 L6 splits (53/156 vs 11/32); grid2x3 L5
@@ -92,13 +99,24 @@ gravity lift is claimed or earned.
    conditioning; `L_r` for `r≥2` fails quotient/marginalization (240/4096
    violations; triangle `L_2:0→1`). Without masks/transitions static
    state-count premium is identically 0; with Round-32 masks, SSR min 5 <
-   operational 6 < lossless 9 < replicated 14. Support loss and Shannon total
-   correlation separate: parity `L_1=2^{k−1}` but TC=1 bit for all `k≥2`;
-   diagonal `L_1=m²−m`, TC=`log2 m`. Boolean rank and loss spectrum are
+   operational 6 < lossless 9 < replicated 14. **Uniform-support TC correction:**
+   `TC(E)=Σ_i H(p_i)−log2|E| = log2(|box(E)|/|E|) − Σ_i D_KL(p_i||Uniform(π_i(E)))
+   ≤ log2(1+L_1(E)/|E|)`, equality iff every coordinate marginal is uniform on
+   its projection, and `TC=0` iff `E=box(E)`; the earlier general equality
+   the earlier claim that TC equals the log support-box ratio and the L-shape
+   exponential-box claim are refuted. L-shape has
+   `L_1=1` and `TC=log2 3−4/3=0.251629167388...` bits, strictly below
+   `log2(4/3)=2−log2 3=0.415037499279...` bits (gap `10/3−2log2 3>0`).
+   Magnitudes still separate: parity `L_1=2^{k−1}` but TC=1 bit for all `k≥2`;
+   diagonal `L_1=m²−m`, TC=`log2 m`; full-box weights `[[2/5,1/10],[1/10,2/5]]`
+   have `L_1=0` but `TC=13/5−log2 5>0`. Boolean rank and loss spectrum are
    logically independent; Round-32 support faces fail matroid exchange in 40
    cases; lossless budget region is nonconvex with Pareto minima (6,3),(3,6).
    Independent Team 2 counterexamples seal entropy/matroid/tensor/sheaf/
    bisimulation insufficiency without declared frames and transition data.
+   G re-verified in correction sync: verifier PASS 26 tamper probes, pytest
+   14 passed, `run_all.py` deterministic results/SVG hashes identical to
+   committed files (`b0b2ec5b...`/`8b79e354...`).
 9. **Competing formalisms disagree in instructive, exact ways.** H1 DEW gives
    COT organizations as static financing relaxations and W_loop (COT org
    {a,b} unreachable from {s}); W0 has WF support {a,b} vs SF/stochastic
@@ -168,9 +186,10 @@ Round 2, not resolved results.
 - F: star topological zero goal; θ=3/single raw inert; no catalysis zero;
   scaffold-only reduction; no sharp finite-n threshold; finite recurrence
   with nucleation not persistence; slow convergence.
-- G: r≥2 coarse-graining failure; static premium zero; support loss vs TC;
-  matroid exchange failure; entropy/matroid/tensor/sheaf/bisimulation
-  counterexamples.
+- G: r≥2 coarse-graining failure; static premium zero; support loss vs TC
+  corrected decomposition/upper bound and L-shape counterexample
+  (`TC=0.251629...` vs `log2(4/3)=0.415037...`, old equality refuted); matroid
+  exchange failure; entropy/matroid/tensor/sheaf/bisimulation counterexamples.
 - H: W_loop grounding gap; product closure blocks generativity; W0 WF vs SF;
   M0+ no self-enabling; C1+ undifferentiated; C2 supplied index.
 - Historical: no a.s.-terminating zero-error noisy-probe policy.
@@ -188,7 +207,10 @@ Round 2, not resolved results.
   homogeneous discovery run.
 - **Verification:** concurrent/unblinded scaffolding only; see
   `VERIFICATION_ROUND1.md` and `STATUS.md`; do not treat counts as progress or
-  as an acceptance gate.
+  as an acceptance gate. Correction-sync G re-verification: verifier PASS 26
+  tamper probes, pytest 14 passed, `run_all.py` deterministic hashes identical
+  to committed files; prior 85 lane tests + Lean rc0 remain prior results and
+  were not rerun.
 
 ## Open questions
 

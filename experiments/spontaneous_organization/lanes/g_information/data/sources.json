@@ -77,7 +77,18 @@
           "content": "Original abstract snippet: C = sum S(mu_i) - S(lambda); total correlation is the maximum when each subset contains one variable."
         }
       ],
-      "use_in_lane": "Definition of total correlation and conditional total correlation; our Theorem G3 relates it to projection loss under uniform-on-relation distributions and gives exact parity/diagonal separations."
+      "use_in_lane": "Definition of total correlation and conditional total correlation; corrected Theorem G3 uses this standard definition (sum marginals H - joint H = KL to product of marginals) and relates it exactly to the support-box log ratio only up to a nonnegative marginal-KL gap (equality iff marginals uniform on projections), with exact parity/diagonal separations and an L-shape counterexample to equality in general."
+    },
+    {
+      "id": "TOM16",
+      "citation": "M. Tomassoli, 'Information Theory for Machine Learning', technical tutorial (2016), 49 pp.",
+      "url": "https://raw.githubusercontent.com/mtomassoli/papers/master/inftheory.pdf",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "Section 7 Maximum Entropy, p. 17: H(X) = -sum p_i log2 p_i <= log2 n with equality iff p_i = 1/n, hence H(p_i) <= log2|pi_i(E)| for marginals.",
+        "Section 13.4 KL Divergence and Total Correlation, p. 37: I(X_1;...;X_n) = KL(p(x_1,...,x_n) || p(x_1)...p(x_n)) = H(X_1)+...+H(X_n)-H(X_1,...,X_n), nonnegative and zero iff the variables are all independent."
+      ],
+      "use_in_lane": "Fetched independent confirmation of the standard total-correlation identity TC = sum_i H(p_i)-H(p) = D_KL(p || prod_i p_i) >= 0 and the entropy support bound used in the exact decomposition and upper-bound proof of corrected G3; no novelty claimed."
     },
     {
       "id": "DIT_TC",

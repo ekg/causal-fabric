@@ -5,6 +5,15 @@ reports on Round 1 lane artifacts; it does not edit any lane, orientation,
 program brief, Stage-1 or frozen prior artifact. No commit was made and no
 file was staged.*
 
+*Correction-sync note (later worker, 2026-12-31): this file was updated to
+synchronize the corrected Lane G uniform-total-correlation identity/upper bound
+and L-shape counterexample, the corrected path6 six-event counts (35/160 goal,
+125 fail, 160 terminal, 5 all-scaffold), and the corrected finite hierarchy
+fairness/bottom-SCC criterion (including Model D and `FR_WF ⇒ FR_SF`). The
+reading inventory in §0.1 and the verification update in §8 are this sync's
+record; prior-round inventories are retained as prior records, not
+retroactively amended.*
+
 ## Report (≤250 words)
 
 Round 1 is exact but largely calibration-based; no blinded homogeneous
@@ -22,7 +31,9 @@ Q4≅torus and diameter≠dimension. E separates accumulation from
 replication/differentiation/computation/retention ablation. F gives exact
 family/scaling results, law-dependent typicality and finite-absorption
 warnings. G proves L1 coarse-graining monotonicity, r≥2 failures, zero static
-premium and no single scalar. H gives DEW and SROS formalisms. The seven
+premium, the corrected uniform-support TC decomposition/upper bound (with an
+L-shape counterexample refuting the earlier equality), and no single scalar.
+H gives DEW and SROS formalisms. The seven
 levels are not total; team1/team2 disagree on preparation (L1), positive vs
 a.s. typicality (L3), repair reachability (L5), and maintenance in L7. No
 lane operationally tests organization being necessary for its own
@@ -77,6 +88,37 @@ discovery worlds, trace repair, and A/F/G artifacts.
    formalization. Findings redirect the next cycle away from refining one
    six-site calibration world toward genuinely homogeneous discovery worlds
    and cross-lane shared benchmarks.
+
+### 0.1 Reading inventory (correction sync)
+
+**This sync (later worker, 2026-12-31).** Before editing, I read in full:
+`AGENTS.md`, `DIRECTION.md`, `AUTONOMOUS_ORGANIZATION_AGENDA.md`,
+`manuscript_necessary_fabric.md`, `SPONTANEOUS_ORGANIZATION_PROGRAM.md`, and
+`notes/spontaneous_organization/orientation.md`. I also read in full all
+required Round-1 notes used for this sync: `programs/G_information_team1.md`;
+`hierarchy/{SYNTHESIS_AND_COUNTEREXAMPLES.md,team1.md,team2.md}`; the eight
+Round-1 note files `SYNTHESIS_ROUND1.md`, `ADVERSARIAL_REVIEW_ROUND1.md`,
+`STATUS.md`, `claims.tsv`, `evidence_record.md`, `discoveries.md`,
+`dispositions.md`, `VERIFICATION_ROUND1.md`; and
+`next_cycle/{scheduling_theorem_plan.md,self_maintenance_plan.md}`. For the
+G re-verification I read `g_information/{verifier.py,test_g_info.py,run_all.py}`
+in full and inspected `data/results.json` via exact SHA-256 and a deterministic
+redirection rerun (no lane file written).
+
+**Prior-round inventory (retained honestly as prior).** `evidence_record.md`
+§2 records the original synthesis's mandatory reads: `AGENTS.md`;
+`DIRECTION.md`; `SPONTANEOUS_ORGANIZATION_PROGRAM.md`;
+`notes/spontaneous_organization/orientation.md`, `protocol.md`,
+`HISTORICAL_CORRECTION_NOISY_PROBE.md`, `VERIFICATION_ROUND1.md`; hierarchy
+`team1.md`/`team2.md`; `programs/*.md`; `literature/01–03`; lane files; and
+states that the concurrent `hierarchy/SYNTHESIS_AND_COUNTEREXAMPLES.md` was
+then read in sections 1, 2 and 6 and the two `next_cycle/*.md` plans were
+skimmed at headings only. That earlier inventory did not include
+`AUTONOMOUS_ORGANIZATION_AGENDA.md` or `manuscript_necessary_fabric.md`; I do
+not attribute those full reads (or the full hierarchy/next_cycle reads) to the
+prior round. This sync's orientation record above follows the AGENTS.md /
+`SPONTANEOUS_ORGANIZATION_PROGRAM.md` / `orientation.md` requirements and
+cites `DIRECTION.md`.
 
 ---
 
@@ -209,12 +251,18 @@ is consistent with that note; parent should reconcile the two before Round 2.
    fairness is not trace-invariant, and B T3/T5/T8 give exact finite
    separations of site/weak/label-strong/Gouda.
 6. **Finite conversion statements.** Team 1: finite full-support branching
-   `T(hit) ⇔ FR_SF ⇔ no reachable closed end component disjoint O`;
-   `T(persist) ⇔ all reachable bottom SCCs ⊆ O`; `FR_WF` strictly stronger.
-   Team 2: `R→T` iff reachable bottom class meets O; `R→F` iff no fair trap
-   outside O (O closed; every reachable state can reach O; Gouda fairness
-   suffices); `M→R` needs `C∩Reach(x0)≠∅`; `S→U` needs unbounded `ρ`.
-   These are compatible once Team 2's positive-probability T is
+   `T(hit) ⇔ FR_SF ⇔` no bottom SCC (closed recurrent class) disjoint from
+   `O` is reachable from `x₀` by a positive-probability path avoiding `O`
+   (equivalently, after stopping/absorbing at `O`, every reachable bottom SCC
+   meets `O`); `T(persist) ⇔ all reachable bottom SCCs ⊆ O` in the unstopped
+   chain; `FR_WF ⇒ FR_SF` strictly (W11 shows `FR_SF ⇏ FR_WF`). Team 2:
+   `R→T` iff reachable bottom class meets O; `R→F` iff no fair trap outside O
+   (O closed; every reachable state can reach O; Gouda fairness suffices);
+   `M→R` needs `C∩Reach(x0)≠∅`; `S→U` needs unbounded `ρ`. Model D
+   (`x₀→c→q⇒q`, `O={c}`) hits the target deterministically before entering
+   the disjoint closed class `{q}`, so the unqualified criterion “every
+   reachable bottom SCC meets O” is false; the `O`-avoiding-path qualifier is
+   essential. These are compatible once Team 2's positive-probability T is
    distinguished from Team 1's a.s. T; direct combination is provisional.
 
 ### 2.3 Provisional implication/counterexample map
@@ -226,10 +274,10 @@ is consistent with that note; parent should reconcile the two before Round 2.
 |---|---|---|---|
 | L1 ↔ L2 | ✓ definition (unless exogenous C) | P vs R distinct (preparation) | **open/definitional**; declare preparation class; report `L1^C` separately |
 | L2 → Typ+ | ✓ under full support | — | ✓; positive finite-hit probability adds no level |
-| L2 → L3(a.s.) | ✗ | R→T only reachable bottom class meets O | **cond**: finite no reachable closed end component disjoint O; infinite trap criteria fail (W1, W2, W6, W9) |
-| L3(a.s.) ↔ FR_SF | ✓ finite full-support (F1); ✗ infinite (W2) | finite Gouda equivalence under absorbing G | **cond**: finite + full support + target closure/Gouda transition fairness; `FR_WF` strictly stronger (W11); `T⇏FR` infinite (W2) |
+| L2 → L3(a.s.) | ✗ | R→T only reachable bottom class meets O | **cond**: finite full-support no bottom SCC/closed class disjoint from O reachable from x₀ by a positive-probability path avoiding O (Model D: deterministic target hit before a disjoint closed class; unqualified “every reachable bottom SCC meets O” false); infinite trap criteria fail (W1, W2, W6, W9) |
+| L3(a.s.) ↔ FR_SF | ✓ finite full-support (F1); ✗ infinite (W2) | finite Gouda equivalence under absorbing G | **cond**: finite + full support + target closure/Gouda transition fairness + no avoid-O reachable closed end component; `FR_WF ⇒ FR_SF` strictly (W11 shows converse fails); `T⇏FR` infinite (W2) |
 | FR_SF → L3 | ✗ if μ not a.s. fair (W9) | — | **cond**: require μ a.s. fair |
-| FR_WF → FR_SF | ✓ | — | ✓ (`SF ⊆ WF`); converse ✗ even finite (W11, T5) |
+| FR_WF → FR_SF | ✓ | — | ✓ (`SF ⊆ WF`); `FR_SF ⇏ FR_WF` even finite (W11, T5) |
 | FR → organization | ✗ without closure | ✗ | **cond**: closed target + weak stabilization (Gouda Thm 8) or fair repair closure; all-VAC lasso/T3/T5/T8/W8 |
 | L5 → L2 | ✓ by definition | M→R needs C∩Reach | **disagreement**: Team 1 includes reachability; Team 2 M allows unreachable static C |
 | L2 → L5 | ✗ | — | **cond**: D-closure + affectedness; W3; no_decay static persistence excluded |
@@ -320,7 +368,8 @@ al.; Linial; Earman; Fraser; SEP). No code; no novelty claim.
 
 **Team 1** (`B_scheduling_team1.md`, `b_scheduling/REPORT.md`): exact
 `Fraction` calibration on path6/cycle6 (supplied graphs; declared read/write
-independence). Stage-1 counts reproduced: path6 L5 80/10=1/8, L6 160/35=7/32;
+independence). Stage-1 counts reproduced: path6 L5 10/80=1/8; L6 35/160=7/32
+(125 fail; all 160 terminal without disruption; 5 all-scaffold dead ends);
 cycle6 L5 256/26=13/128, L6 624/212=11/32. All disruption-free L6 words
 terminal; goal monotone. Trace classes: path6 L5 32 (16×1, 16×4; 4 goal), L6
 32 (all×5; 7 goal), class↔endpoint bijection; cycle6 L5 80 (goal 9), L6 184
@@ -526,8 +575,9 @@ Holloway–Marks 2018 and finite-state recurrence were primary-read and remain.
 
 **Team 1** (`F_statistical_team1.md`, `f_statistical/results.json`): exact
 integer/rational/symbolic study, no Monte Carlo.
-- Deterministic generational: reproduces path6 calibration (L5 80/10=1/8;
-  L6 160/35=7/32; all 160 terminal; 5 all-scaffold; histogram
+- Deterministic generational: reproduces path6 calibration (L5 10/80=1/8;
+  L6 35/160=7/32 goal-reaching, 125 failing; all 160 terminal without
+  disruption; 5 all-scaffold; histogram
   `(6,0):5,(5,1):25,(4,2):50,(3,3):50,(2,4):25,(1,5):5`). Termination bound:
   every disruption-free run on n sites ≤n events; n=6 L=6 terminal stats equal
   eventual probabilities. Min goal: path/cycle/grid/complete 5; star
@@ -580,11 +630,30 @@ relations `E⊆∏S_i`, `J_r` closures, `L_r=|J_r(E)|−|E|`, Boolean box-cover
   witness), operational unrestricted 6, operational lossless 9, replicated
   14; operational minimum fiber loss `L_1=1` at q=5 (L-shape); support
   intersection at (2,2) `{5,6}` realized 6.
-- **G3:** uniform-on-relation `TC=log2(|box|/|E|)=log2(1+L_1/|E|)`, so
-  `L_1=0 ⇔ conditional TC=0`; magnitudes separate: parity `E_k` `L_1=2^{k−1}`
-  and depth k but TC=1 bit for all k≥2 (verified k=2..6); diagonal m
-  `L_1=m²−m`, TC=log2 m; L-shape `L_1=1`, `2^TC=4/3`; zero support loss does
-  not imply product weights (2×2 `[[2/5,1/10],[1/10,2/5]]`).
+- **G3 (corrected):** for nonempty finite support `E` uniform on `E`, with
+  coordinate marginals `p_i` and `U_i=Uniform(π_i(E))`,
+  `TC(E)=Σ_i H(p_i)−log2|E| = log2(|box(E)|/|E|) − Σ_i D_KL(p_i||U_i)
+  ≤ log2(1+L_1(E)/|E|)`. Equality holds iff every coordinate marginal is
+  uniform on its projection; `TC(E)=0` iff `E=box(E)` iff `L_1(E)=0` (for
+  nonempty `E`). The earlier general equality of `TC` with the log
+  support-box ratio, and its L-shape exponential-box instance, are **false
+  and refuted**: L-shape
+  `E={(0,0),(0,1),(1,0)}` has `L_1=1` and
+  `TC=log2 3−4/3=0.251629167388...` bits, strictly below
+  `log2(4/3)=2−log2 3=0.415037499279...` bits; the gap is
+  `10/3−2log2 3=0.163408331891...` bits >0 (`3^6=729<1024=2^10`). Magnitudes
+  still separate: parity `E_k` has `L_1=2^{k−1}` and depth k but `TC=1` bit
+  for all k≥2 (verified k=2..6); diagonal m has `L_1=m²−m` and `TC=log2 m`;
+  zero support loss does not imply product independence (full 2×2 box weights
+  `[[2/5,1/10],[1/10,2/5]]` have `L_1=0` but `TC=13/5−log2 5≈0.278071905113`
+  >0). Exhaustive uniform-TC checks on 15 (2×2), 255 (2×2×2), 4095 (3×2×2)
+  nonempty relations have 0 identity/equality/zero-mismatches; equality counts
+  are 11/15, 55/255, 173/4095. Re-verified in the correction sync: G
+  `verifier.py` reports PASS (26 tamper probes, 26 caught, missed=[]); G
+  pytest `14 passed`; `run_all.py` reproduced results SHA-256
+  `b0b2ec5b9e6ff1be77b5fe3a8b6aa3a9d31f7d44378be1737c6bce98999be04e` and SVG
+  SHA-256 `8b79e354d9f49d277be33e4b1676c8fca93250b7ed8cd0ead8c5446e9582643a`
+  deterministically, identical to the committed files.
 - **G4:** `L_1=0` iff nonempty relation single box (Boolean rank 1); on 2³,
   `(L_1,L_2,depth)=(4,0,2)` occurs with Boolean rank 2 and 3; Boolean rank 2
   occurs with `L_1=1..6`; Round-32 component-0 support faces
@@ -686,8 +755,10 @@ unbounded witness, and C-L7_M as the nested-repair reading of U.
    zero; scaffold-only reduction; no sharp finite-n threshold; nucleation
    finite recurrence; slow convergence; law dependence.
 9. **Representation:** r≥2 coarse-graining failure; static premium 0; support
-   loss vs TC; matroid exchange failure; James–Crutchfield; U2,3/U1,3;
-   GHZ/W; bisimulation; sheaf.
+   loss vs TC corrected decomposition/upper bound and L-shape counterexample
+   (`TC=0.251629...` vs `log2(4/3)=0.415037...`, old equality refuted);
+   matroid exchange failure; James–Crutchfield; U2,3/U1,3; GHZ/W;
+   bisimulation; sheaf.
 10. **Historical observer:** no a.s.-terminating zero-error noisy-probe policy;
     tail singularity is not finite-time attainment.
 
@@ -915,9 +986,14 @@ origin of organization.
 
 ## 8. Verification scaffolding, preservation, and residual risks
 
-- **Preservation:** no lane file, orientation, program brief, Stage-1 file or
-  frozen prior tree was edited; no commit; no files staged. The only writes
-  are the seven additive files in `notes/spontaneous_organization/`.
+- **Preservation:** this correction sync edited only the eight permitted
+  notes files: `SYNTHESIS_ROUND1.md`, `ADVERSARIAL_REVIEW_ROUND1.md`,
+  `STATUS.md`, `claims.tsv`, `evidence_record.md`, `discoveries.md`,
+  `dispositions.md`, `VERIFICATION_ROUND1.md`. No lane code/data/notes,
+  hierarchy note, program brief, orientation, Stage-1 file, `next_cycle`
+  file, `theorem_map.tsv`, or frozen prior tree was edited; no commit; no
+  files staged. The original synthesis wrote seven files (including
+  `theorem_map.tsv`); `theorem_map.tsv` is unchanged in this sync.
 - **Verification status:** `VERIFICATION_ROUND1.md` is an unblinded execution
   check. It reports lane tests/checkers green, Lean
   `SpontaneousOrganization.lean` rc 0 with only standard axioms, and clean
@@ -925,18 +1001,24 @@ origin of organization.
   verification. Current filesystem re-check confirms A/F/G missing protocol
   artifacts and E missing prereg. These are scaffolding results, not gate
   totals or conceptual acceptance; no counts are invented here.
-  `ADVERSARIAL_REVIEW_ROUND1.md` (concurrent, read-only; not edited by this
-  synthesis) supplies the B2 trace-definition blocker, the central-necessity
-  gap and the other cautions incorporated above; it did not rerun tests or
-  recompute numbers. Its "F program note absent" observation is stale: the
-  note exists now and was read.
+  In the correction sync, only Lane G was re-verified: `verifier.py` PASS
+  (26 tamper probes, 26 caught, missed=[]), G pytest `14 passed` in 4.57s,
+  and `run_all.py` deterministic results/SVG hashes identical to committed
+  files (both runs, see §3 G3 and `VERIFICATION_ROUND1.md`). The prior
+  verification's 85 pytest total and Lean rc 0 are retained as prior results
+  and were not rerun in this sync; no new combined total is claimed.
+  `ADVERSARIAL_REVIEW_ROUND1.md` is the prior concurrent review (retained
+  with a sync addendum); its B2 trace-definition blocker, central-necessity
+  gap and other cautions are incorporated above. Its "F program note absent"
+  observation is stale: the note exists now and was read.
 - **Other concurrent records:** `hierarchy/SYNTHESIS_AND_COUNTEREXAMPLES.md`
-  (17:57; 833 lines; read sections 1, 2, 6) independently aligns team1/team2
-  and proposes provisional canonical readings C-L1..C-L7_+ consistent with
-  this synthesis; `next_cycle/scheduling_theorem_plan.md` (647 lines) and
-  `next_cycle/self_maintenance_plan.md` (626 lines) were created 17:57–18:00
-  and skimmed only at headings. These are other workers' files, not edited
-  here; parent should reconcile them before acceptance.
+  (833 lines; read in full in this correction sync) independently aligns
+  team1/team2 and proposes provisional canonical readings C-L1..C-L7_+
+  consistent with this synthesis; `next_cycle/scheduling_theorem_plan.md`
+  (647 lines) and `next_cycle/self_maintenance_plan.md` (626 lines) were read
+  in full in this sync (the prior round had only skimmed them at headings).
+  These are other workers' files, not edited here; parent should reconcile
+  them before acceptance.
 - **Lean scope:** finite `LocalEvent`/`LocalWorld` core proves first-writer/
   accumulation/repair lower bounds, trace soundness and `no_total_hierarchy`
   for five finite proxies; levels 3/7, fairness classes, C Team 2 guard
@@ -1134,10 +1216,15 @@ origin of organization.
 ## Appendix B — preservation statement
 
 All evaluation was read-only with respect to lane files and frozen trees. The
-seven files written by this synthesis are:
-`notes/spontaneous_organization/SYNTHESIS_ROUND1.md`,
-`STATUS.md`, `dispositions.md`, `claims.tsv`, `evidence_record.md`,
-`discoveries.md`, `theorem_map.tsv`. No commit was made; `git diff --cached
---name-only` is empty. Any prior working-tree changes under
-`experiments/autonomous_organization/` and `notes/autonomous_organization/`
-pre-existed this synthesis and were not touched.
+original synthesis wrote seven files: `SYNTHESIS_ROUND1.md`, `STATUS.md`,
+`dispositions.md`, `claims.tsv`, `evidence_record.md`, `discoveries.md`, and
+`theorem_map.tsv`. The correction sync edited only the eight permitted notes
+files (`SYNTHESIS_ROUND1.md`, `ADVERSARIAL_REVIEW_ROUND1.md`, `STATUS.md`,
+`claims.tsv`, `evidence_record.md`, `discoveries.md`, `dispositions.md`,
+`VERIFICATION_ROUND1.md`); `theorem_map.tsv` was not edited and no lane
+code/data, hierarchy note, program brief, orientation, Stage-1 or `next_cycle`
+file was touched. No commit was made; `git diff --cached --name-only` is
+empty. Pre-existing working-tree changes under
+`experiments/spontaneous_organization/` (Lane G and hierarchy/program notes by
+other workers) and `experiments/autonomous_organization/` /
+`notes/autonomous_organization/` pre-existed this sync and were not touched.

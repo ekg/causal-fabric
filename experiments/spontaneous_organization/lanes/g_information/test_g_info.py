@@ -8,7 +8,13 @@ from pathlib import Path
 
 from . import g_core as g
 from . import verifier as v
-from .run_all import exhaustive_checks, round32_round34_audit, static_trivialization
+from .run_all import (
+    exhaustive_checks,
+    round32_round34_audit,
+    stage1_schedule_evidence,
+    static_trivialization,
+    uniform_tc_checks,
+)
 
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "data" / "results.json"
@@ -28,13 +34,53 @@ def test_diagonal_and_parity_formulas():
         E, d = g.diagonal_relation(m)
         assert g.projection_loss(E, d, 1) == m * m - m
         assert g.box_cover_number(E, d) == m
+        assert g.uniform_total_correlation_exact(E, d) == g.log2_int_exact(m)
+        assert g.log2_support_box_ratio_exact(E, d) == g.log2_int_exact(m)
+        assert g.marginals_uniform_on_projections(E, d) is True
     for k in range(2, 6):
         E, d = g.parity_even_relation(k)
         prof = g.loss_profile(E, d)
         assert all(prof[r] == 2 ** (k - 1) for r in range(1, k))
         assert prof[k] == 0
         assert g.box_cover_number(E, d) == 2 ** (k - 1)
-        assert Fraction(len(g.box_closure(E, d)), len(E)) == 2
+        assert g.uniform_total_correlation_exact(E, d) == g.log2_int_exact(2)
+        assert g.log2_support_box_ratio_exact(E, d) == g.log2_int_exact(2)
+        assert g.marginals_uniform_on_projections(E, d) is True
+
+
+def test_l_shape_uniform_tc_counterexample():
+    E, d = g.l_shape_relation()
+    tc = g.uniform_total_correlation_exact(E, d)
+    logbox = g.log2_support_box_ratio_exact(E, d)
+    kl = g.marginal_uniformity_kl_sum_exact(E, d)
+    diff = g.add_log2_exact(tc, logbox, -1)
+    assert tc == {3: Fraction(1), 2: Fraction(-4, 3)}  # log2(3) - 4/3
+    assert logbox == {2: Fraction(2), 3: Fraction(-1)}  # log2(4/3) = 2 - log2(3)
+    assert kl == {2: Fraction(10, 3), 3: Fraction(-2)}
+    assert diff == {3: Fraction(2), 2: Fraction(-10, 3)}  # 2log2(3) - 10/3 < 0
+    assert 3 ** 6 == 729 < 1024 == 2 ** 10  # certifies diff < 0
+    assert g.add_log2_exact(g.add_log2_exact(tc, logbox, -1), kl) == {}
+    assert g.marginals_uniform_on_projections(E, d) is False
+    rec = g.uniform_tc_record(E, d)
+    assert rec["identity_holds"] is True
+    assert rec["uniform_TC_equals_log2_box_over_E"] is False
+    assert rec["uniform_TC_decimal_12dp"] == "0.251629167388"
+    assert rec["log2_box_over_E_decimal_12dp"] == "0.415037499279"
+    assert rec["marginal_KL_sum_decimal_12dp"] == "0.163408331891"
+
+
+def test_uniform_tc_exhaustive_identities():
+    ut = uniform_tc_checks()
+    for name, row in ut.items():
+        assert row["exact_identity_failures"] == 0, name
+        assert row["equality_iff_marginals_uniform_failures"] == 0, name
+        assert row["tc_zero_iff_box_failures"] == 0, name
+        assert row["tc_equals_logbox_count"] == row["marginals_uniform_count"], name
+    assert ut["2x2"]["nonempty_relations"] == 15
+    assert ut["2x2x2"]["nonempty_relations"] == 255
+    assert ut["3x2x2"]["nonempty_relations"] == 4095
+    assert ut["2x2"]["tc_zero_count"] == 9
+    assert ut["3x2x2"]["marginals_uniform_count"] == 173
 
 
 def test_exhaustive_monotonicity_and_r_ge_2_counterexamples():
@@ -116,6 +162,29 @@ def test_product_support_correlated_weights():
     p = g.product_support_correlated_weights()
     assert p["support_is_full_box"] is True
     assert p["is_product"] is False
+    assert p["exact_tc_positive"] is True
+    assert p["total_correlation_exact"]["log2_prime_coefficients"] == {"2": "13/5", "5": "-1"}
+    assert p["total_correlation_decimal_12dp"] == "0.278071905113"
+
+
+def test_stage1_schedule_evidence():
+    ev = stage1_schedule_evidence()
+    c = ev["extracted_counts"]
+    assert c["length5_enabled_disruption_free_total"] == 80
+    assert c["length5_goal_reaching"] == 10
+    assert c["length6_enabled_disruption_free_total"] == 160
+    assert c["length6_terminal_without_disruption"] == 160
+    assert c["length6_goal_reaching"] == 35
+    assert c["length6_goal_failing"] == 125
+    assert c["length6_all_scaffold_dead_end_subset"] == 5
+    assert ev["cross_section_consistency"] is True
+    assert ev["expected_counts_match"] is True
+    assert ev["raw_sha256_matches_stage1_results_data_files"] is True
+    r = json.loads(RESULTS.read_text())
+    assert r["stage1_scheduling_evidence"]["extracted_counts"] == c
+    text = r["spontaneous_organization_implications"]["levels_1_2_3_blindness"]
+    assert "0/160" not in text
+    assert "35/160" in text and "125" in text and "10/80" in text
 
 
 def test_results_and_verifier():
@@ -134,6 +203,7 @@ def test_svg_accessible():
     assert "<title" in text and "<desc" in text
     assert 'role="img"' in text
     assert "Round-32" in text
+    assert "0.251629" in text and "0.415037" in text
 
 
 if __name__ == "__main__":

@@ -3,16 +3,28 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
+from decimal import Decimal, ROUND_HALF_EVEN, localcontext
 from fractions import Fraction
+from functools import lru_cache
 from itertools import combinations, product
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
 RESULTS = HERE / "data" / "results.json"
 ROUND34_CERT = (
-    HERE.parents[3] / "experiments" / "round26_round32" / "round33" / "round34"
+    ROOT / "experiments" / "round26_round32" / "round33" / "round34"
     / "data" / "synthesis_certificate.json"
+)
+STAGE1_RESULTS = (
+    ROOT / "experiments" / "autonomous_organization" / "dialectic"
+    / "stage1" / "data" / "results.json"
+)
+STAGE1_RAW = (
+    ROOT / "experiments" / "autonomous_organization" / "dialectic"
+    / "stage1" / "data" / "raw.json"
 )
 
 
@@ -81,6 +93,170 @@ def closure2(E, doms):
         if all((t[i], t[j]) in s for i, j, s in allowed):
             out.append(t)
     return frozenset(out)
+
+
+# --- independent exact log2-linear entropy helpers --------------------------
+
+def _factor(n):
+    out = {}
+    x = n
+    d = 2
+    while d * d <= x:
+        while x % d == 0:
+            out[d] = out.get(d, 0) + 1
+            x //= d
+        d = 3 if d == 2 else d + 2
+    if x > 1:
+        out[x] = out.get(x, 0) + 1
+    return out
+
+
+def _log2_int(n):
+    return {p: Fraction(e) for p, e in _factor(n).items()}
+
+
+def _expr_add(a, b, sign=1):
+    s = Fraction(sign)
+    out = dict(a)
+    for p, c in b.items():
+        v = out.get(p, Fraction(0)) + s * Fraction(c)
+        if v:
+            out[p] = v
+        elif p in out:
+            del out[p]
+    return out
+
+
+def _expr_scale(a, c):
+    c = Fraction(c)
+    return {p: Fraction(v) * c for p, v in a.items() if Fraction(v) * c != 0}
+
+
+def _log2_rational(q):
+    q = Fraction(q)
+    return _expr_add(_log2_int(q.numerator), _log2_int(q.denominator), -1)
+
+
+def _entropy_counts_expr(counts):
+    counts = [int(c) for c in counts if c > 0]
+    total = sum(counts)
+    out = _log2_int(total)
+    for c in counts:
+        out = _expr_add(out, _expr_scale(_log2_int(c), Fraction(c, total)), -1)
+    return out
+
+
+def _counts_of(E, i):
+    d = {}
+    for t in E:
+        d[t[i]] = d.get(t[i], 0) + 1
+    return [d[v] for v in sorted(d)]
+
+
+def _tc_uniform_expr(E, k):
+    out = {}
+    for i in range(k):
+        out = _expr_add(out, _entropy_counts_expr(_counts_of(E, i)))
+    return _expr_add(out, _log2_int(len(E)), -1)
+
+
+def _logbox_expr(E, k):
+    bs = 1
+    for i in range(k):
+        bs *= len({t[i] for t in E})
+    return _expr_add(_log2_int(bs), _log2_int(len(E)), -1)
+
+
+def _kl_sum_expr(E, k):
+    out = {}
+    for i in range(k):
+        counts = _counts_of(E, i)
+        h = _entropy_counts_expr(counts)
+        out = _expr_add(out, _expr_add(_log2_int(len(counts)), h, -1))
+    return out
+
+
+def _weighted_entropy_expr(weights):
+    out = {}
+    for p in weights:
+        p = Fraction(p)
+        if p > 0:
+            out = _expr_add(out, _expr_scale(_log2_rational(Fraction(1, 1) / p), p))
+    return out
+
+
+def _weighted_tc_expr(joint, k):
+    joint = {t: Fraction(p) for t, p in joint.items()}
+    out = {}
+    for i in range(k):
+        marg = {}
+        for t, p in joint.items():
+            marg[t[i]] = marg.get(t[i], Fraction(0)) + p
+        out = _expr_add(out, _weighted_entropy_expr(marg.values()))
+    return _expr_add(out, _weighted_entropy_expr(joint.values()), -1)
+
+
+def _coeffs(field):
+    return {int(p): Fraction(c) for p, c in field["log2_prime_coefficients"].items()}
+
+
+def _expr_strdict(expr):
+    return {str(p): str(Fraction(c)) for p, c in sorted(expr.items()) if Fraction(c) != 0}
+
+
+def _decimal_expr(expr, digits=12):
+    with localcontext() as ctx:
+        ctx.prec = max(50, digits + 35)
+        ln2 = Decimal(2).ln()
+        total = Decimal(0)
+        for p, c in expr.items():
+            c = Fraction(c)
+            total += (Decimal(c.numerator) / Decimal(c.denominator)) * (Decimal(p).ln() / ln2)
+        quant = Decimal(1).scaleb(-digits)
+        return format(total.quantize(quant, rounding=ROUND_HALF_EVEN), "f")
+
+
+@lru_cache(maxsize=None)
+def _uniform_tc_census():
+    out = {}
+    for name, doms in [
+        ("2x2", ((0, 1), (0, 1))),
+        ("2x2x2", ((0, 1), (0, 1), (0, 1))),
+        ("3x2x2", ((0, 1, 2), (0, 1), (0, 1))),
+    ]:
+        tuples = list(product(*doms))
+        n = id_fail = eq_bad = zero_bad = mu_cnt = equal_cnt = zero_cnt = 0
+        for mask in range(1 << len(tuples)):
+            E = frozenset(tuples[i] for i in range(len(tuples)) if (mask >> i) & 1)
+            if not E:
+                continue
+            n += 1
+            tc = _tc_uniform_expr(E, len(doms))
+            lb = _logbox_expr(E, len(doms))
+            kl = _kl_sum_expr(E, len(doms))
+            if _expr_add(_expr_add(tc, lb, -1), kl) != {}:
+                id_fail += 1
+            marg_u = all(len(set(_counts_of(E, i))) == 1 for i in range(len(doms)))
+            if (tc == lb) != marg_u:
+                eq_bad += 1
+            bs = 1
+            for i in range(len(doms)):
+                bs *= len({t[i] for t in E})
+            if (tc == {}) != (bs == len(E)):
+                zero_bad += 1
+            mu_cnt += int(marg_u)
+            equal_cnt += int(tc == lb)
+            zero_cnt += int(tc == {})
+        out[name] = {
+            "nonempty_relations": n,
+            "exact_identity_failures": id_fail,
+            "equality_iff_marginals_uniform_failures": eq_bad,
+            "tc_zero_iff_box_failures": zero_bad,
+            "marginals_uniform_count": mu_cnt,
+            "tc_equals_logbox_count": equal_cnt,
+            "tc_zero_count": zero_cnt,
+        }
+    return out
 
 
 # --- validation -------------------------------------------------------------
@@ -166,18 +342,115 @@ def validate(r, cert34):
     req(c_v == 0, "independent conditioning monotonicity failed")
 
     cat = r["catalog"]
-    req(cat["l_shape"]["loss_L1"] == 1 and cat["l_shape"]["boolean_rank"] == 2, "L-shape")
+    lsh = cat["l_shape"]
+    req(lsh["loss_L1"] == 1 and lsh["boolean_rank"] == 2, "L-shape")
+    E_l = frozenset({(0, 0), (0, 1), (1, 0)})
+    tc_l = _tc_uniform_expr(E_l, 2)
+    lb_l = _logbox_expr(E_l, 2)
+    kl_l = _kl_sum_expr(E_l, 2)
+    diff_l = _expr_add(tc_l, lb_l, -1)
+    req(tc_l == {3: Fraction(1), 2: Fraction(-4, 3)}, "independent L-shape TC expression")
+    req(lb_l == {2: Fraction(2), 3: Fraction(-1)}, "independent L-shape log-box expression")
+    req(kl_l == {2: Fraction(10, 3), 3: Fraction(-2)}, "independent L-shape KL expression")
+    req(diff_l == {3: Fraction(2), 2: Fraction(-10, 3)}, "independent L-shape difference")
+    req(_coeffs(lsh["uniform_TC_exact"]) == tc_l, "L-shape TC formula (must be log2(3)-4/3)")
+    req(_coeffs(lsh["log2_box_over_E_exact"]) == lb_l, "L-shape log-box formula")
+    req(_coeffs(lsh["marginal_KL_sum_exact"]) == kl_l, "L-shape KL sum formula")
+    req(_coeffs(lsh["identity_residual_exact"]) == {}, "L-shape exact identity residual zero")
+    req(_coeffs(lsh["uniform_TC_minus_log2_box_over_E_exact"]) == diff_l, "L-shape difference formula")
+    req(lsh["identity_holds"] is True, "L-shape identity_holds")
+    req(lsh["marginals_uniform_on_projections"] is False, "L-shape marginals not uniform")
+    req(lsh["uniform_TC_equals_log2_box_over_E"] is False, "L-shape TC != log box ratio")
+    req(lsh["uniform_TC_strictly_below_log2_box_over_E"] is True, "L-shape TC below box ratio")
+    req(lsh["support_box_over_E_ratio"] == str(Fraction(4, 3)), "L-shape box ratio")
+    req(lsh["uniform_TC_decimal_12dp"] == _decimal_expr(tc_l), "L-shape TC decimal recomputation")
+    req(lsh["log2_box_over_E_decimal_12dp"] == _decimal_expr(lb_l), "L-shape logbox decimal recomputation")
+    req(lsh["uniform_TC_decimal_12dp"].startswith("0.251629"), "L-shape TC 0.251629...")
+    req(lsh["log2_box_over_E_decimal_12dp"].startswith("0.415037"), "L-shape logbox 0.415037...")
+    w = lsh["strict_inequality_integer_witness"]
+    req(w["lhs"] == 3 ** 6 == 729 and w["rhs"] == 2 ** 10 == 1024 and w["lhs"] < w["rhs"],
+        "L-shape integer inequality witness")
+    req("exp2_uniform_TC" not in lsh, "obsolete exp2_uniform_TC field must be absent")
+
     for row in cat["diagonal"]:
         m = row["m"]
         req(row["loss_L1"] == m * m - m and row["boolean_rank"] == m, f"diagonal m={m}")
+        E_d = frozenset((i, i) for i in range(m))
+        req(_coeffs(row["uniform_TC_exact"]) == _log2_int(m), f"diagonal m={m} exact TC=log2 m")
+        req(_coeffs(row["log2_box_over_E_exact"]) == _log2_int(m), f"diagonal m={m} logbox=log2 m")
+        req(_coeffs(row["identity_residual_exact"]) == {}, f"diagonal m={m} identity")
+        req(row["support_box_over_E_ratio"] == str(Fraction(m)), f"diagonal m={m} box ratio")
+        req(row["marginals_uniform_on_projections"] is True, f"diagonal m={m} marg uniform")
+        req(row["uniform_TC_equals_log2_box_over_E"] is True, f"diagonal m={m} equality")
+        req(row["uniform_TC_matches_log2_m"] is True, f"diagonal m={m} matches log2 m")
+        req(row["uniform_TC_decimal_12dp"] == _decimal_expr(_log2_int(m)), f"diagonal m={m} decimal")
     for row in cat["parity_even"]:
         k = row["k"]
         for rr in range(1, k):
             req(row["loss_profile"][str(rr)] == 2 ** (k - 1), f"parity k={k} r={rr}")
         req(row["loss_profile"][str(k)] == 0, f"parity k={k} r=k")
-        req(row["exp2_uniform_TC"] == "2", f"parity k={k} TC")
+        E_p = frozenset(t for t in product((0, 1), repeat=k) if sum(t) % 2 == 0)
+        exp_tc = _tc_uniform_expr(E_p, k)
+        req(exp_tc == {2: Fraction(1)}, f"independent parity k={k} TC=1bit")
+        req(_coeffs(row["uniform_TC_exact"]) == exp_tc, f"parity k={k} exact TC=1 bit")
+        req(_coeffs(row["identity_residual_exact"]) == {}, f"parity k={k} identity")
+        req(row["support_box_over_E_ratio"] == "2", f"parity k={k} box ratio 2")
+        req(row["marginals_uniform_on_projections"] is True, f"parity k={k} marg uniform")
+        req(row["uniform_TC_equals_log2_box_over_E"] is True, f"parity k={k} equality")
+        req(row["uniform_TC_matches_one_bit"] is True, f"parity k={k} matches one bit")
+        req(row["uniform_TC_decimal_12dp"] == "1.000000000000", f"parity k={k} TC decimal")
     prod = cat["product_support_non_product_weights"]
     req(prod["support_is_full_box"] is True and prod["is_product"] is False, "product-support example")
+    pmat = [[Fraction(2, 5), Fraction(1, 10)], [Fraction(1, 10), Fraction(2, 5)]]
+    joint = {(i, j): pmat[i][j] for i in range(2) for j in range(2)}
+    exp_prod_tc = _weighted_tc_expr(joint, 2)
+    req(exp_prod_tc == {2: Fraction(13, 5), 5: Fraction(-1)}, "independent product example TC expression")
+    req(_coeffs(prod["total_correlation_exact"]) == exp_prod_tc, "product example exact TC")
+    req(prod["exact_tc_positive"] is True, "product example TC positive")
+    req(prod["total_correlation_decimal_12dp"] == _decimal_expr(exp_prod_tc), "product example decimal")
+
+    req(r["uniform_tc_exhaustive"] == _uniform_tc_census(), "uniform TC exhaustive census mismatch")
+
+    se = r["stage1_scheduling_evidence"]
+    s1 = json.loads(STAGE1_RESULTS.read_text())
+    raw = json.loads(STAGE1_RAW.read_text())
+    sec = s1["summary"]["cross_family"]["scheduling_dependence"]
+    sec2 = s1["summary"]["generational_organization"]["scheduling_dependence"]
+    sec3 = raw["cross_family"]["scheduling_dependence"]
+    def actual(d):
+        return {
+            "length5_enabled_disruption_free_total": d["path6_enabled_disruption_free_length5_total"],
+            "length5_goal_reaching": d["path6_goal_words_count"],
+            "length5_goal_words_list_length": len(d["path6_goal_words_all"]),
+            "length6_enabled_disruption_free_total": d["path6_enabled_disruption_free_length6_total"],
+            "length6_terminal_without_disruption": d["path6_length6_terminal_without_disruption_count"],
+            "length6_goal_reaching": d["path6_length6_goal_words_count"],
+            "length6_goal_words_list_length": len(d["path6_length6_goal_words_all"]),
+            "length6_goal_failing": d["path6_length6_goal_failing_count"],
+            "length6_all_scaffold_dead_end_subset": d["path6_length6_all_scaffold_dead_end_count"],
+            "length6_distinct_endpoints": d["path6_length6_distinct_endpoint_count"],
+            "length6_distinct_goal_endpoints": d["path6_length6_distinct_goal_endpoint_count"],
+            "length6_all_terminal_without_disruption": d["path6_length6_all_terminal_without_disruption"],
+        }
+    ac = actual(sec)
+    req(ac == actual(sec2) == actual(sec3), "Stage-1 schedule sections consistent")
+    req(se["extracted_counts"] == ac, "Stage-1 schedule extracted counts")
+    req(ac["length5_enabled_disruption_free_total"] == 80 and ac["length5_goal_reaching"] == 10,
+        "Stage-1 length5 10/80")
+    req(ac["length6_enabled_disruption_free_total"] == 160 and ac["length6_terminal_without_disruption"] == 160,
+        "Stage-1 length6 160 terminal")
+    req(ac["length6_goal_reaching"] == 35 and ac["length6_goal_failing"] == 125,
+        "Stage-1 length6 35/160 goal, 125 fail")
+    req(se["source_results_sha256"] == hashlib.sha256(STAGE1_RESULTS.read_bytes()).hexdigest(),
+        "Stage-1 results sha256")
+    req(se["source_raw_sha256"] == hashlib.sha256(STAGE1_RAW.read_bytes()).hexdigest(),
+        "Stage-1 raw sha256")
+    req(se["raw_sha256_matches_stage1_results_data_files"] is True, "Stage-1 raw hash linkage")
+    req(se["cross_section_consistency"] is True, "Stage-1 cross-section consistency")
+    req(se["expected_counts_match"] is True, "Stage-1 expected counts flag")
+    blind = r["spontaneous_organization_implications"]["levels_1_2_3_blindness"]
+    req("0/160" not in blind, "obsolete 0/160 claim absent")
+    req("35/160" in blind and "125" in blind and "10/80" in blind, "corrected schedule claim text")
 
     st = r["static_premium_trivialization"]
     req(len(st["rows"]) == 12, "static rows")
@@ -268,6 +541,26 @@ def tamper_mutations(r):
     add("product", lambda x: x["catalog"]["product_support_non_product_weights"].__setitem__("is_product", True))
     add("three_by_two_L2", lambda x: x["exhaustive"]["three_by_two"].__setitem__("quotient_3_to_2_L2_violations", 0))
     add("r_ge_2_counterexample", lambda x: x["exhaustive"]["r_ge_2_counterexamples"]["quotient_L2_increase"]["profile_after"].__setitem__("2", 0))
+    add("lshape_tc_formula_as_logbox", lambda x: x["catalog"]["l_shape"]["uniform_TC_exact"].__setitem__(
+        "log2_prime_coefficients", {"2": "2", "3": "-1"}))
+    add("lshape_tc_equals_logbox_flag", lambda x: x["catalog"]["l_shape"].__setitem__(
+        "uniform_TC_equals_log2_box_over_E", True))
+    add("lshape_tc_decimal_logbox", lambda x: x["catalog"]["l_shape"].__setitem__(
+        "uniform_TC_decimal_12dp", "0.415037499279"))
+    add("parity_tc_tamper", lambda x: x["catalog"]["parity_even"][1]["uniform_TC_exact"].__setitem__(
+        "log2_prime_coefficients", {"2": "2"}))
+    add("diag_tc_tamper", lambda x: x["catalog"]["diagonal"][3]["uniform_TC_exact"].__setitem__(
+        "log2_prime_coefficients", {"2": "12"}))
+    add("product_tc_tamper", lambda x: x["catalog"]["product_support_non_product_weights"].__setitem__(
+        "exact_tc_positive", False))
+    add("uniform_tc_census_tamper", lambda x: x["uniform_tc_exhaustive"]["2x2"].__setitem__(
+        "exact_identity_failures", 1))
+    add("schedule_goal_tamper", lambda x: x["stage1_scheduling_evidence"]["extracted_counts"].__setitem__(
+        "length6_goal_reaching", 0))
+    add("schedule_blind_text_tamper", lambda x: x["spontaneous_organization_implications"].__setitem__(
+        "levels_1_2_3_blindness", "10/80 five-event vs 35/160 six-event goal-reaching schedules"))
+    add("schedule_length5_tamper", lambda x: x["stage1_scheduling_evidence"]["extracted_counts"].__setitem__(
+        "length5_goal_reaching", 0))
     return muts
 
 

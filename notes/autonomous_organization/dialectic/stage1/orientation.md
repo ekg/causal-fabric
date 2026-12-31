@@ -44,8 +44,12 @@ and audit history are preserved; this record governs the present rework.
 ## Ninth-auditor remediation orientation (current session `d72eb1e1`)
 
 This section was written by session `d72eb1e1-d227-4723-a702-aa110fc48db5`
-(research-worker, started 2026-12-31T20:17:59Z) before any substantive
-remediation edit. Mandatory reads were completed in full at
+(research-worker, started 2026-12-31T20:17:59Z) at 2026-12-31T20:33:05Z, after
+its mandatory reads and after the initial strict-checker revert at
+2026-12-31T20:21:30Z and quick verifier/pytest runs, but before manifest/notes
+finalization and full checker gates. It is a remediation orientation addendum,
+not a pre-work orientation record for the historical Stage 1. Mandatory reads
+were completed in full at
 2026-12-31T20:18:03Z, before reading any prior stage note, auditor note, or
 checklist: `AGENTS.md` (also delivered in system project context),
 `DIRECTION.md`, `AUTONOMOUS_ORGANIZATION_AGENDA.md`, and

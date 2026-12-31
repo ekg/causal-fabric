@@ -195,3 +195,59 @@ auditor-rejection rework are recorded under `notes/necessary_fabric/stage1/audit
 - **Open:** asymptotic/general necessary organization, stochastic/alternative
   local models, observer-adaptive policy necessity, shared-fabric universal
   response laws, physical/quantum/gravity lifts requiring extra axioms.
+
+---
+
+# Stage 2 Addendum — Policy Classes, Parametric Scaling, and Interface Access
+
+Stage-2 artifacts live in `experiments/necessary_fabric/stage1/stage2/` and
+`notes/necessary_fabric/stage1/stage2/` and preserve Stage-1 frozen files.
+Every carried-forward tension/open question is disposed in
+`notes/necessary_fabric/stage1/stage2/dispositions.md`.
+
+## Policy-class refinement
+
+Exact finite product-state BFS gives the policy table:
+- common-repair control (`scramble1`/`clear1`): common word, state-feedback, full
+  observation, site0 observation, coarse observation, hidden-label all possible;
+- noncollapsing damage pair (`(0,0),(1,1)`; `D(0,0)=(0,1)`, `D(1,1)=(1,1)`):
+  no common word; state-feedback/full/site0 policies possible; coarse
+  observation impossible; hidden-label possible;
+- collapsing pair (`erase0: (0,0),(1,0)->(0,0)`): all deterministic policies
+  based only on damaged state/observation impossible; hidden-label policy
+  possible (`[]` vs `["set0"]`).
+
+Lean `NecessaryFabricStage2.lean` proves
+`state_feedback_policy_retains_distinction` and
+`observer_policy_retains_distinction` (no axioms): deterministic policies
+depending only on damaged state or a declared observation preserve damage
+injectivity on distinguishable states in subset S. The hidden-label boundary
+shows necessity is condition-sensitive; blind classification performance is not
+a necessity theorem.
+
+## Parametric scaling and observer-interface ladder
+
+- Directed ring formula `d_k(j)=min(j,1+((j-k) mod n))` for `k=floor(n/2)`
+  and all-pairs formula verified against independent BFS for n<=10 and
+  evaluated to n=64: source-sum delta 12 (n=8) -> 992 (n=64), pair 0->target
+  `32 -> 1` at n=64.
+- Low-diameter star: hub source delta 0, leaf1 delta 1, diameter 2 for all
+  tested n; low diameter saturates persistent-structure response rather than
+  exposing geometric order.
+- Observer-interface ladder: restricted signal interface excluding
+  `short_forward` equivalent (relation24 at n=8); full interface not equivalent
+  with witness `["short_forward"]` (relation4); flag reading not equivalent at
+  empty word; minimum separating actions 0/1/none. Same pattern verified n=4,6,8.
+- Fixed supplied-topology model vs internal organization-relative geometry
+  remains a model-layer distinction; restricted interface is a declared control,
+  not inherent unobservability.
+
+## Asymptotic scope and verification
+
+Stage-1 Lean resource lower bounds apply for all finite n/Q without global
+clock; parametric finite-family formulas are exact; genuinely infinite-state /
+unbounded-history theory is explicitly scoped/open requiring extra assumptions.
+Stage-2 gates: verifier PASS (30 tamper probes/6 categories); checker PASS root
+and `/tmp`; pytest 4; Lean Stage-2 rc0 no axioms; 3 accessible SVGs matching
+raw; Stage-1 checker PASS with only living-doc hash refresh; Stage-1 frozen
+files and prior artifacts preserved.

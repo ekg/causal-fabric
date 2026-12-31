@@ -1,0 +1,2041 @@
+{
+  "fabric_scaling": {
+    "asymptotic_scope": {
+      "all_n_resource_lower_bound": "Stage-1 Lean theorems generative_event_lower_bound/generative_cost_lower_bound quantify over all n and Q (no global clock).",
+      "disposition": "Partial resolution/scoped: of Stage-1 asymptotic open question; finite parametric families solved, general infinite-state theory remains open.",
+      "infinite_state_or_history": "Unbounded/infinite-state histories require explicit finiteness/compactness assumptions; not claimed here (open/scoped). Finite-state reachability/safety are determined by finite action words; no global clock/metric imported.",
+      "parametric_finite_families": "Ring/star formulas verified against exact finite BFS for n<=10 and evaluated to n=64; formulas are exact algebraic statements for finite-state local-event families."
+    },
+    "closed_form": {
+      "ring_all_pairs": "d_s(j)=min((j-s) mod n, pre(s)+1+((j-k) mod n)) with pre(s)=0 if s=0 else (-s mod n)",
+      "ring_base_source0": "d0(j)=j for j=0..n-1",
+      "ring_shortcut_source0": "d_k(j)=min(j, 1+((j-k) mod n)) for j>0; d_k(0)=0; k=floor(n/2)",
+      "scaling_lesson": "Ring persistent-shortcut source-distance delta grows quadratically with n around k=floor(n/2), whereas star hub delta stays 0 and leaf1 delta stays exactly 1 for all n>=3; low diameter saturates response rather than exposing geometric order.",
+      "star": "hub sum n-1 delta0; leaf1 base 2n-3, shortcut 2n-4, delta1; diameter 2"
+    },
+    "interface_ladder": [
+      {
+        "flag_reading_interface": {
+          "equivalent": false,
+          "relation_size": 1,
+          "witness_word": []
+        },
+        "full_interface": {
+          "equivalent": false,
+          "relation_size": 4,
+          "witness_word": [
+            "short_forward"
+          ]
+        },
+        "min_actions_to_separate": {
+          "flag_reading": 0,
+          "full_actions": 1,
+          "restricted_signals_only": null
+        },
+        "n": 4,
+        "restricted_interface": {
+          "actions": [
+            "install_shortcut",
+            "prop_0",
+            "prop_1",
+            "prop_2",
+            "prop_3",
+            "remove_shortcut"
+          ],
+          "equivalent": true,
+          "relation_size": 12
+        },
+        "shortcut_target": 2
+      },
+      {
+        "flag_reading_interface": {
+          "equivalent": false,
+          "relation_size": 1,
+          "witness_word": []
+        },
+        "full_interface": {
+          "equivalent": false,
+          "relation_size": 4,
+          "witness_word": [
+            "short_forward"
+          ]
+        },
+        "min_actions_to_separate": {
+          "flag_reading": 0,
+          "full_actions": 1,
+          "restricted_signals_only": null
+        },
+        "n": 6,
+        "restricted_interface": {
+          "actions": [
+            "install_shortcut",
+            "prop_0",
+            "prop_1",
+            "prop_2",
+            "prop_3",
+            "prop_4",
+            "prop_5",
+            "remove_shortcut"
+          ],
+          "equivalent": true,
+          "relation_size": 18
+        },
+        "shortcut_target": 3
+      },
+      {
+        "flag_reading_interface": {
+          "equivalent": false,
+          "relation_size": 1,
+          "witness_word": []
+        },
+        "full_interface": {
+          "equivalent": false,
+          "relation_size": 4,
+          "witness_word": [
+            "short_forward"
+          ]
+        },
+        "min_actions_to_separate": {
+          "flag_reading": 0,
+          "full_actions": 1,
+          "restricted_signals_only": null
+        },
+        "n": 8,
+        "restricted_interface": {
+          "actions": [
+            "install_shortcut",
+            "prop_0",
+            "prop_1",
+            "prop_2",
+            "prop_3",
+            "prop_4",
+            "prop_5",
+            "prop_6",
+            "prop_7",
+            "remove_shortcut"
+          ],
+          "equivalent": true,
+          "relation_size": 24
+        },
+        "shortcut_target": 4
+      }
+    ],
+    "ring_scaling": [
+      {
+        "all_pairs_sum_base": 24,
+        "all_pairs_sum_delta": 3,
+        "all_pairs_sum_shortcut": 21,
+        "base_source0": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "bfs_all_pairs_matches_formula": true,
+        "bfs_source0_matches_formula": true,
+        "n": 4,
+        "pair_0_target_base": 2,
+        "pair_0_target_delta": 1,
+        "pair_0_target_shortcut": 1,
+        "shortcut_source0": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "shortcut_target": 2,
+        "source_sum_base": 6,
+        "source_sum_delta": 2,
+        "source_sum_shortcut": 4
+      },
+      {
+        "all_pairs_sum_base": 90,
+        "all_pairs_sum_delta": 12,
+        "all_pairs_sum_shortcut": 78,
+        "base_source0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bfs_all_pairs_matches_formula": true,
+        "bfs_source0_matches_formula": true,
+        "n": 6,
+        "pair_0_target_base": 3,
+        "pair_0_target_delta": 2,
+        "pair_0_target_shortcut": 1,
+        "shortcut_source0": [
+          0,
+          1,
+          2,
+          1,
+          2,
+          3
+        ],
+        "shortcut_target": 3,
+        "source_sum_base": 15,
+        "source_sum_delta": 6,
+        "source_sum_shortcut": 9
+      },
+      {
+        "all_pairs_sum_base": 224,
+        "all_pairs_sum_delta": 30,
+        "all_pairs_sum_shortcut": 194,
+        "base_source0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "bfs_all_pairs_matches_formula": true,
+        "bfs_source0_matches_formula": true,
+        "n": 8,
+        "pair_0_target_base": 4,
+        "pair_0_target_delta": 3,
+        "pair_0_target_shortcut": 1,
+        "shortcut_source0": [
+          0,
+          1,
+          2,
+          3,
+          1,
+          2,
+          3,
+          4
+        ],
+        "shortcut_target": 4,
+        "source_sum_base": 28,
+        "source_sum_delta": 12,
+        "source_sum_shortcut": 16
+      },
+      {
+        "all_pairs_sum_base": 450,
+        "all_pairs_sum_delta": 60,
+        "all_pairs_sum_shortcut": 390,
+        "base_source0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "bfs_source0_matches_formula": true,
+        "n": 10,
+        "pair_0_target_base": 5,
+        "pair_0_target_delta": 4,
+        "pair_0_target_shortcut": 1,
+        "shortcut_source0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "shortcut_target": 5,
+        "source_sum_base": 45,
+        "source_sum_delta": 20,
+        "source_sum_shortcut": 25
+      },
+      {
+        "all_pairs_sum_base": 792,
+        "all_pairs_sum_delta": 105,
+        "all_pairs_sum_shortcut": 687,
+        "base_source0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "n": 12,
+        "pair_0_target_base": 6,
+        "pair_0_target_delta": 5,
+        "pair_0_target_shortcut": 1,
+        "shortcut_source0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "shortcut_target": 6,
+        "source_sum_base": 66,
+        "source_sum_delta": 30,
+        "source_sum_shortcut": 36
+      },
+      {
+        "all_pairs_sum_base": 1920,
+        "all_pairs_sum_delta": 252,
+        "all_pairs_sum_shortcut": 1668,
+        "base_source0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "n": 16,
+        "pair_0_target_base": 8,
+        "pair_0_target_delta": 7,
+        "pair_0_target_shortcut": 1,
+        "shortcut_source0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "shortcut_target": 8,
+        "source_sum_base": 120,
+        "source_sum_delta": 56,
+        "source_sum_shortcut": 64
+      },
+      {
+        "all_pairs_sum_base": 15872,
+        "all_pairs_sum_delta": 2040,
+        "all_pairs_sum_shortcut": 13832,
+        "base_source0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "n": 32,
+        "pair_0_target_base": 16,
+        "pair_0_target_delta": 15,
+        "pair_0_target_shortcut": 1,
+        "shortcut_source0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "shortcut_target": 16,
+        "source_sum_base": 496,
+        "source_sum_delta": 240,
+        "source_sum_shortcut": 256
+      },
+      {
+        "all_pairs_sum_base": 129024,
+        "all_pairs_sum_delta": 16368,
+        "all_pairs_sum_shortcut": 112656,
+        "base_source0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63
+        ],
+        "n": 64,
+        "pair_0_target_base": 32,
+        "pair_0_target_delta": 31,
+        "pair_0_target_shortcut": 1,
+        "shortcut_source0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "shortcut_target": 32,
+        "source_sum_base": 2016,
+        "source_sum_delta": 992,
+        "source_sum_shortcut": 1024
+      }
+    ],
+    "scope": "Exact finite-state local-event fabrics and product-state interface checks; no physical curvature/dimension/universal geometry claim.",
+    "star_scaling": [
+      {
+        "bfs_matches_formula": true,
+        "diameter_base": 2,
+        "diameter_shortcut": 2,
+        "hub_source_base": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "hub_source_shortcut": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "hub_source_sum_base": 3,
+        "hub_source_sum_delta": 0,
+        "leaf1_source_base": [
+          1,
+          0,
+          2,
+          2
+        ],
+        "leaf1_source_shortcut": [
+          1,
+          0,
+          1,
+          2
+        ],
+        "leaf1_source_sum_base": 5,
+        "leaf1_source_sum_delta": 1,
+        "leaf1_source_sum_shortcut": 4,
+        "n": 4
+      },
+      {
+        "bfs_matches_formula": true,
+        "diameter_base": 2,
+        "diameter_shortcut": 2,
+        "hub_source_base": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hub_source_shortcut": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hub_source_sum_base": 5,
+        "hub_source_sum_delta": 0,
+        "leaf1_source_base": [
+          1,
+          0,
+          2,
+          2,
+          2,
+          2
+        ],
+        "leaf1_source_shortcut": [
+          1,
+          0,
+          1,
+          2,
+          2,
+          2
+        ],
+        "leaf1_source_sum_base": 9,
+        "leaf1_source_sum_delta": 1,
+        "leaf1_source_sum_shortcut": 8,
+        "n": 6
+      },
+      {
+        "bfs_matches_formula": true,
+        "diameter_base": 2,
+        "diameter_shortcut": 2,
+        "hub_source_base": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hub_source_shortcut": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hub_source_sum_base": 7,
+        "hub_source_sum_delta": 0,
+        "leaf1_source_base": [
+          1,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "leaf1_source_shortcut": [
+          1,
+          0,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "leaf1_source_sum_base": 13,
+        "leaf1_source_sum_delta": 1,
+        "leaf1_source_sum_shortcut": 12,
+        "n": 8
+      },
+      {
+        "bfs_matches_formula": true,
+        "diameter_base": 2,
+        "diameter_shortcut": 2,
+        "hub_source_base": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hub_source_shortcut": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hub_source_sum_base": 9,
+        "hub_source_sum_delta": 0,
+        "leaf1_source_base": [
+          1,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "leaf1_source_shortcut": [
+          1,
+          0,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "leaf1_source_sum_base": 17,
+        "leaf1_source_sum_delta": 1,
+        "leaf1_source_sum_shortcut": 16,
+        "n": 10
+      },
+      {
+        "diameter_base": 2,
+        "diameter_shortcut": 2,
+        "hub_source_base": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hub_source_shortcut": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hub_source_sum_base": 11,
+        "hub_source_sum_delta": 0,
+        "leaf1_source_base": [
+          1,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "leaf1_source_shortcut": [
+          1,
+          0,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "leaf1_source_sum_base": 21,
+        "leaf1_source_sum_delta": 1,
+        "leaf1_source_sum_shortcut": 20,
+        "n": 12
+      },
+      {
+        "diameter_base": 2,
+        "diameter_shortcut": 2,
+        "hub_source_base": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hub_source_shortcut": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hub_source_sum_base": 15,
+        "hub_source_sum_delta": 0,
+        "leaf1_source_base": [
+          1,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "leaf1_source_shortcut": [
+          1,
+          0,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "leaf1_source_sum_base": 29,
+        "leaf1_source_sum_delta": 1,
+        "leaf1_source_sum_shortcut": 28,
+        "n": 16
+      },
+      {
+        "diameter_base": 2,
+        "diameter_shortcut": 2,
+        "hub_source_base": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hub_source_shortcut": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hub_source_sum_base": 31,
+        "hub_source_sum_delta": 0,
+        "leaf1_source_base": [
+          1,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "leaf1_source_shortcut": [
+          1,
+          0,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "leaf1_source_sum_base": 61,
+        "leaf1_source_sum_delta": 1,
+        "leaf1_source_sum_shortcut": 60,
+        "n": 32
+      },
+      {
+        "diameter_base": 2,
+        "diameter_shortcut": 2,
+        "hub_source_base": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hub_source_shortcut": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "hub_source_sum_base": 63,
+        "hub_source_sum_delta": 0,
+        "leaf1_source_base": [
+          1,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "leaf1_source_shortcut": [
+          1,
+          0,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "leaf1_source_sum_base": 125,
+        "leaf1_source_sum_delta": 1,
+        "leaf1_source_sum_shortcut": 124,
+        "n": 64
+      }
+    ],
+    "study": "geometry_response_scaling_and_interface_ladder"
+  },
+  "policy_classes": {
+    "condition_lesson": "Common-word retention injectivity extends to deterministic state-feedback policies depending only on the damaged state; a hidden original-class label evades collapsed-state impossibility; coarse observation interfaces fail where no common repair word exists; full observation/state feedback succeeds on noncollapsing damage.",
+    "lean_theorem": "state_feedback_policy_retains_distinction",
+    "policy_class_summary": {
+      "collapsing": {
+        "common_word_possible": false,
+        "hidden_label_possible": true,
+        "observer_coarse_possible": false,
+        "observer_full_possible": false,
+        "observer_site0_possible": false,
+        "state_feedback_possible": false
+      },
+      "common_repair": {
+        "common_word_possible": true,
+        "hidden_label_possible": true,
+        "observer_coarse_possible": true,
+        "observer_full_possible": true,
+        "observer_site0_possible": true,
+        "state_feedback_possible": true
+      },
+      "noncollapsing": {
+        "common_word_possible": false,
+        "hidden_label_possible": true,
+        "observer_coarse_possible": false,
+        "observer_full_possible": true,
+        "observer_site0_possible": true,
+        "state_feedback_possible": true
+      }
+    },
+    "scope": "finite exact worlds; common-word existence exact via finite product-state BFS over all finite words",
+    "study": "policy_class_characterization",
+    "worlds": {
+      "collapsing": {
+        "action_count": 5,
+        "common_open_loop": {
+          "possible": false,
+          "repair_word": null
+        },
+        "comparison": {
+          "common_word_possible": false,
+          "hidden_label_possible": true,
+          "observer_coarse_possible": false,
+          "observer_full_possible": false,
+          "observer_site0_possible": false,
+          "state_feedback_possible": false
+        },
+        "damaged_states": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "description": "collapsing damage pair: erase0 maps both distinguishable states to (0,0)",
+        "distinguishable_by_identity_observation": true,
+        "hidden_label_policy": {
+          "group_count": 2,
+          "possible": true,
+          "witnesses": {
+            "('label', (0, 0), (0, 0))": {
+              "damaged": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "group": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "possible": true,
+              "repair_word": []
+            },
+            "('label', (0, 0), (1, 0))": {
+              "damaged": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "group": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "possible": true,
+              "repair_word": [
+                "set0"
+              ]
+            }
+          }
+        },
+        "initial_state": [
+          1,
+          0
+        ],
+        "n_sites": 2,
+        "observer_policy_coarse": {
+          "group_count": 1,
+          "possible": false,
+          "witnesses": {
+            "('coarse',)": {
+              "damaged": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "group": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "possible": false,
+              "repair_word": null
+            }
+          }
+        },
+        "observer_policy_full": {
+          "group_count": 1,
+          "possible": false,
+          "witnesses": {
+            "('full', (0, 0))": {
+              "damaged": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "group": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "possible": false,
+              "repair_word": null
+            }
+          }
+        },
+        "observer_policy_site0": {
+          "group_count": 1,
+          "possible": false,
+          "witnesses": {
+            "('site0', 0)": {
+              "damaged": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "group": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "possible": false,
+              "repair_word": null
+            }
+          }
+        },
+        "state_feedback_policy": {
+          "group_count": 1,
+          "possible": false,
+          "witnesses": {
+            "(0, 0)": {
+              "damaged": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0
+                ]
+              ],
+              "group": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "possible": false,
+              "repair_word": null
+            }
+          }
+        },
+        "states": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "world": "collapsing"
+      },
+      "common_repair": {
+        "action_count": 5,
+        "common_open_loop": {
+          "possible": true,
+          "repair_word": [
+            "clear1"
+          ]
+        },
+        "comparison": {
+          "common_word_possible": true,
+          "hidden_label_possible": true,
+          "observer_coarse_possible": true,
+          "observer_full_possible": true,
+          "observer_site0_possible": true,
+          "state_feedback_possible": true
+        },
+        "damaged_states": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "description": "common-repair control (scramble1/clear1)",
+        "distinguishable_by_identity_observation": true,
+        "hidden_label_policy": {
+          "group_count": 2,
+          "possible": true,
+          "witnesses": {
+            "('label', (0, 0), (0, 0))": {
+              "damaged": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "group": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "possible": true,
+              "repair_word": []
+            },
+            "('label', (1, 1), (1, 0))": {
+              "damaged": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "group": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "possible": true,
+              "repair_word": [
+                "clear1"
+              ]
+            }
+          }
+        },
+        "initial_state": [
+          1,
+          0
+        ],
+        "n_sites": 2,
+        "observer_policy_coarse": {
+          "group_count": 1,
+          "possible": true,
+          "witnesses": {
+            "('coarse',)": {
+              "damaged": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "group": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "possible": true,
+              "repair_word": [
+                "clear1"
+              ]
+            }
+          }
+        },
+        "observer_policy_full": {
+          "group_count": 2,
+          "possible": true,
+          "witnesses": {
+            "('full', (0, 0))": {
+              "damaged": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "group": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "possible": true,
+              "repair_word": []
+            },
+            "('full', (1, 1))": {
+              "damaged": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "group": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "possible": true,
+              "repair_word": [
+                "clear1"
+              ]
+            }
+          }
+        },
+        "observer_policy_site0": {
+          "group_count": 2,
+          "possible": true,
+          "witnesses": {
+            "('site0', 0)": {
+              "damaged": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "group": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "possible": true,
+              "repair_word": []
+            },
+            "('site0', 1)": {
+              "damaged": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "group": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "possible": true,
+              "repair_word": [
+                "clear1"
+              ]
+            }
+          }
+        },
+        "state_feedback_policy": {
+          "group_count": 2,
+          "possible": true,
+          "witnesses": {
+            "(0, 0)": {
+              "damaged": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "group": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "possible": true,
+              "repair_word": []
+            },
+            "(1, 1)": {
+              "damaged": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "group": [
+                [
+                  1,
+                  0
+                ]
+              ],
+              "possible": true,
+              "repair_word": [
+                "clear1"
+              ]
+            }
+          }
+        },
+        "states": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "world": "common_repair"
+      },
+      "noncollapsing": {
+        "action_count": 7,
+        "common_open_loop": {
+          "possible": false,
+          "repair_word": null
+        },
+        "comparison": {
+          "common_word_possible": false,
+          "hidden_label_possible": true,
+          "observer_coarse_possible": false,
+          "observer_full_possible": true,
+          "observer_site0_possible": true,
+          "state_feedback_possible": true
+        },
+        "damaged_states": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "description": "noncollapsing damage pair: distinct damaged states, no common repair word",
+        "distinguishable_by_identity_observation": true,
+        "hidden_label_policy": {
+          "group_count": 2,
+          "possible": true,
+          "witnesses": {
+            "('label', (0, 1), (0, 0))": {
+              "damaged": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "group": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "possible": true,
+              "repair_word": [
+                "clear1"
+              ]
+            },
+            "('label', (1, 1), (1, 1))": {
+              "damaged": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "group": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "possible": true,
+              "repair_word": []
+            }
+          }
+        },
+        "initial_state": [
+          0,
+          0
+        ],
+        "n_sites": 2,
+        "observer_policy_coarse": {
+          "group_count": 1,
+          "possible": false,
+          "witnesses": {
+            "('coarse',)": {
+              "damaged": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "group": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "possible": false,
+              "repair_word": null
+            }
+          }
+        },
+        "observer_policy_full": {
+          "group_count": 2,
+          "possible": true,
+          "witnesses": {
+            "('full', (0, 1))": {
+              "damaged": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "group": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "possible": true,
+              "repair_word": [
+                "clear1"
+              ]
+            },
+            "('full', (1, 1))": {
+              "damaged": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "group": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "possible": true,
+              "repair_word": []
+            }
+          }
+        },
+        "observer_policy_site0": {
+          "group_count": 2,
+          "possible": true,
+          "witnesses": {
+            "('site0', 0)": {
+              "damaged": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "group": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "possible": true,
+              "repair_word": [
+                "clear1"
+              ]
+            },
+            "('site0', 1)": {
+              "damaged": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "group": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "possible": true,
+              "repair_word": []
+            }
+          }
+        },
+        "state_feedback_policy": {
+          "group_count": 2,
+          "possible": true,
+          "witnesses": {
+            "(0, 1)": {
+              "damaged": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "group": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "possible": true,
+              "repair_word": [
+                "clear1"
+              ]
+            },
+            "(1, 1)": {
+              "damaged": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "group": [
+                [
+                  1,
+                  1
+                ]
+              ],
+              "possible": true,
+              "repair_word": []
+            }
+          }
+        },
+        "states": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "world": "noncollapsing"
+      }
+    }
+  },
+  "schema": "necessary_fabric_stage2_v1"
+}

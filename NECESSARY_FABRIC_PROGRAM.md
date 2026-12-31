@@ -151,3 +151,30 @@ byte-identically.
    remain unclaimed.
 5. Preserve independent/adversarial exploration and historical refutations; do
    not treat theorem/tamper counts as conceptual progress.
+
+## Stage-2 addendum — policy classes, scaling, interface access
+
+Stage 2 nests under `experiments/necessary_fabric/stage1/stage2/` and
+`notes/necessary_fabric/stage1/stage2/`, preserving frozen Stage-1 artifacts
+(Stage-1 manifest living-doc hashes refreshed only).
+
+- **Policy classes:** exact finite product-state BFS on common-repair,
+  noncollapsing and collapsing worlds. Common repair word exists on control;
+  noncollapsing pair has no common word but deterministic state-feedback and
+  full/site0 observation policies succeed, coarse observation fails, hidden
+  label succeeds; collapsed pair fails every deterministic policy based only on
+  damaged state/observation, while hidden original-class label succeeds.
+  Lean no-axiom theorems `state_feedback_policy_retains_distinction` and
+  `observer_policy_retains_distinction` extend retention to these policy classes.
+- **Scaling/interface:** parametric ring source-sum delta grows from 12 at n=8
+  to 992 at n=64 while star hub delta stays 0 and leaf delta 1 (diameter 2);
+  formulas verified against independent exact BFS for n<=10. Observer-interface
+  ladder n=8: restricted signal interface excluding `short_forward` bisimilar
+  (relation24), full interface separates witness `["short_forward"]` (relation4),
+  flag reading separates at empty word, min actions 0/1/none.
+- **Asymptotic scope:** Stage-1 all-n Lean resource bounds apply over all finite
+  n/Q; parametric finite-family formulas exact to n=64; infinite-state/unbounded
+  history theory explicitly scoped/open requiring extra assumptions.
+- **Dispositions:** `notes/necessary_fabric/stage1/stage2/dispositions.md`
+  explicitly disposes every carried-forward tension and open question. No
+  physical/quantum/gravity claim.

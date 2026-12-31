@@ -1,9 +1,11 @@
-# Lane D artifact — common fabric and dynamical geometry response
+# Lane D artifact — common fabric, dynamical geometry response, adaptive network
 
 Files: `experiments/necessary_fabric/stage1/lane_d.py`, `core.py`, `data/raw.json`.
 
-Controlled 8-signal-site fabrics (each 9 local sites including one persistent flag site), exact local-event propagation distances:
-- Geometric directed ring, base source-0 distances [0,1,2,3,4,5,6,7]; installing persistent shortcut 0->4 gives [0,1,2,3,1,2,3,4]; source sum 28->16 (delta 12), pair 0->4 4->1, all-pairs sum 224->194; removal restores baseline.
-- Non-geometric low-diameter star (hub 0, leaves 1..7), hub-source distances all 1 (sum 7 unchanged); leaf-1 source base [1,0,2,2,2,2,2,2] sum 13, with persistent link leaf1->leaf2 [1,0,1,2,2,2,2,2] sum 12 (delta 1); diameter stays 2; all-pairs sum 98->97.
+Matched 8-signal-site fabrics (9 local sites including one persistent flag site), exact local-event propagation:
+- Geometric directed ring: source-0 base `[0,1,2,3,4,5,6,7]`, shortcut `[0,1,2,3,1,2,3,4]`; sum 28->16 delta12; all-pairs 224->194 delta30; pair 0->4 4->1; removal restores baseline.
+- Low-diameter star: hub source `[0,1,1,1,1,1,1,1]` delta0; leaf-1 `[1,0,2,2,2,2,2,2] -> [1,0,1,2,2,2,2,2]` sum13->12 delta1, pair 1->2 2->1; all-pairs 98->97; diameter 2->2.
+- Full-interface signal observer (all actions including short_forward): not equivalent, witness `["short_forward"]`, relation size 4. Reading flag separates at empty word. Restricted interface excluding short_forward: equivalent, relation size 24. Fixed supplied-topology model reports 0->4=4 vs internal organization-relative geometry 1.
+- Adaptive topology-register world: signal sites 0..3 and registers 4..7 for links 0->1,1->2,2->3,0->2; initial active edges `[[0,1],[1,2],[2,3]]`, distances `[0,1,2,3]`; install adds `[0,2]`, distances `[0,1,1,2]`; remove returns initial state and `[0,1,2,3]`.
 
-Geometry layers: a fixed external observer reading only signal sites and issuing propagation/install/remove actions (excluding internal short_forward) is exactly bisimilar between baseline and shortcut-installed state (relation size 24), yet internal organization-relative geometry gives 0->4 distance 4 baseline vs 1 after shortcut. No metric, dimension, curvature or physical geometry is claimed; this is a finite operational accessibility response finding isolating external vs internal geometry.
+No metric, dimension, curvature or physical geometry claim; finite operational accessibility response only.

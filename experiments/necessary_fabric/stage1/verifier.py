@@ -310,6 +310,205 @@ def _lane_c_family_expected():
     return out
 
 
+
+def _accum_cost_expected(site1_cost: int, site2_cost: int, initial: Tuple[int,int,int]):
+    from itertools import product
+    # State is a 3-bit tuple; actions noop, reproduce1, reproduce2.
+    start = initial
+    target = (1, 1, 1)
+    # Dijkstra over (word length, cost) for target; exact small state space.
+    import heapq
+    heap = [(0, 0, start, ())]
+    best = {start: (0, 0)}
+    found = None
+    while heap:
+        length, cost, st, word = heapq.heappop(heap)
+        if best.get(st) != (length, cost):
+            continue
+        if st == target:
+            found = (length, cost, word)
+            break
+        for a in ("noop", "reproduce1", "reproduce2"):
+            if a == "noop":
+                nxt = st
+                w = 1
+            elif a == "reproduce1":
+                nxt = (st[0], 1 if st[0] == 1 else st[1], st[2])
+                w = site1_cost
+            else:
+                nxt = (st[0], st[1], 1 if st[1] == 1 else st[2])
+                w = site2_cost
+            cand = (length + 1, cost + w)
+            prev = best.get(nxt)
+            if prev is None or cand < prev:
+                best[nxt] = cand
+                heapq.heappush(heap, (cand[0], cand[1], nxt, word + (a,)))
+    return found
+
+
+def _chain_cost_expected(shortcut_cost):
+    # 4-bit state, propagate 01/12/23 and optional shortcut 03.
+    import heapq
+    start = (1, 0, 0, 0)
+    events = [("prop01", 0, 1, 1), ("prop12", 1, 2, 1), ("prop23", 2, 3, 1)]
+    if shortcut_cost is not None:
+        events.append(("shortcut03", 0, 3, shortcut_cost))
+    heap = [(0, 0, start, ())]
+    best = {start: (0, 0)}
+    min_len = None
+    min_cost = None
+    # Need separately minimal length and minimal cost; explore all states.
+    dist_len = {start: 0}
+    from collections import deque
+    q = deque([start])
+    while q:
+        st = q.popleft()
+        if st[3] == 1 and min_len is None:
+            min_len = dist_len[st]
+        for name, src, dst, w in events:
+            if st[src] == 1 and st[dst] == 0:
+                nxt = list(st); nxt[dst] = 1; nxt = tuple(nxt)
+                if nxt not in dist_len:
+                    dist_len[nxt] = dist_len[st] + 1; q.append(nxt)
+    heap = [(0, 0, start)]
+    dist_cost = {start: 0}
+    while heap:
+        cost, _, st = heapq.heappop(heap)
+        if dist_cost.get(st) != cost: continue
+        if st[3] == 1:
+            min_cost = cost; break
+        for name, src, dst, w in events:
+            if st[src] == 1 and st[dst] == 0:
+                nxt = list(st); nxt[dst] = 1; nxt = tuple(nxt)
+                nc = cost + w
+                if nxt not in dist_cost or nc < dist_cost[nxt]:
+                    dist_cost[nxt] = nc; heapq.heappush(heap, (nc, 0, nxt))
+    return min_len, min_cost
+
+
+def _full_ring_bisim_expected():
+    # Product BFS for ring read sites signals, ALL actions including short_forward,
+    # using sorted-action order matching interface_bisimulation.
+    n = 8
+    acts = sorted([f"prop_{i}" for i in range(n)] + ["install_shortcut", "remove_shortcut", "short_forward"])
+    init = ((1, 0), (1, 1))  # (sig, flag) for baseline vs shortcut worlds
+    # baseline has flag 0, shortcut world flag 1; signals start 1<<0 both.
+    # Track paired signals bitmask and flags; the id of action adopted.
+    start = (1, 0, 1, 1, ())
+    from collections import deque
+    q = deque([start])
+    seen = {(1, 0, 1, 1): ()}
+    while q:
+        s1, f1, s2, f2, word = q.popleft()
+        for a in acts:
+            if a.startswith("prop_"):
+                i = int(a.split("_")[1]); j = (i + 1) % n
+                n1 = (s1 | (1 << j)) if (s1 >> i) & 1 else None
+                n2 = (s2 | (1 << j)) if (s2 >> i) & 1 else None
+                nf1, nf2 = f1, f2
+            elif a == "install_shortcut":
+                n1, n2, nf1, nf2 = s1, s2, 1, 1
+            elif a == "remove_shortcut":
+                n1, n2, nf1, nf2 = s1, s2, 0, 0
+            else:  # short_forward
+                n1 = (s1 | (1 << 4)) if ((s1 & 1) and f1) else None
+                n2 = (s2 | (1 << 4)) if ((s2 & 1) and f2) else None
+                nf1, nf2 = f1, f2
+            if (n1 is None) != (n2 is None):
+                return {"equivalent": False, "witness_word": list(word + (a,)), "relation_size": len(seen)}
+            if n1 is None:
+                continue
+            st = (n1, nf1, n2, nf2)
+            if st not in seen:
+                seen[st] = word + (a,)
+                q.append((n1, nf1, n2, nf2, word + (a,)))
+    return {"equivalent": True, "witness_word": None, "relation_size": len(seen)}
+
+
+def _adaptive_expected():
+    # Independent explicit edge set/distances for adaptive topology world.
+    edges0 = {(0,1), (1,2), (2,3)}
+    edges1 = edges0 | {(0,2)}
+    return {
+        "initial_edges": sorted(list(e) for e in edges0),
+        "installed_edges": sorted(list(e) for e in edges1),
+        "dist_initial": [0,1,2,3],
+        "dist_installed": [0,1,1,2],
+        "dist_removed": [0,1,2,3],
+    }
+
+
+
+def _discover_world_independent(pw: Dict[str, Any]) -> Dict[str, Any]:
+    states = [tuple(s) for s in pw["states"]]
+    transitions = pw["transitions"]
+    action_count = int(pw["action_count"])
+    init = int(pw["initial_index"])
+    m = len(states)
+    n = len(states[0]) if states else 0
+    # Verify initial index and reachability from it.
+    seen = {init}
+    dq = deque([init])
+    adj = [[] for _ in range(m)]
+    for i in range(m):
+        for a in range(action_count):
+            j = transitions[i][a]
+            if j is not None:
+                adj[i].append(int(j))
+    while dq:
+        i = dq.popleft()
+        for j in adj[i]:
+            if j not in seen:
+                seen.add(j); dq.append(j)
+    if len(seen) != m:
+        raise ValueError("public transition states not all reachable from initial")
+    # Floyd-Warshall reachability; SCCs; terminal SCCs.
+    reach = [[False] * m for _ in range(m)]
+    for i in range(m):
+        reach[i][i] = True
+        for j in adj[i]:
+            reach[i][j] = True
+    for k in range(m):
+        for i in range(m):
+            if reach[i][k]:
+                for j in range(m):
+                    if reach[k][j]:
+                        reach[i][j] = True
+    comps = []
+    assigned = [False] * m
+    for i in range(m):
+        if assigned[i]:
+            continue
+        comp = [j for j in range(m) if reach[i][j] and reach[j][i]]
+        for j in comp:
+            assigned[j] = True
+        comps.append(sorted(comp))
+    terminal = []
+    for comp in comps:
+        cset = set(comp)
+        if all(j in cset for i in comp for j in adj[i]):
+            terminal.append(comp)
+    recs = []
+    init_active = sum(int(v) for v in states[init])
+    for comp in terminal:
+        comp_states = [states[i] for i in comp]
+        core = [s for s in range(n) if all(int(st[s]) == 1 for st in comp_states)]
+        counts = [sum(int(v) for v in st) for st in comp_states]
+        recs.append({"size": len(comp), "core_sites": core, "core_size": len(core),
+                     "min_active": min(counts), "max_active": max(counts)})
+    recs.sort(key=lambda r: (-r["max_active"], -r["core_size"], -r["size"], r["core_sites"]))
+    persistent = any(r["core_size"] > 0 for r in recs)
+    generative = any(r["core_size"] > 0 and r["max_active"] > init_active for r in recs)
+    return {
+        "terminal_scc_count": len(terminal),
+        "persistent_org": bool(persistent),
+        "generative": bool(generative),
+        "initial_active": init_active,
+        "max_terminal_active": max((r["max_active"] for r in recs), default=0),
+        "max_terminal_core_size": max((r["core_size"] for r in recs), default=0),
+    }
+
+
 def validate(raw: Dict[str, Any], results: Dict[str, Any], data_dir: Path = DATA) -> List[str]:
     e: List[str] = []
     if raw.get("schema") != "necessary_fabric_stage1_v1":
@@ -337,6 +536,16 @@ def validate(raw: Dict[str, Any], results: Dict[str, Any], data_dir: Path = DATA
     exp_w = la.get("profiles", {}).get("reproductive_repair", {}).get("expanded_witness")
     if not exp_w or exp_w.get("initial_roles") != [0] or exp_w.get("expanded_roles") != [0, 1] or exp_w.get("new_roles") != [1] or exp_w.get("expanded_recoverable") is not True:
         _err(e, "lane_a reproductive expanded_witness mismatch")
+    richer = la.get("richer_profiles", {})
+    per = richer.get("periodic", {})
+    if per.get("has_cycle") is not True or per.get("cycle_length") != 2 or per.get("nontrivial_periodic") is not True:
+        _err(e, "lane_a periodic profile mismatch")
+    frep = richer.get("functional_replacement", {})
+    if frep.get("functional_persistence_under_replacement") is not True or frep.get("changed_encoding") is not True or frep.get("witness_replacement_word") != ["set1"] or frep.get("witness_state") != [1,1]:
+        _err(e, "lane_a functional_replacement profile mismatch")
+    acc = richer.get("accumulation", {})
+    if acc.get("initial_roles") != [0] or acc.get("max_growth_events") != 2 or acc.get("new_role_count") != 2 or acc.get("chain_actions") != ["reproduce1","reproduce2"] or acc.get("chain_roles") != [[0],[0,1],[0,1,2]]:
+        _err(e, "lane_a accumulation profile mismatch")
     # Lane B
     lb = raw.get("lane_b", {})
     exp_b = _lane_b_expected()
@@ -367,6 +576,32 @@ def validate(raw: Dict[str, Any], results: Dict[str, Any], data_dir: Path = DATA
         _err(e, "lane_b observer pulse costs mismatch")
     if op.get("min_enabled_action_cost_direct") != "1" or op.get("min_enabled_action_cost_relay") != "1":
         _err(e, "lane_b observer min enabled action costs mismatch")
+    rs = lb.get("resource_lower_bound_study", {})
+    if rs.get("theorem_id") != "B_GENERATIVE_RESOURCE_LOWER_BOUND":
+        _err(e, "lane_b resource theorem id mismatch")
+    # independent exact recomputation of accumulation worlds
+    exp_u = _accum_cost_expected(1, 1, (1,0,0))
+    exp_w = _accum_cost_expected(2, 3, (1,0,0))
+    exp_r = _accum_cost_expected(2, 3, (1,1,0))
+    ur = rs.get("uniform_cost_model", {})
+    wr = rs.get("weighted_cost_model_site1_2_site2_3", {})
+    rr = rs.get("redundant_storage_tradeoff", {})
+    for rec, exp, name in ((ur, exp_u, "uniform"), (wr, exp_w, "weighted"), (rr, exp_r, "redundant")):
+        if rec.get("actual_min_event_count") != exp[0] or rec.get("actual_min_weighted_cost") != str(exp[1]):
+            _err(e, f"lane_b resource {name} exact optimum mismatch")
+        if rec.get("event_count_bound_tight") is not True or rec.get("weighted_bound_tight") is not True:
+            _err(e, f"lane_b resource {name} bound not tight")
+    if wr.get("site_write_min_costs") != {"1": "2", "2": "3"} or wr.get("weighted_cost_lower_bound") != "5":
+        _err(e, "lane_b weighted resource bound mismatch")
+    cmp = rs.get("cost_model_comparison", {})
+    for key, shortcut_cost in (("chain_no_shortcut", None), ("chain_shortcut_cost_2", 2), ("chain_shortcut_cost_4", 4)):
+        ml, mc = _chain_cost_expected(shortcut_cost)
+        got = cmp.get(key, {})
+        if got.get("min_event_count") != ml or got.get("min_cost") != str(mc):
+            _err(e, f"lane_b cost model {key} exact optimum mismatch")
+    nb = rs.get("nonlocal_boundary_counterexample", {})
+    if nb.get("events_required") != 1 or nb.get("local_event_lower_bound") != 2 or nb.get("violates_lower_bound_by") != 1:
+        _err(e, "lane_b nonlocal boundary mismatch")
     # Lane C lab files
     lc = raw.get("lane_c", {})
     paths = {
@@ -473,6 +708,107 @@ def validate(raw: Dict[str, Any], results: Dict[str, Any], data_dir: Path = DATA
                 _err(e, f"lane_c world_family {fam} source_max_distance mismatch")
             if got.get("distinct_positive_distances") != exp["distinct_positive_distances"]:
                 _err(e, f"lane_c world_family {fam} distinct distances mismatch")
+    # Lane C2 diverse-rule discovery lab
+    lc2 = raw.get("lane_c_discovery", {})
+    dbase = data_dir / "lab_discovery"
+    dpaths = {
+        "train": dbase / "public/train.json",
+        "queries": dbase / "public/queries.json",
+        "hidden": dbase / "private/hidden.json",
+        "commitment": dbase / "observer/commitment.json",
+        "predictions": dbase / "observer/predictions.json",
+    }
+    for name, p in dpaths.items():
+        if not p.exists():
+            _err(e, f"lane_c_discovery missing file {name}")
+    if all(p.exists() for p in dpaths.values()):
+        d_train = json.loads(dpaths["train"].read_text())
+        d_queries = json.loads(dpaths["queries"].read_text())
+        d_hidden = json.loads(dpaths["hidden"].read_text())["rows"]
+        d_commit = json.loads(dpaths["commitment"].read_text())
+        d_preds = json.loads(dpaths["predictions"].read_text())["predictions"]
+        allowed_world_keys = {"id", "n", "action_count", "initial_index", "states", "transitions"}
+        for doc in (d_train, d_queries):
+            for w in doc.get("worlds", []):
+                if set(w.keys()) != allowed_world_keys:
+                    _err(e, f"lane_c_discovery public world keys leak metadata: {sorted(w.keys())}")
+        for fname in ("train", "queries"):
+            txt = (dbase / "public" / f"{fname}.json").read_text().lower()
+            for leak in ("geometric_low_dim", "low_diameter_non_geometric", "const0", "const1", "identity", "copy", "xor", "majority", "star5", "complete5", "cycle5", "path5", "grid2x3"):
+                if leak in txt:
+                    _err(e, f"lane_c_discovery public {fname} leaks word {leak!r}")
+        # Independent discovery on all public query worlds.
+        qmap = {w["id"]: w for w in d_queries.get("worlds", [])}
+        pmap = {p["id"]: p for p in d_preds}
+        hmap = {h["id"]: h for h in d_hidden}
+        if set(qmap) != set(pmap) or set(qmap) != set(hmap):
+            _err(e, "lane_c_discovery query/prediction/hidden id set mismatch")
+        expected_pred = {}
+        expected_truth = {}
+        for qid, w in qmap.items():
+            try:
+                disc = _discover_world_independent(w)
+            except Exception as exc:
+                _err(e, f"lane_c_discovery public world invalid {qid}: {exc}")
+                continue
+            expected_pred[qid] = disc
+            p = pmap.get(qid, {})
+            for k in ("persistent_org", "generative", "terminal_scc_count", "max_terminal_active", "max_terminal_core_size"):
+                if p.get(k) != disc[k]:
+                    _err(e, f"lane_c_discovery prediction {qid}.{k} mismatch independent SCC discovery")
+            hidden = hmap.get(qid, {})
+            truth = hidden.get("truth", {})
+            expected_truth[qid] = disc
+            for k in ("persistent_org", "generative", "terminal_scc_count", "max_terminal_active", "max_terminal_core_size"):
+                if truth.get(k) != disc[k]:
+                    _err(e, f"lane_c_discovery hidden truth {qid}.{k} mismatch independent discovery")
+            # predicted and truth must match for exact metrics
+            for k in ("persistent_org", "generative", "terminal_scc_count", "max_terminal_active", "max_terminal_core_size"):
+                if p.get(k) != truth.get(k):
+                    _err(e, f"lane_c_discovery prediction/truth mismatch {qid}.{k}")
+        ds = lc2.get("discovery_summary", {})
+        nq = len(qmap)
+        if ds.get("query_count") != nq or ds.get("persistent_correct") != nq or ds.get("generative_correct") != nq or ds.get("core_size_correct") != nq or ds.get("max_active_correct") != nq or ds.get("exact_all_metrics") is not True or ds.get("mismatch_count") != 0:
+            _err(e, "lane_c_discovery summary metrics mismatch exact 10/10")
+        if set(lc2.get("rule_families", {}).get("heldout", [])) != {"xor", "majority"}:
+            _err(e, "lane_c_discovery heldout rule family set mismatch")
+        if set(lc2.get("rule_families", {}).get("train", [])) & {"xor", "majority"}:
+            _err(e, "lane_c_discovery train includes heldout rule family")
+        if set(lc2.get("fabric_families", {}).get("geometric_low_dim", [])) != {"cycle5", "path5", "grid2x3"} or set(lc2.get("fabric_families", {}).get("low_diameter_non_geometric", [])) != {"star5", "complete5"}:
+            _err(e, "lane_c_discovery fabric family sets mismatch")
+        by_cls = ds.get("by_fabric_class", {})
+        if by_cls.get("geometric_low_dim", {}).get("count") != 6 or by_cls.get("low_diameter_non_geometric", {}).get("count") != 4:
+            _err(e, "lane_c_discovery by_fabric_class counts mismatch")
+        by_rule_d = ds.get("by_rule", {})
+        if by_rule_d.get("xor", {}).get("count") != 5 or by_rule_d.get("majority", {}).get("count") != 5:
+            _err(e, "lane_c_discovery by_rule counts mismatch")
+        rs2 = lc2.get("role_separation", {})
+        for flag in ("generator_writes_evaluation_labels_separately", "observer_imports_no_generator", "observer_reads_only_public", "commitment_written_before_evaluator_reveal"):
+            if rs2.get(flag) is not True:
+                _err(e, f"lane_c_discovery role flag {flag} not true")
+        mod2 = HERE / "lab_observer_discovery.py"
+        if not mod2.exists():
+            _err(e, "lane_c_discovery lab_observer_discovery.py missing")
+        else:
+            src2 = mod2.read_text()
+            import ast as _ast
+            mod2_imports = []
+            for node in _ast.walk(_ast.parse(src2)):
+                if isinstance(node, _ast.Import):
+                    mod2_imports.extend(a.name for a in node.names)
+                elif isinstance(node, _ast.ImportFrom) and node.module:
+                    mod2_imports.append(node.module)
+            if not set(mod2_imports).issubset({"__future__", "json", "pathlib", "typing"}):
+                _err(e, f"lane_c_discovery observer non-stdlib import: {sorted(set(mod2_imports))}")
+            if "hidden" in src2 or "private" in src2:
+                _err(e, "lane_c_discovery observer source references hidden/private")
+            if rs2.get("observer_module") != "lab_observer_discovery.py":
+                _err(e, "lane_c_discovery observer module name mismatch")
+            if sorted(set(mod2_imports)) != rs2.get("observer_module_imports"):
+                _err(e, "lane_c_discovery observer imports mismatch")
+        if d_commit.get("observer_module") != "lab_observer_discovery.py":
+            _err(e, "lane_c_discovery commitment module metadata mismatch")
+
     # Lane D
     ld = raw.get("lane_d", {})
     exp_d = _lane_d_expected()
@@ -516,10 +852,27 @@ def validate(raw: Dict[str, Any], results: Dict[str, Any], data_dir: Path = DATA
     gfind = ld.get("geometry_response_finding", {})
     if gfind.get("ring_source_sum_delta") != 12 or gfind.get("star_hub_source_sum_delta") != 0 or gfind.get("star_leaf_source_sum_delta") != 1:
         _err(e, "lane_d geometry response summary mismatch")
-    if gfind.get("external_observer_bisimulation_equivalent") is not True:
-        _err(e, "lane_d external observer bisimulation not equivalent")
-    if gfind.get("external_observer_relation_size") != exp_d["ext_relation_size"]:
-        _err(e, f"lane_d external observer relation size expected {exp_d['ext_relation_size']} got {gfind.get('external_observer_relation_size')}")
+    if gfind.get("restricted_external_observer_bisimulation_equivalent") is not True:
+        _err(e, "lane_d restricted external observer bisimulation not equivalent")
+    if gfind.get("restricted_external_observer_relation_size") != exp_d["ext_relation_size"]:
+        _err(e, f"lane_d restricted external observer relation size expected {exp_d['ext_relation_size']} got {gfind.get('restricted_external_observer_relation_size')}")
+    full_exp = _full_ring_bisim_expected()
+    if gfind.get("full_interface_observer_bisimulation_equivalent") is not False:
+        _err(e, "lane_d full interface observer should not be bisimilar")
+    if gfind.get("full_interface_observer_relation_size") != full_exp["relation_size"]:
+        _err(e, f"lane_d full interface relation size expected {full_exp['relation_size']} got {gfind.get('full_interface_observer_relation_size')}")
+    if gfind.get("full_interface_observer_witness_word") != full_exp["witness_word"]:
+        _err(e, "lane_d full interface witness word mismatch")
+    if gfind.get("flag_reading_observer_bisimulation_equivalent") is not False or gfind.get("flag_reading_observer_witness_word") != []:
+        _err(e, "lane_d flag reading observer separation mismatch")
+    ad = ld.get("adaptive_network", {})
+    ad_exp = _adaptive_expected()
+    if ad.get("initial_profile", {}).get("active_edges") != ad_exp["initial_edges"] or ad.get("installed_profile", {}).get("active_edges") != ad_exp["installed_edges"]:
+        _err(e, "lane_d adaptive active edge sets mismatch")
+    if ad.get("initial_geometry", {}).get("distances_from_site0") != ad_exp["dist_initial"] or ad.get("installed_geometry", {}).get("distances_from_site0") != ad_exp["dist_installed"] or ad.get("removed_geometry", {}).get("distances_from_site0") != ad_exp["dist_removed"]:
+        _err(e, "lane_d adaptive distance response mismatch")
+    if ad.get("installed_equals_initial_after_remove") is not True:
+        _err(e, "lane_d adaptive removal did not restore initial state")
     if gfind.get("external_fixed_0_4") != 4 or gfind.get("internal_shortcut_0_4") != 1:
         _err(e, "lane_d external/internal 0->4 geometry mismatch")
     # Lane E
@@ -565,6 +918,11 @@ def validate(raw: Dict[str, Any], results: Dict[str, Any], data_dir: Path = DATA
         "lab_private_hidden.json": data_dir / "lab/private/hidden.json",
         "lab_commitment.json": data_dir / "lab/observer/commitment.json",
         "lab_predictions.json": data_dir / "lab/observer/predictions.json",
+        "discovery_public_train.json": data_dir / "lab_discovery/public/train.json",
+        "discovery_public_queries.json": data_dir / "lab_discovery/public/queries.json",
+        "discovery_private_hidden.json": data_dir / "lab_discovery/private/hidden.json",
+        "discovery_commitment.json": data_dir / "lab_discovery/observer/commitment.json",
+        "discovery_predictions.json": data_dir / "lab_discovery/observer/predictions.json",
     }
     # During in-memory tamper tests raw.json on disk still has original hash; only
     # check hashes when callers pass disk data (validation of raw mutated copies
@@ -610,6 +968,12 @@ def _mutations():
     add("lane_c_lab", "break hidden query count", setpath(["lane_c", "lab_evaluator", "query_count"], 6))
     add("lane_c_lab", "break lab correct count", setpath(["lane_c", "lab_evaluator", "correct"], 6))
     add("lane_c_lab", "flip observer role flag", setpath(["lane_c", "role_separation", "observer_reads_only_public"], False))
+    add("lane_c_discovery", "break discovery query count", setpath(["lane_c_discovery", "discovery_summary", "query_count"], 9))
+    add("lane_c_discovery", "break discovery persistent correct", setpath(["lane_c_discovery", "discovery_summary", "persistent_correct"], 9))
+    add("lane_c_discovery", "break discovery exact flag", setpath(["lane_c_discovery", "discovery_summary", "exact_all_metrics"], False))
+    add("lane_c_discovery", "break discovery heldout rules", setpath(["lane_c_discovery", "rule_families", "heldout"], ["xor"]))
+    add("lane_c_discovery", "flip discovery role flag", setpath(["lane_c_discovery", "role_separation", "observer_reads_only_public"], False))
+    add("lane_c_discovery", "break discovery fabric comparison", setpath(["lane_c_discovery", "discovery_summary", "by_fabric_class", "geometric_low_dim", "count"], 5))
     add("lane_c_lab", "flip reveal flag", setpath(["lane_c", "role_separation", "commitment_written_before_evaluator_reveal"], False))
     add("lane_d_geometry", "break ring base metrics sum", setpath(["lane_d", "geometric_ring", "base_metrics", "sum_ordered_distances"], 223))
     add("lane_d_geometry", "break ring shortcut sum", setpath(["lane_d", "geometric_ring", "shortcut_metrics", "sum_ordered_distances"], 193))
@@ -619,8 +983,8 @@ def _mutations():
     add("lane_d_geometry", "break star leaf delta", setpath(["lane_d", "low_diameter_star", "leaf1_source_sum_delta"], 2))
     add("lane_d_geometry", "break external fixed distance", setpath(["lane_d", "geometry_response_finding", "external_fixed_0_4"], 3))
     add("lane_d_geometry", "break internal distance", setpath(["lane_d", "geometry_response_finding", "internal_shortcut_0_4"], 4))
-    add("lane_d_geometry", "break external bisim flag", setpath(["lane_d", "geometry_response_finding", "external_observer_bisimulation_equivalent"], False))
-    add("lane_d_geometry", "break external relation size", setpath(["lane_d", "geometry_response_finding", "external_observer_relation_size"], 1))
+    add("lane_d_geometry", "break external bisim flag", setpath(["lane_d", "geometry_response_finding", "restricted_external_observer_bisimulation_equivalent"], False))
+    add("lane_d_geometry", "break external relation size", setpath(["lane_d", "geometry_response_finding", "restricted_external_observer_relation_size"], 1))
     add("lane_d_geometry", "break ring base source0", setpath(["lane_d", "geometric_ring", "source0_base"], [0, 1, 2, 3, 5, 5, 6, 7]))
     add("lane_d_geometry", "break ring world size", setpath(["lane_d", "geometric_ring", "world_n_sites"], 8))
     add("lane_d_geometry", "break ring remove restore flag", setpath(["lane_d", "geometric_ring", "remove_restores_base_source0"], False))
@@ -628,6 +992,16 @@ def _mutations():
     add("lane_b_observer", "break min enabled action cost", setpath(["lane_b", "observer_equivalence_pair", "bisimulation", "min_enabled_action_cost_relay"], "2"))
     add("lane_c_lab", "break observer module audit", setpath(["lane_c", "role_separation", "observer_module_imports"], ["core"]))
     add("lane_d_geometry", "make world descriptions equal", lambda r, res: r["lane_d"]["worlds"].__setitem__("ring_shortcut", r["lane_d"]["worlds"]["ring"]))
+    add("lane_a_persistence", "break periodic cycle length", setpath(["lane_a", "richer_profiles", "periodic", "cycle_length"], 1))
+    add("lane_a_persistence", "break replacement persistence", setpath(["lane_a", "richer_profiles", "functional_replacement", "functional_persistence_under_replacement"], False))
+    add("lane_a_persistence", "break accumulation chain", setpath(["lane_a", "richer_profiles", "accumulation", "max_growth_events"], 1))
+    add("lane_b_resource", "break weighted lower bound", setpath(["lane_b", "resource_lower_bound_study", "weighted_cost_model_site1_2_site2_3", "weighted_cost_lower_bound"], "4"))
+    add("lane_b_resource", "break chain shortcut cost", setpath(["lane_b", "resource_lower_bound_study", "cost_model_comparison", "chain_shortcut_cost_4", "min_cost"], "4"))
+    add("lane_b_resource", "break nonlocal boundary", setpath(["lane_b", "resource_lower_bound_study", "nonlocal_boundary_counterexample", "events_required"], 2))
+    add("lane_d_geometry", "flip full interface equivalent", setpath(["lane_d", "geometry_response_finding", "full_interface_observer_bisimulation_equivalent"], True))
+    add("lane_d_geometry", "break full interface witness", setpath(["lane_d", "geometry_response_finding", "full_interface_observer_witness_word"], []))
+    add("lane_d_geometry", "break adaptive edges", setpath(["lane_d", "adaptive_network", "installed_profile", "active_edges"], [[0,1],[1,2],[2,3]]))
+    add("lane_d_geometry", "break adaptive distance", setpath(["lane_d", "adaptive_network", "installed_geometry", "distances_from_site0"], [0,1,2,3]))
     add("lane_e_scope", "flip all physical claims flag", setpath(["lane_e", "all_physical_claims_unclaimed"], False))
     add("lane_e_scope", "make first lift claimed", setpath(["lane_e", "lifts", 0, "claimed_this_stage"], True))
     add("lane_e_scope", "drop lift axioms", setpath(["lane_e", "lifts", 0, "explicit_extra_axioms"], []))

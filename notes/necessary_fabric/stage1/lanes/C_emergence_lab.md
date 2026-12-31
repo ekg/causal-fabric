@@ -1,9 +1,16 @@
-# Lane C artifact — emergence in diverse worlds and blinded lab
+# Lane C artifact — emergence in diverse worlds and blinded discovery labs
 
-Files: `experiments/necessary_fabric/stage1/lane_c.py`, `lab_observer.py` (separate public-only observer module), `data/lab/public/{train,queries}.json`, `data/lab/private/hidden.json`, `data/lab/observer/{commitment,predictions}.json`, `data/raw.json`.
+Files: `experiments/necessary_fabric/stage1/lane_c.py`, `lab_observer.py`, `lane_c_discovery.py`, `lab_observer_discovery.py`, `data/lab*/`.
 
-Families: bidirectional grids and rings plus directed path (geometric local fabrics); stars and complete graphs (non-geometric low-diameter fabrics); dying and noisy controls. Exact all-pairs operational distances are computed by BFS over singleton-source configurations and local propagation events.
+## C1 geometric/low-diameter feature lab
+Train 7 / query 7 worlds; generic query descriptions; separate `lab_observer.py` fits deterministic depth-2 threshold tree (`source_max_distance <= 3/2`, then `role_fraction <= 2/3`), commits before reveal; 7/7 exact, no confident wrong query.
 
-Blinded roles: generator writes public train/query features and private labels separately; observer reads only public files, fits a depth-2 threshold tree, writes commitment and predictions; evaluator reveals hidden labels only after commitment. Learned tree splits on source_max_distance <= 3/2 then role_fraction <= 2/3: negative controls vs low-diameter vs geometric low-dim.
+## C2 diverse-rule discovery lab (held-out rule families)
+- Fabrics: geometric `cycle5,path5,grid2x3`; low-diameter `star5,complete5`.
+- Train: 25 worlds across 5 training rule families `const0,const1,identity,copy,or`.
+- Queries: 10 worlds from held-out rule families `xor` and `majority`.
+- Public data contain generic transition tables only (`id,n,action_count,initial_index,states,transitions`), no rule/fabric/label words.
+- Separate stdlib-only `lab_observer_discovery.py` reads only public files, discovers terminal SCCs/core/max active supports, commits predictions before reveal.
+- Exact results: 10/10 persistent_org, generative, core_size, max_active (0 mismatches). By rule: xor persistent/generative true 3/5; majority 1/5. By fabric class: geometric 2/6; low-diameter 2/4.
 
-Result: 7/7 query predictions exact, including larger grid/ring/path and unseen path size; no confident wrong query. Finite-lab feature classification only; low diameter is not identified with spatial dimension or generativity (see Lane F F2).
+Finite n<=6 evidence only; terminal-SCC support is one operational discovery definition, not universal emergence or ontology.

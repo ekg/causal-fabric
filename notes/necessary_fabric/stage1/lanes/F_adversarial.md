@@ -4,10 +4,10 @@ Files: `experiments/necessary_fabric/stage1/lane_f.py`, `data/raw.json`.
 
 Six attacks preserved:
 - F1: static/noisy controls refute single-scalar sufficiency for generativity.
-- F2: low diameter <=2 does not identify geometric order or generativity; star/complete saturate response while ring shows 12-unit source sum response.
-- F3: Lane B retention necessity is policy-conditional; hidden original-class label repair restores collapsed states differently.
-- F4: direct vs relay behavior bisimilar under {0,2} interface but realization costs 1 vs 2; causal distance not observable from behavior alone.
-- F5: resemblance/leakage attack mitigated by disjoint generator/observer/evaluator, public-only observer, commitment before reveal, held-out sizes/families; finite-lab evidence only.
-- F6: external fixed geometry vs internal organization-relative geometry disagree (0->4 distance 4 vs 1) while external bisimulation relation stays closed.
+- F2: low diameter <=2 does not identify geometric order/generativity; star/complete saturate persistent-structure response while ring shows delta 12.
+- F3: retention necessity is conditional on common accessible repair policy; hidden original-class label repairs collapsed state differently (`[]` vs `["set0"]`).
+- F4: direct/relay behavior bisimilar under {0,2} interface (relation size 6) but pulse costs 1 vs 2; causal distance not observable from behavior alone.
+- F5: resemblance/leakage attack mitigated by disjoint generator/observer/evaluator, generic public data, commitment before reveal, held-out sizes/families; finite-lab evidence only.
+- F6: fixed supplied-topology geometry model (0->4=4) vs internal organization-relative geometry (0->4=1) disagree; full-interface observer separates baseline/shortcut with witness `["short_forward"]` relation size 4, while restricted interface excluding short_forward is bisimilar relation size 24. Geometry claims must state model/layer/interface.
 
-Preserved disagreements: policy condition on retention; internal vs external geometry; finite lab classification vs ontology. Refuted/scoped claims: single-scalar persistence/activity metric; low diameter as geometry/generativity; universal causal-distance identifiability; unqualified common-repair theorem. No universe-resemblance selection was used.
+Preserved disagreements/refuted claims retained; no universe-resemblance selection.

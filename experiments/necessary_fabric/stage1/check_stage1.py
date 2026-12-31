@@ -82,6 +82,8 @@ REQUIRED_CODE: Tuple[str, ...] = (
     "experiments/necessary_fabric/stage1/lane_a.py",
     "experiments/necessary_fabric/stage1/lane_b.py",
     "experiments/necessary_fabric/stage1/lane_c.py",
+    "experiments/necessary_fabric/stage1/lane_c_discovery.py",
+    "experiments/necessary_fabric/stage1/lab_observer_discovery.py",
     "experiments/necessary_fabric/stage1/lane_d.py",
     "experiments/necessary_fabric/stage1/lane_e.py",
     "experiments/necessary_fabric/stage1/lane_f.py",
@@ -99,6 +101,11 @@ REQUIRED_DATA: Tuple[str, ...] = (
     "experiments/necessary_fabric/stage1/data/lab/private/hidden.json",
     "experiments/necessary_fabric/stage1/data/lab/observer/commitment.json",
     "experiments/necessary_fabric/stage1/data/lab/observer/predictions.json",
+    "experiments/necessary_fabric/stage1/data/lab_discovery/public/train.json",
+    "experiments/necessary_fabric/stage1/data/lab_discovery/public/queries.json",
+    "experiments/necessary_fabric/stage1/data/lab_discovery/private/hidden.json",
+    "experiments/necessary_fabric/stage1/data/lab_discovery/observer/commitment.json",
+    "experiments/necessary_fabric/stage1/data/lab_discovery/observer/predictions.json",
 )
 PRIOR_PATHS: Tuple[str, ...] = (
     "experiments/necessary_causal_geometry",
@@ -115,13 +122,23 @@ LEAN_DECLARATIONS: Tuple[str, ...] = (
     "BehEq",
     "Distinguishable",
     "Restores",
+    "RestoresState",
+    "outputTrace",
+    "activeSites",
+    "activeCount",
+    "wordCost",
     "recovery_preserves_distinct_damaged_states",
+    "state_repair_preserves_distinct_damaged_states",
     "repair_restores_empty_continuation",
+    "generative_event_lower_bound",
+    "generative_cost_lower_bound",
 )
 LEAN_THEOREMS: Tuple[str, ...] = (
     "recovery_preserves_distinct_damaged_states",
     "state_repair_preserves_distinct_damaged_states",
     "repair_restores_empty_continuation",
+    "generative_event_lower_bound",
+    "generative_cost_lower_bound",
 )
 ALLOWED_LEAN_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 EXPECTED_VISUALIZATION_FIGURES: Tuple[str, ...] = (
@@ -857,8 +874,8 @@ def _check_visualization_semantics(
             "external_fixed_1_2",
             "internal_shortcut_0_4",
             "internal_shortcut_1_2",
-            "external_observer_relation_size",
-            "external_observer_bisimulation_equivalent",
+            "restricted_external_observer_relation_size",
+            "restricted_external_observer_bisimulation_equivalent",
         )
         for key in required_external:
             if key not in external:
@@ -1011,10 +1028,10 @@ def check_visualizations(errors: List[str], details: Dict[str, Any]) -> None:
             ("lane_d_observer", "internal_shortcut_0_4"): 1,
             ("lane_d_observer", "external_fixed_1_2"): 2,
             ("lane_d_observer", "internal_shortcut_1_2"): 1,
-            ("lane_d_observer", "external_observer_relation_size"): 24,
+            ("lane_d_observer", "restricted_external_observer_relation_size"): 24,
             (
                 "lane_d_observer",
-                "external_observer_bisimulation_equivalent",
+                "restricted_external_observer_bisimulation_equivalent",
             ): True,
         }
         for path, expected in expected_kv.items():

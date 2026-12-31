@@ -529,8 +529,19 @@ def test_lane_d_ring_star_geometry_exact_and_layers():
     assert finding["internal_shortcut_0_4"] == 1
     assert finding["external_fixed_1_2"] == 2
     assert finding["internal_shortcut_1_2"] == 1
-    assert finding["external_observer_bisimulation_equivalent"] is True
-    assert finding["external_observer_relation_size"] == 24
+    assert finding["restricted_external_observer_bisimulation_equivalent"] is True
+    assert finding["restricted_external_observer_relation_size"] == 24
+    assert finding["full_interface_observer_bisimulation_equivalent"] is False
+    assert finding["full_interface_observer_relation_size"] == 4
+    assert finding["full_interface_observer_witness_word"] == ["short_forward"]
+    assert finding["flag_reading_observer_bisimulation_equivalent"] is False
+    ad = out["adaptive_network"]
+    assert ad["initial_profile"]["active_edges"] == [[0, 1], [1, 2], [2, 3]]
+    assert ad["installed_profile"]["active_edges"] == [[0, 1], [0, 2], [1, 2], [2, 3]]
+    assert ad["initial_geometry"]["distances_from_site0"] == [0, 1, 2, 3]
+    assert ad["installed_geometry"]["distances_from_site0"] == [0, 1, 1, 2]
+    assert ad["removed_geometry"]["distances_from_site0"] == [0, 1, 2, 3]
+    assert ad["installed_equals_initial_after_remove"] is True
     layers = out["layer_distinction"]
     assert layers["same_supplied_graph_two_internal_values"] == {
         "ring_flag0": [0, 1, 2, 3, 4, 5, 6, 7],
@@ -563,6 +574,88 @@ def test_lane_d_ring_star_geometry_exact_and_layers():
     assert ext.equivalent is True
     assert ext.relation_size == 24
 
+
+
+def test_resource_lower_bound_and_richer_operational_profiles():
+    raw = _raw()
+    a = lane_a.build_lane()
+    richer = a["richer_profiles"]
+    assert richer["periodic"]["cycle_length"] == 2
+    assert richer["periodic"]["nontrivial_periodic"] is True
+    assert richer["functional_replacement"]["functional_persistence_under_replacement"] is True
+    assert richer["functional_replacement"]["changed_encoding"] is True
+    assert richer["functional_replacement"]["witness_replacement_word"] == ["set1"]
+    assert richer["accumulation"]["max_growth_events"] == 2
+    assert richer["accumulation"]["new_role_count"] == 2
+    assert richer["accumulation"]["chain_actions"] == ["reproduce1", "reproduce2"]
+    assert richer["accumulation"]["chain_roles"] == [[0], [0, 1], [0, 1, 2]]
+    b = lane_b.build_lane()
+    rs = b["resource_lower_bound_study"]
+    assert rs["theorem_id"] == "B_GENERATIVE_RESOURCE_LOWER_BOUND"
+    assert rs["uniform_cost_model"]["event_count_lower_bound"] == 2
+    assert rs["uniform_cost_model"]["actual_min_event_count"] == 2
+    assert rs["uniform_cost_model"]["actual_min_weighted_cost"] == "2"
+    assert rs["weighted_cost_model_site1_2_site2_3"]["weighted_cost_lower_bound"] == "5"
+    assert rs["weighted_cost_model_site1_2_site2_3"]["actual_min_weighted_cost"] == "5"
+    assert rs["weighted_cost_model_site1_2_site2_3"]["weighted_bound_tight"] is True
+    assert rs["redundant_storage_tradeoff"]["actual_min_event_count"] == 1
+    assert rs["redundant_storage_tradeoff"]["actual_min_weighted_cost"] == "3"
+    cmp = rs["cost_model_comparison"]
+    assert cmp["chain_no_shortcut"]["min_event_count"] == 3
+    assert cmp["chain_no_shortcut"]["min_cost"] == "3"
+    assert cmp["chain_shortcut_cost_2"]["min_event_count"] == 1
+    assert cmp["chain_shortcut_cost_2"]["min_cost"] == "2"
+    assert cmp["chain_shortcut_cost_4"]["min_event_count"] == 1
+    assert cmp["chain_shortcut_cost_4"]["min_cost"] == "3"
+    assert rs["nonlocal_boundary_counterexample"]["violates_lower_bound_by"] == 1
+    assert rs["lean_theorems"] == ["generative_event_lower_bound", "generative_cost_lower_bound"]
+
+
+def test_lane_c_discovery_diverse_rule_families_and_heldout():
+    raw = _raw()
+    out = raw["lane_c_discovery"]
+    assert out["rule_families"]["heldout"] == ["xor", "majority"]
+    assert "xor" not in out["rule_families"]["train"] and "majority" not in out["rule_families"]["train"]
+    assert out["fabric_families"]["geometric_low_dim"] == ["cycle5", "path5", "grid2x3"]
+    assert out["fabric_families"]["low_diameter_non_geometric"] == ["star5", "complete5"]
+    ds = out["discovery_summary"]
+    assert ds["query_count"] == 10
+    assert ds["persistent_correct"] == 10
+    assert ds["generative_correct"] == 10
+    assert ds["core_size_correct"] == 10
+    assert ds["max_active_correct"] == 10
+    assert ds["exact_all_metrics"] is True
+    assert ds["mismatch_count"] == 0
+    assert ds["by_rule"]["xor"]["count"] == 5 and ds["by_rule"]["majority"]["count"] == 5
+    assert ds["by_fabric_class"]["geometric_low_dim"]["count"] == 6
+    assert ds["by_fabric_class"]["low_diameter_non_geometric"]["count"] == 4
+    rs = out["role_separation"]
+    for flag in ("generator_writes_evaluation_labels_separately",
+                 "observer_imports_no_generator", "observer_reads_only_public",
+                 "commitment_written_before_evaluator_reveal"):
+        assert rs[flag] is True
+    assert rs["observer_module"] == "lab_observer_discovery.py"
+    assert set(rs["observer_module_imports"]).issubset({"__future__", "json", "pathlib", "typing"})
+    # Public files contain transition tables only, no rule/fabric labels.
+    pub = DATA / "lab_discovery" / "public"
+    for name in ("train.json", "queries.json"):
+        txt = (pub / name).read_text().lower()
+        for leak in ("geometric_low_dim", "low_diameter_non_geometric", "xor", "majority", "star5", "complete5", "const0", "copy"):
+            assert leak not in txt
+        worlds = json.loads((pub / name).read_text())["worlds"]
+        for w in worlds:
+            assert set(w) == {"id", "n", "action_count", "initial_index", "states", "transitions"}
+    # Predictions are committed before reveal.
+    obs = DATA / "lab_discovery" / "observer"
+    assert (obs / "commitment.json").exists() and (obs / "predictions.json").exists()
+    preds = json.loads((obs / "predictions.json").read_text())["predictions"]
+    hidden = json.loads((DATA / "lab_discovery" / "private" / "hidden.json").read_text())["rows"]
+    assert {p["id"] for p in preds} == {h["id"] for h in hidden}
+    for p in preds:
+        h = next(x for x in hidden if x["id"] == p["id"])
+        assert p["persistent_org"] == h["truth"]["persistent_org"]
+        assert p["generative"] == h["truth"]["generative"]
+        assert p["max_terminal_active"] == h["truth"]["max_terminal_active"]
 
 def test_lane_e_scope_flags_and_source_review():
     raw = _raw()
@@ -663,8 +756,10 @@ def test_lane_f_adversarial_scope_and_disagreements():
     assert f5["commitment_before_reveal"] is True
 
     f6 = attacks["F6_external_internal_geometry_disagreement"]["evidence"]
-    assert f6["external_0_4"] == 4 and f6["internal_0_4"] == 1
-    assert f6["external_observer_equivalent"] is True
+    assert f6["external_model_0_4"] == 4 and f6["internal_0_4"] == 1
+    assert f6["restricted_external_observer_equivalent"] is True
+    assert f6["full_interface_observer_equivalent"] is False
+    assert f6["full_interface_witness_word"] == ["short_forward"]
     assert f6["ring_flag0"] == [0, 1, 2, 3, 4, 5, 6, 7]
     assert f6["ring_flag1"] == [0, 1, 2, 3, 1, 2, 3, 4]
 
@@ -688,7 +783,9 @@ def test_verifier_independent_and_tamper_contract():
     assert set(categories) == {
         "lane_a_persistence",
         "lane_b_observer",
+        "lane_b_resource",
         "lane_b_theorem",
+        "lane_c_discovery",
         "lane_c_lab",
         "lane_d_geometry",
         "lane_e_scope",

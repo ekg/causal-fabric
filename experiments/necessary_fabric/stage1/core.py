@@ -449,3 +449,203 @@ def organizational_profile(
             "event count is an explicit cost, not global time."
         ),
     }
+
+# ---------- adaptive causal networks and richer organizational profiles ----------
+
+@dataclass(frozen=True)
+class AdaptiveNetworkSpec:
+    """Interpretation of a World's local sites as a mutable causal network.
+
+    ``signal_sites`` are sites carrying distinctions/markers; ``link_registers``
+    maps an ordered pair of signal sites to the local topology-register site
+    whose state value 1 means that directed causal link is currently active.
+    Topology changes are therefore local events writing topology-register sites;
+    propagation events read the register, so the active causal topology is a
+    function of evolving local state, not a fixed supplied graph.
+    """
+    signal_sites: Tuple[int, ...]
+    link_registers: Dict[Tuple[int, int], int]
+
+    def active_edges(self, state: State) -> FrozenSet[Tuple[int, int]]:
+        return frozenset((u, v) for (u, v), reg in self.link_registers.items() if state[reg] == 1)
+
+    def active_edges_witness(self, state: State) -> List[Dict[str, Any]]:
+        return [
+            {"from": u, "to": v, "register": reg, "active": bool(state[reg] == 1)}
+            for (u, v), reg in sorted(self.link_registers.items())
+        ]
+
+
+def adaptive_network_profile(spec: AdaptiveNetworkSpec, world: World, state: State) -> Dict[str, Any]:
+    edges = spec.active_edges(state)
+    return {
+        "signal_sites": list(spec.signal_sites),
+        "active_edges": [list(e) for e in sorted(edges)],
+        "edge_registers": spec.active_edges_witness(state),
+        "out_neighbors": {str(u): sorted(v for (a, v) in edges if a == u) for u in spec.signal_sites},
+    }
+
+
+def periodic_persistence_profile(
+    world: World,
+    init: State,
+    org_predicate: Callable[[State], bool],
+    internal_actions: Sequence[str],
+) -> Dict[str, Any]:
+    """Exact recurrent/periodic persistence profile over finite internal actions.
+
+    Finds reachable states satisfying ``org_predicate`` and a directed cycle in
+    their internal-action transition graph.  A cycle of length > 1 is
+    non-stationary periodic persistence; a self-loop is stationary repetition.
+    """
+    reach = reachable_states(world, init, actions=internal_actions)
+    org_states = sorted([s for s in reach if org_predicate(s)], key=repr)
+    org_set = set(org_states)
+    adj: Dict[State, List[Tuple[str, State]]] = {}
+    for s in org_states:
+        out = []
+        for a in internal_actions:
+            nxt = apply_action(world, s, a)
+            if nxt is not None and nxt in org_set:
+                out.append((a, nxt))
+        adj[s] = out
+    color: Dict[State, int] = {s: 0 for s in org_states}
+    for root in org_states:
+        if color.get(root, 0) != 0:
+            continue
+        stack: List[Tuple[State, Iterable[Tuple[str, State]]]] = [(root, iter(adj[root]))]
+        color[root] = 1
+        while stack:
+            node, it = stack[-1]
+            try:
+                a, nxt = next(it)
+            except StopIteration:
+                color[node] = 2
+                stack.pop()
+                continue
+            if color.get(nxt, 0) == 1:
+                stack_nodes = [n for n, _ in stack]
+                start = stack_nodes.index(nxt)
+                cycle_states = stack_nodes[start:]
+                # Recover cycle actions by walking the chosen transition labels.
+                cycle_actions: List[str] = []
+                cur = nxt
+                for i in range(start, len(stack_nodes)):
+                    # find an action from stack_nodes[i] to next node in cycle
+                    src = stack_nodes[i]
+                    dest = stack_nodes[i + 1] if i + 1 < len(stack_nodes) else nxt
+                    for aa, dd in adj[src]:
+                        if dd == dest:
+                            cycle_actions.append(aa)
+                            break
+                    cur = dest
+                path_to_cycle = list(reach[cycle_states[0]][0])
+                return {
+                    "org_state_count": len(org_states),
+                    "has_cycle": True,
+                    "cycle_length": len(cycle_states),
+                    "nontrivial_periodic": len(cycle_states) > 1,
+                    "cycle_states": [list(s) for s in cycle_states],
+                    "cycle_actions": cycle_actions,
+                    "path_to_cycle": path_to_cycle,
+                }
+            if color.get(nxt, 0) == 0:
+                color[nxt] = 1
+                stack.append((nxt, iter(adj[nxt])))
+    return {
+        "org_state_count": len(org_states),
+        "has_cycle": False,
+        "cycle_length": 0,
+        "nontrivial_periodic": False,
+        "cycle_states": [],
+        "cycle_actions": [],
+        "path_to_cycle": [],
+    }
+
+
+def accumulation_profile(
+    world: World,
+    init: State,
+    active_sites: Sequence[int],
+    internal_actions: Sequence[str],
+) -> Dict[str, Any]:
+    """Exact organizational accumulation chain through strictly expanding roles.
+
+    A growth edge is an internal action from state x to y with
+    ``roles(x) < roles(y)`` (strict set inclusion).  Because role sets grow
+    strictly, the growth graph is acyclic; the longest growth path from init
+    gives the accumulation witness (number of growth events and new roles).
+    """
+    reach = reachable_states(world, init, actions=internal_actions)
+    roles = {s: roles_for_action(s, active_sites) for s in reach}
+    init_roles = roles[init]
+    best: Dict[State, Tuple[int, Tuple[str, ...], Tuple[State, ...], FrozenSet[int]]] = {
+        init: (0, (), (init,), init_roles)
+    }
+    # Process states in increasing role-cardinality order (strict growth only).
+    for s in sorted(reach, key=lambda st: (len(roles[st]), repr(roles[st]), repr(st))):
+        if s not in best:
+            continue
+        length, actions, states, rset = best[s]
+        for a in internal_actions:
+            nxt = apply_action(world, s, a)
+            if nxt is None or nxt not in reach:
+                continue
+            if rset < roles[nxt]:
+                cand = (length + 1, actions + (a,), states + (nxt,), roles[nxt])
+                prev = best.get(nxt)
+                if prev is None or cand[:2] > prev[:2] or (cand[:2] == prev[:2] and repr(states) < repr(prev[2])):
+                    best[nxt] = cand
+    best_state = max(best, key=lambda st: (best[st][0], len(best[st][3]), repr(st)))
+    length, actions, states, rset = best[best_state]
+    return {
+        "initial_roles": sorted(init_roles),
+        "max_growth_events": length,
+        "new_role_count": len(rset - init_roles),
+        "accumulation": length >= 1,
+        "chain_states": [list(s) for s in states],
+        "chain_actions": list(actions),
+        "chain_roles": [sorted(roles[s]) for s in states],
+    }
+
+
+def functional_replacement_profile(
+    world: World,
+    init: State,
+    org_predicate: Callable[[State], bool],
+    role_readout: Callable[[State], Any],
+    replacement_actions: Sequence[str],
+) -> Dict[str, Any]:
+    """Operational functional persistence under representation replacement.
+
+    Existence of a finite replacement word reaching a **different** state that
+    still satisfies the organization predicate and has the same declared
+    functional role readout as init.
+    """
+    reach = reachable_states(world, init, actions=replacement_actions)
+    init_readout = role_readout(init)
+    candidates = []
+    for s, (path, cost) in sorted(reach.items(), key=lambda kv: (len(kv[1][0]), kv[1][0], repr(kv[0]))):
+        if s == init:
+            continue
+        if org_predicate(s) and role_readout(s) == init_readout:
+            candidates.append((s, path, cost))
+    if not candidates:
+        return {
+            "functional_persistence_under_replacement": False,
+            "changed_encoding": False,
+            "init_role_readout": repr(init_readout),
+            "witness_replacement_word": [],
+            "witness_state": None,
+        }
+    s, path, cost = candidates[0]
+    return {
+        "functional_persistence_under_replacement": True,
+        "changed_encoding": list(s) != list(init),
+        "init_role_readout": repr(init_readout),
+        "replacement_role_readout": repr(role_readout(s)),
+        "witness_replacement_word": list(path),
+        "witness_state": list(s),
+        "witness_cost": str(cost),
+    }
+

@@ -344,6 +344,8 @@ def recompute_semantics(raw: Mapping[str, Any]) -> Dict[str, Any]:
         "summary": copy.deepcopy(lane_a["summary"]),
         "expected_summary": copy.deepcopy(lane_a["expected_summary"]),
         "negative_control_lesson": lane_a["negative_control_lesson"],
+        "richer_profiles": copy.deepcopy(lane_a["richer_profiles"]),
+        "formalization_note": lane_a["formalization_note"],
         "recomputed": recomputed_a,
         "expected_summary_matches_recomputed": expected_summary_matches,
     }
@@ -420,6 +422,7 @@ def recompute_semantics(raw: Mapping[str, Any]) -> Dict[str, Any]:
         "boundary_counterexample": copy.deepcopy(boundary),
         "finite_enumeration": copy.deepcopy(finite_enum),
         "observer_equivalence_pair": copy.deepcopy(obs_pair),
+        "resource_lower_bound_study": copy.deepcopy(lane_b["resource_lower_bound_study"]),
         "recomputed": {
             "observer_equivalent": bisim["equivalent"],
             "observer_relation_size": bisim["relation_size"],
@@ -508,7 +511,7 @@ def recompute_semantics(raw: Mapping[str, Any]) -> Dict[str, Any]:
     _require(finding["internal_shortcut_0_4"] == ring_pair_short, "finding internal_shortcut_0_4 mismatch")
     _require(finding["external_fixed_1_2"] == star_pair_base, "finding external_fixed_1_2 mismatch")
     _require(finding["internal_shortcut_1_2"] == star_pair_short, "finding internal_shortcut_1_2 mismatch")
-    _require(finding["external_observer_bisimulation_equivalent"] is True, "external observer bisimulation not equivalent")
+    _require(finding["restricted_external_observer_bisimulation_equivalent"] is True, "external observer bisimulation not equivalent")
 
     # Independent recomputation of the fixed-external-observer product relation size.
     shortcut_targets = [
@@ -519,8 +522,8 @@ def recompute_semantics(raw: Mapping[str, Any]) -> Dict[str, Any]:
     shortcut_to = shortcut_targets[0]
     ext_rel_recomputed = _external_ring_bisimulation_relation_size(ring_n, shortcut_to)
     _require(
-        finding["external_observer_relation_size"] == ext_rel_recomputed,
-        f"external_observer_relation_size {finding['external_observer_relation_size']} != recomputed {ext_rel_recomputed}",
+        finding["restricted_external_observer_relation_size"] == ext_rel_recomputed,
+        f"external_observer_relation_size {finding['restricted_external_observer_relation_size']} != recomputed {ext_rel_recomputed}",
     )
     _require(
         layer["same_supplied_graph_two_internal_values"]["ring_flag0"] == ring["source0_base"]
@@ -558,6 +561,7 @@ def recompute_semantics(raw: Mapping[str, Any]) -> Dict[str, Any]:
         "low_diameter_star": star_sem,
         "geometry_response_finding": copy.deepcopy(finding),
         "layer_distinction": copy.deepcopy(layer),
+        "adaptive_network": copy.deepcopy(lane_d["adaptive_network"]),
         "scope_note": lane_d["scope_note"],
         "recomputed": {
             "ring_base_metrics": ring_base_metrics,
@@ -585,9 +589,9 @@ def recompute_semantics(raw: Mapping[str, Any]) -> Dict[str, Any]:
             "star_all_pairs_sum_base": star_base_metrics["sum_ordered_distances"],
             "star_all_pairs_sum_shortcut": star_short_metrics["sum_ordered_distances"],
             "star_all_pairs_sum_delta": star_all_delta,
-            "external_observer_relation_size": ext_rel_recomputed,
-            "external_observer_relation_size_raw": finding["external_observer_relation_size"],
-            "external_observer_bisimulation_equivalent": finding["external_observer_bisimulation_equivalent"],
+            "restricted_external_observer_relation_size": ext_rel_recomputed,
+            "external_observer_relation_size_raw": finding["restricted_external_observer_relation_size"],
+            "restricted_external_observer_bisimulation_equivalent": finding["restricted_external_observer_bisimulation_equivalent"],
             "external_fixed_0_4": ring_pair_base,
             "internal_shortcut_0_4": ring_pair_short,
             "external_fixed_1_2": star_pair_base,
@@ -668,8 +672,8 @@ def recompute_semantics(raw: Mapping[str, Any]) -> Dict[str, Any]:
             "diameter_shortcut": star_short_metrics["diameter"],
         },
         "lane_d_observer": {
-            "external_observer_bisimulation_equivalent": finding["external_observer_bisimulation_equivalent"],
-            "external_observer_relation_size": finding["external_observer_relation_size"],
+            "restricted_external_observer_bisimulation_equivalent": finding["restricted_external_observer_bisimulation_equivalent"],
+            "restricted_external_observer_relation_size": finding["restricted_external_observer_relation_size"],
             "external_observer_relation_size_recomputed": ext_rel_recomputed,
             "external_fixed_0_4": ring_pair_base,
             "internal_shortcut_0_4": ring_pair_short,
@@ -993,7 +997,7 @@ def _render_geometry_response(sem: Dict[str, Any]) -> Tuple[str, str, str, Dict[
 
     title = "Stage-1 Lane D ring/star operational distances and persistent-shortcut deltas"
     desc = (
-        f"Exact {ring['n']}-site operational-distance matrices and source profiles for the geometric "
+        f"Exact {ring['n']}-signal-site (+1 flag site) operational-distance matrices and source profiles for the geometric "
         "directed ring and low-diameter star fabrics before and after installing a persistent "
         "internal shortcut, including all-pairs sums, source sums, pair deltas, and the fixed "
         "external observer versus internal organization-relative geometry comparison."
@@ -1008,6 +1012,7 @@ def _render_geometry_response(sem: Dict[str, Any]) -> Tuple[str, str, str, Dict[
         "low_diameter_star": copy.deepcopy(star),
         "geometry_response_finding": copy.deepcopy(finding),
         "layer_distinction": copy.deepcopy(layer),
+        "adaptive_network": copy.deepcopy(ld["adaptive_network"]),
         "scope_note": ld["scope_note"],
         "recomputed": copy.deepcopy(ld["recomputed"]),
     }
@@ -1095,8 +1100,8 @@ def _render_geometry_response(sem: Dict[str, Any]) -> Tuple[str, str, str, Dict[
     parts.append(_text_el(24, y, "Layer distinction: fixed external observer vs internal organization-relative geometry", size=13, weight="bold"))
     y += 18
     layer_lines = [
-        f'external_observer_bisimulation_equivalent={jval(finding["external_observer_bisimulation_equivalent"])}  '
-        f'external_observer_relation_size={jval(finding["external_observer_relation_size"])}',
+        f'external_observer_bisimulation_equivalent={jval(finding["restricted_external_observer_bisimulation_equivalent"])}  '
+        f'external_observer_relation_size={jval(finding["restricted_external_observer_relation_size"])}',
         f'ring 0->4: external_fixed_0_4={jval(finding["external_fixed_0_4"])}  '
         f'internal_shortcut_0_4={jval(finding["internal_shortcut_0_4"])}',
         f'star 1->2: external_fixed_1_2={jval(finding["external_fixed_1_2"])}  '
@@ -1142,7 +1147,7 @@ def _render_observer_access(sem: Dict[str, Any]) -> Tuple[str, str, str, Dict[st
         f"(bisimulation relation size {bisim['relation_size']}, realization costs "
         f"{bisim['pulse_cost_direct']} versus {bisim['pulse_cost_relay']}, "
         f"hidden site differs after pulse) and Lane D fixed external ring observer "
-        f"(bisimulation relation size {finding['external_observer_relation_size']}) versus "
+        f"(bisimulation relation size {finding['restricted_external_observer_relation_size']}) versus "
         f"internal organization-relative 0->4 distance {finding['external_fixed_0_4']} versus "
         f"{finding['internal_shortcut_0_4']}."
     )
@@ -1161,12 +1166,13 @@ def _render_observer_access(sem: Dict[str, Any]) -> Tuple[str, str, str, Dict[st
             "boundary_counterexample": copy.deepcopy(lb["boundary_counterexample"]),
             "finite_enumeration": copy.deepcopy(lb["finite_enumeration"]),
             "observer_equivalence_pair": copy.deepcopy(obs),
+            "resource_lower_bound_study": copy.deepcopy(lb["resource_lower_bound_study"]),
             "recomputed": copy.deepcopy(recomputed_b),
         },
         "lane_d_external_observer": {
-            "external_observer_bisimulation_equivalent": finding["external_observer_bisimulation_equivalent"],
-            "external_observer_relation_size": finding["external_observer_relation_size"],
-            "external_observer_relation_size_recomputed": ld["recomputed"]["external_observer_relation_size"],
+            "restricted_external_observer_bisimulation_equivalent": finding["restricted_external_observer_bisimulation_equivalent"],
+            "restricted_external_observer_relation_size": finding["restricted_external_observer_relation_size"],
+            "external_observer_relation_size_recomputed": ld["recomputed"]["restricted_external_observer_relation_size"],
             "external_fixed_0_4": finding["external_fixed_0_4"],
             "internal_shortcut_0_4": finding["internal_shortcut_0_4"],
             "external_fixed_1_2": finding["external_fixed_1_2"],
@@ -1275,10 +1281,10 @@ def _render_observer_access(sem: Dict[str, Any]) -> Tuple[str, str, str, Dict[st
     parts.append(_text_el(24, y, "Lane D fixed external observer access vs internal organization-relative geometry", size=13, weight="bold"))
     y += 18
     ext_lines = [
-        f'external_observer_bisimulation_equivalent={jval(finding["external_observer_bisimulation_equivalent"])}  '
-        f'external_observer_relation_size={jval(finding["external_observer_relation_size"])}  '
+        f'external_observer_bisimulation_equivalent={jval(finding["restricted_external_observer_bisimulation_equivalent"])}  '
+        f'external_observer_relation_size={jval(finding["restricted_external_observer_relation_size"])}  '
         f'external_observer_relation_size_recomputed='
-        f'{jval(ld["recomputed"]["external_observer_relation_size"])}',
+        f'{jval(ld["recomputed"]["restricted_external_observer_relation_size"])}',
         f'ring 0->4: external_fixed_0_4={jval(finding["external_fixed_0_4"])}  '
         f'internal_shortcut_0_4={jval(finding["internal_shortcut_0_4"])}  '
         f'delta={jval(finding["external_fixed_0_4"] - finding["internal_shortcut_0_4"])}',
@@ -1288,7 +1294,7 @@ def _render_observer_access(sem: Dict[str, Any]) -> Tuple[str, str, str, Dict[st
         f'ring_flag0={jval(layer["same_supplied_graph_two_internal_values"]["ring_flag0"])}  '
         f'ring_flag1={jval(layer["same_supplied_graph_two_internal_values"]["ring_flag1"])}',
         f'relation sizes: Lane B observer relation_size={jval(bisim["relation_size"])} / '
-        f'Lane D external observer relation_size={jval(finding["external_observer_relation_size"])}',
+        f'Lane D external observer relation_size={jval(finding["restricted_external_observer_relation_size"])}',
     ]
     for line in ext_lines:
         y = _add_wrapped(parts, y, line, x=32, size=10, fill="#1f2937", max_chars=150, leading=14)

@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-import lane_a, lane_b, lane_c, lane_d, lane_e, lane_f  # noqa: E402
+import lane_a, lane_b, lane_c, lane_c_discovery, lane_d, lane_e, lane_f  # noqa: E402
 
 
 def sha256_file(path: Path) -> str:
@@ -24,6 +24,7 @@ def main() -> None:
     a = lane_a.build_lane()
     b = lane_b.build_lane()
     c = lane_c.build_lane(data_dir)
+    c2 = lane_c_discovery.build_lane(data_dir)
     d = lane_d.build_lane()
     e = lane_e.build_lane()
     f = lane_f.build_lane(a, b, c, d)
@@ -32,6 +33,7 @@ def main() -> None:
         "lane_a": a,
         "lane_b": b,
         "lane_c": c,
+        "lane_c_discovery": c2,
         "lane_d": d,
         "lane_e": e,
         "lane_f": f,
@@ -57,6 +59,15 @@ def main() -> None:
             "confident_wrong_count": len(c["lab_evaluator"]["confident_wrong"]),
             "learned_tree": c["lab_observer"]["learned_tree"],
         },
+        "diverse_rule_discovery": c2["discovery_summary"],
+        "richer_operational_profiles": a["richer_profiles"],
+        "resource_lower_bound": {
+            "theorem_id": b["resource_lower_bound_study"]["theorem_id"],
+            "uniform": b["resource_lower_bound_study"]["uniform_cost_model"],
+            "weighted": b["resource_lower_bound_study"]["weighted_cost_model_site1_2_site2_3"],
+            "redundant": b["resource_lower_bound_study"]["redundant_storage_tradeoff"],
+            "cost_model_comparison": b["resource_lower_bound_study"]["cost_model_comparison"],
+        },
         "geometry_response": d["geometry_response_finding"],
         "geometry_layer_distinction": d["layer_distinction"],
         "lift_scope": {
@@ -76,6 +87,11 @@ def main() -> None:
             "lab_private_hidden.json": sha256_file(data_dir / "lab/private/hidden.json"),
             "lab_commitment.json": sha256_file(data_dir / "lab/observer/commitment.json"),
             "lab_predictions.json": sha256_file(data_dir / "lab/observer/predictions.json"),
+            "discovery_public_train.json": sha256_file(data_dir / "lab_discovery/public/train.json"),
+            "discovery_public_queries.json": sha256_file(data_dir / "lab_discovery/public/queries.json"),
+            "discovery_private_hidden.json": sha256_file(data_dir / "lab_discovery/private/hidden.json"),
+            "discovery_commitment.json": sha256_file(data_dir / "lab_discovery/observer/commitment.json"),
+            "discovery_predictions.json": sha256_file(data_dir / "lab_discovery/observer/predictions.json"),
         },
     }
     (data_dir / "results.json").write_text(json.dumps(results, indent=2, sort_keys=True) + "\n")

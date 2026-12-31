@@ -17,7 +17,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from core import (
     Event, World, apply_action, interface_bisimulation, reachable_states,
-    shortest_event_paths,
+    shortest_event_paths, AdaptiveNetworkSpec, adaptive_network_profile,
 )
 
 
@@ -128,6 +128,53 @@ def _all_pair_matrix(world: World, n_sites: int, flag: int, propagation: Sequenc
     return mat
 
 
+
+def adaptive_topology_world():
+    """Genuine adaptive causal network: topology registers gate directed links.
+
+    Four signal sites 0..3 and four topology-register sites 4..7.  Registers
+    4,5,6 initially enable chain links 0->1,1->2,2->3; register 7 initially
+    disables shortcut 0->2.  Local events write register 7 to install/remove
+    the shortcut, and propagation events read their link register before
+    writing a target signal site.  The active causal graph is therefore a
+    function of evolving local state, not a fixed supplied graph.
+    """
+    initial = (1, 0, 0, 0, 1, 1, 1, 0)
+    events = {
+        "prop01": Event("prop01", (0, 4, 1), 1, lambda reads, old: 1 if (reads[0] == 1 and reads[1] == 1) else None),
+        "prop12": Event("prop12", (1, 5, 2), 2, lambda reads, old: 1 if (reads[0] == 1 and reads[1] == 1) else None),
+        "prop23": Event("prop23", (2, 6, 3), 3, lambda reads, old: 1 if (reads[0] == 1 and reads[1] == 1) else None),
+        "prop02": Event("prop02", (0, 7, 2), 2, lambda reads, old: 1 if (reads[0] == 1 and reads[1] == 1) else None),
+        "install02": Event("install02", (7,), 7, lambda reads, old: 1),
+        "remove02": Event("remove02", (7,), 7, lambda reads, old: 0),
+        "noop": Event("noop", (), 0, lambda reads, old: old),
+    }
+    world = World(
+        n=8, initial=initial, events=events,
+        site_names=("s0", "s1", "s2", "s3", "reg01", "reg12", "reg23", "reg02"),
+        description="adaptive causal network: topology registers gate chain and shortcut links",
+    )
+    spec = AdaptiveNetworkSpec(
+        signal_sites=(0, 1, 2, 3),
+        link_registers={(0, 1): 4, (1, 2): 5, (2, 3): 6, (0, 2): 7},
+    )
+    return world, spec
+
+
+def _signal_distances_from_state(world: World, state, n_sites: int, actions: Sequence[str]) -> Dict[str, Any]:
+    paths = shortest_event_paths(world, state, actions=tuple(actions))
+    dists = []
+    words = []
+    for tgt in range(n_sites):
+        best = None
+        for st, (word, _cost) in paths.items():
+            if st[tgt] == 1:
+                if best is None or (len(word), word) < best[0]:
+                    best = ((len(word), word), word)
+        dists.append(None if best is None else len(best[1]))
+        words.append(None if best is None else list(best[1]))
+    return {"distances_from_site0": dists, "witness_words": words}
+
 def build_lane() -> Dict[str, Any]:
     n_ring = 8
     n_star = 8
@@ -175,15 +222,45 @@ def build_lane() -> Dict[str, Any]:
     assert star_after_install is not None and star_after_install[n_star] == 1
     assert star_after_install[:n_star] == star.initial[:n_star]
 
-    # Fixed external observer: reads only signal sites and can issue propagation
-    # and structural actions but not the internal short_forward event.  Baseline
-    # and shortcut-installed initial worlds are indistinguishable there.
+    # Restricted external observer: reads only signal sites and can issue
+    # propagation and structural actions but not the internal short_forward
+    # event.  This is an explicitly restricted interface; keep it as a control.
     external_actions = tuple(a for a in ring.actions() if a not in ("short_forward",))
     ext_equiv = interface_bisimulation(
         ring, ring.initial, ring_flag, ring_flag.initial,
         read_sites=tuple(range(n_ring)), actions=external_actions,
     )
     assert ext_equiv.equivalent, ext_equiv
+    # Full-interface observer: reads signal sites and may issue EVERY world
+    # action including short_forward and install/remove.  This observer is not
+    # artificially blind: baseline and shortcut states are separable by one
+    # short_forward action.
+    full_actions = tuple(sorted(ring.actions()))
+    full_equiv = interface_bisimulation(
+        ring, ring.initial, ring_flag, ring_flag.initial,
+        read_sites=tuple(range(n_ring)), actions=full_actions,
+    )
+    assert not full_equiv.equivalent, "full-interface observer should separate baseline and shortcut"
+    # Reading the flag site directly also separates them at the empty word.
+    flag_equiv = interface_bisimulation(
+        ring, ring.initial, ring_flag, ring_flag.initial,
+        read_sites=tuple(range(n_ring + 1)), actions=full_actions,
+    )
+    assert not flag_equiv.equivalent
+    # Adaptive causal network topology-register witness.
+    adapt_world, adapt_spec = adaptive_topology_world()
+    adapt_prop = ("prop01", "prop12", "prop23", "prop02")
+    adapt_init_profile = adaptive_network_profile(adapt_spec, adapt_world, adapt_world.initial)
+    adapt_installed = apply_action(adapt_world, adapt_world.initial, "install02")
+    adapt_installed_profile = adaptive_network_profile(adapt_spec, adapt_world, adapt_installed)
+    adapt_removed = apply_action(adapt_world, adapt_installed, "remove02")
+    adapt_removed_profile = adaptive_network_profile(adapt_spec, adapt_world, adapt_removed)
+    adapt_init_geo = _signal_distances_from_state(adapt_world, adapt_world.initial, 4, adapt_prop)
+    adapt_installed_geo = _signal_distances_from_state(adapt_world, adapt_installed, 4, adapt_prop)
+    adapt_removed_geo = _signal_distances_from_state(adapt_world, adapt_removed, 4, adapt_prop)
+    assert adapt_init_geo["distances_from_site0"][3] == 3
+    assert adapt_installed_geo["distances_from_site0"][3] == 2
+    assert adapt_removed_geo["distances_from_site0"][3] == 3
     assert ring_short_src0[4] != ring_base_src0[4]
 
     # Exact external fixed baseline vs internal organization-relative geometry.
@@ -258,9 +335,11 @@ def build_lane() -> Dict[str, Any]:
                 "source operational-distance sum falls by 12 (28->16; pair 0->4 4->1; all-pairs sum 224->"
                 f"{ring_short['sum_ordered_distances']}), while the low-diameter star's hub source sum is unchanged "
                 "(7->7) and its leaf-source sum changes only by 1 (13->12; pair 1->2 2->1); star diameter remains 2. "
-                "A fixed external observer reading only signals cannot distinguish ring baseline from shortcut-installed "
-                "state (bisimulation relation size "
-                f"{ext_equiv.relation_size}), yet organization-internal operational geometry records 0->4 distance 1 vs 4."
+                "A full-interface signal observer that may issue every action separates baseline from shortcut-installed "
+                f"state with witness word {list(full_equiv.witness_word or ())}, while a restricted external interface "
+                f"without short_forward is bisimilar (relation size {ext_equiv.relation_size}); a fixed supplied-topology "
+                "geometry model reports 0->4 distance 4 whereas organization-relative internal geometry reports 1. "
+                "Thus geometry inference is model/intervention-layer relative, not inherently unobservable."
             ),
             "ring_source_sum_delta": ring_src_sum_base - ring_src_sum_short,
             "ring_all_pairs_sum_delta": ring_base["sum_ordered_distances"] - ring_short["sum_ordered_distances"],
@@ -270,8 +349,13 @@ def build_lane() -> Dict[str, Any]:
             "internal_shortcut_0_4": internal_after_shortcut_0_4,
             "external_fixed_1_2": star_external_fixed_1_2,
             "internal_shortcut_1_2": star_internal_after_shortcut_1_2,
-            "external_observer_bisimulation_equivalent": ext_equiv.equivalent,
-            "external_observer_relation_size": ext_equiv.relation_size,
+            "restricted_external_observer_bisimulation_equivalent": ext_equiv.equivalent,
+            "restricted_external_observer_relation_size": ext_equiv.relation_size,
+            "full_interface_observer_bisimulation_equivalent": full_equiv.equivalent,
+            "full_interface_observer_relation_size": full_equiv.relation_size,
+            "full_interface_observer_witness_word": list(full_equiv.witness_word or ()),
+            "flag_reading_observer_bisimulation_equivalent": flag_equiv.equivalent,
+            "flag_reading_observer_witness_word": list(flag_equiv.witness_word or ()),
         },
         "layer_distinction": {
             "supplied_fixed_external_geometry": "baseline supplied propagation graph with shortcut_forward excluded from observer interface",
@@ -284,6 +368,21 @@ def build_lane() -> Dict[str, Any]:
                 "Geometry is relative to whether persistent internal structure and events are included in the causal "
                 "realization; a fixed external observer with the supplied interface can miss the change while internal "
                 "operational distances change exactly."
+            ),
+        },
+        "adaptive_network": {
+            "description": adapt_world.description,
+            "link_registers": {f"{k[0]}->{k[1]}": v for k, v in adapt_spec.link_registers.items()},
+            "initial_profile": adapt_init_profile,
+            "installed_profile": adapt_installed_profile,
+            "removed_profile": adapt_removed_profile,
+            "initial_geometry": adapt_init_geo,
+            "installed_geometry": adapt_installed_geo,
+            "removed_geometry": adapt_removed_geo,
+            "installed_equals_initial_after_remove": adapt_removed == adapt_world.initial,
+            "lesson": (
+                "Local topology-register events add/remove causal links in an adaptive network; the active edge set "
+                "and exact operational distance 0->3 change 3 -> 2 -> 3 on install/remove, with no primitive global clock."
             ),
         },
         "scope_note": (

@@ -27,3 +27,38 @@ Run `d-20261230T220128-cb15a23d`, stage 1.
 - Can geometry-response findings be lifted to universal shared-fabric constraints when persistent structures are arbitrary and observers may be internal/partial? Lane D only compares finite ring/star controls and reports external/internal layer disagreement.
 - Which additional axioms are genuinely needed for Lorentzian/quantum/gravity interfaces, and can any operational premise of those lifts be derived from sustained-generativity requirements rather than assumed? All such claims remain unclaimed.
 - Should the next objective pursue (a) a general conditional classification of necessary organization with explicit observer/policy classes, (b) broader dynamic fabric response across families, or (c) adversarial testing of candidate general necessity statements against hidden-policy/label and low-diameter controls? Stage-1 findings favor redirecting toward explicit condition classification and broader controlled fabric response rather than accumulating local theorem/probe counts.
+
+
+## Rework after auditor rejection (goal myaojfsz-6k4alw)
+
+- Added Lane B generative resource lower bound and cost-model comparison:
+  Lean `generative_event_lower_bound` and `generative_cost_lower_bound` (k new
+  active roles need >=k local events and cost >=k*cmin; standard Mathlib axioms
+  only); exact uniform 2 events/cost2, weighted 2+3=5, redundant storage
+  1 event/cost3, chain shortcut cost2 vs cost4 tradeoff, nonlocal broadcast
+  boundary violation. Updated `lane_b.py`, `raw.json`, verifier/tests.
+- Completed operational formalization: `AdaptiveNetworkSpec` topology-register
+  adaptive network with 0->3 distance 3->2->3 on install/remove and state
+  restoration; Lane A periodic oscillator cycle length 2, functional replacement
+  witness `["set1"]` with preserved role readout, accumulation chain
+  `[0]->[0,1]->[0,1,2]` in 2 growth events.
+- Added Lane C2 diverse-rule discovery lab (`lane_c_discovery.py`,
+  `lab_observer_discovery.py`): 25 train worlds across 5 fabrics × 5 rule
+  families, 10 held-out-rule (`xor`,`majority`) query worlds across geometric
+  and low-diameter fabrics; public transition tables only, observer commits
+  before reveal; exact 10/10 persistent/generative/core/max discoveries,
+  0 mismatches; geometric 2/6 and low-diameter 2/4 persistent/generative.
+- Fixed Lean/Python correspondence: `outputTrace` now records initial
+  observation, per-success observations, and terminal disabled marker retaining
+  prefix (no duplicate final observation); `Restores` is `exists mid, runLocal
+  (damage s) repair = some mid and BehEq mid s`, matching manuscript; added
+  exact-state counterpart. Axiom ledger: 3 retention/correspondence theorems
+  no axioms; 2 resource theorems standard Mathlib axioms.
+- Strengthened Lane D geometry finding: full-interface signal observer separates
+  baseline/shortcut with witness `["short_forward"]` (relation size 4), flag
+  reading separates at empty word, restricted signal interface excluding
+  short_forward (relation size 24) is declared control; fixed supplied model vs
+  internal geometry distinction retained.
+- Final gates: verifier PASS 9 checks/0 errors/61 tamper probes/10 categories;
+  checker PASS root and /tmp; pytest 13 passed; Lean 5 theorems rc0/axioms;
+  3 accessible SVGs matching raw; prior artifacts/root claims preserved.

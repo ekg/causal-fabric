@@ -19,7 +19,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from core import (
     Event, World, apply_action, apply_event, interface_bisimulation,
-    observation_projection, realization_cost, run_actions,
+    observation_projection, realization_cost, run_actions, shortest_event_paths,
 )
 
 
@@ -165,6 +165,170 @@ def _enumerate_local_retention() -> Dict[str, Any]:
     }
 
 
+
+def accumulation_cost_world(site1_cost: int = 1, site2_cost: int = 1, initial: Tuple[int, int, int] = (1, 0, 0)) -> World:
+    """Exact local-event generative accumulation with declared per-event costs."""
+    return World(
+        n=3,
+        initial=initial,
+        events={
+            "noop": Event("noop", (), 0, _id(), cost=Fraction(1), description="identity local event"),
+            "reproduce1": Event("reproduce1", (0,), 1, lambda reads, old: 1 if reads[0] == 1 else None,
+                                cost=Fraction(site1_cost), description="activate role site 1 from site 0"),
+            "reproduce2": Event("reproduce2", (1,), 2, lambda reads, old: 1 if reads[0] == 1 else None,
+                                cost=Fraction(site2_cost), description="activate role site 2 from site 1"),
+        },
+        description=f"accumulation cost world site1_cost={site1_cost} site2_cost={site2_cost} initial={initial}",
+    )
+
+
+def chain_repair_world(shortcut_cost: Optional[int]) -> World:
+    """Four-site directed propagation chain with optional costly shortcut 0->3."""
+    events = {
+        "prop01": Event("prop01", (0,), 1, lambda reads, old: 1 if reads[0] == 1 else None, cost=Fraction(1)),
+        "prop12": Event("prop12", (1,), 2, lambda reads, old: 1 if reads[0] == 1 else None, cost=Fraction(1)),
+        "prop23": Event("prop23", (2,), 3, lambda reads, old: 1 if reads[0] == 1 else None, cost=Fraction(1)),
+    }
+    if shortcut_cost is not None:
+        events["shortcut03"] = Event("shortcut03", (0,), 3, lambda reads, old: 1 if reads[0] == 1 else None,
+                                      cost=Fraction(shortcut_cost))
+    return World(n=4, initial=(1, 0, 0, 0), events=events,
+                 description=f"chain repair world shortcut_cost={shortcut_cost}")
+
+
+def _shortest_site3_metrics(world: World) -> Dict[str, Any]:
+    """Exact minimal event-count and minimal cost words making site 3 active."""
+    # minimal cost word via Dijkstra in core
+    paths = shortest_event_paths(world, world.initial)
+    best_cost = None
+    for st, (word, cost) in paths.items():
+        if st[3] == 1:
+            key = (cost, len(word), word)
+            if best_cost is None or key < best_cost[0]:
+                best_cost = (key, word, cost)
+    # minimal length BFS ignoring cost
+    from collections import deque
+    init = world.initial
+    q = deque([init])
+    dist = {init: 0}
+    parent = {init: (None, None)}
+    target_word = None
+    while q:
+        st = q.popleft()
+        if st[3] == 1:
+            word = []
+            cur = st
+            while parent[cur][0] is not None:
+                prev, act = parent[cur]
+                word.append(act)
+                cur = prev
+            target_word = tuple(reversed(word))
+            break
+        for a in world.actions():
+            nxt = apply_action(world, st, a)
+            if nxt is not None and nxt not in dist:
+                dist[nxt] = dist[st] + 1
+                parent[nxt] = (st, a)
+                q.append(nxt)
+    assert best_cost is not None and target_word is not None
+    return {
+        "min_event_count": len(target_word),
+        "min_event_count_word": list(target_word),
+        "min_cost": str(best_cost[2]),
+        "min_cost_word": list(best_cost[1]),
+    }
+
+
+def _accumulation_resource_record(world: World, init: Tuple[int, int, int], target: Tuple[int, int, int], active_sites: Sequence[int]) -> Dict[str, Any]:
+    paths = shortest_event_paths(world, init)
+    assert target in paths, f"target {target} unreachable"
+    word, cost = paths[target]
+    new_sites = [i for i in active_sites if target[i] == 1 and init[i] == 0]
+    write_min_costs = {}
+    for i in new_sites:
+        ev_costs = [ev.cost for ev in world.events.values() if ev.write == i]
+        assert ev_costs, f"no event writes new active site {i}"
+        write_min_costs[i] = min(ev_costs)
+    per_site_lower_bound = sum(write_min_costs.values(), Fraction(0))
+    count_lb = len(new_sites)
+    return {
+        "init": list(init),
+        "target": list(target),
+        "new_active_sites": new_sites,
+        "event_count_lower_bound": count_lb,
+        "actual_min_event_count": len(word),
+        "actual_min_event_count_word": list(word),
+        "event_count_bound_tight": len(word) == count_lb,
+        "site_write_min_costs": {str(k): str(v) for k, v in write_min_costs.items()},
+        "weighted_cost_lower_bound": str(per_site_lower_bound),
+        "actual_min_weighted_cost": str(cost),
+        "actual_min_weighted_cost_word": list(word),
+        "weighted_bound_tight": cost == per_site_lower_bound,
+    }
+
+
+def build_resource_lower_bound_study() -> Dict[str, Any]:
+    """Exact resource lower-bound and cost-model comparison study (Lane B)."""
+    active_sites = (0, 1, 2)
+    unif = accumulation_cost_world(1, 1, (1, 0, 0))
+    weighted = accumulation_cost_world(2, 3, (1, 0, 0))
+    redundant = accumulation_cost_world(2, 3, (1, 1, 0))
+    uniform_rec = _accumulation_resource_record(unif, (1, 0, 0), (1, 1, 1), active_sites)
+    weighted_rec = _accumulation_resource_record(weighted, (1, 0, 0), (1, 1, 1), active_sites)
+    redundant_rec = _accumulation_resource_record(redundant, (1, 1, 0), (1, 1, 1), active_sites)
+    chain0 = _shortest_site3_metrics(chain_repair_world(None))
+    chain2 = _shortest_site3_metrics(chain_repair_world(2))
+    chain4 = _shortest_site3_metrics(chain_repair_world(4))
+    nonlocal_boundary = {
+        "model": "MultiWriteBroadcastStep (explicitly outside LocalEvent one-site-write class)",
+        "initial": [1, 0, 0],
+        "target": [1, 1, 1],
+        "new_active_sites": [1, 2],
+        "one_event": "broadcast_all: writes sites 1 and 2 simultaneously",
+        "events_required": 1,
+        "local_event_lower_bound": 2,
+        "violates_lower_bound_by": 1,
+        "lesson": "The lower bound is a consequence of one-site local writes; dropping locality/broadcast breaks it.",
+    }
+    return {
+        "theorem_statement": (
+            "Resource lower bound for generative accumulation: in a finite deterministic local-event world "
+            "where each event writes at most one site, any finite history reaching a state with k new active "
+            "organizational roles (active in target, inactive initially) has at least k events; under any "
+            "additive nonnegative event-cost model with minimum event cost cmin, its cost is at least k*cmin; "
+            "and each newly active site i requires an event writing i, so the weighted cost is at least the sum "
+            "over new active sites of the minimum event cost writing that site."
+        ),
+        "theorem_id": "B_GENERATIVE_RESOURCE_LOWER_BOUND",
+        "uniform_cost_model": uniform_rec,
+        "weighted_cost_model_site1_2_site2_3": weighted_rec,
+        "redundant_storage_tradeoff": redundant_rec,
+        "cost_model_comparison": {
+            "uniform_exact_min_event_count": uniform_rec["actual_min_event_count"],
+            "uniform_exact_min_cost": uniform_rec["actual_min_weighted_cost"],
+            "weighted_exact_min_event_count": weighted_rec["actual_min_event_count"],
+            "weighted_exact_min_cost": weighted_rec["actual_min_weighted_cost"],
+            "chain_no_shortcut": chain0,
+            "chain_shortcut_cost_2": chain2,
+            "chain_shortcut_cost_4": chain4,
+            "interpretation": (
+                "Uniform event-count model prefers shortcut 0->3 (1 vs 3 events) for every shortcut cost. "
+                "Weighted model prefers shortcut when cost<3 (cost2 saves 1 cost), ties at cost3, and rejects "
+                "it when cost>3 (cost4 costs 4 vs base 3) even though event count falls to 1."
+            ),
+        },
+        "nonlocal_boundary_counterexample": nonlocal_boundary,
+        "lean_theorems": [
+            "generative_event_lower_bound",
+            "generative_cost_lower_bound",
+        ],
+        "scope": (
+            "Finite deterministic local-event worlds with one-site writes and additive event costs; exact "
+            "witnesses are tight for the listed worlds and the nonlocal broadcast counterexample shows the "
+            "necessity of the one-site-write/locality hypothesis."
+        ),
+    }
+
 def build_lane() -> Dict[str, Any]:
     pos = retention_positive_world()
     states = [(0, 0), (1, 0)]
@@ -271,6 +435,7 @@ def build_lane() -> Dict[str, Any]:
             ),
         },
         "cost_model": "event-count cost with protocol expansion; observer equivalence is independent of event count",
+        "resource_lower_bound_study": build_resource_lower_bound_study(),
         "proof_lean_theorem": "recovery_preserves_distinct_damaged_states",
         "proof_lean_exact_state_theorem": "state_repair_preserves_distinct_damaged_states",
     }

@@ -1,11 +1,16 @@
 {
   "data_files": {
+    "discovery_commitment.json": "64a664c60fd74461bb754cf0b39b1927f6f8bdc83ab537761aadd89f7e744cb0",
+    "discovery_predictions.json": "fa79ced64b8846173bd3b978f3a07102eb80b93c715bbf304dc2a20b3bb64418",
+    "discovery_private_hidden.json": "9b57a546fe9535eb1616b3eeacaaf0c2ee91029f084d5e692f8938e63609e471",
+    "discovery_public_queries.json": "35156c24660c39cc3bf2b8b062d15dfd85758fc6ae6884d28fe12b0f70a6b4d3",
+    "discovery_public_train.json": "e7331dacc793f23c05bbdc623cf77e9a6cb2ebd99aea66dbd11ccdeb9a04683d",
     "lab_commitment.json": "e63576fb76b6b13d73fef27c0b10fd609fbae30cb2b19bbe466f45bd65175773",
     "lab_predictions.json": "159221870805db892fb7af6f8efca6a89f9375187ca60b9d0f38e5d1490af71d",
     "lab_private_hidden.json": "562520094037a3db39ed6d71e7e1bd69f8fc3833a6024a6d95cf464bc7db9731",
     "lab_public_queries.json": "dd2c16e41e154e88418a6a3d7ee9c79e156be0ab4591485f25b4af2c62eeedb8",
     "lab_public_train.json": "a477dee34ec5a9ccf4605d0ce80ff8f8efa2edf616e25b10d5a4df971203458e",
-    "raw.json": "38ec9ab6c1221bc582ccbaa6e9d7902e368456b76a53f9121b5e2566727d83fa"
+    "raw.json": "fac967294208a5f569b01befe3f29256760684ea72f2fefc8a8a91e8cd86c7f4"
   },
   "schema": "necessary_fabric_stage1_results_v1",
   "summary": {
@@ -42,6 +47,79 @@
       "query_count": 7,
       "reveal_after_commitment": true
     },
+    "diverse_rule_discovery": {
+      "by_fabric_class": {
+        "geometric_low_dim": {
+          "count": 6,
+          "generative_correct": 6,
+          "generative_true": 2,
+          "max_active_values": [
+            0,
+            0,
+            4,
+            0,
+            4,
+            0
+          ],
+          "persistent_correct": 6,
+          "persistent_true": 2
+        },
+        "low_diameter_non_geometric": {
+          "count": 4,
+          "generative_correct": 4,
+          "generative_true": 2,
+          "max_active_values": [
+            0,
+            5,
+            2,
+            0
+          ],
+          "persistent_correct": 4,
+          "persistent_true": 2
+        }
+      },
+      "by_rule": {
+        "majority": {
+          "count": 5,
+          "generative_correct": 5,
+          "generative_true": 1,
+          "max_active_values": [
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          "persistent_correct": 5,
+          "persistent_true": 1
+        },
+        "xor": {
+          "count": 5,
+          "generative_correct": 5,
+          "generative_true": 3,
+          "max_active_values": [
+            0,
+            4,
+            4,
+            0,
+            2
+          ],
+          "persistent_correct": 5,
+          "persistent_true": 3
+        }
+      },
+      "core_size_correct": 10,
+      "exact_all_metrics": true,
+      "generative_correct": 10,
+      "heldout_rules": [
+        "xor",
+        "majority"
+      ],
+      "max_active_correct": 10,
+      "mismatch_count": 0,
+      "persistent_correct": 10,
+      "query_count": 10
+    },
     "geometry_layer_distinction": {
       "internal_organization_relative_geometry": "operational distances computed with the evolving persistent flag and internal propagation events",
       "lesson": "Geometry is relative to whether persistent internal structure and events are included in the causal realization; a fixed external observer with the supplied interface can miss the change while internal operational distances change exactly.",
@@ -72,15 +150,22 @@
     "geometry_response": {
       "external_fixed_0_4": 4,
       "external_fixed_1_2": 2,
-      "external_observer_bisimulation_equivalent": true,
-      "external_observer_relation_size": 24,
+      "flag_reading_observer_bisimulation_equivalent": false,
+      "flag_reading_observer_witness_word": [],
+      "full_interface_observer_bisimulation_equivalent": false,
+      "full_interface_observer_relation_size": 4,
+      "full_interface_observer_witness_word": [
+        "short_forward"
+      ],
       "internal_shortcut_0_4": 1,
       "internal_shortcut_1_2": 1,
+      "restricted_external_observer_bisimulation_equivalent": true,
+      "restricted_external_observer_relation_size": 24,
       "ring_all_pairs_sum_delta": 30,
       "ring_source_sum_delta": 12,
       "star_hub_source_sum_delta": 0,
       "star_leaf_source_sum_delta": 1,
-      "statement": "For matched 8-signal-site fabrics (nine local sites including one persistent flag site) with one persistent internal shortcut, the geometric directed ring's source operational-distance sum falls by 12 (28->16; pair 0->4 4->1; all-pairs sum 224->194), while the low-diameter star's hub source sum is unchanged (7->7) and its leaf-source sum changes only by 1 (13->12; pair 1->2 2->1); star diameter remains 2. A fixed external observer reading only signals cannot distinguish ring baseline from shortcut-installed state (bisimulation relation size 24), yet organization-internal operational geometry records 0->4 distance 1 vs 4."
+      "statement": "For matched 8-signal-site fabrics (nine local sites including one persistent flag site) with one persistent internal shortcut, the geometric directed ring's source operational-distance sum falls by 12 (28->16; pair 0->4 4->1; all-pairs sum 224->194), while the low-diameter star's hub source sum is unchanged (7->7) and its leaf-source sum changes only by 1 (13->12; pair 1->2 2->1); star diameter remains 2. A full-interface signal observer that may issue every action separates baseline from shortcut-installed state with witness word ['short_forward'], while a restricted external interface without short_forward is bisimilar (relation size 24); a fixed supplied-topology geometry model reports 0->4 distance 4 whereas organization-relative internal geometry reports 1. Thus geometry inference is model/intervention-layer relative, not inherently unobservable."
     },
     "lane_profiles": {
       "dying": {
@@ -148,6 +233,232 @@
       "pulse_cost_direct": "1",
       "pulse_cost_relay": "2",
       "relation_size": 6
+    },
+    "resource_lower_bound": {
+      "cost_model_comparison": {
+        "chain_no_shortcut": {
+          "min_cost": "3",
+          "min_cost_word": [
+            "prop01",
+            "prop12",
+            "prop23"
+          ],
+          "min_event_count": 3,
+          "min_event_count_word": [
+            "prop01",
+            "prop12",
+            "prop23"
+          ]
+        },
+        "chain_shortcut_cost_2": {
+          "min_cost": "2",
+          "min_cost_word": [
+            "shortcut03"
+          ],
+          "min_event_count": 1,
+          "min_event_count_word": [
+            "shortcut03"
+          ]
+        },
+        "chain_shortcut_cost_4": {
+          "min_cost": "3",
+          "min_cost_word": [
+            "prop01",
+            "prop12",
+            "prop23"
+          ],
+          "min_event_count": 1,
+          "min_event_count_word": [
+            "shortcut03"
+          ]
+        },
+        "interpretation": "Uniform event-count model prefers shortcut 0->3 (1 vs 3 events) for every shortcut cost. Weighted model prefers shortcut when cost<3 (cost2 saves 1 cost), ties at cost3, and rejects it when cost>3 (cost4 costs 4 vs base 3) even though event count falls to 1.",
+        "uniform_exact_min_cost": "2",
+        "uniform_exact_min_event_count": 2,
+        "weighted_exact_min_cost": "5",
+        "weighted_exact_min_event_count": 2
+      },
+      "redundant": {
+        "actual_min_event_count": 1,
+        "actual_min_event_count_word": [
+          "reproduce2"
+        ],
+        "actual_min_weighted_cost": "3",
+        "actual_min_weighted_cost_word": [
+          "reproduce2"
+        ],
+        "event_count_bound_tight": true,
+        "event_count_lower_bound": 1,
+        "init": [
+          1,
+          1,
+          0
+        ],
+        "new_active_sites": [
+          2
+        ],
+        "site_write_min_costs": {
+          "2": "3"
+        },
+        "target": [
+          1,
+          1,
+          1
+        ],
+        "weighted_bound_tight": true,
+        "weighted_cost_lower_bound": "3"
+      },
+      "theorem_id": "B_GENERATIVE_RESOURCE_LOWER_BOUND",
+      "uniform": {
+        "actual_min_event_count": 2,
+        "actual_min_event_count_word": [
+          "reproduce1",
+          "reproduce2"
+        ],
+        "actual_min_weighted_cost": "2",
+        "actual_min_weighted_cost_word": [
+          "reproduce1",
+          "reproduce2"
+        ],
+        "event_count_bound_tight": true,
+        "event_count_lower_bound": 2,
+        "init": [
+          1,
+          0,
+          0
+        ],
+        "new_active_sites": [
+          1,
+          2
+        ],
+        "site_write_min_costs": {
+          "1": "1",
+          "2": "1"
+        },
+        "target": [
+          1,
+          1,
+          1
+        ],
+        "weighted_bound_tight": true,
+        "weighted_cost_lower_bound": "2"
+      },
+      "weighted": {
+        "actual_min_event_count": 2,
+        "actual_min_event_count_word": [
+          "reproduce1",
+          "reproduce2"
+        ],
+        "actual_min_weighted_cost": "5",
+        "actual_min_weighted_cost_word": [
+          "reproduce1",
+          "reproduce2"
+        ],
+        "event_count_bound_tight": true,
+        "event_count_lower_bound": 2,
+        "init": [
+          1,
+          0,
+          0
+        ],
+        "new_active_sites": [
+          1,
+          2
+        ],
+        "site_write_min_costs": {
+          "1": "2",
+          "2": "3"
+        },
+        "target": [
+          1,
+          1,
+          1
+        ],
+        "weighted_bound_tight": true,
+        "weighted_cost_lower_bound": "5"
+      }
+    },
+    "richer_operational_profiles": {
+      "accumulation": {
+        "accumulation": true,
+        "chain_actions": [
+          "reproduce1",
+          "reproduce2"
+        ],
+        "chain_roles": [
+          [
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "chain_states": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "initial_roles": [
+          0
+        ],
+        "max_growth_events": 2,
+        "new_role_count": 2
+      },
+      "functional_replacement": {
+        "changed_encoding": true,
+        "functional_persistence_under_replacement": true,
+        "init_role_readout": "1",
+        "replacement_role_readout": "1",
+        "witness_cost": "1",
+        "witness_replacement_word": [
+          "set1"
+        ],
+        "witness_state": [
+          1,
+          1
+        ]
+      },
+      "periodic": {
+        "cycle_actions": [
+          "toggle0",
+          "toggle0"
+        ],
+        "cycle_length": 2,
+        "cycle_states": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "has_cycle": true,
+        "nontrivial_periodic": true,
+        "org_state_count": 2,
+        "path_to_cycle": [
+          "toggle0"
+        ]
+      }
     },
     "stage": "necessary_fabric_stage1"
   }

@@ -27,6 +27,7 @@
         "recoverable_from_each_single_damage": true
       }
     },
+    "formalization_note": "Definitions now include periodic recurrence, functional replacement under a role readout, strictly expanding accumulation chains, and adaptive causal network topology registers.",
     "lane": "A_persistence_generativity_repair",
     "lineage": "Round 14 organizational closure/repair/recruitment and Round 15 endogenous repair/restoration, recast without global time.",
     "negative_control_lesson": "Reachable activity/state count alone is not generativity: the noisy control has two reachable states but no new active organizational role; the static control is closed and damage-vacuously recoverable but creates nothing.",
@@ -448,6 +449,88 @@
         "world": "static control: preserves active sites by doing nothing"
       }
     },
+    "richer_profiles": {
+      "accumulation": {
+        "accumulation": true,
+        "chain_actions": [
+          "reproduce1",
+          "reproduce2"
+        ],
+        "chain_roles": [
+          [
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "chain_states": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "initial_roles": [
+          0
+        ],
+        "max_growth_events": 2,
+        "new_role_count": 2
+      },
+      "functional_replacement": {
+        "changed_encoding": true,
+        "functional_persistence_under_replacement": true,
+        "init_role_readout": "1",
+        "replacement_role_readout": "1",
+        "witness_cost": "1",
+        "witness_replacement_word": [
+          "set1"
+        ],
+        "witness_state": [
+          1,
+          1
+        ]
+      },
+      "periodic": {
+        "cycle_actions": [
+          "toggle0",
+          "toggle0"
+        ],
+        "cycle_length": 2,
+        "cycle_states": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "has_cycle": true,
+        "nontrivial_periodic": true,
+        "org_state_count": 2,
+        "path_to_cycle": [
+          "toggle0"
+        ]
+      }
+    },
     "summary": {
       "dying": {
         "closed_internal": true,
@@ -596,6 +679,178 @@
     },
     "proof_lean_exact_state_theorem": "state_repair_preserves_distinct_damaged_states",
     "proof_lean_theorem": "recovery_preserves_distinct_damaged_states",
+    "resource_lower_bound_study": {
+      "cost_model_comparison": {
+        "chain_no_shortcut": {
+          "min_cost": "3",
+          "min_cost_word": [
+            "prop01",
+            "prop12",
+            "prop23"
+          ],
+          "min_event_count": 3,
+          "min_event_count_word": [
+            "prop01",
+            "prop12",
+            "prop23"
+          ]
+        },
+        "chain_shortcut_cost_2": {
+          "min_cost": "2",
+          "min_cost_word": [
+            "shortcut03"
+          ],
+          "min_event_count": 1,
+          "min_event_count_word": [
+            "shortcut03"
+          ]
+        },
+        "chain_shortcut_cost_4": {
+          "min_cost": "3",
+          "min_cost_word": [
+            "prop01",
+            "prop12",
+            "prop23"
+          ],
+          "min_event_count": 1,
+          "min_event_count_word": [
+            "shortcut03"
+          ]
+        },
+        "interpretation": "Uniform event-count model prefers shortcut 0->3 (1 vs 3 events) for every shortcut cost. Weighted model prefers shortcut when cost<3 (cost2 saves 1 cost), ties at cost3, and rejects it when cost>3 (cost4 costs 4 vs base 3) even though event count falls to 1.",
+        "uniform_exact_min_cost": "2",
+        "uniform_exact_min_event_count": 2,
+        "weighted_exact_min_cost": "5",
+        "weighted_exact_min_event_count": 2
+      },
+      "lean_theorems": [
+        "generative_event_lower_bound",
+        "generative_cost_lower_bound"
+      ],
+      "nonlocal_boundary_counterexample": {
+        "events_required": 1,
+        "initial": [
+          1,
+          0,
+          0
+        ],
+        "lesson": "The lower bound is a consequence of one-site local writes; dropping locality/broadcast breaks it.",
+        "local_event_lower_bound": 2,
+        "model": "MultiWriteBroadcastStep (explicitly outside LocalEvent one-site-write class)",
+        "new_active_sites": [
+          1,
+          2
+        ],
+        "one_event": "broadcast_all: writes sites 1 and 2 simultaneously",
+        "target": [
+          1,
+          1,
+          1
+        ],
+        "violates_lower_bound_by": 1
+      },
+      "redundant_storage_tradeoff": {
+        "actual_min_event_count": 1,
+        "actual_min_event_count_word": [
+          "reproduce2"
+        ],
+        "actual_min_weighted_cost": "3",
+        "actual_min_weighted_cost_word": [
+          "reproduce2"
+        ],
+        "event_count_bound_tight": true,
+        "event_count_lower_bound": 1,
+        "init": [
+          1,
+          1,
+          0
+        ],
+        "new_active_sites": [
+          2
+        ],
+        "site_write_min_costs": {
+          "2": "3"
+        },
+        "target": [
+          1,
+          1,
+          1
+        ],
+        "weighted_bound_tight": true,
+        "weighted_cost_lower_bound": "3"
+      },
+      "scope": "Finite deterministic local-event worlds with one-site writes and additive event costs; exact witnesses are tight for the listed worlds and the nonlocal broadcast counterexample shows the necessity of the one-site-write/locality hypothesis.",
+      "theorem_id": "B_GENERATIVE_RESOURCE_LOWER_BOUND",
+      "theorem_statement": "Resource lower bound for generative accumulation: in a finite deterministic local-event world where each event writes at most one site, any finite history reaching a state with k new active organizational roles (active in target, inactive initially) has at least k events; under any additive nonnegative event-cost model with minimum event cost cmin, its cost is at least k*cmin; and each newly active site i requires an event writing i, so the weighted cost is at least the sum over new active sites of the minimum event cost writing that site.",
+      "uniform_cost_model": {
+        "actual_min_event_count": 2,
+        "actual_min_event_count_word": [
+          "reproduce1",
+          "reproduce2"
+        ],
+        "actual_min_weighted_cost": "2",
+        "actual_min_weighted_cost_word": [
+          "reproduce1",
+          "reproduce2"
+        ],
+        "event_count_bound_tight": true,
+        "event_count_lower_bound": 2,
+        "init": [
+          1,
+          0,
+          0
+        ],
+        "new_active_sites": [
+          1,
+          2
+        ],
+        "site_write_min_costs": {
+          "1": "1",
+          "2": "1"
+        },
+        "target": [
+          1,
+          1,
+          1
+        ],
+        "weighted_bound_tight": true,
+        "weighted_cost_lower_bound": "2"
+      },
+      "weighted_cost_model_site1_2_site2_3": {
+        "actual_min_event_count": 2,
+        "actual_min_event_count_word": [
+          "reproduce1",
+          "reproduce2"
+        ],
+        "actual_min_weighted_cost": "5",
+        "actual_min_weighted_cost_word": [
+          "reproduce1",
+          "reproduce2"
+        ],
+        "event_count_bound_tight": true,
+        "event_count_lower_bound": 2,
+        "init": [
+          1,
+          0,
+          0
+        ],
+        "new_active_sites": [
+          1,
+          2
+        ],
+        "site_write_min_costs": {
+          "1": "2",
+          "2": "3"
+        },
+        "target": [
+          1,
+          1,
+          1
+        ],
+        "weighted_bound_tight": true,
+        "weighted_cost_lower_bound": "5"
+      }
+    },
     "theorem_id": "B_RETENTION_INJECTION",
     "theorem_statement": "In a finite deterministic local-event world, if a single common repair action word r restores the behavior of every state in S after a fixed damage action d, then d must be injective on S: for distinct behaviorally distinguishable s,t in S, d(s) != d(t)."
   },
@@ -1094,7 +1349,700 @@
       }
     }
   },
+  "lane_c_discovery": {
+    "discovery_summary": {
+      "by_fabric_class": {
+        "geometric_low_dim": {
+          "count": 6,
+          "generative_correct": 6,
+          "generative_true": 2,
+          "max_active_values": [
+            0,
+            0,
+            4,
+            0,
+            4,
+            0
+          ],
+          "persistent_correct": 6,
+          "persistent_true": 2
+        },
+        "low_diameter_non_geometric": {
+          "count": 4,
+          "generative_correct": 4,
+          "generative_true": 2,
+          "max_active_values": [
+            0,
+            5,
+            2,
+            0
+          ],
+          "persistent_correct": 4,
+          "persistent_true": 2
+        }
+      },
+      "by_rule": {
+        "majority": {
+          "count": 5,
+          "generative_correct": 5,
+          "generative_true": 1,
+          "max_active_values": [
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          "persistent_correct": 5,
+          "persistent_true": 1
+        },
+        "xor": {
+          "count": 5,
+          "generative_correct": 5,
+          "generative_true": 3,
+          "max_active_values": [
+            0,
+            4,
+            4,
+            0,
+            2
+          ],
+          "persistent_correct": 5,
+          "persistent_true": 3
+        }
+      },
+      "core_size_correct": 10,
+      "exact_all_metrics": true,
+      "generative_correct": 10,
+      "heldout_rules": [
+        "xor",
+        "majority"
+      ],
+      "max_active_correct": 10,
+      "mismatch_count": 0,
+      "persistent_correct": 10,
+      "query_count": 10
+    },
+    "evaluator": {
+      "by_fabric_class": {
+        "geometric_low_dim": {
+          "count": 6,
+          "generative_correct": 6,
+          "generative_true": 2,
+          "max_active_values": [
+            0,
+            0,
+            4,
+            0,
+            4,
+            0
+          ],
+          "persistent_correct": 6,
+          "persistent_true": 2
+        },
+        "low_diameter_non_geometric": {
+          "count": 4,
+          "generative_correct": 4,
+          "generative_true": 2,
+          "max_active_values": [
+            0,
+            5,
+            2,
+            0
+          ],
+          "persistent_correct": 4,
+          "persistent_true": 2
+        }
+      },
+      "by_heldout_rule": {
+        "majority": {
+          "count": 5,
+          "generative_correct": 5,
+          "generative_true": 1,
+          "max_active_values": [
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          "persistent_correct": 5,
+          "persistent_true": 1
+        },
+        "xor": {
+          "count": 5,
+          "generative_correct": 5,
+          "generative_true": 3,
+          "max_active_values": [
+            0,
+            4,
+            4,
+            0,
+            2
+          ],
+          "persistent_correct": 5,
+          "persistent_true": 3
+        }
+      },
+      "core_size_correct": 10,
+      "exact_all_metrics": true,
+      "generative_correct": 10,
+      "generative_total": 10,
+      "max_active_correct": 10,
+      "mismatches": [],
+      "persistent_correct": 10,
+      "persistent_total": 10,
+      "query_count": 10,
+      "records": [
+        {
+          "core_match": true,
+          "fabric": "cycle5",
+          "fabric_class": "geometric_low_dim",
+          "generative_match": true,
+          "id": "query_world_25",
+          "max_active_match": true,
+          "persistent_match": true,
+          "pred_core_size": 0,
+          "pred_generative": false,
+          "pred_max_active": 0,
+          "pred_persistent_org": false,
+          "pred_terminal_scc_count": 1,
+          "rule_family": "xor",
+          "truth_core_size": 0,
+          "truth_generative": false,
+          "truth_max_active": 0,
+          "truth_persistent_org": false,
+          "truth_terminal_scc_count": 1
+        },
+        {
+          "core_match": true,
+          "fabric": "cycle5",
+          "fabric_class": "geometric_low_dim",
+          "generative_match": true,
+          "id": "query_world_26",
+          "max_active_match": true,
+          "persistent_match": true,
+          "pred_core_size": 0,
+          "pred_generative": false,
+          "pred_max_active": 0,
+          "pred_persistent_org": false,
+          "pred_terminal_scc_count": 1,
+          "rule_family": "majority",
+          "truth_core_size": 0,
+          "truth_generative": false,
+          "truth_max_active": 0,
+          "truth_persistent_org": false,
+          "truth_terminal_scc_count": 1
+        },
+        {
+          "core_match": true,
+          "fabric": "path5",
+          "fabric_class": "geometric_low_dim",
+          "generative_match": true,
+          "id": "query_world_27",
+          "max_active_match": true,
+          "persistent_match": true,
+          "pred_core_size": 4,
+          "pred_generative": true,
+          "pred_max_active": 4,
+          "pred_persistent_org": true,
+          "pred_terminal_scc_count": 2,
+          "rule_family": "xor",
+          "truth_core_size": 4,
+          "truth_generative": true,
+          "truth_max_active": 4,
+          "truth_persistent_org": true,
+          "truth_terminal_scc_count": 2
+        },
+        {
+          "core_match": true,
+          "fabric": "path5",
+          "fabric_class": "geometric_low_dim",
+          "generative_match": true,
+          "id": "query_world_28",
+          "max_active_match": true,
+          "persistent_match": true,
+          "pred_core_size": 0,
+          "pred_generative": false,
+          "pred_max_active": 0,
+          "pred_persistent_org": false,
+          "pred_terminal_scc_count": 1,
+          "rule_family": "majority",
+          "truth_core_size": 0,
+          "truth_generative": false,
+          "truth_max_active": 0,
+          "truth_persistent_org": false,
+          "truth_terminal_scc_count": 1
+        },
+        {
+          "core_match": true,
+          "fabric": "grid2x3",
+          "fabric_class": "geometric_low_dim",
+          "generative_match": true,
+          "id": "query_world_29",
+          "max_active_match": true,
+          "persistent_match": true,
+          "pred_core_size": 4,
+          "pred_generative": true,
+          "pred_max_active": 4,
+          "pred_persistent_org": true,
+          "pred_terminal_scc_count": 4,
+          "rule_family": "xor",
+          "truth_core_size": 4,
+          "truth_generative": true,
+          "truth_max_active": 4,
+          "truth_persistent_org": true,
+          "truth_terminal_scc_count": 4
+        },
+        {
+          "core_match": true,
+          "fabric": "grid2x3",
+          "fabric_class": "geometric_low_dim",
+          "generative_match": true,
+          "id": "query_world_30",
+          "max_active_match": true,
+          "persistent_match": true,
+          "pred_core_size": 0,
+          "pred_generative": false,
+          "pred_max_active": 0,
+          "pred_persistent_org": false,
+          "pred_terminal_scc_count": 1,
+          "rule_family": "majority",
+          "truth_core_size": 0,
+          "truth_generative": false,
+          "truth_max_active": 0,
+          "truth_persistent_org": false,
+          "truth_terminal_scc_count": 1
+        },
+        {
+          "core_match": true,
+          "fabric": "star5",
+          "fabric_class": "low_diameter_non_geometric",
+          "generative_match": true,
+          "id": "query_world_31",
+          "max_active_match": true,
+          "persistent_match": true,
+          "pred_core_size": 0,
+          "pred_generative": false,
+          "pred_max_active": 0,
+          "pred_persistent_org": false,
+          "pred_terminal_scc_count": 1,
+          "rule_family": "xor",
+          "truth_core_size": 0,
+          "truth_generative": false,
+          "truth_max_active": 0,
+          "truth_persistent_org": false,
+          "truth_terminal_scc_count": 1
+        },
+        {
+          "core_match": true,
+          "fabric": "star5",
+          "fabric_class": "low_diameter_non_geometric",
+          "generative_match": true,
+          "id": "query_world_32",
+          "max_active_match": true,
+          "persistent_match": true,
+          "pred_core_size": 5,
+          "pred_generative": true,
+          "pred_max_active": 5,
+          "pred_persistent_org": true,
+          "pred_terminal_scc_count": 2,
+          "rule_family": "majority",
+          "truth_core_size": 5,
+          "truth_generative": true,
+          "truth_max_active": 5,
+          "truth_persistent_org": true,
+          "truth_terminal_scc_count": 2
+        },
+        {
+          "core_match": true,
+          "fabric": "complete5",
+          "fabric_class": "low_diameter_non_geometric",
+          "generative_match": true,
+          "id": "query_world_33",
+          "max_active_match": true,
+          "persistent_match": true,
+          "pred_core_size": 2,
+          "pred_generative": true,
+          "pred_max_active": 2,
+          "pred_persistent_org": true,
+          "pred_terminal_scc_count": 5,
+          "rule_family": "xor",
+          "truth_core_size": 2,
+          "truth_generative": true,
+          "truth_max_active": 2,
+          "truth_persistent_org": true,
+          "truth_terminal_scc_count": 5
+        },
+        {
+          "core_match": true,
+          "fabric": "complete5",
+          "fabric_class": "low_diameter_non_geometric",
+          "generative_match": true,
+          "id": "query_world_34",
+          "max_active_match": true,
+          "persistent_match": true,
+          "pred_core_size": 0,
+          "pred_generative": false,
+          "pred_max_active": 0,
+          "pred_persistent_org": false,
+          "pred_terminal_scc_count": 1,
+          "rule_family": "majority",
+          "truth_core_size": 0,
+          "truth_generative": false,
+          "truth_max_active": 0,
+          "truth_persistent_org": false,
+          "truth_terminal_scc_count": 1
+        }
+      ],
+      "reveal_after_commitment": true
+    },
+    "fabric_families": {
+      "geometric_low_dim": [
+        "cycle5",
+        "path5",
+        "grid2x3"
+      ],
+      "low_diameter_non_geometric": [
+        "star5",
+        "complete5"
+      ]
+    },
+    "generator": {
+      "fabric_families": {
+        "geometric_low_dim": [
+          "cycle5",
+          "path5",
+          "grid2x3"
+        ],
+        "low_diameter_non_geometric": [
+          "star5",
+          "complete5"
+        ]
+      },
+      "heldout_rule_families": [
+        "xor",
+        "majority"
+      ],
+      "private_file": "hidden.json",
+      "public_files": [
+        "train.json",
+        "queries.json"
+      ],
+      "query_world_count": 10,
+      "train_rule_families": [
+        "const0",
+        "const1",
+        "identity",
+        "copy",
+        "or"
+      ],
+      "train_world_count": 25
+    },
+    "lane": "C2_diverse_rule_family_discovery",
+    "lesson": "Diverse nontrivial rule families on geometric vs low-diameter fabrics are analyzed from public transition tables only; held-out xor/majority rule families are discovered and compared without rule/fabric labels.",
+    "observer": {
+      "commitment_file": "commitment.json",
+      "discovered_train_summary": {
+        "generative_count": 15,
+        "persistent_count": 20
+      },
+      "predictions_file": "predictions.json",
+      "query_world_count": 10,
+      "train_world_count": 25
+    },
+    "role_separation": {
+      "commitment_written_before_evaluator_reveal": true,
+      "generator_writes_evaluation_labels_separately": true,
+      "observer_imports_no_generator": true,
+      "observer_module": "lab_observer_discovery.py",
+      "observer_module_imports": [
+        "__future__",
+        "json",
+        "pathlib",
+        "typing"
+      ],
+      "observer_reads_only_public": true
+    },
+    "rule_families": {
+      "heldout": [
+        "xor",
+        "majority"
+      ],
+      "train": [
+        "const0",
+        "const1",
+        "identity",
+        "copy",
+        "or"
+      ]
+    },
+    "scope": "Finite exact async local-rule worlds n<=6; organizational discovery is terminal-SCC core/max active support, not universal emergence or ontology."
+  },
   "lane_d": {
+    "adaptive_network": {
+      "description": "adaptive causal network: topology registers gate chain and shortcut links",
+      "initial_geometry": {
+        "distances_from_site0": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "witness_words": [
+          [],
+          [
+            "prop01"
+          ],
+          [
+            "prop01",
+            "prop12"
+          ],
+          [
+            "prop01",
+            "prop12",
+            "prop23"
+          ]
+        ]
+      },
+      "initial_profile": {
+        "active_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "edge_registers": [
+          {
+            "active": true,
+            "from": 0,
+            "register": 4,
+            "to": 1
+          },
+          {
+            "active": false,
+            "from": 0,
+            "register": 7,
+            "to": 2
+          },
+          {
+            "active": true,
+            "from": 1,
+            "register": 5,
+            "to": 2
+          },
+          {
+            "active": true,
+            "from": 2,
+            "register": 6,
+            "to": 3
+          }
+        ],
+        "out_neighbors": {
+          "0": [
+            1
+          ],
+          "1": [
+            2
+          ],
+          "2": [
+            3
+          ],
+          "3": []
+        },
+        "signal_sites": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "installed_equals_initial_after_remove": true,
+      "installed_geometry": {
+        "distances_from_site0": [
+          0,
+          1,
+          1,
+          2
+        ],
+        "witness_words": [
+          [],
+          [
+            "prop01"
+          ],
+          [
+            "prop02"
+          ],
+          [
+            "prop02",
+            "prop23"
+          ]
+        ]
+      },
+      "installed_profile": {
+        "active_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "edge_registers": [
+          {
+            "active": true,
+            "from": 0,
+            "register": 4,
+            "to": 1
+          },
+          {
+            "active": true,
+            "from": 0,
+            "register": 7,
+            "to": 2
+          },
+          {
+            "active": true,
+            "from": 1,
+            "register": 5,
+            "to": 2
+          },
+          {
+            "active": true,
+            "from": 2,
+            "register": 6,
+            "to": 3
+          }
+        ],
+        "out_neighbors": {
+          "0": [
+            1,
+            2
+          ],
+          "1": [
+            2
+          ],
+          "2": [
+            3
+          ],
+          "3": []
+        },
+        "signal_sites": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "lesson": "Local topology-register events add/remove causal links in an adaptive network; the active edge set and exact operational distance 0->3 change 3 -> 2 -> 3 on install/remove, with no primitive global clock.",
+      "link_registers": {
+        "0->1": 4,
+        "0->2": 7,
+        "1->2": 5,
+        "2->3": 6
+      },
+      "removed_geometry": {
+        "distances_from_site0": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "witness_words": [
+          [],
+          [
+            "prop01"
+          ],
+          [
+            "prop01",
+            "prop12"
+          ],
+          [
+            "prop01",
+            "prop12",
+            "prop23"
+          ]
+        ]
+      },
+      "removed_profile": {
+        "active_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "edge_registers": [
+          {
+            "active": true,
+            "from": 0,
+            "register": 4,
+            "to": 1
+          },
+          {
+            "active": false,
+            "from": 0,
+            "register": 7,
+            "to": 2
+          },
+          {
+            "active": true,
+            "from": 1,
+            "register": 5,
+            "to": 2
+          },
+          {
+            "active": true,
+            "from": 2,
+            "register": 6,
+            "to": 3
+          }
+        ],
+        "out_neighbors": {
+          "0": [
+            1
+          ],
+          "1": [
+            2
+          ],
+          "2": [
+            3
+          ],
+          "3": []
+        },
+        "signal_sites": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
     "geometric_ring": {
       "base_matrix": [
         [
@@ -1332,15 +2280,22 @@
     "geometry_response_finding": {
       "external_fixed_0_4": 4,
       "external_fixed_1_2": 2,
-      "external_observer_bisimulation_equivalent": true,
-      "external_observer_relation_size": 24,
+      "flag_reading_observer_bisimulation_equivalent": false,
+      "flag_reading_observer_witness_word": [],
+      "full_interface_observer_bisimulation_equivalent": false,
+      "full_interface_observer_relation_size": 4,
+      "full_interface_observer_witness_word": [
+        "short_forward"
+      ],
       "internal_shortcut_0_4": 1,
       "internal_shortcut_1_2": 1,
+      "restricted_external_observer_bisimulation_equivalent": true,
+      "restricted_external_observer_relation_size": 24,
       "ring_all_pairs_sum_delta": 30,
       "ring_source_sum_delta": 12,
       "star_hub_source_sum_delta": 0,
       "star_leaf_source_sum_delta": 1,
-      "statement": "For matched 8-signal-site fabrics (nine local sites including one persistent flag site) with one persistent internal shortcut, the geometric directed ring's source operational-distance sum falls by 12 (28->16; pair 0->4 4->1; all-pairs sum 224->194), while the low-diameter star's hub source sum is unchanged (7->7) and its leaf-source sum changes only by 1 (13->12; pair 1->2 2->1); star diameter remains 2. A fixed external observer reading only signals cannot distinguish ring baseline from shortcut-installed state (bisimulation relation size 24), yet organization-internal operational geometry records 0->4 distance 1 vs 4."
+      "statement": "For matched 8-signal-site fabrics (nine local sites including one persistent flag site) with one persistent internal shortcut, the geometric directed ring's source operational-distance sum falls by 12 (28->16; pair 0->4 4->1; all-pairs sum 224->194), while the low-diameter star's hub source sum is unchanged (7->7) and its leaf-source sum changes only by 1 (13->12; pair 1->2 2->1); star diameter remains 2. A full-interface signal observer that may issue every action separates baseline from shortcut-installed state with witness word ['short_forward'], while a restricted external interface without short_forward is bisimilar (relation size 24); a fixed supplied-topology geometry model reports 0->4 distance 4 whereas organization-relative internal geometry reports 1. Thus geometry inference is model/intervention-layer relative, not inherently unobservable."
     },
     "lane": "D_common_fabric_dynamical_geometry",
     "layer_distinction": {
@@ -1947,9 +2902,13 @@
       },
       {
         "evidence": {
-          "external_0_4": 4,
-          "external_observer_equivalent": true,
+          "external_model_0_4": 4,
+          "full_interface_observer_equivalent": false,
+          "full_interface_witness_word": [
+            "short_forward"
+          ],
           "internal_0_4": 1,
+          "restricted_external_observer_equivalent": true,
           "ring_flag0": [
             0,
             1,
@@ -1972,7 +2931,7 @@
           ]
         },
         "id": "F6_external_internal_geometry_disagreement",
-        "lesson": "Fixed external supplied geometry (0->4 distance 4) and internal organization-relative geometry (0->4 distance 1 after persistent shortcut) disagree while the external bisimulation relation stays closed; geometry claims must state which layer and observer interface they quantify over.",
+        "lesson": "A fixed supplied-topology geometry model (0->4 distance 4) and internal organization-relative geometry (0->4 distance 1 after persistent shortcut) disagree; a full-interface signal observer is not blind and separates baseline/shortcut with witness ['short_forward'] (relation size 4), while a restricted interface excluding short_forward is bisimilar (relation size 24). Geometry claims must state which layer, model and observer interface they quantify over.",
         "target": "There is one observer-independent supplied geometry for a causal world",
         "verdict": "refuted as a single-layer identification; preserved disagreement"
       }

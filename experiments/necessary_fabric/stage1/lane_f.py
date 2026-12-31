@@ -110,17 +110,21 @@ def build_lane(lane_a_out: Dict[str, Any], lane_b_out: Dict[str, Any], lane_c_ou
         "id": "F6_external_internal_geometry_disagreement",
         "target": "There is one observer-independent supplied geometry for a causal world",
         "evidence": {
-            "external_observer_equivalent": lane_d_out["geometry_response_finding"]["external_observer_bisimulation_equivalent"],
-            "external_0_4": lane_d_out["geometry_response_finding"]["external_fixed_0_4"],
+            "restricted_external_observer_equivalent": lane_d_out["geometry_response_finding"]["restricted_external_observer_bisimulation_equivalent"],
+            "full_interface_observer_equivalent": lane_d_out["geometry_response_finding"]["full_interface_observer_bisimulation_equivalent"],
+            "full_interface_witness_word": lane_d_out["geometry_response_finding"]["full_interface_observer_witness_word"],
+            "external_model_0_4": lane_d_out["geometry_response_finding"]["external_fixed_0_4"],
             "internal_0_4": lane_d_out["geometry_response_finding"]["internal_shortcut_0_4"],
             "ring_flag0": lane_d_out["layer_distinction"]["same_supplied_graph_two_internal_values"]["ring_flag0"],
             "ring_flag1": lane_d_out["layer_distinction"]["same_supplied_graph_two_internal_values"]["ring_flag1"],
         },
         "verdict": "refuted as a single-layer identification; preserved disagreement",
         "lesson": (
-            "Fixed external supplied geometry (0->4 distance 4) and internal organization-relative geometry "
-            "(0->4 distance 1 after persistent shortcut) disagree while the external bisimulation relation stays "
-            "closed; geometry claims must state which layer and observer interface they quantify over."
+            "A fixed supplied-topology geometry model (0->4 distance 4) and internal organization-relative geometry "
+            "(0->4 distance 1 after persistent shortcut) disagree; a full-interface signal observer is not blind "
+            "and separates baseline/shortcut with witness ['short_forward'] (relation size 4), while a restricted "
+            "interface excluding short_forward is bisimilar (relation size 24). Geometry claims must state which "
+            "layer, model and observer interface they quantify over."
         ),
     })
     return {

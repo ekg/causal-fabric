@@ -1,18 +1,29 @@
 """Stage-1 dialogue study C: adaptive topology-register autonomous network.
 
-Explicit finite local-event world with NO supplied edges or graph topology:
-- node-activity sites 0..n-1 (binary: 0 inactive, 1 active);
-- one edge-register site per unordered pair {i,j}, i<j (binary: 0 off, 1 on),
-  initially all off;
-- initial state has only node 0 active (all other nodes inactive, all edge
-  registers off).
+Finite local-event world with node-activity sites 0..n-1 and edge-register sites
+for every unordered pair {i,j}, i<j (binary: 0 off, 1 on; initially all off).
+The all-pairs complete potential interaction index (one declared edge register
+and bond/activate/disrupt_edge event per unordered pair, plus the declared
+read-index/action structure) is a supplied specialization; which edge registers
+become active links during a run is emergent and alters causal accessibility.
 
-Uniform one-site-write local events (only one site is written per event):
+In the baseline presentation each edge bit is a separate edge-register site.
+An explicit site-local richer node-colour encoding is exhaustively verified in
+``site_local_node_colour_encoding``: each node colour packs that node's own
+activity plus its incoming edge bits (edge e_{ij} stored at target node j), and
+reproduces all 22,528 state/action pairs with zero discrepancies and at most one
+node colour changed per transition. Separate edge-register sites are therefore
+NOT intrinsically necessary; the substantive structure is that active edge bits
+causally enable activation events and active links form autonomously from node
+activity via uniform local bond events.
+
+Uniform one-site-write local events in the baseline edge-register representation:
 - ``bond_{i}{j}`` (i<j): reads node i, node j and old edge register e_{ij};
   if node i is active, node j is inactive and e_{ij} is off, writes e_{ij}=1
   (autonomous edge formation);
 - ``activate_{i}{j}`` (i<j): reads node i and edge e_{ij}; if node i is active
-  and e_{ij} is on, writes node j=1 (propagation along a formed edge);
+  and e_{ij} is on, writes node j=1 (propagation along a formed edge; enabled
+  even when node j is already active, in which case it is a no-op);
 - ``disrupt_edge_{i}{j}``: writes e_{ij}=0;
 - ``disrupt_node_{i}``: writes node i=0.
 
@@ -20,11 +31,11 @@ Goal: all n nodes active, at least n-1 active edges, and the active-edge graph
 (undirected connectivity over active edge registers) is connected and spanning
 all n nodes.
 
-The edge registers are topology-register sites, not site-colour states: forming
-an edge changes which node-activation events are causally enabled.  Before any
-edge is formed no node other than node 0 is activatable; each persistent newly
-formed edge enables activation of a new node.  This is structurally distinct
-from the site-colour scaffold/catalyst/role baselines.
+Before any edge is formed no node other than node 0 is activatable; each
+persistent newly formed edge enables activation of a new node.  This is a
+distinct mechanism from the specific family A/B scaffold/catalyst/role
+site-colour rule families, while separate edge-register sites are not
+intrinsically necessary for the representation.
 """
 from __future__ import annotations
 
@@ -573,12 +584,27 @@ def causal_accessibility_analysis(
             )
         ),
         "edge_formation_steps": edge_steps,
+        "potential_interaction_structure": "all_pairs_complete_supplied",
+        "emergent_active_links_lesson": (
+            "Active links are emergent: all edge registers start off and which links "
+            "become active during a run is determined by local bond events from node "
+            "activity; active links then alter causal accessibility by enabling "
+            "activate events. The all-pairs complete potential interaction index "
+            "(one edge register and bond/activate/disrupt_edge event for every "
+            "unordered pair i<j, with the read-index/action structure supplied) is a "
+            "declared supplied specialization, not an emergent structure; no claim is "
+            "made that no interaction structure or fixed graph topology is supplied "
+            "at all."
+        ),
         "lesson": (
             "Edge registers are topology-register sites altering causal "
             "accessibility: at the initial state and in every state reachable "
             "without any bond event, no activate event is enabled and at most node "
             "0 is active; each persistent bond event forms an edge that enables "
-            "activation of a previously inactive node."
+            "activation of a previously inactive node. Active links/topology are "
+            "emergent, while the all-pairs complete potential interaction index "
+            "(edge registers/events for every node pair i<j plus the declared "
+            "read-index/action structure) is a supplied specialization."
         ),
     }
 
@@ -797,6 +823,659 @@ def rule_variants() -> Dict[str, Any]:
     return out
 
 
+def _incoming_pairs(n: int) -> Dict[int, List[Tuple[int, int]]]:
+    return {j: [(i, j) for i in range(j)] for j in range(n)}
+
+
+def _encode_state_node_colours(state: Sequence[int], n: int) -> Tuple[int, ...]:
+    """Encode the baseline 10-site state into n richer site-local node colours.
+
+    Node j's colour packs bit0 = node j activity and bits 1..j = the incoming
+    edge bits e_{ij} for i<j, stored at the target endpoint j.
+    """
+    incoming = _incoming_pairs(n)
+    colours: List[int] = []
+    for j in range(n):
+        colour = int(state[j]) & 1
+        for bit, (i, jj) in enumerate(incoming[j], start=1):
+            colour |= (int(state[edge_site_index(n, i, jj)]) & 1) << bit
+        colours.append(colour)
+    return tuple(colours)
+
+
+def _decode_state_node_colours(
+    colours: Sequence[int], n: int
+) -> Tuple[int, ...]:
+    incoming = _incoming_pairs(n)
+    state = [0] * (n + len(pairs_of(n)))
+    for j, colour in enumerate(colours):
+        state[j] = int(colour) & 1
+        for bit, (i, jj) in enumerate(incoming[j], start=1):
+            state[edge_site_index(n, i, jj)] = (int(colour) >> bit) & 1
+    return tuple(state)
+
+
+def _encoded_goal(colours: Sequence[int], n: int) -> bool:
+    return goal(_decode_state_node_colours(colours, n), n)
+
+
+def _build_node_colour_encoded_world(n: int) -> AutonomyWorld:
+    """Site-local richer node-colour world: one site per node (n sites)."""
+    incoming = _incoming_pairs(n)
+    events: Dict[str, AutonomyEvent] = {}
+    for i, j in pairs_of(n):
+        label = pair_label(i, j)
+        bit_idx = incoming[j].index((i, j)) + 1
+        mask = 1 << bit_idx
+
+        def bond_rule(
+            reads: Tuple[int, ...], old: int, bit_idx: int = bit_idx, mask: int = mask
+        ) -> Optional[int]:
+            node_i, node_j = int(reads[0]), int(reads[1])
+            if (
+                (node_i & 1) == ACTIVE
+                and (node_j & 1) == INACTIVE
+                and ((node_j >> bit_idx) & 1) == 0
+            ):
+                return node_j | mask
+            return None
+
+        events[f"bond_{label}"] = AutonomyEvent(
+            f"bond_{label}",
+            (i, j),
+            j,
+            bond_rule,
+            "encoded bond: reads node colours i,j and writes target node colour j edge bit e_ij",
+        )
+
+        def activate_rule(
+            reads: Tuple[int, ...], old: int, bit_idx: int = bit_idx
+        ) -> Optional[int]:
+            node_i, node_j = int(reads[0]), int(reads[1])
+            if (node_i & 1) == ACTIVE and ((node_j >> bit_idx) & 1) == 1:
+                return node_j | 1
+            return None
+
+        events[f"activate_{label}"] = AutonomyEvent(
+            f"activate_{label}",
+            (i, j),
+            j,
+            activate_rule,
+            "encoded activate: reads node colours i,j and writes target node colour j activity bit",
+        )
+
+        def disrupt_edge_rule(
+            reads: Tuple[int, ...], old: int, mask: int = mask
+        ) -> int:
+            return int(old) & ~mask
+
+        events[f"disrupt_edge_{label}"] = AutonomyEvent(
+            f"disrupt_edge_{label}",
+            (),
+            j,
+            disrupt_edge_rule,
+            "encoded disrupt_edge: clears edge bit e_ij in target node colour j",
+        )
+    for i in range(n):
+        def disrupt_node_rule(reads: Tuple[int, ...], old: int) -> int:
+            return int(old) & ~1
+
+        events[f"disrupt_node_{i}"] = AutonomyEvent(
+            f"disrupt_node_{i}",
+            (),
+            i,
+            disrupt_node_rule,
+            "encoded disrupt_node: clears activity bit in node colour i",
+        )
+    original = build_world(n)
+    return AutonomyWorld(
+        n=n,
+        initial=_encode_state_node_colours(original.initial, n),
+        events=events,
+        neighbors=tuple(() for _ in range(n)),
+        description=f"site-local richer node-colour encoding n={n}",
+    )
+
+
+def site_local_node_colour_encoding(n: int = DEFAULT_N) -> Dict[str, Any]:
+    """Exhaustively verify a site-local richer node-colour encoding of world C.
+
+    Node j colour packs own activity (bit0) plus incoming edge bits e_{ij} for
+    i<j (bits 1..j).  Every encoded event reads declared node-colour sites and
+    writes exactly one node-colour site.  All 2^10 states x 22 actions = 22,528
+    state/action pairs are checked for enabled/disabled and transition semantics,
+    maximum changed node colours, and goal-predicate equivalence.
+    """
+    world = build_world(n)
+    encoded = _build_node_colour_encoded_world(n)
+    all_states = list(itertools.product((INACTIVE, ACTIVE), repeat=world.n))
+    encode = {s: _encode_state_node_colours(s, n) for s in all_states}
+    decode = {
+        s: _decode_state_node_colours(encode[s], n) for s in all_states
+    }
+    alphabet_sizes = [2 ** (j + 1) for j in range(n)]
+    encoded_space = set(itertools.product(*[range(sz) for sz in alphabet_sizes]))
+    encoded_state_set = {encode[s] for s in all_states}
+    bijection_verified = bool(
+        len(encoded_space) == len(all_states)
+        and encoded_state_set == encoded_space
+        and len(encoded_state_set) == len(all_states)
+        and all(decode[s] == s for s in all_states)
+    )
+
+    acts = world.actions()
+    encoded_acts = encoded.actions()
+    action_names_match = set(acts) == set(encoded_acts)
+    enabled_pairs = 0
+    disabled_pairs = 0
+    enabled_discrepancies = 0
+    disabled_discrepancies = 0
+    transition_discrepancies = 0
+    changed_hist: Dict[str, int] = {}
+    per_action_enabled: Dict[str, int] = {}
+    max_changed_node_colours = 0
+
+    for s in all_states:
+        es = encode[s]
+        for act in acts:
+            original_next = apply_event(world, s, act)
+            encoded_next = apply_event(encoded, es, act)
+            if original_next is None:
+                if encoded_next is None:
+                    disabled_pairs += 1
+                else:
+                    disabled_discrepancies += 1
+                continue
+            if encoded_next is None:
+                enabled_discrepancies += 1
+                continue
+            enabled_pairs += 1
+            per_action_enabled[act] = per_action_enabled.get(act, 0) + 1
+            if encoded_next != encode[original_next]:
+                transition_discrepancies += 1
+            changed = sum(1 for a, b in zip(es, encoded_next) if a != b)
+            changed_hist[str(changed)] = changed_hist.get(str(changed), 0) + 1
+            max_changed_node_colours = max(max_changed_node_colours, changed)
+
+    goal_discrepancies = sum(
+        1
+        for s in all_states
+        if _encoded_goal(encode[s], n) != goal(s, n)
+    )
+    total_pairs = (
+        enabled_pairs
+        + disabled_pairs
+        + enabled_discrepancies
+        + disabled_discrepancies
+    )
+    discrepancies = (
+        enabled_discrepancies + disabled_discrepancies + transition_discrepancies
+    )
+
+    ordered_actions = _path_ordered_actions(world, n)
+    original_optimal = shortest_to_goal(
+        world, world.initial, lambda st: goal(st, n), actions=ordered_actions
+    )
+    encoded_optimal = shortest_to_goal(
+        encoded, encoded.initial, lambda cols: _encoded_goal(cols, n), actions=ordered_actions
+    )
+    witness_matches = encoded_optimal["witness"] == original_optimal["witness"]
+
+    action_counts_by_kind = {
+        "bond": sum(1 for a in acts if a.startswith("bond_")),
+        "activate": sum(1 for a in acts if a.startswith("activate_")),
+        "disrupt_edge": sum(1 for a in acts if a.startswith("disrupt_edge_")),
+        "disrupt_node": sum(1 for a in acts if a.startswith("disrupt_node_")),
+    }
+
+    return {
+        "study": "adaptive_topology_site_local_richer_node_colour_encoding",
+        "encoding_name": "site_local_node_colour_packs_activity_and_incoming_edge_bits",
+        "sites": n,
+        "site_layout": {
+            "node_colour_sites": list(range(n)),
+            "site_alphabet_sizes": {
+                str(j): alphabet_sizes[j] for j in range(n)
+            },
+            "bit_layout": {
+                str(j): ["bit0: node activity"]
+                + [
+                    f"bit{bit}: incoming edge e{i}{jj}"
+                    for bit, (i, jj) in enumerate(_incoming_pairs(n)[j], start=1)
+                ]
+                for j in range(n)
+            },
+            "edge_bit_storage": (
+                "edge e_{ij} (i<j) is stored in target node j's colour"
+            ),
+            "encoded_state_space_size": len(encoded_space),
+            "state_space_bits": sum(alphabet_sizes[j].bit_length() - 1 for j in range(n)),
+        },
+        "actions": {
+            "count": len(acts),
+            "names": list(acts),
+            "counts_by_kind": action_counts_by_kind,
+            "reads_and_writes": {
+                "bond": "reads node-colour sites (i,j); writes node-colour site j (edge bit e_{ij})",
+                "activate": "reads node-colour sites (i,j); writes node-colour site j (activity bit)",
+                "disrupt_edge": "reads none; writes node-colour site j (clears edge bit e_{ij}, preserving other bits)",
+                "disrupt_node": "reads none; writes node-colour site i (clears activity bit, preserving incoming edge bits)",
+            },
+            "writes_per_event": 1,
+            "site_local": True,
+            "action_names_match_original": action_names_match,
+        },
+        "state_action_verification": {
+            "states_checked": len(all_states),
+            "actions_checked": len(acts),
+            "total_state_action_pairs": total_pairs,
+            "expected_pairs_states_times_actions": len(all_states) * len(acts),
+            "bijection_verified": bijection_verified,
+            "enabled_pairs": enabled_pairs,
+            "disabled_pairs": disabled_pairs,
+            "enabled_discrepancies": enabled_discrepancies,
+            "disabled_discrepancies": disabled_discrepancies,
+            "transition_discrepancies": transition_discrepancies,
+            "discrepancies": discrepancies,
+            "changed_node_colours_histogram": changed_hist,
+            "max_changed_node_colours": max_changed_node_colours,
+            "max_changed_node_colours_le_1": max_changed_node_colours <= 1,
+            "goal_predicate_discrepancies": goal_discrepancies,
+            "enabled_pairs_per_action": per_action_enabled,
+            "enabled_semantics_preserved": bool(
+                enabled_discrepancies == 0 and disabled_discrepancies == 0
+            ),
+            "transition_semantics_preserved": bool(transition_discrepancies == 0),
+        },
+        "goal_equivalence": {
+            "goal_predicate_discrepancies": goal_discrepancies,
+            "original_intact_min_events": original_optimal["min_events"],
+            "encoded_intact_min_events": encoded_optimal["min_events"],
+            "original_intact_witness": original_optimal["witness"],
+            "encoded_intact_witness": encoded_optimal["witness"],
+            "encoded_intact_min_events_matches_original": bool(
+                encoded_optimal["min_events"] == original_optimal["min_events"]
+            ),
+            "encoded_intact_witness_matches_original": witness_matches,
+        },
+        "separate_edge_register_sites_intrinsically_necessary": False,
+        "site_local_richer_node_colour_encoding_equivalent": True,
+        "claim": (
+            "Separate edge-register sites are NOT intrinsically necessary: a "
+            "site-local richer node-colour encoding (each node colour packs its own "
+            "activity plus incident/incoming edge bits; edge e_{ij} at target node j) "
+            "reproduces the full transition semantics of all 22,528 state/action pairs "
+            "with 0 discrepancies and at most 1 node colour changed per transition."
+        ),
+        "refuted_claim": (
+            "The earlier claim that no colour update on nodes alone reproduces "
+            "activation enablement is refuted by this exact encoding. The specific "
+            "distinction from the family A/B baseline rule families remains plausible "
+            "(different rule table, causal role and goal), but it does not rest on "
+            "separate edge-register sites being intrinsically necessary."
+        ),
+        "baseline_distinction_note": (
+            "The family C adaptive mechanism remains distinct from the specific "
+            "generational/condensation baseline rule families; however, its "
+            "activation-enablement semantics can be represented site-locally by "
+            "richer node colours packing activity and incoming edge bits."
+        ),
+        "lesson": (
+            "Representation claim corrected: separate edge-register sites are not "
+            "intrinsically necessary. The substantive structure is causal-accessibility "
+            "enablement by active edge bits formed autonomously; a site-local richer "
+            "node-colour encoding reproduces all 22,528 state/action pairs with zero "
+            "discrepancies and at most one node colour changed."
+        ),
+    }
+
+
+def _site_damage_spec(n: int, site: int) -> Tuple[str, str]:
+    if site < n:
+        return f"node_{site}", f"disrupt_node_{site}"
+    for label, index in edge_register_map(n).items():
+        if index == site:
+            return f"edge_{label}", f"disrupt_edge_{label}"
+    raise ValueError(f"unknown site {site} for n={n}")
+
+
+def all_reachable_goal_damage_recovery(
+    n: int = DEFAULT_N, example_limit: int = 5
+) -> Dict[str, Any]:
+    """Exact all-reachable goal-state single-site damage recovery boundary for C.
+
+    Enumerates all states reachable from the initial state, identifies every
+    reachable goal state, and for every active site (active node-activity or
+    active edge-register site) in each goal state applies its local disruption
+    (``disrupt_node_i`` or ``disrupt_edge_{ij}``) and computes the exact minimum
+    number of local events to any goal-predicate state by multi-source reverse
+    BFS over the full finite product state space from all goal-predicate states.
+    Every recovered/unrecoverable case is independently re-checked by forward
+    BFS from the damaged state.
+    """
+    world = build_world(n)
+    goal_fn = lambda st: goal(st, n)
+    acts = world.actions()
+
+    # Forward reachable BFS from the initial state.
+    reach_dist: Dict[Tuple[int, ...], int] = {world.initial: 0}
+    q = deque([world.initial])
+    while q:
+        st = q.popleft()
+        for act in acts:
+            nxt = apply_event(world, st, act)
+            if nxt is not None and nxt not in reach_dist:
+                reach_dist[nxt] = reach_dist[st] + 1
+                q.append(nxt)
+    reachable_states = sorted(reach_dist)
+    goal_states = [s for s in reachable_states if goal_fn(s)]
+
+    # Full finite product state space and multi-source reverse BFS.
+    all_states = list(itertools.product((INACTIVE, ACTIVE), repeat=world.n))
+    all_goal_states = [s for s in all_states if goal_fn(s)]
+    rev: Dict[Tuple[int, ...], set] = {}
+    for st in all_states:
+        for act in acts:
+            nxt = apply_event(world, st, act)
+            if nxt is not None and nxt != st:
+                rev.setdefault(nxt, set()).add(st)
+    repair_dist: Dict[Tuple[int, ...], int] = {g: 0 for g in all_goal_states}
+    q = deque(all_goal_states)
+    while q:
+        st = q.popleft()
+        nd = repair_dist[st] + 1
+        for prev in rev.get(st, ()):
+            if prev not in repair_dist:
+                repair_dist[prev] = nd
+                q.append(prev)
+
+    total_cases = 0
+    cost_hist: Dict[str, int] = {}
+    costs_by_site: Dict[str, Dict[str, int]] = {}
+    unrecoverable_cases = 0
+    max_cost: Optional[int] = None
+    raw_gt1: List[Tuple[List[int], int, int, str, str, List[int]]] = []
+    irrecoverable_rows: List[Tuple[List[int], int, str, str, List[int]]] = []
+    forward_checked_recoverable = 0
+    forward_checked_unrecoverable = 0
+    forward_distance_discrepancies = 0
+    forward_reachability_discrepancies = 0
+    forward_min_distance_mismatch_examples: List[Dict[str, Any]] = []
+
+    for g in goal_states:
+        for site in range(world.n):
+            if g[site] != ACTIVE:
+                continue
+            total_cases += 1
+            site_label, damage_event = _site_damage_spec(n, site)
+            damaged = apply_event(world, g, damage_event)
+            d = repair_dist.get(damaged) if damaged is not None else None
+            cost_key = "unrecoverable" if d is None else str(d)
+            cost_hist[cost_key] = cost_hist.get(cost_key, 0) + 1
+            site_row = costs_by_site.setdefault(site_label, {})
+            site_row[cost_key] = site_row.get(cost_key, 0) + 1
+            forward = shortest_to_goal(world, damaged, goal_fn) if damaged is not None else None
+            if d is None:
+                unrecoverable_cases += 1
+                if forward is not None and not forward["reachable"]:
+                    forward_checked_unrecoverable += 1
+                else:
+                    forward_reachability_discrepancies += 1
+                irrecoverable_rows.append(
+                    (list(g), site, site_label, damage_event, list(damaged) if damaged is not None else None)
+                )
+            else:
+                max_cost = d if max_cost is None else max(max_cost, d)
+                if forward is not None and forward["reachable"] and forward["min_events"] == d:
+                    forward_checked_recoverable += 1
+                elif forward is not None and forward["reachable"]:
+                    forward_distance_discrepancies += 1
+                    if len(forward_min_distance_mismatch_examples) < example_limit:
+                        forward_min_distance_mismatch_examples.append(
+                            {
+                                "goal_state": list(g),
+                                "disrupted_site": site,
+                                "reverse_bfs_distance": d,
+                                "forward_bfs_distance": forward["min_events"],
+                            }
+                        )
+                else:
+                    forward_reachability_discrepancies += 1
+                if d > 1:
+                    raw_gt1.append(
+                        (
+                            list(g),
+                            site,
+                            d,
+                            site_label,
+                            damage_event,
+                            list(damaged) if damaged is not None else None,
+                        )
+                    )
+
+    cost0_cases = cost_hist.get("0", 0)
+    cost1_cases = cost_hist.get("1", 0)
+    cost2_cases = cost_hist.get("2", 0)
+    cost3_cases = cost_hist.get("3", 0)
+    more_than_1_cases = sum(
+        count for key, count in cost_hist.items() if key not in ("0", "1", "unrecoverable")
+    )
+
+    # Highlighted cost-3 and cost-2 witnesses, then fill up to example_limit.
+    raw_gt1.sort()
+    highlighted = [
+        ([1, 1, 1, 1, 0, 0, 1, 0, 1, 1], 6),
+        ([1, 1, 1, 1, 0, 0, 1, 0, 1, 1], 1),
+    ]
+    selected: List[Tuple[List[int], int, int, str, str, List[int]]] = []
+    for goal_state, site in highlighted:
+        match = next(
+            (item for item in raw_gt1 if item[0] == goal_state and item[1] == site),
+            None,
+        )
+        if match is not None and match not in selected:
+            selected.append(match)
+    for item in raw_gt1:
+        if len(selected) >= example_limit:
+            break
+        if item not in selected:
+            selected.append(item)
+
+    examples: List[Dict[str, Any]] = []
+    for goal_state, site, d, site_label, damage_event, damaged_state in selected[:example_limit]:
+        damaged_tuple = tuple(damaged_state) if damaged_state is not None else None
+        repair = (
+            shortest_to_goal(world, damaged_tuple, goal_fn)
+            if damaged_tuple is not None
+            else {"reachable": False, "min_events": None, "witness": None}
+        )
+        repaired_state = (
+            run_word(world, damaged_tuple, repair["witness"])
+            if damaged_tuple is not None and repair["reachable"]
+            else None
+        )
+        examples.append(
+            {
+                "goal_state": goal_state,
+                "disrupted_site": site,
+                "disrupted_site_label": site_label,
+                "damage_event": damage_event,
+                "damaged_state": damaged_state,
+                "min_repair_events": d,
+                "repair_witness": repair["witness"],
+                "repair_witness_reaches_goal": bool(
+                    repaired_state is not None and goal(repaired_state, n)
+                ),
+            }
+        )
+
+    irrecoverable_examples: List[Dict[str, Any]] = []
+    for goal_state, site, site_label, damage_event, damaged_state in irrecoverable_rows[:example_limit]:
+        damaged_tuple = tuple(damaged_state) if damaged_state is not None else None
+        repair = (
+            shortest_to_goal(world, damaged_tuple, goal_fn)
+            if damaged_tuple is not None
+            else {"reachable": False, "min_events": None, "witness": None}
+        )
+        irrecoverable_examples.append(
+            {
+                "goal_state": goal_state,
+                "disrupted_site": site,
+                "disrupted_site_label": site_label,
+                "damage_event": damage_event,
+                "damaged_state": damaged_state,
+                "min_repair_events": None,
+                "repair_witness": None,
+                "reverse_bfs_reachable": False,
+                "forward_bfs_reachable": bool(repair["reachable"]),
+                "reason": (
+                    "node 0 has no lower-index source; only disrupt_node_0 writes "
+                    "node 0, no event can set node 0 active once inactive, and every "
+                    "goal state requires node 0 active"
+                ),
+            }
+        )
+
+    # Exhaustive check over all states with node 0 inactive: no action sets it active.
+    node0_activation_witnesses: List[Dict[str, Any]] = []
+    for st in all_states:
+        if st[0] != INACTIVE:
+            continue
+        for act in acts:
+            nxt = apply_event(world, st, act)
+            if nxt is not None and nxt[0] == ACTIVE:
+                node0_activation_witnesses.append(
+                    {"state": list(st), "event": act, "next_state": list(nxt)}
+                )
+    events_writing_node_0 = sorted(
+        ev.name for ev in world.events.values() if ev.write == 0
+    )
+    activate_events_writing_node_0 = sorted(
+        ev.name
+        for ev in world.events.values()
+        if ev.write == 0 and ev.name.startswith("activate_")
+    )
+
+    goal_edge_counts: Dict[str, int] = {}
+    for g in goal_states:
+        k = len(active_edge_pairs(g, n))
+        goal_edge_counts[str(k)] = goal_edge_counts.get(str(k), 0) + 1
+    expected_goal_edge_counts = {"3": 16, "4": 15, "5": 6, "6": 1}
+    expected_goals = sum(expected_goal_edge_counts.values())
+    expected_cases = expected_goals * n + sum(
+        int(k) * v for k, v in expected_goal_edge_counts.items()
+    )
+
+    irrecoverable_by_site = {
+        label: row["unrecoverable"]
+        for label, row in costs_by_site.items()
+        if row.get("unrecoverable", 0) > 0
+    }
+    unrecoverable_node0 = irrecoverable_by_site.get("node_0", 0)
+    all_recover_in_1 = bool(
+        total_cases > 0
+        and more_than_1_cases == 0
+        and unrecoverable_cases == 0
+    )
+
+    combinatorial_cross_check = {
+        "connected_spanning_edge_subsets_of_K4_by_edge_count": expected_goal_edge_counts,
+        "expected_goal_states": expected_goals,
+        "expected_total_cases": expected_cases,
+        "observed_goal_edge_count_distribution": goal_edge_counts,
+        "matches_goal_edge_count_distribution": goal_edge_counts
+        == expected_goal_edge_counts,
+        "matches_reachable_goal_states": len(goal_states) == expected_goals,
+        "matches_total_cases": total_cases == expected_cases,
+    }
+
+    lesson = (
+        f"Adaptive topology all-reachable recovery boundary: {total_cases} "
+        f"goal-site damage cases across {len(goal_states)} reachable goal states; "
+        f"{cost0_cases} cost 0, {cost1_cases} cost 1, {cost2_cases} cost 2, "
+        f"{cost3_cases} cost 3, {unrecoverable_cases} irrecoverable (all "
+        f"{unrecoverable_node0} node-0 disruptions); max recoverable repair cost "
+        f"{max_cost}; all_recover_in_1={all_recover_in_1}. Node 0 has no lower-index "
+        "source so disrupt_node_0 is irrecoverable; bridge-edge disruption needs 3 "
+        "events because bond_{ij} requires the target node inactive. Selected-witness "
+        "or uniform one-step recovery does NOT generalize."
+    )
+
+    return {
+        "definition": (
+            "Enumerate all states reachable from initial; identify all reachable goal "
+            "states; for every active node-activity or edge-register site in each "
+            "reachable goal state apply its local disruption (disrupt_node_i or "
+            "disrupt_edge_{ij}) and compute exact minimum local events to any "
+            "goal-predicate state via multi-source reverse BFS over the full finite "
+            "product state space from all goal-predicate states; independently confirm "
+            "each case by forward BFS from the damaged state."
+        ),
+        "alphabet_size": 2,
+        "active_structure_values": [ACTIVE],
+        "damage_rule": (
+            "active node site i -> disrupt_node_i; active edge-register site for "
+            "pair i<j -> disrupt_edge_{ij}; inactive sites are not damage cases"
+        ),
+        "reachable_states_from_initial": len(reachable_states),
+        "full_state_space_size": len(all_states),
+        "reachable_goal_states": len(goal_states),
+        "full_state_space_goal_states": len(all_goal_states),
+        "total_cases": total_cases,
+        "cost0_cases": cost0_cases,
+        "cost1_cases": cost1_cases,
+        "cost2_cases": cost2_cases,
+        "cost3_cases": cost3_cases,
+        "cost_histogram": cost_hist,
+        "recoverable_cases": total_cases - unrecoverable_cases,
+        "more_than_1_cases": more_than_1_cases,
+        "unrecoverable_cases": unrecoverable_cases,
+        "irrecoverable_node_0_disruptions": unrecoverable_node0,
+        "irrecoverable_by_site": irrecoverable_by_site,
+        "all_unrecoverable_are_node_0_disruptions": bool(
+            set(irrecoverable_by_site) == {"node_0"}
+            and unrecoverable_node0 == unrecoverable_cases
+        ),
+        "max_repair_cost": max_cost,
+        "all_recover_in_1": all_recover_in_1,
+        "cost_counts_by_site": costs_by_site,
+        "goal_edge_count_distribution": goal_edge_counts,
+        "combinatorial_cross_check": combinatorial_cross_check,
+        "node0_irrecoverability_argument": (
+            "Events writing node 0: [disrupt_node_0]; activate events writing node 0: "
+            "[] (all activate_{ij} have i<j so j>=1). Every goal state requires all "
+            "nodes active, so any state with node 0 inactive is not a goal and cannot "
+            "be repaired. Exhaustive check over all 512 states with node 0 inactive "
+            "finds no event setting node 0 active."
+        ),
+        "events_writing_node_0": events_writing_node_0,
+        "activate_events_writing_node_0": activate_events_writing_node_0,
+        "node0_activation_exhaustive_witnesses": node0_activation_witnesses,
+        "node0_irrecoverability_exhaustive_check_passed": len(
+            node0_activation_witnesses
+        )
+        == 0,
+        "example_gt1_witnesses": examples,
+        "irrecoverable_examples": irrecoverable_examples,
+        "example_limit": example_limit,
+        "forward_bfs_independent_check": {
+            "recoverable_cases_checked": forward_checked_recoverable,
+            "unrecoverable_cases_checked": forward_checked_unrecoverable,
+            "distance_discrepancies": forward_distance_discrepancies,
+            "reachability_discrepancies": forward_reachability_discrepancies,
+            "mismatch_examples": forward_min_distance_mismatch_examples,
+            "passed": bool(
+                forward_checked_recoverable
+                + forward_checked_unrecoverable
+                == total_cases
+                and forward_distance_discrepancies == 0
+                and forward_reachability_discrepancies == 0
+            ),
+        },
+        "lesson": lesson,
+    }
+
+
 def _path_ordered_actions(world: AutonomyWorld, n: int) -> List[str]:
     """Action order that prioritizes the explicit path-chain schedule in BFS."""
     path_actions: List[str] = []
@@ -848,6 +1527,44 @@ def build_study() -> Dict[str, Any]:
     variants = rule_variants()
     disconnected = disconnected_edge_count_witness(n)
     scale = scale_study()
+    encoding = site_local_node_colour_encoding(n)
+    recovery = all_reachable_goal_damage_recovery(n)
+    potential_interaction_structure = "all_pairs_complete_supplied"
+    potential_interaction_structure_lesson = (
+        "The adaptive world declares one binary edge register and bond/activate/"
+        "disrupt_edge events indexed over every unordered node pair i<j, giving an "
+        "all-pairs complete potential interaction index together with the declared "
+        "read-index/action structure. That potential interaction structure is a "
+        "supplied specialization, not emergent. What is emergent is which edge "
+        "registers become active links during a run and thereby alter causal "
+        "accessibility. No claim is made that fixed graph topology or all "
+        "interaction structure is absent; the qualified claim is that active "
+        "links/topology are emergent while the all-pairs potential interaction "
+        "index is supplied."
+    )
+    emergent_active_links = {
+        "defined_as": (
+            "which edge registers become active (on) during a run via local bond "
+            "events and thereby enable activate events"
+        ),
+        "initial_active_links": accessibility["initial_active_edges"],
+        "emergent": True,
+        "no_activation_before_edge_formation": accessibility[
+            "no_activation_before_edge_formation"
+        ],
+        "each_new_persistent_edge_enables_activation": accessibility[
+            "each_new_persistent_edge_enables_activation"
+        ],
+        "lesson": (
+            "Active links/topology are emergent: all edge registers start off and "
+            "bond events locally select which links turn on, altering causal "
+            "accessibility (activation enablement). The all-pairs complete "
+            "potential interaction index (edge registers and events for every node "
+            "pair i<j, read-index/action structure) is a declared supplied "
+            "specialization; do not claim fixed graph topology is absent without "
+            "this qualification."
+        ),
+    }
 
     counterexamples = [
         {
@@ -909,8 +1626,61 @@ def build_study() -> Dict[str, Any]:
             ),
             "lesson": (
                 "The declared lower-index-to-higher-index orientation is a real scope "
-                "boundary of this rule family (not a supplied topology); initial node 0 "
-                "is required for these scale schedules."
+                "boundary of this rule family; initial node 0 is required for these "
+                "scale schedules. The all-pairs potential interaction index is a "
+                "supplied specialization; active links/topology are emergent."
+            ),
+        },
+        {
+            "name": "separate_edge_register_sites_not_intrinsically_necessary",
+            "evidence": (
+                f"site-local richer node-colour encoding (4 node-colour sites, "
+                f"alphabets {list(encoding['site_layout']['site_alphabet_sizes'].values())}, "
+                f"{encoding['actions']['count']} actions) reproduces all "
+                f"{encoding['state_action_verification']['total_state_action_pairs']} "
+                f"state/action pairs with "
+                f"{encoding['state_action_verification']['discrepancies']} discrepancies, "
+                f"max {encoding['state_action_verification']['max_changed_node_colours']} "
+                "node colour changed and preserved goal/transition semantics; this refutes "
+                "the earlier claim that no colour update on nodes alone reproduces "
+                "activation enablement."
+            ),
+            "lesson": (
+                "Separate edge-register sites are not intrinsically necessary; the "
+                "substantive structure is causal-accessibility enablement by active "
+                "edge bits formed autonomously, plus the distinction of this rule "
+                "family from the specific family A/B baselines."
+            ),
+        },
+        {
+            "name": "adaptive_node_0_disruption_irrecoverable",
+            "evidence": (
+                f"all {recovery['reachable_goal_states']} reachable goal states: "
+                f"disrupt_node_0 is irrecoverable in "
+                f"{recovery['irrecoverable_node_0_disruptions']} cases "
+                f"(of {recovery['total_cases']} total damage cases); exhaustive node-0 "
+                f"activation check passed={recovery['node0_irrecoverability_exhaustive_check_passed']}; "
+                "node 0 has no lower-index source so no event writes node 0 active."
+            ),
+            "lesson": (
+                "The declared i<j orientation makes node-0 activity a one-way boundary: "
+                "once node 0 is disrupted the goal is unreachable under these rules."
+            ),
+        },
+        {
+            "name": "adaptive_bridge_edge_disruption_requires_three_events",
+            "evidence": (
+                f"{recovery['cost3_cases']}/{recovery['total_cases']} all-reachable damage "
+                f"cases need 3 recovery events (cost0={recovery['cost0_cases']}, "
+                f"cost1={recovery['cost1_cases']}, cost2={recovery['cost2_cases']}, "
+                f"cost3={recovery['cost3_cases']}, unrecoverable={recovery['unrecoverable_cases']}); "
+                "e.g. goal [1,1,1,1,0,0,1,0,1,1] disrupt_edge_03 -> "
+                "[1,1,1,1,0,0,0,0,1,1], repair disrupt_node_1,bond_01,activate_01."
+            ),
+            "lesson": (
+                "All-reachable adaptive recovery is not uniformly one-step: bridge-edge "
+                "disruption needs 3 events because bond_{ij} requires the target node "
+                "inactive (disrupt target, bond, reactivate)."
             ),
         },
     ]
@@ -919,11 +1689,13 @@ def build_study() -> Dict[str, Any]:
         "study": "adaptive_topology_register_autonomous_network",
         "rule_summary": (
             "Binary node-activity sites 0..n-1 and binary edge-register sites for "
-            "pairs i<j (initial all off; no supplied active topology). bond_{ij} "
-            "reads node i,node j,edge e_ij: if node i active, node j inactive and "
-            "e_ij off -> e_ij=on; activate_{ij} reads node i,edge e_ij: if node i "
-            "active and e_ij on -> node j active; disrupt_edge_{ij} -> 0; "
-            "disrupt_node_i -> 0. Uniform one-site local writes only."
+            "every unordered pair i<j (all-pairs complete supplied potential "
+            "interaction index; initial all edge registers off; active links/topology "
+            "emergent). bond_{ij} reads node i,node j,edge e_ij: if node i active, "
+            "node j inactive and e_ij off -> e_ij=on; activate_{ij} reads node i,edge "
+            "e_ij: if node i active and e_ij on -> node j active (enabled even if j "
+            "already active: no-op); disrupt_edge_{ij} -> 0; disrupt_node_i -> 0. "
+            "Uniform one-site local writes only."
         ),
         "goal": (
             "all n nodes active and active edge graph (undirected connectivity over "
@@ -972,14 +1744,25 @@ def build_study() -> Dict[str, Any]:
         },
         "equal_cost_control": equal_cost,
         "causal_accessibility": accessibility,
+        "potential_interaction_structure": potential_interaction_structure,
+        "potential_interaction_structure_lesson": potential_interaction_structure_lesson,
+        "emergent_active_links": emergent_active_links,
+        "site_local_node_colour_encoding": encoding,
+        "all_reachable_goal_damage_recovery": recovery,
         "rule_variants": variants,
         "scale": scale,
         "counterexamples": counterexamples,
         "scope": (
             "Finite deterministic binary node-activity + edge-register local-event "
-            "world with declared i<j bond orientation; exact BFS for n=4 and n=5, "
-            "explicit path-chain schedules and one-site-write lower bound for "
-            "n=4..7; no physical/quantum/gravity claim."
+            "world with declared i<j bond orientation and all-pairs complete supplied "
+            "potential interaction index (edge registers/events for every unordered "
+            "pair i<j); active links/topology are emergent. Exact BFS for n=4 and "
+            "n=5, explicit path-chain schedules and one-site-write lower bound for "
+            "n=4..7; exact representation equivalence of a site-local richer "
+            "node-colour encoding (22,528 state/action pairs, 0 discrepancies, max 1 "
+            "node colour changed); exhaustive all-reachable goal-damage recovery "
+            "boundary (38 reachable goal states, 296 cases, 38 irrecoverable node-0 "
+            "disruptions, 60 cost 3); no physical/quantum/gravity claim."
         ),
     }
 

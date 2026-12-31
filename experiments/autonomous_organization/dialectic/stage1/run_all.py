@@ -77,6 +77,44 @@ def _recovery_compact(recovery: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def _adaptive_recovery_compact(recovery: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "definition": recovery["definition"],
+        "reachable_states_from_initial": recovery["reachable_states_from_initial"],
+        "full_state_space_size": recovery["full_state_space_size"],
+        "reachable_goal_states": recovery["reachable_goal_states"],
+        "full_state_space_goal_states": recovery["full_state_space_goal_states"],
+        "total_cases": recovery["total_cases"],
+        "cost0_cases": recovery["cost0_cases"],
+        "cost1_cases": recovery["cost1_cases"],
+        "cost2_cases": recovery["cost2_cases"],
+        "cost3_cases": recovery["cost3_cases"],
+        "cost_histogram": recovery["cost_histogram"],
+        "recoverable_cases": recovery["recoverable_cases"],
+        "more_than_1_cases": recovery["more_than_1_cases"],
+        "unrecoverable_cases": recovery["unrecoverable_cases"],
+        "irrecoverable_node_0_disruptions": recovery[
+            "irrecoverable_node_0_disruptions"
+        ],
+        "irrecoverable_by_site": recovery["irrecoverable_by_site"],
+        "all_unrecoverable_are_node_0_disruptions": recovery[
+            "all_unrecoverable_are_node_0_disruptions"
+        ],
+        "max_repair_cost": recovery["max_repair_cost"],
+        "all_recover_in_1": recovery["all_recover_in_1"],
+        "cost_counts_by_site": recovery["cost_counts_by_site"],
+        "goal_edge_count_distribution": recovery["goal_edge_count_distribution"],
+        "combinatorial_cross_check": recovery["combinatorial_cross_check"],
+        "node0_irrecoverability_exhaustive_check_passed": recovery[
+            "node0_irrecoverability_exhaustive_check_passed"
+        ],
+        "forward_bfs_independent_check": recovery["forward_bfs_independent_check"],
+        "example_gt1_witnesses": recovery["example_gt1_witnesses"],
+        "irrecoverable_examples": recovery["irrecoverable_examples"][:1],
+        "lesson": recovery["lesson"],
+    }
+
+
 def _gen_summary(study: Dict[str, Any]) -> Dict[str, Any]:
     by_graph: Dict[str, Any] = {}
     for graph in GRAPHS:
@@ -189,6 +227,7 @@ def _ada_summary(study: Dict[str, Any]) -> Dict[str, Any]:
     ec = study["equal_cost_control"]
     ca = study["causal_accessibility"]
     scale = study["scale"]
+    encoding = study["site_local_node_colour_encoding"]
     return {
         "rule_summary": study["rule_summary"],
         "goal": study["goal"],
@@ -205,6 +244,15 @@ def _ada_summary(study: Dict[str, Any]) -> Dict[str, Any]:
         "removed_prefix": study["removed"]["prefix"],
         "removed_post_equals_initial": study["removed"]["post_equals_initial"],
         "removed_total_min": study["removed"]["total_min"],
+        "potential_interaction_structure": study["potential_interaction_structure"],
+        "potential_interaction_structure_lesson": study[
+            "potential_interaction_structure_lesson"
+        ],
+        "emergent_active_links": study["emergent_active_links"],
+        "site_local_node_colour_encoding": encoding,
+        "all_reachable_goal_damage_recovery": _adaptive_recovery_compact(
+            study["all_reachable_goal_damage_recovery"]
+        ),
         "equal_cost_control": {
             "retained_prefix": ec["retained"]["prefix"],
             "removed_prefix": ec["removed"]["prefix"],
@@ -310,6 +358,16 @@ def _cross_summary(study: Dict[str, Any]) -> Dict[str, Any]:
         "mechanism_classification",
         "independent_organizational_mechanism",
         "isomorphic_to_site_color_baselines",
+        "isomorphic_to_site_color_baselines_note",
+        "separate_edge_register_sites_intrinsically_necessary",
+        "site_local_richer_node_colour_encoding_equivalent",
+        "potential_interaction_structure",
+        "potential_interaction_structure_lesson",
+        "emergent_active_links",
+        "representation_claim",
+        "representation_refuted_claim",
+        "site_local_node_colour_encoding",
+        "all_reachable_goal_damage_recovery",
         "n4_intact_min_events",
         "n4_removed_total_min",
         "n4_prevented_reachable",
@@ -339,6 +397,7 @@ def _cross_summary(study: Dict[str, Any]) -> Dict[str, Any]:
     recovery_boundary = {
         "family_A_path6": fa["all_reachable_goal_damage_recovery_by_graph"]["path"],
         "family_B_path6": fb["all_reachable_goal_damage_recovery_by_graph"]["path"],
+        "family_C_adaptive_topology_n4": fc["all_reachable_goal_damage_recovery"],
         "family_A_all_graphs": {
             g: {
                 k: fa["all_reachable_goal_damage_recovery_by_graph"][g][k]
@@ -367,6 +426,7 @@ def _cross_summary(study: Dict[str, Any]) -> Dict[str, Any]:
             }
             for g in GRAPHS
         },
+        "recovery_boundary_comparison": study["recovery_boundary_comparison"],
     }
     return {
         "study": study["study"],

@@ -1,5 +1,473 @@
 {
   "adaptive_topology_organization": {
+    "all_reachable_goal_damage_recovery": {
+      "activate_events_writing_node_0": [],
+      "active_structure_values": [
+        1
+      ],
+      "all_recover_in_1": false,
+      "all_unrecoverable_are_node_0_disruptions": true,
+      "alphabet_size": 2,
+      "combinatorial_cross_check": {
+        "connected_spanning_edge_subsets_of_K4_by_edge_count": {
+          "3": 16,
+          "4": 15,
+          "5": 6,
+          "6": 1
+        },
+        "expected_goal_states": 38,
+        "expected_total_cases": 296,
+        "matches_goal_edge_count_distribution": true,
+        "matches_reachable_goal_states": true,
+        "matches_total_cases": true,
+        "observed_goal_edge_count_distribution": {
+          "3": 16,
+          "4": 15,
+          "5": 6,
+          "6": 1
+        }
+      },
+      "cost0_cases": 84,
+      "cost1_cases": 96,
+      "cost2_cases": 18,
+      "cost3_cases": 60,
+      "cost_counts_by_site": {
+        "edge_01": {
+          "0": 14,
+          "3": 10
+        },
+        "edge_02": {
+          "0": 14,
+          "3": 10
+        },
+        "edge_03": {
+          "0": 14,
+          "3": 10
+        },
+        "edge_12": {
+          "0": 14,
+          "3": 10
+        },
+        "edge_13": {
+          "0": 14,
+          "3": 10
+        },
+        "edge_23": {
+          "0": 14,
+          "3": 10
+        },
+        "node_0": {
+          "unrecoverable": 38
+        },
+        "node_1": {
+          "1": 24,
+          "2": 14
+        },
+        "node_2": {
+          "1": 34,
+          "2": 4
+        },
+        "node_3": {
+          "1": 38
+        }
+      },
+      "cost_histogram": {
+        "0": 84,
+        "1": 96,
+        "2": 18,
+        "3": 60,
+        "unrecoverable": 38
+      },
+      "damage_rule": "active node site i -> disrupt_node_i; active edge-register site for pair i<j -> disrupt_edge_{ij}; inactive sites are not damage cases",
+      "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active node-activity or edge-register site in each reachable goal state apply its local disruption (disrupt_node_i or disrupt_edge_{ij}) and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states; independently confirm each case by forward BFS from the damaged state.",
+      "events_writing_node_0": [
+        "disrupt_node_0"
+      ],
+      "example_gt1_witnesses": [
+        {
+          "damage_event": "disrupt_edge_03",
+          "damaged_state": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "disrupted_site": 6,
+          "disrupted_site_label": "edge_03",
+          "goal_state": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "min_repair_events": 3,
+          "repair_witness": [
+            "disrupt_node_1",
+            "bond_01",
+            "activate_01"
+          ],
+          "repair_witness_reaches_goal": true
+        },
+        {
+          "damage_event": "disrupt_node_1",
+          "damaged_state": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "disrupted_site": 1,
+          "disrupted_site_label": "node_1",
+          "goal_state": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "min_repair_events": 2,
+          "repair_witness": [
+            "bond_01",
+            "activate_01"
+          ],
+          "repair_witness_reaches_goal": true
+        },
+        {
+          "damage_event": "disrupt_node_2",
+          "damaged_state": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "disrupted_site": 2,
+          "disrupted_site_label": "node_2",
+          "goal_state": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "min_repair_events": 2,
+          "repair_witness": [
+            "bond_02",
+            "activate_02"
+          ],
+          "repair_witness_reaches_goal": true
+        },
+        {
+          "damage_event": "disrupt_edge_13",
+          "damaged_state": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "disrupted_site": 8,
+          "disrupted_site_label": "edge_13",
+          "goal_state": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "min_repair_events": 3,
+          "repair_witness": [
+            "disrupt_node_1",
+            "bond_01",
+            "activate_01"
+          ],
+          "repair_witness_reaches_goal": true
+        },
+        {
+          "damage_event": "disrupt_edge_23",
+          "damaged_state": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "disrupted_site": 9,
+          "disrupted_site_label": "edge_23",
+          "goal_state": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "min_repair_events": 3,
+          "repair_witness": [
+            "disrupt_node_2",
+            "bond_02",
+            "activate_02"
+          ],
+          "repair_witness_reaches_goal": true
+        }
+      ],
+      "example_limit": 5,
+      "forward_bfs_independent_check": {
+        "distance_discrepancies": 0,
+        "mismatch_examples": [],
+        "passed": true,
+        "reachability_discrepancies": 0,
+        "recoverable_cases_checked": 258,
+        "unrecoverable_cases_checked": 38
+      },
+      "full_state_space_goal_states": 38,
+      "full_state_space_size": 1024,
+      "goal_edge_count_distribution": {
+        "3": 16,
+        "4": 15,
+        "5": 6,
+        "6": 1
+      },
+      "irrecoverable_by_site": {
+        "node_0": 38
+      },
+      "irrecoverable_examples": [
+        {
+          "damage_event": "disrupt_node_0",
+          "damaged_state": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "disrupted_site": 0,
+          "disrupted_site_label": "node_0",
+          "forward_bfs_reachable": false,
+          "goal_state": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "min_repair_events": null,
+          "reason": "node 0 has no lower-index source; only disrupt_node_0 writes node 0, no event can set node 0 active once inactive, and every goal state requires node 0 active",
+          "repair_witness": null,
+          "reverse_bfs_reachable": false
+        },
+        {
+          "damage_event": "disrupt_node_0",
+          "damaged_state": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "disrupted_site": 0,
+          "disrupted_site_label": "node_0",
+          "forward_bfs_reachable": false,
+          "goal_state": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "min_repair_events": null,
+          "reason": "node 0 has no lower-index source; only disrupt_node_0 writes node 0, no event can set node 0 active once inactive, and every goal state requires node 0 active",
+          "repair_witness": null,
+          "reverse_bfs_reachable": false
+        },
+        {
+          "damage_event": "disrupt_node_0",
+          "damaged_state": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "disrupted_site": 0,
+          "disrupted_site_label": "node_0",
+          "forward_bfs_reachable": false,
+          "goal_state": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "min_repair_events": null,
+          "reason": "node 0 has no lower-index source; only disrupt_node_0 writes node 0, no event can set node 0 active once inactive, and every goal state requires node 0 active",
+          "repair_witness": null,
+          "reverse_bfs_reachable": false
+        },
+        {
+          "damage_event": "disrupt_node_0",
+          "damaged_state": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "disrupted_site": 0,
+          "disrupted_site_label": "node_0",
+          "forward_bfs_reachable": false,
+          "goal_state": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "min_repair_events": null,
+          "reason": "node 0 has no lower-index source; only disrupt_node_0 writes node 0, no event can set node 0 active once inactive, and every goal state requires node 0 active",
+          "repair_witness": null,
+          "reverse_bfs_reachable": false
+        },
+        {
+          "damage_event": "disrupt_node_0",
+          "damaged_state": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "disrupted_site": 0,
+          "disrupted_site_label": "node_0",
+          "forward_bfs_reachable": false,
+          "goal_state": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "min_repair_events": null,
+          "reason": "node 0 has no lower-index source; only disrupt_node_0 writes node 0, no event can set node 0 active once inactive, and every goal state requires node 0 active",
+          "repair_witness": null,
+          "reverse_bfs_reachable": false
+        }
+      ],
+      "irrecoverable_node_0_disruptions": 38,
+      "lesson": "Adaptive topology all-reachable recovery boundary: 296 goal-site damage cases across 38 reachable goal states; 84 cost 0, 96 cost 1, 18 cost 2, 60 cost 3, 38 irrecoverable (all 38 node-0 disruptions); max recoverable repair cost 3; all_recover_in_1=False. Node 0 has no lower-index source so disrupt_node_0 is irrecoverable; bridge-edge disruption needs 3 events because bond_{ij} requires the target node inactive. Selected-witness or uniform one-step recovery does NOT generalize.",
+      "max_repair_cost": 3,
+      "more_than_1_cases": 78,
+      "node0_activation_exhaustive_witnesses": [],
+      "node0_irrecoverability_argument": "Events writing node 0: [disrupt_node_0]; activate events writing node 0: [] (all activate_{ij} have i<j so j>=1). Every goal state requires all nodes active, so any state with node 0 inactive is not a goal and cannot be repaired. Exhaustive check over all 512 states with node 0 inactive finds no event setting node 0 active.",
+      "node0_irrecoverability_exhaustive_check_passed": true,
+      "reachable_goal_states": 38,
+      "reachable_states_from_initial": 1024,
+      "recoverable_cases": 258,
+      "total_cases": 296,
+      "unrecoverable_cases": 38
+    },
     "causal_accessibility": {
       "each_new_persistent_edge_enables_activation": true,
       "edge_formation_steps": [
@@ -46,6 +514,7 @@
           "target_node": 3
         }
       ],
+      "emergent_active_links_lesson": "Active links are emergent: all edge registers start off and which links become active during a run is determined by local bond events from node activity; active links then alter causal accessibility by enabling activate events. The all-pairs complete potential interaction index (one edge register and bond/activate/disrupt_edge event for every unordered pair i<j, with the read-index/action structure supplied) is a declared supplied specialization, not an emergent structure; no claim is made that no interaction structure or fixed graph topology is supplied at all.",
       "initial_active_edges": [],
       "initial_active_nodes": [
         0
@@ -56,10 +525,11 @@
         "bond_02",
         "bond_03"
       ],
-      "lesson": "Edge registers are topology-register sites altering causal accessibility: at the initial state and in every state reachable without any bond event, no activate event is enabled and at most node 0 is active; each persistent bond event forms an edge that enables activation of a previously inactive node.",
+      "lesson": "Edge registers are topology-register sites altering causal accessibility: at the initial state and in every state reachable without any bond event, no activate event is enabled and at most node 0 is active; each persistent bond event forms an edge that enables activation of a previously inactive node. Active links/topology are emergent, while the all-pairs complete potential interaction index (edge registers/events for every node pair i<j plus the declared read-index/action structure) is a supplied specialization.",
       "max_active_nodes_without_any_bond_event": 1,
       "no_activation_before_edge_formation": true,
       "no_bond_states_enabled_activate_events": [],
+      "potential_interaction_structure": "all_pairs_complete_supplied",
       "reachable_states_from_initial": 1024,
       "states_reachable_without_any_bond_event": 2,
       "zero_active_edge_reachable_states": 16,
@@ -88,10 +558,33 @@
       },
       {
         "evidence": "With only node 3 initially active in n=4, the declared i<j bond rule (node i active, node j inactive) has no enabled bond event: goal reachable=False, states explored=2.",
-        "lesson": "The declared lower-index-to-higher-index orientation is a real scope boundary of this rule family (not a supplied topology); initial node 0 is required for these scale schedules.",
+        "lesson": "The declared lower-index-to-higher-index orientation is a real scope boundary of this rule family; initial node 0 is required for these scale schedules. The all-pairs potential interaction index is a supplied specialization; active links/topology are emergent.",
         "name": "oriented_bond_rule_highest_initial_active_unreachable"
+      },
+      {
+        "evidence": "site-local richer node-colour encoding (4 node-colour sites, alphabets [2, 4, 8, 16], 22 actions) reproduces all 22528 state/action pairs with 0 discrepancies, max 1 node colour changed and preserved goal/transition semantics; this refutes the earlier claim that no colour update on nodes alone reproduces activation enablement.",
+        "lesson": "Separate edge-register sites are not intrinsically necessary; the substantive structure is causal-accessibility enablement by active edge bits formed autonomously, plus the distinction of this rule family from the specific family A/B baselines.",
+        "name": "separate_edge_register_sites_not_intrinsically_necessary"
+      },
+      {
+        "evidence": "all 38 reachable goal states: disrupt_node_0 is irrecoverable in 38 cases (of 296 total damage cases); exhaustive node-0 activation check passed=True; node 0 has no lower-index source so no event writes node 0 active.",
+        "lesson": "The declared i<j orientation makes node-0 activity a one-way boundary: once node 0 is disrupted the goal is unreachable under these rules.",
+        "name": "adaptive_node_0_disruption_irrecoverable"
+      },
+      {
+        "evidence": "60/296 all-reachable damage cases need 3 recovery events (cost0=84, cost1=96, cost2=18, cost3=60, unrecoverable=38); e.g. goal [1,1,1,1,0,0,1,0,1,1] disrupt_edge_03 -> [1,1,1,1,0,0,0,0,1,1], repair disrupt_node_1,bond_01,activate_01.",
+        "lesson": "All-reachable adaptive recovery is not uniformly one-step: bridge-edge disruption needs 3 events because bond_{ij} requires the target node inactive (disrupt target, bond, reactivate).",
+        "name": "adaptive_bridge_edge_disruption_requires_three_events"
       }
     ],
+    "emergent_active_links": {
+      "defined_as": "which edge registers become active (on) during a run via local bond events and thereby enable activate events",
+      "each_new_persistent_edge_enables_activation": true,
+      "emergent": true,
+      "initial_active_links": [],
+      "lesson": "Active links/topology are emergent: all edge registers start off and bond events locally select which links turn on, altering causal accessibility (activation enablement). The all-pairs complete potential interaction index (edge registers and events for every node pair i<j, read-index/action structure) is a declared supplied specialization; do not claim fixed graph topology is absent without this qualification.",
+      "no_activation_before_edge_formation": true
+    },
     "equal_cost_control": {
       "equal_prefix_cost": true,
       "goal_success_at_matched_budget": {
@@ -786,6 +1279,8 @@
       ]
     },
     "n": 4,
+    "potential_interaction_structure": "all_pairs_complete_supplied",
+    "potential_interaction_structure_lesson": "The adaptive world declares one binary edge register and bond/activate/disrupt_edge events indexed over every unordered node pair i<j, giving an all-pairs complete potential interaction index together with the declared read-index/action structure. That potential interaction structure is a supplied specialization, not emergent. What is emergent is which edge registers become active links during a run and thereby alter causal accessibility. No claim is made that fixed graph topology or all interaction structure is absent; the qualified claim is that active links/topology are emergent while the all-pairs potential interaction index is supplied.",
     "prevented": {
       "initial": [
         0,
@@ -893,7 +1388,7 @@
       ],
       "total_min": 8
     },
-    "rule_summary": "Binary node-activity sites 0..n-1 and binary edge-register sites for pairs i<j (initial all off; no supplied active topology). bond_{ij} reads node i,node j,edge e_ij: if node i active, node j inactive and e_ij off -> e_ij=on; activate_{ij} reads node i,edge e_ij: if node i active and e_ij on -> node j active; disrupt_edge_{ij} -> 0; disrupt_node_i -> 0. Uniform one-site local writes only.",
+    "rule_summary": "Binary node-activity sites 0..n-1 and binary edge-register sites for every unordered pair i<j (all-pairs complete supplied potential interaction index; initial all edge registers off; active links/topology emergent). bond_{ij} reads node i,node j,edge e_ij: if node i active, node j inactive and e_ij off -> e_ij=on; activate_{ij} reads node i,edge e_ij: if node i active and e_ij on -> node j active (enabled even if j already active: no-op); disrupt_edge_{ij} -> 0; disrupt_node_i -> 0. Uniform one-site local writes only.",
     "rule_variants": {
       "activate_disabled": {
         "allow_activate": false,
@@ -1290,7 +1785,7 @@
       ],
       "study": "adaptive_topology_scale_path_chains"
     },
-    "scope": "Finite deterministic binary node-activity + edge-register local-event world with declared i<j bond orientation; exact BFS for n=4 and n=5, explicit path-chain schedules and one-site-write lower bound for n=4..7; no physical/quantum/gravity claim.",
+    "scope": "Finite deterministic binary node-activity + edge-register local-event world with declared i<j bond orientation and all-pairs complete supplied potential interaction index (edge registers/events for every unordered pair i<j); active links/topology are emergent. Exact BFS for n=4 and n=5, explicit path-chain schedules and one-site-write lower bound for n=4..7; exact representation equivalence of a site-local richer node-colour encoding (22,528 state/action pairs, 0 discrepancies, max 1 node colour changed); exhaustive all-reachable goal-damage recovery boundary (38 reachable goal states, 296 cases, 38 irrecoverable node-0 disruptions, 60 cost 3); no physical/quantum/gravity claim.",
     "site_layout": {
       "edge_register_sites": {
         "01": 4,
@@ -1309,6 +1804,165 @@
       "state_space_bits": 10,
       "state_space_size": 1024,
       "total_sites": 10
+    },
+    "site_local_node_colour_encoding": {
+      "actions": {
+        "action_names_match_original": true,
+        "count": 22,
+        "counts_by_kind": {
+          "activate": 6,
+          "bond": 6,
+          "disrupt_edge": 6,
+          "disrupt_node": 4
+        },
+        "names": [
+          "activate_01",
+          "activate_02",
+          "activate_03",
+          "activate_12",
+          "activate_13",
+          "activate_23",
+          "bond_01",
+          "bond_02",
+          "bond_03",
+          "bond_12",
+          "bond_13",
+          "bond_23",
+          "disrupt_edge_01",
+          "disrupt_edge_02",
+          "disrupt_edge_03",
+          "disrupt_edge_12",
+          "disrupt_edge_13",
+          "disrupt_edge_23",
+          "disrupt_node_0",
+          "disrupt_node_1",
+          "disrupt_node_2",
+          "disrupt_node_3"
+        ],
+        "reads_and_writes": {
+          "activate": "reads node-colour sites (i,j); writes node-colour site j (activity bit)",
+          "bond": "reads node-colour sites (i,j); writes node-colour site j (edge bit e_{ij})",
+          "disrupt_edge": "reads none; writes node-colour site j (clears edge bit e_{ij}, preserving other bits)",
+          "disrupt_node": "reads none; writes node-colour site i (clears activity bit, preserving incoming edge bits)"
+        },
+        "site_local": true,
+        "writes_per_event": 1
+      },
+      "baseline_distinction_note": "The family C adaptive mechanism remains distinct from the specific generational/condensation baseline rule families; however, its activation-enablement semantics can be represented site-locally by richer node colours packing activity and incoming edge bits.",
+      "claim": "Separate edge-register sites are NOT intrinsically necessary: a site-local richer node-colour encoding (each node colour packs its own activity plus incident/incoming edge bits; edge e_{ij} at target node j) reproduces the full transition semantics of all 22,528 state/action pairs with 0 discrepancies and at most 1 node colour changed per transition.",
+      "encoding_name": "site_local_node_colour_packs_activity_and_incoming_edge_bits",
+      "goal_equivalence": {
+        "encoded_intact_min_events": 6,
+        "encoded_intact_min_events_matches_original": true,
+        "encoded_intact_witness": [
+          "bond_01",
+          "activate_01",
+          "bond_12",
+          "activate_12",
+          "bond_23",
+          "activate_23"
+        ],
+        "encoded_intact_witness_matches_original": true,
+        "goal_predicate_discrepancies": 0,
+        "original_intact_min_events": 6,
+        "original_intact_witness": [
+          "bond_01",
+          "activate_01",
+          "bond_12",
+          "activate_12",
+          "bond_23",
+          "activate_23"
+        ]
+      },
+      "lesson": "Representation claim corrected: separate edge-register sites are not intrinsically necessary. The substantive structure is causal-accessibility enablement by active edge bits formed autonomously; a site-local richer node-colour encoding reproduces all 22,528 state/action pairs with zero discrepancies and at most one node colour changed.",
+      "refuted_claim": "The earlier claim that no colour update on nodes alone reproduces activation enablement is refuted by this exact encoding. The specific distinction from the family A/B baseline rule families remains plausible (different rule table, causal role and goal), but it does not rest on separate edge-register sites being intrinsically necessary.",
+      "separate_edge_register_sites_intrinsically_necessary": false,
+      "site_layout": {
+        "bit_layout": {
+          "0": [
+            "bit0: node activity"
+          ],
+          "1": [
+            "bit0: node activity",
+            "bit1: incoming edge e01"
+          ],
+          "2": [
+            "bit0: node activity",
+            "bit1: incoming edge e02",
+            "bit2: incoming edge e12"
+          ],
+          "3": [
+            "bit0: node activity",
+            "bit1: incoming edge e03",
+            "bit2: incoming edge e13",
+            "bit3: incoming edge e23"
+          ]
+        },
+        "edge_bit_storage": "edge e_{ij} (i<j) is stored in target node j's colour",
+        "encoded_state_space_size": 1024,
+        "node_colour_sites": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "site_alphabet_sizes": {
+          "0": 2,
+          "1": 4,
+          "2": 8,
+          "3": 16
+        },
+        "state_space_bits": 10
+      },
+      "site_local_richer_node_colour_encoding_equivalent": true,
+      "sites": 4,
+      "state_action_verification": {
+        "actions_checked": 22,
+        "bijection_verified": true,
+        "changed_node_colours_histogram": {
+          "0": 5888,
+          "1": 6656
+        },
+        "disabled_discrepancies": 0,
+        "disabled_pairs": 9984,
+        "discrepancies": 0,
+        "enabled_discrepancies": 0,
+        "enabled_pairs": 12544,
+        "enabled_pairs_per_action": {
+          "activate_01": 256,
+          "activate_02": 256,
+          "activate_03": 256,
+          "activate_12": 256,
+          "activate_13": 256,
+          "activate_23": 256,
+          "bond_01": 128,
+          "bond_02": 128,
+          "bond_03": 128,
+          "bond_12": 128,
+          "bond_13": 128,
+          "bond_23": 128,
+          "disrupt_edge_01": 1024,
+          "disrupt_edge_02": 1024,
+          "disrupt_edge_03": 1024,
+          "disrupt_edge_12": 1024,
+          "disrupt_edge_13": 1024,
+          "disrupt_edge_23": 1024,
+          "disrupt_node_0": 1024,
+          "disrupt_node_1": 1024,
+          "disrupt_node_2": 1024,
+          "disrupt_node_3": 1024
+        },
+        "enabled_semantics_preserved": true,
+        "expected_pairs_states_times_actions": 22528,
+        "goal_predicate_discrepancies": 0,
+        "max_changed_node_colours": 1,
+        "max_changed_node_colours_le_1": true,
+        "states_checked": 1024,
+        "total_state_action_pairs": 22528,
+        "transition_discrepancies": 0,
+        "transition_semantics_preserved": true
+      },
+      "study": "adaptive_topology_site_local_richer_node_colour_encoding"
     },
     "study": "adaptive_topology_register_autonomous_network"
   },
@@ -2290,6 +2944,21 @@
         "evidence": "n=4 initial only node 3 active: i<j bond rule has no enabled bond event (no higher-index inactive target), goal unreachable, states explored 2.",
         "lesson": "The declared lower-index-to-higher-index bond orientation is a scope boundary of this rule family; initial node 0 is required for the scale schedules.",
         "name": "adaptive_topology_oriented_bond_rule_boundary"
+      },
+      {
+        "evidence": "A site-local richer node-colour encoding (node colours pack own activity plus incoming edge bits; edge e_{ij} stored at target node j; 4 sites with alphabets 2/4/8/16; 22 actions) reproduces all 22,528 state/action pairs with 0 discrepancies, max 1 node colour changed, and preserved enabled/transition/goal semantics; the earlier claim that no colour update on nodes alone reproduces activation enablement is refuted.",
+        "lesson": "Separate edge-register sites are not intrinsically necessary; the distinction from the specific family A/B baselines rests on the rule structure and causal-accessibility enablement by autonomously formed active links, not on separate registers.",
+        "name": "separate_edge_register_sites_not_intrinsically_necessary"
+      },
+      {
+        "evidence": "All 38 reachable adaptive goal states: disrupt_node_0 is irrecoverable in 38/296 damage cases (one per goal state); node 0 has no lower-index source and no event sets node 0 active once inactive; exhaustive check over states with node 0 inactive finds no activating event.",
+        "lesson": "The declared i<j orientation makes node-0 activity a one-way recovery boundary: the adaptive goal is unreachable after node-0 disruption under these rules.",
+        "name": "adaptive_node_0_disruption_irrecoverable"
+      },
+      {
+        "evidence": "All-reachable adaptive damage recovery: 296 cases across 38 reachable goal states (84 cost 0, 96 cost 1, 18 cost 2, 60 cost 3, 38 irrecoverable); example goal [1,1,1,1,0,0,1,0,1,1] disrupt_edge_03 -> [1,1,1,1,0,0,0,0,1,1] requires 3 events disrupt_node_1,bond_01,activate_01; max recoverable cost 3.",
+        "lesson": "Uniform one-step recovery is false for family C: bridge-edge disruption needs 3 events because bond_{ij} requires the target node inactive (disrupt target, bond, reactivate).",
+        "name": "adaptive_bridge_edge_disruption_requires_three_events"
       }
     ],
     "equal_cost_control": {
@@ -3535,14 +4204,343 @@
     },
     "family_C_adaptive_topology_network": {
       "activate_disabled_goal_reachable": false,
+      "all_reachable_goal_damage_recovery": {
+        "all_recover_in_1": false,
+        "all_unrecoverable_are_node_0_disruptions": true,
+        "combinatorial_cross_check": {
+          "connected_spanning_edge_subsets_of_K4_by_edge_count": {
+            "3": 16,
+            "4": 15,
+            "5": 6,
+            "6": 1
+          },
+          "expected_goal_states": 38,
+          "expected_total_cases": 296,
+          "matches_goal_edge_count_distribution": true,
+          "matches_reachable_goal_states": true,
+          "matches_total_cases": true,
+          "observed_goal_edge_count_distribution": {
+            "3": 16,
+            "4": 15,
+            "5": 6,
+            "6": 1
+          }
+        },
+        "cost0_cases": 84,
+        "cost1_cases": 96,
+        "cost2_cases": 18,
+        "cost3_cases": 60,
+        "cost_counts_by_site": {
+          "edge_01": {
+            "0": 14,
+            "3": 10
+          },
+          "edge_02": {
+            "0": 14,
+            "3": 10
+          },
+          "edge_03": {
+            "0": 14,
+            "3": 10
+          },
+          "edge_12": {
+            "0": 14,
+            "3": 10
+          },
+          "edge_13": {
+            "0": 14,
+            "3": 10
+          },
+          "edge_23": {
+            "0": 14,
+            "3": 10
+          },
+          "node_0": {
+            "unrecoverable": 38
+          },
+          "node_1": {
+            "1": 24,
+            "2": 14
+          },
+          "node_2": {
+            "1": 34,
+            "2": 4
+          },
+          "node_3": {
+            "1": 38
+          }
+        },
+        "cost_histogram": {
+          "0": 84,
+          "1": 96,
+          "2": 18,
+          "3": 60,
+          "unrecoverable": 38
+        },
+        "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active node-activity or edge-register site in each reachable goal state apply its local disruption (disrupt_node_i or disrupt_edge_{ij}) and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states; independently confirm each case by forward BFS from the damaged state.",
+        "example_gt1_witnesses": [
+          {
+            "damage_event": "disrupt_edge_03",
+            "damaged_state": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            "disrupted_site": 6,
+            "disrupted_site_label": "edge_03",
+            "goal_state": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "min_repair_events": 3,
+            "repair_witness": [
+              "disrupt_node_1",
+              "bond_01",
+              "activate_01"
+            ],
+            "repair_witness_reaches_goal": true
+          },
+          {
+            "damage_event": "disrupt_node_1",
+            "damaged_state": [
+              1,
+              0,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "disrupted_site": 1,
+            "disrupted_site_label": "node_1",
+            "goal_state": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "min_repair_events": 2,
+            "repair_witness": [
+              "bond_01",
+              "activate_01"
+            ],
+            "repair_witness_reaches_goal": true
+          },
+          {
+            "damage_event": "disrupt_node_2",
+            "damaged_state": [
+              1,
+              1,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "disrupted_site": 2,
+            "disrupted_site_label": "node_2",
+            "goal_state": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "min_repair_events": 2,
+            "repair_witness": [
+              "bond_02",
+              "activate_02"
+            ],
+            "repair_witness_reaches_goal": true
+          },
+          {
+            "damage_event": "disrupt_edge_13",
+            "damaged_state": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              1
+            ],
+            "disrupted_site": 8,
+            "disrupted_site_label": "edge_13",
+            "goal_state": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "min_repair_events": 3,
+            "repair_witness": [
+              "disrupt_node_1",
+              "bond_01",
+              "activate_01"
+            ],
+            "repair_witness_reaches_goal": true
+          },
+          {
+            "damage_event": "disrupt_edge_23",
+            "damaged_state": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "disrupted_site": 9,
+            "disrupted_site_label": "edge_23",
+            "goal_state": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "min_repair_events": 3,
+            "repair_witness": [
+              "disrupt_node_2",
+              "bond_02",
+              "activate_02"
+            ],
+            "repair_witness_reaches_goal": true
+          }
+        ],
+        "forward_bfs_independent_check": {
+          "distance_discrepancies": 0,
+          "mismatch_examples": [],
+          "passed": true,
+          "reachability_discrepancies": 0,
+          "recoverable_cases_checked": 258,
+          "unrecoverable_cases_checked": 38
+        },
+        "full_state_space_goal_states": 38,
+        "full_state_space_size": 1024,
+        "goal_edge_count_distribution": {
+          "3": 16,
+          "4": 15,
+          "5": 6,
+          "6": 1
+        },
+        "irrecoverable_by_site": {
+          "node_0": 38
+        },
+        "irrecoverable_examples": [
+          {
+            "damage_event": "disrupt_node_0",
+            "damaged_state": [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "disrupted_site": 0,
+            "disrupted_site_label": "node_0",
+            "forward_bfs_reachable": false,
+            "goal_state": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0,
+              1,
+              1
+            ],
+            "min_repair_events": null,
+            "reason": "node 0 has no lower-index source; only disrupt_node_0 writes node 0, no event can set node 0 active once inactive, and every goal state requires node 0 active",
+            "repair_witness": null,
+            "reverse_bfs_reachable": false
+          }
+        ],
+        "irrecoverable_node_0_disruptions": 38,
+        "lesson": "Adaptive topology all-reachable recovery boundary: 296 goal-site damage cases across 38 reachable goal states; 84 cost 0, 96 cost 1, 18 cost 2, 60 cost 3, 38 irrecoverable (all 38 node-0 disruptions); max recoverable repair cost 3; all_recover_in_1=False. Node 0 has no lower-index source so disrupt_node_0 is irrecoverable; bridge-edge disruption needs 3 events because bond_{ij} requires the target node inactive. Selected-witness or uniform one-step recovery does NOT generalize.",
+        "max_repair_cost": 3,
+        "more_than_1_cases": 78,
+        "node0_irrecoverability_exhaustive_check_passed": true,
+        "reachable_goal_states": 38,
+        "reachable_states_from_initial": 1024,
+        "recoverable_cases": 258,
+        "total_cases": 296,
+        "unrecoverable_cases": 38
+      },
       "bond_disabled_goal_reachable": false,
-      "distinctness_evidence": "Edge registers are topology-register sites altering causal accessibility, not site-colour states: activate_{ij} reads node i and edge e_{ij} and writes node j, so no colour update on nodes alone reproduces activation enablement. Before any bond event no activate event is enabled and at most node 0 is active; each persistent bond enables activation of a previously inactive node; disabling bond or activate makes the goal unreachable. This is structurally distinct from scaffold/catalyst/role site-colour baselines.",
+      "distinctness_evidence": "The substantive distinction from the specific family A/B baseline rule families is causal-accessibility enablement by autonomously formed links, not the existence of separate edge-register sites. In the baseline representation bond_{ij} writes edge register e_{ij}; activate_{ij} reads node i and e_{ij} and writes node j. An explicit site-local richer node-colour encoding (each node colour packs own activity plus incident/incoming edge bits; edge e_{ij} stored at target node j) reproduces all 22,528 state/action pairs with 0 discrepancies, at most 1 node colour changed, and preserved enabled/transition/goal semantics; separate edge-register sites are NOT intrinsically necessary. Before any bond event no activate event is enabled and at most node 0 is active; each persistent bond enables activation of a previously inactive node; disabling bond or activate makes the goal unreachable. The all-pairs complete potential interaction index is a declared supplied specialization; active links/topology are emergent. This remains distinct from the specific scaffold/catalyst/role baseline rule families.",
       "each_new_persistent_edge_enables_activation": true,
+      "emergent_active_links": {
+        "defined_as": "which edge registers become active (on) during a run via local bond events and thereby enable activate events",
+        "each_new_persistent_edge_enables_activation": true,
+        "emergent": true,
+        "initial_active_links": [],
+        "lesson": "Active links/topology are emergent: all edge registers start off and bond events locally select which links turn on, altering causal accessibility (activation enablement). The all-pairs complete potential interaction index (edge registers and events for every node pair i<j, read-index/action structure) is a declared supplied specialization; do not claim fixed graph topology is absent without this qualification.",
+        "no_activation_before_edge_formation": true
+      },
       "exact_n4_bfs_matches": true,
       "exact_n4_bfs_min_events": 6,
       "goal": "all n nodes active and active edge graph (undirected connectivity over active edge registers) has >= n-1 active edges and is connected spanning all n nodes",
       "independent_organizational_mechanism": true,
       "isomorphic_to_site_color_baselines": false,
+      "isomorphic_to_site_color_baselines_note": "False means the adaptive mechanism is not isomorphic to the specific family A/B baseline rule families (different rule table, causal role and goal); it does NOT mean the world cannot be encoded with site-local node colours. A site-local richer node-colour encoding exists and is exactly equivalent.",
       "mechanism_classification": "distinct_autonomous_topology_register_mechanism",
       "n": 4,
       "n4_equal_cost_matched_budget": 7,
@@ -3583,7 +4581,11 @@
       "n4_removed_post_equals_initial": true,
       "n4_removed_total_min": 8,
       "no_activation_before_edge_formation": true,
-      "rule_family": "Binary node-activity sites 0..n-1 and binary edge-register sites for pairs i<j (initial all off; no supplied active topology). bond_{ij} reads node i,node j,edge e_ij: if node i active, node j inactive and e_ij off -> e_ij=on; activate_{ij} reads node i,edge e_ij: if node i active and e_ij on -> node j active; disrupt_edge_{ij} -> 0; disrupt_node_i -> 0. Uniform one-site local writes only.",
+      "potential_interaction_structure": "all_pairs_complete_supplied",
+      "potential_interaction_structure_lesson": "The adaptive world declares one binary edge register and bond/activate/disrupt_edge events indexed over every unordered node pair i<j, giving an all-pairs complete potential interaction index together with the declared read-index/action structure. That potential interaction structure is a supplied specialization, not emergent. What is emergent is which edge registers become active links during a run and thereby alter causal accessibility. No claim is made that fixed graph topology or all interaction structure is absent; the qualified claim is that active links/topology are emergent while the all-pairs potential interaction index is supplied.",
+      "representation_claim": "Separate edge-register sites are NOT intrinsically necessary: a site-local richer node-colour encoding (each node colour packs its own activity plus incident/incoming edge bits; edge e_{ij} at target node j) reproduces the full transition semantics of all 22,528 state/action pairs with 0 discrepancies and at most 1 node colour changed per transition.",
+      "representation_refuted_claim": "The earlier claim that no colour update on nodes alone reproduces activation enablement is refuted by this exact encoding. The specific distinction from the family A/B baseline rule families remains plausible (different rule table, causal role and goal), but it does not rest on separate edge-register sites being intrinsically necessary.",
+      "rule_family": "Binary node-activity sites 0..n-1 and binary edge-register sites for every unordered pair i<j (all-pairs complete supplied potential interaction index; initial all edge registers off; active links/topology emergent). bond_{ij} reads node i,node j,edge e_ij: if node i active, node j inactive and e_ij off -> e_ij=on; activate_{ij} reads node i,edge e_ij: if node i active and e_ij on -> node j active (enabled even if j already active: no-op); disrupt_edge_{ij} -> 0; disrupt_node_i -> 0. Uniform one-site local writes only.",
       "scale_all_optimal": true,
       "scale_checks": 4,
       "scale_formula": "2*(n-1)",
@@ -3594,6 +4596,7 @@
         7
       ],
       "scale_principle": "For the adaptive topology-register world on n nodes with only node 0 initially active, every goal state needs at least n-1 distinct new node-activity sites active (each written by a distinct activate event) and at least n-1 distinct active edge-register sites (each written by a distinct bond event, since all edge registers start off and only bond writes 1); on a one-site-write local-event world these are 2(n-1) distinct new active sites, so at least 2(n-1) events are required. Path-chain schedules bond_0{1},activate_01,... achieve exactly 2(n-1) events for n=4,5,6,7, verified exact BFS for n=4 and n=5 and explicit schedules for all four scales.",
+      "separate_edge_register_sites_intrinsically_necessary": false,
       "site_layout": {
         "edge_register_sites": {
           "01": 4,
@@ -3613,29 +4616,1198 @@
         "state_space_size": 1024,
         "total_sites": 10
       },
+      "site_local_node_colour_encoding": {
+        "actions": {
+          "action_names_match_original": true,
+          "count": 22,
+          "counts_by_kind": {
+            "activate": 6,
+            "bond": 6,
+            "disrupt_edge": 6,
+            "disrupt_node": 4
+          },
+          "names": [
+            "activate_01",
+            "activate_02",
+            "activate_03",
+            "activate_12",
+            "activate_13",
+            "activate_23",
+            "bond_01",
+            "bond_02",
+            "bond_03",
+            "bond_12",
+            "bond_13",
+            "bond_23",
+            "disrupt_edge_01",
+            "disrupt_edge_02",
+            "disrupt_edge_03",
+            "disrupt_edge_12",
+            "disrupt_edge_13",
+            "disrupt_edge_23",
+            "disrupt_node_0",
+            "disrupt_node_1",
+            "disrupt_node_2",
+            "disrupt_node_3"
+          ],
+          "reads_and_writes": {
+            "activate": "reads node-colour sites (i,j); writes node-colour site j (activity bit)",
+            "bond": "reads node-colour sites (i,j); writes node-colour site j (edge bit e_{ij})",
+            "disrupt_edge": "reads none; writes node-colour site j (clears edge bit e_{ij}, preserving other bits)",
+            "disrupt_node": "reads none; writes node-colour site i (clears activity bit, preserving incoming edge bits)"
+          },
+          "site_local": true,
+          "writes_per_event": 1
+        },
+        "baseline_distinction_note": "The family C adaptive mechanism remains distinct from the specific generational/condensation baseline rule families; however, its activation-enablement semantics can be represented site-locally by richer node colours packing activity and incoming edge bits.",
+        "claim": "Separate edge-register sites are NOT intrinsically necessary: a site-local richer node-colour encoding (each node colour packs its own activity plus incident/incoming edge bits; edge e_{ij} at target node j) reproduces the full transition semantics of all 22,528 state/action pairs with 0 discrepancies and at most 1 node colour changed per transition.",
+        "encoding_name": "site_local_node_colour_packs_activity_and_incoming_edge_bits",
+        "goal_equivalence": {
+          "encoded_intact_min_events": 6,
+          "encoded_intact_min_events_matches_original": true,
+          "encoded_intact_witness": [
+            "bond_01",
+            "activate_01",
+            "bond_12",
+            "activate_12",
+            "bond_23",
+            "activate_23"
+          ],
+          "encoded_intact_witness_matches_original": true,
+          "goal_predicate_discrepancies": 0,
+          "original_intact_min_events": 6,
+          "original_intact_witness": [
+            "bond_01",
+            "activate_01",
+            "bond_12",
+            "activate_12",
+            "bond_23",
+            "activate_23"
+          ]
+        },
+        "lesson": "Representation claim corrected: separate edge-register sites are not intrinsically necessary. The substantive structure is causal-accessibility enablement by active edge bits formed autonomously; a site-local richer node-colour encoding reproduces all 22,528 state/action pairs with zero discrepancies and at most one node colour changed.",
+        "refuted_claim": "The earlier claim that no colour update on nodes alone reproduces activation enablement is refuted by this exact encoding. The specific distinction from the family A/B baseline rule families remains plausible (different rule table, causal role and goal), but it does not rest on separate edge-register sites being intrinsically necessary.",
+        "separate_edge_register_sites_intrinsically_necessary": false,
+        "site_layout": {
+          "bit_layout": {
+            "0": [
+              "bit0: node activity"
+            ],
+            "1": [
+              "bit0: node activity",
+              "bit1: incoming edge e01"
+            ],
+            "2": [
+              "bit0: node activity",
+              "bit1: incoming edge e02",
+              "bit2: incoming edge e12"
+            ],
+            "3": [
+              "bit0: node activity",
+              "bit1: incoming edge e03",
+              "bit2: incoming edge e13",
+              "bit3: incoming edge e23"
+            ]
+          },
+          "edge_bit_storage": "edge e_{ij} (i<j) is stored in target node j's colour",
+          "encoded_state_space_size": 1024,
+          "node_colour_sites": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "site_alphabet_sizes": {
+            "0": 2,
+            "1": 4,
+            "2": 8,
+            "3": 16
+          },
+          "state_space_bits": 10
+        },
+        "site_local_richer_node_colour_encoding_equivalent": true,
+        "sites": 4,
+        "state_action_verification": {
+          "actions_checked": 22,
+          "bijection_verified": true,
+          "changed_node_colours_histogram": {
+            "0": 5888,
+            "1": 6656
+          },
+          "disabled_discrepancies": 0,
+          "disabled_pairs": 9984,
+          "discrepancies": 0,
+          "enabled_discrepancies": 0,
+          "enabled_pairs": 12544,
+          "enabled_pairs_per_action": {
+            "activate_01": 256,
+            "activate_02": 256,
+            "activate_03": 256,
+            "activate_12": 256,
+            "activate_13": 256,
+            "activate_23": 256,
+            "bond_01": 128,
+            "bond_02": 128,
+            "bond_03": 128,
+            "bond_12": 128,
+            "bond_13": 128,
+            "bond_23": 128,
+            "disrupt_edge_01": 1024,
+            "disrupt_edge_02": 1024,
+            "disrupt_edge_03": 1024,
+            "disrupt_edge_12": 1024,
+            "disrupt_edge_13": 1024,
+            "disrupt_edge_23": 1024,
+            "disrupt_node_0": 1024,
+            "disrupt_node_1": 1024,
+            "disrupt_node_2": 1024,
+            "disrupt_node_3": 1024
+          },
+          "enabled_semantics_preserved": true,
+          "expected_pairs_states_times_actions": 22528,
+          "goal_predicate_discrepancies": 0,
+          "max_changed_node_colours": 1,
+          "max_changed_node_colours_le_1": true,
+          "states_checked": 1024,
+          "total_state_action_pairs": 22528,
+          "transition_discrepancies": 0,
+          "transition_semantics_preserved": true
+        },
+        "study": "adaptive_topology_site_local_richer_node_colour_encoding"
+      },
+      "site_local_richer_node_colour_encoding_equivalent": true,
       "state_space_size_n4": 1024
     },
-    "scope": "Finite deterministic exact local-event systems; no physical/quantum/gravity claim; family B condensation is a cost-model delayed projection boundary, not independent mechanism evidence; broad stochastic/infinite/general shared-fabric laws remain future work.",
+    "recovery_boundary_comparison": {
+      "family_A_role_catalyzed_generations": {
+        "all_recover_in_1": true,
+        "by_graph": {
+          "cycle": {
+            "active_structure_values": [
+              2,
+              3
+            ],
+            "all_recover_in_1": true,
+            "cost1_cases": 204,
+            "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+            "example_gt1_witnesses": [],
+            "full_state_space_goal_states": 56,
+            "lesson": "All-reachable boundary: 240 goal-site damage cases across 44 reachable goal states all recover in 1 event (max repair cost 1); this is an exact exhaustive statement for this finite graph and goal predicate, not a selected-witness extrapolation.",
+            "max_repair_cost": 1,
+            "more_than_1_cases": 0,
+            "reachable_goal_states": 44,
+            "reachable_states_from_initial": 1217,
+            "total_cases": 240,
+            "unrecoverable_cases": 0
+          },
+          "grid2x3": {
+            "active_structure_values": [
+              2,
+              3
+            ],
+            "all_recover_in_1": true,
+            "cost1_cases": 250,
+            "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+            "example_gt1_witnesses": [],
+            "full_state_space_goal_states": 68,
+            "lesson": "All-reachable boundary: 294 goal-site damage cases across 54 reachable goal states all recover in 1 event (max repair cost 1); this is an exact exhaustive statement for this finite graph and goal predicate, not a selected-witness extrapolation.",
+            "max_repair_cost": 1,
+            "more_than_1_cases": 0,
+            "reachable_goal_states": 54,
+            "reachable_states_from_initial": 1296,
+            "total_cases": 294,
+            "unrecoverable_cases": 0
+          },
+          "path": {
+            "active_structure_values": [
+              2,
+              3
+            ],
+            "all_recover_in_1": true,
+            "cost1_cases": 117,
+            "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+            "example_gt1_witnesses": [],
+            "full_state_space_goal_states": 32,
+            "lesson": "All-reachable boundary: 137 goal-site damage cases across 25 reachable goal states all recover in 1 event (max repair cost 1); this is an exact exhaustive statement for this finite graph and goal predicate, not a selected-witness extrapolation.",
+            "max_repair_cost": 1,
+            "more_than_1_cases": 0,
+            "reachable_goal_states": 25,
+            "reachable_states_from_initial": 983,
+            "total_cases": 137,
+            "unrecoverable_cases": 0
+          },
+          "star": {
+            "active_structure_values": [
+              2,
+              3
+            ],
+            "all_recover_in_1": null,
+            "cost1_cases": 0,
+            "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+            "example_gt1_witnesses": [],
+            "full_state_space_goal_states": 0,
+            "lesson": "No reachable goal states exist for this graph/predicate, so no all-reachable goal-site damage cases apply; the boundary is vacuous and must not be reported as evidence that every goal state recovers in 1.",
+            "max_repair_cost": null,
+            "more_than_1_cases": 0,
+            "reachable_goal_states": 0,
+            "reachable_states_from_initial": 1296,
+            "total_cases": 0,
+            "unrecoverable_cases": 0
+          }
+        },
+        "principle": "All reachable goal-state damage cases recover within <=1 event on path/cycle/grid2x3 (max repair cost 1, 0 >1, 0 unrecoverable); star family A alternating goal is vacuous (0 cases)."
+      },
+      "family_B_resource_condensation": {
+        "by_graph": {
+          "cycle": {
+            "active_structure_values": [
+              3,
+              4
+            ],
+            "all_recover_in_1": false,
+            "cost1_cases": 456,
+            "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+            "example_gt1_witnesses": [
+              {
+                "damaged_state": [
+                  0,
+                  4,
+                  3,
+                  3,
+                  4,
+                  0
+                ],
+                "disrupted_site": 0,
+                "goal_state": [
+                  3,
+                  4,
+                  3,
+                  3,
+                  4,
+                  0
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_1",
+                  "grow_catalyst_1",
+                  "organize_0"
+                ],
+                "repair_witness_reaches_goal": true
+              },
+              {
+                "damaged_state": [
+                  0,
+                  0,
+                  4,
+                  3,
+                  3,
+                  4
+                ],
+                "disrupted_site": 1,
+                "goal_state": [
+                  0,
+                  3,
+                  4,
+                  3,
+                  3,
+                  4
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_2",
+                  "grow_catalyst_2",
+                  "organize_0"
+                ],
+                "repair_witness_reaches_goal": true
+              },
+              {
+                "damaged_state": [
+                  0,
+                  4,
+                  3,
+                  3,
+                  4,
+                  0
+                ],
+                "disrupted_site": 5,
+                "goal_state": [
+                  0,
+                  4,
+                  3,
+                  3,
+                  4,
+                  3
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_1",
+                  "grow_catalyst_1",
+                  "organize_0"
+                ],
+                "repair_witness_reaches_goal": true
+              },
+              {
+                "damaged_state": [
+                  1,
+                  0,
+                  4,
+                  3,
+                  3,
+                  4
+                ],
+                "disrupted_site": 1,
+                "goal_state": [
+                  1,
+                  3,
+                  4,
+                  3,
+                  3,
+                  4
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_2",
+                  "grow_catalyst_2",
+                  "organize_0"
+                ],
+                "repair_witness_reaches_goal": true
+              },
+              {
+                "damaged_state": [
+                  1,
+                  4,
+                  3,
+                  3,
+                  4,
+                  0
+                ],
+                "disrupted_site": 5,
+                "goal_state": [
+                  1,
+                  4,
+                  3,
+                  3,
+                  4,
+                  3
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_1",
+                  "grow_catalyst_1",
+                  "organize_0"
+                ],
+                "repair_witness_reaches_goal": true
+              }
+            ],
+            "full_state_space_goal_states": 215,
+            "lesson": "All-reachable boundary: 610 goal-site damage cases across 115 reachable goal states; 456 recover in 1 event, 34 require more than 1 event, max repair cost 3. Selected-witness recovery in 1 event does NOT generalize to all reachable goal states.",
+            "max_repair_cost": 3,
+            "more_than_1_cases": 34,
+            "reachable_goal_states": 115,
+            "reachable_states_from_initial": 1221,
+            "total_cases": 610,
+            "unrecoverable_cases": 0
+          },
+          "grid2x3": {
+            "active_structure_values": [
+              3,
+              4
+            ],
+            "all_recover_in_1": false,
+            "cost1_cases": 520,
+            "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+            "example_gt1_witnesses": [
+              {
+                "damaged_state": [
+                  0,
+                  4,
+                  3,
+                  0,
+                  4,
+                  3
+                ],
+                "disrupted_site": 3,
+                "goal_state": [
+                  0,
+                  4,
+                  3,
+                  3,
+                  4,
+                  3
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_1",
+                  "grow_catalyst_1",
+                  "organize_0"
+                ],
+                "repair_witness_reaches_goal": true
+              },
+              {
+                "damaged_state": [
+                  1,
+                  4,
+                  3,
+                  0,
+                  4,
+                  3
+                ],
+                "disrupted_site": 3,
+                "goal_state": [
+                  1,
+                  4,
+                  3,
+                  3,
+                  4,
+                  3
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_1",
+                  "grow_catalyst_1",
+                  "organize_0"
+                ],
+                "repair_witness_reaches_goal": true
+              },
+              {
+                "damaged_state": [
+                  3,
+                  3,
+                  4,
+                  4,
+                  4,
+                  0
+                ],
+                "disrupted_site": 5,
+                "goal_state": [
+                  3,
+                  3,
+                  4,
+                  4,
+                  4,
+                  3
+                ],
+                "min_repair_events": 2,
+                "repair_witness": [
+                  "disrupt_2",
+                  "grow_catalyst_2"
+                ],
+                "repair_witness_reaches_goal": true
+              },
+              {
+                "damaged_state": [
+                  3,
+                  4,
+                  0,
+                  3,
+                  4,
+                  0
+                ],
+                "disrupted_site": 5,
+                "goal_state": [
+                  3,
+                  4,
+                  0,
+                  3,
+                  4,
+                  3
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_1",
+                  "grow_catalyst_1",
+                  "organize_2"
+                ],
+                "repair_witness_reaches_goal": true
+              },
+              {
+                "damaged_state": [
+                  3,
+                  4,
+                  1,
+                  3,
+                  4,
+                  0
+                ],
+                "disrupted_site": 5,
+                "goal_state": [
+                  3,
+                  4,
+                  1,
+                  3,
+                  4,
+                  3
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_1",
+                  "grow_catalyst_1",
+                  "organize_2"
+                ],
+                "repair_witness_reaches_goal": true
+              }
+            ],
+            "full_state_space_goal_states": 215,
+            "lesson": "All-reachable boundary: 660 goal-site damage cases across 125 reachable goal states; 520 recover in 1 event, 20 require more than 1 event, max repair cost 3. Selected-witness recovery in 1 event does NOT generalize to all reachable goal states.",
+            "max_repair_cost": 3,
+            "more_than_1_cases": 20,
+            "reachable_goal_states": 125,
+            "reachable_states_from_initial": 1728,
+            "total_cases": 660,
+            "unrecoverable_cases": 0
+          },
+          "path": {
+            "active_structure_values": [
+              3,
+              4
+            ],
+            "all_recover_in_1": false,
+            "cost1_cases": 387,
+            "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+            "example_gt1_witnesses": [
+              {
+                "damaged_state": [
+                  0,
+                  4,
+                  3,
+                  3,
+                  4,
+                  0
+                ],
+                "disrupted_site": 0,
+                "goal_state": [
+                  3,
+                  4,
+                  3,
+                  3,
+                  4,
+                  0
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_1",
+                  "grow_catalyst_1",
+                  "organize_0"
+                ],
+                "repair_witness_reaches_goal": true
+              },
+              {
+                "damaged_state": [
+                  0,
+                  0,
+                  4,
+                  3,
+                  3,
+                  4
+                ],
+                "disrupted_site": 1,
+                "goal_state": [
+                  0,
+                  3,
+                  4,
+                  3,
+                  3,
+                  4
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_2",
+                  "grow_catalyst_2",
+                  "organize_1"
+                ],
+                "repair_witness_reaches_goal": true
+              },
+              {
+                "damaged_state": [
+                  0,
+                  0,
+                  4,
+                  3,
+                  4,
+                  3
+                ],
+                "disrupted_site": 1,
+                "goal_state": [
+                  0,
+                  3,
+                  4,
+                  3,
+                  4,
+                  3
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_2",
+                  "grow_catalyst_2",
+                  "organize_1"
+                ],
+                "repair_witness_reaches_goal": true
+              },
+              {
+                "damaged_state": [
+                  0,
+                  0,
+                  4,
+                  4,
+                  3,
+                  3
+                ],
+                "disrupted_site": 1,
+                "goal_state": [
+                  0,
+                  3,
+                  4,
+                  4,
+                  3,
+                  3
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_3",
+                  "grow_catalyst_3",
+                  "organize_1"
+                ],
+                "repair_witness_reaches_goal": true
+              },
+              {
+                "damaged_state": [
+                  0,
+                  4,
+                  3,
+                  3,
+                  4,
+                  0
+                ],
+                "disrupted_site": 5,
+                "goal_state": [
+                  0,
+                  4,
+                  3,
+                  3,
+                  4,
+                  3
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_1",
+                  "grow_catalyst_1",
+                  "organize_0"
+                ],
+                "repair_witness_reaches_goal": true
+              }
+            ],
+            "full_state_space_goal_states": 215,
+            "lesson": "All-reachable boundary: 560 goal-site damage cases across 105 reachable goal states; 387 recover in 1 event, 53 require more than 1 event, max repair cost 3. Selected-witness recovery in 1 event does NOT generalize to all reachable goal states.",
+            "max_repair_cost": 3,
+            "more_than_1_cases": 53,
+            "reachable_goal_states": 105,
+            "reachable_states_from_initial": 987,
+            "total_cases": 560,
+            "unrecoverable_cases": 0
+          },
+          "star": {
+            "active_structure_values": [
+              3,
+              4
+            ],
+            "all_recover_in_1": false,
+            "cost1_cases": 376,
+            "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active structure site in each reachable goal state apply disrupt_i and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states.",
+            "example_gt1_witnesses": [
+              {
+                "damaged_state": [
+                  4,
+                  0,
+                  0,
+                  3,
+                  3,
+                  4
+                ],
+                "disrupted_site": 2,
+                "goal_state": [
+                  4,
+                  0,
+                  3,
+                  3,
+                  3,
+                  4
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_0",
+                  "grow_catalyst_0",
+                  "organize_1"
+                ],
+                "repair_witness_reaches_goal": true
+              },
+              {
+                "damaged_state": [
+                  4,
+                  0,
+                  3,
+                  0,
+                  3,
+                  4
+                ],
+                "disrupted_site": 3,
+                "goal_state": [
+                  4,
+                  0,
+                  3,
+                  3,
+                  3,
+                  4
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_0",
+                  "grow_catalyst_0",
+                  "organize_1"
+                ],
+                "repair_witness_reaches_goal": true
+              },
+              {
+                "damaged_state": [
+                  4,
+                  0,
+                  3,
+                  3,
+                  0,
+                  4
+                ],
+                "disrupted_site": 4,
+                "goal_state": [
+                  4,
+                  0,
+                  3,
+                  3,
+                  3,
+                  4
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_0",
+                  "grow_catalyst_0",
+                  "organize_1"
+                ],
+                "repair_witness_reaches_goal": true
+              },
+              {
+                "damaged_state": [
+                  4,
+                  0,
+                  0,
+                  3,
+                  4,
+                  3
+                ],
+                "disrupted_site": 2,
+                "goal_state": [
+                  4,
+                  0,
+                  3,
+                  3,
+                  4,
+                  3
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_0",
+                  "grow_catalyst_0",
+                  "organize_1"
+                ],
+                "repair_witness_reaches_goal": true
+              },
+              {
+                "damaged_state": [
+                  4,
+                  0,
+                  3,
+                  0,
+                  4,
+                  3
+                ],
+                "disrupted_site": 3,
+                "goal_state": [
+                  4,
+                  0,
+                  3,
+                  3,
+                  4,
+                  3
+                ],
+                "min_repair_events": 3,
+                "repair_witness": [
+                  "disrupt_0",
+                  "grow_catalyst_0",
+                  "organize_1"
+                ],
+                "repair_witness_reaches_goal": true
+              }
+            ],
+            "full_state_space_goal_states": 215,
+            "lesson": "All-reachable boundary: 610 goal-site damage cases across 115 reachable goal states; 376 recover in 1 event, 114 require more than 1 event, max repair cost 3. Selected-witness recovery in 1 event does NOT generalize to all reachable goal states.",
+            "max_repair_cost": 3,
+            "more_than_1_cases": 114,
+            "reachable_goal_states": 115,
+            "reachable_states_from_initial": 1404,
+            "total_cases": 610,
+            "unrecoverable_cases": 0
+          }
+        },
+        "path6_cost1_cases": 387,
+        "path6_max_repair_cost": 3,
+        "path6_more_than_1_cases": 53,
+        "path6_total_cases": 560,
+        "principle": "Path6: 560 cases across 105 reachable goal states: 387 cost 1, 53 >1 (max 3), 120 cost 0, 0 unrecoverable; all four graphs have >1-event cases with max repair cost 3."
+      },
+      "family_C_adaptive_topology_n4": {
+        "principle": "38 reachable goal states, 296 damage cases: 84 cost 0, 96 cost 1, 18 cost 2, 60 cost 3, 38 irrecoverable node-0 disruptions; max recoverable repair cost 3; all_recover_in_1 false.",
+        "summary": {
+          "all_recover_in_1": false,
+          "all_unrecoverable_are_node_0_disruptions": true,
+          "combinatorial_cross_check": {
+            "connected_spanning_edge_subsets_of_K4_by_edge_count": {
+              "3": 16,
+              "4": 15,
+              "5": 6,
+              "6": 1
+            },
+            "expected_goal_states": 38,
+            "expected_total_cases": 296,
+            "matches_goal_edge_count_distribution": true,
+            "matches_reachable_goal_states": true,
+            "matches_total_cases": true,
+            "observed_goal_edge_count_distribution": {
+              "3": 16,
+              "4": 15,
+              "5": 6,
+              "6": 1
+            }
+          },
+          "cost0_cases": 84,
+          "cost1_cases": 96,
+          "cost2_cases": 18,
+          "cost3_cases": 60,
+          "cost_counts_by_site": {
+            "edge_01": {
+              "0": 14,
+              "3": 10
+            },
+            "edge_02": {
+              "0": 14,
+              "3": 10
+            },
+            "edge_03": {
+              "0": 14,
+              "3": 10
+            },
+            "edge_12": {
+              "0": 14,
+              "3": 10
+            },
+            "edge_13": {
+              "0": 14,
+              "3": 10
+            },
+            "edge_23": {
+              "0": 14,
+              "3": 10
+            },
+            "node_0": {
+              "unrecoverable": 38
+            },
+            "node_1": {
+              "1": 24,
+              "2": 14
+            },
+            "node_2": {
+              "1": 34,
+              "2": 4
+            },
+            "node_3": {
+              "1": 38
+            }
+          },
+          "cost_histogram": {
+            "0": 84,
+            "1": 96,
+            "2": 18,
+            "3": 60,
+            "unrecoverable": 38
+          },
+          "definition": "Enumerate all states reachable from initial; identify all reachable goal states; for every active node-activity or edge-register site in each reachable goal state apply its local disruption (disrupt_node_i or disrupt_edge_{ij}) and compute exact minimum local events to any goal-predicate state via multi-source reverse BFS over the full finite product state space from all goal-predicate states; independently confirm each case by forward BFS from the damaged state.",
+          "example_gt1_witnesses": [
+            {
+              "damage_event": "disrupt_edge_03",
+              "damaged_state": [
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                1,
+                1
+              ],
+              "disrupted_site": 6,
+              "disrupted_site_label": "edge_03",
+              "goal_state": [
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_node_1",
+                "bond_01",
+                "activate_01"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damage_event": "disrupt_node_1",
+              "damaged_state": [
+                1,
+                0,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ],
+              "disrupted_site": 1,
+              "disrupted_site_label": "node_1",
+              "goal_state": [
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ],
+              "min_repair_events": 2,
+              "repair_witness": [
+                "bond_01",
+                "activate_01"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damage_event": "disrupt_node_2",
+              "damaged_state": [
+                1,
+                1,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ],
+              "disrupted_site": 2,
+              "disrupted_site_label": "node_2",
+              "goal_state": [
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ],
+              "min_repair_events": 2,
+              "repair_witness": [
+                "bond_02",
+                "activate_02"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damage_event": "disrupt_edge_13",
+              "damaged_state": [
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                0,
+                1
+              ],
+              "disrupted_site": 8,
+              "disrupted_site_label": "edge_13",
+              "goal_state": [
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_node_1",
+                "bond_01",
+                "activate_01"
+              ],
+              "repair_witness_reaches_goal": true
+            },
+            {
+              "damage_event": "disrupt_edge_23",
+              "damaged_state": [
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0
+              ],
+              "disrupted_site": 9,
+              "disrupted_site_label": "edge_23",
+              "goal_state": [
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ],
+              "min_repair_events": 3,
+              "repair_witness": [
+                "disrupt_node_2",
+                "bond_02",
+                "activate_02"
+              ],
+              "repair_witness_reaches_goal": true
+            }
+          ],
+          "forward_bfs_independent_check": {
+            "distance_discrepancies": 0,
+            "mismatch_examples": [],
+            "passed": true,
+            "reachability_discrepancies": 0,
+            "recoverable_cases_checked": 258,
+            "unrecoverable_cases_checked": 38
+          },
+          "full_state_space_goal_states": 38,
+          "full_state_space_size": 1024,
+          "goal_edge_count_distribution": {
+            "3": 16,
+            "4": 15,
+            "5": 6,
+            "6": 1
+          },
+          "irrecoverable_by_site": {
+            "node_0": 38
+          },
+          "irrecoverable_examples": [
+            {
+              "damage_event": "disrupt_node_0",
+              "damaged_state": [
+                0,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ],
+              "disrupted_site": 0,
+              "disrupted_site_label": "node_0",
+              "forward_bfs_reachable": false,
+              "goal_state": [
+                1,
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                0,
+                1,
+                1
+              ],
+              "min_repair_events": null,
+              "reason": "node 0 has no lower-index source; only disrupt_node_0 writes node 0, no event can set node 0 active once inactive, and every goal state requires node 0 active",
+              "repair_witness": null,
+              "reverse_bfs_reachable": false
+            }
+          ],
+          "irrecoverable_node_0_disruptions": 38,
+          "lesson": "Adaptive topology all-reachable recovery boundary: 296 goal-site damage cases across 38 reachable goal states; 84 cost 0, 96 cost 1, 18 cost 2, 60 cost 3, 38 irrecoverable (all 38 node-0 disruptions); max recoverable repair cost 3; all_recover_in_1=False. Node 0 has no lower-index source so disrupt_node_0 is irrecoverable; bridge-edge disruption needs 3 events because bond_{ij} requires the target node inactive. Selected-witness or uniform one-step recovery does NOT generalize.",
+          "max_repair_cost": 3,
+          "more_than_1_cases": 78,
+          "node0_irrecoverability_exhaustive_check_passed": true,
+          "reachable_goal_states": 38,
+          "reachable_states_from_initial": 1024,
+          "recoverable_cases": 258,
+          "total_cases": 296,
+          "unrecoverable_cases": 38
+        }
+      },
+      "shared_principle_qualification": "One-step selected-witness recovery does NOT generalize. Family A all-reachable cases recover in <=1 event (path 117/137 cost1, 20 cost0, 0 >1; star vacuous). Family B path6 has 387/560 cost1 with 53 >1 (max 3; example goal [3,4,3,3,4,0] disrupt_0 needs disrupt_1,grow_catalyst_1,organize_0). Family C has 38 reachable goal states/296 cases: 38 irrecoverable node-0 disruptions, 60 cost-3 cases, 96 cost1, 18 cost2, 84 cost0, max recoverable cost 3."
+    },
+    "scope": "Finite deterministic exact local-event systems; no physical/quantum/gravity claim; family B condensation is a cost-model delayed projection boundary, not independent mechanism evidence; family C all-pairs complete potential interaction index is a declared supplied specialization while active links/topology are emergent; separate edge-register sites are not intrinsically necessary (site-local richer node-colour encoding equivalent); family C all-reachable recovery boundary has 38 irrecoverable node-0 disruptions and 60 cost-3 cases of 296; broad stochastic/infinite/general shared-fabric laws remain future work.",
     "shared_principles": [
-      "Distinct tested mechanisms: family A (role-catalyzed generational scaffold/role organization) and family C (adaptive topology-register autonomous edge formation) are treated as distinct organizational mechanisms. Family B (resource condensation) is explicitly classified as cost_model_boundary_delayed_projection, NOT an independent organizational mechanism: projecting DOUBLE->vacant and catalyst/role -> scaffold/role reproduces the non-catalyze generational reachable transition relation on all four graphs, and every non-empty organization count profile costs exactly one additional event.",
-      "Autonomous onset: no scaffold/catalyst/role or active edge/topology is supplied or installed; family A/B nucleate persistent structure from local raw interactions and family C forms edges autonomously from node activity via uniform local bond events.",
+      "Distinct tested mechanisms: family A (role-catalyzed generational scaffold/role organization) and family C (adaptive topology-register autonomous edge formation) are treated as distinct mechanisms from the specific baseline rule families; family C's substantive structure is causal-accessibility enablement by autonomously formed links. A site-local richer node-colour encoding reproduces all 22,528 state/action pairs with 0 discrepancies and max 1 node colour changed, so separate edge-register sites are NOT intrinsically necessary. Family B (resource condensation) is explicitly classified as cost_model_boundary_delayed_projection, NOT an independent organizational mechanism: projecting DOUBLE->vacant and catalyst/role -> scaffold/role reproduces the non-catalyze generational reachable transition relation on all four graphs, and every non-empty organization count profile costs exactly one additional event.",
+      "Autonomous onset: no scaffold/catalyst/role or active edge/topology is supplied or installed; family A/B nucleate persistent structure from local raw interactions and family C forms active links autonomously from node activity via uniform local bond events. Qualification: family C's all-pairs complete potential interaction index (edge registers and bond/activate/disrupt_edge events indexed over every node pair i<j, with supplied read-index/action structure) is a declared supplied specialization; active links/topology are emergent.",
+      "Potential interaction index vs emergent active links: for family C record potential_interaction_structure=all_pairs_complete_supplied separately from emergent_active_links (which edge registers become active during a run and alter causal accessibility); active links/topology are emergent while the all-pairs potential interaction index is a declared supplied specialization, so do not claim fixed graph topology absent without this qualification.",
       "Cumulative organization: intact family A histories write increasingly many distinct persistent structure sites (alternating chain), family C histories write increasingly many active node and edge-register sites (n=4: 1->2->...->7 active sites along the 6-event path witness), and family B retains its exact catalyst+role growth data as a delayed projection boundary rather than separate mechanism evidence.",
       "Matched intact/prevented/removed: family A path/cycle/grid2x3 intact 5, prevented unreachable, removed total 7; family B path/cycle/star/grid2x3 intact 6, prevented unreachable, removed total 9 (kept as delayed-projection data); family C n=4 intact 6, prevented (no active node) unreachable, removed prefix [bond_01,disrupt_edge_01] returns to initial and total min 8. Equal-cost intervention controls (equal prefix cost): generational retained remaining 4/total 6 vs removed 5/total 7 (matched budget 6); condensation retained 4/total 7 vs removed 6/total 9 (matched budget 7); adaptive topology retained remaining 5/total 7 vs removed 6/total 8 (matched budget 7, retained succeeds, removed fails); no-op initial control totals equal the removed totals (7, 9, 8). Star exception in family A: alternating length4 goal unreachable (star6 has no 4-vertex simple path, max simple path 3 vertices), not because roles cannot neighbor scaffolds (star_role_scaffold_adjacency_witness: role0 neighbors newly catalyzed scaffold3, chain length3 [1,0,3], chain length4 None); condensation pattern holds on all four fabrics including star.",
       "Structure enables further organization: family A first role cost is lower intact than total after removal on all tested fabrics and prevented role is unreachable; family B same data as delayed projection; family C causal accessibility is exact: no activate event is enabled and at most node 0 is active in any state reachable without a bond event, while each persistent bond event enables activation of a previously inactive node (bond_01->node1, bond_12->node2, bond_23->node3).",
-      "Recovery boundary (qualified): the selected optimal-witness final state recovers every active structure site in 1 event for family A path/cycle/grid2x3 and family B all four fabrics (star family A has no reachable alternating-chain goal). This selected-witness statement must NOT be generalized: all-reachable goal-state damage recovery shows family B path6 has 560 damage cases across 105 reachable goal states, of which 53 require >1 event (max 3; example goal state [3,4,3,3,4,0] with disrupt_0 needs 3 events: disrupt_1, grow_catalyst_1, organize_0). Family B cycle 610 cases/34 >1, star 610/114, grid2x3 660/20; family A all-reachable cases all recover in 1 (path 137, cycle 240, grid2x3 294; star 0 cases).",
+      "Recovery boundary (qualified): the selected optimal-witness final state recovers every active structure site in 1 event for family A path/cycle/grid2x3 and family B all four fabrics (star family A has no reachable alternating-chain goal). This selected-witness statement must NOT be generalized: all-reachable goal-state damage recovery shows family B path6 has 560 damage cases across 105 reachable goal states (387 cost 1, 53 >1, max 3; example goal state [3,4,3,3,4,0] with disrupt_0 needs 3 events: disrupt_1, grow_catalyst_1, organize_0; 120 cost 0, 0 unrecoverable). Family B cycle 610 cases/34 >1, star 610/114, grid2x3 660/20; family A all-reachable cases all recover in 1 (path 137 [117 cost1, 20 cost0], cycle 240, grid2x3 294; star 0 cases). Family C adaptive topology n=4 has an explicit hard boundary: 38 reachable goal states, 296 damage cases: 84 cost 0, 96 cost 1, 18 cost 2, 60 cost 3, and 38 irrecoverable node-0 disruptions (node 0 has no lower-index source); max recoverable repair cost 3, all_recover_in_1 false.",
       "Cross-topology boundary: condensation counts invariant across path/cycle/star/grid as delayed projection data; generational alternating-chain goal blocked on star due to absence of a 4-vertex simple path (max 3 vertices) while count-only goal reachable in 5 events; grid2x3 reaches the alternating goal in 5 events with catalyze disabled (intact_no_catalyze_grid witness nucleate_1,grow_0,grow_3,role_2,role_4), so final adjacency does not establish causal generation by catalysis. Adaptive topology connectivity clause is load-bearing: a reachable state with all 4 nodes active and 3 active edges is not a goal when node 3 is isolated (triangle on 0,1,2 after disrupt_edge_03).",
       "Scale/lower-bound: one-site-write local first-writer bound k new structure sites >= k events; verified explicit schedules are tight for generational minimum events max(L,5) (24 path/cycle checks over even L in {4,6,8} and n>=max(L,5), exact n=6 BFS 5 for L=4 and 6 for L=6), condensation k+r+1 (189 checks, exact n=6 BFS matches; exact data kept), and adaptive topology 2(n-1) for n=4,5,6,7 (4/4 schedules optimal, exact n=4 BFS over 1024 states min 6 and n=5 BFS min 8).",
-      "Representation relabeling invariance verified in generational family.",
+      "Representation equivalence: generational symbolic relabeling is invariant (min 5, witness preserved); family C has an explicit site-local richer node-colour encoding (4 node-colour sites, alphabets 2/4/8/16, edge bits packed at target endpoints, 22 actions) that reproduces all 22,528 state/action pairs with 0 discrepancies, enabled/transition/goal semantics preserved, and max 1 node colour changed per transition; separate edge-register sites are therefore NOT intrinsically necessary, while the adaptive rule family remains distinct from the specific family A/B baselines.",
       "Rule boundaries/counterexamples: thresholds, missing growth/organization, and disruption change costs/necessity; family C bond disabled and activate disabled both make the goal unreachable (states explored 2 and 16), and the declared i<j orientation makes only-highest-index initial activity unreachable. Condensation organize explicitly accepts old states 0/1/2 (vacant/raw/double; raw permitted; organize_allowed_old_states=[0,1,2]). Direct raw-role boundary preserved from parent notes/autonomous_organization/claims.tsv AA-06 (not retested here). Condensation is a cost-model delayed projection boundary, not a separate mechanism."
     ],
     "study": "cross_family_synthesis_autonomous_cumulative_organization",
     "tensions_resolved_scoped": {
-      "autonomous_vs_supplied": "resolved: family A/B structures arise from uniform local rules and initial raw monomers; family C forms edge-register sites from node activity with all edge registers initially off and no supplied active topology; disruption/disrupt_edge are uniform local events, not supply/install.",
+      "autonomous_vs_supplied": "resolved with qualification: family A/B structures arise from uniform local rules and initial raw monomers; family C forms active links from node activity with all edge registers initially off (no active topology is supplied). Family C's all-pairs complete potential interaction index (edge registers and events for every unordered pair i<j plus read-index/action structure) is a declared supplied specialization; active links/topology are emergent. Disruption/disrupt_edge are uniform local events, not supply/install. Fixed graph topology is not claimed absent without this qualification.",
       "cumulative_not_isolated": "resolved for the distinct mechanisms: family A 5-event alternating chain on path/cycle/grid and 6-event adaptive topology path witness activating 4 nodes and 3 persistent edges (7 active sites); family B's 6-event catalyst+role growth is exact data but classified as a delayed projection of the non-catalyze generational core, not independent mechanism evidence. Star family A alternating goal is a recorded boundary; grid2x3 no-catalyze reaches the alternating goal in 5 events.",
       "intact_prevented_removed": "resolved on path/cycle/grid2x3 in family A and all four fabrics in family B (kept as delayed-projection data), and for n=4 in family C (intact 6, prevented unreachable, removed total 8). Equal-cost intervention controls hold prefix cost fixed: generational retained remaining4/total6/success at budget6 vs removed5/7/fail; condensation retained4/7/success at budget7 vs removed6/9/fail; adaptive retained 5/7/success at budget7 vs removed6/8/fail; no-op totals 7, 9, 8 equal the removed totals. Star generational alternating-chain exception recorded (no 4-vertex simple path, not lack of role-scaffold adjacency).",
       "physical_lifts": "unclaimed: no relativity/quantum/gravity/agency/selection claims; finite deterministic local-event theory only.",
-      "rules_topology_representation_scale": "partially resolved/scoped: explicit cross-topology, rule variant, representation and scale results with boundary counterexamples; star obstruction is a graph simple-path limit (max 3 vertices); adaptive topology has bond/activate necessity boundaries, oriented-bond boundary, connectivity counterexample and 2(n-1) scale tightness for n=4..7 (exact BFS n=4 and n=5); condensation organize rule accepts old states 0/1/2 (raw permitted) and is a cost-model projection boundary.",
-      "universal_necessity": "scoped: no universal scaffold/catalysis/topology necessity; rules and topology matter; final adjacency != causal generation (grid2x3 no-catalyze); condensation not independent mechanism; selected-witness recovery does not generalize to all reachable goal states; general all-rule/infinite/stochastic theory remains open."
+      "rules_topology_representation_scale": "partially resolved/scoped: explicit cross-topology, rule variant, representation and scale results with boundary counterexamples; star obstruction is a graph simple-path limit (max 3 vertices); adaptive topology has bond/activate necessity boundaries, oriented-bond boundary, connectivity counterexample, site-local richer node-colour encoding equivalence (22,528 pairs, 0 discrepancies, max 1 node colour changed; separate registers not intrinsically necessary), all-pairs potential interaction index vs emergent active links qualification, and 2(n-1) scale tightness for n=4..7 (exact BFS n=4 and n=5); condensation organize rule accepts old states 0/1/2 (raw permitted) and is a cost-model projection boundary.",
+      "universal_necessity": "scoped: no universal scaffold/catalysis/topology necessity; rules and topology matter; final adjacency != causal generation (grid2x3 no-catalyze); condensation not independent mechanism; separate edge-register sites not intrinsically necessary (richer node-colour encoding reproduces activation enablement); selected-witness recovery does not generalize to all reachable goal states (family C: 38 irrecoverable node-0 disruptions and 60 cost-3 cases out of 296); general all-rule/infinite/stochastic theory remains open."
     }
   },
   "generational_organization": {

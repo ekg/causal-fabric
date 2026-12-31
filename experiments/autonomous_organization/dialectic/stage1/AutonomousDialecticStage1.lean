@@ -28,21 +28,35 @@ core in:
   family B uses values `VAC=0`, `RAW=1`, `DOUBLE=2`, `CAT=3`, `ROLE=4` and
   one-site-write rules `gather`, `condense`, `grow_catalyst`, `organize`, and
   `disrupt`.  The two structure predicates are `CAT` (catalyst) and `ROLE`.
+  The concrete `CondRuleTag`/`condRule` definitions below are the exact Lean
+  versions of those Python lambdas, with the same threshold parameterization
+  (`build_world(gather_threshold, condense_threshold)`; Stage-1 defaults are 2).
+  `CondAdmissible` requires an event rule to be exactly one of these five rule
+  functions, so an arbitrary constant structure-writing writer is excluded.
+* `experiments/autonomous_organization/dialectic/stage1/adaptive_topology_organization.py`:
+  family C has node-activity sites `0..n-1` and edge-register sites for pairs
+  `i<j`, all carrying binary values.  `adaptive_topology_spanning_lower_bound`
+  therefore uses site-indexed predicates `nodeActive edgeActive : Fin nsites →
+  Q → Bool`, not value-only predicates: the same binary value can mean node
+  active at a node site and edge active at an edge site.  The concrete binary
+  witness below uses sites `0..3` for nodes and `4..9` for edges.
 
-The operational difference between the two families is represented by the
-concrete `rule` functions and value predicates; the local-event core below is
-shared.  Because an event has exactly one `write : Fin n` site, a successful
-event can change at most that one site.  `first_writer_necessity` records the
-consequence: a site cannot become active under a successful finite word unless
-some event occurrence in the word writes it.  `autonomous_accumulation_lower_bound`
-and `combined_structure_growth_lower_bound` turn that into event-count lower
-bounds on newly active sites (and newly active scaffold/role or catalyst/role
-sites) that hold for every finite site set, every value type, and every
-deterministic uniform local rule.  `condensation_priming_lower_bound` adds the
-extra priming-write event lower bound for resource condensation's `k+r+1` law
-(with `CAT ∨ ROLE` as structure and `DOUBLE` as primed);
-`adaptive_topology_spanning_lower_bound` derives the node+edge activation lower
-bound `2 * (Nnodes.card - 1)` for adaptive topology-register worlds.
+The operational difference between the families is represented by the concrete
+`rule` functions and value predicates; the local-event core below is shared.
+Because an event has exactly one `write : Fin n` site, a successful event can
+change at most that one site.  `first_writer_necessity` records the consequence:
+a site cannot become active under a successful finite word unless some event
+occurrence in the word writes it.  `autonomous_accumulation_lower_bound`,
+`combined_structure_growth_lower_bound`, and the site-indexed version
+`site_indexed_combined_structure_growth_lower_bound` turn that into event-count
+lower bounds held for every finite site set, every value type, and every
+deterministic uniform local rule.  `condensation_priming_lower_bound` proves
+the extra priming-write lower bound (`k + 1` events for `k ≥ 1` final structure
+sites) for words composed of admissible resource-condensation rules and initial
+tokens in `{VAC, RAW}`.  `adaptive_topology_spanning_lower_bound` derives
+`2 * (Nnodes.card - 1)` for site-indexed adaptive topology-register worlds.
+Both new theorems have explicit Lean witnesses showing their premises are
+satisfiable and the bounds are attained.
 
 Scope: finite asynchronous deterministic local-event worlds only.  No claim is
 made about infinite-site worlds, stochastic rules, physical geometry, quantum
@@ -211,7 +225,91 @@ theorem combined_structure_growth_lower_bound {n : Nat} {Q : Type}
   rw [hEq]
   exact autonomous_accumulation_lower_bound (fun v => p v || q v) x y word h
 
-/-! ### Helper lemmas for the two new lower bounds -/
+/-! ### Site-indexed predicates and accumulation (used by the binary adaptive model) -/
+
+/-- Site-indexed active sites: the activity predicate may depend on the site
+index, as required for binary adaptive topology-register models where the same
+value `1` at a node site and at an edge-register site means different things. -/
+def activeSitesIdx {n : Nat} {Q : Type} (active : Fin n → Q → Bool)
+    (x : LocalState n Q) : Finset (Fin n) :=
+  Finset.univ.filter (fun i => active i (x i) = true)
+
+/-- Site-indexed union of two site-indexed structure predicates. -/
+def siteStructureSites {n : Nat} {Q : Type}
+    (p q : Fin n → Q → Bool) (x : LocalState n Q) : Finset (Fin n) :=
+  Finset.univ.filter (fun i => p i (x i) = true ∨ q i (x i) = true)
+
+/-- Site-indexed first-writer necessity: if a site-indexed predicate changes
+from false to true at site `i`, some event in the successful word writes `i`. -/
+theorem site_new_active_mem_writes {n : Nat} {Q : Type}
+    (active : Fin n → Q → Bool) (x y : LocalState n Q)
+    (word : List (LocalEvent n Q)) (i : Fin n)
+    (h : runLocal x word = some y) (hx : active i (x i) = false)
+    (hy : active i (y i) = true) :
+    i ∈ word.map (fun e => e.write) := by
+  induction word generalizing x with
+  | nil =>
+      simp [runLocal] at h
+      subst h
+      simp [hx] at hy
+  | cons e es ih =>
+      simp [runLocal] at h
+      cases hstep : applyEvent x e with
+      | none => simp [hstep] at h
+      | some x' =>
+          simp [hstep] at h
+          by_cases hwrite : e.write = i
+          · simp [List.mem_map, hwrite]
+          · have hxi : x' i = x i :=
+              applyEvent_eq_of_ne x e x' hstep i (Ne.symm hwrite)
+            have hx' : active i (x' i) = false := by simpa [hxi] using hx
+            have hmem := ih x' h hx'
+            apply List.mem_map.mpr
+            rcases List.mem_map.mp hmem with ⟨e', he', hw'⟩
+            exact ⟨e', List.mem_cons_of_mem e he', hw'⟩
+
+/-- Site-indexed accumulation lower bound. -/
+theorem site_indexed_accumulation_lower_bound {n : Nat} {Q : Type}
+    (active : Fin n → Q → Bool) (x y : LocalState n Q)
+    (word : List (LocalEvent n Q)) (h : runLocal x word = some y) :
+    ((activeSitesIdx active y) \ (activeSitesIdx active x)).card ≤ word.length := by
+  have hsub : (activeSitesIdx active y) \ (activeSitesIdx active x) ⊆
+      (word.map (fun e => e.write)).toFinset := by
+    intro i hi
+    rw [Finset.mem_sdiff] at hi
+    have hy : active i (y i) = true := by
+      have hmem : i ∈ activeSitesIdx active y := hi.1
+      simpa [activeSitesIdx] using hmem
+    have hxnot : i ∉ activeSitesIdx active x := hi.2
+    have hxfalse : active i (x i) = false := by
+      cases hv : active i (x i) with
+      | false => rfl
+      | true =>
+          exfalso
+          apply hxnot
+          simp [activeSitesIdx, hv]
+    have hmem := site_new_active_mem_writes active x y word i h hxfalse hy
+    simpa using hmem
+  calc
+    ((activeSitesIdx active y) \ (activeSitesIdx active x)).card
+        ≤ ((word.map (fun e => e.write)).toFinset).card := Finset.card_le_card hsub
+    _ ≤ (word.map (fun e => e.write)).length := List.toFinset_card_le _
+    _ = word.length := by simp
+
+/-- Site-indexed combined structure growth lower bound. -/
+theorem site_indexed_combined_structure_growth_lower_bound {n : Nat} {Q : Type}
+    (p q : Fin n → Q → Bool) (x y : LocalState n Q)
+    (word : List (LocalEvent n Q)) (h : runLocal x word = some y) :
+    ((siteStructureSites p q y) \ (siteStructureSites p q x)).card ≤ word.length := by
+  have hEq : (siteStructureSites p q y) \ (siteStructureSites p q x) =
+      (activeSitesIdx (fun i v => p i v || q i v) y) \
+        (activeSitesIdx (fun i v => p i v || q i v) x) := by
+    ext i
+    simp [siteStructureSites, activeSitesIdx]
+  rw [hEq]
+  exact site_indexed_accumulation_lower_bound (fun i v => p i v || q i v) x y word h
+
+/-! ### Shared first-event and duplicate-write helpers -/
 
 /-- If a successful word changes a state from one with no `structure` site to one
 with at least one `structure` site, there is a first event that creates the
@@ -286,59 +384,226 @@ lemma finset_card_succ_le_length_of_second_occurrence {α : Type}
   rw [hlen] at hcard
   omega
 
-/-- Condensation priming lower bound: in a finite local-event world with
-disjoint `structure` and `primed` predicates, initially no structure and no
-primed sites, and where a new structure value at a site requires either some
-read neighbour already satisfying `structure` or the site's previous value
-satisfying `primed`, any successful word ending with at least `k ≥ 1`
-structure sites has length at least `k + 1`.  This is the abstract `k + r + 1`
-condensation lower bound with `k` total structure sites (the extra event is the
-priming write that must precede the first structure-producing event). -/
-theorem condensation_priming_lower_bound {n : Nat} {Q : Type}
-    (isStruct primed : Q → Bool) (x y : LocalState n Q)
-    (word : List (LocalEvent n Q)) (h : runLocal x word = some y)
-    (hdisj : ∀ v : Q, isStruct v = true → primed v = false)
-    (hxStruct : ∀ i, isStruct (x i) = false)
-    (hxPrimed : ∀ i, primed (x i) = false)
-    (hstep : ∀ (s : LocalState n Q) (e : LocalEvent n Q) (q : Q),
-      e.rule (e.read.map s) (s e.write) = some q → isStruct q = true →
-        (∃ j ∈ e.read, isStruct (s j) = true) ∨ primed (s e.write) = true)
+/-! ### Resource condensation: admissible rule semantics and priming bound -/
+
+/-- Python token values `VAC=0`, `RAW=1`, `DOUBLE=2`, `CAT=3`, `ROLE=4`. -/
+def VAC : Nat := 0
+def RAW : Nat := 1
+def DOUBLE : Nat := 2
+def CAT : Nat := 3
+def ROLE : Nat := 4
+
+/-- Old values accepted by `grow_catalyst` and `organize`: `{0, 1, 2}`. -/
+def isPreCursorVal (v : Nat) : Bool := (v == VAC) || (v == RAW) || (v == DOUBLE)
+
+/-- Structure values: `CAT` or `ROLE`. -/
+def isStructureVal (v : Nat) : Bool := (v == CAT) || (v == ROLE)
+
+/-- Primed value: `DOUBLE`, the output of `gather`. -/
+def isPrimedVal (v : Nat) : Bool := (v == DOUBLE)
+
+/-- Number of raw (`RAW`) neighbor values in an event read list. -/
+def rawCount (reads : List Nat) : Nat :=
+  (reads.filter (fun v => v == RAW)).length
+
+/-- Whether a read list contains a `CAT` neighbor. -/
+def readsHasCat (reads : List Nat) : Bool := reads.any (fun v => v == CAT)
+
+/-- Whether a read list contains a `CAT` or `ROLE` neighbor. -/
+def readsHasStructure (reads : List Nat) : Bool := reads.any isStructureVal
+
+/-- Exact resource-condensation rule tags matching `resource_condensation.py`.
+The `gather` and `condense` constructors carry the raw-neighbor threshold
+parameters of `build_world` (Stage-1 defaults are 2). -/
+inductive CondRuleTag
+  | gather (threshold : Nat)
+  | condense (threshold : Nat)
+  | growCatalyst
+  | organize
+  | disrupt
+  deriving DecidableEq, Repr
+
+/-- Exact Lean action semantics for the five resource-condensation rules:
+`gather` (`VAC` + raw count ≥ threshold -> `DOUBLE`), `condense` (`DOUBLE` +
+raw count ≥ threshold -> `CAT`), `growCatalyst` (old in `{0,1,2}` + read `CAT`
+-> `CAT`), `organize` (old in `{0,1,2}` + read `CAT` or `ROLE` -> `ROLE`), and
+`disrupt` (-> `VAC`). -/
+def condRule (tag : CondRuleTag) (reads : List Nat) (old : Nat) : Option Nat :=
+  match tag with
+  | .gather threshold =>
+      if old = VAC ∧ threshold ≤ rawCount reads then some DOUBLE else none
+  | .condense threshold =>
+      if old = DOUBLE ∧ threshold ≤ rawCount reads then some CAT else none
+  | .growCatalyst =>
+      if isPreCursorVal old && readsHasCat reads then some CAT else none
+  | .organize =>
+      if isPreCursorVal old && readsHasStructure reads then some ROLE else none
+  | .disrupt => some VAC
+
+/-- An admissible condensation event uses exactly one of the five `condRule`
+functions.  This is the restriction that excludes arbitrary constant
+structure-writing events from the lower-bound theorem. -/
+def CondAdmissible {n : Nat} (e : LocalEvent n Nat) : Prop :=
+  ∃ tag : CondRuleTag, e.rule = condRule tag
+
+/-- Convenience constructor for a concrete admissible condensation event. -/
+def condEvent {n : Nat} (tag : CondRuleTag) (read : List (Fin n)) (write : Fin n) :
+    LocalEvent n Nat :=
+  { read := read, write := write, rule := condRule tag }
+
+/-- Exact rule analysis: every output of an admissible condensation rule that
+is a structure value (`CAT` or `ROLE`) either reads an already-structure neighbor
+or overwrites an old `DOUBLE` (primed) value at the write site. -/
+lemma condRule_structure_write {tag : CondRuleTag} {reads : List Nat} {old q : Nat}
+    (h : condRule tag reads old = some q)
+    (hq : isStructureVal q = true) :
+    (∃ v ∈ reads, isStructureVal v = true) ∨ isPrimedVal old = true := by
+  cases tag with
+  | gather threshold =>
+      by_cases hc : old = VAC ∧ threshold ≤ rawCount reads
+      · simp [condRule, hc] at h
+        subst h
+        simp [isStructureVal, CAT, ROLE, DOUBLE] at hq
+      · simp [condRule, hc] at h
+  | condense threshold =>
+      by_cases hc : old = DOUBLE ∧ threshold ≤ rawCount reads
+      · simp [condRule, hc] at h
+        have hold : old = DOUBLE := hc.1
+        right
+        simp [isPrimedVal, hold, DOUBLE]
+      · simp [condRule, hc] at h
+  | growCatalyst =>
+      by_cases hc : isPreCursorVal old && readsHasCat reads
+      · simp [condRule, hc] at h
+        have hany : readsHasCat reads = true :=
+          (Bool.and_eq_true _ _).mp hc |>.2
+        rw [readsHasCat] at hany
+        rcases List.any_eq_true.mp hany with ⟨v, hv, hvc⟩
+        left
+        refine ⟨v, hv, ?_⟩
+        simp [isStructureVal, hvc]
+      · simp [condRule, hc] at h
+  | organize =>
+      by_cases hc : isPreCursorVal old && readsHasStructure reads
+      · simp [condRule, hc] at h
+        have hany : readsHasStructure reads = true :=
+          (Bool.and_eq_true _ _).mp hc |>.2
+        rw [readsHasStructure] at hany
+        rcases List.any_eq_true.mp hany with ⟨v, hv, hvs⟩
+        exact Or.inl ⟨v, hv, hvs⟩
+      · simp [condRule, hc] at h
+  | disrupt =>
+      simp [condRule] at h
+      subst h
+      simp [isStructureVal, VAC, CAT, ROLE] at hq
+
+/-- Event-level form of the same rule analysis: for an admissible event applied
+at state `s` and writing structure value `q`, either a read neighbor in `s` is
+already structure or the old write-site value `s e.write` is primed (`DOUBLE`). -/
+lemma admissible_structure_write_primed_or_neighbor {n : Nat}
+    (e : LocalEvent n Nat) (s : LocalState n Nat) (q : Nat)
+    (hadm : CondAdmissible e)
+    (h : e.rule (e.read.map s) (s e.write) = some q)
+    (hq : isStructureVal q = true) :
+    (∃ j ∈ e.read, isStructureVal (s j) = true) ∨ isPrimedVal (s e.write) = true := by
+  obtain ⟨tag, htag⟩ := hadm
+  rw [htag] at h
+  have hres := condRule_structure_write h hq
+  rcases hres with ⟨v, hv, hsv⟩ | hp
+  · left
+    rcases List.mem_map.mp hv with ⟨j, hj, rfl⟩
+    exact ⟨j, hj, hsv⟩
+  · right
+    exact hp
+
+/-- Structure and primed predicates are disjoint on the Stage-1 token values. -/
+lemma isStructureVal_primed_false (v : Nat) (h : isStructureVal v = true) :
+    isPrimedVal v = false := by
+  simp [isStructureVal, isPrimedVal, CAT, ROLE, DOUBLE] at h ⊢
+  omega
+
+/-- No admissible condensation rule can write `CAT` from an empty read list and
+old `VAC`; this is the key non-admissibility fact for the auditor's constant
+structure-writer counterexample. -/
+lemma condRule_nil_vac_ne_cat (tag : CondRuleTag) :
+    condRule tag [] VAC ≠ some CAT := by
+  cases tag with
+  | gather threshold =>
+      by_cases hk : threshold = 0 <;>
+        simp [condRule, rawCount, hk, VAC, RAW, DOUBLE, CAT]
+  | condense threshold => simp [condRule, VAC, DOUBLE, CAT]
+  | growCatalyst => simp [condRule, isPreCursorVal, readsHasCat, VAC, RAW, DOUBLE, CAT]
+  | organize => simp [condRule, isPreCursorVal, readsHasStructure, VAC, RAW, DOUBLE, CAT]
+  | disrupt => simp [condRule, VAC, CAT]
+
+/-- The unrestricted constant structure-writing event with no reads is not
+admissible.  This directly rules out the event that made the previous abstract
+hypothesis inconsistent. -/
+lemma constantCatEvent_not_admissible {n : Nat} (w : Fin n) :
+    ¬ CondAdmissible
+      ({ read := [], write := w, rule := fun _ _ => some CAT } : LocalEvent n Nat) := by
+  rintro ⟨tag, htag⟩
+  have hval : some CAT = condRule tag [] VAC := by
+    have h := congrFun (congrFun htag ([] : List Nat)) VAC
+    simpa using h
+  exact condRule_nil_vac_ne_cat tag hval.symm
+
+/-- Condensation priming lower bound: for a finite word of admissible
+resource-condensation events starting from tokens in `{VAC, RAW}` (so there are
+initially no structure sites and no primed `DOUBLE` sites), if the final state
+has at least `k ≥ 1` structure sites (`CAT` or `ROLE`), then the word has length
+at least `k + 1`.  The extra event is the `gather` priming write (`DOUBLE`) that
+must precede the first structure-producing `condense` event.  There is no
+universal quantification over arbitrary `LocalEvent`s: every event in `word` is
+required to be `CondAdmissible`. -/
+theorem condensation_priming_lower_bound {n : Nat}
+    (x y : LocalState n Nat) (word : List (LocalEvent n Nat))
+    (h : runLocal x word = some y)
+    (hinit : ∀ i, x i = VAC ∨ x i = RAW)
+    (hadm : ∀ e ∈ word, CondAdmissible e)
     (k : Nat) (hk : 1 ≤ k)
-    (hcount : k ≤ (activeSites isStruct y).card) :
+    (hcount : k ≤ (activeSites isStructureVal y).card) :
     k + 1 ≤ word.length := by
-  have hcardpos : 1 ≤ (activeSites isStruct y).card := le_trans hk hcount
-  have hy : ∃ i, isStruct (y i) = true := by
-    have hpos : 0 < (activeSites isStruct y).card := by omega
+  have hxStruct : ∀ i, isStructureVal (x i) = false := by
+    intro i
+    rcases hinit i with hx | hx
+    · simp [isStructureVal, CAT, ROLE, VAC, hx]
+    · simp [isStructureVal, CAT, ROLE, RAW, hx]
+  have hxPrimed : ∀ i, isPrimedVal (x i) = false := by
+    intro i
+    rcases hinit i with hx | hx
+    · simp [isPrimedVal, DOUBLE, VAC, hx]
+    · simp [isPrimedVal, DOUBLE, RAW, hx]
+  have hcardpos : 1 ≤ (activeSites isStructureVal y).card := le_trans hk hcount
+  have hy : ∃ i, isStructureVal (y i) = true := by
+    have hpos : 0 < (activeSites isStructureVal y).card := by omega
     obtain ⟨i, hi⟩ := Finset.card_pos.mp hpos
-    have hyi : isStruct (y i) = true := by simpa [activeSites] using hi
+    have hyi : isStructureVal (y i) = true := by simpa [activeSites] using hi
     exact ⟨i, hyi⟩
   obtain ⟨pre, e, suf, s, q, hword, hpre, hs, hrule, hq⟩ :=
-    exists_first_structure_event isStruct x y word h hxStruct hy
-  have hstepres := hstep s e q hrule hq
-  have hnotneighbor : ¬ (∃ j ∈ e.read, isStruct (s j) = true) := by
+    exists_first_structure_event isStructureVal x y word h hxStruct hy
+  have hemem : e ∈ word := by
+    rw [hword]
+    simp
+  have hstepres := admissible_structure_write_primed_or_neighbor e s q
+    (hadm e hemem) hrule hq
+  have hnotneighbor : ¬ (∃ j ∈ e.read, isStructureVal (s j) = true) := by
     rintro ⟨j, _hjread, hjstruct⟩
-    have hsf : isStruct (s j) = false := hs j
+    have hsf : isStructureVal (s j) = false := hs j
     simp [hsf] at hjstruct
-  have hprimS : primed (s e.write) = true := by
+  have hprimS : isPrimedVal (s e.write) = true := by
     rcases hstepres with hn | hp
-    · exact absurd hn hnotneighbor
+    · exfalso
+      exact hnotneighbor hn
     · exact hp
-  have _hdisjUse : ∀ v : Q, primed v = true → isStruct v = false := by
-    intro v hv
-    cases hsv : isStruct v with
-    | false => rfl
-    | true =>
-        exfalso
-        have hfalse : primed v = false := hdisj v hsv
-        exact absurd hv (by simp [hfalse])
   have hprimMem : e.write ∈ pre.map (fun ev => ev.write) :=
-    new_active_mem_writes primed x s pre e.write hpre (hxPrimed e.write) hprimS
+    new_active_mem_writes isPrimedVal x s pre e.write hpre (hxPrimed e.write) hprimS
   let L : List (Fin n) := word.map (fun ev => ev.write)
-  let S : Finset (Fin n) := activeSites isStruct y
+  let S : Finset (Fin n) := activeSites isStructureVal y
   have hcover : ∀ a ∈ S, a ∈ L := by
     intro a ha
-    have hay : isStruct (y a) = true := by simpa [S, activeSites] using ha
-    exact new_active_mem_writes isStruct x y word a h (hxStruct a) hay
+    have hay : isStructureVal (y a) = true := by simpa [S, activeSites] using ha
+    exact new_active_mem_writes isStructureVal x y word a h (hxStruct a) hay
   have hLdecomp : L = pre.map (fun ev => ev.write) ++
       e.write :: suf.map (fun ev => ev.write) := by
     dsimp [L]
@@ -365,41 +630,106 @@ theorem condensation_priming_lower_bound {n : Nat} {Q : Type}
   dsimp [S] at hbound
   omega
 
-/-- Adaptive topology spanning lower bound: in a finite local-event world with
-disjoint node/edge registers and disjoint `nodeActive`/`edgeActive` predicates,
-initially no edge-active site and at most one node-active site, any successful
-word ending with all nodes in `Nnodes` active and at least `Nnodes.card - 1`
-edge-active sites in `Nedges` has length at least `2 * (Nnodes.card - 1)`.
-The count is the sum of at least `Nnodes.card - 1` newly active node sites and
-`Nnodes.card - 1` newly active edge sites, and follows from
-`combined_structure_growth_lower_bound`. -/
+/-- Concrete path-`n=6` condensation witness state indices. -/
+def f6 (k : Nat) (hk : k < 6) : Fin 6 := ⟨k, hk⟩
+
+def cx0 : Fin 6 := f6 0 (by decide)
+def cx1 : Fin 6 := f6 1 (by decide)
+def cx2 : Fin 6 := f6 2 (by decide)
+def cx3 : Fin 6 := f6 3 (by decide)
+def cx5 : Fin 6 := f6 5 (by decide)
+
+/-- Initial state `[RAW, VAC, RAW, VAC, VAC, VAC]` matching
+`resource_condensation.initial_states("path")["intact"]`. -/
+def condInit : LocalState 6 Nat :=
+  fun i => if i = cx0 then RAW else if i = cx2 then RAW else VAC
+
+def g1 : LocalEvent 6 Nat := condEvent (.gather 2) [cx0, cx2] cx1
+def c1 : LocalEvent 6 Nat := condEvent (.condense 2) [cx0, cx2] cx1
+def g2 : LocalEvent 6 Nat := condEvent .growCatalyst [cx1, cx3] cx2
+def o0 : LocalEvent 6 Nat := condEvent .organize [cx1] cx0
+def d5 : LocalEvent 6 Nat := condEvent .disrupt [] cx5
+
+/-- A tight 4-event word on the path: gather(1) -> condense(1) -> grow(2) ->
+organize(0), producing 3 structure sites (CAT at 1, CAT at 2, ROLE at 0). -/
+def condWord : List (LocalEvent 6 Nat) := [g1, c1, g2, o0]
+
+def condFinal : LocalState 6 Nat :=
+  fun i => if i = cx0 then ROLE else if i = cx1 then CAT else if i = cx2 then CAT else VAC
+
+theorem cond_run_witness : runLocal condInit condWord = some condFinal := by decide
+
+theorem cond_disrupt_run_witness : runLocal condInit [d5] = some condInit := by decide
+
+theorem cond_admissible_witness : ∀ e ∈ condWord, CondAdmissible e := by
+  intro e he
+  simp [condWord] at he
+  rcases he with rfl | rfl | rfl | rfl
+  · exact ⟨.gather 2, rfl⟩
+  · exact ⟨.condense 2, rfl⟩
+  · exact ⟨.growCatalyst, rfl⟩
+  · exact ⟨.organize, rfl⟩
+
+theorem cond_init_witness : ∀ i, condInit i = VAC ∨ condInit i = RAW := by
+  intro i
+  by_cases h0 : i = cx0
+  · simp [condInit, h0]
+  · by_cases h2 : i = cx2
+    · simp [condInit, h2]
+    · simp [condInit, h0, h2]
+
+theorem cond_structure_count : (activeSites isStructureVal condFinal).card = 3 := by decide
+
+/-- Explicit evaluation of all five admissible rule functions, showing the Lean
+semantics matches the executable condensation rules (including default
+thresholds 2 and the unconstrained `disrupt` write to `VAC`). -/
+theorem cond_rule_examples :
+    condRule .disrupt [RAW, CAT] DOUBLE = some VAC ∧
+    condRule (.gather 2) [RAW, RAW] VAC = some DOUBLE ∧
+    condRule (.condense 2) [RAW, RAW] DOUBLE = some CAT ∧
+    condRule .growCatalyst [RAW, CAT] RAW = some CAT ∧
+    condRule .organize [ROLE, VAC] DOUBLE = some ROLE := by
+  decide
+
+/-- The condensation lower bound applies to the explicit witness and is tight:
+3 final structure sites require 4 events, and the witness has 4 events. -/
+theorem condensation_witness_lower_bound : 3 + 1 ≤ condWord.length :=
+  condensation_priming_lower_bound condInit condFinal condWord cond_run_witness
+    cond_init_witness cond_admissible_witness 3 (by decide) (by decide)
+
+/-! ### Adaptive topology spanning: site-indexed predicates and binary witness -/
+
+/-- Adaptive topology spanning lower bound: with site-indexed node/edge activity
+predicates on disjoint node and edge site sets, initially at most one
+node-active site and no edge-active site, any successful word ending with all
+nodes in `Nnodes` active and at least `Nnodes.card - 1` edge-active sites in
+`Nedges` has length at least `2 * (Nnodes.card - 1)`.  The count is the sum of
+at least `Nnodes.card - 1` newly active node sites and `Nnodes.card - 1` newly
+active edge sites, and follows from the site-indexed combined structure growth
+bound.  Connectivity is not assumed by this count lower bound. -/
 theorem adaptive_topology_spanning_lower_bound {nsites : Nat} {Q : Type}
-    (nodeActive edgeActive : Q → Bool)
+    (nodeActive edgeActive : Fin nsites → Q → Bool)
     (x y : LocalState nsites Q) (word : List (LocalEvent nsites Q))
     (h : runLocal x word = some y)
     (Nnodes Nedges : Finset (Fin nsites))
     (hpartition : Disjoint Nnodes Nedges)
-    (hpredDisj : ∀ v : Q, nodeActive v = true → edgeActive v = false)
-    (hinitNode : (activeSites nodeActive x).card ≤ 1)
-    (hinitEdge : ∀ i, edgeActive (x i) = false)
-    (hfinalNodes : ∀ i ∈ Nnodes, nodeActive (y i) = true)
+    (hinitNode : (activeSitesIdx nodeActive x).card ≤ 1)
+    (hinitEdge : ∀ i, edgeActive i (x i) = false)
+    (hfinalNodes : ∀ i ∈ Nnodes, nodeActive i (y i) = true)
     (hfinalEdges : Nnodes.card - 1 ≤
-      (Nedges.filter (fun i => edgeActive (y i) = true)).card) :
+      (Nedges.filter (fun i => edgeActive i (y i) = true)).card) :
     2 * (Nnodes.card - 1) ≤ word.length := by
   let Eact : Finset (Fin nsites) :=
-    Nedges.filter (fun i => edgeActive (y i) = true)
+    Nedges.filter (fun i => edgeActive i (y i) = true)
   let U : Finset (Fin nsites) := Nnodes ∪ Eact
-  let Sx : Finset (Fin nsites) := structureSites nodeActive edgeActive x
-  let Sy : Finset (Fin nsites) := structureSites nodeActive edgeActive y
+  let Sx : Finset (Fin nsites) := siteStructureSites nodeActive edgeActive x
+  let Sy : Finset (Fin nsites) := siteStructureSites nodeActive edgeActive y
   have hEact_ge : Nnodes.card - 1 ≤ Eact.card := by
     simpa [Eact] using hfinalEdges
   have hdisjE : Disjoint Nnodes Eact := by
     rw [Finset.disjoint_left]
     intro i hiN hiE
     have hiNedges : i ∈ Nedges := (Finset.mem_filter.mp hiE).1
-    have hNodeActive := hfinalNodes i hiN
-    have hEdgeActive := (Finset.mem_filter.mp hiE).2
-    have _hval := hpredDisj (y i) hNodeActive
     exact (Finset.disjoint_left.mp hpartition) hiN hiNedges
   have hUcard : U.card = Nnodes.card + Eact.card := by
     dsimp [U]
@@ -409,13 +739,13 @@ theorem adaptive_topology_spanning_lower_bound {nsites : Nat} {Q : Type}
     rw [Finset.mem_union] at hi
     rcases hi with hiN | hiE
     · have hnode := hfinalNodes i hiN
-      simp [Sy, structureSites, hnode]
+      simp [Sy, siteStructureSites, hnode]
     · have hedge := (Finset.mem_filter.mp hiE).2
-      simp [Sy, structureSites, hedge]
-  have hSxEq : Sx = activeSites nodeActive x := by
+      simp [Sy, siteStructureSites, hedge]
+  have hSxEq : Sx = activeSitesIdx nodeActive x := by
     dsimp [Sx]
     ext i
-    simp [structureSites, activeSites, hinitEdge i]
+    simp [siteStructureSites, activeSitesIdx, hinitEdge i]
   have hSxcard : Sx.card ≤ 1 := by
     rw [hSxEq]
     exact hinitNode
@@ -439,10 +769,107 @@ theorem adaptive_topology_spanning_lower_bound {nsites : Nat} {Q : Type}
   have htwoLower : 2 * (Nnodes.card - 1) ≤ U.card - 1 := by omega
   have hnewLower : 2 * (Nnodes.card - 1) ≤ (Sy \ Sx).card :=
     le_trans (le_trans htwoLower hUdiffLower) hcardNew
-  have hcombined := combined_structure_growth_lower_bound
+  have hcombined := site_indexed_combined_structure_growth_lower_bound
     nodeActive edgeActive x y word h
   have hcombined' : (Sy \ Sx).card ≤ word.length := by
     simpa [Sy, Sx] using hcombined
   exact le_trans hnewLower hcombined'
+
+/-- Concrete binary adaptive topology-register witness: `n=4`, sites `0..9`,
+node sites `0..3`, edge-register sites `4..9` for pairs in the order
+`01,02,03,12,13,23`. -/
+abbrev AdaState := LocalState 10 Bool
+
+/-- Site-indexed node activity: active iff the site is a node site and the
+binary value is `true`. -/
+def adaNodeActive (i : Fin 10) (v : Bool) : Bool :=
+  decide (i.val < 4) && v
+
+/-- Site-indexed edge activity: active iff the site is an edge-register site
+and the binary value is `true`. -/
+def adaEdgeActive (i : Fin 10) (v : Bool) : Bool :=
+  decide (4 ≤ i.val) && v
+
+/-- Exact `bond_{ij}` rule: active source node, inactive target node, and off
+edge register -> edge on (`true`). -/
+def adaBondRule (reads : List Bool) (old : Bool) : Option Bool :=
+  match reads with
+  | a :: b :: _e :: _ => if a && (!b) && (!old) then some true else none
+  | _ => none
+
+/-- Exact `activate_{ij}` rule: active source node and on edge register ->
+target node active (`true`). -/
+def adaActivateRule (reads : List Bool) (_old : Bool) : Option Bool :=
+  match reads with
+  | a :: e :: _ => if a && e then some true else none
+  | _ => none
+
+def adaBondEvent (ri rj re wi : Fin 10) : LocalEvent 10 Bool :=
+  { read := [ri, rj, re], write := wi, rule := adaBondRule }
+
+def adaActivateEvent (ri re wi : Fin 10) : LocalEvent 10 Bool :=
+  { read := [ri, re], write := wi, rule := adaActivateRule }
+
+def a0 : Fin 10 := ⟨0, by decide⟩
+def a1 : Fin 10 := ⟨1, by decide⟩
+def a2 : Fin 10 := ⟨2, by decide⟩
+def a3 : Fin 10 := ⟨3, by decide⟩
+def a4 : Fin 10 := ⟨4, by decide⟩
+def a7 : Fin 10 := ⟨7, by decide⟩
+def a9 : Fin 10 := ⟨9, by decide⟩
+
+def adaInit : AdaState := fun i => i == a0
+
+def adaFinal : AdaState := fun i =>
+  i == a0 || i == a1 || i == a2 || i == a3 || i == a4 || i == a7 || i == a9
+
+/-- Path-chain witness `bond_01, activate_01, bond_12, activate_12, bond_23,
+activate_23`, exactly matching `PATH_WITNESS` in
+`adaptive_topology_organization.py` for `n=4`. -/
+def adaWord : List (LocalEvent 10 Bool) :=
+  [ adaBondEvent a0 a1 a4 a4,
+    adaActivateEvent a0 a4 a1,
+    adaBondEvent a1 a2 a7 a7,
+    adaActivateEvent a1 a7 a2,
+    adaBondEvent a2 a3 a9 a9,
+    adaActivateEvent a2 a9 a3 ]
+
+def adaNnodes : Finset (Fin 10) :=
+  Finset.univ.filter (fun i => i.val < 4)
+
+def adaNedges : Finset (Fin 10) :=
+  Finset.univ.filter (fun i => 4 ≤ i.val)
+
+theorem ada_run_witness : runLocal adaInit adaWord = some adaFinal := by decide
+
+theorem ada_hpartition : Disjoint adaNnodes adaNedges := by
+  rw [Finset.disjoint_left]
+  intro i hiN hiE
+  simp [adaNnodes, adaNedges] at hiN hiE
+  omega
+
+theorem ada_hinitNode : (activeSitesIdx adaNodeActive adaInit).card ≤ 1 := by decide
+
+theorem ada_hinitEdge : ∀ i, adaEdgeActive i (adaInit i) = false := by decide
+
+theorem ada_hfinalNodes : ∀ i ∈ adaNnodes, adaNodeActive i (adaFinal i) = true := by
+  decide
+
+theorem ada_hfinalEdges : adaNnodes.card - 1 ≤
+    (adaNedges.filter (fun i => adaEdgeActive i (adaFinal i) = true)).card := by
+  decide
+
+/-- The adaptive spanning theorem applies to the concrete binary model with
+`n=4` nodes, 3 active edges, and a valid 6-event run; the bound is tight. -/
+theorem adaptive_witness_lower_bound : 2 * (adaNnodes.card - 1) ≤ adaWord.length :=
+  adaptive_topology_spanning_lower_bound adaNodeActive adaEdgeActive adaInit adaFinal
+    adaWord ada_run_witness adaNnodes adaNedges ada_hpartition ada_hinitNode
+    ada_hinitEdge ada_hfinalNodes ada_hfinalEdges
+
+theorem ada_witness_counts :
+    adaNnodes.card = 4 ∧
+    (adaNedges.filter (fun i => adaEdgeActive i (adaFinal i) = true)).card = 3 ∧
+    adaWord.length = 6 := by
+  decide
 
 end AutonomousOrganization.DialecticStage1

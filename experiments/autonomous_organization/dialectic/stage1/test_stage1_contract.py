@@ -26,7 +26,7 @@ import visualize  # noqa: E402
 DATA = HERE / "data"
 VIZ = ROOT / "notes" / "autonomous_organization" / "dialectic" / "stage1" / "visualizations"
 EXPECTED_RAW_SHA256 = (
-    "7302ed6d4ab9917b3e4487f82c234c8229a854c849abeb0cfef31659e83f818f"
+    "ebf33f303df927116a39fe266e05e3c804d5206df4136a33c51ec6d0cf189188"
 )
 GEN_RULE_SUMMARY = (
     "nucleate raw-pair-2 -> scaffold; grow scaffold neighbor -> scaffold; "
@@ -42,11 +42,13 @@ CON_RULE_SUMMARY = (
 )
 ADA_RULE_SUMMARY = (
     "Binary node-activity sites 0..n-1 and binary edge-register sites for "
-    "pairs i<j (initial all off; no supplied active topology). bond_{ij} "
-    "reads node i,node j,edge e_ij: if node i active, node j inactive and "
-    "e_ij off -> e_ij=on; activate_{ij} reads node i,edge e_ij: if node i "
-    "active and e_ij on -> node j active; disrupt_edge_{ij} -> 0; "
-    "disrupt_node_i -> 0. Uniform one-site local writes only."
+    "every unordered pair i<j (all-pairs complete supplied potential "
+    "interaction index; initial all edge registers off; active links/topology "
+    "emergent). bond_{ij} reads node i,node j,edge e_ij: if node i active, "
+    "node j inactive and e_ij off -> e_ij=on; activate_{ij} reads node i,edge "
+    "e_ij: if node i active and e_ij on -> node j active (enabled even if j "
+    "already active: no-op); disrupt_edge_{ij} -> 0; disrupt_node_i -> 0. "
+    "Uniform one-site local writes only."
 )
 ADA_GOAL = (
     "all n nodes active and active edge graph (undirected connectivity over "
@@ -60,6 +62,7 @@ CROSS_KEYS = {
     "family_C_adaptive_topology_network",
     "condensation_cost_model_boundary",
     "equal_cost_control",
+    "recovery_boundary_comparison",
     "shared_principles",
     "counterexamples",
     "tensions_resolved_scoped",
@@ -86,6 +89,9 @@ ADA_COUNTEREXAMPLES = [
     "disruption_erases_formed_edge_and_costs_more",
     "edge_count_without_connectivity_not_goal",
     "oriented_bond_rule_highest_initial_active_unreachable",
+    "separate_edge_register_sites_not_intrinsically_necessary",
+    "adaptive_node_0_disruption_irrecoverable",
+    "adaptive_bridge_edge_disruption_requires_three_events",
 ]
 CROSS_COUNTEREXAMPLES = [
     "condensation_delayed_projection_not_independent_mechanism",
@@ -94,6 +100,9 @@ CROSS_COUNTEREXAMPLES = [
     "adaptive_topology_activate_disabled_unreachable",
     "adaptive_topology_edge_count_not_connectivity",
     "adaptive_topology_oriented_bond_rule_boundary",
+    "separate_edge_register_sites_not_intrinsically_necessary",
+    "adaptive_node_0_disruption_irrecoverable",
+    "adaptive_bridge_edge_disruption_requires_three_events",
 ]
 CROSS_FA_KEYS = {
     "rule_family",
@@ -138,6 +147,16 @@ CROSS_FC_KEYS = {
     "mechanism_classification",
     "independent_organizational_mechanism",
     "isomorphic_to_site_color_baselines",
+    "isomorphic_to_site_color_baselines_note",
+    "separate_edge_register_sites_intrinsically_necessary",
+    "site_local_richer_node_colour_encoding_equivalent",
+    "potential_interaction_structure",
+    "potential_interaction_structure_lesson",
+    "emergent_active_links",
+    "representation_claim",
+    "representation_refuted_claim",
+    "site_local_node_colour_encoding",
+    "all_reachable_goal_damage_recovery",
     "distinctness_evidence",
     "n",
     "site_layout",
@@ -296,6 +315,14 @@ def test_module_exactness_and_schemas():
     assert ada["intact"]["optimal"]["min_events"] == 6
     assert ada["scale"]["checks_total"] == 4
     assert ada["scale"]["all_schedules_optimal"] is True
+    assert ada["potential_interaction_structure"] == "all_pairs_complete_supplied"
+    assert ada["site_local_node_colour_encoding"][
+        "separate_edge_register_sites_intrinsically_necessary"
+    ] is False
+    assert ada["site_local_node_colour_encoding"][
+        "site_local_richer_node_colour_encoding_equivalent"
+    ] is True
+    assert ada["all_reachable_goal_damage_recovery"]["total_cases"] == 296
 
     fa = cross["family_A_role_catalyzed_generations"]
     fb = cross["family_B_resource_condensation"]
@@ -310,7 +337,23 @@ def test_module_exactness_and_schemas():
     assert fb["all_topologies_prevented_unreachable"] is True
     assert fb["all_topologies_removed_total9"] is True
     assert fa["scale_checks"] == 24 and fb["scale_checks"] == 189
-    assert len(cross["shared_principles"]) == 10
+    assert len(cross["shared_principles"]) == 11
+    assert set(cross["recovery_boundary_comparison"]) == {
+        "family_A_role_catalyzed_generations",
+        "family_B_resource_condensation",
+        "family_C_adaptive_topology_n4",
+        "shared_principle_qualification",
+    }
+    assert any(
+        "potential_interaction_structure=all_pairs_complete_supplied" in p
+        for p in cross["shared_principles"]
+    )
+    assert any(
+        "site-local richer node-colour encoding" in p
+        and "22,528 state/action pairs" in p
+        and "NOT intrinsically necessary" in p
+        for p in cross["shared_principles"]
+    )
 
     # Results summary and raw hash consistency.
     summary = results["summary"]
@@ -318,7 +361,17 @@ def test_module_exactness_and_schemas():
     assert summary["generational_organization"]["by_graph"]["path"]["intact_min_events"] == 5
     assert summary["resource_condensation"]["by_graph"]["path"]["intact_min_events"] == 6
     assert summary["adaptive_topology_organization"]["intact_min_events"] == 6
+    assert summary["adaptive_topology_organization"]["site_local_node_colour_encoding"] == ada[
+        "site_local_node_colour_encoding"
+    ]
+    assert summary["adaptive_topology_organization"]["potential_interaction_structure"] == (
+        "all_pairs_complete_supplied"
+    )
+    assert summary["adaptive_topology_organization"]["all_reachable_goal_damage_recovery"][
+        "total_cases"
+    ] == 296
     assert summary["lean_theorems"] == run_all.LEAN_THEOREMS
+    assert summary["lean_theorems"] == list(check_stage1.LEAN_THEOREMS)
     assert set(summary["lean_theorems"]) <= set(check_stage1.LEAN_THEOREMS)
     assert summary["scope"] == cross["scope"]
     assert results["data_files"]["raw.json"] == EXPECTED_RAW_SHA256
@@ -366,6 +419,33 @@ def test_direct_cross_family_and_corrected_scale_values():
     assert fc["exact_n4_bfs_min_events"] == 6
     assert fc["exact_n4_bfs_matches"] is True
     assert fc["state_space_size_n4"] == 1024
+    assert fc["isomorphic_to_site_color_baselines_note"].strip()
+    assert fc["separate_edge_register_sites_intrinsically_necessary"] is False
+    assert fc["site_local_richer_node_colour_encoding_equivalent"] is True
+    assert fc["potential_interaction_structure"] == "all_pairs_complete_supplied"
+    assert fc["emergent_active_links"] == ada["emergent_active_links"]
+    assert fc["site_local_node_colour_encoding"] == ada["site_local_node_colour_encoding"]
+    assert fc["all_reachable_goal_damage_recovery"]["total_cases"] == 296
+    assert fc["representation_claim"] == ada["site_local_node_colour_encoding"]["claim"]
+    assert fc["representation_refuted_claim"] == ada["site_local_node_colour_encoding"]["refuted_claim"]
+    rbc = cross["recovery_boundary_comparison"]
+    assert rbc["family_A_role_catalyzed_generations"]["all_recover_in_1"] is True
+    assert rbc["family_A_role_catalyzed_generations"]["by_graph"]["path"]["total_cases"] == 137
+    assert rbc["family_A_role_catalyzed_generations"]["by_graph"]["star"]["total_cases"] == 0
+    assert rbc["family_B_resource_condensation"]["path6_total_cases"] == 560
+    assert rbc["family_B_resource_condensation"]["path6_cost1_cases"] == 387
+    assert rbc["family_B_resource_condensation"]["path6_more_than_1_cases"] == 53
+    assert rbc["family_B_resource_condensation"]["path6_max_repair_cost"] == 3
+    assert rbc["family_C_adaptive_topology_n4"]["summary"]["total_cases"] == 296
+    assert rbc["family_C_adaptive_topology_n4"]["summary"]["unrecoverable_cases"] == 38
+    assert rbc["family_C_adaptive_topology_n4"]["summary"]["cost3_cases"] == 60
+    assert rbc["shared_principle_qualification"].strip()
+    assert len(cross["shared_principles"]) == 11
+    assert any(
+        "38 reachable goal states, 296 damage cases" in p
+        and "38 irrecoverable node-0 disruptions" in p
+        for p in cross["shared_principles"]
+    )
 
     assert fa["first_role_removed_total"] == (
         gen["by_graph"]["path"]["causal_enablement"]["first_role_removed_total"]
@@ -463,7 +543,9 @@ def test_adaptive_topology_organization_and_connectivity_boundary():
         "study", "rule_summary", "goal", "n", "site_layout", "initial",
         "intact", "prevented", "removed", "equal_cost_control",
         "causal_accessibility", "rule_variants", "scale", "counterexamples",
-        "scope",
+        "potential_interaction_structure", "potential_interaction_structure_lesson",
+        "emergent_active_links", "site_local_node_colour_encoding",
+        "all_reachable_goal_damage_recovery", "scope",
     }
     assert ada["n"] == 4
     assert ada["site_layout"] == {
@@ -543,6 +625,85 @@ def test_adaptive_topology_organization_and_connectivity_boundary():
     assert ca["zero_edge_states_enabled_activate_events"] == []
     assert ca["no_activation_before_edge_formation"] is True
     assert ca["each_new_persistent_edge_enables_activation"] is True
+    assert ca["potential_interaction_structure"] == "all_pairs_complete_supplied"
+    assert "all-pairs complete potential interaction index" in ca["emergent_active_links_lesson"]
+    assert "supplied specialization" in ca["emergent_active_links_lesson"]
+    assert ada["potential_interaction_structure"] == "all_pairs_complete_supplied"
+    assert "all-pairs complete potential interaction index" in ada[
+        "potential_interaction_structure_lesson"
+    ]
+    assert ada["emergent_active_links"]["emergent"] is True
+    assert ada["emergent_active_links"]["initial_active_links"] == []
+    assert "do not claim fixed graph topology is absent without this qualification" in ada[
+        "emergent_active_links"
+    ]["lesson"]
+    enc = ada["site_local_node_colour_encoding"]
+    assert enc["sites"] == 4
+    assert enc["site_layout"]["site_alphabet_sizes"] == {
+        "0": 2, "1": 4, "2": 8, "3": 16
+    }
+    assert enc["site_layout"]["encoded_state_space_size"] == 1024
+    assert enc["site_layout"]["state_space_bits"] == 10
+    assert enc["actions"]["count"] == 22
+    assert enc["actions"]["counts_by_kind"] == {
+        "bond": 6, "activate": 6, "disrupt_edge": 6, "disrupt_node": 4
+    }
+    assert enc["actions"]["writes_per_event"] == 1
+    assert enc["actions"]["site_local"] is True
+    sav = enc["state_action_verification"]
+    assert sav["states_checked"] == 1024
+    assert sav["actions_checked"] == 22
+    assert sav["total_state_action_pairs"] == 22528
+    assert sav["enabled_pairs"] == 12544
+    assert sav["disabled_pairs"] == 9984
+    assert sav["discrepancies"] == 0
+    assert sav["changed_node_colours_histogram"] == {"0": 5888, "1": 6656}
+    assert sav["max_changed_node_colours"] == 1
+    assert sav["bijection_verified"] is True
+    assert sav["goal_predicate_discrepancies"] == 0
+    assert enc["goal_equivalence"]["encoded_intact_min_events"] == 6
+    assert enc["goal_equivalence"]["encoded_intact_witness"] == witness
+    assert enc["separate_edge_register_sites_intrinsically_necessary"] is False
+    assert enc["site_local_richer_node_colour_encoding_equivalent"] is True
+    assert "refuted" in enc["refuted_claim"]
+    rec = ada["all_reachable_goal_damage_recovery"]
+    assert rec["reachable_states_from_initial"] == 1024
+    assert rec["full_state_space_size"] == 1024
+    assert rec["reachable_goal_states"] == 38
+    assert rec["full_state_space_goal_states"] == 38
+    assert rec["total_cases"] == 296
+    assert rec["cost_histogram"] == {
+        "0": 84, "1": 96, "2": 18, "3": 60, "unrecoverable": 38
+    }
+    assert rec["cost0_cases"] == 84
+    assert rec["cost1_cases"] == 96
+    assert rec["cost2_cases"] == 18
+    assert rec["cost3_cases"] == 60
+    assert rec["recoverable_cases"] == 258
+    assert rec["more_than_1_cases"] == 78
+    assert rec["unrecoverable_cases"] == 38
+    assert rec["irrecoverable_node_0_disruptions"] == 38
+    assert rec["irrecoverable_by_site"] == {"node_0": 38}
+    assert rec["all_unrecoverable_are_node_0_disruptions"] is True
+    assert rec["max_repair_cost"] == 3
+    assert rec["all_recover_in_1"] is False
+    assert rec["combinatorial_cross_check"]["connected_spanning_edge_subsets_of_K4_by_edge_count"] == {
+        "3": 16, "4": 15, "5": 6, "6": 1
+    }
+    assert rec["forward_bfs_independent_check"]["passed"] is True
+    assert rec["forward_bfs_independent_check"]["distance_discrepancies"] == 0
+    assert rec["forward_bfs_independent_check"]["reachability_discrepancies"] == 0
+    ex0 = rec["example_gt1_witnesses"][0]
+    assert ex0 == {
+        "goal_state": [1, 1, 1, 1, 0, 0, 1, 0, 1, 1],
+        "disrupted_site": 6,
+        "disrupted_site_label": "edge_03",
+        "damage_event": "disrupt_edge_03",
+        "damaged_state": [1, 1, 1, 1, 0, 0, 0, 0, 1, 1],
+        "min_repair_events": 3,
+        "repair_witness": ["disrupt_node_1", "bond_01", "activate_01"],
+        "repair_witness_reaches_goal": True,
+    }
     steps = ca["edge_formation_steps"]
     assert [s["bond_event"] for s in steps] == ["bond_01", "bond_12", "bond_23"]
     for step in steps:
@@ -748,7 +909,7 @@ def test_recovery_boundary_and_cost_model_classification():
         assert row["organization_profile_rows"][0]["extra_events"] == 0
         assert all(r["extra_events"] == 1 for r in row["organization_profile_rows"][1:])
     sp = cross["shared_principles"]
-    assert len(sp) == 10
+    assert len(sp) == 11
     assert any(
         "cost_model_boundary_delayed_projection" in p
         and "NOT an independent organizational mechanism" in p
@@ -760,6 +921,47 @@ def test_recovery_boundary_and_cost_model_classification():
         and "must NOT be generalized" in p
         for p in sp
     )
+    assert any(
+        "potential_interaction_structure=all_pairs_complete_supplied" in p
+        and "emergent_active_links" in p
+        and "supplied specialization" in p
+        for p in sp
+    )
+    assert any(
+        "site-local richer node-colour encoding" in p
+        and "22,528 state/action pairs" in p
+        and "0 discrepancies" in p
+        and "NOT intrinsically necessary" in p
+        for p in sp
+    )
+    assert any(
+        "38 reachable goal states, 296 damage cases" in p
+        and "38 irrecoverable node-0 disruptions" in p
+        and "60 cost 3" in p
+        for p in sp
+    )
+
+    fc = cross["family_C_adaptive_topology_network"]
+    crec = fc["all_reachable_goal_damage_recovery"]
+    assert crec["reachable_goal_states"] == 38
+    assert crec["total_cases"] == 296
+    assert crec["cost_histogram"] == {
+        "0": 84, "1": 96, "2": 18, "3": 60, "unrecoverable": 38
+    }
+    assert crec["irrecoverable_node_0_disruptions"] == 38
+    assert crec["all_unrecoverable_are_node_0_disruptions"] is True
+    assert crec["max_repair_cost"] == 3
+    assert crec["all_recover_in_1"] is False
+    assert crec["combinatorial_cross_check"]["matches_total_cases"] is True
+    rbc = cross["recovery_boundary_comparison"]
+    assert rbc["family_A_role_catalyzed_generations"]["by_graph"]["star"]["total_cases"] == 0
+    assert rbc["family_B_resource_condensation"]["by_graph"]["path"]["total_cases"] == 560
+    assert rbc["family_C_adaptive_topology_n4"]["summary"]["cost_histogram"] == {
+        "0": 84, "1": 96, "2": 18, "3": 60, "unrecoverable": 38
+    }
+    assert "38 irrecoverable node-0 disruptions" in rbc[
+        "shared_principle_qualification"
+    ]
 
     summary = results["summary"]
     assert summary["cross_family"]["condensation_cost_model_boundary"] == {
@@ -777,6 +979,10 @@ def test_recovery_boundary_and_cost_model_classification():
     assert rb["family_A_all_graphs"]["path"]["total_cases"] == 137
     assert rb["family_A_all_graphs"]["star"]["all_recover_in_1"] is None
     assert rb["family_B_all_graphs"]["star"]["more_than_1_cases"] == 114
+    assert rb["family_C_adaptive_topology_n4"]["total_cases"] == 296
+    assert rb["family_C_adaptive_topology_n4"]["unrecoverable_cases"] == 38
+    assert rb["family_C_adaptive_topology_n4"]["cost3_cases"] == 60
+    assert rb["recovery_boundary_comparison"] == cross["recovery_boundary_comparison"]
 
 
 def test_verifier_and_tamper_contract():
@@ -784,8 +990,10 @@ def test_verifier_and_tamper_contract():
     results = _results()
     assert verifier.validate(raw, results, DATA) == []
     probes, categories, failures = verifier.tamper_test(raw, results, DATA)
-    assert probes >= 300
-    assert len(categories) >= 9
+    assert probes == 940
+    assert len(categories) == 14
+    assert probes >= verifier.MIN_TAMPER_PROBES
+    assert len(categories) >= verifier.MIN_TAMPER_CATEGORIES
     assert failures == []
     assert {
         "generational_topology",
@@ -801,6 +1009,7 @@ def test_verifier_and_tamper_contract():
         "condensation_projection",
         "lean_theorems",
         "auditor_rework2",
+        "auditor_rework3",
     } <= set(categories)
 
     # verifier.py must be stdlib-only and import no project modules.
@@ -841,10 +1050,21 @@ def test_verifier_and_tamper_contract():
     facts = verifier.lean_source_facts()
     assert facts["exists"] is True
     assert facts["declared"] == list(verifier.LEAN_THEOREMS)
+    assert facts["declared_order"] == list(verifier.LEAN_THEOREMS)
     assert len(facts["declared"]) == 5
+    assert facts["order_ok"] is True
     assert facts["forbidden"] == []
     assert facts["missing_declared"] == []
     assert facts["missing_statement_tokens"] == []
+    assert facts["witness_declared"] == list(verifier.LEAN_WITNESS_THEOREMS)
+    assert facts["missing_witnesses"] == []
+    assert facts["missing_witness_tokens"] == []
+    assert facts["missing_definitions"] == []
+    assert facts["theorem_forbidden"] == []
+    assert verifier.LEAN_STATEMENT_TOKENS == check_stage1.LEAN_STATEMENT_TOKENS
+    assert verifier.LEAN_WITNESS_TOKENS == check_stage1.LEAN_WITNESS_TOKENS
+    assert verifier.LEAN_WITNESS_THEOREMS == check_stage1.LEAN_WITNESS_THEOREMS
+    assert verifier.LEAN_THEOREMS == list(check_stage1.LEAN_THEOREMS)
 
     # Raw/summary mutations are rejected semantically (hash_check=False).
     raw_copy = json.loads(json.dumps(raw))
@@ -914,6 +1134,30 @@ def test_verifier_and_tamper_contract():
     raw_copy["resource_condensation"]["organize_allowed_old_states"] = [0, 2]
     assert verifier.validate(raw_copy, results, DATA, hash_check=False) != []
 
+    raw_copy = json.loads(json.dumps(raw))
+    raw_copy["adaptive_topology_organization"]["site_local_node_colour_encoding"][
+        "state_action_verification"
+    ]["discrepancies"] = 1
+    assert verifier.validate(raw_copy, results, DATA, hash_check=False) != []
+
+    raw_copy = json.loads(json.dumps(raw))
+    raw_copy["adaptive_topology_organization"]["all_reachable_goal_damage_recovery"][
+        "cost3_cases"
+    ] = 59
+    assert verifier.validate(raw_copy, results, DATA, hash_check=False) != []
+
+    raw_copy = json.loads(json.dumps(raw))
+    raw_copy["adaptive_topology_organization"]["potential_interaction_structure"] = (
+        "emergent_links"
+    )
+    assert verifier.validate(raw_copy, results, DATA, hash_check=False) != []
+
+    raw_copy = json.loads(json.dumps(raw))
+    raw_copy["cross_family"]["recovery_boundary_comparison"][
+        "family_C_adaptive_topology_n4"
+    ]["summary"]["unrecoverable_cases"] = 37
+    assert verifier.validate(raw_copy, results, DATA, hash_check=False) != []
+
     bad_results = json.loads(json.dumps(results))
     bad_results["summary"]["generational_organization"]["scale"]["checks_total"] = 18
     assert verifier.validate(raw, bad_results, DATA, hash_check=False) != []
@@ -932,6 +1176,18 @@ def test_verifier_and_tamper_contract():
 
     bad_results = json.loads(json.dumps(results))
     bad_results["summary"]["lean_theorems"] = ["bogus_theorem"]
+    assert verifier.validate(raw, bad_results, DATA, hash_check=False) != []
+
+    bad_results = json.loads(json.dumps(results))
+    bad_results["summary"]["adaptive_topology_organization"][
+        "all_reachable_goal_damage_recovery"
+    ]["total_cases"] = 295
+    assert verifier.validate(raw, bad_results, DATA, hash_check=False) != []
+
+    bad_results = json.loads(json.dumps(results))
+    bad_results["summary"]["cross_family"]["family_C_invariants"][
+        "site_local_richer_node_colour_encoding_equivalent"
+    ] = False
     assert verifier.validate(raw, bad_results, DATA, hash_check=False) != []
 
     # Raw/file hash mismatch is rejected by the hash check.
@@ -972,6 +1228,24 @@ def test_visualization_accessibility_and_semantics():
     assert ada_kv["removed_total_min"] == 8
     assert ada_kv["scale_checks"] == 4
     assert ada_kv["scale_min_events_formula"] == "2*(n-1)"
+    assert ada_kv["potential_interaction_structure"] == "all_pairs_complete_supplied"
+    assert ada_kv["site_local_node_colour_encoding"] == ada["site_local_node_colour_encoding"]
+    assert ada_kv["all_reachable_goal_damage_recovery"] == ada[
+        "all_reachable_goal_damage_recovery"
+    ]
+    assert ada_kv["emergent_active_links"] == ada["emergent_active_links"]
+    assert cross_kv["family_C_all_reachable_goal_damage_recovery"] == cross[
+        "family_C_adaptive_topology_network"
+    ]["all_reachable_goal_damage_recovery"]
+    assert cross_kv["family_C_potential_interaction_structure"] == (
+        "all_pairs_complete_supplied"
+    )
+    assert cross_kv["family_C_emergent_active_links"] == cross[
+        "family_C_adaptive_topology_network"
+    ]["emergent_active_links"]
+    assert cross_kv["family_C_separate_edge_register_sites_intrinsically_necessary"] is False
+    assert cross_kv["family_C_site_local_richer_node_colour_encoding_equivalent"] is True
+    assert cross_kv["recovery_boundary_comparison"] == cross["recovery_boundary_comparison"]
     assert gen_kv["star_role_scaffold_adjacency_witness"] == gen["star_role_scaffold_adjacency_witness"]
     assert gen_kv["star_max_simple_path_vertices"] == 3
     assert gen_kv["star_alternating_chain_length3"] == [1, 0, 3]
@@ -1237,6 +1511,284 @@ def test_auditor_rework_new_fields():
     assert summary["cross_family"]["recovery_boundary"]["family_B_path6"]["total_cases"] == 560
 
 
+def test_auditor_rework3_representation_recovery_and_lean_contract():
+    raw = _raw()
+    results = _results()
+    ada = raw["adaptive_topology_organization"]
+    cross = raw["cross_family"]
+    fc = cross["family_C_adaptive_topology_network"]
+
+    # Direct build calls (no aliases or monkeypatching).
+    assert ada == adaptive_topology_organization.build_study()
+    assert cross == cross_family.build_study()
+    assert adaptive_topology_organization.site_local_node_colour_encoding(4) == ada[
+        "site_local_node_colour_encoding"
+    ]
+    assert adaptive_topology_organization.all_reachable_goal_damage_recovery(4) == ada[
+        "all_reachable_goal_damage_recovery"
+    ]
+
+    # Representation: site-local richer node colours, exact exhaustive semantics.
+    enc = ada["site_local_node_colour_encoding"]
+    assert enc["site_layout"]["site_alphabet_sizes"] == {
+        "0": 2, "1": 4, "2": 8, "3": 16
+    }
+    assert enc["site_layout"]["encoded_state_space_size"] == 1024
+    assert enc["site_layout"]["state_space_bits"] == 10
+    assert enc["actions"]["count"] == 22
+    assert enc["actions"]["counts_by_kind"] == {
+        "bond": 6, "activate": 6, "disrupt_edge": 6, "disrupt_node": 4
+    }
+    assert enc["actions"]["names"] == sorted(enc["actions"]["names"])
+    assert enc["actions"]["action_names_match_original"] is True
+    sav = enc["state_action_verification"]
+    assert sav["states_checked"] == 1024
+    assert sav["actions_checked"] == 22
+    assert sav["total_state_action_pairs"] == 1024 * 22 == 22528
+    assert sav["enabled_pairs"] == 12544
+    assert sav["disabled_pairs"] == 9984
+    assert sav["enabled_discrepancies"] == 0
+    assert sav["disabled_discrepancies"] == 0
+    assert sav["transition_discrepancies"] == 0
+    assert sav["discrepancies"] == 0
+    assert sav["changed_node_colours_histogram"] == {"0": 5888, "1": 6656}
+    assert sav["max_changed_node_colours"] == 1
+    assert sav["max_changed_node_colours_le_1"] is True
+    assert sav["bijection_verified"] is True
+    assert sav["goal_predicate_discrepancies"] == 0
+    assert sav["enabled_semantics_preserved"] is True
+    assert sav["transition_semantics_preserved"] is True
+    assert sav["enabled_pairs_per_action"]["bond_01"] == 128
+    assert sav["enabled_pairs_per_action"]["activate_01"] == 256
+    assert sav["enabled_pairs_per_action"]["disrupt_node_0"] == 1024
+    assert enc["goal_equivalence"]["original_intact_min_events"] == 6
+    assert enc["goal_equivalence"]["encoded_intact_min_events"] == 6
+    assert enc["goal_equivalence"]["encoded_intact_witness_matches_original"] is True
+    assert enc["goal_equivalence"]["encoded_intact_witness"] == [
+        "bond_01", "activate_01", "bond_12", "activate_12", "bond_23", "activate_23"
+    ]
+    assert enc["separate_edge_register_sites_intrinsically_necessary"] is False
+    assert enc["site_local_richer_node_colour_encoding_equivalent"] is True
+    assert "refuted" in enc["refuted_claim"]
+    assert "no colour update on nodes alone reproduces activation enablement" in enc[
+        "refuted_claim"
+    ]
+    assert "NOT intrinsically necessary" in enc["claim"]
+    assert fc["site_local_node_colour_encoding"] == enc
+    assert fc["representation_claim"] == enc["claim"]
+    assert fc["representation_refuted_claim"] == enc["refuted_claim"]
+    assert fc["separate_edge_register_sites_intrinsically_necessary"] is False
+    assert fc["site_local_richer_node_colour_encoding_equivalent"] is True
+
+    # Supplied all-pairs potential interaction index vs emergent active links.
+    assert ada["potential_interaction_structure"] == "all_pairs_complete_supplied"
+    assert fc["potential_interaction_structure"] == "all_pairs_complete_supplied"
+    assert ada["emergent_active_links"]["emergent"] is True
+    assert ada["emergent_active_links"]["initial_active_links"] == []
+    assert fc["emergent_active_links"] == ada["emergent_active_links"]
+    assert "all-pairs complete potential interaction index" in ada[
+        "potential_interaction_structure_lesson"
+    ]
+    assert "supplied specialization, not emergent" in ada[
+        "potential_interaction_structure_lesson"
+    ]
+    assert "active links/topology are emergent" in ada[
+        "potential_interaction_structure_lesson"
+    ]
+    assert "no activate event is enabled" in ada["causal_accessibility"]["lesson"]
+    assert verifier._text_claim_errors(raw, "raw") == []
+    assert verifier._text_claim_errors(results, "results") == []
+    assert not any(
+        "no supplied active topology" in s
+        for _, s in verifier._iter_text_fields(raw, "raw")
+    )
+
+    # Adaptive all-reachable goal damage recovery boundary.
+    rec = ada["all_reachable_goal_damage_recovery"]
+    assert rec["alphabet_size"] == 2
+    assert rec["active_structure_values"] == [1]
+    assert rec["reachable_states_from_initial"] == 1024
+    assert rec["full_state_space_size"] == 1024
+    assert rec["reachable_goal_states"] == 38
+    assert rec["full_state_space_goal_states"] == 38
+    assert rec["total_cases"] == 296
+    assert rec["cost_histogram"] == {
+        "0": 84, "1": 96, "2": 18, "3": 60, "unrecoverable": 38
+    }
+    assert rec["cost0_cases"] == 84
+    assert rec["cost1_cases"] == 96
+    assert rec["cost2_cases"] == 18
+    assert rec["cost3_cases"] == 60
+    assert rec["recoverable_cases"] == 258
+    assert rec["more_than_1_cases"] == 78
+    assert rec["unrecoverable_cases"] == 38
+    assert rec["irrecoverable_node_0_disruptions"] == 38
+    assert rec["irrecoverable_by_site"] == {"node_0": 38}
+    assert rec["all_unrecoverable_are_node_0_disruptions"] is True
+    assert rec["max_repair_cost"] == 3
+    assert rec["all_recover_in_1"] is False
+    assert rec["events_writing_node_0"] == ["disrupt_node_0"]
+    assert rec["activate_events_writing_node_0"] == []
+    assert rec["node0_activation_exhaustive_witnesses"] == []
+    assert rec["node0_irrecoverability_exhaustive_check_passed"] is True
+    assert rec["cost_counts_by_site"] == {
+        "node_0": {"unrecoverable": 38},
+        "node_1": {"1": 24, "2": 14},
+        "node_2": {"1": 34, "2": 4},
+        "node_3": {"1": 38},
+        "edge_01": {"0": 14, "3": 10},
+        "edge_02": {"0": 14, "3": 10},
+        "edge_03": {"0": 14, "3": 10},
+        "edge_12": {"0": 14, "3": 10},
+        "edge_13": {"0": 14, "3": 10},
+        "edge_23": {"0": 14, "3": 10},
+    }
+    assert rec["goal_edge_count_distribution"] == {
+        "3": 16, "4": 15, "5": 6, "6": 1
+    }
+    combo = rec["combinatorial_cross_check"]
+    assert combo["connected_spanning_edge_subsets_of_K4_by_edge_count"] == {
+        "3": 16, "4": 15, "5": 6, "6": 1
+    }
+    assert combo["expected_goal_states"] == 16 + 15 + 6 + 1 == 38
+    assert combo["expected_total_cases"] == 296
+    assert combo["matches_reachable_goal_states"] is True
+    assert combo["matches_total_cases"] is True
+    fwd = rec["forward_bfs_independent_check"]
+    assert fwd["recoverable_cases_checked"] == 258
+    assert fwd["unrecoverable_cases_checked"] == 38
+    assert fwd["distance_discrepancies"] == 0
+    assert fwd["reachability_discrepancies"] == 0
+    assert fwd["mismatch_examples"] == []
+    assert fwd["passed"] is True
+    assert rec["example_gt1_witnesses"][0] == {
+        "goal_state": [1, 1, 1, 1, 0, 0, 1, 0, 1, 1],
+        "disrupted_site": 6,
+        "disrupted_site_label": "edge_03",
+        "damage_event": "disrupt_edge_03",
+        "damaged_state": [1, 1, 1, 1, 0, 0, 0, 0, 1, 1],
+        "min_repair_events": 3,
+        "repair_witness": ["disrupt_node_1", "bond_01", "activate_01"],
+        "repair_witness_reaches_goal": True,
+    }
+    assert all(
+        ex["repair_witness_reaches_goal"] is True
+        and ex["min_repair_events"] > 1
+        for ex in rec["example_gt1_witnesses"]
+    )
+    assert all(
+        ex["disrupted_site_label"] == "node_0"
+        and ex["min_repair_events"] is None
+        and ex["repair_witness"] is None
+        and ex["reverse_bfs_reachable"] is False
+        and ex["forward_bfs_reachable"] is False
+        for ex in rec["irrecoverable_examples"]
+    )
+    assert fc["all_reachable_goal_damage_recovery"] == {
+        k: rec[k]
+        for k in verifier.ADA_RECOVERY_COMPACT_KEYS
+        if k in ("definition", "lesson")
+    } | {
+        k: rec[k]
+        for k in verifier.ADA_RECOVERY_COMPACT_KEYS
+        if k not in ("definition", "lesson", "irrecoverable_examples")
+    } | {"irrecoverable_examples": rec["irrecoverable_examples"][:1]}
+
+    # Cross-family A/B/C recovery boundary comparison and shared qualification.
+    rbc = cross["recovery_boundary_comparison"]
+    assert set(rbc) == {
+        "family_A_role_catalyzed_generations",
+        "family_B_resource_condensation",
+        "family_C_adaptive_topology_n4",
+        "shared_principle_qualification",
+    }
+    ra = rbc["family_A_role_catalyzed_generations"]
+    assert ra["all_recover_in_1"] is True
+    assert {g: ra["by_graph"][g]["total_cases"] for g in ("path", "cycle", "grid2x3", "star")} == {
+        "path": 137, "cycle": 240, "grid2x3": 294, "star": 0
+    }
+    assert ra["by_graph"]["path"]["max_repair_cost"] == 1
+    assert ra["by_graph"]["star"]["all_recover_in_1"] is None
+    rb = rbc["family_B_resource_condensation"]
+    assert rb["path6_total_cases"] == 560
+    assert rb["path6_cost1_cases"] == 387
+    assert rb["path6_more_than_1_cases"] == 53
+    assert rb["path6_max_repair_cost"] == 3
+    assert rb["by_graph"]["star"]["total_cases"] == 610
+    assert rb["by_graph"]["star"]["more_than_1_cases"] == 114
+    rc = rbc["family_C_adaptive_topology_n4"]["summary"]
+    assert rc == fc["all_reachable_goal_damage_recovery"]
+    assert rc["total_cases"] == 296 and rc["unrecoverable_cases"] == 38
+    assert "38 irrecoverable node-0 disruptions" in rbc[
+        "shared_principle_qualification"
+    ]
+    assert "60 cost-3 cases" in rbc["shared_principle_qualification"]
+    assert "One-step selected-witness recovery does NOT generalize" in rbc[
+        "shared_principle_qualification"
+    ]
+
+    # Results summary independently recomputed fields equal validated raw values.
+    summary = results["summary"]
+    sa = summary["adaptive_topology_organization"]
+    assert sa["site_local_node_colour_encoding"] == enc
+    assert sa["all_reachable_goal_damage_recovery"] == fc[
+        "all_reachable_goal_damage_recovery"
+    ]
+    assert sa["potential_interaction_structure"] == ada[
+        "potential_interaction_structure"
+    ]
+    assert sa["potential_interaction_structure_lesson"] == ada[
+        "potential_interaction_structure_lesson"
+    ]
+    assert sa["emergent_active_links"] == ada["emergent_active_links"]
+    cfc_summary = summary["cross_family"]["family_C_invariants"]
+    assert set(cfc_summary) == set(verifier.CROSS_FC_SUMMARY_KEYS)
+    for k in verifier.CROSS_FC_SUMMARY_KEYS:
+        assert cfc_summary[k] == fc[k]
+    srb = summary["cross_family"]["recovery_boundary"]
+    assert srb["family_C_adaptive_topology_n4"] == fc[
+        "all_reachable_goal_damage_recovery"
+    ]
+    assert srb["recovery_boundary_comparison"] == rbc
+
+    # Lean record, admissible-theorem tokens, and nonvacuity witnesses.
+    assert summary["lean_theorems"] == list(verifier.LEAN_THEOREMS)
+    assert summary["lean_theorems"] == list(check_stage1.LEAN_THEOREMS)
+    source = (HERE / "AutonomousDialecticStage1.lean").read_text()
+    cond_stmt = verifier._lean_theorem_statement_slice(
+        source, "condensation_priming_lower_bound"
+    )
+    assert "CondAdmissible e" in cond_stmt
+    assert "∀ e ∈ word, CondAdmissible e" in cond_stmt
+    assert "hstep" not in cond_stmt
+    assert "primed : Q → Bool" not in cond_stmt
+    ada_stmt = verifier._lean_theorem_statement_slice(
+        source, "adaptive_topology_spanning_lower_bound"
+    )
+    assert "nodeActive edgeActive : Fin nsites → Q → Bool" in ada_stmt
+    assert "activeSitesIdx nodeActive x" in ada_stmt
+    assert "hpredDisj" not in ada_stmt
+    assert "nodeActive edgeActive : Q → Bool" not in ada_stmt
+    for token in (
+        "constantCatEvent_not_admissible",
+        "cond_run_witness",
+        "cond_admissible_witness",
+        "condensation_witness_lower_bound",
+        "ada_run_witness",
+        "ada_hfinalEdges",
+        "adaptive_witness_lower_bound",
+    ):
+        assert token in source
+    facts = verifier.lean_source_facts()
+    assert facts["missing_witnesses"] == []
+    assert facts["missing_witness_tokens"] == []
+    assert facts["missing_definitions"] == []
+    assert facts["theorem_forbidden"] == []
+    assert facts["forbidden"] == []
+    assert facts["order_ok"] is True
+    assert verifier.validate(raw, results, DATA, hash_check=True) == []
+
+
 def test_checker_preservation_allowlist_and_cwd_independence():
     disc = check_stage1.DISCOVERY_REL
     assert disc == (
@@ -1298,12 +1850,26 @@ def test_checker_preservation_allowlist_and_cwd_independence():
         "condensation_priming_lower_bound",
         "adaptive_topology_spanning_lower_bound",
     }
-    assert check_stage1.MIN_TAMPER_PROBES == 300
-    assert check_stage1.MIN_TAMPER_CATEGORIES == 9
+    assert check_stage1.MIN_TAMPER_PROBES == 940
+    assert check_stage1.MIN_TAMPER_CATEGORIES == 14
     facts = verifier.lean_source_facts()
     assert facts["declared"] == list(check_stage1.LEAN_THEOREMS)
+    assert facts["declared_order"] == list(check_stage1.LEAN_THEOREMS)
     assert facts["forbidden"] == []
     assert facts["missing_statement_tokens"] == []
+    assert facts["witness_declared"] == list(check_stage1.LEAN_WITNESS_THEOREMS)
+    assert facts["missing_witnesses"] == []
+    assert facts["missing_witness_tokens"] == []
+    assert facts["missing_definitions"] == []
+    assert facts["theorem_forbidden"] == []
+    assert len(check_stage1.LEAN_WITNESS_THEOREMS) >= 16
+    assert "constantCatEvent_not_admissible" in check_stage1.LEAN_WITNESS_THEOREMS
+    assert "cond_run_witness" in check_stage1.LEAN_WITNESS_THEOREMS
+    assert "cond_admissible_witness" in check_stage1.LEAN_WITNESS_THEOREMS
+    assert "condensation_witness_lower_bound" in check_stage1.LEAN_WITNESS_THEOREMS
+    assert "ada_run_witness" in check_stage1.LEAN_WITNESS_THEOREMS
+    assert "ada_hfinalEdges" in check_stage1.LEAN_WITNESS_THEOREMS
+    assert "adaptive_witness_lower_bound" in check_stage1.LEAN_WITNESS_THEOREMS
 
     # Cwd-independent import and path resolution.
     code = (

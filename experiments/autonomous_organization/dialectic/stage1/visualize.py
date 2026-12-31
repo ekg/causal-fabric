@@ -785,6 +785,8 @@ def _render_family_comparison(
     cross = sections["cross_family"]
     gen_by = _dget(gen, "by_graph", default={})
     con_by = _dget(con, "by_graph", default={})
+    ada_enc = _dget(ada, "site_local_node_colour_encoding", default={})
+    ada_rec = _dget(ada, "all_reachable_goal_damage_recovery", default={})
 
     title = (
         "Cross-family comparison: generational organization, condensation "
@@ -797,9 +799,15 @@ def _render_family_comparison(
         "grid2x3 fabrics: intact, prevented and removed organization costs, "
         "equal-cost retained-vs-removed intervention controls, first-role "
         "enablement, qualified selected-witness vs all-reachable goal-damage "
-        "recovery boundary, corrected star path obstruction and condensation "
-        "projection evidence (DOUBLE->vacant, catalyst/role->scaffold/role, "
-        "extra cost 1), topology invariance and the cross-family shared "
+        "recovery boundary (including the family C 38-goal/296-case adaptive "
+        "boundary with 38 irrecoverable node-0 disruptions and 60 cost-3 cases), "
+        "corrected star path obstruction and condensation projection evidence "
+        "(DOUBLE->vacant, catalyst/role->scaffold/role, extra cost 1), topology "
+        "invariance, the family C site-local richer node-colour encoding "
+        "equivalence (22,528 state/action pairs, 0 discrepancies, max 1 node "
+        "colour changed; separate edge-register sites not intrinsically "
+        "necessary), the all-pairs complete supplied potential interaction index "
+        "vs emergent active links distinction, and the cross-family shared "
         "principles and scope limits."
     )
     embedded = {
@@ -846,6 +854,21 @@ def _render_family_comparison(
             for g, d in con_by.items()
         },
         "adaptive_topology_organization": ada,
+        "adaptive_site_local_node_colour_encoding": _dget(
+            ada, "site_local_node_colour_encoding", default={}
+        ),
+        "adaptive_all_reachable_goal_damage_recovery": _dget(
+            ada, "all_reachable_goal_damage_recovery", default={}
+        ),
+        "adaptive_potential_interaction_structure": _dget(
+            ada, "potential_interaction_structure"
+        ),
+        "adaptive_emergent_active_links": _dget(
+            ada, "emergent_active_links", default={}
+        ),
+        "recovery_boundary_comparison": _dget(
+            cross, "recovery_boundary_comparison", default={}
+        ),
         "condensation_rule_summary": _dget(con, "rule_summary"),
         "condensation_organize_allowed_old_states": _dget(con, "organize_allowed_old_states"),
         "cross_family": cross,
@@ -862,7 +885,12 @@ def _render_family_comparison(
         "not an independent organizational mechanism. Each panel compares the same "
         "path/cycle/star/grid2x3 fabrics for A/B and the n=4 adaptive topology world "
         "for C; all structures/edges start from local initial conditions with no "
-        "supplied scaffold/catalyst/role/active edge.",
+        "supplied scaffold/catalyst/role/active edge. Family C declares an all-pairs "
+        "complete potential interaction index (edge registers/events for every node "
+        "pair i<j, supplied read-index/action structure) while active links/topology "
+        "are emergent; separate edge-register sites are NOT intrinsically necessary "
+        "(a site-local richer node-colour encoding reproduces all 22,528 state/action "
+        "pairs with 0 discrepancies and max 1 node colour changed).",
         size=10,
         fill="#334155",
         max_chars=150,
@@ -1015,7 +1043,19 @@ def _render_family_comparison(
         f"no_activation_before_edge_formation={_fmt(_dget(ada, 'causal_accessibility', 'no_activation_before_edge_formation'))}, "
         f"each_new_persistent_edge_enables_activation={_fmt(_dget(ada, 'causal_accessibility', 'each_new_persistent_edge_enables_activation'))}, "
         f"bond_disabled reachable={_fmt(_dget(ada, 'rule_variants', 'bond_disabled', 'goal_reachable'))}, "
-        f"activate_disabled reachable={_fmt(_dget(ada, 'rule_variants', 'activate_disabled', 'goal_reachable'))}.",
+        f"activate_disabled reachable={_fmt(_dget(ada, 'rule_variants', 'activate_disabled', 'goal_reachable'))}; "
+        f"potential_interaction_structure={_fmt(_dget(ada, 'potential_interaction_structure'))}; "
+        f"separate_edge_register_sites_intrinsically_necessary={_fmt(_dget(ada_enc, 'separate_edge_register_sites_intrinsically_necessary'))}, "
+        f"site_local_richer_node_colour_encoding_equivalent={_fmt(_dget(ada_enc, 'site_local_richer_node_colour_encoding_equivalent'))}, "
+        f"encoding pairs={_fmt(_dget(ada_enc, 'state_action_verification', 'total_state_action_pairs'))}, "
+        f"discrepancies={_fmt(_dget(ada_enc, 'state_action_verification', 'discrepancies'))}, "
+        f"max_changed_node_colours={_fmt(_dget(ada_enc, 'state_action_verification', 'max_changed_node_colours'))}; "
+        f"all-reachable recovery goals={_fmt(_dget(ada_rec, 'reachable_goal_states'))}, "
+        f"cases={_fmt(_dget(ada_rec, 'total_cases'))} (cost0={_fmt(_dget(ada_rec, 'cost0_cases'))}, "
+        f"cost1={_fmt(_dget(ada_rec, 'cost1_cases'))}, cost2={_fmt(_dget(ada_rec, 'cost2_cases'))}, "
+        f"cost3={_fmt(_dget(ada_rec, 'cost3_cases'))}, unrecoverable={_fmt(_dget(ada_rec, 'unrecoverable_cases'))}, "
+        f"irrecoverable_node_0={_fmt(_dget(ada_rec, 'irrecoverable_node_0_disruptions'))}, "
+        f"max={_fmt(_dget(ada_rec, 'max_repair_cost'))}, all_recover_in_1={_fmt(_dget(ada_rec, 'all_recover_in_1'))}).",
         x=34,
         size=9,
         fill="#1f2937",
@@ -1099,6 +1139,12 @@ def _render_family_comparison(
         f"Family C adaptive topology (distinct): classification={_fmt(_dget(fam_c, 'mechanism_classification'))}, "
         f"independent={_fmt(_dget(fam_c, 'independent_organizational_mechanism'))}, "
         f"isomorphic_to_site_color_baselines={_fmt(_dget(fam_c, 'isomorphic_to_site_color_baselines'))}, "
+        f"separate_edge_register_sites_intrinsically_necessary={_fmt(_dget(fam_c, 'separate_edge_register_sites_intrinsically_necessary'))}, "
+        f"site_local_richer_node_colour_encoding_equivalent={_fmt(_dget(fam_c, 'site_local_richer_node_colour_encoding_equivalent'))}, "
+        f"potential_interaction_structure={_fmt(_dget(fam_c, 'potential_interaction_structure'))}, "
+        f"encoding pairs={_fmt(_dget(fam_c, 'site_local_node_colour_encoding', 'state_action_verification', 'total_state_action_pairs'))}, "
+        f"discrepancies={_fmt(_dget(fam_c, 'site_local_node_colour_encoding', 'state_action_verification', 'discrepancies'))}, "
+        f"max_changed_node_colours={_fmt(_dget(fam_c, 'site_local_node_colour_encoding', 'state_action_verification', 'max_changed_node_colours'))}, "
         f"n4 intact={_fmt(_dget(fam_c, 'n4_intact_min_events'))}, "
         f"path witness cost={_fmt(_dget(fam_c, 'n4_path_witness_cost'))}, "
         f"prevented reachable={_fmt(_dget(fam_c, 'n4_prevented_reachable'))}, "
@@ -1119,9 +1165,20 @@ def _render_family_comparison(
         f"Recovery boundary: A path all-reachable cases={_fmt(_dget(fam_a, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'total_cases'))} "
         f">1={_fmt(_dget(fam_a, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'more_than_1_cases'))}; "
         f"B path all-reachable cases={_fmt(_dget(fam_b, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'total_cases'))} "
+        f"cost1={_fmt(_dget(fam_b, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'cost1_cases'))}, "
         f">1={_fmt(_dget(fam_b, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'more_than_1_cases'))}, "
         f"max={_fmt(_dget(fam_b, 'all_reachable_goal_damage_recovery_by_graph', 'path', 'max_repair_cost'))}; "
-        f"selected witness recovers in 1 in both families but does not generalize (example goal "
+        f"C adaptive goals={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'reachable_goal_states'))}, "
+        f"cases={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'total_cases'))} "
+        f"(cost0={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'cost0_cases'))}, "
+        f"cost1={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'cost1_cases'))}, "
+        f"cost2={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'cost2_cases'))}, "
+        f"cost3={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'cost3_cases'))}, "
+        f"irrecoverable={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'unrecoverable_cases'))}, "
+        f"irrecoverable_node_0={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'irrecoverable_node_0_disruptions'))}, "
+        f"max={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'max_repair_cost'))}, "
+        f"all_recover_in_1={_fmt(_dget(fam_c, 'all_reachable_goal_damage_recovery', 'all_recover_in_1'))}); "
+        f"selected witness recovers in 1 in both A/B but does not generalize (example goal "
         f"[3,4,3,3,4,0] disrupt_0 needs 3 events)",
         f"Equal-cost control A: retained remaining={_fmt(_dget(ec_a, 'retained_post_goal_min'))}, "
         f"removed remaining={_fmt(_dget(ec_a, 'removed_post_goal_min'))}, "
@@ -1210,6 +1267,8 @@ def _render_rule_scale_boundaries(
     gen_scale = _dget(gen, "scale", default={})
     con_scale = _dget(con, "scale", default={})
     ada_scale = _dget(ada, "scale", default={})
+    ada_enc = _dget(ada, "site_local_node_colour_encoding", default={})
+    ada_rec = _dget(ada, "all_reachable_goal_damage_recovery", default={})
     representation = _dget(gen, "representation_variant", default={})
     gen_counterexamples = _dget(gen, "counterexamples", default=[])
     con_counterexamples = _dget(con, "counterexamples", default=[])
@@ -1220,8 +1279,8 @@ def _render_rule_scale_boundaries(
     con_organize_allowed = _dget(con, "organize_allowed_old_states", default=[])
 
     title = (
-        "Rule, representation and scale boundaries across the distinct mechanisms "
-        "and condensation projection boundary"
+        "Rule, representation equivalence and scale boundaries across the distinct "
+        "mechanisms and condensation projection boundary"
     )
     desc = (
         "Rule-variant reachability and exact costs, corrected star simple-path obstruction "
@@ -1230,7 +1289,13 @@ def _render_rule_scale_boundaries(
         "cost-model delayed-projection classification and projection evidence, adaptive "
         "topology bond/activate necessity variants, connectivity counterexample and "
         "2(n-1) path-chain scale for n=4..7, representation relabeling invariance, "
-        "scale lower-bound schedules and counterexample boundaries with explicit scope limits."
+        "family C site-local richer node-colour encoding equivalence (22,528 "
+        "state/action pairs, 0 discrepancies, max 1 node colour changed; separate "
+        "edge-register sites not intrinsically necessary), all-pairs complete supplied "
+        "potential interaction index vs emergent active links, adaptive all-reachable "
+        "recovery boundary (38 goals, 296 cases, 38 irrecoverable node-0 disruptions, "
+        "60 cost-3 cases), scale lower-bound schedules and counterexample boundaries "
+        "with explicit scope limits."
     )
     embedded = {
         "figure": "rule_scale_boundaries",
@@ -1245,6 +1310,14 @@ def _render_rule_scale_boundaries(
         "condensation_rule_variants": con_variants,
         "adaptive_rule_variants": ada_variants,
         "adaptive_causal_accessibility": _dget(ada, "causal_accessibility", default={}),
+        "adaptive_site_local_node_colour_encoding": ada_enc,
+        "adaptive_all_reachable_goal_damage_recovery": ada_rec,
+        "adaptive_potential_interaction_structure": _dget(
+            ada, "potential_interaction_structure"
+        ),
+        "adaptive_emergent_active_links": _dget(
+            ada, "emergent_active_links", default={}
+        ),
         "condensation_rule_summary": con_rule_summary,
         "condensation_organize_allowed_old_states": con_organize_allowed,
         "condensation_cost_model_boundary": _dget(
@@ -1422,7 +1495,7 @@ def _render_rule_scale_boundaries(
     y += 4
 
     # Representation and scale panels.
-    parts.append(_text(24, y, "Representation relabeling and scale schedule checks", size=13, weight="bold"))
+    parts.append(_text(24, y, "Representation relabeling, site-local encoding and scale schedule checks", size=13, weight="bold"))
     y += 18
     y = _add_wrapped(
         parts,
@@ -1436,6 +1509,27 @@ def _render_rule_scale_boundaries(
         fill="#1f2937",
         max_chars=145,
         leading=14,
+    )
+    y = _add_wrapped(
+        parts,
+        y,
+        f"Adaptive site-local richer node-colour encoding: sites=4, alphabets=2/4/8/16, "
+        f"actions={_fmt(_dget(ada_enc, 'actions', 'count'))}, "
+        f"pairs={_fmt(_dget(ada_enc, 'state_action_verification', 'total_state_action_pairs'))}, "
+        f"enabled={_fmt(_dget(ada_enc, 'state_action_verification', 'enabled_pairs'))}, "
+        f"disabled={_fmt(_dget(ada_enc, 'state_action_verification', 'disabled_pairs'))}, "
+        f"discrepancies={_fmt(_dget(ada_enc, 'state_action_verification', 'discrepancies'))}, "
+        f"max_changed_node_colours={_fmt(_dget(ada_enc, 'state_action_verification', 'max_changed_node_colours'))}, "
+        f"goal_discrepancies={_fmt(_dget(ada_enc, 'state_action_verification', 'goal_predicate_discrepancies'))}; "
+        f"separate_edge_register_sites_intrinsically_necessary={_fmt(_dget(ada_enc, 'separate_edge_register_sites_intrinsically_necessary'))}, "
+        f"site_local_richer_node_colour_encoding_equivalent={_fmt(_dget(ada_enc, 'site_local_richer_node_colour_encoding_equivalent'))}; "
+        f"potential_interaction_structure={_fmt(_dget(ada, 'potential_interaction_structure'))} "
+        "(all-pairs complete supplied potential interaction index vs emergent active links).",
+        x=34,
+        size=9,
+        fill="#1f2937",
+        max_chars=155,
+        leading=13,
     )
     gen_exact_l4 = _dget(gen_scale, "exact_n6_L4_check", default={})
     gen_exact_l6 = _dget(gen_scale, "exact_n6_L6_check", default={})
@@ -1522,6 +1616,24 @@ def _render_rule_scale_boundaries(
         x=34,
         size=9,
         fill="#475569",
+        max_chars=155,
+        leading=13,
+    )
+    y = _add_wrapped(
+        parts,
+        y,
+        f"Adaptive all-reachable recovery boundary: reachable_goal_states={_fmt(_dget(ada_rec, 'reachable_goal_states'))}, "
+        f"total_cases={_fmt(_dget(ada_rec, 'total_cases'))}, "
+        f"cost0={_fmt(_dget(ada_rec, 'cost0_cases'))}, cost1={_fmt(_dget(ada_rec, 'cost1_cases'))}, "
+        f"cost2={_fmt(_dget(ada_rec, 'cost2_cases'))}, cost3={_fmt(_dget(ada_rec, 'cost3_cases'))}, "
+        f"unrecoverable={_fmt(_dget(ada_rec, 'unrecoverable_cases'))} "
+        f"(irrecoverable_node_0_disruptions={_fmt(_dget(ada_rec, 'irrecoverable_node_0_disruptions'))}), "
+        f"max_repair_cost={_fmt(_dget(ada_rec, 'max_repair_cost'))}, "
+        f"all_recover_in_1={_fmt(_dget(ada_rec, 'all_recover_in_1'))}; "
+        f"node0_irrecoverability_exhaustive_check_passed={_fmt(_dget(ada_rec, 'node0_irrecoverability_exhaustive_check_passed'))}.",
+        x=34,
+        size=9,
+        fill="#1f2937",
         max_chars=155,
         leading=13,
     )
@@ -1788,6 +1900,21 @@ def _summary_key_values(sections: Mapping[str, Any]) -> Dict[str, Any]:
             "exact_n4_bfs_matches": _dget(
                 sections["adaptive_topology_organization"], "scale", "exact_n4_bfs_check", "matches"
             ),
+            "potential_interaction_structure": _dget(
+                sections["adaptive_topology_organization"], "potential_interaction_structure"
+            ),
+            "potential_interaction_structure_lesson": _dget(
+                sections["adaptive_topology_organization"], "potential_interaction_structure_lesson"
+            ),
+            "emergent_active_links": _dget(
+                sections["adaptive_topology_organization"], "emergent_active_links", default={}
+            ),
+            "site_local_node_colour_encoding": _dget(
+                sections["adaptive_topology_organization"], "site_local_node_colour_encoding", default={}
+            ),
+            "all_reachable_goal_damage_recovery": _dget(
+                sections["adaptive_topology_organization"], "all_reachable_goal_damage_recovery", default={}
+            ),
             "goal": _dget(sections["adaptive_topology_organization"], "goal"),
         },
         "cross_family": {
@@ -1802,6 +1929,25 @@ def _summary_key_values(sections: Mapping[str, Any]) -> Dict[str, Any]:
             ),
             "family_C_isomorphic_to_site_color_baselines": _dget(
                 fam_c, "isomorphic_to_site_color_baselines"
+            ),
+            "family_C_isomorphic_to_site_color_baselines_note": _dget(
+                fam_c, "isomorphic_to_site_color_baselines_note"
+            ),
+            "family_C_separate_edge_register_sites_intrinsically_necessary": _dget(
+                fam_c, "separate_edge_register_sites_intrinsically_necessary"
+            ),
+            "family_C_site_local_richer_node_colour_encoding_equivalent": _dget(
+                fam_c, "site_local_richer_node_colour_encoding_equivalent"
+            ),
+            "family_C_potential_interaction_structure": _dget(
+                fam_c, "potential_interaction_structure"
+            ),
+            "family_C_emergent_active_links": _dget(fam_c, "emergent_active_links", default={}),
+            "family_C_all_reachable_goal_damage_recovery": _dget(
+                fam_c, "all_reachable_goal_damage_recovery", default={}
+            ),
+            "recovery_boundary_comparison": _dget(
+                cross, "recovery_boundary_comparison", default={}
             ),
             "family_C_n4_intact_min_events": _dget(fam_c, "n4_intact_min_events"),
             "family_C_n4_removed_total_min": _dget(fam_c, "n4_removed_total_min"),

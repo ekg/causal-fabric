@@ -1,240 +1,211 @@
-# Stage 1 Discoveries — Autonomous Organization Dialectic (second auditor rework)
+# Stage 1 Discoveries — Autonomous Organization Dialectic (third auditor rework)
 
 Run `d-20261231T092855-86b69918`, stage 1. Concrete corrected facts,
-measurements, files and open questions for the second-auditor rework.
-Governing vision: `DIRECTION.md`. The mandatory discovery note is
+measurements, files and open questions for the third-auditor rework. Governing
+vision: `DIRECTION.md`. The mandatory discovery note is
 `.pi/dialectic/runs/d-20261231T092855-86b69918/discoveries/stage-1.md`.
 
 ## Findings
 
-- **Second-auditor blockers addressed.** Commit `77d76113` was disapproved at
-  `2026-12-31T11:27:30.917Z` (audit `5f14297d-f5b4-4f57-a2fe-cde658fa612c`).
-  - `orientation.md` is a compliant pre-work second-rework orientation citing
-    `DIRECTION.md`, with the five AGENTS/DIRECTION points and an explicit
-    statement that it precedes substantive second-rework code/data/documentation
-    edits; it no longer says orientation preceded only documentation work.
-  - Two genuinely distinct mechanisms are now evidenced: Family A
-    role-catalyzed generational scaffold/role organization and Family C
-    adaptive topology-register network (`adaptive_topology_organization.py`:
-    node-activity sites plus edge-register sites, `2^10=1024` states at n=4,
-    autonomous `bond`/`activate`/`disrupt` one-site writes; edges alter causal
-    accessibility and are not site-colour relabelings).
-  - Family B resource condensation is explicitly reclassified as
-    `cost_model_boundary_delayed_projection`, NOT an independent mechanism.
-    Projecting `DOUBLE(2)->vacant(0)` and `CAT(3)->scaffold(2)`,
-    `ROLE(4)->role(3)` (`VAC0->0`, `RAW1->1`) makes projected condensation
-    reachable states equal on all four graphs (path 983, cycle 1217, star 1296,
-    grid2x3 1296) and, after hiding projected-unchanged transitions, makes the
-    projected transition relation equal the generational-no-catalyze relation
-    exactly (path 6661, cycle 8866, star 8788, grid2x3 9828 edges). Full
-    generational adds extra catalyze transitions 623/756/709/733
-    (path/cycle/star/grid2x3) that condensation cannot reproduce. On each graph
-    all 28 organization count profiles (27 non-empty; empty (0,0) costs 0 vs 0)
-    cost exactly +1 condensation event; condensation goal minimum 6 vs
-    generational count-only goal minimum 5.
-  - Recovery is no longer overstated: old selected-witness fields are renamed
-    `witness_final_state_recovery`, `witness_all_single_site_recoverable`,
-    `witness_max_repair_cost` and are explicitly witness-relative;
-    `all_reachable_goal_damage_recovery` is separate exhaustive multi-source
-    reverse BFS. Generational all-reachable goal-damage cases all recover
-    within one event (max repair cost 1; 0 >1, 0 unrecoverable; path 137 total
-    [117 cost1, 20 cost0, 25 reachable goal states], cycle 240 [204/36, 44],
-    grid2x3 294 [250/44, 54], star 0 cases/vacuous). Condensation path6 has 560
-    all-reachable cases across 105 reachable goal states: 387 cost 1, 53 >1
-    (max 3), 120 cost 0, 0 unrecoverable; example reachable goal state
-    `[3,4,3,3,4,0]`, disrupting site 0 needs 3 events
-    `disrupt_1,grow_catalyst_1,organize_0` (cycle 610/34 >1, star 610/114,
-    grid2x3 660/20; all max 3, `all_recover_in_1=false`). No universal
-    one-step recovery claim is made.
-  - Lean now has five theorems: `first_writer_necessity`,
-    `autonomous_accumulation_lower_bound`,
-    `combined_structure_growth_lower_bound`, `condensation_priming_lower_bound`
-    and `adaptive_topology_spanning_lower_bound`. Read-only `#print axioms` at
-    rc0 gives `propext, Quot.sound` for `first_writer_necessity` and `propext,
-    Classical.choice, Quot.sound` for the other four; no forbidden tokens.
-    `condensation_priming_lower_bound`: disjoint `isStruct`/`primed`
-    predicates, no initial structure/primed, new structure rule output needs a
-    structure read neighbor or primed old write-site value, `k>=1` final
-    structure sites => `k+1 <= word.length` (matches `CAT|ROLE` structure and
-    `DOUBLE` primed; abstract `k+r+1`). `adaptive_topology_spanning_lower_bound`:
-    disjoint node/edge predicates/sites, initial node-active <=1 and no
-    edge-active, final all `Nnodes` active and >=`Nnodes.card-1` edge-active
-    sites => `2*(Nnodes.card-1) <= word.length` (matches adaptive `2(n-1)`).
-  - **Numerical inconsistency fixed:** the generational equal-cost comparison
-    saves **one** event (5 vs 4 post-prefix remaining; 7 vs 6 total), not two.
-    Condensation saves two events (post 6 vs 4; total 9 vs 7); adaptive saves
-    one event (post 6 vs 5; total 8 vs 7). There
-    is no claim that both families save two events. (Path6 `no_catalyze` 7 vs
-    intact 5 is a separate two-event cost of disabling catalysis, not the
-    equal-cost generational comparison.)
-- **Family A generational** (`generational_organization.py`, sha256
-  `fa31067b9ba47544410e9402407e41d9b1385cca8b24949826f6350e50c3b700`; exact
-  finite BFS n=6 from raw monomers only): path6/cycle6/grid2x3 reach
-  `scaffold>=3, role>=2` and length-4 alternating chain in 5 events. Path/cycle
-  witness `nucleate_1,grow_0,role_2,catalyze_3,role_4` final `[2,2,3,2,3,0]`,
-  chain `[1,2,3,4]`, organized counts `0,1,2,3,4,5` strictly cumulative;
-  grid2x3 witness `nucleate_1,grow_0,grow_3,role_2,role_4` final
-  `[2,2,3,2,3,0]`, chain `[2,1,4,3]`. Star6 alternating-chain goal unreachable
-  (1296 states) because star6 has no 4-vertex simple path (max simple path 3
-  vertices), **not** because a role cannot neighbor a scaffold: legal witness
-  `nucleate_0,grow_1,disrupt_0,role_0,catalyze_3` ends `[3,2,1,2,0,0]`, role0
-  adjacent newly catalyzed scaffold3, chain3 `[1,0,3]`, chain4 `None`; star
-  count-only goal reaches 5 (`nucleate_0,grow_1,grow_2,role_3,role_4`).
-  Prevented single raw unreachable; removed prefix
-  `nucleate_seed,disrupt_seed` (cost 2) returns initial, total min 7 on
-  path/cycle/grid2x3 (matched budget 5 fails), star total null; first scaffold
-  1; first role 2 intact/4 removed/unreachable prevented; selected-witness
-  final-state recovery all 5 active sites in 1 event on path/cycle/grid2x3.
-- **Family A equal-cost control (idle vacant site 5):** retained
-  `nucleate_1,disrupt_5` vs removed `nucleate_1,disrupt_1` (both cost 2) gives
-  retained post 4/total 6 vs removed post 5/total 7; matched budget 6 retained
-  succeeds, removed fails; no-op initial `disrupt_5,disrupt_5` total 7 equals
-  removed. Star values null because alternating goal unreachable. Generational
-  comparison therefore saves one event (5 vs 4 post), not two.
-- **Family A variants and corrected scale:** path6 no_catalyze 7 (count-only 5;
-  uses `disrupt_2`), no_grow 5, role_scaffold_only 5; symbolic relabeling
-  preserves min 5 and witness. Scale law minimum events `max(L,5)`, capacity
-  `n>=max(L,5)` on path/cycle for even `L>=4`; 24/24 explicit schedules optimal
-  over path/cycle n in {5,6,8,10,12}, L in {4,6,8}; exact n6 path BFS L4=5/L6=6;
-  refutation counterexamples L6 n8 (6 events, old predicted 7), L8 n9 (8 events,
-  old predicted 9 and n>=10 false), L4 n5 (5 events, old n>=6 false).
-  Grid2x3 with catalysis disabled reaches alternating goal in 5
-  (`nucleate_1,grow_0,grow_3,role_2,role_4`, final chain `[2,1,4,3]`, 0
-  catalyze events), so final adjacency does not establish causal generation by
-  catalysis.
-- **Family B resource condensation data (cost-model boundary):** all four
-  topologies intact 6 events (path/cycle/grid witness
-  `gather_1,condense_1,grow_catalyst_0,grow_catalyst_2,organize_3,organize_4`;
-  star seed 0); path final `[3,3,3,4,4,0]`, catalyst counts
-  `0,0,1,2,3,3,3`, role counts `0,0,0,0,0,1,2`; prevented unreachable; removed
-  `gather_seed,condense_seed,disrupt_seed` cost 3 returns initial, total 9
-  (matched budget 7 fails); first catalyst 2; first role 3 intact/6 removed;
-  equal-cost idle-site-5 controls all four graphs: retained post 4/total 7 vs
-  removed post 6/total 9; matched 7 true/false; no-op 9 (condensation saves two
-  events); threshold1 prevented 6; threshold3/no-grow/no-organize unreachable;
-  organize old states `[0,1,2]` raw permitted (witness
-  `gather_1,condense_1,organize_0` -> `[4,3,1,0,0,0]`, 141/189 schedules use
-  raw-site organize); 189/189 schedules optimal `k+r+1`; exact n6 BFS matches
-  2,3,4,5,6.
-- **Family C adaptive topology-register** (`adaptive_topology_organization.py`,
-  sha256 `63c19997c6939cdb06fb792dcfb0919b92e0dab93c35a43c63b6b952391327f5`):
-  n=4 nodes 0..3 plus edge registers 4..9 (`{01:4,02:5,03:6,12:7,13:8,23:9}`),
-  10 binary sites => `2^10=1024` states (all reachable). Intact min 6 witness
-  `bond_01,activate_01,bond_12,activate_12,bond_23,activate_23`; growth active
-  counts `1,2,3,4,5,6,7` strictly cumulative; prevented all-inactive
-  unreachable (states 1); removed `bond_01,disrupt_edge_01` cost 2 returns
-  initial, remaining 6/total 8; equal-cost idle edge23 retained
-  `bond_01,disrupt_edge_23` leaves e01/node0 with post 5/total 7 vs removed
-  post 6/total 8, matched budget 7 true/false, no-op
-  `disrupt_edge_23,disrupt_edge_23` total 8 equals removed. Causal
-  accessibility: initial enabled activate `[]`, enabled bonds `bond_01,
-  bond_02,bond_03`; no-bond reachable states 2, max active nodes 1, no enabled
-  activate in them; zero-edge reachable states 16 have no enabled activate;
-  each persistent bond enables activation of a new node (01->1,12->2,23->3;
-  before false, after true, writes new active node, persists). `bond_disabled`
-  unreachable (states 2); `activate_disabled` unreachable (states 16);
-  initial-only-node3 boundary unreachable (states 2). Connectivity
-  counterexample word
-  `bond_01,activate_01,bond_12,bond_02,activate_02,bond_03,activate_03,
-  disrupt_edge_03` yields final `[1,1,1,1,1,1,0,1,0,0]`: all 4 nodes active,
-  3 active edges `["01","02","12"]` (>=n-1) but triangle on {0,1,2} isolates
-  node3 => connected=false, goal=false. Scale n=4..7 schedules 6/8/10/12 all
-  4/4 optimal; exact BFS n4 min 6 (155 states explored of 1024) and n5 min 8
-  (2048 explored); lower bound `2(n-1)` from n-1 node writes + n-1 edge writes.
-- **Cross-family direct synthesis:** `cross_family.build_study()` runs directly
-  and equals `raw["cross_family"]`; `run_all.build_raw()` equals stored raw;
-  `run_all.build_summary(...)` equals stored results summary;
-  `first_role_removed_total` 4/6; 10 shared principles, 6 tension keys, 6 cross
-  counterexamples; `cross_family_module_note` absent. Mechanism
-  classifications: Family A independent role-catalyzed generational; Family B
-  cost-model delayed projection (not independent); Family C distinct adaptive
-  topology-register (independent, not isomorphic to site-color baselines).
-- **Data/verification observed during this rework:** raw sha256
-  `7302ed6d4ab9917b3e4487f82c234c8229a854c849abeb0cfef31659e83f818f`,
+- **Third-auditor blockers addressed.** Commit `0305b9a0` was disapproved at
+  `2026-12-31T12:47:25.735Z` (audit `eb287de8-666e-4886-8feb-4d41c247c53f`).
+  - **Condensation proof no longer vacuous.** `AutonomousDialecticStage1.lean`
+    now defines concrete `CondRuleTag` (`gather (threshold)`,
+    `condense (threshold)`, `growCatalyst`, `organize`, `disrupt`) and exact
+    `condRule` matching `resource_condensation.py`; `CondAdmissible e :=
+    ∃ tag, e.rule = condRule tag`; `constantCatEvent_not_admissible` excludes
+    the arbitrary constant no-read `CAT` writer; `condRule_structure_write` /
+    `admissible_structure_write_primed_or_neighbor` show every admissible
+    structure write reads a structure neighbor or overwrites old `DOUBLE`.
+    `condensation_priming_lower_bound` requires initial `{VAC,RAW}`, every word
+    event `CondAdmissible`, `k>=1` final structures, and proves `k+1 <=
+    word.length`. Nonvacuity/correspondence: `cond_rule_examples` (all five
+    tags), `cond_run_witness` path6 `[RAW,VAC,RAW,VAC,VAC,VAC]` +
+    `[gather_1,condense_1,grow_catalyst_2,organize_0]` ->
+    `[ROLE,CAT,CAT,VAC,VAC,VAC]` (3 structures), `cond_admissible_witness`,
+    `cond_init_witness`, `cond_disrupt_run_witness`, tight
+    `condensation_witness_lower_bound: 3+1 <= 4`. No universal every-
+    `LocalEvent` premise remains; `theorem_map.tsv` updated exactly.
+  - **Adaptive proof now site-indexed.** `adaptive_topology_spanning_lower_bound`
+    uses `nodeActive edgeActive : Fin nsites → Q → Bool`, disjoint
+    `Nnodes`/`Nedges`, initial node-active `<=1` and no edge-active site
+    (`∀ i, edgeActive i (x i) = false`), final all `Nnodes` active and
+    `>=Nnodes.card-1` edge-active in `Nedges`, giving `2*(Nnodes.card-1) <=
+    word.length` via `site_indexed_accumulation_lower_bound` /
+    `site_indexed_combined_structure_growth_lower_bound`. Binary `Bool` witness:
+    n=4 sites 0..9, nodes 0..3/edges 4..9, `adaNodeActive`/`adaEdgeActive`,
+    `adaInit` only node0 true, 6-event `adaWord` = `bond_01,activate_01,
+    bond_12,activate_12,bond_23,activate_23`; premises `ada_run_witness`,
+    `ada_hpartition`, `ada_hinitNode`, `ada_hinitEdge`, `ada_hfinalNodes`,
+    `ada_hfinalEdges` proved by `decide`; tight `adaptive_witness_lower_bound`
+    `2*(4-1)<=6`, `ada_witness_counts` = 4 nodes/3 active edges/6 events. No
+    value-only predicate claim remains.
+  - **Representation claim corrected.** The earlier claim that node-colour
+    updates cannot reproduce activation enablement is refuted. Site-local
+    richer node-colour encoding: 4 node-colour sites, alphabets 2/4/8/16,
+    node j packs own activity (bit0) + incoming edge bits `e_ij` at target
+    endpoint j; 22 actions (6 bond, 6 activate, 6 disrupt_edge, 4 disrupt_node);
+    all `1024*22 = 22,528` state/action pairs match: enabled 12,544, disabled
+    9,984, 0 discrepancies, changed-node-colour histogram `{0:5888,1:6656}`,
+    max 1 changed, goal-predicate discrepancies 0, bijection verified, encoded
+    intact min 6 same witness. Separate edge-register sites are NOT
+    intrinsically necessary; distinction from specific family A/B baseline
+    rule families remains plausible (different rule table, causal role, goal)
+    but not intrinsic. Supplied-vs-emergent scope: `potential_interaction_structure
+    = all_pairs_complete_supplied` (one edge register and bond/activate/
+    disrupt_edge events indexed over every unordered pair i<j plus declared
+    read-index/action structure) is a declared supplied specialization; active
+    links/topology are emergent (initial active links `[]`); no claim fixed
+    graph topology/rule-index is fully absent.
+  - **Adaptive recovery boundary added.** `all_reachable_goal_damage_recovery`
+    for C: 1024 reachable states (full 1024), 38 reachable goals (goal
+    edge-count distribution `{3:16,4:15,5:6,6:1}`), 296 damage cases, histogram
+    `{cost0:84, cost1:96, cost2:18, cost3:60, unrecoverable:38}`; all 38
+    unrecoverable are `disrupt_node_0`; max recoverable 3; `all_recover_in_1 =
+    false`; forward-BFS check passed 258+38 with 0 discrepancies. Cost3 example
+    goal `[1,1,1,1,0,0,1,0,1,1]`, `disrupt_edge_03` ->
+    `[1,1,1,1,0,0,0,0,1,1]`, repair
+    `[disrupt_node_1,bond_01,activate_01]`; cost2 example `disrupt_node_1` ->
+    `[1,0,1,1,0,0,1,0,1,1]` repair `[bond_01,activate_01]`; irrecoverable
+    example `disrupt_node_0` -> `[0,1,1,1,0,0,1,0,1,1]`. Cross-family comparison:
+    A all reachable damage recovers <=1 (path 137/25 goals, cycle 240/44,
+    grid2x3 294/54, star 0/vacuous); B path6 560/105 goals with 387 cost1, 53
+    >1 max 3 (example `[3,4,3,3,4,0]` disrupt_0 -> `disrupt_1,grow_catalyst_1,
+    organize_0`), cycle 610/34 >1, star 610/114, grid2x3 660/20; C only 96/296
+    cost1, 60 cost3, 38 irrecoverable node-0 disruptions. No universal repair
+    claim; materially qualifies sustained-organization synthesis.
+- **Priori rework corrections preserved.** Family A generational path/cycle/
+  grid2x3 intact 5, star alternating unreachable (1296 states) because no
+  4-vertex simple path (max 3; legal role-scaffold adjacency witness
+  `nucleate_0,grow_1,disrupt_0,role_0,catalyze_3` -> `[3,2,1,2,0,0]`, chain3
+  `[1,0,3]`, chain4 None), count-only 5; grid2x3 no-catalyze 5 (`nucleate_1,
+  grow_0,grow_3,role_2,role_4`); path6 no_catalyze 7; symbolic relabeling
+  invariant; corrected scale `max(L,5)`/`n>=max(L,5)` 24/24 optimal, exact n6
+  BFS L4=5/L6=6, refutations L6n8/L8n9/L4n5. Family B condensation classified
+  `cost_model_boundary_delayed_projection` (`independent_organizational_mechanism
+  =false`): projection VAC0->0, RAW1->1, DOUBLE2->0, CAT3->2, ROLE4->3 gives
+  projected reachable states equal (983/1217/1296/1296 path/cycle/star/grid),
+  projected edge sets equal generational no-catalyze exactly
+  (6661/8866/8788/9828), full generational extra catalyze edges
+  623/756/709/733, 28 profiles (27 nonempty) each +1, goal 6 vs 5; exact B data
+  retained (intact 6 all four, prevented unreachable, removed total 9, organize
+  `[0,1,2]` raw permitted witness `gather_1,condense_1,organize_0` ->
+  `[4,3,1,0,0,0]`, 141/189 schedules, 189/189 optimal `k+r+1`, exact n6 BFS
+  2,3,4,5,6). Equal-cost savings: A one (4/6 vs 5/7, matched 6 true/false,
+  no-op 7), B two (4/7 vs 6/9, matched 7 true/false, no-op 9), C one
+  (5/7 vs 6/8, matched 7 true/false, no-op 8). Family C n=4 intact 6 witness
+  `bond_01,activate_01,bond_12,activate_12,bond_23,activate_23`, active counts
+  1..7 strictly cumulative, prevented unreachable, removed total 8, bond/activate
+  disabled unreachable (states 2/16), oriented boundary unreachable (states 2),
+  causal accessibility initial activates [], bonds `bond_01,bond_02,bond_03`,
+  no-bond states 2 max 1 active node, zero-edge states 16 no enabled activate,
+  each persistent bond enables new node; connectivity counterexample
+  `[1,1,1,1,1,1,0,1,0,0]` (3 edges but disconnected); scale n=4..7 6/8/10/12
+  optimal, exact BFS n4 min6/n5 min8, site-indexed lower bound 2(n-1).
+- **Lean and data/verification observed.** Lean sha256
+  `9764ee339ac4ad93766dd8d9f54633acabda786b1285117936456776ea03abe0`, compile
+  rc0 and axiom probe rc0 with standard axioms only (`first_writer_necessity`:
+  `propext, Quot.sound`; the other four: `propext, Classical.choice,
+  Quot.sound`), witness axioms standard/none, forbidden tokens empty;
+  `theorem_map.tsv` five exact rows; the five synchronized theorem names in
+  Lean/run_all/results/verifier/checker/manifest are
+  `first_writer_necessity`, `autonomous_accumulation_lower_bound`,
+  `combined_structure_growth_lower_bound`, `condensation_priming_lower_bound`,
+  `adaptive_topology_spanning_lower_bound`. Data raw sha256
+  `ebf33f303df927116a39fe266e05e3c804d5206df4136a33c51ec6d0cf189188`,
   results sha256
-  `01478a800306628225164e808dd8bdc42afd613ff616ae4b980782e8d0c39bc7`;
-  `verifier.py --json` PASS (19 checks, 0 errors, 768 tamper probes, 13
-  categories, 0 failures); `pytest` 8 passed; `visualize.py --check --json`
-  ok=true/3 SVGs; Lean direct compile/axioms rc0. `manifest.json` is
-  regenerated over all required Stage-1 artifacts (nine notes, root governance
-  docs and agenda, code/Lean including `adaptive_topology_organization.py`,
-  data, visualizations, and mandatory discovery note) with `claim_count=11`,
-  current `claim_sha256`, exact five theorem names and verifier floor 768
-  probes/13 categories; final `check_stage1.py --json` passes from repository
-  root and `/tmp` with `overall=PASS` and `errors=[]`. No stale pre-rework
-  manifest remains.
-- **Prior art (no novelty claim):** Hordijk, Hein & Steel (2010, *Entropy*
-  12(7):1733-1742, DOI `10.3390/e12071733`) Section 2 RA/F-generated/RAF
-  definitions (necessary but not sufficient for life); Gravner & Griffeath
-  (1998, *Adv. Appl. Math.* 21(2):241-304, DOI `10.1006/aama.1998.0599`)
-  Section 2 eq. (2.1) Threshold Growth, Theorem 1 Shape Theorem (PDF p. 6).
-  Both primary sources fetched and read; neighboring context only.
+  `32d37fb427bf391ed624921951915a45175d7eb2ec8aa7f314cf0c0013152b6a`;
+  `results.data_files.raw.json` matches raw; summary records all five Lean names;
+  cross-family counts 11 shared principles, 6 tension keys, 9 counterexamples;
+  visualization metadata raw hash matches current raw and
+  `visualize.py --check` ok=true/3 SVGs/errors=[]. After concurrent verifier
+  worker finalized gate files: verifier PASS rc0, 23 checks, 0 errors, 940
+  tamper probes/14 categories (`auditor_rework3` included), `tamper_failures=[]`;
+  pytest 9 passed; direct recomputation of the encoding and adaptive recovery
+  matched raw exactly. The final-gates worker regenerated `manifest.json`
+  (claim_count=11, claim_sha256 `1a71a9e3...`, five theorem names, tamper floor
+  940/14), and final `check_stage1.py --json` from repository root and `/tmp`
+  reports overall PASS with `errors=[]` (verifier PASS 23 checks/0 errors/940
+  probes/14 categories/0 failures, pytest 9 passed, visualize ok=true/3 SVGs,
+  Lean compile rc0 with all five theorem axioms standard only).
+- **Prior art (context only; no novelty claim).** Hordijk/Hein/Steel (2010,
+  *Entropy* 12(7):1733-1742, DOI `10.3390/e12071733`) Section 2 RA/F/RAF
+  definitions (necessary not sufficient for life); Gravner/Griffeath (1998,
+  *Adv. Appl. Math.* 21(2):241-304, DOI `10.1006/aama.1998.0599`) Section 2 eq.
+  (2.1) Threshold Growth, Theorem 1 Shape Theorem (PDF p. 6). Primary sources
+  fetched/read directly in this rework; alternative terminology search found no
+  direct prior art matching this finite construction.
 
 ## Surprises
 
-- **The second mechanism is genuinely different, but the second rule family
-  was not.** The adaptive topology-register world forms edge registers that
-  causally enable node activation (initial activate events none; no-bond
-  reachable states only 2 with max 1 active node; each persistent bond enables
-  a new node), whereas condensation's exhaustive projection onto the
-  non-catalyze generational core reproduces the entire reachable transition
-  relation after hiding unchanged transitions and adds exactly one priming
-  event per non-empty organization profile. Condensation is best understood as
-  a cost-model boundary/delayed projection, not independent mechanism
-  evidence.
-- **A count-plus-connectivity goal exposes a clean edge-count counterexample.**
-  A reachable n=4 word activates all four nodes and leaves three active edges
-  (meeting `>=n-1`) while the active graph is a triangle on {0,1,2} with node3
-  isolated; connectivity spanning is load-bearing, not implied by counts.
-- **Selected-witness recovery is not the same as all-reachable recovery.** The
-  selected condensation optimal-witness final state recovers every active site
-  in 1 event, yet exhaustive all-reachable goal-state damage on path6 has 53 of
-  560 cases requiring more than one event (max 3); example goal
-  `[3,4,3,3,4,0]` disrupted at site0 needs
-  `disrupt_1,grow_catalyst_1,organize_0`. Generational all-reachable cases do
-  all recover within one event (path 137, cycle 240, grid2x3 294; star vacuous
-  0), but the general witness-relative disclaimer is essential.
-- **The equal-cost effect is one event generational, two condensation, one
-  adaptive.** The former text's generic "two events of remaining-goal
-  reduction" was wrong for generational (removed post 5 vs retained 4 = one
-  event; total 7 vs 6). Condensation is 6 vs 4 post (two events; 9 vs 7 total);
-  adaptive is 6 vs 5 post (one event; 8 vs 7 total). The no-op initial controls
-  equal the removed totals (7, 9, 8).
-- **The condensation raw-organize transition is pervasive (141/189 schedules)**
-  and the earlier docstring excluding raw sites conflicted with code; the
-  corrected rule explicitly permits old states 0/1/2, and the witness
-  `gather_1,condense_1,organize_0` relies on it.
+- **The impossibility representation claim was simply false.** A site-local
+  richer node-colour encoding packing own activity plus incoming edge bits at
+  target endpoints reproduces all 22,528 state/action pairs with zero
+  discrepancies and at most one node colour changed; separate edge-register
+  sites are not intrinsically necessary. The adaptive mechanism's remaining
+  distinctness is in its rule structure/causal role/goal, not register
+  existence. The all-pairs complete potential interaction index is supplied;
+  only active links/topology are emergent.
+- **The adaptive recovery boundary is much harsher than the selected witness
+  suggested.** Selected-witness recovery is one-step, yet all-reachable
+  recovery on 38 adaptive goals/296 cases has only 96 cost1, 60 cost3, and 38
+  irrecoverable `disrupt_node_0` cases (max recoverable 3). Persistence under
+  arbitrary single-site damage is rule-dependent and cannot be assumed.
+- **Both new Lean theorems needed non-vacuous semantics before they could say
+  anything about their models.** The universal every-`LocalEvent` condensation
+  premise admitted a constant no-read structure writer and became inconsistent;
+  the value-only adaptive predicates could not distinguish binary node vs edge
+  activity in a state containing both 0 and 1. Concrete admissible rules and
+  site-indexed predicates plus positive witnesses (`cond_run_witness`,
+  `ada_witness_counts`) repair both.
+- **A second rule family (condensation) is a delayed projection, not a second
+  mechanism.** Projection onto the non-catalyze generational core reproduces the
+  full transition relation after hiding unchanged transitions and adds exactly
+  one priming event per non-empty organization profile. The adaptive
+  topology-register world is the genuinely distinct second mechanism candidate,
+  with explicit supplied-potential/emergent-link and representation scope.
+- **Equal-cost effects differ across families (A one, B two, C one).** The old
+  generic two-event statement was wrong for generational (post 5 vs 4; total 7
+  vs 6), while condensation is two (6 vs 4; 9 vs 7) and adaptive is one (6 vs 5;
+  8 vs 7); no-op totals 7/9/8 equal removed totals.
+- **Star obstruction and grid no-catalyze boundary survive.** Star6 has role0
+  adjacent to newly catalyzed scaffold3 (`[3,2,1,2,0,0]`, chain3 `[1,0,3]`) yet
+  no length-4 alternating chain because it has no 4-vertex simple path; grid2x3
+  reaches the alternating goal in 5 without catalysis, so final adjacency is not
+  causal generation by catalysis; path6 no-catalysis costs 7 vs 5 separately.
+- **Condensation raw-organize is pervasive (141/189 schedules)** and old
+  docstrings conflicted with code; corrected rule `organize 0/1/2 -> 4` with raw
+  1 permitted and witness `gather_1,condense_1,organize_0` -> `[4,3,1,0,0,0]`.
 - **Old `L+1` scale law failed at L>=6** because the alternating chain itself
-  supplies enough scaffolds/roles (L events on n=L suffice); L=4 needs a third
-  scaffold site, giving `max(L,5)`.
-- **Star6 can have role0 adjacent to newly catalyzed scaffold3 yet have no
-  length-4 alternating chain** because star6 has no 4-vertex simple path (max
-  3 vertices); counts/adjacency alone do not diagnose the obstruction. Grid2x3
-  reaches the alternating goal in 5 without catalysis, so final adjacency is
-  not causal generation; path6 no-catalysis costs 7 vs 5 but is a separate
-  cost-saving statement.
+  supplies enough scaffolds/roles; L=4 needs a third scaffold site, giving
+  `max(L,5)`.
 
 ## Open questions
 
-- Which structural necessities survive arbitrary local rule classes beyond
-  the five Lean bounds (one-site-write first-writer/accumulation, two-predicate
-  union, condensation priming, adaptive spanning)? Family-specific transition
-  rules beyond the abstract conditions are carried by exact BFS/counterexamples,
-  not Lean.
+- Which structural necessities survive arbitrary local rule classes beyond the
+  five Lean theorems (one-site-write first-writer/accumulation, two-value-
+  predicate union, concrete admissible-rule condensation priming, site-indexed
+  adaptive spanning)? General arbitrary-rule characterization remains open.
 - How do stochastic, continuous, infinite-state and asymptotic versions behave
   without importing a global clock, metric or compactness? Stage 1 is finite
   deterministic exact BFS plus n<=12 schedules only.
+- Is there a general representation-invariance theorem for edge-register/node-
+  colour encodings? This encoding refutes intrinsic separate-register necessity
+  for the declared adaptive world, but the general characterization is open.
+- Are there universal repair rates? Explicitly no for studied B/C all-reachable
+  cases and A star is vacuous; general repair-law characterization remains open.
 - Is alternation/generation (not merely counts or final adjacency) required for
   cumulative organization generally, and how should organization profiles be
   compared across rule families without a single scalar or count target?
-- What adaptive-topology and observer-relative discovery experiments would test
-  these principles independently of the declared witnesses, and do other
-  topology-register mechanisms (edge/node separation, orientation, dynamic
-  weights) produce different cost or recovery boundaries?
+- What other topology-register mechanisms and observer-relative discovery
+  experiments test these principles independently of the declared witnesses?
 - What additional axioms would any relativity/quantum/gravity lift require, and
-  can any be derived rather than assumed? All such lifts remain unclaimed.
-- Final-gates status (closed): `manifest.json` regeneration and final
-  `check_stage1.py` root/`/tmp` runs are complete (`overall=PASS`,
-  `errors=[]`); results summary/metadata record all five Lean theorem names
-  and verifier reports no Lean metadata discrepancies. No manifest/checker
-  open item remains.
+  can any be derived rather than assumed? All general/stochastic/infinite/
+  physical lifts remain unclaimed.
+- Final-gates status (complete): concurrent verifier worker finalized verifier
+  (`8cc630ad...`, 23 checks/940 probes/14 categories), tests (`7dc248ec...`),
+  checker (`438519d2...`); the final-gates worker regenerated `manifest.json`
+  over all required final artifacts with exact hashes, claim_count=11, current
+  claim_sha256, five theorem names and tamper floor 940/14; final
+  `check_stage1.py --json` from repository root and `/tmp` overall PASS with
+  `errors=[]`.

@@ -8,9 +8,11 @@ recovery boundaries, condensation delayed-projection evidence, rule variants,
 representation relabelling, scale schedules, star role-scaffold adjacency path
 obstruction, grid2x3 no-catalyze control, condensation organize-on-raw
 legality, and cross-family invariants) before comparing them against
-``data/raw.json`` and ``data/results.json``.  It also applies >=300 tamper
-probes across >=9 categories (including auditor_rework and auditor_rework2)
-and rejects every one.
+``data/raw.json`` and ``data/results.json``.  It also independently recomputes
+the site-local richer node-colour encoding (all 22,528 state/action pairs) and
+the adaptive all-reachable goal-damage recovery boundary (296 cases, 38
+goals).  It applies 940 tamper probes across 14 categories (including
+auditor_rework, auditor_rework2 and auditor_rework3) and rejects every one.
 """
 from __future__ import annotations
 
@@ -40,14 +42,112 @@ LEAN_THEOREMS = [
     "adaptive_topology_spanning_lower_bound",
 ]
 LEAN_STATEMENT_TOKENS = {
-    "first_writer_necessity": "∃ e ∈ word, e.write = i",
-    "autonomous_accumulation_lower_bound": "(activeSites active y \\ activeSites active x).card ≤ word.length",
-    "combined_structure_growth_lower_bound": "((structureSites p q y) \\ (structureSites p q x)).card ≤ word.length",
-    "condensation_priming_lower_bound": "k + 1 ≤ word.length",
-    "adaptive_topology_spanning_lower_bound": "2 * (Nnodes.card - 1) ≤ word.length",
+    "first_writer_necessity": (
+        "∃ e ∈ word, e.write = i",
+    ),
+    "autonomous_accumulation_lower_bound": (
+        "(activeSites active y \\ activeSites active x).card ≤ word.length",
+    ),
+    "combined_structure_growth_lower_bound": (
+        "((structureSites p q y) \\ (structureSites p q x)).card ≤ word.length",
+    ),
+    "condensation_priming_lower_bound": (
+        "∀ e ∈ word, CondAdmissible e",
+        "k + 1 ≤ word.length",
+        "1 ≤ k",
+    ),
+    "adaptive_topology_spanning_lower_bound": (
+        "nodeActive edgeActive : Fin nsites → Q → Bool",
+        "activeSitesIdx nodeActive x",
+        "edgeActive i (x i)",
+        "2 * (Nnodes.card - 1) ≤ word.length",
+    ),
+}
+LEAN_WITNESS_THEOREMS = (
+    "constantCatEvent_not_admissible",
+    "cond_run_witness",
+    "cond_disrupt_run_witness",
+    "cond_admissible_witness",
+    "cond_init_witness",
+    "cond_structure_count",
+    "cond_rule_examples",
+    "condensation_witness_lower_bound",
+    "ada_run_witness",
+    "ada_hpartition",
+    "ada_hinitNode",
+    "ada_hinitEdge",
+    "ada_hfinalNodes",
+    "ada_hfinalEdges",
+    "adaptive_witness_lower_bound",
+    "ada_witness_counts",
+)
+LEAN_WITNESS_TOKENS = {
+    "constantCatEvent_not_admissible": (
+        "¬ CondAdmissible",
+        "rule := fun _ _ => some CAT",
+    ),
+    "cond_run_witness": ("runLocal condInit condWord = some condFinal",),
+    "cond_disrupt_run_witness": ("runLocal condInit [d5] = some condInit",),
+    "cond_admissible_witness": ("∀ e ∈ condWord, CondAdmissible e",),
+    "cond_init_witness": ("∀ i, condInit i = VAC ∨ condInit i = RAW",),
+    "cond_structure_count": ("(activeSites isStructureVal condFinal).card = 3",),
+    "cond_rule_examples": (
+        "condRule .disrupt [RAW, CAT] DOUBLE = some VAC",
+        "condRule (.gather 2) [RAW, RAW] VAC = some DOUBLE",
+        "condRule (.condense 2) [RAW, RAW] DOUBLE = some CAT",
+        "condRule .growCatalyst [RAW, CAT] RAW = some CAT",
+        "condRule .organize [ROLE, VAC] DOUBLE = some ROLE",
+    ),
+    "condensation_witness_lower_bound": ("3 + 1 ≤ condWord.length",),
+    "ada_run_witness": ("runLocal adaInit adaWord = some adaFinal",),
+    "ada_hpartition": ("Disjoint adaNnodes adaNedges",),
+    "ada_hinitNode": ("(activeSitesIdx adaNodeActive adaInit).card ≤ 1",),
+    "ada_hinitEdge": ("∀ i, adaEdgeActive i (adaInit i) = false",),
+    "ada_hfinalNodes": ("∀ i ∈ adaNnodes, adaNodeActive i (adaFinal i) = true",),
+    "ada_hfinalEdges": (
+        "adaNnodes.card - 1 ≤ (adaNedges.filter (fun i => adaEdgeActive i (adaFinal i) = true)).card",
+    ),
+    "adaptive_witness_lower_bound": (
+        "2 * (adaNnodes.card - 1) ≤ adaWord.length",
+    ),
+    "ada_witness_counts": (
+        "adaNnodes.card = 4",
+        "(adaNedges.filter (fun i => adaEdgeActive i (adaFinal i) = true)).card = 3",
+        "adaWord.length = 6",
+    ),
+}
+LEAN_REQUIRED_DEFINITIONS = {
+    "CondRuleTag": (
+        "inductive CondRuleTag",
+        "gather (threshold : Nat)",
+        "condense (threshold : Nat)",
+        "growCatalyst",
+        "organize",
+        "disrupt",
+    ),
+    "condRule": ("def condRule",),
+    "CondAdmissible": (
+        "def CondAdmissible",
+        "∃ tag : CondRuleTag, e.rule = condRule tag",
+    ),
+    "activeSitesIdx": ("def activeSitesIdx",),
+    "siteStructureSites": ("def siteStructureSites",),
+}
+LEAN_THEOREM_FORBIDDEN_TOKENS = {
+    "condensation_priming_lower_bound": (
+        "hstep",
+        "primed : Q → Bool",
+        "isStruct primed",
+    ),
+    "adaptive_topology_spanning_lower_bound": (
+        "hpredDisj",
+        "nodeActive edgeActive : Q → Bool",
+    ),
 }
 LEAN_FORBIDDEN_TOKENS = ("sorry", "admit", "native_decide", "unsafe", "axiom")
-EXPECTED_RAW_SHA256 = "7302ed6d4ab9917b3e4487f82c234c8229a854c849abeb0cfef31659e83f818f"
+EXPECTED_RAW_SHA256 = "ebf33f303df927116a39fe266e05e3c804d5206df4136a33c51ec6d0cf189188"
+MIN_TAMPER_PROBES = 940
+MIN_TAMPER_CATEGORIES = 14
 
 # Exact operational rule summaries asserted against raw.rule_summary.
 GEN_RULE_SUMMARY = (
@@ -180,6 +280,7 @@ CROSS_KEYS = {
     "family_C_adaptive_topology_network",
     "condensation_cost_model_boundary",
     "equal_cost_control",
+    "recovery_boundary_comparison",
     "shared_principles",
     "counterexamples",
     "tensions_resolved_scoped",
@@ -228,6 +329,16 @@ CROSS_FC_KEYS = {
     "mechanism_classification",
     "independent_organizational_mechanism",
     "isomorphic_to_site_color_baselines",
+    "isomorphic_to_site_color_baselines_note",
+    "separate_edge_register_sites_intrinsically_necessary",
+    "site_local_richer_node_colour_encoding_equivalent",
+    "potential_interaction_structure",
+    "potential_interaction_structure_lesson",
+    "emergent_active_links",
+    "representation_claim",
+    "representation_refuted_claim",
+    "site_local_node_colour_encoding",
+    "all_reachable_goal_damage_recovery",
     "distinctness_evidence",
     "n",
     "site_layout",
@@ -534,11 +645,13 @@ CON_MECHANISM_CLASSIFICATION = "cost_model_boundary_delayed_projection"
 ADA_INACTIVE, ADA_ACTIVE = 0, 1
 ADA_RULE_SUMMARY = (
     "Binary node-activity sites 0..n-1 and binary edge-register sites for "
-    "pairs i<j (initial all off; no supplied active topology). bond_{ij} "
-    "reads node i,node j,edge e_ij: if node i active, node j inactive and "
-    "e_ij off -> e_ij=on; activate_{ij} reads node i,edge e_ij: if node i "
-    "active and e_ij on -> node j active; disrupt_edge_{ij} -> 0; "
-    "disrupt_node_i -> 0. Uniform one-site local writes only."
+    "every unordered pair i<j (all-pairs complete supplied potential "
+    "interaction index; initial all edge registers off; active links/topology "
+    "emergent). bond_{ij} reads node i,node j,edge e_ij: if node i active, "
+    "node j inactive and e_ij off -> e_ij=on; activate_{ij} reads node i,edge "
+    "e_ij: if node i active and e_ij on -> node j active (enabled even if j "
+    "already active: no-op); disrupt_edge_{ij} -> 0; disrupt_node_i -> 0. "
+    "Uniform one-site local writes only."
 )
 ADA_GOAL = (
     "all n nodes active and active edge graph (undirected connectivity over "
@@ -560,6 +673,9 @@ ADA_COUNTEREXAMPLES = [
     "disruption_erases_formed_edge_and_costs_more",
     "edge_count_without_connectivity_not_goal",
     "oriented_bond_rule_highest_initial_active_unreachable",
+    "separate_edge_register_sites_not_intrinsically_necessary",
+    "adaptive_node_0_disruption_irrecoverable",
+    "adaptive_bridge_edge_disruption_requires_three_events",
 ]
 ADA_INITIAL_KEYS = {
     "state", "active_nodes", "active_edges", "active_edge_count",
@@ -612,11 +728,13 @@ ADA_ECC_NOOP_KEYS = {
 }
 ADA_CAUSAL_KEYS = {
     "each_new_persistent_edge_enables_activation", "edge_formation_steps",
+    "emergent_active_links_lesson",
     "initial_active_edges", "initial_active_nodes",
     "initial_enabled_activate_events", "initial_enabled_bond_events",
     "lesson", "max_active_nodes_without_any_bond_event",
     "no_activation_before_edge_formation",
     "no_bond_states_enabled_activate_events",
+    "potential_interaction_structure",
     "reachable_states_from_initial", "states_reachable_without_any_bond_event",
     "zero_active_edge_reachable_states",
     "zero_edge_states_enabled_activate_events",
@@ -675,7 +793,146 @@ ADA_SITE_LAYOUT_KEYS = {
 ADA_RAW_KEYS = {
     "study", "rule_summary", "goal", "n", "site_layout", "initial", "intact",
     "prevented", "removed", "equal_cost_control", "causal_accessibility",
+    "potential_interaction_structure", "potential_interaction_structure_lesson",
+    "emergent_active_links", "site_local_node_colour_encoding",
+    "all_reachable_goal_damage_recovery",
     "rule_variants", "scale", "counterexamples", "scope",
+}
+
+# Site-local richer node-colour encoding key sets (auditor rework 3).
+ENCODING_KEYS = {
+    "study", "encoding_name", "sites", "site_layout", "actions",
+    "state_action_verification", "goal_equivalence", "claim", "refuted_claim",
+    "baseline_distinction_note", "lesson",
+    "separate_edge_register_sites_intrinsically_necessary",
+    "site_local_richer_node_colour_encoding_equivalent",
+}
+ENCODING_SITE_LAYOUT_KEYS = {
+    "node_colour_sites", "site_alphabet_sizes", "bit_layout",
+    "edge_bit_storage", "encoded_state_space_size", "state_space_bits",
+}
+ENCODING_ACTIONS_KEYS = {
+    "count", "names", "counts_by_kind", "reads_and_writes",
+    "writes_per_event", "site_local", "action_names_match_original",
+}
+ENCODING_READS_WRITES_KEYS = {"bond", "activate", "disrupt_edge", "disrupt_node"}
+ENCODING_VERIFICATION_KEYS = {
+    "states_checked", "actions_checked", "total_state_action_pairs",
+    "expected_pairs_states_times_actions", "bijection_verified",
+    "enabled_pairs", "disabled_pairs", "enabled_discrepancies",
+    "disabled_discrepancies", "transition_discrepancies", "discrepancies",
+    "changed_node_colours_histogram", "max_changed_node_colours",
+    "max_changed_node_colours_le_1", "goal_predicate_discrepancies",
+    "enabled_pairs_per_action", "enabled_semantics_preserved",
+    "transition_semantics_preserved",
+}
+ENCODING_GOAL_EQUIV_KEYS = {
+    "goal_predicate_discrepancies", "original_intact_min_events",
+    "encoded_intact_min_events", "original_intact_witness",
+    "encoded_intact_witness", "encoded_intact_min_events_matches_original",
+    "encoded_intact_witness_matches_original",
+}
+
+# Adaptive recovery boundary key sets (auditor rework 3).
+ADA_RECOVERY_FULL_KEYS = {
+    "definition", "alphabet_size", "active_structure_values", "damage_rule",
+    "reachable_states_from_initial", "full_state_space_size",
+    "reachable_goal_states", "full_state_space_goal_states", "total_cases",
+    "cost0_cases", "cost1_cases", "cost2_cases", "cost3_cases",
+    "cost_histogram", "recoverable_cases", "more_than_1_cases",
+    "unrecoverable_cases", "irrecoverable_node_0_disruptions",
+    "irrecoverable_by_site", "all_unrecoverable_are_node_0_disruptions",
+    "max_repair_cost", "all_recover_in_1", "cost_counts_by_site",
+    "goal_edge_count_distribution", "combinatorial_cross_check",
+    "node0_irrecoverability_argument", "events_writing_node_0",
+    "activate_events_writing_node_0", "node0_activation_exhaustive_witnesses",
+    "node0_irrecoverability_exhaustive_check_passed",
+    "forward_bfs_independent_check", "example_gt1_witnesses",
+    "irrecoverable_examples", "example_limit", "lesson",
+}
+ADA_RECOVERY_COMPACT_KEYS = {
+    "definition", "reachable_states_from_initial", "full_state_space_size",
+    "reachable_goal_states", "full_state_space_goal_states", "total_cases",
+    "cost0_cases", "cost1_cases", "cost2_cases", "cost3_cases",
+    "cost_histogram", "recoverable_cases", "more_than_1_cases",
+    "unrecoverable_cases", "irrecoverable_node_0_disruptions",
+    "irrecoverable_by_site", "all_unrecoverable_are_node_0_disruptions",
+    "max_repair_cost", "all_recover_in_1", "cost_counts_by_site",
+    "goal_edge_count_distribution", "combinatorial_cross_check",
+    "node0_irrecoverability_exhaustive_check_passed",
+    "forward_bfs_independent_check", "example_gt1_witnesses",
+    "irrecoverable_examples", "lesson",
+}
+ADA_RECOVERY_COMBINATORIAL_KEYS = {
+    "connected_spanning_edge_subsets_of_K4_by_edge_count",
+    "expected_goal_states", "expected_total_cases",
+    "observed_goal_edge_count_distribution",
+    "matches_goal_edge_count_distribution", "matches_reachable_goal_states",
+    "matches_total_cases",
+}
+ADA_RECOVERY_FORWARD_KEYS = {
+    "recoverable_cases_checked", "unrecoverable_cases_checked",
+    "distance_discrepancies", "reachability_discrepancies",
+    "mismatch_examples", "passed",
+}
+ADA_RECOVERY_EXAMPLE_KEYS = {
+    "goal_state", "disrupted_site", "disrupted_site_label", "damage_event",
+    "damaged_state", "min_repair_events", "repair_witness",
+    "repair_witness_reaches_goal",
+}
+ADA_RECOVERY_IRREC_KEYS = {
+    "goal_state", "disrupted_site", "disrupted_site_label", "damage_event",
+    "damaged_state", "min_repair_events", "repair_witness",
+    "reverse_bfs_reachable", "forward_bfs_reachable", "reason",
+}
+EMERGENT_LINKS_KEYS = {
+    "defined_as", "initial_active_links", "emergent",
+    "no_activation_before_edge_formation",
+    "each_new_persistent_edge_enables_activation", "lesson",
+}
+
+# Cross-family recovery boundary comparison key sets.
+RECOVERY_COMPARISON_KEYS = {
+    "family_A_role_catalyzed_generations",
+    "family_B_resource_condensation",
+    "family_C_adaptive_topology_n4",
+    "shared_principle_qualification",
+}
+RECOVERY_COMPARISON_A_KEYS = {"principle", "by_graph", "all_recover_in_1"}
+RECOVERY_COMPARISON_B_KEYS = {
+    "principle", "by_graph", "path6_cost1_cases", "path6_total_cases",
+    "path6_more_than_1_cases", "path6_max_repair_cost",
+}
+RECOVERY_COMPARISON_C_KEYS = {"principle", "summary"}
+SUMMARY_RECOVERY_BOUNDARY_KEYS = {
+    "family_A_path6", "family_B_path6", "family_C_adaptive_topology_n4",
+    "family_A_all_graphs", "family_B_all_graphs",
+    "recovery_boundary_comparison",
+}
+CROSS_FC_SUMMARY_KEYS = {
+    "mechanism_classification", "independent_organizational_mechanism",
+    "isomorphic_to_site_color_baselines",
+    "isomorphic_to_site_color_baselines_note",
+    "separate_edge_register_sites_intrinsically_necessary",
+    "site_local_richer_node_colour_encoding_equivalent",
+    "potential_interaction_structure", "potential_interaction_structure_lesson",
+    "emergent_active_links", "representation_claim",
+    "representation_refuted_claim", "site_local_node_colour_encoding",
+    "all_reachable_goal_damage_recovery",
+    "n4_intact_min_events", "n4_removed_total_min", "n4_prevented_reachable",
+    "n4_path_witness", "n4_path_witness_cost",
+    "n4_equal_cost_retained_post_goal_min",
+    "n4_equal_cost_removed_post_goal_min",
+    "n4_equal_cost_retained_total_min",
+    "n4_equal_cost_removed_total_min", "n4_equal_cost_matched_budget",
+    "n4_matched_budget_retained_success", "n4_matched_budget_removed_success",
+    "n4_noop_total_min", "n4_noop_equals_removed_total",
+    "no_activation_before_edge_formation",
+    "each_new_persistent_edge_enables_activation",
+    "bond_disabled_goal_reachable", "activate_disabled_goal_reachable",
+    "scale_formula", "scale_checks", "scale_all_optimal", "scale_n_values",
+    "exact_n4_bfs_min_events", "exact_n4_bfs_matches",
+    "state_space_size_n4",
 }
 
 # Recovery-boundary key sets.
@@ -757,6 +1014,9 @@ CROSS_COUNTEREXAMPLES = [
     "adaptive_topology_activate_disabled_unreachable",
     "adaptive_topology_edge_count_not_connectivity",
     "adaptive_topology_oriented_bond_rule_boundary",
+    "separate_edge_register_sites_not_intrinsically_necessary",
+    "adaptive_node_0_disruption_irrecoverable",
+    "adaptive_bridge_edge_disruption_requires_three_events",
 ]
 CROSS_FA_MECHANISM = "independent_role_catalyzed_generational_scaffold_mechanism"
 CROSS_FC_MECHANISM = "distinct_autonomous_topology_register_mechanism"
@@ -768,7 +1028,7 @@ TENSIONS_KEYS = [
     "rules_topology_representation_scale",
     "universal_necessity",
 ]
-SHARED_PRINCIPLES_COUNT = 10
+SHARED_PRINCIPLES_COUNT = 11
 SUMMARY_BY_GRAPH_KEYS = {
     "intact_reachable", "intact_min_events", "intact_witness",
     "prevented_reachable", "removed_post_equals_initial", "removed_total_min",
@@ -786,6 +1046,9 @@ SUMMARY_ADA_KEYS = {
     "intact_witness", "path_witness", "path_witness_cost",
     "path_witness_all_events_enabled", "prevented_reachable",
     "removed_prefix", "removed_post_equals_initial", "removed_total_min",
+    "potential_interaction_structure", "potential_interaction_structure_lesson",
+    "emergent_active_links", "site_local_node_colour_encoding",
+    "all_reachable_goal_damage_recovery",
     "equal_cost_control", "causal_accessibility", "rule_variants", "scale",
     "counterexample_names",
 }
@@ -1616,6 +1879,573 @@ def _reachable_distances_full(
     return dist
 
 
+def _ada_incoming_pairs(n: int = 4) -> Dict[int, List[Tuple[int, int]]]:
+    return {
+        j: [(i, jj) for (i, jj) in ada_pairs(n) if jj == j]
+        for j in range(n)
+    }
+
+
+def _ada_encode_node_colours(
+    state: Sequence[int], n: int = 4
+) -> Tuple[int, ...]:
+    """Independent site-local richer node-colour encoder (edge e_ij at target j)."""
+    pairs = ada_pairs(n)
+    incoming = _ada_incoming_pairs(n)
+    colours: List[int] = []
+    for j in range(n):
+        colour = int(state[j]) & 1
+        for bit, (i, jj) in enumerate(incoming[j], start=1):
+            colour |= (int(state[n + pairs.index((i, jj))]) & 1) << bit
+        colours.append(colour)
+    return tuple(colours)
+
+
+def _ada_decode_node_colours(
+    colours: Sequence[int], n: int = 4
+) -> Tuple[int, ...]:
+    pairs = ada_pairs(n)
+    incoming = _ada_incoming_pairs(n)
+    state = [0] * (n + len(pairs))
+    for j, colour in enumerate(colours):
+        state[j] = int(colour) & 1
+        for bit, (i, jj) in enumerate(incoming[j], start=1):
+            state[n + pairs.index((i, jj))] = (int(colour) >> bit) & 1
+    return tuple(state)
+
+
+def _ada_encoded_step(
+    colours: Tuple[int, ...], act: str, n: int = 4
+) -> Optional[Tuple[int, ...]]:
+    """Independent encoded-world transition; every event writes one node colour."""
+    incoming = _ada_incoming_pairs(n)
+    if act.startswith("bond_"):
+        i, j = int(act[5]), int(act[6])
+        bit_idx = incoming[j].index((i, j)) + 1
+        mask = 1 << bit_idx
+        if (
+            (colours[i] & 1) == ADA_ACTIVE
+            and (colours[j] & 1) == ADA_INACTIVE
+            and ((colours[j] >> bit_idx) & 1) == 0
+        ):
+            out = list(colours)
+            out[j] = colours[j] | mask
+            return tuple(out)
+        return None
+    if act.startswith("activate_"):
+        i, j = int(act[9]), int(act[10])
+        bit_idx = incoming[j].index((i, j)) + 1
+        if (colours[i] & 1) == ADA_ACTIVE and ((colours[j] >> bit_idx) & 1) == 1:
+            out = list(colours)
+            out[j] = colours[j] | 1
+            return tuple(out)
+        return None
+    if act.startswith("disrupt_edge_"):
+        i, j = int(act[13]), int(act[14])
+        bit_idx = incoming[j].index((i, j)) + 1
+        mask = 1 << bit_idx
+        out = list(colours)
+        out[j] = colours[j] & ~mask
+        return tuple(out)
+    if act.startswith("disrupt_node_"):
+        i = int(act[13])
+        out = list(colours)
+        out[i] = colours[i] & ~1
+        return tuple(out)
+    return None
+
+
+def _ada_encoding_expected() -> Dict[str, Any]:
+    """Independently recompute the admissible site-local node-colour encoding."""
+    n = 4
+    init, acts = ada_initial(n)
+    incoming = _ada_incoming_pairs(n)
+    all_states = list(itertools.product((0, 1), repeat=len(init)))
+    encode = {s: _ada_encode_node_colours(s, n) for s in all_states}
+    decode = {s: _ada_decode_node_colours(encode[s], n) for s in all_states}
+    alphabet_sizes = [2 ** (j + 1) for j in range(n)]
+    encoded_space = set(
+        itertools.product(*[range(sz) for sz in alphabet_sizes])
+    )
+    encoded_state_set = {encode[s] for s in all_states}
+    bijection_verified = bool(
+        len(encoded_space) == len(all_states)
+        and encoded_state_set == encoded_space
+        and len(encoded_state_set) == len(all_states)
+        and all(decode[s] == s for s in all_states)
+    )
+    enabled_pairs = 0
+    disabled_pairs = 0
+    enabled_disc = 0
+    disabled_disc = 0
+    transition_disc = 0
+    changed_hist: Dict[str, int] = {}
+    per_action_enabled: Dict[str, int] = {}
+    max_changed = 0
+    for s in all_states:
+        es = encode[s]
+        for act in acts:
+            orig_next = ada_step(n, s, act)
+            enc_next = _ada_encoded_step(es, act, n)
+            if orig_next is None:
+                if enc_next is None:
+                    disabled_pairs += 1
+                else:
+                    disabled_disc += 1
+                continue
+            if enc_next is None:
+                enabled_disc += 1
+                continue
+            enabled_pairs += 1
+            per_action_enabled[act] = per_action_enabled.get(act, 0) + 1
+            if enc_next != encode[orig_next]:
+                transition_disc += 1
+            changed = sum(1 for a, b in zip(es, enc_next) if a != b)
+            changed_hist[str(changed)] = changed_hist.get(str(changed), 0) + 1
+            max_changed = max(max_changed, changed)
+    goal_discrepancies = sum(
+        1
+        for s in all_states
+        if ada_goal(decode[s], n) != ada_goal(s, n)
+    )
+    total_pairs = (
+        enabled_pairs + disabled_pairs + enabled_disc + disabled_disc
+    )
+    discrepancies = enabled_disc + disabled_disc + transition_disc
+    path_actions = ada_path_ordered_actions(n, acts)
+    original_optimal = _bfs(
+        lambda st, a: ada_step(n, st, a),
+        path_actions,
+        init,
+        lambda st: ada_goal(st, n),
+    )
+    encoded_optimal = _bfs(
+        lambda cs, a: _ada_encoded_step(cs, a, n),
+        path_actions,
+        encode[init],
+        lambda cs: ada_goal(_ada_decode_node_colours(cs, n), n),
+    )
+    action_counts_by_kind = {
+        "bond": sum(1 for a in acts if a.startswith("bond_")),
+        "activate": sum(1 for a in acts if a.startswith("activate_")),
+        "disrupt_edge": sum(1 for a in acts if a.startswith("disrupt_edge_")),
+        "disrupt_node": sum(1 for a in acts if a.startswith("disrupt_node_")),
+    }
+    bit_layout = {
+        str(j): ["bit0: node activity"]
+        + [
+            f"bit{bit}: incoming edge e{i}{jj}"
+            for bit, (i, jj) in enumerate(incoming[j], start=1)
+        ]
+        for j in range(n)
+    }
+    return {
+        "study": "adaptive_topology_site_local_richer_node_colour_encoding",
+        "encoding_name": "site_local_node_colour_packs_activity_and_incoming_edge_bits",
+        "sites": n,
+        "site_layout": {
+            "node_colour_sites": list(range(n)),
+            "site_alphabet_sizes": {
+                str(j): alphabet_sizes[j] for j in range(n)
+            },
+            "bit_layout": bit_layout,
+            "encoded_state_space_size": len(encoded_space),
+            "state_space_bits": sum(sz.bit_length() - 1 for sz in alphabet_sizes),
+        },
+        "actions": {
+            "count": len(acts),
+            "names": list(acts),
+            "counts_by_kind": action_counts_by_kind,
+            "writes_per_event": 1,
+            "site_local": True,
+            "action_names_match_original": True,
+        },
+        "state_action_verification": {
+            "states_checked": len(all_states),
+            "actions_checked": len(acts),
+            "total_state_action_pairs": total_pairs,
+            "expected_pairs_states_times_actions": len(all_states) * len(acts),
+            "bijection_verified": bijection_verified,
+            "enabled_pairs": enabled_pairs,
+            "disabled_pairs": disabled_pairs,
+            "enabled_discrepancies": enabled_disc,
+            "disabled_discrepancies": disabled_disc,
+            "transition_discrepancies": transition_disc,
+            "discrepancies": discrepancies,
+            "changed_node_colours_histogram": changed_hist,
+            "max_changed_node_colours": max_changed,
+            "max_changed_node_colours_le_1": max_changed <= 1,
+            "goal_predicate_discrepancies": goal_discrepancies,
+            "enabled_pairs_per_action": per_action_enabled,
+            "enabled_semantics_preserved": bool(
+                enabled_disc == 0 and disabled_disc == 0
+            ),
+            "transition_semantics_preserved": bool(transition_disc == 0),
+        },
+        "goal_equivalence": {
+            "goal_predicate_discrepancies": goal_discrepancies,
+            "original_intact_min_events": original_optimal["min_events"],
+            "encoded_intact_min_events": encoded_optimal["min_events"],
+            "original_intact_witness": original_optimal["witness"],
+            "encoded_intact_witness": encoded_optimal["witness"],
+            "encoded_intact_min_events_matches_original": bool(
+                encoded_optimal["min_events"] == original_optimal["min_events"]
+            ),
+            "encoded_intact_witness_matches_original": bool(
+                encoded_optimal["witness"] == original_optimal["witness"]
+            ),
+        },
+        "separate_edge_register_sites_intrinsically_necessary": False,
+        "site_local_richer_node_colour_encoding_equivalent": True,
+    }
+
+
+def _ada_recovery_expected(n: int = 4, example_limit: int = 5) -> Dict[str, Any]:
+    """Independent exact all-reachable goal damage recovery for adaptive world C."""
+    init, acts = ada_initial(n)
+    step = lambda st, a: ada_step(n, st, a)
+    goal_fn = lambda st: ada_goal(st, n)
+    reach_dist = _reachable_distances_full(step, acts, init)
+    reachable_states = sorted(reach_dist)
+    goal_states = [st for st in reachable_states if goal_fn(st)]
+    total_sites = len(init)
+    all_states = list(itertools.product((0, 1), repeat=total_sites))
+    all_goal_states = [st for st in all_states if goal_fn(st)]
+    rev: Dict[Tuple[int, ...], set] = {}
+    for st in all_states:
+        for act in acts:
+            nxt = step(st, act)
+            if nxt is not None and nxt != st:
+                rev.setdefault(nxt, set()).add(st)
+    repair_dist: Dict[Tuple[int, ...], int] = {g: 0 for g in all_goal_states}
+    q: deque = deque(all_goal_states)
+    while q:
+        st = q.popleft()
+        nd = repair_dist[st] + 1
+        for prev in rev.get(st, ()):
+            if prev not in repair_dist:
+                repair_dist[prev] = nd
+                q.append(prev)
+    pair_list = ada_pairs(n)
+
+    def site_spec(site: int) -> Tuple[str, str]:
+        if site < n:
+            return f"node_{site}", f"disrupt_node_{site}"
+        i, j = pair_list[site - n]
+        label = ada_label(i, j)
+        return f"edge_{label}", f"disrupt_edge_{label}"
+
+    total_cases = 0
+    cost_hist: Dict[str, int] = {}
+    costs_by_site: Dict[str, Dict[str, int]] = {}
+    unrecoverable = 0
+    max_cost: Optional[int] = None
+    raw_gt1: List[Tuple[List[int], int, int, str, str, List[int]]] = []
+    irrecoverable_rows: List[
+        Tuple[List[int], int, str, str, Optional[List[int]]]
+    ] = []
+    forward_checked_recoverable = 0
+    forward_checked_unrecoverable = 0
+    forward_distance_discrepancies = 0
+    forward_reachability_discrepancies = 0
+    forward_mismatch_examples: List[Dict[str, Any]] = []
+    for g in goal_states:
+        for site in range(total_sites):
+            if g[site] != ADA_ACTIVE:
+                continue
+            total_cases += 1
+            site_label, damage_event = site_spec(site)
+            damaged = step(g, damage_event)
+            d = repair_dist.get(damaged) if damaged is not None else None
+            cost_key = "unrecoverable" if d is None else str(d)
+            cost_hist[cost_key] = cost_hist.get(cost_key, 0) + 1
+            site_row = costs_by_site.setdefault(site_label, {})
+            site_row[cost_key] = site_row.get(cost_key, 0) + 1
+            forward = (
+                _bfs(step, acts, damaged, goal_fn)
+                if damaged is not None
+                else None
+            )
+            if d is None:
+                unrecoverable += 1
+                if forward is not None and not forward["reachable"]:
+                    forward_checked_unrecoverable += 1
+                else:
+                    forward_reachability_discrepancies += 1
+                irrecoverable_rows.append(
+                    (
+                        list(g),
+                        site,
+                        site_label,
+                        damage_event,
+                        list(damaged) if damaged is not None else None,
+                    )
+                )
+            else:
+                max_cost = d if max_cost is None else max(max_cost, d)
+                if (
+                    forward is not None
+                    and forward["reachable"]
+                    and forward["min_events"] == d
+                ):
+                    forward_checked_recoverable += 1
+                elif forward is not None and forward["reachable"]:
+                    forward_distance_discrepancies += 1
+                else:
+                    forward_reachability_discrepancies += 1
+                if d > 1:
+                    raw_gt1.append(
+                        (
+                            list(g),
+                            site,
+                            d,
+                            site_label,
+                            damage_event,
+                            list(damaged) if damaged is not None else None,
+                        )
+                    )
+    cost0_cases = cost_hist.get("0", 0)
+    cost1_cases = cost_hist.get("1", 0)
+    cost2_cases = cost_hist.get("2", 0)
+    cost3_cases = cost_hist.get("3", 0)
+    more_than_1_cases = sum(
+        count
+        for key, count in cost_hist.items()
+        if key not in ("0", "1", "unrecoverable")
+    )
+    raw_gt1.sort()
+    highlighted = [
+        ([1, 1, 1, 1, 0, 0, 1, 0, 1, 1], 6),
+        ([1, 1, 1, 1, 0, 0, 1, 0, 1, 1], 1),
+    ]
+    selected: List[Tuple[List[int], int, int, str, str, List[int]]] = []
+    for goal_state, site in highlighted:
+        match = next(
+            (item for item in raw_gt1 if item[0] == goal_state and item[1] == site),
+            None,
+        )
+        if match is not None and match not in selected:
+            selected.append(match)
+    for item in raw_gt1:
+        if len(selected) >= example_limit:
+            break
+        if item not in selected:
+            selected.append(item)
+    examples: List[Dict[str, Any]] = []
+    for goal_state, site, d, site_label, damage_event, damaged_state in selected[:example_limit]:
+        damaged_tuple = (
+            tuple(damaged_state) if damaged_state is not None else None
+        )
+        repair = (
+            _bfs(step, acts, damaged_tuple, goal_fn)
+            if damaged_tuple is not None
+            else {"reachable": False, "min_events": None, "witness": None}
+        )
+        repaired_state = None
+        if damaged_tuple is not None and repair["reachable"]:
+            repaired_state = damaged_tuple
+            for act in repair["witness"]:
+                repaired_state = step(repaired_state, act)
+                if repaired_state is None:
+                    break
+        examples.append(
+            {
+                "goal_state": goal_state,
+                "disrupted_site": site,
+                "disrupted_site_label": site_label,
+                "damage_event": damage_event,
+                "damaged_state": damaged_state,
+                "min_repair_events": d,
+                "repair_witness": repair["witness"],
+                "repair_witness_reaches_goal": bool(
+                    repaired_state is not None and goal_fn(repaired_state)
+                ),
+            }
+        )
+    irrecoverable_examples: List[Dict[str, Any]] = []
+    for goal_state, site, site_label, damage_event, damaged_state in irrecoverable_rows[:example_limit]:
+        damaged_tuple = (
+            tuple(damaged_state) if damaged_state is not None else None
+        )
+        forward = (
+            _bfs(step, acts, damaged_tuple, goal_fn)
+            if damaged_tuple is not None
+            else None
+        )
+        irrecoverable_examples.append(
+            {
+                "goal_state": goal_state,
+                "disrupted_site": site,
+                "disrupted_site_label": site_label,
+                "damage_event": damage_event,
+                "damaged_state": damaged_state,
+                "min_repair_events": None,
+                "repair_witness": None,
+                "reverse_bfs_reachable": False,
+                "forward_bfs_reachable": bool(
+                    forward["reachable"] if forward is not None else False
+                ),
+            }
+        )
+    node0_activation_witnesses: List[Dict[str, Any]] = []
+    for st in all_states:
+        if st[0] != ADA_INACTIVE:
+            continue
+        for act in acts:
+            nxt = step(st, act)
+            if nxt is not None and nxt[0] == ADA_ACTIVE:
+                node0_activation_witnesses.append(
+                    {"state": list(st), "event": act, "next_state": list(nxt)}
+                )
+    writing_node0: List[str] = []
+    for act in acts:
+        for st in all_states:
+            nxt = step(st, act)
+            if nxt is not None and nxt[0] != st[0]:
+                writing_node0.append(act)
+                break
+    events_writing_node_0 = sorted(writing_node0)
+    activate_events_writing_node_0 = sorted(
+        a for a in writing_node0 if a.startswith("activate_")
+    )
+    goal_edge_counts: Dict[str, int] = {}
+    for g in goal_states:
+        active_edges = sum(
+            1 for idx in range(len(pair_list)) if g[n + idx] == ADA_ACTIVE
+        )
+        goal_edge_counts[str(active_edges)] = (
+            goal_edge_counts.get(str(active_edges), 0) + 1
+        )
+    connected_spanning_counts: Dict[str, int] = {}
+    for mask in range(1 << len(pair_list)):
+        subset = [
+            pair_list[idx]
+            for idx in range(len(pair_list))
+            if (mask >> idx) & 1
+        ]
+        adj: Dict[int, set] = {i: set() for i in range(n)}
+        for i, j in subset:
+            adj[i].add(j)
+            adj[j].add(i)
+        seen = {0}
+        stack = [0]
+        while stack:
+            u = stack.pop()
+            for v in adj[u]:
+                if v not in seen:
+                    seen.add(v)
+                    stack.append(v)
+        if len(seen) == n:
+            key = str(len(subset))
+            connected_spanning_counts[key] = (
+                connected_spanning_counts.get(key, 0) + 1
+            )
+    expected_goal_edge_counts = {
+        str(k): connected_spanning_counts.get(str(k), 0)
+        for k in range(n - 1, len(pair_list) + 1)
+    }
+    expected_goals = sum(expected_goal_edge_counts.values())
+    expected_cases = expected_goals * n + sum(
+        int(k) * v for k, v in expected_goal_edge_counts.items()
+    )
+    irrecoverable_by_site = {
+        label: row["unrecoverable"]
+        for label, row in costs_by_site.items()
+        if row.get("unrecoverable", 0) > 0
+    }
+    unrecoverable_node0 = irrecoverable_by_site.get("node_0", 0)
+    all_recover_in_1 = bool(
+        total_cases > 0
+        and more_than_1_cases == 0
+        and unrecoverable == 0
+    )
+    return {
+        "alphabet_size": 2,
+        "active_structure_values": [ADA_ACTIVE],
+        "reachable_states_from_initial": len(reachable_states),
+        "full_state_space_size": len(all_states),
+        "reachable_goal_states": len(goal_states),
+        "full_state_space_goal_states": len(all_goal_states),
+        "total_cases": total_cases,
+        "cost0_cases": cost0_cases,
+        "cost1_cases": cost1_cases,
+        "cost2_cases": cost2_cases,
+        "cost3_cases": cost3_cases,
+        "cost_histogram": cost_hist,
+        "recoverable_cases": total_cases - unrecoverable,
+        "more_than_1_cases": more_than_1_cases,
+        "unrecoverable_cases": unrecoverable,
+        "irrecoverable_node_0_disruptions": unrecoverable_node0,
+        "irrecoverable_by_site": irrecoverable_by_site,
+        "all_unrecoverable_are_node_0_disruptions": bool(
+            set(irrecoverable_by_site) == {"node_0"}
+            and unrecoverable_node0 == unrecoverable
+        ),
+        "max_repair_cost": max_cost,
+        "all_recover_in_1": all_recover_in_1,
+        "cost_counts_by_site": costs_by_site,
+        "goal_edge_count_distribution": goal_edge_counts,
+        "combinatorial_cross_check": {
+            "connected_spanning_edge_subsets_of_K4_by_edge_count": expected_goal_edge_counts,
+            "expected_goal_states": expected_goals,
+            "expected_total_cases": expected_cases,
+            "observed_goal_edge_count_distribution": goal_edge_counts,
+            "matches_goal_edge_count_distribution": goal_edge_counts
+            == expected_goal_edge_counts,
+            "matches_reachable_goal_states": len(goal_states) == expected_goals,
+            "matches_total_cases": total_cases == expected_cases,
+        },
+        "node0_irrecoverability_exhaustive_check_passed": len(
+            node0_activation_witnesses
+        )
+        == 0,
+        "events_writing_node_0": events_writing_node_0,
+        "activate_events_writing_node_0": activate_events_writing_node_0,
+        "node0_activation_exhaustive_witnesses": node0_activation_witnesses,
+        "forward_bfs_independent_check": {
+            "recoverable_cases_checked": forward_checked_recoverable,
+            "unrecoverable_cases_checked": forward_checked_unrecoverable,
+            "distance_discrepancies": forward_distance_discrepancies,
+            "reachability_discrepancies": forward_reachability_discrepancies,
+            "mismatch_examples": forward_mismatch_examples,
+            "passed": bool(
+                forward_checked_recoverable + forward_checked_unrecoverable
+                == total_cases
+                and forward_distance_discrepancies == 0
+                and forward_reachability_discrepancies == 0
+            ),
+        },
+        "example_gt1_witnesses": examples,
+        "irrecoverable_examples": irrecoverable_examples,
+        "example_limit": example_limit,
+    }
+
+
+def _adaptive_recovery_compact_expected(
+    full: Dict[str, Any]
+) -> Dict[str, Any]:
+    out = {
+        k: v for k, v in full.items() if k in ADA_RECOVERY_COMPACT_KEYS
+    }
+    if "irrecoverable_examples" in full:
+        out["irrecoverable_examples"] = full["irrecoverable_examples"][:1]
+    return out
+
+
+def _adaptive_recovery_compact_from_raw(
+    full: Any
+) -> Optional[Dict[str, Any]]:
+    if not isinstance(full, dict):
+        return None
+    if not all(k in full for k in ADA_RECOVERY_COMPACT_KEYS):
+        return None
+    out = {k: copy.deepcopy(full[k]) for k in ADA_RECOVERY_COMPACT_KEYS}
+    irrecoverable = full.get("irrecoverable_examples")
+    if isinstance(irrecoverable, list):
+        out["irrecoverable_examples"] = copy.deepcopy(irrecoverable[:1])
+    return out
+
+
 def _all_reachable_goal_damage_recovery(
     step: Callable[[Tuple[int, ...], str], Optional[Tuple[int, ...]]],
     actions: Sequence[str],
@@ -2203,6 +3033,7 @@ def _expected_adaptive() -> Dict[str, Any]:
             )
         ),
         "edge_formation_steps": edge_steps,
+        "potential_interaction_structure": "all_pairs_complete_supplied",
     }
 
     # Rule variants.
@@ -2390,6 +3221,19 @@ def _expected_adaptive() -> Dict[str, Any]:
         },
         "equal_cost_control": ecc,
         "causal_accessibility": causal,
+        "potential_interaction_structure": "all_pairs_complete_supplied",
+        "emergent_active_links": {
+            "initial_active_links": causal["initial_active_edges"],
+            "emergent": True,
+            "no_activation_before_edge_formation": causal[
+                "no_activation_before_edge_formation"
+            ],
+            "each_new_persistent_edge_enables_activation": causal[
+                "each_new_persistent_edge_enables_activation"
+            ],
+        },
+        "site_local_node_colour_encoding": _ada_encoding_expected(),
+        "all_reachable_goal_damage_recovery": _ada_recovery_expected(),
         "rule_variants": rule_variants,
         "scale": scale,
     }
@@ -3402,6 +4246,25 @@ def _expected_cross(
         ],
         "exact_n4_bfs_matches": ada_exp["scale"]["exact_n4_bfs_check"]["matches"],
         "state_space_size_n4": ada_exp["site_layout"]["state_space_size"],
+        "isomorphic_to_site_color_baselines_note": (
+            "False means the adaptive mechanism is not isomorphic to the specific "
+            "family A/B baseline rule families (different rule table, causal role "
+            "and goal); it does NOT mean the world cannot be encoded with "
+            "site-local node colours. A site-local richer node-colour encoding "
+            "exists and is exactly equivalent."
+        ),
+        "separate_edge_register_sites_intrinsically_necessary": False,
+        "site_local_richer_node_colour_encoding_equivalent": True,
+        "potential_interaction_structure": ada_exp[
+            "potential_interaction_structure"
+        ],
+        "emergent_active_links": dict(ada_exp["emergent_active_links"]),
+        "site_local_node_colour_encoding": ada_exp[
+            "site_local_node_colour_encoding"
+        ],
+        "all_reachable_goal_damage_recovery": _adaptive_recovery_compact_expected(
+            ada_exp["all_reachable_goal_damage_recovery"]
+        ),
     }
 
     g_ec = {
@@ -3440,6 +4303,35 @@ def _expected_cross(
             "per_graph": {"n4": a_ec},
         },
     }
+    g_recovery_compact = {
+        g: _cross_recovery_expected(gb[g]["all_reachable_goal_damage_recovery"])
+        for g in GRAPHS
+    }
+    c_recovery_compact = {
+        g: _cross_recovery_expected(cb[g]["all_reachable_goal_damage_recovery"])
+        for g in GRAPHS
+    }
+    a_recovery_compact = _adaptive_recovery_compact_expected(
+        ada_exp["all_reachable_goal_damage_recovery"]
+    )
+    recovery_comparison = {
+        "family_A_role_catalyzed_generations": {
+            "by_graph": g_recovery_compact,
+            "all_recover_in_1": True,
+        },
+        "family_B_resource_condensation": {
+            "by_graph": c_recovery_compact,
+            "path6_cost1_cases": c_recovery_compact["path"]["cost1_cases"],
+            "path6_total_cases": c_recovery_compact["path"]["total_cases"],
+            "path6_more_than_1_cases": c_recovery_compact["path"][
+                "more_than_1_cases"
+            ],
+            "path6_max_repair_cost": c_recovery_compact["path"][
+                "max_repair_cost"
+            ],
+        },
+        "family_C_adaptive_topology_n4": {"summary": a_recovery_compact},
+    }
     return {
         "study": CROSS_STUDY,
         "family_A_role_catalyzed_generations": fa,
@@ -3447,6 +4339,7 @@ def _expected_cross(
         "family_C_adaptive_topology_network": fc,
         "condensation_cost_model_boundary": _projection_expected(),
         "equal_cost_control": equal_cost_control,
+        "recovery_boundary_comparison": recovery_comparison,
     }
 
 
@@ -3578,6 +4471,16 @@ def _expected_summary(
         "removed_prefix": ada_exp["removed"]["prefix"],
         "removed_post_equals_initial": ada_exp["removed"]["post_equals_initial"],
         "removed_total_min": ada_exp["removed"]["total_min"],
+        "potential_interaction_structure": ada_exp[
+            "potential_interaction_structure"
+        ],
+        "emergent_active_links": dict(ada_exp["emergent_active_links"]),
+        "site_local_node_colour_encoding": ada_exp[
+            "site_local_node_colour_encoding"
+        ],
+        "all_reachable_goal_damage_recovery": _adaptive_recovery_compact_expected(
+            ada_exp["all_reachable_goal_damage_recovery"]
+        ),
         "equal_cost_control": {
             "retained_prefix": ada_ec["retained"]["prefix"],
             "removed_prefix": ada_ec["removed"]["prefix"],
@@ -3685,6 +4588,16 @@ def _expected_summary(
         "mechanism_classification",
         "independent_organizational_mechanism",
         "isomorphic_to_site_color_baselines",
+        "isomorphic_to_site_color_baselines_note",
+        "separate_edge_register_sites_intrinsically_necessary",
+        "site_local_richer_node_colour_encoding_equivalent",
+        "potential_interaction_structure",
+        "potential_interaction_structure_lesson",
+        "emergent_active_links",
+        "representation_claim",
+        "representation_refuted_claim",
+        "site_local_node_colour_encoding",
+        "all_reachable_goal_damage_recovery",
         "n4_intact_min_events",
         "n4_removed_total_min",
         "n4_prevented_reachable",
@@ -3742,12 +4655,26 @@ def _expected_summary(
             }
             for g in GRAPHS
         },
+        "family_C_adaptive_topology_n4": _adaptive_recovery_compact_expected(
+            ada_exp["all_reachable_goal_damage_recovery"]
+        ),
+        "recovery_boundary_comparison": {
+            "family_A_role_catalyzed_generations": cross_exp[
+                "recovery_boundary_comparison"
+            ]["family_A_role_catalyzed_generations"],
+            "family_B_resource_condensation": cross_exp[
+                "recovery_boundary_comparison"
+            ]["family_B_resource_condensation"],
+            "family_C_adaptive_topology_n4": cross_exp[
+                "recovery_boundary_comparison"
+            ]["family_C_adaptive_topology_n4"],
+        },
     }
     cross_summary = {
         "study": CROSS_STUDY,
         "family_A_invariants": {k: fa[k] for k in fa_keys},
         "family_B_invariants": {k: fb[k] for k in fb_keys},
-        "family_C_invariants": {k: fc[k] for k in fc_keys},
+        "family_C_invariants": {k: fc[k] for k in fc_keys if k in fc},
         "condensation_cost_model_boundary": {
             "classification": proj["classification"],
             "independent_organizational_mechanism": proj[
@@ -3836,42 +4763,113 @@ def _normalized_text(src: str) -> str:
 
 
 @functools.lru_cache(maxsize=1)
+def _lean_cleaned_normalized(src: str) -> str:
+    cleaned = re.sub(r"/-.*?-/", "", src, flags=re.S)
+    cleaned = re.sub(r"--[^\n]*", "", cleaned)
+    return _normalized_text(cleaned)
+
+
+def _lean_theorem_statement_slice(src: str, name: str) -> str:
+    cleaned = _lean_cleaned_normalized(src)
+    match = re.search(r"\btheorem\s+" + re.escape(name) + r"\b", cleaned)
+    if not match:
+        return ""
+    tail = cleaned[match.start():]
+    end = tail.find(":= by")
+    if end < 0:
+        end = min(len(tail), 2500)
+    return tail[:end]
+
+
 def lean_source_facts() -> Dict[str, Any]:
-    """Read the Lean source and return declared theorem / forbidden-token facts."""
+    """Read the Lean source and return declaration/token/witness facts."""
     if not LEAN_FILE.exists():
         return {
             "exists": False,
             "declared": [],
+            "declared_order": [],
             "missing_declared": list(LEAN_THEOREMS),
-            "missing_statement_tokens": list(LEAN_THEOREMS),
+            "missing_statement_tokens": [f"{n}:missing_file" for n in LEAN_THEOREMS],
+            "witness_declared": [],
+            "missing_witnesses": list(LEAN_WITNESS_THEOREMS),
+            "missing_witness_tokens": [
+                f"{n}:missing_file" for n in LEAN_WITNESS_THEOREMS
+            ],
+            "missing_definitions": [
+                f"{n}:missing_file" for n in LEAN_REQUIRED_DEFINITIONS
+            ],
             "forbidden": [],
+            "theorem_forbidden": [],
+            "order_ok": False,
             "namespace": False,
         }
     src = LEAN_FILE.read_text()
     cleaned = re.sub(r"/-.*?-/", "", src, flags=re.S)
     cleaned = re.sub(r"--[^\n]*", "", cleaned)
-    normalized_src = _normalized_text(src)
-    declared = [
-        name
-        for name in LEAN_THEOREMS
-        if re.search(r"\btheorem\s+" + re.escape(name) + r"\b", src)
-    ]
+    normalized_cleaned = _normalized_text(cleaned)
+    declared_with_pos = []
+    for name in LEAN_THEOREMS:
+        match = re.search(
+            r"\btheorem\s+" + re.escape(name) + r"\b", normalized_cleaned
+        )
+        if match:
+            declared_with_pos.append((match.start(), name))
+    declared_order = [name for _, name in sorted(declared_with_pos)]
+    declared = [name for _, name in declared_with_pos]
     missing_statements = [
-        name
+        f"{name}:{token}"
         for name in LEAN_THEOREMS
-        if LEAN_STATEMENT_TOKENS[name] not in normalized_src
+        for token in LEAN_STATEMENT_TOKENS[name]
+        if token not in normalized_cleaned
+    ]
+    witness_declared = [
+        name
+        for name in LEAN_WITNESS_THEOREMS
+        if re.search(
+            r"\b(theorem|lemma)\s+" + re.escape(name) + r"\b",
+            normalized_cleaned,
+        )
+    ]
+    missing_witness_tokens = [
+        f"{name}:{token}"
+        for name in LEAN_WITNESS_THEOREMS
+        for token in LEAN_WITNESS_TOKENS[name]
+        if token not in normalized_cleaned
+    ]
+    missing_witnesses = [
+        name for name in LEAN_WITNESS_THEOREMS if name not in witness_declared
+    ]
+    missing_definitions = [
+        f"{name}:{token}"
+        for name, tokens in LEAN_REQUIRED_DEFINITIONS.items()
+        for token in tokens
+        if token not in normalized_cleaned
     ]
     forbidden = [
         tok
         for tok in LEAN_FORBIDDEN_TOKENS
         if re.search(r"\b" + tok + r"\b", cleaned)
     ]
+    theorem_forbidden: List[str] = []
+    for name, banned in LEAN_THEOREM_FORBIDDEN_TOKENS.items():
+        stmt = _lean_theorem_statement_slice(src, name)
+        for tok in banned:
+            if tok in stmt:
+                theorem_forbidden.append(f"{name}:{tok}")
+    order_ok = declared_order == list(LEAN_THEOREMS)
     return {
         "exists": True,
         "declared": declared,
+        "declared_order": declared_order,
         "missing_declared": [n for n in LEAN_THEOREMS if n not in declared],
         "missing_statement_tokens": missing_statements,
+        "witness_declared": witness_declared,
+        "missing_witnesses": missing_witnesses,
+        "missing_witness_tokens": missing_witness_tokens,
+        "missing_definitions": missing_definitions,
         "forbidden": forbidden,
+        "theorem_forbidden": theorem_forbidden,
+        "order_ok": order_ok,
         "namespace": "namespace AutonomousOrganization.DialecticStage1" in src,
     }
 
@@ -3885,10 +4883,20 @@ def _check_lean_source(err: List[str]) -> None:
         err.append("lean_namespace_missing")
     for name in facts["missing_declared"]:
         err.append(f"lean_theorem_missing:{name}")
-    for name in facts["missing_statement_tokens"]:
-        err.append(f"lean_statement_token_missing:{name}")
+    if not facts["order_ok"]:
+        err.append("lean_theorem_order_mismatch")
+    for item in facts["missing_statement_tokens"]:
+        err.append(f"lean_statement_token_missing:{item}")
+    for name in facts["missing_witnesses"]:
+        err.append(f"lean_witness_missing:{name}")
+    for item in facts["missing_witness_tokens"]:
+        err.append(f"lean_witness_token_missing:{item}")
+    for item in facts["missing_definitions"]:
+        err.append(f"lean_definition_missing:{item}")
     for tok in facts["forbidden"]:
         err.append(f"lean_forbidden:{tok}")
+    for item in facts["theorem_forbidden"]:
+        err.append(f"lean_theorem_forbidden_token:{item}")
 
 
 def _check_counterexamples(actual: Any, expected_names: List[str], path: str, err: List[str]) -> None:
@@ -4055,8 +5063,25 @@ def _check_ada_causal(actual: Any, path: str, err: List[str]) -> None:
     if not _nonempty_str(lesson):
         err.append(f"{path}.lesson: expected non-empty string")
     else:
-        if "no activate event is enabled" not in lesson:
-            err.append(f"{path}.lesson: missing 'no activate event is enabled'")
+        for needle in (
+            "no activate event is enabled",
+            "Active links/topology are emergent",
+            "all-pairs complete potential interaction index",
+            "supplied specialization",
+        ):
+            if needle not in lesson:
+                err.append(f"{path}.lesson: missing {needle!r}")
+    if actual.get("potential_interaction_structure") != "all_pairs_complete_supplied":
+        err.append(f"{path}.potential_interaction_structure: expected 'all_pairs_complete_supplied'")
+    em_lesson = actual.get("emergent_active_links_lesson")
+    for needle in (
+        "Active links are emergent",
+        "all-pairs complete potential interaction index",
+        "declared supplied specialization, not an emergent structure",
+        "no claim is made that no interaction structure or fixed graph topology is supplied at all",
+    ):
+        if not _nonempty_str(em_lesson) or needle not in em_lesson:
+            err.append(f"{path}.emergent_active_links_lesson: missing {needle!r}")
     steps = actual.get("edge_formation_steps")
     if not isinstance(steps, list):
         err.append(f"{path}.edge_formation_steps: expected list")
@@ -4129,6 +5154,393 @@ def _check_ada_rule_variants(actual: Any, path: str, err: List[str]) -> None:
         f"{path}.initial_only_highest_index_active",
         err,
     )
+
+
+def _check_node_colour_encoding(
+    actual: Any, path: str, err: List[str]
+) -> None:
+    _check_key_set(actual, ENCODING_KEYS, path, err)
+    if not isinstance(actual, dict):
+        return
+    if actual.get("study") != "adaptive_topology_site_local_richer_node_colour_encoding":
+        err.append(f"{path}.study: unexpected study id")
+    if actual.get("encoding_name") != "site_local_node_colour_packs_activity_and_incoming_edge_bits":
+        err.append(f"{path}.encoding_name: unexpected encoding name")
+    if actual.get("sites") != 4:
+        err.append(f"{path}.sites: expected 4")
+    sl = actual.get("site_layout")
+    _check_key_set(sl, ENCODING_SITE_LAYOUT_KEYS, f"{path}.site_layout", err)
+    if isinstance(sl, dict):
+        storage = sl.get("edge_bit_storage")
+        if not _nonempty_str(storage) or "target node" not in storage or "e_{ij}" not in storage:
+            err.append(f"{path}.site_layout.edge_bit_storage: expected target-node edge-bit storage description")
+    acts = actual.get("actions")
+    _check_key_set(acts, ENCODING_ACTIONS_KEYS, f"{path}.actions", err)
+    if isinstance(acts, dict):
+        rw = acts.get("reads_and_writes")
+        _check_key_set(
+            rw, ENCODING_READS_WRITES_KEYS, f"{path}.actions.reads_and_writes", err
+        )
+        if isinstance(rw, dict):
+            for kind in sorted(ENCODING_READS_WRITES_KEYS):
+                if not _nonempty_str(rw.get(kind)) or "writes node-colour site" not in rw[kind]:
+                    err.append(f"{path}.actions.reads_and_writes.{kind}: expected site-local write description")
+    _check_key_set(
+        actual.get("state_action_verification"),
+        ENCODING_VERIFICATION_KEYS,
+        f"{path}.state_action_verification",
+        err,
+    )
+    _check_key_set(
+        actual.get("goal_equivalence"),
+        ENCODING_GOAL_EQUIV_KEYS,
+        f"{path}.goal_equivalence",
+        err,
+    )
+    if actual.get("separate_edge_register_sites_intrinsically_necessary") is not False:
+        err.append(f"{path}: separate_edge_register_sites_intrinsically_necessary must be False")
+    if actual.get("site_local_richer_node_colour_encoding_equivalent") is not True:
+        err.append(f"{path}: site_local_richer_node_colour_encoding_equivalent must be True")
+    claim = actual.get("claim")
+    for needle in (
+        "NOT intrinsically necessary",
+        "site-local richer node-colour encoding",
+        "22,528",
+        "0 discrepancies",
+        "at most 1 node colour changed",
+    ):
+        if not _nonempty_str(claim) or needle not in claim:
+            err.append(f"{path}.claim: missing {needle!r}")
+    refuted = actual.get("refuted_claim")
+    for needle in (
+        "refuted",
+        "no colour update on nodes alone reproduces activation enablement",
+        "does not rest on separate edge-register sites being intrinsically necessary",
+    ):
+        if not _nonempty_str(refuted) or needle not in refuted:
+            err.append(f"{path}.refuted_claim: missing {needle!r}")
+    baseline = actual.get("baseline_distinction_note")
+    for needle in ("distinct from the specific", "richer node colours"):
+        if not _nonempty_str(baseline) or needle not in baseline:
+            err.append(f"{path}.baseline_distinction_note: missing {needle!r}")
+    lesson = actual.get("lesson")
+    for needle in (
+        "Representation claim corrected",
+        "not intrinsically necessary",
+        "22,528",
+        "zero discrepancies",
+        "at most one node colour changed",
+    ):
+        if not _nonempty_str(lesson) or needle not in lesson:
+            err.append(f"{path}.lesson: missing {needle!r}")
+    for k, v in actual.items():
+        if isinstance(v, str) and "no colour update on nodes alone" in v:
+            if "refut" not in v.lower():
+                err.append(f"{path}.{k}: stale unqualified node-colour claim")
+
+
+def _check_emergent_links(actual: Any, path: str, err: List[str]) -> None:
+    _check_key_set(actual, EMERGENT_LINKS_KEYS, path, err)
+    if not isinstance(actual, dict):
+        return
+    if actual.get("emergent") is not True:
+        err.append(f"{path}.emergent: expected True")
+    if actual.get("initial_active_links") != []:
+        err.append(f"{path}.initial_active_links: expected []")
+    if actual.get("no_activation_before_edge_formation") is not True:
+        err.append(f"{path}.no_activation_before_edge_formation: expected True")
+    if actual.get("each_new_persistent_edge_enables_activation") is not True:
+        err.append(f"{path}.each_new_persistent_edge_enables_activation: expected True")
+    defined = actual.get("defined_as")
+    for needle in ("edge registers", "active", "bond events"):
+        if not _nonempty_str(defined) or needle not in defined:
+            err.append(f"{path}.defined_as: missing {needle!r}")
+    lesson = actual.get("lesson")
+    for needle in (
+        "Active links/topology are emergent",
+        "all-pairs complete potential interaction index",
+        "declared supplied specialization",
+        "do not claim fixed graph topology is absent without this qualification",
+    ):
+        if not _nonempty_str(lesson) or needle not in lesson:
+            err.append(f"{path}.lesson: missing {needle!r}")
+
+
+def _check_potential_interaction_fields(
+    actual: Any, path: str, err: List[str]
+) -> None:
+    if not isinstance(actual, dict):
+        err.append(f"{path}: expected dict")
+        return
+    if actual.get("potential_interaction_structure") != "all_pairs_complete_supplied":
+        err.append(
+            f"{path}.potential_interaction_structure: expected 'all_pairs_complete_supplied'"
+        )
+    lesson = actual.get("potential_interaction_structure_lesson")
+    for needle in (
+        "all-pairs complete potential interaction index",
+        "supplied specialization, not emergent",
+        "What is emergent is which edge registers become active links",
+        "No claim is made that fixed graph topology or all interaction structure is absent",
+        "active links/topology are emergent while the all-pairs potential interaction index is supplied",
+    ):
+        if not _nonempty_str(lesson) or needle not in lesson:
+            err.append(f"{path}.potential_interaction_structure_lesson: missing {needle!r}")
+    _check_emergent_links(
+        actual.get("emergent_active_links"),
+        f"{path}.emergent_active_links",
+        err,
+    )
+
+
+def _check_ada_recovery(
+    actual: Any, path: str, err: List[str], compact: bool = False
+) -> None:
+    _check_key_set(
+        actual,
+        ADA_RECOVERY_COMPACT_KEYS if compact else ADA_RECOVERY_FULL_KEYS,
+        path,
+        err,
+    )
+    if not isinstance(actual, dict):
+        return
+    definition = actual.get("definition")
+    for needle in (
+        "multi-source reverse BFS",
+        "forward BFS",
+        "disrupt_node_i",
+        "disrupt_edge_{ij}",
+    ):
+        if not _nonempty_str(definition) or needle not in definition:
+            err.append(f"{path}.definition: missing {needle!r}")
+    if not compact:
+        damage_rule = actual.get("damage_rule")
+        for needle in ("disrupt_node_i", "disrupt_edge_{ij}", "inactive sites are not damage cases"):
+            if not _nonempty_str(damage_rule) or needle not in damage_rule:
+                err.append(f"{path}.damage_rule: missing {needle!r}")
+        arg = actual.get("node0_irrecoverability_argument")
+        for needle in ("disrupt_node_0", "512 states with node 0 inactive", "no event setting node 0 active"):
+            if not _nonempty_str(arg) or needle not in arg:
+                err.append(f"{path}.node0_irrecoverability_argument: missing {needle!r}")
+        comb = actual.get("combinatorial_cross_check")
+        _check_key_set(
+            comb,
+            ADA_RECOVERY_COMBINATORIAL_KEYS,
+            f"{path}.combinatorial_cross_check",
+            err,
+        )
+        fwd = actual.get("forward_bfs_independent_check")
+        _check_key_set(
+            fwd,
+            ADA_RECOVERY_FORWARD_KEYS,
+            f"{path}.forward_bfs_independent_check",
+            err,
+        )
+    lesson = actual.get("lesson")
+    for needle in (
+        "296 goal-site damage cases across 38 reachable goal states",
+        "84 cost 0, 96 cost 1, 18 cost 2, 60 cost 3, 38 irrecoverable",
+        "all 38 node-0 disruptions",
+        "max recoverable repair cost 3",
+        "all_recover_in_1=False",
+        "Node 0 has no lower-index source so disrupt_node_0 is irrecoverable",
+        "bridge-edge disruption needs 3 events",
+        "Selected-witness or uniform one-step recovery does NOT generalize",
+    ):
+        if not _nonempty_str(lesson) or needle not in lesson:
+            err.append(f"{path}.lesson: missing {needle!r}")
+    examples = actual.get("example_gt1_witnesses")
+    if not isinstance(examples, list) or len(examples) != 5:
+        err.append(f"{path}.example_gt1_witnesses: expected list of length 5")
+    else:
+        for idx, ex in enumerate(examples):
+            _check_key_set(
+                ex, ADA_RECOVERY_EXAMPLE_KEYS, f"{path}.example_gt1_witnesses[{idx}]", err
+            )
+            if not isinstance(ex, dict):
+                continue
+            if ex.get("repair_witness_reaches_goal") is not True:
+                err.append(f"{path}.example_gt1_witnesses[{idx}].repair_witness_reaches_goal: expected True")
+            if not (isinstance(ex.get("min_repair_events"), int) and ex["min_repair_events"] > 1):
+                err.append(f"{path}.example_gt1_witnesses[{idx}].min_repair_events: expected >1")
+        expected_first = {
+            "goal_state": [1, 1, 1, 1, 0, 0, 1, 0, 1, 1],
+            "disrupted_site": 6,
+            "disrupted_site_label": "edge_03",
+            "damage_event": "disrupt_edge_03",
+            "damaged_state": [1, 1, 1, 1, 0, 0, 0, 0, 1, 1],
+            "min_repair_events": 3,
+            "repair_witness": ["disrupt_node_1", "bond_01", "activate_01"],
+            "repair_witness_reaches_goal": True,
+        }
+        if examples and examples[0] != expected_first:
+            err.append(f"{path}.example_gt1_witnesses[0]: expected exact cost-3 disrupt_edge_03 witness")
+    irrecoverable = actual.get("irrecoverable_examples")
+    expected_lengths = (1,) if compact else (5,)
+    if not isinstance(irrecoverable, list) or len(irrecoverable) not in expected_lengths:
+        err.append(f"{path}.irrecoverable_examples: expected list of length {expected_lengths}")
+    else:
+        for idx, item in enumerate(irrecoverable):
+            _check_key_set(
+                item, ADA_RECOVERY_IRREC_KEYS, f"{path}.irrecoverable_examples[{idx}]", err
+            )
+            if not isinstance(item, dict):
+                continue
+            if item.get("min_repair_events") is not None or item.get("repair_witness") is not None:
+                err.append(f"{path}.irrecoverable_examples[{idx}]: expected null repair fields")
+            if item.get("reverse_bfs_reachable") is not False or item.get("forward_bfs_reachable") is not False:
+                err.append(f"{path}.irrecoverable_examples[{idx}]: expected unrecoverable booleans")
+            reason = item.get("reason")
+            for needle in ("node 0", "no lower-index source", "no event can set node 0 active"):
+                if not _nonempty_str(reason) or needle not in reason:
+                    err.append(f"{path}.irrecoverable_examples[{idx}].reason: missing {needle!r}")
+    if actual.get("all_recover_in_1") is not False:
+        err.append(f"{path}.all_recover_in_1: expected False")
+
+
+def _iter_text_fields(value: Any, path: str) -> Iterable[Tuple[str, str]]:
+    if isinstance(value, dict):
+        for k, v in value.items():
+            yield from _iter_text_fields(v, f"{path}.{k}")
+    elif isinstance(value, list):
+        for i, v in enumerate(value):
+            yield from _iter_text_fields(v, f"{path}[{i}]")
+    elif isinstance(value, str):
+        yield path, value
+
+
+def _text_claim_errors(value: Any, label: str) -> List[str]:
+    err: List[str] = []
+    stale_phrases = (
+        "no supplied edges or graph topology",
+        "no supplied graph topology",
+        "no supplied active topology",
+        "no supplied edges",
+    )
+    qualifications = (
+        "no claim is made that no interaction structure or fixed graph topology is supplied at all",
+        "do not claim fixed graph topology is absent without this qualification",
+        "no claim is made that fixed graph topology or all interaction structure is absent",
+        "do not claim fixed graph topology absent without this qualification",
+        "fixed graph topology is not claimed absent without this qualification",
+    )
+    for path, text in _iter_text_fields(value, label):
+        low = text.lower()
+        for phrase in stale_phrases:
+            if phrase in low:
+                err.append(f"{path}: stale unqualified claim {phrase!r}")
+        if "fixed graph topology" in low and not any(q in low for q in qualifications):
+            err.append(f"{path}: unqualified fixed-graph-topology claim")
+        if "no colour update on nodes alone reproduces" in low and "refut" not in low:
+            err.append(f"{path}: stale unqualified node-colour-impossible claim")
+        if "cannot reproduce activation enablement" in low and "refut" not in low:
+            err.append(f"{path}: stale unqualified node-colour-impossible claim")
+    return err
+
+
+def _check_recovery_boundary_comparison(
+    actual: Any,
+    expected: Dict[str, Any],
+    gen_exp: Dict[str, Any],
+    con_exp: Dict[str, Any],
+    ada_exp: Dict[str, Any],
+    path: str,
+    err: List[str],
+) -> None:
+    _check_key_set(actual, RECOVERY_COMPARISON_KEYS, path, err)
+    if not isinstance(actual, dict):
+        return
+    a_block = actual.get("family_A_role_catalyzed_generations")
+    _check_key_set(a_block, RECOVERY_COMPARISON_A_KEYS, f"{path}.family_A_role_catalyzed_generations", err)
+    if isinstance(a_block, dict):
+        if a_block.get("all_recover_in_1") is not True:
+            err.append(f"{path}.family_A_role_catalyzed_generations.all_recover_in_1: expected True")
+        principle = a_block.get("principle")
+        for needle in ("<=1 event", "star", "vacuous"):
+            if not _nonempty_str(principle) or needle not in principle:
+                err.append(f"{path}.family_A_role_catalyzed_generations.principle: missing {needle!r}")
+        a_by = a_block.get("by_graph")
+        if not isinstance(a_by, dict) or set(a_by.keys()) != set(GRAPHS):
+            err.append(f"{path}.family_A_role_catalyzed_generations.by_graph: wrong graph keys")
+        else:
+            for g in GRAPHS:
+                exp_row = expected["family_A_role_catalyzed_generations"]["by_graph"][g]
+                _subset(
+                    exp_row,
+                    a_by[g],
+                    f"{path}.family_A_role_catalyzed_generations.by_graph.{g}",
+                    err,
+                )
+                _check_recovery_full(
+                    a_by[g],
+                    f"{path}.family_A_role_catalyzed_generations.by_graph.{g}",
+                    gen_exp["by_graph"][g]["all_reachable_goal_damage_recovery"],
+                    err,
+                    compact_cross=True,
+                )
+    b_block = actual.get("family_B_resource_condensation")
+    _check_key_set(b_block, RECOVERY_COMPARISON_B_KEYS, f"{path}.family_B_resource_condensation", err)
+    if isinstance(b_block, dict):
+        principle = b_block.get("principle")
+        for needle in ("560 cases", "105 reachable goal states", "387 cost 1", "53 >1", "max 3", "0 unrecoverable"):
+            if not _nonempty_str(principle) or needle not in principle:
+                err.append(f"{path}.family_B_resource_condensation.principle: missing {needle!r}")
+        b_by = b_block.get("by_graph")
+        if not isinstance(b_by, dict) or set(b_by.keys()) != set(GRAPHS):
+            err.append(f"{path}.family_B_resource_condensation.by_graph: wrong graph keys")
+        else:
+            for g in GRAPHS:
+                exp_row = expected["family_B_resource_condensation"]["by_graph"][g]
+                _subset(
+                    exp_row,
+                    b_by[g],
+                    f"{path}.family_B_resource_condensation.by_graph.{g}",
+                    err,
+                )
+                _check_recovery_full(
+                    b_by[g],
+                    f"{path}.family_B_resource_condensation.by_graph.{g}",
+                    con_exp["by_graph"][g]["all_reachable_goal_damage_recovery"],
+                    err,
+                    compact_cross=True,
+                )
+        for field in ("path6_cost1_cases", "path6_total_cases", "path6_more_than_1_cases", "path6_max_repair_cost"):
+            exp_val = expected["family_B_resource_condensation"][field]
+            if b_block.get(field) != exp_val:
+                err.append(f"{path}.family_B_resource_condensation.{field}: expected {exp_val!r}")
+    c_block = actual.get("family_C_adaptive_topology_n4")
+    _check_key_set(c_block, RECOVERY_COMPARISON_C_KEYS, f"{path}.family_C_adaptive_topology_n4", err)
+    if isinstance(c_block, dict):
+        principle = c_block.get("principle")
+        for needle in (
+            "38 reachable goal states, 296 damage cases",
+            "84 cost 0, 96 cost 1, 18 cost 2, 60 cost 3, 38 irrecoverable node-0 disruptions",
+            "max recoverable repair cost 3",
+            "all_recover_in_1 false",
+        ):
+            if not _nonempty_str(principle) or needle not in principle:
+                err.append(f"{path}.family_C_adaptive_topology_n4.principle: missing {needle!r}")
+        c_summary = c_block.get("summary")
+        _check_ada_recovery(
+            c_summary, f"{path}.family_C_adaptive_topology_n4.summary", err, compact=True
+        )
+        _subset(
+            expected["family_C_adaptive_topology_n4"]["summary"],
+            c_summary,
+            f"{path}.family_C_adaptive_topology_n4.summary",
+            err,
+        )
+    qual = actual.get("shared_principle_qualification")
+    for needle in (
+        "One-step selected-witness recovery does NOT generalize",
+        "Family A all-reachable cases recover in <=1 event",
+        "Family B path6 has 387/560 cost1 with 53 >1",
+        "Family C has 38 reachable goal states/296 cases",
+        "38 irrecoverable node-0 disruptions",
+        "60 cost-3 cases",
+    ):
+        if not _nonempty_str(qual) or needle not in qual:
+            err.append(f"{path}.shared_principle_qualification: missing {needle!r}")
 
 
 def _check_recovery_full(
@@ -4268,6 +5680,29 @@ def _check_shared_principles(principles: Any, path: str, err: List[str]) -> None
         for p in principles
     ):
         err.append(f"{path}: missing selected-witness vs all-reachable qualification")
+    if not any(
+        "potential_interaction_structure=all_pairs_complete_supplied" in p
+        and "emergent_active_links" in p
+        and "supplied specialization" in p
+        and "do not claim fixed graph topology absent" in p
+        for p in principles
+    ):
+        err.append(f"{path}: missing supplied potential-interaction vs emergent-active-links qualification")
+    if not any(
+        "site-local richer node-colour encoding" in p
+        and "22,528 state/action pairs" in p
+        and "0 discrepancies" in p
+        and "NOT intrinsically necessary" in p
+        for p in principles
+    ):
+        err.append(f"{path}: missing site-local richer node-colour encoding qualification")
+    if not any(
+        "38 reachable goal states, 296 damage cases" in p
+        and "38 irrecoverable node-0 disruptions" in p
+        and "60 cost 3" in p
+        for p in principles
+    ):
+        err.append(f"{path}: missing adaptive recovery boundary qualification")
 
 
 def _check_cross_equal_cost_control(actual: Any, path: str, err: List[str]) -> None:
@@ -4320,9 +5755,9 @@ def _check_lean_recorded_list(actual: Any, path: str, err: List[str]) -> None:
     if len(set(actual)) != len(actual):
         err.append(f"{path}: duplicate theorem names")
         return
-    if actual != LEAN_THEOREMS[: len(actual)]:
+    if actual != list(LEAN_THEOREMS):
         err.append(
-            f"{path}: expected an ordered prefix of {LEAN_THEOREMS!r} got {actual!r}"
+            f"{path}: expected exact ordered list {LEAN_THEOREMS!r} got {actual!r}"
         )
 
 
@@ -4403,6 +5838,19 @@ def validate(
     _check_ada_rule_variants(ada_raw.get("rule_variants"), "raw.ada.rule_variants", err)
     _check_ada_scale(ada_raw.get("scale"), "raw.ada.scale", err)
     _check_key_set(ada_raw.get("site_layout"), ADA_SITE_LAYOUT_KEYS, "raw.ada.site_layout", err)
+    _check_node_colour_encoding(
+        ada_raw.get("site_local_node_colour_encoding"),
+        "raw.ada.site_local_node_colour_encoding",
+        err,
+    )
+    _check_ada_recovery(
+        ada_raw.get("all_reachable_goal_damage_recovery"),
+        "raw.ada.all_reachable_goal_damage_recovery",
+        err,
+    )
+    _check_potential_interaction_fields(
+        ada_raw, "raw.ada", err
+    )
     if ada_raw.get("rule_summary") != ADA_RULE_SUMMARY:
         err.append("raw.ada.rule_summary: does not match operational rule")
     if ada_raw.get("goal") != ADA_GOAL:
@@ -4608,6 +6056,53 @@ def validate(
             err.append("raw.cross.family_C.isomorphic_to_site_color_baselines: expected False")
         if isinstance(ada_raw.get("scale"), dict) and fc.get("scale_principle") != ada_raw["scale"].get("principle"):
             err.append("raw.cross.family_C.scale_principle != raw.ada.scale.principle")
+        note = fc.get("isomorphic_to_site_color_baselines_note")
+        for needle in (
+            "not isomorphic to the specific family A/B baseline",
+            "does NOT mean",
+            "site-local richer node-colour encoding exists and is exactly equivalent",
+        ):
+            if not _nonempty_str(note) or needle not in note:
+                err.append(f"raw.cross.family_C.isomorphic_to_site_color_baselines_note: missing {needle!r}")
+        if fc.get("separate_edge_register_sites_intrinsically_necessary") is not False:
+            err.append("raw.cross.family_C.separate_edge_register_sites_intrinsically_necessary: expected False")
+        if fc.get("site_local_richer_node_colour_encoding_equivalent") is not True:
+            err.append("raw.cross.family_C.site_local_richer_node_colour_encoding_equivalent: expected True")
+        _check_potential_interaction_fields(fc, "raw.cross.family_C", err)
+        _check_node_colour_encoding(
+            fc.get("site_local_node_colour_encoding"),
+            "raw.cross.family_C.site_local_node_colour_encoding",
+            err,
+        )
+        _check_ada_recovery(
+            fc.get("all_reachable_goal_damage_recovery"),
+            "raw.cross.family_C.all_reachable_goal_damage_recovery",
+            err,
+            compact=True,
+        )
+        if fc.get("emergent_active_links") != ada_raw.get("emergent_active_links"):
+            err.append("raw.cross.family_C.emergent_active_links != raw.ada.emergent_active_links")
+        if fc.get("site_local_node_colour_encoding") != ada_raw.get("site_local_node_colour_encoding"):
+            err.append("raw.cross.family_C.site_local_node_colour_encoding != raw.ada")
+        ada_enc = ada_raw.get("site_local_node_colour_encoding")
+        if isinstance(ada_enc, dict):
+            if fc.get("representation_claim") != ada_enc.get("claim"):
+                err.append("raw.cross.family_C.representation_claim != ada encoding claim")
+            if fc.get("representation_refuted_claim") != ada_enc.get("refuted_claim"):
+                err.append("raw.cross.family_C.representation_refuted_claim != ada encoding refuted_claim")
+            if not _nonempty_str(fc.get("representation_refuted_claim")) or "refuted" not in fc.get("representation_refuted_claim", ""):
+                err.append("raw.cross.family_C.representation_refuted_claim must record refutation")
+        distinct = fc.get("distinctness_evidence", "")
+        for needle in (
+            "causal-accessibility enablement",
+            "22,528 state/action pairs with 0 discrepancies",
+            "at most 1 node colour changed",
+            "separate edge-register sites are NOT intrinsically necessary",
+            "all-pairs complete potential interaction index",
+            "active links/topology are emergent",
+        ):
+            if not _nonempty_str(distinct) or needle not in distinct:
+                err.append(f"raw.cross.family_C.distinctness_evidence: missing {needle!r}")
     proj_raw = cross_raw.get("condensation_cost_model_boundary")
     _check_projection(
         proj_raw,
@@ -4629,6 +6124,26 @@ def validate(
     if not _nonempty_str(cross_raw.get("scope")):
         err.append("raw.cross.scope: expected non-empty string")
     _check_cross_equal_cost_control(cross_raw.get("equal_cost_control"), "raw.cross.equal_cost_control", err)
+    _check_recovery_boundary_comparison(
+        cross_raw.get("recovery_boundary_comparison"),
+        exp["cross"]["recovery_boundary_comparison"],
+        exp["gen"],
+        exp["con"],
+        exp["ada"],
+        "raw.cross.recovery_boundary_comparison",
+        err,
+    )
+    raw_ada_compact = _adaptive_recovery_compact_from_raw(
+        ada_raw.get("all_reachable_goal_damage_recovery")
+    )
+    if raw_ada_compact is not None:
+        if fc.get("all_reachable_goal_damage_recovery") != raw_ada_compact:
+            err.append("raw.cross.family_C.all_reachable_goal_damage_recovery != compact raw.ada recovery")
+        rbc = cross_raw.get("recovery_boundary_comparison")
+        if isinstance(rbc, dict):
+            c_blk = rbc.get("family_C_adaptive_topology_n4")
+            if isinstance(c_blk, dict) and c_blk.get("summary") != raw_ada_compact:
+                err.append("raw.cross.recovery_boundary_comparison.C.summary != compact raw.ada recovery")
 
     # --- Lean source declarations/statements/no forbidden tokens ---
     _check_lean_source(err)
@@ -4672,12 +6187,39 @@ def validate(
                     _check_key_set(cs_by.get(g), SUMMARY_CON_BY_GRAPH_KEYS, f"results.summary.con.by_graph.{g}", err)
         else:
             err.append("results.summary.resource_condensation: expected dict")
+        raw_ada_compact = _adaptive_recovery_compact_from_raw(
+            ada_raw.get("all_reachable_goal_damage_recovery")
+        )
         ada_summary = summary.get("adaptive_topology_organization")
         if isinstance(ada_summary, dict):
             _check_key_set(ada_summary, SUMMARY_ADA_KEYS, "results.summary.ada", err)
             _check_key_set(ada_summary.get("equal_cost_control"), SUMMARY_ADA_ECC_KEYS, "results.summary.ada.equal_cost_control", err)
             _check_key_set(ada_summary.get("causal_accessibility"), SUMMARY_ADA_CAUSAL_KEYS, "results.summary.ada.causal_accessibility", err)
             _check_key_set(ada_summary.get("scale"), SUMMARY_ADA_SCALE_KEYS, "results.summary.ada.scale", err)
+            _check_node_colour_encoding(
+                ada_summary.get("site_local_node_colour_encoding"),
+                "results.summary.ada.site_local_node_colour_encoding",
+                err,
+            )
+            _check_ada_recovery(
+                ada_summary.get("all_reachable_goal_damage_recovery"),
+                "results.summary.ada.all_reachable_goal_damage_recovery",
+                err,
+                compact=True,
+            )
+            _check_potential_interaction_fields(
+                ada_summary, "results.summary.ada", err
+            )
+            if ada_summary.get("site_local_node_colour_encoding") != ada_raw.get("site_local_node_colour_encoding"):
+                err.append("results.summary.ada.site_local_node_colour_encoding != raw.ada")
+            if raw_ada_compact is not None and ada_summary.get("all_reachable_goal_damage_recovery") != raw_ada_compact:
+                err.append("results.summary.ada.all_reachable_goal_damage_recovery != compact raw.ada recovery")
+            if ada_summary.get("emergent_active_links") != ada_raw.get("emergent_active_links"):
+                err.append("results.summary.ada.emergent_active_links != raw.ada")
+            if ada_summary.get("potential_interaction_structure") != ada_raw.get("potential_interaction_structure"):
+                err.append("results.summary.ada.potential_interaction_structure != raw.ada")
+            if ada_summary.get("potential_interaction_structure_lesson") != ada_raw.get("potential_interaction_structure_lesson"):
+                err.append("results.summary.ada.potential_interaction_structure_lesson != raw.ada")
             if isinstance(ada_summary.get("scale"), dict):
                 if not _nonempty_str(ada_summary["scale"].get("principle")):
                     err.append("results.summary.ada.scale.principle: expected non-empty string")
@@ -4698,13 +6240,25 @@ def validate(
             _check_key_set(cross_summary, SUMMARY_CROSS_KEYS, "results.summary.cross", err)
             if cross_summary.get("equal_cost_control") != cross_raw.get("equal_cost_control"):
                 err.append("results.summary.cross.equal_cost_control != raw.cross.equal_cost_control")
+            cfc_summary = cross_summary.get("family_C_invariants")
+            _check_key_set(cfc_summary, CROSS_FC_SUMMARY_KEYS, "results.summary.cross.family_C_invariants", err)
+            if isinstance(cfc_summary, dict) and isinstance(fc, dict):
+                for k in sorted(CROSS_FC_SUMMARY_KEYS):
+                    if cfc_summary.get(k) != fc.get(k):
+                        err.append(f"results.summary.cross.family_C_invariants.{k} != raw.cross.family_C")
             rb = cross_summary.get("recovery_boundary")
             if isinstance(rb, dict):
-                _check_key_set(rb, {"family_A_path6", "family_B_path6", "family_A_all_graphs", "family_B_all_graphs"}, "results.summary.cross.recovery_boundary", err)
+                _check_key_set(rb, SUMMARY_RECOVERY_BOUNDARY_KEYS, "results.summary.cross.recovery_boundary", err)
                 if isinstance(fa, dict) and rb.get("family_A_path6") != fa.get("all_reachable_goal_damage_recovery_by_graph", {}).get("path"):
                     err.append("results.summary.cross.recovery_boundary.family_A_path6 != raw.cross.family_A path")
                 if isinstance(fb, dict) and rb.get("family_B_path6") != fb.get("all_reachable_goal_damage_recovery_by_graph", {}).get("path"):
                     err.append("results.summary.cross.recovery_boundary.family_B_path6 != raw.cross.family_B path")
+                if isinstance(fc, dict) and rb.get("family_C_adaptive_topology_n4") != fc.get("all_reachable_goal_damage_recovery"):
+                    err.append("results.summary.cross.recovery_boundary.family_C_adaptive_topology_n4 != raw.cross.family_C recovery")
+                if rb.get("recovery_boundary_comparison") != cross_raw.get("recovery_boundary_comparison"):
+                    err.append("results.summary.cross.recovery_boundary.recovery_boundary_comparison != raw.cross")
+                if raw_ada_compact is not None and rb.get("family_C_adaptive_topology_n4") != raw_ada_compact:
+                    err.append("results.summary.cross.recovery_boundary.family_C_adaptive_topology_n4 != compact raw.ada recovery")
                 for fam_key, rec in (("family_A_all_graphs", exp["gen"]["by_graph"]), ("family_B_all_graphs", exp["con"]["by_graph"])):
                     block = rb.get(fam_key)
                     if not isinstance(block, dict) or set(block.keys()) != set(GRAPHS):
@@ -4755,6 +6309,8 @@ def validate(
                     err.append("results raw hash != expected new raw sha256")
             if actual_hash != EXPECTED_RAW_SHA256:
                 err.append("raw.json file hash != expected new raw sha256")
+    err.extend(_text_claim_errors(raw, "raw"))
+    err.extend(_text_claim_errors(results, "results"))
     return err
 
 
@@ -5572,6 +7128,197 @@ def _mutations() -> List[Tuple[str, str, Callable[[Dict[str, Any], Dict[str, Any
     add("auditor_rework2", "old by_graph recovery alias", _set_path(gp + ["path", "all_single_site_recoverable"], False))
     add("auditor_rework2", "summary ada wrong min", _set_results(["summary", "adaptive_topology_organization", "intact_min_events"], 5))
     add("auditor_rework2", "summary cross wrong min", _set_results(["summary", "cross_family", "family_C_invariants", "n4_intact_min_events"], 5))
+
+    # =====================================================================
+    # Auditor-rework 3 probes: site-local node-colour representation,
+    # supplied all-pairs potential interaction vs emergent links, adaptive
+    # all-reachable recovery boundary, cross-family recovery comparison,
+    # text claim qualifications, summary new fields, and Lean record shape.
+    # =====================================================================
+    aenc = ap + ["site_local_node_colour_encoding"]
+    asav = aenc + ["state_action_verification"]
+    age = aenc + ["goal_equivalence"]
+    add("auditor_rework3", "encoding study", _set_path(aenc + ["study"], "wrong"))
+    add("auditor_rework3", "encoding name", _set_path(aenc + ["encoding_name"], "wrong"))
+    add("auditor_rework3", "encoding sites", _set_path(aenc + ["sites"], 5))
+    add("auditor_rework3", "encoding alphabet 3", _set_path(aenc + ["site_layout", "site_alphabet_sizes", "3"], 8))
+    add("auditor_rework3", "encoding state space", _set_path(aenc + ["site_layout", "encoded_state_space_size"], 2048))
+    add("auditor_rework3", "encoding state bits", _set_path(aenc + ["site_layout", "state_space_bits"], 9))
+    add("auditor_rework3", "encoding store text", _set_path(aenc + ["site_layout", "edge_bit_storage"], "edge bits stored somewhere"))
+    add("auditor_rework3", "encoding action count", _set_path(aenc + ["actions", "count"], 21))
+    add("auditor_rework3", "encoding bond kind count", _set_path(aenc + ["actions", "counts_by_kind", "bond"], 5))
+    add("auditor_rework3", "encoding writes per event", _set_path(aenc + ["actions", "writes_per_event"], 2))
+    add("auditor_rework3", "encoding site local", _set_path(aenc + ["actions", "site_local"], False))
+    add("auditor_rework3", "encoding action names match", _set_path(aenc + ["actions", "action_names_match_original"], False))
+    add("auditor_rework3", "encoding action names", _set_path(aenc + ["actions", "names"], ["bond_01"]))
+    add("auditor_rework3", "encoding bond read write text", _set_path(aenc + ["actions", "reads_and_writes", "bond"], ""))
+    add("auditor_rework3", "encoding states checked", _set_path(asav + ["states_checked"], 1023))
+    add("auditor_rework3", "encoding actions checked", _set_path(asav + ["actions_checked"], 21))
+    add("auditor_rework3", "encoding total pairs", _set_path(asav + ["total_state_action_pairs"], 22527))
+    add("auditor_rework3", "encoding expected pairs", _set_path(asav + ["expected_pairs_states_times_actions"], 22527))
+    add("auditor_rework3", "encoding bijection", _set_path(asav + ["bijection_verified"], False))
+    add("auditor_rework3", "encoding enabled pairs", _set_path(asav + ["enabled_pairs"], 12543))
+    add("auditor_rework3", "encoding disabled pairs", _set_path(asav + ["disabled_pairs"], 9983))
+    add("auditor_rework3", "encoding enabled discrepancies", _set_path(asav + ["enabled_discrepancies"], 1))
+    add("auditor_rework3", "encoding disabled discrepancies", _set_path(asav + ["disabled_discrepancies"], 1))
+    add("auditor_rework3", "encoding transition discrepancies", _set_path(asav + ["transition_discrepancies"], 1))
+    add("auditor_rework3", "encoding discrepancies", _set_path(asav + ["discrepancies"], 1))
+    add("auditor_rework3", "encoding histogram zero", _set_path(asav + ["changed_node_colours_histogram", "0"], 5887))
+    add("auditor_rework3", "encoding histogram one", _set_path(asav + ["changed_node_colours_histogram", "1"], 6655))
+    add("auditor_rework3", "encoding max changed", _set_path(asav + ["max_changed_node_colours"], 2))
+    add("auditor_rework3", "encoding max changed le1", _set_path(asav + ["max_changed_node_colours_le_1"], False))
+    add("auditor_rework3", "encoding goal discrepancies", _set_path(asav + ["goal_predicate_discrepancies"], 1))
+    add("auditor_rework3", "encoding per action enabled", _set_path(asav + ["enabled_pairs_per_action", "activate_01"], 255))
+    add("auditor_rework3", "encoding enabled semantics", _set_path(asav + ["enabled_semantics_preserved"], False))
+    add("auditor_rework3", "encoding transition semantics", _set_path(asav + ["transition_semantics_preserved"], False))
+    add("auditor_rework3", "encoding encoded min", _set_path(age + ["encoded_intact_min_events"], 7))
+    add("auditor_rework3", "encoding min matches", _set_path(age + ["encoded_intact_min_events_matches_original"], False))
+    add("auditor_rework3", "encoding witness", _set_path(age + ["encoded_intact_witness"], []))
+    add("auditor_rework3", "encoding witness matches", _set_path(age + ["encoded_intact_witness_matches_original"], False))
+    add("auditor_rework3", "encoding goal equiv discrepancy", _set_path(age + ["goal_predicate_discrepancies"], 1))
+    add("auditor_rework3", "encoding separate necessary true", _set_path(aenc + ["separate_edge_register_sites_intrinsically_necessary"], True))
+    add("auditor_rework3", "encoding equivalent false", _set_path(aenc + ["site_local_richer_node_colour_encoding_equivalent"], False))
+    add("auditor_rework3", "encoding claim empty", _set_path(aenc + ["claim"], ""))
+    add("auditor_rework3", "encoding claim says necessary", _set_path(aenc + ["claim"], "Separate edge-register sites are intrinsically necessary."))
+    add("auditor_rework3", "encoding claim stale inaccessible", _set_path(aenc + ["claim"], "Node colour cannot reproduce activation enablement; separate edge registers are necessary."))
+    add("auditor_rework3", "encoding refuted empty", _set_path(aenc + ["refuted_claim"], ""))
+    add("auditor_rework3", "encoding lesson empty", _set_path(aenc + ["lesson"], ""))
+    add("auditor_rework3", "encoding baseline note empty", _set_path(aenc + ["baseline_distinction_note"], ""))
+    add("auditor_rework3", "encoding delete key", _del_path(aenc + ["goal_equivalence"]))
+    add("auditor_rework3", "potential structure wrong", _set_path(ap + ["potential_interaction_structure"], "emergent_links"))
+    add("auditor_rework3", "potential lesson empty", _set_path(ap + ["potential_interaction_structure_lesson"], ""))
+    add("auditor_rework3", "potential lesson missing supplied", _set_path(ap + ["potential_interaction_structure_lesson"], "All-pairs interaction is emergent; there is no fixed graph topology."))
+    add("auditor_rework3", "emergent flag false", _set_path(ap + ["emergent_active_links", "emergent"], False))
+    add("auditor_rework3", "emergent initial links nonempty", _set_path(ap + ["emergent_active_links", "initial_active_links"], ["01"]))
+    add("auditor_rework3", "emergent lesson empty", _set_path(ap + ["emergent_active_links", "lesson"], ""))
+    add("auditor_rework3", "causal potential structure wrong", _set_path(ac + ["potential_interaction_structure"], "emergent"))
+    add("auditor_rework3", "causal emergent lesson empty", _set_path(ac + ["emergent_active_links_lesson"], ""))
+    add("auditor_rework3", "cross C potential structure wrong", _set_path(cfc + ["potential_interaction_structure"], "all_pairs_emergent"))
+    add("auditor_rework3", "cross C emergent flag false", _set_path(cfc + ["emergent_active_links", "emergent"], False))
+    add("auditor_rework3", "cross C recovery total", _set_path(cfc + ["all_reachable_goal_damage_recovery", "total_cases"], 295))
+    add("auditor_rework3", "cross C recovery cost3", _set_path(cfc + ["all_reachable_goal_damage_recovery", "cost3_cases"], 59))
+    add("auditor_rework3", "cross C recovery unrecoverable", _set_path(cfc + ["all_reachable_goal_damage_recovery", "unrecoverable_cases"], 37))
+    add("auditor_rework3", "cross C recovery all1", _set_path(cfc + ["all_reachable_goal_damage_recovery", "all_recover_in_1"], True))
+    add("auditor_rework3", "cross C recovery remove key", _del_path(cfc + ["all_reachable_goal_damage_recovery", "combinatorial_cross_check"]))
+    add("auditor_rework3", "cross C encoding discrepancies", _set_path(cfc + ["site_local_node_colour_encoding", "state_action_verification", "discrepancies"], 1))
+    add("auditor_rework3", "cross C encoding separate necessary", _set_path(cfc + ["separate_edge_register_sites_intrinsically_necessary"], True))
+    add("auditor_rework3", "cross C representation refuted empty", _set_path(cfc + ["representation_refuted_claim"], ""))
+    add("auditor_rework3", "cross C isomorphic note empty", _set_path(cfc + ["isomorphic_to_site_color_baselines_note"], ""))
+    add("auditor_rework3", "cross C distinctness empty", _set_path(cfc + ["distinctness_evidence"], ""))
+
+    ar = ap + ["all_reachable_goal_damage_recovery"]
+    add("auditor_rework3", "ada rec reachable states", _set_path(ar + ["reachable_states_from_initial"], 1023))
+    add("auditor_rework3", "ada rec full size", _set_path(ar + ["full_state_space_size"], 512))
+    add("auditor_rework3", "ada rec reachable goals", _set_path(ar + ["reachable_goal_states"], 37))
+    add("auditor_rework3", "ada rec full goals", _set_path(ar + ["full_state_space_goal_states"], 37))
+    add("auditor_rework3", "ada rec total cases", _set_path(ar + ["total_cases"], 295))
+    add("auditor_rework3", "ada rec cost0", _set_path(ar + ["cost0_cases"], 83))
+    add("auditor_rework3", "ada rec cost1", _set_path(ar + ["cost1_cases"], 95))
+    add("auditor_rework3", "ada rec cost2", _set_path(ar + ["cost2_cases"], 17))
+    add("auditor_rework3", "ada rec cost3", _set_path(ar + ["cost3_cases"], 59))
+    add("auditor_rework3", "ada rec hist cost3", _set_path(ar + ["cost_histogram", "3"], 61))
+    add("auditor_rework3", "ada rec hist unrecoverable", _set_path(ar + ["cost_histogram", "unrecoverable"], 37))
+    add("auditor_rework3", "ada rec recoverable", _set_path(ar + ["recoverable_cases"], 257))
+    add("auditor_rework3", "ada rec gt1", _set_path(ar + ["more_than_1_cases"], 77))
+    add("auditor_rework3", "ada rec unrecoverable", _set_path(ar + ["unrecoverable_cases"], 37))
+    add("auditor_rework3", "ada rec irrecoverable node0", _set_path(ar + ["irrecoverable_node_0_disruptions"], 37))
+    add("auditor_rework3", "ada rec irrecoverable by site", _set_path(ar + ["irrecoverable_by_site"], {"node_0": 37}))
+    add("auditor_rework3", "ada rec all unrec node0", _set_path(ar + ["all_unrecoverable_are_node_0_disruptions"], False))
+    add("auditor_rework3", "ada rec max cost", _set_path(ar + ["max_repair_cost"], 2))
+    add("auditor_rework3", "ada rec all1 true", _set_path(ar + ["all_recover_in_1"], True))
+    add("auditor_rework3", "ada rec site node1", _set_path(ar + ["cost_counts_by_site", "node_1"], {"1": 24, "2": 15}))
+    add("auditor_rework3", "ada rec goal dist", _set_path(ar + ["goal_edge_count_distribution", "3"], 15))
+    add("auditor_rework3", "ada rec combo expected total", _set_path(ar + ["combinatorial_cross_check", "expected_total_cases"], 295))
+    add("auditor_rework3", "ada rec combo matches total", _set_path(ar + ["combinatorial_cross_check", "matches_total_cases"], False))
+    add("auditor_rework3", "ada rec combo K4 3", _set_path(ar + ["combinatorial_cross_check", "connected_spanning_edge_subsets_of_K4_by_edge_count", "3"], 15))
+    add("auditor_rework3", "ada rec node0 check", _set_path(ar + ["node0_irrecoverability_exhaustive_check_passed"], False))
+    add("auditor_rework3", "ada rec events writing node0", _set_path(ar + ["events_writing_node_0"], []))
+    add("auditor_rework3", "ada rec activate writing node0", _set_path(ar + ["activate_events_writing_node_0"], ["activate_01"]))
+    add("auditor_rework3", "ada rec node0 witnesses", _set_path(ar + ["node0_activation_exhaustive_witnesses"], [{"event": "activate_01"}]))
+    add("auditor_rework3", "ada rec forward passed", _set_path(ar + ["forward_bfs_independent_check", "passed"], False))
+    add("auditor_rework3", "ada rec forward rec checked", _set_path(ar + ["forward_bfs_independent_check", "recoverable_cases_checked"], 257))
+    add("auditor_rework3", "ada rec forward unrec checked", _set_path(ar + ["forward_bfs_independent_check", "unrecoverable_cases_checked"], 37))
+    add("auditor_rework3", "ada rec forward dist disc", _set_path(ar + ["forward_bfs_independent_check", "distance_discrepancies"], 1))
+    add("auditor_rework3", "ada rec forward reach disc", _set_path(ar + ["forward_bfs_independent_check", "reachability_discrepancies"], 1))
+    add("auditor_rework3", "ada rec forward mismatches", _set_path(ar + ["forward_bfs_independent_check", "mismatch_examples"], [{"x": 1}]))
+    add("auditor_rework3", "ada rec example goal", _set_path(ar + ["example_gt1_witnesses", 0, "goal_state"], [1, 1, 1, 1, 0, 0, 0, 0, 1, 1]))
+    add("auditor_rework3", "ada rec example damage event", _set_path(ar + ["example_gt1_witnesses", 0, "damage_event"], "disrupt_edge_13"))
+    add("auditor_rework3", "ada rec example damaged state", _set_path(ar + ["example_gt1_witnesses", 0, "damaged_state"], [1, 1, 1, 1, 0, 0, 1, 0, 1, 1]))
+    add("auditor_rework3", "ada rec example min", _set_path(ar + ["example_gt1_witnesses", 0, "min_repair_events"], 2))
+    add("auditor_rework3", "ada rec example witness", _set_path(ar + ["example_gt1_witnesses", 0, "repair_witness"], ["bond_01", "activate_01"]))
+    add("auditor_rework3", "ada rec example witness reaches", _set_path(ar + ["example_gt1_witnesses", 0, "repair_witness_reaches_goal"], False))
+    add("auditor_rework3", "ada rec example site label", _set_path(ar + ["example_gt1_witnesses", 0, "disrupted_site_label"], "edge_13"))
+    add("auditor_rework3", "ada rec examples empty", _set_path(ar + ["example_gt1_witnesses"], []))
+    add("auditor_rework3", "ada rec irrecoverable forward", _set_path(ar + ["irrecoverable_examples", 0, "forward_bfs_reachable"], True))
+    add("auditor_rework3", "ada rec irrecoverable reverse", _set_path(ar + ["irrecoverable_examples", 0, "reverse_bfs_reachable"], True))
+    add("auditor_rework3", "ada rec irrecoverable min", _set_path(ar + ["irrecoverable_examples", 0, "min_repair_events"], 1))
+    add("auditor_rework3", "ada rec irrecoverable reason", _set_path(ar + ["irrecoverable_examples", 0, "reason"], ""))
+    add("auditor_rework3", "ada rec irrecoverable empty", _set_path(ar + ["irrecoverable_examples"], []))
+    add("auditor_rework3", "ada rec definition empty", _set_path(ar + ["definition"], ""))
+    add("auditor_rework3", "ada rec damage rule empty", _set_path(ar + ["damage_rule"], ""))
+    add("auditor_rework3", "ada rec node0 argument empty", _set_path(ar + ["node0_irrecoverability_argument"], ""))
+    add("auditor_rework3", "ada rec lesson empty", _set_path(ar + ["lesson"], ""))
+    add("auditor_rework3", "ada rec lesson missing boundary", _set_path(ar + ["lesson"], "All cases recover."))
+
+    rbc = ["cross_family", "recovery_boundary_comparison"]
+    add("auditor_rework3", "recovery comparison delete A key", _del_path(rbc + ["family_A_role_catalyzed_generations"]))
+    add("auditor_rework3", "recovery comparison A all1", _set_path(rbc + ["family_A_role_catalyzed_generations", "all_recover_in_1"], False))
+    add("auditor_rework3", "recovery comparison A path total", _set_path(rbc + ["family_A_role_catalyzed_generations", "by_graph", "path", "total_cases"], 136))
+    add("auditor_rework3", "recovery comparison A star all1", _set_path(rbc + ["family_A_role_catalyzed_generations", "by_graph", "star", "all_recover_in_1"], True))
+    add("auditor_rework3", "recovery comparison A principle empty", _set_path(rbc + ["family_A_role_catalyzed_generations", "principle"], ""))
+    add("auditor_rework3", "recovery comparison B total", _set_path(rbc + ["family_B_resource_condensation", "path6_total_cases"], 559))
+    add("auditor_rework3", "recovery comparison B cost1", _set_path(rbc + ["family_B_resource_condensation", "path6_cost1_cases"], 386))
+    add("auditor_rework3", "recovery comparison B gt1", _set_path(rbc + ["family_B_resource_condensation", "path6_more_than_1_cases"], 52))
+    add("auditor_rework3", "recovery comparison B max", _set_path(rbc + ["family_B_resource_condensation", "path6_max_repair_cost"], 2))
+    add("auditor_rework3", "recovery comparison B star total", _set_path(rbc + ["family_B_resource_condensation", "by_graph", "star", "total_cases"], 609))
+    add("auditor_rework3", "recovery comparison B principle empty", _set_path(rbc + ["family_B_resource_condensation", "principle"], ""))
+    add("auditor_rework3", "recovery comparison C total", _set_path(rbc + ["family_C_adaptive_topology_n4", "summary", "total_cases"], 295))
+    add("auditor_rework3", "recovery comparison C cost3", _set_path(rbc + ["family_C_adaptive_topology_n4", "summary", "cost3_cases"], 59))
+    add("auditor_rework3", "recovery comparison C unrec node0", _set_path(rbc + ["family_C_adaptive_topology_n4", "summary", "irrecoverable_node_0_disruptions"], 37))
+    add("auditor_rework3", "recovery comparison C all1", _set_path(rbc + ["family_C_adaptive_topology_n4", "summary", "all_recover_in_1"], True))
+    add("auditor_rework3", "recovery comparison C principle empty", _set_path(rbc + ["family_C_adaptive_topology_n4", "principle"], ""))
+    add("auditor_rework3", "recovery comparison qualification empty", _set_path(rbc + ["shared_principle_qualification"], ""))
+    add("auditor_rework3", "recovery comparison qualification wrong", _set_path(rbc + ["shared_principle_qualification"], "Selected-witness recovery generalizes to all families and all goals."))
+
+    sa3 = ["summary", "adaptive_topology_organization"]
+    sx3 = ["summary", "cross_family"]
+    add("auditor_rework3", "summary ada encoding discrepancies", _set_results(sa3 + ["site_local_node_colour_encoding", "state_action_verification", "discrepancies"], 1))
+    add("auditor_rework3", "summary ada encoding pairs", _set_results(sa3 + ["site_local_node_colour_encoding", "state_action_verification", "total_state_action_pairs"], 22527))
+    add("auditor_rework3", "summary ada encoding flag", _set_results(sa3 + ["site_local_node_colour_encoding", "separate_edge_register_sites_intrinsically_necessary"], True))
+    add("auditor_rework3", "summary ada rec cost3", _set_results(sa3 + ["all_reachable_goal_damage_recovery", "cost3_cases"], 59))
+    add("auditor_rework3", "summary ada rec unrecoverable", _set_results(sa3 + ["all_reachable_goal_damage_recovery", "unrecoverable_cases"], 37))
+    add("auditor_rework3", "summary ada rec all1", _set_results(sa3 + ["all_reachable_goal_damage_recovery", "all_recover_in_1"], True))
+    add("auditor_rework3", "summary ada rec irrecoverable examples", _set_results(sa3 + ["all_reachable_goal_damage_recovery", "irrecoverable_examples"], []))
+    add("auditor_rework3", "summary ada potential structure", _set_results(sa3 + ["potential_interaction_structure"], "emergent"))
+    add("auditor_rework3", "summary ada potential lesson", _set_results(sa3 + ["potential_interaction_structure_lesson"], ""))
+    add("auditor_rework3", "summary ada emergent flag", _set_results(sa3 + ["emergent_active_links", "emergent"], False))
+    add("auditor_rework3", "summary ada delete encoding", _del_results(sa3 + ["site_local_node_colour_encoding"]))
+    add("auditor_rework3", "summary cross rb C total", _set_results(sx3 + ["recovery_boundary", "family_C_adaptive_topology_n4", "total_cases"], 295))
+    add("auditor_rework3", "summary cross rb C unrec node0", _set_results(sx3 + ["recovery_boundary", "family_C_adaptive_topology_n4", "irrecoverable_node_0_disruptions"], 37))
+    add("auditor_rework3", "summary cross rb C all1", _set_results(sx3 + ["recovery_boundary", "family_C_adaptive_topology_n4", "all_recover_in_1"], True))
+    add("auditor_rework3", "summary cross rb comparison C cost3", _set_results(sx3 + ["recovery_boundary", "recovery_boundary_comparison", "family_C_adaptive_topology_n4", "summary", "cost3_cases"], 59))
+    add("auditor_rework3", "summary cross rb comparison B total", _set_results(sx3 + ["recovery_boundary", "recovery_boundary_comparison", "family_B_resource_condensation", "path6_total_cases"], 559))
+    add("auditor_rework3", "summary cross rb delete key", _del_results(sx3 + ["recovery_boundary", "recovery_boundary_comparison"]))
+    add("auditor_rework3", "summary cross fc separate necessary", _set_results(sx3 + ["family_C_invariants", "separate_edge_register_sites_intrinsically_necessary"], True))
+    add("auditor_rework3", "summary cross fc equivalent false", _set_results(sx3 + ["family_C_invariants", "site_local_richer_node_colour_encoding_equivalent"], False))
+    add("auditor_rework3", "summary cross fc potential structure", _set_results(sx3 + ["family_C_invariants", "potential_interaction_structure"], "emergent"))
+    add("auditor_rework3", "summary cross fc rec unrecoverable", _set_results(sx3 + ["family_C_invariants", "all_reachable_goal_damage_recovery", "unrecoverable_cases"], 37))
+    add("auditor_rework3", "summary cross fc encoding pairs", _set_results(sx3 + ["family_C_invariants", "site_local_node_colour_encoding", "state_action_verification", "total_state_action_pairs"], 22527))
+    add("auditor_rework3", "summary cross fc refuted empty", _set_results(sx3 + ["family_C_invariants", "representation_refuted_claim"], ""))
+    add("auditor_rework3", "summary cross fc delete emergent", _del_results(sx3 + ["family_C_invariants", "emergent_active_links"]))
+
+    # Text claim qualifications and Lean record shape.
+    add("auditor_rework3", "raw stale no supplied edges", _set_path(ap + ["scope"], "NO supplied edges or graph topology; edges form automatically."))
+    add("auditor_rework3", "raw unqualified fixed topology", _set_path(["cross_family", "scope"], "There is no fixed graph topology; active links are emergent."))
+    add("auditor_rework3", "raw unqualified node colour impossible", _set_path(aenc + ["baseline_distinction_note"], "No colour update on nodes alone reproduces activation enablement."))
+    add("auditor_rework3", "shared principle topology unqualified", _mutate_shared_principles("so do not claim fixed graph topology absent without this qualification", "fixed graph topology is absent"))
+    add("auditor_rework3", "shared principle potential missing", _mutate_shared_principles("potential_interaction_structure=all_pairs_complete_supplied", "potential_interaction_structure=unspecified"))
+    add("auditor_rework3", "shared principle encoding missing", _mutate_shared_principles("NOT intrinsically necessary", "intrinsically necessary"))
+    add("auditor_rework3", "shared principle C boundary missing", _mutate_shared_principles("38 irrecoverable node-0 disruptions", "some irrecoverable cases"))
+    add("auditor_rework3", "lean record adds witness", _set_results(["summary", "lean_theorems"], list(LEAN_THEOREMS) + ["cond_run_witness"]))
+    add("auditor_rework3", "lean record prefix four", _set_results(["summary", "lean_theorems"], list(LEAN_THEOREMS[:4])))
+    add("auditor_rework3", "lean record swap order", _set_results(["summary", "lean_theorems"], [LEAN_THEOREMS[0], LEAN_THEOREMS[2], LEAN_THEOREMS[1], LEAN_THEOREMS[3], LEAN_THEOREMS[4]]))
+    add("auditor_rework3", "lean record witness only", _set_results(["summary", "lean_theorems"], ["cond_run_witness", "ada_run_witness"]))
     return muts
 
 
@@ -5633,8 +7380,12 @@ def main() -> int:
     errors = validate(raw, results, DATA, hash_check=True)
     probes, cats, failures = tamper_test(raw, results, DATA)
     lean_facts = lean_source_facts()
+    floor_ok = (
+        probes >= MIN_TAMPER_PROBES
+        and len(cats) >= MIN_TAMPER_CATEGORIES
+    )
     report = {
-        "status": "PASS" if (not errors and not failures) else "FAIL",
+        "status": "PASS" if (not errors and not failures and floor_ok) else "FAIL",
         "checks": [
             "raw_schema",
             "generational_independent_bfs_topology_repair",
@@ -5649,6 +7400,10 @@ def main() -> int:
             "condensation_delayed_projection_recomputed",
             "adaptive_topology_bfs_controls_recomputed",
             "adaptive_rule_variants_and_scale_recomputed",
+            "site_local_node_colour_encoding_recomputed",
+            "adaptive_all_reachable_goal_damage_recovery_recomputed",
+            "potential_interaction_structure_qualifications_checked",
+            "recovery_boundary_comparison_checked",
             "adaptive_cross_family_invariants_recomputed",
             "shared_principle_qualifications_checked",
             "cross_family_direct_keys_and_equal_cost",
@@ -5664,7 +7419,10 @@ def main() -> int:
         "tamper_probes": probes,
         "tamper_categories": cats,
         "tamper_failures": failures,
-        "tamper_coverage_minima": {"total": 300, "categories": 9},
+        "tamper_coverage_minima": {
+            "total": MIN_TAMPER_PROBES,
+            "categories": MIN_TAMPER_CATEGORIES,
+        },
     }
     print(json.dumps(report, indent=2, sort_keys=True))
     return 0 if report["status"] == "PASS" else 1

@@ -103,15 +103,111 @@ LEAN_THEOREMS = (
     "adaptive_topology_spanning_lower_bound",
 )
 LEAN_STATEMENT_TOKENS = {
-    "first_writer_necessity": "∃ e ∈ word, e.write = i",
-    "autonomous_accumulation_lower_bound": "(activeSites active y \\ activeSites active x).card ≤ word.length",
-    "combined_structure_growth_lower_bound": "((structureSites p q y) \\ (structureSites p q x)).card ≤ word.length",
-    "condensation_priming_lower_bound": "k + 1 ≤ word.length",
-    "adaptive_topology_spanning_lower_bound": "2 * (Nnodes.card - 1) ≤ word.length",
+    "first_writer_necessity": (
+        "∃ e ∈ word, e.write = i",
+    ),
+    "autonomous_accumulation_lower_bound": (
+        "(activeSites active y \\ activeSites active x).card ≤ word.length",
+    ),
+    "combined_structure_growth_lower_bound": (
+        "((structureSites p q y) \\ (structureSites p q x)).card ≤ word.length",
+    ),
+    "condensation_priming_lower_bound": (
+        "∀ e ∈ word, CondAdmissible e",
+        "k + 1 ≤ word.length",
+        "1 ≤ k",
+    ),
+    "adaptive_topology_spanning_lower_bound": (
+        "nodeActive edgeActive : Fin nsites → Q → Bool",
+        "activeSitesIdx nodeActive x",
+        "edgeActive i (x i)",
+        "2 * (Nnodes.card - 1) ≤ word.length",
+    ),
+}
+LEAN_WITNESS_THEOREMS = (
+    "constantCatEvent_not_admissible",
+    "cond_run_witness",
+    "cond_disrupt_run_witness",
+    "cond_admissible_witness",
+    "cond_init_witness",
+    "cond_structure_count",
+    "cond_rule_examples",
+    "condensation_witness_lower_bound",
+    "ada_run_witness",
+    "ada_hpartition",
+    "ada_hinitNode",
+    "ada_hinitEdge",
+    "ada_hfinalNodes",
+    "ada_hfinalEdges",
+    "adaptive_witness_lower_bound",
+    "ada_witness_counts",
+)
+LEAN_WITNESS_TOKENS = {
+    "constantCatEvent_not_admissible": (
+        "¬ CondAdmissible",
+        "rule := fun _ _ => some CAT",
+    ),
+    "cond_run_witness": ("runLocal condInit condWord = some condFinal",),
+    "cond_disrupt_run_witness": ("runLocal condInit [d5] = some condInit",),
+    "cond_admissible_witness": ("∀ e ∈ condWord, CondAdmissible e",),
+    "cond_init_witness": ("∀ i, condInit i = VAC ∨ condInit i = RAW",),
+    "cond_structure_count": ("(activeSites isStructureVal condFinal).card = 3",),
+    "cond_rule_examples": (
+        "condRule .disrupt [RAW, CAT] DOUBLE = some VAC",
+        "condRule (.gather 2) [RAW, RAW] VAC = some DOUBLE",
+        "condRule (.condense 2) [RAW, RAW] DOUBLE = some CAT",
+        "condRule .growCatalyst [RAW, CAT] RAW = some CAT",
+        "condRule .organize [ROLE, VAC] DOUBLE = some ROLE",
+    ),
+    "condensation_witness_lower_bound": ("3 + 1 ≤ condWord.length",),
+    "ada_run_witness": ("runLocal adaInit adaWord = some adaFinal",),
+    "ada_hpartition": ("Disjoint adaNnodes adaNedges",),
+    "ada_hinitNode": ("(activeSitesIdx adaNodeActive adaInit).card ≤ 1",),
+    "ada_hinitEdge": ("∀ i, adaEdgeActive i (adaInit i) = false",),
+    "ada_hfinalNodes": ("∀ i ∈ adaNnodes, adaNodeActive i (adaFinal i) = true",),
+    "ada_hfinalEdges": (
+        "adaNnodes.card - 1 ≤ (adaNedges.filter (fun i => adaEdgeActive i (adaFinal i) = true)).card",
+    ),
+    "adaptive_witness_lower_bound": (
+        "2 * (adaNnodes.card - 1) ≤ adaWord.length",
+    ),
+    "ada_witness_counts": (
+        "adaNnodes.card = 4",
+        "(adaNedges.filter (fun i => adaEdgeActive i (adaFinal i) = true)).card = 3",
+        "adaWord.length = 6",
+    ),
+}
+LEAN_REQUIRED_DEFINITIONS = {
+    "CondRuleTag": (
+        "inductive CondRuleTag",
+        "gather (threshold : Nat)",
+        "condense (threshold : Nat)",
+        "growCatalyst",
+        "organize",
+        "disrupt",
+    ),
+    "condRule": ("def condRule",),
+    "CondAdmissible": (
+        "def CondAdmissible",
+        "∃ tag : CondRuleTag, e.rule = condRule tag",
+    ),
+    "activeSitesIdx": ("def activeSitesIdx",),
+    "siteStructureSites": ("def siteStructureSites",),
+}
+LEAN_THEOREM_FORBIDDEN_TOKENS = {
+    "condensation_priming_lower_bound": (
+        "hstep",
+        "primed : Q → Bool",
+        "isStruct primed",
+    ),
+    "adaptive_topology_spanning_lower_bound": (
+        "hpredDisj",
+        "nodeActive edgeActive : Q → Bool",
+    ),
 }
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-MIN_TAMPER_PROBES = 300
-MIN_TAMPER_CATEGORIES = 9
+MIN_TAMPER_PROBES = 940
+MIN_TAMPER_CATEGORIES = 14
 RAW_SCHEMA = "autonomous_dialectic_stage1_v1"
 RESULTS_SCHEMA = "autonomous_dialectic_stage1_results_v1"
 
@@ -358,6 +454,24 @@ def _normalize_axioms(raw: str) -> List[str]:
     )
 
 
+def _lean_cleaned_normalized(src: str) -> str:
+    cleaned = re.sub(r"/-.*?-/", "", src, flags=re.S)
+    cleaned = re.sub(r"--[^\n]*", "", cleaned)
+    return re.sub(r"\s+", " ", cleaned)
+
+
+def _lean_statement_slice(src: str, name: str) -> str:
+    cleaned = _lean_cleaned_normalized(src)
+    match = re.search(r"\btheorem\s+" + re.escape(name) + r"\b", cleaned)
+    if not match:
+        return ""
+    tail = cleaned[match.start():]
+    end = tail.find(":= by")
+    if end < 0:
+        end = min(len(tail), 2500)
+    return tail[:end]
+
+
 def check_gates(errors: List[str], details: Dict[str, Any]) -> None:
     # 1. Independent verifier (JSON report; --json accepted for symmetry).
     p = _run([sys.executable, str(S1 / "verifier.py"), "--json"], cwd=ROOT)
@@ -433,13 +547,36 @@ def check_gates(errors: List[str], details: Dict[str, Any]) -> None:
             errors.append(f"lean_forbidden:{tok}")
     if "namespace AutonomousOrganization.DialecticStage1" not in src:
         errors.append("lean_namespace_missing")
-    normalized_src = re.sub(r"\s+", " ", src)
+    normalized_src = _lean_cleaned_normalized(src)
+    theorem_positions: List[Tuple[int, str]] = []
     for thm in LEAN_THEOREMS:
-        if not re.search(r"\btheorem\s+" + re.escape(thm) + r"\b", src):
+        match = re.search(r"\btheorem\s+" + re.escape(thm) + r"\b", normalized_src)
+        if not match:
             errors.append(f"lean_theorem_missing:{thm}")
-        token = LEAN_STATEMENT_TOKENS[thm]
-        if token not in normalized_src:
-            errors.append(f"lean_statement_token_missing:{thm}")
+        else:
+            theorem_positions.append((match.start(), thm))
+        for token in LEAN_STATEMENT_TOKENS[thm]:
+            if token not in normalized_src:
+                errors.append(f"lean_statement_token_missing:{thm}:{token}")
+    if [thm for _, thm in sorted(theorem_positions)] != list(LEAN_THEOREMS):
+        errors.append("lean_theorem_order_mismatch")
+    for witness in LEAN_WITNESS_THEOREMS:
+        if not re.search(
+            r"\b(theorem|lemma)\s+" + re.escape(witness) + r"\b", normalized_src
+        ):
+            errors.append(f"lean_witness_missing:{witness}")
+        for token in LEAN_WITNESS_TOKENS[witness]:
+            if token not in normalized_src:
+                errors.append(f"lean_witness_token_missing:{witness}:{token}")
+    for name, tokens in LEAN_REQUIRED_DEFINITIONS.items():
+        for token in tokens:
+            if token not in normalized_src:
+                errors.append(f"lean_definition_missing:{name}:{token}")
+    for thm, banned in LEAN_THEOREM_FORBIDDEN_TOKENS.items():
+        stmt = _lean_statement_slice(src, thm)
+        for token in banned:
+            if token in stmt:
+                errors.append(f"lean_theorem_forbidden_token:{thm}:{token}")
     lean_cwd = ROOT / "proofs" / "lean_mathlib"
     if not lean_cwd.exists():
         errors.append("lean_mathlib_dir_missing")
@@ -455,13 +592,14 @@ def check_gates(errors: List[str], details: Dict[str, Any]) -> None:
         }
         return
 
+    axiom_names = list(LEAN_THEOREMS) + list(LEAN_WITNESS_THEOREMS)
     tmp = Path(tempfile.mkstemp(suffix=".lean", prefix="ad_stage1_ax_")[1])
     try:
         tmp.write_text(
             src
             + "".join(
                 f"\n#print axioms AutonomousOrganization.DialecticStage1.{t}\n"
-                for t in LEAN_THEOREMS
+                for t in axiom_names
             )
         )
         p2 = _run(["lake", "env", "lean", str(tmp)], cwd=lean_cwd)
@@ -470,25 +608,28 @@ def check_gates(errors: List[str], details: Dict[str, Any]) -> None:
         if p2.returncode != 0 or "error:" in out2:
             errors.append("lean_axioms_probe_failed:" + out2[:250])
         else:
-            for thm in LEAN_THEOREMS:
+            for name in axiom_names:
                 match = re.search(
-                    r"'([^']*" + re.escape(thm) + r")' "
+                    r"'([^']*" + re.escape(name) + r")' "
                     r"(does not depend on any axioms|depends on axioms: \[([^\]]*)\])",
                     out2,
                     flags=re.S,
                 )
                 if not match:
-                    errors.append(f"lean_axioms_missing:{thm}")
+                    errors.append(f"lean_axioms_missing:{name}")
                     continue
                 axioms = [] if match.group(3) is None else _normalize_axioms(match.group(3))
-                parsed[thm] = axioms
+                parsed[name] = axioms
                 extra = set(axioms) - ALLOWED_AXIOMS
                 if extra:
-                    errors.append(f"lean_bad_axioms:{thm}:{sorted(extra)}")
+                    errors.append(f"lean_bad_axioms:{name}:{sorted(extra)}")
         details["lean"] = {
             "compile_rc": p.returncode,
             "axioms_rc": p2.returncode,
-            "axioms": parsed,
+            "axioms": {t: parsed.get(t) for t in LEAN_THEOREMS},
+            "witness_axioms": {w: parsed.get(w) for w in LEAN_WITNESS_THEOREMS},
+            "theorems": list(LEAN_THEOREMS),
+            "witness_theorems": list(LEAN_WITNESS_THEOREMS),
             "forbidden_tokens": forbidden_found,
         }
     finally:

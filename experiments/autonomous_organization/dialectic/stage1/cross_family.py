@@ -7,14 +7,20 @@ Families:
   organizational mechanism: projecting DOUBLE->vacant and catalyst/role ->
   scaffold/role exposes it as a delayed projection of the non-catalyze
   generational rule core (with one extra event per organized count profile).
-- C: adaptive topology-register autonomous network (distinct mechanism): node
-  activity sites plus edge-register sites with no supplied active topology;
-  edges are causal-accessibility registers rather than site colours.
+- C: adaptive topology-register autonomous network (distinct mechanism from the
+  specific A/B baseline rule families): node activity sites plus edge-register
+  sites for the all-pairs complete supplied potential interaction index; active
+  links/topology are emergent. A site-local richer node-colour encoding packing
+  activity plus incoming edge bits reproduces all 22,528 state/action pairs with
+  0 discrepancies and at most 1 node colour changed, so separate edge-register
+  sites are NOT intrinsically necessary.
 
-Also carries the all-reachable goal-damage recovery boundary, corrected star6
-role-scaffold adjacency/path-obstruction result, grid2x3 no-catalyze control,
-condensation organize rule (old states 0/1/2 accepted, raw 1 permitted), and
-equal-cost retained/removed/no-op intervention controls for all families.
+Also carries the all-reachable goal-damage recovery boundary (including the
+family C 38-goal/296-case adaptive boundary with 38 irrecoverable node-0
+disruptions and 60 cost-3 cases), corrected star6 role-scaffold
+adjacency/path-obstruction result, grid2x3 no-catalyze control, condensation
+organize rule (old states 0/1/2 accepted, raw 1 permitted), and equal-cost
+retained/removed/no-op intervention controls for all families.
 """
 from __future__ import annotations
 
@@ -110,6 +116,42 @@ def _recovery_compact(recovery: Dict[str, Any]) -> Dict[str, Any]:
         "max_repair_cost": recovery["max_repair_cost"],
         "all_recover_in_1": recovery["all_recover_in_1"],
         "example_gt1_witnesses": recovery["example_gt1_witnesses"],
+        "lesson": recovery["lesson"],
+    }
+
+
+def _adaptive_recovery_compact(recovery: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "definition": recovery["definition"],
+        "reachable_states_from_initial": recovery["reachable_states_from_initial"],
+        "full_state_space_size": recovery["full_state_space_size"],
+        "reachable_goal_states": recovery["reachable_goal_states"],
+        "full_state_space_goal_states": recovery["full_state_space_goal_states"],
+        "total_cases": recovery["total_cases"],
+        "cost0_cases": recovery["cost0_cases"],
+        "cost1_cases": recovery["cost1_cases"],
+        "cost2_cases": recovery["cost2_cases"],
+        "cost3_cases": recovery["cost3_cases"],
+        "cost_histogram": recovery["cost_histogram"],
+        "recoverable_cases": recovery["recoverable_cases"],
+        "more_than_1_cases": recovery["more_than_1_cases"],
+        "unrecoverable_cases": recovery["unrecoverable_cases"],
+        "irrecoverable_node_0_disruptions": recovery["irrecoverable_node_0_disruptions"],
+        "irrecoverable_by_site": recovery["irrecoverable_by_site"],
+        "all_unrecoverable_are_node_0_disruptions": recovery[
+            "all_unrecoverable_are_node_0_disruptions"
+        ],
+        "max_repair_cost": recovery["max_repair_cost"],
+        "all_recover_in_1": recovery["all_recover_in_1"],
+        "cost_counts_by_site": recovery["cost_counts_by_site"],
+        "goal_edge_count_distribution": recovery["goal_edge_count_distribution"],
+        "combinatorial_cross_check": recovery["combinatorial_cross_check"],
+        "node0_irrecoverability_exhaustive_check_passed": recovery[
+            "node0_irrecoverability_exhaustive_check_passed"
+        ],
+        "forward_bfs_independent_check": recovery["forward_bfs_independent_check"],
+        "example_gt1_witnesses": recovery["example_gt1_witnesses"],
+        "irrecoverable_examples": recovery["irrecoverable_examples"][:1],
         "lesson": recovery["lesson"],
     }
 
@@ -341,6 +383,9 @@ def build_study() -> Dict[str, Any]:
         graph: _recovery_compact(c["by_graph"][graph]["all_reachable_goal_damage_recovery"])
         for graph in GRAPHS
     }
+    a_recovery = a["all_reachable_goal_damage_recovery"]
+    a_recovery_compact = _adaptive_recovery_compact(a_recovery)
+    encoding = a["site_local_node_colour_encoding"]
     projection_evidence = _condensation_projection_evidence()
 
     return {
@@ -412,16 +457,42 @@ def build_study() -> Dict[str, Any]:
             "mechanism_classification": "distinct_autonomous_topology_register_mechanism",
             "independent_organizational_mechanism": True,
             "isomorphic_to_site_color_baselines": False,
+            "isomorphic_to_site_color_baselines_note": (
+                "False means the adaptive mechanism is not isomorphic to the "
+                "specific family A/B baseline rule families (different rule table, "
+                "causal role and goal); it does NOT mean the world cannot be "
+                "encoded with site-local node colours. A site-local richer "
+                "node-colour encoding exists and is exactly equivalent."
+            ),
+            "separate_edge_register_sites_intrinsically_necessary": False,
+            "site_local_richer_node_colour_encoding_equivalent": True,
+            "potential_interaction_structure": a["potential_interaction_structure"],
+            "potential_interaction_structure_lesson": a[
+                "potential_interaction_structure_lesson"
+            ],
+            "emergent_active_links": a["emergent_active_links"],
+            "representation_claim": encoding["claim"],
+            "representation_refuted_claim": encoding["refuted_claim"],
+            "site_local_node_colour_encoding": encoding,
             "distinctness_evidence": (
-                "Edge registers are topology-register sites altering causal "
-                "accessibility, not site-colour states: activate_{ij} reads node i "
-                "and edge e_{ij} and writes node j, so no colour update on nodes "
-                "alone reproduces activation enablement. Before any bond event no "
+                "The substantive distinction from the specific family A/B baseline "
+                "rule families is causal-accessibility enablement by autonomously "
+                "formed links, not the existence of separate edge-register sites. "
+                "In the baseline representation bond_{ij} writes edge register "
+                "e_{ij}; activate_{ij} reads node i and e_{ij} and writes node j. "
+                "An explicit site-local richer node-colour encoding (each node "
+                "colour packs own activity plus incident/incoming edge bits; edge "
+                "e_{ij} stored at target node j) reproduces all 22,528 state/action "
+                "pairs with 0 discrepancies, at most 1 node colour changed, and "
+                "preserved enabled/transition/goal semantics; separate edge-register "
+                "sites are NOT intrinsically necessary. Before any bond event no "
                 "activate event is enabled and at most node 0 is active; each "
                 "persistent bond enables activation of a previously inactive node; "
-                "disabling bond or activate makes the goal unreachable. This is "
-                "structurally distinct from scaffold/catalyst/role site-colour "
-                "baselines."
+                "disabling bond or activate makes the goal unreachable. The "
+                "all-pairs complete potential interaction index is a declared "
+                "supplied specialization; active links/topology are emergent. This "
+                "remains distinct from the specific scaffold/catalyst/role baseline "
+                "rule families."
             ),
             "n": a["n"],
             "site_layout": a["site_layout"],
@@ -486,6 +557,47 @@ def build_study() -> Dict[str, Any]:
             "exact_n4_bfs_min_events": a["scale"]["exact_n4_bfs_check"]["min_events"],
             "exact_n4_bfs_matches": a["scale"]["exact_n4_bfs_check"]["matches"],
             "state_space_size_n4": a["site_layout"]["state_space_size"],
+            "all_reachable_goal_damage_recovery": a_recovery_compact,
+        },
+        "recovery_boundary_comparison": {
+            "family_A_role_catalyzed_generations": {
+                "principle": (
+                    "All reachable goal-state damage cases recover within <=1 event "
+                    "on path/cycle/grid2x3 (max repair cost 1, 0 >1, 0 unrecoverable); "
+                    "star family A alternating goal is vacuous (0 cases)."
+                ),
+                "by_graph": g_recovery,
+                "all_recover_in_1": True,
+            },
+            "family_B_resource_condensation": {
+                "principle": (
+                    "Path6: 560 cases across 105 reachable goal states: 387 cost 1, "
+                    "53 >1 (max 3), 120 cost 0, 0 unrecoverable; all four graphs have "
+                    ">1-event cases with max repair cost 3."
+                ),
+                "by_graph": c_recovery,
+                "path6_cost1_cases": c_recovery["path"]["cost1_cases"],
+                "path6_total_cases": c_recovery["path"]["total_cases"],
+                "path6_more_than_1_cases": c_recovery["path"]["more_than_1_cases"],
+                "path6_max_repair_cost": c_recovery["path"]["max_repair_cost"],
+            },
+            "family_C_adaptive_topology_n4": {
+                "principle": (
+                    "38 reachable goal states, 296 damage cases: 84 cost 0, 96 cost 1, "
+                    "18 cost 2, 60 cost 3, 38 irrecoverable node-0 disruptions; max "
+                    "recoverable repair cost 3; all_recover_in_1 false."
+                ),
+                "summary": a_recovery_compact,
+            },
+            "shared_principle_qualification": (
+                "One-step selected-witness recovery does NOT generalize. Family A "
+                "all-reachable cases recover in <=1 event (path 117/137 cost1, 20 "
+                "cost0, 0 >1; star vacuous). Family B path6 has 387/560 cost1 with "
+                "53 >1 (max 3; example goal [3,4,3,3,4,0] disrupt_0 needs "
+                "disrupt_1,grow_catalyst_1,organize_0). Family C has 38 reachable "
+                "goal states/296 cases: 38 irrecoverable node-0 disruptions, 60 "
+                "cost-3 cases, 96 cost1, 18 cost2, 84 cost0, max recoverable cost 3."
+            ),
         },
         "condensation_cost_model_boundary": projection_evidence,
         "equal_cost_control": {
@@ -566,8 +678,13 @@ def build_study() -> Dict[str, Any]:
             (
                 "Distinct tested mechanisms: family A (role-catalyzed generational "
                 "scaffold/role organization) and family C (adaptive topology-register "
-                "autonomous edge formation) are treated as distinct organizational "
-                "mechanisms. Family B (resource condensation) is explicitly classified "
+                "autonomous edge formation) are treated as distinct mechanisms from "
+                "the specific baseline rule families; family C's substantive "
+                "structure is causal-accessibility enablement by autonomously formed "
+                "links. A site-local richer node-colour encoding reproduces all "
+                "22,528 state/action pairs with 0 discrepancies and max 1 node colour "
+                "changed, so separate edge-register sites are NOT intrinsically "
+                "necessary. Family B (resource condensation) is explicitly classified "
                 "as cost_model_boundary_delayed_projection, NOT an independent "
                 "organizational mechanism: projecting DOUBLE->vacant and catalyst/role "
                 "-> scaffold/role reproduces the non-catalyze generational reachable "
@@ -577,8 +694,22 @@ def build_study() -> Dict[str, Any]:
             (
                 "Autonomous onset: no scaffold/catalyst/role or active edge/topology "
                 "is supplied or installed; family A/B nucleate persistent structure "
-                "from local raw interactions and family C forms edges autonomously "
-                "from node activity via uniform local bond events."
+                "from local raw interactions and family C forms active links "
+                "autonomously from node activity via uniform local bond events. "
+                "Qualification: family C's all-pairs complete potential interaction "
+                "index (edge registers and bond/activate/disrupt_edge events indexed "
+                "over every node pair i<j, with supplied read-index/action structure) "
+                "is a declared supplied specialization; active links/topology are "
+                "emergent."
+            ),
+            (
+                "Potential interaction index vs emergent active links: for family C "
+                "record potential_interaction_structure=all_pairs_complete_supplied "
+                "separately from emergent_active_links (which edge registers become "
+                "active during a run and alter causal accessibility); active "
+                "links/topology are emergent while the all-pairs potential "
+                "interaction index is a declared supplied specialization, so do not "
+                "claim fixed graph topology absent without this qualification."
             ),
             (
                 "Cumulative organization: intact family A histories write increasingly "
@@ -624,11 +755,16 @@ def build_study() -> Dict[str, Any]:
                 "no reachable alternating-chain goal). This selected-witness statement "
                 "must NOT be generalized: all-reachable goal-state damage recovery "
                 "shows family B path6 has 560 damage cases across 105 reachable goal "
-                "states, of which 53 require >1 event (max 3; example goal state "
-                "[3,4,3,3,4,0] with disrupt_0 needs 3 events: disrupt_1, "
-                "grow_catalyst_1, organize_0). Family B cycle 610 cases/34 >1, star "
-                "610/114, grid2x3 660/20; family A all-reachable cases all recover "
-                "in 1 (path 137, cycle 240, grid2x3 294; star 0 cases)."
+                "states (387 cost 1, 53 >1, max 3; example goal state [3,4,3,3,4,0] "
+                "with disrupt_0 needs 3 events: disrupt_1, grow_catalyst_1, "
+                "organize_0; 120 cost 0, 0 unrecoverable). Family B cycle 610 cases/"
+                "34 >1, star 610/114, grid2x3 660/20; family A all-reachable cases "
+                "all recover in 1 (path 137 [117 cost1, 20 cost0], cycle 240, grid2x3 "
+                "294; star 0 cases). Family C adaptive topology n=4 has an explicit "
+                "hard boundary: 38 reachable goal states, 296 damage cases: 84 cost 0, "
+                "96 cost 1, 18 cost 2, 60 cost 3, and 38 irrecoverable node-0 "
+                "disruptions (node 0 has no lower-index source); max recoverable "
+                "repair cost 3, all_recover_in_1 false."
             ),
             (
                 "Cross-topology boundary: condensation counts invariant across "
@@ -653,7 +789,15 @@ def build_study() -> Dict[str, Any]:
                 "optimal, exact n=4 BFS over 1024 states min 6 and n=5 BFS min 8)."
             ),
             (
-                "Representation relabeling invariance verified in generational family."
+                "Representation equivalence: generational symbolic relabeling is "
+                "invariant (min 5, witness preserved); family C has an explicit "
+                "site-local richer node-colour encoding (4 node-colour sites, "
+                "alphabets 2/4/8/16, edge bits packed at target endpoints, 22 actions) "
+                "that reproduces all 22,528 state/action pairs with 0 discrepancies, "
+                "enabled/transition/goal semantics preserved, and max 1 node colour "
+                "changed per transition; separate edge-register sites are therefore "
+                "NOT intrinsically necessary, while the adaptive rule family remains "
+                "distinct from the specific family A/B baselines."
             ),
             (
                 "Rule boundaries/counterexamples: thresholds, missing growth/"
@@ -749,14 +893,66 @@ def build_study() -> Dict[str, Any]:
                     "scale schedules."
                 ),
             },
+            {
+                "name": "separate_edge_register_sites_not_intrinsically_necessary",
+                "evidence": (
+                    "A site-local richer node-colour encoding (node colours pack own "
+                    "activity plus incoming edge bits; edge e_{ij} stored at target "
+                    "node j; 4 sites with alphabets 2/4/8/16; 22 actions) reproduces "
+                    "all 22,528 state/action pairs with 0 discrepancies, max 1 node "
+                    "colour changed, and preserved enabled/transition/goal semantics; "
+                    "the earlier claim that no colour update on nodes alone reproduces "
+                    "activation enablement is refuted."
+                ),
+                "lesson": (
+                    "Separate edge-register sites are not intrinsically necessary; the "
+                    "distinction from the specific family A/B baselines rests on the "
+                    "rule structure and causal-accessibility enablement by autonomously "
+                    "formed active links, not on separate registers."
+                ),
+            },
+            {
+                "name": "adaptive_node_0_disruption_irrecoverable",
+                "evidence": (
+                    "All 38 reachable adaptive goal states: disrupt_node_0 is "
+                    "irrecoverable in 38/296 damage cases (one per goal state); "
+                    "node 0 has no lower-index source and no event sets node 0 active "
+                    "once inactive; exhaustive check over states with node 0 inactive "
+                    "finds no activating event."
+                ),
+                "lesson": (
+                    "The declared i<j orientation makes node-0 activity a one-way "
+                    "recovery boundary: the adaptive goal is unreachable after node-0 "
+                    "disruption under these rules."
+                ),
+            },
+            {
+                "name": "adaptive_bridge_edge_disruption_requires_three_events",
+                "evidence": (
+                    "All-reachable adaptive damage recovery: 296 cases across 38 reachable "
+                    "goal states (84 cost 0, 96 cost 1, 18 cost 2, 60 cost 3, 38 "
+                    "irrecoverable); example goal [1,1,1,1,0,0,1,0,1,1] "
+                    "disrupt_edge_03 -> [1,1,1,1,0,0,0,0,1,1] requires 3 events "
+                    "disrupt_node_1,bond_01,activate_01; max recoverable cost 3."
+                ),
+                "lesson": (
+                    "Uniform one-step recovery is false for family C: bridge-edge "
+                    "disruption needs 3 events because bond_{ij} requires the target "
+                    "node inactive (disrupt target, bond, reactivate)."
+                ),
+            },
         ],
         "tensions_resolved_scoped": {
             "autonomous_vs_supplied": (
-                "resolved: family A/B structures arise from uniform local rules and "
-                "initial raw monomers; family C forms edge-register sites from node "
-                "activity with all edge registers initially off and no supplied active "
-                "topology; disruption/disrupt_edge are uniform local events, not "
-                "supply/install."
+                "resolved with qualification: family A/B structures arise from uniform "
+                "local rules and initial raw monomers; family C forms active links "
+                "from node activity with all edge registers initially off (no active "
+                "topology is supplied). Family C's all-pairs complete potential "
+                "interaction index (edge registers and events for every unordered pair "
+                "i<j plus read-index/action structure) is a declared supplied "
+                "specialization; active links/topology are emergent. Disruption/"
+                "disrupt_edge are uniform local events, not supply/install. Fixed "
+                "graph topology is not claimed absent without this qualification."
             ),
             "intact_prevented_removed": (
                 "resolved on path/cycle/grid2x3 in family A and all four fabrics in "
@@ -783,16 +979,23 @@ def build_study() -> Dict[str, Any]:
                 "representation and scale results with boundary counterexamples; star "
                 "obstruction is a graph simple-path limit (max 3 vertices); adaptive "
                 "topology has bond/activate necessity boundaries, oriented-bond "
-                "boundary, connectivity counterexample and 2(n-1) scale tightness for "
-                "n=4..7 (exact BFS n=4 and n=5); condensation organize rule accepts old "
-                "states 0/1/2 (raw permitted) and is a cost-model projection boundary."
+                "boundary, connectivity counterexample, site-local richer node-colour "
+                "encoding equivalence (22,528 pairs, 0 discrepancies, max 1 node colour "
+                "changed; separate registers not intrinsically necessary), all-pairs "
+                "potential interaction index vs emergent active links qualification, "
+                "and 2(n-1) scale tightness for n=4..7 (exact BFS n=4 and n=5); "
+                "condensation organize rule accepts old states 0/1/2 (raw permitted) "
+                "and is a cost-model projection boundary."
             ),
             "universal_necessity": (
                 "scoped: no universal scaffold/catalysis/topology necessity; rules and "
                 "topology matter; final adjacency != causal generation (grid2x3 "
-                "no-catalyze); condensation not independent mechanism; selected-witness "
-                "recovery does not generalize to all reachable goal states; general "
-                "all-rule/infinite/stochastic theory remains open."
+                "no-catalyze); condensation not independent mechanism; separate "
+                "edge-register sites not intrinsically necessary (richer node-colour "
+                "encoding reproduces activation enablement); selected-witness recovery "
+                "does not generalize to all reachable goal states (family C: 38 "
+                "irrecoverable node-0 disruptions and 60 cost-3 cases out of 296); "
+                "general all-rule/infinite/stochastic theory remains open."
             ),
             "physical_lifts": (
                 "unclaimed: no relativity/quantum/gravity/agency/selection claims; finite "
@@ -802,7 +1005,12 @@ def build_study() -> Dict[str, Any]:
         "scope": (
             "Finite deterministic exact local-event systems; no physical/quantum/gravity "
             "claim; family B condensation is a cost-model delayed projection boundary, "
-            "not independent mechanism evidence; broad stochastic/infinite/general "
-            "shared-fabric laws remain future work."
+            "not independent mechanism evidence; family C all-pairs complete potential "
+            "interaction index is a declared supplied specialization while active "
+            "links/topology are emergent; separate edge-register sites are not "
+            "intrinsically necessary (site-local richer node-colour encoding "
+            "equivalent); family C all-reachable recovery boundary has 38 irrecoverable "
+            "node-0 disruptions and 60 cost-3 cases of 296; broad stochastic/infinite/"
+            "general shared-fabric laws remain future work."
         ),
     }

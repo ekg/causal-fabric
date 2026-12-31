@@ -1,0 +1,406 @@
+{
+  "checksums": {
+    "raw.json": "7142fec4474c211c7bafa1b1774cace3cf7ec85f2f2478a448cbfc7d141a9721"
+  },
+  "figures": {
+    "autonomous_growth.svg": {
+      "role": "img",
+      "title": "Autonomous cumulative growth"
+    },
+    "rule_scale_boundaries.svg": {
+      "role": "img",
+      "title": "Autonomous organization rule and scale boundaries"
+    },
+    "topology_comparison.svg": {
+      "role": "img",
+      "title": "Topology comparison of autonomous organization"
+    }
+  },
+  "schema": "autonomous_organization_visual_metadata_v1",
+  "semantic_values": {
+    "counterexamples": [
+      {
+        "evidence": "path_threshold3_intact max scaffold0",
+        "lesson": "nucleation threshold must be achievable by local neighbor count; topology degree is a boundary condition.",
+        "name": "threshold_exceeds_local_degree"
+      },
+      {
+        "evidence": "path_role_direct_raw_prevented first_role reachable without scaffold",
+        "lesson": "scaffold necessity for role onset depends on role rule requiring scaffold/role predecessor.",
+        "name": "role_direct_from_raw_destroys_scaffold_necessity"
+      },
+      {
+        "evidence": "path_no_grow_intact goal_reachable false",
+        "lesson": "persistent scaffold growth/repair rule is needed for cumulative scaffold organization.",
+        "name": "no_scaffold_growth_stops_cumulative_goal"
+      },
+      {
+        "evidence": "path_role_scaffold_only_intact goal_min_events 6 vs base 5 (witness uses disrupt to free a raw site)",
+        "lesson": "removing role propagation leaves cumulative goal reachable but raises minimum cost by 1; rule variants alter resource requirements, not merely feasibility.",
+        "name": "scaffold_only_roles_increase_cost"
+      },
+      {
+        "evidence": "star/grid topologies show same 5-event autonomous cumulative goal but distinct adjacency; low diameter not equated with dimension.",
+        "name": "low_diameter_does_not_force_geometric_order"
+      }
+    ],
+    "lean_theorems": [
+      "first_writer_necessity",
+      "autonomous_accumulation_lower_bound"
+    ],
+    "path_intact_growth_trace": {
+      "final_goal": true,
+      "final_state": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        0
+      ],
+      "steps": [
+        {
+          "event": null,
+          "raw": 2,
+          "role": 0,
+          "scaffold": 0,
+          "state": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "step": 0,
+          "vacant": 4
+        },
+        {
+          "event": "nucleate_1",
+          "raw": 2,
+          "role": 0,
+          "scaffold": 1,
+          "state": [
+            1,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "step": 1,
+          "vacant": 3
+        },
+        {
+          "event": "grow_0",
+          "raw": 1,
+          "role": 0,
+          "scaffold": 2,
+          "state": [
+            2,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          "step": 2,
+          "vacant": 3
+        },
+        {
+          "event": "grow_2",
+          "raw": 0,
+          "role": 0,
+          "scaffold": 3,
+          "state": [
+            2,
+            2,
+            2,
+            0,
+            0,
+            0
+          ],
+          "step": 3,
+          "vacant": 3
+        },
+        {
+          "event": "role_3",
+          "raw": 0,
+          "role": 1,
+          "scaffold": 3,
+          "state": [
+            2,
+            2,
+            2,
+            3,
+            0,
+            0
+          ],
+          "step": 4,
+          "vacant": 2
+        },
+        {
+          "event": "role_4",
+          "raw": 0,
+          "role": 2,
+          "scaffold": 3,
+          "state": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            0
+          ],
+          "step": 5,
+          "vacant": 1
+        }
+      ],
+      "strictly_cumulative": true
+    },
+    "path_intact_prevented_removed": {
+      "causal_enablement": {
+        "first_role_intact": {
+          "min_events": 2,
+          "reachable": true,
+          "states_explored": 10,
+          "witness": [
+            "nucleate_1",
+            "role_0"
+          ]
+        },
+        "first_role_prevented": {
+          "min_events": null,
+          "reachable": false,
+          "states_explored": 2,
+          "witness": null
+        },
+        "first_role_removed_post": {
+          "min_events": 2,
+          "reachable": true,
+          "states_explored": 10,
+          "witness": [
+            "nucleate_1",
+            "role_0"
+          ]
+        },
+        "first_role_removed_total_min": 4,
+        "first_scaffold_intact": {
+          "min_events": 1,
+          "reachable": true,
+          "states_explored": 4,
+          "witness": [
+            "nucleate_1"
+          ]
+        }
+      },
+      "intact": {
+        "min_events": 5,
+        "reachable": true,
+        "states_explored": 80,
+        "witness": [
+          "nucleate_1",
+          "grow_0",
+          "grow_2",
+          "role_3",
+          "role_4"
+        ]
+      },
+      "prevented": {
+        "min_events": null,
+        "reachable": false,
+        "states_explored": 2,
+        "witness": null
+      },
+      "removed": {
+        "at_matched_budget_remaining": {
+          "budget": 3,
+          "goal_reached": false,
+          "max_organized_sites": 3,
+          "max_role_count": 2,
+          "max_scaffold_count": 3,
+          "reachable_states": 27
+        },
+        "post_equals_intact_initial": true,
+        "post_state": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "prefix_cost": 2,
+        "prefix_events": [
+          "nucleate_1",
+          "disrupt_1"
+        ],
+        "remaining_goal": {
+          "min_events": 5,
+          "reachable": true,
+          "states_explored": 80,
+          "witness": [
+            "nucleate_1",
+            "grow_0",
+            "grow_2",
+            "role_3",
+            "role_4"
+          ]
+        },
+        "total_min_events_from_start": 7
+      }
+    },
+    "principles": [
+      "Autonomous seed necessity under base rule: no scaffold/role initial; scaffold appears only via local raw-neighbor nucleation; prevention by removing raw pair makes scaffold/role goals unreachable.",
+      "Cumulative organization: intact history increases scaffold+role count by one per event from 0 to 5; each new scaffold/role site is written by a uniform local rule and enables next structure (roles require scaffold/role predecessor).",
+      "Structure enables further organization: first role reachable in 2 events in intact, unreachable prevented, 4 events total after removal; goal 5 intact vs 7 removed vs unreachable prevented; matched budget5 intact succeeds while prevented/removed fail.",
+      "Single-site damage repair: all scaffold/role goal sites recoverable in 1 local event via adjacent scaffold/role neighbor.",
+      "Topology invariance for path/cycle/star/grid at n=6 on intact/prevented/removed/matched budget profiles; rule conditions and scale capacity k+r<=n delimit generality.",
+      "Scale/first-writer lower bound: reaching k scaffold and r role sites requires at least k+r one-site-write events; explicit schedules achieve k+r for k>=1,k+r<=n on path/cycle/star, exact BFS confirms n=6 selected targets.",
+      "Representation relabeling invariance: symbolic state names yield identical event witness and minimum cost."
+    ],
+    "representation_variant": {
+      "bijection": {
+        "0": "vacant",
+        "1": "raw",
+        "2": "scaffold",
+        "3": "role"
+      },
+      "canonical_min_events": 5,
+      "mapped_final_state": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        0
+      ],
+      "representation_invariant_min_cost": true,
+      "symbolic_min_events": 5,
+      "witnesses_equal": true
+    },
+    "rule_variants": {
+      "grid_threshold3_intact_three_raw": {
+        "goal_min_events": 5,
+        "goal_reachable": true,
+        "max_role": 6,
+        "max_scaffold": 6,
+        "reachable_states_up_to_12": 1595
+      },
+      "grid_threshold3_prevented": {
+        "goal_min_events": null,
+        "goal_reachable": false,
+        "max_role": 0,
+        "max_scaffold": 0,
+        "reachable_states_up_to_12": 2
+      },
+      "path_no_grow_intact": {
+        "goal_min_events": null,
+        "goal_reachable": false,
+        "max_role": 6,
+        "max_scaffold": 1,
+        "reachable_states_up_to_12": 152
+      },
+      "path_role_direct_raw_intact": {
+        "first_role": {
+          "min_events": 1,
+          "reachable": true,
+          "states_explored": 5,
+          "witness": [
+            "role_1"
+          ]
+        }
+      },
+      "path_role_direct_raw_prevented": {
+        "first_role": {
+          "min_events": 1,
+          "reachable": true,
+          "states_explored": 3,
+          "witness": [
+            "role_1"
+          ]
+        },
+        "max_profile": {
+          "goal_min_events": null,
+          "goal_reachable": false,
+          "max_role": 6,
+          "max_scaffold": 0,
+          "reachable_states_up_to_12": 96
+        }
+      },
+      "path_role_scaffold_only_intact": {
+        "goal_min_events": 6,
+        "goal_reachable": true,
+        "max_role": 4,
+        "max_scaffold": 6,
+        "reachable_states_up_to_12": 927
+      },
+      "path_threshold1_intact": {
+        "goal_min_events": 5,
+        "goal_reachable": true,
+        "max_role": 6,
+        "max_scaffold": 6,
+        "reachable_states_up_to_12": 1269
+      },
+      "path_threshold1_prevented": {
+        "goal_min_events": 5,
+        "goal_reachable": true,
+        "max_role": 6,
+        "max_scaffold": 6,
+        "reachable_states_up_to_12": 972
+      },
+      "path_threshold3_intact": {
+        "goal_min_events": null,
+        "goal_reachable": false,
+        "max_role": 0,
+        "max_scaffold": 0,
+        "reachable_states_up_to_12": 4
+      }
+    },
+    "scale_summary": {
+      "all_schedules_optimal": true,
+      "checks_total": 189,
+      "exact_n6_all_match": true
+    },
+    "topology_invariance": {
+      "all_at_budget5_intact_goal_true": true,
+      "all_at_budget5_prevented_goal_false": true,
+      "all_at_budget5_removed_goal_false": true,
+      "all_first_role_intact_equal": true,
+      "all_intact_optimal_cost_5": true,
+      "all_prevented_goal_unreachable": true,
+      "all_prevented_role_unreachable": true,
+      "all_removed_first_role_total_equal": true,
+      "all_removed_post_equals_initial": true,
+      "all_removed_total_min_7": true,
+      "all_single_site_goal_damages_recoverable_cost_1": true,
+      "first_role_intact_value": 2,
+      "removed_first_role_total_value": 4
+    },
+    "topology_summary": {
+      "cycle": {
+        "intact_min": 5,
+        "prevented_reachable": false,
+        "removed_total": 7
+      },
+      "grid2x3": {
+        "intact_min": 5,
+        "prevented_reachable": false,
+        "removed_total": 7
+      },
+      "path": {
+        "intact_min": 5,
+        "prevented_reachable": false,
+        "removed_total": 7
+      },
+      "star": {
+        "intact_min": 5,
+        "prevented_reachable": false,
+        "removed_total": 7
+      }
+    }
+  },
+  "semantic_values_sha256": "1ffadb0bb44c4015c207b458e84cd98462a45701f2d4174c31fda339a31c6666",
+  "stage": "autonomous_organization_refocus",
+  "svg_count": 3
+}

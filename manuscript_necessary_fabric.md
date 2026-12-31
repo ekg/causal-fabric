@@ -366,3 +366,47 @@ all physical/quantum/gravity lifts remain unclaimed.
 Stage-4 verifier PASS 22 tamper probes/4 categories; `check_stage4.py --json`
 PASS root and `/tmp`; pytest 4 passed; Lean rc0/standard axioms; 3 accessible
 SVGs matching raw; Stage-1/2/3 checkers PASS; prior frozen stages preserved.
+
+---
+
+# Stage 5 Addendum — Plateau Resolution, Infinite-Horizon Values, One-Shortcut Identity, Infinite-Site Limit
+
+Stage-5 workspaces: `experiments/necessary_fabric/stage1/stage2/stage3/stage4/stage5/`
+and `notes/necessary_fabric/stage1/stage2/stage3/stage4/stage5/`; Stage-1–4
+frozen files preserved. All six Stage-4 tensions/open questions disposed in
+`dispositions.md`.
+
+## Noisy-probe plateau and infinite-horizon values
+
+H2 one-probe+repair success = 1-p = 3/4; H3 two-probe Bayes+repair success =
+(1-p)^2 + p(1-p) = 1-p = 3/4 (both-wrong agreement causes error; mixed pair is
+a 1/2 tie); H4 three-probe majority = 27/32. Odd-probe majority p=1/4 values:
+3/4, 27/32, 459/512, 3807/4096, 124659/131072, 1012581/1048576,
+131895783/134217728, tending to1. Infinite-horizon supremum: p=1/4→1,
+p=3/4→1, p=0→1; p=1/2 stays 1/2 because probe observations are independent
+fair bits carrying no class information. Pre-damage observation memory gives 1
+for all p; at p=1/2 no-memory limit1/2 vs pre-memory1.
+
+## Exact one-shortcut response identity and infinite-site limit
+
+For every finite simple directed graph, source s and target t!=s, adding one
+directed shortcut s->t gives d_new(s,v)=min(d(s,v),1+d(t,v)) and source-sum
+reduction Delta=sum_{v reachable} max(0,d(s,v)-1-d(t,v)). Exhaustive all
+directed graphs n=2,3,4: 49544 source-target checks, 197776 vertex-distance
+checks, 0 violations, max delta2. Source eccentricity<=2 cap1 is a corollary;
+ring6 delta6, ring8 delta12, path6 delta4, star6 delta1.
+
+Finite line repair costs n-1 for n=1..14. Symbolic infinite path W_infinity on
+sites Nat has every target k reachable in k events, no single finite word can
+activate all Nat sites, and no uniform finite repair budget. Explicit finite-
+site boundary, bounded target organization, or uniformity/compactness
+assumptions are needed for infinite-site theory; no global clock/metric imported.
+
+## Verification
+
+Stage-5 verifier PASS 26 tamper probes/4 categories; `check_stage5.py --json`
+PASS root and `/tmp`; pytest 4 passed; 3 accessible SVGs matching raw; Stage-1–4
+checkers PASS; prior frozen stages preserved. General continuous-observation/
+infinite-horizon POMDP synthesis, general infinite networks, multi-shortcut/
+adaptive shared-fabric laws, and all physical/quantum/gravity lifts remain
+open/unclaimed.

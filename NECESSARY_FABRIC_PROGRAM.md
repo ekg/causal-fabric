@@ -235,3 +235,28 @@ frozen files (Stage-1 manifest living-doc hashes refreshed only).
 - All six carried Stage-3 tensions/open questions disposed in Stage-4
   `dispositions.md`; general infinite-state/stochastic/shared-fabric laws remain
   open/scoped, all physical/quantum/gravity lifts unclaimed.
+
+## Stage-5 addendum — plateau resolution, infinite-horizon values, one-shortcut identity, infinite-site limit
+
+Stage 5 nests under `experiments/necessary_fabric/stage1/stage2/stage3/stage4/stage5/`
+and `notes/necessary_fabric/stage1/stage2/stage3/stage4/stage5/`, preserving
+Stage-1–4 frozen files (Stage-1 manifest living-doc hashes refreshed only).
+
+- **H2/H3 plateau resolved:** H2 one probe+repair 1-p=3/4; H3 two-probe Bayes
+  =1-p=3/4 (both-wrong agreement error; mixed tie 1/2); H4 three-probe
+  majority 27/32. Majority odd p=1/4 values 3/4,27/32,459/512,...,131895783/134217728
+  tend to1. Infinite-horizon noisy-probe supremum: p=1/4→1, p=1/2→1/2,
+  p=3/4→1, p=0→1; pre-damage memory=1 for all p; at p=1/2 no-memory limit1/2.
+- **Exact single-shortcut identity:** d_new(s,v)=min(d(s,v),1+d(t,v)) and
+  Delta=sum max(0,d(s,v)-1-d(t,v)); algebraic proof plus exhaustive all
+  directed graphs n=2,3,4: 49544 source-target checks, 197776 vertex checks,
+  0 violations, max delta2; eccentricity≤2 cap1 is a corollary; ring6=6,
+  ring8=12, path6=4, star6=1.
+- **Symbolic infinite-site limit:** line repair cost n-1 for n=1..14; infinite
+  path sites Nat has every target k reachable in k events, no finite word
+  activates all infinitely many sites, and no uniform finite budget; explicit
+  uniformity/finiteness assumptions required for infinite-site claims.
+- All six Stage-4 tensions/open questions disposed in Stage-5 `dispositions.md`;
+  continuous/general POMDP controllers, general infinite networks, multi-shortcut/
+  adaptive fabric laws remain open/scoped; all physical/quantum/gravity lifts
+  unclaimed.

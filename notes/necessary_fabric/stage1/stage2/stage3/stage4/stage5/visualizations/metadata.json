@@ -1,0 +1,237 @@
+{
+  "checksums": {
+    "raw.json": "87d75a6a33137c61e528d360776f12ef1e5403b76276d229c848f7863e9cac8c"
+  },
+  "figures": {
+    "infinite_site_scope.svg": {
+      "role": "img",
+      "title": "Stage-5 infinite-site limit and open scopes"
+    },
+    "pomdp_plateau_limits.svg": {
+      "role": "img",
+      "title": "Stage-5 infinite-horizon POMDP values"
+    },
+    "shortcut_formula.svg": {
+      "role": "img",
+      "title": "Stage-5 one-shortcut response formula"
+    }
+  },
+  "schema": "necessary_fabric_stage5_visual_metadata_v1",
+  "semantic_values": {
+    "infinite_site_rows": [
+      {
+        "formula": true,
+        "min_events_to_far_role": 0,
+        "n": 1
+      },
+      {
+        "formula": true,
+        "min_events_to_far_role": 1,
+        "n": 2
+      },
+      {
+        "formula": true,
+        "min_events_to_far_role": 2,
+        "n": 3
+      },
+      {
+        "formula": true,
+        "min_events_to_far_role": 3,
+        "n": 4
+      },
+      {
+        "formula": true,
+        "min_events_to_far_role": 4,
+        "n": 5
+      },
+      {
+        "formula": true,
+        "min_events_to_far_role": 5,
+        "n": 6
+      },
+      {
+        "formula": true,
+        "min_events_to_far_role": 6,
+        "n": 7
+      },
+      {
+        "formula": true,
+        "min_events_to_far_role": 7,
+        "n": 8
+      },
+      {
+        "formula": true,
+        "min_events_to_far_role": 8,
+        "n": 9
+      },
+      {
+        "formula": true,
+        "min_events_to_far_role": 9,
+        "n": 10
+      },
+      {
+        "formula": true,
+        "min_events_to_far_role": 10,
+        "n": 11
+      },
+      {
+        "formula": true,
+        "min_events_to_far_role": 11,
+        "n": 12
+      },
+      {
+        "formula": true,
+        "min_events_to_far_role": 12,
+        "n": 13
+      },
+      {
+        "formula": true,
+        "min_events_to_far_role": 13,
+        "n": 14
+      }
+    ],
+    "infinite_site_symbolic": {
+      "each_target_reachable": "For every k in Nat, word prop_0,...,prop_{k-1} of length k activates site k.",
+      "infinite_history_scope": "An infinite sequence of events/roles requires infinite history and limit organization notions; finite-word/resource theorems do not automatically extend.",
+      "no_single_finite_word_activates_all": "A word of length L can write at most L sites and cannot affect sites beyond L from source; all Nat sites are infinitely many, so no finite word activates all sites.",
+      "no_uniform_finite_budget": "For every B choose target k=B+1; min events k>B."
+    },
+    "pomdp_limits": {
+      "infinite_horizon_supremum": {
+        "p0": "1",
+        "p1_2": "1/2",
+        "p1_4": "1",
+        "p3_4": "1"
+      },
+      "p_eq_half": "probe observations are independent fair bits independent of class, so no policy gains information; max success = prior best = 1/2.",
+      "p_gt_half": "invert observed bit and apply p'=1-p<1/2 analysis; success -> 1.",
+      "p_lt_half": "binomial failure P[flips >= (n+1)/2] -> 0 as odd n -> infinity, so majority-probe success -> 1; a sequential confidence-threshold stopping policy attains almost-sure correct classification for p<1/2."
+    },
+    "pomdp_majority": [
+      {
+        "failure_probability": "1/4",
+        "probe_count": 1,
+        "success_probability": "3/4"
+      },
+      {
+        "failure_probability": "5/32",
+        "probe_count": 3,
+        "success_probability": "27/32"
+      },
+      {
+        "failure_probability": "53/512",
+        "probe_count": 5,
+        "success_probability": "459/512"
+      },
+      {
+        "failure_probability": "289/4096",
+        "probe_count": 7,
+        "success_probability": "3807/4096"
+      },
+      {
+        "failure_probability": "6413/131072",
+        "probe_count": 9,
+        "success_probability": "124659/131072"
+      },
+      {
+        "failure_probability": "35995/1048576",
+        "probe_count": 11,
+        "success_probability": "1012581/1048576"
+      },
+      {
+        "failure_probability": "2321945/134217728",
+        "probe_count": 15,
+        "success_probability": "131895783/134217728"
+      }
+    ],
+    "pomdp_plateau": {
+      "interpretation": "H2 one probe + repair = 3/4; H3 two probes + repair = 3/4 (both-wrong agreement causes error; mixed is a tie at 1/2); H4 three probes majority + repair = 27/32; plateau is exact Bayesian decision geometry, not a DP error.",
+      "one_probe_then_repair_success": "3/4",
+      "three_probe_formula": "1 - [C(3,2)p^2(1-p) + p^3]",
+      "three_probe_majority_then_repair_success": "27/32",
+      "two_probe_bayes_then_repair_success": "3/4",
+      "two_probe_formula": "1 - p (agreement-correct (1-p)^2 plus mixed tie p(1-p))"
+    },
+    "pomdp_pre_memory": {
+      "lesson": "Pre-damage memory gives immediate probability1 even at uninformative p=1/2; without memory, informative noise p=1/4 is overcome asymptotically (value1) but uninformative p=1/2 caps at 1/2.",
+      "with_pre_memory": {
+        "p1_2": "1",
+        "p1_4": "1"
+      },
+      "without_pre_memory_limit": {
+        "p1_2": "1/2",
+        "p1_4": "1"
+      }
+    },
+    "shortcut_formula_exhaustive": {
+      "graphs_per_n": [
+        {
+          "edges": 2,
+          "graphs": 4,
+          "n": 2
+        },
+        {
+          "edges": 6,
+          "graphs": 64,
+          "n": 3
+        },
+        {
+          "edges": 12,
+          "graphs": 4096,
+          "n": 4
+        }
+      ],
+      "max_delta_n_le_4": 2,
+      "max_delta_witness": {
+        "delta": 2,
+        "mask": 84,
+        "n": 4,
+        "source": 1,
+        "target": 0
+      },
+      "n_values": [
+        2,
+        3,
+        4
+      ],
+      "source_target_checks": 49544,
+      "vertex_distance_checks": 197776,
+      "violation_count": 0,
+      "violations": []
+    },
+    "shortcut_formula_statement": "For every finite simple directed graph, source s, target t != s, adding directed shortcut s->t yields d_new(s,v)=min(d(s,v), 1+d(t,v)) for every v (extended with infinities), and source distance-sum reduction Delta=sum_{v from s reachable} max(0, d(s,v)-1-d(t,v)).",
+    "shortcut_structured": {
+      "path6_0_5": {
+        "delta": 4,
+        "formula_matches": true,
+        "n": 6,
+        "source": 0,
+        "target": 5
+      },
+      "ring6_0_3": {
+        "delta": 6,
+        "formula_matches": true,
+        "n": 6,
+        "source": 0,
+        "target": 3
+      },
+      "ring8_0_4": {
+        "delta": 12,
+        "formula_matches": true,
+        "n": 8,
+        "source": 0,
+        "target": 4
+      },
+      "star6_1_2": {
+        "delta": 1,
+        "formula_matches": true,
+        "n": 6,
+        "source": 1,
+        "target": 2
+      }
+    }
+  },
+  "semantic_values_sha256": "c0cf71b3926bdd0e86b4bc43d242234825389591da4793bd21dd108f971251ee",
+  "stage": "necessary_fabric_stage5",
+  "svg_count": 3
+}

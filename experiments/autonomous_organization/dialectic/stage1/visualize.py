@@ -345,6 +345,8 @@ def _render_generational(sections: Mapping[str, Any]) -> Tuple[str, str, str, Di
     representation = _dget(gen, "representation_variant", default={})
     scale = _dget(gen, "scale", default={})
     counterexamples = _dget(gen, "counterexamples", default=[])
+    star_witness = _dget(gen, "star_role_scaffold_adjacency_witness", default={})
+    grid_no_catalyze = _dget(gen, "intact_no_catalyze_grid", default={})
 
     title = (
         "Generational organization: autonomous cumulative scaffold/role growth "
@@ -353,8 +355,10 @@ def _render_generational(sections: Mapping[str, Any]) -> Tuple[str, str, str, Di
     desc = (
         "Path6 local-event growth trace from raw monomers to a scaffold>=3, role>=2 "
         "alternating SCAFFOLD-ROLE-SCAFFOLD-ROLE chain, with exact intact/prevented/"
-        "removed costs, first-role causal enablement, star topology boundary, rule "
-        "variants, representation relabeling invariance and scale lower-bound checks."
+        "removed costs, equal-cost retained-vs-removed intervention controls, first-role "
+        "causal enablement, corrected star role-scaffold adjacency witness and 4-vertex "
+        "simple-path obstruction, grid2x3 no-catalyze control, rule variants, "
+        "representation relabeling invariance and scale lower-bound checks."
     )
 
     embedded = {
@@ -367,6 +371,7 @@ def _render_generational(sections: Mapping[str, Any]) -> Tuple[str, str, str, Di
                 "prevented_optimal": _dget(data, "prevented", "optimal"),
                 "removed": _dget(data, "removed"),
                 "causal_enablement": _dget(data, "causal_enablement"),
+                "equal_cost_control": _dget(data, "equal_cost_control"),
                 "all_single_site_recoverable": _dget(data, "all_single_site_recoverable"),
                 "max_repair_cost": _dget(data, "max_repair_cost"),
             }
@@ -374,6 +379,8 @@ def _render_generational(sections: Mapping[str, Any]) -> Tuple[str, str, str, Di
         },
         "path_growth_trace": trace,
         "rule_variants_path6": rule_variants,
+        "star_role_scaffold_adjacency_witness": star_witness,
+        "intact_no_catalyze_grid": grid_no_catalyze,
         "representation_variant": representation,
         "scale_summary": {
             "min_events_formula": _dget(scale, "min_events_formula"),
@@ -549,6 +556,87 @@ def _render_generational(sections: Mapping[str, Any]) -> Tuple[str, str, str, Di
         y += 15
     y += 6
 
+    # Equal-cost intervention controls.
+    parts.append(_text(24, y, "Equal-cost intervention controls (idle vacant site 5; retained vs removed vs no-op)", size=13, weight="bold"))
+    y += 18
+    for graph in ("path", "cycle", "star", "grid2x3"):
+        ec = _dget(by_graph, graph, "equal_cost_control", default={})
+        y = _add_wrapped(
+            parts,
+            y,
+            f"{graph}: retained prefix={_fmt(_dget(ec, 'retained', 'prefix'))} "
+            f"cost={_fmt(_dget(ec, 'retained', 'prefix_cost'))} "
+            f"post remaining={_fmt(_dget(ec, 'retained_post_goal_min'))} "
+            f"total={_fmt(_dget(ec, 'retained_total_min'))} "
+            f"success@budget={_fmt(_dget(ec, 'goal_success_at_matched_budget', 'retained'))}; "
+            f"removed prefix={_fmt(_dget(ec, 'removed', 'prefix'))} "
+            f"post remaining={_fmt(_dget(ec, 'removed_post_goal_min'))} "
+            f"total={_fmt(_dget(ec, 'removed_total_min'))} "
+            f"success@budget={_fmt(_dget(ec, 'goal_success_at_matched_budget', 'removed'))}; "
+            f"matched budget={_fmt(_dget(ec, 'matched_equal_prefix_budget'))}; "
+            f"no-op prefix={_fmt(_dget(ec, 'noop_initial_control', 'prefix'))} "
+            f"total={_fmt(_dget(ec, 'noop_total_min'))} "
+            f"equals removed={_fmt(_dget(ec, 'noop_equals_removed_total'))}",
+            x=34,
+            size=9,
+            fill="#1f2937",
+            max_chars=155,
+            leading=13,
+        )
+    ec_path = _dget(by_graph, "path", "equal_cost_control", default={})
+    y = _add_wrapped(
+        parts,
+        y,
+        "Equal-cost control lesson: " + str(_dget(ec_path, "lesson", default="")),
+        x=34,
+        size=9,
+        fill="#475569",
+        max_chars=155,
+        leading=13,
+    )
+    y += 4
+
+    # Star correction and grid no-catalyze control.
+    parts.append(_text(24, y, "Star obstruction correction and grid no-catalyze control", size=13, weight="bold"))
+    y += 18
+    y = _add_wrapped(
+        parts,
+        y,
+        f"star_role_scaffold_adjacency_witness: word={_fmt(_dget(star_witness, 'word'))}, "
+        f"valid_word={_fmt(_dget(star_witness, 'valid_word'))}, "
+        f"final_state={_fmt(_dget(star_witness, 'final_state'))}, "
+        f"role_sites={_fmt(_dget(star_witness, 'role_sites'))}, "
+        f"scaffold_sites={_fmt(_dget(star_witness, 'scaffold_sites'))}, "
+        f"role_scaffold_adjacency={_fmt(_dget(star_witness, 'role_scaffold_adjacency'))}, "
+        f"role_adjacent_newly_catalyzed_scaffold={_fmt(_dget(star_witness, 'role_adjacent_newly_catalyzed_scaffold'))}, "
+        f"alternating_chain_length3={_fmt(_dget(star_witness, 'alternating_chain_length3'))}, "
+        f"alternating_chain_length4={_fmt(_dget(star_witness, 'alternating_chain_length4'))}. "
+        f"Star6 max simple path vertices={_fmt(_dget(star_witness, 'star_max_simple_path_vertices'))}; "
+        f"lesson: {_dget(star_witness, 'lesson', default='')}",
+        x=34,
+        size=9,
+        fill="#1f2937",
+        max_chars=155,
+        leading=13,
+    )
+    y = _add_wrapped(
+        parts,
+        y,
+        f"intact_no_catalyze_grid: reachable={_fmt(_dget(grid_no_catalyze, 'goal_reachable'))}, "
+        f"min_events={_fmt(_dget(grid_no_catalyze, 'min_events'))}, "
+        f"witness={_fmt(_dget(grid_no_catalyze, 'witness'))}, "
+        f"catalyze_events={_fmt(_dget(grid_no_catalyze, 'catalyze_events_in_witness'))}, "
+        f"final_state={_fmt(_dget(grid_no_catalyze, 'final_state'))}, "
+        f"final_chain={_fmt(_dget(grid_no_catalyze, 'final_alternating_chain'))}; "
+        f"lesson: {_dget(grid_no_catalyze, 'lesson', default='')}",
+        x=34,
+        size=9,
+        fill="#1f2937",
+        max_chars=155,
+        leading=13,
+    )
+    y += 4
+
     # Rule variants and representation.
     parts.append(_text(24, y, "Rule variants (path6) and representation invariance", size=13, weight="bold"))
     y += 18
@@ -655,8 +743,10 @@ def _render_family_comparison(
     desc = (
         "Side-by-side comparison of two independent autonomous local-event rule "
         "families across path, cycle, star and grid2x3 fabrics: intact, prevented "
-        "and removed organization costs, first-role enablement, topology invariance "
-        "and the cross-family shared principles and scope limits."
+        "and removed organization costs, equal-cost retained-vs-removed intervention "
+        "controls, first-role enablement, corrected star path obstruction and "
+        "condensation rule clarification, topology invariance and the cross-family "
+        "shared principles and scope limits."
     )
     embedded = {
         "figure": "family_comparison",
@@ -667,6 +757,7 @@ def _render_family_comparison(
                 "intact": _dget(d, "intact", "optimal"),
                 "prevented": _dget(d, "prevented", "optimal"),
                 "removed": _dget(d, "removed"),
+                "equal_cost_control": _dget(d, "equal_cost_control"),
                 "causal_enablement": _dget(d, "causal_enablement"),
             }
             for g, d in gen_by.items()
@@ -676,10 +767,13 @@ def _render_family_comparison(
                 "intact": _dget(d, "intact", "optimal"),
                 "prevented": _dget(d, "prevented", "optimal"),
                 "removed": _dget(d, "removed"),
+                "equal_cost_control": _dget(d, "equal_cost_control"),
                 "causal_enablement": _dget(d, "causal_enablement"),
             }
             for g, d in con_by.items()
         },
+        "condensation_rule_summary": _dget(con, "rule_summary"),
+        "condensation_organize_allowed_old_states": _dget(con, "organize_allowed_old_states"),
         "cross_family": cross,
     }
 
@@ -817,9 +911,49 @@ def _render_family_comparison(
         y += 4
     y += 4
 
+    # Equal-cost intervention controls.
+    parts.append(_text(24, y, "Equal-cost intervention controls (idle vacant site 5; equal prefix cost)", size=13, weight="bold"))
+    y += 18
+    for label, by in (("Family A generational", gen_by), ("Family B condensation", con_by)):
+        for g in topologies:
+            ec = _dget(by, g, "equal_cost_control", default={})
+            y = _add_wrapped(
+                parts,
+                y,
+                f"{label} {g}: retained remaining={_fmt(_dget(ec, 'retained_post_goal_min'))} "
+                f"total={_fmt(_dget(ec, 'retained_total_min'))} "
+                f"success@budget={_fmt(_dget(ec, 'goal_success_at_matched_budget', 'retained'))}; "
+                f"removed remaining={_fmt(_dget(ec, 'removed_post_goal_min'))} "
+                f"total={_fmt(_dget(ec, 'removed_total_min'))} "
+                f"success@budget={_fmt(_dget(ec, 'goal_success_at_matched_budget', 'removed'))}; "
+                f"matched budget={_fmt(_dget(ec, 'matched_equal_prefix_budget'))}; "
+                f"no-op total={_fmt(_dget(ec, 'noop_total_min'))} "
+                f"equals removed={_fmt(_dget(ec, 'noop_equals_removed_total'))}",
+                x=44,
+                size=9,
+                fill="#1f2937",
+                max_chars=155,
+                leading=13,
+            )
+        y += 2
+    ec_cross = _dget(cross, "equal_cost_control", default={})
+    y = _add_wrapped(
+        parts,
+        y,
+        "Equal-cost control lesson: " + str(_dget(ec_cross, "lesson", default="")),
+        x=34,
+        size=9,
+        fill="#475569",
+        max_chars=155,
+        leading=13,
+    )
+    y += 4
+
     # Cross-family invariant booleans and shared principles.
     fam_a = _dget(cross, "family_A_role_catalyzed_generations", default={})
     fam_b = _dget(cross, "family_B_resource_condensation", default={})
+    ec_a = _dget(cross, "equal_cost_control", "family_A_role_catalyzed_generations", default={})
+    ec_b = _dget(cross, "equal_cost_control", "family_B_resource_condensation", default={})
     parts.append(_text(24, y, "Cross-family key invariants and shared principles", size=13, weight="bold"))
     y += 18
     invariant_lines = [
@@ -844,6 +978,23 @@ def _render_family_comparison(
         f"removed total9={_fmt(_dget(fam_b, 'all_topologies_removed_total9'))}, "
         f"scale checks={_fmt(_dget(fam_b, 'scale_checks'))}, "
         f"all optimal={_fmt(_dget(fam_b, 'scale_all_optimal'))}",
+        f"Equal-cost control A: retained remaining={_fmt(_dget(ec_a, 'retained_post_goal_min'))}, "
+        f"removed remaining={_fmt(_dget(ec_a, 'removed_post_goal_min'))}, "
+        f"retained total={_fmt(_dget(ec_a, 'retained_total_min'))}, "
+        f"removed total={_fmt(_dget(ec_a, 'removed_total_min'))}, "
+        f"matched budget={_fmt(_dget(ec_a, 'matched_equal_prefix_budget'))}, "
+        f"retained success={_fmt(_dget(ec_a, 'retained_goal_success_at_matched_budget'))}, "
+        f"removed success={_fmt(_dget(ec_a, 'removed_goal_success_at_matched_budget'))}, "
+        f"no-op total={_fmt(_dget(ec_a, 'noop_total_min'))}, "
+        f"star matched budget={_fmt(_dget(ec_a, 'star_matched_equal_prefix_budget'))}",
+        f"Equal-cost control B: retained remaining={_fmt(_dget(ec_b, 'retained_post_goal_min'))}, "
+        f"removed remaining={_fmt(_dget(ec_b, 'removed_post_goal_min'))}, "
+        f"retained total={_fmt(_dget(ec_b, 'retained_total_min'))}, "
+        f"removed total={_fmt(_dget(ec_b, 'removed_total_min'))}, "
+        f"matched budget={_fmt(_dget(ec_b, 'matched_equal_prefix_budget'))}, "
+        f"retained success={_fmt(_dget(ec_b, 'retained_goal_success_at_matched_budget'))}, "
+        f"removed success={_fmt(_dget(ec_b, 'removed_goal_success_at_matched_budget'))}, "
+        f"no-op total={_fmt(_dget(ec_b, 'noop_total_min'))}",
     ]
     for line in invariant_lines:
         y = _add_wrapped(parts, y, line, x=34, size=10, fill="#1f2937", max_chars=145, leading=14)
@@ -906,12 +1057,18 @@ def _render_rule_scale_boundaries(
     representation = _dget(gen, "representation_variant", default={})
     gen_counterexamples = _dget(gen, "counterexamples", default=[])
     con_counterexamples = _dget(con, "counterexamples", default=[])
+    star_witness = _dget(gen, "star_role_scaffold_adjacency_witness", default={})
+    grid_no_catalyze = _dget(gen, "intact_no_catalyze_grid", default={})
+    con_rule_summary = _dget(con, "rule_summary", default="")
+    con_organize_allowed = _dget(con, "organize_allowed_old_states", default=[])
 
     title = "Rule, representation and scale boundaries across both autonomous families"
     desc = (
-        "Rule-variant reachability and exact costs, representation relabeling "
-        "invariance, scale lower-bound schedules and counterexample boundaries for "
-        "generational organization and resource condensation, with explicit scope limits."
+        "Rule-variant reachability and exact costs, corrected star simple-path obstruction "
+        "and role-scaffold adjacency witness, grid2x3 no-catalyze control, explicit "
+        "condensation organize rule (old states 0/1/2; raw permitted), representation "
+        "relabeling invariance, scale lower-bound schedules and counterexample boundaries "
+        "for generational organization and resource condensation, with explicit scope limits."
     )
     embedded = {
         "figure": "rule_scale_boundaries",
@@ -919,6 +1076,10 @@ def _render_rule_scale_boundaries(
         "sections": ["generational_organization", "resource_condensation", "cross_family"],
         "generational_rule_variants": gen_variants,
         "condensation_rule_variants": con_variants,
+        "condensation_rule_summary": con_rule_summary,
+        "condensation_organize_allowed_old_states": con_organize_allowed,
+        "star_role_scaffold_adjacency_witness": star_witness,
+        "intact_no_catalyze_grid": grid_no_catalyze,
         "representation_variant": representation,
         "generational_scale": {
             "principle": _dget(gen_scale, "principle"),
@@ -958,6 +1119,58 @@ def _render_rule_scale_boundaries(
         leading=14,
     )
     y += 8
+
+    # Condensation rule clarification.
+    y = _add_wrapped(
+        parts,
+        y,
+        "Condensation rule clarification: " + str(con_rule_summary)
+        + f" organize_allowed_old_states={_fmt(con_organize_allowed)} "
+        "(old states 0=vacant, 1=raw, 2=double are all accepted; raw is permitted).",
+        x=34,
+        size=10,
+        fill="#334155",
+        max_chars=150,
+        leading=14,
+    )
+    y += 4
+
+    # Corrected star obstruction and grid no-catalyze boundary.
+    parts.append(_text(24, y, "Boundary clarifications: star path obstruction and grid no-catalyze control", size=13, weight="bold"))
+    y += 18
+    y = _add_wrapped(
+        parts,
+        y,
+        f"star_role_scaffold_adjacency_witness: word={_fmt(_dget(star_witness, 'word'))}, "
+        f"valid_word={_fmt(_dget(star_witness, 'valid_word'))}, "
+        f"final_state={_fmt(_dget(star_witness, 'final_state'))}, "
+        f"role_scaffold_adjacency={_fmt(_dget(star_witness, 'role_scaffold_adjacency'))}, "
+        f"alternating_chain_length3={_fmt(_dget(star_witness, 'alternating_chain_length3'))}, "
+        f"alternating_chain_length4={_fmt(_dget(star_witness, 'alternating_chain_length4'))}, "
+        f"star_max_simple_path_vertices={_fmt(_dget(star_witness, 'star_max_simple_path_vertices'))}. "
+        "The star obstruction is absence of a 4-vertex simple path, not inability of a role to neighbor a scaffold.",
+        x=34,
+        size=9,
+        fill="#1f2937",
+        max_chars=155,
+        leading=13,
+    )
+    y = _add_wrapped(
+        parts,
+        y,
+        f"intact_no_catalyze_grid: reachable={_fmt(_dget(grid_no_catalyze, 'goal_reachable'))}, "
+        f"min_events={_fmt(_dget(grid_no_catalyze, 'min_events'))}, "
+        f"witness={_fmt(_dget(grid_no_catalyze, 'witness'))}, "
+        f"catalyze_events={_fmt(_dget(grid_no_catalyze, 'catalyze_events_in_witness'))}, "
+        f"final_chain={_fmt(_dget(grid_no_catalyze, 'final_alternating_chain'))}. "
+        "Final adjacency does not establish causal generation by catalysis.",
+        x=34,
+        size=9,
+        fill="#1f2937",
+        max_chars=155,
+        leading=13,
+    )
+    y += 4
 
     # Rule variant bars.
     parts.append(_text(24, y, "Rule variants on path6 (intact/prevented as declared)", size=13, weight="bold"))
@@ -1193,6 +1406,11 @@ def _summary_key_values(sections: Mapping[str, Any]) -> Dict[str, Any]:
     rep = _dget(gen, "representation_variant", default={})
     fam_a = _dget(cross, "family_A_role_catalyzed_generations", default={})
     fam_b = _dget(cross, "family_B_resource_condensation", default={})
+    star_witness = _dget(gen, "star_role_scaffold_adjacency_witness", default={})
+    grid_no_catalyze = _dget(gen, "intact_no_catalyze_grid", default={})
+    con_rule_summary = _dget(con, "rule_summary", default="")
+    con_organize_allowed = _dget(con, "organize_allowed_old_states", default=[])
+    cross_equal_cost = _dget(cross, "equal_cost_control", default={})
 
     return {
         "generational_organization": {
@@ -1209,6 +1427,13 @@ def _summary_key_values(sections: Mapping[str, Any]) -> Dict[str, Any]:
             "path_max_repair_cost": _dget(gen_path, "max_repair_cost"),
             "star_intact_reachable": _dget(gen_star, "intact", "optimal", "reachable"),
             "star_count_only_min": _dget(gen_star, "count_only_goal", "optimal", "min_events"),
+            "star_role_scaffold_adjacency_witness": star_witness,
+            "star_max_simple_path_vertices": _dget(star_witness, "star_max_simple_path_vertices"),
+            "star_alternating_chain_length3": _dget(star_witness, "alternating_chain_length3"),
+            "star_alternating_chain_length4": _dget(star_witness, "alternating_chain_length4"),
+            "intact_no_catalyze_grid": grid_no_catalyze,
+            "grid_no_catalyze_min_events": _dget(grid_no_catalyze, "min_events"),
+            "path_equal_cost_control": _dget(gen_path, "equal_cost_control", default={}),
             "no_catalyze_min": _dget(gen_variants, "intact_no_catalyze", "min_events"),
             "no_grow_min": _dget(gen_variants, "intact_no_grow", "min_events"),
             "role_scaffold_only_min": _dget(gen_variants, "intact_role_scaffold_only", "min_events"),
@@ -1241,6 +1466,9 @@ def _summary_key_values(sections: Mapping[str, Any]) -> Dict[str, Any]:
             ),
             "path_all_single_site_recoverable": _dget(con_path, "all_single_site_recoverable"),
             "path_max_repair_cost": _dget(con_path, "max_repair_cost"),
+            "rule_summary": con_rule_summary,
+            "organize_allowed_old_states": con_organize_allowed,
+            "path_equal_cost_control": _dget(con_path, "equal_cost_control", default={}),
             "all_topologies_intact_cost6": _dget(fam_b, "all_topologies_intact_cost6"),
             "all_topologies_prevented_unreachable": _dget(
                 fam_b, "all_topologies_prevented_unreachable"
@@ -1289,6 +1517,7 @@ def _summary_key_values(sections: Mapping[str, Any]) -> Dict[str, Any]:
             "family_B_all_topologies_removed_total9": _dget(fam_b, "all_topologies_removed_total9"),
             "family_B_scale_checks": _dget(fam_b, "scale_checks"),
             "family_B_scale_all_optimal": _dget(fam_b, "scale_all_optimal"),
+            "equal_cost_control": cross_equal_cost,
             "shared_principles": _dget(cross, "shared_principles", default=[]),
             "tensions_resolved_scoped": _dget(cross, "tensions_resolved_scoped", default={}),
             "scope": _dget(cross, "scope"),

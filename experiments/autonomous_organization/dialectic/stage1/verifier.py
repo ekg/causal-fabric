@@ -2,10 +2,13 @@
 
 This module imports NO project modules.  It re-implements the two finite
 local-event rule families from their operational definitions and recomputes
-exact BFS values (intact/prevented/removed/first-role/repair, rule variants,
-representation relabelling, scale schedules, and cross-family invariants)
-before comparing them against ``data/raw.json`` and ``data/results.json``.
-It also applies >=25 tamper probes across >=5 categories and rejects every one.
+exact BFS values (intact/prevented/removed/first-role/repair, equal-cost
+retained/removed/no-op intervention controls, rule variants, representation
+relabelling, scale schedules, star role-scaffold adjacency path obstruction,
+grid2x3 no-catalyze control, condensation organize-on-raw legality, and
+cross-family invariants) before comparing them against ``data/raw.json`` and
+``data/results.json``.  It also applies >=25 tamper probes across >=6
+categories (including the auditor-rework fields) and rejects every one.
 """
 from __future__ import annotations
 
@@ -29,6 +32,27 @@ LEAN_THEOREMS = [
     "autonomous_accumulation_lower_bound",
     "combined_structure_growth_lower_bound",
 ]
+EXPECTED_RAW_SHA256 = "6fcff0f7b94e1404fa3bf9900f21077d098db37c9a88cacf8171f631125ca116"
+
+# Exact operational rule summaries asserted against raw.rule_summary.
+GEN_RULE_SUMMARY = (
+    "nucleate raw-pair-2 -> scaffold; grow scaffold neighbor -> scaffold; "
+    "role scaffold/role neighbor -> role; catalyze role neighbor -> scaffold "
+    "(new generation); disrupt -> vacant; one-site local writes only, no "
+    "supplied structure."
+)
+CON_RULE_SUMMARY = (
+    "gather 0 -> 2 if >=2 raw neighbors; condense 2 -> 3 if >=2 raw neighbors; "
+    "grow_catalyst 0/1/2 -> 3 if adjacent catalyst; organize 0/1/2 -> 4 if "
+    "adjacent catalyst or role (raw 1 permitted); disrupt -> 0; one-site local "
+    "writes only."
+)
+STAR_WITNESS_WORD = ["nucleate_0", "grow_1", "disrupt_0", "role_0", "catalyze_3"]
+GRID_NO_CATALYZE_WITNESS = ["nucleate_1", "grow_0", "grow_3", "role_2", "role_4"]
+ORGANIZE_ALLOWED_OLD_STATES = [0, 1, 2]
+ORGANIZE_RAW_WITNESS_WORD = ["gather_1", "condense_1", "organize_0"]
+ORGANIZE_RAW_WITNESS_FINAL_STATE = [4, 3, 1, 0, 0, 0]
+ORGANIZE_RAW_SCALE_ROWS = 141
 
 # Generational family values.
 VAC, RAW, SCAF, ROLE = 0, 1, 2, 3
@@ -106,6 +130,8 @@ GEN_RAW_KEYS = {
     "scale",
     "counterexamples",
     "scope",
+    "star_role_scaffold_adjacency_witness",
+    "intact_no_catalyze_grid",
 }
 CON_SCALE_KEYS = {
     "principle",
@@ -123,6 +149,7 @@ CON_RAW_KEYS = {
     "scale",
     "counterexamples",
     "scope",
+    "organize_allowed_old_states",
 }
 RAW_KEYS = {
     "schema",
@@ -134,6 +161,7 @@ CROSS_KEYS = {
     "study",
     "family_A_role_catalyzed_generations",
     "family_B_resource_condensation",
+    "equal_cost_control",
     "shared_principles",
     "tensions_resolved_scoped",
     "scope",
@@ -192,6 +220,214 @@ CON_SUMMARY_SCALE_KEYS = {
     "checks_total",
     "all_schedules_optimal",
     "exact_n6_all_match",
+}
+STEP_KEYS = {"step", "event", "state"}
+BFS_RESULT_KEYS = {"reachable", "min_events", "witness", "states_explored"}
+STAR_WITNESS_KEYS = {
+    "all_events_enabled",
+    "alternating_chain_length3",
+    "alternating_chain_length4",
+    "alternating_goal_reached",
+    "final_counts",
+    "final_state",
+    "graph",
+    "lesson",
+    "newly_catalyzed_scaffold_sites",
+    "role_adjacent_newly_catalyzed_scaffold",
+    "role_scaffold_adjacency",
+    "role_scaffold_adjacent",
+    "role_sites",
+    "scaffold_sites",
+    "star_has_4_vertex_simple_path",
+    "star_max_simple_path_vertices",
+    "steps",
+    "study",
+    "valid_word",
+    "word",
+}
+GRID_NO_CATALYZE_KEYS = {
+    "allow_catalyze",
+    "catalyze_events_in_witness",
+    "events_all_enabled",
+    "final_adjacency_without_catalysis",
+    "final_alternating_chain",
+    "final_counts",
+    "final_goal",
+    "final_state",
+    "goal_reachable",
+    "graph",
+    "lesson",
+    "min_events",
+    "study",
+    "witness",
+}
+ECC_GOAL_SUCCESS_KEYS = {"retained", "removed"}
+ECC_RETAINED_KEYS = {
+    "all_events_enabled",
+    "formed_state_after_forming_prefix",
+    "goal_success_at_matched_budget",
+    "idle_disrupt_noop",
+    "post_prefix_goal",
+    "post_prefix_goal_min",
+    "post_state",
+    "prefix",
+    "prefix_cost",
+    "steps",
+    "total_min_from_start",
+}
+ECC_REMOVED_KEYS = {
+    "all_events_enabled",
+    "goal_success_at_matched_budget",
+    "post_equals_initial",
+    "post_prefix_goal",
+    "post_prefix_goal_min",
+    "post_state",
+    "prefix",
+    "prefix_cost",
+    "steps",
+    "total_min_from_start",
+}
+ECC_NOOP_KEYS = {
+    "all_events_enabled",
+    "matches_removed_total",
+    "post_equals_initial",
+    "post_prefix_goal",
+    "post_prefix_goal_min",
+    "post_state",
+    "prefix",
+    "prefix_cost",
+    "steps",
+    "total_min_from_start",
+}
+ECC_KEYS = {
+    "equal_prefix_cost",
+    "goal_success_at_matched_budget",
+    "idle_site",
+    "idle_site_initial_vacant",
+    "lesson",
+    "matched_equal_prefix_budget",
+    "noop_equals_removed_total",
+    "noop_initial_control",
+    "noop_total_min",
+    "removed",
+    "removed_post_goal_min",
+    "removed_total_min",
+    "retained",
+    "retained_post_goal_min",
+    "retained_total_min",
+}
+ECC_COMPACT_KEYS = {
+    "matched_equal_prefix_budget",
+    "noop_equals_removed_total",
+    "noop_prefix",
+    "noop_total_min",
+    "prefix_cost",
+    "removed_goal_success_at_matched_budget",
+    "removed_post_goal_min",
+    "removed_prefix",
+    "removed_total_min",
+    "retained_goal_success_at_matched_budget",
+    "retained_post_goal_min",
+    "retained_prefix",
+    "retained_total_min",
+}
+GEN_BY_GRAPH_KEYS = {
+    "all_single_site_recoverable",
+    "budget",
+    "causal_enablement",
+    "count_only_goal",
+    "equal_cost_control",
+    "goal",
+    "graph",
+    "initial",
+    "intact",
+    "max_repair_cost",
+    "prevented",
+    "recovery",
+    "removed",
+    "seed",
+}
+CON_BY_GRAPH_KEYS = {
+    "all_single_site_recoverable",
+    "budget",
+    "causal_enablement",
+    "equal_cost_control",
+    "goal",
+    "graph",
+    "initial",
+    "intact",
+    "max_repair_cost",
+    "prevented",
+    "recovery",
+    "removed",
+    "seed",
+}
+CROSS_ECC_KEYS = {
+    "family_A_role_catalyzed_generations",
+    "family_B_resource_condensation",
+    "idle_site",
+    "lesson",
+}
+CROSS_ECC_A_KEYS = {
+    "lesson",
+    "matched_equal_prefix_budget",
+    "noop_equals_removed_total",
+    "noop_prefix",
+    "noop_total_min",
+    "path_cycle_grid_consistent",
+    "per_graph",
+    "prefix_cost",
+    "removed_goal_success_at_matched_budget",
+    "removed_post_goal_min",
+    "removed_prefix",
+    "removed_total_min",
+    "retained_goal_success_at_matched_budget",
+    "retained_post_goal_min",
+    "retained_prefix",
+    "retained_total_min",
+    "star_matched_equal_prefix_budget",
+    "star_note",
+}
+CROSS_ECC_B_KEYS = {
+    "all_four_graphs_consistent",
+    "lesson",
+    "matched_equal_prefix_budget",
+    "noop_equals_removed_total",
+    "noop_prefix",
+    "noop_total_min",
+    "per_graph",
+    "prefix_cost",
+    "removed_goal_success_at_matched_budget",
+    "removed_post_goal_min",
+    "removed_prefix",
+    "removed_total_min",
+    "retained_goal_success_at_matched_budget",
+    "retained_post_goal_min",
+    "retained_prefix",
+    "retained_total_min",
+}
+CROSS_ECC_PER_GRAPH_KEYS = {
+    "equal_prefix_cost",
+    "idle_site",
+    "lesson",
+    "matched_equal_prefix_budget",
+    "noop_equals_removed_total",
+    "noop_post_equals_initial",
+    "noop_prefix",
+    "noop_total_min",
+    "prefix_cost",
+    "removed_goal_success_at_matched_budget",
+    "removed_post_equals_initial",
+    "removed_post_goal_min",
+    "removed_post_state",
+    "removed_prefix",
+    "removed_total_min",
+    "retained_goal_success_at_matched_budget",
+    "retained_idle_disrupt_noop",
+    "retained_post_goal_min",
+    "retained_post_state",
+    "retained_prefix",
+    "retained_total_min",
 }
 
 # Resource-condensation family values.
@@ -336,6 +572,25 @@ def alternating_chain(
             if r is not None:
                 return r
     return None
+
+
+def longest_simple_path_vertices(nbs: Tuple[Tuple[int, ...], ...]) -> int:
+    """Exhaustive longest simple path length in vertices (small finite graphs)."""
+    best = 0
+
+    def dfs(v: int, visited: set, length: int) -> None:
+        nonlocal best
+        if length > best:
+            best = length
+        for w in nbs[v]:
+            if w not in visited:
+                visited.add(w)
+                dfs(w, visited, length + 1)
+                visited.remove(w)
+
+    for start in range(len(nbs)):
+        dfs(start, {start}, 1)
+    return best
 
 
 def gen_goal(state: Tuple[int, ...], graph: str = "path", n: int = 6, chain_len: int = 4) -> bool:
@@ -533,6 +788,161 @@ def _reachable_states(
     return seen
 
 
+def _run_prefix(
+    step: Callable[[Tuple[int, ...], str], Optional[Tuple[int, ...]]],
+    initial: Tuple[int, ...],
+    prefix: Sequence[str],
+) -> Tuple[Optional[Tuple[int, ...]], bool, List[Dict[str, Any]]]:
+    """Execute a prefix; return (final_state, all_enabled, steps)."""
+    cur: Optional[Tuple[int, ...]] = initial
+    steps: List[Dict[str, Any]] = [{"step": 0, "event": None, "state": list(cur)}]
+    all_enabled = True
+    for k, act in enumerate(prefix, 1):
+        nxt = step(cur, act) if cur is not None else None
+        if nxt is None:
+            all_enabled = False
+            cur = None
+            break
+        cur = nxt
+        steps.append({"step": k, "event": act, "state": list(cur)})
+    return cur, all_enabled, steps
+
+
+def _goal_within(
+    step: Callable[[Tuple[int, ...], str], Optional[Tuple[int, ...]]],
+    actions: Sequence[str],
+    state: Optional[Tuple[int, ...]],
+    budget: Optional[int],
+    goal: Callable[[Tuple[int, ...]], bool],
+) -> bool:
+    if state is None or budget is None or budget < 0:
+        return False
+    return any(goal(x) for x in _reachable_states(step, actions, state, budget))
+
+
+def _equal_cost_control(
+    step: Callable[[Tuple[int, ...], str], Optional[Tuple[int, ...]]],
+    actions: Sequence[str],
+    initial: Tuple[int, ...],
+    goal: Callable[[Tuple[int, ...]], bool],
+    retained_prefix: Sequence[str],
+    formed_prefix: Sequence[str],
+    removed_prefix: Sequence[str],
+    noop_prefix: Sequence[str],
+    idle_site: int = 5,
+) -> Dict[str, Any]:
+    """Independently recompute the equal-cost retained/removed/no-op control."""
+    empty = {
+        "reachable": False,
+        "min_events": None,
+        "witness": None,
+        "states_explored": 0,
+    }
+
+    def _total(prefix_cost: int, res: Dict[str, Any]) -> Optional[int]:
+        return None if res["min_events"] is None else prefix_cost + res["min_events"]
+
+    retained_state, retained_enabled, retained_steps = _run_prefix(
+        step, initial, retained_prefix
+    )
+    formed_state, formed_enabled, _ = _run_prefix(step, initial, formed_prefix)
+    removed_state, removed_enabled, removed_steps = _run_prefix(
+        step, initial, removed_prefix
+    )
+    noop_state, noop_enabled, noop_steps = _run_prefix(step, initial, noop_prefix)
+
+    retained_goal = (
+        _bfs(step, actions, retained_state, goal)
+        if retained_state is not None
+        else dict(empty)
+    )
+    removed_goal = (
+        _bfs(step, actions, removed_state, goal)
+        if removed_state is not None
+        else dict(empty)
+    )
+    noop_goal = (
+        _bfs(step, actions, noop_state, goal)
+        if noop_state is not None
+        else dict(empty)
+    )
+    retained_total = _total(len(retained_prefix), retained_goal)
+    removed_total = _total(len(removed_prefix), removed_goal)
+    noop_total = _total(len(noop_prefix), noop_goal)
+    matched_budget = retained_total if retained_goal["reachable"] else None
+    if matched_budget is not None:
+        retained_success = _goal_within(
+            step, actions, retained_state, matched_budget - len(retained_prefix), goal
+        )
+        removed_success = _goal_within(
+            step, actions, removed_state, matched_budget - len(removed_prefix), goal
+        )
+    else:
+        retained_success = False
+        removed_success = False
+    idle_noop = bool(
+        retained_enabled and formed_enabled and retained_state == formed_state
+    )
+    noop_matches_removed = noop_total == removed_total
+    removed_post_eq_initial = removed_state == tuple(initial)
+    noop_post_eq_initial = noop_state == tuple(initial)
+    return {
+        "idle_site": idle_site,
+        "idle_site_initial_vacant": initial[idle_site] == VAC if idle_site < len(initial) else None,
+        "retained": {
+            "prefix": list(retained_prefix),
+            "prefix_cost": len(retained_prefix),
+            "steps": retained_steps,
+            "all_events_enabled": retained_enabled,
+            "idle_disrupt_noop": idle_noop,
+            "formed_state_after_forming_prefix": (
+                list(formed_state) if formed_state is not None else None
+            ),
+            "post_state": list(retained_state) if retained_state is not None else None,
+            "post_prefix_goal": dict(retained_goal),
+            "post_prefix_goal_min": retained_goal["min_events"],
+            "total_min_from_start": retained_total,
+            "goal_success_at_matched_budget": retained_success,
+        },
+        "removed": {
+            "prefix": list(removed_prefix),
+            "prefix_cost": len(removed_prefix),
+            "steps": removed_steps,
+            "all_events_enabled": removed_enabled,
+            "post_state": list(removed_state) if removed_state is not None else None,
+            "post_equals_initial": removed_post_eq_initial,
+            "post_prefix_goal": dict(removed_goal),
+            "post_prefix_goal_min": removed_goal["min_events"],
+            "total_min_from_start": removed_total,
+            "goal_success_at_matched_budget": removed_success,
+        },
+        "equal_prefix_cost": len(retained_prefix) == len(removed_prefix),
+        "matched_equal_prefix_budget": matched_budget,
+        "retained_post_goal_min": retained_goal["min_events"],
+        "removed_post_goal_min": removed_goal["min_events"],
+        "retained_total_min": retained_total,
+        "removed_total_min": removed_total,
+        "goal_success_at_matched_budget": {
+            "retained": retained_success,
+            "removed": removed_success,
+        },
+        "noop_initial_control": {
+            "prefix": list(noop_prefix),
+            "prefix_cost": len(noop_prefix),
+            "steps": noop_steps,
+            "all_events_enabled": noop_enabled,
+            "post_state": list(noop_state) if noop_state is not None else None,
+            "post_equals_initial": noop_post_eq_initial,
+            "post_prefix_goal": dict(noop_goal),
+            "post_prefix_goal_min": noop_goal["min_events"],
+            "total_min_from_start": noop_total,
+            "matches_removed_total": noop_matches_removed,
+        },
+        "noop_total_min": noop_total,
+        "noop_equals_removed_total": noop_matches_removed,
+    }
+
+
 def _recovery(
     step: Callable[[Tuple[int, ...], str], Optional[Tuple[int, ...]]],
     actions: Sequence[str],
@@ -690,6 +1100,337 @@ def _gen_scale_counterexample(
     }
 
 
+def _star_witness_expected() -> Dict[str, Any]:
+    """Independently simulate the star6 role-scaffold adjacency witness."""
+    ini, _, _ = gen_initial("star")
+    nbs = adjacency("star", 6)
+    step = lambda st, a: gen_step(st, a, "star", 6)
+    final, enabled, steps = _run_prefix(step, ini, STAR_WITNESS_WORD)
+    roles = [i for i, v in enumerate(final) if v == ROLE] if final is not None else []
+    scaffolds = [i for i, v in enumerate(final) if v == SCAF] if final is not None else []
+    adjacency_map = (
+        {str(r): [s for s in nbs[r] if final[s] == SCAF] for r in roles}
+        if final is not None
+        else {}
+    )
+    catalyzed_sites = [
+        int(a.rsplit("_", 1)[1]) for a in STAR_WITNESS_WORD if a.startswith("catalyze_")
+    ]
+    catalyzed_in_final = [
+        s for s in catalyzed_sites if final is not None and final[s] == SCAF
+    ]
+    role_adj_new = bool(
+        final is not None
+        and any(
+            s in adjacency_map.get(str(r), [])
+            for r in roles
+            for s in catalyzed_in_final
+        )
+    )
+    chain3 = alternating_chain(final, nbs, 3) if final is not None else None
+    chain4 = alternating_chain(final, nbs, 4) if final is not None else None
+    max_path = longest_simple_path_vertices(nbs)
+    return {
+        "study": "star_role_scaffold_adjacency_witness",
+        "graph": "star6",
+        "word": list(STAR_WITNESS_WORD),
+        "valid_word": bool(enabled),
+        "all_events_enabled": bool(enabled),
+        "steps": steps,
+        "final_state": list(final) if final is not None else None,
+        "final_counts": gen_counts(final) if final is not None else None,
+        "role_sites": roles,
+        "scaffold_sites": scaffolds,
+        "role_scaffold_adjacency": adjacency_map,
+        "role_scaffold_adjacent": bool(adjacency_map),
+        "newly_catalyzed_scaffold_sites": catalyzed_in_final,
+        "role_adjacent_newly_catalyzed_scaffold": role_adj_new,
+        "alternating_chain_length3": chain3,
+        "alternating_chain_length4": chain4,
+        "star_max_simple_path_vertices": max_path,
+        "star_has_4_vertex_simple_path": max_path >= 4,
+        "alternating_goal_reached": bool(
+            final is not None and gen_goal(final, "star", 6, 4)
+        ),
+    }
+
+
+def _grid_no_catalyze_expected() -> Dict[str, Any]:
+    """Independently recompute the grid2x3 alternating-chain reachability with
+    the catalyze rule disabled."""
+    ini, _, _ = gen_initial("grid2x3")
+    acts = gen_actions(6, allow_catalyze=False)
+    step = lambda st, a: gen_step(st, a, "grid2x3", 6, allow_catalyze=False)
+    goal = lambda st: gen_goal(st, "grid2x3", 6, 4)
+    res = _bfs(step, acts, ini, goal)
+    witness = res["witness"] or []
+    final: Optional[Tuple[int, ...]] = ini
+    for a in witness:
+        nxt = step(final, a) if final is not None else None
+        if nxt is None:
+            final = None
+            break
+        final = nxt
+    chain = (
+        alternating_chain(final, adjacency("grid2x3", 6), 4)
+        if final is not None
+        else None
+    )
+    catalyze_events = sum(1 for a in witness if a.startswith("catalyze_"))
+    return {
+        "study": "grid2x3_no_catalyze_control",
+        "graph": "grid2x3",
+        "allow_catalyze": False,
+        "goal_reachable": res["reachable"],
+        "min_events": res["min_events"],
+        "witness": res["witness"],
+        "events_all_enabled": final is not None,
+        "catalyze_events_in_witness": catalyze_events,
+        "final_state": list(final) if final is not None else None,
+        "final_counts": gen_counts(final) if final is not None else None,
+        "final_alternating_chain": chain,
+        "final_goal": bool(final is not None and goal(final)),
+        "final_adjacency_without_catalysis": bool(
+            chain is not None and catalyze_events == 0
+        ),
+    }
+
+
+_EC_OUTCOME_FIELDS = (
+    "prefix_cost",
+    "retained_post_goal_min",
+    "removed_post_goal_min",
+    "retained_total_min",
+    "removed_total_min",
+    "matched_equal_prefix_budget",
+    "retained_goal_success_at_matched_budget",
+    "removed_goal_success_at_matched_budget",
+    "noop_total_min",
+    "noop_equals_removed_total",
+)
+_EC_FIELDS = (
+    "retained_prefix",
+    "removed_prefix",
+    "noop_prefix",
+    "prefix_cost",
+    "retained_post_goal_min",
+    "removed_post_goal_min",
+    "retained_total_min",
+    "removed_total_min",
+    "matched_equal_prefix_budget",
+    "retained_goal_success_at_matched_budget",
+    "removed_goal_success_at_matched_budget",
+    "noop_total_min",
+    "noop_equals_removed_total",
+)
+
+
+def _ec_summary(ec: Dict[str, Any]) -> Dict[str, Any]:
+    """Cross-family per-graph equal-cost summary (lesson prose excluded)."""
+    return {
+        "idle_site": ec["idle_site"],
+        "retained_prefix": ec["retained"]["prefix"],
+        "removed_prefix": ec["removed"]["prefix"],
+        "noop_prefix": ec["noop_initial_control"]["prefix"],
+        "prefix_cost": ec["retained"]["prefix_cost"],
+        "equal_prefix_cost": ec["equal_prefix_cost"],
+        "retained_post_state": ec["retained"]["post_state"],
+        "removed_post_state": ec["removed"]["post_state"],
+        "retained_idle_disrupt_noop": ec["retained"]["idle_disrupt_noop"],
+        "removed_post_equals_initial": ec["removed"]["post_equals_initial"],
+        "retained_post_goal_min": ec["retained_post_goal_min"],
+        "removed_post_goal_min": ec["removed_post_goal_min"],
+        "retained_total_min": ec["retained_total_min"],
+        "removed_total_min": ec["removed_total_min"],
+        "matched_equal_prefix_budget": ec["matched_equal_prefix_budget"],
+        "retained_goal_success_at_matched_budget": ec[
+            "goal_success_at_matched_budget"
+        ]["retained"],
+        "removed_goal_success_at_matched_budget": ec[
+            "goal_success_at_matched_budget"
+        ]["removed"],
+        "noop_post_equals_initial": ec["noop_initial_control"]["post_equals_initial"],
+        "noop_total_min": ec["noop_total_min"],
+        "noop_equals_removed_total": ec["noop_equals_removed_total"],
+    }
+
+
+def _ec_key(summary: Dict[str, Any]) -> tuple:
+    return tuple(summary[k] for k in _EC_OUTCOME_FIELDS)
+
+
+def _ec_compact(ec: Dict[str, Any]) -> Dict[str, Any]:
+    """Results-summary compact equal-cost control (run_all._ec_compact)."""
+    return {
+        "retained_prefix": ec["retained"]["prefix"],
+        "removed_prefix": ec["removed"]["prefix"],
+        "noop_prefix": ec["noop_initial_control"]["prefix"],
+        "prefix_cost": ec["retained"]["prefix_cost"],
+        "retained_post_goal_min": ec["retained_post_goal_min"],
+        "removed_post_goal_min": ec["removed_post_goal_min"],
+        "retained_total_min": ec["retained_total_min"],
+        "removed_total_min": ec["removed_total_min"],
+        "matched_equal_prefix_budget": ec["matched_equal_prefix_budget"],
+        "retained_goal_success_at_matched_budget": ec[
+            "goal_success_at_matched_budget"
+        ]["retained"],
+        "removed_goal_success_at_matched_budget": ec[
+            "goal_success_at_matched_budget"
+        ]["removed"],
+        "noop_total_min": ec["noop_total_min"],
+        "noop_equals_removed_total": ec["noop_equals_removed_total"],
+    }
+
+
+@functools.lru_cache(maxsize=1)
+def _con_scale_rows() -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]], int]:
+    """Independently recompute condensation scale rows, exact BFS checks, and
+    the count of schedules whose organize event acts on a raw (old state 1) site."""
+    scale_rows: List[Dict[str, Any]] = []
+    organize_on_raw_rows = 0
+    for graph in ("path", "cycle", "star"):
+        for n in (6, 8, 10, 12):
+            if graph == "star":
+                ini_n = [0] * n
+                ini_n[1] = CRAW
+                ini_n[2] = CRAW
+            else:
+                ini_n = [0] * n
+                ini_n[0] = CRAW
+                ini_n[2] = CRAW
+            for k in range(1, min(4, n - 1) + 1):
+                for r in range(0, min(3, n - k) + 1):
+                    if graph == "star":
+                        cat_leaves = ([1] + list(range(3, n)))[: k - 1]
+                        role_candidates = [
+                            i for i in range(1, n) if i not in cat_leaves
+                        ]
+                        word = (
+                            ["gather_0", "condense_0"]
+                            + [f"grow_catalyst_{i}" for i in cat_leaves]
+                            + [f"organize_{i}" for i in role_candidates[:r]]
+                        )
+                    else:
+                        word = ["gather_1", "condense_1"] + [
+                            f"grow_catalyst_{i}" for i in range(2, k + 1)
+                        ]
+                        candidates = [0] + list(range(k + 1, n))
+                        word += [f"organize_{i}" for i in candidates[:r]]
+                    st = tuple(ini_n)
+                    ok = True
+                    used_raw_organize = False
+                    for act in word:
+                        if act.startswith("organize_"):
+                            i = int(act.rsplit("_", 1)[1])
+                            if st[i] == CRAW:
+                                used_raw_organize = True
+                        nxt = con_step(st, act, graph, n)
+                        if nxt is None:
+                            ok = False
+                            break
+                        st = nxt
+                    cc = con_counts(st)
+                    expected = k + r + 1
+                    if ok and used_raw_organize:
+                        organize_on_raw_rows += 1
+                    scale_rows.append(
+                        {
+                            "graph": graph,
+                            "n": n,
+                            "target_catalyst": k,
+                            "target_role": r,
+                            "events": word,
+                            "event_count": len(word),
+                            "expected_lower_bound_k_plus_r_plus_1": expected,
+                            "achieved_counts": {
+                                "catalyst": cc["catalyst"],
+                                "role": cc["role"],
+                            },
+                            "schedule_optimal": ok
+                            and cc["catalyst"] == k
+                            and cc["role"] == r
+                            and len(word) == expected,
+                            "capacity_k_plus_r_le_n": k + r <= n,
+                        }
+                    )
+    ini6, _, _ = con_initial("path")
+    acts6 = con_actions(6)
+    step6 = lambda st, a: con_step(st, a, "path", 6)
+    exact: List[Dict[str, Any]] = []
+    for k, r in ((1, 0), (2, 0), (2, 1), (3, 1), (3, 2)):
+        go = lambda s, kk=k, rr=r: (
+            con_counts(s)["catalyst"] >= kk and con_counts(s)["role"] >= rr
+        )
+        res = _bfs(step6, acts6, ini6, go)
+        exact.append(
+            {
+                "k": k,
+                "r": r,
+                "min_events": res["min_events"],
+                "expected_k_plus_r_plus_1": k + r + 1,
+                "matches": res["min_events"] == k + r + 1,
+                "witness": res["witness"],
+            }
+        )
+    return scale_rows, exact, organize_on_raw_rows
+
+
+def _organize_raw_expected() -> Dict[str, Any]:
+    """Independently verify condensation organize accepts old state RAW=1."""
+    ini, _, _ = con_initial("path")
+    step = lambda st, a: con_step(st, a, "path", 6)
+    st: Optional[Tuple[int, ...]] = ini
+    old_at_organize: List[int] = []
+    enabled = True
+    for a in ORGANIZE_RAW_WITNESS_WORD:
+        if st is None:
+            enabled = False
+            break
+        if a.startswith("organize_"):
+            i = int(a.rsplit("_", 1)[1])
+            old_at_organize.append(st[i])
+        nxt = step(st, a)
+        if nxt is None:
+            enabled = False
+            st = None
+            break
+        st = nxt
+
+    def strict_step(
+        state: Tuple[int, ...], act: str
+    ) -> Optional[Tuple[int, ...]]:
+        if act.startswith("organize_"):
+            i = int(act.rsplit("_", 1)[1])
+            if state[i] == CRAW:
+                return None
+        return step(state, act)
+
+    st_strict: Optional[Tuple[int, ...]] = ini
+    strict_enabled = True
+    for a in ORGANIZE_RAW_WITNESS_WORD:
+        if st_strict is None:
+            strict_enabled = False
+            break
+        nxt_s = strict_step(st_strict, a)
+        if nxt_s is None:
+            strict_enabled = False
+            break
+        st_strict = nxt_s
+    rows, _exact, organize_on_raw_rows = _con_scale_rows()
+    return {
+        "allowed_old_states": list(ORGANIZE_ALLOWED_OLD_STATES),
+        "witness_word": list(ORGANIZE_RAW_WITNESS_WORD),
+        "witness_old_states_at_organize": old_at_organize,
+        "witness_enabled": enabled,
+        "witness_final_state": list(st) if st is not None else None,
+        "witness_expected_final_state": list(ORGANIZE_RAW_WITNESS_FINAL_STATE),
+        "witness_enabled_if_raw_forbidden": strict_enabled,
+        "scale_rows_total": len(rows),
+        "scale_rows_using_organize_on_raw": organize_on_raw_rows,
+        "expected_scale_rows_using_organize_on_raw": ORGANIZE_RAW_SCALE_ROWS,
+    }
+
+
 def _expected_gen() -> Dict[str, Any]:
     by_graph: Dict[str, Any] = {}
     budget = 5
@@ -750,6 +1491,17 @@ def _expected_gen() -> Dict[str, Any]:
                 "at_matched_budget": at_budget,
             },
             "count_only_goal": {"optimal": dict(count_res)},
+            "equal_cost_control": _equal_cost_control(
+                step,
+                acts,
+                ini,
+                goal,
+                retained_prefix=[f"nucleate_{seed}", "disrupt_5"],
+                formed_prefix=[f"nucleate_{seed}"],
+                removed_prefix=prefix,
+                noop_prefix=["disrupt_5", "disrupt_5"],
+                idle_site=5,
+            ),
             "causal_enablement": ce,
             "recovery": recovery,
             "all_single_site_recoverable": bool(recovery)
@@ -897,8 +1649,11 @@ def _expected_gen() -> Dict[str, Any]:
     return {
         "study": "role_catalyzed_generational_cumulative_organization",
         "goal": GEN_GOAL,
+        "rule_summary": GEN_RULE_SUMMARY,
         "by_graph": by_graph,
         "rule_variants_path6": rule_variants,
+        "star_role_scaffold_adjacency_witness": _star_witness_expected(),
+        "intact_no_catalyze_grid": _grid_no_catalyze_expected(),
         "representation_variant": representation_variant,
         "scale": scale,
     }
@@ -967,6 +1722,17 @@ def _expected_con() -> Dict[str, Any]:
                 "at_matched_budget": at_budget,
             },
             "causal_enablement": ce,
+            "equal_cost_control": _equal_cost_control(
+                step,
+                acts,
+                ini,
+                goal,
+                retained_prefix=[f"gather_{seed}", f"condense_{seed}", "disrupt_5"],
+                formed_prefix=[f"gather_{seed}", f"condense_{seed}"],
+                removed_prefix=prefix,
+                noop_prefix=["disrupt_5", "disrupt_5", "disrupt_5"],
+                idle_site=5,
+            ),
             "recovery": recovery,
             "all_single_site_recoverable": bool(recovery)
             and all(r["recoverable"] for r in recovery),
@@ -1095,6 +1861,8 @@ def _expected_con() -> Dict[str, Any]:
     }
     return {
         "study": "local_resource_condensation_cumulative_catalysts",
+        "rule_summary": CON_RULE_SUMMARY,
+        "organize_allowed_old_states": list(ORGANIZE_ALLOWED_OLD_STATES),
         "by_graph": by_graph,
         "rule_variants_path6": rule_variants,
         "scale": scale,
@@ -1135,10 +1903,42 @@ def _expected_cross(gen_exp: Dict[str, Any], con_exp: Dict[str, Any]) -> Dict[st
         "scale_checks": con_exp["scale"]["checks_total"],
         "scale_all_optimal": con_exp["scale"]["all_schedules_optimal"],
     }
+    g_ec = {
+        graph: _ec_summary(gen_exp["by_graph"][graph]["equal_cost_control"])
+        for graph in GRAPHS
+    }
+    c_ec = {
+        graph: _ec_summary(con_exp["by_graph"][graph]["equal_cost_control"])
+        for graph in GRAPHS
+    }
+    g_path = g_ec["path"]
+    c_path = c_ec["path"]
+    g_consistent = all(
+        _ec_key(g_ec[graph]) == _ec_key(g_path)
+        for graph in ("path", "cycle", "grid2x3")
+    )
+    c_consistent = all(_ec_key(c_ec[graph]) == _ec_key(c_path) for graph in GRAPHS)
+    equal_cost_control = {
+        "idle_site": 5,
+        "family_A_role_catalyzed_generations": {
+            **{k: g_path[k] for k in _EC_FIELDS},
+            "path_cycle_grid_consistent": g_consistent,
+            "star_matched_equal_prefix_budget": g_ec["star"][
+                "matched_equal_prefix_budget"
+            ],
+            "per_graph": g_ec,
+        },
+        "family_B_resource_condensation": {
+            **{k: c_path[k] for k in _EC_FIELDS},
+            "all_four_graphs_consistent": c_consistent,
+            "per_graph": c_ec,
+        },
+    }
     return {
         "study": CROSS_STUDY,
         "family_A_role_catalyzed_generations": fa,
         "family_B_resource_condensation": fb,
+        "equal_cost_control": equal_cost_control,
     }
 
 
@@ -1164,6 +1964,7 @@ def _expected_summary(
             "all_single_site_recoverable": row["all_single_site_recoverable"],
             "max_repair_cost": row["max_repair_cost"],
             "matched_budget_goal_reached": row["removed"]["at_matched_budget"]["goal_reached"],
+            "equal_cost_control": _ec_compact(row["equal_cost_control"]),
         }
     gen_rv = {
         label: {"goal_reachable": v["goal_reachable"], "min_events": v["min_events"]}
@@ -1173,6 +1974,10 @@ def _expected_summary(
     gen_summary = {
         "goal": GEN_GOAL,
         "by_graph": gen_by,
+        "star_role_scaffold_adjacency_witness": gen_exp[
+            "star_role_scaffold_adjacency_witness"
+        ],
+        "intact_no_catalyze_grid": gen_exp["intact_no_catalyze_grid"],
         "rule_variants": gen_rv,
         "representation_invariant": rep["representation_invariant"],
         "representation_canonical_min_events": rep["canonical_min_events"],
@@ -1209,12 +2014,15 @@ def _expected_summary(
             "all_single_site_recoverable": row["all_single_site_recoverable"],
             "max_repair_cost": row["max_repair_cost"],
             "matched_budget_goal_reached": row["removed"]["at_matched_budget"]["goal_reached"],
+            "equal_cost_control": _ec_compact(row["equal_cost_control"]),
         }
     con_rv = {
         label: {"goal_reachable": v["goal_reachable"], "min_events": v["min_events"]}
         for label, v in con_exp["rule_variants_path6"].items()
     }
     con_summary = {
+        "rule_summary": CON_RULE_SUMMARY,
+        "organize_allowed_old_states": list(ORGANIZE_ALLOWED_OLD_STATES),
         "by_graph": con_by,
         "rule_variants": con_rv,
         "scale": {
@@ -1230,6 +2038,7 @@ def _expected_summary(
         "study": CROSS_STUDY,
         "family_A_invariants": dict(fa),
         "family_B_invariants": dict(fb),
+        "equal_cost_control": cross_exp["equal_cost_control"],
         "shared_principles_count": SHARED_PRINCIPLES_COUNT,
         "tensions_keys": list(TENSIONS_KEYS),
     }
@@ -1252,7 +2061,13 @@ def _expected() -> Dict[str, Any]:
         "con": con_exp,
         "cross": cross_exp,
         "summary": _expected_summary(gen_exp, con_exp, cross_exp),
+        "organize_raw": _organize_raw_expected(),
     }
+
+
+def organize_raw_facts() -> Dict[str, Any]:
+    """Public independent recomputation of condensation organize-on-raw facts."""
+    return copy.deepcopy(_expected()["organize_raw"])
 
 
 # ---------------------------------------------------------------------------
@@ -1358,6 +2173,108 @@ def _check_scale_counterexamples(actual: Any, path: str, err: List[str]) -> None
                 )
 
 
+def _check_step_list(steps: Any, path: str, err: List[str]) -> None:
+    if not isinstance(steps, list):
+        err.append(f"{path}: expected list")
+        return
+    for idx, step in enumerate(steps):
+        _check_key_set(step, STEP_KEYS, f"{path}[{idx}]", err)
+
+
+def _check_bfs_result(actual: Any, path: str, err: List[str]) -> None:
+    _check_key_set(actual, BFS_RESULT_KEYS, path, err)
+
+
+def _check_equal_cost_control(actual: Any, path: str, err: List[str]) -> None:
+    _check_key_set(actual, ECC_KEYS, path, err)
+    if not isinstance(actual, dict):
+        return
+    if not _nonempty_str(actual.get("lesson")):
+        err.append(f"{path}.lesson: expected non-empty string")
+    _check_key_set(
+        actual.get("goal_success_at_matched_budget"),
+        ECC_GOAL_SUCCESS_KEYS,
+        f"{path}.goal_success_at_matched_budget",
+        err,
+    )
+    for name, keys in (
+        ("retained", ECC_RETAINED_KEYS),
+        ("removed", ECC_REMOVED_KEYS),
+        ("noop_initial_control", ECC_NOOP_KEYS),
+    ):
+        sub = actual.get(name)
+        _check_key_set(sub, keys, f"{path}.{name}", err)
+        if isinstance(sub, dict):
+            _check_step_list(sub.get("steps"), f"{path}.{name}.steps", err)
+            _check_bfs_result(
+                sub.get("post_prefix_goal"), f"{path}.{name}.post_prefix_goal", err
+            )
+
+
+def _check_star_witness(actual: Any, path: str, err: List[str]) -> None:
+    _check_key_set(actual, STAR_WITNESS_KEYS, path, err)
+    if not isinstance(actual, dict):
+        return
+    lesson = actual.get("lesson")
+    if not _nonempty_str(lesson):
+        err.append(f"{path}.lesson: expected non-empty string")
+    else:
+        for needle in (
+            "4-vertex simple path",
+            "not because roles cannot neighbor scaffolds",
+        ):
+            if needle not in lesson:
+                err.append(f"{path}.lesson: missing {needle!r}")
+    _check_step_list(actual.get("steps"), f"{path}.steps", err)
+
+
+def _check_grid_no_catalyze(actual: Any, path: str, err: List[str]) -> None:
+    _check_key_set(actual, GRID_NO_CATALYZE_KEYS, path, err)
+    if not isinstance(actual, dict):
+        return
+    lesson = actual.get("lesson")
+    if not _nonempty_str(lesson):
+        err.append(f"{path}.lesson: expected non-empty string")
+    else:
+        for needle in ("catalyze", "5 events"):
+            if needle not in lesson:
+                err.append(f"{path}.lesson: missing {needle!r}")
+
+
+def _check_cross_equal_cost_control(actual: Any, path: str, err: List[str]) -> None:
+    _check_key_set(actual, CROSS_ECC_KEYS, path, err)
+    if not isinstance(actual, dict):
+        return
+    if not _nonempty_str(actual.get("lesson")):
+        err.append(f"{path}.lesson: expected non-empty string")
+    for fam, keys in (
+        ("family_A_role_catalyzed_generations", CROSS_ECC_A_KEYS),
+        ("family_B_resource_condensation", CROSS_ECC_B_KEYS),
+    ):
+        sub = actual.get(fam)
+        fpath = f"{path}.{fam}"
+        _check_key_set(sub, keys, fpath, err)
+        if not isinstance(sub, dict):
+            continue
+        if not _nonempty_str(sub.get("lesson")):
+            err.append(f"{fpath}.lesson: expected non-empty string")
+        if fam == "family_A_role_catalyzed_generations" and not _nonempty_str(
+            sub.get("star_note")
+        ):
+            err.append(f"{fpath}.star_note: expected non-empty string")
+        per = sub.get("per_graph")
+        if not isinstance(per, dict):
+            err.append(f"{fpath}.per_graph: expected dict")
+            continue
+        if set(per.keys()) != set(GRAPHS):
+            err.append(f"{fpath}.per_graph keys mismatch: {sorted(per.keys())}")
+        for graph, row in per.items():
+            rpath = f"{fpath}.per_graph.{graph}"
+            _check_key_set(row, CROSS_ECC_PER_GRAPH_KEYS, rpath, err)
+            if isinstance(row, dict) and not _nonempty_str(row.get("lesson")):
+                err.append(f"{rpath}.lesson: expected non-empty string")
+
+
 def validate(
     raw: Dict[str, Any],
     results: Dict[str, Any],
@@ -1393,6 +2310,44 @@ def validate(
     _subset(exp["gen"], gen_raw, "raw.generational_organization", err)
     _subset(exp["con"], con_raw, "raw.resource_condensation", err)
     _subset(exp["cross"], cross_raw, "raw.cross_family", err)
+
+    # Auditor-rework fields: star adjacency/path witness, grid no-catalyze
+    # control, per-graph equal-cost controls, and cross-family equal-cost.
+    _check_star_witness(
+        gen_raw.get("star_role_scaffold_adjacency_witness"),
+        "raw.gen.star_witness",
+        err,
+    )
+    _check_grid_no_catalyze(
+        gen_raw.get("intact_no_catalyze_grid"), "raw.gen.grid_nocat", err
+    )
+    gen_by_raw = gen_raw.get("by_graph")
+    if isinstance(gen_by_raw, dict):
+        for g in GRAPHS:
+            _check_key_set(
+                gen_by_raw.get(g), GEN_BY_GRAPH_KEYS, f"raw.gen.by_graph.{g}", err
+            )
+            if isinstance(gen_by_raw.get(g), dict):
+                _check_equal_cost_control(
+                    gen_by_raw[g].get("equal_cost_control"),
+                    f"raw.gen.by_graph.{g}.equal_cost_control",
+                    err,
+                )
+    con_by_raw = con_raw.get("by_graph")
+    if isinstance(con_by_raw, dict):
+        for g in GRAPHS:
+            _check_key_set(
+                con_by_raw.get(g), CON_BY_GRAPH_KEYS, f"raw.con.by_graph.{g}", err
+            )
+            if isinstance(con_by_raw.get(g), dict):
+                _check_equal_cost_control(
+                    con_by_raw[g].get("equal_cost_control"),
+                    f"raw.con.by_graph.{g}.equal_cost_control",
+                    err,
+                )
+    _check_cross_equal_cost_control(
+        cross_raw.get("equal_cost_control"), "raw.cross.equal_cost_control", err
+    )
 
     # Corrected generational scale schema, rows, exact checks and structured
     # counterexamples (max(L,5) events and n>=max(L,5) capacity).
@@ -1433,6 +2388,38 @@ def validate(
             err.append(f"raw.{label}.rule_summary: expected non-empty string")
         if not _nonempty_str(section.get("scope")):
             err.append(f"raw.{label}.scope: expected non-empty string")
+    if gen_raw.get("rule_summary") != GEN_RULE_SUMMARY:
+        err.append("raw.gen.rule_summary: does not match operational rule")
+    if con_raw.get("rule_summary") != CON_RULE_SUMMARY:
+        err.append("raw.con.rule_summary: does not match operational rule")
+    allowed_old = con_raw.get("organize_allowed_old_states")
+    if allowed_old != list(ORGANIZE_ALLOWED_OLD_STATES):
+        err.append(
+            "raw.con.organize_allowed_old_states: expected "
+            f"{ORGANIZE_ALLOWED_OLD_STATES} got {allowed_old}"
+        )
+    org = exp["organize_raw"]
+    if org["witness_old_states_at_organize"] != [CRAW]:
+        err.append(
+            "organize_raw witness does not act on old raw state: "
+            f"{org['witness_old_states_at_organize']}"
+        )
+    if not org["witness_enabled"]:
+        err.append("organize_raw witness disabled")
+    if org["witness_final_state"] != list(ORGANIZE_RAW_WITNESS_FINAL_STATE):
+        err.append(
+            "organize_raw witness final state mismatch: "
+            f"{org['witness_final_state']}"
+        )
+    if org["witness_enabled_if_raw_forbidden"]:
+        err.append("organize_raw witness does not actually depend on raw acceptance")
+    if org["scale_rows_using_organize_on_raw"] != ORGANIZE_RAW_SCALE_ROWS:
+        err.append(
+            "condensation scale rows using organize-on-raw mismatch: "
+            f"{org['scale_rows_using_organize_on_raw']} != {ORGANIZE_RAW_SCALE_ROWS}"
+        )
+    if org["scale_rows_total"] != 189:
+        err.append(f"condensation scale rows total: {org['scale_rows_total']} != 189")
     # Cross-family textual structure and resolved tensions.
     fa = cross_raw.get("family_A_role_catalyzed_generations", {})
     fb = cross_raw.get("family_B_resource_condensation", {})
@@ -1441,6 +2428,14 @@ def validate(
         for field in ("rule_family", "goal", "scale_formula"):
             if not _nonempty_str(fa.get(field)):
                 err.append(f"raw.cross.family_A.{field}: expected non-empty string")
+        if fa.get("rule_family") != gen_raw.get("rule_summary"):
+            err.append("raw.cross.family_A.rule_family != raw.gen.rule_summary")
+        if fa.get("goal") != gen_raw.get("goal"):
+            err.append("raw.cross.family_A.goal != raw.gen.goal")
+        if isinstance(gen_scale_raw, dict) and fa.get("scale_formula") != gen_scale_raw.get(
+            "principle"
+        ):
+            err.append("raw.cross.family_A.scale_formula != raw.gen.scale.principle")
     else:
         err.append("raw.cross.family_A: expected dict")
     if isinstance(fb, dict):
@@ -1448,6 +2443,12 @@ def validate(
         for field in ("rule_family", "scale_formula"):
             if not _nonempty_str(fb.get(field)):
                 err.append(f"raw.cross.family_B.{field}: expected non-empty string")
+        if fb.get("rule_family") != con_raw.get("rule_summary"):
+            err.append("raw.cross.family_B.rule_family != raw.con.rule_summary")
+        if isinstance(con_scale_raw, dict) and fb.get("scale_formula") != con_scale_raw.get(
+            "principle"
+        ):
+            err.append("raw.cross.family_B.scale_formula != raw.con.scale.principle")
     else:
         err.append("raw.cross.family_B: expected dict")
     sp = cross_raw.get("shared_principles")
@@ -1494,6 +2495,14 @@ def validate(
                     err.append(
                         "results.summary.gen.scale.principle != raw.gen.scale.principle"
                     )
+            if gen_summary.get("star_role_scaffold_adjacency_witness") != gen_raw.get(
+                "star_role_scaffold_adjacency_witness"
+            ):
+                err.append("results.summary.gen.star_witness != raw.gen.star_witness")
+            if gen_summary.get("intact_no_catalyze_grid") != gen_raw.get(
+                "intact_no_catalyze_grid"
+            ):
+                err.append("results.summary.gen.grid_nocat != raw.gen.grid_nocat")
         else:
             err.append("results.summary.generational_organization: expected dict")
         con_summary = summary.get("resource_condensation")
@@ -1504,8 +2513,26 @@ def validate(
                 "results.summary.con.scale",
                 err,
             )
+            if con_summary.get("rule_summary") != con_raw.get("rule_summary"):
+                err.append("results.summary.con.rule_summary != raw.con.rule_summary")
+            if con_summary.get("organize_allowed_old_states") != con_raw.get(
+                "organize_allowed_old_states"
+            ):
+                err.append(
+                    "results.summary.con.organize_allowed_old_states != raw.con"
+                )
         else:
             err.append("results.summary.resource_condensation: expected dict")
+        cross_summary = summary.get("cross_family")
+        if isinstance(cross_summary, dict):
+            if cross_summary.get("equal_cost_control") != cross_raw.get(
+                "equal_cost_control"
+            ):
+                err.append(
+                    "results.summary.cross.equal_cost_control != raw.cross.equal_cost_control"
+                )
+        else:
+            err.append("results.summary.cross_family: expected dict")
         if not _nonempty_str(summary.get("scope")):
             err.append("results.summary.scope: expected non-empty string")
         elif summary.get("scope") != cross_raw.get("scope"):
@@ -1521,8 +2548,13 @@ def validate(
             data_files = results.get("data_files")
             if not isinstance(data_files, dict):
                 err.append("results.data_files: expected dict")
-            elif data_files.get("raw.json") != actual_hash:
-                err.append("results raw hash mismatch")
+            else:
+                if data_files.get("raw.json") != actual_hash:
+                    err.append("results raw hash mismatch")
+                if data_files.get("raw.json") != EXPECTED_RAW_SHA256:
+                    err.append("results raw hash != expected new raw sha256")
+            if actual_hash != EXPECTED_RAW_SHA256:
+                err.append("raw.json file hash != expected new raw sha256")
     return err
 
 
@@ -1755,6 +2787,153 @@ def _mutations() -> List[Tuple[str, str, Callable[[Dict[str, Any], Dict[str, Any
     # --- raw hash integrity ---
     add("results_hash", "raw hash zero", _set_results(["data_files", "raw.json"], "0" * 64), use_hash=True)
     add("results_hash", "raw hash missing", _del_results(["data_files", "raw.json"]), use_hash=True)
+    add(
+        "results_hash",
+        "stale raw hash",
+        _set_results(
+            ["data_files", "raw.json"],
+            "de53f795b1c01f88bf3aba7ab66b490008f8555d5e0888caf4a72079058c8fc2",
+        ),
+        use_hash=True,
+    )
+
+    # --- auditor-rework fields: star witness, grid no-catalyze, equal-cost
+    # controls, condensation organize-on-raw, and cross-family equal-cost ---
+    gsw = ["generational_organization", "star_role_scaffold_adjacency_witness"]
+    add("auditor_rework", "star witness valid_word", _set_path(gsw + ["valid_word"], False))
+    add("auditor_rework", "star witness all enabled", _set_path(gsw + ["all_events_enabled"], False))
+    add("auditor_rework", "star witness word", _set_path(gsw + ["word"], ["nucleate_0"]))
+    add("auditor_rework", "star witness final state", _set_path(gsw + ["final_state"], [0, 0, 0, 0, 0, 0]))
+    add("auditor_rework", "star witness role sites", _set_path(gsw + ["role_sites"], []))
+    add("auditor_rework", "star witness scaffold sites", _set_path(gsw + ["scaffold_sites"], [1]))
+    add("auditor_rework", "star witness adjacency map", _set_path(gsw + ["role_scaffold_adjacency"], {}))
+    add("auditor_rework", "star witness adjacent", _set_path(gsw + ["role_scaffold_adjacent"], False))
+    add("auditor_rework", "star witness catalyzed sites", _set_path(gsw + ["newly_catalyzed_scaffold_sites"], []))
+    add("auditor_rework", "star witness role adjacent new", _set_path(gsw + ["role_adjacent_newly_catalyzed_scaffold"], False))
+    add("auditor_rework", "star witness chain3", _set_path(gsw + ["alternating_chain_length3"], []))
+    add("auditor_rework", "star witness chain4", _set_path(gsw + ["alternating_chain_length4"], [1, 0, 3, 2]))
+    add("auditor_rework", "star witness max path", _set_path(gsw + ["star_max_simple_path_vertices"], 4))
+    add("auditor_rework", "star witness has 4 path", _set_path(gsw + ["star_has_4_vertex_simple_path"], True))
+    add("auditor_rework", "star witness goal reached", _set_path(gsw + ["alternating_goal_reached"], True))
+    add("auditor_rework", "star witness steps", _set_path(gsw + ["steps"], []))
+    add("auditor_rework", "star witness lesson empty", _set_path(gsw + ["lesson"], ""))
+    add("auditor_rework", "star witness lesson missing claim", _set_path(gsw + ["lesson"], "no 4-vertex simple path"))
+    gg = ["generational_organization", "intact_no_catalyze_grid"]
+    add("auditor_rework", "grid nocat reachable", _set_path(gg + ["goal_reachable"], False))
+    add("auditor_rework", "grid nocat min", _set_path(gg + ["min_events"], 6))
+    add("auditor_rework", "grid nocat witness", _set_path(gg + ["witness"], []))
+    add("auditor_rework", "grid nocat allow catalyze", _set_path(gg + ["allow_catalyze"], True))
+    add("auditor_rework", "grid nocat events enabled", _set_path(gg + ["events_all_enabled"], False))
+    add("auditor_rework", "grid nocat catalyze count", _set_path(gg + ["catalyze_events_in_witness"], 1))
+    add("auditor_rework", "grid nocat final state", _set_path(gg + ["final_state"], [1, 0, 1, 0, 0, 0]))
+    add("auditor_rework", "grid nocat final chain", _set_path(gg + ["final_alternating_chain"], []))
+    add("auditor_rework", "grid nocat final goal", _set_path(gg + ["final_goal"], False))
+    add("auditor_rework", "grid nocat adjacency without catalysis", _set_path(gg + ["final_adjacency_without_catalysis"], False))
+    add("auditor_rework", "grid nocat lesson empty", _set_path(gg + ["lesson"], ""))
+    add("auditor_rework", "grid nocat lesson missing claim", _set_path(gg + ["lesson"], "catalyze only"))
+    gep = gp + ["path", "equal_cost_control"]
+    add("auditor_rework", "gen path ecc retained post", _set_path(gep + ["retained_post_goal_min"], 3))
+    add("auditor_rework", "gen path ecc removed post", _set_path(gep + ["removed_post_goal_min"], 4))
+    add("auditor_rework", "gen path ecc retained total", _set_path(gep + ["retained_total_min"], 5))
+    add("auditor_rework", "gen path ecc removed total", _set_path(gep + ["removed_total_min"], 6))
+    add("auditor_rework", "gen path ecc matched budget", _set_path(gep + ["matched_equal_prefix_budget"], 5))
+    add("auditor_rework", "gen path ecc noop total", _set_path(gep + ["noop_total_min"], 8))
+    add("auditor_rework", "gen path ecc noop equals removed", _set_path(gep + ["noop_equals_removed_total"], False))
+    add("auditor_rework", "gen path ecc retained success", _set_path(gep + ["goal_success_at_matched_budget", "retained"], False))
+    add("auditor_rework", "gen path ecc removed success", _set_path(gep + ["goal_success_at_matched_budget", "removed"], True))
+    add("auditor_rework", "gen path ecc retained prefix", _set_path(gep + ["retained", "prefix"], ["nucleate_1"]))
+    add("auditor_rework", "gen path ecc removed prefix", _set_path(gep + ["removed", "prefix"], ["nucleate_1"]))
+    add("auditor_rework", "gen path ecc idle noop", _set_path(gep + ["retained", "idle_disrupt_noop"], False))
+    add("auditor_rework", "gen path ecc post equals initial", _set_path(gep + ["removed", "post_equals_initial"], False))
+    add("auditor_rework", "gen path ecc lesson empty", _set_path(gep + ["lesson"], ""))
+    add("auditor_rework", "gen path ecc retained steps", _set_path(gep + ["retained", "steps"], []))
+    add("auditor_rework", "gen path ecc post goal", _set_path(gep + ["retained", "post_prefix_goal", "min_events"], 3))
+    add("auditor_rework", "gen path ecc post state", _set_path(gep + ["retained", "post_state"], [1, 0, 1, 0, 0, 0]))
+    ges = gp + ["star", "equal_cost_control"]
+    add("auditor_rework", "gen star ecc retained post", _set_path(ges + ["retained_post_goal_min"], 3))
+    add("auditor_rework", "gen star ecc matched budget", _set_path(ges + ["matched_equal_prefix_budget"], 6))
+    add("auditor_rework", "gen star ecc noop total", _set_path(ges + ["noop_total_min"], 0))
+    add("auditor_rework", "gen star ecc noop equals removed", _set_path(ges + ["noop_equals_removed_total"], False))
+    add("auditor_rework", "gen star ecc retained success", _set_path(ges + ["goal_success_at_matched_budget", "retained"], True))
+    add("auditor_rework", "gen grid ecc retained total", _set_path(gp + ["grid2x3", "equal_cost_control", "retained_total_min"], 7))
+    add("auditor_rework", "gen cycle ecc removed post", _set_path(gp + ["cycle", "equal_cost_control", "removed_post_goal_min"], 4))
+    add("auditor_rework", "gen rule summary wrong", _set_path(["generational_organization", "rule_summary"], "wrong rule summary"))
+    cep = cp + ["path", "equal_cost_control"]
+    add("auditor_rework", "con path ecc retained post", _set_path(cep + ["retained_post_goal_min"], 3))
+    add("auditor_rework", "con path ecc removed post", _set_path(cep + ["removed_post_goal_min"], 5))
+    add("auditor_rework", "con path ecc retained total", _set_path(cep + ["retained_total_min"], 6))
+    add("auditor_rework", "con path ecc removed total", _set_path(cep + ["removed_total_min"], 8))
+    add("auditor_rework", "con path ecc matched budget", _set_path(cep + ["matched_equal_prefix_budget"], 6))
+    add("auditor_rework", "con path ecc noop total", _set_path(cep + ["noop_total_min"], 8))
+    add("auditor_rework", "con path ecc noop equals removed", _set_path(cep + ["noop_equals_removed_total"], False))
+    add("auditor_rework", "con path ecc retained success", _set_path(cep + ["goal_success_at_matched_budget", "retained"], False))
+    add("auditor_rework", "con path ecc removed success", _set_path(cep + ["goal_success_at_matched_budget", "removed"], True))
+    add("auditor_rework", "con path ecc retained prefix", _set_path(cep + ["retained", "prefix"], ["gather_1"]))
+    add("auditor_rework", "con path ecc lesson empty", _set_path(cep + ["lesson"], ""))
+    add("auditor_rework", "con star ecc removed total", _set_path(cp + ["star", "equal_cost_control", "removed_total_min"], 8))
+    add("auditor_rework", "con grid ecc matched budget", _set_path(cp + ["grid2x3", "equal_cost_control", "matched_equal_prefix_budget"], 6))
+    add("auditor_rework", "con rule summary wrong", _set_path(["resource_condensation", "rule_summary"], "wrong rule summary"))
+    add("auditor_rework", "con rule summary no raw", _set_path(["resource_condensation", "rule_summary"], CON_RULE_SUMMARY.replace("(raw 1 permitted)", "(raw forbidden)")))
+    add("auditor_rework", "con organize allowed old states", _set_path(["resource_condensation", "organize_allowed_old_states"], [0, 2]))
+    add("auditor_rework", "con organize allowed missing double", _set_path(["resource_condensation", "organize_allowed_old_states"], [0, 1]))
+    add("auditor_rework", "con organize allowed empty", _set_path(["resource_condensation", "organize_allowed_old_states"], []))
+    ce = ["cross_family", "equal_cost_control"]
+    cea = ce + ["family_A_role_catalyzed_generations"]
+    add("auditor_rework", "cross ecc A idle site", _set_path(["cross_family", "equal_cost_control", "idle_site"], 4))
+    add("auditor_rework", "cross ecc A retained post", _set_path(cea + ["retained_post_goal_min"], 3))
+    add("auditor_rework", "cross ecc A removed post", _set_path(cea + ["removed_post_goal_min"], 4))
+    add("auditor_rework", "cross ecc A retained total", _set_path(cea + ["retained_total_min"], 5))
+    add("auditor_rework", "cross ecc A removed total", _set_path(cea + ["removed_total_min"], 6))
+    add("auditor_rework", "cross ecc A matched budget", _set_path(cea + ["matched_equal_prefix_budget"], 5))
+    add("auditor_rework", "cross ecc A noop total", _set_path(cea + ["noop_total_min"], 8))
+    add("auditor_rework", "cross ecc A noop equals removed", _set_path(cea + ["noop_equals_removed_total"], False))
+    add("auditor_rework", "cross ecc A retained success", _set_path(cea + ["retained_goal_success_at_matched_budget"], False))
+    add("auditor_rework", "cross ecc A removed success", _set_path(cea + ["removed_goal_success_at_matched_budget"], True))
+    add("auditor_rework", "cross ecc A consistency", _set_path(cea + ["path_cycle_grid_consistent"], False))
+    add("auditor_rework", "cross ecc A star matched", _set_path(cea + ["star_matched_equal_prefix_budget"], 6))
+    add("auditor_rework", "cross ecc A per path retained", _set_path(cea + ["per_graph", "path", "retained_total_min"], 7))
+    add("auditor_rework", "cross ecc A per grid removed", _set_path(cea + ["per_graph", "grid2x3", "removed_total_min"], 8))
+    add("auditor_rework", "cross ecc A lesson empty", _set_path(cea + ["lesson"], ""))
+    add("auditor_rework", "cross ecc A star note empty", _set_path(cea + ["star_note"], ""))
+    add("auditor_rework", "cross ecc A per path lesson", _set_path(cea + ["per_graph", "path", "lesson"], ""))
+    ceb = ce + ["family_B_resource_condensation"]
+    add("auditor_rework", "cross ecc B retained post", _set_path(ceb + ["retained_post_goal_min"], 3))
+    add("auditor_rework", "cross ecc B removed post", _set_path(ceb + ["removed_post_goal_min"], 5))
+    add("auditor_rework", "cross ecc B retained total", _set_path(ceb + ["retained_total_min"], 6))
+    add("auditor_rework", "cross ecc B removed total", _set_path(ceb + ["removed_total_min"], 8))
+    add("auditor_rework", "cross ecc B matched budget", _set_path(ceb + ["matched_equal_prefix_budget"], 6))
+    add("auditor_rework", "cross ecc B noop total", _set_path(ceb + ["noop_total_min"], 8))
+    add("auditor_rework", "cross ecc B noop equals removed", _set_path(ceb + ["noop_equals_removed_total"], False))
+    add("auditor_rework", "cross ecc B retained success", _set_path(ceb + ["retained_goal_success_at_matched_budget"], False))
+    add("auditor_rework", "cross ecc B removed success", _set_path(ceb + ["removed_goal_success_at_matched_budget"], True))
+    add("auditor_rework", "cross ecc B consistency", _set_path(ceb + ["all_four_graphs_consistent"], False))
+    add("auditor_rework", "cross ecc B per star retained", _set_path(ceb + ["per_graph", "star", "retained_total_min"], 8))
+    add("auditor_rework", "cross ecc B per path removed", _set_path(ceb + ["per_graph", "path", "removed_total_min"], 8))
+    add("auditor_rework", "cross ecc B lesson empty", _set_path(ceb + ["lesson"], ""))
+    add("auditor_rework", "cross ecc top lesson empty", _set_path(ce + ["lesson"], ""))
+    add("auditor_rework", "cross A rule family mismatch", _set_path(fa + ["rule_family"], "wrong rule family"))
+    add("auditor_rework", "cross A goal mismatch", _set_path(fa + ["goal"], "wrong goal"))
+    sg = ["summary", "generational_organization"]
+    add("auditor_rework", "summary gen star witness valid", _set_results(sg + ["star_role_scaffold_adjacency_witness", "valid_word"], False))
+    add("auditor_rework", "summary gen star max path", _set_results(sg + ["star_role_scaffold_adjacency_witness", "star_max_simple_path_vertices"], 4))
+    add("auditor_rework", "summary gen grid nocat min", _set_results(sg + ["intact_no_catalyze_grid", "min_events"], 6))
+    add("auditor_rework", "summary gen grid nocat witness", _set_results(sg + ["intact_no_catalyze_grid", "witness"], []))
+    add("auditor_rework", "summary gen path ecc retained", _set_results(sg + ["by_graph", "path", "equal_cost_control", "retained_total_min"], 7))
+    add("auditor_rework", "summary gen path ecc removed", _set_results(sg + ["by_graph", "path", "equal_cost_control", "removed_total_min"], 8))
+    add("auditor_rework", "summary gen star ecc matched", _set_results(sg + ["by_graph", "star", "equal_cost_control", "matched_equal_prefix_budget"], 6))
+    add("auditor_rework", "summary gen star witness lesson", _set_results(sg + ["star_role_scaffold_adjacency_witness", "lesson"], ""))
+    add("auditor_rework", "summary gen grid nocat lesson", _set_results(sg + ["intact_no_catalyze_grid", "lesson"], ""))
+    sc = ["summary", "resource_condensation"]
+    add("auditor_rework", "summary con rule summary", _set_results(sc + ["rule_summary"], "wrong rule summary"))
+    add("auditor_rework", "summary con organize allowed", _set_results(sc + ["organize_allowed_old_states"], [0, 2]))
+    add("auditor_rework", "summary con path ecc retained", _set_results(sc + ["by_graph", "path", "equal_cost_control", "retained_total_min"], 8))
+    add("auditor_rework", "summary con path ecc removed", _set_results(sc + ["by_graph", "path", "equal_cost_control", "removed_total_min"], 8))
+    add("auditor_rework", "summary con star ecc retained", _set_results(sc + ["by_graph", "star", "equal_cost_control", "retained_total_min"], 8))
+    sx = ["summary", "cross_family"]
+    add("auditor_rework", "summary cross ecc A retained", _set_results(sx + ["equal_cost_control", "family_A_role_catalyzed_generations", "retained_total_min"], 7))
+    add("auditor_rework", "summary cross ecc B removed", _set_results(sx + ["equal_cost_control", "family_B_resource_condensation", "removed_total_min"], 8))
+    add("auditor_rework", "summary cross ecc A star matched", _set_results(sx + ["equal_cost_control", "family_A_role_catalyzed_generations", "star_matched_equal_prefix_budget"], 6))
+    add("auditor_rework", "summary cross ecc B consistency", _set_results(sx + ["equal_cost_control", "family_B_resource_condensation", "all_four_graphs_consistent"], False))
     return muts
 
 
@@ -1801,17 +2980,21 @@ def main() -> int:
             "raw_schema",
             "generational_independent_bfs_topology_repair",
             "generational_rule_representation_scale",
+            "star_role_scaffold_adjacency_witness_recomputed",
+            "grid_no_catalyze_control_recomputed",
+            "equal_cost_controls_recomputed",
             "condensation_independent_bfs_topology_repair",
             "condensation_rule_scale",
-            "cross_family_independent_invariants",
+            "condensation_organize_raw_recomputed",
+            "cross_family_direct_keys_and_equal_cost",
             "results_summary_consistency",
-            "raw_hash",
+            "raw_hash_exact_new_raw",
         ],
         "errors": errors,
         "tamper_probes": probes,
         "tamper_categories": cats,
         "tamper_failures": failures,
-        "tamper_coverage_minima": {"total": 25, "categories": 5},
+        "tamper_coverage_minima": {"total": 25, "categories": 6},
     }
     print(json.dumps(report, indent=2, sort_keys=True))
     return 0 if report["status"] == "PASS" else 1

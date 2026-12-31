@@ -1,148 +1,153 @@
 # Stage 1 Discoveries — Autonomous Organization Dialectic
 
-Run `d-20261231T092855-86b69918`, stage 1. Concrete facts, files,
-measurements and unresolved questions. Documentation-only update after the
-independent review; no code, data or manifest edited here.
+Run `d-20261231T092855-86b69918`, stage 1 (reworked after independent auditor
+disapproval of commit `6aa4133b`). Concrete corrected facts, measurements,
+files and open questions. The required discovery note is
+`.pi/dialectic/runs/d-20261231T092855-86b69918/discoveries/stage-1.md`.
 
 ## Findings
 
-- **Reviewer P0/P1/P2 documentation fixes applied.** P0: the refuted old
-  generational scale law `L+1` events / `n>=L+2` capacity is replaced by
-  `min_events=max(L,5)` and `capacity n>=max(L,5)`; `checks_total=24`
-  schedules over path/cycle n in {5,6,8,10,12}, L in {4,6,8} with
-  n>=max(L,5), all optimal; explicit L4 (5 events, n>=5, witness
-  `nucleate_1,role_2,catalyze_3,role_4,grow_0`), L6 (6 events, n>=6,
-  `nucleate_1,role_0,role_2,catalyze_3,role_4,catalyze_5`), and L8 (8 events,
-  n>=8, adds `role_6,catalyze_7`) schedules; explicit refutation
-  counterexamples `L6_n8_refutes_L_plus_1` (n8 L6, 6 events, scaffold3/role3,
-  old predicted 7), `L8_n9_refutes_L_plus_1_and_capacity` (n9 L8, 8 events,
-  scaffold4/role4, old predicted 9 and old capacity n>=10 false), and
-  `L4_n5_refutes_n_ge_L_plus_2_capacity` (n5 L4, 5 events, scaffold3/role2,
-  old capacity n>=6 false); exact n6 path BFS matches L4=5 and L6=6.
-  P1: direct `cross_family.build_study()` works (no alias/monkeypatch/
-  `KeyError`), reads `first_role_removed_total` directly (4 generational,
-  6 condensation), `cross_family_module_note` removed, and shared-principles
-  wording qualifies path/cycle/grid2x3, records the star exception, cites
-  the preserved parent direct-role boundary not re-run, and avoids
-  overgeneralization. P2: stale hashes/numbers removed; manifest explicitly
-  pending final gate-worker regeneration; no checker PASS claimed.
-- **Generational family** (`experiments/autonomous_organization/dialectic/stage1/generational_organization.py`,
-  sha256 `ddc9bdcd23a43fd813ba0c2e872d596db6b78fd784bb8736a546cbb0eaf6acea`,
-  exact finite BFS on n=6 asynchronous one-site-write worlds with raw
-  monomers only): path6, cycle6 and grid2x3 reach the goal (scaffold>=3,
-  role>=2 AND a length-4 alternating SCAFFOLD-ROLE-SCAFFOLD-ROLE chain) in
-  5 events; path witness `nucleate_1,grow_0,role_2,catalyze_3,role_4`; path
-  growth trace organized counts `0,1,2,3,4,5` strictly cumulative, final
-  chain `[1,2,3,4]`. Star6 reaches the count-only goal in 5 events
-  (`nucleate_0,grow_1,grow_2,role_3,role_4`) but the alternating-chain goal is
-  unreachable at any budget (1296 states).
-- **Matched generational comparison**: prevented single raw unreachable;
-  removed prefix `nucleate_seed,disrupt_seed` (cost 2) returns to initial and
-  needs total min 7 on path/cycle/grid2x3 (fails matched budget 5; path max
-  scaffold 3 / max role 2 separately, 28 states). First role costs 2 intact,
-  unreachable prevented, 4 total removed. Every goal-site single damage
-  recovers in 1 event on path/cycle/grid2x3 (5 sites each); star has no goal
-  state so no recovery claim.
-- **Generational variants**: path6 no_catalyze min 7 (count-only 5; uses
-  `disrupt_2`), no_grow 5, role_scaffold_only 5; symbolic relabeling
-  preserves min 5 and the same witness (`representation_invariant=true`).
-- **Resource condensation family** (`resource_condensation.py`, exact finite
-  BFS on n=6): all four topologies path/cycle/star/grid2x3 reach
-  catalyst>=3 & role>=2 in 6 events (path witness `gather_1,condense_1,
-  grow_catalyst_0,grow_catalyst_2,organize_3,organize_4`; star seeds at center
-  0); prevented unreachable; removed prefix `gather_seed,condense_seed,
-  disrupt_seed` (cost 3) returns to initial and needs total min 9, failing
-  matched budget 7; first catalyst 2; first role 3 intact, 6 removed total,
-  unreachable prevented; every goal site recovers in 1 event (5 sites);
-  catalyst+role count grows 0->5 across the 6 events on path.
-- **Condensation variants/scale**: threshold1 on prevented single raw reaches
-  the goal in 6; threshold3 intact unreachable; no_grow and no_organize
-  intact unreachable; 189/189 path/cycle/star n=6..12 schedules achieve
-  k+r+1 events optimally; exact n6 BFS matches 2,3,4,5,6 for (k,r) =
-  (1,0),(2,0),(2,1),(3,1),(3,2).
-- **Cross-family direct synthesis**: `cross_family.build_study()` succeeds
-  directly; `raw["cross_family"] == cross_family.build_study()` and
-  `run_all.build_raw() == raw.json` (raw sha256
-  `de53f795b1c01f88bf3aba7ab66b490008f8555d5e0888caf4a72079058c8fc2`,
-  results sha256
-  `032c21a5740d2c6fc337f5d09ab25fe793251f84ad137f650fcf72a532c41853`);
-  9 shared principles and 6 tension keys; `first_role_removed_total` 4/6;
-  `cross_family_module_note` absent.
-- **Lean**: `AutonomousDialecticStage1.lean` compiles rc0; `#print axioms`
-  gives `first_writer_necessity` [propext, Quot.sound],
+- **Independent auditor rejection and all corrections addressed.** The
+  committed checker had omitted the mandatory discovery-note path from
+  preservation checks; `check_stage1.py` now allows exactly
+  `.pi/dialectic/runs/d-20261231T092855-86b69918/discoveries/stage-1.md` and
+  passes from repo root and `/tmp`. The false claim that roles cannot neighbor
+  scaffolds on star6 is corrected: the actual obstruction is that star6 has no
+  4-vertex simple path (max simple path 3 vertices), and the legal witness
+  `nucleate_0,grow_1,disrupt_0,role_0,catalyze_3` ends `[3,2,1,2,0,0]` with
+  role0 adjacent to newly catalyzed scaffold3, chain3 `[1,0,3]`, chain4 `None`.
+  Grid2x3 reaches the alternating goal in 5 events with catalysis disabled
+  (witness `nucleate_1,grow_0,grow_3,role_2,role_4`, final chain
+  `[2,1,4,3]`), so final adjacency is not causal generation by catalysis.
+  Equal-cost retained/removed/no-op controls (idle site 5) isolate structural
+  contribution from prefix cost. Condensation's organize rule is explicitly
+  `0/1/2 -> 4` with raw 1 permitted (`organize_allowed_old_states=[0,1,2]`,
+  witness `gather_1,condense_1,organize_0` -> `[4,3,1,0,0,0]`, 141/189 scale
+  schedules use raw-site organize), correcting the prior conflicting docstring.
+  All Stage-1 notes now report the actual final gate results and the manifest
+  was regenerated last; `orientation.md` is a compliant rework orientation
+  recording the initial
+  pass's missing pre-work orientation as a process defect.
+- **Generational family** (`generational_organization.py`, sha256
+  `65bc11ef185e803e21757061eea02aac3b662b3b71745911e244627fa0986466`; exact
+  finite BFS on n=6 asynchronous one-site-write worlds from raw monomers only):
+  path6, cycle6 and grid2x3 reach scaffold>=3, role>=2 AND a length-4
+  alternating chain in 5 events (path witness
+  `nucleate_1,grow_0,role_2,catalyze_3,role_4`; organized counts
+  `0,1,2,3,4,5`; chain `[1,2,3,4]`). Star6 count-only goal reaches 5
+  (`nucleate_0,grow_1,grow_2,role_3,role_4`) while the alternating-chain goal
+  is unreachable (1296 states) due to the simple-path obstruction.
+- **Matched and equal-cost generational controls:** prevented single raw
+  unreachable; removed prefix `nucleate_seed,disrupt_seed` (cost 2) returns to
+  initial and needs total min 7 on path/cycle/grid2x3 (matched budget 5 fails;
+  path max scaffold 3 / max role 2 separately, 28 states). Equal-cost control:
+  retained `nucleate_1,disrupt_5` vs removed `nucleate_1,disrupt_1` (both cost
+  2) yields retained post 4/total 6 vs removed post 5/total 7, matched budget
+  6 true/false, no-op initial total 7 equal to removed. First role intact 2,
+  unreachable prevented, 4 total removed; every goal-site single damage
+  recovers in 1 event on path/cycle/grid2x3; star has no goal state.
+- **Generational variants and corrected scale:** path6 no_catalyze min 7
+  (count-only 5; uses `disrupt_2`), no_grow 5, role_scaffold_only 5;
+  grid2x3 no-catalyze alternating goal in 5; symbolic relabeling preserves min
+  5 and same witness. Scale law is minimum events `max(L,5)` and capacity
+  `n>=max(L,5)` on path/cycle for even `L>=4`, with 24/24 optimal schedules;
+  explicit L4 n5 (5 events), L6 n6 (6 events), L8 n8 (8 events); exact n6 path
+  BFS matches L4=5 and L6=6; counterexamples L6 n8 (6 events, scaffold3/role3,
+  old predicted 7), L8 n9 (8 events, scaffold4/role4, old predicted 9 and
+  capacity n>=10 false), L4 n5 (5 events, scaffold3/role2, old capacity n>=6
+  false).
+- **Resource condensation** (`resource_condensation.py`, sha256
+  `e0cd5a10555ef9c61c2ac215f07775f80556dd2e58b0f40b6009d1cdccdf0eff`): all
+  four topologies path/cycle/star/grid2x3 reach catalyst>=3, role>=2 in 6
+  events (path/cycle/grid witness
+  `gather_1,condense_1,grow_catalyst_0,grow_catalyst_2,organize_3,organize_4`;
+  star seed 0); prevented unreachable; removed prefix
+  `gather_seed,condense_seed,disrupt_seed` (cost 3) returns to initial, total
+  min 9, matched budget 7 fails; first catalyst 2; first role 3 intact, 6
+  removed total, unreachable prevented; every goal site recovers in 1 event
+  (5 sites); catalyst+role count grows 0->5 across 6 events on path.
+- **Equal-cost condensation controls (all four graphs):** retained
+  `gather_1,condense_1,disrupt_5` vs removed
+  `gather_1,condense_1,disrupt_1` (both cost 3) gives retained post 4/total 7
+  vs removed post 6/total 9; matched budget 7 true/false; no-op initial total 9
+  equals removed (star uses seed 0 for gather/condense/disrupt).
+- **Condensation variants/scale/rule:** threshold1 on prevented single raw
+  reaches 6; threshold3, no-grow and no-organize intact unreachable; 189/189
+  explicit path/cycle/star n=6..12 schedules achieve k+r+1 optimally; exact n6
+  BFS matches 2,3,4,5,6; organize old states 0/1/2 with raw 1 permitted,
+  witness `gather_1,condense_1,organize_0` -> `[4,3,1,0,0,0]`, 141/189
+  schedules use the raw-site transition.
+- **Cross-family direct synthesis:** `cross_family.build_study()` runs
+  directly and equals `raw["cross_family"]`; `run_all.build_raw()` equals
+  stored raw (`6fcff0f7...`), `run_all.build_summary(...)` equals stored
+  results summary (`eef635d7...`); `first_role_removed_total` 4/6; 9 shared
+  principles and 6 tension keys; `cross_family_module_note` absent.
+- **Lean:** `AutonomousDialecticStage1.lean` compiles rc0; `#print axioms`
+  gives `first_writer_necessity` `[propext, Quot.sound]`,
   `autonomous_accumulation_lower_bound` and
-  `combined_structure_growth_lower_bound` [propext, Classical.choice,
-  Quot.sound] (helpers `new_active_mem_writes` [propext, Quot.sound],
-  `newly_active_sites_lower_bound` [propext, Classical.choice, Quot.sound],
-  `applyEvent_eq_of_ne` [propext]). Theorems quantify over arbitrary finite
-  n/Q one-site-write local-event worlds and combined two-predicate structure
-  sites.
-- **Prior art** (no novelty claim): Gravner & Griffeath (1998, Adv. Appl.
-  Math. 21(2):241-304, DOI 10.1006/aama.1998.0599) Section 2 eq. (2.1)
+  `combined_structure_growth_lower_bound` `[propext, Classical.choice,
+  Quot.sound]`, with helper lemmas verified; arbitrary finite n/Q
+  one-site-write worlds and combined two-predicate structure sites; no
+  forbidden tokens.
+- **Prior art (no novelty claim):** Gravner & Griffeath (1998, *Adv. Appl.
+  Math.* 21(2):241-304, DOI `10.1006/aama.1998.0599`) Section 2 eq. (2.1)
   threshold growth and Theorem 1 Shape Theorem (PDF p. 6); Hordijk, Hein &
-  Steel (2010, Entropy 12(7):1733-1742, DOI 10.3390/e12071733) Section 2
-  RA/F-generated/RAF definitions. Neighboring established concepts; stage 1
-  claims only its declared finite operational construction.
-- **Artifact/gate status**: `visualize.py --check --json` returns `ok=true`
-  for 3 SVGs (`metadata_sha256`
-  `c52dddfc76e9e7fac9d614fbe9abcba24b63b7781b8f7071fe6f11477c02d9d2`);
-  Lean passes. However, at this documentation snapshot `verifier.py`
-  (`f3012de8...`) and `test_stage1_contract.py` (`53b947ce...`) still encode
-  the pre-review 18-check/`L+1`/`cross_family_module_note` schema and fail
-  (verifier `KeyError: exact_n6_bfs_check`; pytest 2 failed, 1 passed);
-  `run_all.py` lacks the test-expected `cross_family_study()`; and
-  `manifest.json` (`96b7d5b6...`) is stale. The final gate worker must
-  refresh these and regenerate the manifest; no checker PASS is claimed
-  until then.
+  Steel (2010, *Entropy* 12(7):1733-1742, DOI `10.3390/e12071733`) Section 2
+  RA/F-generated/RAF definitions (necessary not sufficient for life). Primary
+  sources fetched and read; neighboring context only.
+- **Final gates (actual):** verifier PASS (12 checks, 0 errors, 298 tamper
+  probes, 8 categories); pytest 6 passed; `visualize.py --check --json` ok=true
+  for 3 SVGs (`metadata_sha256=f1914c80...`); Lean compile/axioms rc0;
+  `check_stage1.py --json` PASS with `errors=[]` from repo root and `/tmp`
+  after manifest regeneration covering required Stage-1 code/data/docs/
+  visualizations, agenda, root docs and discovery note with exact hashes,
+  `claim_count=9` and matching `claim_sha256`.
 
 ## Surprises
 
-- Star6 reaches the generational count-only goal in 5 events while the
-  alternating-chain goal is unreachable: structure counts alone can hide
-  missing adjacency/generation, so the cumulative-organization predicate needs
-  more than counts.
-- No-grow generational path6 still reaches the full goal in 5 events
-  (`nucleate_1,role_2,catalyze_3,role_4,catalyze_5`), and role_scaffold_only
-  also reaches 5: scaffold growth and role propagation are not necessary under
-  these variants because role-catalyzed scaffold creation supplies alternation.
-- Turning catalysis off only raises the generational path6 cost from 5 to 7
-  and requires a local `disrupt` to free a site; the organizing scaffold is
-  still reachable by another schedule.
-- The old claimed `L+1` scale formula was not even a lower bound for L>=6:
-  an alternating chain of length L>=6 itself supplies L/2>=3 scaffolds and
-  L/2>=2 roles, so L events on n=L suffice; for L=4 the goal counts need a
-  third scaffold site, making 5 events on n>=5 tight. Hence `max(L,5)`.
+- Star6 can have a role adjacent to a newly catalyzed scaffold (legal witness
+  role0 adjacent scaffold3, chain3 `[1,0,3]`) and still be unable to satisfy a
+  length-4 alternating-chain goal because the graph has no 4-vertex simple
+  path; counts and adjacency alone do not diagnose the obstruction.
+- Grid2x3 reaches the alternating-chain goal in 5 events with catalysis
+  disabled, so final adjacency does not establish causal generation by
+  catalysis; catalysis lowers path6 cost from 7 to 5 but is not a universal
+  necessity for adjacency.
+- Equal-cost retained/removed/no-op controls are essential: both removed
+  histories return exactly to initial, so their extra total min (7 vs 5
+  generational; 9 vs 6 condensation) could be confused with elapsed prefix
+  cost. Holding prefix cost fixed with an idle-site no-op shows the formed
+  structure contributes 2 events of remaining-goal reduction (generational
+  post 4 vs 5; condensation post 4 vs 6), and the no-op initial control equals
+  the removed total.
+- The condensation rule conflict was substantive: organizing raw sites is not
+  an edge case—141/189 explicit scale schedules use it, and the raw-using
+  witness `gather_1,condense_1,organize_0` -> `[4,3,1,0,0,0]` relies on it.
+- The old `L+1` scale formula failed at L>=6 because the alternating chain
+  itself supplies L/2>=3 scaffolds and L/2>=2 roles (L events on n=L suffice);
+  L=4 needs a third scaffold site (5 events on n>=5), giving `max(L,5)`.
 - Condensation's count goal is topology-invariant across path/cycle/star/grid
-  at 6/9 costs, whereas the generational alternating-chain goal distinguishes
-  star from path/cycle/grid2x3; topology matters when the goal contains an
-  adjacency/chain requirement.
-- Threshold1 turns the "prevented" single-raw initial state into a full
-  condensation seed with the same 6-event cost; threshold3 on degree-2 path is
-  impossible, showing prevention is threshold-capacity-sensitive.
-- Removing an autonomously formed structure raises total minimum cost by 2
-  (generational 5->7) or 3 (condensation 6->9) and flips matched-budget
-  success to failure even though the finite world remains recoverable with
-  more budget.
+  (6/9), whereas the generational alternating-chain goal distinguishes star
+  from path/cycle/grid2x3; topology matters when the goal contains
+  simple-path adjacency.
+- no_grow and role_scaffold_only generational path6 still reach 5 via
+  role-catalyzed scaffold creation; threshold1 turns the prevented single raw
+  into a full condensation seed at cost 6; threshold3 on degree-2 path is
+  impossible.
 
 ## Open questions
 
-- Does any non-tautological structural necessity hold across arbitrary local
-  rule classes, or only the one-site-write first-writer/accumulation bound
-  plus rule-conditioned statements? The two families differ on whether counts
-  or adjacency matter and on which rules are needed.
-- How do stochastic, continuous, infinite-state and asymptotic versions
-  behave without importing a global clock, metric or compactness? Stage 1 is
-  finite deterministic exact BFS plus n<=12 schedules only.
+- Which structural necessities survive arbitrary local rule classes beyond
+  the shared one-site-write first-writer/accumulation and two-predicate bounds?
+  Stage 1 has two finite rule families plus variants; family-specific rules are
+  not formalized in Lean.
+- How do stochastic, continuous, infinite-state and asymptotic versions behave
+  without importing a global clock, metric or compactness? Stage 1 is finite
+  deterministic exact BFS plus n<=12 schedules only.
 - Is alternation/generation (not merely counts) required for cumulative
-  organization in general, and how should organization profiles be compared
+  organization generally, and how should organization profiles be compared
   across rule families without a single scalar or count target?
 - What adaptive-topology and observer-relative discovery experiments would
   test these principles independently of the declared witnesses?
-- What additional axioms would be required for any relativity/quantum/gravity
-  lift, and can any of them be derived rather than assumed? All such lifts
-  remain unclaimed.
-- Gate follow-up: update `verifier.py` and `test_stage1_contract.py` from the
-  pre-review 18-check/`L+1`/`cross_family_module_note` schema (and reconcile
-  `run_all.cross_family_study()`), regenerate `manifest.json` in the final
-  gate worker, then rerun `check_stage1.py --json`; do not claim PASS before
-  that actual refresh.
+- What additional axioms would any relativity/quantum/gravity lift require,
+  and can any be derived rather than assumed? All such lifts remain unclaimed.

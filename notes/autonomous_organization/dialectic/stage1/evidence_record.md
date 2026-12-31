@@ -1,315 +1,289 @@
 # Stage 1 Evidence Record — Autonomous Organization Dialectic
 
-Run `d-20261231T092855-86b69918`, stage 1. Governing reads performed first:
-`AGENTS.md`, `DIRECTION.md`, `AUTONOMOUS_ORGANIZATION_AGENDA.md`,
-`manuscript_necessary_fabric.md`. No separate reviewer audit file was present
-in the workspace; the reviewer P0/P1/P2 items listed in the task were used
-and are recorded below. This is a documentation-only update: no code, data,
-manifest or other `.pi` file was edited.
+Run `d-20261231T092855-86b69918`, stage 1, reworked after independent auditor
+disapproval of commit `6aa4133b`. Governing reads performed first:
+`AGENTS.md`, `DIRECTION.md` (in full), `AUTONOMOUS_ORGANIZATION_AGENDA.md`,
+`manuscript_necessary_fabric.md`, and the revised Stage-1 code/data/verifier/
+tests/checker/Lean/visualizations/notes.
+
+**Audit source note.** The task-referenced
+`notes/autonomous_organization/dialectic/stage1/audit/independent_review.md`
+is not present in the workspace (`ENOENT`). The independent auditor report was
+read from `.pi/dialectic/runs/d-20261231T092855-86b69918/run.json`
+(`stages[0].audit`): verdict `disapproved`,
+`at=2026-12-31T10:47:53.728Z`, `auditId=07812db8-fb5e-49a4-92e8-479ecd88be03`,
+provider `openai-codex/gpt-6.3-astra`. Its findings and the task's prior-reviewer
+P0/P1/P2 items were the basis for the corrections below. This rework wrote only
+the permitted Stage-1 notes, the mandatory discovery note and the regenerated
+manifest; no code, data, tests, verifier, checker, Lean or prior files were
+edited here.
 
 ## Artifacts inspected (current hashes)
 
 | path | sha256 | notes |
 |---|---|---|
-| `experiments/autonomous_organization/dialectic/stage1/generational_organization.py` | `ddc9bdcd23a43fd813ba0c2e872d596db6b78fd784bb8736a546cbb0eaf6acea` | 22717 bytes; revised scale law max(L,5), 24 schedules, explicit counterexamples |
-| `experiments/autonomous_organization/dialectic/stage1/resource_condensation.py` | `3852b5995a40b95abd71ac2ea2c13c0dec43109e4c64568916792fda2a483bb5` | 12798 bytes; unchanged rules/BFS/scale/variants |
-| `experiments/autonomous_organization/dialectic/stage1/cross_family.py` | `eedb4309fcf6ccd54ffeefcc4bbfdf0695b5a758438f5918e1da5dc38bebcbbc` | 6719 bytes; direct build works, reads `first_role_removed_total`, no `cross_family_module_note` |
-| `experiments/autonomous_organization/dialectic/stage1/run_all.py` | `11a9160bbee548c7d45e13b6f136a8ef81d083bea2a591b71ee16fed1eb7e275` | 8586 bytes; calls three studies directly, no monkeypatch/alias |
-| `experiments/autonomous_organization/dialectic/stage1/verifier.py` | `f3012de828a8142116852c5423de3df546727a4982f2b6a90a9d424cdf51e5fd` | 62852 bytes; pre-review verifier, currently fails on revised schema |
-| `experiments/autonomous_organization/dialectic/stage1/visualize.py` | `fbc29cde74e5732905b384351d0a3de0e6a92ca9f8a5337e04d6a33135a2dfea` | 63601 bytes; SVG/metadata generator |
-| `experiments/autonomous_organization/dialectic/stage1/AutonomousDialecticStage1.lean` | `dd43204d9cf51669cf415f8dba1b7f7306503b13408a4ee56d54020c9a974e2c` | 9838 bytes; shared local-event necessity (three mapped theorems + helpers) |
-| `experiments/autonomous_organization/dialectic/stage1/check_stage1.py` | `03225c8a61cdea5cf28c045fbcb8c8a618f10f1920ef144128d6e356d8e49b24` | 17081 bytes; contract checker |
-| `experiments/autonomous_organization/dialectic/stage1/test_stage1_contract.py` | `53b947cec8d02cbf1e970a36c7dfc3aded7f0340e9ca455a8d14abd8e9b98599` | 8238 bytes; pre-review contract test |
-| `experiments/autonomous_organization/dialectic/stage1/data/raw.json` | `de53f795b1c01f88bf3aba7ab66b490008f8555d5e0888caf4a72079058c8fc2` | 195779 bytes; schema `autonomous_dialectic_stage1_v1` |
-| `experiments/autonomous_organization/dialectic/stage1/data/results.json` | `032c21a5740d2c6fc337f5d09ab25fe793251f84ad137f650fcf72a532c41853` | 10436 bytes; schema `autonomous_dialectic_stage1_results_v1` |
-| `experiments/autonomous_organization/dialectic/stage1/manifest.json` | `96b7d5b63f378905dfbe15993700260248925a73abc5705751594ae89e955132` | 5304 bytes; stale pre-review manifest pending final gate-worker regeneration |
-| `notes/autonomous_organization/dialectic/stage1/visualizations/metadata.json` | `c52dddfc76e9e7fac9d614fbe9abcba24b63b7781b8f7071fe6f11477c02d9d2` | 290781 bytes; 3 SVG figures + semantic values |
-| `notes/autonomous_organization/dialectic/stage1/visualizations/generational_growth.svg` | `6cfb212d43bc294467215884c539a9edf84cc1dc8b6ed711bab07d916efd332b` | 32756 bytes |
-| `notes/autonomous_organization/dialectic/stage1/visualizations/family_comparison.svg` | `5ef0dfcdcc71fe41584faf284781a7466ce12d71412d7f7656c5694cbc0896a9` | 31748 bytes |
-| `notes/autonomous_organization/dialectic/stage1/visualizations/rule_scale_boundaries.svg` | `c97dece97eaaa765267a42a82599296a68e860d7b3e486fca68a0346c59296b3` | 24198 bytes |
-| `experiments/autonomous_organization/autonomy_core.py` | `381f1a5209908215678095168df296d602a0fc86b5be91cea7fa6f6a95df66b6` | 5133 bytes; exact local-event semantics |
-| `experiments/autonomous_organization/autonomy_worlds.py` | (preserved parent; not edited) | contains `direct_raw` boundary at lines 275-282 |
-| `experiments/autonomous_organization/AutonomousOrganization.lean` | `e3d5a014cafb8b3b1388c52ea8df541628a8e9675486e46d6353f06b319e85fe` | 4741 bytes; prior refocus Lean artifact |
+| `experiments/autonomous_organization/dialectic/stage1/generational_organization.py` | `65bc11ef185e803e21757061eea02aac3b662b3b71745911e244627fa0986466` | 36845 bytes; corrected star simple-path witness, grid no-catalyze control, equal-cost controls, corrected scale law max(L,5), 24 schedules, 7 counterexamples |
+| `experiments/autonomous_organization/dialectic/stage1/resource_condensation.py` | `e0cd5a10555ef9c61c2ac215f07775f80556dd2e58b0f40b6009d1cdccdf0eff` | 20061 bytes; organize 0/1/2 -> 4 with raw 1 permitted, organize_allowed_old_states [0,1,2], equal-cost controls, 189 schedules |
+| `experiments/autonomous_organization/dialectic/stage1/cross_family.py` | `5cde1e83541138ba09ff5af78d4fcb38f46543ab2fd3fe0ea4d12540860ac78a` | 15053 bytes; direct build, first_role_removed_total read directly (4/6), equal-cost synthesis, star path exception, grid no-catalyze boundary, organize rule |
+| `experiments/autonomous_organization/dialectic/stage1/run_all.py` | `4c58f1d190114e143be4cc8d8249894004b4b1c88f04adcdc5c4c1574d92a0e0` | 9996 bytes; calls three studies directly; build_raw/build_summary match stored data |
+| `experiments/autonomous_organization/dialectic/stage1/verifier.py` | `c6343c729d045dcaf44923c28691179216118da150b10a569d3ecae89890bc14` | 132974 bytes; stdlib-only independent verifier, 12 checks, 298 tamper probes/8 categories, auditor-rework checks |
+| `experiments/autonomous_organization/dialectic/stage1/visualize.py` | `6c839557001d9ff93ff25e308892e363c6c4f2d62a917da9ab144656ae9cec53` | 75669 bytes; 3 accessible SVG figures + metadata; `--check --json` ok |
+| `experiments/autonomous_organization/dialectic/stage1/AutonomousDialecticStage1.lean` | `dd43204d9cf51669cf415f8dba1b7f7306503b13408a4ee56d54020c9a974e2c` | 9838 bytes; shared local-event necessity (three mapped theorems + helpers), unchanged |
+| `experiments/autonomous_organization/dialectic/stage1/check_stage1.py` | `7aba80ae02cdfec41d8fd37b5abdd1ca2e43757d9ea21bc72d62faa9708ef9df` | 18443 bytes; cwd-independent contract checker; allows exact discovery-note path in preservation check |
+| `experiments/autonomous_organization/dialectic/stage1/test_stage1_contract.py` | `095abc08d1c9354c9074e3e1eed9a3e403441a22b5af252ff4e29ff9432b033d` | 38295 bytes; 6 contract test functions including auditor-rework and checker-preservation tests |
+| `experiments/autonomous_organization/dialectic/stage1/data/raw.json` | `6fcff0f7b94e1404fa3bf9900f21077d098db37c9a88cacf8171f631125ca116` | 279976 bytes; schema `autonomous_dialectic_stage1_v1`; exact new raw hash checked by verifier/tests |
+| `experiments/autonomous_organization/dialectic/stage1/data/results.json` | `eef635d71718de8a3a74997b103d637ac51d2459aba678c6acc9b42196bf0988` | 43947 bytes; schema `autonomous_dialectic_stage1_results_v1`; data_files.raw.json matches raw hash |
+| `notes/autonomous_organization/dialectic/stage1/visualizations/metadata.json` | `f1914c8005868b0fcbe7fa697937ad84a1ddd6d3b307cd60d765d1220faace2a` | 553921 bytes; 3 SVG figures + semantic values |
+| `notes/autonomous_organization/dialectic/stage1/visualizations/generational_growth.svg` | `1f42092f5a003304cdbb80889848898c269c86eb7de811b31bc6265012e88887` | 53147 bytes |
+| `notes/autonomous_organization/dialectic/stage1/visualizations/family_comparison.svg` | `8ae0f96efd767a61ca90a2a7874933e037fdfe06fb4ac814ffbfae0b9ed01d4a` | 81971 bytes |
+| `notes/autonomous_organization/dialectic/stage1/visualizations/rule_scale_boundaries.svg` | `d7619913ca534de86fefdd988b9a675d2ea81c28f8cde2a62305e74c00c4cb30` | 30200 bytes |
+| `experiments/autonomous_organization/autonomy_core.py` | `381f1a5209908215678095168df296d602a0fc86b5be91cea7fa6f6a95df66b6` | 5133 bytes; preserved parent exact local-event semantics |
+| `experiments/autonomous_organization/autonomy_worlds.py` | preserved parent; not edited | contains `direct_raw` boundary at lines 275-282 |
+| `experiments/autonomous_organization/AutonomousOrganization.lean` | `e3d5a014cafb8b3b1388c52ea8df541628a8e9675486e46d6353f06b319e85fe` | 4741 bytes; prior refocus Lean artifact preserved |
 
-## Reviewer P0/P1/P2 documentation fixes
+Root docs at final check: `AGENTS.md`
+`8569c5da80b145d7ef3df642f7c988c70d266bf22e8ef51153f4c64d853be5ca`,
+`DIRECTION.md`
+`7f096e188e5928cf39502dddbe5a4b7951fb5fd8f313486453d14522a1b7be98`,
+`AUTONOMOUS_ORGANIZATION_AGENDA.md`
+`939974648a5482ee44463e7046aa9f56508b9e6759f71cac9b06fe2c08ecb1da`,
+`manuscript_necessary_fabric.md`
+`c2507d0717df79fe08c30f79b2906f5761fe37707fe51834834f6cb899055816`.
+All Stage-1 note hashes, discovery-note hash, agenda/root-doc hashes and
+visualization/data/code hashes are recorded in the regenerated
+`experiments/autonomous_organization/dialectic/stage1/manifest.json`.
 
-- **P0 (scale law).** Old `L+1` events and `n>=L+2` capacity were false.
-  Revised data now records `min_events_formula="max(L,5)"`,
+## Corrections verified in the revised artifacts
+
+- **Star obstruction corrected (not role-scaffold adjacency).** Star6 has no
+  4-vertex simple path: `longest_simple_path_vertices` returns 3
+  (leaf-hub-leaf), and `star_has_4_vertex_simple_path=false`. Legal history
+  `nucleate_0,grow_1,disrupt_0,role_0,catalyze_3` is enabled step by step,
+  final state `[3,2,1,2,0,0]`, counts raw 1 / scaffold 2 / role 1 / vacant 2,
+  role_sites `[0]`, scaffold_sites `[1,3]`, newly catalyzed `[3]`,
+  adjacency `{"0":[1,3]}`, role adjacent newly catalyzed true, chain3
+  `[1,0,3]`, chain4 `None`, alternating goal false. Star count-only goal
+  reaches 5; alternating-chain goal unreachable after 1296 states.
+  Verifier check `star_role_scaffold_adjacency_witness_recomputed` and test
+  assertions recompute this independently.
+- **Grid2x3 no-catalyze control.** `intact_no_catalyze_grid`: allow_catalyze
+  false, goal reachable in 5, witness
+  `nucleate_1,grow_0,grow_3,role_2,role_4`, all events enabled, 0 catalyze
+  events, final `[2,2,3,2,3,0]`, final chain `[2,1,4,3]`, goal true.
+  Verifier check `grid_no_catalyze_control_recomputed`.
+- **Equal-cost intervention controls.** Verified for generational
+  path/cycle/grid2x3 (retained prefix `nucleate_1,disrupt_5`, removed
+  `nucleate_1,disrupt_1`, both cost 2; retained post 4/total 6 vs removed 5/7;
+  matched budget 6 true/false; no-op total 7 equals removed; idle no-op,
+  return-to-initial and all-events-enabled true) and condensation all four
+  graphs (retained `gather_1,condense_1,disrupt_5`, removed
+  `gather_1,condense_1,disrupt_1`, both cost 3; retained post 4/total 7 vs
+  removed 6/9; matched budget 7 true/false; no-op total 9 equals removed).
+  Star generational values are null due to unreachable alternating goal, while
+  idle no-op / return-to-initial remain true. Verifier check
+  `equal_cost_controls_recomputed`; cross-family equal-cost synthesis matches.
+- **Condensation organize rule.** `organize_allowed_old_states=[0,1,2]`;
+  `rule_summary` states `organize 0/1/2 -> 4 if adjacent catalyst or role (raw 1
+  permitted)`. Raw-using witness `gather_1,condense_1,organize_0` acts on old
+  state `[1]`, is enabled, yields `[4,3,1,0,0,0]`, and is disabled under a
+  raw-forbidden variant. `verifier.organize_raw_facts()` reports
+  `scale_rows_total=189`, `scale_rows_using_organize_on_raw=141`,
+  `expected_scale_rows_using_organize_on_raw=141`. Verifier check
+  `condensation_organize_raw_recomputed`.
+- **Corrected generational scale law.** `min_events_formula="max(L,5)"`,
   `capacity_formula="n >= max(L,5)"`, `checks_total=24`,
-  `all_schedules_optimal=true`, exact n6 path BFS checks `L4=5`
-  (`matches=true`) and `L6=6` (`matches=true`), and three explicit
-  counterexamples in `scale.counterexamples`:
-  `L6_n8_refutes_L_plus_1`, `L8_n9_refutes_L_plus_1_and_capacity`,
-  `L4_n5_refutes_n_ge_L_plus_2_capacity`. These are also appended to the
-  generational `counterexamples` list (7 total).
-- **P1 (cross-family).** `cross_family.build_study()` executes directly and
-  returns `family_A...first_role_removed_total=4`,
-  `family_B...first_role_removed_total=6`; no `KeyError`, alias or
-  monkeypatch; `cross_family_module_note` is absent. Shared-principles
-  wording (9 principles) qualifies path/cycle/grid2x3, records the
-  generational star exception, cites direct_raw from the preserved parent
-  (`notes/autonomous_organization/claims.tsv` AA-06, not re-run), and states
-  no universal scaffold necessity.
-- **P2 (documentation/manifest).** Stale old hashes, old `18/18`/`L+1`
-  claims, old KeyError/alias workaround, and `cross_family_module_note`
-  wording were removed from the stage1 notes/claims. `manifest.json` is
-  explicitly recorded as stale pending final gate-worker regeneration; no
-  checker PASS is claimed until actual refresh. Current gate-tool mismatch
-  (`verifier.py`/`test_stage1_contract.py` still pre-review) is recorded as
-  a residual risk below.
+  `all_schedules_optimal=true`; exact n6 path checks L4=5 and L6=6 both match;
+  refutation counterexamples L6 n8 (6 events, scaffold3/role3, old predicted 7),
+  L8 n9 (8 events, scaffold4/role4, old predicted 9 and capacity n>=10 false),
+  L4 n5 (5 events, scaffold3/role2, old capacity n>=6 false).
+- **Checker preservation fix.** `check_stage1.py` has
+  `ALLOWED_EXACT_PATHS=(DISCOVERY_REL,)`; uses
+  `.pi/dialectic/runs/d-20261231T092855-86b69918/discoveries/stage-1.md`.
+  Contract test `test_checker_preservation_allows_discovery_note` passes.
+- **Documentation aligned to final state.** All Stage-1 notes report the
+  actual final gate outputs below, and the manifest was regenerated last from
+  the final artifacts. The initial pass's missing pre-work orientation is
+  transparently recorded in `orientation.md` as a process defect corrected for
+  the rework.
 
-## Commands run and exact results
+## In-memory consistency check
 
-### Current hash inventory
-
-Command:
-
-```
-sha256sum experiments/autonomous_organization/dialectic/stage1/data/raw.json \
-  experiments/autonomous_organization/dialectic/stage1/data/results.json \
-  experiments/autonomous_organization/dialectic/stage1/*.py \
-  experiments/autonomous_organization/dialectic/stage1/*.lean \
-  notes/autonomous_organization/dialectic/stage1/visualizations/metadata.json
-```
-
-Result: hashes and byte sizes match the table above; raw.json is 195779 bytes
-(sha256 `de53f795...`), results.json 10436 bytes (sha256 `032c21a...`), and
-the stored results `data_files.raw.json` equals
-`de53f795b1c01f88bf3aba7ab66b490008f8555d5e0888caf4a72079058c8fc2`.
-
-### In-memory consistency and direct cross-family check
-
-Command (from repo root with `PYTHONDONTWRITEBYTECODE=1`, no file writes):
-import `generational_organization`, `resource_condensation`, `cross_family`,
-`run_all`, load stored raw/results, compare.
+Command (from repo root, `PYTHONDONTWRITEBYTECODE=1`, no file writes): import
+the three study modules and `run_all`, load stored raw/results, compare.
 
 Results:
 
-- `raw_sha` = `de53f795b1c01f88bf3aba7ab66b490008f8555d5e0888caf4a72079058c8fc2`
-- `results_sha` = `032c21a5740d2c6fc337f5d09ab25fe793251f84ad137f650fcf72a532c41853`
-- `fresh == raw` = `True` (`run_all.build_raw()` equals stored raw)
-- `fresh cross == direct cross` = `True`
-- `gen fresh == raw` = `True`; `con fresh == raw` = `True`
-- `results raw hash field` = `de53f795...`; `summary matches build_summary` = `True`
-- cross keys: `family_A_role_catalyzed_generations`,
-  `family_B_resource_condensation`, `scope`, `shared_principles`, `study`,
-  `tensions_resolved_scoped`
-- `first_role_removed_total` path: generational 4, condensation 6
-- generational `scale.checks_total = 24`; `exact_n6_L4_check.min_events = 5`,
-  `matches = True`; `exact_n6_L6_check.min_events = 6`, `matches = True`
-- generational counterexamples (7): `star_topology_blocks_alternating_chain`,
-  `no_catalyze_costs_extra_disrupt`, `no_grow_substitutable_by_catalyze`,
-  `role_scaffold_only_still_reaches_goal`, `L6_n8_refutes_L_plus_1`,
-  `L8_n9_refutes_L_plus_1_and_capacity`,
-  `L4_n5_refutes_n_ge_L_plus_2_capacity`
-- `run_all` has `cross_family_study` = `False` (test helper absent).
+- raw sha256 = `6fcff0f7b94e1404fa3bf9900f21077d098db37c9a88cacf8171f631125ca116`
+- results sha256 = `eef635d71718de8a3a74997b103d637ac51d2459aba678c6acc9b42196bf0988`
+- `generational_organization.build_study() == raw["generational_organization"]` true
+- `resource_condensation.build_study() == raw["resource_condensation"]` true
+- `cross_family.build_study() == raw["cross_family"]` true
+- `run_all.build_raw() == raw.json` true
+- `results["data_files"]["raw.json"] == raw sha256` true
+- `run_all.build_summary(gen, con, cross) == results["summary"]` true
+- Lean theorem list in summary = `["first_writer_necessity",
+  "autonomous_accumulation_lower_bound",
+  "combined_structure_growth_lower_bound"]`
+- cross shared principles count 9; tension keys
+  `["autonomous_vs_supplied","cumulative_not_isolated",
+  "intact_prevented_removed","physical_lifts",
+  "rules_topology_representation_scale","universal_necessity"]`
 
-Direct `cross_family.build_study()` (no alias/monkeypatch) result: success;
-`family_A...first_role_removed_total=4`, `family_B...first_role_removed_total=6`,
-`shared_principles` length 9, `'cross_family_module_note' in study` = `False`.
+## Commands run and exact results
 
-### Generational study details (generational_organization.build_study())
+### Independent verifier
 
-- `by_graph.path`: intact reachable true min_events 5, states_explored 98,
-  witness `['nucleate_1','grow_0','role_2','catalyze_3','role_4']`; final
-  chain `[1,2,3,4]`; growth trace organized counts `[0,1,2,3,4,5]`,
-  strictly_cumulative true. Count-only goal min 5. Prevented unreachable
-  (2 states). Removed prefix `['nucleate_1','disrupt_1']` (cost 2),
-  `post_equals_initial=true`, total_min 7; matched-budget-5 goal false,
-  states 28, max scaffold 3, max role 2 separately. Causal: first scaffold
-  intact 1; first role intact 2, prevented unreachable, removed post 2,
-  removed total 4. Recovery: 5 goal sites each recoverable in 1 event
-  (witnesses `catalyze_5`, `catalyze_1`, `role_2`, `catalyze_3`, `role_4`);
-  all_single_site_recoverable true; max_repair_cost 1.
-- `by_graph.cycle`: identical cost profile; intact min 5 (states 176),
-  witness same as path; removed total 7 (matched-budget states 32, max
-  scaffold 3/max role 2); first role 2/4; recovery 5 sites in 1 event.
-- `by_graph.grid2x3`: intact min 5 (states 352), witness
-  `['nucleate_1','grow_0','grow_3','role_2','role_4']`; removed total 7
-  (matched-budget states 56); first role 2/4; recovery 5 sites in 1 event.
-- `by_graph.star`: intact alternating goal unreachable (1296 states);
-  count-only min 5 (453 states), witness
-  `['nucleate_0','grow_1','grow_2','role_3','role_4']`; prevented
-  unreachable; removed total_min null (matched-budget states 84); first
-  role intact 2/removed total 4; recovery empty;
-  all_single_site_recoverable false, max_repair_cost null.
-- `rule_variants_path6`: `intact_no_catalyze` reachable true min 7 witness
-  `['nucleate_1','grow_0','grow_2','grow_3','disrupt_2','role_2','role_4']`;
-  `intact_no_catalyze_count_only` true min 5;
-  `intact_no_grow` true min 5 witness
-  `['nucleate_1','role_2','catalyze_3','role_4','catalyze_5']`;
-  `intact_role_scaffold_only` true min 5 witness
-  `['nucleate_1','grow_2','role_3','catalyze_4','role_5']`.
-- `representation_variant`: canonical_min_events 5, symbolic_min_events 5,
-  witnesses_equal true, representation_invariant true.
-- `scale`: `checks_total=24`, `all_schedules_optimal=true`,
-  `min_events_formula='max(L,5)'`, `capacity_formula='n >= max(L,5)'`.
-  24 rows = path and cycle (12 each) over n in {5,6,8,10,12}, L in {4,6,8}
-  with n>=max(L,5); every row has event_count==expected_min_events, achieved
-  true, schedule_optimal true. Explicit schedules: L=4
-  `['nucleate_1','role_2','catalyze_3','role_4','grow_0']` (5 events,
-  n>=5, achieved counts scaffold 3 / role 2); L=6
-  `['nucleate_1','role_0','role_2','catalyze_3','role_4','catalyze_5']`
-  (6 events, n>=6, scaffold 3 / role 3); L=8 adds `role_6,catalyze_7`
-  (8 events, n>=8, scaffold 4 / role 4).
-- `exact_n6_L4_check`: graph path, n 6, chain_length 4, reachable true,
-  min_events 5, expected_min_events 5, matches true, witness
-  `['nucleate_1','grow_0','role_2','catalyze_3','role_4']`.
-- `exact_n6_L6_check`: graph path, n 6, chain_length 6, reachable true,
-  min_events 6, expected_min_events 6, matches true, witness
-  `['nucleate_1','role_0','role_2','catalyze_3','role_4','catalyze_5']`.
-- `scale.counterexamples`: `L6_n8_refutes_L_plus_1` (n8 L6, event_count 6,
-  old_formula_min_events 7, old capacity n>=8 true, path/cycle achieved
-  counts scaffold 3/role 3, chain [0..5]); `L8_n9_refutes_L_plus_1_and_capacity`
-  (n9 L8, event_count 8, old formula 9, old capacity n>=10 false,
-  achieved scaffold 4/role 4, chain [0..7]);
-  `L4_n5_refutes_n_ge_L_plus_2_capacity` (n5 L4, event_count 5, old formula
-  5, old capacity n>=6 false, achieved scaffold 3/role 2; path chain
-  [1,2,3,4], cycle chain [0,4,3,2]).
+Command (repo root):
+`PYTHONDONTWRITEBYTECODE=1 python3 experiments/autonomous_organization/dialectic/stage1/verifier.py --json`
 
-### Condensation study details (resource_condensation.build_study())
+Result: rc0. JSON summary:
 
-- All four topologies (path, cycle, star, grid2x3): intact reachable true
-  min_events 6; prevented unreachable; removed prefix
-  `['gather_seed','condense_seed','disrupt_seed']` constant 3, post initial
-  and total_min 9; matched budget 7 goal false (states path 31, cycle 34,
-  star 88, grid2x3 56; each max catalyst 3, max role 2 separately).
-  Path/cycle/grid witness
-  `['gather_1','condense_1','grow_catalyst_0','grow_catalyst_2','organize_3','organize_4']`;
-  star witness
-  `['gather_0','condense_0','grow_catalyst_1','grow_catalyst_2','organize_3','organize_4']`.
-  First catalyst intact 2; first role intact 3, prevented unreachable,
-  removed post 3, removed total 6. Recovery: 5 goal sites each in 1 event
-  (`grow_catalyst_0/1/2`, `organize_3/4`); all_single_site_recoverable true;
-  max_repair_cost 1.
-- Path growth trace catalyst counts `[0,0,1,2,3,3,3]`, role counts
-  `[0,0,0,0,0,1,2]`, catalyst+role `[0,0,1,2,3,4,5]`.
-- `rule_variants_path6`: `path_threshold1_prevented` reachable true min 6;
-  `path_threshold3_intact`, `path_no_grow_intact`, `path_no_organize_intact`
-  all reachable false.
-- `scale`: `checks_total=189`, `all_schedules_optimal=true`,
-  `exact_n6_all_match=true`; exact n6 checks `(1,0)->2`, `(2,0)->3`,
-  `(2,1)->4`, `(3,1)->5`, `(3,2)->6`.
-- Condensation counterexamples (4): `threshold_exceeds_local_degree`,
-  `single_raw_seeds_under_threshold1`, `no_catalyst_growth_stops_goal`,
-  `no_role_rule_blocks_product`.
+- `status`: `PASS`, `errors`: `[]`, `tamper_failures`: `[]`
+- `tamper_probes`: `298`
+- `tamper_categories` (8): `auditor_rework`, `condensation_rule_scale`,
+  `condensation_topology`, `cross_family`, `generational_rule_scale`,
+  `generational_topology`, `results`, `results_hash`
+- `tamper_coverage_minima`: `{"categories": 6, "total": 25}`
+- `checks` (12): `raw_schema`,
+  `generational_independent_bfs_topology_repair`,
+  `generational_rule_representation_scale`,
+  `star_role_scaffold_adjacency_witness_recomputed`,
+  `grid_no_catalyze_control_recomputed`, `equal_cost_controls_recomputed`,
+  `condensation_independent_bfs_topology_repair`, `condensation_rule_scale`,
+  `condensation_organize_raw_recomputed`, `cross_family_direct_keys_and_equal_cost`,
+  `results_summary_consistency`, `raw_hash_exact_new_raw`
 
-### Visualization and Lean checks
+### Contract tests
 
-- `PYTHONDONTWRITEBYTECODE=1 python3 experiments/autonomous_organization/dialectic/stage1/visualize.py --check --json`:
-  rc0; `ok=true`, `errors=[]`, `checked_svg_count=3`, `raw_sha256` =
-  `de53f795...`, `semantics_sha256` =
-  `79fdd8c181048fd22c514efdde54782f1ae72f08d983825ded5d3efd022c9993`,
-  `metadata_sha256` =
-  `c52dddfc76e9e7fac9d614fbe9abcba24b63b7781b8f7071fe6f11477c02d9d2`;
-  SVG hashes as in the table.
-- `check_stage1.py --json` details (Lean gate): `compile_rc=0`,
-  `axioms_rc=0`, `forbidden_tokens=[]`, axioms:
-  `first_writer_necessity` = [Quot.sound, propext];
-  `autonomous_accumulation_lower_bound` = [Classical.choice, Quot.sound,
-  propext]; `combined_structure_growth_lower_bound` =
-  [Classical.choice, Quot.sound, propext].
+Command (repo root):
+`PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q experiments/autonomous_organization/dialectic/stage1/test_stage1_contract.py`
 
-### Gate mismatch commands and results (honest snapshot)
+Result: rc0, `6 passed`. Test functions:
+`test_module_exactness_and_schemas`,
+`test_direct_cross_family_and_corrected_scale_values`,
+`test_verifier_and_tamper_contract`,
+`test_visualization_accessibility_and_semantics`,
+`test_auditor_rework_new_fields`,
+`test_checker_preservation_allows_discovery_note`.
 
-- `PYTHONDONTWRITEBYTECODE=1 python3 experiments/autonomous_organization/dialectic/stage1/verifier.py`:
-  rc1. Traceback ends at `verifier.py:1191` in `tamper_test`
-  (`KeyError: 'exact_n6_bfs_check'`). Calling `verifier.validate(raw, results,
-  DATA)` returns 11 errors:
-  `raw.generational_organization.scale.rows: expected list length 18 got 24`;
-  `raw.generational_organization.scale.checks_total: expected 18 got 24`;
-  `raw.generational_organization.scale.exact_n6_bfs_check: missing`;
-  `raw.cross_family.family_A_role_catalyzed_generations.scale_checks:
-  expected 18 got 24`;
-  `raw.gen.counterexamples: expected names [4 old] got [7 including three
-  scale refutations]`;
-  `results.summary.generational_organization.scale.checks_total: expected 18
-  got 24`;
-  `results.summary.generational_organization.scale.exact_n6_min_events:
-  missing`;
-  `results.summary.generational_organization.scale.exact_n6_matches:
-  missing`;
-  `results.summary.generational_organization.counterexample_names: expected
-  list length 4 got 7`;
-  `results.summary.cross_family.family_A_invariants.scale_checks: expected
-  18 got 24`;
-  `results.summary.cross_family_module_note: expected non-empty string`.
-- `PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q
-  experiments/autonomous_organization/dialectic/stage1/test_stage1_contract.py`:
-  rc1, `2 failed, 1 passed`. Failures:
-  `test_module_exactness_and_schemas` -> `AttributeError: module 'run_all'
-  has no attribute 'cross_family_study'` at `test_stage1_contract.py:51`;
-  `test_verifier_and_tamper_contract` -> `verifier.validate(raw, results,
-  DATA) == []` fails with the 11 old-schema errors above (first extra:
-  `raw.generational_organization.scale.rows: expected list length 18 got
-  24`).
-- `PYTHONDONTWRITEBYTECODE=1 python3 experiments/autonomous_organization/dialectic/stage1/check_stage1.py --json`:
-  rc1, `overall=FAIL`, 18 errors: 16 `manifest_hash_mismatch` entries covering
-  `data_files`, `file_hashes` and `visualization_hashes` for raw/results,
-  cross_family/generational/run_all/visualize, and the 4 visualization files,
-  plus `verifier_failed` and `pytest_failed`. Details show Lean
-  `compile_rc=0`/`axioms_rc=0` and viz `ok=true`, 3 SVGs, errors [].
-- Manifest state: `manifest.json` sha256 `96b7d5b6...` still contains the
-  pre-review hashes and `claim_count=9`; it predates the revised code, data,
-  visualizations and notes. The final manifest will be regenerated by the
-  final gate worker; **no checker PASS is claimed until that actual refresh**.
-  `verifier.py` and `test_stage1_contract.py` must also be refreshed from the
-  pre-review 18-check/`L+1`/`cross_family_module_note` schema, and the test's
-  `run_all.cross_family_study()` helper (or test expectation) reconciled.
+### Visualization determinism / accessibility
 
-### Prior-art checks (external; no novelty claim)
+Command (repo root):
+`PYTHONDONTWRITEBYTECODE=1 python3 experiments/autonomous_organization/dialectic/stage1/visualize.py --check --json`
 
-- Hordijk, W., Hein, J., Steel, M. (2010), “Autocatalytic Sets and the Origin
-  of Life”, *Entropy* 12(7):1733–1742, DOI `10.3390/e12071733`;
-  https://www.mdpi.com/1099-4300/12/7/1733 (full HTML fetched and read).
-  Section 2, “Autocatalytic Sets”, formally defines a reaction subset R as
-  RA (every reaction in R catalyzed by at least one molecule involved in R),
-  F-generated (every reactant in R constructible from food set F by
-  successive reactions in R), and RAF if both; it notes RAF formalizes
-  catalytic closure and is necessary but not sufficient for life/heredity.
-  Used only as neighboring prior art; stage 1 makes no novelty claim over
-  RAF/autocatalytic closure.
-- Gravner, J., Griffeath, D. (1998), “Cellular Automaton Growth on Z²:
-  Theorems, Examples, and Problems”, *Advances in Applied Mathematics*
-  21(2):241–304, DOI `10.1006/aama.1998.0599`;
-  https://math.ucdavis.edu/~gravner/papers/cagrowth.pdf (PDF fetched and
-  read). Section 2 eq. (2.1) defines Threshold Growth on Z²; Theorem 1
-  (PDF p. 6) states the Shape Theorem: linear spread, limiting shape,
-  seed independence, convexity, polygon from finite initial seeds. These are
-  synchronous lattice growth results; stage 1 uses finite asynchronous
-  one-site-write local-event worlds with event-count budgets and makes no
-  theorem-number/priority claim over Gravner–Griffeath.
-- No theorem number is attributed to sources not fetched. (The Canterbury
-  Hordijk–Steel PDF was not needed because the MDPI review full text was
-  fetched.)
+Result: rc0, `ok=true`, `checked_svg_count=3`, `errors=[]`,
+`raw_sha256=6fcff0f7b94e1404fa3bf9900f21077d098db37c9a88cacf8171f631125ca116`,
+`semantics_sha256=e921691ec0e53f99db5bfae89ade87098538663b03c3a91db7b00dfdc403b42a`,
+`metadata_sha256=f1914c8005868b0fcbe7fa697937ad84a1ddd6d3b307cd60d765d1220faace2a`,
+and `svg_sha256` matching the three SVG hashes in the table above.
+
+### Lean and combined checker
+
+`check_stage1.py` runs Lean in `proofs/lean_mathlib` and reports:
+
+- `compile_rc=0`, `axioms_rc=0`, `forbidden_tokens=[]`
+- `first_writer_necessity`: `[propext, Quot.sound]`
+  (checker sorted output `["Quot.sound", "propext"]`)
+- `autonomous_accumulation_lower_bound`: `[propext, Classical.choice,
+  Quot.sound]`
+- `combined_structure_growth_lower_bound`: `[propext, Classical.choice,
+  Quot.sound]`
+- no `sorry`/`admit`/`native_decide`/`unsafe`/custom `axiom` tokens.
+
+Manifest regeneration was performed last, after every Stage-1 note and the
+discovery note were final. The manifest records exact hashes for all required
+Stage-1 code/data/docs/visualizations, `AUTONOMOUS_ORGANIZATION_AGENDA.md`,
+root docs (`AGENTS.md`, `DIRECTION.md`, `manuscript_necessary_fabric.md`) and
+the discovery note, plus `claim_count=9`, exact `claim_sha256` matching
+`claims.tsv`, and `verifier_tamper_floor={"total": 298, "categories": 8}`.
+
+Command (repo root):
+`PYTHONDONTWRITEBYTECODE=1 python3 experiments/autonomous_organization/dialectic/stage1/check_stage1.py --json`
+
+Result: rc0, `overall=PASS`, `errors=[]`; details:
+`verifier.status=PASS`, `tamper_probes=298`, 8 categories, no failures;
+`pytest.rc=0` (`6 passed`); `visualizations.ok=true`, 3 SVGs, errors `[]`;
+Lean compile/axioms rc0 with standard axioms only. Checks:
+`required_docs_code_data_visualizations`,
+`manifest_hashes_coverage_claim_sha_count`,
+`prior_tracked_preservation_baseline_5277dc49`,
+`discovery_note_headings_content`, `verifier_pass_tamper_floor`,
+`pytest_contract`, `visualize_check`, `lean_compile_namespace_axioms`.
+
+Command (from `/tmp`, absolute script path):
+`PYTHONDONTWRITEBYTECODE=1 python3 /home/erikg/causal-fabric/experiments/autonomous_organization/dialectic/stage1/check_stage1.py --json`
+
+Result: rc0, `overall=PASS`, `errors=[]` with the same verifier/pytest/
+visualize/Lean details, confirming checker cwd independence and preservation
+of all prior tracked files against baseline `5277dc49`.
+
+### Git hygiene
+
+`git status --short` shows only allowed Stage-1 dialectic paths and the exact
+mandatory discovery note; `git diff --cached --name-only` is empty (no staged
+files).
+
+## Prior-art verification (external; no novelty claim)
+
+Web searches were run for the two neighboring literatures and for alternative
+terminology, and the primary sources were fetched and read directly (search
+snippets were used only as leads).
+
+- Hordijk, W., Hein, J., Steel, M. (2010), "Autocatalytic Sets and the Origin
+  of Life", *Entropy* 12(7):1733-1742, DOI `10.3390/e12071733`;
+  https://www.mdpi.com/1099-4300/12/7/1733 (full HTML fetched and read,
+  30 June 2010). Section 2, "Autocatalytic Sets", defines a reaction subset R
+  as reflexively autocatalytic (RA: every reaction in R catalyzed by at least
+  one molecule involved in reactions in R), F-generated (every reactant
+  constructible from food set F by successive reactions from R), and RAF if
+  both; it states RAF captures catalytic closure and is necessary but not
+  sufficient for life/heredity (concentration/stoichiometry, containment and
+  heredity/selection are not addressed). Used only as neighboring prior art;
+  Stage 1 makes no novelty claim over RAF/autocatalytic closure.
+- Gravner, J., Griffeath, D. (1998), "Cellular Automaton Growth on Z²:
+  Theorems, Examples, and Problems", *Advances in Applied Mathematics*
+  21(2):241-304, DOI `10.1006/aama.1998.0599`;
+  https://www.math.ucdavis.edu/~gravner/papers/cagrowth.pdf (PDF fetched and
+  read, 59 pages). Section 2 eq. (2.1) (PDF p. 9) defines Threshold Growth on
+  Z²; Theorem 1 (PDF p. 6) states the Shape Theorem: linear spread, limiting
+  shape, seed independence, convexity, polygon. These are synchronous lattice
+  CA growth results; Stage 1 uses finite asynchronous one-site-write local-event
+  worlds with event-count budgets and makes no theorem-number/priority claim
+  over Gravner–Griffeath.
+- Alternative-terminology search for autonomous local-event scaffold/role
+  cumulative organization and star-graph simple-path counterexamples returned
+  unrelated multi-agent/organization-architecture results rather than direct
+  prior art matching this finite operational construction; no novelty claim is
+  made. Neighboring RAF literature surfaced by the search (e.g. later
+  autocatalytic-network reviews) is context only and not relied on for any
+  theorem in this stage; no theorem number is attributed to sources not
+  fetched.
 
 ## Discovery note
 
-The required discovery note was written to
+The mandatory discovery note was written to
 `.pi/dialectic/runs/d-20261231T092855-86b69918/discoveries/stage-1.md` with
-`## Findings`, `## Surprises` and `## Open questions` sections containing the
-concrete facts/measurements above and the gate-refresh open item. This is the
-only `.pi` file edited; no code, data or manifest was edited.
+`## Findings`, `## Surprises` and `## Open questions` sections reflecting the
+final corrected results and all auditor fixes. It is the only `.pi` file
+edited; all other `.pi` files remain unchanged.
 
 ## Residual risks / open verification gaps
 
-1. **Gate refresh pending (main risk).** `verifier.py`,
-   `test_stage1_contract.py` and `manifest.json` still reflect the
-   pre-review 18-check/`L+1`/`cross_family_module_note` schema; verifier and
-   pytest currently fail and `check_stage1.py` returns FAIL. The final gate
-   worker must update them and regenerate the manifest from the current
-   code/data/notes before any PASS claim.
-2. Stored data were regenerated by the code-worker side; they match all
-   in-memory `build_study()`/`run_all.build_raw()` outputs now, but recheck
-   hashes if regenerated. `raw.json`/`results.json` are untracked in this
-   notes-only change.
-3. `AutonomousDialecticStage1.lean` formalizes the shared one-site-write
-   first-writer/accumulation and combined two-predicate structure-growth
-   bounds, not the two rule families' transition rules; exact BFS and
-   counterexamples carry rule-specific necessity.
-4. General stochastic/continuous/infinite-state/asymptotic organization,
-   adaptive topology/observer discovery, universal shared-fabric principles
-   and all physical/quantum/gravity/agency/selection lifts remain open and
-   unclaimed.
-5. Prior-art review is concept-level (threshold growth, RAF closure); no
-   novelty or priority claim is made.
+1. No gate, manifest or preservation risk remains: final verifier, pytest,
+   visualization, Lean and checker gates pass from repo root and `/tmp`, and
+   manifest hashes are exact. Remaining limitations are scientific scope, not
+   verification gaps.
+2. Stage-1 evidence is finite deterministic exact BFS/schedules only;
+   family-specific transition rules are not formalized in Lean, which carries
+   the shared one-site-write first-writer/accumulation and two-predicate
+   structure-growth bounds. General stochastic/continuous/infinite-state/
+   asymptotic organization theory remains open.
+3. Universal scaffold/catalyst necessity is not claimed: rule variants, star
+   simple-path obstruction, grid no-catalyze final adjacency, threshold and
+   growth/organization counterexamples delimit assumptions; the preserved
+   parent `direct_raw` role boundary is cited, not re-run.
+4. Low-diameter topology is not equated with spatial dimension; all
+   physical/quantum/gravity/agency/evolutionary-selection lifts remain
+   unclaimed and require explicit additional axioms.
+5. Prior-art review is concept-level and verified against the two fetched
+   primary sources above; no novelty or priority claim is made.

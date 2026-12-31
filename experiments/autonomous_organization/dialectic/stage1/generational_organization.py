@@ -10,6 +10,15 @@ Local rules (one-site writes, no supplied structure/install action):
 Goal requires both structure counts and an actual alternating simple chain
 SCAFFOLD-ROLE-SCAFFOLD-ROLE (length 4), so counts alone cannot substitute for
 cumulative organization topology.
+
+Star6 note: a length-4 simple alternating chain is impossible because star6
+has no 4-vertex simple path (its longest simple path has 3 vertices:
+leaf-hub-leaf).  This is a graph-path obstruction, not an inability of roles
+to neighbor scaffolds; ``star_role_scaffold_adjacency_witness`` exhibits a
+legal history where a hub role neighbors a newly catalyzed scaffold and an
+alternating chain of length 3 exists.  Grid2x3 note: ``intact_no_catalyze_grid``
+reaches the alternating-chain goal in 5 events with catalyze disabled, so final
+adjacency alone does not establish causal generation by catalysis.
 """
 from __future__ import annotations
 import sys
@@ -20,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[3]
 BASE = Path(__file__).resolve().parents[2]
 for p in (str(ROOT), str(BASE)):
     if p not in sys.path: sys.path.append(p)
-from autonomy_core import AutonomyEvent, AutonomyWorld, apply_event, reachable_within, shortest_to_goal, state_structure_counts  # noqa: E402
+from autonomy_core import AutonomyEvent, AutonomyWorld, apply_event, reachable_within, run_word, shortest_to_goal, state_structure_counts  # noqa: E402
 
 VAC, RAW, SCAF, ROLE = 0, 1, 2, 3
 
@@ -90,6 +99,161 @@ def generational_goal(state: Tuple[int,...], neighbors: Tuple[Tuple[int,...],...
     return c["scaffold"] >= 3 and c["role"] >= 2 and alternating_chain(state, neighbors, chain_len) is not None
 
 
+def longest_simple_path_vertices(neighbors: Tuple[Tuple[int, ...], ...]) -> int:
+    """Exhaustive longest simple path length in vertices (small finite graphs)."""
+    n = len(neighbors)
+    best = 0
+
+    def dfs(v: int, visited: set, length: int) -> None:
+        nonlocal best
+        if length > best:
+            best = length
+        for w in neighbors[v]:
+            if w not in visited:
+                visited.add(w)
+                dfs(w, visited, length + 1)
+                visited.remove(w)
+
+    for start in range(n):
+        dfs(start, {start}, 1)
+    return best
+
+
+def _run_prefix(world: AutonomyWorld, state: Tuple[int, ...], prefix: Sequence[str]) -> Tuple[Optional[Tuple[int, ...]], bool, List[Dict[str, Any]]]:
+    """Execute a prefix with apply_event; return (final_state, all_enabled, steps)."""
+    cur = state
+    steps: List[Dict[str, Any]] = [{"step": 0, "event": None, "state": list(cur)}]
+    all_enabled = True
+    for k, act in enumerate(prefix, 1):
+        nxt = apply_event(world, cur, act)
+        if nxt is None:
+            all_enabled = False
+            cur = None
+            break
+        cur = nxt
+        steps.append({"step": k, "event": act, "state": list(cur)})
+    return cur, all_enabled, steps
+
+
+def _empty_bfs() -> Dict[str, Any]:
+    return {"reachable": False, "min_events": None, "witness": None, "states_explored": 0}
+
+
+def _equal_cost_control(
+    world: AutonomyWorld,
+    initial: Tuple[int, ...],
+    goal_fn,
+    retained_prefix: Sequence[str],
+    formed_prefix: Sequence[str],
+    removed_prefix: Sequence[str],
+    noop_prefix: Sequence[str],
+    idle_site: int = 5,
+) -> Dict[str, Any]:
+    """Equal-cost retained/removed/no-op prefix intervention control."""
+    def _total(prefix_cost: int, res: Dict[str, Any]) -> Optional[int]:
+        return None if res["min_events"] is None else prefix_cost + res["min_events"]
+
+    def _goal_within(state: Optional[Tuple[int, ...]], budget: Optional[int]) -> bool:
+        if state is None or budget is None or budget < 0:
+            return False
+        return any(goal_fn(x) for x in reachable_within(world, state, budget))
+
+    retained_state, retained_enabled, retained_steps = _run_prefix(world, initial, retained_prefix)
+    formed_state, formed_enabled, _ = _run_prefix(world, initial, formed_prefix)
+    removed_state, removed_enabled, removed_steps = _run_prefix(world, initial, removed_prefix)
+    noop_state, noop_enabled, noop_steps = _run_prefix(world, initial, noop_prefix)
+
+    retained_goal = shortest_to_goal(world, retained_state, goal_fn) if retained_state is not None else _empty_bfs()
+    removed_goal = shortest_to_goal(world, removed_state, goal_fn) if removed_state is not None else _empty_bfs()
+    noop_goal = shortest_to_goal(world, noop_state, goal_fn) if noop_state is not None else _empty_bfs()
+
+    retained_total = _total(len(retained_prefix), retained_goal)
+    removed_total = _total(len(removed_prefix), removed_goal)
+    noop_total = _total(len(noop_prefix), noop_goal)
+    matched_budget = retained_total if retained_goal["reachable"] else None
+    if matched_budget is not None:
+        retained_success = _goal_within(retained_state, matched_budget - len(retained_prefix))
+        removed_success = _goal_within(removed_state, matched_budget - len(removed_prefix))
+    else:
+        retained_success = False
+        removed_success = False
+    idle_noop = bool(retained_enabled and formed_enabled and retained_state == formed_state)
+    noop_matches_removed = noop_total == removed_total
+    removed_post_eq_initial = removed_state == tuple(initial)
+    noop_post_eq_initial = noop_state == tuple(initial)
+    lesson = (
+        f"Equal-cost intervention control (idle vacant site {idle_site}): retained prefix "
+        f"{list(retained_prefix)} (cost {len(retained_prefix)}) leaves the formed structure "
+        f"(idle_disrupt_noop={idle_noop}) with post-prefix remaining goal min "
+        f"{retained_goal['min_events']} and total min {retained_total}; removed prefix "
+        f"{list(removed_prefix)} (cost {len(removed_prefix)}) returns to the initial state "
+        f"(post_equals_initial={removed_post_eq_initial}) with post-prefix remaining goal min "
+        f"{removed_goal['min_events']} and total min {removed_total}. At matched equal-prefix "
+        f"budget {matched_budget}, retained goal success={retained_success} and removed goal "
+        f"success={removed_success}. No-op initial control prefix {list(noop_prefix)} "
+        f"(cost {len(noop_prefix)}) leaves initial (post_equals_initial={noop_post_eq_initial}) "
+        f"and has total min {noop_total} (equals removed total={noop_matches_removed}). "
+        "The removed-vs-retained difference is thus attributable to the causal intervention "
+        "on the formed structure, not to prefix cost or event type."
+    )
+    if matched_budget is None:
+        lesson += " For this graph the goal is unreachable, so matched immediate values are null."
+    return {
+        "idle_site": idle_site,
+        "idle_site_initial_vacant": initial[idle_site] == VAC,
+        "retained": {
+            "prefix": list(retained_prefix),
+            "prefix_cost": len(retained_prefix),
+            "steps": retained_steps,
+            "all_events_enabled": retained_enabled,
+            "idle_disrupt_noop": idle_noop,
+            "formed_state_after_forming_prefix": list(formed_state) if formed_state is not None else None,
+            "post_state": list(retained_state) if retained_state is not None else None,
+            "post_prefix_goal": retained_goal,
+            "post_prefix_goal_min": retained_goal["min_events"],
+            "total_min_from_start": retained_total,
+            "goal_success_at_matched_budget": retained_success,
+        },
+        "removed": {
+            "prefix": list(removed_prefix),
+            "prefix_cost": len(removed_prefix),
+            "steps": removed_steps,
+            "all_events_enabled": removed_enabled,
+            "post_state": list(removed_state) if removed_state is not None else None,
+            "post_equals_initial": removed_post_eq_initial,
+            "post_prefix_goal": removed_goal,
+            "post_prefix_goal_min": removed_goal["min_events"],
+            "total_min_from_start": removed_total,
+            "goal_success_at_matched_budget": removed_success,
+        },
+        "equal_prefix_cost": len(retained_prefix) == len(removed_prefix),
+        "matched_equal_prefix_budget": matched_budget,
+        "retained_post_goal_min": retained_goal["min_events"],
+        "removed_post_goal_min": removed_goal["min_events"],
+        "retained_total_min": retained_total,
+        "removed_total_min": removed_total,
+        "goal_success_at_matched_budget": {
+            "retained": retained_success,
+            "removed": removed_success,
+        },
+        "noop_initial_control": {
+            "prefix": list(noop_prefix),
+            "prefix_cost": len(noop_prefix),
+            "steps": noop_steps,
+            "all_events_enabled": noop_enabled,
+            "post_state": list(noop_state) if noop_state is not None else None,
+            "post_equals_initial": noop_post_eq_initial,
+            "post_prefix_goal": noop_goal,
+            "post_prefix_goal_min": noop_goal["min_events"],
+            "total_min_from_start": noop_total,
+            "matches_removed_total": noop_matches_removed,
+        },
+        "noop_total_min": noop_total,
+        "noop_equals_removed_total": noop_matches_removed,
+        "lesson": lesson,
+    }
+
+
 def initial_states(graph: str) -> Dict[str, Any]:
     if graph == "star":
         ini = [0]*6; ini[1]=RAW; ini[2]=RAW; prev=[0]*6; prev[2]=RAW; seed=0
@@ -149,9 +313,107 @@ def analyze_graph(graph: str, budget: int = 5) -> Dict[str, Any]:
         "intact":{"optimal":res,"growth_trace":trace},
         "prevented":{"optimal":resp},
         "removed":{"prefix":prefix,"prefix_cost":len(prefix),"post_equals_initial":post==ini,"remaining_goal":remres,"total_min":None if remres["min_events"] is None else len(prefix)+remres["min_events"],"at_matched_budget":{"goal_reached":rem_goal,"max_scaffold":max_sc,"max_role":max_role,"states":len(rem_within)}},
+        "equal_cost_control":_equal_cost_control(
+            world, ini, goal,
+            retained_prefix=[f"nucleate_{seed}", "disrupt_5"],
+            formed_prefix=[f"nucleate_{seed}"],
+            removed_prefix=prefix,
+            noop_prefix=["disrupt_5", "disrupt_5"],
+            idle_site=5,
+        ),
         "count_only_goal":{"optimal":count_res},
         "causal_enablement":{"first_scaffold_intact":first_sc,"first_role_intact":first_role,"first_role_prevented":first_prev_role,"first_role_removed_post":first_post_role,"first_role_removed_total":None if first_post_role["min_events"] is None else len(prefix)+first_post_role["min_events"]},
         "recovery":recovery,"all_single_site_recoverable":bool(recovery) and all(r["recoverable"] for r in recovery),"max_repair_cost":max((r["min_repair_events"] for r in recovery if r["min_repair_events"] is not None),default=None),
+    }
+
+
+def star_role_scaffold_adjacency_witness() -> Dict[str, Any]:
+    """Legal star6 history showing role-scaffold adjacency and the path obstruction."""
+    info = initial_states("star")
+    world = build_world("star", info["intact"])
+    word = ["nucleate_0", "grow_1", "disrupt_0", "role_0", "catalyze_3"]
+    final, all_enabled, steps = _run_prefix(world, world.initial, word)
+    roles = [i for i, v in enumerate(final) if v == ROLE] if final is not None else []
+    scaffolds = [i for i, v in enumerate(final) if v == SCAF] if final is not None else []
+    adjacency = {
+        str(r): [s for s in world.neighbors[r] if final[s] == SCAF]
+        for r in roles
+    } if final is not None else {}
+    catalyzed_sites = [int(a.rsplit("_", 1)[1]) for a in word if a.startswith("catalyze_")]
+    catalyzed_in_final = [s for s in catalyzed_sites if final is not None and final[s] == SCAF]
+    role_adj_new = bool(
+        final is not None
+        and any(s in adjacency.get(str(r), []) for r in roles for s in catalyzed_in_final)
+    )
+    chain3 = alternating_chain(final, world.neighbors, 3) if final is not None else None
+    chain4 = alternating_chain(final, world.neighbors, 4) if final is not None else None
+    max_path = longest_simple_path_vertices(world.neighbors)
+    lesson = (
+        "Star6 has no 4-vertex simple path (longest simple path has 3 vertices: "
+        "leaf-hub-leaf), so the alternating length4 goal is impossible regardless "
+        "of states. This is not because roles cannot neighbor scaffolds: in this "
+        f"valid word role site(s) {roles} neighbor scaffold site(s) "
+        f"{sorted({s for ns in adjacency.values() for s in ns})}, including newly "
+        f"catalyzed scaffold(s) {catalyzed_in_final}, with alternating chain length3 "
+        f"{chain3} and chain length4 {chain4}."
+    )
+    return {
+        "study": "star_role_scaffold_adjacency_witness",
+        "graph": "star6",
+        "word": word,
+        "valid_word": bool(all_enabled),
+        "all_events_enabled": bool(all_enabled),
+        "steps": steps,
+        "final_state": list(final) if final is not None else None,
+        "final_counts": state_structure_counts(final) if final is not None else None,
+        "role_sites": roles,
+        "scaffold_sites": scaffolds,
+        "role_scaffold_adjacency": adjacency,
+        "role_scaffold_adjacent": bool(adjacency),
+        "newly_catalyzed_scaffold_sites": catalyzed_in_final,
+        "role_adjacent_newly_catalyzed_scaffold": role_adj_new,
+        "alternating_chain_length3": chain3,
+        "alternating_chain_length4": chain4,
+        "star_max_simple_path_vertices": max_path,
+        "star_has_4_vertex_simple_path": max_path >= 4,
+        "alternating_goal_reached": False,
+        "lesson": lesson,
+    }
+
+
+def grid_no_catalyze_control() -> Dict[str, Any]:
+    """Explicit grid2x3 alternating-goal reachability with catalyze disabled."""
+    info = initial_states("grid2x3")
+    ini = info["intact"]
+    world = build_world("grid2x3", ini, allow_catalyze=False)
+    goal = lambda st: generational_goal(st, world.neighbors, 4)
+    res = shortest_to_goal(world, ini, goal)
+    witness = res["witness"] or []
+    final_state = run_word(world, ini, witness) if res["reachable"] else None
+    final_chain = alternating_chain(final_state, world.neighbors, 4) if final_state is not None else None
+    catalyze_events = sum(1 for a in witness if a.startswith("catalyze_"))
+    lesson = (
+        "Final adjacency != causal generation: grid2x3 reaches the alternating-chain "
+        "goal in 5 events with the catalyze rule disabled (witness "
+        "nucleate_1,grow_0,grow_3,role_2,role_4; "
+        f"final chain {final_chain}). Catalysis is a cost-saving route on path6 "
+        "(7 events without it), not a necessary condition for final adjacency."
+    )
+    return {
+        "study": "grid2x3_no_catalyze_control",
+        "graph": "grid2x3",
+        "allow_catalyze": False,
+        "goal_reachable": res["reachable"],
+        "min_events": res["min_events"],
+        "witness": res["witness"],
+        "events_all_enabled": final_state is not None,
+        "catalyze_events_in_witness": catalyze_events,
+        "final_state": list(final_state) if final_state is not None else None,
+        "final_counts": state_structure_counts(final_state) if final_state is not None else None,
+        "final_alternating_chain": final_chain,
+        "final_goal": goal(final_state) if final_state is not None else False,
+        "final_adjacency_without_catalysis": bool(final_chain is not None and catalyze_events == 0),
+        "lesson": lesson,
     }
 
 
@@ -410,14 +672,18 @@ def representation_variant() -> Dict[str, Any]:
 
 
 def build_study() -> Dict[str, Any]:
+    """Build generational study with star adjacency witness and grid no-catalyze control."""
     by_graph={g:analyze_graph(g) for g in ("path","cycle","star","grid2x3")}
     # exact BFS star count-only comparison and exact scale checks are inside scale_study()
     scale=scale_study()
+    variants=rule_variants()
+    star_witness=star_role_scaffold_adjacency_witness()
+    grid_nocat=grid_no_catalyze_control()
     counterexamples=[
-            {"name":"star_topology_blocks_alternating_chain","evidence":f"star6 count-only goal reachable in {by_graph['star']['count_only_goal']['optimal']['min_events']} events but alternating-chain goal unreachable","lesson":"structure counts alone miss cumulative adjacency/generation; star roles cannot be adjacent to a new scaffold."},
-            {"name":"no_catalyze_costs_extra_disrupt","evidence":f"path no_catalyze min_events={rule_variants()['intact_no_catalyze']['min_events']} vs base5; witness uses disrupt to free a site","lesson":"role-to-scaffold catalysis lowers cumulative generation cost by2 and avoids disruption, but is not strictly necessary when disrupt can free a site."},
-            {"name":"no_grow_substitutable_by_catalyze","evidence":f"path no_grow min_events={rule_variants()['intact_no_grow']['min_events']}","lesson":"scaffold growth is not necessary when role-catalyzed scaffold creation can produce alternating generations."},
-            {"name":"role_scaffold_only_still_reaches_goal","evidence":f"path role_scaffold_only min_events={rule_variants()['intact_role_scaffold_only']['min_events']}","lesson":"role propagation rule is not a boundary for this alternating-chain goal because catalyzed scaffolds provide adjacency."},
+            {"name":"star_topology_blocks_alternating_chain","evidence":f"star6 count-only goal reachable in {by_graph['star']['count_only_goal']['optimal']['min_events']} events but alternating-chain goal unreachable (1296 states explored); star6 max simple path is {star_witness['star_max_simple_path_vertices']} vertices so no 4-vertex simple path exists; witness nucleate_0,grow_1,disrupt_0,role_0,catalyze_3 has role site {star_witness['role_sites']} adjacent to newly catalyzed scaffold site {star_witness['newly_catalyzed_scaffold_sites']} (role_scaffold_adjacency={star_witness['role_scaffold_adjacency']}) and alternating chain length3 {star_witness['alternating_chain_length3']}, chain length4 {star_witness['alternating_chain_length4']}","lesson":"structure counts alone miss cumulative adjacency/generation; the star obstruction is absence of a 4-vertex simple path (star max simple path 3 vertices), not inability of a role to neighbor a scaffold."},
+            {"name":"no_catalyze_costs_extra_disrupt","evidence":f"path no_catalyze min_events={variants['intact_no_catalyze']['min_events']} vs base5; witness uses disrupt to free a site","lesson":"On path6, role-to-scaffold catalysis lowers cumulative generation cost by2 and avoids disruption, but is not strictly necessary when disrupt can free a site; contrast grid2x3 reaching the alternating goal in 5 events with catalysis disabled, so final adjacency does not establish causal generation by catalysis."},
+            {"name":"no_grow_substitutable_by_catalyze","evidence":f"path no_grow min_events={variants['intact_no_grow']['min_events']}","lesson":"scaffold growth is not necessary when role-catalyzed scaffold creation can produce alternating generations."},
+            {"name":"role_scaffold_only_still_reaches_goal","evidence":f"path role_scaffold_only min_events={variants['intact_role_scaffold_only']['min_events']}","lesson":"role propagation rule is not a boundary for this alternating-chain goal because catalyzed scaffolds provide adjacency."},
         ]
     # Explicit counterexamples to the refuted L+1 / n>=L+2 scale formula.
     for ce in scale["counterexamples"]:
@@ -441,4 +707,4 @@ def build_study() -> Dict[str, Any]:
             ),
             "lesson": ce["lesson"],
         })
-    return {"study":"role_catalyzed_generational_cumulative_organization","rule_summary":"nucleate raw-pair-2 -> scaffold; grow scaffold neighbor -> scaffold; role scaffold/role neighbor -> role; catalyze role neighbor -> scaffold (new generation); disrupt -> vacant; one-site local writes only, no supplied structure.","goal":"scaffold>=3, role>=2, simple alternating SCAFFOLD-ROLE-SCAFFOLD-ROLE chain length4","by_graph":by_graph,"rule_variants_path6":rule_variants(),"representation_variant":representation_variant(),"scale":scale,"counterexamples":counterexamples,"scope":"Finite exact local-event graph worlds; deterministic; no physical/quantum/gravity claim."}
+    return {"study":"role_catalyzed_generational_cumulative_organization","rule_summary":"nucleate raw-pair-2 -> scaffold; grow scaffold neighbor -> scaffold; role scaffold/role neighbor -> role; catalyze role neighbor -> scaffold (new generation); disrupt -> vacant; one-site local writes only, no supplied structure.","goal":"scaffold>=3, role>=2, simple alternating SCAFFOLD-ROLE-SCAFFOLD-ROLE chain length4","by_graph":by_graph,"rule_variants_path6":variants,"star_role_scaffold_adjacency_witness":star_witness,"intact_no_catalyze_grid":grid_nocat,"representation_variant":representation_variant(),"scale":scale,"counterexamples":counterexamples,"scope":"Finite exact local-event graph worlds; deterministic; no physical/quantum/gravity claim."}

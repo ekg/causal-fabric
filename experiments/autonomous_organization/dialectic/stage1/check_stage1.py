@@ -38,12 +38,20 @@ LEAN = S1 / "AutonomousDialecticStage1.lean"
 MANIFEST = S1 / "manifest.json"
 BASELINE = "5277dc49"
 RUN_ID = "d-20261231T092855-86b69918"
-DISCOVERY = ROOT / ".pi" / "dialectic" / "runs" / RUN_ID / "discoveries" / "stage-1.md"
+DISCOVERY_REL = f".pi/dialectic/runs/{RUN_ID}/discoveries/stage-1.md"
+DISCOVERY = ROOT / DISCOVERY_REL
 AGENDA = "AUTONOMOUS_ORGANIZATION_AGENDA.md"
 ALLOWED_PREFIXES = (
     "experiments/autonomous_organization/dialectic/",
     "notes/autonomous_organization/dialectic/",
 )
+# The mandatory stage-1 discovery note is tracked in the stage commit and must
+# be allowed exactly; every other .pi change remains a preservation failure.
+ALLOWED_EXACT_PATHS = (DISCOVERY_REL,)
+
+
+def _path_allowed(rel: str) -> bool:
+    return rel in ALLOWED_EXACT_PATHS or rel.startswith(ALLOWED_PREFIXES)
 
 REQUIRED_DOCS = tuple(
     f"notes/autonomous_organization/dialectic/stage1/{name}"
@@ -301,7 +309,7 @@ def check_preservation(errors: List[str]) -> None:
             rel = line.strip()
             if not rel:
                 continue
-            if not rel.startswith(ALLOWED_PREFIXES):
+            if not _path_allowed(rel):
                 errors.append(f"prior_tracked_changed:{rel}")
     status = _git(["status", "--porcelain=v1", "--untracked-files=all"])
     if status.returncode != 0:
@@ -314,7 +322,7 @@ def check_preservation(errors: List[str]) -> None:
             if " -> " in rel:
                 rel = rel.split(" -> ", 1)[1].strip()
             rel = rel.strip('"')
-            if not rel.startswith(ALLOWED_PREFIXES):
+            if not _path_allowed(rel):
                 errors.append(f"unexpected_new_or_changed:{rel}")
 
 

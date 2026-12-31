@@ -42,6 +42,25 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _ec_compact(row: Dict[str, Any]) -> Dict[str, Any]:
+    ec = row["equal_cost_control"]
+    return {
+        "retained_prefix": ec["retained"]["prefix"],
+        "removed_prefix": ec["removed"]["prefix"],
+        "noop_prefix": ec["noop_initial_control"]["prefix"],
+        "prefix_cost": ec["retained"]["prefix_cost"],
+        "retained_post_goal_min": ec["retained_post_goal_min"],
+        "removed_post_goal_min": ec["removed_post_goal_min"],
+        "retained_total_min": ec["retained_total_min"],
+        "removed_total_min": ec["removed_total_min"],
+        "matched_equal_prefix_budget": ec["matched_equal_prefix_budget"],
+        "retained_goal_success_at_matched_budget": ec["goal_success_at_matched_budget"]["retained"],
+        "removed_goal_success_at_matched_budget": ec["goal_success_at_matched_budget"]["removed"],
+        "noop_total_min": ec["noop_total_min"],
+        "noop_equals_removed_total": ec["noop_equals_removed_total"],
+    }
+
+
 def _gen_summary(study: Dict[str, Any]) -> Dict[str, Any]:
     by_graph: Dict[str, Any] = {}
     for graph in GRAPHS:
@@ -62,6 +81,7 @@ def _gen_summary(study: Dict[str, Any]) -> Dict[str, Any]:
             "all_single_site_recoverable": row["all_single_site_recoverable"],
             "max_repair_cost": row["max_repair_cost"],
             "matched_budget_goal_reached": row["removed"]["at_matched_budget"]["goal_reached"],
+            "equal_cost_control": _ec_compact(row),
         }
     rule_variants = {
         label: {"goal_reachable": v["goal_reachable"], "min_events": v["min_events"]}
@@ -72,6 +92,8 @@ def _gen_summary(study: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "goal": study["goal"],
         "by_graph": by_graph,
+        "star_role_scaffold_adjacency_witness": study["star_role_scaffold_adjacency_witness"],
+        "intact_no_catalyze_grid": study["intact_no_catalyze_grid"],
         "rule_variants": rule_variants,
         "representation_invariant": rep["representation_invariant"],
         "representation_canonical_min_events": rep["canonical_min_events"],
@@ -112,6 +134,7 @@ def _con_summary(study: Dict[str, Any]) -> Dict[str, Any]:
             "all_single_site_recoverable": row["all_single_site_recoverable"],
             "max_repair_cost": row["max_repair_cost"],
             "matched_budget_goal_reached": row["removed"]["at_matched_budget"]["goal_reached"],
+            "equal_cost_control": _ec_compact(row),
         }
     rule_variants = {
         label: {"goal_reachable": v["goal_reachable"], "min_events": v["min_events"]}
@@ -119,6 +142,8 @@ def _con_summary(study: Dict[str, Any]) -> Dict[str, Any]:
     }
     scale = study["scale"]
     return {
+        "rule_summary": study["rule_summary"],
+        "organize_allowed_old_states": study["organize_allowed_old_states"],
         "by_graph": by_graph,
         "rule_variants": rule_variants,
         "scale": {
@@ -162,6 +187,7 @@ def _cross_summary(study: Dict[str, Any]) -> Dict[str, Any]:
         "study": study["study"],
         "family_A_invariants": {k: fa[k] for k in fa_keys},
         "family_B_invariants": {k: fb[k] for k in fb_keys},
+        "equal_cost_control": study["equal_cost_control"],
         "shared_principles_count": len(study["shared_principles"]),
         "tensions_keys": sorted(study["tensions_resolved_scoped"].keys()),
     }

@@ -6,7 +6,7 @@ Distinct rule family from scaffold/role: sites carry token stages 0 empty,
 - gather: 0 -> 2 if at least gather_threshold raw (1) neighbors
 - condense: 2 -> 3 if at least condense_threshold raw (1) neighbors
 - grow_catalyst: 0/1/2 -> 3 if adjacent catalyst 3
-- organize: 0/2 -> 4 if adjacent catalyst 3 or role 4
+- organize: 0/1/2 -> 4 if adjacent catalyst 3 or role 4 (raw 1 permitted)
 - disrupt: -> 0
 No structures are supplied or installed; raw sites are not copied/spread.
 """
@@ -58,6 +58,141 @@ def build_world(graph: str, init: Tuple[int,...], gather_threshold: int=2, conde
 
 def goal(st): return counts(st)["catalyst"]>=3 and counts(st)["role"]>=2
 
+
+def _run_prefix(world: AutonomyWorld, state: Tuple[int, ...], prefix) -> Tuple[Optional[Tuple[int, ...]], bool, List[Dict[str, Any]]]:
+    """Execute a prefix with apply_event; return (final_state, all_enabled, steps)."""
+    cur = state
+    steps: List[Dict[str, Any]] = [{"step": 0, "event": None, "state": list(cur)}]
+    all_enabled = True
+    for k, act in enumerate(prefix, 1):
+        nxt = apply_event(world, cur, act)
+        if nxt is None:
+            all_enabled = False
+            cur = None
+            break
+        cur = nxt
+        steps.append({"step": k, "event": act, "state": list(cur)})
+    return cur, all_enabled, steps
+
+
+def _empty_bfs() -> Dict[str, Any]:
+    return {"reachable": False, "min_events": None, "witness": None, "states_explored": 0}
+
+
+def _equal_cost_control(
+    world: AutonomyWorld,
+    initial: Tuple[int, ...],
+    goal_fn,
+    retained_prefix,
+    formed_prefix,
+    removed_prefix,
+    noop_prefix,
+    idle_site: int = 5,
+) -> Dict[str, Any]:
+    """Equal-cost retained/removed/no-op prefix intervention control."""
+    def _total(prefix_cost: int, res: Dict[str, Any]) -> Optional[int]:
+        return None if res["min_events"] is None else prefix_cost + res["min_events"]
+
+    def _goal_within(state, budget) -> bool:
+        if state is None or budget is None or budget < 0:
+            return False
+        return any(goal_fn(x) for x in reachable_within(world, state, budget))
+
+    retained_state, retained_enabled, retained_steps = _run_prefix(world, initial, retained_prefix)
+    formed_state, formed_enabled, _ = _run_prefix(world, initial, formed_prefix)
+    removed_state, removed_enabled, removed_steps = _run_prefix(world, initial, removed_prefix)
+    noop_state, noop_enabled, noop_steps = _run_prefix(world, initial, noop_prefix)
+
+    retained_goal = shortest_to_goal(world, retained_state, goal_fn) if retained_state is not None else _empty_bfs()
+    removed_goal = shortest_to_goal(world, removed_state, goal_fn) if removed_state is not None else _empty_bfs()
+    noop_goal = shortest_to_goal(world, noop_state, goal_fn) if noop_state is not None else _empty_bfs()
+
+    retained_total = _total(len(retained_prefix), retained_goal)
+    removed_total = _total(len(removed_prefix), removed_goal)
+    noop_total = _total(len(noop_prefix), noop_goal)
+    matched_budget = retained_total if retained_goal["reachable"] else None
+    if matched_budget is not None:
+        retained_success = _goal_within(retained_state, matched_budget - len(retained_prefix))
+        removed_success = _goal_within(removed_state, matched_budget - len(removed_prefix))
+    else:
+        retained_success = False
+        removed_success = False
+    idle_noop = bool(retained_enabled and formed_enabled and retained_state == formed_state)
+    noop_matches_removed = noop_total == removed_total
+    removed_post_eq_initial = removed_state == tuple(initial)
+    noop_post_eq_initial = noop_state == tuple(initial)
+    lesson = (
+        f"Equal-cost intervention control (idle vacant site {idle_site}): retained prefix "
+        f"{list(retained_prefix)} (cost {len(retained_prefix)}) leaves the formed structure "
+        f"(idle_disrupt_noop={idle_noop}) with post-prefix remaining goal min "
+        f"{retained_goal['min_events']} and total min {retained_total}; removed prefix "
+        f"{list(removed_prefix)} (cost {len(removed_prefix)}) returns to the initial state "
+        f"(post_equals_initial={removed_post_eq_initial}) with post-prefix remaining goal min "
+        f"{removed_goal['min_events']} and total min {removed_total}. At matched equal-prefix "
+        f"budget {matched_budget}, retained goal success={retained_success} and removed goal "
+        f"success={removed_success}. No-op initial control prefix {list(noop_prefix)} "
+        f"(cost {len(noop_prefix)}) leaves initial (post_equals_initial={noop_post_eq_initial}) "
+        f"and has total min {noop_total} (equals removed total={noop_matches_removed}). "
+        "The removed-vs-retained difference is thus attributable to the causal intervention "
+        "on the formed structure, not to prefix cost or event type."
+    )
+    if matched_budget is None:
+        lesson += " For this graph the goal is unreachable, so matched immediate values are null."
+    return {
+        "idle_site": idle_site,
+        "idle_site_initial_vacant": initial[idle_site] == VAC,
+        "retained": {
+            "prefix": list(retained_prefix),
+            "prefix_cost": len(retained_prefix),
+            "steps": retained_steps,
+            "all_events_enabled": retained_enabled,
+            "idle_disrupt_noop": idle_noop,
+            "formed_state_after_forming_prefix": list(formed_state) if formed_state is not None else None,
+            "post_state": list(retained_state) if retained_state is not None else None,
+            "post_prefix_goal": retained_goal,
+            "post_prefix_goal_min": retained_goal["min_events"],
+            "total_min_from_start": retained_total,
+            "goal_success_at_matched_budget": retained_success,
+        },
+        "removed": {
+            "prefix": list(removed_prefix),
+            "prefix_cost": len(removed_prefix),
+            "steps": removed_steps,
+            "all_events_enabled": removed_enabled,
+            "post_state": list(removed_state) if removed_state is not None else None,
+            "post_equals_initial": removed_post_eq_initial,
+            "post_prefix_goal": removed_goal,
+            "post_prefix_goal_min": removed_goal["min_events"],
+            "total_min_from_start": removed_total,
+            "goal_success_at_matched_budget": removed_success,
+        },
+        "equal_prefix_cost": len(retained_prefix) == len(removed_prefix),
+        "matched_equal_prefix_budget": matched_budget,
+        "retained_post_goal_min": retained_goal["min_events"],
+        "removed_post_goal_min": removed_goal["min_events"],
+        "retained_total_min": retained_total,
+        "removed_total_min": removed_total,
+        "goal_success_at_matched_budget": {
+            "retained": retained_success,
+            "removed": removed_success,
+        },
+        "noop_initial_control": {
+            "prefix": list(noop_prefix),
+            "prefix_cost": len(noop_prefix),
+            "steps": noop_steps,
+            "all_events_enabled": noop_enabled,
+            "post_state": list(noop_state) if noop_state is not None else None,
+            "post_equals_initial": noop_post_eq_initial,
+            "post_prefix_goal": noop_goal,
+            "post_prefix_goal_min": noop_goal["min_events"],
+            "total_min_from_start": noop_total,
+            "matches_removed_total": noop_matches_removed,
+        },
+        "noop_total_min": noop_total,
+        "noop_equals_removed_total": noop_matches_removed,
+        "lesson": lesson,
+    }
+
 def initial_states(graph):
     if graph=="star":
         ini=[0]*6; ini[1]=RAW; ini[2]=RAW; prev=[0]*6; prev[2]=RAW; seed=0
@@ -102,6 +237,14 @@ def analyze_graph(graph, budget=7):
     return {"graph":graph,"initial":list(ini),"seed":seed,"budget":budget,"goal":"catalyst>=3 and role>=2",
             "intact":{"optimal":res,"growth_trace":tr},"prevented":{"optimal":resp},
             "removed":{"prefix":prefix,"prefix_cost":len(prefix),"post_equals_initial":st==ini,"remaining_goal":remres,"total_min":None if remres["min_events"] is None else len(prefix)+remres["min_events"],"at_matched_budget":{"goal_reached":rem_goal,"max_catalyst":maxcats,"max_role":maxroles,"states":len(rw)}},
+            "equal_cost_control":_equal_cost_control(
+                w, ini, goal,
+                retained_prefix=[f"gather_{seed}", f"condense_{seed}", "disrupt_5"],
+                formed_prefix=[f"gather_{seed}", f"condense_{seed}"],
+                removed_prefix=prefix,
+                noop_prefix=["disrupt_5", "disrupt_5", "disrupt_5"],
+                idle_site=5,
+            ),
             "causal_enablement":{"first_catalyst_intact":first_cat,"first_role_intact":first_role,"first_role_prevented":first_role_prev,"first_role_removed_post":first_role_post,"first_role_removed_total":None if first_role_post["min_events"] is None else len(prefix)+first_role_post["min_events"]},
             "recovery":recovery,"all_single_site_recoverable":bool(recovery) and all(r["recoverable"] for r in recovery),"max_repair_cost":max((r["min_repair_events"] for r in recovery if r["min_repair_events"] is not None),default=None)}
 
@@ -186,7 +329,7 @@ def scale_study():
 
 def build_study():
     by_graph={g:analyze_graph(g) for g in ("path","cycle","star","grid2x3")}
-    return {"study":"local_resource_condensation_cumulative_catalysts","rule_summary":"gather increments local token stage from local raw neighbors; condense requires double local resource plus >=2 raw neighbors -> catalyst; grow catalyst from adjacent catalyst; organize role from catalyst/role neighbor; disrupt resets.","by_graph":by_graph,"rule_variants_path6":rule_variants(),"scale":scale_study(),"counterexamples":[
+    return {"study":"local_resource_condensation_cumulative_catalysts","rule_summary":"gather 0 -> 2 if >=2 raw neighbors; condense 2 -> 3 if >=2 raw neighbors; grow_catalyst 0/1/2 -> 3 if adjacent catalyst; organize 0/1/2 -> 4 if adjacent catalyst or role (raw 1 permitted); disrupt -> 0; one-site local writes only.","organize_allowed_old_states":[0,1,2],"by_graph":by_graph,"rule_variants_path6":rule_variants(),"scale":scale_study(),"counterexamples":[
         {"name":"threshold_exceeds_local_degree","evidence":"path_threshold3_intact goal unreachable","lesson":"condensation threshold must fit local raw-neighbor capacity."},
         {"name":"single_raw_seeds_under_threshold1","evidence":"path_threshold1_prevented goal reachable","lesson":"threshold1 removes threshold/prevention boundary."},
         {"name":"no_catalyst_growth_stops_goal","evidence":"path_no_grow_intact goal unreachable","lesson":"catalyst propagation/repair is required for multi-catalyst accumulation."},

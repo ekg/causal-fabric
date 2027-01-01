@@ -440,8 +440,8 @@ def ind_trace_equiv(w1, s1, w2, s2, reads, actions):
 # Independent exact Markov solver
 # ---------------------------------------------------------------------------
 
-def ind_chain_solve(M, p):
-    """Own exact solve (assert residual)."""
+def ind_chain_transitions(M, p):
+    """Own transition law construction (separate from b6_core)."""
     p = Fraction(p)
     q = 1 - p
     trans = []
@@ -455,6 +455,13 @@ def ind_chain_solve(M, p):
             k2 = 0 if j == k else min(M, k - j + 1)
             acc[k2] = acc.get(k2, Fraction(0)) + pr
         trans.append(list(acc.items()))
+    return trans
+
+
+def ind_chain_solve(M, p):
+    """Own exact solve (assert residual)."""
+    p = Fraction(p)
+    trans = ind_chain_transitions(M, p)
     A = [[Fraction(0)] * M for _ in range(M)]
     b = [Fraction(1)] * M
     for k in range(1, M + 1):
@@ -655,18 +662,50 @@ def run_checks(R: Dict[str, Any]) -> List[Dict[str, Any]]:
 
     # ---- stochastic ----
     st = R["stochastic"]
-    # drift identity and capacity threshold
+    di = st["drift_identity"]
+    drift_record_ok = (
+        di["full_occupancy_strictly_negative"] is True
+        and di["bernoulli_bound_verified"] is True
+        and di["verified_exact_on_M_5_9_15"] is True
+        and di["difference_verified_exact_on_M_5_9_15"] is True
+    )
+    # drift identities, boundary-corrected differences, full-occupancy
+    # negativity and capacity threshold across the whole exact grid
     for p_str in ("1/4", "1/6", "1/10", "1/20"):
         p = Fraction(p_str)
-        grid_key = f"M=15,p={p_str}"
-        row = st["grid"][grid_key]
         kcap = out_kcap(p)
-        add(f"capacity:{p_str}", row["max_interior_positive_drift_k"] == min(kcap, 14)
-            and st["capacity_threshold"][p_str]["k_cap"] == kcap,
-            f"{row['max_interior_positive_drift_k']} vs {min(kcap, 14)}; k_cap={kcap}")
-        # exact drift identity on M=15
-        for k in range(1, 15):
-            pass
+        grid_ok = True
+        detail = ""
+        for M in (5, 7, 9, 11, 13, 15):
+            row = st["grid"][f"M={M},p={p_str}"]
+            trans = ind_chain_transitions(M, p)
+            dr = [sum(pr * (k2 - k) for k2, pr in trans[k]) for k in range(M + 1)]
+            interior_ok = all(dr[k] == 1 - p * k - p ** k for k in range(1, M))
+            top_ok = (dr[M] == 1 - p * M - p ** M - (1 - p) ** M
+                      and dr[M] < 0 and dr[M] <= -(p ** M))
+            diff_ok = (all(dr[k] - dr[k + 1] == p - p ** k * (1 - p)
+                           for k in range(1, M - 1))
+                       and dr[M - 1] - dr[M] == p - p ** (M - 1) * (1 - p) + (1 - p) ** M)
+            pos = [k for k in range(1, M) if dr[k] > 0]
+            row_ok = (
+                row["drift_at_M"] == f"{dr[M].numerator}/{dr[M].denominator}"
+                and row["drift_at_M_negative"] is True
+                and row["drift_at_M_le_minus_p_to_M"] is True
+                and row["M_minus_1_le_k_cap"] == (M - 1 <= kcap)
+                and row["all_interior_positive"] == (pos == list(range(1, M)))
+                and row["max_interior_positive_drift_k"] == (max(pos) if pos else None)
+            )
+            if not (interior_ok and top_ok and diff_ok and row_ok):
+                grid_ok = False
+                detail = f"M={M} interior={interior_ok} top={top_ok} diff={diff_ok} row={row_ok}"
+                break
+        cap_rec = st["capacity_threshold"][p_str]
+        cap_ok = (cap_rec["k_cap"] == kcap
+                  and cap_rec["full_occupancy_strictly_negative"] is True)
+        row15 = st["grid"][f"M=15,p={p_str}"]
+        add(f"capacity:{p_str}", grid_ok and cap_ok and drift_record_ok
+            and row15["max_interior_positive_drift_k"] == min(kcap, 14),
+            detail or f"{row15['max_interior_positive_drift_k']} vs {min(kcap, 14)}; k_cap={kcap}")
     # exact expectations vs independent solver on selected (M,p)
     for M, p_str in ((5, "1/4"), (7, "1/10"), (9, "1/10"), (15, "1/10"), (11, "1/6")):
         p = Fraction(p_str)
@@ -674,13 +713,17 @@ def run_checks(R: Dict[str, Any]) -> List[Dict[str, Any]]:
         row = st["grid"][f"M={M},p={p_str}"]
         add(f"exact_E:{M}:{p_str}", row["expected_absorption_from_M"] == f"{t[M].numerator}/{t[M].denominator}",
             f"mismatch for M={M} p={p_str}")
-        # drift identity
-        dr = []
-        for k in range(M + 1):
-            dr.append(sum(pr * (k2 - k) for k2, pr in trans[k]))
-        add(f"drift_at_M:{M}:{p_str}", row["drift_at_M"] == f"{dr[M].numerator}/{dr[M].denominator}")
-        for k in range(1, M):
-            assert dr[k] == 1 - p * k - p ** k
+        dr = [sum(pr * (k2 - k) for k2, pr in trans[k]) for k in range(M + 1)]
+        top_ok = (dr[M] == 1 - p * M - p ** M - (1 - p) ** M
+                  and dr[M] < 0 and dr[M] <= -(p ** M))
+        diff_ok = (all(dr[k] - dr[k + 1] == p - p ** k * (1 - p)
+                       for k in range(1, M - 1))
+                   and dr[M - 1] - dr[M] == p - p ** (M - 1) * (1 - p) + (1 - p) ** M)
+        row_ok = (row["drift_at_M"] == f"{dr[M].numerator}/{dr[M].denominator}"
+                  and row["drift_at_M_negative"] is True
+                  and row["drift_at_M_le_minus_p_to_M"] is True)
+        add(f"drift_at_M:{M}:{p_str}", top_ok and diff_ok and row_ok,
+            f"top={top_ok} diff={diff_ok} row={row_ok}")
     # absorption accessibility: p^M > 0 and residual-verified finite t_M
     for p_str in ("1/10", "1/20"):
         rows = st["lifetime_vs_M_saturation"][f"p={p_str}"]
@@ -691,7 +734,15 @@ def run_checks(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     # registers sensitivity monotonic in M for p=1/20
     rc = st["register_cost_sensitivity_n8"]["1/20"]
     vals = [rc[k]["expected_absorption_float"] for k in ("tree_e7", "kappa2_e8", "diam2_wagner_e12", "complete_diam1_e28")]
-    add("register_cost_sensitivity_monotone_p1_20", all(vals[i] < vals[i + 1] for i in range(3)), str(vals))
+    th = st["interior_positive_thresholds_n8"]
+    th_ok = all(
+        th[label]["M"] == M
+        and th[label]["p_eq_1_over_M_k_cap"] == M - 1
+        and th[label]["p_eq_1_over_M_minus_1_k_cap"] == M - 2
+        for label, M in (("tree_e7", 15), ("kappa2_e8", 16),
+                        ("diam2_wagner_e12", 20), ("complete_diam1_e28", 36))
+    )
+    add("register_cost_sensitivity_monotone_p1_20", all(vals[i] < vals[i + 1] for i in range(3)) and th_ok, str(vals))
 
     return checks
 
@@ -732,7 +783,10 @@ def tamper_probes(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     def m6(r): r["endogenous6"]["K3,3"]["repair_single_kill"]["finite_costs"] = [2]
     def m7(r): r["layer_separation"]["direct_vs_relay"]["equivalence"]["equivalent"] = False
     def m8(r): r["layer_separation"]["direct_vs_relay"]["equivalence"]["relation_size"] = 5
-    def m9(r): r["stochastic"]["grid"]["M=15,p=1/10"]["expected_absorption_from_M"] = "1/1"
+    def m9(r):
+        r["stochastic"]["grid"]["M=15,p=1/10"]["expected_absorption_from_M"] = "1/1"
+        r["stochastic"]["grid"]["M=15,p=1/10"]["drift_at_M"] = "1/1"
+        r["stochastic"]["grid"]["M=15,p=1/10"]["drift_at_M_negative"] = False
     def m10(r): r["stochastic"]["lifetime_vs_M_saturation"]["p=1/10"][0]["strictly_larger_than_previous"] = False
     def m11(r): r["layer_separation"]["same_realized_path_different_supplied"]["complete8"]["supplied_diameter"] = 2
     def m12(r): r["structural8"]["wagner_M8"]["vertex_connectivity"] = 2
@@ -745,7 +799,7 @@ def tamper_probes(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     try_probe("K3,3 single kill cost 1->2", m6)
     try_probe("direct/relay equivalence flip", m7)
     try_probe("direct/relay relation size 6->5", m8)
-    try_probe("stochastic E_15 1/10 -> 1/1", m9)
+    try_probe("stochastic E_15 1/10 -> 1/1 and full-occupancy drift positive", m9)
     try_probe("saturation strict-increase flip", m10)
     try_probe("complete8 supplied diameter 1->2", m11)
     try_probe("wagner kappa 3->2", m12)

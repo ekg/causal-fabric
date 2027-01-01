@@ -4018,6 +4018,100 @@
    }
   ]
  },
+ "initial_law_boundary": {
+  "definition": "complete graph K_n at matched critical-threshold budget B=1, beta=1/(n-1), delta=1; lambda_B=beta*n=n/(n-1)->1",
+  "interpretation": "Initial-law boundary: critical scaling is not a function of b alone (single-seed asymptotically (1/2)log n vs macroscopic/full occupancy Theta(sqrt(n)); Doering et al. Eq. (21), Ball et al. Lemma 3). Finite-n B=1 has lambda_B>1 and is an exact finite-size illustration.",
+  "rows": [
+   {
+    "E_all_infected_decimal_approx": "4.91772050761",
+    "E_all_infected_exact": {
+     "denominator": 1176490,
+     "numerator": 5785649
+    },
+    "E_single_seed_decimal_approx": "2.04062082976",
+    "E_single_seed_exact": {
+     "denominator": 117649,
+     "numerator": 240077
+    },
+    "beta_decimal_approx": "0.142857142857",
+    "beta_exact": {
+     "denominator": 7,
+     "numerator": 1
+    },
+    "geometry": "complete",
+    "lambda_B_exact": "8/7",
+    "matched_B": "1",
+    "n": 8,
+    "ratio_all_over_single_decimal_approx": "2.40991390262"
+   },
+   {
+    "E_all_infected_decimal_approx": "7.28106463945",
+    "E_all_infected_exact": {
+     "denominator": 19240901367187500,
+     "numerator": 140094246575788511
+    },
+    "E_single_seed_decimal_approx": "2.30914159823",
+    "E_single_seed_exact": {
+     "denominator": 4805419921875,
+     "numerator": 11096395038557
+    },
+    "beta_decimal_approx": "0.0666666666667",
+    "beta_exact": {
+     "denominator": 15,
+     "numerator": 1
+    },
+    "geometry": "complete",
+    "lambda_B_exact": "16/15",
+    "matched_B": "1",
+    "n": 16,
+    "ratio_all_over_single_decimal_approx": "3.15314775198"
+   },
+   {
+    "E_all_infected_decimal_approx": "10.5896194029",
+    "E_all_infected_exact": {
+     "denominator": 641219924411020188494220991419010114522964825373224141400,
+     "numerator": 6790274953091656506409015240341785570428332957599770835711
+    },
+    "E_single_seed_decimal_approx": "2.58907534359",
+    "E_single_seed_exact": {
+     "denominator": 550618520345910837374536871905139185678862401,
+     "numerator": 1425592834752290981583728090060858497913087251
+    },
+    "beta_decimal_approx": "0.0322580645161",
+    "beta_exact": {
+     "denominator": 31,
+     "numerator": 1
+    },
+    "geometry": "complete",
+    "lambda_B_exact": "32/31",
+    "matched_B": "1",
+    "n": 32,
+    "ratio_all_over_single_decimal_approx": "4.09011635337"
+   },
+   {
+    "E_all_infected_decimal_approx": "15.2391290331",
+    "E_all_infected_exact": {
+     "denominator": 1229823346934393668766341760858218950046454505445961219034203725189788110575731434065661745315932112102923221200,
+     "numerator": 18741436671889403756688395378270307331091766765082262159113090037866344159955186396884494557827935679505019620537
+    },
+    "E_single_seed_decimal_approx": "2.88144761010",
+    "E_single_seed_exact": {
+     "denominator": 3924972098732904982817687158114513679877153015554064385589233359937712155433390019376180647,
+     "numerator": 11309601473594865159186806544008051218907956559055890553286256228582302753465326305906938717
+    },
+    "beta_decimal_approx": "0.0158730158730",
+    "beta_exact": {
+     "denominator": 63,
+     "numerator": 1
+    },
+    "geometry": "complete",
+    "lambda_B_exact": "64/63",
+    "matched_B": "1",
+    "n": 64,
+    "ratio_all_over_single_decimal_approx": "5.28870591980"
+   }
+  ]
+ },
  "meta": {
   "exact_arithmetic": "fractions.Fraction and sympy QQ DomainMatrix",
   "no_randomness": true,
@@ -5395,6 +5489,283 @@
     "matched_B": "4",
     "n": 16,
     "note": "small-n finite-size diagnostic; Jo theorem is large-N"
+   }
+  ]
+ },
+ "subcritical_limit_checks": {
+  "correct_limit": "(1/(delta*lambda))*Li_alpha(lambda)",
+  "definition": "gamma=0 (alpha=beta), 0<lambda<1: E_1(n)=(1/delta)*sum_{j=1}^n lambda^{j-1}/j^alpha",
+  "note": "The 1/lambda factor is required: Li_alpha(lambda)=sum_{j>=1} lambda^j/j^alpha. At alpha=beta=0, delta=1, lambda=1/2 the limit is 2 (E_1(n)=2(1-2^{-n})), not 1.",
+  "rows": [
+   {
+    "E1_decimal_approx": "1.875",
+    "E1_exact": {
+     "denominator": 8,
+     "numerator": 15
+    },
+    "alpha": 0,
+    "beta": 0,
+    "delta": "1",
+    "gamma": 0,
+    "lambda": "1/2",
+    "limit_decimal_approx": "2.00000000000000000000000000000",
+    "limit_exact": {
+     "denominator": 1,
+     "numerator": 2
+    },
+    "limit_formula": "(1/(delta*lambda))*Li_alpha(lambda)",
+    "limit_symbolic": "2",
+    "n": 4
+   },
+   {
+    "E1_decimal_approx": "1.9921875",
+    "E1_exact": {
+     "denominator": 128,
+     "numerator": 255
+    },
+    "alpha": 0,
+    "beta": 0,
+    "delta": "1",
+    "gamma": 0,
+    "lambda": "1/2",
+    "limit_decimal_approx": "2.00000000000000000000000000000",
+    "limit_exact": {
+     "denominator": 1,
+     "numerator": 2
+    },
+    "limit_formula": "(1/(delta*lambda))*Li_alpha(lambda)",
+    "limit_symbolic": "2",
+    "n": 8
+   },
+   {
+    "E1_decimal_approx": "1.99996948242",
+    "E1_exact": {
+     "denominator": 32768,
+     "numerator": 65535
+    },
+    "alpha": 0,
+    "beta": 0,
+    "delta": "1",
+    "gamma": 0,
+    "lambda": "1/2",
+    "limit_decimal_approx": "2.00000000000000000000000000000",
+    "limit_exact": {
+     "denominator": 1,
+     "numerator": 2
+    },
+    "limit_formula": "(1/(delta*lambda))*Li_alpha(lambda)",
+    "limit_symbolic": "2",
+    "n": 16
+   },
+   {
+    "E1_decimal_approx": "1.99999999953",
+    "E1_exact": {
+     "denominator": 2147483648,
+     "numerator": 4294967295
+    },
+    "alpha": 0,
+    "beta": 0,
+    "delta": "1",
+    "gamma": 0,
+    "lambda": "1/2",
+    "limit_decimal_approx": "2.00000000000000000000000000000",
+    "limit_exact": {
+     "denominator": 1,
+     "numerator": 2
+    },
+    "limit_formula": "(1/(delta*lambda))*Li_alpha(lambda)",
+    "limit_symbolic": "2",
+    "n": 32
+   },
+   {
+    "E1_decimal_approx": "2.00000000000",
+    "E1_exact": {
+     "denominator": 9223372036854775808,
+     "numerator": 18446744073709551615
+    },
+    "alpha": 0,
+    "beta": 0,
+    "delta": "1",
+    "gamma": 0,
+    "lambda": "1/2",
+    "limit_decimal_approx": "2.00000000000000000000000000000",
+    "limit_exact": {
+     "denominator": 1,
+     "numerator": 2
+    },
+    "limit_formula": "(1/(delta*lambda))*Li_alpha(lambda)",
+    "limit_symbolic": "2",
+    "n": 64
+   },
+   {
+    "E1_decimal_approx": "1.36458333333",
+    "E1_exact": {
+     "denominator": 96,
+     "numerator": 131
+    },
+    "alpha": 1,
+    "beta": 1,
+    "delta": "1",
+    "gamma": 0,
+    "lambda": "1/2",
+    "limit_decimal_approx": "1.38629436111989061883446424292",
+    "limit_exact": null,
+    "limit_formula": "(1/(delta*lambda))*Li_alpha(lambda)",
+    "limit_symbolic": "log(4)",
+    "n": 4
+   },
+   {
+    "E1_decimal_approx": "1.38550037202",
+    "E1_exact": {
+     "denominator": 107520,
+     "numerator": 148969
+    },
+    "alpha": 1,
+    "beta": 1,
+    "delta": "1",
+    "gamma": 0,
+    "lambda": "1/2",
+    "limit_decimal_approx": "1.38629436111989061883446424292",
+    "limit_exact": null,
+    "limit_formula": "(1/(delta*lambda))*Li_alpha(lambda)",
+    "limit_symbolic": "log(4)",
+    "n": 8
+   },
+   {
+    "E1_decimal_approx": "1.38629265653",
+    "E1_exact": {
+     "denominator": 23616552960,
+     "numerator": 32739453941
+    },
+    "alpha": 1,
+    "beta": 1,
+    "delta": "1",
+    "gamma": 0,
+    "lambda": "1/2",
+    "limit_decimal_approx": "1.38629436111989061883446424292",
+    "limit_exact": null,
+    "limit_formula": "(1/(delta*lambda))*Li_alpha(lambda)",
+    "limit_symbolic": "log(4)",
+    "n": 16
+   },
+   {
+    "E1_decimal_approx": "1.38629436111",
+    "E1_exact": {
+     "denominator": 310104268552109083852800,
+     "numerator": 429895798848743086730197
+    },
+    "alpha": 1,
+    "beta": 1,
+    "delta": "1",
+    "gamma": 0,
+    "lambda": "1/2",
+    "limit_decimal_approx": "1.38629436111989061883446424292",
+    "limit_exact": null,
+    "limit_formula": "(1/(delta*lambda))*Li_alpha(lambda)",
+    "limit_symbolic": "log(4)",
+    "n": 32
+   },
+   {
+    "E1_decimal_approx": "1.38629436112",
+    "E1_exact": {
+     "denominator": 2180897463786679396394607230503326772164034560,
+     "numerator": 3023365856228144500681042094895944098787640077
+    },
+    "alpha": 1,
+    "beta": 1,
+    "delta": "1",
+    "gamma": 0,
+    "lambda": "1/2",
+    "limit_decimal_approx": "1.38629436111989061883446424292",
+    "limit_exact": null,
+    "limit_formula": "(1/(delta*lambda))*Li_alpha(lambda)",
+    "limit_symbolic": "log(4)",
+    "n": 64
+   },
+   {
+    "E1_decimal_approx": "1.16059027778",
+    "E1_exact": {
+     "denominator": 1152,
+     "numerator": 1337
+    },
+    "alpha": 2,
+    "beta": 2,
+    "delta": "1",
+    "gamma": 0,
+    "lambda": "1/2",
+    "limit_decimal_approx": "1.16448105293002501180531264032",
+    "limit_exact": null,
+    "limit_formula": "(1/(delta*lambda))*Li_alpha(lambda)",
+    "limit_symbolic": "-log(2)**2 + pi**2/6",
+    "n": 4
+   },
+   {
+    "E1_decimal_approx": "1.16439928120",
+    "E1_exact": {
+     "denominator": 30105600,
+     "numerator": 35054939
+    },
+    "alpha": 2,
+    "beta": 2,
+    "delta": "1",
+    "gamma": 0,
+    "lambda": "1/2",
+    "limit_decimal_approx": "1.16448105293002501180531264032",
+    "limit_exact": null,
+    "limit_formula": "(1/(delta*lambda))*Li_alpha(lambda)",
+    "limit_symbolic": "-log(2)**2 + pi**2/6",
+    "n": 8
+   },
+   {
+    "E1_decimal_approx": "1.16448095727",
+    "E1_exact": {
+     "denominator": 17020922049331200,
+     "numerator": 19820539601545337
+    },
+    "alpha": 2,
+    "beta": 2,
+    "delta": "1",
+    "gamma": 0,
+    "lambda": "1/2",
+    "limit_decimal_approx": "1.16448105293002501180531264032",
+    "limit_exact": null,
+    "limit_formula": "(1/(delta*lambda))*Li_alpha(lambda)",
+    "limit_symbolic": "-log(2)**2 + pi**2/6",
+    "n": 16
+   },
+   {
+    "E1_decimal_approx": "1.16448105293",
+    "E1_exact": {
+     "denominator": 6397165449485089025424977496637440000,
+     "numerator": 7449377958381384189027099359555286719
+    },
+    "alpha": 2,
+    "beta": 2,
+    "delta": "1",
+    "gamma": 0,
+    "lambda": "1/2",
+    "limit_decimal_approx": "1.16448105293002501180531264032",
+    "limit_exact": null,
+    "limit_formula": "(1/(delta*lambda))*Li_alpha(lambda)",
+    "limit_symbolic": "-log(2)**2 + pi**2/6",
+    "n": 32
+   },
+   {
+    "E1_decimal_approx": "1.16448105293",
+    "E1_exact": {
+     "denominator": 4297338081764708521864628535447369119004125451061599254770306158428160000,
+     "numerator": 5004168774249661696238823158496494989091706361669466302754719553804024363
+    },
+    "alpha": 2,
+    "beta": 2,
+    "delta": "1",
+    "gamma": 0,
+    "lambda": "1/2",
+    "limit_decimal_approx": "1.16448105293002501180531264032",
+    "limit_exact": null,
+    "limit_formula": "(1/(delta*lambda))*Li_alpha(lambda)",
+    "limit_symbolic": "-log(2)**2 + pi**2/6",
+    "n": 64
    }
   ]
  }

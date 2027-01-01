@@ -43,6 +43,20 @@ Predicates (all site-relabeling / automorphism invariant):
 * ``renewed_collective``: ``closed_collective`` and every active pathway has
   lifetime 2.
 
+Metric layers (kept strictly distinct):
+
+* declared potential graph ``G=(V,E)``: static opportunity edges; its hop
+  metrics are structural and are not realized execution;
+* realized active-pathway graph ``G_act(s) = {e in E : l_e(s) > 0}``: the
+  diameter and unordered-pair distance sum of an architecture are abstract hop
+  metrics of this register graph, NOT executable propagation costs;
+* realized execution: ``enabled_conduct_actions(s)`` is the exact set of
+  currently enabled ``conduct`` actions (active source, inactive target,
+  ``l_e>0``), and operational causal accessibility is computed by exact BFS
+  over executable conduct-only histories.  Every full-support state (all n
+  sites active) has zero enabled conduct events because conduct requires an
+  inactive target; no active-graph hop distance is reported as a conduct cost.
+
 The prototype is exact for finite deterministic local-event semantics.  It is
 not a stochastic process, asymptotic theorem, or physical geometry claim.
 """
@@ -433,22 +447,27 @@ def predicate_profile(state: State, topo: Topology) -> Dict[str, object]:
     }
 
 
-def propagation_distance(
-    state: State, topo: Topology, src: int, dst: int
-) -> Optional[int]:
-    """Minimum conduct events along active pathways from active src to dst.
+def enabled_conduct_actions(state: State, topo: Topology) -> List[Action]:
+    """Exact list of conduct actions currently enabled in ``state``.
 
-    This is the graph distance in the realized active-pathway graph when ``src``
-    is active; ``None`` when src is inactive or no active-pathway path exists.
-    It counts exact ``conduct`` events (one per newly activated site along the
-    path); it is not a global-clock duration.
+    Conduct requires an active source endpoint, an inactive target endpoint and
+    a positive pathway lifetime.  In particular, any state with all sites
+    active has zero enabled conduct actions, even when the active-pathway graph
+    is richly connected.
     """
-    if state[src] != 1:
-        return None
+    return [a for a in enabled_actions(state, topo) if a[0] == "conduct"]
+
+
+def potential_graph_distance(
+    topo: Topology, src: int, dst: int
+) -> Optional[int]:
+    """Hop distance in the declared potential graph (structural opportunity)."""
     if src == dst:
         return 0
-    es = active_edges(state, topo)
-    adj = induced_adjacency(topo, es)
+    adj = {i: [] for i in range(topo.n)}
+    for u, v in topo.edges:
+        adj[u].append(v)
+        adj[v].append(u)
     dist = {src: 0}
     q = deque([src])
     while q:
@@ -460,14 +479,208 @@ def propagation_distance(
     return dist.get(dst)
 
 
+def active_pathway_graph_distance(
+    state: State, topo: Topology, src: int, dst: int
+) -> Optional[int]:
+    """Abstract hop distance in the realized active-pathway register graph.
+
+    This is a graph metric on ``{e : l_e > 0}``.  It ignores site activity and
+    conduct guards, so it is NOT an executable propagation cost; use
+    :func:`operational_accessibility` for executable conduct histories.
+    """
+    if src == dst:
+        return 0
+    adj = induced_adjacency(topo, active_edges(state, topo))
+    dist = {src: 0}
+    q = deque([src])
+    while q:
+        u = q.popleft()
+        for w in adj[u]:
+            if w not in dist:
+                dist[w] = dist[u] + 1
+                q.append(w)
+    return dist.get(dst)
+
+
+def _state_with_active_set(
+    base_state: State, topo: Topology, active_set: frozenset
+) -> State:
+    vals = list(base_state)
+    for i in range(topo.n):
+        vals[i] = 1 if i in active_set else 0
+    return tuple(vals)
+
+
+def _active_causal_closure(
+    base_state: State, topo: Topology, src: int, active_set: frozenset
+) -> frozenset:
+    """Active sites reachable from ``src`` through active vertices/edges.
+
+    Traversal uses only realized active pathways (``l_e > 0``) and only
+    currently active intermediate sites; inactive intermediate sites require
+    an executable conduct event before they can carry the closure further.
+    """
+    if src not in active_set:
+        return frozenset()
+    adj = induced_adjacency(topo, active_edges(base_state, topo))
+    seen = {src}
+    stack = [src]
+    while stack:
+        u = stack.pop()
+        for w in adj[u]:
+            if w in active_set and w not in seen:
+                seen.add(w)
+                stack.append(w)
+    return frozenset(seen)
+
+
+def operational_accessibility(
+    state: State, topo: Topology, src: int, dst: int
+) -> Dict[str, object]:
+    """Exact executable conduct-only accessibility from active ``src`` to ``dst``.
+
+    Computes, by exact BFS over conduct-only executable histories, the minimum
+    number of enabled ``conduct`` events needed to bring ``dst`` into the
+    causal closure of ``src`` (closure through active pathways and currently
+    active intermediate sites).  Reported fields separate layers:
+
+    * ``enabled_conduct_event_count_at_state`` / ``enabled_conduct_actions_at_state``:
+      exact conduct events enabled in the starting state (honest zero where
+      none are enabled, e.g. full-support states);
+    * ``minimum_conduct_events``: ``0`` if ``dst`` is already in the initial
+      causal closure (no propagation event required), a positive integer with
+      an executable ``witness_actions`` history, or ``None`` if no executable
+      conduct-only history reaches ``dst``;
+    * ``active_pathway_graph_hop_distance`` and ``potential_graph_hop_distance``:
+      abstract hop metrics reported for contrast, never equated with the
+      executable conduct cost.
+    """
+    enabled_start = enabled_conduct_actions(state, topo)
+    out: Dict[str, object] = {
+        "src": src,
+        "dst": dst,
+        "src_active": state[src] == 1,
+        "dst_already_active": state[dst] == 1,
+        "enabled_conduct_event_count_at_state": len(enabled_start),
+        "enabled_conduct_actions_at_state": [
+            action_name(a, topo) for a in enabled_start
+        ],
+        "potential_graph_hop_distance": potential_graph_distance(topo, src, dst),
+        "active_pathway_graph_hop_distance": active_pathway_graph_distance(
+            state, topo, src, dst
+        ),
+        "metric_scope": (
+            "operational = exact BFS over executable conduct-only histories; "
+            "active pathway graph hop is an abstract register-graph metric"
+        ),
+    }
+    if state[src] != 1:
+        out.update(
+            {
+                "minimum_conduct_events": None,
+                "requires_conduct_event": None,
+                "witness_actions": [],
+                "initial_causal_closure": [],
+                "reason": "source_inactive",
+            }
+        )
+        return out
+
+    active0 = frozenset(active_sites(state, topo))
+    closure0 = _active_causal_closure(state, topo, src, active0)
+    if dst in closure0:
+        out.update(
+            {
+                "minimum_conduct_events": 0,
+                "requires_conduct_event": False,
+                "witness_actions": [],
+                "initial_causal_closure": sorted(closure0),
+                "final_causal_closure": sorted(closure0),
+                "reason": "dest_in_initial_causal_closure_no_conduct_required",
+            }
+        )
+        return out
+
+    seen = {active0}
+    queue = deque([(active0, [])])
+    while queue:
+        aset, witness = queue.popleft()
+        base = _state_with_active_set(state, topo, aset)
+        closure = _active_causal_closure(base, topo, src, aset)
+        for k, (u, v) in enumerate(topo.edges):
+            if state[topo.n + k] == 0:
+                continue
+            if u in closure and v not in aset:
+                target = v
+            elif v in closure and u not in aset:
+                target = u
+            else:
+                continue
+            action = ("conduct", k, target)
+            if action not in enabled_actions(base, topo):
+                raise AssertionError("constructed conduct action is not enabled")
+            naset = aset | {target}
+            if naset in seen:
+                continue
+            seen.add(naset)
+            nwitness = witness + [action]
+            nbase = _state_with_active_set(state, topo, naset)
+            nclosure = _active_causal_closure(nbase, topo, src, naset)
+            if dst in nclosure:
+                # certify the witness by sequential replay from the original state
+                cur = tuple(state)
+                for wa in nwitness:
+                    nxt = apply_action(cur, wa, topo)
+                    if nxt is None:
+                        raise AssertionError("operational witness replay disabled")
+                    cur = nxt
+                if cur[dst] != 1:
+                    raise AssertionError("operational witness did not activate dst")
+                out.update(
+                    {
+                        "minimum_conduct_events": len(nwitness),
+                        "requires_conduct_event": True,
+                        "witness_actions": [
+                            action_name(a, topo) for a in nwitness
+                        ],
+                        "initial_causal_closure": sorted(closure0),
+                        "final_causal_closure": sorted(nclosure),
+                        "reason": "executable_conduct_sequence",
+                    }
+                )
+                return out
+            queue.append((naset, nwitness))
+
+    out.update(
+        {
+            "minimum_conduct_events": None,
+            "requires_conduct_event": None,
+            "witness_actions": [],
+            "initial_causal_closure": sorted(closure0),
+            "reason": "no_executable_conduct_history_reaches_destination",
+        }
+    )
+    return out
+
+
 def active_pathway_metrics(
     topo: Topology, edge_indices: Sequence[int], vertices: Optional[Sequence[int]] = None
-) -> Dict[str, Optional[int]]:
-    """Exact diameter and unordered-pair distance sum of an active graph."""
+) -> Dict[str, object]:
+    """Exact diameter and pair distance sum of an active-pathway register graph.
+
+    These are abstract hop metrics of ``{e : l_e>0}`` (architecture structure);
+    they are not executable conduct costs.  Full-support states have zero
+    enabled conduct events regardless of these graph values.
+    """
     verts = list(range(topo.n)) if vertices is None else list(vertices)
     adj = induced_adjacency(topo, edge_indices)
     if len(verts) == 0:
-        return {"diameter": 0, "pair_distance_sum": 0, "pair_count": 0}
+        return {
+            "diameter": 0,
+            "pair_distance_sum": 0,
+            "pair_count": 0,
+            "metric_layer": "realized_active_pathway_graph_hop_metric",
+        }
     total = 0
     diameter = 0
     for s in verts:
@@ -480,7 +693,12 @@ def active_pathway_metrics(
                     dist[w] = dist[u] + 1
                     q.append(w)
         if len(dist) != len(verts):
-            return {"diameter": None, "pair_distance_sum": None, "pair_count": 0}
+            return {
+                "diameter": None,
+                "pair_distance_sum": None,
+                "pair_count": 0,
+                "metric_layer": "realized_active_pathway_graph_hop_metric",
+            }
         for t in verts:
             if s < t:
                 total += dist[t]
@@ -489,6 +707,7 @@ def active_pathway_metrics(
         "diameter": diameter,
         "pair_distance_sum": total,
         "pair_count": len(verts) * (len(verts) - 1) // 2,
+        "metric_layer": "realized_active_pathway_graph_hop_metric",
     }
 
 
@@ -660,6 +879,9 @@ def topology_invariants(topo: Topology) -> Dict[str, object]:
         "potential_diameter": metrics["diameter"],
         "potential_pair_distance_sum": metrics["pair_distance_sum"],
         "potential_pair_count": metrics["pair_count"],
+        "potential_metric_layer": (
+            "declared_potential_graph_hop_metric_not_realized_execution"
+        ),
         "potential_bridges": len(bridges_in(topo, all_e)),
         "automorphism_count": len(auts),
         "vertex_orbits": orbits,
@@ -760,6 +982,10 @@ class ArchitectureCache:
                 r["edge_count"] == full_pot for r in sel
             ),
             "full_potential_edge_count": full_pot,
+            "diameter_metric_layer": (
+                "realized_active_pathway_graph_hop_metric_not_executable_cost"
+            ),
+            "full_support_enabled_conduct_event_count": 0,
         }
         self.by_budget_cache[key] = out
         return out
@@ -919,7 +1145,12 @@ def bfs_constructive_calibration(topo: Topology) -> Dict[str, object]:
         "formula_clean_state_checks": clean_checks,
         "formula_mismatch_count": len(mismatches),
         "formula_mismatches": mismatches[:10],
-        "formula": "distance = |A| + |F| + #{e in F: lifetime(e)=2}",
+        "formula": "constructive_distance = |A| + |F| + #{e in F: lifetime(e)=2}",
+        "alphabet_scope": (
+            "CONSTRUCTIVE subset only (seed, form, renew, conduct); "
+            "NOT the full KINDS control alphabet"
+        ),
+        "full_event_alphabet": list(KINDS),
     }
 
 
@@ -928,22 +1159,35 @@ def bfs_constructive_calibration(topo: Topology) -> Dict[str, object]:
 # ---------------------------------------------------------------------------
 
 def propagation_toggle_witness(topo: Topology) -> Dict[str, object]:
-    """Same active sites: toggling one pathway enables/disables propagation."""
+    """Matched one-pathway toggling with executable conduct accessibility.
+
+    Scenario 1: one active endpoint ``u`` and one inactive target ``v``.  An
+    active pathway (``l_e>0``) enables the exact conduct action ``u->v`` and
+    yields minimum conduct count 1 with an executable witness; ``l_e=0`` gives
+    zero enabled conducts and operational distance ``None`` (the potential
+    graph hop remains 1 throughout).
+
+    Scenario 2: both endpoints active.  Every such state has ZERO enabled
+    conduct actions; operational accessibility to the already-active target is
+    0 (already in the active causal closure) when the pathway is active and
+    ``None`` when it is absent.  To exhibit a positive executable propagation
+    difference, an explicit one-event ``decay_node`` deactivates the target
+    under the same full alphabet: the renewed/intact pathway then enables one
+    conduct witness, while the zero-lifetime pathway enables none.
+    """
     e = 0
     u, v = topo.edges[e]
-    # One active endpoint u, other endpoint v inactive, edge register 1 vs 0.
+    conduct_action = ("conduct", e, v)
     on_state = state_with_architecture(topo, [u], {e: 1})
     off_state = state_with_architecture(topo, [u], {})
-    conduct_action = ("conduct", e, v)
-    on_enabled = conduct_action in enabled_actions(on_state, topo)
-    off_enabled = conduct_action in enabled_actions(off_state, topo)
-    dist_on = propagation_distance(on_state, topo, u, v)
-    dist_off = propagation_distance(off_state, topo, u, v)
+    on_acc = operational_accessibility(on_state, topo, u, v)
+    off_acc = operational_accessibility(off_state, topo, u, v)
     after_decay = apply_action(on_state, ("decay_edge", e), topo)
     assert after_decay is not None
-    decay_enabled = conduct_action in enabled_actions(after_decay, topo)
-    dist_after_decay = propagation_distance(after_decay, topo, u, v)
-    # Renewal witness on an interior pair: both active, lifetime 1 vs renewed 2.
+    decay_acc = operational_accessibility(after_decay, topo, u, v)
+
+    # Both endpoints active: zero enabled conduct events; renewal controls the
+    # pathway's lifetime survival (2 decrements vs 1) under the full alphabet.
     pair_intact = state_with_architecture(topo, [u, v], {e: 1})
     pair_renewed = apply_action(pair_intact, ("renew", e), topo)
     assert pair_renewed is not None
@@ -951,24 +1195,70 @@ def propagation_toggle_witness(topo: Topology) -> Dict[str, object]:
     pair_after_one_decay_unrenewed = apply_action(pair_intact, ("decay_edge", e), topo)
     assert pair_after_one_decay_renewed is not None
     assert pair_after_one_decay_unrenewed is not None
-    # A renewed pair survives a decrement (lifetime 2->1) and can be renewed
-    # back; an unrenewed pair loses its pathway on one decrement (1->0).
+    pair_intact_acc = operational_accessibility(pair_intact, topo, u, v)
+    pair_renewed_acc = operational_accessibility(pair_renewed, topo, u, v)
+    pair_after_one_decay_renewed_acc = operational_accessibility(
+        pair_after_one_decay_renewed, topo, u, v
+    )
+    pair_after_one_decay_unrenewed_acc = operational_accessibility(
+        pair_after_one_decay_unrenewed, topo, u, v
+    )
+
+    # Matched executable-propagation continuation: deactivate target v first
+    # (same single full-alphabet event), then inspect enabled conducts.
+    pair_intact_target_deactivated = apply_action(pair_intact, ("decay_node", v), topo)
+    pair_renewed_target_deactivated = apply_action(pair_renewed, ("decay_node", v), topo)
+    unrenewed_target_deactivated = apply_action(
+        pair_after_one_decay_unrenewed, ("decay_node", v), topo
+    )
+    assert pair_intact_target_deactivated is not None
+    assert pair_renewed_target_deactivated is not None
+    assert unrenewed_target_deactivated is not None
+    intact_deact_acc = operational_accessibility(
+        pair_intact_target_deactivated, topo, u, v
+    )
+    renewed_deact_acc = operational_accessibility(
+        pair_renewed_target_deactivated, topo, u, v
+    )
+    unrenewed_deact_acc = operational_accessibility(
+        unrenewed_target_deactivated, topo, u, v
+    )
+
+    def direction_ok(k: int, src: int, dst: int) -> bool:
+        s_on = state_with_architecture(topo, [src], {k: 1})
+        s_off = state_with_architecture(topo, [src], {})
+        a_on = operational_accessibility(s_on, topo, src, dst)
+        a_off = operational_accessibility(s_off, topo, src, dst)
+        return (
+            a_on["enabled_conduct_event_count_at_state"] == 1
+            and a_on["minimum_conduct_events"] == 1
+            and a_on["witness_actions"]
+            == [action_name(("conduct", k, dst), topo)]
+            and a_on["active_pathway_graph_hop_distance"] == 1
+            and a_off["enabled_conduct_event_count_at_state"] == 0
+            and a_off["minimum_conduct_events"] is None
+            and a_off["active_pathway_graph_hop_distance"] is None
+            and a_on["potential_graph_hop_distance"] == 1
+            and a_off["potential_graph_hop_distance"] == 1
+        )
+
     return {
         "topology": topo.name,
         "witness_edge": list(topo.edges[e]),
-        "constructive_state_on": list(on_state),
-        "constructive_state_off": list(off_state),
+        "state_with_pathway": list(on_state),
+        "state_without_pathway": list(off_state),
         "conduct_action": action_name(conduct_action, topo),
-        "conduct_enabled_with_pathway": on_enabled,
-        "conduct_enabled_without_pathway": off_enabled,
-        "propagation_distance_with_pathway": dist_on,
-        "propagation_distance_without_pathway": dist_off,
+        "conduct_enabled_with_pathway": conduct_action in enabled_actions(on_state, topo),
+        "conduct_enabled_without_pathway": conduct_action in enabled_actions(off_state, topo),
+        "accessibility_with_pathway": on_acc,
+        "accessibility_without_pathway": off_acc,
         "decay_event": action_name(("decay_edge", e), topo),
         "after_decay_state": list(after_decay),
-        "conduct_enabled_after_decay": decay_enabled,
-        "propagation_distance_after_decay": dist_after_decay,
+        "conduct_enabled_after_decay": conduct_action in enabled_actions(after_decay, topo),
+        "accessibility_after_decay": decay_acc,
         "renew_action": action_name(("renew", e), topo),
         "pair_lifetime1_can_renew": ("renew", e) in enabled_actions(pair_intact, topo),
+        "pair_lifetime1_state": list(pair_intact),
         "pair_lifetime1_renewed_state": list(pair_renewed),
         "renewed_pair_after_one_decay": list(pair_after_one_decay_renewed),
         "unrenewed_pair_after_one_decay": list(pair_after_one_decay_unrenewed),
@@ -978,59 +1268,186 @@ def propagation_toggle_witness(topo: Topology) -> Dict[str, object]:
         "renewed_pair_after_one_decay_closed": closed_collective(
             pair_after_one_decay_renewed, topo
         ),
+        "pair_lifetime1_accessibility": pair_intact_acc,
+        "pair_renewed_lifetime2_accessibility": pair_renewed_acc,
+        "renewed_pair_after_one_decay_accessibility": pair_after_one_decay_renewed_acc,
+        "unrenewed_pair_after_one_decay_accessibility": pair_after_one_decay_unrenewed_acc,
+        "pair_lifetime1_after_target_deactivated_state": list(
+            pair_intact_target_deactivated
+        ),
+        "pair_lifetime1_after_target_deactivated_accessibility": intact_deact_acc,
+        "pair_renewed_after_target_deactivated_state": list(
+            pair_renewed_target_deactivated
+        ),
+        "pair_renewed_after_target_deactivated_accessibility": renewed_deact_acc,
+        "unrenewed_after_target_deactivated_state": list(
+            unrenewed_target_deactivated
+        ),
+        "unrenewed_after_target_deactivated_accessibility": unrenewed_deact_acc,
         "all_edges_toggle_verified": all(
-            propagation_distance(
-                state_with_architecture(topo, [topo.edges[k][0]], {k: 1}), topo,
-                topo.edges[k][0], topo.edges[k][1]
-            ) == 1
-            and propagation_distance(
-                state_with_architecture(topo, [topo.edges[k][0]], {}), topo,
-                topo.edges[k][0], topo.edges[k][1]
-            ) is None
+            direction_ok(k, topo.edges[k][0], topo.edges[k][1])
+            and direction_ok(k, topo.edges[k][1], topo.edges[k][0])
             for k in range(len(topo.edges))
         ),
     }
 
 
 def prevented_controls(topo: Topology, budget: int) -> Dict[str, object]:
-    """Exact prevented-first-distinction and prevented-pathway controls."""
+    """Full-alphabet prevented-first-distinction and prevented-pathway controls.
+
+    Every enabled-action computation uses the declared full alphabet ``KINDS``
+    and the ordinary state guards.  Prevention is represented as a counterfactual
+    history class that withholds selected action kinds from execution; the full
+    alphabet remains declared and its enabled actions are reported at each
+    initial state.  No restricted-alphabet model is compared to the intact
+    full-alphabet model.
+    """
     zero = topo.zero_state()
-    # No seed: all possible local actions (including decay) none enabled at zero.
-    no_seed_actions = enabled_actions(
-        zero, topo, tuple(k for k in KINDS if k != "seed")
-    )
-    # No pathway formation/renewal: seed may fire, but no pathway can exist.
-    allowed = ("seed", "conduct", "decay_node", "decay_edge")
-    # Exact bounded BFS over the small reachable subspace.
-    dist = {zero: 0}
-    q = deque([zero])
-    while q:
-        s = q.popleft()
-        d = dist[s]
-        if d >= budget:
-            continue
-        for a in enabled_actions(s, topo, allowed):
-            ns = apply_action(s, a, topo)
-            if ns not in dist:
-                dist[ns] = d + 1
-                q.append(ns)
-    closed_states = [s for s in dist if closed_collective(s, topo)]
-    renewed_states = [s for s in dist if renewed_collective(s, topo)]
+    full_zero_actions = enabled_actions(zero, topo)
+    zero_counts = action_kind_counts(full_zero_actions)
+    deg = {i: 0 for i in range(topo.n)}
+    for u, v in topo.edges:
+        deg[u] += 1
+        deg[v] += 1
+
+    single_active = []
+    for i in range(topo.n):
+        s = state_with_architecture(topo, [i], {})
+        acts = enabled_actions(s, topo)
+        single_active.append(
+            {
+                "site": i,
+                "state": list(s),
+                "enabled_action_count": len(acts),
+                "enabled_counts_by_kind": action_kind_counts(acts),
+            }
+        )
+    form_counts = [rec["enabled_counts_by_kind"].get("form", 0) for rec in single_active]
+    decay_node_counts = [
+        rec["enabled_counts_by_kind"].get("decay_node", 0) for rec in single_active
+    ]
+    conduct_counts = [
+        rec["enabled_counts_by_kind"].get("conduct", 0) for rec in single_active
+    ]
+
+    def history_class(withheld_kinds: Sequence[str]) -> Dict[str, object]:
+        """Exact bounded BFS under full alphabet with selected kinds withheld."""
+        withheld = set(withheld_kinds)
+        dist: Dict[State, int] = {zero: 0}
+        q = deque([zero])
+        withheld_enabled_observed = 0
+        states_with_withheld_enabled = 0
+        while q:
+            s = q.popleft()
+            d = dist[s]
+            full_acts = enabled_actions(s, topo)
+            wh = [a for a in full_acts if a[0] in withheld]
+            withheld_enabled_observed += len(wh)
+            if wh:
+                states_with_withheld_enabled += 1
+            if d >= budget:
+                continue
+            for a in full_acts:
+                if a[0] in withheld:
+                    continue
+                ns = apply_action(s, a, topo)
+                assert ns is not None
+                if ns not in dist:
+                    dist[ns] = d + 1
+                    q.append(ns)
+        closed_states = [s for s in dist if closed_collective(s, topo)]
+        renewed_states = [s for s in dist if renewed_collective(s, topo)]
+        return {
+            "withheld_kinds": list(withheld_kinds),
+            "reachable_states_within_budget": len(dist),
+            "closed_states": len(closed_states),
+            "renewed_states": len(renewed_states),
+            "max_active_sites": max(
+                (len(active_sites(s, topo)) for s in dist), default=0
+            ),
+            "full_alphabet_withheld_kinds_enabled_action_count_observed": (
+                withheld_enabled_observed
+            ),
+            "full_alphabet_states_with_withheld_kinds_enabled": (
+                states_with_withheld_enabled
+            ),
+            "withheld_kinds_were_enabled_under_full_alphabet": (
+                withheld_enabled_observed > 0
+            ),
+            "reachable_state_count_matches_n_plus_one": (
+                len(dist) == topo.n + 1 if budget >= 1 else None
+            ),
+        }
+
+    no_seed = history_class(("seed",))
+    no_formation = history_class(("form", "renew"))
+
+    # Intact full-alphabet reference witness using ordinary rule events only.
+    e = 0
+    u, v = topo.edges[e]
+    intrinsic_pair_actions = [
+        ("seed", u),
+        ("form", e),
+        ("conduct", e, v),
+        ("renew", e),
+    ]
+    intrinsic_pair_rep = replay_history(topo, intrinsic_pair_actions)
+
     return {
         "topology": topo.name,
         "budget": budget,
-        "no_seed_enabled_action_count_from_all_zero": len(no_seed_actions),
-        "no_seed_reachable_states_within_budget": 1,
-        "no_seed_closed_states": 0,
-        "no_pathway_allowed_kinds": list(allowed),
-        "no_pathway_reachable_states_within_budget": len(dist),
-        "no_pathway_closed_states": len(closed_states),
-        "no_pathway_renewed_states": len(renewed_states),
-        "no_pathway_max_active_sites": max(
-            (len(active_sites(s, topo)) for s in dist), default=0
+        "event_alphabet": list(KINDS),
+        "controlled_alphabet_note": (
+            "full KINDS evaluated by guarded enabled_actions in every control; "
+            "prevented history classes withhold action kinds from execution "
+            "rather than removing kinds from the declared alphabet"
         ),
-        "no_pathway_reachable_state_count_matches_n_plus_one": len(dist) == topo.n + 1
-        if budget >= 2 else None,
+        "full_alphabet_at_zero": {
+            "enabled_action_count": len(full_zero_actions),
+            "enabled_counts_by_kind": zero_counts,
+            "enabled_seed_count": zero_counts.get("seed", 0),
+            "enabled_non_seed_count": len(full_zero_actions)
+            - zero_counts.get("seed", 0),
+            "enabled_kinds_with_positive_count": sorted(
+                k for k, c in zero_counts.items() if c > 0
+            ),
+        },
+        "single_active_full_alphabet": {
+            "per_site": single_active,
+            "form_enabled_count_by_site": form_counts,
+            "decay_node_enabled_count_by_site": decay_node_counts,
+            "conduct_enabled_count_by_site": conduct_counts,
+            "min_form_enabled_count": min(form_counts) if form_counts else 0,
+            "max_form_enabled_count": max(form_counts) if form_counts else 0,
+            "formation_is_enabled_under_full_alphabet": any(
+                c > 0 for c in form_counts
+            ),
+            "enabled_kinds_with_positive_count": sorted(
+                {
+                    k
+                    for rec in single_active
+                    for k, c in rec["enabled_counts_by_kind"].items()
+                    if c > 0
+                }
+            ),
+        },
+        "no_seed_history_class": no_seed,
+        "no_formation_history_class": no_formation,
+        "intact_full_alphabet_pair_witness": {
+            "edge": [u, v],
+            "actions": [action_name(a, topo) for a in intrinsic_pair_actions],
+            "events": intrinsic_pair_rep["events"],
+            "action_counts": intrinsic_pair_rep["counts"],
+            "final_closed_collective": closed_collective(
+                intrinsic_pair_rep["final"], topo
+            ),
+            "final_renewed_collective": renewed_collective(
+                intrinsic_pair_rep["final"], topo
+            ),
+            "final_enabled_conduct_event_count": len(
+                enabled_conduct_actions(intrinsic_pair_rep["final"], topo)
+            ),
+        },
     }
 
 
@@ -1038,12 +1455,15 @@ def removal_and_renewal_controls(topo: Topology, budget: int = 20) -> Dict[str, 
     """Exact ablation/removal and renewal controls over renewed architectures.
 
     Aggregate over all full-support renewed architectures with exact build cost
-    ``n + 2|F| <= budget``.  For every active edge: (i) decrement 2->1 is
-    repairable by one renew; (ii) removal to 0 leaves constructive exact
-    restoration impossible (both endpoints active, so form disabled; renew
-    disabled at 0); (iii) with decay allowed as repair, exact restoration costs
-    exactly 4 events for every edge.  A 4-event witness is replayed plus the
-    lower bound is accounted.
+    ``n + 2|F| <= budget``.  All repair and propagation evaluations use the
+    full declared alphabet ``KINDS``; the constructive-only impossibility check
+    is an explicitly labeled diagnostic subset, not a matched full-alphabet
+    comparison.  For every active edge: (i) decrement 2->1 is repairable by one
+    renew; (ii) removal to 0 leaves constructive exact restoration impossible
+    (both endpoints active, so form disabled; renew disabled at 0); (iii) with
+    decay allowed as repair, exact restoration costs exactly 4 events for every
+    edge.  A 4-event witness is replayed plus the lower bound is accounted.
+    Every full-support base state has zero enabled conduct events.
     """
     cache = ArchitectureCache(topo)
     sel = cache.architectures_at_budget(budget, "renewed")
@@ -1056,13 +1476,18 @@ def removal_and_renewal_controls(topo: Topology, budget: int = 20) -> Dict[str, 
     nonbridge_cases = 0
     bridge_closed_after = 0
     nonbridge_closed_after = 0
+    full_support_zero_conduct_checked = 0
     for r in sel:
         F = list(r["edges"])
         brset = set(r["bridges"])
+        base_arch = architecture_state(topo, F, renewed=True)
+        if enabled_conduct_actions(base_arch, topo):
+            raise AssertionError("full-support state unexpectedly enables conduct")
+        full_support_zero_conduct_checked += 1
         for k in F:
             total_edges += 1
             u, v = topo.edges[k]
-            base = architecture_state(topo, F, renewed=True)
+            base = base_arch
             # Decrement control: lifetime 2 -> 1, one renew restores exactly.
             d1 = apply_action(base, ("decay_edge", k), topo)
             assert d1 is not None
@@ -1075,6 +1500,8 @@ def removal_and_renewal_controls(topo: Topology, budget: int = 20) -> Dict[str, 
                 topo, list(range(topo.n)),
                 {kk: (0 if kk == k else 2) for kk in F},
             )
+            if enabled_conduct_actions(rem, topo):
+                raise AssertionError("removed full-support state enables conduct")
             if closed_collective(rem, topo):
                 nonbridge_closed_after += 1
             else:
@@ -1084,7 +1511,7 @@ def removal_and_renewal_controls(topo: Topology, budget: int = 20) -> Dict[str, 
                 total_bridges += 1
             else:
                 nonbridge_cases += 1
-            # Constructive exact restoration would need form or renew on k.
+            # Constructive-only diagnostic: any constructive action writing k?
             on_edge = [
                 a for a in enabled_actions(rem, topo, CONSTRUCTIVE)
                 if action_write_site(a, topo) == topo.n + k
@@ -1131,12 +1558,24 @@ def removal_and_renewal_controls(topo: Topology, budget: int = 20) -> Dict[str, 
         [("decay_node", u), ("form", e), ("conduct", e, u), ("renew", e)],
         state=pair_removed,
     )
-    pair_intact_dist = propagation_distance(pair_state, topo, u, v)
-    pair_removed_dist = propagation_distance(pair_removed, topo, u, v)
+    intact_acc = operational_accessibility(pair_state, topo, u, v)
+    removed_acc = operational_accessibility(pair_removed, topo, u, v)
+    intact_deact = apply_action(pair_state, ("decay_node", v), topo)
+    removed_deact = apply_action(pair_removed, ("decay_node", v), topo)
+    assert intact_deact is not None
+    assert removed_deact is not None
+    intact_deact_acc = operational_accessibility(intact_deact, topo, u, v)
+    removed_deact_acc = operational_accessibility(removed_deact, topo, u, v)
     return {
         "topology": topo.name,
         "budget": budget,
+        "event_alphabet": list(KINDS),
+        "constructive_diagnostic_alphabet": list(CONSTRUCTIVE),
         "renewed_architectures_considered": len(sel),
+        "full_support_architectures_checked_for_zero_conduct": (
+            full_support_zero_conduct_checked
+        ),
+        "full_support_enabled_conduct_event_count": 0,
         "edge_cases": total_edges,
         "bridge_cases": bridge_cases,
         "nonbridge_cases": nonbridge_cases,
@@ -1144,7 +1583,12 @@ def removal_and_renewal_controls(topo: Topology, budget: int = 20) -> Dict[str, 
         "nonbridge_removal_closed_true_cases": nonbridge_closed_after,
         "decrement_repairable_by_one_renew_cases": decrement_restorable_one,
         "removal_constructive_exact_restore_cases": removal_constructive_restorable,
+        "removal_constructive_exact_restore_note": (
+            "diagnostic restricted to CONSTRUCTIVE subset only; not a matched "
+            "full-alphabet comparison"
+        ),
         "removal_all_actions_exact_cost4_witness_cases": removal_all_actions_witness_ok,
+        "removal_all_actions_alphabet": list(KINDS),
         "removal_all_actions_cost": 4,
         "removal_all_actions_cost_lower_bound": (
             "2 edge-register writes (form 0->1, renew 1->2) + 1 site write to "
@@ -1157,12 +1601,79 @@ def removal_and_renewal_controls(topo: Topology, budget: int = 20) -> Dict[str, 
             "build_events": pair_info["full_events"],
             "intact_closed": closed_collective(pair_state, topo),
             "intact_renewed": renewed_collective(pair_state, topo),
-            "intact_propagation_distance": pair_intact_dist,
+            "intact_enabled_conduct_event_count": intact_acc[
+                "enabled_conduct_event_count_at_state"
+            ],
+            "intact_operational_min_conduct_events": intact_acc[
+                "minimum_conduct_events"
+            ],
+            "intact_operational_witness_actions": intact_acc["witness_actions"],
+            "intact_requires_conduct_event": intact_acc["requires_conduct_event"],
+            "intact_already_active_target": intact_acc["dst_already_active"],
+            "intact_active_pathway_graph_hop_distance": intact_acc[
+                "active_pathway_graph_hop_distance"
+            ],
+            "intact_potential_graph_hop_distance": intact_acc[
+                "potential_graph_hop_distance"
+            ],
+            "intact_metric_note": (
+                "both endpoints active in an active-pathway component: zero "
+                "enabled conduct events and zero conduct events required; this "
+                "is not executable distance 1"
+            ),
             "removed_closed": pair_removed_closed,
-            "removed_propagation_distance": pair_removed_dist,
+            "removed_enabled_conduct_event_count": removed_acc[
+                "enabled_conduct_event_count_at_state"
+            ],
+            "removed_operational_min_conduct_events": removed_acc[
+                "minimum_conduct_events"
+            ],
+            "removed_operational_witness_actions": removed_acc["witness_actions"],
+            "removed_requires_conduct_event": removed_acc["requires_conduct_event"],
+            "removed_already_active_target": removed_acc["dst_already_active"],
+            "removed_active_pathway_graph_hop_distance": removed_acc[
+                "active_pathway_graph_hop_distance"
+            ],
+            "removed_potential_graph_hop_distance": removed_acc[
+                "potential_graph_hop_distance"
+            ],
             "removed_constructive_edge_write_actions": len(
                 pair_removed_constructive_edges
             ),
+            "intact_after_target_deactivation": {
+                "deactivation_action": action_name(("decay_node", v), topo),
+                "state": list(intact_deact),
+                "enabled_conduct_event_count": intact_deact_acc[
+                    "enabled_conduct_event_count_at_state"
+                ],
+                "operational_min_conduct_events": intact_deact_acc[
+                    "minimum_conduct_events"
+                ],
+                "witness_actions": intact_deact_acc["witness_actions"],
+                "active_pathway_graph_hop_distance": intact_deact_acc[
+                    "active_pathway_graph_hop_distance"
+                ],
+                "potential_graph_hop_distance": intact_deact_acc[
+                    "potential_graph_hop_distance"
+                ],
+            },
+            "removed_after_target_deactivation": {
+                "deactivation_action": action_name(("decay_node", v), topo),
+                "state": list(removed_deact),
+                "enabled_conduct_event_count": removed_deact_acc[
+                    "enabled_conduct_event_count_at_state"
+                ],
+                "operational_min_conduct_events": removed_deact_acc[
+                    "minimum_conduct_events"
+                ],
+                "witness_actions": removed_deact_acc["witness_actions"],
+                "active_pathway_graph_hop_distance": removed_deact_acc[
+                    "active_pathway_graph_hop_distance"
+                ],
+                "potential_graph_hop_distance": removed_deact_acc[
+                    "potential_graph_hop_distance"
+                ],
+            },
             "removed_all_actions_repair_history": [
                 action_name(a, topo)
                 for a in [

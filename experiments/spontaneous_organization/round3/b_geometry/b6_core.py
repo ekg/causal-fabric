@@ -865,6 +865,45 @@ def expected_drift(M: int, p: Fraction) -> List[Fraction]:
     return out
 
 
+def interior_drift_formula(k: int, p: Fraction) -> Fraction:
+    """Closed form for 1 <= k < M: D(k) = 1 - p*k - p**k."""
+    p = Fraction(p)
+    return 1 - p * k - p ** k
+
+
+def top_drift_formula(M: int, p: Fraction) -> Fraction:
+    """Closed form at full occupancy k = M: D(M) = 1 - p*M - p**M - (1-p)**M."""
+    p = Fraction(p)
+    return 1 - p * M - p ** M - (1 - p) ** M
+
+
+def drift_difference_formula(k: int, M: int, p: Fraction) -> Fraction:
+    """Exact D(k) - D(k+1) for 1 <= k <= M-1.
+
+    For 1 <= k <= M-2 the interior formula gives p - p**k*(1-p).  At the
+    k = M-1 boundary the full-occupancy correction contributes an extra
+    (1-p)**M term: p - p**(M-1)*(1-p) + (1-p)**M.  Both are strictly positive.
+    """
+    p = Fraction(p)
+    if k == M - 1:
+        return p - p ** (M - 1) * (1 - p) + (1 - p) ** M
+    return p - p ** k * (1 - p)
+
+
+def capacity_k(p: Fraction) -> int:
+    """Largest k >= 1 with p*k + p**k < 1 (0 if none).
+
+    For interior states 1 <= k < M, D(k) > 0 iff k <= capacity_k(p).  The
+    full state k = M is not covered by this interior formula: D(M) < 0 for
+    every finite M and 0 < p < 1 (indeed D(M) <= -p**M by Bernoulli).
+    """
+    p = Fraction(p)
+    k = 0
+    while p * (k + 1) + p ** (k + 1) < 1:
+        k += 1
+    return k
+
+
 def absorption_accessible_bound(M: int, p: Fraction) -> Fraction:
     """From any k >= 1, probability all k live bits decode in one step = p^k.
 

@@ -7,6 +7,9 @@ Usage (from this directory):
 Exact finite computations only.  The study compares ring6 / grid2x3 (geometric,
 bounded-degree) with star6 / complete6 (low-diameter) under matched n=6 sites
 and matched total local-event budgets, with rootless one-site-write events.
+Potential-graph hops, realized active-pathway graph hop diameters/pair sums,
+and executable conduct operational accessibility are reported as distinct
+layers; matched controls declare and evaluate the full six-kind event alphabet.
 """
 from __future__ import annotations
 
@@ -43,6 +46,9 @@ def arch_record(topo: core.Topology, r: Dict[str, Any], mode: str, budget: int) 
         "edges": [list(topo.edges[k]) for k in F],
         "edge_count": len(F),
         "diameter": r["diameter"],
+        "diameter_metric_layer": (
+            "realized_active_pathway_graph_hop_metric_not_executable_cost"
+        ),
         "pair_distance_sum": r["pair_distance_sum"],
         "pair_count": r["pair_count"],
         "mean_pair_distance_fraction": str(
@@ -74,6 +80,9 @@ def witness_from_arch(
             "action_counts": rep["counts"],
             "final_closed_collective": core.closed_collective(rep["final"], topo),
             "final_renewed_collective": core.renewed_collective(rep["final"], topo),
+            "final_enabled_conduct_event_count": len(
+                core.enabled_conduct_actions(rep["final"], topo)
+            ),
             "final_state": list(rep["final"]),
         }
     )
@@ -135,6 +144,9 @@ def build_topology_report(topo: core.Topology) -> Dict[str, Any]:
                 "action_counts": rep["counts"],
                 "final_closed_collective": core.closed_collective(rep["final"], topo),
                 "final_renewed_collective": core.renewed_collective(rep["final"], topo),
+                "final_enabled_conduct_event_count": len(
+                    core.enabled_conduct_actions(rep["final"], topo)
+                ),
             }
         )
 
@@ -248,6 +260,9 @@ def build_topology_report(topo: core.Topology) -> Dict[str, Any]:
             "action_counts": full_rep["counts"],
             "final_closed_collective": core.closed_collective(full_rep["final"], topo),
             "final_renewed_collective": core.renewed_collective(full_rep["final"], topo),
+            "final_enabled_conduct_event_count": len(
+                core.enabled_conduct_actions(full_rep["final"], topo)
+            ),
             "final_state": list(full_rep["final"]),
         },
         "key_matched_budget_witnesses": key_witnesses,
@@ -335,6 +350,7 @@ def main() -> None:
             },
             "event_cost": 1,
             "cost_model": "all local events cost exactly 1; no clock, no metric",
+            "event_alphabet": list(core.KINDS),
             "rootless_declaration": (
                 "no event kind, guard, or predicate names a root/site order/"
                 "target shape; all-zero initial state fixed by all graph "
@@ -351,10 +367,29 @@ def main() -> None:
                     "closed_collective and every active pathway has lifetime 2"
                 ),
             },
-            "propagation_distance": (
-                "minimum number of conduct events along realized active pathways "
-                "from an active source to a target; graph distance in the active "
-                "pathway graph, not a global-clock duration"
+            "metric_layers": {
+                "potential_graph": (
+                    "declared topology edges; hop metrics are structural "
+                    "opportunity, not realized execution"
+                ),
+                "realized_active_pathway_graph": (
+                    "subgraph of potential edges with lifetime>0; architecture "
+                    "diameter and pair distance sum are abstract register-graph "
+                    "hop metrics, NOT executable conduct costs"
+                ),
+                "realized_execution": (
+                    "operational_accessibility: exact BFS over executable "
+                    "conduct-only histories requiring active source, inactive "
+                    "target, lifetime>0; reports enabled conduct count at state, "
+                    "0 when target already in src active causal closure, None "
+                    "when no executable conduct history reaches it"
+                ),
+            },
+            "operational_accessibility_metric": (
+                "minimum executable conduct events to bring dst into src causal "
+                "closure; full-support states have zero enabled conduct events; "
+                "active-graph hop distance is reported separately and never "
+                "equated with executable conduct cost"
             ),
             "no_physical_claim": (
                 "declared finite topology specializations only; no physical, "
@@ -413,21 +448,34 @@ def main() -> None:
         "key_boundary": (
             "Topology does not alter minimal formation/renewal event counts or "
             "one-site-write throughput; it constrains which endogenous pathway "
-            "architectures are affordable. At matched B=16 renewed, star/complete "
-            "realize diameter-2 trees while ring is forced to a diameter-5 path "
-            "and grid has min diameter 3. At matched B=20 renewed, ring/grid buy "
-            "bridge-free cycles (all diam 3), star remains a diameter-2 tree with "
-            "every edge a bridge, and complete can realize both diameter<=2 and "
-            "bridge-free (180 architectures)."
+            "architectures are affordable. Architecture diameters below are "
+            "realized active-pathway register-graph hop metrics, not executable "
+            "propagation costs; every full-support renewed state has zero enabled "
+            "conduct events. At matched B=16 renewed, star/complete realize "
+            "hop-diameter-2 trees while ring is forced to a hop-diameter-5 path "
+            "and grid has min hop diameter 3. At matched B=20 renewed, ring/grid "
+            "buy bridge-free cycles (all hop diameter 3), star remains a "
+            "hop-diameter-2 tree with every edge a bridge, and complete can "
+            "realize both hop diameter<=2 and bridge-free (180 architectures)."
         ),
         "control_boundary": (
-            "Prevented first distinction (no seed) leaves all-zero absorbing with "
-            "zero enabled actions; prevented pathway formation leaves at most one "
-            "active site and no collective. Removing a pathway to lifetime 0 is "
-            "not constructively restorable (both endpoints active so form is "
-            "disabled); with decay allowed as repair exact restoration costs 4 "
-            "events for every edge, with a matching 4-write lower bound. One "
-            "decrement 2->1 is repairable by one renew for every edge."
+            "All controls evaluate the same full declared six-kind alphabet. "
+            "At all-zero only the 6 seed actions are enabled; zero-seed histories "
+            "stay at all-zero (1 state, 0 collectives). From any single-active "
+            "state the full alphabet enables form on all incident potential edges "
+            "(degree 2 ring, 2-3 grid, 1/5 star, 5 complete) plus one decay_node; "
+            "the no-form/no-renew counterfactual history class (kinds withheld, "
+            "alphabet still full) reaches n+1=7 states with at most one active "
+            "site and 0 collectives. Removed pathway to lifetime 0 is not "
+            "constructively restorable (CONSTRUCTIVE-subset diagnostic: 0 cases; "
+            "both endpoints active, form disabled, renew disabled at 0); with "
+            "decay allowed as repair under the full alphabet exact restoration "
+            "costs 4 events for every edge, matching the 4-write lower bound. "
+            "One decrement 2->1 is repairable by one renew for every edge. "
+            "Intact renewed pair reports 0 enabled conduct events and operational "
+            "min conduct count 0 (target already active in causal closure; not "
+            "distance 1); after one decay_node of the target, intact enables 1 "
+            "conduct witness while removed enables 0."
         ),
     }
 

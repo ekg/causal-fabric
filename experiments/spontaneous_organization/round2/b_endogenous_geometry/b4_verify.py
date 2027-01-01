@@ -2,11 +2,15 @@
 """Independent verification of b4_results.json.
 
 Re-implements the B4 local-event semantics, graph predicates, exact
-architecture enumeration, n=4 constructive BFS, and witness replay from scratch
-without importing b4_core.  Prints PASS/FAIL and exits nonzero on any mismatch.
+architecture enumeration, n=4 constructive BFS, witness replay, executable
+conduct-only operational accessibility BFS (separate from potential/active
+graph hop metrics), and full-alphabet prevented/removed control replay from
+scratch without importing b4_core.  Prints PASS/FAIL, writes
+b4_verification.json, and exits nonzero on any mismatch.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from collections import deque
@@ -20,6 +24,9 @@ RESULTS = HERE / "b4_results.json"
 
 checks = 0
 errors: List[str] = []
+
+ALL_KINDS = ("seed", "form", "renew", "decay_edge", "decay_node", "conduct")
+CONSTRUCTIVE_KINDS = ("seed", "form", "renew", "conduct")
 
 
 def check(cond: bool, msg: str) -> None:
@@ -132,6 +139,142 @@ def replay(actions: Sequence[str], n: int, edges, start=None):
 
 def active_sites(s, n):
     return [i for i in range(n) if s[i] == 1]
+
+
+def candidate_event_names(n, edges):
+    names = []
+    for i in range(n):
+        names.append(f"seed_{i}")
+        names.append(f"decay_node_{i}")
+    for u, v in edges:
+        names.append(f"form_{u}{v}")
+        names.append(f"renew_{u}{v}")
+        names.append(f"decay_edge_{u}{v}")
+        names.append(f"conduct_{u}_to_{v}")
+        names.append(f"conduct_{v}_to_{u}")
+    return names
+
+
+def enabled_event_names(state, n, edges):
+    return [
+        name
+        for name in candidate_event_names(n, edges)
+        if apply_event(state, name, n, edges) is not None
+    ]
+
+
+def potential_hop(n, edges, src, dst):
+    if src == dst:
+        return 0
+    adj = {i: [] for i in range(n)}
+    for u, v in edges:
+        adj[u].append(v)
+        adj[v].append(u)
+    dist = {src: 0}
+    q = deque([src])
+    while q:
+        u = q.popleft()
+        for w in adj[u]:
+            if w not in dist:
+                dist[w] = dist[u] + 1
+                q.append(w)
+    return dist.get(dst)
+
+
+def active_hop(state, n, edges, src, dst):
+    if src == dst:
+        return 0
+    adj = {i: [] for i in range(n)}
+    for k, (u, v) in enumerate(edges):
+        if state[n + k] > 0:
+            adj[u].append(v)
+            adj[v].append(u)
+    dist = {src: 0}
+    q = deque([src])
+    while q:
+        u = q.popleft()
+        for w in adj[u]:
+            if w not in dist:
+                dist[w] = dist[u] + 1
+                q.append(w)
+    return dist.get(dst)
+
+
+def active_causal_closure(state, n, edges, src, active_set):
+    if src not in active_set:
+        return set()
+    adj = {i: [] for i in range(n)}
+    for k, (u, v) in enumerate(edges):
+        if state[n + k] > 0:
+            adj[u].append(v)
+            adj[v].append(u)
+    seen = {src}
+    stack = [src]
+    while stack:
+        u = stack.pop()
+        for w in adj[u]:
+            if w in active_set and w not in seen:
+                seen.add(w)
+                stack.append(w)
+    return seen
+
+
+def op_access(state, n, edges, src, dst):
+    """Independent exact BFS over executable conduct-only histories."""
+    enabled_start = [
+        name for name in enabled_event_names(state, n, edges)
+        if name.startswith("conduct_")
+    ]
+    out = {
+        "enabled_conduct_event_count_at_state": len(enabled_start),
+        "enabled_conduct_actions_at_state": sorted(enabled_start),
+        "minimum_conduct_events": None,
+        "requires_conduct_event": None,
+        "witness_actions": [],
+        "active_pathway_graph_hop_distance": active_hop(state, n, edges, src, dst),
+        "potential_graph_hop_distance": potential_hop(n, edges, src, dst),
+    }
+    if state[src] != 1:
+        return out
+    active0 = frozenset(active_sites(state, n))
+    closure0 = active_causal_closure(state, n, edges, src, active0)
+    if dst in closure0:
+        out["minimum_conduct_events"] = 0
+        out["requires_conduct_event"] = False
+        return out
+    seen = {active0}
+    q = deque([(active0, [])])
+    while q:
+        aset, witness = q.popleft()
+        base = tuple(1 if i in aset else 0 for i in range(n)) + tuple(state[n:])
+        closure = active_causal_closure(base, n, edges, src, aset)
+        for k, (u, v) in enumerate(edges):
+            if state[n + k] == 0:
+                continue
+            if u in closure and v not in aset:
+                target = v
+                name = f"conduct_{u}_to_{v}"
+            elif v in closure and u not in aset:
+                target = u
+                name = f"conduct_{v}_to_{u}"
+            else:
+                continue
+            if apply_event(base, name, n, edges) is None:
+                continue
+            naset = aset | {target}
+            if naset in seen:
+                continue
+            seen.add(naset)
+            nw = witness + [name]
+            nbase = tuple(1 if i in naset else 0 for i in range(n)) + tuple(state[n:])
+            nclosure = active_causal_closure(nbase, n, edges, src, naset)
+            if dst in nclosure:
+                out["minimum_conduct_events"] = len(nw)
+                out["requires_conduct_event"] = True
+                out["witness_actions"] = nw
+                return out
+            q.append((naset, nw))
+    return out
 
 
 def active_edges(s, n, edges):
@@ -247,8 +390,39 @@ def aut_count(n, edges):
     return cnt
 
 
+def reachable_withheld(zero, n, edges, withheld, budget):
+    withheld = set(withheld)
+    dist = {zero: 0}
+    q = deque([zero])
+    withheld_obs = 0
+    states_with = 0
+    while q:
+        s = q.popleft()
+        d = dist[s]
+        full = enabled_event_names(s, n, edges)
+        wh = [a for a in full if split_action(a)[0] in withheld]
+        withheld_obs += len(wh)
+        if wh:
+            states_with += 1
+        if d >= budget:
+            continue
+        for a in full:
+            if split_action(a)[0] in withheld:
+                continue
+            ns = apply_event(s, a, n, edges)
+            if ns is not None and ns not in dist:
+                dist[ns] = d + 1
+                q.append(ns)
+    return dist, withheld_obs, states_with
+
+
 def verify() -> None:
     data = json.loads(RESULTS.read_text())
+    check(data["model"]["event_alphabet"] == list(ALL_KINDS),
+          "model: full declared event alphabet")
+    check("metric_layers" in data["model"]
+          and "realized_execution" in data["model"]["metric_layers"],
+          "model: metric layers declared")
     topo_reports = data["topology_reports"]
     all_records = {}
     for name, rep in topo_reports.items():
@@ -256,6 +430,9 @@ def verify() -> None:
         inv = data["topologies"][name]
         check(inv["n"] == n, f"{name}: n")
         check(inv["potential_edge_count"] == len(edges), f"{name}: edge count")
+        check(inv.get("potential_metric_layer")
+              == "declared_potential_graph_hop_metric_not_realized_execution",
+              f"{name}: potential metric layer label")
         recs = architecture_records(n, edges)
         all_records[name] = recs
         # topology invariants from full graph
@@ -286,6 +463,11 @@ def verify() -> None:
                 check(r["max_edges"] == max(x[1] for x in sel), f"{name} B{B} {mode}: max edges")
                 check(r["full_potential_architecture_included"] == any(x[1] == len(edges) for x in sel),
                       f"{name} B{B} {mode}: full potential")
+                check(r["diameter_metric_layer"]
+                      == "realized_active_pathway_graph_hop_metric_not_executable_cost",
+                      f"{name} B{B} {mode}: diameter metric layer")
+                check(r["full_support_enabled_conduct_event_count"] == 0,
+                      f"{name} B{B} {mode}: full-support zero conducts")
 
         # witness replay: orbit witnesses
         for ow in rep["orbit_witnesses"]:
@@ -297,6 +479,8 @@ def verify() -> None:
                 check(counts.get("seed", 0) == 1 and counts.get("form", 0) == ow["tree_edge_count"]
                       and counts.get("renew", 0) == ow["tree_edge_count"]
                       and counts.get("conduct", 0) == n - 1, f"{name}: orbit accounting")
+                check(ow["final_enabled_conduct_event_count"] == 0,
+                      f"{name}: orbit final zero conducts")
         # full potential witness
         fw = rep["full_potential_witness"]
         s, counts = replay(fw["history_actions"], n, edges)
@@ -304,6 +488,8 @@ def verify() -> None:
               f"{name}: full potential final")
         check(len(fw["history_actions"]) == n + 2 * len(edges) == fw["full_events"],
               f"{name}: full potential cost")
+        check(fw["final_enabled_conduct_event_count"] == 0,
+              f"{name}: full potential zero conducts")
         # matched budget witness records and histories
         for B in ("16", "20"):
             kw = rep["key_matched_budget_witnesses"][B]
@@ -326,37 +512,258 @@ def verify() -> None:
                       f"{name} B{B} {key}: diameter")
                 check(w["bridge_count"] == metrics_and_bridges(n, edges, tuple(w["edge_indices"]))[2],
                       f"{name} B{B} {key}: bridges")
+                check(w["diameter_metric_layer"]
+                      == "realized_active_pathway_graph_hop_metric_not_executable_cost",
+                      f"{name} B{B} {key}: diameter layer")
+                check(w["final_enabled_conduct_event_count"] == 0,
+                      f"{name} B{B} {key}: zero final conducts")
 
-        # propagation toggle witness
+        # propagation toggle witness: separate graph hops from executable conducts
+        def compare_acc(acc, st, src, dst, tag):
+            exp = op_access(st, n, edges, src, dst)
+            for key in (
+                "enabled_conduct_event_count_at_state",
+                "minimum_conduct_events",
+                "requires_conduct_event",
+                "active_pathway_graph_hop_distance",
+                "potential_graph_hop_distance",
+            ):
+                check(acc[key] == exp[key], f"{name}: {tag} {key}")
+            check(
+                sorted(acc["enabled_conduct_actions_at_state"])
+                == exp["enabled_conduct_actions_at_state"],
+                f"{name}: {tag} enabled conduct list",
+            )
+            check(acc["witness_actions"] == exp["witness_actions"],
+                  f"{name}: {tag} witness")
+            if exp["minimum_conduct_events"]:
+                cur = st
+                for a in acc["witness_actions"]:
+                    nxt = apply_event(cur, a, n, edges)
+                    check(nxt is not None, f"{name}: {tag} witness action enabled")
+                    if nxt is None:
+                        break
+                    cur = nxt
+                check(cur[dst] == 1, f"{name}: {tag} witness activates dst")
+
         pt = rep["propagation_toggle"]
-        on_s = tuple(pt["constructive_state_on"])
-        off_s = tuple(pt["constructive_state_off"])
         u, v = pt["witness_edge"]
-        k = edges.index((min(u, v), max(u, v)))
+        on_s = tuple(pt["state_with_pathway"])
+        off_s = tuple(pt["state_without_pathway"])
+        decay_s = tuple(pt["after_decay_state"])
         check(apply_event(on_s, pt["conduct_action"], n, edges) is not None,
               f"{name}: conduct enabled with pathway")
         check(apply_event(off_s, pt["conduct_action"], n, edges) is None,
               f"{name}: conduct disabled without pathway")
-        check(pt["propagation_distance_with_pathway"] == 1, f"{name}: dist with")
-        check(pt["propagation_distance_without_pathway"] is None, f"{name}: dist without")
+        check(pt["conduct_enabled_with_pathway"] is True, f"{name}: on flag")
+        check(pt["conduct_enabled_without_pathway"] is False, f"{name}: off flag")
+        check(pt["conduct_enabled_after_decay"] is False, f"{name}: decay flag")
+        compare_acc(pt["accessibility_with_pathway"], on_s, u, v, "on acc")
+        compare_acc(pt["accessibility_without_pathway"], off_s, u, v, "off acc")
+        compare_acc(pt["accessibility_after_decay"], decay_s, u, v, "decay acc")
+        pair_l1 = tuple(pt["pair_lifetime1_state"])
+        pair_l2 = tuple(pt["pair_lifetime1_renewed_state"])
+        pair_l1_decay = tuple(pt["unrenewed_pair_after_one_decay"])
+        pair_l2_decay = tuple(pt["renewed_pair_after_one_decay"])
+        compare_acc(pt["pair_lifetime1_accessibility"], pair_l1, u, v, "pair l1 acc")
+        compare_acc(pt["pair_renewed_lifetime2_accessibility"], pair_l2, u, v, "pair l2 acc")
+        compare_acc(
+            pt["renewed_pair_after_one_decay_accessibility"],
+            pair_l2_decay, u, v, "pair l2 decay acc",
+        )
+        compare_acc(
+            pt["unrenewed_pair_after_one_decay_accessibility"],
+            pair_l1_decay, u, v, "pair l1 decay acc",
+        )
+        check(pt["pair_lifetime1_can_renew"] is True, f"{name}: pair can renew")
+        check(pt["renewed_pair_after_one_decay_closed"] is True,
+              f"{name}: renewed survives one decay")
+        check(pt["unrenewed_pair_after_one_decay_closed"] is False,
+              f"{name}: unrenewed loses pathway")
+        for tag, state_key, acc_key in (
+            ("intact deact", "pair_lifetime1_after_target_deactivated_state",
+             "pair_lifetime1_after_target_deactivated_accessibility"),
+            ("renewed deact", "pair_renewed_after_target_deactivated_state",
+             "pair_renewed_after_target_deactivated_accessibility"),
+            ("unrenewed deact", "unrenewed_after_target_deactivated_state",
+             "unrenewed_after_target_deactivated_accessibility"),
+        ):
+            dst_state = tuple(pt[state_key])
+            compare_acc(pt[acc_key], dst_state, u, v, tag)
         check(pt["all_edges_toggle_verified"] is True, f"{name}: all edges toggle")
+        independent_toggle_ok = True
+        for kk, (ea, eb) in enumerate(edges):
+            for src, dst in ((ea, eb), (eb, ea)):
+                s_on = [0] * (n + len(edges)); s_on[src] = 1; s_on[n + kk] = 1
+                s_off = [0] * (n + len(edges)); s_off[src] = 1; s_off[n + kk] = 0
+                a_on = op_access(tuple(s_on), n, edges, src, dst)
+                a_off = op_access(tuple(s_off), n, edges, src, dst)
+                if not (
+                    a_on["enabled_conduct_event_count_at_state"] == 1
+                    and a_on["minimum_conduct_events"] == 1
+                    and a_on["witness_actions"] == [f"conduct_{src}_to_{dst}"]
+                    and a_on["active_pathway_graph_hop_distance"] == 1
+                    and a_off["enabled_conduct_event_count_at_state"] == 0
+                    and a_off["minimum_conduct_events"] is None
+                    and a_off["active_pathway_graph_hop_distance"] is None
+                    and a_on["potential_graph_hop_distance"] == 1
+                    and a_off["potential_graph_hop_distance"] == 1
+                ):
+                    independent_toggle_ok = False
+        check(independent_toggle_ok, f"{name}: independent all-edges toggle")
 
-        # prevented controls
+        # prevented controls: full alphabet, counterfactual withheld histories
         pc = rep["prevented_controls"]
         zero = (0,) * (n + len(edges))
-        # independently count actions at zero with no seed
-        # (all non-seed actions disabled at zero: form needs active endpoint,
-        # conduct/renew need active pathway, decay needs positive)
-        check(pc["no_seed_enabled_action_count_from_all_zero"] == 0, f"{name}: no seed en")
-        check(pc["no_pathway_closed_states"] == 0, f"{name}: no pathway closed")
-        check(pc["no_pathway_max_active_sites"] == 1, f"{name}: no pathway max active")
+        check(pc["event_alphabet"] == list(ALL_KINDS), f"{name}: prevented full alphabet")
+        full_zero = enabled_event_names(zero, n, edges)
+        zero_counts = {k: 0 for k in ALL_KINDS}
+        for a in full_zero:
+            zero_counts[split_action(a)[0]] += 1
+        zero_pos = {k: c for k, c in zero_counts.items() if c > 0}
+        fz = pc["full_alphabet_at_zero"]
+        check(fz["enabled_action_count"] == len(full_zero), f"{name}: zero enabled total")
+        check(fz["enabled_counts_by_kind"] == zero_pos, f"{name}: zero enabled counts")
+        check(fz["enabled_seed_count"] == zero_counts["seed"] == n,
+              f"{name}: zero seed count n")
+        check(fz["enabled_non_seed_count"] == 0, f"{name}: zero non-seed count")
+        check(fz["enabled_kinds_with_positive_count"] == ["seed"],
+              f"{name}: zero enabled kinds")
+        sa = pc["single_active_full_alphabet"]
+        check(len(sa["per_site"]) == n, f"{name}: single active per-site count")
+        form_counts = []
+        for i, rec in enumerate(sa["per_site"]):
+            single = [0] * (n + len(edges)); single[i] = 1
+            single = tuple(single)
+            names = enabled_event_names(single, n, edges)
+            by_kind = {k: 0 for k in ALL_KINDS}
+            for a in names:
+                by_kind[split_action(a)[0]] += 1
+            pos = {k: c for k, c in by_kind.items() if c > 0}
+            check(rec["site"] == i, f"{name}: single active site index {i}")
+            check(tuple(rec["state"]) == single, f"{name}: single active state {i}")
+            check(rec["enabled_action_count"] == len(names),
+                  f"{name}: single active enabled total {i}")
+            check(rec["enabled_counts_by_kind"] == pos,
+                  f"{name}: single active enabled counts {i}")
+            deg = sum(1 for a, b in edges if a == i or b == i)
+            check(by_kind["form"] == deg, f"{name}: form count degree {i}")
+            check(by_kind["decay_node"] == 1, f"{name}: decay_node count {i}")
+            check(by_kind["conduct"] == 0, f"{name}: conduct count {i}")
+            form_counts.append(by_kind["form"])
+        check(sa["form_enabled_count_by_site"] == form_counts,
+              f"{name}: form counts by site")
+        check(sa["decay_node_enabled_count_by_site"] == [1] * n,
+              f"{name}: decay_node counts")
+        check(sa["conduct_enabled_count_by_site"] == [0] * n,
+              f"{name}: conduct counts")
+        check(sa["min_form_enabled_count"] == min(form_counts)
+              and sa["max_form_enabled_count"] == max(form_counts),
+              f"{name}: form count min/max")
+        check(sa["formation_is_enabled_under_full_alphabet"] is True,
+              f"{name}: formation available full alphabet")
+        check(sa["enabled_kinds_with_positive_count"] == ["decay_node", "form"],
+              f"{name}: single-active enabled kinds")
+        for hc_key, withheld in (
+            ("no_seed_history_class", ("seed",)),
+            ("no_formation_history_class", ("form", "renew")),
+        ):
+            hc = pc[hc_key]
+            dist, wobs, wstates = reachable_withheld(
+                zero, n, edges, withheld, pc["budget"]
+            )
+            check(hc["withheld_kinds"] == list(withheld), f"{name}: {hc_key} kinds")
+            check(hc["reachable_states_within_budget"] == len(dist),
+                  f"{name}: {hc_key} reachable")
+            check(hc["closed_states"] == sum(1 for s in dist if closed(s, n, edges)),
+                  f"{name}: {hc_key} closed")
+            check(hc["renewed_states"] == sum(1 for s in dist if renewed(s, n, edges)),
+                  f"{name}: {hc_key} renewed")
+            check(hc["max_active_sites"]
+                  == max(len(active_sites(s, n)) for s in dist),
+                  f"{name}: {hc_key} max active")
+            check(hc["full_alphabet_withheld_kinds_enabled_action_count_observed"] == wobs,
+                  f"{name}: {hc_key} withheld observed")
+            check(hc["full_alphabet_states_with_withheld_kinds_enabled"] == wstates,
+                  f"{name}: {hc_key} withheld states")
+            check(hc["withheld_kinds_were_enabled_under_full_alphabet"] == (wobs > 0),
+                  f"{name}: {hc_key} withheld enabled flag")
+            check(hc["reachable_state_count_matches_n_plus_one"] == (len(dist) == n + 1),
+                  f"{name}: {hc_key} n+1 flag")
+        ipw = pc["intact_full_alphabet_pair_witness"]
+        s_pair, pair_counts = replay(ipw["actions"], n, edges)
+        check(s_pair is not None and closed(s_pair, n, edges)
+              and renewed(s_pair, n, edges), f"{name}: intact pair replays")
+        check(len(ipw["actions"]) == 4 == ipw["events"], f"{name}: intact pair cost")
+        check(ipw["action_counts"].get("seed", 0) == 1
+              and ipw["action_counts"].get("form", 0) == 1
+              and ipw["action_counts"].get("conduct", 0) == 1
+              and ipw["action_counts"].get("renew", 0) == 1,
+              f"{name}: intact pair action counts")
+        check(ipw["final_enabled_conduct_event_count"] == 0,
+              f"{name}: intact pair zero conducts")
 
         # removal/renewal aggregate controls
         rc = rep["removal_and_renewal_controls"]
         sel = [x for x in recs if x[1] <= (20 - n) // 2]
         edge_cases = sum(x[1] for x in sel)
         bridge_cases = sum(x[4] for x in sel)
+        E = len(edges)
+        indep_decrement = 0
+        indep_constructive_restore = 0
+        indep_all4 = 0
+        for rec in sel:
+            F = list(rec[0])
+            Fset = set(F)
+            base = tuple([1] * n + [2 if kk in Fset else 0 for kk in range(E)])
+            for kk in F:
+                eu, ev = edges[kk]
+                # one decrement 2->1 repaired by one renew
+                d1 = apply_event(base, f"decay_edge_{eu}{ev}", n, edges)
+                if (d1 is not None
+                        and apply_event(d1, f"renew_{eu}{ev}", n, edges) == base
+                        and closed(d1, n, edges)):
+                    indep_decrement += 1
+                rem = tuple([1] * n + [
+                    0 if x == kk else (2 if x in Fset else 0)
+                    for x in range(E)
+                ])
+                # constructive edge-write actions form/renew disabled at l=0
+                if (apply_event(rem, f"form_{eu}{ev}", n, edges) is not None
+                        or apply_event(rem, f"renew_{eu}{ev}", n, edges) is not None):
+                    indep_constructive_restore += 1
+                seq = [
+                    f"decay_node_{eu}",
+                    f"form_{eu}{ev}",
+                    f"conduct_{ev}_to_{eu}",
+                    f"renew_{eu}{ev}",
+                ]
+                cur = rem
+                ok = True
+                for a in seq:
+                    cur = apply_event(cur, a, n, edges)
+                    if cur is None:
+                        ok = False
+                        break
+                if ok and cur == base:
+                    indep_all4 += 1
+        check(indep_decrement == rc["decrement_repairable_by_one_renew_cases"] == edge_cases,
+              f"{name}: independent decrement repair count")
+        check(indep_constructive_restore
+              == rc["removal_constructive_exact_restore_cases"] == 0,
+              f"{name}: independent constructive restoration count")
+        check(indep_all4 == rc["removal_all_actions_exact_cost4_witness_cases"] == edge_cases,
+              f"{name}: independent all-actions cost4 replay count")
+        check(rc["event_alphabet"] == list(ALL_KINDS), f"{name}: removal full alphabet")
+        check(rc["constructive_diagnostic_alphabet"] == list(CONSTRUCTIVE_KINDS),
+              f"{name}: removal constructive diagnostic alphabet")
+        check(rc["removal_all_actions_alphabet"] == list(ALL_KINDS),
+              f"{name}: removal all-actions alphabet")
         check(rc["renewed_architectures_considered"] == len(sel), f"{name}: rem arch count")
+        check(rc["full_support_architectures_checked_for_zero_conduct"] == len(sel),
+              f"{name}: rem zero-conduct checked")
+        check(rc["full_support_enabled_conduct_event_count"] == 0,
+              f"{name}: rem zero-conduct count")
         check(rc["edge_cases"] == edge_cases, f"{name}: rem edge cases")
         check(rc["bridge_cases"] == bridge_cases, f"{name}: rem bridge cases")
         check(rc["nonbridge_cases"] == edge_cases - bridge_cases, f"{name}: rem nonbridge cases")
@@ -369,12 +776,100 @@ def verify() -> None:
         check(rc["removal_all_actions_exact_cost4_witness_cases"] == edge_cases,
               f"{name}: rem all-actions cost4")
         pw = rc["pair_witness"]
+        pu, pv = pw["edge"]
+        pk = edges.index((min(pu, pv), max(pu, pv)))
         s0, _ = replay(pw["build_history"], n, edges)
         check(s0 is not None and closed(s0, n, edges) and renewed(s0, n, edges),
               f"{name}: pair intact")
+        check(pw["intact_closed"] and pw["intact_renewed"], f"{name}: pair intact flags")
+        check(not any(nm.startswith("conduct_") for nm in enabled_event_names(s0, n, edges)),
+              f"{name}: pair intact zero enabled conducts")
+        acc0 = op_access(s0, n, edges, pu, pv)
+        check(pw["intact_enabled_conduct_event_count"]
+              == acc0["enabled_conduct_event_count_at_state"] == 0,
+              f"{name}: pair intact enabled conduct count")
+        check(pw["intact_operational_min_conduct_events"] == acc0["minimum_conduct_events"],
+              f"{name}: pair intact min conducts")
+        check(pw["intact_operational_witness_actions"] == acc0["witness_actions"],
+              f"{name}: pair intact witness")
+        check(pw["intact_requires_conduct_event"] == acc0["requires_conduct_event"],
+              f"{name}: pair intact requires flag")
+        check(pw["intact_already_active_target"] is True,
+              f"{name}: pair intact already active")
+        check(pw["intact_active_pathway_graph_hop_distance"]
+              == acc0["active_pathway_graph_hop_distance"] == 1,
+              f"{name}: pair intact active hop")
+        check(pw["intact_potential_graph_hop_distance"]
+              == acc0["potential_graph_hop_distance"] == 1,
+              f"{name}: pair intact potential hop")
         removed = list(s0)
-        removed[n + edges.index((0, 1))] = 0
-        check(not closed(tuple(removed), n, edges), f"{name}: pair removed closed false")
+        removed[n + pk] = 0
+        removed = tuple(removed)
+        check(not closed(removed, n, edges), f"{name}: pair removed closed false")
+        check(pw["removed_closed"] is False, f"{name}: pair removed closed flag")
+        check(not any(nm.startswith("conduct_") for nm in enabled_event_names(removed, n, edges)),
+              f"{name}: pair removed zero enabled conducts")
+        accr = op_access(removed, n, edges, pu, pv)
+        check(pw["removed_enabled_conduct_event_count"]
+              == accr["enabled_conduct_event_count_at_state"] == 0,
+              f"{name}: pair removed enabled count")
+        check(pw["removed_operational_min_conduct_events"]
+              == accr["minimum_conduct_events"],
+              f"{name}: pair removed min conducts")
+        check(pw["removed_operational_witness_actions"] == accr["witness_actions"],
+              f"{name}: pair removed witness")
+        check(pw["removed_requires_conduct_event"] == accr["requires_conduct_event"],
+              f"{name}: pair removed requires flag")
+        check(pw["removed_active_pathway_graph_hop_distance"]
+              == accr["active_pathway_graph_hop_distance"],
+              f"{name}: pair removed active hop")
+        check(pw["removed_potential_graph_hop_distance"]
+              == accr["potential_graph_hop_distance"] == 1,
+              f"{name}: pair removed potential hop")
+        check(pw["removed_constructive_edge_write_actions"] == 0,
+              f"{name}: pair removed constructive edge writes")
+
+        intact_deact = apply_event(s0, f"decay_node_{pv}", n, edges)
+        check(intact_deact is not None, f"{name}: deactivate intact target")
+        check(tuple(pw["intact_after_target_deactivation"]["state"]) == intact_deact,
+              f"{name}: intact deact state")
+        acdi = op_access(intact_deact, n, edges, pu, pv)
+        di = pw["intact_after_target_deactivation"]
+        check(di["enabled_conduct_event_count"]
+              == acdi["enabled_conduct_event_count_at_state"] == 1,
+              f"{name}: intact deact enabled count")
+        check(di["operational_min_conduct_events"]
+              == acdi["minimum_conduct_events"] == 1,
+              f"{name}: intact deact min conducts")
+        check(di["witness_actions"] == acdi["witness_actions"]
+              == [f"conduct_{pu}_to_{pv}"],
+              f"{name}: intact deact witness")
+        check(di["active_pathway_graph_hop_distance"]
+              == acdi["active_pathway_graph_hop_distance"] == 1,
+              f"{name}: intact deact active hop")
+        check(di["potential_graph_hop_distance"]
+              == acdi["potential_graph_hop_distance"] == 1,
+              f"{name}: intact deact potential hop")
+        removed_deact = apply_event(removed, f"decay_node_{pv}", n, edges)
+        check(removed_deact is not None, f"{name}: deactivate removed target")
+        check(tuple(pw["removed_after_target_deactivation"]["state"]) == removed_deact,
+              f"{name}: removed deact state")
+        acdr = op_access(removed_deact, n, edges, pu, pv)
+        dr = pw["removed_after_target_deactivation"]
+        check(dr["enabled_conduct_event_count"]
+              == acdr["enabled_conduct_event_count_at_state"] == 0,
+              f"{name}: removed deact enabled count")
+        check(dr["operational_min_conduct_events"]
+              == acdr["minimum_conduct_events"],
+              f"{name}: removed deact min conducts")
+        check(dr["witness_actions"] == acdr["witness_actions"],
+              f"{name}: removed deact witness")
+        check(dr["active_pathway_graph_hop_distance"]
+              == acdr["active_pathway_graph_hop_distance"],
+              f"{name}: removed deact active hop")
+        check(dr["potential_graph_hop_distance"]
+              == acdr["potential_graph_hop_distance"] == 1,
+              f"{name}: removed deact potential hop")
         s1, counts = replay(pw["removed_all_actions_repair_history"], n, edges, start=removed)
         check(s1 == tuple(s0), f"{name}: pair repair exact")
         check(len(pw["removed_all_actions_repair_history"]) == 4, f"{name}: pair repair cost4")
@@ -442,16 +937,34 @@ def verify() -> None:
             if d != len(active_sites(s, n)) + len(F) + R:
                 mism += 1
         check(cal["formula_mismatch_count"] == mism == 0, f"{cname}: formula mismatches")
+        check("CONSTRUCTIVE" in cal["alphabet_scope"],
+              f"{cname}: constructive alphabet scope label")
+        check(cal["full_event_alphabet"] == list(ALL_KINDS),
+              f"{cname}: full event alphabet declared")
 
 
 def main() -> None:
     verify()
+    summary = {
+        "ok": len(errors) == 0,
+        "checks": checks,
+        "errors": errors,
+        "results_sha256": hashlib.sha256(RESULTS.read_bytes()).hexdigest(),
+        "method": (
+            "independent local-event semantics, executable conduct-only BFS "
+            "accessibility, full-alphabet prevented and removed control replay, "
+            "exact architecture enumeration, n=4 constructive BFS"
+        ),
+    }
+    out = HERE / "b4_verification.json"
+    out.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n")
     if errors:
         print(f"FAIL {len(errors)} errors out of {checks} checks")
         for e in errors[:30]:
             print("  -", e)
         sys.exit(1)
     print(f"PASS {checks} independent checks, 0 errors")
+    print(f"wrote {out}")
 
 
 if __name__ == "__main__":

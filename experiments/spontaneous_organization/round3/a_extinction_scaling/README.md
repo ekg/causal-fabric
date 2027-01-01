@@ -17,8 +17,8 @@ Governing documents read first: `AGENTS.md`, `DIRECTION.md`,
 |---|---|
 | `models.py` | exact `Fraction`/sympy-QQ models: monomial count chain, basal chain, complete-graph contact chain, star lumped chain, graph orbit-quotient chains, full micro solver |
 | `study.py` | deterministic generation of `data/results.json` (all exact tables + labelled numeric diagnostics) |
-| `verify.py` | independent exact verification (18 checks, no floating point in pass/fail) |
-| `test_a6.py` | 9 pytest contract tests |
+| `verify.py` | independent exact verification (20 checks, no floating point in pass/fail) |
+| `test_a6.py` | 11 pytest contract tests |
 | `data/results.json` | generated exact results (Fractions stored as numerator/denominator) |
 | `LITERATURE.md` | primary-source ledger with exact equations/theorems/pages and evidence labels |
 | `README.md` | this file |
@@ -42,6 +42,10 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_a6.py
    Analytic class theorem: with `gamma=alpha-beta`, lifetimes are bounded for
    all `lambda` when `gamma<0`, superexponential when `gamma>0`, and at
    `gamma=0` bounded/log/polynomial/exponential by `lambda` and `alpha`.
+   Corrected `gamma=0`, `lambda<1` limit: `(1/(delta*lambda)) Li_alpha(lambda)`
+   (`alpha=beta=0`, `delta=1`, `lambda=1/2`: `E_1(n)=2(1-2^{-n}) -> 2`, not 1);
+   exact values and symbolic limits are in `data/results.json`
+   (`subcritical_limit_checks`).
 2. Basal-repair chain `b_k=lambda*k+m, d_k=k`: exact tables and closed forms at
    `lambda=1` (`n`, `n(n+3)/4`, `n(n^2+6n+11)/18`).
 3. Contact/renewal on finite graphs under matched average per-node capacity
@@ -52,6 +56,10 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_a6.py
    measure and are not matched-budget comparisons.
 4. Labelled 2^6-state micro checks, orbit-invariance checks, star lumping
    checks, scale-covariance checks `E_{delta,beta}=delta^{-1}E_{1,beta/delta}`.
+5. Critical-threshold initial-law boundary on `K_n` at matched `B=1`
+   (`data/results.json` `initial_law_boundary`, `n=8,16,32,64`): single-seed
+   and full-occupancy values are both exact and their ratio increases, matching
+   the distinct cited critical asymptotics `~(1/2)log n` versus `Theta(sqrt(n))`.
 
 ## Threshold summary (proved/cited in note)
 
@@ -69,6 +77,9 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_a6.py
   `lambda > lambda_c(Z)`; at `lambda = lambda_c` extinction is a.s.
   (Bezuidenhout-Grimmett); full-occupancy `Z^d` survives globally a.s. for
   every `lambda >= 0` while fixed-site infection probability tends to 0.
+  Critical finite-box scaling (`tau/n -> infinity`, `tau/n^4 -> 0`) is a
+  full-occupancy statement (Mountford et al. define `tau = tau^{\underline{1}}`)
+  and is not transferred to a single seed.
   No infinite-star contact process is declared (the star is not locally
   finite); Galton-Watson trees with subexponential offspring have
   `lambda_2 = 0`.

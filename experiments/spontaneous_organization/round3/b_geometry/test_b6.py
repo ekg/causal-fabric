@@ -174,22 +174,55 @@ def test_stochastic_chain_exact():
     p = Fraction(1, 10)
     M = 15
     trans = C.chain_transitions(M, p)
-    for k in range(1, M):
+    for k in range(1, M + 1):
         pr = sum(pr for k2, pr in trans[k])
         assert pr == 1
     t = C.expected_absorption_times(M, p)
     assert t[0] == 0
     assert all(x > 0 for x in t[1:])
-    # exact drift identity
+    # exact drift identity: interior vs full-occupancy boundary
     dr = C.expected_drift(M, p)
     for k in range(1, M):
         assert dr[k] == 1 - p * k - p ** k
+        assert dr[k] == C.interior_drift_formula(k, p)
     assert dr[M] == 1 - p * M - p ** M - (1 - p) ** M
-    # k_cap(p) exact: largest k with p*k + p**k < 1
-    kcap = 0
-    while p * (kcap + 1) + p ** (kcap + 1) < 1:
-        kcap += 1
+    assert dr[M] == C.top_drift_formula(M, p)
+    # full occupancy is always strictly negative: D(M) <= -p**M < 0
+    assert dr[M] < 0 and dr[M] <= -(p ** M)
+    # exact difference formula: interior k <= M-2 vs boundary k = M-1
+    for k in range(1, M - 1):
+        assert dr[k] - dr[k + 1] == p - p ** k * (1 - p)
+        assert dr[k] - dr[k + 1] == C.drift_difference_formula(k, M, p)
+    assert dr[M - 1] - dr[M] == p - p ** (M - 1) * (1 - p) + (1 - p) ** M
+    assert dr[M - 1] - dr[M] == C.drift_difference_formula(M - 1, M, p)
+    # both difference forms are strictly positive for 0<p<1
+    assert all(dr[k] - dr[k + 1] > 0 for k in range(1, M))
+    # full occupancy is never a positive-drift state for any tested (M,p)
+    for M2 in (1, 2, 5, 9, 15):
+        for p2 in (Fraction(1, 4), Fraction(1, 6), Fraction(1, 10), Fraction(1, 20)):
+            d2 = C.expected_drift(M2, p2)
+            assert d2[M2] < 0 and d2[M2] <= -(p2 ** M2)
+            assert d2[M2] == C.top_drift_formula(M2, p2)
+    # k_cap(p) exact: largest k >= 1 with p*k + p**k < 1 (0 if none)
+    kcap = C.capacity_k(p)
     assert kcap == 9
+    assert C.capacity_k(Fraction(1, 4)) == 3
+    assert C.capacity_k(Fraction(1, 6)) == 5
+    assert C.capacity_k(Fraction(1, 20)) == 19
+    assert C.capacity_k(Fraction(1, 2)) == 0
+    # all non-full states positive iff M <= k_cap + 1, i.e.
+    # (M-1)*p + p**(M-1) < 1; full state is negative in both boundary cases
+    M_star = kcap + 1
+    d_star = C.expected_drift(M_star, p)
+    assert all(d_star[k] > 0 for k in range(1, M_star))
+    assert d_star[M_star] < 0
+    d_over = C.expected_drift(M_star + 1, p)
+    assert d_over[M_star] <= 0
+    assert d_over[M_star + 1] < 0
+    # threshold factor: 1/M passes, 1/(M-1) fails by one capacity step
+    for M2 in (15, 16, 20, 36):
+        assert C.capacity_k(Fraction(1, M2)) == M2 - 1
+        assert C.capacity_k(Fraction(1, M2 - 1)) == M2 - 2
     # lifetimes strictly increasing in M but saturating above capacity
     e15 = C.expected_absorption_times(15, p)[15]
     e19 = C.expected_absorption_times(19, p)[19]

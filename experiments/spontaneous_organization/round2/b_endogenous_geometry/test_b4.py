@@ -115,6 +115,8 @@ def test_n4_constructive_bfs_formula_exact():
         assert cal["formula_clean_state_checks"] > 0
         assert cal["min_full_potential_closed_events"] == cal["n"] + cal["edge_count"]
         assert cal["min_full_potential_renewed_events"] == cal["n"] + 2 * cal["edge_count"]
+        assert "CONSTRUCTIVE" in cal["alphabet_scope"]
+        assert cal["full_event_alphabet"] == list(core.KINDS)
 
 
 def test_build_witnesses_and_exact_accounting(topologies):
@@ -138,6 +140,8 @@ def test_build_witnesses_and_exact_accounting(topologies):
             assert counts["renew"] == len(topo.edges)
             assert all(c >= 0 for c in counts.values())
             assert counts["decay_edge"] == counts["decay_node"] == 0
+            # full-support state has zero enabled conduct events
+            assert core.enabled_conduct_actions(rep["final"], topo) == []
 
 
 def test_spanning_tree_build_cost_16_all_topologies(topologies):
@@ -175,6 +179,12 @@ def test_matched_budget_architecture_comparison(caches):
     assert all(r["bridge_free_architecture_count"] == 0 for r in b16.values())
     assert b16["ring6"]["architecture_count"] == 6  # spanning paths only
     assert b16["star6"]["architecture_count"] == 1   # unique star tree
+    assert all(
+        r["diameter_metric_layer"]
+        == "realized_active_pathway_graph_hop_metric_not_executable_cost"
+        for r in b16.values()
+    )
+    assert all(r["full_support_enabled_conduct_event_count"] == 0 for r in b16.values())
 
     b20 = {name: caches[name].report(20, "renewed") for name in caches}
     assert b20["ring6"]["max_edges"] == 6
@@ -200,31 +210,151 @@ def test_propagation_is_altered_by_active_pathways(topologies):
         pt = core.propagation_toggle_witness(topo)
         assert pt["conduct_enabled_with_pathway"] is True
         assert pt["conduct_enabled_without_pathway"] is False
-        assert pt["propagation_distance_with_pathway"] == 1
-        assert pt["propagation_distance_without_pathway"] is None
+        on = pt["accessibility_with_pathway"]
+        off = pt["accessibility_without_pathway"]
+        assert on["enabled_conduct_event_count_at_state"] == 1
+        assert on["minimum_conduct_events"] == 1
+        assert on["witness_actions"] == [pt["conduct_action"]]
+        assert on["requires_conduct_event"] is True
+        assert on["active_pathway_graph_hop_distance"] == 1
+        assert on["potential_graph_hop_distance"] == 1
+        assert off["enabled_conduct_event_count_at_state"] == 0
+        assert off["minimum_conduct_events"] is None
+        assert off["active_pathway_graph_hop_distance"] is None
+        assert off["potential_graph_hop_distance"] == 1
         assert pt["conduct_enabled_after_decay"] is False
-        assert pt["propagation_distance_after_decay"] is None
+        decay = pt["accessibility_after_decay"]
+        assert decay["enabled_conduct_event_count_at_state"] == 0
+        assert decay["minimum_conduct_events"] is None
+        assert decay["active_pathway_graph_hop_distance"] is None
+        # Both-active pair states have ZERO enabled conduct events; the graph
+        # hop of 1 is abstract, not an executable propagation cost.
         assert pt["pair_lifetime1_can_renew"] is True
         assert pt["renewed_pair_after_one_decay_closed"] is True
         assert pt["unrenewed_pair_after_one_decay_closed"] is False
+        for acc in (
+            pt["pair_lifetime1_accessibility"],
+            pt["pair_renewed_lifetime2_accessibility"],
+            pt["renewed_pair_after_one_decay_accessibility"],
+        ):
+            assert acc["enabled_conduct_event_count_at_state"] == 0
+            assert acc["minimum_conduct_events"] == 0
+            assert acc["requires_conduct_event"] is False
+            assert acc["witness_actions"] == []
+            assert acc["active_pathway_graph_hop_distance"] == 1
+            assert acc["potential_graph_hop_distance"] == 1
+        # After the pathway is gone, both endpoints active but no active
+        # pathway: zero enabled conducts and no operational access.
+        lost = pt["unrenewed_pair_after_one_decay_accessibility"]
+        assert lost["enabled_conduct_event_count_at_state"] == 0
+        assert lost["minimum_conduct_events"] is None
+        assert lost["active_pathway_graph_hop_distance"] is None
+        assert lost["potential_graph_hop_distance"] == 1
+        # Explicit executable continuation: deactivate target then conduct.
+        intact_deact = pt["pair_lifetime1_after_target_deactivated_accessibility"]
+        assert intact_deact["enabled_conduct_event_count_at_state"] == 1
+        assert intact_deact["minimum_conduct_events"] == 1
+        assert intact_deact["witness_actions"] == [pt["conduct_action"]]
+        renewed_deact = pt["pair_renewed_after_target_deactivated_accessibility"]
+        assert renewed_deact["enabled_conduct_event_count_at_state"] == 1
+        assert renewed_deact["minimum_conduct_events"] == 1
+        assert renewed_deact["witness_actions"] == [pt["conduct_action"]]
+        unrenewed_deact = pt["unrenewed_after_target_deactivated_accessibility"]
+        assert unrenewed_deact["enabled_conduct_event_count_at_state"] == 0
+        assert unrenewed_deact["minimum_conduct_events"] is None
         assert pt["all_edges_toggle_verified"] is True
 
 
-def test_prevented_controls(topologies):
+def test_operational_accessibility_uses_active_closure(topologies):
+    # u active, middle inactive, target active, with two active pathways:
+    # one executable conduct into the middle brings the already-active target
+    # into the causal closure at cost 1 (not abstract graph distance 2).
+    for name, topo in topologies.items():
+        # find a length-2 potential path u-w-v with distinct endpoints
+        u = w = v = None
+        adj = {i: [] for i in range(topo.n)}
+        for k, (a, b) in enumerate(topo.edges):
+            adj[a].append((b, k))
+            adj[b].append((a, k))
+        for a in range(topo.n):
+            for b, k1 in adj[a]:
+                for c, k2 in adj[b]:
+                    if c != a:
+                        u, w, v, e1, e2 = a, b, c, k1, k2
+                        break
+                if u is not None:
+                    break
+            if u is not None:
+                break
+        assert u is not None
+        state = core.state_with_architecture(topo, [u, v], {e1: 1, e2: 1})
+        acc = core.operational_accessibility(state, topo, u, v)
+        # Two conducts are enabled in the state (u->w and v->w); the source-u
+        # execution uses the u->w branch, activating w once and bringing the
+        # already-active target v into u's causal closure at cost 1.
+        assert acc["enabled_conduct_event_count_at_state"] == 2
+        assert acc["minimum_conduct_events"] == 1
+        assert acc["witness_actions"] == [
+            core.action_name(("conduct", e1, w), topo)
+        ]
+        assert acc["active_pathway_graph_hop_distance"] == 2
+        assert acc["potential_graph_hop_distance"] in (1, 2)
+
+
+def test_prevented_controls_full_alphabet(topologies):
     for name, topo in topologies.items():
         pc = core.prevented_controls(topo, budget=20)
-        assert pc["no_seed_enabled_action_count_from_all_zero"] == 0
-        assert pc["no_seed_closed_states"] == 0
-        assert pc["no_pathway_closed_states"] == 0
-        assert pc["no_pathway_renewed_states"] == 0
-        assert pc["no_pathway_max_active_sites"] == 1
-        assert pc["no_pathway_reachable_states_within_budget"] == topo.n + 1
-        assert pc["no_pathway_reachable_state_count_matches_n_plus_one"] is True
+        assert pc["event_alphabet"] == list(core.KINDS)
+        fz = pc["full_alphabet_at_zero"]
+        assert fz["enabled_action_count"] == topo.n
+        assert fz["enabled_counts_by_kind"] == {"seed": topo.n}
+        assert fz["enabled_seed_count"] == topo.n
+        assert fz["enabled_non_seed_count"] == 0
+        assert fz["enabled_kinds_with_positive_count"] == ["seed"]
+        sa = pc["single_active_full_alphabet"]
+        deg = []
+        for i in range(topo.n):
+            deg.append(sum(1 for a, b in topo.edges if a == i or b == i))
+        assert sa["form_enabled_count_by_site"] == deg
+        assert sa["decay_node_enabled_count_by_site"] == [1] * topo.n
+        assert sa["conduct_enabled_count_by_site"] == [0] * topo.n
+        assert sa["formation_is_enabled_under_full_alphabet"] is True
+        assert sa["enabled_kinds_with_positive_count"] == ["decay_node", "form"]
+        ns = pc["no_seed_history_class"]
+        assert ns["withheld_kinds"] == ["seed"]
+        assert ns["reachable_states_within_budget"] == 1
+        assert ns["closed_states"] == 0 and ns["renewed_states"] == 0
+        assert ns["max_active_sites"] == 0
+        assert ns["withheld_kinds_were_enabled_under_full_alphabet"] is True
+        assert ns["full_alphabet_withheld_kinds_enabled_action_count_observed"] == topo.n
+        nf = pc["no_formation_history_class"]
+        assert nf["withheld_kinds"] == ["form", "renew"]
+        assert nf["reachable_states_within_budget"] == topo.n + 1
+        assert nf["closed_states"] == 0 and nf["renewed_states"] == 0
+        assert nf["max_active_sites"] == 1
+        assert nf["withheld_kinds_were_enabled_under_full_alphabet"] is True
+        assert nf["full_alphabet_states_with_withheld_kinds_enabled"] == topo.n
+        assert (
+            nf["full_alphabet_withheld_kinds_enabled_action_count_observed"]
+            == 2 * len(topo.edges)
+        )
+        ipw = pc["intact_full_alphabet_pair_witness"]
+        assert ipw["events"] == 4
+        assert ipw["final_closed_collective"] is True
+        assert ipw["final_renewed_collective"] is True
+        assert ipw["final_enabled_conduct_event_count"] == 0
 
 
 def test_removed_pathway_and_repair_accounting(topologies):
     for name, topo in topologies.items():
         rc = core.removal_and_renewal_controls(topo, budget=20)
+        assert rc["event_alphabet"] == list(core.KINDS)
+        assert rc["removal_all_actions_alphabet"] == list(core.KINDS)
+        assert rc["full_support_enabled_conduct_event_count"] == 0
+        assert (
+            rc["full_support_architectures_checked_for_zero_conduct"]
+            == rc["renewed_architectures_considered"]
+        )
         assert rc["edge_cases"] == rc["decrement_repairable_by_one_renew_cases"]
         assert rc["removal_constructive_exact_restore_cases"] == 0
         assert rc["removal_all_actions_exact_cost4_witness_cases"] == rc["edge_cases"]
@@ -235,10 +365,32 @@ def test_removed_pathway_and_repair_accounting(topologies):
         pw = rc["pair_witness"]
         assert pw["build_events"] == 4
         assert pw["intact_closed"] and pw["intact_renewed"]
-        assert pw["intact_propagation_distance"] == 1
+        # Corrected intact-pair metric: both endpoints active => zero enabled
+        # conduct events; min conduct count 0 (already in causal closure),
+        # while abstract active-graph hop is 1.
+        assert pw["intact_enabled_conduct_event_count"] == 0
+        assert pw["intact_operational_min_conduct_events"] == 0
+        assert pw["intact_operational_witness_actions"] == []
+        assert pw["intact_requires_conduct_event"] is False
+        assert pw["intact_active_pathway_graph_hop_distance"] == 1
+        assert pw["intact_potential_graph_hop_distance"] == 1
         assert pw["removed_closed"] is False
-        assert pw["removed_propagation_distance"] is None
+        assert pw["removed_enabled_conduct_event_count"] == 0
+        assert pw["removed_operational_min_conduct_events"] is None
+        assert pw["removed_active_pathway_graph_hop_distance"] is None
+        assert pw["removed_potential_graph_hop_distance"] == 1
         assert pw["removed_constructive_edge_write_actions"] == 0
+        # Executable propagation continuation (same full alphabet):
+        deact_intact = pw["intact_after_target_deactivation"]
+        assert deact_intact["enabled_conduct_event_count"] == 1
+        assert deact_intact["operational_min_conduct_events"] == 1
+        assert deact_intact["witness_actions"] == [
+            core.action_name(("conduct", 0, 1), topo)
+        ]
+        deact_removed = pw["removed_after_target_deactivation"]
+        assert deact_removed["enabled_conduct_event_count"] == 0
+        assert deact_removed["operational_min_conduct_events"] is None
+        assert deact_removed["witness_actions"] == []
         assert pw["removed_all_actions_repair_events"] == 4
         assert pw["removed_all_actions_restores_exact"] is True
 
@@ -271,3 +423,12 @@ def test_verify_json_consistency_if_present():
     assert data["calibration_n4_constructive_bfs"]["complete4"][
         "formula_mismatch_count"
     ] == 0
+    assert data["model"]["event_alphabet"] == list(core.KINDS)
+    verification = HERE / "b4_verification.json"
+    if verification.exists():
+        import hashlib
+
+        vdata = json.loads(verification.read_text())
+        assert vdata["ok"] is True
+        assert vdata["errors"] == []
+        assert vdata["results_sha256"] == hashlib.sha256(results.read_bytes()).hexdigest()

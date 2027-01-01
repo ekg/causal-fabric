@@ -1,11 +1,20 @@
 {
   "calibration_n4_constructive_bfs": {
     "complete4": {
+      "alphabet_scope": "CONSTRUCTIVE subset only (seed, form, renew, conduct); NOT the full KINDS control alphabet",
       "edge_count": 6,
-      "formula": "distance = |A| + |F| + #{e in F: lifetime(e)=2}",
+      "formula": "constructive_distance = |A| + |F| + #{e in F: lifetime(e)=2}",
       "formula_clean_state_checks": 716,
       "formula_mismatch_count": 0,
       "formula_mismatches": [],
+      "full_event_alphabet": [
+        "seed",
+        "form",
+        "renew",
+        "decay_edge",
+        "decay_node",
+        "conduct"
+      ],
       "min_closed_collective_events": 3,
       "min_full_potential_closed_events": 10,
       "min_full_potential_renewed_events": 16,
@@ -18,11 +27,20 @@
       "topology": "complete4"
     },
     "ring4": {
+      "alphabet_scope": "CONSTRUCTIVE subset only (seed, form, renew, conduct); NOT the full KINDS control alphabet",
       "edge_count": 4,
-      "formula": "distance = |A| + |F| + #{e in F: lifetime(e)=2}",
+      "formula": "constructive_distance = |A| + |F| + #{e in F: lifetime(e)=2}",
       "formula_clean_state_checks": 72,
       "formula_mismatch_count": 0,
       "formula_mismatches": [],
+      "full_event_alphabet": [
+        "seed",
+        "form",
+        "renew",
+        "decay_edge",
+        "decay_node",
+        "conduct"
+      ],
       "min_closed_collective_events": 3,
       "min_full_potential_closed_events": 8,
       "min_full_potential_renewed_events": 12,
@@ -35,11 +53,20 @@
       "topology": "ring4"
     },
     "star4": {
+      "alphabet_scope": "CONSTRUCTIVE subset only (seed, form, renew, conduct); NOT the full KINDS control alphabet",
       "edge_count": 3,
-      "formula": "distance = |A| + |F| + #{e in F: lifetime(e)=2}",
+      "formula": "constructive_distance = |A| + |F| + #{e in F: lifetime(e)=2}",
       "formula_clean_state_checks": 26,
       "formula_mismatch_count": 0,
       "formula_mismatches": [],
+      "full_event_alphabet": [
+        "seed",
+        "form",
+        "renew",
+        "decay_edge",
+        "decay_node",
+        "conduct"
+      ],
       "min_closed_collective_events": 3,
       "min_full_potential_closed_events": 7,
       "min_full_potential_renewed_events": 10,
@@ -198,6 +225,14 @@
   },
   "model": {
     "cost_model": "all local events cost exactly 1; no clock, no metric",
+    "event_alphabet": [
+      "seed",
+      "form",
+      "renew",
+      "decay_edge",
+      "decay_node",
+      "conduct"
+    ],
     "event_cost": 1,
     "event_kinds": {
       "conduct": "active pathway e={u,v}, source active, target inactive -> write target active",
@@ -207,18 +242,23 @@
       "renew": "0<l_e<2 and both endpoints active -> write l_e=2",
       "seed": "all sites inactive -> write one site active (first distinction only)"
     },
+    "metric_layers": {
+      "potential_graph": "declared topology edges; hop metrics are structural opportunity, not realized execution",
+      "realized_active_pathway_graph": "subgraph of potential edges with lifetime>0; architecture diameter and pair distance sum are abstract register-graph hop metrics, NOT executable conduct costs",
+      "realized_execution": "operational_accessibility: exact BFS over executable conduct-only histories requiring active source, inactive target, lifetime>0; reports enabled conduct count at state, 0 when target already in src active causal closure, None when no executable conduct history reaches it"
+    },
     "no_physical_claim": "declared finite topology specializations only; no physical, quantum, gravitational, curvature, dimension, agency, or evolutionary-selection claim",
+    "operational_accessibility_metric": "minimum executable conduct events to bring dst into src causal closure; full-support states have zero enabled conduct events; active-graph hop distance is reported separately and never equated with executable conduct cost",
     "predicates": {
       "closed_collective": ">=2 active sites, every active pathway has both endpoints active, active sites connected by active pathways",
       "renewed_collective": "closed_collective and every active pathway has lifetime 2"
     },
-    "propagation_distance": "minimum number of conduct events along realized active pathways from an active source to a target; graph distance in the active pathway graph, not a global-clock duration",
     "rootless_declaration": "no event kind, guard, or predicate names a root/site order/target shape; all-zero initial state fixed by all graph automorphisms; seed_i is one homogeneous external-first-distinction family; maintenance uses endogenous form/renew/conduct only",
     "state": "site activity bits a_i in {0,1} plus edge pathway lifetime registers l_e in {0,1,2}; tuple length n+|E|"
   },
   "study": "Round 2 B4 rootless local-event geometry-maintenance prototype",
   "summary": {
-    "control_boundary": "Prevented first distinction (no seed) leaves all-zero absorbing with zero enabled actions; prevented pathway formation leaves at most one active site and no collective. Removing a pathway to lifetime 0 is not constructively restorable (both endpoints active so form is disabled); with decay allowed as repair exact restoration costs 4 events for every edge, with a matching 4-write lower bound. One decrement 2->1 is repairable by one renew for every edge.",
+    "control_boundary": "All controls evaluate the same full declared six-kind alphabet. At all-zero only the 6 seed actions are enabled; zero-seed histories stay at all-zero (1 state, 0 collectives). From any single-active state the full alphabet enables form on all incident potential edges (degree 2 ring, 2-3 grid, 1/5 star, 5 complete) plus one decay_node; the no-form/no-renew counterfactual history class (kinds withheld, alphabet still full) reaches n+1=7 states with at most one active site and 0 collectives. Removed pathway to lifetime 0 is not constructively restorable (CONSTRUCTIVE-subset diagnostic: 0 cases; both endpoints active, form disabled, renew disabled at 0); with decay allowed as repair under the full alphabet exact restoration costs 4 events for every edge, matching the 4-write lower bound. One decrement 2->1 is repairable by one renew for every edge. Intact renewed pair reports 0 enabled conduct events and operational min conduct count 0 (target already active in causal closure; not distance 1); after one decay_node of the target, intact enables 1 conduct witness while removed enables 0.",
     "full_potential_included_at_B20_renewed": {
       "complete6": false,
       "grid2x3": true,
@@ -231,7 +271,7 @@
       "ring6": 18,
       "star6": 16
     },
-    "key_boundary": "Topology does not alter minimal formation/renewal event counts or one-site-write throughput; it constrains which endogenous pathway architectures are affordable. At matched B=16 renewed, star/complete realize diameter-2 trees while ring is forced to a diameter-5 path and grid has min diameter 3. At matched B=20 renewed, ring/grid buy bridge-free cycles (all diam 3), star remains a diameter-2 tree with every edge a bridge, and complete can realize both diameter<=2 and bridge-free (180 architectures).",
+    "key_boundary": "Topology does not alter minimal formation/renewal event counts or one-site-write throughput; it constrains which endogenous pathway architectures are affordable. Architecture diameters below are realized active-pathway register-graph hop metrics, not executable propagation costs; every full-support renewed state has zero enabled conduct events. At matched B=16 renewed, star/complete realize hop-diameter-2 trees while ring is forced to a hop-diameter-5 path and grid has min hop diameter 3. At matched B=20 renewed, ring/grid buy bridge-free cycles (all hop diameter 3), star remains a hop-diameter-2 tree with every edge a bridge, and complete can realize both hop diameter<=2 and bridge-free (180 architectures).",
     "matched_B16_renewed": {
       "complete6": {
         "architectures": 1296,
@@ -369,6 +409,7 @@
       "potential_bridges": 0,
       "potential_diameter": 1,
       "potential_edge_count": 15,
+      "potential_metric_layer": "declared_potential_graph_hop_metric_not_realized_execution",
       "potential_pair_count": 15,
       "potential_pair_distance_sum": 15,
       "state_space_size_full_labeled": 918330048,
@@ -433,6 +474,7 @@
       "potential_bridges": 0,
       "potential_diameter": 3,
       "potential_edge_count": 7,
+      "potential_metric_layer": "declared_potential_graph_hop_metric_not_realized_execution",
       "potential_pair_count": 15,
       "potential_pair_distance_sum": 25,
       "state_space_size_full_labeled": 139968,
@@ -496,6 +538,7 @@
       "potential_bridges": 0,
       "potential_diameter": 3,
       "potential_edge_count": 6,
+      "potential_metric_layer": "declared_potential_graph_hop_metric_not_realized_execution",
       "potential_pair_count": 15,
       "potential_pair_distance_sum": 27,
       "state_space_size_full_labeled": 46656,
@@ -552,6 +595,7 @@
       "potential_bridges": 5,
       "potential_diameter": 2,
       "potential_edge_count": 5,
+      "potential_metric_layer": "declared_potential_graph_hop_metric_not_realized_execution",
       "potential_pair_count": 15,
       "potential_pair_distance_sum": 25,
       "state_space_size_full_labeled": 15552,
@@ -589,11 +633,13 @@
             },
             "diameter_le_2_count": 6,
             "diameter_le_3_count": 216,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 1296
             },
             "full_potential_architecture_included": false,
             "full_potential_edge_count": 15,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 5,
             "max_edges_allowed": 5,
@@ -630,6 +676,7 @@
             },
             "diameter_le_2_count": 8983,
             "diameter_le_3_count": 21523,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "10": 2997,
               "5": 1296,
@@ -640,6 +687,7 @@
             },
             "full_potential_architecture_included": false,
             "full_potential_edge_count": 15,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 10,
             "max_edges_allowed": 10,
@@ -667,11 +715,13 @@
             },
             "diameter_le_2_count": 6,
             "diameter_le_3_count": 216,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 1296
             },
             "full_potential_architecture_included": false,
             "full_potential_edge_count": 15,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 5,
             "max_edges_allowed": 5,
@@ -701,6 +751,7 @@
             },
             "diameter_le_2_count": 10803,
             "diameter_le_3_count": 23343,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "10": 2997,
               "11": 1365,
@@ -713,6 +764,7 @@
             },
             "full_potential_architecture_included": false,
             "full_potential_edge_count": 15,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 12,
             "max_edges_allowed": 12,
@@ -740,12 +792,14 @@
             },
             "diameter_le_2_count": 66,
             "diameter_le_3_count": 2256,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 1296,
               "6": 3660
             },
             "full_potential_architecture_included": false,
             "full_potential_edge_count": 15,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 6,
             "max_edges_allowed": 6,
@@ -775,6 +829,7 @@
             },
             "diameter_le_2_count": 10923,
             "diameter_le_3_count": 23463,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "10": 2997,
               "11": 1365,
@@ -789,6 +844,7 @@
             },
             "full_potential_architecture_included": false,
             "full_potential_edge_count": 15,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 14,
             "max_edges_allowed": 14,
@@ -816,6 +872,7 @@
             },
             "diameter_le_2_count": 516,
             "diameter_le_3_count": 7416,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 1296,
               "6": 3660,
@@ -823,6 +880,7 @@
             },
             "full_potential_architecture_included": false,
             "full_potential_edge_count": 15,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 7,
             "max_edges_allowed": 7,
@@ -853,6 +911,7 @@
             },
             "diameter_le_2_count": 10924,
             "diameter_le_3_count": 23464,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "10": 2997,
               "11": 1365,
@@ -868,6 +927,7 @@
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 15,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 15,
             "max_edges_allowed": 15,
@@ -895,6 +955,7 @@
             },
             "diameter_le_2_count": 516,
             "diameter_le_3_count": 7416,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 1296,
               "6": 3660,
@@ -902,6 +963,7 @@
             },
             "full_potential_architecture_included": false,
             "full_potential_edge_count": 15,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 7,
             "max_edges_allowed": 7,
@@ -948,6 +1010,7 @@
             },
             "diameter_le_2_count": 10924,
             "diameter_le_3_count": 23464,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "10": 2997,
               "11": 1365,
@@ -963,6 +1026,7 @@
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 15,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 15,
             "max_edges_allowed": 30,
@@ -991,6 +1055,7 @@
             },
             "diameter_le_2_count": 10924,
             "diameter_le_3_count": 23464,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "10": 2997,
               "11": 1365,
@@ -1006,6 +1071,7 @@
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 15,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 15,
             "max_edges_allowed": 15,
@@ -1049,6 +1115,7 @@
           "seed": 1
         },
         "final_closed_collective": true,
+        "final_enabled_conduct_event_count": 0,
         "final_renewed_collective": true,
         "final_state": [
           1,
@@ -1195,6 +1262,7 @@
         "potential_bridges": 0,
         "potential_diameter": 1,
         "potential_edge_count": 15,
+        "potential_metric_layer": "declared_potential_graph_hop_metric_not_realized_execution",
         "potential_pair_count": 15,
         "potential_pair_distance_sum": 15,
         "state_space_size_full_labeled": 918330048,
@@ -1256,6 +1324,7 @@
             "budget": 16,
             "build_cost_events": 16,
             "diameter": 2,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count": 5,
             "edge_indices": [
               0,
@@ -1287,6 +1356,7 @@
               ]
             ],
             "final_closed_collective": true,
+            "final_enabled_conduct_event_count": 0,
             "final_renewed_collective": true,
             "final_state": [
               1,
@@ -1356,6 +1426,7 @@
             "budget": 20,
             "build_cost_events": 20,
             "diameter": 2,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count": 7,
             "edge_indices": [
               0,
@@ -1397,6 +1468,7 @@
               ]
             ],
             "final_closed_collective": true,
+            "final_enabled_conduct_event_count": 0,
             "final_renewed_collective": true,
             "final_state": [
               1,
@@ -1469,6 +1541,7 @@
             "budget": 20,
             "build_cost_events": 20,
             "diameter": 2,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count": 7,
             "edge_indices": [
               0,
@@ -1510,6 +1583,7 @@
               ]
             ],
             "final_closed_collective": true,
+            "final_enabled_conduct_event_count": 0,
             "final_renewed_collective": true,
             "final_state": [
               1,
@@ -1601,6 +1675,7 @@
             "budget": 20,
             "build_cost_events": 16,
             "diameter": 2,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count": 5,
             "edge_indices": [
               0,
@@ -1632,6 +1707,7 @@
               ]
             ],
             "final_closed_collective": true,
+            "final_enabled_conduct_event_count": 0,
             "final_renewed_collective": true,
             "final_state": [
               1,
@@ -1698,6 +1774,7 @@
             "seed": 1
           },
           "final_closed_collective": true,
+          "final_enabled_conduct_event_count": 0,
           "final_renewed_collective": true,
           "full_events": 16,
           "growth_events": 11,
@@ -1757,23 +1834,363 @@
       ],
       "prevented_controls": {
         "budget": 20,
-        "no_pathway_allowed_kinds": [
+        "controlled_alphabet_note": "full KINDS evaluated by guarded enabled_actions in every control; prevented history classes withhold action kinds from execution rather than removing kinds from the declared alphabet",
+        "event_alphabet": [
           "seed",
-          "conduct",
+          "form",
+          "renew",
+          "decay_edge",
           "decay_node",
-          "decay_edge"
+          "conduct"
         ],
-        "no_pathway_closed_states": 0,
-        "no_pathway_max_active_sites": 1,
-        "no_pathway_reachable_state_count_matches_n_plus_one": true,
-        "no_pathway_reachable_states_within_budget": 7,
-        "no_pathway_renewed_states": 0,
-        "no_seed_closed_states": 0,
-        "no_seed_enabled_action_count_from_all_zero": 0,
-        "no_seed_reachable_states_within_budget": 1,
+        "full_alphabet_at_zero": {
+          "enabled_action_count": 6,
+          "enabled_counts_by_kind": {
+            "seed": 6
+          },
+          "enabled_kinds_with_positive_count": [
+            "seed"
+          ],
+          "enabled_non_seed_count": 0,
+          "enabled_seed_count": 6
+        },
+        "intact_full_alphabet_pair_witness": {
+          "action_counts": {
+            "conduct": 1,
+            "decay_edge": 0,
+            "decay_node": 0,
+            "form": 1,
+            "renew": 1,
+            "seed": 1
+          },
+          "actions": [
+            "seed_0",
+            "form_01",
+            "conduct_0_to_1",
+            "renew_01"
+          ],
+          "edge": [
+            0,
+            1
+          ],
+          "events": 4,
+          "final_closed_collective": true,
+          "final_enabled_conduct_event_count": 0,
+          "final_renewed_collective": true
+        },
+        "no_formation_history_class": {
+          "closed_states": 0,
+          "full_alphabet_states_with_withheld_kinds_enabled": 6,
+          "full_alphabet_withheld_kinds_enabled_action_count_observed": 30,
+          "max_active_sites": 1,
+          "reachable_state_count_matches_n_plus_one": true,
+          "reachable_states_within_budget": 7,
+          "renewed_states": 0,
+          "withheld_kinds": [
+            "form",
+            "renew"
+          ],
+          "withheld_kinds_were_enabled_under_full_alphabet": true
+        },
+        "no_seed_history_class": {
+          "closed_states": 0,
+          "full_alphabet_states_with_withheld_kinds_enabled": 1,
+          "full_alphabet_withheld_kinds_enabled_action_count_observed": 6,
+          "max_active_sites": 0,
+          "reachable_state_count_matches_n_plus_one": false,
+          "reachable_states_within_budget": 1,
+          "renewed_states": 0,
+          "withheld_kinds": [
+            "seed"
+          ],
+          "withheld_kinds_were_enabled_under_full_alphabet": true
+        },
+        "single_active_full_alphabet": {
+          "conduct_enabled_count_by_site": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "decay_node_enabled_count_by_site": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "enabled_kinds_with_positive_count": [
+            "decay_node",
+            "form"
+          ],
+          "form_enabled_count_by_site": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+          ],
+          "formation_is_enabled_under_full_alphabet": true,
+          "max_form_enabled_count": 5,
+          "min_form_enabled_count": 5,
+          "per_site": [
+            {
+              "enabled_action_count": 6,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 5
+              },
+              "site": 0,
+              "state": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 6,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 5
+              },
+              "site": 1,
+              "state": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 6,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 5
+              },
+              "site": 2,
+              "state": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 6,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 5
+              },
+              "site": 3,
+              "state": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 6,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 5
+              },
+              "site": 4,
+              "state": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 6,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 5
+              },
+              "site": 5,
+              "state": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
         "topology": "complete6"
       },
       "propagation_toggle": {
+        "accessibility_after_decay": {
+          "active_pathway_graph_hop_distance": null,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": null,
+          "potential_graph_hop_distance": 1,
+          "reason": "no_executable_conduct_history_reaches_destination",
+          "requires_conduct_event": null,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
+        "accessibility_with_pathway": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [
+            "conduct_0_to_1"
+          ],
+          "enabled_conduct_event_count_at_state": 1,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 1,
+          "potential_graph_hop_distance": 1,
+          "reason": "executable_conduct_sequence",
+          "requires_conduct_event": true,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": [
+            "conduct_0_to_1"
+          ]
+        },
+        "accessibility_without_pathway": {
+          "active_pathway_graph_hop_distance": null,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": null,
+          "potential_graph_hop_distance": 1,
+          "reason": "no_executable_conduct_history_reaches_destination",
+          "requires_conduct_event": null,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
         "after_decay_state": [
           1,
           0,
@@ -1802,53 +2219,79 @@
         "conduct_enabled_after_decay": false,
         "conduct_enabled_with_pathway": true,
         "conduct_enabled_without_pathway": false,
-        "constructive_state_off": [
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "constructive_state_on": [
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
         "decay_event": "decay_edge_01",
+        "pair_lifetime1_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": true,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0,
+            1
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 0,
+          "potential_graph_hop_distance": 1,
+          "reason": "dest_in_initial_causal_closure_no_conduct_required",
+          "requires_conduct_event": false,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
+        "pair_lifetime1_after_target_deactivated_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [
+            "conduct_0_to_1"
+          ],
+          "enabled_conduct_event_count_at_state": 1,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 1,
+          "potential_graph_hop_distance": 1,
+          "reason": "executable_conduct_sequence",
+          "requires_conduct_event": true,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": [
+            "conduct_0_to_1"
+          ]
+        },
+        "pair_lifetime1_after_target_deactivated_state": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "pair_lifetime1_can_renew": true,
         "pair_lifetime1_renewed_state": [
           1,
@@ -1873,9 +2316,101 @@
           0,
           0
         ],
-        "propagation_distance_after_decay": null,
-        "propagation_distance_with_pathway": 1,
-        "propagation_distance_without_pathway": null,
+        "pair_lifetime1_state": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_renewed_after_target_deactivated_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [
+            "conduct_0_to_1"
+          ],
+          "enabled_conduct_event_count_at_state": 1,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 1,
+          "potential_graph_hop_distance": 1,
+          "reason": "executable_conduct_sequence",
+          "requires_conduct_event": true,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": [
+            "conduct_0_to_1"
+          ]
+        },
+        "pair_renewed_after_target_deactivated_state": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_renewed_lifetime2_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": true,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0,
+            1
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 0,
+          "potential_graph_hop_distance": 1,
+          "reason": "dest_in_initial_causal_closure_no_conduct_required",
+          "requires_conduct_event": false,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
         "renew_action": "renew_01",
         "renewed_pair_after_one_decay": [
           1,
@@ -1900,8 +2435,118 @@
           0,
           0
         ],
+        "renewed_pair_after_one_decay_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": true,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0,
+            1
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 0,
+          "potential_graph_hop_distance": 1,
+          "reason": "dest_in_initial_causal_closure_no_conduct_required",
+          "requires_conduct_event": false,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
         "renewed_pair_after_one_decay_closed": true,
+        "state_with_pathway": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state_without_pathway": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "topology": "complete6",
+        "unrenewed_after_target_deactivated_accessibility": {
+          "active_pathway_graph_hop_distance": null,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": null,
+          "potential_graph_hop_distance": 1,
+          "reason": "no_executable_conduct_history_reaches_destination",
+          "requires_conduct_event": null,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
+        "unrenewed_after_target_deactivated_state": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "unrenewed_pair_after_one_decay": [
           1,
           1,
@@ -1925,6 +2570,24 @@
           0,
           0
         ],
+        "unrenewed_pair_after_one_decay_accessibility": {
+          "active_pathway_graph_hop_distance": null,
+          "dst": 1,
+          "dst_already_active": true,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": null,
+          "potential_graph_hop_distance": 1,
+          "reason": "no_executable_conduct_history_reaches_destination",
+          "requires_conduct_event": null,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
         "unrenewed_pair_after_one_decay_closed": false,
         "witness_edge": [
           0,
@@ -1935,8 +2598,24 @@
         "bridge_cases": 22440,
         "bridge_removal_closed_false_cases": 22440,
         "budget": 20,
+        "constructive_diagnostic_alphabet": [
+          "seed",
+          "form",
+          "renew",
+          "conduct"
+        ],
         "decrement_repairable_by_one_renew_cases": 68340,
         "edge_cases": 68340,
+        "event_alphabet": [
+          "seed",
+          "form",
+          "renew",
+          "decay_edge",
+          "decay_node",
+          "conduct"
+        ],
+        "full_support_architectures_checked_for_zero_conduct": 10656,
+        "full_support_enabled_conduct_event_count": 0,
         "nonbridge_cases": 45900,
         "nonbridge_removal_closed_true_cases": 45900,
         "pair_witness": {
@@ -1951,9 +2630,81 @@
             0,
             1
           ],
+          "intact_active_pathway_graph_hop_distance": 1,
+          "intact_after_target_deactivation": {
+            "active_pathway_graph_hop_distance": 1,
+            "deactivation_action": "decay_node_1",
+            "enabled_conduct_event_count": 1,
+            "operational_min_conduct_events": 1,
+            "potential_graph_hop_distance": 1,
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "witness_actions": [
+              "conduct_0_to_1"
+            ]
+          },
+          "intact_already_active_target": true,
           "intact_closed": true,
-          "intact_propagation_distance": 1,
+          "intact_enabled_conduct_event_count": 0,
+          "intact_metric_note": "both endpoints active in an active-pathway component: zero enabled conduct events and zero conduct events required; this is not executable distance 1",
+          "intact_operational_min_conduct_events": 0,
+          "intact_operational_witness_actions": [],
+          "intact_potential_graph_hop_distance": 1,
           "intact_renewed": true,
+          "intact_requires_conduct_event": false,
+          "removed_active_pathway_graph_hop_distance": null,
+          "removed_after_target_deactivation": {
+            "active_pathway_graph_hop_distance": null,
+            "deactivation_action": "decay_node_1",
+            "enabled_conduct_event_count": 0,
+            "operational_min_conduct_events": null,
+            "potential_graph_hop_distance": 1,
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "witness_actions": []
+          },
           "removed_all_actions_repair_events": 4,
           "removed_all_actions_repair_history": [
             "decay_node_0",
@@ -1962,14 +2713,28 @@
             "renew_01"
           ],
           "removed_all_actions_restores_exact": true,
+          "removed_already_active_target": true,
           "removed_closed": false,
           "removed_constructive_edge_write_actions": 0,
-          "removed_propagation_distance": null
+          "removed_enabled_conduct_event_count": 0,
+          "removed_operational_min_conduct_events": null,
+          "removed_operational_witness_actions": [],
+          "removed_potential_graph_hop_distance": 1,
+          "removed_requires_conduct_event": null
         },
+        "removal_all_actions_alphabet": [
+          "seed",
+          "form",
+          "renew",
+          "decay_edge",
+          "decay_node",
+          "conduct"
+        ],
         "removal_all_actions_cost": 4,
         "removal_all_actions_cost_lower_bound": "2 edge-register writes (form 0->1, renew 1->2) + 1 site write to deactivate an endpoint (form requires exactly one active endpoint) + 1 site write to reactivate it = 4 one-site-write events",
         "removal_all_actions_exact_cost4_witness_cases": 68340,
         "removal_constructive_exact_restore_cases": 0,
+        "removal_constructive_exact_restore_note": "diagnostic restricted to CONSTRUCTIVE subset only; not a matched full-alphabet comparison",
         "renewed_architectures_considered": 10656,
         "topology": "complete6"
       },
@@ -1995,11 +2760,13 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 15
             },
             "full_potential_architecture_included": false,
             "full_potential_edge_count": 7,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 5,
             "max_edges_allowed": 5,
@@ -2035,6 +2802,7 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 5,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 15,
               "6": 7,
@@ -2042,6 +2810,7 @@
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 7,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 7,
             "max_edges_allowed": 10,
@@ -2068,11 +2837,13 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 15
             },
             "full_potential_architecture_included": false,
             "full_potential_edge_count": 7,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 5,
             "max_edges_allowed": 5,
@@ -2101,6 +2872,7 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 5,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 15,
               "6": 7,
@@ -2108,6 +2880,7 @@
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 7,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 7,
             "max_edges_allowed": 12,
@@ -2134,12 +2907,14 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 4,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 15,
               "6": 7
             },
             "full_potential_architecture_included": false,
             "full_potential_edge_count": 7,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 6,
             "max_edges_allowed": 6,
@@ -2168,6 +2943,7 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 5,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 15,
               "6": 7,
@@ -2175,6 +2951,7 @@
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 7,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 7,
             "max_edges_allowed": 14,
@@ -2201,6 +2978,7 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 5,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 15,
               "6": 7,
@@ -2208,6 +2986,7 @@
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 7,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 7,
             "max_edges_allowed": 7,
@@ -2236,6 +3015,7 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 5,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 15,
               "6": 7,
@@ -2243,6 +3023,7 @@
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 7,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 7,
             "max_edges_allowed": 15,
@@ -2269,6 +3050,7 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 5,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 15,
               "6": 7,
@@ -2276,6 +3058,7 @@
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 7,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 7,
             "max_edges_allowed": 7,
@@ -2320,6 +3103,7 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 5,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 15,
               "6": 7,
@@ -2327,6 +3111,7 @@
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 7,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 7,
             "max_edges_allowed": 30,
@@ -2353,6 +3138,7 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 5,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 15,
               "6": 7,
@@ -2360,6 +3146,7 @@
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 7,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 7,
             "max_edges_allowed": 15,
@@ -2403,6 +3190,7 @@
           "seed": 1
         },
         "final_closed_collective": true,
+        "final_enabled_conduct_event_count": 0,
         "final_renewed_collective": true,
         "final_state": [
           1,
@@ -2493,6 +3281,7 @@
         "potential_bridges": 0,
         "potential_diameter": 3,
         "potential_edge_count": 7,
+        "potential_metric_layer": "declared_potential_graph_hop_metric_not_realized_execution",
         "potential_pair_count": 15,
         "potential_pair_distance_sum": 25,
         "state_space_size_full_labeled": 139968,
@@ -2557,6 +3346,7 @@
             "budget": 16,
             "build_cost_events": 16,
             "diameter": 3,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count": 5,
             "edge_indices": [
               0,
@@ -2588,6 +3378,7 @@
               ]
             ],
             "final_closed_collective": true,
+            "final_enabled_conduct_event_count": 0,
             "final_renewed_collective": true,
             "final_state": [
               1,
@@ -2649,6 +3440,7 @@
             "budget": 20,
             "build_cost_events": 18,
             "diameter": 3,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count": 6,
             "edge_indices": [
               0,
@@ -2685,6 +3477,7 @@
               ]
             ],
             "final_closed_collective": true,
+            "final_enabled_conduct_event_count": 0,
             "final_renewed_collective": true,
             "final_state": [
               1,
@@ -2770,6 +3563,7 @@
             "budget": 20,
             "build_cost_events": 16,
             "diameter": 3,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count": 5,
             "edge_indices": [
               0,
@@ -2801,6 +3595,7 @@
               ]
             ],
             "final_closed_collective": true,
+            "final_enabled_conduct_event_count": 0,
             "final_renewed_collective": true,
             "final_state": [
               1,
@@ -2859,6 +3654,7 @@
             "seed": 1
           },
           "final_closed_collective": true,
+          "final_enabled_conduct_event_count": 0,
           "final_renewed_collective": true,
           "full_events": 16,
           "growth_events": 11,
@@ -2923,6 +3719,7 @@
             "seed": 1
           },
           "final_closed_collective": true,
+          "final_enabled_conduct_event_count": 0,
           "final_renewed_collective": true,
           "full_events": 16,
           "growth_events": 11,
@@ -2978,23 +3775,315 @@
       ],
       "prevented_controls": {
         "budget": 20,
-        "no_pathway_allowed_kinds": [
+        "controlled_alphabet_note": "full KINDS evaluated by guarded enabled_actions in every control; prevented history classes withhold action kinds from execution rather than removing kinds from the declared alphabet",
+        "event_alphabet": [
           "seed",
-          "conduct",
+          "form",
+          "renew",
+          "decay_edge",
           "decay_node",
-          "decay_edge"
+          "conduct"
         ],
-        "no_pathway_closed_states": 0,
-        "no_pathway_max_active_sites": 1,
-        "no_pathway_reachable_state_count_matches_n_plus_one": true,
-        "no_pathway_reachable_states_within_budget": 7,
-        "no_pathway_renewed_states": 0,
-        "no_seed_closed_states": 0,
-        "no_seed_enabled_action_count_from_all_zero": 0,
-        "no_seed_reachable_states_within_budget": 1,
+        "full_alphabet_at_zero": {
+          "enabled_action_count": 6,
+          "enabled_counts_by_kind": {
+            "seed": 6
+          },
+          "enabled_kinds_with_positive_count": [
+            "seed"
+          ],
+          "enabled_non_seed_count": 0,
+          "enabled_seed_count": 6
+        },
+        "intact_full_alphabet_pair_witness": {
+          "action_counts": {
+            "conduct": 1,
+            "decay_edge": 0,
+            "decay_node": 0,
+            "form": 1,
+            "renew": 1,
+            "seed": 1
+          },
+          "actions": [
+            "seed_0",
+            "form_01",
+            "conduct_0_to_1",
+            "renew_01"
+          ],
+          "edge": [
+            0,
+            1
+          ],
+          "events": 4,
+          "final_closed_collective": true,
+          "final_enabled_conduct_event_count": 0,
+          "final_renewed_collective": true
+        },
+        "no_formation_history_class": {
+          "closed_states": 0,
+          "full_alphabet_states_with_withheld_kinds_enabled": 6,
+          "full_alphabet_withheld_kinds_enabled_action_count_observed": 14,
+          "max_active_sites": 1,
+          "reachable_state_count_matches_n_plus_one": true,
+          "reachable_states_within_budget": 7,
+          "renewed_states": 0,
+          "withheld_kinds": [
+            "form",
+            "renew"
+          ],
+          "withheld_kinds_were_enabled_under_full_alphabet": true
+        },
+        "no_seed_history_class": {
+          "closed_states": 0,
+          "full_alphabet_states_with_withheld_kinds_enabled": 1,
+          "full_alphabet_withheld_kinds_enabled_action_count_observed": 6,
+          "max_active_sites": 0,
+          "reachable_state_count_matches_n_plus_one": false,
+          "reachable_states_within_budget": 1,
+          "renewed_states": 0,
+          "withheld_kinds": [
+            "seed"
+          ],
+          "withheld_kinds_were_enabled_under_full_alphabet": true
+        },
+        "single_active_full_alphabet": {
+          "conduct_enabled_count_by_site": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "decay_node_enabled_count_by_site": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "enabled_kinds_with_positive_count": [
+            "decay_node",
+            "form"
+          ],
+          "form_enabled_count_by_site": [
+            2,
+            3,
+            2,
+            2,
+            3,
+            2
+          ],
+          "formation_is_enabled_under_full_alphabet": true,
+          "max_form_enabled_count": 3,
+          "min_form_enabled_count": 2,
+          "per_site": [
+            {
+              "enabled_action_count": 3,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 2
+              },
+              "site": 0,
+              "state": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 4,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 3
+              },
+              "site": 1,
+              "state": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 3,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 2
+              },
+              "site": 2,
+              "state": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 3,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 2
+              },
+              "site": 3,
+              "state": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 4,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 3
+              },
+              "site": 4,
+              "state": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 3,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 2
+              },
+              "site": 5,
+              "state": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
         "topology": "grid2x3"
       },
       "propagation_toggle": {
+        "accessibility_after_decay": {
+          "active_pathway_graph_hop_distance": null,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": null,
+          "potential_graph_hop_distance": 1,
+          "reason": "no_executable_conduct_history_reaches_destination",
+          "requires_conduct_event": null,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
+        "accessibility_with_pathway": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [
+            "conduct_0_to_1"
+          ],
+          "enabled_conduct_event_count_at_state": 1,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 1,
+          "potential_graph_hop_distance": 1,
+          "reason": "executable_conduct_sequence",
+          "requires_conduct_event": true,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": [
+            "conduct_0_to_1"
+          ]
+        },
+        "accessibility_without_pathway": {
+          "active_pathway_graph_hop_distance": null,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": null,
+          "potential_graph_hop_distance": 1,
+          "reason": "no_executable_conduct_history_reaches_destination",
+          "requires_conduct_event": null,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
         "after_decay_state": [
           1,
           0,
@@ -3015,37 +4104,71 @@
         "conduct_enabled_after_decay": false,
         "conduct_enabled_with_pathway": true,
         "conduct_enabled_without_pathway": false,
-        "constructive_state_off": [
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "constructive_state_on": [
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
         "decay_event": "decay_edge_01",
+        "pair_lifetime1_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": true,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0,
+            1
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 0,
+          "potential_graph_hop_distance": 1,
+          "reason": "dest_in_initial_causal_closure_no_conduct_required",
+          "requires_conduct_event": false,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
+        "pair_lifetime1_after_target_deactivated_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [
+            "conduct_0_to_1"
+          ],
+          "enabled_conduct_event_count_at_state": 1,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 1,
+          "potential_graph_hop_distance": 1,
+          "reason": "executable_conduct_sequence",
+          "requires_conduct_event": true,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": [
+            "conduct_0_to_1"
+          ]
+        },
+        "pair_lifetime1_after_target_deactivated_state": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "pair_lifetime1_can_renew": true,
         "pair_lifetime1_renewed_state": [
           1,
@@ -3062,9 +4185,85 @@
           0,
           0
         ],
-        "propagation_distance_after_decay": null,
-        "propagation_distance_with_pathway": 1,
-        "propagation_distance_without_pathway": null,
+        "pair_lifetime1_state": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_renewed_after_target_deactivated_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [
+            "conduct_0_to_1"
+          ],
+          "enabled_conduct_event_count_at_state": 1,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 1,
+          "potential_graph_hop_distance": 1,
+          "reason": "executable_conduct_sequence",
+          "requires_conduct_event": true,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": [
+            "conduct_0_to_1"
+          ]
+        },
+        "pair_renewed_after_target_deactivated_state": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_renewed_lifetime2_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": true,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0,
+            1
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 0,
+          "potential_graph_hop_distance": 1,
+          "reason": "dest_in_initial_causal_closure_no_conduct_required",
+          "requires_conduct_event": false,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
         "renew_action": "renew_01",
         "renewed_pair_after_one_decay": [
           1,
@@ -3081,8 +4280,94 @@
           0,
           0
         ],
+        "renewed_pair_after_one_decay_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": true,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0,
+            1
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 0,
+          "potential_graph_hop_distance": 1,
+          "reason": "dest_in_initial_causal_closure_no_conduct_required",
+          "requires_conduct_event": false,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
         "renewed_pair_after_one_decay_closed": true,
+        "state_with_pathway": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state_without_pathway": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "topology": "grid2x3",
+        "unrenewed_after_target_deactivated_accessibility": {
+          "active_pathway_graph_hop_distance": null,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": null,
+          "potential_graph_hop_distance": 1,
+          "reason": "no_executable_conduct_history_reaches_destination",
+          "requires_conduct_event": null,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
+        "unrenewed_after_target_deactivated_state": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "unrenewed_pair_after_one_decay": [
           1,
           1,
@@ -3098,6 +4383,24 @@
           0,
           0
         ],
+        "unrenewed_pair_after_one_decay_accessibility": {
+          "active_pathway_graph_hop_distance": null,
+          "dst": 1,
+          "dst_already_active": true,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": null,
+          "potential_graph_hop_distance": 1,
+          "reason": "no_executable_conduct_history_reaches_destination",
+          "requires_conduct_event": null,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
         "unrenewed_pair_after_one_decay_closed": false,
         "witness_edge": [
           0,
@@ -3108,8 +4411,24 @@
         "bridge_cases": 87,
         "bridge_removal_closed_false_cases": 87,
         "budget": 20,
+        "constructive_diagnostic_alphabet": [
+          "seed",
+          "form",
+          "renew",
+          "conduct"
+        ],
         "decrement_repairable_by_one_renew_cases": 124,
         "edge_cases": 124,
+        "event_alphabet": [
+          "seed",
+          "form",
+          "renew",
+          "decay_edge",
+          "decay_node",
+          "conduct"
+        ],
+        "full_support_architectures_checked_for_zero_conduct": 23,
+        "full_support_enabled_conduct_event_count": 0,
         "nonbridge_cases": 37,
         "nonbridge_removal_closed_true_cases": 37,
         "pair_witness": {
@@ -3124,9 +4443,65 @@
             0,
             1
           ],
+          "intact_active_pathway_graph_hop_distance": 1,
+          "intact_after_target_deactivation": {
+            "active_pathway_graph_hop_distance": 1,
+            "deactivation_action": "decay_node_1",
+            "enabled_conduct_event_count": 1,
+            "operational_min_conduct_events": 1,
+            "potential_graph_hop_distance": 1,
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "witness_actions": [
+              "conduct_0_to_1"
+            ]
+          },
+          "intact_already_active_target": true,
           "intact_closed": true,
-          "intact_propagation_distance": 1,
+          "intact_enabled_conduct_event_count": 0,
+          "intact_metric_note": "both endpoints active in an active-pathway component: zero enabled conduct events and zero conduct events required; this is not executable distance 1",
+          "intact_operational_min_conduct_events": 0,
+          "intact_operational_witness_actions": [],
+          "intact_potential_graph_hop_distance": 1,
           "intact_renewed": true,
+          "intact_requires_conduct_event": false,
+          "removed_active_pathway_graph_hop_distance": null,
+          "removed_after_target_deactivation": {
+            "active_pathway_graph_hop_distance": null,
+            "deactivation_action": "decay_node_1",
+            "enabled_conduct_event_count": 0,
+            "operational_min_conduct_events": null,
+            "potential_graph_hop_distance": 1,
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "witness_actions": []
+          },
           "removed_all_actions_repair_events": 4,
           "removed_all_actions_repair_history": [
             "decay_node_0",
@@ -3135,14 +4510,28 @@
             "renew_01"
           ],
           "removed_all_actions_restores_exact": true,
+          "removed_already_active_target": true,
           "removed_closed": false,
           "removed_constructive_edge_write_actions": 0,
-          "removed_propagation_distance": null
+          "removed_enabled_conduct_event_count": 0,
+          "removed_operational_min_conduct_events": null,
+          "removed_operational_witness_actions": [],
+          "removed_potential_graph_hop_distance": 1,
+          "removed_requires_conduct_event": null
         },
+        "removal_all_actions_alphabet": [
+          "seed",
+          "form",
+          "renew",
+          "decay_edge",
+          "decay_node",
+          "conduct"
+        ],
         "removal_all_actions_cost": 4,
         "removal_all_actions_cost_lower_bound": "2 edge-register writes (form 0->1, renew 1->2) + 1 site write to deactivate an endpoint (form requires exactly one active endpoint) + 1 site write to reactivate it = 4 one-site-write events",
         "removal_all_actions_exact_cost4_witness_cases": 124,
         "removal_constructive_exact_restore_cases": 0,
+        "removal_constructive_exact_restore_note": "diagnostic restricted to CONSTRUCTIVE subset only; not a matched full-alphabet comparison",
         "renewed_architectures_considered": 23,
         "topology": "grid2x3"
       },
@@ -3166,11 +4555,13 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 0,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 6
             },
             "full_potential_architecture_included": false,
             "full_potential_edge_count": 6,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 5,
             "max_edges_allowed": 5,
@@ -3205,12 +4596,14 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 6,
               "6": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 6,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 6,
             "max_edges_allowed": 10,
@@ -3235,11 +4628,13 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 0,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 6
             },
             "full_potential_architecture_included": false,
             "full_potential_edge_count": 6,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 5,
             "max_edges_allowed": 5,
@@ -3267,12 +4662,14 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 6,
               "6": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 6,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 6,
             "max_edges_allowed": 12,
@@ -3298,12 +4695,14 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 6,
               "6": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 6,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 6,
             "max_edges_allowed": 6,
@@ -3331,12 +4730,14 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 6,
               "6": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 6,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 6,
             "max_edges_allowed": 14,
@@ -3362,12 +4763,14 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 6,
               "6": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 6,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 6,
             "max_edges_allowed": 7,
@@ -3395,12 +4798,14 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 6,
               "6": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 6,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 6,
             "max_edges_allowed": 15,
@@ -3426,12 +4831,14 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 6,
               "6": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 6,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 6,
             "max_edges_allowed": 7,
@@ -3475,12 +4882,14 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 6,
               "6": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 6,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 6,
             "max_edges_allowed": 30,
@@ -3506,12 +4915,14 @@
             },
             "diameter_le_2_count": 0,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 6,
               "6": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 6,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 5,
             "max_edges": 6,
             "max_edges_allowed": 15,
@@ -3555,6 +4966,7 @@
           "seed": 1
         },
         "final_closed_collective": true,
+        "final_enabled_conduct_event_count": 0,
         "final_renewed_collective": true,
         "final_state": [
           1,
@@ -3638,6 +5050,7 @@
         "potential_bridges": 0,
         "potential_diameter": 3,
         "potential_edge_count": 6,
+        "potential_metric_layer": "declared_potential_graph_hop_metric_not_realized_execution",
         "potential_pair_count": 15,
         "potential_pair_distance_sum": 27,
         "state_space_size_full_labeled": 46656,
@@ -3699,6 +5112,7 @@
             "budget": 16,
             "build_cost_events": 16,
             "diameter": 5,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count": 5,
             "edge_indices": [
               0,
@@ -3730,6 +5144,7 @@
               ]
             ],
             "final_closed_collective": true,
+            "final_enabled_conduct_event_count": 0,
             "final_renewed_collective": true,
             "final_state": [
               1,
@@ -3790,6 +5205,7 @@
             "budget": 20,
             "build_cost_events": 18,
             "diameter": 3,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count": 6,
             "edge_indices": [
               0,
@@ -3826,6 +5242,7 @@
               ]
             ],
             "final_closed_collective": true,
+            "final_enabled_conduct_event_count": 0,
             "final_renewed_collective": true,
             "final_state": [
               1,
@@ -3889,6 +5306,7 @@
             "budget": 20,
             "build_cost_events": 18,
             "diameter": 3,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count": 6,
             "edge_indices": [
               0,
@@ -3925,6 +5343,7 @@
               ]
             ],
             "final_closed_collective": true,
+            "final_enabled_conduct_event_count": 0,
             "final_renewed_collective": true,
             "final_state": [
               1,
@@ -3984,6 +5403,7 @@
             "seed": 1
           },
           "final_closed_collective": true,
+          "final_enabled_conduct_event_count": 0,
           "final_renewed_collective": true,
           "full_events": 16,
           "growth_events": 11,
@@ -4043,23 +5463,309 @@
       ],
       "prevented_controls": {
         "budget": 20,
-        "no_pathway_allowed_kinds": [
+        "controlled_alphabet_note": "full KINDS evaluated by guarded enabled_actions in every control; prevented history classes withhold action kinds from execution rather than removing kinds from the declared alphabet",
+        "event_alphabet": [
           "seed",
-          "conduct",
+          "form",
+          "renew",
+          "decay_edge",
           "decay_node",
-          "decay_edge"
+          "conduct"
         ],
-        "no_pathway_closed_states": 0,
-        "no_pathway_max_active_sites": 1,
-        "no_pathway_reachable_state_count_matches_n_plus_one": true,
-        "no_pathway_reachable_states_within_budget": 7,
-        "no_pathway_renewed_states": 0,
-        "no_seed_closed_states": 0,
-        "no_seed_enabled_action_count_from_all_zero": 0,
-        "no_seed_reachable_states_within_budget": 1,
+        "full_alphabet_at_zero": {
+          "enabled_action_count": 6,
+          "enabled_counts_by_kind": {
+            "seed": 6
+          },
+          "enabled_kinds_with_positive_count": [
+            "seed"
+          ],
+          "enabled_non_seed_count": 0,
+          "enabled_seed_count": 6
+        },
+        "intact_full_alphabet_pair_witness": {
+          "action_counts": {
+            "conduct": 1,
+            "decay_edge": 0,
+            "decay_node": 0,
+            "form": 1,
+            "renew": 1,
+            "seed": 1
+          },
+          "actions": [
+            "seed_0",
+            "form_01",
+            "conduct_0_to_1",
+            "renew_01"
+          ],
+          "edge": [
+            0,
+            1
+          ],
+          "events": 4,
+          "final_closed_collective": true,
+          "final_enabled_conduct_event_count": 0,
+          "final_renewed_collective": true
+        },
+        "no_formation_history_class": {
+          "closed_states": 0,
+          "full_alphabet_states_with_withheld_kinds_enabled": 6,
+          "full_alphabet_withheld_kinds_enabled_action_count_observed": 12,
+          "max_active_sites": 1,
+          "reachable_state_count_matches_n_plus_one": true,
+          "reachable_states_within_budget": 7,
+          "renewed_states": 0,
+          "withheld_kinds": [
+            "form",
+            "renew"
+          ],
+          "withheld_kinds_were_enabled_under_full_alphabet": true
+        },
+        "no_seed_history_class": {
+          "closed_states": 0,
+          "full_alphabet_states_with_withheld_kinds_enabled": 1,
+          "full_alphabet_withheld_kinds_enabled_action_count_observed": 6,
+          "max_active_sites": 0,
+          "reachable_state_count_matches_n_plus_one": false,
+          "reachable_states_within_budget": 1,
+          "renewed_states": 0,
+          "withheld_kinds": [
+            "seed"
+          ],
+          "withheld_kinds_were_enabled_under_full_alphabet": true
+        },
+        "single_active_full_alphabet": {
+          "conduct_enabled_count_by_site": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "decay_node_enabled_count_by_site": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "enabled_kinds_with_positive_count": [
+            "decay_node",
+            "form"
+          ],
+          "form_enabled_count_by_site": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "formation_is_enabled_under_full_alphabet": true,
+          "max_form_enabled_count": 2,
+          "min_form_enabled_count": 2,
+          "per_site": [
+            {
+              "enabled_action_count": 3,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 2
+              },
+              "site": 0,
+              "state": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 3,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 2
+              },
+              "site": 1,
+              "state": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 3,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 2
+              },
+              "site": 2,
+              "state": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 3,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 2
+              },
+              "site": 3,
+              "state": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 3,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 2
+              },
+              "site": 4,
+              "state": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 3,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 2
+              },
+              "site": 5,
+              "state": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
         "topology": "ring6"
       },
       "propagation_toggle": {
+        "accessibility_after_decay": {
+          "active_pathway_graph_hop_distance": null,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": null,
+          "potential_graph_hop_distance": 1,
+          "reason": "no_executable_conduct_history_reaches_destination",
+          "requires_conduct_event": null,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
+        "accessibility_with_pathway": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [
+            "conduct_0_to_1"
+          ],
+          "enabled_conduct_event_count_at_state": 1,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 1,
+          "potential_graph_hop_distance": 1,
+          "reason": "executable_conduct_sequence",
+          "requires_conduct_event": true,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": [
+            "conduct_0_to_1"
+          ]
+        },
+        "accessibility_without_pathway": {
+          "active_pathway_graph_hop_distance": null,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": null,
+          "potential_graph_hop_distance": 1,
+          "reason": "no_executable_conduct_history_reaches_destination",
+          "requires_conduct_event": null,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
         "after_decay_state": [
           1,
           0,
@@ -4079,35 +5785,70 @@
         "conduct_enabled_after_decay": false,
         "conduct_enabled_with_pathway": true,
         "conduct_enabled_without_pathway": false,
-        "constructive_state_off": [
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "constructive_state_on": [
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
         "decay_event": "decay_edge_01",
+        "pair_lifetime1_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": true,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0,
+            1
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 0,
+          "potential_graph_hop_distance": 1,
+          "reason": "dest_in_initial_causal_closure_no_conduct_required",
+          "requires_conduct_event": false,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
+        "pair_lifetime1_after_target_deactivated_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [
+            "conduct_0_to_1"
+          ],
+          "enabled_conduct_event_count_at_state": 1,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 1,
+          "potential_graph_hop_distance": 1,
+          "reason": "executable_conduct_sequence",
+          "requires_conduct_event": true,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": [
+            "conduct_0_to_1"
+          ]
+        },
+        "pair_lifetime1_after_target_deactivated_state": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "pair_lifetime1_can_renew": true,
         "pair_lifetime1_renewed_state": [
           1,
@@ -4123,9 +5864,83 @@
           0,
           0
         ],
-        "propagation_distance_after_decay": null,
-        "propagation_distance_with_pathway": 1,
-        "propagation_distance_without_pathway": null,
+        "pair_lifetime1_state": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_renewed_after_target_deactivated_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [
+            "conduct_0_to_1"
+          ],
+          "enabled_conduct_event_count_at_state": 1,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 1,
+          "potential_graph_hop_distance": 1,
+          "reason": "executable_conduct_sequence",
+          "requires_conduct_event": true,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": [
+            "conduct_0_to_1"
+          ]
+        },
+        "pair_renewed_after_target_deactivated_state": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_renewed_lifetime2_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": true,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0,
+            1
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 0,
+          "potential_graph_hop_distance": 1,
+          "reason": "dest_in_initial_causal_closure_no_conduct_required",
+          "requires_conduct_event": false,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
         "renew_action": "renew_01",
         "renewed_pair_after_one_decay": [
           1,
@@ -4141,8 +5956,91 @@
           0,
           0
         ],
+        "renewed_pair_after_one_decay_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": true,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0,
+            1
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 0,
+          "potential_graph_hop_distance": 1,
+          "reason": "dest_in_initial_causal_closure_no_conduct_required",
+          "requires_conduct_event": false,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
         "renewed_pair_after_one_decay_closed": true,
+        "state_with_pathway": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state_without_pathway": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "topology": "ring6",
+        "unrenewed_after_target_deactivated_accessibility": {
+          "active_pathway_graph_hop_distance": null,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": null,
+          "potential_graph_hop_distance": 1,
+          "reason": "no_executable_conduct_history_reaches_destination",
+          "requires_conduct_event": null,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
+        "unrenewed_after_target_deactivated_state": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "unrenewed_pair_after_one_decay": [
           1,
           1,
@@ -4157,6 +6055,24 @@
           0,
           0
         ],
+        "unrenewed_pair_after_one_decay_accessibility": {
+          "active_pathway_graph_hop_distance": null,
+          "dst": 1,
+          "dst_already_active": true,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": null,
+          "potential_graph_hop_distance": 1,
+          "reason": "no_executable_conduct_history_reaches_destination",
+          "requires_conduct_event": null,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
         "unrenewed_pair_after_one_decay_closed": false,
         "witness_edge": [
           0,
@@ -4167,8 +6083,24 @@
         "bridge_cases": 30,
         "bridge_removal_closed_false_cases": 30,
         "budget": 20,
+        "constructive_diagnostic_alphabet": [
+          "seed",
+          "form",
+          "renew",
+          "conduct"
+        ],
         "decrement_repairable_by_one_renew_cases": 36,
         "edge_cases": 36,
+        "event_alphabet": [
+          "seed",
+          "form",
+          "renew",
+          "decay_edge",
+          "decay_node",
+          "conduct"
+        ],
+        "full_support_architectures_checked_for_zero_conduct": 7,
+        "full_support_enabled_conduct_event_count": 0,
         "nonbridge_cases": 6,
         "nonbridge_removal_closed_true_cases": 6,
         "pair_witness": {
@@ -4183,9 +6115,63 @@
             0,
             1
           ],
+          "intact_active_pathway_graph_hop_distance": 1,
+          "intact_after_target_deactivation": {
+            "active_pathway_graph_hop_distance": 1,
+            "deactivation_action": "decay_node_1",
+            "enabled_conduct_event_count": 1,
+            "operational_min_conduct_events": 1,
+            "potential_graph_hop_distance": 1,
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "witness_actions": [
+              "conduct_0_to_1"
+            ]
+          },
+          "intact_already_active_target": true,
           "intact_closed": true,
-          "intact_propagation_distance": 1,
+          "intact_enabled_conduct_event_count": 0,
+          "intact_metric_note": "both endpoints active in an active-pathway component: zero enabled conduct events and zero conduct events required; this is not executable distance 1",
+          "intact_operational_min_conduct_events": 0,
+          "intact_operational_witness_actions": [],
+          "intact_potential_graph_hop_distance": 1,
           "intact_renewed": true,
+          "intact_requires_conduct_event": false,
+          "removed_active_pathway_graph_hop_distance": null,
+          "removed_after_target_deactivation": {
+            "active_pathway_graph_hop_distance": null,
+            "deactivation_action": "decay_node_1",
+            "enabled_conduct_event_count": 0,
+            "operational_min_conduct_events": null,
+            "potential_graph_hop_distance": 1,
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "witness_actions": []
+          },
           "removed_all_actions_repair_events": 4,
           "removed_all_actions_repair_history": [
             "decay_node_0",
@@ -4194,14 +6180,28 @@
             "renew_01"
           ],
           "removed_all_actions_restores_exact": true,
+          "removed_already_active_target": true,
           "removed_closed": false,
           "removed_constructive_edge_write_actions": 0,
-          "removed_propagation_distance": null
+          "removed_enabled_conduct_event_count": 0,
+          "removed_operational_min_conduct_events": null,
+          "removed_operational_witness_actions": [],
+          "removed_potential_graph_hop_distance": 1,
+          "removed_requires_conduct_event": null
         },
+        "removal_all_actions_alphabet": [
+          "seed",
+          "form",
+          "renew",
+          "decay_edge",
+          "decay_node",
+          "conduct"
+        ],
         "removal_all_actions_cost": 4,
         "removal_all_actions_cost_lower_bound": "2 edge-register writes (form 0->1, renew 1->2) + 1 site write to deactivate an endpoint (form requires exactly one active endpoint) + 1 site write to reactivate it = 4 one-site-write events",
         "removal_all_actions_exact_cost4_witness_cases": 36,
         "removal_constructive_exact_restore_cases": 0,
+        "removal_constructive_exact_restore_note": "diagnostic restricted to CONSTRUCTIVE subset only; not a matched full-alphabet comparison",
         "renewed_architectures_considered": 7,
         "topology": "ring6"
       },
@@ -4225,11 +6225,13 @@
             },
             "diameter_le_2_count": 1,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 5,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 2,
             "max_edges": 5,
             "max_edges_allowed": 5,
@@ -4263,11 +6265,13 @@
             },
             "diameter_le_2_count": 1,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 5,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 2,
             "max_edges": 5,
             "max_edges_allowed": 10,
@@ -4292,11 +6296,13 @@
             },
             "diameter_le_2_count": 1,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 5,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 2,
             "max_edges": 5,
             "max_edges_allowed": 5,
@@ -4323,11 +6329,13 @@
             },
             "diameter_le_2_count": 1,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 5,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 2,
             "max_edges": 5,
             "max_edges_allowed": 12,
@@ -4352,11 +6360,13 @@
             },
             "diameter_le_2_count": 1,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 5,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 2,
             "max_edges": 5,
             "max_edges_allowed": 6,
@@ -4383,11 +6393,13 @@
             },
             "diameter_le_2_count": 1,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 5,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 2,
             "max_edges": 5,
             "max_edges_allowed": 14,
@@ -4412,11 +6424,13 @@
             },
             "diameter_le_2_count": 1,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 5,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 2,
             "max_edges": 5,
             "max_edges_allowed": 7,
@@ -4443,11 +6457,13 @@
             },
             "diameter_le_2_count": 1,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 5,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 2,
             "max_edges": 5,
             "max_edges_allowed": 15,
@@ -4472,11 +6488,13 @@
             },
             "diameter_le_2_count": 1,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 5,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 2,
             "max_edges": 5,
             "max_edges_allowed": 7,
@@ -4519,11 +6537,13 @@
             },
             "diameter_le_2_count": 1,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 5,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 2,
             "max_edges": 5,
             "max_edges_allowed": 30,
@@ -4548,11 +6568,13 @@
             },
             "diameter_le_2_count": 1,
             "diameter_le_3_count": 1,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count_histogram": {
               "5": 1
             },
             "full_potential_architecture_included": true,
             "full_potential_edge_count": 5,
+            "full_support_enabled_conduct_event_count": 0,
             "max_diameter": 2,
             "max_edges": 5,
             "max_edges_allowed": 15,
@@ -4596,6 +6618,7 @@
           "seed": 1
         },
         "final_closed_collective": true,
+        "final_enabled_conduct_event_count": 0,
         "final_renewed_collective": true,
         "final_state": [
           1,
@@ -4672,6 +6695,7 @@
         "potential_bridges": 5,
         "potential_diameter": 2,
         "potential_edge_count": 5,
+        "potential_metric_layer": "declared_potential_graph_hop_metric_not_realized_execution",
         "potential_pair_count": 15,
         "potential_pair_distance_sum": 25,
         "state_space_size_full_labeled": 15552,
@@ -4736,6 +6760,7 @@
             "budget": 16,
             "build_cost_events": 16,
             "diameter": 2,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count": 5,
             "edge_indices": [
               0,
@@ -4767,6 +6792,7 @@
               ]
             ],
             "final_closed_collective": true,
+            "final_enabled_conduct_event_count": 0,
             "final_renewed_collective": true,
             "final_state": [
               1,
@@ -4853,6 +6879,7 @@
             "budget": 20,
             "build_cost_events": 16,
             "diameter": 2,
+            "diameter_metric_layer": "realized_active_pathway_graph_hop_metric_not_executable_cost",
             "edge_count": 5,
             "edge_indices": [
               0,
@@ -4884,6 +6911,7 @@
               ]
             ],
             "final_closed_collective": true,
+            "final_enabled_conduct_event_count": 0,
             "final_renewed_collective": true,
             "final_state": [
               1,
@@ -4940,6 +6968,7 @@
             "seed": 1
           },
           "final_closed_collective": true,
+          "final_enabled_conduct_event_count": 0,
           "final_renewed_collective": true,
           "full_events": 16,
           "growth_events": 11,
@@ -5001,6 +7030,7 @@
             "seed": 1
           },
           "final_closed_collective": true,
+          "final_enabled_conduct_event_count": 0,
           "final_renewed_collective": true,
           "full_events": 16,
           "growth_events": 11,
@@ -5059,23 +7089,303 @@
       ],
       "prevented_controls": {
         "budget": 20,
-        "no_pathway_allowed_kinds": [
+        "controlled_alphabet_note": "full KINDS evaluated by guarded enabled_actions in every control; prevented history classes withhold action kinds from execution rather than removing kinds from the declared alphabet",
+        "event_alphabet": [
           "seed",
-          "conduct",
+          "form",
+          "renew",
+          "decay_edge",
           "decay_node",
-          "decay_edge"
+          "conduct"
         ],
-        "no_pathway_closed_states": 0,
-        "no_pathway_max_active_sites": 1,
-        "no_pathway_reachable_state_count_matches_n_plus_one": true,
-        "no_pathway_reachable_states_within_budget": 7,
-        "no_pathway_renewed_states": 0,
-        "no_seed_closed_states": 0,
-        "no_seed_enabled_action_count_from_all_zero": 0,
-        "no_seed_reachable_states_within_budget": 1,
+        "full_alphabet_at_zero": {
+          "enabled_action_count": 6,
+          "enabled_counts_by_kind": {
+            "seed": 6
+          },
+          "enabled_kinds_with_positive_count": [
+            "seed"
+          ],
+          "enabled_non_seed_count": 0,
+          "enabled_seed_count": 6
+        },
+        "intact_full_alphabet_pair_witness": {
+          "action_counts": {
+            "conduct": 1,
+            "decay_edge": 0,
+            "decay_node": 0,
+            "form": 1,
+            "renew": 1,
+            "seed": 1
+          },
+          "actions": [
+            "seed_0",
+            "form_01",
+            "conduct_0_to_1",
+            "renew_01"
+          ],
+          "edge": [
+            0,
+            1
+          ],
+          "events": 4,
+          "final_closed_collective": true,
+          "final_enabled_conduct_event_count": 0,
+          "final_renewed_collective": true
+        },
+        "no_formation_history_class": {
+          "closed_states": 0,
+          "full_alphabet_states_with_withheld_kinds_enabled": 6,
+          "full_alphabet_withheld_kinds_enabled_action_count_observed": 10,
+          "max_active_sites": 1,
+          "reachable_state_count_matches_n_plus_one": true,
+          "reachable_states_within_budget": 7,
+          "renewed_states": 0,
+          "withheld_kinds": [
+            "form",
+            "renew"
+          ],
+          "withheld_kinds_were_enabled_under_full_alphabet": true
+        },
+        "no_seed_history_class": {
+          "closed_states": 0,
+          "full_alphabet_states_with_withheld_kinds_enabled": 1,
+          "full_alphabet_withheld_kinds_enabled_action_count_observed": 6,
+          "max_active_sites": 0,
+          "reachable_state_count_matches_n_plus_one": false,
+          "reachable_states_within_budget": 1,
+          "renewed_states": 0,
+          "withheld_kinds": [
+            "seed"
+          ],
+          "withheld_kinds_were_enabled_under_full_alphabet": true
+        },
+        "single_active_full_alphabet": {
+          "conduct_enabled_count_by_site": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "decay_node_enabled_count_by_site": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "enabled_kinds_with_positive_count": [
+            "decay_node",
+            "form"
+          ],
+          "form_enabled_count_by_site": [
+            5,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "formation_is_enabled_under_full_alphabet": true,
+          "max_form_enabled_count": 5,
+          "min_form_enabled_count": 1,
+          "per_site": [
+            {
+              "enabled_action_count": 6,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 5
+              },
+              "site": 0,
+              "state": [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 2,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 1
+              },
+              "site": 1,
+              "state": [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 2,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 1
+              },
+              "site": 2,
+              "state": [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 2,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 1
+              },
+              "site": 3,
+              "state": [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 2,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 1
+              },
+              "site": 4,
+              "state": [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "enabled_action_count": 2,
+              "enabled_counts_by_kind": {
+                "decay_node": 1,
+                "form": 1
+              },
+              "site": 5,
+              "state": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
         "topology": "star6"
       },
       "propagation_toggle": {
+        "accessibility_after_decay": {
+          "active_pathway_graph_hop_distance": null,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": null,
+          "potential_graph_hop_distance": 1,
+          "reason": "no_executable_conduct_history_reaches_destination",
+          "requires_conduct_event": null,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
+        "accessibility_with_pathway": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [
+            "conduct_0_to_1"
+          ],
+          "enabled_conduct_event_count_at_state": 1,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 1,
+          "potential_graph_hop_distance": 1,
+          "reason": "executable_conduct_sequence",
+          "requires_conduct_event": true,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": [
+            "conduct_0_to_1"
+          ]
+        },
+        "accessibility_without_pathway": {
+          "active_pathway_graph_hop_distance": null,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": null,
+          "potential_graph_hop_distance": 1,
+          "reason": "no_executable_conduct_history_reaches_destination",
+          "requires_conduct_event": null,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
         "after_decay_state": [
           1,
           0,
@@ -5094,33 +7404,69 @@
         "conduct_enabled_after_decay": false,
         "conduct_enabled_with_pathway": true,
         "conduct_enabled_without_pathway": false,
-        "constructive_state_off": [
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "constructive_state_on": [
-          1,
-          0,
-          0,
-          0,
-          0,
-          0,
-          1,
-          0,
-          0,
-          0,
-          0
-        ],
         "decay_event": "decay_edge_01",
+        "pair_lifetime1_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": true,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0,
+            1
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 0,
+          "potential_graph_hop_distance": 1,
+          "reason": "dest_in_initial_causal_closure_no_conduct_required",
+          "requires_conduct_event": false,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
+        "pair_lifetime1_after_target_deactivated_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [
+            "conduct_0_to_1"
+          ],
+          "enabled_conduct_event_count_at_state": 1,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 1,
+          "potential_graph_hop_distance": 1,
+          "reason": "executable_conduct_sequence",
+          "requires_conduct_event": true,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": [
+            "conduct_0_to_1"
+          ]
+        },
+        "pair_lifetime1_after_target_deactivated_state": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
         "pair_lifetime1_can_renew": true,
         "pair_lifetime1_renewed_state": [
           1,
@@ -5135,9 +7481,81 @@
           0,
           0
         ],
-        "propagation_distance_after_decay": null,
-        "propagation_distance_with_pathway": 1,
-        "propagation_distance_without_pathway": null,
+        "pair_lifetime1_state": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_renewed_after_target_deactivated_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [
+            "conduct_0_to_1"
+          ],
+          "enabled_conduct_event_count_at_state": 1,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 1,
+          "potential_graph_hop_distance": 1,
+          "reason": "executable_conduct_sequence",
+          "requires_conduct_event": true,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": [
+            "conduct_0_to_1"
+          ]
+        },
+        "pair_renewed_after_target_deactivated_state": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "pair_renewed_lifetime2_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": true,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0,
+            1
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 0,
+          "potential_graph_hop_distance": 1,
+          "reason": "dest_in_initial_causal_closure_no_conduct_required",
+          "requires_conduct_event": false,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
         "renew_action": "renew_01",
         "renewed_pair_after_one_decay": [
           1,
@@ -5152,8 +7570,88 @@
           0,
           0
         ],
+        "renewed_pair_after_one_decay_accessibility": {
+          "active_pathway_graph_hop_distance": 1,
+          "dst": 1,
+          "dst_already_active": true,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "final_causal_closure": [
+            0,
+            1
+          ],
+          "initial_causal_closure": [
+            0,
+            1
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": 0,
+          "potential_graph_hop_distance": 1,
+          "reason": "dest_in_initial_causal_closure_no_conduct_required",
+          "requires_conduct_event": false,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
         "renewed_pair_after_one_decay_closed": true,
+        "state_with_pathway": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "state_without_pathway": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "topology": "star6",
+        "unrenewed_after_target_deactivated_accessibility": {
+          "active_pathway_graph_hop_distance": null,
+          "dst": 1,
+          "dst_already_active": false,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": null,
+          "potential_graph_hop_distance": 1,
+          "reason": "no_executable_conduct_history_reaches_destination",
+          "requires_conduct_event": null,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
+        "unrenewed_after_target_deactivated_state": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
         "unrenewed_pair_after_one_decay": [
           1,
           1,
@@ -5167,6 +7665,24 @@
           0,
           0
         ],
+        "unrenewed_pair_after_one_decay_accessibility": {
+          "active_pathway_graph_hop_distance": null,
+          "dst": 1,
+          "dst_already_active": true,
+          "enabled_conduct_actions_at_state": [],
+          "enabled_conduct_event_count_at_state": 0,
+          "initial_causal_closure": [
+            0
+          ],
+          "metric_scope": "operational = exact BFS over executable conduct-only histories; active pathway graph hop is an abstract register-graph metric",
+          "minimum_conduct_events": null,
+          "potential_graph_hop_distance": 1,
+          "reason": "no_executable_conduct_history_reaches_destination",
+          "requires_conduct_event": null,
+          "src": 0,
+          "src_active": true,
+          "witness_actions": []
+        },
         "unrenewed_pair_after_one_decay_closed": false,
         "witness_edge": [
           0,
@@ -5177,8 +7693,24 @@
         "bridge_cases": 5,
         "bridge_removal_closed_false_cases": 5,
         "budget": 20,
+        "constructive_diagnostic_alphabet": [
+          "seed",
+          "form",
+          "renew",
+          "conduct"
+        ],
         "decrement_repairable_by_one_renew_cases": 5,
         "edge_cases": 5,
+        "event_alphabet": [
+          "seed",
+          "form",
+          "renew",
+          "decay_edge",
+          "decay_node",
+          "conduct"
+        ],
+        "full_support_architectures_checked_for_zero_conduct": 1,
+        "full_support_enabled_conduct_event_count": 0,
         "nonbridge_cases": 0,
         "nonbridge_removal_closed_true_cases": 0,
         "pair_witness": {
@@ -5193,9 +7725,61 @@
             0,
             1
           ],
+          "intact_active_pathway_graph_hop_distance": 1,
+          "intact_after_target_deactivation": {
+            "active_pathway_graph_hop_distance": 1,
+            "deactivation_action": "decay_node_1",
+            "enabled_conduct_event_count": 1,
+            "operational_min_conduct_events": 1,
+            "potential_graph_hop_distance": 1,
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "witness_actions": [
+              "conduct_0_to_1"
+            ]
+          },
+          "intact_already_active_target": true,
           "intact_closed": true,
-          "intact_propagation_distance": 1,
+          "intact_enabled_conduct_event_count": 0,
+          "intact_metric_note": "both endpoints active in an active-pathway component: zero enabled conduct events and zero conduct events required; this is not executable distance 1",
+          "intact_operational_min_conduct_events": 0,
+          "intact_operational_witness_actions": [],
+          "intact_potential_graph_hop_distance": 1,
           "intact_renewed": true,
+          "intact_requires_conduct_event": false,
+          "removed_active_pathway_graph_hop_distance": null,
+          "removed_after_target_deactivation": {
+            "active_pathway_graph_hop_distance": null,
+            "deactivation_action": "decay_node_1",
+            "enabled_conduct_event_count": 0,
+            "operational_min_conduct_events": null,
+            "potential_graph_hop_distance": 1,
+            "state": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "witness_actions": []
+          },
           "removed_all_actions_repair_events": 4,
           "removed_all_actions_repair_history": [
             "decay_node_0",
@@ -5204,14 +7788,28 @@
             "renew_01"
           ],
           "removed_all_actions_restores_exact": true,
+          "removed_already_active_target": true,
           "removed_closed": false,
           "removed_constructive_edge_write_actions": 0,
-          "removed_propagation_distance": null
+          "removed_enabled_conduct_event_count": 0,
+          "removed_operational_min_conduct_events": null,
+          "removed_operational_witness_actions": [],
+          "removed_potential_graph_hop_distance": 1,
+          "removed_requires_conduct_event": null
         },
+        "removal_all_actions_alphabet": [
+          "seed",
+          "form",
+          "renew",
+          "decay_edge",
+          "decay_node",
+          "conduct"
+        ],
         "removal_all_actions_cost": 4,
         "removal_all_actions_cost_lower_bound": "2 edge-register writes (form 0->1, renew 1->2) + 1 site write to deactivate an endpoint (form requires exactly one active endpoint) + 1 site write to reactivate it = 4 one-site-write events",
         "removal_all_actions_exact_cost4_witness_cases": 5,
         "removal_constructive_exact_restore_cases": 0,
+        "removal_constructive_exact_restore_note": "diagnostic restricted to CONSTRUCTIVE subset only; not a matched full-alphabet comparison",
         "renewed_architectures_considered": 1,
         "topology": "star6"
       },

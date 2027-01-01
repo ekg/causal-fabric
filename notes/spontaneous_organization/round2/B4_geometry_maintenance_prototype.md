@@ -2,11 +2,24 @@
 
 Artifacts: `experiments/spontaneous_organization/round2/b_endogenous_geometry/`
 (`b4_core.py`, `b4_study.py`, `b4_verify.py`, `test_b4.py`,
-`b4_results.json`). Governing guidance: `DIRECTION.md`; agenda:
+`b4_results.json`, `b4_verification.json`). Governing guidance: `DIRECTION.md`; agenda:
 `AUTONOMOUS_ORGANIZATION_AGENDA.md`; manuscript:
 `manuscript_necessary_fabric.md`; orientation/directive:
 `notes/spontaneous_organization/round2/{orientation.md,OPERATOR_DIRECTIVE.md}`
 and `notes/spontaneous_organization/round3/orientation.md`.
+
+**Independent-auditor correction record.** An independent audit found that
+Round-2 B4 (i) equated abstract graph distance in the realized active-pathway
+graph with executable propagation cost, reporting distance 1 for an intact
+pair even though no `conduct` event was enabled on any of the four topologies,
+and (ii) compared prevented controls computed with restricted event alphabets
+against full-alphabet intact/removed controls. This note and the B4 artifacts
+were revised: potential graph, realized active-pathway graph hop metrics, and
+executable conduct-based operational accessibility are now separate exact
+objects; every matched control declares and evaluates the same full six-kind
+alphabet; and zero enabled conduct events are reported explicitly. All numbers
+below are regenerated from `b4_results.json` and independently checked by
+`b4_verify.py` (`b4_verification.json`).
 
 ## Orientation record (required by `AGENTS.md`)
 
@@ -33,25 +46,32 @@ Round-2 orientation and operator directive, and Round-3 orientation.
    site activity; per-potential-edge pathway lifetime `l_e in {0,1,2}`; all
    events cost exactly 1 and write exactly one site; all-zero initial state;
    homogeneous `seed_i` as declared external first distinction; endogenous
-   maintenance uses only `form`, `renew`, `conduct`. No global clock, metric,
+   maintenance uses only `form`, `renew`, `conduct`; all matched controls
+   declare and evaluate the same full six-kind event alphabet `KINDS`, with
+   prevented controls implemented as explicitly counterfactual withheld-event
+   history classes rather than restricted-alphabet models. No global clock, metric,
    lattice, dimension, distribution, fair scheduler, or physical/quantum/
    gravity/agency/selection claim is made. Star center/leaf are topological
    automorphism orbits, not rule privileges. Schedules are existential finite
    histories, not a typical or optimal policy claim.
 3. **What counts as advance, boundary, failure.** Advance: exact matched-budget
-   comparison of endogenous active-pathway architectures, explicit propagation
-   alteration witnesses, and matched intact/prevented/removed controls with
-   exact state/action accounting. Boundary: topology does not change minimal
-   formation/renewal event counts or one-site-write throughput; it changes which
-   pathway architectures are affordable and hence latency/redundancy tradeoffs.
+   comparison of endogenous active-pathway architectures, explicit executable
+   propagation alteration witnesses, and matched full-alphabet
+   intact/prevented/removed controls with exact state/action accounting.
+   Boundary: topology does not change minimal formation/renewal event counts or
+   one-site-write throughput; it changes which pathway architectures are
+   affordable and hence structural redundancy/reachability tradeoffs (realized
+   active-graph hop metrics, not executable conduct latency).
    Failure would be a hidden privileged root/site, zero-cost or supplied active
-   links, uncharged actions, static/noisy scalar proxy, or mistaking counts of
-   tests/checks for progress.
+   links, uncharged actions, static/noisy scalar proxy, conflating graph hop
+   distance with executable conduct cost, comparing mismatched alphabets, or
+   mistaking counts of tests/checks for progress.
 4. **Avoiding count/checklist progress.** Verification is reproducibility
    scaffolding. The explanatory target is the mechanism: active pathways are
-   written, must be renewed before they decay to zero, and alter propagation;
-   the matched-budget frontier and negative controls delimit what geometry does
-   and does not buy. No Lean, theorem-count, or audit-chain claim is made.
+   written, must be renewed before they decay to zero, and alter executable
+   propagation; the matched-budget frontier and negative controls delimit what
+   geometry does and does not buy. No Lean, theorem-count, or audit-chain
+   claim is made.
 5. **Unresolved and redirection.** Stochastic/typical selection over enabled
    events, quasi-stationary lifetimes, larger-n scaling, observer-recoverable
    endogenous geometry, infinite-state/asymptotic horizons, and class-level
@@ -84,14 +104,35 @@ only declared local sites/registers and change at most the declared write site
 Predicates: `closed_collective` = at least two active sites, every active
 pathway has both endpoints active (no boundary/orphan pathway), and active
 sites are connected by active pathways. `renewed_collective` =
-`closed_collective` with every active pathway lifetime 2. Propagation distance
-from active `src` to `dst` is the exact minimum number of `conduct` events
-along realized active pathways (graph distance in the active-pathway graph),
-`None` if unreachable/inactive; it is not a global time.
+`closed_collective` with every active pathway lifetime 2.
+
+Three measurement layers are kept strictly distinct:
+
+1. **Potential graph** `G=(V,E)`: declared static opportunity edges; its hop
+   distances and diameter (`topology_invariants`) are structural, not realized
+   execution.
+2. **Realized active-pathway graph** `G_act(s)={e: l_e>0}`: architecture
+   diameter and unordered-pair distance sum are abstract hop metrics of this
+   register graph (structural architecture comparison), **not** executable
+   propagation costs. Full-support states (all `n` sites active) have zero
+   enabled `conduct` events regardless of these graph values.
+3. **Realized execution**: `enabled_conduct_actions(s)` is the exact set of
+   currently enabled `conduct` actions (active source, inactive target,
+   `l_e>0`). `operational_accessibility(s,src,dst)` is computed by exact BFS
+   over executable conduct-only histories: the minimum number of conduct events
+   needed to bring `dst` into the causal closure of active `src` through
+   active pathways and currently active intermediate sites. It is `0` when
+   `dst` is already in that closure (no propagation event required; this is not
+   graph distance 1), a positive integer with a replayed witness conduct
+   history when executable conducts are required, and `None` when no executable
+   conduct history reaches `dst`. The enabled-conduct count at the state is
+   reported separately and honestly (zero where no conduct is enabled). No
+   graph hop distance is ever reported as an executable conduct cost; neither
+   operational accessibility nor event counts is a global time.
 
 Declared topology specializations (`b4_results.json` `topologies`):
 
-| topology | class | E | degree seq | diam | bridges | auts | vertex orbits |
+| topology | class | E | degree seq | potential diam | bridges | auts | vertex orbits |
 |---|---|---:|---|---:|---:|---:|---|
 | `ring6` | geometric | 6 | 2,2,2,2,2,2 | 3 | 0 | 12 | `[0..5]` |
 | `grid2x3` | geometric | 7 | 3,3,2,2,2,2 | 3 | 0 | 4 | `[0,2,3,5]`, `[1,4]` |
@@ -106,12 +147,14 @@ degree/larger potential diameter, not physical dimension or curvature.
 For any connected spanning active pathway set `F` (`|V|=n`), the exact minimal
 constructive history costs are `n+|F|` (closed, lifetimes 1) and `n+2|F|`
 (renewed). For a clean closed state with active set `A`, active edges `F` and
-`R={e in F: l_e=2}`, the exact distance from all-zero is `|A|+|F|+R`. The
-construction orders vertices from one seed; before activating each new vertex,
+`R={e in F: l_e=2}`, the exact constructive event distance from all-zero is
+`|A|+|F|+R`. The construction orders vertices from one seed; before activating each new vertex,
 all `F`-edges from it to the active set are formed (exactly one active endpoint),
 then it is activated by one conduct; finally renewed edges are renewed.
 
-Exact calibration by exhaustive constructive BFS on `n=4`:
+Exact calibration by exhaustive constructive BFS on `n=4` (CONSTRUCTIVE
+subset `seed,form,renew,conduct` only; explicitly not the full control
+alphabet):
 
 | topology | full labeled states | reachable constructive states | min closed | min renewed | full-support closed | full-support renewed | clean-state formula checks | mismatches |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -136,11 +179,16 @@ states.
 `b4_results.json` enumerates every connected spanning subgraph `F` of each
 potential graph and groups by exact renewed build cost `n+2|F|` and closed
 build cost `n+|F|`. Matched budgets below fix `n=6` and total local-event budget
-`B`; all event costs are 1.
+`B`; all event costs are 1. Every `diam` and `pair sum` column is an abstract
+hop metric of the **realized active-pathway register graph** (architecture
+structure), not an executable propagation cost: each corresponding renewed
+full-support state has all 6 sites active and therefore zero enabled conduct
+events. The frontier is a structural architecture comparison, not a
+propagation-latency comparison.
 
 ### Renewed full-support architectures (all 6 sites active, all pathways lifetime 2)
 
-| B | topology | architectures | max edges | min/max diam | min pair sum (/15) | bridge-free archs | diam<=2 & bridge-free |
+| B | topology | architectures | max edges | min/max active-graph diam | min pair sum (/15) | bridge-free archs | diam<=2 & bridge-free |
 |---:|---|---:|---:|---|---:|---:|---:|
 | 16 | `ring6` | 6 (spanning paths) | 5 | 5/5 | 35 | 0 | 0 |
 | 16 | `grid2x3` | 15 (spanning trees) | 5 | 3/5 | 29 | 0 | 0 |
@@ -152,22 +200,26 @@ build cost `n+|F|`. Matched budgets below fix `n=6` and total local-event budget
 | 20 | `complete6` | 10,656 | 7 | 2/5 | 23 | 960 | 180 |
 
 At matched `B=16` (the exact minimum cost to renew a full-support spanning tree
-in every topology), star and complete can realize diameter-2 trees, grid has
-minimum diameter 3, and ring is forced to a diameter-5 path; no topology has a
-bridge-free renewed architecture at that budget. At matched `B=20`, ring/grid
-can afford bridge-free cycles (full ring; full 2x3 grid or its 6-cycle
-perimeter) but all their architectures have diameter 3 or more; star remains a
-diameter-2 tree in which every edge is a bridge; complete6 simultaneously
-realizes diameter `<=2` and bridge-free in 180 architectures (first witness
-edges `[[0,1],[0,2],[0,3],[1,4],[2,4],[3,5],[4,5]]`, 7 edges, diameter 2,
-pair sum 23/15, cost 20). Complete6's full potential is not included at `B=20`
-(it costs 36 renewed); ring/grid/star full potentials are included exactly at
-20/20/16 respectively (bridge-free counts 1/2/0, diameters 3/3/2).
+in every topology), star and complete can realize active-graph hop-diameter-2
+trees, grid has minimum active-graph hop diameter 3, and ring is forced to an
+active-graph hop-diameter-5 path; no topology has a bridge-free renewed
+architecture at that budget. At matched `B=20`, ring/grid can afford
+bridge-free cycles (full ring; full 2x3 grid or its 6-cycle perimeter) but all
+their architectures have active-graph hop diameter 3 or more; star remains an
+active-graph hop-diameter-2 tree in which every edge is a bridge; complete6
+simultaneously realizes active-graph hop diameter `<=2` and bridge-free in 180
+architectures (first witness edges
+`[[0,1],[0,2],[0,3],[1,4],[2,4],[3,5],[4,5]]`, 7 edges, active-graph hop
+diameter 2, pair sum 23/15, cost 20). Complete6's full potential is not
+included at `B=20` (it costs 36 renewed); ring/grid/star full potentials are
+included exactly at 20/20/16 respectively (bridge-free counts 1/2/0,
+active-graph hop diameters 3/3/2).
 
 Unrenewed `closed_collective` at `B=20` has the analogous frontier: ring 7
-architectures (1 bridge-free, min diameter 3), grid 23 (2 bridge-free, min
-diameter 3), star 1 (0 bridge-free, diameter 2), complete 26,703 (11,967
-bridge-free, min diameter 2, max 14 of its 15 edges). Thus complete6 can buy
+architectures (1 bridge-free, min active-graph hop diameter 3), grid 23
+(2 bridge-free, min active-graph hop diameter 3), star 1 (0 bridge-free,
+active-graph hop diameter 2), complete 26,703 (11,967 bridge-free, min
+active-graph hop diameter 2, max 14 of its 15 edges). Thus complete6 can buy
 low diameter or redundancy or both at B=20 only by selecting sparse
 architectures; full potential activation is much more expensive.
 
@@ -180,35 +232,87 @@ unique diameter-2 star tree, complete one orbit yields a diameter-2 tree. Full
 potential histories replay to renewed collectives at costs 18/20/16/36. All
 action counts and states are in `b4_results.json`.
 
-### Propagation alteration
+### Propagation alteration (executable conduct accessibility)
 
-For every topology and every potential edge, the same two active endpoints with
-pathway lifetime 1 versus 0 show: `conduct` enabled with pathway and disabled
-without; propagation distance `1` with pathway and `None` without; one
-`decay_edge` (`1->0`) disables propagation and gives distance `None`. On an
-interior pair with both endpoints active, lifetime 1 can be renewed to 2; after
-one decrement a renewed pathway is still active (`closed_collective` true)
-while an unrenewed pathway loses its pathway (`closed_collective` false). Thus
-active pathway state, not potential adjacency alone, alters propagation and
-must be maintained before lifetime reaches 0.
+All three layers are reported for each state. For every topology, every
+potential edge (both directions), and one active endpoint `u` with inactive
+target `v`:
+
+- lifetime 1 (`state_with_pathway`) enables exactly 1 conduct action
+  (`conduct_u_to_v`); `operational_accessibility` returns minimum conduct
+  count 1 with that replayed witness, active-graph hop 1 and potential-graph
+  hop 1;
+- lifetime 0 (`state_without_pathway`) enables 0 conduct actions; minimum
+  conduct count is `None`, active-graph hop is `None`, and the potential-graph
+  hop remains 1;
+- one `decay_edge` (`1->0`) from the lifetime-1 state reproduces the disabled
+  state: 0 enabled conducts and minimum `None`.
+`all_edges_toggle_verified` checks both directions for every potential edge
+and is true for all four topologies.
+
+For a two-site interior pair with **both endpoints active** (only this
+pathway positive):
+
+- every such two-site pair state has **0 enabled conduct events**, because
+  conduct requires an inactive target;
+- when the pathway is active (`l_e=1` or 2), both endpoints lie in the same
+  active-site causal closure: `operational_accessibility(u,v)` is 0 (zero
+  conduct events required; target already active) with active-graph hop 1 and
+  potential-graph hop 1. This is not executable distance 1;
+- when the pathway is absent (`l_e=0`, e.g. unrenewed after one decrement), the
+  endpoints are not connected by an active pathway: enabled conducts 0,
+  active-graph hop `None`, operational accessibility `None`, while the
+  potential-graph hop remains 1;
+- renewal: lifetime 1 can be renewed to 2; after one decrement a renewed pair
+  is still active (`closed_collective` true) while an unrenewed pair loses its
+  pathway (`closed_collective` false);
+- to exhibit a positive executable propagation difference, the same
+  full-alphabet one-event continuation `decay_node` deactivates the target in
+  both states: the intact (lifetime 1 or 2) state then has 1 enabled conduct
+  `conduct_u_to_v` with operational minimum 1 and replayed witness; the removed
+  (lifetime 0) state has 0 enabled conducts and operational minimum `None`.
+
+Thus active pathway state, not potential adjacency alone, alters executable
+propagation and must be maintained before lifetime reaches 0; full-support
+states have zero enabled conducts and no positive propagation cost between
+already-active sites.
 
 ## Matched intact / prevented / removed controls
 
-All controls use the same local rules and declared budget `B=20` where
-applicable; external ablations are one declared register assignment and are
-explicitly **not** counted as rule events (an endogenous two-step
-`decay_edge, decay_edge` route adds 2 rule events).
+All controls declare the same full six-kind alphabet
+`KINDS=(seed,form,renew,decay_edge,decay_node,conduct)` and evaluate enabled
+actions with full guards; no control omits action kinds from the alphabet.
+Prevented controls are counterfactual history classes that withhold selected
+kinds from execution while reporting how many withheld-kind actions remain
+enabled under the full alphabet. External ablations are one declared register
+assignment and are explicitly **not** counted as rule events (an endogenous
+two-step `decay_edge, decay_edge` route adds 2 rule events). The `CONSTRUCTIVE`
+subset (`seed,form,renew,conduct`) appears only as an explicitly labeled
+diagnostic, never as a matched full-alphabet comparison.
 
-- **Prevented first distinction (no seed).** At the all-zero state with every
-  non-seed event enabled, exactly 0 actions are enabled for every topology;
-  within any budget only the all-zero state is reachable, with 0 closed and 0
-  renewed collectives. Without the homogeneous first distinction, rootless
-  dynamics cannot start.
-- **Prevented pathway formation/renewal.** With `seed, conduct, decay_node,
-  decay_edge` allowed (no `form`/`renew`), the exact reachable set at `B=20` is
-  all-zero plus the 6 single-active states (7 states), maximum active sites 1,
-  0 closed and 0 renewed states. Conduct cannot alter propagation without an
-  active pathway.
+- **Prevented first distinction (no seed).** At the all-zero state with the
+  full alphabet, exactly 6 actions are enabled and all are `seed` actions
+  (6 seed, 0 non-seed) for every topology. The counterfactual zero-seed history
+  class stays at all-zero (1 state, max active sites 0, 0 closed and 0 renewed
+  collectives) within budget `B=20`; the 6 seed actions remain enabled under
+  the full alphabet (`withheld_kinds_were_enabled_under_full_alphabet=true`).
+  Without a seed event no other event is enabled. The full-alphabet intact
+  pair witness `seed_0, form_01, conduct_0_to_1, renew_01` reaches a renewed
+  collective in 4 events (final enabled conduct count 0).
+- **Prevented pathway formation/renewal.** Under the full alphabet, from a
+  single-active state (one of the 6 sites; one seed event applied) the enabled
+  actions are `decay_node` (1) plus `form` on every incident potential edge:
+  form counts `[2,2,2,2,2,2]` ring6, `[2,3,2,2,3,2]` grid2x3,
+  `[5,1,1,1,1,1]` star6, `[5,5,5,5,5,5]` complete6; enabled `conduct`, `renew`
+  and `decay_edge` counts are 0. Thus pathway formation is available under the
+  full alphabet and is not disabled by the state. The counterfactual
+  no-`form`/no-`renew` history class (kinds withheld from execution; alphabet
+  still full) reaches exactly all-zero plus the 6 single-active states
+  (7 states), max active sites 1, 0 closed and 0 renewed; the withheld `form`
+  actions remain enabled under the full alphabet at all 6 single-active states
+  (12/14/10/30 enabled form actions observed for ring/grid/star/complete,
+  equal to `2|E|`). Conduct cannot alter propagation without an active
+  pathway.
 - **Removed pathway (external ablation to lifetime 0) over all renewed
   full-support architectures with cost <=20.** Exact aggregate cases:
 
@@ -219,20 +323,32 @@ explicitly **not** counted as rule events (an endogenous two-step
 | `star6` | 1 | 5 | 5 | 0 | 5/5 | 0 | 5/5 |
 | `complete6` | 10,656 | 68,340 | 22,440 | 45,900 | 68,340/68,340 | 0 | 68,340/68,340 |
 
-  Constructive exact restoration is impossible for every case: both endpoints
-  remain active and `l_e=0`, so `form` (needs exactly one active endpoint),
-  `renew` (needs `0<l<2`) and `decay_edge` (needs `l>0`) cannot write the
-  removed register; no constructive event writes it. With decay allowed as
-  repair, exact restoration costs exactly **4** one-site-write events for every
-  case: `decay_node u`, `form e`, `conduct v->u`, `renew e` (witness replayed
-  68,340 times for complete6). The matching lower bound is two edge-register
-  writes (`form 0->1`, `renew 1->2`) plus one site write to deactivate an
-  endpoint plus one site write to reactivate it. A single `decay_edge` 2->1 is
-  instead repairable exactly by one `renew` in every case.
-- **Minimum pair witness.** `seed_0, form_01, conduct_0_to_1, renew_01` builds a
-  renewed 2-site collective in 4 events; external removal of edge `01` makes it
-  not closed and propagation distance `None` (was 1); constructive edge-write
-  actions after removal = 0; all-actions repair
+  The constructive exact restoration column is a `CONSTRUCTIVE`-subset
+  diagnostic only (0 cases): both endpoints remain active and `l_e=0`, so
+  `form` (needs exactly one active endpoint), `renew` (needs `0<l<2`) and
+  `decay_edge` (needs `l>0`) cannot write the removed register; no constructive
+  event writes it. The all-actions column uses the full six-kind alphabet and
+  is the matched comparison: exact restoration costs exactly **4**
+  one-site-write events for every case, `decay_node u`, `form e`,
+  `conduct v->u`, `renew e` (witness replayed 68,340 times for complete6). The
+  matching lower bound is two edge-register writes (`form 0->1`, `renew 1->2`)
+  plus one site write to deactivate an endpoint plus one site write to
+  reactivate it. A single `decay_edge` 2->1 is instead repairable exactly by one
+  `renew` in every case.
+- **Minimum pair witness (corrected).** `seed_0, form_01, conduct_0_to_1,
+  renew_01` builds a renewed 2-site collective `s*` (both sites active,
+  `l_01=2`) in 4 events. State `s*` has **0 enabled conduct events** because
+  both endpoints are active; `operational_accessibility(0,1)` is minimum 0
+  conduct events (target already active in the source causal closure), with
+  active-graph hop 1 and potential-graph hop 1—not executable distance 1.
+  External removal of edge `01` (`l_01->0`) leaves both sites active but no
+  active pathway: 0 enabled conducts, operational accessibility `None`,
+  active-graph hop `None`, potential-graph hop 1, and `closed_collective`
+  false. The matched executable-propagation comparison uses the same
+  full-alphabet one-event `decay_node_1` continuation in both states: the
+  intact state then enables 1 conduct `conduct_0_to_1` with operational minimum
+  1 (replayed witness), while the removed state enables 0 conducts and minimum
+  `None`. Constructive edge-write actions after removal = 0; all-actions repair
   `decay_node_0, form_01, conduct_1_to_0, renew_01` restores the exact state in
   4 events. This is the smallest intact/removed match and locates the boundary
   of constructive maintenance: renewal must happen proactively.
@@ -248,7 +364,7 @@ one-site-write locality checked on 33–87 enabled events over those samples. Al
 checks passed with 0 mismatches. Sample states include all-zero, all single-site
 states, seed-orbit witness finals, full-potential finals and matched-budget
 witness finals. The all-zero state is automorphism-fixed; no rule or predicate
-names a site. Exhaustive predicate/formula checks are on `n=4` BFS reachable
+names a site. Exhaustive predicate/formula checks are on `n=4` constructive BFS reachable
 states; `n=6` symmetry checks are structural plus declared samples, not all
 state-space samples.
 
@@ -259,22 +375,27 @@ Commands run from
 
 ```bash
 python3 b4_study.py        # writes b4_results.json (exact finite study)
-python3 b4_verify.py       # PASS 654 independent checks, 0 errors
+python3 b4_verify.py       # PASS 1568 independent checks, 0 errors; writes b4_verification.json
 PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_b4.py
-# 12 passed
+# 13 passed
 ```
 
 `b4_verify.py` is a separate re-implementation (no import of `b4_core`) of edge
 constructors, event semantics, predicates, connected-subgraph enumeration,
-bridge/diameter/pair-sum metrics, n=4 constructive BFS and witness replay; it
-recomputes all reported budget counts/statistics and controls and compares to
-`b4_results.json`. Counts are reproducibility scaffolding, not progress claims.
+bridge/diameter/pair-sum metrics, n=4 constructive BFS, witness replay, the
+independent executable-conduct operational accessibility BFS, and full-alphabet
+prevented/removed control replay; it recomputes all reported budget
+counts/statistics, layer labels, zero-enabled-conduct fields and controls and
+compares to `b4_results.json`. It writes `b4_verification.json` with
+`ok`, `checks`, `errors` and the `results_sha256` of the checked results. Counts
+are reproducibility scaffolding, not progress claims.
 
 Files: `b4_core.py` (semantics, symmetries, enumeration, histories, controls),
 `b4_study.py` (study driver), `b4_verify.py` (independent verifier),
-`test_b4.py` (12 pytest contract tests), `b4_results.json` (exact machine
-results including every witness history). No other repository file was
-changed by this B4 work.
+`test_b4.py` (13 pytest contract tests), `b4_results.json` (exact machine
+results including every witness history), `b4_verification.json` (independent
+verifier summary and results hash). No other repository file was changed by
+this B4 work.
 
 ## External literature and prior-art evidence
 
@@ -346,6 +467,17 @@ qualification and model design, not transfer of theorems.
   are supplied opportunities; only active pathway registers are endogenously
   formed/renewed/decayed. The supplied potential adjacency is not free active
   connectivity: its geometry constrains achievable active architectures.
+- Metric layers are strictly separated: potential-graph hops, realized
+  active-pathway graph hop diameter/pair sum (architecture structure), and
+  executable conduct operational accessibility (exact BFS over enabled conduct
+  histories with replayed witnesses). Full-support states have zero enabled
+  conduct events, so architecture diameter/pair sums are not executable
+  propagation latency.
+- Controls use the same full six-kind alphabet. Prevented controls are
+  counterfactual withheld-event history classes; their full-alphabet enabled
+  actions are reported, so they are not restricted-alphabet models. The
+  `CONSTRUCTIVE`-subset calibration and restoration diagnostic is explicitly
+  labeled and not treated as a matched full-alphabet comparison.
 - `complete6` full labeled state space was not enumerated; all edge-subset
   architecture statistics are exact (`2^15` enumeration), all witnesses are
   replayed locally, and the constructive distance formula is exhaustively

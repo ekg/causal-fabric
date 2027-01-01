@@ -18,8 +18,8 @@ renewal `ρ k^α`, the exact mean
 `E₁=(1/δ)Σ_{j≤n} j^{−β} ∏_{i<j}(λ i^{α−β})`, `λ=ρ/δ`, places lifetimes in a
 trichotomy governed by `γ=α−β`: bounded for every `λ>0` when `γ<0`;
 superexponential (`log E₁/(n log n)→γ`) when `γ>0`; and at `γ=0`,
-bounded/log/polynomial/exponential across `λ=1`, with critical `λ=1` scaling
-`Θ(n^{1−α})` for `α<1`, `log n` for `α=1`, bounded for `α>1`. Fixed basal
+bounded for `λ<1`, polynomial/log/bounded at `λ=1` (`Θ(n^{1−α})` for
+`α<1`, `log n` for `α=1`, bounded for `α>1`), exponential for `λ>1`. Fixed basal
 repair `m` shifts critical scaling to `Θ(n^m)` without moving `λ=1`. For
 contact-type renewal on finite graphs, exact lumped/orbit-quotient formulas and
 labelled micro checks give matched-budget thresholds (`B=2β|E|/n`): star `0`,
@@ -191,8 +191,10 @@ t_{j+1}/t_j = λ j^{α−β} (j/(j+1))^β.
    `t_n` and `2t_n`. `log t_n = (n−1)log λ + γ log((n−1)!) − β log n − log δ
    = γ n log n − γ n + O(n + log n)`; divide by `n log n`. ∎
 3. **`γ=0`.** Then `t_j = λ^{j−1}/(δ j^α)` and:
-   - `λ<1`: `E_1` is bounded and increases to `(1/δ) Li_α(λ)` (since
-     `t_{j+1}/t_j = λ(j/(j+1))^α → λ<1`);
+   - `λ<1`: `E_1` is bounded and increases to
+     `(1/(δλ)) Li_α(λ) = (1/δ) Σ_{j≥1} λ^{j−1}/j^α` (since
+     `t_{j+1}/t_j = λ(j/(j+1))^α → λ<1`); the `1/λ` factor is required
+     because `Li_α(λ) = Σ_{j≥1} λ^j/j^α`;
    - `λ=1`: `E_1=(1/δ)Σ_{j=1}^n j^{−α}` with classes
      - `0≤α<1`: `Θ(n^{1−α})` (polynomial);
      - `α=1`: `H_n/δ = (log n + γ_E + O(1/n))/δ` (logarithmic);
@@ -200,6 +202,13 @@ t_{j+1}/t_j = λ j^{α−β} (j/(j+1))^β.
    - `λ>1`: `E_1` is exponential: `t_{j+1}/t_j→λ>1`, last term dominates,
      `E_1 ~ (1/δ)(λ/(λ−1)) λ^{n−1} n^{−α}` and
      `(1/n) log E_1 → log λ`.
+
+At `α=β=0`, `δ=1`, `λ=1/2`, the exact finite values are
+`E_1(n)=(1/δ)Σ_{j≤n}λ^{j−1}=2(1−2^{−n})→2`; omitting the `1/λ` factor would
+incorrectly give `Li_0(λ)/δ=λ/(δ(1−λ))=1`. The exact finite values and the
+symbolic limits `2`, `log4=2log2`, `π²/6−(log2)²` for `α=β=0,1,2`, `λ=1/2` are
+recorded in `data/results.json` (`subcritical_limit_checks`) and checked in
+`verify.py` check 7 and `test_a6.py`.
 
 *Proofs.* All are immediate from the ratio and standard partial-sum classes;
 exact finite checks for `α,β∈{0,1,2}`, `λ∈{1/2,1,2}`, `n∈{4,8,16}` are in
@@ -285,10 +294,12 @@ rates (`β=δ=1`, matched budget `B=2`) has rate-weighted uniform-seed mean
 Doering et al. and Ball et al.:
 
 ```
-E_1^{K_n} = Σ_{j=1}^n (1/j) ∏_{i=1}^{j−1} λ_B(1 − i/n).
+E_1^{K_n} = (1/δ) Σ_{j=1}^n (1/j) ∏_{i=1}^{j−1} λ_B(1 − i/n),
+λ_B = β n/δ.
 ```
 
-Classes as `n→∞` for fixed `λ_B` (Doering et al. §2.2; Ball et al. Lemma 3):
+Classes as `n→∞` for fixed `λ_B` (`δ=1` in the displayed class limits;
+general `δ` multiplies by `1/δ`; Doering et al. §2.2; Ball et al. Lemma 3):
 `λ_B<1` bounded to `−log(1−λ_B)/λ_B`; `λ_B=1` `~(1/2)log n` from one seed
 (`~1.5687√(π/2)√n` from macroscopic occupancy, Doering Eq. (21)); `λ_B>1`
 `(1/n)log E_1→log λ_B−1+1/λ_B>0` (exponential).
@@ -337,12 +348,16 @@ micro state; full `2^6` labelled micro solves match stored values. Classes for
 path/ring: threshold is `λ_c(Z)`, the contact-process critical value on `ℤ`
 (per-neighbour convention). For `λ<λ_c(Z)`: from full occupancy on finite boxes
 `τ/log n→const>0` in probability (Mountford et al. §1 citing DL88);
-from a single finite seed extinction is fast/bounded. At `λ=λ_c`: `τ/n→∞` and
-`τ/n^4→0` in probability for boxes (`λ_c` extinction a.s. from finite seeds;
-Bezuidenhout–Grimmett). For `λ>λ_c(Z)`: exponential lifetimes uniformly over
-bounded-degree trees and graphs with a bounded-degree spanning tree
-(Mountford et al. Theorems 1.1–1.3; `P_n` is a tree, `C_n` has spanning tree
-`P_n`). **[read + secondary-read for BG]**
+from a single finite seed extinction is fast/bounded. At `λ=λ_c`: for boxes started from full occupancy,
+`τ/n→∞` and `τ/n^4→0` in probability (Mountford et al. §1, where
+`τ=τ^{\underline{1}}` is full occupancy; `λ_c` extinction is a.s. from any
+finite seed, Bezuidenhout–Grimmett). For `λ>λ_c(Z)`: full-occupancy
+exponential lifetimes uniformly over bounded-degree trees and graphs with a
+bounded-degree spanning tree (Mountford et al. Theorems 1.1–1.3; `P_n` is a
+tree, `C_n` has spanning tree `P_n`); for path/ring a single-seed exponential
+lower bound follows by the standard positive-probability growth-to-full-
+occupancy bridge and attractiveness, not by a critical transfer.
+**[read + secondary-read for BG]**
 
 ### 3.2 Matched budget normalization
 
@@ -383,8 +398,8 @@ Using `b=B/δ`:
 | geometry | exact/normalized threshold | lifetime scale from one seed | full-occupancy scale |
 |---|---|---|---|
 | star `S_{n−1}` | `b_c=0` (exp for every fixed `b>0`); crossover `b≍2/√n` | `exp(c_λ n)` with `λ→b/2` (Jo); `O(log n)` at `b=Θ(1/√n)` (Huang–Durrett) | same exp scale |
-| complete `K_n` | `b_c=1` (`λ_B=b n/(n−1)→b`) | `b<1` bounded; `b=1` critical; `b>1` `exp(n g(b))`, `g(b)=log b−1+1/b` | `b<1` `Θ(log n)`; `b=1` `Θ(√n)`; `b>1` same exp scale |
-| path / ring | `b_c=2λ_c(Z)` | `b<b_c` bounded (finite seed); `b=b_c` critical `τ/n→∞`, `τ/n^4→0`; `b>b_c` `exp(Θ(n))` | `b<b_c` `Θ(log n)`; `b=b_c` critical; `b>b_c` `exp(Θ(n))` |
+| complete `K_n` | `b_c=1` (`λ_B=b n/(n−1)→b`) | `b<1` bounded; `b=1` critical `~(1/2)log n`; `b>1` `exp(n g(b))`, `g(b)=log b−1+1/b` | `b<1` `Θ(log n)`; `b=1` `Θ(√n)`; `b>1` same exp scale |
+| path / ring | `b_c=2λ_c(Z)` | `b<b_c` bounded (finite seed); `b=b_c` extinction a.s. on `ℤ` from a finite seed (no finite-box single-seed critical law asserted); `b>b_c` `exp(Θ(n))` | `b<b_c` `Θ(log n)`; `b=b_c` `τ/n→∞`, `τ/n^4→0` (full-occupancy boxes); `b>b_c` `exp(Θ(n))` |
 
 Ordering: `b_c(star)=0 < b_c(complete)=1 ≤ b_c(path/ring)=2λ_c(Z)`.
 The right inequality is rigorous from the standard branching/first-moment bound
@@ -401,6 +416,21 @@ rate `g(4)=log4−1+1/4≈0.6363` exceeds star rate
 `E_1≈11 468` greater than star `E_1≈5 470`; at `B=2` star (`≈40.5`) exceeds
 complete (`≈24.3`). Geometry changes thresholds and rates differently across
 the budget axis.
+
+**Critical initial-law boundary.** Mountford et al. explicitly define
+`τ=τ^{\underline{1}}` as the extinction time from full occupancy; the critical
+finite-box bounds `τ/n→∞` and `τ/n^4→0` are therefore full-occupancy
+statements, not single-seed statements. At `b=b_c` on `ℤ`, a single finite seed
+dies out a.s. (Bezuidenhout–Grimmett, §5.2), so no critical single-seed
+infinite-volume persistence exists; by contrast the full-occupancy law on `ℤ`
+has `τ=∞` a.s. for every `λ≥0` (§5.3). The same initial-law sensitivity is
+already visible in the exact finite complete-graph model: at matched critical
+budget `b=1` (`λ_B=n/(n−1)→1`), one seed gives `~(1/2)log n` whereas
+macroscopic occupancy gives `Θ(√n)` (Doering et al. Eq. (21); Ball et al.
+Lemma 3). Exact `K_n` values at `B=1` for `n=8,16,32,64` are in
+`data/results.json` (`initial_law_boundary`) and checked in `verify.py`
+check 8. Thus critical lifetime scaling is indexed by the declared initial
+distribution and limit order (M3–M5), not by `b` alone.
 
 ---
 
@@ -619,15 +649,17 @@ and this note.
 
 - `python3 study.py` → writes deterministic `data/results.json` (~10 s);
   self-consistency failures: 0.
-- `python3 verify.py` → `VERIFY A6 PASS`, 18 exact check groups: independent
+- `python3 verify.py` → `VERIFY A6 PASS`, 20 exact check groups: independent
   product-sum/dense birth–death recomputation of all monomial and basal rows,
-  exact boundedness/domination certificates, matched-budget identity, full
-  recomputation of stored geometry rows (ring/path/grid quotient, complete
-  product formula, star local dense equations), orbit-invariance on every micro
-  state, star lumping on all 32 labelled N=4 micro states, independent
-  `2^6=64`-state full micro solves for all five geometries (time and UES
-  events), rate-rescaling identities, measure-distinction check, numeric flags.
-- `python3 -m pytest -q -p no:cacheprovider test_a6.py` → 9 passed.
+  exact boundedness/domination certificates, symbolic/exact subcritical-limit
+  factor verification, critical-threshold initial-law boundary recomputation,
+  matched-budget identity, full recomputation of stored geometry rows
+  (ring/path/grid quotient, complete product formula, star local dense
+  equations), orbit-invariance on every micro state, star lumping on all 32
+  labelled N=4 micro states, independent `2^6=64`-state full micro solves for
+  all five geometries (time and UES events), rate-rescaling identities,
+  measure-distinction check, numeric flags.
+- `python3 -m pytest -q -p no:cacheprovider test_a6.py` → 11 passed.
 
 **Exact vs numeric.** All expectations, tables, lumping/orbit checks and
 residual identities use `Fraction`/sympy `QQ`. Decimals are renderings.
@@ -638,13 +670,17 @@ load-bearing.
 
 **Scope limits / residual risks.**
 
-- Exact computations are finite `n≤16` (ring `n≤10`, path `n≤8`); asymptotic
-  classes rest on cited theorems plus Theorem 1, not on small-`n` fits. Small-`n`
-  tables show crossings and finite-size caution.
+- Exact computations are finite: the main geometry tables use `n≤16` (ring
+  `n≤10`, path `n≤8`); the monomial subcritical-limit and complete-graph
+  initial-law boundary checks extend to `n≤64`. Asymptotic classes rest on
+  cited theorems plus Theorem 1, not on small-`n` fits. Small-`n` tables show
+  crossings and finite-size caution.
 - `λ_c(Z)` is not solved; thresholds are stated in terms of it (orientation
   numeric `≈1.6489` is non-load-bearing). Critical finite-box exponents are
   quoted from Mountford et al.'s account of prior art, with citation keys not
-  independently expanded.
+  independently expanded; those critical bounds are full-occupancy statements
+  (Mountford et al. define `τ=τ^{\underline{1}}`) and are not transferred to
+  single seeds.
 - Bezuidenhout–Grimmett primary PDF was a non-extractable scan; theorem status
   rests on accessible peer-reviewed restatements (Velasco §2.2; Huang–Durrett
   p.164). Pemantle (1992) original PDF was blocked (HTTP 403); tree thresholds

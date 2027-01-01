@@ -61,6 +61,7 @@ from __future__ import annotations
 from fractions import Fraction
 from typing import Dict, Iterable, List, Sequence, Tuple
 
+import sympy as sp
 from sympy import QQ
 from sympy.polys.matrices import DomainMatrix
 
@@ -252,7 +253,13 @@ def monomial_product_sum(
 def monomial_e1_closed(
     n: int, alpha: int, beta: int, rho, delta=1
 ) -> Fraction:
-    """E_1 = sum_{j=1}^n (1/(delta j^beta)) prod_{i<j}(lambda i^{alpha-beta})."""
+    """E_1 = sum_{j=1}^n (1/(delta j^beta)) prod_{i<j}(lambda i^{alpha-beta}).
+
+    This is the exact finite-n formula.  For gamma = alpha - beta = 0 and
+    0 < lambda = rho/delta < 1 its n -> infinity limit is
+    ``(1/(delta*lambda)) * Li_alpha(lambda)``, not
+    ``(1/delta) * Li_alpha(lambda)``; see ``monomial_subcritical_limit``.
+    """
     lam = as_fraction(rho) / as_fraction(delta)
     total = F(0)
     prod = F(1)
@@ -264,6 +271,44 @@ def monomial_e1_closed(
             else:
                 prod *= lam / F(j ** (beta - alpha))
     return total
+
+
+def monomial_subcritical_limit(alpha, rho, delta=1):
+    """Symbolic n -> infinity limit for gamma=0 and 0 < lambda < 1.
+
+    With lambda = rho/delta and alpha = beta >= 0, the finite-n mean is
+
+        E_1(n) = (1/delta) * sum_{j=1}^n lambda**(j-1) / j**alpha,
+
+    so for 0 < lambda < 1
+
+        lim_{n->infinity} E_1(n)
+            = (1/(delta*lambda)) * Li_alpha(lambda)
+            = (1/delta) * sum_{j>=1} lambda**(j-1) / j**alpha.
+
+    The factor 1/lambda is required because
+    ``Li_alpha(lambda) = sum_{j>=1} lambda**j / j**alpha``.
+    Returns a sympy expression; for alpha = beta = 0 it evaluates to the
+    rational ``1/(delta*(1-lambda))`` (2 at delta=1, lambda=1/2).
+    """
+    lam = as_fraction(rho) / as_fraction(delta)
+    if not (F(0) < lam < F(1)):
+        raise ValueError("subcritical limit requires 0 < lambda < 1")
+    lam_s = sp.Rational(lam.numerator, lam.denominator)
+    delta_f = as_fraction(delta)
+    delta_s = sp.Rational(delta_f.numerator, delta_f.denominator)
+    return sp.polylog(alpha, lam_s) / (delta_s * lam_s)
+
+
+def monomial_zero_exponent_limit(rho, delta=1) -> Fraction:
+    """Exact rational subcritical limit for alpha = beta = 0, 0 < lambda < 1.
+
+    E_1(n) = (1/delta) * sum_{j=1}^n lambda**(j-1) -> 1/(delta*(1-lambda)).
+    """
+    lam = as_fraction(rho) / as_fraction(delta)
+    if not (F(0) < lam < F(1)):
+        raise ValueError("subcritical limit requires 0 < lambda < 1")
+    return F(1) / (as_fraction(delta) * (F(1) - lam))
 
 
 def monomial_class(alpha, beta, lam) -> str:

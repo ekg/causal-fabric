@@ -9,6 +9,7 @@ from __future__ import annotations
 from fractions import Fraction as F
 
 import pytest
+import sympy as sp
 
 import models as M
 
@@ -157,6 +158,50 @@ def test_declared_measures_time_vs_ues_event_count():
     assert M.complete_expected_events(8, 1).denominator == 1
     # harmonic-number pure-decay boundary identity (zero births)
     assert M.bd_expected_time(8, lambda k: F(0), lambda k: F(k), 8) == M.harmonic(8)
+
+
+def test_gamma0_subcritical_limit_factor():
+    # alpha=beta=0, delta=1, lambda=1/2: E1(n)=2*(1-2^{-n}) -> 2 (not 1).
+    for n in (1, 4, 8, 16, 32, 64):
+        e1 = M.monomial_expected(n, 0, 0, F(1, 2), 1)
+        assert e1 == F(2) - F(1, 2 ** (n - 1))
+        assert e1 < F(2)
+    assert M.monomial_zero_exponent_limit(F(1, 2), 1) == F(2)
+    assert M.monomial_expected(64, 0, 0, F(1, 2), 1) > F(1999, 1000)
+    # Symbolic corrected limits (1/(delta*lambda))*Li_alpha(lambda).
+    assert sp.simplify(
+        sp.expand_func(M.monomial_subcritical_limit(0, F(1, 2), 1)) - 2
+    ) == 0
+    assert sp.simplify(
+        sp.expand_func(M.monomial_subcritical_limit(1, F(1, 2), 1))
+        - 2 * sp.log(2)
+    ) == 0
+    assert sp.simplify(
+        sp.expand_func(M.monomial_subcritical_limit(2, F(1, 2), 1))
+        - (sp.pi ** 2 / 6 - sp.log(2) ** 2)
+    ) == 0
+    # Finite n=64 values are near the corrected limits, far from the naive
+    # missing-factor values (log 2 ~ 0.693 and Li_2(1/2) ~ 0.582).
+    assert F(138, 100) < M.monomial_expected(64, 1, 1, F(1, 2), 1) < F(139, 100)
+    assert F(116, 100) < M.monomial_expected(64, 2, 2, F(1, 2), 1) < F(117, 100)
+    with pytest.raises(ValueError):
+        M.monomial_subcritical_limit(1, 1)
+    with pytest.raises(ValueError):
+        M.monomial_zero_exponent_limit(F(1), 1)
+
+
+def test_critical_initial_law_boundary_complete_graph():
+    # Matched critical-threshold budget B=1: beta=1/(n-1), lambda_B=n/(n-1)->1.
+    # Exact finite-n values show an increasing full-occupancy/single-seed ratio,
+    # illustrating that critical scaling is indexed by the initial law.
+    ratios = []
+    for n in (8, 16, 32, 64):
+        beta = F(1, n - 1)
+        e1 = M.complete_expected(n, beta, 1, 1)
+        eall = M.complete_expected(n, beta, 1, n)
+        assert eall > e1
+        ratios.append(eall / e1)
+    assert all(b > a for a, b in zip(ratios, ratios[1:]))
 
 
 def test_discrete_threshold_class_labels():

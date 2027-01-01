@@ -24,6 +24,7 @@ if str(HERE) not in sys.path:
 
 import models as M  # noqa: E402
 
+import sympy as sp  # noqa: E402
 from sympy import QQ  # noqa: E402
 from sympy.polys.matrices import DomainMatrix  # noqa: E402
 
@@ -357,6 +358,93 @@ def check_meta_and_monomial(D) -> None:
     ok("basal: stored values match independent product form; lambda=1 closed forms verified; lam=1/2 bounded with explicit geometric tail certificate; lam=2 increasing")
 
 
+def check_subcritical_limit(D) -> None:
+    sec = D.get("subcritical_limit_checks")
+    assert sec is not None, "missing subcritical_limit_checks section"
+    rows = sec["rows"]
+    assert len(rows) == 3 * 5
+    by_alpha: Dict[int, List[Tuple[int, F]]] = {}
+    for r in rows:
+        a, b = r["alpha"], r["beta"]
+        assert a == b and r["gamma"] == 0
+        assert F(r["lambda"]) == F(1, 2) and F(r["delta"]) == 1
+        n = r["n"]
+        val = decode(r["E1_exact"])
+        # independent exact finite sum for gamma=0: (1/delta) sum lam^(j-1)/j^a
+        ref = F(0)
+        prod = F(1)
+        for j in range(1, n + 1):
+            ref += prod / F(j ** a)
+            if j < n:
+                prod *= F(1, 2)
+        assert val == ref, f"finite subcritical value mismatch a={a} n={n}"
+        assert val == local_monomial_e1(n, a, a, F(1, 2))
+        by_alpha.setdefault(a, []).append((n, val))
+
+    # Corrected alpha=beta=0 limit is 2, not 1: E1(n) = 2*(1-2^{-n}).
+    for n, val in by_alpha[0]:
+        assert val == F(2) - F(1, 2 ** (n - 1))
+        assert val < F(2)
+    assert by_alpha[0][-1][0] == 64 and by_alpha[0][-1][1] > F(1999, 1000)
+    for r in rows:
+        if r["alpha"] == 0:
+            assert decode(r["limit_exact"]) == F(2)
+
+    # Exact rational bounds at n=64 separate the corrected limits
+    # (2*log 2 ~= 1.386294; pi^2/6-(log 2)^2 ~= 1.164481) from the naive
+    # missing-factor values (log 2 ~= 0.693147; Li_2(1/2) ~= 0.582241).
+    v1 = dict(by_alpha[1])[64]
+    v2 = dict(by_alpha[2])[64]
+    assert F(138, 100) < v1 < F(139, 100)
+    assert F(116, 100) < v2 < F(117, 100)
+
+    # Symbolic verification of the load-bearing 1/lambda factor.
+    lam_s = sp.Rational(1, 2)
+    delta_s = sp.Integer(1)
+    expected = {
+        0: sp.Integer(2),
+        1: 2 * sp.log(2),
+        2: sp.pi ** 2 / 6 - sp.log(2) ** 2,
+    }
+    for a, exp in expected.items():
+        corrected = sp.polylog(a, lam_s) / (delta_s * lam_s)
+        naive = sp.polylog(a, lam_s) / delta_s
+        assert sp.simplify(sp.expand_func(corrected) - exp) == 0
+        assert sp.simplify(sp.expand_func(naive) - exp) != 0
+    ok("gamma=0 subcritical limit: corrected factor 1/(delta*lambda) verified symbolically and exactly (alpha=beta=0: E1(n)=2(1-2^{-n})->2, not 1; alpha=1,2 limits 2*log2 and pi^2/6-(log2)^2)")
+
+
+def check_initial_law_boundary(D) -> None:
+    sec = D.get("initial_law_boundary")
+    assert sec is not None, "missing initial_law_boundary section"
+    rows = sec["rows"]
+    assert [r["n"] for r in rows] == [8, 16, 32, 64]
+    prev_ratio = None
+    for r in rows:
+        n = r["n"]
+        assert r["geometry"] == "complete" and F(r["matched_B"]) == 1
+        beta = decode(r["beta_exact"])
+        assert beta == F(1, n - 1)
+        assert F(r["lambda_B_exact"]) == F(n, n - 1)
+
+        def bb(k, n=n, beta=beta):
+            return F(0) if k >= n else beta * k * (n - k)
+
+        def dd(k):
+            return F(k)
+
+        e1 = local_bd_time_recurrence(n, bb, dd, 1)
+        eall = local_bd_time_recurrence(n, bb, dd, n)
+        assert e1 == decode(r["E_single_seed_exact"])
+        assert eall == decode(r["E_all_infected_exact"])
+        assert eall > e1
+        ratio = eall / e1
+        if prev_ratio is not None:
+            assert ratio > prev_ratio
+        prev_ratio = ratio
+    ok("critical-threshold initial-law boundary: complete-graph B=1 exact values reproduced for n=8,16,32,64; full-occupancy/single-seed ratio strictly increases (4.92/2.04 -> 15.24/2.88), so critical scaling is initial-law dependent")
+
+
 def check_geometry_tables(D) -> None:
     g = D["geometry"]
     rows = g["matched_budget_rows"]
@@ -565,6 +653,8 @@ def check_numeric_flags(D) -> None:
 def main() -> None:
     D = json.loads(DATA.read_text(encoding="utf-8"))
     check_meta_and_monomial(D)
+    check_subcritical_limit(D)
+    check_initial_law_boundary(D)
     check_geometry_tables(D)
     check_ues_and_measure_distinction(D)
     check_numeric_flags(D)

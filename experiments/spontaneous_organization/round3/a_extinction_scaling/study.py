@@ -17,6 +17,8 @@ from fractions import Fraction as F
 from pathlib import Path
 from typing import Any, Dict, List
 
+import sympy as sp
+
 sys.dont_write_bytecode = True
 
 HERE = Path(__file__).resolve().parent
@@ -95,6 +97,107 @@ def monomial_study() -> Dict[str, Any]:
             }
         )
     return {"definition": "b_k=rho*k^alpha (k<n), b_n=0; d_k=delta*k^beta", "rows": rows, "critical_identities": identities}
+
+
+def subcritical_limit_study() -> Dict[str, Any]:
+    """Exact finite values and corrected n->infinity limits for gamma=0, lambda<1.
+
+    For gamma=0 (alpha=beta) and 0<lambda<1:
+
+        E_1(n) = (1/delta) * sum_{j=1}^n lambda**(j-1) / j**alpha
+               -> (1/(delta*lambda)) * Li_alpha(lambda).
+
+    The factor 1/lambda is required (Li_alpha(lambda) = sum_{j>=1}
+    lambda**j / j**alpha).  At alpha=beta=0, delta=1, lambda=1/2 the exact
+    finite values are E_1(n) = 2*(1-2^{-n}) -> 2, not 1.
+    """
+    lam = F(1, 2)
+    delta = F(1)
+    rows: List[Dict[str, Any]] = []
+    for alpha in (0, 1, 2):
+        limit_expr = M.monomial_subcritical_limit(alpha, lam, delta)
+        limit_simplified = sp.simplify(sp.expand_func(limit_expr))
+        limit_dec = sp.N(limit_simplified, 30)
+        limit_exact = (
+            exact(M.monomial_zero_exponent_limit(lam, delta))
+            if alpha == 0
+            else None
+        )
+        for n in (4, 8, 16, 32, 64):
+            e1 = M.monomial_expected(n, alpha, alpha, lam, delta)
+            rows.append(
+                {
+                    "alpha": alpha,
+                    "beta": alpha,
+                    "gamma": 0,
+                    "lambda": str(lam),
+                    "delta": str(delta),
+                    "n": n,
+                    "E1_exact": exact(e1),
+                    "E1_decimal_approx": frac_dec(e1),
+                    "limit_formula": "(1/(delta*lambda))*Li_alpha(lambda)",
+                    "limit_symbolic": str(limit_simplified),
+                    "limit_exact": limit_exact,
+                    "limit_decimal_approx": str(limit_dec),
+                }
+            )
+    return {
+        "definition": (
+            "gamma=0 (alpha=beta), 0<lambda<1: "
+            "E_1(n)=(1/delta)*sum_{j=1}^n lambda^{j-1}/j^alpha"
+        ),
+        "correct_limit": "(1/(delta*lambda))*Li_alpha(lambda)",
+        "note": (
+            "The 1/lambda factor is required: Li_alpha(lambda)="
+            "sum_{j>=1} lambda^j/j^alpha. At alpha=beta=0, delta=1, "
+            "lambda=1/2 the limit is 2 (E_1(n)=2(1-2^{-n})), not 1."
+        ),
+        "rows": rows,
+    }
+
+
+def initial_law_boundary_study() -> Dict[str, Any]:
+    """Exact complete-graph critical-threshold contrast: one seed vs full occupancy.
+
+    At matched budget B=1 (b=1, delta=1), beta=1/(n-1) and
+    lambda_B=beta*n=n/(n-1)->1.  The infinite-n classes are single-seed
+    ~(1/2)log n and macroscopic-occupancy Theta(sqrt(n)) (Doering et al.
+    Eq. (21); Ball et al. Lemma 3).  The exact finite-n rows illustrate that
+    critical scaling is indexed by the initial distribution.
+    """
+    rows: List[Dict[str, Any]] = []
+    for n in (8, 16, 32, 64):
+        beta = F(1, n - 1)
+        e1 = M.complete_expected(n, beta, 1, 1)
+        eall = M.complete_expected(n, beta, 1, n)
+        rows.append(
+            {
+                "geometry": "complete",
+                "n": n,
+                "matched_B": "1",
+                "beta_exact": exact(beta),
+                "beta_decimal_approx": frac_dec(beta),
+                "lambda_B_exact": str(beta * n),
+                "E_single_seed_exact": exact(e1),
+                "E_single_seed_decimal_approx": frac_dec(e1),
+                "E_all_infected_exact": exact(eall),
+                "E_all_infected_decimal_approx": frac_dec(eall),
+                "ratio_all_over_single_decimal_approx": frac_dec(eall / e1),
+            }
+        )
+    return {
+        "definition": (
+            "complete graph K_n at matched critical-threshold budget B=1, "
+            "beta=1/(n-1), delta=1; lambda_B=beta*n=n/(n-1)->1"
+        ),
+        "interpretation": (
+            "Initial-law boundary: critical scaling is not a function of b alone "
+            "(single-seed asymptotically (1/2)log n vs macroscopic/full occupancy "
+            "Theta(sqrt(n)); Doering et al. Eq. (21), Ball et al. Lemma 3). "
+            "Finite-n B=1 has lambda_B>1 and is an exact finite-size illustration."
+        ),
+        "rows": rows,
+    }
 
 
 def basal_study() -> Dict[str, Any]:
@@ -425,6 +528,8 @@ def main() -> None:
             "no_randomness": True,
         },
         "monomial": monomial_study(),
+        "subcritical_limit_checks": subcritical_limit_study(),
+        "initial_law_boundary": initial_law_boundary_study(),
         "basal": basal_study(),
         "geometry": geometry_study(),
         "numeric_diagnostics": numeric_diagnostics(),

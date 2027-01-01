@@ -14,8 +14,9 @@ Round 3 Program B, worker B6.  Runs exact finite computations for:
       direct vs relay observer-identical worlds with different register cost;
       supplied dead-link unobservability.
   S5. Exact rational stochastic maintenance chain: expected absorption times,
-      exact drift formula, sustainable-bit threshold near 1/p, geometry
-      independence (chain depends on M = n + e only).
+      exact drift formulas (interior and full-occupancy boundary), interior
+      positive-drift threshold near 1/(M-1) with full occupancy always
+      negative, geometry independence (chain depends on M = n + e only).
 
 Writes data/results.json.  No physical, quantum, gravitational, metric,
 dimension or curvature claim is made; all graphs are declared potential
@@ -370,6 +371,7 @@ def stochastic_study() -> Dict[str, Any]:
             p = Fraction(p_str)
             t = C.expected_absorption_times(M, p)
             dr = C.expected_drift(M, p)
+            kcap = C.capacity_k(p)
             pos = [k for k in range(1, M) if dr[k] > 0]
             zero = [k for k in range(1, M) if dr[k] == 0]
             grid[f"M={M},p={p_str}"] = {
@@ -380,28 +382,52 @@ def stochastic_study() -> Dict[str, Any]:
                 "log10_expected_absorption_from_M": float(t[M]) if t[M] == 0 else _log10_frac(t[M]),
                 "drift_at_M": frac_str(dr[M]),
                 "drift_at_M_float": float(dr[M]),
+                "drift_at_M_negative": bool(dr[M] < 0),
+                "drift_at_M_le_minus_p_to_M": bool(dr[M] <= -(p ** M)),
                 "interior_positive_drift_k": pos,
                 "interior_zero_drift_k": zero,
                 "max_interior_positive_drift_k": max(pos) if pos else None,
+                "M_minus_1_le_k_cap": bool(M - 1 <= kcap),
+                "all_interior_positive": bool(pos == list(range(1, M))),
                 "p_times_M_float": float(p * M),
                 "one_step_full_loss_probability_p_to_M": frac_str(C.absorption_accessible_bound(M, p)),
             }
     out["grid"] = grid
 
-    # drift identity check: D(k) = 1 - p k - p^k for 1 <= k < M
+    # drift identity and difference checks: interior D(k)=1-pk-p^k (k<M),
+    # full-occupancy D(M)=1-pM-p^M-(1-p)^M, with a boundary correction in the
+    # last difference; full occupancy is always strictly negative.
     drift_identity_ok = True
+    difference_identity_ok = True
+    full_occupancy_strictly_negative = True
+    bernoulli_bound_ok = True
     for M in (5, 9, 15):
         for p_str in ("1/4", "1/10", "1/20"):
             p = Fraction(p_str)
             dr = C.expected_drift(M, p)
             for k in range(1, M):
-                if dr[k] != 1 - p * k - p ** k:
+                if dr[k] != C.interior_drift_formula(k, p):
                     drift_identity_ok = False
-            if dr[M] != 1 - p * M - p ** M - (1 - p) ** M:
+            if dr[M] != C.top_drift_formula(M, p):
                 drift_identity_ok = False
+            for k in range(1, M - 1):
+                if dr[k] - dr[k + 1] != C.drift_difference_formula(k, M, p):
+                    difference_identity_ok = False
+            if dr[M - 1] - dr[M] != C.drift_difference_formula(M - 1, M, p):
+                difference_identity_ok = False
+            if not (dr[M] < 0):
+                full_occupancy_strictly_negative = False
+            if not (dr[M] <= -(p ** M)):
+                bernoulli_bound_ok = False
     out["drift_identity"] = {
         "formula_interior": "D(k) = 1 - p*k - p**k for 1 <= k < M",
         "formula_top": "D(M) = 1 - p*M - p**M - (1-p)**M",
+        "difference_interior": "D(k) - D(k+1) = p - p**k*(1-p) for 1 <= k <= M-2",
+        "difference_boundary": "D(M-1) - D(M) = p - p**(M-1)*(1-p) + (1-p)**M",
+        "full_occupancy_strictly_negative": full_occupancy_strictly_negative,
+        "bernoulli_bound": "D(M) <= -p**M < 0 for all M >= 1 and 0 < p < 1",
+        "bernoulli_bound_verified": bernoulli_bound_ok,
+        "difference_verified_exact_on_M_5_9_15": difference_identity_ok,
         "verified_exact_on_M_5_9_15": drift_identity_ok,
     }
 
@@ -433,24 +459,56 @@ def stochastic_study() -> Dict[str, Any]:
         }
     out["maintenance_burden_exposure"] = exposure
 
-    # exact capacity threshold k_cap(p) = max{k >= 1 : p*k + p**k < 1}
+    # exact capacity threshold k_cap(p) = max({0} U {k >= 1 : p*k + p**k < 1})
     capacity = {}
     for p_str in ("1/4", "1/6", "1/10", "1/20"):
         p = Fraction(p_str)
-        kcap = 0
-        k = 1
-        while p * k + p ** k < 1:
-            kcap = k
-            k += 1
+        kcap = C.capacity_k(p)
+        M_star = kcap + 1
+        d_star = C.expected_drift(M_star, p)
+        d_over = C.expected_drift(M_star + 1, p)
+        # exact check that interior D(k_cap) > 0 and D(k_cap + 1) <= 0
+        assert (1 - p * kcap - p ** kcap) > 0
+        assert (1 - p * (kcap + 1) - p ** (kcap + 1)) <= 0
+        # all non-full states positive exactly when M <= k_cap + 1
+        assert all(d_star[k] > 0 for k in range(1, M_star))
+        assert d_star[M_star] < 0
+        # at M = k_cap + 2 the penultimate interior state is nonpositive;
+        # full occupancy remains strictly negative in both cases
+        assert d_over[M_star] <= 0
+        assert d_over[M_star + 1] < 0
+        assert d_star[M_star] <= -(p ** M_star)
+        assert d_over[M_star + 1] <= -(p ** (M_star + 1))
         capacity[p_str] = {
             "k_cap": kcap,
             "p_times_k_cap_float": float(p * kcap),
-            "drift_formula": "D(k) = 1 - p*k - p**k; k_cap is the largest k with D(k) > 0",
+            "drift_formula": "D(k) = 1 - p*k - p**k for 1 <= k < M; k_cap is the largest k >= 1 with D(k) > 0 (0 if p >= 1/2)",
+            "full_occupancy_strictly_negative": True,
+            "full_occupancy_drift_bound": "D(M) = 1 - p*M - p**M - (1-p)**M <= -p**M < 0 for all M >= 1",
+            "all_nonfull_positive_condition": "M <= k_cap + 1, equivalently (M-1)*p + p**(M-1) < 1",
+            "highest_positive_drift_state_note": "k = M-1 is the highest state that can have positive drift; k = M always has strictly negative drift",
         }
-        # exact check that D(k_cap) > 0 and D(k_cap + 1) <= 0
-        assert (1 - p * kcap - p ** kcap) > 0
-        assert (1 - p * (kcap + 1) - p ** (kcap + 1)) <= 0
     out["capacity_threshold"] = capacity
+
+    # threshold location for n=8 realizations: all non-full states positive iff
+    # (M-1)*p + p**(M-1) < 1, i.e. p below the root near 1/(M-1), strictly
+    # below it (p=1/M passes; p=1/(M-1) fails by exactly one capacity step).
+    thresholds = {}
+    for label, M in (("tree_e7", 15), ("kappa2_e8", 16),
+                     ("diam2_wagner_e12", 20), ("complete_diam1_e28", 36)):
+        k_at_1_over_M = C.capacity_k(Fraction(1, M))
+        k_at_1_over_M_minus_1 = C.capacity_k(Fraction(1, M - 1))
+        assert k_at_1_over_M == M - 1
+        assert k_at_1_over_M_minus_1 == M - 2
+        thresholds[label] = {
+            "M": M,
+            "exact_condition_all_nonfull_positive": f"({M - 1})*p + p**{M - 1} < 1",
+            "approx_p_threshold": float(Fraction(1, M - 1)),
+            "approx_threshold_note": "root of (M-1)*p + p**(M-1) = 1 is slightly below 1/(M-1)",
+            "p_eq_1_over_M_k_cap": k_at_1_over_M,
+            "p_eq_1_over_M_minus_1_k_cap": k_at_1_over_M_minus_1,
+        }
+    out["interior_positive_thresholds_n8"] = thresholds
 
     # lifetime vs M saturation table (strictly increasing, plateau above capacity)
     sat: Dict[str, Any] = {}

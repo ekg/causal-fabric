@@ -78,6 +78,9 @@ arXiv:1203.2972.
   for `lambda in (lambda_1, lambda_2]` weak survival (positive probability
   never to die out but each site eventually permanently healthy); `lambda >
   lambda_2` strong survival [attributed to Pemantle 1992].
+- Explicit notation: `tau = tau^{\underline{1}}`, i.e. the extinction time
+  started from full occupancy (`tau^A_G = inf{t: xi^A_t = 0}` is defined for
+  general `A`, and `tau` without superscript denotes full occupancy).
 - Finite boxes `{0,...,n}^d` regimes recalled in §1:
   - `lambda < lambda_c(Z^d)`: `tau/log n` converges in probability to a
     constant [reference DL88 in Mountford et al. §1];
@@ -86,16 +89,28 @@ arXiv:1203.2972.
   - `lambda > lambda_c`: `lim log E[tau]/n^d` exists and
     `tau/E[tau] => Exp(1)` [references DS88, Mo93, Mo99 in Mountford et al.
     §1].
-  (The bracketed citation keys are reproduced exactly as printed in the
-  fetched Mountford et al. introduction; their full bibliographic expansions
-  were not independently re-read in this session.)
+  All three are full-occupancy (`tau = tau^{\underline{1}}`) statements. In
+  particular the critical finite-box bounds are not single-seed claims; for an
+  arbitrary nonempty initial set `A`, Proposition 3.2(1) states only a
+  stretched-exponential lower bound `P[tau^A >= e^{c n^alpha}] >= c` (and
+  Theorems 1.1–1.3 are also stated for full occupancy `tau`).
+  (Bracketed keys as printed in Mountford et al.; the reference list of the
+  fetched PDF expands: [DL88] R. Durrett and X. Liu, “The contact process on a
+  finite set,” Ann. Probab. 16:1158–1173 (1988); [DST89] R. Durrett,
+  R. H. Schonmann and N. Tanaka, “The contact process on a finite set III: the
+  critical case,” Ann. Probab. 17:1303–1321 (1989); [DS88] R. Durrett and
+  R. H. Schonmann, “The contact process on a finite set II,” Ann. Probab.
+  16:1570–1583 (1988). The other bracketed keys [Mo93], [Mo99] remain as
+  printed in the introduction and were not expanded here.)
 - Theorems 1.1–1.3: for `lambda > lambda_c(Z)`, uniformly over trees of bounded
   degree and graphs with a bounded-degree spanning tree:
   `inf_T log E[tau_T]/n >= c`, `tau/E[tau] => Exp(1)`,
   `P(tau_T >= e^{c n}) -> 1`. (A ring `C_n` has a spanning path `P_n`, hence is
   covered by the spanning-tree class; a path is a tree.)
 - Used for: matched-budget path/ring threshold and supercritical exponential
-  class; finite-box subcritical/critical scaling; tree weak/strong survival.
+  class; finite-box subcritical/critical full-occupancy scaling; tree
+  weak/strong survival. The initial-law boundary (critical scaling is not
+  transferred to single seeds) is recorded in the A6 note §3.3.
 
 ### Huang & Durrett (2020)
 
@@ -204,6 +219,13 @@ T. E. Harris, "Contact interactions on a lattice," *Annals of Probability*
 
 ### Standard/elementary
 
+- **[elementary]** `gamma=0`, `0<lambda<1` monomial subcritical limit:
+  `E_1(n)=(1/delta) sum_{j<=n} lambda^{j-1}/j^alpha ->
+  (1/(delta*lambda)) Li_alpha(lambda)` (with the `1/lambda` factor). At
+  `alpha=beta=0`, `delta=1`, `lambda=1/2`, exact finite values are
+  `E_1(n)=2(1-2^{-n}) -> 2`, not `1`. Verified in
+  `data/results.json` (`subcritical_limit_checks`), `verify.py` check 7 and
+  `test_a6.py::test_gamma0_subcritical_limit_factor`.
 - **[elementary]** harmonic-number maximum of `n` i.i.d. `Exp(1)` variables;
   first-moment bound `lambda_c(Z^d) >= 1/(2d)` giving `lambda_c(Z) >= 1/2`
   (standard branching-random-walk comparison; also stated in Swart lecture

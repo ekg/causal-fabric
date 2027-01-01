@@ -3,9 +3,12 @@
 
 Verifies required docs/code/data/visualizations, manifest hashes and coverage
 (with claim_sha256 + claim_count), preservation of all prior tracked files
-against git baseline 5277dc49 (only AO Dialectic Stage-1 paths and the exact
-stage-1 discovery note may be new/changed), verifier PASS with tamper floor,
-pytest, visualize.py --check, and Lean compile + axiom audit.
+against git baseline 5277dc49 (only AO Dialectic Stage-1 paths, the exact
+stage-1 discovery note, and operator-authorized additive Spontaneous
+Organization successor paths may be new/changed; prior frozen files remain
+byte-identical, and successor files are not part of the Stage-1 manifest/
+results), verifier PASS with tamper floor, pytest, visualize.py --check, and
+Lean compile + axiom audit.
 """
 from __future__ import annotations
 
@@ -43,16 +46,30 @@ DISCOVERY_REL = f".pi/dialectic/runs/{RUN_ID}/discoveries/stage-1.md"
 DISCOVERY = ROOT / DISCOVERY_REL
 AGENDA = "AUTONOMOUS_ORGANIZATION_AGENDA.md"
 # Baseline 5277dc49 frozen prior trees/root claims remain byte-identical.
-# Only the AO Dialectic Stage-1 trees and the exact mandatory stage-1 discovery
-# note may be new/changed; every other tracked or .pi path is a preservation
-# failure.
+# Allowed prefixes cover the AO Dialectic Stage-1 trees plus the additive
+# Spontaneous Organization successor paths authorized by the 2026-12-31
+# operator directive and OPERATOR_ACCEPTANCE_20261231.md. None of these paths
+# existed at baseline 5277dc49; every other tracked or .pi path change remains
+# a preservation failure. Successor files are additive artifacts outside the
+# Stage-1 manifest/results and are not verified as Stage-1 deliverables here.
 ALLOWED_PREFIXES = (
     "experiments/autonomous_organization/dialectic/",
     "notes/autonomous_organization/dialectic/",
+    "experiments/spontaneous_organization/",
+    "notes/spontaneous_organization/",
 )
 # The mandatory stage-1 discovery note is tracked in the stage commit and must
 # be allowed exactly; every other .pi change remains a preservation failure.
-ALLOWED_EXACT_PATHS = (DISCOVERY_REL,)
+# SPONTANEOUS_ORGANIZATION_PROGRAM.md is the exact additive successor program
+# brief authorized by the operator. manuscript_spontaneous_organization.md is
+# the optionally allowed future exact living-doc path (absent today; also
+# outside the Stage-1 manifest/results). All other root/frozen path changes
+# remain rejected.
+ALLOWED_EXACT_PATHS = (
+    DISCOVERY_REL,
+    "SPONTANEOUS_ORGANIZATION_PROGRAM.md",
+    "manuscript_spontaneous_organization.md",
+)
 
 
 def _path_allowed(rel: str) -> bool:

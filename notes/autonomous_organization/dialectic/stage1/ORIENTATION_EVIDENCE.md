@@ -260,3 +260,35 @@ orientation-compliant is therefore withdrawn. Scientific results remain
 verified; mandatory orientation compliance still requires explicit operator
 acceptance of the documented historical exceptions or a comprehensive
 compliant replacement.
+
+## Resolution — operator-accepted historical exceptions (procedural loop closed)
+
+On 2027-01-01, commit `f83034a7` recorded the operator directive of
+2026-12-31 explicitly accepting the documented historical Stage-1 orientation
+and provenance exceptions identified through the twelfth audit
+(`OPERATOR_ACCEPTANCE_20261231.md`). Under that explicit acceptance, the
+procedural orientation/audit loop for Stage 1 is closed per the operator
+directive. The twelfth-auditor correction above is retained as factual
+historical record; its "unresolved" wording is withdrawn as current status and
+retained only as historical status, replaced by the disposition **accepted
+historical exception**. No retrospective compliance is claimed: the documented
+reading-order deviations remain historical facts and are not claimed cured,
+and no reader compliance beyond what is documented above is claimed.
+
+Current merged `main` (`9766c17a`) preserves the Stage-1 replacement tree
+(byte-identical to `f83034a7` for the Stage-1 paths) and additively integrates
+the Round-1 (`131755e9`) and Round-2 (`9766c17a`) Spontaneous Organization
+successor research. Historical branches remain preserved at
+`ao-stage1-pre-replacement` (`8010ee86`) and
+`spontaneous-organization-round1` (`be8a6dcb`). `check_stage1.py` allows only
+the AO Dialectic Stage-1 prefixes, the exact discovery note, the
+operator-authorized additive successor prefixes
+(`experiments/spontaneous_organization/`, `notes/spontaneous_organization/`),
+the exact successor brief `SPONTANEOUS_ORGANIZATION_PROGRAM.md`, and the
+optional exact future living-doc path `manuscript_spontaneous_organization.md`;
+all other frozen prior/root tracked changes remain rejected and baseline
+`5277dc49` prior files remain byte-identical. The Stage-1 `manifest.json` was
+refreshed over the same 30 required artifacts with the updated
+`check_stage1.py` hash; `claim_count=11`, `claim_sha256`
+`9e3b2b371a3f4302c423be609a796b42582ccce9db71f8cd8f608bffa6d20160`, the
+five Lean theorem names, and tamper floor `1252/16` are unchanged.

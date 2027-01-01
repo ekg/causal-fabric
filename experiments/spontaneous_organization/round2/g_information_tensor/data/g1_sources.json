@@ -1,0 +1,122 @@
+{
+  "schema": "round2_g1_sources_v1",
+  "lane": "round2_g_information_tensor_G1",
+  "retrieved_utc": "2026-01-01",
+  "evidence_label_conventions": {
+    "primary_fetched": "full text read/fetched in this session via fetch_content",
+    "primary_metadata_only": "bibliographic metadata/abstract only; inherited label from committed Round-1 Lane G ledger",
+    "secondary_formula_check": "formula checked in fetched secondary/software source, attributed to primary"
+  },
+  "sources": [
+    {
+      "id": "HAM50",
+      "citation": "R. W. Hamming, 'Error Detecting and Error Correcting Codes', Bell System Technical Journal 29(2):147-160, April 1950, DOI 10.1002/j.1538-7305.1950.tb00463.x.",
+      "url": "https://zoo.cs.yale.edu/classes/cs323/doc/Hamming.pdf",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "Section 5 p.155 Table V: distance 1 uniqueness; distance 2 single-error detection; distance 3 single-error correction; distance 4 single correction plus double detection.",
+        "Section 6 p.156: maximum single-error-detecting code in the n-cube is 2^{n-1} points (proof by splitting into two (n-1)-cubes; p.157 continuation); equivalence definition p.156: interchange of positions and complementing values in any position.",
+        "Section 3 pp.152-153 Table III: seven-position single-error-correcting code admits 16 code symbols; decoding by parity-check positions.",
+        "Section 7 pp.157-158: sphere-packing bound at most 2^n/(n+1) single-error-correcting code symbols; p.158 notes n=4 (m=1,k=3) has at most two code symbols."
+      ],
+      "use_in_lane": "Primary source for min-distance 2/3 thresholds, binary capacity 2^{n-1}, equivalence under local binary coordinate permutations/complementations, the [7,4,3] 16-codeword construction, and sphere-packing lower bounds for unknown single-site overwrite. No novelty claimed for the codes or bounds."
+    },
+    {
+      "id": "ABU79",
+      "citation": "A. V. Aho, C. Beeri, J. D. Ullman, 'The Theory of Joins in Relational Data Bases (Extended Abstract)', Proc. ACM SIGMOD 1979, pp. 107-112.",
+      "url": "https://harrymoreno.com/assets/greatPapersInCompSci/7.1_-_The_theory_of_joins_in_relational_databases-A._V._Aho%2C_C._Beeri%2CJ.D._Ullman.pdf",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "Section 2 pp.108-109: projection pi_Y, natural join, and lossless join property (join of projections equals projection onto union); otherwise lossy join.",
+        "Theorem 1 p.109: O(n^4) algorithm to test lossless join under functional dependencies.",
+        "Corollary 1 p.110: R join S lossless iff R cap S -> R or R cap S -> S.",
+        "Section 5 p.112: multivalued dependency tuple-interchange definition; Theorem 4 p.112: with multivalued dependencies a set of schemes has a subset with lossy join iff some pair has lossy join."
+      ],
+      "use_in_lane": "Prior art for L_1(E)=0 iff E=box(E) (lossless join / join dependency); our per-fiber lossless condition uses this criterion; no novelty claimed."
+    },
+    {
+      "id": "EIG71",
+      "citation": "M. Eigen, 'Selforganization of Matter and the Evolution of Biological Macromolecules', Die Naturwissenschaften 58(10):465-523, 1971.",
+      "url": "https://dosequis.colorado.edu/Courses/MethodsLogic/papers/Eigen1971.pdf",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "Section 1.2.2 p.467: instruction requires information; information theory as communication theory requires information to be present ab initio.",
+        "Section II.5 p.480 'Quality Factor and Error Distribution', Table 8: probability q of exact reproduction of a single digit; error-free copy probability Q=q^nu (Eq. 4); expectation value of errors nu(1-q) (Eq. 1); Poisson error distribution (Eq. 6).",
+        "p.480 Eq. (9): stable-selection criterion nu < ln(sigma_min)/ln(q), and Eq. (10) approximation 1/nu approx ln(sigma_min)/(1-q) defining a limiting information content V_max that can be correctly reproduced and maintained under a given single-digit recognition accuracy q."
+      ],
+      "use_in_lane": "Conceptual prior art: persistence of encoded information under copying errors is bounded by recognition fidelity and error distribution. G1's damage graphs/min-distance conditions are deterministic finite-set counterparts in the declared abstract local-realization model; no evolutionary-selection, biological or physical claim is imported."
+    },
+    {
+      "id": "WAT60",
+      "citation": "S. Watanabe, 'Information Theoretical Analysis of Multivariate Correlation', IBM Journal of Research and Development 4(1):66-82, 1960, DOI 10.1147/rd.41.0066.",
+      "url": "https://doi.org/10.1147/rd.41.0066",
+      "evidence": "primary_metadata_only",
+      "loaded_content": [
+        "Inherited from committed Round-1 Lane G ledger: DOI/bibliographic metadata verified; original PDF not retrievable (HTTP 403).",
+        "Formula TC = sum_i H(X_i)-H(X_1,...,X_n) verified via dit documentation and primary abstract snippet; zero iff mutually independent."
+      ],
+      "secondary_checks": [
+        {
+          "url": "https://github.com/dit/dit/blob/main/docs/measures/multivariate/total_correlation.rst",
+          "evidence": "primary_fetched"
+        }
+      ],
+      "use_in_lane": "Inherited definition of total correlation; G1 only uses the Round-1 exact uniform-on-support TC arithmetic."
+    },
+    {
+      "id": "TOM16",
+      "citation": "M. Tomassoli, 'Information Theory for Machine Learning', technical tutorial (2016), 49 pp.",
+      "url": "https://raw.githubusercontent.com/mtomassoli/papers/master/inftheory.pdf",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "Inherited from committed Round-1 Lane G ledger: Section 7 p.17 H(p)<=log2 n; Section 13.4 p.37 TC = KL(p || prod_i p_i) = sum_i H(p_i)-H(p) >= 0, zero iff mutually independent."
+      ],
+      "use_in_lane": "Independent confirmation of standard entropy/TC identities; no novelty claimed."
+    },
+    {
+      "id": "KA20",
+      "citation": "D. Krakauer, N. Bertschinger, E. Olbrich, J. C. Flack, N. Ay, 'The information theory of individuality', Theory in Biosciences 139 (2020) 209-223; arXiv:1412.2447.",
+      "url": "https://arxiv.org/abs/1412.2447",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "Inherited from committed Round-1 Lane G ledger: abstract framing individuality via information-theoretic partitions that propagate information from past to future; spurious aggregations do not."
+      ],
+      "use_in_lane": "Conceptual prior art for coarse-grained informational units; not load-bearing for G1 theorems."
+    },
+    {
+      "id": "RC18",
+      "citation": "A. T. Rupe, J. P. Crutchfield, 'Local causal states and discrete coherent structures', Chaos 28(7):075312 (2018), DOI 10.1063/1.5021130; arXiv:1801.00515.",
+      "url": "https://arxiv.org/abs/1801.00515",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "Inherited from committed Round-1 Lane G ledger: behavior-driven local causal states for coherent structures in discrete dynamical fields."
+      ],
+      "use_in_lane": "Conceptual prior art for behavior-based structure discovery; not load-bearing for G1."
+    },
+    {
+      "id": "OUM05",
+      "citation": "S.-i. Oum, 'Rank-width and vertex-minors', Journal of Combinatorial Theory, Series B 95(1):79-100, 2005, DOI 10.1016/j.jctb.2005.03.003.",
+      "url": "https://mathsci.kaist.ac.kr/~sangil/pdf/vminor1.pdf",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "Inherited from committed Round-1 Lane G ledger: Definition 2.1 cut-rank; Proposition 3.1 lambda_M(X)=cutrk_G(X)+1; Corollary 3.2 branch-width = rank-width+1."
+      ],
+      "use_in_lane": "Background context for cut ranks/matroid connectivity; G1's flattening ranks are standard matrix ranks and no rank-width theorem is used."
+    },
+    {
+      "id": "MS08",
+      "citation": "I. L. Markov, Y. Shi, 'Simulating Quantum Computation by Contracting Tensor Networks', SIAM J. Comput. 38(3):963-981, 2008, DOI 10.1137/050644756; arXiv:quant-ph/0511069.",
+      "url": "https://arxiv.org/abs/quant-ph/0511069",
+      "evidence": "primary_fetched",
+      "loaded_content": [
+        "Inherited from committed Round-1 Lane G ledger: circuit with underlying graph treewidth d contracted in T^{O(1)} exp[O(d)] time."
+      ],
+      "use_in_lane": "Background tensor-network resource context; no contraction algorithm or physical claim used in G1."
+    }
+  ],
+  "concurrent_read_only_neighbors": {
+    "round2_g3_note": "notes/spontaneous_organization/round2/G3_tensor_geometry_exact_examples.md",
+    "round2_g3_results": "experiments/spontaneous_organization/round2/g_information_tensor/data/results.json",
+    "relation": "Independent concurrent Program G study of flattening/MPS ranks, erasure survival, repair event cost and Singleton bound. G1 reuses no G3 file; overlap is noted and G3's ledger records Singleton 1964 primary_fetched. G1 adds class-level persistence capacity (components of damage graphs), known vs unknown overwrite, representation-operation map, projection-loss census and the 3-phase lossless premium frontier."
+  }
+}

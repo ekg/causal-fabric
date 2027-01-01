@@ -1,0 +1,93 @@
+{
+  "description": "Two hand-designed calibration worlds for instrument validation only; they are not scored as held-out discoveries.",
+  "worlds": [
+    {
+      "alphabet": [
+        0,
+        1
+      ],
+      "calibration_label": "static_identity",
+      "event_law": "uniform_edges",
+      "expected_coarse": {
+        "all0": {
+          "frozen_only": true,
+          "micro_active_positive": false,
+          "sink_scc_count": 3
+        },
+        "iid_uniform": {
+          "frozen_only": true,
+          "micro_active_positive": false,
+          "sink_scc_count": 3
+        }
+      },
+      "id": "cal_identity",
+      "interaction": "complete",
+      "local_kernel": {
+        "0,0": {
+          "0,0": "1/1"
+        },
+        "0,1": {
+          "0,1": "1/1"
+        },
+        "1,0": {
+          "1,0": "1/1"
+        },
+        "1,1": {
+          "1,1": "1/1"
+        }
+      },
+      "n": 4
+    },
+    {
+      "alphabet": [
+        0,
+        1
+      ],
+      "calibration_label": "pure_pair_reset_noise",
+      "event_law": "uniform_edges",
+      "expected_coarse": {
+        "all0": {
+          "expected_spatial_order": "0/1",
+          "frozen_only": false,
+          "micro_active_positive": true,
+          "uniform_stationary": true
+        },
+        "iid_uniform": {
+          "expected_spatial_order": "0/1",
+          "frozen_only": false,
+          "micro_active_positive": true,
+          "uniform_stationary": true
+        }
+      },
+      "id": "cal_random_reset",
+      "interaction": "complete",
+      "local_kernel": {
+        "0,0": {
+          "0,0": "1/4",
+          "0,1": "1/4",
+          "1,0": "1/4",
+          "1,1": "1/4"
+        },
+        "0,1": {
+          "0,0": "1/4",
+          "0,1": "1/4",
+          "1,0": "1/4",
+          "1,1": "1/4"
+        },
+        "1,0": {
+          "0,0": "1/4",
+          "0,1": "1/4",
+          "1,0": "1/4",
+          "1,1": "1/4"
+        },
+        "1,1": {
+          "0,0": "1/4",
+          "0,1": "1/4",
+          "1,0": "1/4",
+          "1,1": "1/4"
+        }
+      },
+      "n": 4
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "accessibility": "every SVG has role=img, <title> and <desc>; bars/points carry <title> tooltips; colors are paired with text labels",
+  "figures": [
+    {
+      "categories": [
+        "DYN",
+        "FROZEN",
+        "PN",
+        "CORE",
+        "ACTIVE",
+        "GEN_INC",
+        "GEN_UNIFORM"
+      ],
+      "desc": "Exact counts of worlds satisfying each preregistered organization target on the 216 heldout queries and the 216 random-reset and 216 static-identity matched null controls. Shows that broader definitions such as ACTIVE include static, consensus, and noisy worlds; DYN is the primary dynamic non-consensus target.",
+      "file": "target_sensitivity.svg",
+      "role": "img",
+      "series_names": [
+        "queries n=216",
+        "random_reset nulls n=216",
+        "static_identity nulls n=216"
+      ],
+      "title": "C4 target-definition sensitivity (216 heldout queries and matched nulls)",
+      "y_label": "world count"
+    },
+    {
+      "categories": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "desc": "Preregistered depth-2 threshold tree accuracy and balanced accuracy for DYN on 216 heldout queries at public horizon L=1,2,3 versus training majority baseline and mean of 20 label-shuffled learner nulls. Primary decision is L=2; H1 status is recorded in results.json.",
+      "file": "observer_accuracy.svg",
+      "role": "img",
+      "series_names": [
+        "tree accuracy (DYN)",
+        "tree balanced acc (DYN)",
+        "majority accuracy (DYN)",
+        "label-shuffle mean acc (DYN)"
+      ],
+      "title": "C4 blinded observer accuracy on held-out DYN across public horizons",
+      "y_label": "accuracy / balanced accuracy"
+    },
+    {
+      "categories": [
+        "rule:voter",
+        "rule:split",
+        "rule:biased_voter",
+        "rule:noisy_copy1",
+        "rule:random_structural_a",
+        "rule:random_structural_b",
+        "topo:path",
+        "topo:star",
+        "topo:grid2x3",
+        "topo:K33"
+      ],
+      "desc": "For each held-out rule family (rule-shift and both-shift queries) and each held-out topology family (path, star, grid2x3, K33 queries), fraction of worlds with true DYN (exact terminal SCC property) versus fraction predicted DYN=true by the L=2 observer tree. Disagreements are raw false positives/negatives, not averaged.",
+      "file": "family_breakdown.svg",
+      "role": "img",
+      "series_names": [
+        "true DYN rate",
+        "observer predicted-true rate"
+      ],
+      "title": "C4 held-out rule/topology DYN truth rate vs blinded prediction rate",
+      "y_label": "fraction of worlds"
+    },
+    {
+      "desc": "Active-site fraction versus event step for retained exact trajectories: shortest witness path from the initial state into a terminal SCC followed by an illustrative 12-step lexicographic continuation. Representative worlds were selected by a fixed preregistered rule (split/star5/allzero formation; swap/path5/one_active maintenance; stay/star5/one_active static; noisy_stay/grid2x3/allzero noisy; all0/K33/one_active failure; matched random_reset null). All worlds' exact witness trajectories are retained in data/trajectories.json.",
+      "file": "trajectories.svg",
+      "role": "img",
+      "series_names": [
+        "formation: q0192 (split, star, n=5, DYN=False)",
+        "maintenance: q0139 (swap, path, n=5, DYN=True)",
+        "static: q0081 (stay, star, n=5, DYN=False)",
+        "noisy: q0164 (noisy_stay, grid2x3, n=6, DYN=False)",
+        "failure: q0103 (all0, K33, n=6, DYN=False)",
+        "matched_random_reset: c0384 (random_reset, star, n=5, DYN=False)"
+      ],
+      "title": "C4 retained witness trajectories for preregistered representative worlds"
+    }
+  ],
+  "raw_file_hashes": {
+    "data/predictions/L2/predictions.json": "3d80bfa0ca054faeff330868d6e3df75624e399370159918ba941e90b6fb2217",
+    "data/public_manifest.json": "9d2c0eb6fd9b0d6094cc3ef7d4979e6bc3f434168c24cf62fe5f19978228f39a",
+    "data/results.json": "8562955ec70c0e9b91e15c804574dc94503e3f991754fd66004a97dafbc95d15",
+    "data/reveal_log.json": "eeb32ab982b96b5fd7211bea023c28b3a47ea21a380ac882a9467a4072e58664",
+    "data/trajectories.json": "77afeed3a1198f70cf6f3afe65c36662c08bac6849dd44ad0d0b5b3790559981"
+  },
+  "representative_selection": {
+    "representatives": [
+      {
+        "DYN_truth": false,
+        "kind": "query",
+        "n_steps_witness": 4,
+        "panel_label": "formation",
+        "trajectory_events_plotted": 16,
+        "world_id": "q0192"
+      },
+      {
+        "DYN_truth": true,
+        "kind": "query",
+        "n_steps_witness": 0,
+        "panel_label": "maintenance",
+        "trajectory_events_plotted": 12,
+        "world_id": "q0139"
+      },
+      {
+        "DYN_truth": false,
+        "kind": "query",
+        "n_steps_witness": 0,
+        "panel_label": "static",
+        "trajectory_events_plotted": 12,
+        "world_id": "q0081"
+      },
+      {
+        "DYN_truth": false,
+        "kind": "query",
+        "n_steps_witness": 0,
+        "panel_label": "noisy",
+        "trajectory_events_plotted": 12,
+        "world_id": "q0164"
+      },
+      {
+        "DYN_truth": false,
+        "kind": "query",
+        "n_steps_witness": 1,
+        "panel_label": "failure",
+        "trajectory_events_plotted": 13,
+        "world_id": "q0103"
+      },
+      {
+        "DYN_truth": false,
+        "kind": "null",
+        "n_steps_witness": 0,
+        "panel_label": "matched_random_reset",
+        "trajectory_events_plotted": 12,
+        "world_id": "c0384"
+      }
+    ],
+    "rule": "first sorted query id matching preregistered (rule, topology, n, ic) tuple; fallback first matching rule; matched random_reset null of formation query if present"
+  },
+  "role": "visualization_metadata",
+  "schema": "C4-VIS-1.0"
+}

@@ -1,0 +1,5181 @@
+{
+  "exhaustive_family": {
+    "2": {
+      "P1_violations": 0,
+      "P2_cases_checked": 128,
+      "P2_violations": 0,
+      "P3_guarded_attr_cases": 48,
+      "P3_guarded_dclosure_closed": 0,
+      "P3_guarded_violations": 0,
+      "P3_unguarded_attr_cases": 144,
+      "P3_unguarded_dclosure_closed_cases": 104,
+      "guarded_all_inactive_in_attr": 0,
+      "guarded_empty_worlds": 16,
+      "library_events": 6,
+      "n": 2,
+      "worlds": 64
+    },
+    "3": {
+      "P1_violations": 0,
+      "P2_cases_checked": 12288,
+      "P2_violations": 0,
+      "P3_guarded_attr_cases": 3584,
+      "P3_guarded_dclosure_closed": 0,
+      "P3_guarded_violations": 0,
+      "P3_unguarded_attr_cases": 25088,
+      "P3_unguarded_dclosure_closed_cases": 17216,
+      "guarded_all_inactive_in_attr": 0,
+      "guarded_empty_worlds": 512,
+      "library_events": 12,
+      "n": 3,
+      "worlds": 4096
+    }
+  },
+  "formation_checks": [
+    {
+      "example_target_states": [],
+      "label": "M forced raw in x0 disables AB formation",
+      "n_target_states_reached": 0,
+      "target": "AB",
+      "target_reachable": false,
+      "world": "bootstrap_marker",
+      "x0_override": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "example_target_states": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "label": "M present in x0 reaches AB (formation possible)",
+      "n_target_states_reached": 2,
+      "target": "AB",
+      "target_reachable": true,
+      "world": "bootstrap_marker",
+      "x0_override": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "example_target_states": [],
+      "label": "R forced raw in x0 disables C capability",
+      "n_target_states_reached": 0,
+      "target": "C_active",
+      "target_reachable": false,
+      "world": "extension_only",
+      "x0_override": [
+        0,
+        0
+      ]
+    }
+  ],
+  "gateway_tests": [
+    {
+      "K": [
+        "A",
+        "B"
+      ],
+      "capability_site": "C",
+      "gateway": true,
+      "intact_reachable": true,
+      "label": "AB enables derivative C",
+      "reachable_with_K_ablated": false,
+      "world": "mutual_two_role_extension"
+    },
+    {
+      "K": [
+        "R"
+      ],
+      "capability_site": "C",
+      "gateway": true,
+      "intact_reachable": true,
+      "label": "R enables C (while R itself is not repairable)",
+      "reachable_with_K_ablated": false,
+      "world": "extension_only"
+    },
+    {
+      "K": [
+        "M"
+      ],
+      "capability_site": "A",
+      "gateway": true,
+      "intact_reachable": true,
+      "label": "M enables first A formation",
+      "reachable_with_K_ablated": false,
+      "world": "bootstrap_marker"
+    },
+    {
+      "K": [
+        "N0"
+      ],
+      "capability_site": "N1",
+      "gateway": false,
+      "intact_reachable": true,
+      "label": "negative control: N0 does not gate N1",
+      "reachable_with_K_ablated": true,
+      "world": "toggle_noise"
+    }
+  ],
+  "model_version": "d2-1",
+  "predicate_legends": {
+    "d_closure_closed": "Attr(K) closed under resetting any single active site",
+    "guarded_global": "no assignment with zero active K-roles creates a K-role",
+    "guarded_local": "no K-local blank assignment creates a K-role (maintenance-local guard)",
+    "leak_free": "no enabled event from an exact-K state activates a site outside K",
+    "minimal_cores": "inclusion-minimal nonempty K satisfying the named predicate",
+    "regenerative_closure": "every single lost K-role regenerates from K\\{r} inside K",
+    "repair_core_ok": "one-shot single-active-site reset repair to exact Collect(K)",
+    "rule_ablation_core_cut": "minimal K whose production-rule deletion leaves no regenerative core",
+    "state_ablation_cut": "minimal K whose reset from reference state makes target unreachable",
+    "type_closure": "every role has a K-local producer/refresher (static; ignores loss/order)"
+  },
+  "scope": "exact finite local-event worlds; deterministic partial one-site-write events; no clock, probability, asymptotic, or physical claim",
+  "special_checks": {
+    "all_events_one_site_write": true,
+    "bootstrap_marker": {
+      "AB_with_M_state_reachable_from_x0": true,
+      "AB_without_M_state_reachable_from_x0": true,
+      "all_pre_first_AB_states_have_M_active": true,
+      "drop_M_state_reachable_from_x0": true,
+      "pre_first_AB_states": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    "mutual_two_role": {
+      "all_inactive_enabled_events": [],
+      "all_inactive_state": [
+        0,
+        0
+      ],
+      "both_active_reachable_from_all_inactive": false,
+      "both_active_states_reachable_from_x0": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "static_identity": {
+      "reachable_states": [
+        [
+          1
+        ]
+      ],
+      "x0_enabled_events": [
+        "renew_A"
+      ],
+      "x0_non_identity_successors": []
+    },
+    "toggle_noise": {
+      "all_events_enabled_at_every_state": true
+    },
+    "unguarded_setter": {
+      "AB_reachable_from_all_inactive": true
+    }
+  },
+  "summary": {
+    "bootstrap_marker": {
+      "min_regen_guarded": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "min_regenerative": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "min_repair": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "min_type_closure": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "n_states": 8,
+      "rule_cuts": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "state_cuts": {
+        "AB": {
+          "(0, 1, 1)": [
+            [
+              "A",
+              "B"
+            ]
+          ],
+          "(1, 1, 1)": [
+            [
+              "M",
+              "A",
+              "B"
+            ]
+          ]
+        },
+        "ABM": {
+          "(1, 1, 1)": [
+            [
+              "M"
+            ]
+          ]
+        }
+      }
+    },
+    "extension_only": {
+      "min_regen_guarded": [],
+      "min_regenerative": [],
+      "min_repair": [],
+      "min_type_closure": [],
+      "n_states": 4,
+      "rule_cuts": [],
+      "state_cuts": {
+        "R": {
+          "(1, 0)": [
+            [
+              "R"
+            ]
+          ]
+        }
+      }
+    },
+    "mutual_two_role": {
+      "min_regen_guarded": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "min_regenerative": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "min_repair": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "min_type_closure": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "n_states": 4,
+      "rule_cuts": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "state_cuts": {
+        "both_active": {
+          "(1, 1)": [
+            [
+              "A",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    "mutual_two_role_extension": {
+      "min_regen_guarded": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "min_regenerative": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "min_repair": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "min_type_closure": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "n_states": 8,
+      "rule_cuts": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "state_cuts": {
+        "AB": {
+          "(1, 1, 0)": [
+            [
+              "A",
+              "B"
+            ]
+          ],
+          "(1, 1, 1)": [
+            [
+              "A",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    "same_type_three_tokens": {
+      "min_regen_guarded": [
+        [
+          "R0",
+          "R1"
+        ],
+        [
+          "R0",
+          "R2"
+        ],
+        [
+          "R1",
+          "R2"
+        ]
+      ],
+      "min_regenerative": [
+        [
+          "R0",
+          "R1"
+        ],
+        [
+          "R0",
+          "R2"
+        ],
+        [
+          "R1",
+          "R2"
+        ]
+      ],
+      "min_repair": [
+        [
+          "R0",
+          "R1"
+        ],
+        [
+          "R0",
+          "R2"
+        ],
+        [
+          "R1",
+          "R2"
+        ]
+      ],
+      "min_type_closure": [
+        [
+          "R0",
+          "R1"
+        ],
+        [
+          "R0",
+          "R2"
+        ],
+        [
+          "R1",
+          "R2"
+        ]
+      ],
+      "n_states": 8,
+      "rule_cuts": [
+        [
+          "R0",
+          "R1"
+        ],
+        [
+          "R0",
+          "R2"
+        ],
+        [
+          "R1",
+          "R2"
+        ]
+      ],
+      "state_cuts": {
+        "at_least_one_active": {
+          "(1, 1, 1)": [
+            [
+              "R0",
+              "R1",
+              "R2"
+            ]
+          ]
+        },
+        "at_least_two_active": {
+          "(1, 1, 1)": [
+            [
+              "R0",
+              "R1",
+              "R2"
+            ]
+          ]
+        }
+      }
+    },
+    "selfguard_refresh_only": {
+      "min_regen_guarded": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "min_regenerative": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "min_repair": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "min_type_closure": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "n_states": 12,
+      "rule_cuts": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "state_cuts": {
+        "ABC": {
+          "(1, 1, 1)": [
+            [
+              "C"
+            ],
+            [
+              "A",
+              "B"
+            ]
+          ]
+        }
+      }
+    },
+    "static_identity": {
+      "min_regen_guarded": [],
+      "min_regenerative": [],
+      "min_repair": [],
+      "min_type_closure": [
+        [
+          "A"
+        ]
+      ],
+      "n_states": 2,
+      "rule_cuts": [],
+      "state_cuts": {
+        "A": {
+          "(1,)": [
+            [
+              "A"
+            ]
+          ]
+        }
+      }
+    },
+    "toggle_noise": {
+      "min_regen_guarded": [],
+      "min_regenerative": [
+        [
+          "N0"
+        ],
+        [
+          "N1"
+        ]
+      ],
+      "min_repair": [
+        [
+          "N0"
+        ],
+        [
+          "N1"
+        ]
+      ],
+      "min_type_closure": [
+        [
+          "N0"
+        ],
+        [
+          "N1"
+        ]
+      ],
+      "n_states": 4,
+      "rule_cuts": [
+        [
+          "N0",
+          "N1"
+        ]
+      ],
+      "state_cuts": {
+        "both_active": {
+          "(1, 1)": []
+        }
+      }
+    },
+    "two_independent_cycles": {
+      "min_regen_guarded": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "min_regenerative": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "min_repair": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "min_type_closure": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "n_states": 16,
+      "rule_cuts": [
+        [
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "D"
+        ]
+      ],
+      "state_cuts": {
+        "cycle_disjunction": {
+          "(1, 1, 1, 1)": [
+            [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          ]
+        }
+      }
+    },
+    "unguarded_setter": {
+      "min_regen_guarded": [],
+      "min_regenerative": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "min_repair": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "min_type_closure": [
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "n_states": 4,
+      "rule_cuts": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "state_cuts": {
+        "AB": {
+          "(1, 1)": []
+        }
+      }
+    }
+  },
+  "worlds": {
+    "bootstrap_marker": {
+      "active_values": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "alphabets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "core_details": [
+        {
+          "core": [
+            "A",
+            "B"
+          ],
+          "d_closure": {
+            "attr_size": 7,
+            "closed": false,
+            "failure_witness": {
+              "damage_site": 2,
+              "damage_site_name": "B",
+              "from": [
+                0,
+                0,
+                1
+              ],
+              "to": [
+                0,
+                0,
+                0
+              ]
+            },
+            "x0_can_reach_core": true
+          },
+          "one_shot_repair_core": {
+            "cost_histogram": {
+              "1": 2
+            },
+            "first_failure": null,
+            "min_cost": 1,
+            "n_cases": 2,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          }
+        }
+      ],
+      "description": "M is an initial scaffold/seed enabling the first A; A,B then form a guarded mutual cycle. M can be released after A,B exist and has no producer.",
+      "events": [
+        {
+          "footprint": [
+            "A",
+            "M"
+          ],
+          "name": "bootstrap_A_from_M",
+          "write": "A"
+        },
+        {
+          "footprint": [
+            "B",
+            "A"
+          ],
+          "name": "make_B_from_A",
+          "write": "B"
+        },
+        {
+          "footprint": [
+            "A",
+            "B"
+          ],
+          "name": "make_A_from_B",
+          "write": "A"
+        },
+        {
+          "footprint": [
+            "M",
+            "A",
+            "B"
+          ],
+          "name": "drop_M_after_AB",
+          "write": "M"
+        },
+        {
+          "footprint": [
+            "A"
+          ],
+          "name": "decay_A",
+          "write": "A"
+        },
+        {
+          "footprint": [
+            "B"
+          ],
+          "name": "decay_B",
+          "write": "B"
+        }
+      ],
+      "minimal_guarded_local": {
+        "cores": [
+          [
+            "M"
+          ],
+          [
+            "A"
+          ],
+          [
+            "B"
+          ]
+        ],
+        "count": 3,
+        "intersection": [],
+        "union": [
+          "M",
+          "A",
+          "B"
+        ]
+      },
+      "minimal_leak_free": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_regenerative_and_guarded_local": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_regenerative_and_leak_free": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_regenerative_closure": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_repair_and_guarded_local": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_repair_core": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_type_closure": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "n_reachable_from_x0": 8,
+      "n_states": 8,
+      "name": "bootstrap_marker",
+      "reachable_from_x0": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rule_ablation_core_cuts": {
+        "applicable": true,
+        "minimal_cuts": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ]
+        ],
+        "single_site_kills_all_cores": {
+          "A": true,
+          "B": true,
+          "M": false
+        }
+      },
+      "site_names": [
+        "M",
+        "A",
+        "B"
+      ],
+      "subset_table": {
+        "A": {
+          "d_closure_attr_size": 7,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "A"
+          ],
+          "type_closure": false
+        },
+        "A,B": {
+          "d_closure_attr_size": 7,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": true,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "A",
+            "B"
+          ],
+          "type_closure": true
+        },
+        "B": {
+          "d_closure_attr_size": 7,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "B"
+          ],
+          "type_closure": false
+        },
+        "M": {
+          "d_closure_attr_size": 4,
+          "d_closure_closed": false,
+          "guarded_global": true,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "M"
+          ],
+          "type_closure": false
+        },
+        "M,A": {
+          "d_closure_attr_size": 4,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "M",
+            "A"
+          ],
+          "type_closure": false
+        },
+        "M,A,B": {
+          "d_closure_attr_size": 4,
+          "d_closure_closed": false,
+          "guarded_global": true,
+          "guarded_local": true,
+          "leak_free": true,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "M",
+            "A",
+            "B"
+          ],
+          "type_closure": false
+        },
+        "M,B": {
+          "d_closure_attr_size": 4,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "M",
+            "B"
+          ],
+          "type_closure": false
+        }
+      },
+      "targets": [
+        {
+          "description": "A and B active (M ignored)",
+          "n_states": 2,
+          "name": "AB",
+          "one_shot_repair_all_sites": {
+            "cost_histogram": {
+              "0": 1,
+              "1": 4
+            },
+            "first_failure": null,
+            "min_cost": 0,
+            "n_cases": 5,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          },
+          "state_ablation_by_reference": [
+            {
+              "minimal_state_ablation_cuts": [
+                [
+                  "M",
+                  "A",
+                  "B"
+                ]
+              ],
+              "reachable_from_x0": true,
+              "reference_state": [
+                1,
+                1,
+                1
+              ]
+            },
+            {
+              "minimal_state_ablation_cuts": [
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "reachable_from_x0": true,
+              "reference_state": [
+                0,
+                1,
+                1
+              ]
+            }
+          ],
+          "states": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "description": "A, B and M active (predicate encodes M)",
+          "n_states": 1,
+          "name": "ABM",
+          "one_shot_repair_all_sites": {
+            "cost_histogram": {
+              "1": 2
+            },
+            "first_failure": {
+              "damage_site": 0,
+              "damage_site_name": "M",
+              "from": [
+                1,
+                1,
+                1
+              ],
+              "to": [
+                0,
+                1,
+                1
+              ]
+            },
+            "min_cost": null,
+            "n_cases": 3,
+            "n_unrecoverable": 1,
+            "ok": false,
+            "worst_cost": null
+          },
+          "state_ablation_by_reference": [
+            {
+              "minimal_state_ablation_cuts": [
+                [
+                  "M"
+                ]
+              ],
+              "reachable_from_x0": true,
+              "reference_state": [
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "states": [
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "x0": [
+        1,
+        0,
+        0
+      ]
+    },
+    "extension_only": {
+      "active_values": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "alphabets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "core_details": [],
+      "description": "R decays and has no producer; while present R enables capability C. Extension gateway holds; regenerative maintenance of R fails.",
+      "events": [
+        {
+          "footprint": [
+            "R"
+          ],
+          "name": "decay_R",
+          "write": "R"
+        },
+        {
+          "footprint": [
+            "C",
+            "R"
+          ],
+          "name": "unlock_C_from_R",
+          "write": "C"
+        },
+        {
+          "footprint": [
+            "C"
+          ],
+          "name": "decay_C",
+          "write": "C"
+        }
+      ],
+      "minimal_guarded_local": {
+        "cores": [
+          [
+            "R"
+          ],
+          [
+            "C"
+          ]
+        ],
+        "count": 2,
+        "intersection": [],
+        "union": [
+          "R",
+          "C"
+        ]
+      },
+      "minimal_leak_free": {
+        "cores": [
+          [
+            "C"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "C"
+        ],
+        "union": [
+          "C"
+        ]
+      },
+      "minimal_regenerative_and_guarded_local": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "minimal_regenerative_and_leak_free": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "minimal_regenerative_closure": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "minimal_repair_and_guarded_local": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "minimal_repair_core": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "minimal_type_closure": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "n_reachable_from_x0": 4,
+      "n_states": 4,
+      "name": "extension_only",
+      "reachable_from_x0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "rule_ablation_core_cuts": {
+        "applicable": false,
+        "minimal_cuts": [],
+        "reason": "no initial regenerative core",
+        "single_site_kills_all_cores": {}
+      },
+      "site_names": [
+        "R",
+        "C"
+      ],
+      "subset_table": {
+        "C": {
+          "d_closure_attr_size": 3,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": true,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "C"
+          ],
+          "type_closure": false
+        },
+        "R": {
+          "d_closure_attr_size": 2,
+          "d_closure_closed": false,
+          "guarded_global": true,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "R"
+          ],
+          "type_closure": false
+        },
+        "R,C": {
+          "d_closure_attr_size": 2,
+          "d_closure_closed": false,
+          "guarded_global": true,
+          "guarded_local": true,
+          "leak_free": true,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "R",
+            "C"
+          ],
+          "type_closure": false
+        }
+      },
+      "targets": [
+        {
+          "description": "R active (maintenance target)",
+          "n_states": 2,
+          "name": "R",
+          "one_shot_repair_all_sites": {
+            "cost_histogram": {
+              "0": 1
+            },
+            "first_failure": {
+              "damage_site": 0,
+              "damage_site_name": "R",
+              "from": [
+                1,
+                0
+              ],
+              "to": [
+                0,
+                0
+              ]
+            },
+            "min_cost": null,
+            "n_cases": 3,
+            "n_unrecoverable": 2,
+            "ok": false,
+            "worst_cost": null
+          },
+          "state_ablation_by_reference": [
+            {
+              "minimal_state_ablation_cuts": [
+                [
+                  "R"
+                ]
+              ],
+              "reachable_from_x0": true,
+              "reference_state": [
+                1,
+                0
+              ]
+            }
+          ],
+          "states": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "x0": [
+        1,
+        0
+      ]
+    },
+    "mutual_two_role": {
+      "active_values": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "alphabets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "core_details": [
+        {
+          "core": [
+            "A",
+            "B"
+          ],
+          "d_closure": {
+            "attr_size": 3,
+            "closed": false,
+            "failure_witness": {
+              "damage_site": 1,
+              "damage_site_name": "B",
+              "from": [
+                0,
+                1
+              ],
+              "to": [
+                0,
+                0
+              ]
+            },
+            "x0_can_reach_core": true
+          },
+          "one_shot_repair_core": {
+            "cost_histogram": {
+              "1": 2
+            },
+            "first_failure": null,
+            "min_cost": 1,
+            "n_cases": 2,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          }
+        }
+      ],
+      "description": "Two distinct role types A,B; guarded mutual production; single-site decay. x0 seeds A; all-inactive state is dead.",
+      "events": [
+        {
+          "footprint": [
+            "B",
+            "A"
+          ],
+          "name": "make_B_from_A",
+          "write": "B"
+        },
+        {
+          "footprint": [
+            "A",
+            "B"
+          ],
+          "name": "make_A_from_B",
+          "write": "A"
+        },
+        {
+          "footprint": [
+            "A"
+          ],
+          "name": "decay_A",
+          "write": "A"
+        },
+        {
+          "footprint": [
+            "B"
+          ],
+          "name": "decay_B",
+          "write": "B"
+        }
+      ],
+      "minimal_guarded_local": {
+        "cores": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ]
+        ],
+        "count": 2,
+        "intersection": [],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_leak_free": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_regenerative_and_guarded_local": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_regenerative_and_leak_free": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_regenerative_closure": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_repair_and_guarded_local": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_repair_core": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_type_closure": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "n_reachable_from_x0": 4,
+      "n_states": 4,
+      "name": "mutual_two_role",
+      "reachable_from_x0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "rule_ablation_core_cuts": {
+        "applicable": true,
+        "minimal_cuts": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ]
+        ],
+        "single_site_kills_all_cores": {
+          "A": true,
+          "B": true
+        }
+      },
+      "site_names": [
+        "A",
+        "B"
+      ],
+      "subset_table": {
+        "A": {
+          "d_closure_attr_size": 3,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "A"
+          ],
+          "type_closure": false
+        },
+        "A,B": {
+          "d_closure_attr_size": 3,
+          "d_closure_closed": false,
+          "guarded_global": true,
+          "guarded_local": true,
+          "leak_free": true,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "A",
+            "B"
+          ],
+          "type_closure": true
+        },
+        "B": {
+          "d_closure_attr_size": 3,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "B"
+          ],
+          "type_closure": false
+        }
+      },
+      "targets": [
+        {
+          "description": "A and B active",
+          "n_states": 1,
+          "name": "both_active",
+          "one_shot_repair_all_sites": {
+            "cost_histogram": {
+              "1": 2
+            },
+            "first_failure": null,
+            "min_cost": 1,
+            "n_cases": 2,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          },
+          "state_ablation_by_reference": [
+            {
+              "minimal_state_ablation_cuts": [
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "reachable_from_x0": true,
+              "reference_state": [
+                1,
+                1
+              ]
+            }
+          ],
+          "states": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "x0": [
+        1,
+        0
+      ]
+    },
+    "mutual_two_role_extension": {
+      "active_values": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "alphabets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "core_details": [
+        {
+          "core": [
+            "A",
+            "B"
+          ],
+          "d_closure": {
+            "attr_size": 6,
+            "closed": false,
+            "failure_witness": {
+              "damage_site": 1,
+              "damage_site_name": "B",
+              "from": [
+                0,
+                1,
+                0
+              ],
+              "to": [
+                0,
+                0,
+                0
+              ]
+            },
+            "x0_can_reach_core": true
+          },
+          "one_shot_repair_core": {
+            "cost_histogram": {
+              "1": 2
+            },
+            "first_failure": null,
+            "min_cost": 1,
+            "n_cases": 2,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          }
+        }
+      ],
+      "description": "Mutual core AB plus a derivative capability C whose production reads both A and B; C decays and can be recreated by AB.",
+      "events": [
+        {
+          "footprint": [
+            "B",
+            "A"
+          ],
+          "name": "make_B_from_A",
+          "write": "B"
+        },
+        {
+          "footprint": [
+            "A",
+            "B"
+          ],
+          "name": "make_A_from_B",
+          "write": "A"
+        },
+        {
+          "footprint": [
+            "A"
+          ],
+          "name": "decay_A",
+          "write": "A"
+        },
+        {
+          "footprint": [
+            "B"
+          ],
+          "name": "decay_B",
+          "write": "B"
+        },
+        {
+          "footprint": [
+            "C",
+            "A",
+            "B"
+          ],
+          "name": "make_C_from_AB",
+          "write": "C"
+        },
+        {
+          "footprint": [
+            "C"
+          ],
+          "name": "decay_C",
+          "write": "C"
+        }
+      ],
+      "minimal_guarded_local": {
+        "cores": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ]
+        ],
+        "count": 3,
+        "intersection": [],
+        "union": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "minimal_leak_free": {
+        "cores": [
+          [
+            "C"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "C"
+        ],
+        "union": [
+          "C"
+        ]
+      },
+      "minimal_regenerative_and_guarded_local": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_regenerative_and_leak_free": {
+        "cores": [
+          [
+            "A",
+            "B",
+            "C"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B",
+          "C"
+        ],
+        "union": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "minimal_regenerative_closure": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_repair_and_guarded_local": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_repair_core": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_type_closure": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "n_reachable_from_x0": 8,
+      "n_states": 8,
+      "name": "mutual_two_role_extension",
+      "reachable_from_x0": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rule_ablation_core_cuts": {
+        "applicable": true,
+        "minimal_cuts": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ]
+        ],
+        "single_site_kills_all_cores": {
+          "A": true,
+          "B": true,
+          "C": false
+        }
+      },
+      "site_names": [
+        "A",
+        "B",
+        "C"
+      ],
+      "subset_table": {
+        "A": {
+          "d_closure_attr_size": 6,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "A"
+          ],
+          "type_closure": false
+        },
+        "A,B": {
+          "d_closure_attr_size": 6,
+          "d_closure_closed": false,
+          "guarded_global": true,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "A",
+            "B"
+          ],
+          "type_closure": true
+        },
+        "A,B,C": {
+          "d_closure_attr_size": 6,
+          "d_closure_closed": false,
+          "guarded_global": true,
+          "guarded_local": true,
+          "leak_free": true,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type_closure": true
+        },
+        "A,C": {
+          "d_closure_attr_size": 6,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "A",
+            "C"
+          ],
+          "type_closure": false
+        },
+        "B": {
+          "d_closure_attr_size": 6,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "B"
+          ],
+          "type_closure": false
+        },
+        "B,C": {
+          "d_closure_attr_size": 6,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "B",
+            "C"
+          ],
+          "type_closure": false
+        },
+        "C": {
+          "d_closure_attr_size": 7,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": true,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "C"
+          ],
+          "type_closure": false
+        }
+      },
+      "targets": [
+        {
+          "description": "A and B active (C ignored)",
+          "n_states": 2,
+          "name": "AB",
+          "one_shot_repair_all_sites": {
+            "cost_histogram": {
+              "0": 1,
+              "1": 4
+            },
+            "first_failure": null,
+            "min_cost": 0,
+            "n_cases": 5,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          },
+          "state_ablation_by_reference": [
+            {
+              "minimal_state_ablation_cuts": [
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "reachable_from_x0": true,
+              "reference_state": [
+                1,
+                1,
+                0
+              ]
+            },
+            {
+              "minimal_state_ablation_cuts": [
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "reachable_from_x0": true,
+              "reference_state": [
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "states": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "x0": [
+        1,
+        0,
+        0
+      ]
+    },
+    "same_type_three_tokens": {
+      "active_values": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "alphabets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "core_details": [
+        {
+          "core": [
+            "R0",
+            "R1"
+          ],
+          "d_closure": {
+            "attr_size": 7,
+            "closed": false,
+            "failure_witness": {
+              "damage_site": 2,
+              "damage_site_name": "R2",
+              "from": [
+                0,
+                0,
+                1
+              ],
+              "to": [
+                0,
+                0,
+                0
+              ]
+            },
+            "x0_can_reach_core": true
+          },
+          "one_shot_repair_core": {
+            "cost_histogram": {
+              "1": 2
+            },
+            "first_failure": null,
+            "min_cost": 1,
+            "n_cases": 2,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          }
+        },
+        {
+          "core": [
+            "R0",
+            "R2"
+          ],
+          "d_closure": {
+            "attr_size": 7,
+            "closed": false,
+            "failure_witness": {
+              "damage_site": 2,
+              "damage_site_name": "R2",
+              "from": [
+                0,
+                0,
+                1
+              ],
+              "to": [
+                0,
+                0,
+                0
+              ]
+            },
+            "x0_can_reach_core": true
+          },
+          "one_shot_repair_core": {
+            "cost_histogram": {
+              "1": 2
+            },
+            "first_failure": null,
+            "min_cost": 1,
+            "n_cases": 2,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          }
+        },
+        {
+          "core": [
+            "R1",
+            "R2"
+          ],
+          "d_closure": {
+            "attr_size": 7,
+            "closed": false,
+            "failure_witness": {
+              "damage_site": 2,
+              "damage_site_name": "R2",
+              "from": [
+                0,
+                0,
+                1
+              ],
+              "to": [
+                0,
+                0,
+                0
+              ]
+            },
+            "x0_can_reach_core": true
+          },
+          "one_shot_repair_core": {
+            "cost_histogram": {
+              "1": 2
+            },
+            "first_failure": null,
+            "min_cost": 1,
+            "n_cases": 2,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          }
+        }
+      ],
+      "description": "Three interchangeable copies of one role type; symmetric copy from any active site to any inactive site plus decay. Role-type closure is one type; occurrence cores have size two.",
+      "events": [
+        {
+          "footprint": [
+            "R0",
+            "R1"
+          ],
+          "name": "make_R0_from_R1",
+          "write": "R0"
+        },
+        {
+          "footprint": [
+            "R0",
+            "R2"
+          ],
+          "name": "make_R0_from_R2",
+          "write": "R0"
+        },
+        {
+          "footprint": [
+            "R1",
+            "R0"
+          ],
+          "name": "make_R1_from_R0",
+          "write": "R1"
+        },
+        {
+          "footprint": [
+            "R1",
+            "R2"
+          ],
+          "name": "make_R1_from_R2",
+          "write": "R1"
+        },
+        {
+          "footprint": [
+            "R2",
+            "R0"
+          ],
+          "name": "make_R2_from_R0",
+          "write": "R2"
+        },
+        {
+          "footprint": [
+            "R2",
+            "R1"
+          ],
+          "name": "make_R2_from_R1",
+          "write": "R2"
+        },
+        {
+          "footprint": [
+            "R0"
+          ],
+          "name": "decay_R0",
+          "write": "R0"
+        },
+        {
+          "footprint": [
+            "R1"
+          ],
+          "name": "decay_R1",
+          "write": "R1"
+        },
+        {
+          "footprint": [
+            "R2"
+          ],
+          "name": "decay_R2",
+          "write": "R2"
+        }
+      ],
+      "minimal_guarded_local": {
+        "cores": [
+          [
+            "R0"
+          ],
+          [
+            "R1"
+          ],
+          [
+            "R2"
+          ]
+        ],
+        "count": 3,
+        "intersection": [],
+        "union": [
+          "R0",
+          "R1",
+          "R2"
+        ]
+      },
+      "minimal_leak_free": {
+        "cores": [
+          [
+            "R0",
+            "R1",
+            "R2"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "R0",
+          "R1",
+          "R2"
+        ],
+        "union": [
+          "R0",
+          "R1",
+          "R2"
+        ]
+      },
+      "minimal_regenerative_and_guarded_local": {
+        "cores": [
+          [
+            "R0",
+            "R1"
+          ],
+          [
+            "R0",
+            "R2"
+          ],
+          [
+            "R1",
+            "R2"
+          ]
+        ],
+        "count": 3,
+        "intersection": [],
+        "union": [
+          "R0",
+          "R1",
+          "R2"
+        ]
+      },
+      "minimal_regenerative_and_leak_free": {
+        "cores": [
+          [
+            "R0",
+            "R1",
+            "R2"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "R0",
+          "R1",
+          "R2"
+        ],
+        "union": [
+          "R0",
+          "R1",
+          "R2"
+        ]
+      },
+      "minimal_regenerative_closure": {
+        "cores": [
+          [
+            "R0",
+            "R1"
+          ],
+          [
+            "R0",
+            "R2"
+          ],
+          [
+            "R1",
+            "R2"
+          ]
+        ],
+        "count": 3,
+        "intersection": [],
+        "union": [
+          "R0",
+          "R1",
+          "R2"
+        ]
+      },
+      "minimal_repair_and_guarded_local": {
+        "cores": [
+          [
+            "R0",
+            "R1"
+          ],
+          [
+            "R0",
+            "R2"
+          ],
+          [
+            "R1",
+            "R2"
+          ]
+        ],
+        "count": 3,
+        "intersection": [],
+        "union": [
+          "R0",
+          "R1",
+          "R2"
+        ]
+      },
+      "minimal_repair_core": {
+        "cores": [
+          [
+            "R0",
+            "R1"
+          ],
+          [
+            "R0",
+            "R2"
+          ],
+          [
+            "R1",
+            "R2"
+          ]
+        ],
+        "count": 3,
+        "intersection": [],
+        "union": [
+          "R0",
+          "R1",
+          "R2"
+        ]
+      },
+      "minimal_type_closure": {
+        "cores": [
+          [
+            "R0",
+            "R1"
+          ],
+          [
+            "R0",
+            "R2"
+          ],
+          [
+            "R1",
+            "R2"
+          ]
+        ],
+        "count": 3,
+        "intersection": [],
+        "union": [
+          "R0",
+          "R1",
+          "R2"
+        ]
+      },
+      "n_reachable_from_x0": 8,
+      "n_states": 8,
+      "name": "same_type_three_tokens",
+      "reachable_from_x0": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "rule_ablation_core_cuts": {
+        "applicable": true,
+        "minimal_cuts": [
+          [
+            "R0",
+            "R1"
+          ],
+          [
+            "R0",
+            "R2"
+          ],
+          [
+            "R1",
+            "R2"
+          ]
+        ],
+        "single_site_kills_all_cores": {
+          "R0": false,
+          "R1": false,
+          "R2": false
+        }
+      },
+      "site_names": [
+        "R0",
+        "R1",
+        "R2"
+      ],
+      "subset_table": {
+        "R0": {
+          "d_closure_attr_size": 7,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "R0"
+          ],
+          "type_closure": false
+        },
+        "R0,R1": {
+          "d_closure_attr_size": 7,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "R0",
+            "R1"
+          ],
+          "type_closure": true
+        },
+        "R0,R1,R2": {
+          "d_closure_attr_size": 7,
+          "d_closure_closed": false,
+          "guarded_global": true,
+          "guarded_local": true,
+          "leak_free": true,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "R0",
+            "R1",
+            "R2"
+          ],
+          "type_closure": true
+        },
+        "R0,R2": {
+          "d_closure_attr_size": 7,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "R0",
+            "R2"
+          ],
+          "type_closure": true
+        },
+        "R1": {
+          "d_closure_attr_size": 7,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "R1"
+          ],
+          "type_closure": false
+        },
+        "R1,R2": {
+          "d_closure_attr_size": 7,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "R1",
+            "R2"
+          ],
+          "type_closure": true
+        },
+        "R2": {
+          "d_closure_attr_size": 7,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "R2"
+          ],
+          "type_closure": false
+        }
+      },
+      "targets": [
+        {
+          "description": ">=2 of 3 same-type tokens active",
+          "n_states": 4,
+          "name": "at_least_two_active",
+          "one_shot_repair_all_sites": {
+            "cost_histogram": {
+              "0": 3,
+              "1": 6
+            },
+            "first_failure": null,
+            "min_cost": 0,
+            "n_cases": 9,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          },
+          "state_ablation_by_reference": [
+            {
+              "minimal_state_ablation_cuts": [
+                [
+                  "R0",
+                  "R1",
+                  "R2"
+                ]
+              ],
+              "reachable_from_x0": true,
+              "reference_state": [
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "states": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "description": ">=1 token active",
+          "n_states": 7,
+          "name": "at_least_one_active",
+          "one_shot_repair_all_sites": {
+            "cost_histogram": {
+              "0": 9
+            },
+            "first_failure": {
+              "damage_site": 2,
+              "damage_site_name": "R2",
+              "from": [
+                0,
+                0,
+                1
+              ],
+              "to": [
+                0,
+                0,
+                0
+              ]
+            },
+            "min_cost": null,
+            "n_cases": 12,
+            "n_unrecoverable": 3,
+            "ok": false,
+            "worst_cost": null
+          },
+          "state_ablation_by_reference": [
+            {
+              "minimal_state_ablation_cuts": [
+                [
+                  "R0",
+                  "R1",
+                  "R2"
+                ]
+              ],
+              "reachable_from_x0": true,
+              "reference_state": [
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "states": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "x0": [
+        1,
+        0,
+        0
+      ]
+    },
+    "selfguard_refresh_only": {
+      "active_values": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "alphabets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "core_details": [
+        {
+          "core": [
+            "A",
+            "B"
+          ],
+          "d_closure": {
+            "attr_size": 9,
+            "closed": false,
+            "failure_witness": {
+              "damage_site": 1,
+              "damage_site_name": "B",
+              "from": [
+                0,
+                1,
+                0
+              ],
+              "to": [
+                0,
+                0,
+                0
+              ]
+            },
+            "x0_can_reach_core": true
+          },
+          "one_shot_repair_core": {
+            "cost_histogram": {
+              "1": 2
+            },
+            "first_failure": null,
+            "min_cost": 1,
+            "n_cases": 2,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          }
+        }
+      ],
+      "description": "AB is a guarded mutual pair. C can be refreshed 1->2 while active and decays 2->1->0, but no event creates C from 0. C passes type closure yet cannot repair loss.",
+      "events": [
+        {
+          "footprint": [
+            "A",
+            "B"
+          ],
+          "name": "make_A_from_B",
+          "write": "A"
+        },
+        {
+          "footprint": [
+            "B",
+            "A"
+          ],
+          "name": "make_B_from_A",
+          "write": "B"
+        },
+        {
+          "footprint": [
+            "A"
+          ],
+          "name": "decay_A",
+          "write": "A"
+        },
+        {
+          "footprint": [
+            "B"
+          ],
+          "name": "decay_B",
+          "write": "B"
+        },
+        {
+          "footprint": [
+            "C",
+            "A",
+            "B"
+          ],
+          "name": "renew_C_from_ABC",
+          "write": "C"
+        },
+        {
+          "footprint": [
+            "C"
+          ],
+          "name": "decay_C",
+          "write": "C"
+        }
+      ],
+      "minimal_guarded_local": {
+        "cores": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ]
+        ],
+        "count": 3,
+        "intersection": [],
+        "union": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "minimal_leak_free": {
+        "cores": [
+          [
+            "C"
+          ],
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 2,
+        "intersection": [],
+        "union": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "minimal_regenerative_and_guarded_local": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_regenerative_and_leak_free": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_regenerative_closure": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_repair_and_guarded_local": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_repair_core": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_type_closure": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "n_reachable_from_x0": 12,
+      "n_states": 12,
+      "name": "selfguard_refresh_only",
+      "reachable_from_x0": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "rule_ablation_core_cuts": {
+        "applicable": true,
+        "minimal_cuts": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ]
+        ],
+        "single_site_kills_all_cores": {
+          "A": true,
+          "B": true,
+          "C": false
+        }
+      },
+      "site_names": [
+        "A",
+        "B",
+        "C"
+      ],
+      "subset_table": {
+        "A": {
+          "d_closure_attr_size": 9,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "A"
+          ],
+          "type_closure": false
+        },
+        "A,B": {
+          "d_closure_attr_size": 9,
+          "d_closure_closed": false,
+          "guarded_global": true,
+          "guarded_local": true,
+          "leak_free": true,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "A",
+            "B"
+          ],
+          "type_closure": true
+        },
+        "A,B,C": {
+          "d_closure_attr_size": 6,
+          "d_closure_closed": false,
+          "guarded_global": true,
+          "guarded_local": true,
+          "leak_free": true,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 2,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type_closure": true
+        },
+        "A,C": {
+          "d_closure_attr_size": 6,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 4,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "A",
+            "C"
+          ],
+          "type_closure": false
+        },
+        "B": {
+          "d_closure_attr_size": 9,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "B"
+          ],
+          "type_closure": false
+        },
+        "B,C": {
+          "d_closure_attr_size": 6,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 4,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "B",
+            "C"
+          ],
+          "type_closure": false
+        },
+        "C": {
+          "d_closure_attr_size": 8,
+          "d_closure_closed": false,
+          "guarded_global": true,
+          "guarded_local": true,
+          "leak_free": true,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 2,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "C"
+          ],
+          "type_closure": false
+        }
+      },
+      "targets": [
+        {
+          "description": "A,B active and C active (C in {1,2})",
+          "n_states": 2,
+          "name": "ABC",
+          "one_shot_repair_all_sites": {
+            "cost_histogram": {
+              "1": 4
+            },
+            "first_failure": {
+              "damage_site": 2,
+              "damage_site_name": "C",
+              "from": [
+                1,
+                1,
+                1
+              ],
+              "to": [
+                1,
+                1,
+                0
+              ]
+            },
+            "min_cost": null,
+            "n_cases": 6,
+            "n_unrecoverable": 2,
+            "ok": false,
+            "worst_cost": null
+          },
+          "state_ablation_by_reference": [
+            {
+              "minimal_state_ablation_cuts": [
+                [
+                  "C"
+                ],
+                [
+                  "A",
+                  "B"
+                ]
+              ],
+              "reachable_from_x0": true,
+              "reference_state": [
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "states": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "x0": [
+        1,
+        1,
+        1
+      ]
+    },
+    "static_identity": {
+      "active_values": [
+        [
+          1
+        ]
+      ],
+      "alphabets": [
+        [
+          0,
+          1
+        ]
+      ],
+      "core_details": [],
+      "description": "Single role with an enabled identity no-op renew_A (1->1) and no decay. State never changes; type closure passes; regeneration/repair from raw fail.",
+      "events": [
+        {
+          "footprint": [
+            "A"
+          ],
+          "name": "renew_A",
+          "write": "A"
+        }
+      ],
+      "minimal_guarded_local": {
+        "cores": [
+          [
+            "A"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A"
+        ],
+        "union": [
+          "A"
+        ]
+      },
+      "minimal_leak_free": {
+        "cores": [
+          [
+            "A"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A"
+        ],
+        "union": [
+          "A"
+        ]
+      },
+      "minimal_regenerative_and_guarded_local": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "minimal_regenerative_and_leak_free": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "minimal_regenerative_closure": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "minimal_repair_and_guarded_local": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "minimal_repair_core": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "minimal_type_closure": {
+        "cores": [
+          [
+            "A"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A"
+        ],
+        "union": [
+          "A"
+        ]
+      },
+      "n_reachable_from_x0": 1,
+      "n_states": 2,
+      "name": "static_identity",
+      "reachable_from_x0": [
+        [
+          1
+        ]
+      ],
+      "rule_ablation_core_cuts": {
+        "applicable": false,
+        "minimal_cuts": [],
+        "reason": "no initial regenerative core",
+        "single_site_kills_all_cores": {}
+      },
+      "site_names": [
+        "A"
+      ],
+      "subset_table": {
+        "A": {
+          "d_closure_attr_size": 1,
+          "d_closure_closed": false,
+          "guarded_global": true,
+          "guarded_local": true,
+          "leak_free": true,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "A"
+          ],
+          "type_closure": true
+        }
+      },
+      "targets": [
+        {
+          "description": "A active",
+          "n_states": 1,
+          "name": "A",
+          "one_shot_repair_all_sites": {
+            "cost_histogram": {},
+            "first_failure": {
+              "damage_site": 0,
+              "damage_site_name": "A",
+              "from": [
+                1
+              ],
+              "to": [
+                0
+              ]
+            },
+            "min_cost": null,
+            "n_cases": 1,
+            "n_unrecoverable": 1,
+            "ok": false,
+            "worst_cost": null
+          },
+          "state_ablation_by_reference": [
+            {
+              "minimal_state_ablation_cuts": [
+                [
+                  "A"
+                ]
+              ],
+              "reachable_from_x0": true,
+              "reference_state": [
+                1
+              ]
+            }
+          ],
+          "states": [
+            [
+              1
+            ]
+          ]
+        }
+      ],
+      "x0": [
+        1
+      ]
+    },
+    "toggle_noise": {
+      "active_values": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "alphabets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "core_details": [
+        {
+          "core": [
+            "N0"
+          ],
+          "d_closure": {
+            "attr_size": 4,
+            "closed": true,
+            "failure_witness": null,
+            "x0_can_reach_core": true
+          },
+          "one_shot_repair_core": {
+            "cost_histogram": {
+              "1": 1
+            },
+            "first_failure": null,
+            "min_cost": 1,
+            "n_cases": 1,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          }
+        },
+        {
+          "core": [
+            "N1"
+          ],
+          "d_closure": {
+            "attr_size": 4,
+            "closed": true,
+            "failure_witness": null,
+            "x0_can_reach_core": true
+          },
+          "one_shot_repair_core": {
+            "cost_histogram": {
+              "1": 1
+            },
+            "first_failure": null,
+            "min_cost": 1,
+            "n_cases": 1,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          }
+        }
+      ],
+      "description": "Two sites toggle 0<->1 independently; every site is enabled always. Active noise only; no guard; used as a noisy control.",
+      "events": [
+        {
+          "footprint": [
+            "N0"
+          ],
+          "name": "toggle_N0",
+          "write": "N0"
+        },
+        {
+          "footprint": [
+            "N1"
+          ],
+          "name": "toggle_N1",
+          "write": "N1"
+        }
+      ],
+      "minimal_guarded_local": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "minimal_leak_free": {
+        "cores": [
+          [
+            "N0",
+            "N1"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "N0",
+          "N1"
+        ],
+        "union": [
+          "N0",
+          "N1"
+        ]
+      },
+      "minimal_regenerative_and_guarded_local": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "minimal_regenerative_and_leak_free": {
+        "cores": [
+          [
+            "N0",
+            "N1"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "N0",
+          "N1"
+        ],
+        "union": [
+          "N0",
+          "N1"
+        ]
+      },
+      "minimal_regenerative_closure": {
+        "cores": [
+          [
+            "N0"
+          ],
+          [
+            "N1"
+          ]
+        ],
+        "count": 2,
+        "intersection": [],
+        "union": [
+          "N0",
+          "N1"
+        ]
+      },
+      "minimal_repair_and_guarded_local": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "minimal_repair_core": {
+        "cores": [
+          [
+            "N0"
+          ],
+          [
+            "N1"
+          ]
+        ],
+        "count": 2,
+        "intersection": [],
+        "union": [
+          "N0",
+          "N1"
+        ]
+      },
+      "minimal_type_closure": {
+        "cores": [
+          [
+            "N0"
+          ],
+          [
+            "N1"
+          ]
+        ],
+        "count": 2,
+        "intersection": [],
+        "union": [
+          "N0",
+          "N1"
+        ]
+      },
+      "n_reachable_from_x0": 4,
+      "n_states": 4,
+      "name": "toggle_noise",
+      "reachable_from_x0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "rule_ablation_core_cuts": {
+        "applicable": true,
+        "minimal_cuts": [
+          [
+            "N0",
+            "N1"
+          ]
+        ],
+        "single_site_kills_all_cores": {
+          "N0": false,
+          "N1": false
+        }
+      },
+      "site_names": [
+        "N0",
+        "N1"
+      ],
+      "subset_table": {
+        "N0": {
+          "d_closure_attr_size": 4,
+          "d_closure_closed": true,
+          "guarded_global": false,
+          "guarded_local": false,
+          "leak_free": false,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "N0"
+          ],
+          "type_closure": true
+        },
+        "N0,N1": {
+          "d_closure_attr_size": 4,
+          "d_closure_closed": true,
+          "guarded_global": false,
+          "guarded_local": false,
+          "leak_free": true,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "N0",
+            "N1"
+          ],
+          "type_closure": true
+        },
+        "N1": {
+          "d_closure_attr_size": 4,
+          "d_closure_closed": true,
+          "guarded_global": false,
+          "guarded_local": false,
+          "leak_free": false,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "N1"
+          ],
+          "type_closure": true
+        }
+      },
+      "targets": [
+        {
+          "description": "N0 and N1 active",
+          "n_states": 1,
+          "name": "both_active",
+          "one_shot_repair_all_sites": {
+            "cost_histogram": {
+              "1": 2
+            },
+            "first_failure": null,
+            "min_cost": 1,
+            "n_cases": 2,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          },
+          "state_ablation_by_reference": [
+            {
+              "minimal_state_ablation_cuts": [],
+              "reachable_from_x0": true,
+              "reference_state": [
+                1,
+                1
+              ]
+            }
+          ],
+          "states": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "x0": [
+        0,
+        0
+      ]
+    },
+    "two_independent_cycles": {
+      "active_values": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "alphabets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "core_details": [
+        {
+          "core": [
+            "A",
+            "B"
+          ],
+          "d_closure": {
+            "attr_size": 12,
+            "closed": false,
+            "failure_witness": {
+              "damage_site": 1,
+              "damage_site_name": "B",
+              "from": [
+                0,
+                1,
+                0,
+                0
+              ],
+              "to": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "x0_can_reach_core": true
+          },
+          "one_shot_repair_core": {
+            "cost_histogram": {
+              "1": 2
+            },
+            "first_failure": null,
+            "min_cost": 1,
+            "n_cases": 2,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          }
+        },
+        {
+          "core": [
+            "C",
+            "D"
+          ],
+          "d_closure": {
+            "attr_size": 12,
+            "closed": false,
+            "failure_witness": {
+              "damage_site": 3,
+              "damage_site_name": "D",
+              "from": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "to": [
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "x0_can_reach_core": true
+          },
+          "one_shot_repair_core": {
+            "cost_histogram": {
+              "1": 2
+            },
+            "first_failure": null,
+            "min_cost": 1,
+            "n_cases": 2,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          }
+        }
+      ],
+      "description": "Two disconnected guarded two-role cycles AB and CD, both seeded. O=(A&B) or (C&D). Minimal regenerative cores are the two cycles.",
+      "events": [
+        {
+          "footprint": [
+            "B",
+            "A"
+          ],
+          "name": "make_B_from_A",
+          "write": "B"
+        },
+        {
+          "footprint": [
+            "A",
+            "B"
+          ],
+          "name": "make_A_from_B",
+          "write": "A"
+        },
+        {
+          "footprint": [
+            "D",
+            "C"
+          ],
+          "name": "make_D_from_C",
+          "write": "D"
+        },
+        {
+          "footprint": [
+            "C",
+            "D"
+          ],
+          "name": "make_C_from_D",
+          "write": "C"
+        },
+        {
+          "footprint": [
+            "A"
+          ],
+          "name": "decay_A",
+          "write": "A"
+        },
+        {
+          "footprint": [
+            "B"
+          ],
+          "name": "decay_B",
+          "write": "B"
+        },
+        {
+          "footprint": [
+            "C"
+          ],
+          "name": "decay_C",
+          "write": "C"
+        },
+        {
+          "footprint": [
+            "D"
+          ],
+          "name": "decay_D",
+          "write": "D"
+        }
+      ],
+      "minimal_guarded_local": {
+        "cores": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ],
+          [
+            "C"
+          ],
+          [
+            "D"
+          ]
+        ],
+        "count": 4,
+        "intersection": [],
+        "union": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "minimal_leak_free": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "count": 2,
+        "intersection": [],
+        "union": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "minimal_regenerative_and_guarded_local": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "count": 2,
+        "intersection": [],
+        "union": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "minimal_regenerative_and_leak_free": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "count": 2,
+        "intersection": [],
+        "union": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "minimal_regenerative_closure": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "count": 2,
+        "intersection": [],
+        "union": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "minimal_repair_and_guarded_local": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "count": 2,
+        "intersection": [],
+        "union": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "minimal_repair_core": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "count": 2,
+        "intersection": [],
+        "union": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "minimal_type_closure": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ],
+        "count": 2,
+        "intersection": [],
+        "union": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      },
+      "n_reachable_from_x0": 16,
+      "n_states": 16,
+      "name": "two_independent_cycles",
+      "reachable_from_x0": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "rule_ablation_core_cuts": {
+        "applicable": true,
+        "minimal_cuts": [
+          [
+            "A",
+            "C"
+          ],
+          [
+            "A",
+            "D"
+          ],
+          [
+            "B",
+            "C"
+          ],
+          [
+            "B",
+            "D"
+          ]
+        ],
+        "single_site_kills_all_cores": {
+          "A": false,
+          "B": false,
+          "C": false,
+          "D": false
+        }
+      },
+      "site_names": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "subset_table": {
+        "A": {
+          "d_closure_attr_size": 12,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "A"
+          ],
+          "type_closure": false
+        },
+        "A,B": {
+          "d_closure_attr_size": 12,
+          "d_closure_closed": false,
+          "guarded_global": true,
+          "guarded_local": true,
+          "leak_free": true,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "A",
+            "B"
+          ],
+          "type_closure": true
+        },
+        "A,B,C": {
+          "d_closure_attr_size": 9,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "A",
+            "B",
+            "C"
+          ],
+          "type_closure": false
+        },
+        "A,B,C,D": {
+          "d_closure_attr_size": 9,
+          "d_closure_closed": false,
+          "guarded_global": true,
+          "guarded_local": true,
+          "leak_free": true,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "type_closure": true
+        },
+        "A,B,D": {
+          "d_closure_attr_size": 9,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "A",
+            "B",
+            "D"
+          ],
+          "type_closure": false
+        },
+        "A,C": {
+          "d_closure_attr_size": 9,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 2,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "A",
+            "C"
+          ],
+          "type_closure": false
+        },
+        "A,C,D": {
+          "d_closure_attr_size": 9,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "A",
+            "C",
+            "D"
+          ],
+          "type_closure": false
+        },
+        "A,D": {
+          "d_closure_attr_size": 9,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 2,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "A",
+            "D"
+          ],
+          "type_closure": false
+        },
+        "B": {
+          "d_closure_attr_size": 12,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "B"
+          ],
+          "type_closure": false
+        },
+        "B,C": {
+          "d_closure_attr_size": 9,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 2,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "B",
+            "C"
+          ],
+          "type_closure": false
+        },
+        "B,C,D": {
+          "d_closure_attr_size": 9,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "B",
+            "C",
+            "D"
+          ],
+          "type_closure": false
+        },
+        "B,D": {
+          "d_closure_attr_size": 9,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 2,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "B",
+            "D"
+          ],
+          "type_closure": false
+        },
+        "C": {
+          "d_closure_attr_size": 12,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "C"
+          ],
+          "type_closure": false
+        },
+        "C,D": {
+          "d_closure_attr_size": 12,
+          "d_closure_closed": false,
+          "guarded_global": true,
+          "guarded_local": true,
+          "leak_free": true,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "C",
+            "D"
+          ],
+          "type_closure": true
+        },
+        "D": {
+          "d_closure_attr_size": 12,
+          "d_closure_closed": false,
+          "guarded_global": false,
+          "guarded_local": true,
+          "leak_free": false,
+          "regenerative_closure": false,
+          "repair_core_ok": false,
+          "repair_core_unrecoverable": 1,
+          "repair_core_worst_cost": null,
+          "sites": [
+            "D"
+          ],
+          "type_closure": false
+        }
+      },
+      "targets": [
+        {
+          "description": "(A and B) or (C and D)",
+          "n_states": 7,
+          "name": "cycle_disjunction",
+          "one_shot_repair_all_sites": {
+            "cost_histogram": {
+              "0": 8,
+              "1": 12
+            },
+            "first_failure": null,
+            "min_cost": 0,
+            "n_cases": 20,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          },
+          "state_ablation_by_reference": [
+            {
+              "minimal_state_ablation_cuts": [
+                [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              ],
+              "reachable_from_x0": true,
+              "reference_state": [
+                1,
+                1,
+                1,
+                1
+              ]
+            }
+          ],
+          "states": [
+            [
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "x0": [
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    "unguarded_setter": {
+      "active_values": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "alphabets": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "core_details": [
+        {
+          "core": [
+            "A"
+          ],
+          "d_closure": {
+            "attr_size": 4,
+            "closed": true,
+            "failure_witness": null,
+            "x0_can_reach_core": true
+          },
+          "one_shot_repair_core": {
+            "cost_histogram": {
+              "1": 1
+            },
+            "first_failure": null,
+            "min_cost": 1,
+            "n_cases": 1,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          }
+        },
+        {
+          "core": [
+            "B"
+          ],
+          "d_closure": {
+            "attr_size": 4,
+            "closed": true,
+            "failure_witness": null,
+            "x0_can_reach_core": true
+          },
+          "one_shot_repair_core": {
+            "cost_histogram": {
+              "1": 1
+            },
+            "first_failure": null,
+            "min_cost": 1,
+            "n_cases": 1,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          }
+        }
+      ],
+      "description": "A,B decay; unconditional setters set_A/set_B recreate them from raw. Regenerative closure and repair hold, but creation reads no held role.",
+      "events": [
+        {
+          "footprint": [
+            "A"
+          ],
+          "name": "decay_A",
+          "write": "A"
+        },
+        {
+          "footprint": [
+            "B"
+          ],
+          "name": "decay_B",
+          "write": "B"
+        },
+        {
+          "footprint": [
+            "A"
+          ],
+          "name": "set_A",
+          "write": "A"
+        },
+        {
+          "footprint": [
+            "B"
+          ],
+          "name": "set_B",
+          "write": "B"
+        }
+      ],
+      "minimal_guarded_local": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "minimal_leak_free": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_regenerative_and_guarded_local": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "minimal_regenerative_and_leak_free": {
+        "cores": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "count": 1,
+        "intersection": [
+          "A",
+          "B"
+        ],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_regenerative_closure": {
+        "cores": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ]
+        ],
+        "count": 2,
+        "intersection": [],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_repair_and_guarded_local": {
+        "cores": [],
+        "count": 0,
+        "intersection": [],
+        "union": []
+      },
+      "minimal_repair_core": {
+        "cores": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ]
+        ],
+        "count": 2,
+        "intersection": [],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "minimal_type_closure": {
+        "cores": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ]
+        ],
+        "count": 2,
+        "intersection": [],
+        "union": [
+          "A",
+          "B"
+        ]
+      },
+      "n_reachable_from_x0": 4,
+      "n_states": 4,
+      "name": "unguarded_setter",
+      "reachable_from_x0": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "rule_ablation_core_cuts": {
+        "applicable": true,
+        "minimal_cuts": [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        "single_site_kills_all_cores": {
+          "A": false,
+          "B": false
+        }
+      },
+      "site_names": [
+        "A",
+        "B"
+      ],
+      "subset_table": {
+        "A": {
+          "d_closure_attr_size": 4,
+          "d_closure_closed": true,
+          "guarded_global": false,
+          "guarded_local": false,
+          "leak_free": false,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "A"
+          ],
+          "type_closure": true
+        },
+        "A,B": {
+          "d_closure_attr_size": 4,
+          "d_closure_closed": true,
+          "guarded_global": false,
+          "guarded_local": false,
+          "leak_free": true,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "A",
+            "B"
+          ],
+          "type_closure": true
+        },
+        "B": {
+          "d_closure_attr_size": 4,
+          "d_closure_closed": true,
+          "guarded_global": false,
+          "guarded_local": false,
+          "leak_free": false,
+          "regenerative_closure": true,
+          "repair_core_ok": true,
+          "repair_core_unrecoverable": 0,
+          "repair_core_worst_cost": 1,
+          "sites": [
+            "B"
+          ],
+          "type_closure": true
+        }
+      },
+      "targets": [
+        {
+          "description": "A and B active",
+          "n_states": 1,
+          "name": "AB",
+          "one_shot_repair_all_sites": {
+            "cost_histogram": {
+              "1": 2
+            },
+            "first_failure": null,
+            "min_cost": 1,
+            "n_cases": 2,
+            "n_unrecoverable": 0,
+            "ok": true,
+            "worst_cost": 1
+          },
+          "state_ablation_by_reference": [
+            {
+              "minimal_state_ablation_cuts": [],
+              "reachable_from_x0": true,
+              "reference_state": [
+                1,
+                1
+              ]
+            }
+          ],
+          "states": [
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ],
+      "x0": [
+        1,
+        0
+      ]
+    }
+  }
+}

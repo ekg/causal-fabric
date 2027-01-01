@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Pytest contract for Round 2 E3 results."""
+from __future__ import annotations
+
+import json
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+import pytest
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+from e3_core import (  # noqa: E402
+    GlobalBudgetWorld,
+    LocalBudgetWorld,
+    LocalWorld,
+    PrioritySerialWorld,
+    TwoSiteBitWorld,
+    class_partition,
+    make_enabling_vacuity_world,
+    make_generational_world,
+    operational_independent,
+    partition_refines,
+    trace_class_analysis,
+)
+
+RESULTS = json.loads((HERE / "data" / "e3_results.json").read_text())
+
+
+def restrict(base: LocalWorld, actions):
+    return LocalWorld(base.n, base.initial, {a: base.events[a] for a in actions}, base.goal_fn)
+
+
+def test_baseline_growth_exact_numbers():
+    bg = RESULTS["baseline_growth_calibration"]
+    exp = {
+        ("path", "L5"): (80, 10, 32, 4, "1/8", "1/8", "1/8", "1/8"),
+        ("path", "L6"): (160, 35, 32, 7, "7/32", "7/32", "7/32", "7/32"),
+        ("cycle", "L5"): (256, 26, 80, 9, "13/128", "13/128", "13/128", "9/80"),
+        ("cycle", "L6"): (624, 212, 56, 19, "11/32", "11/32", "53/156", "19/56"),
+    }
+    for (g, L), (w, gl, c, gc, pue, pus, puh, puc) in exp.items():
+        tr = bg[g][L]["traces"]["operational"]
+        assert tr["legal_word_count"] == w
+        assert tr["goal_word_count"] == gl
+        assert tr["trace_class_count"] == c
+        assert tr["goal_trace_class_count"] == gc
+        assert tr["P_UE_goal"] == pue
+        assert tr["P_US_goal"] == pus
+        assert tr["P_UH_goal"] == puh
+        assert tr["P_UC_goal"] == puc
+
+
+def test_causal_class_relation_dependence_cycle6_L6():
+    tr = RESULTS["baseline_growth_calibration"]["cycle"]["L6"]["traces"]
+    assert tr["operational"]["trace_class_count"] == 56
+    assert tr["footprint"]["trace_class_count"] == 184
+    assert tr["operational"]["P_UC_goal"] == "19/56"
+    assert tr["footprint"]["P_UC_goal"] == "63/184"
+    assert tr["operational"]["class_size_histogram"] == {
+        "5": 16, "10": 4, "11": 12, "14": 2, "15": 8, "16": 14,
+    }
+    assert tr["footprint"]["class_size_histogram"] == {"1": 64, "4": 80, "6": 40}
+    ref = RESULTS["cross_checks"]["refinement_footprint_refines_operational"]["cycle_growth_L6"]
+    assert ref["footprint_refines_operational"] is True
+    assert ref["operational_refines_footprint"] is False
+    assert tr["operational"]["static_indep_failures"] == 0
+    assert tr["operational"]["contextual_commutations_operational_not_footprint"] == 512
+
+
+def test_operational_diamond_and_unsound_global_relation():
+    sb0 = make_enabling_vacuity_world()
+    assert not operational_independent(sb0, sb0.initial, "a", "b")
+    rec = RESULTS["abstract_negative_cases"]["SB0_enabling_vacuity"]
+    assert rec["ab_legal"] is True and rec["ba_legal"] is False
+    assert rec["co_enabled_states_for_ab"] == []
+    assert rec["naive_global_relation_marks_ab_independent_vacuously"] is True
+    assert rec["operational_trace_class_count_length2"] == 1
+    assert rec["shared_core_reference"]["trace_class_count_length_2"] == 1
+
+
+def test_local_budget1_is_vacuous_on_disruption_free_growth():
+    for g in ("path", "cycle"):
+        for L in ("L5", "L6"):
+            assert RESULTS["local_site_budget_model"][g][f"growth_{L}"][
+                "identical_to_unconstrained_summary"
+            ] is True
+            assert RESULTS["local_site_budget_model"][g][f"growth_{L}"][
+                "identical_to_unconstrained_operational_class_count"
+            ] is True
+
+
+def test_local_budget1_full_actions_raises_goal_probability():
+    lb = RESULTS["local_site_budget_model"]
+    exp = {
+        ("path", "L5"): ("1/1260", "5/1376", "1/11664", "4/115", 2752, 10, 115),
+        ("path", "L6"): ("19/7560", "31/1592", "169/349920", "11/94", 4776, 93, 94),
+        ("cycle", "L5"): ("13/10584", "13/1720", "13/58320", "1/23", 3440, 26, 207),
+        ("cycle", "L6"): ("37/6048", "91/1888", "481/349920", "14/93", 7552, 364, 186),
+    }
+    for (g, L), (pue, puh, pus, puc, w, gl, c) in exp.items():
+        s = lb[g][f"full_{L}"]["summary"]
+        tr = lb[g][f"full_{L}"]["traces"]["operational"]
+        assert (s["P_UE_goal"], s["P_UH_goal"], s["P_US_goal"], tr["P_UC_goal"]) == (
+            pue, puh, pus, puc,
+        )
+        assert (s["legal_word_count"], s["goal_word_count"], tr["trace_class_count"]) == (
+            w, gl, c,
+        )
+        assert lb[g][f"full_{L}"]["comparison_to_unconstrained"][
+            "goal_probability_increased_under_LB1"
+        ] is True
+
+
+def test_global_additive_budget_preserves_partition():
+    ind = RESULTS["cross_checks"]["individual_checks"]
+    for g in ("path", "cycle"):
+        assert ind[f"{g}_global_additive_budget_growth_L6"]["partition_equals_unconstrained"] is True
+        assert ind[f"{g}_global_additive_budget_full_L5"]["partition_equals_unconstrained"] is True
+        assert ind[f"{g}_global_additive_budget_full_L5"]["P_UC_equals_unconstrained"] is True
+    # Direct small verification: additive two-site resource retains the size-2 class.
+    tr = trace_class_analysis(TwoSiteBitWorld("additive"), 2, "operational")
+    assert tr["trace_class_count"] == 1 and tr["class_size_histogram"] == {2: 1}
+
+
+def test_nonadditive_resource_splits_class():
+    tr0 = trace_class_analysis(TwoSiteBitWorld(None), 2, "operational")
+    tr1 = trace_class_analysis(TwoSiteBitWorld("additive"), 2, "operational")
+    tr2 = trace_class_analysis(TwoSiteBitWorld("nonadditive"), 2, "operational")
+    assert tr0["trace_class_count"] == 1
+    assert tr1["trace_class_count"] == 1
+    assert tr2["trace_class_count"] == 2
+    assert tr2["class_size_histogram"] == {1: 2}
+    assert tr2["operational_diamond_swap_checks"] == 0
+    rec = RESULTS["abstract_negative_cases"]["two_site_bit_resource_dynamics"]
+    assert rec["no_resource"]["endpoints"] == ["(1, 1)", "(1, 1)"]
+    assert rec["additive"]["endpoints"] == ["((1, 1), 0)", "((1, 1), 0)"]
+    assert rec["nonadditive"]["endpoints"] == ["((1, 1), 4)", "((1, 1), 3)"]
+
+
+def test_priority_serial_collapses_classes_and_traps():
+    ps = RESULTS["priority_serial_model"]
+    for g in ("path", "cycle"):
+        tr = ps[g]["growth_L6"]["traces"]["operational"]
+        n = tr["legal_word_count"]
+        assert tr["class_size_histogram"] == {"1": n}
+        assert tr["trace_class_count"] == n
+        assert tr["P_UC_goal"] == tr["P_UH_goal"]
+        full = ps[g]["full_actions"]
+        assert full["full_L6_summary"]["legal_word_count"] == 1
+        assert full["full_L6_summary"]["goal_word_count"] == 0
+        assert full["full_L6_trace_operational"]["trace_class_count"] == 1
+        assert full["trap_trace"][0]["enabled_actions"] == ["disrupt_0"]
+        assert full["trap_trace"][1]["state"] == [0, 0, 1, 0, 0, 0]
+    assert ps["path"]["growth_L6"]["summary"]["P_UE_goal"] == "7/32"
+    assert ps["cycle"]["growth_L6"]["summary"]["P_UE_goal"] == "11/32"
+    assert ps["cycle"]["growth_L6"]["summary"]["P_UH_goal"] == "7/20"
+    assert ps["cycle"]["growth_L6"]["traces"]["operational"]["P_UC_goal"] == "7/20"
+
+
+def test_zero_site_budget_equal_total_but_asymmetric_viability():
+    lb = RESULTS["local_site_budget_model"]
+    assert lb["path"]["zero_site_uniform_total_budget"] == {
+        "all_total_budgets_equal": True,
+        "fatal_sites": [1, 2, 3, 4],
+        "viable_sites": [0, 5],
+        "viable_min_events": [5],
+    }
+    assert lb["cycle"]["zero_site_uniform_total_budget"] == {
+        "all_total_budgets_equal": True,
+        "fatal_sites": [1],
+        "viable_sites": [0, 2, 3, 4, 5],
+        "viable_min_events": [5],
+    }
+    for g in ("path", "cycle"):
+        for row in lb[g]["zero_site_budget_profile_growth"]:
+            assert row["total_budget"] == 5
+            if row["zero_budget_site"] in lb[g]["zero_site_uniform_total_budget"]["fatal_sites"]:
+                assert row["goal_reachable"] is False and row["min_events_to_goal"] is None
+            else:
+                assert row["goal_reachable"] is True and row["min_events_to_goal"] == 5
+
+
+def test_selection_sandwich_exact_and_hit_warning():
+    for label, row in RESULTS["selection_accounting"].items():
+        if row.get("goal_reachable"):
+            p = Fraction(row["P_UE_goal"])
+            b = Fraction(row["min_goal_branch_product"])
+            neff = Fraction(row["N_eff_exact"])
+            assert neff == p * b
+            assert Fraction(1) <= neff <= row["goal_word_count"]
+            assert row["sandwich_holds_exact"] is True
+    hm = RESULTS["cross_checks"]["hit_mixed_ever_hit_class_counts"]
+    assert hm["path_full_L6"] == 16 and hm["cycle_full_L6"] == 37
+    assert hm["path_full_L5"] == 0 and hm["cycle_full_L5"] == 0
+    assert hm["path_LB1_full_L6"] == 0 and hm["cycle_LB1_full_L6"] == 0
+
+
+def test_no_undocumented_float_in_results():
+    def walk(obj, path="$"):
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                walk(v, f"{path}.{k}")
+        elif isinstance(obj, list):
+            for i, v in enumerate(obj):
+                walk(v, f"{path}[{i}]")
+        elif isinstance(obj, float):
+            leaf = path.split(".")[-1].split("[")[0]
+            assert leaf.endswith("_approx"), f"undocumented float at {path}"
+    walk(RESULTS)

@@ -1,0 +1,226 @@
+{
+  "all_passed": true,
+  "check_count": 13,
+  "checks": [
+    {
+      "details": {
+        "expected": [
+          "measurement_schema.json",
+          "queries.json",
+          "train.json"
+        ],
+        "public_files": [
+          "measurement_schema.json",
+          "queries.json",
+          "train.json"
+        ],
+        "symlinks_present": false
+      },
+      "id": "L01_public_inventory",
+      "passed": true
+    },
+    {
+      "details": {
+        "bytes_scanned": 2653848,
+        "forbidden_token_hits": [],
+        "public_files_scanned": [
+          "train.json",
+          "queries.json",
+          "measurement_schema.json"
+        ],
+        "schema_violation_count": 0,
+        "schema_violations": []
+      },
+      "id": "L02_public_schema_and_provenance_token_scan",
+      "passed": true
+    },
+    {
+      "details": {
+        "absolute_or_parent_path_strings": [],
+        "disallowed_imports": [],
+        "forbidden_builtin_calls": [],
+        "forbidden_word_hits": [],
+        "imports": [
+          "__future__",
+          "argparse",
+          "fractions",
+          "hashlib",
+          "json",
+          "pathlib",
+          "sys",
+          "typing"
+        ],
+        "source_sha256": "e3415b9e091c8a5d719f38d69560aa718028a2a79af623f661e917860f6b6613"
+      },
+      "id": "L03_observer_static_source_audit",
+      "passed": true
+    },
+    {
+      "details": {
+        "committed_predictions_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6",
+        "private_files_present_in_sandbox": [],
+        "sandbox_inventory": {
+          "files_present_during_run": [
+            "observer.py",
+            "out/commitment.json",
+            "out/predictions.json",
+            "public/measurement_schema.json",
+            "public/queries.json",
+            "public/train.json"
+          ]
+        },
+        "sandbox_predictions_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6"
+      },
+      "id": "L04_isolated_sandbox_reproduces_commitment",
+      "passed": true
+    },
+    {
+      "details": {
+        "fields_checked": 1980,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "other_world_count": 132,
+        "query_file_order_reversed": true,
+        "query_ids_salted": 132,
+        "train_ids_salted": 48
+      },
+      "id": "L05_id_salt_and_order_invariance",
+      "passed": true
+    },
+    {
+      "details": {
+        "fields_checked": 1980,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "other_world_count": 132,
+        "stripped_schema_keys": [
+          "definitions",
+          "invariance_requirements",
+          "output_contract",
+          "schema_version",
+          "scope"
+        ],
+        "stripped_top_level_keys": [
+          "description"
+        ]
+      },
+      "id": "L06_optional_metadata_strip_invariance",
+      "passed": true
+    },
+    {
+      "details": {
+        "consistent_site_action_plus_state_order": {
+          "fields_checked": 1980,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "other_world_count": 132
+        },
+        "independent_action_order_plus_state_order": {
+          "fields_checked": 1980,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "other_world_count": 132
+        }
+      },
+      "id": "L07_site_action_state_order_relabel_invariance",
+      "passed": true
+    },
+    {
+      "details": {
+        "decoy_fields_injected": [
+          "rule_family",
+          "fabric",
+          "fabric_class",
+          "truth",
+          "label",
+          "heldout_rule",
+          "notes"
+        ],
+        "fields_checked": 1980,
+        "mismatch_count": 0,
+        "mismatches": [],
+        "other_world_count": 132,
+        "worlds_with_decoy_fields": 132
+      },
+      "id": "L08_decoy_metadata_injection_ignored",
+      "passed": true
+    },
+    {
+      "details": {
+        "missing_commitment_error": "RevealBlockedError",
+        "missing_commitment_raised": true,
+        "post_commit_tamper_error": "CommitmentMismatchError",
+        "post_commit_tamper_raised": true
+      },
+      "id": "L09_commitment_hash_protection",
+      "passed": true
+    },
+    {
+      "details": {
+        "forbidden_token_hits": [],
+        "prediction_string_value_sample": [
+          "active_noncore",
+          "extinct",
+          "persistent_generative",
+          "persistent_static"
+        ],
+        "predictions_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6"
+      },
+      "id": "L10_predictions_contain_no_provenance_tokens",
+      "passed": true
+    },
+    {
+      "details": {
+        "all_duplicate_groups_truth_consistent": true,
+        "cross_split_duplicate_groups": 4,
+        "cross_split_examples_retained_privately": 4,
+        "duplicate_public_table_groups": 30,
+        "duplicate_worlds_in_groups": 136,
+        "why_not_outcome_leakage": "public train and query files contain no outcome values or provenance labels; identical public tables have identical deterministically computed truth profiles, so duplicates create provenance ambiguity, not answer leakage"
+      },
+      "id": "L11_duplicate_tables_truth_consistent_no_public_outcomes",
+      "passed": true
+    },
+    {
+      "details": {
+        "conflicting_groups": {
+          "generative": 2,
+          "organization_class": 4,
+          "persistent_org": 2
+        },
+        "descriptor_keys": [
+          "site_count",
+          "initial_active",
+          "reachable_state_count",
+          "max_reachable_active",
+          "n_state_changing_actions"
+        ],
+        "descriptor_majority_lookup_correct": {
+          "generative": 110,
+          "organization_class": 53,
+          "persistent_org": 68
+        },
+        "distinct_query_descriptor_groups": 43,
+        "query_world_count": 132
+      },
+      "id": "L12_public_descriptors_do_not_determine_outcomes",
+      "passed": true
+    },
+    {
+      "details": {
+        "commit_before_reveal": true,
+        "events": [
+          "public_corpus_written",
+          "observer_commit",
+          "private_truth_reveal",
+          "evaluator_reveal"
+        ],
+        "phase_log_present": true
+      },
+      "id": "L13_commitment_phase_order",
+      "passed": true
+    }
+  ],
+  "passed_count": 13,
+  "protocol": "r2c2_leakage_suite_v1"
+}

@@ -1,0 +1,111 @@
+{
+  "definitions": {
+    "active_count": "Number of site coordinates equal to 1 in a state.",
+    "core_site": "A site coordinate equal to 1 in every state of a terminal class.",
+    "initial_active": "Active count of the initial state.",
+    "state_graph": "Directed graph on the listed reachable states; for each state s and each action a with transition s->t, include directed edge s->t (self-loops allowed).",
+    "terminal_class": "A strongly connected component of the state graph with no directed edge leaving the component; a closed recurrent class.",
+    "union_site": "A site coordinate equal to 1 in at least one state of a terminal class."
+  },
+  "invariance_requirements": [
+    "Invariant under site-coordinate relabelling paired with action relabelling.",
+    "Invariant under arbitrary action-order permutation.",
+    "Invariant under state-index-order permutation.",
+    "No dependence on world id strings, file order, or optional metadata fields."
+  ],
+  "output_contract": {
+    "required_per_world_keys": [
+      "id",
+      "reachable_state_count",
+      "terminal_scc_count",
+      "max_terminal_state_count",
+      "terminal_total_states",
+      "max_terminal_core_size",
+      "max_terminal_union_support",
+      "min_terminal_active",
+      "max_terminal_active",
+      "persistent_org",
+      "generative",
+      "recurrent_activity",
+      "organization_class",
+      "organization_signature",
+      "initial_active",
+      "diagnostic_features"
+    ]
+  },
+  "schema_version": "r2c2-generic-feature-descriptions-v1",
+  "scope": "Generic measurements defined solely on any finite deterministic action-labelled transition table with binary site states. Public worlds contain no provenance, split-factor, generated-role or outcome metadata.",
+  "targets": [
+    {
+      "description": "Number of states listed in the public transition table.",
+      "kind": "int",
+      "name": "reachable_state_count"
+    },
+    {
+      "description": "Number of terminal classes in the state graph.",
+      "kind": "int",
+      "name": "terminal_scc_count"
+    },
+    {
+      "description": "Largest number of states in a single terminal class.",
+      "kind": "int",
+      "name": "max_terminal_state_count"
+    },
+    {
+      "description": "Total number of states lying in terminal classes.",
+      "kind": "int",
+      "name": "terminal_total_states"
+    },
+    {
+      "description": "Maximum over terminal classes of the count of core sites.",
+      "kind": "int",
+      "name": "max_terminal_core_size"
+    },
+    {
+      "description": "Maximum over terminal classes of the count of union sites.",
+      "kind": "int",
+      "name": "max_terminal_union_support"
+    },
+    {
+      "description": "Minimum active count over all states in all terminal classes.",
+      "kind": "int",
+      "name": "min_terminal_active"
+    },
+    {
+      "description": "Maximum active count over all states in all terminal classes.",
+      "kind": "int",
+      "name": "max_terminal_active"
+    },
+    {
+      "description": "True iff at least one terminal class has at least one core site.",
+      "kind": "bool",
+      "name": "persistent_org"
+    },
+    {
+      "description": "True iff at least one terminal class has a core site and a state whose active count is strictly greater than initial_active.",
+      "kind": "bool",
+      "name": "generative"
+    },
+    {
+      "description": "True iff some state in a terminal class has positive active count.",
+      "kind": "bool",
+      "name": "recurrent_activity"
+    },
+    {
+      "description": "extinct if not recurrent_activity; else active_noncore if not persistent_org; else persistent_static if not generative; else persistent_generative.",
+      "kind": "enum",
+      "name": "organization_class",
+      "values": [
+        "extinct",
+        "active_noncore",
+        "persistent_static",
+        "persistent_generative"
+      ]
+    },
+    {
+      "description": "Sorted list of [size, core_size, union_size, min_active, max_active] records, one per terminal class.",
+      "kind": "sorted_list",
+      "name": "organization_signature"
+    }
+  ]
+}

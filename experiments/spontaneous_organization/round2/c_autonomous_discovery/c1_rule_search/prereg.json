@@ -1,0 +1,78 @@
+{
+  "protocol": "spontaneous_organization_round2_C1_blinded_homogeneous_rule_search",
+  "version": "1.0",
+  "date_utc": "2027-01-01",
+  "location": "experiments/spontaneous_organization/round2/c_autonomous_discovery/c1_rule_search/",
+  "orientation_citation": "DIRECTION.md; notes/spontaneous_organization/round2/orientation.md program C; SPONTANEOUS_ORGANIZATION_PROGRAM.md lane A",
+  "question": "Do simple permutation-equivariant local rules on homogeneous finite worlds, with no roots, prescribed shapes, privileged sites, target patterns, or installed roles, produce persistent non-static organization; how prevalent are static, noisy, consensus and spatially ordered regimes across the declared exhaustive rule class?",
+  "levels_addressed": [
+    "legally reachable / typical endogenous finite recurrent regimes (levels 2-3)",
+    "negative boundaries for self-maintenance, self-enabling, and cumulative levels 5-7 (no decay/repair/roles in this world class)"
+  ],
+  "world_class": {
+    "components": "n interchangeable sites, n in {4,5,6,7,8} for the exhaustive search summary; scored held-out predictions at n in {4,5,6}",
+    "interaction_sets": {
+      "complete": "K_n, all unordered pairs, supplied potential connectivity; full S_n site symmetry; no spatial geometry; low diameter",
+      "cycle": "C_n, edges {i,i+1 mod n}, supplied potential connectivity; declared vertex-transitive 1D specialization; D_n site symmetry"
+    },
+    "alphabet": [0, 1],
+    "event_law": "uniform over unordered pairs in the declared interaction set; no global clock; event index only",
+    "local_rule_class": "H360: exhaustive set of 360 swap-equivariant binary pair kernels K((a,b),(c,d)) with K((a,b),(c,d)) = K((b,a),(d,c)); for inputs 00 and 11 outcome distributions over {same, other, split} with total probabilities in {0,1/2,1}; for input 01 distributions over ordered outcomes {00,11,(0,1),(1,0)} with probabilities in {0,1/2,1}. H360 strictly contains the 36-rule G36 structural family.",
+    "no_root_or_target_terms": "no site index, root, degree, position, role, target configuration, parity, or shape occurs in any rule, initial ensemble, or measure; all predictions are invariant under the declared law symmetry group",
+    "initial_ensembles": {
+      "iid_uniform": "uniform product distribution over {0,1}^n; invariant under site permutations and state relabel sym of the law",
+      "all0": "point mass on the homogeneous configuration 0^n; invariant under site permutations; not complement-invariant when the rule has complement symmetry"
+    },
+    "supplied_vs_generated": "the interaction-index set (complete or cycle) is explicitly declared supplied potential connectivity. No connectivity, boundary, role, or structure is generated or installed in this study."
+  },
+  "sampling_and_split": {
+    "rule_enumeration": "exhaustive H360 enumeration; no post-hoc filtering",
+    "g36_subset": "rules with equal options in {same:1, other:1, split:1} and mixed options in {00:1,11:1,stay:1,swap:1}; 36 rules",
+    "heldout_query_rules": "90 of 360 rules chosen before any dynamics are computed by sorting rule_id strings by SHA256('round2-c1-holdout-v1|'+rule_id) and taking the first 90; this is outcome-independent and deterministic",
+    "train_rules": "the remaining 270 rules; public train cards at n in {4,5} contain local kernels only, no labels and no outcomes",
+    "query_cards": "90 held-out rules x 2 fabrics x n in {4,5,6} plus 6 control kernels x 2 fabrics x n in {4,5,6}; all query cards are shuffled into anonymous public world ids",
+    "controls": [
+      "identity (static frozen; in H360)",
+      "random_reset (pure pair-reset noise; outside H360; matched n, graph and event law)",
+      "voter (consensus absorbing; in H360 outside G36)",
+      "split_anti (G36 XX-stay; anti-alignment candidate)",
+      "flipboth (G36 FF-stay; deterministic pair flip)",
+      "constant0 (deterministic consensus extinction; in H360)"
+    ]
+  },
+  "operational_measures": {
+    "symmetry_group": "G_law = Aut(E) x G_Q, where G_Q is the group of state relabelings preserving K (identity, plus complement if K is complement-equivariant). The quotient transition chain is computed exactly by exact-Fraction strong lumpability (Kemeny-Snell 6.3.2).",
+    "orbit_metadata": "orbit size, homogeneity (all local states equal or not), exact edge disagreement fraction, exact spatial order = disagreement_fraction - 2*k*(n-k)/(n*(n-1)) with k the number of 1s (0 identically on K_n), and exact representative self-loop probability.",
+    "recurrent_structure": "sink strongly connected components (SCCs) of the positive quotient transition graph; a sink SCC is micro-frozen iff every orbit representative has self-loop probability 1, otherwise micro-active; macro-frozen iff every quotient row in the SCC is a self-loop; heterogeneous iff any orbit in the SCC is heterogeneous.",
+    "initial_ensembles_and_absorption": "exact rational absorption probabilities from each initial ensemble into each reachable sink SCC; sink SCC stationary distribution solved exactly over rationals.",
+    "prediction_fields_per_world": ["orbit_count", "sink_scc_count", "law_group_order", "state_symmetry_order", "initial_law_invariant", "reachable_sink_scc_count", "reachable_sink_type_counts", "reachable_sink_total_state_sizes", "absorbed_by_type", "expected_spatial_order", "expected_heterogeneity_mass", "expected_disagreement", "stationary_tv_from_uniform", "frozen_probability", "active_probability", "macro_frozen_probability", "uniform_stationary", "active_uniform_stationary", "micro_active_positive", "spatial_order_positive", "spatial_order_zero", "spatial_order_negative", "multi_sink_reachable", "frozen_only", "active_heterogeneous_probability_positive", "nonuniform_active_heterogeneous"],
+    "exact_serialization": "rational numbers serialized as canonical 'num/den' strings; exact integer, boolean, and sorted-integer-list fields as indicated"
+  },
+  "decision_rule": {
+    "out_of_sample_scoring": "evaluator computes truth independently from hidden rule specifications and scores every field of every query/control world for both initial ensembles; pass is exact field equality for all pre-registered fields. Any mismatch is reported, not hidden.",
+    "base_rates": "evaluator reports exact counts of dynamics regimes over all 360 rules x both fabrics x n in {4,5,6,7,8} x both initial ensembles, split by H360, G36 subset, and H360\\G36.",
+    "null_models": "exhaustive H360 uniform-rule base rate; matched random_reset null (same n, graph, event law); identity static null; voter consensus null; exact uniform stationary test (stationary_tv_from_uniform == 0) with active/frozen separation",
+    "controls_checks": "pre-registered qualitative checks on control worlds (identity frozen/no activity; random_reset active with uniform stationary and zero expected spatial order; voter frozen homogeneous consensus; split even-cycle frozen heterogeneous positive spatial order; etc.) plus exact prediction matches.",
+    "blinding_caveat": "single-worker execution with three separate role files (generator/observer/evaluator), public-only observer input, separate private truth, predictions committed and hashed before evaluator reveal. This is mechanically role-separated and blinded with respect to held-out rule identities, sizes and outcome labels, not an independent three-team human replication."
+  },
+  "pre_registered_checks": [
+    "H360 rule count 360 and G36 subset count 36; row sums 1 and exact swap-equivariance for all rules",
+    "exact orbit strong lumpability for every evaluated world",
+    "complete-graph spatial_order exactly 0 for every orbit and rule",
+    "random_reset matched null: unique sink SCC, active, stationary exactly uniform, expected spatial order exactly 0, expected disagreement 1/2",
+    "identity static null: micro-frozen only, active_probability 0",
+    "exact stationarity and absorption residuals zero",
+    "observer source audit: stdlib-only imports, no private/generator/evaluator references, public input only",
+    "deterministic regeneration: public and observer files byte-identical across rerun"
+  ],
+  "planned_ablations_and_sensitivity": [
+    "G36 subset vs H360 additions",
+    "complete K_n vs cycle C_n at matched n, alphabet, rule table and event law (edge count reported; not equal by construction)",
+    "n=4..8 prevalence scaling",
+    "iid_uniform vs all0 initial ensemble (initial-condition symmetry layer)",
+    "law-state-symmetry trivial vs complement (state relabel symmetry control)",
+    "matched random_reset and static/consensus controls"
+  ],
+  "exclusions": "No hand-designed scaffold/role/path6 worlds, no target-site counts, no hidden planner, no privileged scheduler information; no physical/quantum/gravity/agency/selection claims.",
+  "amendments": []
+}

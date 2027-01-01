@@ -1,0 +1,126 @@
+{
+  "commands": [
+    {
+      "command": "/bin/python3 generator.py",
+      "returncode": 0,
+      "seconds": 0.146
+    },
+    {
+      "command": "/bin/python3 observer.py --public-dir /home/erikg/causal-fabric/experiments/spontaneous_organization/round2/c_autonomous_discovery/c1_rule_search/data/public --out-dir /home/erikg/causal-fabric/experiments/spontaneous_organization/round2/c_autonomous_discovery/c1_rule_search/data/observer",
+      "returncode": 0,
+      "seconds": 1.431
+    },
+    {
+      "command": "/bin/python3 generator.py",
+      "returncode": 0,
+      "seconds": 0.143
+    },
+    {
+      "command": "/bin/python3 observer.py --public-dir /home/erikg/causal-fabric/experiments/spontaneous_organization/round2/c_autonomous_discovery/c1_rule_search/data/public --out-dir /home/erikg/causal-fabric/experiments/spontaneous_organization/round2/c_autonomous_discovery/c1_rule_search/data/_observer_regen",
+      "returncode": 0,
+      "seconds": 1.425
+    },
+    {
+      "command": "/bin/python3 evaluator.py --private-file /home/erikg/causal-fabric/experiments/spontaneous_organization/round2/c_autonomous_discovery/c1_rule_search/data/private/hidden.json --public-file /home/erikg/causal-fabric/experiments/spontaneous_organization/round2/c_autonomous_discovery/c1_rule_search/data/public/worlds.json --predictions /home/erikg/causal-fabric/experiments/spontaneous_organization/round2/c_autonomous_discovery/c1_rule_search/data/observer/predictions.json --out-dir /home/erikg/causal-fabric/experiments/spontaneous_organization/round2/c_autonomous_discovery/c1_rule_search/data/evaluation --search-sizes 4,5,6,7,8",
+      "returncode": 0,
+      "seconds": 25.425
+    }
+  ],
+  "control_checks": [
+    {
+      "control": "constant0",
+      "pass": true
+    },
+    {
+      "control": "flipboth",
+      "pass": true
+    },
+    {
+      "control": "identity",
+      "pass": true
+    },
+    {
+      "control": "random_reset",
+      "pass": true
+    },
+    {
+      "control": "split_anti",
+      "pass": true
+    },
+    {
+      "control": "voter",
+      "pass": true
+    }
+  ],
+  "deterministic_regeneration_match": true,
+  "hashes": {
+    "evaluation_report_sha256": "c2cb494e6bb7b4169f41c7a714d2027cfa7be853ea83983d8bb2ce07a281ff29",
+    "observer_commitment_sha256": "f2d8945adb5f3a9c1d6a9f464f6ac85857602e71551334c3d6f8ee9b471d84fc",
+    "observer_predictions_sha256": "ffd24610f7713a0fd642f65e97d9dd3f63dcaaf584f623a99328cc50de1947d4",
+    "private_specification_sha256": "1ecea9fc7218dacedb5caf81cb4ca6d01bcbd8e3c91955793fb6ca5dbc99a2ea",
+    "public_calibration_sha256": "6657b33060dc208cf611303ef628ee59b20dc42d9e30f765aeaf2c9130390b47",
+    "public_worlds_sha256": "b9d9b209d38b725958f144513b4d8c3bf03607e9040e6cdf184d3101c7fdf6c3"
+  },
+  "leakage_checklist": {
+    "generator_never_scores": true,
+    "independent_human_team_replication": false,
+    "observer_reads_public_only": true,
+    "predictions_hashed_before_evaluator_reveal": true,
+    "private_specification_not_in_public": true,
+    "single_worker_mechanically_role_separated": true,
+    "three_role_files_separate": true
+  },
+  "observer_source_audit": {
+    "forbidden_hits": [],
+    "imports": [
+      "__future__",
+      "argparse",
+      "collections",
+      "fractions",
+      "hashlib",
+      "itertools",
+      "json",
+      "math",
+      "pathlib",
+      "sys",
+      "typing"
+    ],
+    "observer_module": "observer.py",
+    "public_only_source": true,
+    "sha256": "0e9a5861052ea97a7472c253da81123f98165ffb760755b670c261e84c87d16f"
+  },
+  "prereg": {
+    "mtime_utc": "2027-01-01T08:18:11.765913+00:00",
+    "path": "prereg.json",
+    "sha256": "05729bf26240e6e1463bc50d91a9f0426dec1f396ddd37c2ad09f542ab751293"
+  },
+  "protocol": "spontaneous_organization_round2_C1_blinded_homogeneous_rule_search",
+  "public_leak_check": {
+    "contains_H360_token": false,
+    "contains_control_key": false,
+    "contains_hidden_token": false,
+    "contains_rule_id_key": false
+  },
+  "role_files": {
+    "evaluator": {
+      "path": "evaluator.py",
+      "sha256": "179a3b3132718296b5da7cfca985345561949e26fa0f76b7263a4bdfc5cf3765"
+    },
+    "generator": {
+      "path": "generator.py",
+      "sha256": "f8172ff0c1a5f288e7d563cb4d1651cf28159607e6f486d105cd5810877818b3"
+    },
+    "observer": {
+      "path": "observer.py",
+      "sha256": "0e9a5861052ea97a7472c253da81123f98165ffb760755b670c261e84c87d16f"
+    }
+  },
+  "run_start_utc": "2027-01-01T08:18:51.275445+00:00",
+  "scoring": {
+    "field_matches": 33408,
+    "field_total": 33408,
+    "mismatch_count": 0,
+    "world_count": 576,
+    "world_exact_match_count": 576
+  }
+}

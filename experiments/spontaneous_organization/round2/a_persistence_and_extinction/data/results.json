@@ -1,0 +1,786 @@
+{
+ "K3_round1_cross_check": {
+  "matches_frozen_round1_values": true,
+  "rows": [
+   {
+    "absorbed_by_h": {
+     "decimal_approx": 0.3333333333333333,
+     "denominator": 3,
+     "numerator": 1
+    },
+    "horizon": 1,
+    "support_size": 2,
+    "survival_after_h": {
+     "decimal_approx": 0.6666666666666666,
+     "denominator": 3,
+     "numerator": 2
+    }
+   },
+   {
+    "absorbed_by_h": {
+     "decimal_approx": 0.3333333333333333,
+     "denominator": 3,
+     "numerator": 1
+    },
+    "horizon": 2,
+    "support_size": 6,
+    "survival_after_h": {
+     "decimal_approx": 0.6666666666666666,
+     "denominator": 3,
+     "numerator": 2
+    }
+   },
+   {
+    "absorbed_by_h": {
+     "decimal_approx": 0.5555555555555556,
+     "denominator": 9,
+     "numerator": 5
+    },
+    "horizon": 3,
+    "support_size": 13,
+    "survival_after_h": {
+     "decimal_approx": 0.4444444444444444,
+     "denominator": 9,
+     "numerator": 4
+    }
+   },
+   {
+    "absorbed_by_h": {
+     "decimal_approx": 0.5555555555555556,
+     "denominator": 9,
+     "numerator": 5
+    },
+    "horizon": 4,
+    "support_size": 31,
+    "survival_after_h": {
+     "decimal_approx": 0.4444444444444444,
+     "denominator": 9,
+     "numerator": 4
+    }
+   }
+  ]
+ },
+ "all_model_checks_pass": true,
+ "all_round1_c_transition_checks_match": true,
+ "counterexamples": {
+  "adversarial_scheduler_cycle": {
+   "K4": {
+    "all_events_enabled": true,
+    "conclusion": "A deterministic scheduler can select enabled events forever without extinction; accessibility of extinction alone does not imply almost-sure absorption under arbitrary schedules.  Uniform selection (or a suitable fairness/lower-bound condition) is a genuine hypothesis.",
+    "ever_extinct": false,
+    "exact_uniform_probability_of_one_period": {
+     "decimal_approx": 0.00909090909090909,
+     "denominator": 110,
+     "numerator": 1
+    },
+    "start_state": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "two_step_cycle_returns_to_start": true,
+    "word": [
+     "decay_edge_01",
+     "renew_01"
+    ]
+   },
+   "ring_C4": {
+    "all_events_enabled": true,
+    "conclusion": "A deterministic scheduler can select enabled events forever without extinction; accessibility of extinction alone does not imply almost-sure absorption under arbitrary schedules.  Uniform selection (or a suitable fairness/lower-bound condition) is a genuine hypothesis.",
+    "ever_extinct": false,
+    "exact_uniform_probability_of_one_period": {
+     "decimal_approx": 0.013888888888888888,
+     "denominator": 72,
+     "numerator": 1
+    },
+    "start_state": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2
+    ],
+    "two_step_cycle_returns_to_start": true,
+    "word": [
+     "decay_edge_01",
+     "renew_01"
+    ]
+   },
+   "tree_P4": {
+    "all_events_enabled": true,
+    "conclusion": "A deterministic scheduler can select enabled events forever without extinction; accessibility of extinction alone does not imply almost-sure absorption under arbitrary schedules.  Uniform selection (or a suitable fairness/lower-bound condition) is a genuine hypothesis.",
+    "ever_extinct": false,
+    "exact_uniform_probability_of_one_period": {
+     "decimal_approx": 0.017857142857142856,
+     "denominator": 56,
+     "numerator": 1
+    },
+    "start_state": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2
+    ],
+    "two_step_cycle_returns_to_start": true,
+    "word": [
+     "decay_edge_01",
+     "renew_01"
+    ]
+   }
+  },
+  "infinite_state": {
+   "analytic_lower_bound_at_infinity": "1 - sum_{k>=0} 2^{-(k+2)} = 1/2",
+   "conclusion": "P_0(T = infinity) >= 1/2 > 0: an infinite-state chain can have extinction accessible from every state without almost-sure absorption.  No finite-state bound applies.",
+   "extinction_accessible_from_every_state": true,
+   "finite_prefix_product_at_max_k": {
+    "decimal_approx": 0.5776114440606943,
+    "denominator": 20282409603651670423947251286016,
+    "numerator": 11715351900195736886933003038875
+   },
+   "finite_weierstrass_lower_bound_at_max_k": {
+    "decimal_approx": 0.50006103515625,
+    "denominator": 16384,
+    "numerator": 8193
+   },
+   "hypothesis_failed": "finiteness of the state space (F)"
+  },
+  "no_decay_accessibility_failure": {
+   "K4": {
+    "conclusion": "Finite state space alone does not force absorption: with no decay, the zero state is unreachable from the active seed and the chain has a non-extinct closed/absorbing class.",
+    "finite_state_space": 11664,
+    "nonextinct_absorbing_state_count": 38,
+    "reachable_from_seed": 1208,
+    "zero_reachable_from_seed": false
+   },
+   "ring_C4": {
+    "conclusion": "Finite state space alone does not force absorption: with no decay, the zero state is unreachable from the active seed and the chain has a non-extinct closed/absorbing class.",
+    "finite_state_space": 1296,
+    "nonextinct_absorbing_state_count": 5,
+    "reachable_from_seed": 116,
+    "zero_reachable_from_seed": false
+   },
+   "tree_P4": {
+    "conclusion": "Finite state space alone does not force absorption: with no decay, the zero state is unreachable from the active seed and the chain has a non-extinct closed/absorbing class.",
+    "finite_state_space": 432,
+    "nonextinct_absorbing_state_count": 1,
+    "reachable_from_seed": 22,
+    "zero_reachable_from_seed": false
+   }
+  },
+  "nonabsorbing_extinction": {
+   "conclusion": "Hitting 0 is not absorption; an extinction set that is not closed permits return to non-extinct states.  The theorem assumes the extinction class is absorbing/irreversible.",
+   "extinction_state_absorbing": false,
+   "hypothesis_failed": "irreversibility / absorbing extinction class (I)",
+   "state_space": "{0,1}",
+   "transition": "P(1->0)=1/2, P(1->1)=1/2, P(0->1)=1/2, P(0->0)=1/2"
+  }
+ },
+ "exact_bound_summary": {
+  "K4": {
+   "D": 16,
+   "E_decay_upper": 68719476736,
+   "E_general_upper": 295147905179352825856,
+   "M": 16,
+   "p_decay": "2^-32 = 1/4294967296",
+   "p_general": "2^-64 = 1/18446744073709551616",
+   "q": "1/4"
+  },
+  "general_theorem": "P_s(T > kL) <= (1-M^-L)^k; E_s[T] <= L M^L",
+  "rank_refinement": "P_s(T > kD) <= (1-q^D)^k; E_s[T] <= D/q^D",
+  "ring_C4": {
+   "D": 12,
+   "E_decay_upper": 6377292,
+   "E_general_upper": 106993205379072,
+   "M": 12,
+   "p_decay": "3^-12 = 1/531441",
+   "p_general": "12^-12 = 1/8916100448256",
+   "q": "1/3"
+  },
+  "tree_P4": {
+   "D": 10,
+   "E_decay_upper": 590490,
+   "E_general_upper": 100000000000,
+   "M": 10,
+   "p_decay": "3^-10 = 1/59049",
+   "p_general": "10^-10 = 1/10000000000",
+   "q": "1/3"
+  }
+ },
+ "model_check_count": 48,
+ "round1_K3_finite_horizon_matches": true,
+ "schema": "round2_a1_extinction_obstruction_results_v1",
+ "scope": "Exact finite-model results and a finite-state Markov obstruction. No asymptotic scaling, infinite-system, physical, quantum, or gravity claim is made; exact expected extinction times and quasi-stationary distributions remain follow-up tasks.",
+ "status": "pass",
+ "task": "Round-2 Program A1: finite extinction obstruction for the symmetric model under uniform enabled-event selection",
+ "worlds": {
+  "K4": {
+   "D_rank_max": 16,
+   "M_max_enabled": 16,
+   "absorbed_by_2D": {
+    "decimal_approx": 0.877676411847803,
+    "denominator": 117951245240943527675188917721302717491325283465631438810126635354426610346371636527104000000000000000000000,
+    "numerator": 103523025696051558678430493907059073085450978425078296007651229762679476182099889312543811618612020350378319
+   },
+   "absorbed_by_D": {
+    "decimal_approx": 0.7554801287276223,
+    "denominator": 1735308291965681664000000,
+    "numerator": 1310990931796343561166203
+   },
+   "all_checks_pass": true,
+   "checks": {
+    "all_enabled_transitions_stay_in_state_space": true,
+    "all_states_reach_zero_in_reverse_graph": true,
+    "all_states_reachable_from_single_seed": true,
+    "canonical_all_decay_word_valid_for_every_state": true,
+    "every_enabled_constructive_raises_rank": true,
+    "every_enabled_decay_lowers_rank_by_one": true,
+    "max_enabled_equals_n_plus_2m": true,
+    "nonzero_state_always_has_enabled_decay": true,
+    "rank_equals_shortest_distance_to_extinction": true,
+    "rank_max_equals_n_plus_Lm": true,
+    "rank_zero_iff_extinction": true,
+    "state_count_equals_formula": true,
+    "survival_at_2D_within_block_bound_squared": true,
+    "survival_at_D_within_decay_bound": true,
+    "survival_at_D_within_general_bound": true,
+    "unique_absorbing_state_is_zero": true
+   },
+   "enabled_count_distribution": {
+    "0": 1,
+    "1": 12,
+    "10": 2173,
+    "11": 1962,
+    "12": 1350,
+    "13": 602,
+    "14": 165,
+    "15": 38,
+    "16": 1,
+    "2": 60,
+    "3": 160,
+    "4": 245,
+    "5": 246,
+    "6": 335,
+    "7": 792,
+    "8": 1500,
+    "9": 2022
+   },
+   "expected_time_general_upper": {
+    "bit_length": 69,
+    "decimal_digits": 21,
+    "value": 295147905179352825856
+   },
+   "expected_time_sharpened_upper": {
+    "bit_length": 37,
+    "decimal_digits": 11,
+    "value": 68719476736
+   },
+   "immediate_extinction_probability": {
+    "decimal_approx": 0.25,
+    "denominator": 4,
+    "numerator": 1
+   },
+   "improvement_ratio": {
+    "decimal_approx": 4294967296.0,
+    "denominator": 1,
+    "numerator": 4294967296
+   },
+   "initial_enabled_actions": [
+    "decay_node_0",
+    "grow_01",
+    "grow_02",
+    "grow_03"
+   ],
+   "initial_enabled_count": 4,
+   "initial_enabled_decay_count": 1,
+   "max_shortest_distance_to_zero": 16,
+   "model": {
+    "L": 2,
+    "action_count": 34,
+    "action_count_formula_n_plus_5m": 34,
+    "action_kind_counts": {
+     "conduct": 12,
+     "decay_edge": 6,
+     "decay_node": 4,
+     "grow": 6,
+     "renew": 6
+    },
+    "initial_state": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "m": 6,
+    "n": 4,
+    "pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "potential_kind": "complete",
+    "state_count": 11664,
+    "state_count_formula_2pow_n_times_Lplus1pow_m": 11664,
+    "zero_state": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "name": "K4",
+   "p_decay_sharpened": {
+    "decimal_approx": 2.3283064365386963e-10,
+    "denominator": 4294967296,
+    "numerator": 1
+   },
+   "p_general": {
+    "decimal_approx": 5.421010862427522e-20,
+    "denominator": 18446744073709551616,
+    "numerator": 1
+   },
+   "q_min_decay_fraction": {
+    "decimal_approx": 0.25,
+    "denominator": 4,
+    "numerator": 1
+   },
+   "rank_distribution": {
+    "0": 1,
+    "1": 10,
+    "10": 1406,
+    "11": 876,
+    "12": 441,
+    "13": 174,
+    "14": 51,
+    "15": 10,
+    "16": 1,
+    "2": 51,
+    "3": 174,
+    "4": 441,
+    "5": 876,
+    "6": 1406,
+    "7": 1856,
+    "8": 2034,
+    "9": 1856
+   },
+   "rank_equals_shortest_distance": true,
+   "round1_c_cross_check": {
+    "action_count": 34,
+    "action_name_sets_equal": true,
+    "all_transitions_match": true,
+    "mismatch_examples": [],
+    "round1_c_world_source": "experiments/spontaneous_organization/lanes/c_self_maintenance/c_world.py",
+    "state_action_checks": 396576,
+    "transition_mismatches": 0
+   },
+   "survival_at_2D": {
+    "decimal_approx": 0.12232358815219706,
+    "denominator": 117951245240943527675188917721302717491325283465631438810126635354426610346371636527104000000000000000000000,
+    "numerator": 14428219544891968996758423814243644405874305040553142802475405591747134164271747214560188381387979649621681
+   },
+   "survival_at_D": {
+    "decimal_approx": 0.2445198712723777,
+    "denominator": 1735308291965681664000000,
+    "numerator": 424317360169338102833797
+   }
+  },
+  "ring_C4": {
+   "D_rank_max": 12,
+   "M_max_enabled": 12,
+   "absorbed_by_2D": {
+    "decimal_approx": 0.9363687099269934,
+    "denominator": 690088407287778463695567265959247872000000000000,
+    "numerator": 646177191667630676700033699719974672957208438399
+   },
+   "absorbed_by_D": {
+    "decimal_approx": 0.8251596739896233,
+    "denominator": 17146080000,
+    "numerator": 14148253783
+   },
+   "all_checks_pass": true,
+   "checks": {
+    "all_enabled_transitions_stay_in_state_space": true,
+    "all_states_reach_zero_in_reverse_graph": true,
+    "all_states_reachable_from_single_seed": true,
+    "canonical_all_decay_word_valid_for_every_state": true,
+    "every_enabled_constructive_raises_rank": true,
+    "every_enabled_decay_lowers_rank_by_one": true,
+    "max_enabled_equals_n_plus_2m": true,
+    "nonzero_state_always_has_enabled_decay": true,
+    "rank_equals_shortest_distance_to_extinction": true,
+    "rank_max_equals_n_plus_Lm": true,
+    "rank_zero_iff_extinction": true,
+    "state_count_equals_formula": true,
+    "survival_at_2D_within_block_bound_squared": true,
+    "survival_at_D_within_decay_bound": true,
+    "survival_at_D_within_general_bound": true,
+    "unique_absorbing_state_is_zero": true
+   },
+   "enabled_count_distribution": {
+    "0": 1,
+    "1": 8,
+    "10": 90,
+    "11": 20,
+    "12": 1,
+    "2": 24,
+    "3": 36,
+    "4": 53,
+    "5": 132,
+    "6": 240,
+    "7": 260,
+    "8": 235,
+    "9": 196
+   },
+   "expected_time_general_upper": {
+    "bit_length": 47,
+    "decimal_digits": 15,
+    "value": 106993205379072
+   },
+   "expected_time_sharpened_upper": {
+    "bit_length": 23,
+    "decimal_digits": 7,
+    "value": 6377292
+   },
+   "immediate_extinction_probability": {
+    "decimal_approx": 0.3333333333333333,
+    "denominator": 3,
+    "numerator": 1
+   },
+   "improvement_ratio": {
+    "decimal_approx": 16777216.0,
+    "denominator": 1,
+    "numerator": 16777216
+   },
+   "initial_enabled_actions": [
+    "decay_node_0",
+    "grow_01",
+    "grow_03"
+   ],
+   "initial_enabled_count": 3,
+   "initial_enabled_decay_count": 1,
+   "max_shortest_distance_to_zero": 12,
+   "model": {
+    "L": 2,
+    "action_count": 24,
+    "action_count_formula_n_plus_5m": 24,
+    "action_kind_counts": {
+     "conduct": 8,
+     "decay_edge": 4,
+     "decay_node": 4,
+     "grow": 4,
+     "renew": 4
+    },
+    "initial_state": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "m": 4,
+    "n": 4,
+    "pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "potential_kind": "ring",
+    "state_count": 1296,
+    "state_count_formula_2pow_n_times_Lplus1pow_m": 1296,
+    "zero_state": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "name": "ring_C4",
+   "p_decay_sharpened": {
+    "decimal_approx": 1.8816764231589208e-06,
+    "denominator": 531441,
+    "numerator": 1
+   },
+   "p_general": {
+    "decimal_approx": 1.1215665478461509e-13,
+    "denominator": 8916100448256,
+    "numerator": 1
+   },
+   "q_min_decay_fraction": {
+    "decimal_approx": 0.3333333333333333,
+    "denominator": 3,
+    "numerator": 1
+   },
+   "rank_distribution": {
+    "0": 1,
+    "1": 8,
+    "10": 32,
+    "11": 8,
+    "12": 1,
+    "2": 32,
+    "3": 84,
+    "4": 160,
+    "5": 232,
+    "6": 262,
+    "7": 232,
+    "8": 160,
+    "9": 84
+   },
+   "rank_equals_shortest_distance": true,
+   "round1_c_cross_check": {
+    "action_count": 24,
+    "action_name_sets_equal": true,
+    "all_transitions_match": true,
+    "mismatch_examples": [],
+    "round1_c_world_source": "experiments/spontaneous_organization/lanes/c_self_maintenance/c_world.py",
+    "state_action_checks": 31104,
+    "transition_mismatches": 0
+   },
+   "survival_at_2D": {
+    "decimal_approx": 0.06363129007300665,
+    "denominator": 690088407287778463695567265959247872000000000000,
+    "numerator": 43911215620147786995533566239273199042791561601
+   },
+   "survival_at_D": {
+    "decimal_approx": 0.17484032601037672,
+    "denominator": 17146080000,
+    "numerator": 2997826217
+   }
+  },
+  "tree_P4": {
+   "D_rank_max": 10,
+   "M_max_enabled": 10,
+   "absorbed_by_2D": {
+    "decimal_approx": 0.9748431573144593,
+    "denominator": 1301050977248980500480000000000,
+    "numerator": 1268320642488458821580555077363
+   },
+   "absorbed_by_D": {
+    "decimal_approx": 0.9109407150205762,
+    "denominator": 311040,
+    "numerator": 283339
+   },
+   "all_checks_pass": true,
+   "checks": {
+    "all_enabled_transitions_stay_in_state_space": true,
+    "all_states_reach_zero_in_reverse_graph": true,
+    "all_states_reachable_from_single_seed": true,
+    "canonical_all_decay_word_valid_for_every_state": true,
+    "every_enabled_constructive_raises_rank": true,
+    "every_enabled_decay_lowers_rank_by_one": true,
+    "max_enabled_equals_n_plus_2m": true,
+    "nonzero_state_always_has_enabled_decay": true,
+    "rank_equals_shortest_distance_to_extinction": true,
+    "rank_max_equals_n_plus_Lm": true,
+    "rank_zero_iff_extinction": true,
+    "state_count_equals_formula": true,
+    "survival_at_2D_within_block_bound_squared": true,
+    "survival_at_D_within_decay_bound": true,
+    "survival_at_D_within_general_bound": true,
+    "unique_absorbing_state_is_zero": true
+   },
+   "enabled_count_distribution": {
+    "0": 1,
+    "1": 6,
+    "10": 1,
+    "2": 14,
+    "3": 24,
+    "4": 51,
+    "5": 84,
+    "6": 95,
+    "7": 89,
+    "8": 52,
+    "9": 15
+   },
+   "expected_time_general_upper": {
+    "bit_length": 37,
+    "decimal_digits": 12,
+    "value": 100000000000
+   },
+   "expected_time_sharpened_upper": {
+    "bit_length": 20,
+    "decimal_digits": 6,
+    "value": 590490
+   },
+   "immediate_extinction_probability": {
+    "decimal_approx": 0.5,
+    "denominator": 2,
+    "numerator": 1
+   },
+   "improvement_ratio": {
+    "decimal_approx": 169350.87808430288,
+    "denominator": 59049,
+    "numerator": 10000000000
+   },
+   "initial_enabled_actions": [
+    "decay_node_0",
+    "grow_01"
+   ],
+   "initial_enabled_count": 2,
+   "initial_enabled_decay_count": 1,
+   "max_shortest_distance_to_zero": 10,
+   "model": {
+    "L": 2,
+    "action_count": 19,
+    "action_count_formula_n_plus_5m": 19,
+    "action_kind_counts": {
+     "conduct": 6,
+     "decay_edge": 3,
+     "decay_node": 4,
+     "grow": 3,
+     "renew": 3
+    },
+    "initial_state": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "m": 3,
+    "n": 4,
+    "pairs": [
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      3
+     ]
+    ],
+    "potential_kind": "path",
+    "state_count": 432,
+    "state_count_formula_2pow_n_times_Lplus1pow_m": 432,
+    "zero_state": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "name": "tree_P4",
+   "p_decay_sharpened": {
+    "decimal_approx": 1.6935087808430286e-05,
+    "denominator": 59049,
+    "numerator": 1
+   },
+   "p_general": {
+    "decimal_approx": 1e-10,
+    "denominator": 10000000000,
+    "numerator": 1
+   },
+   "q_min_decay_fraction": {
+    "decimal_approx": 0.3333333333333333,
+    "denominator": 3,
+    "numerator": 1
+   },
+   "rank_distribution": {
+    "0": 1,
+    "1": 7,
+    "10": 1,
+    "2": 24,
+    "3": 53,
+    "4": 83,
+    "5": 96,
+    "6": 83,
+    "7": 53,
+    "8": 24,
+    "9": 7
+   },
+   "rank_equals_shortest_distance": true,
+   "round1_c_cross_check": {
+    "action_count": 19,
+    "action_name_sets_equal": true,
+    "all_transitions_match": true,
+    "mismatch_examples": [],
+    "round1_c_world_source": "experiments/spontaneous_organization/lanes/c_self_maintenance/c_world.py",
+    "state_action_checks": 8208,
+    "transition_mismatches": 0
+   },
+   "survival_at_2D": {
+    "decimal_approx": 0.025156842685540765,
+    "denominator": 1301050977248980500480000000000,
+    "numerator": 32730334760521678899444922637
+   },
+   "survival_at_D": {
+    "decimal_approx": 0.08905928497942386,
+    "denominator": 311040,
+    "numerator": 27701
+   }
+  }
+ }
+}

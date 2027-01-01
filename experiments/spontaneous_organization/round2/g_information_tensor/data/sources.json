@@ -1,0 +1,78 @@
+{
+  "schema": "round2_g3_sources_v1",
+  "note": "External literature ledger for Round-2 Program G3. Search snippets were treated as leads; entries marked primary_fetched were read from the fetched primary text in this session.",
+  "sources": [
+    {
+      "id": "SINGLETON64",
+      "citation": "R. C. Singleton, 'Maximum Distance q-Nary Codes', IEEE Transactions on Information Theory 10(2):116-118 (April 1964).",
+      "url": "https://luca-giuzzi.unibs.it/corsi/Support/papers-coding/%40private/01053661.pdf",
+      "status": "primary_fetched",
+      "loaded_exact": [
+        "p.116 opening theorem: a q-nary code with N=q^k codewords of length n=k+r has minimum distance d <= r+1.",
+        "p.116 Theorem 1 proof: picking any k positions gives q^k assignments; if two codewords agree on them then d<=r, else some pair agrees on k-1 and d<=r+1.",
+        "p.117 Theorem 4: linear code check matrix H has distance d iff every subset of d-1 columns is independent and some d columns are dependent."
+      ],
+      "use": "Prior art for the structural erasure/local-state bound: surviving a fixed set of erasures means the projection onto remaining coordinates is injective, giving |C| <= q^(n-d+1). Our exact n=4 table verifies the bound and records non-tightness at tolerance 2 (max 2 < 4)."
+    },
+    {
+      "id": "DIMAKIS07",
+      "citation": "A. G. Dimakis, P. B. Godfrey, M. J. Wainwright, K. Ramchandran, 'Network Coding for Distributed Storage Systems', INFOCOM 2007, pp. 1-10; journal version IEEE Trans. Inf. Theory 56(9) (2010), arXiv:0803.0632.",
+      "url": "https://pbg.web.engr.illinois.edu/papers/coding-infocom07.pdf",
+      "secondary_url": "https://arxiv.org/abs/0803.0632",
+      "status": "primary_fetched",
+      "loaded_exact": [
+        "p.3 Lemma 1: a data collector reconstructs the object only if the minimum cut in the information flow graph is at least the object size.",
+        "p.4 Proposition 1: a linear network code achieves the min-cut/max-flow bound for all data collectors simultaneously (randomized network coding attains it with high probability).",
+        "p.4 Proposition 2: for an (n,k)-MDS code where a newcomer downloads an alpha fraction of a fragment from each of n-1 nodes, alpha >= 1/(n-k) is necessary and sufficient for reconstruction.",
+        "p.5 Theorem 1: regenerating-code storage threshold alpha_c = (1/k)(1 - 1/k + 1/k^2) when newcomers connect to k nodes and download alpha M/k from each."
+      ],
+      "use": "Neighboring-field prior art for maintaining coded redundancy under node loss and storage/repair tradeoffs. Our local repair-event model charges logical pair-read one-site-write events, not network bits downloaded; no equivalence or lower-bound transfer is claimed."
+    },
+    {
+      "id": "PGWVC07",
+      "citation": "D. Perez-Garcia, F. Verstraete, M. M. Wolf, J. I. Cirac, 'Matrix Product State Representations', Quantum Information & Computation 7(5-6):401-430 (2007), arXiv:quant-ph/0608197v2.",
+      "url": "https://arxiv.org/pdf/quant-ph/0608197",
+      "status": "primary_fetched",
+      "loaded_exact": [
+        "p.6 Theorem 1 (Completeness and canonical form): any state in C^d tensor N has an OBC-MPS representation with bond dimension D <= d^{floor(N/2)}, obtained by successive singular value decompositions / Schmidt decompositions; canonical Λ^[m] is the diagonal matrix of non-zero eigenvalues of the reduced density operator rho_m.",
+        "p.6 after Theorem 1: 'any state for which max_m rank(rho_m) <= D can be written as a MPS of bond dimension D'.",
+        "p.8 Theorem 3: every translationally invariant pure state with periodic boundary conditions on a finite chain has a site-independent MPS representation (bond dimension may grow with N)."
+      ],
+      "use": "Establishes that exact open-boundary MPS bond dimension is the maximum flattening/Schmidt rank along contiguous cuts. We apply this to 0/1 indicator tensors over Q and explicitly construct exact rational MPS cores whose contraction is checked against the support relation. Not a physical state or spacetime claim."
+    },
+    {
+      "id": "ABU79",
+      "citation": "A. V. Aho, C. Beeri, J. D. Ullman, 'The Theory of Joins in Relational Data Bases (Extended Abstract)', Proc. ACM SIGMOD 1979, pp. 107-112.",
+      "url": "https://harrymoreno.com/assets/greatPapersInCompSci/7.1_-_The_theory_of_joins_in_relational_databases-A._V._Aho%2C_C._Beeri%2CJ.D._Ullman.pdf",
+      "status": "primary_fetched",
+      "loaded_exact": [
+        "p.108-109 Section 2 defines projections pi_Y(f), natural join, and the lossless join property; lossy join means strict containment and information loss.",
+        "p.109 Theorem 1: O(n^4) algorithm to test lossless join given functional dependencies.",
+        "p.112 Section 5 defines multivalued dependencies by tuple interchange."
+      ],
+      "use": "Prior art for the level-1 box/join comparison: box(C)=product of projections is exact lossless join; non-box fibers are lossy joins. The correlation/premium claims here use this standard relational notion, not a new lossless-join theorem."
+    },
+    {
+      "id": "CIK16",
+      "citation": "S. Chandran, D. Issac, A. Karrenbauer, 'On the Parameterized Complexity of Biclique Cover and Partition', LIPIcs IPEC 2016, vol. 63, article 11, pp. 11:1-11:13, DOI 10.4230/LIPIcs.IPEC.2016.11.",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol063-ipec2016/LIPIcs.IPEC.2016.11/LIPIcs.IPEC.2016.11.pdf",
+      "status": "primary_fetched",
+      "loaded_exact": [
+        "p.11:1: BicliqueCover and BicliquePartition are NP-complete and FPT; biclique cover number is also called bipartite dimension.",
+        "p.11:2: Boolean rank of a 0-1 matrix is the minimum k with A = B C over Boolean arithmetic and equals the biclique cover number; binary rank equals biclique partition number."
+      ],
+      "use": "Prior art for exact Boolean rank/box-cover computations on small publisher supports. No novelty is claimed for Boolean rank itself."
+    },
+    {
+      "id": "WATANABE60",
+      "citation": "S. Watanabe, 'Information Theoretical Analysis of Multivariate Correlation', IBM Journal of Research and Development 4(1):66-82 (1960), DOI 10.1147/rd.41.0066.",
+      "url": "https://doi.org/10.1147/rd.41.0066",
+      "status": "primary_metadata_only",
+      "loaded_exact": [
+        "Bibliographic metadata verified by search; original bitsavers PDF returned HTTP 403 and was not retrieved in this session.",
+        "The standard total-correlation formula TC = sum_i H(X_i) - H(X_1,...,X_n) and the zero-iff-independent property were independently checked in the prior lane G evidence ledger (experiments/spontaneous_organization/lanes/g_information/data/sources.json, WAT60), and all TC values here are computed from definitions as exact log2-prime expressions."
+      ],
+      "use": "Name and definition of total correlation only."
+    }
+  ]
+}

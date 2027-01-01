@@ -1,0 +1,980 @@
+#!/usr/bin/env python3
+"""E3 core: resource-constrained endogenous scheduling and causal classes.
+
+Self-contained exact finite-world toolkit for Round 2 Program E (scheduler
+information / causal histories).  Standard library only; all probabilities are
+``fractions.Fraction`` and all branch products are integers.  No global clock,
+metric, lattice or physical geometry is assumed.  The path6/cycle6 worlds are
+the Stage-1 calibration worlds (declared supplied topology, hand-designed local
+rules); they are calibration instruments only, never evidence of spontaneous
+organization.
+
+Contents
+--------
+* ``LocalWorld``: finite one-site-write local-event world with explicit
+  ``reads``/``write`` footprints and exact enabledness (``None`` = disabled).
+* ``make_generational_world``: Stage-1 intact path6/cycle6 generational world
+  (nucleate/grow/role/catalyze/disrupt; goal = >=3 scaffold, >=2 role and a
+  simple alternating SCAFFOLD-ROLE-SCAFFOLD-ROLE chain of length 4).
+* ``ResourceWorld`` wrappers:
+    - ``LocalBudgetWorld``: per-site activation budgets ``m_i`` decremented by
+      events at site i (still one-site-write over composite local values);
+    - ``GlobalBudgetWorld``: a shared additive event budget ``g`` decremented
+      by every event;
+    - ``PrioritySerialWorld``: a serialized (single-active-site) scheduler
+      resource that authorises only events at the least-index site that has an
+      enabled event.
+* Scheduling laws on any finite world from its initial state:
+    - ``P_UE`` uniform over enabled events;
+    - ``P_US`` uniform over enabled sites, then uniform over events at that
+      site;
+    - ``P_UH`` uniform over legal fixed-length histories (words);
+    - ``P_UC`` uniform over causal-equivalence classes of legal words.
+* Causal equivalence: union-find over legal fixed-length words, merging words
+  that differ by an adjacent swap of two event occurrences that are
+  *operationally independent* at the actual prefix state: both orders are
+  defined and end in the same state (sound local diamond).  The unsound global
+  "commute wherever co-enabled" relation (vacuously independent when events are
+  never co-enabled) is NOT used.
+"""
+from __future__ import annotations
+
+from collections import Counter, defaultdict
+from dataclasses import dataclass
+from fractions import Fraction
+from functools import lru_cache
+import math
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
+
+VAC, RAW, SCAF, ROLE = 0, 1, 2, 3
+
+
+# ---------------------------------------------------------------------------
+# Exact formatting helpers
+# ---------------------------------------------------------------------------
+
+def fstr(value: Fraction) -> str:
+    value = Fraction(value)
+    if value.denominator == 1:
+        return str(value.numerator)
+    return f"{value.numerator}/{value.denominator}"
+
+
+def log2_approx(value: Fraction) -> float:
+    """Display-only base-2 logarithm; load-bearing quantities are exact."""
+    value = Fraction(value)
+    if value <= 0:
+        raise ValueError("log2_approx requires a positive rational")
+    return math.log2(value.numerator) - math.log2(value.denominator)
+
+
+# ---------------------------------------------------------------------------
+# Base finite one-site-write local-event world
+# ---------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class EventSpec:
+    name: str
+    reads: Tuple[int, ...]
+    write: int
+    rule: Callable[[Tuple[int, ...], int], Optional[int]]
+
+
+class LocalWorld:
+    """Finite one-site-write local-event world with a goal predicate."""
+
+    def __init__(
+        self,
+        n: int,
+        initial: Tuple[int, ...],
+        events: Mapping[str, EventSpec],
+        goal: Callable[[Tuple[int, ...]], bool],
+        description: str = "",
+    ) -> None:
+        self.n = n
+        self.initial = tuple(initial)
+        self.events = dict(events)
+        self.goal_fn = goal
+        self.description = description
+        self._actions = tuple(sorted(self.events))
+
+    def actions(self) -> Tuple[str, ...]:
+        return self._actions
+
+    def apply(self, state: Tuple[int, ...], action: str) -> Optional[Tuple[int, ...]]:
+        ev = self.events[action]
+        reads = tuple(state[i] for i in ev.reads)
+        new_val = ev.rule(reads, state[ev.write])
+        if new_val is None:
+            return None
+        out = list(state)
+        out[ev.write] = new_val
+        return tuple(out)
+
+    def enabled(self, state: Tuple[int, ...]) -> Tuple[str, ...]:
+        return tuple(a for a in self._actions if self.apply(state, a) is not None)
+
+    def site(self, action: str) -> int:
+        return self.events[action].write
+
+    def goal(self, state: Tuple[int, ...]) -> bool:
+        return bool(self.goal_fn(state))
+
+
+class ScheduledWorld:
+    """Generic interface implemented by all resource-constrained wrappers.
+
+    State may be any hashable; ``base_actions`` names the organisation events,
+    and ``site`` returns the responsible site (used by the site-uniform law).
+    """
+
+    def actions(self) -> Tuple[str, ...]:  # pragma: no cover - interface
+        raise NotImplementedError
+
+    def apply(self, state: Any, action: str) -> Optional[Any]:  # pragma: no cover
+        raise NotImplementedError
+
+    def enabled(self, state: Any) -> Tuple[str, ...]:  # pragma: no cover
+        raise NotImplementedError
+
+    def site(self, action: str) -> int:  # pragma: no cover
+        raise NotImplementedError
+
+    def goal(self, state: Any) -> bool:  # pragma: no cover
+        raise NotImplementedError
+
+    @property
+    def initial(self) -> Any:  # pragma: no cover
+        raise NotImplementedError
+
+
+# ---------------------------------------------------------------------------
+# Stage-1 generational calibration world (supplied topology)
+# ---------------------------------------------------------------------------
+
+def topology(graph: str, n: int) -> Tuple[Tuple[int, ...], ...]:
+    if graph == "path":
+        edges = [(i, i + 1) for i in range(n - 1)]
+    elif graph == "cycle":
+        edges = [(i, (i + 1) % n) for i in range(n)]
+    else:
+        raise ValueError(f"unsupported calibration graph {graph!r}")
+    adj: List[Set[int]] = [set() for _ in range(n)]
+    for u, v in edges:
+        adj[u].add(v)
+        adj[v].add(u)
+    return tuple(tuple(sorted(a)) for a in adj)
+
+
+def alternating_chain(
+    state: Tuple[int, ...], neighbors: Tuple[Tuple[int, ...], ...], length: int = 4
+) -> Optional[List[int]]:
+    def dfs(path: List[int]) -> Optional[List[int]]:
+        if len(path) == length:
+            return list(path)
+        last = path[-1]
+        if state[last] == SCAF:
+            want = ROLE
+        elif state[last] == ROLE:
+            want = SCAF
+        else:
+            return None
+        for v in neighbors[last]:
+            if v in path or state[v] != want:
+                continue
+            got = dfs(path + [v])
+            if got is not None:
+                return got
+        return None
+
+    for start in range(len(state)):
+        if state[start] in (SCAF, ROLE):
+            got = dfs([start])
+            if got is not None:
+                return got
+    return None
+
+
+def generational_goal(
+    state: Tuple[int, ...], neighbors: Tuple[Tuple[int, ...], ...], chain_len: int = 4
+) -> bool:
+    scaffolds = sum(1 for v in state if v == SCAF)
+    roles = sum(1 for v in state if v == ROLE)
+    return (
+        scaffolds >= 3
+        and roles >= 2
+        and alternating_chain(state, neighbors, chain_len) is not None
+    )
+
+
+def make_generational_world(graph: str, n: int = 6) -> LocalWorld:
+    """Build the Stage-1 intact generational world (exact rule copy)."""
+    neighbors = topology(graph, n)
+    events: Dict[str, EventSpec] = {}
+    for i in range(n):
+        nb = neighbors[i]
+        events[f"nucleate_{i}"] = EventSpec(
+            f"nucleate_{i}",
+            nb,
+            i,
+            lambda reads, old: SCAF
+            if (old == VAC and sum(1 for v in reads if v == RAW) >= 2)
+            else None,
+        )
+        events[f"grow_{i}"] = EventSpec(
+            f"grow_{i}",
+            nb,
+            i,
+            lambda reads, old: SCAF
+            if (old in (VAC, RAW) and any(v == SCAF for v in reads))
+            else None,
+        )
+        events[f"role_{i}"] = EventSpec(
+            f"role_{i}",
+            nb,
+            i,
+            lambda reads, old: ROLE
+            if (old in (VAC, RAW) and any(v in (SCAF, ROLE) for v in reads))
+            else None,
+        )
+        events[f"catalyze_{i}"] = EventSpec(
+            f"catalyze_{i}",
+            nb,
+            i,
+            lambda reads, old: SCAF if (old == VAC and any(v == ROLE for v in reads)) else None,
+        )
+        events[f"disrupt_{i}"] = EventSpec(
+            f"disrupt_{i}", (), i, lambda reads, old: VAC
+        )
+    initial = (RAW, VAC, RAW, VAC, VAC, VAC)
+    return LocalWorld(
+        n=n,
+        initial=initial,
+        events=events,
+        goal=lambda s: generational_goal(s, neighbors, 4),
+        description=f"Stage-1 intact generational {graph}{n}",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Tiny abstract negative-case worlds
+# ---------------------------------------------------------------------------
+
+def make_enabling_vacuity_world() -> LocalWorld:
+    """SB0 enabling-vacuity micro-world (one site, chain a:0->1, b:1->2).
+
+    The two events are never co-enabled, so the naive global relation "commute
+    at every co-enabled state" is vacuously true for (a,b); yet ``ab`` is legal
+    and ``ba`` is illegal.  The sound operational relation records no diamond.
+    """
+    events = {
+        "a": EventSpec("a", (0,), 0, lambda reads, old: 1 if old == 0 else None),
+        "b": EventSpec("b", (0,), 0, lambda reads, old: 2 if old == 1 else None),
+    }
+    return LocalWorld(
+        n=1,
+        initial=(0,),
+        events=events,
+        goal=lambda s: s[0] == 2,
+        description="SB0 enabling vacuity micro-world",
+    )
+
+
+class TwoSiteBitWorld(ScheduledWorld):
+    """Two independent bit-setting events (a writes site 0, b writes site 1)."""
+
+    def __init__(self, resource: Optional[str] = None) -> None:
+        if resource not in (None, "additive", "nonadditive"):
+            raise ValueError("resource must be None, 'additive', or 'nonadditive'")
+        self.resource = resource
+        self._actions = ("a", "b")
+
+    @property
+    def initial(self) -> Any:
+        x = (0, 0)
+        if self.resource is None:
+            return x
+        return (x, 2 if self.resource == "additive" else 1)
+
+    def actions(self) -> Tuple[str, ...]:
+        return self._actions
+
+    def site(self, action: str) -> int:
+        return 0 if action == "a" else 1
+
+    def apply(self, state: Any, action: str) -> Optional[Any]:
+        if action not in self._actions:
+            return None
+        if self.resource is None:
+            x = state
+            if action == "a":
+                return (1, x[1]) if x[0] == 0 else None
+            return (x[0], 1) if x[1] == 0 else None
+        x, r = state
+        if r < 1:
+            return None
+        if action == "a":
+            if x[0] != 0:
+                return None
+            nx = (1, x[1])
+            nr = r - 1 if self.resource == "additive" else r + 1
+        else:
+            if x[1] != 0:
+                return None
+            nx = (x[0], 1)
+            nr = r - 1 if self.resource == "additive" else 2 * r
+        return (nx, nr)
+
+    def enabled(self, state: Any) -> Tuple[str, ...]:
+        return tuple(a for a in self._actions if self.apply(state, a) is not None)
+
+    def goal(self, state: Any) -> bool:
+        x = state if self.resource is None else state[0]
+        return x == (1, 1)
+
+
+# ---------------------------------------------------------------------------
+# Resource-constrained world wrappers
+# ---------------------------------------------------------------------------
+
+class LocalBudgetWorld(ScheduledWorld):
+    """Per-site activation budgets (local, one-site-write composite values).
+
+    State is ``(x, m)`` where ``m`` is a tuple of nonnegative integers.  An
+    event writing site ``i`` is affordable iff ``m[i] > 0``; firing it writes
+    the composite local value ``(x_i, m_i-1)``.  Event read sets are only the
+    original neighbour *values* plus the event's own local site value/budget, so
+    events at non-adjacent sites keep disjoint read/write footprints and their
+    operational diamonds survive.
+    """
+
+    def __init__(self, base: LocalWorld, budgets: Sequence[int]) -> None:
+        self.base = base
+        self.n = base.n
+        self.base_budgets = tuple(int(b) for b in budgets)
+        if len(self.base_budgets) != self.n or any(b < 0 for b in self.base_budgets):
+            raise ValueError("budgets must be a length-n tuple of nonnegative integers")
+        self._actions = base.actions()
+
+    @property
+    def initial(self) -> Tuple[Tuple[int, ...], Tuple[int, ...]]:
+        return (self.base.initial, self.base_budgets)
+
+    def actions(self) -> Tuple[str, ...]:
+        return self._actions
+
+    def site(self, action: str) -> int:
+        return self.base.site(action)
+
+    def apply(
+        self, state: Tuple[Tuple[int, ...], Tuple[int, ...]], action: str
+    ) -> Optional[Tuple[Tuple[int, ...], Tuple[int, ...]]]:
+        x, m = state
+        i = self.base.site(action)
+        if m[i] <= 0:
+            return None
+        nx = self.base.apply(x, action)
+        if nx is None:
+            return None
+        nm = list(m)
+        nm[i] -= 1
+        return (nx, tuple(nm))
+
+    def enabled(self, state: Tuple[Tuple[int, ...], Tuple[int, ...]]) -> Tuple[str, ...]:
+        x, m = state
+        return tuple(
+            a for a in self._actions if m[self.base.site(a)] > 0 and self.base.apply(x, a) is not None
+        )
+
+    def goal(self, state: Tuple[Tuple[int, ...], Tuple[int, ...]]) -> bool:
+        return self.base.goal(state[0])
+
+
+class GlobalBudgetWorld(ScheduledWorld):
+    """Shared additive event budget ``g`` decremented by every event.
+
+    State ``(x, g)``; an event is affordable iff ``g > 0``.  The budget is a
+    shared resource but consumption is additive and order-independent, so two
+    organisationally independent events remain operationally independent when
+    both are affordable (both orders defined, same final state and same budget).
+    This is the contrast case for a *serialising* resource.
+    """
+
+    def __init__(self, base: LocalWorld, budget: int) -> None:
+        self.base = base
+        self.n = base.n
+        self.initial_budget = int(budget)
+        self._actions = base.actions()
+
+    @property
+    def initial(self) -> Tuple[Tuple[int, ...], int]:
+        return (self.base.initial, self.initial_budget)
+
+    def actions(self) -> Tuple[str, ...]:
+        return self._actions
+
+    def site(self, action: str) -> int:
+        return self.base.site(action)
+
+    def apply(
+        self, state: Tuple[Tuple[int, ...], int], action: str
+    ) -> Optional[Tuple[Tuple[int, ...], int]]:
+        x, g = state
+        if g <= 0:
+            return None
+        nx = self.base.apply(x, action)
+        if nx is None:
+            return None
+        return (nx, g - 1)
+
+    def enabled(self, state: Tuple[Tuple[int, ...], int]) -> Tuple[str, ...]:
+        x, g = state
+        if g <= 0:
+            return ()
+        return self.base.enabled(x)
+
+    def goal(self, state: Tuple[Tuple[int, ...], int]) -> bool:
+        return self.base.goal(state[0])
+
+
+class PrioritySerialWorld(ScheduledWorld):
+    """Serialised single-active-site scheduler (a resource-limited scheduler).
+
+    At each state only events writing the least-index site that has at least
+    one enabled event in the declared action set are authorised.  At most one
+    site is active at a time, so no two events at different sites are ever
+    co-enabled; operational causal classes degenerate to single words.
+    """
+
+    def __init__(self, base: LocalWorld, actions: Optional[Sequence[str]] = None) -> None:
+        self.base = base
+        self.n = base.n
+        self._actions = tuple(sorted(actions)) if actions is not None else base.actions()
+        self._all_base_actions = base.actions()
+
+    @property
+    def initial(self) -> Tuple[int, ...]:
+        return self.base.initial
+
+    def actions(self) -> Tuple[str, ...]:
+        return self._actions
+
+    def site(self, action: str) -> int:
+        return self.base.site(action)
+
+    def active_site(self, state: Tuple[int, ...]) -> Optional[int]:
+        sites = sorted(
+            {
+                self.base.site(a)
+                for a in self._actions
+                if a in self.base.events and self.base.apply(state, a) is not None
+            }
+        )
+        return sites[0] if sites else None
+
+    def apply(self, state: Tuple[int, ...], action: str) -> Optional[Tuple[int, ...]]:
+        if action not in self._actions:
+            return None
+        active = self.active_site(state)
+        if active is None or self.base.site(action) != active:
+            return None
+        return self.base.apply(state, action)
+
+    def enabled(self, state: Tuple[int, ...]) -> Tuple[str, ...]:
+        active = self.active_site(state)
+        if active is None:
+            return ()
+        return tuple(
+            a
+            for a in self._actions
+            if self.base.site(a) == active and self.base.apply(state, a) is not None
+        )
+
+    def goal(self, state: Tuple[int, ...]) -> bool:
+        return self.base.goal(state)
+
+
+# ---------------------------------------------------------------------------
+# Generic finite-world scheduling laws and causal-equivalence classes
+# ---------------------------------------------------------------------------
+
+def legal_words(
+    world: ScheduledWorld, length: int, start: Any = "initial", max_words: int = 2_000_000
+) -> List[Tuple[Tuple[str, ...], Any]]:
+    """All fully enabled length-``length`` action words from the initial state."""
+    s0 = world.initial if start == "initial" else start
+    acts = world.actions()
+    out: List[Tuple[Tuple[str, ...], Any]] = []
+
+    def dfs(state: Any, prefix: Tuple[str, ...]) -> None:
+        if len(out) > max_words:
+            raise RuntimeError("legal word cap exceeded")
+        if len(prefix) == length:
+            out.append((prefix, state))
+            return
+        for a in acts:
+            nxt = world.apply(state, a)
+            if nxt is not None:
+                dfs(nxt, prefix + (a,))
+
+    dfs(s0, ())
+    return out
+
+
+def legal_words_with_prefix_states(
+    world: ScheduledWorld, length: int, max_words: int = 2_000_000
+) -> List[Tuple[Tuple[str, ...], Tuple[Any, ...]]]:
+    """Legal words paired with the full prefix state list (including s0)."""
+    out = []
+    for w, st, _pue, _pus, _prod in legal_words_with_data(world, length, max_words=max_words):
+        out.append((w, st))
+    return out
+
+
+def legal_words_with_data(
+    world: ScheduledWorld, length: int, max_words: int = 2_000_000
+) -> List[Tuple[Tuple[str, ...], Tuple[Any, ...], Fraction, Fraction, int]]:
+    """Legal words with prefix states and exact per-word UE / US weights.
+
+    Returns records ``(word, prefix_states, P_UE(word), P_US(word), product)``.
+    Carrying weights during the DFS avoids re-walking every word later.
+    """
+    s0 = world.initial
+    acts = world.actions()
+    out: List[Tuple[Tuple[str, ...], Tuple[Any, ...], Fraction, Fraction, int]] = []
+
+    def dfs(
+        state: Any,
+        prefix: Tuple[str, ...],
+        states: Tuple[Any, ...],
+        p_ue: Fraction,
+        p_us: Fraction,
+        product: int,
+    ) -> None:
+        if len(out) > max_words:
+            raise RuntimeError("legal word cap exceeded")
+        if len(prefix) == length:
+            out.append((prefix, states, p_ue, p_us, product))
+            return
+        en = world.enabled(state)
+        if not en:
+            return
+        by_site: Dict[int, List[str]] = defaultdict(list)
+        for e in en:
+            by_site[world.site(e)].append(e)
+        n_events = len(en)
+        n_sites = len(by_site)
+        for a in en:
+            nxt = world.apply(state, a)
+            if nxt is None:
+                continue
+            site = world.site(a)
+            dfs(
+                nxt,
+                prefix + (a,),
+                states + (nxt,),
+                p_ue * Fraction(1, n_events),
+                p_us * Fraction(1, n_sites * len(by_site[site])),
+                product * n_events,
+            )
+
+    dfs(s0, (), (s0,), Fraction(1), Fraction(1), 1)
+    return out
+
+
+def static_footprint_independent(world: ScheduledWorld, a: str, b: str) -> bool:
+    """Static read/write footprint independence (declared sufficient relation).
+
+    For the base one-site-write generational world only; resource wrappers whose
+    event semantics are not captured by these footprints are checked with the
+    operational diamond instead.
+    """
+    base = getattr(world, "base", world)
+    if not isinstance(base, LocalWorld):
+        return False
+    ea, eb = base.events[a], base.events[b]
+    return (
+        ea.write != eb.write
+        and ea.write not in eb.reads
+        and eb.write not in ea.reads
+    )
+
+
+def operational_independent(world: ScheduledWorld, state: Any, a: str, b: str) -> bool:
+    """Sound local two-step independence at an actual state (diamond)."""
+    if a == b:
+        return False
+    sa = world.apply(state, a)
+    if sa is None:
+        return False
+    sb = world.apply(state, b)
+    if sb is None:
+        return False
+    sab = world.apply(sa, b)
+    sba = world.apply(sb, a)
+    return sab is not None and sba is not None and sab == sba
+
+
+def prefix_branch_counts(world: ScheduledWorld, word: Sequence[str]) -> Tuple[Tuple[int, ...], int]:
+    """Enabled-event counts along a legal word and their product."""
+    state = world.initial
+    counts: List[int] = []
+    product = 1
+    for a in word:
+        en = world.enabled(state)
+        if a not in en:
+            raise ValueError(f"word not legal: {a} disabled at {state}")
+        counts.append(len(en))
+        product *= len(en)
+        state = world.apply(state, a)
+    return tuple(counts), product
+
+
+def prefix_site_probability(world: ScheduledWorld, word: Sequence[str]) -> Fraction:
+    """P_US(word) = prod 1/(#enabled sites * #enabled events at chosen site)."""
+    state = world.initial
+    p = Fraction(1)
+    for a in word:
+        en = world.enabled(state)
+        if a not in en:
+            raise ValueError(f"word not legal: {a} disabled at {state}")
+        by_site: Dict[int, List[str]] = defaultdict(list)
+        for e in en:
+            by_site[world.site(e)].append(e)
+        site = world.site(a)
+        p *= Fraction(1, len(by_site) * len(by_site[site]))
+        state = world.apply(state, a)
+    return p
+
+
+def _causal_partition_indices(
+    world: ScheduledWorld,
+    recs: Sequence[Tuple[Tuple[str, ...], Tuple[Any, ...], Fraction, Fraction, int]],
+    length: int,
+    independence: str,
+) -> Dict[str, Any]:
+    """Union-find partition of legal word indices under the chosen relation."""
+    words = [w for w, _st, _pu, _ps, _pr in recs]
+    states = [st[-1] for _w, st, _pu, _ps, _pr in recs]
+    prefix_states = [st for _w, st, _pu, _ps, _pr in recs]
+    index = {w: i for i, w in enumerate(words)}
+    if len(index) != len(words):
+        raise AssertionError("duplicate legal word")
+
+    def independent_at(i: int, k: int) -> bool:
+        a, b = words[i][k], words[i][k + 1]
+        if independence == "operational":
+            return operational_independent(world, prefix_states[i][k], a, b)
+        if not static_footprint_independent(world, a, b):
+            return False
+        # Footprint independence is only declared for the base world; verify
+        # its diamond at this actual state so it remains a sound swap.
+        return operational_independent(world, prefix_states[i][k], a, b)
+
+    parent = list(range(len(words)))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    def union(x: int, y: int) -> None:
+        rx, ry = find(x), find(y)
+        if rx != ry:
+            parent[max(rx, ry)] = min(rx, ry)
+
+    swap_checks = 0
+    nondiamond_swaps = 0
+    static_indep_checked = 0
+    static_indep_failures = 0
+    contextual_commutations = 0
+    static_indep_pairs = 0
+    for i, w in enumerate(words):
+        for k in range(length - 1):
+            a, b = w[k], w[k + 1]
+            op = operational_independent(world, prefix_states[i][k], a, b)
+            fp = static_footprint_independent(world, a, b)
+            if fp:
+                static_indep_pairs += 1
+                if op:
+                    static_indep_checked += 1
+                else:
+                    static_indep_failures += 1
+            if op and not fp:
+                contextual_commutations += 1
+            if independent_at(i, k):
+                swapped = w[:k] + (b, a) + w[k + 2 :]
+                j = index.get(swapped)
+                if j is None:
+                    raise AssertionError(
+                        f"independent swap left the legal language: {w} -> {swapped}"
+                    )
+                if states[j] != states[i]:
+                    raise AssertionError("independent swap changed endpoint")
+                union(i, j)
+                swap_checks += 1
+            else:
+                swapped = w[:k] + (b, a) + w[k + 2 :]
+                j = index.get(swapped)
+                if j is not None and states[j] != states[i]:
+                    nondiamond_swaps += 1
+
+    classes: Dict[int, List[int]] = defaultdict(list)
+    for i in range(len(words)):
+        classes[find(i)].append(i)
+    return {
+        "words": words,
+        "states": states,
+        "index": index,
+        "classes": classes,
+        "swap_checks": swap_checks,
+        "nondiamond_swaps": nondiamond_swaps,
+        "static_indep_pairs": static_indep_pairs,
+        "static_indep_verified_operational": static_indep_checked,
+        "static_indep_failures": static_indep_failures,
+        "contextual_commutations": contextual_commutations,
+    }
+
+
+def class_partition(
+    world: ScheduledWorld, length: int, independence: str = "operational"
+) -> Dict[Tuple[str, ...], int]:
+    """Map every legal word to a class id (for partition refinement tests)."""
+    if independence not in ("operational", "footprint"):
+        raise ValueError("independence must be 'operational' or 'footprint'")
+    recs = legal_words_with_data(world, length)
+    part = _causal_partition_indices(world, recs, length, independence)
+    label_of_root = {root: n for n, root in enumerate(sorted(part["classes"]))}
+    word_to_label = {}
+    for root, members in part["classes"].items():
+        for i in members:
+            word_to_label[part["words"][i]] = label_of_root[root]
+    return word_to_label
+
+
+def partition_refines(fine: Mapping[Any, int], coarse: Mapping[Any, int]) -> bool:
+    """True iff every ``fine`` class is contained in a single ``coarse`` class."""
+    if set(fine) != set(coarse):
+        return False
+    seen: Dict[int, int] = {}
+    for x, f in fine.items():
+        c = coarse[x]
+        if f in seen and seen[f] != c:
+            return False
+        seen[f] = c
+    return True
+
+
+def trace_class_analysis(
+    world: ScheduledWorld, length: int, independence: str = "operational"
+) -> Dict[str, Any]:
+    """Exact causal-equivalence classes of legal length-L words.
+
+    ``independence='operational'`` merges adjacent occurrences that form a
+    sound local diamond at the actual prefix state (both orders defined and the
+    same endpoint).  ``independence='footprint'`` uses static read/write
+    footprint independence (Round-1 declared sufficient relation), which is a
+    conservative refinement of the operational relation on these worlds.
+
+    Returns class records, law-wise goal probabilities and distributional
+    distances.  P_UE/P_US are per-word probabilities; P_UH uniform over legal
+    words; P_UC uniform over classes.  Endpoint and goal invariance within every
+    class are checked.
+    """
+    if independence not in ("operational", "footprint"):
+        raise ValueError("independence must be 'operational' or 'footprint'")
+    recs = legal_words_with_data(world, length)
+    words = [w for w, _st, _pu, _ps, _pr in recs]
+    states = [st[-1] for _w, st, _pu, _ps, _pr in recs]
+    pue_words = [pu for _w, _st, pu, _ps, _pr in recs]
+    pus_words = [ps for _w, _st, _pu, ps, _pr in recs]
+    products_words = [pr for _w, _st, _pu, _ps, pr in recs]
+    part = _causal_partition_indices(world, recs, length, independence)
+    classes = part["classes"]
+    swap_checks = part["swap_checks"]
+    nondiamond_swaps = part["nondiamond_swaps"]
+
+    class_records: List[Dict[str, Any]] = []
+    pue_goal = Fraction(0)
+    pus_goal = Fraction(0)
+    goal_products: List[int] = []
+    pue_hist: Counter[str] = Counter()
+    class_pue_mass: List[Fraction] = []
+    class_uh_mass: List[Fraction] = []
+    class_goal: List[bool] = []
+    hit_mixed_classes = 0
+    for root, members in sorted(classes.items(), key=lambda kv: min(kv[1])):
+        members = sorted(members)
+        endpoints = {states[i] for i in members}
+        if len(endpoints) != 1:
+            raise AssertionError("causal class has multiple endpoints")
+        endpoint = next(iter(endpoints))
+        goal_flags = {world.goal(states[i]) for i in members}
+        if len(goal_flags) != 1:
+            raise AssertionError("goal is not invariant within causal class")
+        is_goal = next(iter(goal_flags))
+        hit_flags = {
+            any(world.goal(s) for s in recs[i][1]) for i in members
+        }
+        if len(hit_flags) > 1:
+            hit_mixed_classes += 1
+        products = [products_words[i] for i in members]
+        pue_mass = sum((pue_words[i] for i in members), Fraction(0))
+        pus_mass = sum((pus_words[i] for i in members), Fraction(0))
+        if is_goal:
+            pue_goal += pue_mass
+            pus_goal += pus_mass
+            goal_products.extend(products)
+        for i in members:
+            pue_hist[fstr(pue_words[i])] += 1
+        class_pue_mass.append(pue_mass)
+        class_uh_mass.append(Fraction(len(members), len(words)))
+        class_goal.append(is_goal)
+        class_records.append(
+            {
+                "size": len(members),
+                "endpoint": repr(endpoint),
+                "goal": is_goal,
+                "products": sorted(products),
+                "varying_I": len(set(products)) > 1,
+                "P_UE_mass": fstr(pue_mass),
+                "P_US_mass": fstr(pus_mass),
+                "P_UH_mass": fstr(Fraction(len(members), len(words))),
+                "P_UC_mass": fstr(Fraction(1, len(classes))),
+                "linearization_products": sorted(products),
+                "sample_words": [list(words[i]) for i in members[:4]],
+            }
+        )
+
+    n_classes = len(classes)
+    goal_words = sum(1 for i in range(len(words)) if world.goal(states[i]))
+    goal_classes = sum(1 for g in class_goal if g)
+    uc_goal = Fraction(goal_classes, n_classes)
+    p_uh_goal = Fraction(goal_words, len(words))
+
+    p_uh_word = Fraction(1, len(words))
+    tv_ue_uh = sum(abs(a - p_uh_word) for a in pue_words) / 2
+    tv_us_uh = sum(abs(a - p_uh_word) for a in pus_words) / 2
+    tv_ue_us = sum(abs(a - b) for a, b in zip(pue_words, pus_words)) / 2
+    tv_ue_uc = sum(abs(m - Fraction(1, n_classes)) for m in class_pue_mass) / 2
+    tv_uh_uc = sum(abs(m - Fraction(1, n_classes)) for m in class_uh_mass) / 2
+
+    endpoint_counts = Counter(rec["endpoint"] for rec in class_records)
+    endpoints_all = {states[i] for i in range(len(words))}
+    bijection = len(class_records) == len(endpoints_all) and all(
+        c == 1 for c in endpoint_counts.values()
+    )
+
+    size_hist = dict(sorted(Counter(r["size"] for r in class_records).items()))
+
+    return {
+        "length": length,
+        "independence": independence,
+        "legal_word_count": len(words),
+        "goal_word_count": goal_words,
+        "trace_class_count": n_classes,
+        "goal_trace_class_count": goal_classes,
+        "endpoint_count": len(endpoints_all),
+        "goal_endpoint_count": len(
+            {states[i] for i in range(len(words)) if world.goal(states[i])}
+        ),
+        "class_endpoint_bijection": bijection,
+        "class_size_histogram": size_hist,
+        "classes_with_varying_I": sum(1 for r in class_records if r["varying_I"]),
+        "classes_with_mixed_ever_hit_status": hit_mixed_classes,
+        "operational_diamond_swap_checks": swap_checks,
+        "nondiamond_legal_swaps": nondiamond_swaps,
+        "static_indep_adjacent_pairs": part["static_indep_pairs"],
+        "static_indep_verified_operational": part["static_indep_verified_operational"],
+        "static_indep_failures": part["static_indep_failures"],
+        "contextual_commutations_operational_not_footprint": part["contextual_commutations"],
+        "P_UH_goal": fstr(p_uh_goal),
+        "P_UE_goal": fstr(pue_goal),
+        "P_US_goal": fstr(pus_goal),
+        "P_UC_goal": fstr(uc_goal),
+        "P_UE_word_prob_histogram": dict(
+            sorted(pue_hist.items(), key=lambda kv: Fraction(kv[0]))
+        ),
+        "TV_PUE_vs_PUH_word": fstr(tv_ue_uh),
+        "TV_PUS_vs_PUH_word": fstr(tv_us_uh),
+        "TV_PUE_vs_PUS_word": fstr(tv_ue_us),
+        "TV_PUE_vs_PUC_class": fstr(tv_ue_uc),
+        "TV_PUH_vs_PUC_class": fstr(tv_uh_uc),
+        "P_UE_mass_equals_P_US_mass_per_word": tv_ue_us == 0,
+        "P_UE_equals_uniform_word_per_word": tv_ue_uh == 0,
+        "min_goal_branch_product": min(goal_products) if goal_products else None,
+        "goal_branch_product_histogram": {
+            str(k): v for k, v in sorted(Counter(goal_products).items())
+        },
+        "class_records": class_records,
+    }
+
+
+def terminal_histories(
+    world: ScheduledWorld, max_length: int = 20, max_histories: int = 1_000_000
+) -> List[Tuple[Tuple[str, ...], Any]]:
+    """All maximal finite histories: terminal states or budget exhaustion."""
+    s0 = world.initial
+    acts = world.actions()
+    out: List[Tuple[Tuple[str, ...], Any]] = []
+
+    def dfs(state: Any, prefix: Tuple[str, ...]) -> None:
+        if len(out) > max_histories:
+            raise RuntimeError("terminal history cap exceeded")
+        en = world.enabled(state)
+        if not en:
+            out.append((prefix, state))
+            return
+        if len(prefix) >= max_length:
+            out.append((prefix, state))
+            return
+        for a in en:
+            nxt = world.apply(state, a)
+            if nxt is not None:
+                dfs(nxt, prefix + (a,))
+
+    dfs(s0, ())
+    return out
+
+
+def fixed_length_summary(world: ScheduledWorld, length: int) -> Dict[str, Any]:
+    """Lightweight fixed-length exact law summary without trace classes."""
+    recs = legal_words_with_data(world, length)
+    words = [w for w, _st, _pu, _ps, _pr in recs]
+    states = [st[-1] for _w, st, _pu, _ps, _pr in recs]
+    p_ue_goal = sum(
+        (pu for _w, st, pu, _ps, _pr in recs if world.goal(st[-1])), Fraction(0)
+    )
+    p_us_goal = sum(
+        (ps for _w, st, _pu, ps, _pr in recs if world.goal(st[-1])), Fraction(0)
+    )
+    p_ue_hit = sum(
+        (pu for _w, st, pu, _ps, _pr in recs if any(world.goal(s) for s in st)),
+        Fraction(0),
+    )
+    p_us_hit = sum(
+        (ps for _w, st, _pu, ps, _pr in recs if any(world.goal(s) for s in st)),
+        Fraction(0),
+    )
+    goal_words = sum(1 for s in states if world.goal(s))
+    hit_words = sum(1 for _w, st, _pu, _ps, _pr in recs if any(world.goal(s) for s in st))
+    goal_products = [
+        pr for _w, st, _pu, _ps, pr in recs if world.goal(st[-1])
+    ]
+    return {
+        "length": length,
+        "legal_word_count": len(words),
+        "goal_word_count": goal_words,
+        "goal_hit_word_count": hit_words,
+        "P_UH_goal": fstr(Fraction(goal_words, len(words))),
+        "P_UH_hit": fstr(Fraction(hit_words, len(words))),
+        "P_UE_goal": fstr(p_ue_goal),
+        "P_UE_hit": fstr(p_ue_hit),
+        "P_US_goal": fstr(p_us_goal),
+        "P_US_hit": fstr(p_us_hit),
+        "min_goal_branch_product": min(goal_products) if goal_products else None,
+        "goal_branch_product_histogram": {
+            str(k): v for k, v in sorted(Counter(goal_products).items())
+        },
+    }

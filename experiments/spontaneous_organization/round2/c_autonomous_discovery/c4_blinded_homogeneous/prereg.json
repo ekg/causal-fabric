@@ -1,0 +1,240 @@
+{
+  "protocol_version": "C4-R2-1.0",
+  "written_utc": "2027-01-01T08:04:59Z",
+  "status": "preregistered_before_generation_and_reveal",
+  "owner": "research-worker (single agent; functional generator/observer/evaluator scripts with procedural blinding, not independent human teams)",
+  "governing_documents": [
+    "DIRECTION.md",
+    "AUTONOMOUS_ORGANIZATION_AGENDA.md",
+    "manuscript_necessary_fabric.md",
+    "notes/spontaneous_organization/round2/orientation.md",
+    "notes/spontaneous_organization/round2/OPERATOR_DIRECTIVE.md",
+    "notes/spontaneous_organization/protocol.md"
+  ],
+  "question": {
+    "central": "Can a blinded observer, given only bounded behavioral data from homogeneous local pair-event worlds with no rule/topology labels, discover persistent non-consensus organization and generalize to held-out rule and topology families beyond majority, null and matched-resource controls?",
+    "level": "typically reached recurrent organization under uniform edge-event selection; not repair, self-maintenance, generativity-from-nothing, or unbounded accumulation",
+    "hypotheses": {
+      "H1_primary": "For target DYN at primary horizon L=2 on all 216 heldout query worlds, the preregistered depth-2 threshold tree trained on the 108 public training worlds achieves accuracy >= majority_baseline_accuracy + 0.10 AND balanced accuracy >= 0.60. If either class has fewer than 10 query worlds, H1 decision is abstain and only descriptive counts are reported.",
+      "H2_shift": "For target DYN at L=2, accuracy on topology-shift queries (training rules, heldout topologies) is >= accuracy on rule-shift queries (heldout rules, training topologies); combined-shift accuracy is <= min(rule-shift, topology-shift). Exact values reported regardless of outcome.",
+      "H3_nulls": "Matched random_reset null worlds have ACTIVE=true for 100% and DYN=false for 100%; matched static_identity nulls have DYN=false for 100% and FROZEN=true only when the initial state is non-uniform. Any observer DYN=true prediction on a random_reset or static null is a false positive to report. Label-shuffled learner null accuracy is at or below the majority baseline on average across 20 permutations.",
+      "H4_ambiguity": "Canonical public observations (up to site and action-index relabeling) at L=2 admit at least one collision group of query worlds with opposite DYN truth; opposite-label collision groups at L=1 are at least as numerous as at L=2. Exact counts are reported even if zero.",
+      "H5_sensitivity": "The seven preregistered target definitions produce non-identical positive sets on the same query worlds, and at least one world is ACTIVE=true with DYN=false (single-scalar/static/noise trap). Observer accuracy for DYN varies non-monotonically or monotonically with horizon L in {1,2,3}; exact per-horizon values are reported as measurement sensitivity, with L=2 primary."
+    }
+  },
+  "world_class": {
+    "description": "Finite homogeneous binary pair-event world U=(n,E,K,x0). n in {4,5,6}; local state Q={0,1}; E is a supplied simple connected undirected edge set (potential connectivity); K is one swap-equivariant pair kernel on QxQ applied uniformly to every edge and every event, with no site, index, degree, root, role or target dependence; x0 is the initial state. Exactly one pair event is selected uniformly from E per transition for truth evaluation.",
+    "supplied_vs_generated": "E is supplied potential connectivity, not generated. No structure-installation action, no decay/damage process, no external scheduler information, no global clock, metric, geometry or physical lift is assumed or claimed.",
+    "topology_families": {
+      "train": ["cycle", "complete"],
+      "heldout": ["path", "star", "grid2x3 (n=6 only)", "K33 (n=6 only)"],
+      "definitions": {
+        "cycle": "vertices 0..n-1, edges (i,(i+1) mod n)",
+        "complete": "all unordered pairs (i,j), i<j",
+        "path": "edges (i,i+1), i=0..n-2",
+        "star": "vertices 0..n-1, edges (0,i) for i=1..n-1",
+        "grid2x3": "n=6, vertices 3*r+c for r in {0,1}, c in {0,1,2}; horizontal and vertical unit edges (7 edges)",
+        "K33": "n=6, bipartition {0,1,2} and {3,4,5}; all 9 cross edges"
+      }
+    },
+    "rule_families": {
+      "train": {
+        "deterministic": ["stay", "all0", "all1", "copy0", "copy1", "flipboth", "swap", "complement"],
+        "stochastic": ["noisy_stay"],
+        "definitions": {
+          "stay": "K(a,b)=(a,b)",
+          "all0": "K(a,b)=(0,0)",
+          "all1": "K(a,b)=(1,1)",
+          "copy0": "equal pairs stay; mixed pairs map to (0,0)",
+          "copy1": "equal pairs stay; mixed pairs map to (1,1)",
+          "flipboth": "(0,0)<->(1,1); mixed pairs stay",
+          "swap": "equal pairs stay; mixed pairs swap",
+          "complement": "both bits complemented, K(a,b)=(1-a,1-b)",
+          "noisy_stay": "with probability 3/4 identity on the selected pair; with probability 1/4 reset the selected pair to independent uniform bits (each of 4 outputs probability 1/4)"
+        }
+      },
+      "heldout": {
+        "explicit": ["voter", "split", "biased_voter", "noisy_copy1"],
+        "random_family": ["random_structural_a", "random_structural_b"],
+        "definitions": {
+          "voter": "equal pairs stay; mixed pairs become (0,0) with probability 1/2 and (1,1) with probability 1/2",
+          "split": "equal pairs become (0,1) or (1,0) with probability 1/2 each; mixed pairs stay",
+          "biased_voter": "equal pairs stay; mixed pairs become (0,0) with probability 1/3 and (1,1) with probability 2/3",
+          "noisy_copy1": "with probability 3/4 apply copy1; with probability 1/4 reset selected pair to independent uniform bits",
+          "random_structural_a/b": "two kernels sampled without replacement with Python random.Random(20270101) from the 36 binary structural swap-equivariant kernels (eq0,eq1 in {S,F,X}; mixed in {stay,swap,copy0,copy1}), after excluding every kernel equal as a probability table to the 8 deterministic training kernels, noisy_stay, and split; hidden until reveal"
+        }
+      },
+      "kernel_validation": "Every rule table is checked for nonnegativity, row normalization to 1 exactly in Fraction arithmetic, and swap equivariance K((a,b),(c,d)) == K((b,a),(d,c)) for all inputs/outputs."
+    },
+    "initial_conditions": {
+      "allzero": "0^n; fully site-symmetric",
+      "one_active": "exactly one site set to 1; anchor chosen by generator RNG seed 20270102, then public site labels randomized; law and target definitions are site-permutation invariant; initial asymmetry source is the single initial active distinction",
+      "symmetry_accounting": "K is swap-equivariant and uniform; E is supplied topology and may break full site symmetry (cycle/complete vertex-transitive; path/star/grid/K33 have smaller automorphism groups); initial one_active breaks site symmetry by one distinguished value; public site labels and action indices are independently randomly permuted per world; no rule uses site index or degree."
+    },
+    "disturbance_model": "none (pure autonomous pair-event dynamics; no exogenous damage, decay, removal, repair or intervention)",
+    "event_selection": "uniform over the m=|E| edges; all m actions enabled; exact rational transition probabilities for stochastic kernels; deterministic outcome for deterministic kernels",
+    "budget_horizon_stopping": {
+      "public_horizon_primary": 2,
+      "public_horizon_sensitivity_set": [1, 2, 3],
+      "definition": "For horizon L, public observations contain the initial state and every state reachable from x0 in at most L positive-probability events (support graph BFS), and for every state at BFS distance < L, the exact outcome distribution for all m anonymized actions. States at distance L are frontier leaves with no outgoing rows. No full transition table, rule name, topology name, edge endpoint, or hidden truth label is in public query files.",
+      "truth_horizon": "exact full finite Markov chain (all reachable states and all terminal strongly connected components of the positive-transition support graph)"
+    },
+    "exclusions": "No post-hoc rule, topology, n, IC or world exclusions. Training trees abstain on tied leaves. Worlds with undefined features (none expected) retained with documented defaults."
+  },
+  "splits": {
+    "seed_generator": 20270102,
+    "seed_public_blinding": 20270103,
+    "seed_label_shuffle_base": 20270104,
+    "train": {
+      "rules": ["stay", "all0", "all1", "copy0", "copy1", "flipboth", "swap", "complement", "noisy_stay"],
+      "topologies": ["cycle", "complete"],
+      "n": [4, 5, 6],
+      "initial_conditions": ["allzero", "one_active"],
+      "world_count": 108,
+      "public_labels": "all seven target labels provided in public train file"
+    },
+    "queries": {
+      "rule_shift_A": {
+        "rules": ["voter", "split", "biased_voter", "noisy_copy1", "random_structural_a", "random_structural_b"],
+        "topologies": ["cycle", "complete"],
+        "n": [4, 5, 6],
+        "initial_conditions": ["allzero", "one_active"],
+        "world_count": 72
+      },
+      "topology_shift_B": {
+        "rules": ["stay", "all0", "copy1", "flipboth", "swap", "noisy_stay"],
+        "topology_n_pairs": [["path", 4], ["path", 5], ["path", 6], ["star", 4], ["star", 5], ["star", 6], ["grid2x3", 6], ["K33", 6]],
+        "initial_conditions": ["allzero", "one_active"],
+        "world_count": 96
+      },
+      "both_shift_C": {
+        "rules": ["voter", "split", "biased_voter"],
+        "topology_n_pairs": [["path", 4], ["path", 5], ["path", 6], ["star", 4], ["star", 5], ["star", 6], ["grid2x3", 6], ["K33", 6]],
+        "initial_conditions": ["allzero", "one_active"],
+        "world_count": 48
+      },
+      "total_query_worlds": 216,
+      "public_labels": "none; query truth and hidden metadata sealed until after observer commitment"
+    },
+    "matched_nulls": {
+      "per_query_controls": [
+        {"name": "random_reset", "description": "same n, same supplied topology E, same initial state x0 and action count as matched query; K resets selected pair to independent uniform bits (each of 4 outputs probability 1/4)"},
+        {"name": "static_identity", "description": "same n, same supplied topology E, same initial state x0 and action count as matched query; K=stay"}
+      ],
+      "world_count": 432,
+      "public_observations": "included in public query-side nulls file for blinded predictions; truth sealed"
+    },
+    "public_anonymization": "Per-world independent random site permutation and independent random permutation of edge/action order using seed_public_blinding. Public ids shuffled; no rule/topology/n(except inferable from state length)/IC label names; all actions labeled 0..m-1 only."
+  },
+  "targets": {
+    "truth_definition": "Compute exact positive-transition support graph over all 2^n states, restrict to states reachable from x0, find closed strongly connected components (terminal SCCs). Mixed state = contains at least one 0 and one 1. Active count = number of 1 bits. For a class C: all_mixed(C)=every state in C mixed; frozen(C)=|C|=1; dynamic(C)=|C|>1; core(C)=sites i with x_i=1 in every x in C; core_comp(C)=sites i with x_i=0 in every x in C.",
+    "definitions": {
+      "DYN": "exists reachable terminal SCC C with |C|>1 and all_mixed(C). PRIMARY.",
+      "FROZEN": "exists reachable terminal SCC C with |C|=1 and its unique state mixed.",
+      "PN": "exists reachable terminal SCC C with all_mixed(C) (equals DYN or FROZEN).",
+      "CORE": "exists reachable terminal SCC C with core(C) nonempty and core_comp(C) nonempty.",
+      "ACTIVE": "exists reachable terminal SCC C with max active count over C >= 1.",
+      "GEN_INC": "exists reachable terminal SCC C with max active count over C > initial active count of x0.",
+      "GEN_UNIFORM": "initial state is uniform (all bits equal) AND PN is true."
+    },
+    "note": "ACTIVE is the wide prior-style active-support upper bound included to expose scalar/static/noise overcounting; it is not a success definition."
+  },
+  "observer": {
+    "role": "measurement/discovery observer; reads only a single public horizon directory (train with labels, query observations, null observations) and writes committed predictions; no hidden path access, no network, stdlib only",
+    "model_class": "Deterministic greedy CART-style binary threshold tree of maximum depth 2, trained separately per target and horizon.",
+    "split_rule": "At a node, candidate splits are made on each feature j at midpoints between adjacent distinct numeric values in that node's training examples; left = value <= threshold, right = value > threshold. Choose the candidate minimizing weighted misclassification error; split only if that error is strictly less than the node's majority error; ties broken by (feature_index, threshold) ascending. Depth cap 2. Leaf prediction = majority label; equal counts => abstain. Leaf confidence = majority_count / leaf_count.",
+    "features_public_only": [
+      "n",
+      "action_count",
+      "initial_active_fraction",
+      "initial_entropy_bits",
+      "observed_state_count",
+      "observed_state_fraction",
+      "observed_mixed_fraction",
+      "observed_all_mixed",
+      "observed_frontier_mixed_fraction",
+      "observed_max_active_fraction",
+      "observed_min_active_fraction",
+      "observed_constant_site_fraction",
+      "observed_stochastic_branch",
+      "observed_frozen_mixed",
+      "observed_self_loop_action_fraction",
+      "observed_distinct_active_counts"
+    ],
+    "feature_definitions": {
+      "n": "number of sites",
+      "action_count": "number of public actions (supplied edge count)",
+      "initial_active_fraction": "ones(x0)/n",
+      "initial_entropy_bits": "binary Shannon entropy (bits) of the initial state composition",
+      "observed_state_count": "number of distinct states in the horizon-L public observation table (expanded rows plus frontier leaves)",
+      "observed_state_fraction": "observed_state_count / 2^n",
+      "observed_mixed_fraction": "fraction of observed states that are mixed",
+      "observed_all_mixed": "1 iff observed_state_count>0 and every observed state is mixed else 0",
+      "observed_frontier_mixed_fraction": "fraction of frontier states at exact BFS distance L (or all observed states if no frontier) that are mixed",
+      "observed_max_active_fraction": "max active count among observed states / n",
+      "observed_min_active_fraction": "min active count among observed states / n",
+      "observed_constant_site_fraction": "fraction of sites having the same bit in every observed state",
+      "observed_stochastic_branch": "1 iff some action outcome from an expanded observed state has more than one positive-probability outcome else 0",
+      "observed_frozen_mixed": "1 iff some expanded observed mixed state has all its observed actions return that same state with probability 1 else 0",
+      "observed_self_loop_action_fraction": "fraction of (expanded state, action) pairs with exactly that state as the unique probability-1 outcome",
+      "observed_distinct_active_counts": "number of distinct active counts among observed states"
+    },
+    "baselines": {
+      "majority": "training majority class (abstain if tie)",
+      "best_stump": "same split rule restricted to depth 1",
+      "label_shuffled_null": "train same depth-2 tree on training labels independently permuted with random.Random(seed_label_shuffle_base + 1..20); commit all 20 prediction sets before reveal; evaluator computes accuracy distribution vs true query labels",
+      "active_heuristic": "predict ACTIVE=true iff observed max active fraction > 0 (reported as measurement baseline, not a learned target)"
+    },
+    "commitment": "observer writes predictions.json and commitment.json (sha256 of predictions, public input file hashes, timestamp, no hidden reads) for all horizons and all targets before evaluator runs"
+  },
+  "scoring": {
+    "primary": "H1 decision on target DYN, horizon 2, all 216 query worlds; exact confusion counts, abstentions, accuracy, balanced accuracy, majority baseline.",
+    "secondary": "All seven targets, all three horizons, per shift axis (A rule, B topology, C both), per heldout rule family, per heldout topology, per initial condition, per n. Exact TP/FP/TN/FN/abstain and accuracies; no p-values. Label-shuffled null distribution; observer predictions on matched random_reset/static_identity nulls scored against null truth; matched query-vs-null paired truth and prediction comparisons; canonical ambiguity groups; measurement-reversal table across targets; horizon sensitivity.",
+    "ambiguity": "Canonicalize each query public observation up to site relabeling (brute force over n! permutations) and consistent action-index permutation (each action represented by its outcome vector over expanded states; actions sorted lexicographically by signature); group worlds with identical canonical keys at each horizon; report group counts, opposite-label groups per target, compatible hidden (rule_family, topology_family) set sizes for each group.",
+    "multiplicity": "Primary target/horizon/decision fixed once (DYN, L=2, all queries); everything else labelled secondary/exploratory. All exact counts and negatives retained; no selective reporting.",
+    "decision_rule": {
+      "H1": "pass iff accuracy >= majority_accuracy + 0.10 AND balanced_accuracy >= 0.60, provided at least 10 positives and 10 negatives exist; fail iff either bound is missed; abstain if either class has <10 query worlds.",
+      "H2_to_H5": "report supported / not supported / mixed descriptively by exact numbers; no additional pass/fail gate."
+    }
+  },
+  "controls_and_negatives": {
+    "matched_resource": "Each query has matched random_reset and static_identity worlds identical in n, topology E, action count m, initial state x0 and public horizon L.",
+    "negative_examples_required": {
+      "static_persistence": "FROZEN=true, DYN=false (e.g., stay one_active; flipboth alternating fixed points if any)",
+      "noisy_non_generative": "ACTIVE=true but DYN/PN false (noisy_stay/random_reset full-chain or consensus)",
+      "extinction_death": "all0 terminal with ACTIVE=false (all0 from allzero/one_active; voter allzero)",
+      "supplied_structure": "all worlds have supplied topology E; no generated-connectivity or spontaneous-formation-from-nothing claim is made; prior calibration worlds are excluded from evidence",
+      "planner_achievable_low_probability": "event words reaching a terminal class are not claimed typical; truth uses uniform random edge selection and exact support, not planner schedules",
+      "cost_matched_random_rule": "random_reset matched null and label-shuffled learner null"
+    }
+  },
+  "measurement_sensitivity_plan": [
+    "Horizon L in {1,2,3}: train and commit separate observer predictions; report exact accuracy changes and ambiguity changes; primary L=2.",
+    "Target definitions DYN, FROZEN, PN, CORE, ACTIVE, GEN_INC, GEN_UNIFORM: report exact positive counts, overlaps and reversals on the same query worlds; ACTIVE-vs-DYN divergence is the scalar trap check.",
+    "Site/action relabeling: public labels and action indices randomized per world; canonical ambiguity separately up to relabeling.",
+    "Threshold/definition sensitivity documented through target set and tree abstention/confidence; no post-hoc thresholds tuned.",
+    "Sampling rate/event measure: only uniform edge selection is studied; no damage, decay or alternative scheduler measure is claimed."
+  ],
+  "trajectories_and_visualization": {
+    "trajectory_rule": "For every query and null world, exact BFS in the full support graph from x0; for each reachable terminal SCC keep a shortest positive-probability witness event word (tie-break lexicographic action index sequence), state sequence, action sequence, hidden edge sequence and exact probability product; plus an illustrative exact lexicographic 12-step continuation from the witness end state, clearly labelled. No success-only filtering.",
+    "visualization_rule": "Frozen evaluator script writes self-contained accessible SVG(s) from raw results/trajectories; every figure has role=img, title, desc; visualizations/metadata.json records schema, figure roles/titles, semantics and raw-file SHA256; a --check mode verifies hashes.",
+    "representative_panels": [
+      "target-definition positive counts on heldout queries and matched nulls (measurement sensitivity)",
+      "observer DYN accuracy per horizon vs majority/stump/label-shuffled nulls",
+      "per-heldout-rule/topology DYN truth vs observer prediction and matched-null contrast",
+      "active-site-fraction witness trajectories for preregistered representative formation, maintenance, static, noisy, failure and matched-null worlds"
+    ]
+  },
+  "role_separation": {
+    "generator": "generate.py writes public observations/labels and sealed hidden truth; chooses rules, topologies, seeds, splits; does not score.",
+    "observer": "observer.py reads only a public horizon directory; extracts features, fits trees, commits predictions and commitment hash; never reads hidden.",
+    "evaluator": "evaluate.py is frozen before reveal; reads revealed truth, commitment, predictions, public hashes; computes all scores, nulls, ambiguity, trajectories, SVG; never edits inputs.",
+    "blinding_limit": "Single research-worker agent holds all scripts; separation is procedural/directory-enforced, not independent human teams. Results are labelled blinded-procedural, not independent replication."
+  },
+  "scope_limits": [
+    "Finite n in {4,5,6} binary pair-event worlds only; finite-horizon public observation L in {1,2,3}; uniform edge-event measure only.",
+    "Supplied potential connectivity E, no generated connectivity; no damage/decay/repair/self-maintenance; no cumulative/unbounded organization; no physical/quantum/gravity/agency/selection claim.",
+    "Discovery target is exact terminal recurrent-class structure under the declared Markov chain, not an ontology, emergent geometry or universal definition of organization.",
+    "Prior art not claimed as novel: homogeneous pair dynamics, voter/anti-voter models, population protocols and anonymous networks; contribution is a preregistered finite blinded benchmark with nulls, controls and sensitivity."
+  ]
+}

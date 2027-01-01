@@ -1,0 +1,179 @@
+{
+  "program": "Round 2 Program C2 - blinded observer/evaluator pipeline for homogeneous-world discovery",
+  "date_utc": "2027-01-01",
+  "direction": "DIRECTION.md (sustained generative organization; operational distinctions; no privileged ontology) and notes/spontaneous_organization/round2/orientation.md Program C",
+  "question": "Can a separate stdlib-only observer discover generic persistent/generative organization structure from public homogeneous-world transition tables alone, with exact out-of-sample predictions on held-out sizes, dynamics families, and fabrics, and with demonstrable resistance to provenance/outcome leakage and measurement-definition sensitivity?",
+  "world_class": {
+    "sites": "finite n, binary local state Q={0,1}, one-site asynchronous deterministic local events: action i writes only site i",
+    "fabrics": [
+      "fabric_cycle",
+      "fabric_complete",
+      "fabric_circulant"
+    ],
+    "fabric_vertex_transitivity": "cycle and circulant use rotations r_v(i)=(i+v) mod n; complete uses transpositions (0 v); all verified exactly",
+    "local_rules": "uniform permutation-equivariant Boolean f(own_state, active_neighbour_count, degree); six training families and three held-out families",
+    "train_rule_families": [
+      "rule_const0",
+      "rule_const1",
+      "rule_identity",
+      "rule_negate",
+      "rule_or_neighbors",
+      "rule_anti_majority_neighbors"
+    ],
+    "heldout_rule_families": [
+      "rule_parity_neighbors",
+      "rule_not_all_neighbors",
+      "rule_exact_half_neighbors"
+    ],
+    "initial_conditions": [
+      "init_all0",
+      "init_all1"
+    ],
+    "homogeneity_constraints": [
+      "no root or privileged site",
+      "no prescribed shape or target site set",
+      "no site-specific rule parameters",
+      "no externally installed roles",
+      "initial state invariant under all fabric automorphisms used"
+    ],
+    "factorial_design": "sizes {5,6,7,8} x all rule families x declared fabrics (circulant only n>=7) x both uniform initials",
+    "declared_supplied_specialization": "interaction adjacency is supplied potential connectivity; not self-generated"
+  },
+  "split": {
+    "train_sizes": [
+      5,
+      6
+    ],
+    "query_sizes": [
+      7,
+      8
+    ],
+    "train_rule_families": "the six training rule families above",
+    "heldout_rule_families": "the three held-out rule families above",
+    "train_fabrics": [
+      "fabric_cycle",
+      "fabric_complete"
+    ],
+    "heldout_fabric": "fabric_circulant (n>=7 only)",
+    "expected_world_counts": {
+      "total": 180,
+      "train": 48,
+      "query": 132
+    }
+  },
+  "primary_measurements": [
+    "reachable_state_count",
+    "terminal_scc_count",
+    "max_terminal_state_count",
+    "terminal_total_states",
+    "max_terminal_core_size",
+    "max_terminal_union_support",
+    "min_terminal_active",
+    "max_terminal_active",
+    "persistent_org",
+    "generative",
+    "recurrent_activity",
+    "organization_class",
+    "organization_signature"
+  ],
+  "primary_definitions": {
+    "state_graph": "directed graph on listed states with one edge per deterministic action transition; self-loops allowed",
+    "terminal_class": "strongly connected component with no outgoing edge leaving the component",
+    "core_site": "site coordinate equal to 1 in every state of a terminal class",
+    "union_site": "site coordinate equal to 1 in at least one state of a terminal class",
+    "persistent_org": "exists terminal class with at least one core site",
+    "generative": "exists terminal class with a core site and a state whose active count exceeds initial_active",
+    "recurrent_activity": "exists state in a terminal class with positive active count",
+    "organization_class": "extinct if not recurrent_activity; active_noncore if not persistent_org; persistent_static if not generative; else persistent_generative"
+  },
+  "roles_and_protocol": {
+    "generator": "world_model.py + generate_corpus.py; writes public files only; private truth payload held in memory",
+    "observer": "observer.py; stdlib-only; reads ONLY public/train.json, public/queries.json, public/measurement_schema.json; writes predictions.json + commitment.json with prediction SHA-256 and public input hashes",
+    "reveal": "private truth file is materialized only after observer commitment exists and private truth was absent during observer run",
+    "evaluator": "evaluator.py; verifies commitment before loading private truth; independently recomputes profiles with iterative Kosaraju SCC; scores exact matches, held-out slices, baselines",
+    "stdlib_only": "all pipeline modules use only Python standard library; observer executed in an isolated temp directory with directory only containing copied public inputs and observer.py"
+  },
+  "leakage_checks_preregistered": [
+    "L01 public inventory exact",
+    "L02 public schema and provenance/outcome token scan",
+    "L03 observer static source/import audit",
+    "L04 isolated sandbox reproduction equals committed predictions",
+    "L05 opaque id salting and file order invariance",
+    "L06 optional metadata strip invariance",
+    "L07 site/action/state-order relabelling invariance",
+    "L08 decoy provenance/outcome metadata injection ignored",
+    "L09 commitment hash protection: missing commitment and post-commit tamper rejected",
+    "L10 predictions contain no provenance tokens",
+    "L11 duplicate public tables truth-consistent and carry no public outcome metadata",
+    "L12 public descriptors alone do not determine outcomes",
+    "L13 commitment phase precedes reveal in phase log"
+  ],
+  "measurement_sensitivity_preregistered": {
+    "persistence_variants": [
+      "core_any (primary)",
+      "core_at_least_2",
+      "core_at_least_half",
+      "union_support_any",
+      "recurrent_activity_any",
+      "singleton_terminal_active",
+      "multistate_terminal_active",
+      "core_singleton_terminal",
+      "core_multistate_terminal"
+    ],
+    "generativity_variants": [
+      "core_plus_extension_gt_initial (primary)",
+      "union_plus_extension_gt_initial",
+      "activity_gt_initial",
+      "core_gt_initial",
+      "core_plus_extension_ge_initial_2",
+      "activity_ge_initial_2",
+      "union_plus_extension_ge_initial_2"
+    ],
+    "horizon_truncation": "BFS observation depth h in {0,1,2,3} with edges leaving depth window dropped",
+    "coarse_graining": "project states to active count; terminal SCCs of induced weight graph",
+    "initial_condition_sensitivity": "all0 vs all1 pair for every fabric x rule x n",
+    "core_threshold_sweep": "t=0..8 on max_terminal_core_size >= t"
+  },
+  "strong_nulls_and_controls": {
+    "exact_null_class": "exhaustive enumeration of all permutation-equivariant Boolean rules f(own_state, active_neighbour_count) = 2^(2(d+1)) functions per initial; neighbor-only subclass 2^(d+1)",
+    "null_configurations": [
+      ["fabric_cycle", 5],
+      ["fabric_cycle", 7],
+      ["fabric_complete", 5],
+      ["fabric_complete", 7],
+      ["fabric_circulant", 7]
+    ],
+    "matched_factors": [
+      "fabric",
+      "n_sites",
+      "degree",
+      "action_count",
+      "binary alphabet",
+      "uniform initial state class",
+      "rule table bit length"
+    ],
+    "additional_matched_control": "reachable_state_count",
+    "baselines": [
+      "all_false",
+      "all_true",
+      "initial_active_heuristic",
+      "train descriptor majority lookup",
+      "depth-2 threshold tree on surface non-SCC features"
+    ]
+  },
+  "pass_criteria": [
+    "observer predictions exactly match independent recomputed truth on all 132 query worlds and all 13 scored fields (1716/1716 field checks)",
+    "stored private truth agrees with independent recomputation (0 consistency mismatches)",
+    "all 13 preregistered leakage checks pass",
+    "exact homogeneity checks report 0 equivariance failures and 0 vertex-transitivity failures",
+    "deterministic sandbox observer rerun reproduces committed prediction SHA-256",
+    "commitment exists before private truth is materialized and evaluator rejects missing/tampered commitments"
+  ],
+  "failure_and_scope_conditions": [
+    "Any mismatch, leakage check failure, non-deterministic rerun, or truth inconsistency fails the pipeline validation",
+    "Q2 owns only the pipeline and measurement/sensitivity study, not a universal claim about organization in homogeneous worlds",
+    "No physical, quantum, gravitational, agency or selection claim is made; supplied fabrics are declared potential connectivity",
+    "Finite sizes n<=8, binary alphabet, deterministic total one-site events only; asymptotic/infinite/stochastic extensions remain open"
+  ],
+  "historical_note": "Stage-1 necessary_fabric C1/C2 labs used a privileged initial site or static path/cycle fabrics; this Round-2 C2 pipeline is separate, additive, homogeneous/rootless by construction, and preserves all prior trees."
+}

@@ -1,0 +1,3016 @@
+{
+  "artifact_sha256": {
+    "evaluation.json": "36f45b6640b0a5f35cacffadedee110b142523b5e96b9943f0a7c396d78c1f56",
+    "leakage_report.json": "df418526e791a8e955afdfc4f4aeaae44c9372e462f59f0227e7029d6da77e87",
+    "null_report.json": "c3dd1d4ef3eb6c6287ea4fbe9e9f857ccfceda45795418c3863a069599770b77",
+    "observer/commitment.json": "5a14395e7a3bbbb5f0a0d9dfb0f60bed3cf9ebb854f67a59fe2f60c88b87d93b",
+    "observer/predictions.json": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6",
+    "phase_log.json": "d57e739c45f7aed8152ca0d46c8dc18db3f90465e000ce9dc61a9bb8bd02d634",
+    "prereg.json": "9f0132bbe7370001bb18ec714fea40c83e83e1160dbdc01607bd33bbecfc7897",
+    "private/truth.json": "c3cd3b1bafc01b618f5f041906916822d65d26f511699ed464201cd7246cd763",
+    "public/measurement_schema.json": "2c17cc4b3f2b0192c810e4fe1c282f3cd69729f1c16cea2cfd06d858d93603ff",
+    "public/queries.json": "a7019f94b1cd0ab841a707f00382aa7e3e46f850ffdf0d74373ed27a950e13c8",
+    "public/train.json": "b8dc5a66244379dabf2f0acc61b1b8af3201f3e58170744d6a003d2564ee0a0a",
+    "sensitivity_report.json": "cf411ceeb7dcbfc0fa1f3cbe2ae113e9d8ceb9cebbed980705adece54a203571"
+  },
+  "corpus": {
+    "by_heldout_factor": {
+      "heldout_fabric": {
+        "heldout_fabric=False": {
+          "all_fields_correct": 96,
+          "class_correct": 96,
+          "count": 96,
+          "generative_correct": 96,
+          "persistent_correct": 96
+        },
+        "heldout_fabric=True": {
+          "all_fields_correct": 36,
+          "class_correct": 36,
+          "count": 36,
+          "generative_correct": 36,
+          "persistent_correct": 36
+        }
+      },
+      "heldout_rule": {
+        "heldout_rule=False": {
+          "all_fields_correct": 72,
+          "class_correct": 72,
+          "count": 72,
+          "generative_correct": 72,
+          "persistent_correct": 72
+        },
+        "heldout_rule=True": {
+          "all_fields_correct": 60,
+          "class_correct": 60,
+          "count": 60,
+          "generative_correct": 60,
+          "persistent_correct": 60
+        }
+      },
+      "heldout_size": {
+        "heldout_size=False": {
+          "all_fields_correct": 24,
+          "class_correct": 24,
+          "count": 24,
+          "generative_correct": 24,
+          "persistent_correct": 24
+        },
+        "heldout_size=True": {
+          "all_fields_correct": 108,
+          "class_correct": 108,
+          "count": 108,
+          "generative_correct": 108,
+          "persistent_correct": 108
+        }
+      }
+    },
+    "private_truth_sha256": "c3cd3b1bafc01b618f5f041906916822d65d26f511699ed464201cd7246cd763",
+    "public_input_sha256": {
+      "measurement_schema.json": "2c17cc4b3f2b0192c810e4fe1c282f3cd69729f1c16cea2cfd06d858d93603ff",
+      "queries.json": "a7019f94b1cd0ab841a707f00382aa7e3e46f850ffdf0d74373ed27a950e13c8",
+      "train.json": "b8dc5a66244379dabf2f0acc61b1b8af3201f3e58170744d6a003d2564ee0a0a"
+    },
+    "query_by_holdout_cell": {
+      "size=0_rule=1_fabric=0": {
+        "all_fields_correct": 24,
+        "class_correct": 24,
+        "count": 24,
+        "generative_correct": 24,
+        "persistent_correct": 24
+      },
+      "size=1_rule=0_fabric=0": {
+        "all_fields_correct": 48,
+        "class_correct": 48,
+        "count": 48,
+        "generative_correct": 48,
+        "persistent_correct": 48
+      },
+      "size=1_rule=0_fabric=1": {
+        "all_fields_correct": 24,
+        "class_correct": 24,
+        "count": 24,
+        "generative_correct": 24,
+        "persistent_correct": 24
+      },
+      "size=1_rule=1_fabric=0": {
+        "all_fields_correct": 24,
+        "class_correct": 24,
+        "count": 24,
+        "generative_correct": 24,
+        "persistent_correct": 24
+      },
+      "size=1_rule=1_fabric=1": {
+        "all_fields_correct": 12,
+        "class_correct": 12,
+        "count": 12,
+        "generative_correct": 12,
+        "persistent_correct": 12
+      }
+    },
+    "query_world_count": 132,
+    "total_world_count": 180,
+    "train_world_count": 48
+  },
+  "determinism": {
+    "committed_predictions_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6",
+    "equal": true,
+    "sandbox_inventory_file_count": 6,
+    "sandbox_predictions_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6"
+  },
+  "duplicates": {
+    "all_duplicate_groups_truth_consistent": true,
+    "cross_split_duplicate_groups": 4,
+    "cross_split_duplicate_groups_examples": [
+      [
+        {
+          "fabric": "fabric_cycle",
+          "id": "w0002",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_parity_neighbors",
+          "split": "query",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_cycle",
+          "id": "w0004",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_identity",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_complete",
+          "id": "w0077",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_or_neighbors",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_cycle",
+          "id": "w0079",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_exact_half_neighbors",
+          "split": "query",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_complete",
+          "id": "w0110",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_parity_neighbors",
+          "split": "query",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_complete",
+          "id": "w0121",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_const0",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_cycle",
+          "id": "w0124",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_const0",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_complete",
+          "id": "w0125",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_identity",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_cycle",
+          "id": "w0139",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_or_neighbors",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_complete",
+          "id": "w0174",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_exact_half_neighbors",
+          "split": "query",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        }
+      ],
+      [
+        {
+          "fabric": "fabric_cycle",
+          "id": "w0005",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_const0",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_complete",
+          "id": "w0015",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_exact_half_neighbors",
+          "split": "query",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_cycle",
+          "id": "w0044",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_identity",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_cycle",
+          "id": "w0061",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_exact_half_neighbors",
+          "split": "query",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_complete",
+          "id": "w0068",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_parity_neighbors",
+          "split": "query",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_complete",
+          "id": "w0080",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_or_neighbors",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_complete",
+          "id": "w0109",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_identity",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_cycle",
+          "id": "w0119",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_or_neighbors",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_complete",
+          "id": "w0129",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_const0",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_cycle",
+          "id": "w0131",
+          "initial_kind": "init_all0",
+          "rule_family": "rule_parity_neighbors",
+          "split": "query",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        }
+      ],
+      [
+        {
+          "fabric": "fabric_complete",
+          "id": "w0018",
+          "initial_kind": "init_all1",
+          "rule_family": "rule_exact_half_neighbors",
+          "split": "query",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_complete",
+          "id": "w0094",
+          "initial_kind": "init_all1",
+          "rule_family": "rule_const0",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        },
+        {
+          "fabric": "fabric_cycle",
+          "id": "w0143",
+          "initial_kind": "init_all1",
+          "rule_family": "rule_const0",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 0,
+            "max_terminal_core_size": 0,
+            "organization_class": "extinct",
+            "persistent_org": false,
+            "recurrent_activity": false
+          }
+        }
+      ],
+      [
+        {
+          "fabric": "fabric_complete",
+          "id": "w0026",
+          "initial_kind": "init_all1",
+          "rule_family": "rule_or_neighbors",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 6,
+            "max_terminal_core_size": 6,
+            "organization_class": "persistent_static",
+            "persistent_org": true,
+            "recurrent_activity": true
+          }
+        },
+        {
+          "fabric": "fabric_cycle",
+          "id": "w0030",
+          "initial_kind": "init_all1",
+          "rule_family": "rule_or_neighbors",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 6,
+            "max_terminal_core_size": 6,
+            "organization_class": "persistent_static",
+            "persistent_org": true,
+            "recurrent_activity": true
+          }
+        },
+        {
+          "fabric": "fabric_cycle",
+          "id": "w0052",
+          "initial_kind": "init_all1",
+          "rule_family": "rule_const1",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 6,
+            "max_terminal_core_size": 6,
+            "organization_class": "persistent_static",
+            "persistent_org": true,
+            "recurrent_activity": true
+          }
+        },
+        {
+          "fabric": "fabric_complete",
+          "id": "w0066",
+          "initial_kind": "init_all1",
+          "rule_family": "rule_parity_neighbors",
+          "split": "query",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 6,
+            "max_terminal_core_size": 6,
+            "organization_class": "persistent_static",
+            "persistent_org": true,
+            "recurrent_activity": true
+          }
+        },
+        {
+          "fabric": "fabric_cycle",
+          "id": "w0093",
+          "initial_kind": "init_all1",
+          "rule_family": "rule_identity",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 6,
+            "max_terminal_core_size": 6,
+            "organization_class": "persistent_static",
+            "persistent_org": true,
+            "recurrent_activity": true
+          }
+        },
+        {
+          "fabric": "fabric_complete",
+          "id": "w0105",
+          "initial_kind": "init_all1",
+          "rule_family": "rule_identity",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 6,
+            "max_terminal_core_size": 6,
+            "organization_class": "persistent_static",
+            "persistent_org": true,
+            "recurrent_activity": true
+          }
+        },
+        {
+          "fabric": "fabric_complete",
+          "id": "w0108",
+          "initial_kind": "init_all1",
+          "rule_family": "rule_const1",
+          "split": "train",
+          "truth_profile_key": {
+            "generative": false,
+            "max_terminal_active": 6,
+            "max_terminal_core_size": 6,
+            "organization_class": "persistent_static",
+            "persistent_org": true,
+            "recurrent_activity": true
+          }
+        }
+      ]
+    ],
+    "duplicate_public_table_groups": 30,
+    "duplicate_worlds_in_groups": 136,
+    "public_has_no_labels_so_duplicates_cannot_leak_outcomes": true
+  },
+  "evaluation": {
+    "by_fabric": {
+      "fabric_circulant": {
+        "all_fields_correct": 36,
+        "class_correct": 36,
+        "count": 36,
+        "generative_correct": 36,
+        "persistent_correct": 36
+      },
+      "fabric_complete": {
+        "all_fields_correct": 48,
+        "class_correct": 48,
+        "count": 48,
+        "generative_correct": 48,
+        "persistent_correct": 48
+      },
+      "fabric_cycle": {
+        "all_fields_correct": 48,
+        "class_correct": 48,
+        "count": 48,
+        "generative_correct": 48,
+        "persistent_correct": 48
+      }
+    },
+    "by_rule_family": {
+      "rule_anti_majority_neighbors": {
+        "all_fields_correct": 12,
+        "class_correct": 12,
+        "count": 12,
+        "generative_correct": 12,
+        "persistent_correct": 12
+      },
+      "rule_const0": {
+        "all_fields_correct": 12,
+        "class_correct": 12,
+        "count": 12,
+        "generative_correct": 12,
+        "persistent_correct": 12
+      },
+      "rule_const1": {
+        "all_fields_correct": 12,
+        "class_correct": 12,
+        "count": 12,
+        "generative_correct": 12,
+        "persistent_correct": 12
+      },
+      "rule_exact_half_neighbors": {
+        "all_fields_correct": 20,
+        "class_correct": 20,
+        "count": 20,
+        "generative_correct": 20,
+        "persistent_correct": 20
+      },
+      "rule_identity": {
+        "all_fields_correct": 12,
+        "class_correct": 12,
+        "count": 12,
+        "generative_correct": 12,
+        "persistent_correct": 12
+      },
+      "rule_negate": {
+        "all_fields_correct": 12,
+        "class_correct": 12,
+        "count": 12,
+        "generative_correct": 12,
+        "persistent_correct": 12
+      },
+      "rule_not_all_neighbors": {
+        "all_fields_correct": 20,
+        "class_correct": 20,
+        "count": 20,
+        "generative_correct": 20,
+        "persistent_correct": 20
+      },
+      "rule_or_neighbors": {
+        "all_fields_correct": 12,
+        "class_correct": 12,
+        "count": 12,
+        "generative_correct": 12,
+        "persistent_correct": 12
+      },
+      "rule_parity_neighbors": {
+        "all_fields_correct": 20,
+        "class_correct": 20,
+        "count": 20,
+        "generative_correct": 20,
+        "persistent_correct": 20
+      }
+    },
+    "by_size": {
+      "5": {
+        "all_fields_correct": 12,
+        "class_correct": 12,
+        "count": 12,
+        "generative_correct": 12,
+        "persistent_correct": 12
+      },
+      "6": {
+        "all_fields_correct": 12,
+        "class_correct": 12,
+        "count": 12,
+        "generative_correct": 12,
+        "persistent_correct": 12
+      },
+      "7": {
+        "all_fields_correct": 54,
+        "class_correct": 54,
+        "count": 54,
+        "generative_correct": 54,
+        "persistent_correct": 54
+      },
+      "8": {
+        "all_fields_correct": 54,
+        "class_correct": 54,
+        "count": 54,
+        "generative_correct": 54,
+        "persistent_correct": 54
+      }
+    },
+    "descriptor_collisions": {
+      "distinct_descriptor_groups": 43,
+      "groups_with_conflicting_generative": 2,
+      "groups_with_conflicting_organization_class": 4,
+      "groups_with_conflicting_persistent_org": 2,
+      "multi_world_groups": 18,
+      "oracle_descriptor_group_majority_accuracy": {
+        "generative": {
+          "correct": 126,
+          "total": 132
+        },
+        "organization_class": {
+          "correct": 120,
+          "total": 132
+        },
+        "persistent_org": {
+          "correct": 126,
+          "total": 132
+        }
+      }
+    },
+    "mismatches": [],
+    "null_and_surface_baselines": {
+      "all_false": {
+        "correct": {
+          "generative": 110,
+          "organization_class": 55,
+          "persistent_org": 67,
+          "recurrent_activity": 55
+        },
+        "total": 132
+      },
+      "all_true": {
+        "correct": {
+          "generative": 22,
+          "organization_class": 22,
+          "persistent_org": 65,
+          "recurrent_activity": 77
+        },
+        "total": 132
+      },
+      "initial_active_heuristic": {
+        "correct": {
+          "generative": 88,
+          "organization_class": 65,
+          "persistent_org": 87,
+          "recurrent_activity": 87
+        },
+        "total": 132
+      },
+      "surface_feature_tree_depth2": {
+        "generative": {
+          "query_correct": 108,
+          "query_total": 132,
+          "train_accuracy": {
+            "correct": 42,
+            "total": 48
+          },
+          "tree": {
+            "feature": "reachable_state_count",
+            "left": {
+              "feature": "reachable_state_count",
+              "left": {
+                "leaf": false
+              },
+              "right": {
+                "leaf": true
+              },
+              "threshold": "6"
+            },
+            "right": {
+              "feature": "max_reachable_active",
+              "left": {
+                "leaf": true
+              },
+              "right": {
+                "leaf": false
+              },
+              "threshold": "4"
+            },
+            "threshold": "63/2"
+          }
+        },
+        "organization_class": {
+          "query_correct": 100,
+          "query_total": 132,
+          "train_accuracy": {
+            "correct": 40,
+            "total": 48
+          },
+          "tree": {
+            "feature": "min_reachable_active",
+            "left": {
+              "feature": "mean_distinct_successors",
+              "left": {
+                "leaf": "extinct"
+              },
+              "right": {
+                "leaf": "active_noncore"
+              },
+              "threshold": "575/128"
+            },
+            "right": {
+              "leaf": "persistent_static"
+            },
+            "threshold": "1/2"
+          }
+        },
+        "persistent_org": {
+          "query_correct": 107,
+          "query_total": 132,
+          "train_accuracy": {
+            "correct": 40,
+            "total": 48
+          },
+          "tree": {
+            "feature": "min_reachable_active",
+            "left": {
+              "feature": "reachable_state_count",
+              "left": {
+                "leaf": false
+              },
+              "right": {
+                "leaf": false
+              },
+              "threshold": "6"
+            },
+            "right": {
+              "leaf": true
+            },
+            "threshold": "1/2"
+          }
+        }
+      },
+      "train_descriptor_majority_lookup": {
+        "correct": {
+          "generative": 110,
+          "organization_class": 53,
+          "persistent_org": 68
+        },
+        "descriptor_definition": "n_sites, initial_active, reachable_state_count, max_reachable_active",
+        "note": "fit on train public descriptors and train truth recomputed by evaluator",
+        "total": 132
+      }
+    },
+    "organization_class_confusion": {
+      "active_noncore": {
+        "active_noncore": 12
+      },
+      "extinct": {
+        "extinct": 55
+      },
+      "persistent_generative": {
+        "persistent_generative": 22
+      },
+      "persistent_static": {
+        "persistent_static": 43
+      }
+    },
+    "reveal_after_commitment_verified": true,
+    "summary": {
+      "all_fields_exact": true,
+      "generative_correct": 132,
+      "matched_field_checks": 1716,
+      "max_active_correct": 132,
+      "max_core_size_correct": 132,
+      "mismatch_count": 0,
+      "organization_class_correct": 132,
+      "persistent_correct": 132,
+      "query_count": 132,
+      "scored_fields": [
+        "reachable_state_count",
+        "terminal_scc_count",
+        "max_terminal_state_count",
+        "terminal_total_states",
+        "max_terminal_core_size",
+        "max_terminal_union_support",
+        "min_terminal_active",
+        "max_terminal_active",
+        "persistent_org",
+        "generative",
+        "recurrent_activity",
+        "organization_class",
+        "organization_signature"
+      ],
+      "total_field_checks": 1716
+    },
+    "truth_recomputation": {
+      "algorithm": "iterative Kosaraju SCC on public transition tables",
+      "consistency_mismatches": 0,
+      "stored_truth_consistent": true,
+      "worlds_checked": 132
+    }
+  },
+  "homogeneity": {
+    "equivariance_check_count": 90,
+    "equivariance_failures": 0,
+    "equivariance_triples_checked": 258336,
+    "initial_state_invariance_failures": 0,
+    "initial_states": [
+      "all0",
+      "all1"
+    ],
+    "no_externally_installed_roles": true,
+    "no_root_or_privileged_site": true,
+    "rule_uniform_across_sites": true,
+    "scope": "supplied vertex-transitive interaction fabrics; no self-generated connectivity claimed",
+    "vertex_transitivity_check_count": 10,
+    "vertex_transitivity_failures": 0
+  },
+  "leakage": {
+    "all_passed": true,
+    "check_count": 13,
+    "checks": [
+      {
+        "details": {
+          "expected": [
+            "measurement_schema.json",
+            "queries.json",
+            "train.json"
+          ],
+          "public_files": [
+            "measurement_schema.json",
+            "queries.json",
+            "train.json"
+          ],
+          "symlinks_present": false
+        },
+        "id": "L01_public_inventory",
+        "passed": true
+      },
+      {
+        "details": {
+          "bytes_scanned": 2653848,
+          "forbidden_token_hits": [],
+          "public_files_scanned": [
+            "train.json",
+            "queries.json",
+            "measurement_schema.json"
+          ],
+          "schema_violation_count": 0,
+          "schema_violations": []
+        },
+        "id": "L02_public_schema_and_provenance_token_scan",
+        "passed": true
+      },
+      {
+        "details": {
+          "absolute_or_parent_path_strings": [],
+          "disallowed_imports": [],
+          "forbidden_builtin_calls": [],
+          "forbidden_word_hits": [],
+          "imports": [
+            "__future__",
+            "argparse",
+            "fractions",
+            "hashlib",
+            "json",
+            "pathlib",
+            "sys",
+            "typing"
+          ],
+          "source_sha256": "e3415b9e091c8a5d719f38d69560aa718028a2a79af623f661e917860f6b6613"
+        },
+        "id": "L03_observer_static_source_audit",
+        "passed": true
+      },
+      {
+        "details": {
+          "committed_predictions_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6",
+          "private_files_present_in_sandbox": [],
+          "sandbox_inventory": {
+            "files_present_during_run": [
+              "observer.py",
+              "out/commitment.json",
+              "out/predictions.json",
+              "public/measurement_schema.json",
+              "public/queries.json",
+              "public/train.json"
+            ]
+          },
+          "sandbox_predictions_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6"
+        },
+        "id": "L04_isolated_sandbox_reproduces_commitment",
+        "passed": true
+      },
+      {
+        "details": {
+          "fields_checked": 1980,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "other_world_count": 132,
+          "query_file_order_reversed": true,
+          "query_ids_salted": 132,
+          "train_ids_salted": 48
+        },
+        "id": "L05_id_salt_and_order_invariance",
+        "passed": true
+      },
+      {
+        "details": {
+          "fields_checked": 1980,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "other_world_count": 132,
+          "stripped_schema_keys": [
+            "definitions",
+            "invariance_requirements",
+            "output_contract",
+            "schema_version",
+            "scope"
+          ],
+          "stripped_top_level_keys": [
+            "description"
+          ]
+        },
+        "id": "L06_optional_metadata_strip_invariance",
+        "passed": true
+      },
+      {
+        "details": {
+          "consistent_site_action_plus_state_order": {
+            "fields_checked": 1980,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "other_world_count": 132
+          },
+          "independent_action_order_plus_state_order": {
+            "fields_checked": 1980,
+            "mismatch_count": 0,
+            "mismatches": [],
+            "other_world_count": 132
+          }
+        },
+        "id": "L07_site_action_state_order_relabel_invariance",
+        "passed": true
+      },
+      {
+        "details": {
+          "decoy_fields_injected": [
+            "rule_family",
+            "fabric",
+            "fabric_class",
+            "truth",
+            "label",
+            "heldout_rule",
+            "notes"
+          ],
+          "fields_checked": 1980,
+          "mismatch_count": 0,
+          "mismatches": [],
+          "other_world_count": 132,
+          "worlds_with_decoy_fields": 132
+        },
+        "id": "L08_decoy_metadata_injection_ignored",
+        "passed": true
+      },
+      {
+        "details": {
+          "missing_commitment_error": "RevealBlockedError",
+          "missing_commitment_raised": true,
+          "post_commit_tamper_error": "CommitmentMismatchError",
+          "post_commit_tamper_raised": true
+        },
+        "id": "L09_commitment_hash_protection",
+        "passed": true
+      },
+      {
+        "details": {
+          "forbidden_token_hits": [],
+          "prediction_string_value_sample": [
+            "active_noncore",
+            "extinct",
+            "persistent_generative",
+            "persistent_static"
+          ],
+          "predictions_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6"
+        },
+        "id": "L10_predictions_contain_no_provenance_tokens",
+        "passed": true
+      },
+      {
+        "details": {
+          "all_duplicate_groups_truth_consistent": true,
+          "cross_split_duplicate_groups": 4,
+          "cross_split_examples_retained_privately": 4,
+          "duplicate_public_table_groups": 30,
+          "duplicate_worlds_in_groups": 136,
+          "why_not_outcome_leakage": "public train and query files contain no outcome values or provenance labels; identical public tables have identical deterministically computed truth profiles, so duplicates create provenance ambiguity, not answer leakage"
+        },
+        "id": "L11_duplicate_tables_truth_consistent_no_public_outcomes",
+        "passed": true
+      },
+      {
+        "details": {
+          "conflicting_groups": {
+            "generative": 2,
+            "organization_class": 4,
+            "persistent_org": 2
+          },
+          "descriptor_keys": [
+            "site_count",
+            "initial_active",
+            "reachable_state_count",
+            "max_reachable_active",
+            "n_state_changing_actions"
+          ],
+          "descriptor_majority_lookup_correct": {
+            "generative": 110,
+            "organization_class": 53,
+            "persistent_org": 68
+          },
+          "distinct_query_descriptor_groups": 43,
+          "query_world_count": 132
+        },
+        "id": "L12_public_descriptors_do_not_determine_outcomes",
+        "passed": true
+      },
+      {
+        "details": {
+          "commit_before_reveal": true,
+          "events": [
+            "public_corpus_written",
+            "observer_commit",
+            "private_truth_reveal",
+            "evaluator_reveal"
+          ],
+          "phase_log_present": true
+        },
+        "id": "L13_commitment_phase_order",
+        "passed": true
+      }
+    ],
+    "passed_count": 13
+  },
+  "null_summary": {
+    "configurations": {
+      "fabric_circulant|n=7": {
+        "degree": 4,
+        "fabric": "fabric_circulant",
+        "full_class_generative_rate": "123/1024",
+        "full_class_organization_class_counts": {
+          "active_noncore": 532,
+          "extinct": 580,
+          "persistent_generative": 246,
+          "persistent_static": 690
+        },
+        "full_class_persistent_org_rate": "117/256",
+        "full_class_worlds": 2048,
+        "n_sites": 7,
+        "neighbor_only_generative_rate": "7/32",
+        "neighbor_only_organization_class_counts": {
+          "active_noncore": 4,
+          "extinct": 21,
+          "persistent_generative": 14,
+          "persistent_static": 25
+        },
+        "neighbor_only_persistent_org_rate": "39/64",
+        "neighbor_only_worlds": 64
+      },
+      "fabric_complete|n=5": {
+        "degree": 4,
+        "fabric": "fabric_complete",
+        "full_class_generative_rate": "1/8",
+        "full_class_organization_class_counts": {
+          "active_noncore": 512,
+          "extinct": 528,
+          "persistent_generative": 256,
+          "persistent_static": 752
+        },
+        "full_class_persistent_org_rate": "63/128",
+        "full_class_worlds": 2048,
+        "n_sites": 5,
+        "neighbor_only_generative_rate": "1/4",
+        "neighbor_only_organization_class_counts": {
+          "extinct": 17,
+          "persistent_generative": 16,
+          "persistent_static": 31
+        },
+        "neighbor_only_persistent_org_rate": "47/64",
+        "neighbor_only_worlds": 64
+      },
+      "fabric_complete|n=7": {
+        "degree": 6,
+        "fabric": "fabric_complete",
+        "full_class_generative_rate": "1/8",
+        "full_class_organization_class_counts": {
+          "active_noncore": 8192,
+          "extinct": 8256,
+          "persistent_generative": 4096,
+          "persistent_static": 12224
+        },
+        "full_class_persistent_org_rate": "255/512",
+        "full_class_worlds": 32768,
+        "n_sites": 7,
+        "neighbor_only_generative_rate": "1/4",
+        "neighbor_only_organization_class_counts": {
+          "extinct": 65,
+          "persistent_generative": 64,
+          "persistent_static": 127
+        },
+        "neighbor_only_persistent_org_rate": "191/256",
+        "neighbor_only_worlds": 256
+      },
+      "fabric_cycle|n=5": {
+        "degree": 2,
+        "fabric": "fabric_cycle",
+        "full_class_generative_rate": "1/8",
+        "full_class_organization_class_counts": {
+          "active_noncore": 32,
+          "extinct": 38,
+          "persistent_generative": 16,
+          "persistent_static": 42
+        },
+        "full_class_persistent_org_rate": "29/64",
+        "full_class_worlds": 128,
+        "n_sites": 5,
+        "neighbor_only_generative_rate": "1/4",
+        "neighbor_only_organization_class_counts": {
+          "extinct": 6,
+          "persistent_generative": 4,
+          "persistent_static": 6
+        },
+        "neighbor_only_persistent_org_rate": "5/8",
+        "neighbor_only_worlds": 16
+      },
+      "fabric_cycle|n=7": {
+        "degree": 2,
+        "fabric": "fabric_cycle",
+        "full_class_generative_rate": "1/8",
+        "full_class_organization_class_counts": {
+          "active_noncore": 32,
+          "extinct": 38,
+          "persistent_generative": 16,
+          "persistent_static": 42
+        },
+        "full_class_persistent_org_rate": "29/64",
+        "full_class_worlds": 128,
+        "n_sites": 7,
+        "neighbor_only_generative_rate": "1/4",
+        "neighbor_only_organization_class_counts": {
+          "extinct": 6,
+          "persistent_generative": 4,
+          "persistent_static": 6
+        },
+        "neighbor_only_persistent_org_rate": "5/8",
+        "neighbor_only_worlds": 16
+      }
+    },
+    "enumeration": "exhaustive, deterministic, no sampling",
+    "matched_resource_controls": {
+      "additional_control": "reachable_state_count matched subset",
+      "configurations": [
+        "fabric_cycle|n=5",
+        "fabric_cycle|n=7",
+        "fabric_complete|n=5",
+        "fabric_complete|n=7",
+        "fabric_circulant|n=7"
+      ],
+      "matched_factors": [
+        "fabric",
+        "n_sites",
+        "degree",
+        "action_count",
+        "binary alphabet",
+        "uniform initial state (all0 or all1)",
+        "rule table bit length"
+      ],
+      "named_rule_count": 90
+    },
+    "named_rule_matches": [
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_const0",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 12,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 32,
+        "rule_family": "rule_const0",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "3/32",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 12,
+        "named_class": "persistent_generative",
+        "named_generative": true,
+        "named_max_core_size": 5,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 32,
+        "rule_family": "rule_const1",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "1/2",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 5,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_const1",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_identity",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "1/2",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 5,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_identity",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 12,
+        "named_class": "active_noncore",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 32,
+        "rule_family": "rule_negate",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 12,
+        "named_class": "active_noncore",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 32,
+        "rule_family": "rule_negate",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_or_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "1/2",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 5,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_or_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "1/4",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 8,
+        "named_class": "persistent_generative",
+        "named_generative": true,
+        "named_max_core_size": 2,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 11,
+        "rule_family": "rule_anti_majority_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "41/64",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "3/8",
+        "matched_state_count_worlds": 8,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 2,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 31,
+        "rule_family": "rule_anti_majority_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_parity_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 12,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 32,
+        "rule_family": "rule_parity_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "11/64",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "3/8",
+        "matched_state_count_worlds": 8,
+        "named_class": "persistent_generative",
+        "named_generative": true,
+        "named_max_core_size": 3,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 31,
+        "rule_family": "rule_not_all_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "9/16",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 8,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 3,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 11,
+        "rule_family": "rule_not_all_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_exact_half_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 12,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 32,
+        "rule_family": "rule_exact_half_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_const0",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 12,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 128,
+        "rule_family": "rule_const0",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "3/32",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 12,
+        "named_class": "persistent_generative",
+        "named_generative": true,
+        "named_max_core_size": 7,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 128,
+        "rule_family": "rule_const1",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "1/2",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 7,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_const1",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_identity",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "1/2",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 7,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_identity",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 12,
+        "named_class": "active_noncore",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 128,
+        "rule_family": "rule_negate",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 12,
+        "named_class": "active_noncore",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 128,
+        "rule_family": "rule_negate",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_or_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "1/2",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 7,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_or_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "15/64",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 8,
+        "named_class": "persistent_generative",
+        "named_generative": true,
+        "named_max_core_size": 3,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 29,
+        "rule_family": "rule_anti_majority_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "19/32",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "3/8",
+        "matched_state_count_worlds": 8,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 3,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 127,
+        "rule_family": "rule_anti_majority_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_parity_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 12,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 128,
+        "rule_family": "rule_parity_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "11/64",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "3/8",
+        "matched_state_count_worlds": 8,
+        "named_class": "persistent_generative",
+        "named_generative": true,
+        "named_max_core_size": 4,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 127,
+        "rule_family": "rule_not_all_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "9/16",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 8,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 4,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 29,
+        "rule_family": "rule_not_all_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_exact_half_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_cycle|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "21/32",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 12,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 128,
+        "rule_family": "rule_exact_half_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 512,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_const0",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "47/64",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 32,
+        "rule_family": "rule_const0",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "1/64",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 32,
+        "named_class": "persistent_generative",
+        "named_generative": true,
+        "named_max_core_size": 5,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 32,
+        "rule_family": "rule_const1",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "1/2",
+        "full_class_persistent_org_rate": "47/64",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/1",
+        "matched_state_count_worlds": 512,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 5,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_const1",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 512,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_identity",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "1/2",
+        "full_class_persistent_org_rate": "47/64",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/1",
+        "matched_state_count_worlds": 512,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 5,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_identity",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 32,
+        "named_class": "active_noncore",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 32,
+        "rule_family": "rule_negate",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "47/64",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 32,
+        "named_class": "active_noncore",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 32,
+        "rule_family": "rule_negate",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 512,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_or_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "1/2",
+        "full_class_persistent_org_rate": "47/64",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/1",
+        "matched_state_count_worlds": 512,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 5,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_or_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "1/8",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 128,
+        "named_class": "persistent_generative",
+        "named_generative": true,
+        "named_max_core_size": 2,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 16,
+        "rule_family": "rule_anti_majority_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "23/32",
+        "full_class_persistent_org_rate": "47/64",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 64,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 2,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 26,
+        "rule_family": "rule_anti_majority_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 512,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_parity_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "5/8",
+        "full_class_persistent_org_rate": "47/64",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 256,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 4,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 6,
+        "rule_family": "rule_parity_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "1/32",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 32,
+        "named_class": "persistent_generative",
+        "named_generative": true,
+        "named_max_core_size": 4,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 31,
+        "rule_family": "rule_not_all_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "5/8",
+        "full_class_persistent_org_rate": "47/64",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 256,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 4,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 6,
+        "rule_family": "rule_not_all_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 512,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_exact_half_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=5",
+        "full_class_max_core_ge_rate": "11/16",
+        "full_class_persistent_org_rate": "47/64",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 128,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 3,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 16,
+        "rule_family": "rule_exact_half_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 8192,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_const0",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "191/256",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 128,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 128,
+        "rule_family": "rule_const0",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "1/256",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 128,
+        "named_class": "persistent_generative",
+        "named_generative": true,
+        "named_max_core_size": 7,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 128,
+        "rule_family": "rule_const1",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "1/2",
+        "full_class_persistent_org_rate": "191/256",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/1",
+        "matched_state_count_worlds": 8192,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 7,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_const1",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 8192,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_identity",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "1/2",
+        "full_class_persistent_org_rate": "191/256",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/1",
+        "matched_state_count_worlds": 8192,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 7,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_identity",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 128,
+        "named_class": "active_noncore",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 128,
+        "rule_family": "rule_negate",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "191/256",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 128,
+        "named_class": "active_noncore",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 128,
+        "rule_family": "rule_negate",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 8192,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_or_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "1/2",
+        "full_class_persistent_org_rate": "191/256",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/1",
+        "matched_state_count_worlds": 8192,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 7,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_or_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "1/16",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 1024,
+        "named_class": "persistent_generative",
+        "named_generative": true,
+        "named_max_core_size": 3,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 64,
+        "rule_family": "rule_anti_majority_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "47/64",
+        "full_class_persistent_org_rate": "191/256",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 512,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 3,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 99,
+        "rule_family": "rule_anti_majority_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 8192,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_parity_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "5/8",
+        "full_class_persistent_org_rate": "191/256",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 4096,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 6,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 8,
+        "rule_family": "rule_parity_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "1/128",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 128,
+        "named_class": "persistent_generative",
+        "named_generative": true,
+        "named_max_core_size": 6,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 127,
+        "rule_family": "rule_not_all_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "5/8",
+        "full_class_persistent_org_rate": "191/256",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 4096,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 6,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 8,
+        "rule_family": "rule_not_all_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "1/4",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 8192,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_exact_half_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_complete|n=7",
+        "full_class_max_core_ge_rate": "23/32",
+        "full_class_persistent_org_rate": "191/256",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 1024,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 4,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 64,
+        "rule_family": "rule_exact_half_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "123/512",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 512,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_const0",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "345/512",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "3/32",
+        "matched_state_count_worlds": 128,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 128,
+        "rule_family": "rule_const0",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "5/64",
+        "full_class_persistent_org_rate": "123/512",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "35/64",
+        "matched_state_count_worlds": 128,
+        "named_class": "persistent_generative",
+        "named_generative": true,
+        "named_max_core_size": 7,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 128,
+        "rule_family": "rule_const1",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "1/2",
+        "full_class_persistent_org_rate": "345/512",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/1",
+        "matched_state_count_worlds": 512,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 7,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_const1",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "123/512",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 512,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_identity",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "1/2",
+        "full_class_persistent_org_rate": "345/512",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/1",
+        "matched_state_count_worlds": 512,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 7,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_identity",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "123/512",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "35/64",
+        "matched_state_count_worlds": 128,
+        "named_class": "active_noncore",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 128,
+        "rule_family": "rule_negate",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "345/512",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "3/32",
+        "matched_state_count_worlds": 128,
+        "named_class": "active_noncore",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 128,
+        "rule_family": "rule_negate",
+        "rule_uses_own_state": true
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "123/512",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 512,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_or_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "1/2",
+        "full_class_persistent_org_rate": "345/512",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/1",
+        "matched_state_count_worlds": 512,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 7,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_or_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "91/512",
+        "full_class_persistent_org_rate": "123/512",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "2/5",
+        "matched_state_count_worlds": 40,
+        "named_class": "persistent_generative",
+        "named_generative": true,
+        "named_max_core_size": 3,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 64,
+        "rule_family": "rule_anti_majority_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "159/256",
+        "full_class_persistent_org_rate": "345/512",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "2/5",
+        "matched_state_count_worlds": 60,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 3,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 120,
+        "rule_family": "rule_anti_majority_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "123/512",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 512,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_parity_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "345/512",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "3/32",
+        "matched_state_count_worlds": 128,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 128,
+        "rule_family": "rule_parity_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "71/512",
+        "full_class_persistent_org_rate": "123/512",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "6/19",
+        "matched_state_count_worlds": 76,
+        "named_class": "persistent_generative",
+        "named_generative": true,
+        "named_max_core_size": 5,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 127,
+        "rule_family": "rule_not_all_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "9/16",
+        "full_class_persistent_org_rate": "345/512",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "1/2",
+        "matched_state_count_worlds": 128,
+        "named_class": "persistent_static",
+        "named_generative": false,
+        "named_max_core_size": 5,
+        "named_persistent_org": true,
+        "named_reachable_state_count": 15,
+        "rule_family": "rule_not_all_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "123/512",
+        "initial_kind": "init_all0",
+        "matched_state_count_persistent_rate": "0/1",
+        "matched_state_count_worlds": 512,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 1,
+        "rule_family": "rule_exact_half_neighbors",
+        "rule_uses_own_state": false
+      },
+      {
+        "config": "fabric_circulant|n=7",
+        "full_class_max_core_ge_rate": "1/1",
+        "full_class_persistent_org_rate": "345/512",
+        "initial_kind": "init_all1",
+        "matched_state_count_persistent_rate": "3/32",
+        "matched_state_count_worlds": 128,
+        "named_class": "extinct",
+        "named_generative": false,
+        "named_max_core_size": 0,
+        "named_persistent_org": false,
+        "named_reachable_state_count": 128,
+        "rule_family": "rule_exact_half_neighbors",
+        "rule_uses_own_state": false
+      }
+    ],
+    "named_rule_matches_count": 90,
+    "null_class_definition": "uniform enumeration of permutation-equivariant Boolean functions f(own_state, active_neighbour_count) on the same fabric, n, degree, action count, uniform initial state class, and one-site-write events"
+  },
+  "observer_commitment": {
+    "commitment_sha256": "5a14395e7a3bbbb5f0a0d9dfb0f60bed3cf9ebb854f67a59fe2f60c88b87d93b",
+    "observer_imports": [
+      "argparse",
+      "fractions",
+      "hashlib",
+      "json",
+      "pathlib",
+      "sys",
+      "typing"
+    ],
+    "observer_source_sha256": "e3415b9e091c8a5d719f38d69560aa718028a2a79af623f661e917860f6b6613",
+    "prediction_count": 132,
+    "predictions_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6",
+    "public_input_sha256": {
+      "measurement_schema.json": "2c17cc4b3f2b0192c810e4fe1c282f3cd69729f1c16cea2cfd06d858d93603ff",
+      "queries.json": "a7019f94b1cd0ab841a707f00382aa7e3e46f850ffdf0d74373ed27a950e13c8",
+      "train.json": "b8dc5a66244379dabf2f0acc61b1b8af3201f3e58170744d6a003d2564ee0a0a"
+    }
+  },
+  "pass_criteria_check": {
+    "all_validation_gates_passed": true,
+    "commitment_before_reveal": true,
+    "deterministic_sandbox_rerun": true,
+    "homogeneity_checks_all_passed": true,
+    "leakage_checks_all_passed": true,
+    "observer_all_fields_exact": true,
+    "truth_recomputation_consistent": true
+  },
+  "phase_log": {
+    "commitment_before_reveal": true,
+    "events": [
+      {
+        "event": "public_corpus_written",
+        "public_input_sha256": {
+          "measurement_schema.json": "2c17cc4b3f2b0192c810e4fe1c282f3cd69729f1c16cea2cfd06d858d93603ff",
+          "queries.json": "a7019f94b1cd0ab841a707f00382aa7e3e46f850ffdf0d74373ed27a950e13c8",
+          "train.json": "b8dc5a66244379dabf2f0acc61b1b8af3201f3e58170744d6a003d2564ee0a0a"
+        },
+        "query_world_count": 132,
+        "sequence": 1,
+        "train_world_count": 48
+      },
+      {
+        "commitment_sha256": "5a14395e7a3bbbb5f0a0d9dfb0f60bed3cf9ebb854f67a59fe2f60c88b87d93b",
+        "event": "observer_commit",
+        "observer_stdout_exit_code": 0,
+        "predicted_world_count": 132,
+        "predictions_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6",
+        "private_truth_present_at_commit": false,
+        "sequence": 2
+      },
+      {
+        "event": "private_truth_reveal",
+        "materialized_after_commitment": true,
+        "sequence": 3,
+        "truth_sha256": "c3cd3b1bafc01b618f5f041906916822d65d26f511699ed464201cd7246cd763"
+      },
+      {
+        "all_fields_exact": true,
+        "event": "evaluator_reveal",
+        "mismatch_count": 0,
+        "reveal_after_commitment_verified": true,
+        "sequence": 4,
+        "truth_consistency_mismatches": 0
+      },
+      {
+        "all_passed": true,
+        "check_count": 13,
+        "event": "leakage_suite",
+        "passed_count": 13,
+        "sequence": 5
+      },
+      {
+        "event": "sensitivity_analysis",
+        "generativity_variant_count": 7,
+        "horizon_levels": 4,
+        "persistence_variant_count": 9,
+        "query_count": 132,
+        "sequence": 6
+      },
+      {
+        "configurations": [
+          "fabric_circulant|n=7",
+          "fabric_complete|n=5",
+          "fabric_complete|n=7",
+          "fabric_cycle|n=5",
+          "fabric_cycle|n=7"
+        ],
+        "enumeration": "exhaustive, deterministic, no sampling",
+        "event": "null_models",
+        "named_rule_matches": 90,
+        "sequence": 7
+      },
+      {
+        "committed_predictions_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6",
+        "equal": true,
+        "event": "determinism_rerun",
+        "sandbox_predictions_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6",
+        "sequence": 8
+      }
+    ],
+    "private_truth_present_at_commit": false
+  },
+  "prereg_path": "prereg.json",
+  "prereg_sha256": "9f0132bbe7370001bb18ec714fea40c83e83e1160dbdc01607bd33bbecfc7897",
+  "program": "Round 2 Program C2 blinded observer/evaluator pipeline",
+  "protocol_version": "r2c2-pipeline-validation-v1",
+  "scope_and_residual_risks": [
+    "Finite n<=8, binary alphabet, deterministic total one-site local events, supplied vertex-transitive fabrics only.",
+    "Training/query split is a declared factorial extrapolation over size/rule/fabric; not a random population claim or asymptotic extrapolation.",
+    "Cross-split duplicate public tables occur for behaviourally identical trivial/nontrivial worlds; they carry no public outcome metadata but create provenance ambiguity (reported exactly).",
+    "The observer is an exact operational discoverer, not a learned model; the generic feature tree baseline is a deliberately weaker surface-feature control.",
+    "Measurement variants change labels (reported exact flip counts); the primary definition is a declared choice, not uniquely forced by the tables.",
+    "Null enumeration is exact for five declared configurations; other sizes/configurations are not exhaustively enumerated.",
+    "No physical, quantum, gravitational, agency, selection or universal-emergence claim is made."
+  ],
+  "sensitivity_summary": {
+    "base_class_distribution": {
+      "active_noncore": 12,
+      "extinct": 55,
+      "persistent_generative": 22,
+      "persistent_static": 43
+    },
+    "coarse_graining": {
+      "activity_mismatch_vs_recurrent_activity": 3,
+      "base_persistent_worlds": 65,
+      "base_recurrent_activity_worlds": 77,
+      "persistent_mismatch_vs_lumped_activity": 15,
+      "worlds_with_lumped_absorbing_zero": 70
+    },
+    "core_threshold_sweep": {
+      "0": {
+        "flip_count_vs_threshold_1": 67,
+        "true_count": 132
+      },
+      "1": {
+        "flip_count_vs_threshold_1": 0,
+        "true_count": 65
+      },
+      "2": {
+        "flip_count_vs_threshold_1": 0,
+        "true_count": 65
+      },
+      "3": {
+        "flip_count_vs_threshold_1": 0,
+        "true_count": 65
+      },
+      "4": {
+        "flip_count_vs_threshold_1": 9,
+        "true_count": 56
+      },
+      "5": {
+        "flip_count_vs_threshold_1": 25,
+        "true_count": 40
+      },
+      "6": {
+        "flip_count_vs_threshold_1": 32,
+        "true_count": 33
+      },
+      "7": {
+        "flip_count_vs_threshold_1": 38,
+        "true_count": 27
+      },
+      "8": {
+        "flip_count_vs_threshold_1": 52,
+        "true_count": 13
+      }
+    },
+    "generativity_variant_flip_counts": {
+      "activity_ge_initial_2": {
+        "agreement_count": 126,
+        "false_to_true": 6,
+        "flip_count": 6,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "activity_gt_initial": {
+        "agreement_count": 126,
+        "false_to_true": 6,
+        "flip_count": 6,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "core_gt_initial": {
+        "agreement_count": 132,
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "core_plus_extension_ge_initial_2": {
+        "agreement_count": 132,
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "core_plus_extension_gt_initial": {
+        "agreement_count": 132,
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "union_plus_extension_ge_initial_2": {
+        "agreement_count": 126,
+        "false_to_true": 6,
+        "flip_count": 6,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "union_plus_extension_gt_initial": {
+        "agreement_count": 126,
+        "false_to_true": 6,
+        "flip_count": 6,
+        "total": 132,
+        "true_to_false": 0
+      }
+    },
+    "horizon_truncation": {
+      "0": {
+        "generative_flip_count": 22,
+        "organization_class_change_count": 51,
+        "persistent_org_flip_count": 45,
+        "recurrent_activity_flip_count": 45,
+        "sum_states_retained": 132,
+        "worlds_truncated": 74
+      },
+      "1": {
+        "generative_flip_count": 0,
+        "organization_class_change_count": 17,
+        "persistent_org_flip_count": 17,
+        "recurrent_activity_flip_count": 17,
+        "sum_states_retained": 656,
+        "worlds_truncated": 68
+      },
+      "2": {
+        "generative_flip_count": 0,
+        "organization_class_change_count": 17,
+        "persistent_org_flip_count": 17,
+        "recurrent_activity_flip_count": 17,
+        "sum_states_retained": 2025,
+        "worlds_truncated": 64
+      },
+      "3": {
+        "generative_flip_count": 0,
+        "organization_class_change_count": 17,
+        "persistent_org_flip_count": 17,
+        "recurrent_activity_flip_count": 17,
+        "sum_states_retained": 4272,
+        "worlds_truncated": 59
+      }
+    },
+    "initial_condition_sensitivity": {
+      "by_rule": {
+        "rule_anti_majority_neighbors": {
+          "generative": 6,
+          "max_core_size": 0,
+          "organization_class": 6,
+          "persistent_org": 0
+        },
+        "rule_const0": {
+          "generative": 0,
+          "max_core_size": 0,
+          "organization_class": 0,
+          "persistent_org": 0
+        },
+        "rule_const1": {
+          "generative": 6,
+          "max_core_size": 0,
+          "organization_class": 6,
+          "persistent_org": 0
+        },
+        "rule_exact_half_neighbors": {
+          "generative": 0,
+          "max_core_size": 4,
+          "organization_class": 4,
+          "persistent_org": 4
+        },
+        "rule_identity": {
+          "generative": 0,
+          "max_core_size": 6,
+          "organization_class": 6,
+          "persistent_org": 6
+        },
+        "rule_negate": {
+          "generative": 0,
+          "max_core_size": 0,
+          "organization_class": 0,
+          "persistent_org": 0
+        },
+        "rule_not_all_neighbors": {
+          "generative": 10,
+          "max_core_size": 0,
+          "organization_class": 10,
+          "persistent_org": 0
+        },
+        "rule_or_neighbors": {
+          "generative": 0,
+          "max_core_size": 6,
+          "organization_class": 6,
+          "persistent_org": 6
+        },
+        "rule_parity_neighbors": {
+          "generative": 0,
+          "max_core_size": 5,
+          "organization_class": 5,
+          "persistent_org": 5
+        }
+      },
+      "generative_changed": 22,
+      "max_core_size_changed": 21,
+      "organization_class_changed": 43,
+      "pairs": 66,
+      "persistent_org_changed": 21
+    },
+    "persistence_variant_flip_counts": {
+      "core_any": {
+        "agreement_count": 132,
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "core_at_least_2": {
+        "agreement_count": 132,
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "core_at_least_half": {
+        "agreement_count": 126,
+        "false_to_true": 0,
+        "flip_count": 6,
+        "total": 132,
+        "true_to_false": 6
+      },
+      "core_multistate_terminal": {
+        "agreement_count": 67,
+        "false_to_true": 0,
+        "flip_count": 65,
+        "total": 132,
+        "true_to_false": 65
+      },
+      "core_singleton_terminal": {
+        "agreement_count": 132,
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "multistate_terminal_active": {
+        "agreement_count": 55,
+        "false_to_true": 12,
+        "flip_count": 77,
+        "total": 132,
+        "true_to_false": 65
+      },
+      "recurrent_activity_any": {
+        "agreement_count": 120,
+        "false_to_true": 12,
+        "flip_count": 12,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "singleton_terminal_active": {
+        "agreement_count": 132,
+        "false_to_true": 0,
+        "flip_count": 0,
+        "total": 132,
+        "true_to_false": 0
+      },
+      "union_support_any": {
+        "agreement_count": 120,
+        "false_to_true": 12,
+        "flip_count": 12,
+        "total": 132,
+        "true_to_false": 0
+      }
+    },
+    "query_count": 132
+  },
+  "validation_status": "PASS"
+}

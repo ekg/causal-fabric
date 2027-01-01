@@ -1,0 +1,74 @@
+{
+  "events": [
+    {
+      "event": "public_corpus_written",
+      "public_input_sha256": {
+        "measurement_schema.json": "2c17cc4b3f2b0192c810e4fe1c282f3cd69729f1c16cea2cfd06d858d93603ff",
+        "queries.json": "a7019f94b1cd0ab841a707f00382aa7e3e46f850ffdf0d74373ed27a950e13c8",
+        "train.json": "b8dc5a66244379dabf2f0acc61b1b8af3201f3e58170744d6a003d2564ee0a0a"
+      },
+      "query_world_count": 132,
+      "sequence": 1,
+      "train_world_count": 48
+    },
+    {
+      "commitment_sha256": "5a14395e7a3bbbb5f0a0d9dfb0f60bed3cf9ebb854f67a59fe2f60c88b87d93b",
+      "event": "observer_commit",
+      "observer_stdout_exit_code": 0,
+      "predicted_world_count": 132,
+      "predictions_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6",
+      "private_truth_present_at_commit": false,
+      "sequence": 2
+    },
+    {
+      "event": "private_truth_reveal",
+      "materialized_after_commitment": true,
+      "sequence": 3,
+      "truth_sha256": "c3cd3b1bafc01b618f5f041906916822d65d26f511699ed464201cd7246cd763"
+    },
+    {
+      "all_fields_exact": true,
+      "event": "evaluator_reveal",
+      "mismatch_count": 0,
+      "reveal_after_commitment_verified": true,
+      "sequence": 4,
+      "truth_consistency_mismatches": 0
+    },
+    {
+      "all_passed": true,
+      "check_count": 13,
+      "event": "leakage_suite",
+      "passed_count": 13,
+      "sequence": 5
+    },
+    {
+      "event": "sensitivity_analysis",
+      "generativity_variant_count": 7,
+      "horizon_levels": 4,
+      "persistence_variant_count": 9,
+      "query_count": 132,
+      "sequence": 6
+    },
+    {
+      "configurations": [
+        "fabric_circulant|n=7",
+        "fabric_complete|n=5",
+        "fabric_complete|n=7",
+        "fabric_cycle|n=5",
+        "fabric_cycle|n=7"
+      ],
+      "enumeration": "exhaustive, deterministic, no sampling",
+      "event": "null_models",
+      "named_rule_matches": 90,
+      "sequence": 7
+    },
+    {
+      "committed_predictions_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6",
+      "equal": true,
+      "event": "determinism_rerun",
+      "sandbox_predictions_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6",
+      "sequence": 8
+    }
+  ],
+  "protocol": "r2c2_phase_log_v1"
+}

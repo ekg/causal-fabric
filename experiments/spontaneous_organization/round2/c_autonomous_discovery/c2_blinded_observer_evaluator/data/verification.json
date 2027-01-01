@@ -1,0 +1,96 @@
+{
+  "all_passed": true,
+  "check_count": 8,
+  "checks": [
+    {
+      "details": {
+        "artifacts_checked": 12,
+        "mismatches": []
+      },
+      "id": "V01_artifact_hashes",
+      "passed": true
+    },
+    {
+      "details": {
+        "prereg_sha256": "9f0132bbe7370001bb18ec714fea40c83e83e1160dbdc01607bd33bbecfc7897",
+        "validation_value": "9f0132bbe7370001bb18ec714fea40c83e83e1160dbdc01607bd33bbecfc7897"
+      },
+      "id": "V02_prereg_hash",
+      "passed": true
+    },
+    {
+      "details": {
+        "committed_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6",
+        "sandbox_inventory": {
+          "files_present_during_run": [
+            "observer.py",
+            "out/commitment.json",
+            "out/predictions.json",
+            "public/measurement_schema.json",
+            "public/queries.json",
+            "public/train.json"
+          ]
+        },
+        "sandbox_sha256": "7b559b406d0df3fe639c6544b579bd49476dfebc5274a86b52894c019e325ad6"
+      },
+      "id": "V03_isolated_observer_rerun_reproduces_commitment",
+      "passed": true
+    },
+    {
+      "details": {
+        "all_fields_exact": true,
+        "matched_field_checks": 1716,
+        "mismatch_count": 0,
+        "total_field_checks": 1716
+      },
+      "id": "V04_evaluator_replay_matches_validation",
+      "passed": true
+    },
+    {
+      "details": {
+        "missing_commitment_rejected": true,
+        "post_commit_tamper_rejected": true
+      },
+      "id": "V05_commitment_tamper_probes",
+      "passed": true
+    },
+    {
+      "details": {
+        "changed_one_query_truth_field": true,
+        "error": "TruthConsistencyError"
+      },
+      "id": "V06_private_truth_tamper_rejected",
+      "passed": true
+    },
+    {
+      "details": {
+        "baseline_hits": [],
+        "injected_hits": [
+          "rule_const0",
+          "rule_family"
+        ]
+      },
+      "id": "V07_provenance_scanner_sensitivity",
+      "passed": true
+    },
+    {
+      "details": {
+        "all_validation_gates_passed": true,
+        "commitment_before_reveal": true,
+        "deterministic_sandbox_rerun": true,
+        "homogeneity_checks_all_passed": true,
+        "leakage_checks_all_passed": true,
+        "observer_all_fields_exact": true,
+        "truth_recomputation_consistent": true
+      },
+      "id": "V08_validation_gates",
+      "passed": true
+    }
+  ],
+  "evaluator_source_sha256": "0dd1d6ba9dc5e128e7e156cf390ce43172692078ce10190082aeb108e74b1eb0",
+  "observer_source_sha256": "e3415b9e091c8a5d719f38d69560aa718028a2a79af623f661e917860f6b6613",
+  "passed_count": 8,
+  "protocol": "r2c2_independent_validation_v1",
+  "status": "PASS",
+  "validation_json_sha256": "acc811916558bb668326aa419f3400c7d6c32a75eb04d196cc256670ef429888"
+}

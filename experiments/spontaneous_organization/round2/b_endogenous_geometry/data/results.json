@@ -1,0 +1,5215 @@
+{
+  "counterexamples": {
+    "CE1_supplied_vs_realized": {
+      "finding": "Supplied links are constant (3 links, direct 0->2 distance 1) while realized active links range from 0 (s_empty) to 2 (s_chain); in s_chain the active-hop distance 0->2 is 2 although the supplied direct potential link exists. Frozen-topology effective geometry equals the active reachable profile (empty at s_empty), while unrestricted schedules can install a link and reach d_eff_hops=2 from s_empty.",
+      "states": {
+        "s_asym": {
+          "active_distance_0_2": 1,
+          "active_links": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "active_reachable_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "effective_frozen_0_2": {
+            "influence": true,
+            "min_cost": 3,
+            "min_hops": 1,
+            "witness_cost": [
+              "prop02"
+            ],
+            "witness_hops": [
+              "prop02"
+            ]
+          },
+          "effective_unrestricted_0_2": {
+            "influence": true,
+            "min_cost": 3,
+            "min_hops": 1,
+            "witness_cost": [
+              "prop02"
+            ],
+            "witness_hops": [
+              "prop02"
+            ]
+          },
+          "state": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "supplied_distance_0_2": 1,
+          "supplied_links": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "s_chain": {
+          "active_distance_0_2": 2,
+          "active_links": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "active_reachable_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "effective_frozen_0_2": {
+            "influence": true,
+            "min_cost": 2,
+            "min_hops": 2,
+            "witness_cost": [
+              "prop01",
+              "prop12"
+            ],
+            "witness_hops": [
+              "prop01",
+              "prop12"
+            ]
+          },
+          "effective_unrestricted_0_2": {
+            "influence": true,
+            "min_cost": 2,
+            "min_hops": 2,
+            "witness_cost": [
+              "prop01",
+              "prop12"
+            ],
+            "witness_hops": [
+              "link02_on",
+              "prop02"
+            ]
+          },
+          "state": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "supplied_distance_0_2": 1,
+          "supplied_links": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "s_empty": {
+          "active_distance_0_2": null,
+          "active_links": [],
+          "active_reachable_pairs": [],
+          "effective_frozen_0_2": {
+            "influence": false,
+            "min_cost": null,
+            "min_hops": null,
+            "witness_cost": null,
+            "witness_hops": null
+          },
+          "effective_unrestricted_0_2": {
+            "influence": true,
+            "min_cost": 4,
+            "min_hops": 2,
+            "witness_cost": [
+              "link02_on",
+              "prop02"
+            ],
+            "witness_hops": [
+              "link02_on",
+              "prop02"
+            ]
+          },
+          "state": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "supplied_distance_0_2": 1,
+          "supplied_links": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "s_shortcut": {
+          "active_distance_0_2": 1,
+          "active_links": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "active_reachable_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "effective_frozen_0_2": {
+            "influence": true,
+            "min_cost": 2,
+            "min_hops": 1,
+            "witness_cost": [
+              "prop01",
+              "prop12"
+            ],
+            "witness_hops": [
+              "prop02"
+            ]
+          },
+          "effective_unrestricted_0_2": {
+            "influence": true,
+            "min_cost": 2,
+            "min_hops": 1,
+            "witness_cost": [
+              "prop01",
+              "prop12"
+            ],
+            "witness_hops": [
+              "prop02"
+            ]
+          },
+          "state": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "supplied_distance_0_2": 1,
+          "supplied_links": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      },
+      "supplied_geometry_constant_across_states": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "world": "W1_register_shortcut"
+    },
+    "CE2_realized_vs_effective": {
+      "blocked_vs_dead": {
+        "active_links_blocked": [
+          [
+            0,
+            1
+          ]
+        ],
+        "active_links_dead": [],
+        "active_links_differ": true,
+        "effective_pairwise_influence_equal_empty": true
+      },
+      "finding": "s_open and s_blocked have identical realized active geometry {0->1} but effective d_eff(0,1) is 1 vs infinite because the nonrenewable gate is 1 vs 0. s_blocked and s_dead have different realized active geometry ({0->1} vs empty) but identical effective pairwise geometry (no influence at all). s_inactive has empty realized active geometry yet unrestricted effective d_eff(0,1)=2 (install link then propagate), while frozen-topology effective geometry is empty.",
+      "states": {
+        "s_blocked": {
+          "active_links": [
+            [
+              0,
+              1
+            ]
+          ],
+          "effective_frozen_0_1": {
+            "influence": false,
+            "min_cost": null,
+            "min_hops": null,
+            "witness_cost": null,
+            "witness_hops": null
+          },
+          "effective_unrestricted_0_1": {
+            "influence": false,
+            "min_cost": null,
+            "min_hops": null,
+            "witness_cost": null,
+            "witness_hops": null
+          },
+          "minimal_influence_sets_target_1_unrestricted": [],
+          "state": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "s_dead": {
+          "active_links": [],
+          "effective_frozen_0_1": {
+            "influence": false,
+            "min_cost": null,
+            "min_hops": null,
+            "witness_cost": null,
+            "witness_hops": null
+          },
+          "effective_unrestricted_0_1": {
+            "influence": false,
+            "min_cost": null,
+            "min_hops": null,
+            "witness_cost": null,
+            "witness_hops": null
+          },
+          "minimal_influence_sets_target_1_unrestricted": [],
+          "state": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "s_inactive": {
+          "active_links": [],
+          "effective_frozen_0_1": {
+            "influence": false,
+            "min_cost": null,
+            "min_hops": null,
+            "witness_cost": null,
+            "witness_hops": null
+          },
+          "effective_unrestricted_0_1": {
+            "influence": true,
+            "min_cost": 2,
+            "min_hops": 2,
+            "witness_cost": [
+              "link_on",
+              "prop"
+            ],
+            "witness_hops": [
+              "link_on",
+              "prop"
+            ]
+          },
+          "minimal_influence_sets_target_1_unrestricted": [
+            {
+              "J": [
+                0
+              ],
+              "min_cost": 2,
+              "min_hops": 2,
+              "witness_cost": [
+                "link_on",
+                "prop"
+              ],
+              "witness_hops": [
+                "link_on",
+                "prop"
+              ]
+            }
+          ],
+          "state": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "s_open": {
+          "active_links": [
+            [
+              0,
+              1
+            ]
+          ],
+          "effective_frozen_0_1": {
+            "influence": true,
+            "min_cost": 1,
+            "min_hops": 1,
+            "witness_cost": [
+              "prop"
+            ],
+            "witness_hops": [
+              "prop"
+            ]
+          },
+          "effective_unrestricted_0_1": {
+            "influence": true,
+            "min_cost": 1,
+            "min_hops": 1,
+            "witness_cost": [
+              "prop"
+            ],
+            "witness_hops": [
+              "prop"
+            ]
+          },
+          "minimal_influence_sets_target_1_unrestricted": [
+            {
+              "J": [
+                0
+              ],
+              "min_cost": 1,
+              "min_hops": 1,
+              "witness_cost": [
+                "prop"
+              ],
+              "witness_hops": [
+                "prop"
+              ]
+            }
+          ],
+          "state": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      },
+      "world": "W2_gated_link"
+    },
+    "CE3_effective_hypergraph_joint_only": {
+      "active_links": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "effective_distance_hops": {
+        "0": {
+          "0": 0,
+          "1": null,
+          "2": null
+        },
+        "1": {
+          "0": null,
+          "1": 0,
+          "2": null
+        },
+        "2": {
+          "0": null,
+          "1": null,
+          "2": 0
+        }
+      },
+      "effective_minimal_influence_sets": {
+        "0": [],
+        "1": [],
+        "2": [
+          {
+            "J": [
+              0,
+              1
+            ],
+            "intervention_left_cost": {
+              "0": 0,
+              "1": 0
+            },
+            "intervention_left_hops": {
+              "0": 0,
+              "1": 0
+            },
+            "intervention_right_cost": {
+              "0": 1,
+              "1": 1
+            },
+            "intervention_right_hops": {
+              "0": 1,
+              "1": 1
+            },
+            "min_cost": 1,
+            "min_hops": 1,
+            "target": 2,
+            "witness_cost": [
+              "merge"
+            ],
+            "witness_hops": [
+              "merge"
+            ]
+          }
+        ]
+      },
+      "effective_pairwise_links": [],
+      "finding": "Both supplied and realized active geometry contain the two pairwise links 0->2 and 1->2, but the pairwise effective influence graph is empty. The minimal influence set for site 2 is the joint set {0,1} (cost/hops 1, witness ['merge']). A pairwise graph projection of effective causal geometry loses this joint mechanism.",
+      "joint_only_targets": [
+        2
+      ],
+      "supplied_links": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "world": "W3_joint_mechanism"
+    },
+    "CE4_effective_vs_observer_direct_relay": {
+      "action_realization_costs": {
+        "pulse": {
+          "direct": 2,
+          "relay": 3
+        },
+        "reset1": {
+          "direct": 2,
+          "relay": 3
+        },
+        "toggle": {
+          "direct": 1,
+          "relay": 1
+        }
+      },
+      "effective_unrestricted": {
+        "direct_distance_cost": {
+          "0": {
+            "0": 0,
+            "1": null,
+            "2": 1
+          },
+          "1": {
+            "0": null,
+            "1": 0,
+            "2": null
+          },
+          "2": {
+            "0": null,
+            "1": null,
+            "2": 0
+          }
+        },
+        "direct_distance_hops": {
+          "0": {
+            "0": 0,
+            "1": null,
+            "2": 1
+          },
+          "1": {
+            "0": null,
+            "1": 0,
+            "2": null
+          },
+          "2": {
+            "0": null,
+            "1": null,
+            "2": 0
+          }
+        },
+        "direct_minimal_influence_sets": {
+          "0": [],
+          "1": [],
+          "2": [
+            {
+              "J": [
+                0
+              ],
+              "intervention_left_cost": {
+                "0": 0
+              },
+              "intervention_left_hops": {
+                "0": 0
+              },
+              "intervention_right_cost": {
+                "0": 1
+              },
+              "intervention_right_hops": {
+                "0": 1
+              },
+              "min_cost": 1,
+              "min_hops": 1,
+              "target": 2,
+              "witness_cost": [
+                "d_prop"
+              ],
+              "witness_hops": [
+                "d_prop"
+              ]
+            }
+          ]
+        },
+        "relay_distance_cost": {
+          "0": {
+            "0": 0,
+            "1": 1,
+            "2": 2
+          },
+          "1": {
+            "0": null,
+            "1": 0,
+            "2": 1
+          },
+          "2": {
+            "0": null,
+            "1": null,
+            "2": 0
+          }
+        },
+        "relay_distance_hops": {
+          "0": {
+            "0": 0,
+            "1": 1,
+            "2": 2
+          },
+          "1": {
+            "0": null,
+            "1": 0,
+            "2": 1
+          },
+          "2": {
+            "0": null,
+            "1": null,
+            "2": 0
+          }
+        },
+        "relay_minimal_influence_sets": {
+          "0": [],
+          "1": [
+            {
+              "J": [
+                0
+              ],
+              "intervention_left_cost": {
+                "0": 0
+              },
+              "intervention_left_hops": {
+                "0": 0
+              },
+              "intervention_right_cost": {
+                "0": 1
+              },
+              "intervention_right_hops": {
+                "0": 1
+              },
+              "min_cost": 1,
+              "min_hops": 1,
+              "target": 1,
+              "witness_cost": [
+                "r_copy01"
+              ],
+              "witness_hops": [
+                "r_copy01"
+              ]
+            }
+          ],
+          "2": [
+            {
+              "J": [
+                0
+              ],
+              "intervention_left_cost": {
+                "0": 0
+              },
+              "intervention_left_hops": {
+                "0": 0
+              },
+              "intervention_right_cost": {
+                "0": 1
+              },
+              "intervention_right_hops": {
+                "0": 1
+              },
+              "min_cost": 2,
+              "min_hops": 2,
+              "target": 2,
+              "witness_cost": [
+                "r_copy01",
+                "r_copy12"
+              ],
+              "witness_hops": [
+                "r_copy01",
+                "r_copy12"
+              ]
+            },
+            {
+              "J": [
+                1
+              ],
+              "intervention_left_cost": {
+                "1": 0
+              },
+              "intervention_left_hops": {
+                "1": 0
+              },
+              "intervention_right_cost": {
+                "1": 1
+              },
+              "intervention_right_hops": {
+                "1": 1
+              },
+              "min_cost": 1,
+              "min_hops": 1,
+              "target": 2,
+              "witness_cost": [
+                "r_copy12"
+              ],
+              "witness_hops": [
+                "r_copy12"
+              ]
+            }
+          ]
+        }
+      },
+      "enriched_observer_protocol": {
+        "actions": [
+          "pulse",
+          "reset1",
+          "toggle"
+        ],
+        "equivalent_all_words": false,
+        "left_trace": [
+          [
+            "obs",
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            "obs",
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        ],
+        "minimal_depth": 1,
+        "read_sites": [
+          0,
+          1,
+          2
+        ],
+        "right_trace": [
+          [
+            "obs",
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            "obs",
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        ],
+        "trace_after_pulse_left": [
+          [
+            "obs",
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            "obs",
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        ],
+        "trace_after_pulse_right": [
+          [
+            "obs",
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            "obs",
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        ],
+        "witness_word": [
+          "pulse"
+        ]
+      },
+      "finding": "Two worlds with different supplied geometry, different realized active geometry, different internal effective causal distance d_eff(0,2)=1 vs 2, and different macro-action realization costs have identical observation traces on read sites {0,2} under protocol actions {pulse,reset1,toggle} for every finite word (exact relation size 4). Reading the hidden buffer site 1 separates them at word ['pulse'] (depth 1); the signal-interface observer cannot recover any of the tested geometric/cost features on this candidate pair.",
+      "observer_equivalence_signal_interface": {
+        "equivalent_all_words": true,
+        "relation_size": 4,
+        "scope": "all_words"
+      },
+      "observer_protocol": {
+        "actions": [
+          "pulse",
+          "reset1",
+          "toggle"
+        ],
+        "read_sites": [
+          0,
+          2
+        ],
+        "trace_convention": "initial projection, projection after each successful macro-action, terminal disabled marker"
+      },
+      "realized_active_links": {
+        "direct": [
+          [
+            0,
+            2
+          ]
+        ],
+        "relay": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "recovery_profile_enriched_interface": {
+        "actions": [
+          "pulse",
+          "reset1",
+          "toggle"
+        ],
+        "equivalence_classes": [
+          [
+            "direct"
+          ],
+          [
+            "relay"
+          ]
+        ],
+        "features": {
+          "active_links": {
+            "nonconstant_classes": [],
+            "num_equivalence_classes": 2,
+            "recoverable_on_candidate_class": true
+          },
+          "effective_hop_distance_matrix": {
+            "nonconstant_classes": [],
+            "num_equivalence_classes": 2,
+            "recoverable_on_candidate_class": true
+          },
+          "pulse_action_realization_cost": {
+            "nonconstant_classes": [],
+            "num_equivalence_classes": 2,
+            "recoverable_on_candidate_class": true
+          },
+          "supplied_links": {
+            "nonconstant_classes": [],
+            "num_equivalence_classes": 2,
+            "recoverable_on_candidate_class": true
+          }
+        },
+        "read_sites": [
+          0,
+          1,
+          2
+        ]
+      },
+      "recovery_profile_signal_interface": {
+        "actions": [
+          "pulse",
+          "reset1",
+          "toggle"
+        ],
+        "equivalence_classes": [
+          [
+            "direct",
+            "relay"
+          ]
+        ],
+        "features": {
+          "active_links": {
+            "nonconstant_classes": [
+              {
+                "class": [
+                  "direct",
+                  "relay"
+                ],
+                "distinct_values": [
+                  [
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      2
+                    ]
+                  ]
+                ],
+                "num_distinct_values": 2
+              }
+            ],
+            "num_equivalence_classes": 1,
+            "recoverable_on_candidate_class": false
+          },
+          "effective_hop_distance_matrix": {
+            "nonconstant_classes": [
+              {
+                "class": [
+                  "direct",
+                  "relay"
+                ],
+                "distinct_values": [
+                  [
+                    [
+                      0,
+                      null,
+                      1
+                    ],
+                    [
+                      null,
+                      0,
+                      null
+                    ],
+                    [
+                      null,
+                      null,
+                      0
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1,
+                      2
+                    ],
+                    [
+                      null,
+                      0,
+                      1
+                    ],
+                    [
+                      null,
+                      null,
+                      0
+                    ]
+                  ]
+                ],
+                "num_distinct_values": 2
+              }
+            ],
+            "num_equivalence_classes": 1,
+            "recoverable_on_candidate_class": false
+          },
+          "pulse_action_realization_cost": {
+            "nonconstant_classes": [
+              {
+                "class": [
+                  "direct",
+                  "relay"
+                ],
+                "distinct_values": [
+                  2,
+                  3
+                ],
+                "num_distinct_values": 2
+              }
+            ],
+            "num_equivalence_classes": 1,
+            "recoverable_on_candidate_class": false
+          },
+          "supplied_links": {
+            "nonconstant_classes": [
+              {
+                "class": [
+                  "direct",
+                  "relay"
+                ],
+                "distinct_values": [
+                  [
+                    [
+                      0,
+                      2
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      2
+                    ]
+                  ]
+                ],
+                "num_distinct_values": 2
+              }
+            ],
+            "num_equivalence_classes": 1,
+            "recoverable_on_candidate_class": false
+          }
+        },
+        "read_sites": [
+          0,
+          2
+        ]
+      },
+      "supplied_links": {
+        "direct": [
+          [
+            0,
+            2
+          ]
+        ],
+        "relay": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "worlds": [
+        "W4_direct",
+        "W4_relay"
+      ]
+    },
+    "CE5_supplied_vs_observer_dead_link": {
+      "active_links": {
+        "dead_link": [],
+        "no_link": []
+      },
+      "effective_pairwise_links": {
+        "dead_link": [],
+        "no_link": []
+      },
+      "finding": "W_dead_link declares supplied potential link 0->1 but its gate is permanently 0 and no event can activate it; W_no_link declares no link. Supplied geometry differs, while realized and effective geometries coincide (empty) and full-site observer traces coincide for every finite word (relation size 2), even with all four sites read and all four action labels attemptable. Supplied potential geometry is not observer-recoverable from behavior alone.",
+      "initial_state": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "observation_equivalence": {
+        "full_reads": {
+          "equivalent_all_words": true,
+          "relation_size": 2
+        },
+        "signal_reads": {
+          "equivalent_all_words": true,
+          "relation_size": 2
+        }
+      },
+      "observer_protocol": {
+        "actions": [
+          "pulse0",
+          "clear0",
+          "activate_link",
+          "prop_dead"
+        ],
+        "full_read_sites": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "signal_read_sites": [
+          0,
+          1
+        ]
+      },
+      "recovery_profile_full_reads": {
+        "actions": [
+          "pulse0",
+          "clear0",
+          "activate_link",
+          "prop_dead"
+        ],
+        "equivalence_classes": [
+          [
+            "dead_link",
+            "no_link"
+          ]
+        ],
+        "features": {
+          "active_links": {
+            "nonconstant_classes": [],
+            "num_equivalence_classes": 1,
+            "recoverable_on_candidate_class": true
+          },
+          "effective_pairwise_links": {
+            "nonconstant_classes": [],
+            "num_equivalence_classes": 1,
+            "recoverable_on_candidate_class": true
+          },
+          "supplied_links": {
+            "nonconstant_classes": [
+              {
+                "class": [
+                  "dead_link",
+                  "no_link"
+                ],
+                "distinct_values": [
+                  [
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  []
+                ],
+                "num_distinct_values": 2
+              }
+            ],
+            "num_equivalence_classes": 1,
+            "recoverable_on_candidate_class": false
+          }
+        },
+        "read_sites": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "supplied_links": {
+        "dead_link": [
+          [
+            0,
+            1
+          ]
+        ],
+        "no_link": []
+      },
+      "worlds": [
+        "W5_dead_link",
+        "W5_no_link"
+      ]
+    },
+    "CE6_observer_protocol_boundaries_gated_link": {
+      "finding": "Under the restricted observer alphabet {pulse0,clear0,prop,consume} at read site 1, states s_inactive and s_blocked are trace-equivalent for all finite words (relation size 4) although their active link sets and unrestricted effective distances differ (finite 2 vs infinite). Adding the link-installation action separates them at minimal depth 2 with witness ['link_on','prop']; depth-1 traces remain equal. For s_open vs s_blocked, attempting 'prop' separates at depth 1 because the disabled marker is part of the observation trace even though the observed value at site 1 before/after is 0 in both cases. Reading the topology register site 2 with no actions distinguishes s_blocked from s_dead at depth 0 although their effective pairwise geometry is identical (both empty), so observer-recoverable geometry is neither a coarsening nor a refinement of effective causal geometry in general.",
+      "open_vs_blocked_all_actions": {
+        "actions": [
+          "pulse0",
+          "clear0",
+          "prop",
+          "consume",
+          "link_on",
+          "link_off"
+        ],
+        "equivalent": false,
+        "minimal_depth": 1,
+        "trace_blocked_after_prop": [
+          [
+            "obs",
+            [
+              0
+            ]
+          ],
+          [
+            "disabled",
+            "prop"
+          ]
+        ],
+        "trace_open_after_prop": [
+          [
+            "obs",
+            [
+              0
+            ]
+          ],
+          [
+            "obs",
+            [
+              0
+            ]
+          ]
+        ],
+        "witness_word": [
+          "prop"
+        ]
+      },
+      "protocol_plus_link_on": {
+        "actions": [
+          "pulse0",
+          "clear0",
+          "prop",
+          "consume",
+          "link_on"
+        ],
+        "depth_1_equivalent": true,
+        "depth_1_relation_size": 4,
+        "depth_2_equivalent": false,
+        "depth_2_witness_word": [
+          "link_on",
+          "prop"
+        ],
+        "inactive_vs_blocked_all_words_equivalent": false,
+        "minimal_depth": 2,
+        "witness_word": [
+          "link_on",
+          "prop"
+        ]
+      },
+      "protocol_restricted": {
+        "actions": [
+          "pulse0",
+          "clear0",
+          "prop",
+          "consume"
+        ],
+        "inactive_vs_blocked_all_words_equivalent": true,
+        "relation_size": 4
+      },
+      "read_sites": [
+        1
+      ],
+      "recovery_profile_plus_link_on": {
+        "actions": [
+          "pulse0",
+          "clear0",
+          "prop",
+          "consume",
+          "link_on"
+        ],
+        "equivalence_classes": [
+          [
+            "s_open"
+          ],
+          [
+            "s_blocked",
+            "s_dead"
+          ],
+          [
+            "s_inactive"
+          ]
+        ],
+        "features": {
+          "active_links": {
+            "nonconstant_classes": [
+              {
+                "class": [
+                  "s_blocked",
+                  "s_dead"
+                ],
+                "distinct_values": [
+                  [
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  []
+                ],
+                "num_distinct_values": 2
+              }
+            ],
+            "num_equivalence_classes": 3,
+            "recoverable_on_candidate_class": false
+          },
+          "effective_hop_distance_matrix_frozen": {
+            "nonconstant_classes": [],
+            "num_equivalence_classes": 3,
+            "recoverable_on_candidate_class": true
+          },
+          "effective_hop_distance_matrix_unrestricted": {
+            "nonconstant_classes": [],
+            "num_equivalence_classes": 3,
+            "recoverable_on_candidate_class": true
+          },
+          "supplied_links": {
+            "nonconstant_classes": [],
+            "num_equivalence_classes": 3,
+            "recoverable_on_candidate_class": true
+          }
+        },
+        "read_sites": [
+          1
+        ]
+      },
+      "recovery_profile_restricted": {
+        "actions": [
+          "pulse0",
+          "clear0",
+          "prop",
+          "consume"
+        ],
+        "equivalence_classes": [
+          [
+            "s_open"
+          ],
+          [
+            "s_blocked",
+            "s_inactive",
+            "s_dead"
+          ]
+        ],
+        "features": {
+          "active_links": {
+            "nonconstant_classes": [
+              {
+                "class": [
+                  "s_blocked",
+                  "s_inactive",
+                  "s_dead"
+                ],
+                "distinct_values": [
+                  [
+                    [
+                      0,
+                      1
+                    ]
+                  ],
+                  []
+                ],
+                "num_distinct_values": 2
+              }
+            ],
+            "num_equivalence_classes": 2,
+            "recoverable_on_candidate_class": false
+          },
+          "effective_hop_distance_matrix_frozen": {
+            "nonconstant_classes": [],
+            "num_equivalence_classes": 2,
+            "recoverable_on_candidate_class": true
+          },
+          "effective_hop_distance_matrix_unrestricted": {
+            "nonconstant_classes": [
+              {
+                "class": [
+                  "s_blocked",
+                  "s_inactive",
+                  "s_dead"
+                ],
+                "distinct_values": [
+                  [
+                    [
+                      0,
+                      null
+                    ],
+                    [
+                      null,
+                      0
+                    ]
+                  ],
+                  [
+                    [
+                      0,
+                      2
+                    ],
+                    [
+                      null,
+                      0
+                    ]
+                  ]
+                ],
+                "num_distinct_values": 2
+              }
+            ],
+            "num_equivalence_classes": 2,
+            "recoverable_on_candidate_class": false
+          },
+          "supplied_links": {
+            "nonconstant_classes": [],
+            "num_equivalence_classes": 2,
+            "recoverable_on_candidate_class": true
+          }
+        },
+        "read_sites": [
+          1
+        ]
+      },
+      "register_read_check_blocked_vs_dead": {
+        "actions": [],
+        "active_links_blocked": [
+          [
+            0,
+            1
+          ]
+        ],
+        "active_links_dead": [],
+        "effective_pairwise_links_blocked": [],
+        "effective_pairwise_links_dead": [],
+        "equivalent": false,
+        "left_initial_observation": [
+          1
+        ],
+        "minimal_depth": 0,
+        "read_sites": [
+          2
+        ],
+        "right_initial_observation": [
+          0
+        ]
+      },
+      "world": "W2_gated_link"
+    },
+    "CE7_schedule_protocol_sensitivity": {
+      "active_links": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "empty_state_frozen_pairwise_links": [],
+      "empty_state_unrestricted_pairwise_links": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "finding": "Effective causal geometry depends on the declared schedule protocol: at s_asym the realized active links are only {0->1,0->2}, so frozen schedules yield pairwise effective links {0->1,0->2}, while allowing link-installation events makes 1->2 effectively accessible in 2 hops (witness ['link12_on','prop12']) and yields all three pairwise links. At s_empty unrestricted schedules reach all three forward pairs in 2 hops while frozen schedules yield no effective access.",
+      "frozen_actions": [
+        "clear0",
+        "clear1",
+        "clear2",
+        "prop01",
+        "prop02",
+        "prop12",
+        "pulse0"
+      ],
+      "frozen_effective_hops_1_2": null,
+      "frozen_effective_pairwise_links": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "state": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "unrestricted_actions": [
+        "clear0",
+        "clear1",
+        "clear2",
+        "link01_off",
+        "link01_on",
+        "link02_off",
+        "link02_on",
+        "link12_off",
+        "link12_on",
+        "prop01",
+        "prop02",
+        "prop12",
+        "pulse0"
+      ],
+      "unrestricted_effective_hops_1_2": 2,
+      "unrestricted_effective_pairwise_links": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "world": "W1_register_shortcut"
+    },
+    "CE8_cost_vs_hop_process_measure": {
+      "active_hop_distance_0_2": 1,
+      "active_links": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "effective_cost_distance_0_2": 2,
+      "effective_hop_distance_0_2": 1,
+      "event_costs": {
+        "prop01": 1,
+        "prop02": 3,
+        "prop12": 1
+      },
+      "finding": "At s_shortcut the realized active direct link 0->2 makes active hop distance 1; the effective hop distance is 1 via the expensive direct event prop02 (cost 3), while the effective cost distance is 2 via the chain prop01;prop12 (cost 2). Effective causal geometry therefore depends on the declared additive process measure, not only on reachability.",
+      "state": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "witness_min_cost_0_2": [
+        "prop01",
+        "prop12"
+      ],
+      "witness_min_hops_0_2": [
+        "prop02"
+      ],
+      "world": "W1_register_shortcut"
+    },
+    "CE9_representation_relabeling_invariance": {
+      "all_state_layer_metrics_conjugate": true,
+      "finding": "Under a site permutation swapping signals 0<->1 and registers r01<->r12, supplied links, realized active links, unrestricted and frozen effective hop/cost distance matrices, and inclusion-minimal influence hyperedges with costs all transform conjugately (exact boolean checks all true). These layer metrics are invariant under site representation relabeling.",
+      "per_state": {
+        "s_asym": {
+          "active_links_conjugate": true,
+          "active_links_mapped": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "active_links_relabeled": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "effective_cost_distances_conjugate": true,
+          "effective_hop_distances_conjugate": true,
+          "mapped_state": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "minimal_influence_sets_conjugate": true,
+          "state": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        "s_chain": {
+          "active_links_conjugate": true,
+          "active_links_mapped": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "active_links_relabeled": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "effective_cost_distances_conjugate": true,
+          "effective_hop_distances_conjugate": true,
+          "mapped_state": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "minimal_influence_sets_conjugate": true,
+          "state": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        "s_empty": {
+          "active_links_conjugate": true,
+          "active_links_mapped": [],
+          "active_links_relabeled": [],
+          "effective_cost_distances_conjugate": true,
+          "effective_hop_distances_conjugate": true,
+          "mapped_state": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "minimal_influence_sets_conjugate": true,
+          "state": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "s_shortcut": {
+          "active_links_conjugate": true,
+          "active_links_mapped": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "active_links_relabeled": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "effective_cost_distances_conjugate": true,
+          "effective_hop_distances_conjugate": true,
+          "mapped_state": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "minimal_influence_sets_conjugate": true,
+          "state": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "relabeled_world": "W1_register_shortcut_relabeled",
+      "site_permutation_old_to_new": [
+        1,
+        0,
+        2,
+        4,
+        3,
+        5
+      ],
+      "supplied_links_mapped": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "supplied_links_original": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "supplied_links_relabeled": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "world": "W1_register_shortcut"
+    }
+  },
+  "definitions": {
+    "L1_supplied_potential_geometry": "G_sup(W) = declared state-independent directed link set over signal sites (fallback: read->write support projection of events whose write is a signal site). Links may have topology-register sites; declaration can include links never active or never activatable.",
+    "L2_realized_active_geometry": "G_act(W,s) = { (u,v) in G_sup : register(u,v) nonzero } (all G_sup links if no register is declared). Measured by active edge set, active reachability and directed hop distances.",
+    "L3_effective_causal_geometry": "For schedule alphabet A (raw events) and target v, J subset of signal sites not containing v is an influence set at s iff two states agreeing outside J (registers fixed at s) and a common finite word w in A* executable from both yield different final v-values. Inclusion-minimal influence sets form the effective causal hypergeometry; minimal event count gives d_eff_hops and minimal declared event cost gives d_eff_cost. Singleton minimal sets give the pairwise influence graph. This is a local-event surgical-intervention notion (Pearl 2010, Definition 6, eq. 29).",
+    "L4_observer_recoverable_geometry": "An observation protocol P=(R_obs, A_obs, optional depth cap) maps a state and action word to the trace [initial read projection, projection after each successful action, terminal ('disabled', action) marker retaining prior observations]. Two candidates are P-equivalent iff traces coincide for all finite words; exact finite product BFS computes the full relation or a minimal distinguishing word/depth. A geometry feature f is P-recoverable at a candidate in class C iff f is constant on its P-equivalence class within C; recovery profiles report nonconstant classes.",
+    "intervention_and_observation_protocols": "Surgical interventions assign values to declared signal sites; effective geometry quantifies over common executable schedule words and may restrict A (e.g. frozen schedules exclude events writing topology registers). Observation protocols restrict read sites and observer action labels (protocol macros expanded on application, observation recorded after the macro completes).",
+    "local_event_world": "W=(sites, finite alphabets, initial state, named local events). Each event reads a declared tuple of sites and writes exactly one site via a deterministic partial rule; a word is a finite event sequence; cost is declared integer event cost."
+  },
+  "scope": "Finite deterministic asynchronous local-event worlds with binary sites, one-site writes, exact integer event costs. No global clock, lattice, metric, dimension or physical curvature is assumed. Supplied potential links are declared metadata over signal sites; no physical/quantum/gravity claim is made.",
+  "study": "B3 supplied / realized / effective / observer-recoverable geometry separation",
+  "summary": {
+    "counterexample_ids": [
+      "CE1_supplied_vs_realized",
+      "CE2_realized_vs_effective",
+      "CE3_effective_hypergraph_joint_only",
+      "CE4_effective_vs_observer_direct_relay",
+      "CE5_supplied_vs_observer_dead_link",
+      "CE6_observer_protocol_boundaries_gated_link",
+      "CE7_schedule_protocol_sensitivity",
+      "CE8_cost_vs_hop_process_measure",
+      "CE9_representation_relabeling_invariance"
+    ],
+    "key_exact_facts": {
+      "W1_s_chain_active_hops_0_2": 2,
+      "W1_s_empty_active_links": 0,
+      "W1_supplied_links": 3,
+      "W2_blocked_eff_hops_0_1": null,
+      "W2_open_eff_hops_0_1": 1,
+      "W2_open_vs_blocked_active_links_equal": true,
+      "W3_minimal_influence_sets_target2": [
+        {
+          "J": [
+            0,
+            1
+          ],
+          "intervention_left_cost": {
+            "0": 0,
+            "1": 0
+          },
+          "intervention_left_hops": {
+            "0": 0,
+            "1": 0
+          },
+          "intervention_right_cost": {
+            "0": 1,
+            "1": 1
+          },
+          "intervention_right_hops": {
+            "0": 1,
+            "1": 1
+          },
+          "min_cost": 1,
+          "min_hops": 1,
+          "target": 2,
+          "witness_cost": [
+            "merge"
+          ],
+          "witness_hops": [
+            "merge"
+          ]
+        }
+      ],
+      "W3_pairwise_effective_links": [],
+      "W4_direct_eff_hops_0_2": 1,
+      "W4_relay_eff_hops_0_2": 2,
+      "W4_signal_equivalence_relation_size": 4,
+      "W5_full_observer_equivalence": true
+    },
+    "num_state_layer_reports": 13,
+    "num_worlds": 7
+  },
+  "worlds": {
+    "W1_register_shortcut": {
+      "description": "supplied 3-link register network with costly direct shortcut",
+      "event_costs": {
+        "clear0": 1,
+        "clear1": 1,
+        "clear2": 1,
+        "link01_off": 1,
+        "link01_on": 1,
+        "link02_off": 1,
+        "link02_on": 1,
+        "link12_off": 1,
+        "link12_on": 1,
+        "prop01": 1,
+        "prop02": 3,
+        "prop12": 1,
+        "pulse0": 1
+      },
+      "frozen_actions": [
+        "clear0",
+        "clear1",
+        "clear2",
+        "prop01",
+        "prop02",
+        "prop12",
+        "pulse0"
+      ],
+      "n": 6,
+      "signal_sites": [
+        0,
+        1,
+        2
+      ],
+      "states": {
+        "s_asym": {
+          "active_distance_hops": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              null,
+              0,
+              null
+            ],
+            [
+              null,
+              null,
+              0
+            ]
+          ],
+          "active_links": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "active_reachable_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "effective_frozen": {
+            "actions": [
+              "clear0",
+              "clear1",
+              "clear2",
+              "prop01",
+              "prop02",
+              "prop12",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": 1,
+                "2": 3
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": null
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": 1,
+                "2": 1
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": null
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 1,
+                  "witness_cost": [
+                    "prop01"
+                  ],
+                  "witness_hops": [
+                    "prop01"
+                  ]
+                }
+              ],
+              "2": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 3,
+                  "min_hops": 1,
+                  "target": 2,
+                  "witness_cost": [
+                    "prop02"
+                  ],
+                  "witness_hops": [
+                    "prop02"
+                  ]
+                }
+              ]
+            },
+            "pairwise_links": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "signal_sites": [
+              0,
+              1,
+              2
+            ],
+            "witness_cost": {
+              "0->1": [
+                "prop01"
+              ],
+              "0->2": [
+                "prop02"
+              ]
+            },
+            "witness_hops": {
+              "0->1": [
+                "prop01"
+              ],
+              "0->2": [
+                "prop02"
+              ]
+            }
+          },
+          "effective_unrestricted": {
+            "actions": [
+              "clear0",
+              "clear1",
+              "clear2",
+              "link01_off",
+              "link01_on",
+              "link02_off",
+              "link02_on",
+              "link12_off",
+              "link12_on",
+              "prop01",
+              "prop02",
+              "prop12",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": 1,
+                "2": 3
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": 2
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": 1,
+                "2": 1
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": 2
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 1,
+                  "witness_cost": [
+                    "prop01"
+                  ],
+                  "witness_hops": [
+                    "prop01"
+                  ]
+                }
+              ],
+              "2": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 3,
+                  "min_hops": 1,
+                  "target": 2,
+                  "witness_cost": [
+                    "prop02"
+                  ],
+                  "witness_hops": [
+                    "prop02"
+                  ]
+                },
+                {
+                  "J": [
+                    1
+                  ],
+                  "intervention_left_cost": {
+                    "1": 0
+                  },
+                  "intervention_left_hops": {
+                    "1": 0
+                  },
+                  "intervention_right_cost": {
+                    "1": 1
+                  },
+                  "intervention_right_hops": {
+                    "1": 1
+                  },
+                  "min_cost": 2,
+                  "min_hops": 2,
+                  "target": 2,
+                  "witness_cost": [
+                    "link12_on",
+                    "prop12"
+                  ],
+                  "witness_hops": [
+                    "link12_on",
+                    "prop12"
+                  ]
+                }
+              ]
+            },
+            "pairwise_links": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "signal_sites": [
+              0,
+              1,
+              2
+            ],
+            "witness_cost": {
+              "0->1": [
+                "prop01"
+              ],
+              "0->2": [
+                "prop02"
+              ],
+              "1->2": [
+                "link12_on",
+                "prop12"
+              ]
+            },
+            "witness_hops": {
+              "0->1": [
+                "prop01"
+              ],
+              "0->2": [
+                "prop02"
+              ],
+              "1->2": [
+                "link12_on",
+                "prop12"
+              ]
+            }
+          },
+          "state": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "supplied_distance_hops": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              null,
+              0,
+              1
+            ],
+            [
+              null,
+              null,
+              0
+            ]
+          ],
+          "supplied_links": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "supplied_reachable_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "s_chain": {
+          "active_distance_hops": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              null,
+              0,
+              1
+            ],
+            [
+              null,
+              null,
+              0
+            ]
+          ],
+          "active_links": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "active_reachable_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "effective_frozen": {
+            "actions": [
+              "clear0",
+              "clear1",
+              "clear2",
+              "prop01",
+              "prop02",
+              "prop12",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": 1,
+                "2": 2
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": 1
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": 1,
+                "2": 2
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": 1
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 1,
+                  "witness_cost": [
+                    "prop01"
+                  ],
+                  "witness_hops": [
+                    "prop01"
+                  ]
+                }
+              ],
+              "2": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 2,
+                  "min_hops": 2,
+                  "target": 2,
+                  "witness_cost": [
+                    "prop01",
+                    "prop12"
+                  ],
+                  "witness_hops": [
+                    "prop01",
+                    "prop12"
+                  ]
+                },
+                {
+                  "J": [
+                    1
+                  ],
+                  "intervention_left_cost": {
+                    "1": 0
+                  },
+                  "intervention_left_hops": {
+                    "1": 0
+                  },
+                  "intervention_right_cost": {
+                    "1": 1
+                  },
+                  "intervention_right_hops": {
+                    "1": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 2,
+                  "witness_cost": [
+                    "prop12"
+                  ],
+                  "witness_hops": [
+                    "prop12"
+                  ]
+                }
+              ]
+            },
+            "pairwise_links": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "signal_sites": [
+              0,
+              1,
+              2
+            ],
+            "witness_cost": {
+              "0->1": [
+                "prop01"
+              ],
+              "0->2": [
+                "prop01",
+                "prop12"
+              ],
+              "1->2": [
+                "prop12"
+              ]
+            },
+            "witness_hops": {
+              "0->1": [
+                "prop01"
+              ],
+              "0->2": [
+                "prop01",
+                "prop12"
+              ],
+              "1->2": [
+                "prop12"
+              ]
+            }
+          },
+          "effective_unrestricted": {
+            "actions": [
+              "clear0",
+              "clear1",
+              "clear2",
+              "link01_off",
+              "link01_on",
+              "link02_off",
+              "link02_on",
+              "link12_off",
+              "link12_on",
+              "prop01",
+              "prop02",
+              "prop12",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": 1,
+                "2": 2
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": 1
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": 1,
+                "2": 2
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": 1
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 1,
+                  "witness_cost": [
+                    "prop01"
+                  ],
+                  "witness_hops": [
+                    "prop01"
+                  ]
+                }
+              ],
+              "2": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 2,
+                  "min_hops": 2,
+                  "target": 2,
+                  "witness_cost": [
+                    "prop01",
+                    "prop12"
+                  ],
+                  "witness_hops": [
+                    "link02_on",
+                    "prop02"
+                  ]
+                },
+                {
+                  "J": [
+                    1
+                  ],
+                  "intervention_left_cost": {
+                    "1": 0
+                  },
+                  "intervention_left_hops": {
+                    "1": 0
+                  },
+                  "intervention_right_cost": {
+                    "1": 1
+                  },
+                  "intervention_right_hops": {
+                    "1": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 2,
+                  "witness_cost": [
+                    "prop12"
+                  ],
+                  "witness_hops": [
+                    "prop12"
+                  ]
+                }
+              ]
+            },
+            "pairwise_links": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "signal_sites": [
+              0,
+              1,
+              2
+            ],
+            "witness_cost": {
+              "0->1": [
+                "prop01"
+              ],
+              "0->2": [
+                "prop01",
+                "prop12"
+              ],
+              "1->2": [
+                "prop12"
+              ]
+            },
+            "witness_hops": {
+              "0->1": [
+                "prop01"
+              ],
+              "0->2": [
+                "link02_on",
+                "prop02"
+              ],
+              "1->2": [
+                "prop12"
+              ]
+            }
+          },
+          "state": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "supplied_distance_hops": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              null,
+              0,
+              1
+            ],
+            [
+              null,
+              null,
+              0
+            ]
+          ],
+          "supplied_links": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "supplied_reachable_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "s_empty": {
+          "active_distance_hops": [
+            [
+              0,
+              null,
+              null
+            ],
+            [
+              null,
+              0,
+              null
+            ],
+            [
+              null,
+              null,
+              0
+            ]
+          ],
+          "active_links": [],
+          "active_reachable_pairs": [],
+          "effective_frozen": {
+            "actions": [
+              "clear0",
+              "clear1",
+              "clear2",
+              "prop01",
+              "prop02",
+              "prop12",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": null,
+                "2": null
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": null
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": null,
+                "2": null
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": null
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": [],
+              "2": []
+            },
+            "pairwise_links": [],
+            "signal_sites": [
+              0,
+              1,
+              2
+            ],
+            "witness_cost": {},
+            "witness_hops": {}
+          },
+          "effective_unrestricted": {
+            "actions": [
+              "clear0",
+              "clear1",
+              "clear2",
+              "link01_off",
+              "link01_on",
+              "link02_off",
+              "link02_on",
+              "link12_off",
+              "link12_on",
+              "prop01",
+              "prop02",
+              "prop12",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": 2,
+                "2": 4
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": 2
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": 2,
+                "2": 2
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": 2
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 2,
+                  "min_hops": 2,
+                  "target": 1,
+                  "witness_cost": [
+                    "link01_on",
+                    "prop01"
+                  ],
+                  "witness_hops": [
+                    "link01_on",
+                    "prop01"
+                  ]
+                }
+              ],
+              "2": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 4,
+                  "min_hops": 2,
+                  "target": 2,
+                  "witness_cost": [
+                    "link02_on",
+                    "prop02"
+                  ],
+                  "witness_hops": [
+                    "link02_on",
+                    "prop02"
+                  ]
+                },
+                {
+                  "J": [
+                    1
+                  ],
+                  "intervention_left_cost": {
+                    "1": 0
+                  },
+                  "intervention_left_hops": {
+                    "1": 0
+                  },
+                  "intervention_right_cost": {
+                    "1": 1
+                  },
+                  "intervention_right_hops": {
+                    "1": 1
+                  },
+                  "min_cost": 2,
+                  "min_hops": 2,
+                  "target": 2,
+                  "witness_cost": [
+                    "link12_on",
+                    "prop12"
+                  ],
+                  "witness_hops": [
+                    "link12_on",
+                    "prop12"
+                  ]
+                }
+              ]
+            },
+            "pairwise_links": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "signal_sites": [
+              0,
+              1,
+              2
+            ],
+            "witness_cost": {
+              "0->1": [
+                "link01_on",
+                "prop01"
+              ],
+              "0->2": [
+                "link02_on",
+                "prop02"
+              ],
+              "1->2": [
+                "link12_on",
+                "prop12"
+              ]
+            },
+            "witness_hops": {
+              "0->1": [
+                "link01_on",
+                "prop01"
+              ],
+              "0->2": [
+                "link02_on",
+                "prop02"
+              ],
+              "1->2": [
+                "link12_on",
+                "prop12"
+              ]
+            }
+          },
+          "state": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "supplied_distance_hops": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              null,
+              0,
+              1
+            ],
+            [
+              null,
+              null,
+              0
+            ]
+          ],
+          "supplied_links": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "supplied_reachable_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "s_shortcut": {
+          "active_distance_hops": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              null,
+              0,
+              1
+            ],
+            [
+              null,
+              null,
+              0
+            ]
+          ],
+          "active_links": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "active_reachable_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "effective_frozen": {
+            "actions": [
+              "clear0",
+              "clear1",
+              "clear2",
+              "prop01",
+              "prop02",
+              "prop12",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": 1,
+                "2": 2
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": 1
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": 1,
+                "2": 1
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": 1
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 1,
+                  "witness_cost": [
+                    "prop01"
+                  ],
+                  "witness_hops": [
+                    "prop01"
+                  ]
+                }
+              ],
+              "2": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 2,
+                  "min_hops": 1,
+                  "target": 2,
+                  "witness_cost": [
+                    "prop01",
+                    "prop12"
+                  ],
+                  "witness_hops": [
+                    "prop02"
+                  ]
+                },
+                {
+                  "J": [
+                    1
+                  ],
+                  "intervention_left_cost": {
+                    "1": 0
+                  },
+                  "intervention_left_hops": {
+                    "1": 0
+                  },
+                  "intervention_right_cost": {
+                    "1": 1
+                  },
+                  "intervention_right_hops": {
+                    "1": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 2,
+                  "witness_cost": [
+                    "prop12"
+                  ],
+                  "witness_hops": [
+                    "prop12"
+                  ]
+                }
+              ]
+            },
+            "pairwise_links": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "signal_sites": [
+              0,
+              1,
+              2
+            ],
+            "witness_cost": {
+              "0->1": [
+                "prop01"
+              ],
+              "0->2": [
+                "prop01",
+                "prop12"
+              ],
+              "1->2": [
+                "prop12"
+              ]
+            },
+            "witness_hops": {
+              "0->1": [
+                "prop01"
+              ],
+              "0->2": [
+                "prop02"
+              ],
+              "1->2": [
+                "prop12"
+              ]
+            }
+          },
+          "effective_unrestricted": {
+            "actions": [
+              "clear0",
+              "clear1",
+              "clear2",
+              "link01_off",
+              "link01_on",
+              "link02_off",
+              "link02_on",
+              "link12_off",
+              "link12_on",
+              "prop01",
+              "prop02",
+              "prop12",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": 1,
+                "2": 2
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": 1
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": 1,
+                "2": 1
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": 1
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 1,
+                  "witness_cost": [
+                    "prop01"
+                  ],
+                  "witness_hops": [
+                    "prop01"
+                  ]
+                }
+              ],
+              "2": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 2,
+                  "min_hops": 1,
+                  "target": 2,
+                  "witness_cost": [
+                    "prop01",
+                    "prop12"
+                  ],
+                  "witness_hops": [
+                    "prop02"
+                  ]
+                },
+                {
+                  "J": [
+                    1
+                  ],
+                  "intervention_left_cost": {
+                    "1": 0
+                  },
+                  "intervention_left_hops": {
+                    "1": 0
+                  },
+                  "intervention_right_cost": {
+                    "1": 1
+                  },
+                  "intervention_right_hops": {
+                    "1": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 2,
+                  "witness_cost": [
+                    "prop12"
+                  ],
+                  "witness_hops": [
+                    "prop12"
+                  ]
+                }
+              ]
+            },
+            "pairwise_links": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "signal_sites": [
+              0,
+              1,
+              2
+            ],
+            "witness_cost": {
+              "0->1": [
+                "prop01"
+              ],
+              "0->2": [
+                "prop01",
+                "prop12"
+              ],
+              "1->2": [
+                "prop12"
+              ]
+            },
+            "witness_hops": {
+              "0->1": [
+                "prop01"
+              ],
+              "0->2": [
+                "prop02"
+              ],
+              "1->2": [
+                "prop12"
+              ]
+            }
+          },
+          "state": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "supplied_distance_hops": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              null,
+              0,
+              1
+            ],
+            [
+              null,
+              null,
+              0
+            ]
+          ],
+          "supplied_links": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "supplied_reachable_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "W2_gated_link": {
+      "description": "supplied link whose propagation also needs a consumable gate",
+      "event_costs": {
+        "clear0": 1,
+        "clear1": 1,
+        "consume": 1,
+        "link_off": 1,
+        "link_on": 1,
+        "prop": 1,
+        "pulse0": 1
+      },
+      "frozen_actions": [
+        "clear0",
+        "clear1",
+        "consume",
+        "prop",
+        "pulse0"
+      ],
+      "n": 4,
+      "signal_sites": [
+        0,
+        1
+      ],
+      "states": {
+        "s_blocked": {
+          "active_distance_hops": [
+            [
+              0,
+              1
+            ],
+            [
+              null,
+              0
+            ]
+          ],
+          "active_links": [
+            [
+              0,
+              1
+            ]
+          ],
+          "active_reachable_pairs": [
+            [
+              0,
+              1
+            ]
+          ],
+          "effective_frozen": {
+            "actions": [
+              "clear0",
+              "clear1",
+              "consume",
+              "prop",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": null
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": null
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": []
+            },
+            "pairwise_links": [],
+            "signal_sites": [
+              0,
+              1
+            ],
+            "witness_cost": {},
+            "witness_hops": {}
+          },
+          "effective_unrestricted": {
+            "actions": [
+              "clear0",
+              "clear1",
+              "consume",
+              "link_off",
+              "link_on",
+              "prop",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": null
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": null
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": []
+            },
+            "pairwise_links": [],
+            "signal_sites": [
+              0,
+              1
+            ],
+            "witness_cost": {},
+            "witness_hops": {}
+          },
+          "state": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "supplied_distance_hops": [
+            [
+              0,
+              1
+            ],
+            [
+              null,
+              0
+            ]
+          ],
+          "supplied_links": [
+            [
+              0,
+              1
+            ]
+          ],
+          "supplied_reachable_pairs": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "s_dead": {
+          "active_distance_hops": [
+            [
+              0,
+              null
+            ],
+            [
+              null,
+              0
+            ]
+          ],
+          "active_links": [],
+          "active_reachable_pairs": [],
+          "effective_frozen": {
+            "actions": [
+              "clear0",
+              "clear1",
+              "consume",
+              "prop",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": null
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": null
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": []
+            },
+            "pairwise_links": [],
+            "signal_sites": [
+              0,
+              1
+            ],
+            "witness_cost": {},
+            "witness_hops": {}
+          },
+          "effective_unrestricted": {
+            "actions": [
+              "clear0",
+              "clear1",
+              "consume",
+              "link_off",
+              "link_on",
+              "prop",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": null
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": null
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": []
+            },
+            "pairwise_links": [],
+            "signal_sites": [
+              0,
+              1
+            ],
+            "witness_cost": {},
+            "witness_hops": {}
+          },
+          "state": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "supplied_distance_hops": [
+            [
+              0,
+              1
+            ],
+            [
+              null,
+              0
+            ]
+          ],
+          "supplied_links": [
+            [
+              0,
+              1
+            ]
+          ],
+          "supplied_reachable_pairs": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "s_inactive": {
+          "active_distance_hops": [
+            [
+              0,
+              null
+            ],
+            [
+              null,
+              0
+            ]
+          ],
+          "active_links": [],
+          "active_reachable_pairs": [],
+          "effective_frozen": {
+            "actions": [
+              "clear0",
+              "clear1",
+              "consume",
+              "prop",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": null
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": null
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": []
+            },
+            "pairwise_links": [],
+            "signal_sites": [
+              0,
+              1
+            ],
+            "witness_cost": {},
+            "witness_hops": {}
+          },
+          "effective_unrestricted": {
+            "actions": [
+              "clear0",
+              "clear1",
+              "consume",
+              "link_off",
+              "link_on",
+              "prop",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": 2
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": 2
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 2,
+                  "min_hops": 2,
+                  "target": 1,
+                  "witness_cost": [
+                    "link_on",
+                    "prop"
+                  ],
+                  "witness_hops": [
+                    "link_on",
+                    "prop"
+                  ]
+                }
+              ]
+            },
+            "pairwise_links": [
+              [
+                0,
+                1
+              ]
+            ],
+            "signal_sites": [
+              0,
+              1
+            ],
+            "witness_cost": {
+              "0->1": [
+                "link_on",
+                "prop"
+              ]
+            },
+            "witness_hops": {
+              "0->1": [
+                "link_on",
+                "prop"
+              ]
+            }
+          },
+          "state": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "supplied_distance_hops": [
+            [
+              0,
+              1
+            ],
+            [
+              null,
+              0
+            ]
+          ],
+          "supplied_links": [
+            [
+              0,
+              1
+            ]
+          ],
+          "supplied_reachable_pairs": [
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "s_open": {
+          "active_distance_hops": [
+            [
+              0,
+              1
+            ],
+            [
+              null,
+              0
+            ]
+          ],
+          "active_links": [
+            [
+              0,
+              1
+            ]
+          ],
+          "active_reachable_pairs": [
+            [
+              0,
+              1
+            ]
+          ],
+          "effective_frozen": {
+            "actions": [
+              "clear0",
+              "clear1",
+              "consume",
+              "prop",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": 1
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": 1
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 1,
+                  "witness_cost": [
+                    "prop"
+                  ],
+                  "witness_hops": [
+                    "prop"
+                  ]
+                }
+              ]
+            },
+            "pairwise_links": [
+              [
+                0,
+                1
+              ]
+            ],
+            "signal_sites": [
+              0,
+              1
+            ],
+            "witness_cost": {
+              "0->1": [
+                "prop"
+              ]
+            },
+            "witness_hops": {
+              "0->1": [
+                "prop"
+              ]
+            }
+          },
+          "effective_unrestricted": {
+            "actions": [
+              "clear0",
+              "clear1",
+              "consume",
+              "link_off",
+              "link_on",
+              "prop",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": 1
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": 1
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 1,
+                  "witness_cost": [
+                    "prop"
+                  ],
+                  "witness_hops": [
+                    "prop"
+                  ]
+                }
+              ]
+            },
+            "pairwise_links": [
+              [
+                0,
+                1
+              ]
+            ],
+            "signal_sites": [
+              0,
+              1
+            ],
+            "witness_cost": {
+              "0->1": [
+                "prop"
+              ]
+            },
+            "witness_hops": {
+              "0->1": [
+                "prop"
+              ]
+            }
+          },
+          "state": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "supplied_distance_hops": [
+            [
+              0,
+              1
+            ],
+            [
+              null,
+              0
+            ]
+          ],
+          "supplied_links": [
+            [
+              0,
+              1
+            ]
+          ],
+          "supplied_reachable_pairs": [
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "W3_joint_mechanism": {
+      "description": "joint AND hyperedge; pairwise influence is empty",
+      "event_costs": {
+        "merge": 1
+      },
+      "frozen_actions": [
+        "merge"
+      ],
+      "n": 5,
+      "signal_sites": [
+        0,
+        1,
+        2
+      ],
+      "states": {
+        "s_and": {
+          "active_distance_hops": [
+            [
+              0,
+              null,
+              1
+            ],
+            [
+              null,
+              0,
+              1
+            ],
+            [
+              null,
+              null,
+              0
+            ]
+          ],
+          "active_links": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "active_reachable_pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "effective_frozen": {
+            "actions": [
+              "merge"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": null,
+                "2": null
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": null
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": null,
+                "2": null
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": null
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "joint_only_targets": [
+              2
+            ],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": [],
+              "2": [
+                {
+                  "J": [
+                    0,
+                    1
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0,
+                    "1": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0,
+                    "1": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1,
+                    "1": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1,
+                    "1": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 2,
+                  "witness_cost": [
+                    "merge"
+                  ],
+                  "witness_hops": [
+                    "merge"
+                  ]
+                }
+              ]
+            },
+            "pairwise_links": [],
+            "signal_sites": [
+              0,
+              1,
+              2
+            ],
+            "witness_cost": {},
+            "witness_hops": {}
+          },
+          "effective_unrestricted": {
+            "actions": [
+              "merge"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": null,
+                "2": null
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": null
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": null,
+                "2": null
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": null
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "joint_only_targets": [
+              2
+            ],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": [],
+              "2": [
+                {
+                  "J": [
+                    0,
+                    1
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0,
+                    "1": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0,
+                    "1": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1,
+                    "1": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1,
+                    "1": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 2,
+                  "witness_cost": [
+                    "merge"
+                  ],
+                  "witness_hops": [
+                    "merge"
+                  ]
+                }
+              ]
+            },
+            "pairwise_links": [],
+            "signal_sites": [
+              0,
+              1,
+              2
+            ],
+            "witness_cost": {},
+            "witness_hops": {}
+          },
+          "state": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "supplied_distance_hops": [
+            [
+              0,
+              null,
+              1
+            ],
+            [
+              null,
+              0,
+              1
+            ],
+            [
+              null,
+              null,
+              0
+            ]
+          ],
+          "supplied_links": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "supplied_reachable_pairs": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "W4_direct": {
+      "description": "direct 1-event propagation realization",
+      "event_costs": {
+        "d_clear0": 1,
+        "d_prop": 1,
+        "d_reset": 1,
+        "d_set0": 1,
+        "d_toggle": 1
+      },
+      "n": 3,
+      "protocols": {
+        "pulse": [
+          "d_set0",
+          "d_prop"
+        ],
+        "reset1": [
+          "d_clear0",
+          "d_reset"
+        ],
+        "toggle": [
+          "d_toggle"
+        ]
+      },
+      "signal_sites": [
+        0,
+        1,
+        2
+      ],
+      "states": {
+        "initial": {
+          "active_distance_hops": [
+            [
+              0,
+              null,
+              1
+            ],
+            [
+              null,
+              0,
+              null
+            ],
+            [
+              null,
+              null,
+              0
+            ]
+          ],
+          "active_links": [
+            [
+              0,
+              2
+            ]
+          ],
+          "active_reachable_pairs": [
+            [
+              0,
+              2
+            ]
+          ],
+          "effective_frozen": null,
+          "effective_unrestricted": {
+            "actions": [
+              "d_clear0",
+              "d_prop",
+              "d_reset",
+              "d_set0",
+              "d_toggle"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": null,
+                "2": 1
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": null
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": null,
+                "2": 1
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": null
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": [],
+              "2": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 2,
+                  "witness_cost": [
+                    "d_prop"
+                  ],
+                  "witness_hops": [
+                    "d_prop"
+                  ]
+                }
+              ]
+            },
+            "pairwise_links": [
+              [
+                0,
+                2
+              ]
+            ],
+            "signal_sites": [
+              0,
+              1,
+              2
+            ],
+            "witness_cost": {
+              "0->2": [
+                "d_prop"
+              ]
+            },
+            "witness_hops": {
+              "0->2": [
+                "d_prop"
+              ]
+            }
+          },
+          "state": [
+            0,
+            0,
+            0
+          ],
+          "supplied_distance_hops": [
+            [
+              0,
+              null,
+              1
+            ],
+            [
+              null,
+              0,
+              null
+            ],
+            [
+              null,
+              null,
+              0
+            ]
+          ],
+          "supplied_links": [
+            [
+              0,
+              2
+            ]
+          ],
+          "supplied_reachable_pairs": [
+            [
+              0,
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "W4_relay": {
+      "description": "2-step hidden-buffer relay realization",
+      "event_costs": {
+        "r_clear0": 1,
+        "r_copy01": 1,
+        "r_copy12": 1,
+        "r_reset": 1,
+        "r_set0": 1,
+        "r_toggle": 1
+      },
+      "n": 3,
+      "protocols": {
+        "pulse": [
+          "r_set0",
+          "r_copy01",
+          "r_copy12"
+        ],
+        "reset1": [
+          "r_clear0",
+          "r_copy01",
+          "r_copy12"
+        ],
+        "toggle": [
+          "r_toggle"
+        ]
+      },
+      "signal_sites": [
+        0,
+        1,
+        2
+      ],
+      "states": {
+        "initial": {
+          "active_distance_hops": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              null,
+              0,
+              1
+            ],
+            [
+              null,
+              null,
+              0
+            ]
+          ],
+          "active_links": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "active_reachable_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "effective_frozen": null,
+          "effective_unrestricted": {
+            "actions": [
+              "r_clear0",
+              "r_copy01",
+              "r_copy12",
+              "r_reset",
+              "r_set0",
+              "r_toggle"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": 1,
+                "2": 2
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": 1
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": 1,
+                "2": 2
+              },
+              "1": {
+                "0": null,
+                "1": 0,
+                "2": 1
+              },
+              "2": {
+                "0": null,
+                "1": null,
+                "2": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 1,
+                  "witness_cost": [
+                    "r_copy01"
+                  ],
+                  "witness_hops": [
+                    "r_copy01"
+                  ]
+                }
+              ],
+              "2": [
+                {
+                  "J": [
+                    0
+                  ],
+                  "intervention_left_cost": {
+                    "0": 0
+                  },
+                  "intervention_left_hops": {
+                    "0": 0
+                  },
+                  "intervention_right_cost": {
+                    "0": 1
+                  },
+                  "intervention_right_hops": {
+                    "0": 1
+                  },
+                  "min_cost": 2,
+                  "min_hops": 2,
+                  "target": 2,
+                  "witness_cost": [
+                    "r_copy01",
+                    "r_copy12"
+                  ],
+                  "witness_hops": [
+                    "r_copy01",
+                    "r_copy12"
+                  ]
+                },
+                {
+                  "J": [
+                    1
+                  ],
+                  "intervention_left_cost": {
+                    "1": 0
+                  },
+                  "intervention_left_hops": {
+                    "1": 0
+                  },
+                  "intervention_right_cost": {
+                    "1": 1
+                  },
+                  "intervention_right_hops": {
+                    "1": 1
+                  },
+                  "min_cost": 1,
+                  "min_hops": 1,
+                  "target": 2,
+                  "witness_cost": [
+                    "r_copy12"
+                  ],
+                  "witness_hops": [
+                    "r_copy12"
+                  ]
+                }
+              ]
+            },
+            "pairwise_links": [
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                2
+              ]
+            ],
+            "signal_sites": [
+              0,
+              1,
+              2
+            ],
+            "witness_cost": {
+              "0->1": [
+                "r_copy01"
+              ],
+              "0->2": [
+                "r_copy01",
+                "r_copy12"
+              ],
+              "1->2": [
+                "r_copy12"
+              ]
+            },
+            "witness_hops": {
+              "0->1": [
+                "r_copy01"
+              ],
+              "0->2": [
+                "r_copy01",
+                "r_copy12"
+              ],
+              "1->2": [
+                "r_copy12"
+              ]
+            }
+          },
+          "state": [
+            0,
+            0,
+            0
+          ],
+          "supplied_distance_hops": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              null,
+              0,
+              1
+            ],
+            [
+              null,
+              null,
+              0
+            ]
+          ],
+          "supplied_links": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "supplied_reachable_pairs": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      }
+    },
+    "W5_dead_link": {
+      "description": "potential link declared but gate permanently 0",
+      "event_costs": {
+        "activate_link": 1,
+        "clear0": 1,
+        "prop_dead": 1,
+        "pulse0": 1
+      },
+      "frozen_actions": [
+        "clear0",
+        "prop_dead",
+        "pulse0"
+      ],
+      "n": 4,
+      "signal_sites": [
+        0,
+        1
+      ],
+      "states": {
+        "initial": {
+          "active_distance_hops": [
+            [
+              0,
+              null
+            ],
+            [
+              null,
+              0
+            ]
+          ],
+          "active_links": [],
+          "active_reachable_pairs": [],
+          "effective_frozen": {
+            "actions": [
+              "clear0",
+              "prop_dead",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": null
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": null
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": []
+            },
+            "pairwise_links": [],
+            "signal_sites": [
+              0,
+              1
+            ],
+            "witness_cost": {},
+            "witness_hops": {}
+          },
+          "effective_unrestricted": {
+            "actions": [
+              "activate_link",
+              "clear0",
+              "prop_dead",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": null
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": null
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": []
+            },
+            "pairwise_links": [],
+            "signal_sites": [
+              0,
+              1
+            ],
+            "witness_cost": {},
+            "witness_hops": {}
+          },
+          "state": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "supplied_distance_hops": [
+            [
+              0,
+              1
+            ],
+            [
+              null,
+              0
+            ]
+          ],
+          "supplied_links": [
+            [
+              0,
+              1
+            ]
+          ],
+          "supplied_reachable_pairs": [
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "W5_no_link": {
+      "description": "no potential link, same sites/initial/visible actions",
+      "event_costs": {
+        "clear0": 1,
+        "pulse0": 1
+      },
+      "n": 4,
+      "signal_sites": [
+        0,
+        1
+      ],
+      "states": {
+        "initial": {
+          "active_distance_hops": [
+            [
+              0,
+              null
+            ],
+            [
+              null,
+              0
+            ]
+          ],
+          "active_links": [],
+          "active_reachable_pairs": [],
+          "effective_frozen": null,
+          "effective_unrestricted": {
+            "actions": [
+              "clear0",
+              "pulse0"
+            ],
+            "distance_cost": {
+              "0": {
+                "0": 0,
+                "1": null
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "distance_hops": {
+              "0": {
+                "0": 0,
+                "1": null
+              },
+              "1": {
+                "0": null,
+                "1": 0
+              }
+            },
+            "joint_only_targets": [],
+            "minimal_influence_sets": {
+              "0": [],
+              "1": []
+            },
+            "pairwise_links": [],
+            "signal_sites": [
+              0,
+              1
+            ],
+            "witness_cost": {},
+            "witness_hops": {}
+          },
+          "state": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "supplied_distance_hops": [
+            [
+              0,
+              null
+            ],
+            [
+              null,
+              0
+            ]
+          ],
+          "supplied_links": [],
+          "supplied_reachable_pairs": []
+        }
+      }
+    }
+  }
+}

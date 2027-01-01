@@ -7,9 +7,22 @@ import f6_core as core
 def test_finite_two_state_positive_recurrent_but_extinct():
     d = core.finite_two_state_chain(Fraction(1, 3))
     assert d["recurrent"] and d["positive_recurrent"] and d["finite_recurrence"]
-    assert d["stationary_pi1"] == "1/4"
+    assert d["ct_stationary_pi1"] == "1/4"
     assert d["p_survive_forever_from1"] == "0"
     assert d["mean_first_hit0_from1"] == "1"
+    # Jump chain alternates; return in exactly 2 events regardless of eps.
+    assert d["jump_chain_stationary_pi0"] == "1/2"
+    assert d["jump_chain_stationary_pi1"] == "1/2"
+    assert d["jump_chain_mean_return_to0_events"] == "2"
+    assert d["jump_chain_mean_return_to1_events"] == "2"
+    # Holding-time mean return is 1/(pi_i * q_i), equal for both states.
+    assert d["ct_mean_return_time_to0"] == "4"
+    assert d["ct_mean_return_time_to1"] == "4"
+    d2 = core.finite_two_state_chain(Fraction(1, 2))
+    assert d2["jump_chain_mean_return_to0_events"] == "2"
+    assert d2["jump_chain_mean_return_to1_events"] == "2"
+    assert d2["ct_mean_return_time_to0"] == "3"
+    assert d2["ct_mean_return_time_to1"] == "3"
 
 
 def test_reflecting_cap_stationary_and_return_time():
@@ -67,20 +80,36 @@ def test_interval_infinite_survival_threshold_and_harmonic():
     assert core.interval_expected_time_infinite(Fraction(1)) is None
 
 
-def test_interval_hitting_and_range_exact():
-    # hitting probabilities solve harmonic equation
+def test_max_occupancy_hitting_exact_distinct_from_ever_active_range():
+    # hitting probabilities of max occupancy K solve harmonic equation
     for lam in [Fraction(1, 2), Fraction(1), Fraction(2)]:
         for m in [1, 2, 5, 10]:
             assert core.interval_hitting_equation_residual(lam, m) == 0
-    assert core.interval_hitting_prob(Fraction(1), 10) == Fraction(2, 11)
-    assert core.interval_hitting_prob(Fraction(1, 2), 1) == 1
-    assert core.interval_hitting_prob(Fraction(1, 2), 2) == Fraction(1, 2)
-    assert core.interval_hitting_prob(Fraction(1, 2), 3) == Fraction(1, 4)
-    assert core.interval_expected_range_exact_special(Fraction(1, 2)) == 2
-    # tail-bound sandwich contains 2 for lam=1/2 at truncation M=10
-    part = core.interval_expected_range_truncated(Fraction(1, 2), 10)
-    tail = core.interval_range_tail_bound(Fraction(1, 2), 10)
+    assert core.interval_max_occupancy_tail(Fraction(1), 10) == Fraction(2, 11)
+    assert core.interval_max_occupancy_tail(Fraction(1, 2), 1) == 1
+    assert core.interval_max_occupancy_tail(Fraction(1, 2), 2) == Fraction(1, 2)
+    assert core.interval_max_occupancy_tail(Fraction(1, 2), 3) == Fraction(1, 4)
+    assert core.interval_expected_max_occupancy_exact_special(Fraction(1, 2)) == 2
+    # tail-bound sandwich contains 2 for E[K] at lam=1/2
+    part = core.interval_expected_max_occupancy_truncated(Fraction(1, 2), 10)
+    tail = core.interval_max_occupancy_tail_bound(Fraction(1, 2), 10)
     assert part <= 2 <= part + tail
+    # Ever-active range L is NOT max occupancy: moving interval
+    # {0}->{0,1}->{1}->{1,2} has L=3>K=2; exact enumeration at lam=1/2.
+    tails = core.interval_ever_active_tails(Fraction(1, 2), 5)
+    assert tails == [Fraction(1), Fraction(1, 2), Fraction(3, 10),
+                     Fraction(41, 230), Fraction(697, 6670)]
+    assert sum(tails, Fraction(0)) == Fraction(302, 145) > 2
+    assert core.interval_ever_active_tail(Fraction(1, 2), 3) == Fraction(3, 10)
+    assert core.interval_ever_active_tail(Fraction(1, 2), 3) != core.interval_max_occupancy_tail(Fraction(1, 2), 3)
+    bounds = core.interval_ever_active_expected_bounds(Fraction(1, 2), 8)
+    lo = Fraction(bounds["certified_lower_bound"])
+    hi = Fraction(bounds["certified_upper_bound"])
+    assert lo <= hi
+    assert lo > 2
+    # supermartingale certificate value and tail bound positive
+    assert bounds["supermartingale_base"] == "2"
+    assert Fraction(bounds["supermartingale_tail_bound"]) > 0
 
 
 def test_noncommutation_event_dp():
@@ -96,6 +125,13 @@ def test_noncommutation_event_dp():
         assert all(x == 1 for x in aps)
     # cap-2 survival at horizon 4 differs from infinite
     assert core.event_survival_at_h(lam, 2, 4) != core.event_survival_at_h(lam, None, 4)
+    # single-seed growing-horizon survival does NOT approach 1: at lam=2
+    # first-event death is 1/5 for every capacity N>1 (1 for N=1).
+    assert core.interval_first_event_death_probability(lam, 1) == 1
+    for N in [2, 3, 4]:
+        assert core.interval_first_event_death_probability(lam, N) == Fraction(1, 5)
+    assert core.interval_first_event_death_probability(lam) == Fraction(1, 5)
+    assert inf[1] == Fraction(4, 5)
 
 
 def test_death_only_window_exact():

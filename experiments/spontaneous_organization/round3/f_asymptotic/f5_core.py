@@ -66,6 +66,7 @@ finite-index specialization.
 """
 from __future__ import annotations
 
+import math
 from collections import defaultdict
 from dataclasses import dataclass
 from fractions import Fraction
@@ -260,6 +261,35 @@ def jacobian_at(x: Fraction, z: Fraction, params: BudParams) -> List[List[Fracti
     zp_x = -2 * beta * x - 2 * beta * z + beta - lam * z
     zp_z = -2 * beta * x - dB - gamma - lam * x - 2 * lam * z - omega
     return [[xp_x, xp_z], [zp_x, zp_z]]
+
+
+def empty_state_jacobian(params: BudParams) -> List[List[Fraction]]:
+    """Exact mean-field Jacobian at the empty state (x,z)=(0,0).
+
+    Equal to ``branching_matrix(params)``; exposed separately so the
+    executable Jacobian used for linear-stability claims is explicit.
+    """
+    return jacobian_at(Fraction(0), Fraction(0), params)
+
+
+def exact_2x2_eigenvalues(M: Sequence[Sequence[Fraction]]) -> Tuple[Fraction, Fraction]:
+    """Exact eigenvalues of a 2x2 rational matrix when both are rational.
+
+    Returns ``((tr - root)/2, (tr + root)/2)`` with ``root = sqrt(tr^2-4*det)``.
+    Raises ``ValueError`` if the discriminant is negative or not a rational
+    square.  Used for the exact zero-threshold neutral-boundary witness.
+    """
+    tr = M[0][0] + M[1][1]
+    det = M[0][0] * M[1][1] - M[0][1] * M[1][0]
+    disc = tr * tr - 4 * det
+    if disc < 0:
+        raise ValueError("complex eigenvalues")
+    rn = math.isqrt(disc.numerator)
+    rd = math.isqrt(disc.denominator)
+    if rn * rn != disc.numerator or rd * rd != disc.denominator:
+        raise ValueError("irrational eigenvalues")
+    root = Fraction(rn, rd)
+    return (tr - root) / 2, (tr + root) / 2
 
 
 def stability_signs(x: Fraction, z: Fraction, params: BudParams) -> Tuple[Fraction, Fraction]:

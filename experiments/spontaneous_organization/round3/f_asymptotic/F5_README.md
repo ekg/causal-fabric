@@ -10,16 +10,18 @@ This directory is shared with lanes F6/F7; all F5 artifacts carry the `f5_` /
 
 - `f5_core.py` — linear budding model M_L: exact lumped chain, exact micro
   labelled network and lumpability, exact rational absorption solver (Q),
-  mean-field ODE, Jacobian/stability, invasion-threshold and branching matrix,
-  fixed complete-graph contact-process recurrence.
+  mean-field ODE, Jacobian/stability (including `empty_state_jacobian` and
+  exact 2x2 eigenvalues), invasion-threshold and branching matrix, fixed
+  complete-graph contact-process recurrence.
 - `f5_study.py` — builds `f5_results.json`: symbolic threshold/branching
-  identities, six exact parameter sets, exact finite-N tables N=6..16,
-  neutral/fixed-CP/beta=0/micro/drift/absorption checks, F2 quadratic-pairing
-  recap, counterexamples, literature ledger, diagnostic ODE scan.
+  identities, exact threshold-boundary witness, six exact parameter sets,
+  exact finite-N tables N=6..16, neutral/fixed-CP/beta=0/micro/drift/absorption
+  checks, F2 quadratic-pairing recap, counterexamples, literature ledger,
+  diagnostic ODE scan.
 - `check_f5.py` — independent checker (fresh transition assembly and fresh
   Gaussian elimination, sympy deterministic identities, stored-value checks;
-  56 checks, exits 0 on PASS).
-- `test_f5.py` — pytest unit tests (11 tests).
+  70 checks, exits 0 on PASS).
+- `test_f5.py` — pytest unit tests (13 tests).
 - `f5_results.json` — generated exact/symbolic data.
 - `run_f5_all.py` — runs study, checker and pytest.
 
@@ -27,7 +29,7 @@ This directory is shared with lanes F6/F7; all F5 artifacts carry the `f5_` /
 
 ```bash
 python3 f5_study.py          # writes f5_results.json (~10 s)
-python3 check_f5.py          # 56 checks; exit 0 on PASS
+python3 check_f5.py          # 70 checks; exit 0 on PASS
 python3 -m pytest -q test_f5.py
 python3 run_f5_all.py
 ```
@@ -49,8 +51,21 @@ Mean-field threshold (exact for the ODE / 2-type branching linearization):
 `q = gamma+omega+delta_B`,
 `lambda* = (delta_A*q + beta*(delta_B-gamma))/(beta+q)`.
 `lambda* < delta_A` iff `delta_B < delta_A+gamma`; `lambda*=delta_A` on
-`delta_B=delta_A+gamma`; `lambda* > delta_A` iff `delta_B > delta_A+gamma`,
-and `lambda* <= 0` iff `beta*(gamma-delta_B) >= delta_A*(delta_B+gamma+omega)`.
+`delta_B=delta_A+gamma`; `lambda* > delta_A` iff `delta_B > delta_A+gamma`.
+
+Zero-threshold boundary (at `lam=0`, `trace(M)=-(delta_A+beta+q)<0` and
+`det(M)=(beta+q)*lambda*`):
+
+- `lambda* < 0` iff `beta*(gamma-delta_B) > delta_A*(delta_B+gamma+omega)`:
+  `det(M)<0`, so the empty-state Jacobian has one positive and one negative
+  eigenvalue (linearly unstable at zero baseline infection).
+- `lambda* = 0` iff `beta*(gamma-delta_B) == delta_A*(delta_B+gamma+omega)`:
+  `det(M)=0`, so the eigenvalues are `0` and `trace(M)` (which is negative): a
+  neutral zero eigenvalue, not linear instability; nonlinear/center-manifold analysis is
+  required.  Exact witness `beta=3,gamma=2,omega=0,delta_A=delta_B=1`:
+  Jacobian `[[-4,4],[3,-3]]`, eigenvalues `0,-7` (`f5_results.json`
+  `threshold_boundary_witness`).
+- `lambda* <= 0` iff `beta*(gamma-delta_B) >= delta_A*(delta_B+gamma+omega)`.
 
 ## Scope
 

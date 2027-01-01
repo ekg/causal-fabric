@@ -52,7 +52,7 @@ untouched. Round-2 F2/F3 records are preserved and cited, not modified.
    phase diagram: the order of the feedback term near extinction determines
    whether the invasion threshold moves; quadratic feedback changes
    persistence/metastability only, linear feedback changes invasion itself.
-   Checker counts (56 checks), pytest tests (11) and exact rational tables are
+   Checker counts (70 checks), pytest tests (13) and exact rational tables are
    verification scaffolding, not progress measures. No audit loop was run.
 
 5. **Unresolved and redirection.** Unresolved: rigorous infinite-volume local
@@ -141,9 +141,30 @@ d lambda* / d beta = q*(delta_B - delta_A - gamma) / (beta + q)^2
 - **neutral line** `delta_B = delta_A + gamma`: `lambda* = delta_A` for all
   `beta>0, omega>=0`;
 - raised threshold iff `delta_B > delta_A + gamma` (feedback harms);
-- **zero/negative threshold** iff
-  `beta*(gamma - delta_B) >= delta_A*(delta_B + gamma + omega)`: the empty
-  state is linearly unstable even at `lam=0`.
+- **strictly negative threshold** iff
+  `beta*(gamma - delta_B) > delta_A*(delta_B + gamma + omega)`: at `lam=0`,
+  `det(M) = (beta+q)*lambda* < 0` and `trace(M) = -(delta_A+beta+q) < 0`,
+  so the empty state has one positive and one negative eigenvalue (linearly
+  unstable at zero baseline infection);
+- **zero-threshold boundary** at equality
+  `beta*(gamma - delta_B) = delta_A*(delta_B + gamma + omega)`: `lambda*=0`
+  and at `lam=0` the two eigenvalues are `0` and `trace(M)` (strictly negative);
+  this is neutral, not linear instability (exact witness below).
+
+**Equality boundary and exact witness.** At the equality boundary above,
+`lambda*=0`; at `lam=0` the empty-state Jacobian has `det=0` and
+`trace=-(delta_A+beta+q)<0`, so its eigenvalues are `0` and a negative number.
+This is a neutral zero eigenvalue, **not** linear instability: the
+linearization is inconclusive and nonlinear/center-manifold analysis is
+required. For `beta=3, gamma=2, omega=0, delta_A=delta_B=1`, the equality
+condition holds (`3*(2-1)=1*(1+2+0)=3`) and the executable empty-state Jacobian
+(`jacobian_at(0,0)` equals the branching matrix) is `[[-4,4],[3,-3]]`, with
+`trace=-7`, `det=0`, characteristic polynomial `t*(t+7)`, and exact eigenpairs
+`0*(1,1)` and `-7*(4,-3)`; eigenvalues are `0,-7`, not a positive eigenvalue.
+By contrast, strictly negative `lambda*` gives `det<0` and `trace<0`, hence one
+positive and one negative eigenvalue at `lam=0` (linear instability, as in
+CE2's `-17/8` example). Exact data: `f5_results.json`
+`threshold_boundary_witness`.
 
 On the neutral line, `C = 1+gamma-delta_B = 1-delta_A` (in units `delta_A=1`,
 `C=0`): `x'=0` forces `A = 1 - 1/lam` for `lam>1`, the same total active
@@ -161,8 +182,8 @@ fractions are in `f5_results.json`.
 |---|---|---|---:|---|---:|---:|---:|---:|
 | neutral fixed CP | `lam=4/5, beta=10, gamma=0, omega=0, delta_B=1` | `1` | neutral; total `A` exactly fixed CP | none (subcritical) | 1.49584 | 1.70785 | 1.70785 | 0.00741 |
 | neutral line gamma>0 | `lam=3/2, beta=10, gamma=2, omega=1, delta_B=3` | `1` | neutral; same `A=1/3` but different split | `x=0.18539,z=0.14795,A=1/3`, stable | 1.26860 | 1.88781 | 4.78740 | 0.03310 |
-| zero baseline | `lam=0, beta=10, gamma=5, omega=0, delta_B=1` | `-17/8` | zero/negative threshold | exact `x=17/30,z=17/120,A=17/24`, trace `-85/6`, det `34` | 15.6263 | 2679.65 | 1 | 0.53249 |
-| subcritical baseline | `lam=4/5, beta=10, gamma=5, omega=0, delta_B=1` | `-17/8` | zero/negative threshold | `x=0.63213,z=0.12083,A=0.75296`, stable | 26.3461 | 17361.95 | 1.70785 | 0.66752 |
+| zero baseline | `lam=0, beta=10, gamma=5, omega=0, delta_B=1` | `-17/8` | negative threshold (`<0`) | exact `x=17/30,z=17/120,A=17/24`, trace `-85/6`, det `34` | 15.6263 | 2679.65 | 1 | 0.53249 |
+| subcritical baseline | `lam=4/5, beta=10, gamma=5, omega=0, delta_B=1` | `-17/8` | negative threshold (`<0`) | `x=0.63213,z=0.12083,A=0.75296`, stable | 26.3461 | 17361.95 | 1.70785 | 0.66752 |
 | protection only | `lam=4/5, beta=10, gamma=0, omega=0, delta_B=1/2` | `11/21` | lowered (`<1`) | `x=0.03964,z=0.24975,A=0.28939`, stable | 3.90186 | 7.90247 | 1.70785 | 0.05774 |
 | harmful feedback | `lam=2, beta=10, gamma=1, omega=0, delta_B=5` | `23/8` | raised (`>1`) | none admissible; empty stable (trace `-15`, det `14`) | 0.53590 | 0.51709 | 16.5675 | -0.00082 |
 
@@ -218,6 +239,12 @@ Structural exact checks (`f5_results.json` `structural_checks`):
   chains absorb a.s. for positive death rates).
 - **F2 recap identities:** symbolic determinant/trace, neutral total-active
   drift, saddle-node and jump identities all verified.
+- **Threshold-boundary witness:** at the `lambda*=0` equality point
+  `beta=3,gamma=2,omega=0,delta_A=delta_B=1`, the executable empty-state
+  Jacobian is `[[-4,4],[3,-3]]` (equals the branching matrix), with trace `-7`,
+  det `0`, exact eigenvalues `0,-7` and eigenpairs `0*(1,1)`, `-7*(4,-3)`.
+  Neutral zero eigenvalue, not linearly unstable; recorded in
+  `f5_results.json` `threshold_boundary_witness`.
 
 Counterexamples and boundary records:
 
@@ -273,7 +300,9 @@ not the branching approximation.
 - *Linear* (`O(A)`) active-substrate feedback: shifts the linear invasion
   threshold itself; can lower it (protection-only or transmission), leave it
   neutral on a codimension-one line, raise it (harmful death cost), or drive it
-  to zero/negative (self-sustaining without baseline infection).
+  strictly negative (where a positive mean-field equilibrium at `lam=0` is
+  possible, e.g. CE2; at the equality boundary `lambda*=0` the linearization
+  is neutral and nonlinear analysis is required).
 - The sign of the threshold shift is the exact sign of
   `delta_B - delta_A - gamma`, not the mere presence of connectivity feedback.
 
@@ -361,11 +390,13 @@ Jacobian/branching threshold is
 `lambda* = (delta_A*q + beta*(delta_B-gamma))/(beta+q)`, `q=gamma+omega+delta_B`.
 The shift sign is exactly `sign(delta_B-delta_A-gamma)`: feedback lowers the
 threshold, is neutral on `delta_B=delta_A+gamma`, raises it when harmful, and
-can make `lambda*<=0` (positive mean-field density with zero baseline
-infection). Exact lumpability (N=4-6 labelled micro networks), exact rational
-finite-N absorption times (N=6-16), exact drift equality and neutral controls
-support the phase diagram. Counterexamples show feedback can raise the
-threshold and suppress static-supercritical survival, and that equal thresholds
-need not imply equal finite-N lifetimes. All finite chains absorb a.s.; ODE
-thresholds remain candidate asymptotics, and pressure/degree-unbounded/local
-versions remain open.
+can drive it strictly negative (positive mean-field density at zero baseline
+infection). At the `lambda*=0` equality boundary the `lam=0` Jacobian has
+eigenvalues `0` and `-7` for the exact `beta=3,gamma=2,omega=0,delta_A=delta_B=1`
+witness: neutral, not linearly unstable. Exact lumpability (N=4-6 labelled
+micro networks), exact rational finite-N absorption times (N=6-16), exact
+drift equality and neutral controls support the phase diagram. Counterexamples
+show feedback can raise the threshold and suppress static-supercritical
+survival, and that equal thresholds need not imply equal finite-N lifetimes.
+All finite chains absorb a.s.; ODE thresholds remain candidate asymptotics,
+and pressure/degree-unbounded/local versions remain open.

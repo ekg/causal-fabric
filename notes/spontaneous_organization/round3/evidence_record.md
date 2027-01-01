@@ -1,8 +1,8 @@
 # Round 3 evidence record
 
-*Snapshot: 2027-01-01; baseline `16082b14` plus Round-3 work and post-audit
-corrections on the current worktree. Governing vision: `DIRECTION.md`;
-operator acceptance recorded in
+*Snapshot: 2027-01-01, latest verification snapshot 17:41 UTC; HEAD `afc39819`
+plus 17 uncommitted Round-3/Round-2 lane corrections on the current worktree.
+Governing vision: `DIRECTION.md`; operator acceptance recorded in
 `notes/autonomous_organization/dialectic/stage1/OPERATOR_ACCEPTANCE_20261231.md`.*
 
 ## Verified artifacts (snapshot plus current auditor-corrected lane reruns)
@@ -89,8 +89,10 @@ operator acceptance recorded in
   1080/4096.
 - D7: partial; 13 tests passed; study rc0; no verifier/data/README.
 - E3 (Round-2, current corrected): 15 tests passed; `check_e3.py` 471/0;
-  data sha `f6a5f521…`; E3_README sha `0764a9f1…`; manifest sha `61e63d24…`;
-  manifest hashes match. Verified: feasibility, combined-cost diamonds
+  data sha `279afeb1…`; E3_README sha `71105c7c…`; canonical run_study
+  no-runtime JSON sha `238c3d21…`; `E3_MANIFEST.json` is stale (lists
+  pre-normalization hashes for four artifacts) and its hash-match claim is
+  withdrawn. Verified: feasibility, combined-cost diamonds
   (`c(a)+c(b)<=r`), endpoints, remaining budget and causal classes preserved
   on feasible slice; only `P_UH`/`P_UC` equal conditioned unrestricted laws.
   For feasible words `w=e_0...e_{L-1}` with base prefixes `s_t` and budgeted
@@ -123,14 +125,44 @@ operator acceptance recorded in
   `(1/3,1/3)`, `Q=2/3<1` (`c` first terminates at length 1 with mass `1/3`),
   constant `rho_UE=rho_site=rho_US=2` (`rho_within=1`, equals `Q/Z=2` not
   `1/Z=3`); raw weights differ from conditioned while normalized `q/Q`
-  `(1/2,1/2)` matches conditioned. Selection-information proof corrected to
+  `(1/2,1/2)` matches conditioned. Latest normalization correction: fixed-
+  horizon `P_UE`/`P_US` goal/hit probabilities and TV are normalized by
+  completion mass `Q` at the horizon, with raw subprobability masses and `Q`
+  reported separately (`P_UE_goal_raw`, `P_US_goal_raw`, `P_UE_hit_raw`,
+  `P_US_hit_raw`, `completion_mass_Q_UE`, `completion_mass_Q_US`,
+  `TV_raw_PUE_vs_PUH_word`, `TV_raw_PUE_vs_PUS_word`); C13 normalized
+  fixed-horizon goal is `1` and normalized TV `0`, while raw goal `2/3` and
+  raw TV `1/6` are retained (`Q=2/3`, `Z=1/3`, constant `rho=2`). README
+  static-footprint soundness is baseline-only: `0` failures in all tested
+  baseline scenarios, but priority growth-L6 has `32` path6 and `40` cycle6
+  static-footprint independence failures (`16`/`16` at L5).
+  Selection-information proof corrected to
   `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
   (`b_min=2^c`); path growth L6 `1/64 <= 7/32 <= 35/64`; cycle growth L6
   `1/512 <= 11/32 <= 53/128`; path full L6
   `1/250880 <= 639417/1254400000 <= 45/50176`; cycle full L6
   `1/490000 <= 99899/88200000 <= 353/245000`.
 - E6: 11 tests passed; check_e6 302/0. E7: 10 tests; verify_e7 143/0.
-- F5: 11 tests passed; check_f5 56/0. F6: 10 tests; check_f6 275/0, 6 tamper.
+- F5: 13 tests passed; check_f5 70/0; f5_results sha `97066352…`; F5_README sha
+  `8c08fcd8…`; f5_study rerun regenerates identical data. Threshold equality
+  `lambda*=0` is a neutral zero eigenvalue with negative trace, not linear
+  instability (witness `beta=3,gamma=2,omega=0,delta_A=delta_B=1`, Jacobian
+  `[[-4,4],[3,-3]]`, trace `-7`, det `0`, eigenvalues `0,-7`, eigenpairs
+  `0*(1,1)`, `-7*(4,-3)`); strictly negative `lambda*` is a linear saddle at
+  `lam=0`; all finite chains absorb a.s.; uniqueness numeric; mean-field
+  linear-vs-quadratic caveats preserved. F6: 10 tests passed; check_f6 319/0,
+  9 tamper; results sha `5a1b7f16…`; f6_study rerun identical. K vs L:
+  `E[K]=2` at `lambda=1/2`; `P(L>=m)=1,1/2,3/10,41/230,697/6670,...`, first
+  five sum `302/145>2`; certified `E[L] in [3335377056548115173/
+  1502638653143181922, 1712972288238636105303/769350990409309144064]`
+  (approx `[2.21968,2.22652]`); supermartingale certificate
+  `s0=min(1/lambda,1+1/(2lambda))`, `P(L>=m)<=m*s0^{-(m-1)}`, tail bound
+  `r^M((M+1)-M r)/(1-r)^2`, independent ordered-state checker; single-seed
+  strict `(L2)->1` refuted at `lambda=2` (first-event death `1/5` for every
+  `N>1`, `P_N(T>h)<=4/5`, `limsup_N P_N(tau_N>t_N)<=2/3<1`) while
+  positive-probability diagonal survival, fixed-horizon positive limits,
+  conditioning and noncommuting limits (`2/3` vs `0`) remain; two-state jump
+  return exactly `2` events vs continuous `(1+epsilon)/epsilon`.
 - F7: 9 tests; verify 13/13.
 - H3: 19 tests; verify_rcr 609/18 worlds. H4: 13 tests; verify_tsf 648.
 - Round-2 completed repairs: B1 12 tests; b1_verify 693/0 checks, 12/12
@@ -162,13 +194,14 @@ operator acceptance recorded in
   nonadditive `r>=1`), and the Python witness `ab`,`ba` is legal in all
   variants (no-resource, additive, nonadditive).
 - Verification total snapshot: 213 tests passed (2027-01-01 12:12 snapshot);
-  current corrected lane reruns A6 15, B4 15, B6 16, B1 12 passed, with E3's
-  15 Round-2 tests separate; no unified re-snapshotted total is asserted. The
-  preserved `VERIFICATION_ROUND3.md` file is a 2027-01-01 report (in-file
-  snapshots through 14:41 UTC) and was not edited in this docs-sync step; its
-  A6/B4/B6/E3 counts and hashes are superseded by the current reruns above.
-  Incomplete lanes remain A3 (py_compile only), D7 partial, G6 code/results
-  only, G2 note absent, and absent lanes C5/B5/B7/D5/E5/G5/F4/E1.
+  current corrected lane reruns A6 15, B4 15, B6 16, B1 12, F5 13, F6 10
+  passed, with E3's 15 Round-2 tests separate; the latest snapshot (17:41 UTC)
+  re-verified F5/F6/E3: 38 tests (F5 13, F6 10, E3 15), 860 checker checks
+  (F5 70, F6 319, E3 471) plus 9 tamper probes (F6); no unified total across
+  all snapshots is asserted. `VERIFICATION_ROUND3.md` now carries the 17:41 UTC
+  final snapshot superseding earlier in-file counts. Incomplete lanes remain A3
+  (py_compile only), D7 partial, G6 code/results only, G2 note absent, and
+  absent lanes C5/B5/B7/D5/E5/G5/F4/E1.
 
 ## Read-only/prior context
 
@@ -219,4 +252,15 @@ not determine `P_US` (site-branching `P_US 1/2,1/2` vs conditioned `1/3,2/3`);
 early termination `Q=2/3<1` separates raw `(1/3,1/3)` from conditioned
 `(1/2,1/2)` while normalized `(1/2,1/2)` agrees; selection-information proof
 inequality is `2^{-c} <= p <= N_G 2^{-c}` equivalently
-`1 <= p*b_min <= N_G`.
+`1 <= p*b_min <= N_G`. E3 fixed-horizon `P_UE`/`P_US` goal/hit probabilities
+and TV are normalized by completion mass `Q`, with raw masses and `Q` reported
+separately (C13 normalized goal `1`, normalized TV `0`; raw goal `2/3`, raw TV
+`1/6`); static-footprint soundness is baseline-only (`0` baseline failures,
+priority growth-L6 `32` path6/`40` cycle6 failures). F5 threshold equality
+`lambda*=0` is neutral (`0,-7`, trace `-7`, det `0`), not linearly unstable;
+all finite chains absorb a.s.; ODE thresholds are candidate mean-field
+statements. F6 separates `K` from `L` (`E[K]=2` but `E[L]~2.22` at
+`lambda=1/2`), provides the supermartingale tail certificate, refutes strict
+single-seed `(L2)->1` (`1/5` first-event death, `limsup<=2/3`), retains positive
+probability diagonal/noncommuting statements, and separates jump-chain returns
+(`2` events) from continuous `(1+epsilon)/epsilon`.

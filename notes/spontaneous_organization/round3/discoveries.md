@@ -156,22 +156,52 @@
   `Q=2/3<1` (`c` first terminates at length 1 with mass `1/3`), constant
   `rho_UE=rho_site=rho_US=2` (`rho_within=1`, equals `Q/Z=2` not `1/Z=3`); raw
   weights differ from conditioned while normalized `q/Q=(1/2,1/2)` matches
-  conditioned. The E3 selection-information proof is corrected to
+  conditioned. Fixed-horizon `P_UE`/`P_US` goal/hit probabilities and TV are
+  normalized by completion mass `Q` at the horizon, with raw subprobability
+  masses and `Q` reported separately (`P_UE_goal_raw`, `P_US_goal_raw`,
+  `P_UE_hit_raw`, `P_US_hit_raw`, `completion_mass_Q_UE`,
+  `completion_mass_Q_US`, `TV_raw_PUE_vs_PUH_word`,
+  `TV_raw_PUE_vs_PUS_word`); C13 normalized fixed-horizon goal is `1` and
+  normalized TV `0`, while raw goal `2/3` and raw TV `1/6` remain as raw
+  fields. Static-footprint soundness is baseline-only: `0` failures in all
+  tested baseline scenarios, but priority growth-L6 has `32` path6 and `40`
+  cycle6 static-footprint independence failures (`16`/`16` at L5).
+  The E3 selection-information proof is corrected to
   `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
   (`b_min=2^c`); path growth L6 reads `1/64 <= 7/32 <= 35/64` and cycle
   growth L6 reads `1/512 <= 11/32 <= 53/128`. Round3Lean's one-shot
   bit-setting model matches `e3_core` (`aa`/`bb` disabled, `r>=1`), compiles
   rc0 with standard axioms only, and the Python witness `ab`,`ba` is legal in
   all variants (no-resource, additive, nonadditive). E3 verified: 15 tests,
-  check_e3 471/0, data sha `f6a5f521…`, E3_README sha `0764a9f1…`, manifest
-  sha `61e63d24…`. E6 separates UE/US/UH laws and shows unbounded credit from reuse of accumulated
+  check_e3 471/0, data sha `279afeb1…`, E3_README sha `71105c7c…`, canonical
+  run_study no-runtime JSON sha `238c3d21…`; E3_MANIFEST.json is stale (4/6
+  listed hashes mismatch; hash-match claim withdrawn). E6 separates UE/US/UH laws and shows unbounded credit from reuse of accumulated
   state; E7 gives exact finite counterexamples separating GF, event/site and
   WF fairness across linearizations (W_GF2: 6 linearizations, 2 GF-fair, 4
   not), resolving Round-2 T7.
 - **Infinite limits must be quantified explicitly.** F5 separates linear vs
-  quadratic mean-field feedback thresholds; F6 gives L0-L5 distinctions and
-  noncommuting finite/infinite limits with a self-generated-neighbourhood
-  repair-closed example; F7 maps finite topology/quenched-disorder boundaries.
+  quadratic mean-field feedback thresholds (M_Q quadratic pairing leaves
+  invasion threshold `lambda=1` and can add saddle-node/bistability; M_L
+  linear budding threshold
+  `lambda*=(delta_A*q+beta*(delta_B-gamma))/(beta+q)`); at threshold equality
+  `lambda*=0` the Jacobian has neutral eigenvalue `0` with negative trace, not
+  linear instability (witness `beta=3,gamma=2,omega=0,delta_A=delta_B=1`,
+  `[[-4,4],[3,-3]]`, trace `-7`, det `0`, eigenvalues `0,-7`), while strictly
+  negative `lambda*` has one positive eigenvalue; all finite chains absorb
+  a.s. and ODE thresholds are candidate mean-field asymptotics. F6 gives
+  L0-L5 distinctions and noncommuting finite/infinite limits
+  (`2/3` vs `0` at `lambda=2`) with a repair-closed self-generated-neighbourhood
+  example: maximum simultaneous occupancy `K` (`P(K>=m)=u_m`, `E[K]=2` at
+  `lambda=1/2`) is distinct from ever-active recruited range `L`
+  (`P(L>=m)=1,1/2,3/10,41/230,697/6670,...`, first-five sum `302/145>2`,
+  certified `E[L] in [2.21968,2.22652]` via exact enumeration through `m=12`
+  plus a proved supermartingale tail certificate and independent ordered-state
+  checker). Strict single-seed `(L2)->1` is refuted at `lambda=2` (first-event
+  death `1/5` for every `N>1`, `P_N(T>h)<=4/5`, `limsup_N P_N(tau_N>t_N)<=2/3<1`),
+  while positive-probability diagonal survival, fixed-horizon positive limits,
+  conditioning and noncommuting limits remain; two-state jump returns are
+  exactly `2` events vs continuous `(1+epsilon)/epsilon`. F7 maps finite
+  topology/quenched-disorder boundaries.
 - **Independent foundations exist but remain exploratory.** H3 (RCR) and H4
   (TSF) give exact finite formulations (609 and 648 checks) with no priority
   or physical claim.
@@ -215,7 +245,19 @@
   `rho_UE`/`rho_site` does not determine `P_US` (site branching `P_US
   1/2,1/2` vs conditioned `1/3,2/3`, `P_UE` agrees), and early termination
   `Q=2/3<1` with constant `rho=2` separates raw `(1/3,1/3)` from conditioned
-  `(1/2,1/2)` while normalized `(1/2,1/2)` agrees.
+  `(1/2,1/2)` while normalized `(1/2,1/2)` agrees. Fixed-horizon `P_UE`/`P_US`
+  goal/hit probabilities and TV are normalized by completion mass `Q`
+  (`C13` normalized goal `1`, normalized TV `0`; raw goal `2/3`, raw TV `1/6`
+  retained), and static-footprint soundness is baseline-only (priority
+  growth-L6 `32` path6/`40` cycle6 failures).
+- Same maximum simultaneous occupancy `E[K]=2` at `lambda=1/2` does not bound
+  the ever-active recruited range: the interval can shift and recruit new
+  sites, giving `P(L>=3)=3/10` (not `1/4`) and `E[L] in [2.21968,2.22652]`.
+- A zero threshold `lambda*=0` is not automatically linear instability: at
+  threshold equality the empty-state Jacobian has eigenvalues `0` and `-7`
+  (trace `-7`, det `0`), so linearization is neutral and nonlinear analysis is
+  required; only strictly negative `lambda*` gives a positive eigenvalue at
+  zero baseline infection.
 - The Moore bound is a degree/diameter constraint `n<=M_{Delta,D}`, not a
   blanket exclusion of diameter 2 for bounded degree: `wagner_M8` (max degree
   3) realizes diameter 2 at all 12 registers (M=20), since `M_{3,2}=10>=8`

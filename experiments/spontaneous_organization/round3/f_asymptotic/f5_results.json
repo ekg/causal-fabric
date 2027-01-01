@@ -72,7 +72,13 @@
       "d_threshold_d_beta": "-(dA - dB + gamma)*(dB + gamma + omega)/(beta + dB + gamma + omega)**2",
       "d_threshold_d_beta_sign": "same sign as (delta_B - delta_A - gamma)",
       "threshold_numerator": "beta*dB - beta*gamma + dA*dB + dA*gamma + dA*omega",
-      "threshold_le_zero_condition": "beta*(gamma-delta_B) >= delta_A*(delta_B+gamma+omega) (numerator <= 0)",
+      "threshold_zero_boundary": {
+        "strictly_negative_condition": "beta*(gamma-delta_B) > delta_A*(delta_B+gamma+omega) (numerator < 0)",
+        "strictly_negative_at_lam0": "det(M)=(beta+q)*lambda*<0 and trace(M)=-(delta_A+beta+q)<0 -> one positive and one negative eigenvalue: linearly unstable at lam=0",
+        "zero_equality_condition": "beta*(gamma-delta_B) == delta_A*(delta_B+gamma+omega) (numerator == 0)",
+        "zero_equality_at_lam0": "det(M)=0 and trace(M)=-(delta_A+beta+q)<0 -> eigenvalues 0 and -(delta_A+beta+q) (negative): neutral zero eigenvalue, not linearly unstable; nonlinear/center-manifold analysis required",
+        "nonpositive_condition": "beta*(gamma-delta_B) >= delta_A*(delta_B+gamma+omega) (numerator <= 0)"
+      },
       "branching_matrix_M": [
         [
           "-beta - dA + lam",
@@ -111,6 +117,68 @@
       "tricritical_condition": "lambda=1, kappa=1-delta"
     }
   },
+  "threshold_boundary_witness": {
+    "params_exact": {
+      "lam": "0",
+      "beta": "3",
+      "gamma": "2",
+      "omega": "0",
+      "delta_A": "1",
+      "delta_B": "1"
+    },
+    "threshold_exact": "0",
+    "threshold_regime": "zero_threshold_neutral_boundary",
+    "threshold_equality_condition": "beta*(gamma-delta_B) == delta_A*(delta_B+gamma+omega)",
+    "condition_lhs_exact": "3",
+    "condition_rhs_exact": "3",
+    "empty_jacobian_exact": [
+      [
+        "-4",
+        "4"
+      ],
+      [
+        "3",
+        "-3"
+      ]
+    ],
+    "jacobian_equals_branching_matrix": true,
+    "trace_exact": "-7",
+    "det_exact": "0",
+    "eigenvalues_exact": [
+      "0",
+      "-7"
+    ],
+    "eigenpairs_exact": [
+      {
+        "eigenvalue": "0",
+        "vector": [
+          "1",
+          "1"
+        ],
+        "M_times_v": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "eigenvalue": "-7",
+        "vector": [
+          "4",
+          "-3"
+        ],
+        "M_times_v": [
+          "-28",
+          "21"
+        ]
+      }
+    ],
+    "linearly_unstable": false,
+    "has_positive_eigenvalue": false,
+    "linearly_asymptotically_stable": false,
+    "linear_spectral_abscissa": "0",
+    "linearization_class": "neutral_zero_eigenvalue_remaining_negative",
+    "statement": "At threshold equality lambda*=0, the lam=0 empty-state Jacobian has eigenvalues 0 and -7 (trace -7, det 0): a neutral zero eigenvalue, not a positive one. Linearization does not establish instability; nonlinear analysis is required."
+  },
   "parameter_studies": {
     "neutral_fixed_cp_beta_positive": {
       "role": "exact neutral control: delta_B=delta_A, gamma=omega=0; total active count is fixed CP",
@@ -148,6 +216,7 @@
       "branching_det_exact": "11/5",
       "branching_trace_exact": "-56/5",
       "empty_state_stable": true,
+      "empty_state_linearization_class": "stable_negative_real_parts",
       "empty_state_trace_det": [
         -11.2,
         2.2
@@ -279,6 +348,7 @@
       "branching_det_exact": "-8",
       "branching_trace_exact": "-31/2",
       "empty_state_stable": false,
+      "empty_state_linearization_class": "linear_saddle_one_positive_eigenvalue",
       "empty_state_trace_det": [
         -15.5,
         -8.0
@@ -382,7 +452,7 @@
       "lambda_star_float": -2.125,
       "delta_A": "1",
       "threshold_shift_exact": "-25/8",
-      "threshold_regime": "zero_or_negative",
+      "threshold_regime": "negative_threshold",
       "branching_matrix_exact": [
         [
           "-11",
@@ -396,6 +466,7 @@
       "branching_det_exact": "-34",
       "branching_trace_exact": "-17",
       "empty_state_stable": false,
+      "empty_state_linearization_class": "linear_saddle_one_positive_eigenvalue",
       "empty_state_trace_det": [
         -17.0,
         -34.0
@@ -509,7 +580,7 @@
       "lambda_star_float": -2.125,
       "delta_A": "1",
       "threshold_shift_exact": "-25/8",
-      "threshold_regime": "zero_or_negative",
+      "threshold_regime": "negative_threshold",
       "branching_matrix_exact": [
         [
           "-51/5",
@@ -523,6 +594,7 @@
       "branching_det_exact": "-234/5",
       "branching_trace_exact": "-81/5",
       "empty_state_stable": false,
+      "empty_state_linearization_class": "linear_saddle_one_positive_eigenvalue",
       "empty_state_trace_det": [
         -16.2,
         -46.8
@@ -640,6 +712,7 @@
       "branching_det_exact": "-29/10",
       "branching_trace_exact": "-107/10",
       "empty_state_stable": false,
+      "empty_state_linearization_class": "linear_saddle_one_positive_eigenvalue",
       "empty_state_trace_det": [
         -10.7,
         -2.9
@@ -757,6 +830,7 @@
       "branching_det_exact": "14",
       "branching_trace_exact": "-15",
       "empty_state_stable": true,
+      "empty_state_linearization_class": "stable_negative_real_parts",
       "empty_state_trace_det": [
         -15.0,
         14.0

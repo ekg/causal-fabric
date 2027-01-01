@@ -135,7 +135,13 @@ def symbolic_analysis() -> dict:
             "d_threshold_d_beta": str(dth_dbeta),
             "d_threshold_d_beta_sign": "same sign as (delta_B - delta_A - gamma)",
             "threshold_numerator": str(num),
-            "threshold_le_zero_condition": "beta*(gamma-delta_B) >= delta_A*(delta_B+gamma+omega) (numerator <= 0)",
+            "threshold_zero_boundary": {
+                "strictly_negative_condition": "beta*(gamma-delta_B) > delta_A*(delta_B+gamma+omega) (numerator < 0)",
+                "strictly_negative_at_lam0": "det(M)=(beta+q)*lambda*<0 and trace(M)=-(delta_A+beta+q)<0 -> one positive and one negative eigenvalue: linearly unstable at lam=0",
+                "zero_equality_condition": "beta*(gamma-delta_B) == delta_A*(delta_B+gamma+omega) (numerator == 0)",
+                "zero_equality_at_lam0": "det(M)=0 and trace(M)=-(delta_A+beta+q)<0 -> eigenvalues 0 and -(delta_A+beta+q) (negative): neutral zero eigenvalue, not linearly unstable; nonlinear/center-manifold analysis required",
+                "nonpositive_condition": "beta*(gamma-delta_B) >= delta_A*(delta_B+gamma+omega) (numerator <= 0)",
+            },
             "branching_matrix_M": [[str(M[i, j]) for j in range(2)] for i in range(2)],
             "branching_det_identity": str(sp.factor(M.det())),
             "branching_supercritical_criterion": "spectral_abscissa(M)>0; at lam=th the zero eigenvalue crosses with trace<0",
@@ -248,6 +254,19 @@ def ode_equilibria(params: core.BudParams) -> list:
     return out
 
 
+def empty_linearization_class(trace: Fraction, det: Fraction) -> str:
+    """Linear-stability class of the empty state from exact (trace, det)."""
+    if trace < 0 and det > 0:
+        return "stable_negative_real_parts"
+    if det < 0:
+        return "linear_saddle_one_positive_eigenvalue"
+    if det == 0 and trace < 0:
+        return "neutral_zero_eigenvalue_remaining_negative"
+    if trace == 0 and det > 0:
+        return "center_pure_imaginary_pair"
+    return "other"
+
+
 def parameter_sets() -> dict:
     return {
         "neutral_fixed_cp_beta_positive": {
@@ -296,13 +315,15 @@ def study_parameter(name: str, spec: dict) -> dict:
         "delta_A": frac_str(params.delta_A),
         "threshold_shift_exact": frac_str(th - params.delta_A),
         "threshold_regime": (
-            "zero_or_negative" if th <= 0 else
+            "zero_threshold_neutral_boundary" if th == 0 else
+            "negative_threshold" if th < 0 else
             "lowered" if th < params.delta_A else
             "neutral" if th == params.delta_A else "raised"),
         "branching_matrix_exact": [[frac_str(v) for v in row] for row in M],
         "branching_det_exact": frac_str(detM),
         "branching_trace_exact": frac_str(trM),
         "empty_state_stable": bool(trM < 0 and detM > 0),
+        "empty_state_linearization_class": empty_linearization_class(trM, detM),
         "empty_state_trace_det": [float(trM), float(detM)],
         "ode_equilibria_diagnostic": ode_equilibria(params),
     }
@@ -349,6 +370,66 @@ def study_parameter(name: str, spec: dict) -> dict:
         "local_log_slope_N14_to_N16": table["local_log_slope_N14_to_N16"],
     }
     return rec
+
+
+def threshold_boundary_witness() -> dict:
+    """Exact lambda*=0 equality-boundary witness from the executable Jacobian.
+
+    With lam=0, beta=3, gamma=2, omega=0 and delta_A=delta_B=1 the threshold
+    condition holds with equality, so lambda*=0.  At lam=0 the empty-state
+    Jacobian is [[-4,4],[3,-3]], trace -7, det 0, with eigenvalues 0 and -7:
+    a neutral zero eigenvalue, not a positive eigenvalue.
+    """
+    p = core.BudParams(
+        Fraction(0), Fraction(3), Fraction(2), Fraction(0), Fraction(1), Fraction(1))
+    th = core.invasion_threshold(p)
+    M = core.branching_matrix(p)
+    J0 = core.empty_state_jacobian(p)
+    assert th == 0 and M == J0
+    tr, det = core.stability_signs(Fraction(0), Fraction(0), p)
+    eigs = core.exact_2x2_eigenvalues(M)
+    assert eigs == (Fraction(-7), Fraction(0))
+
+    def matvec(v):
+        return (M[0][0] * v[0] + M[0][1] * v[1],
+                M[1][0] * v[0] + M[1][1] * v[1])
+
+    zero_vec = (Fraction(1), Fraction(1))
+    low_vec = (Fraction(4), Fraction(-3))
+    zero_res = matvec(zero_vec)
+    low_res = matvec(low_vec)
+    assert zero_res == (Fraction(0), Fraction(0))
+    assert low_res == (Fraction(-28), Fraction(21))
+    return {
+        "params_exact": {k: frac_str(getattr(p, k)) for k in (
+            "lam", "beta", "gamma", "omega", "delta_A", "delta_B")},
+        "threshold_exact": frac_str(th),
+        "threshold_regime": "zero_threshold_neutral_boundary",
+        "threshold_equality_condition": "beta*(gamma-delta_B) == delta_A*(delta_B+gamma+omega)",
+        "condition_lhs_exact": frac_str(p.beta * (p.gamma - p.delta_B)),
+        "condition_rhs_exact": frac_str(p.delta_A * (p.delta_B + p.gamma + p.omega)),
+        "empty_jacobian_exact": [[frac_str(v) for v in row] for row in J0],
+        "jacobian_equals_branching_matrix": bool(J0 == M),
+        "trace_exact": frac_str(tr),
+        "det_exact": frac_str(det),
+        "eigenvalues_exact": [frac_str(e) for e in sorted(eigs, reverse=True)],
+        "eigenpairs_exact": [
+            {"eigenvalue": "0", "vector": [frac_str(v) for v in zero_vec],
+             "M_times_v": [frac_str(v) for v in zero_res]},
+            {"eigenvalue": "-7", "vector": [frac_str(v) for v in low_vec],
+             "M_times_v": [frac_str(v) for v in low_res]},
+        ],
+        "linearly_unstable": False,
+        "has_positive_eigenvalue": False,
+        "linearly_asymptotically_stable": False,
+        "linear_spectral_abscissa": "0",
+        "linearization_class": "neutral_zero_eigenvalue_remaining_negative",
+        "statement": (
+            "At threshold equality lambda*=0, the lam=0 empty-state Jacobian has "
+            "eigenvalues 0 and -7 (trace -7, det 0): a neutral zero eigenvalue, not "
+            "a positive one. Linearization does not establish instability; nonlinear "
+            "analysis is required."),
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -667,6 +748,7 @@ def main() -> None:
             "feedback_degree": "bud formation total rate is linear in a near empty; quadratic x^2 terms absent",
         },
         "symbolic_analysis": symbolic_analysis(),
+        "threshold_boundary_witness": threshold_boundary_witness(),
         "parameter_studies": studies,
         "structural_checks": {
             "neutral_control": neutral_check,
@@ -684,6 +766,9 @@ def main() -> None:
 
     OUT.write_text(json.dumps(result, indent=2, sort_keys=False) + "\n")
     print(f"wrote {OUT} ({OUT.stat().st_size} bytes)")
+    w = result["threshold_boundary_witness"]
+    print(f"threshold boundary witness: lambda*={w['threshold_exact']}, "
+          f"eigenvalues={w['eigenvalues_exact']}, class={w['linearization_class']}")
     print("parameter sets:", ", ".join(studies))
     for name, rec in studies.items():
         print(f"  {name}: lambda*={rec['lambda_star_exact']} ({rec['lambda_star_float']:.6g}), "

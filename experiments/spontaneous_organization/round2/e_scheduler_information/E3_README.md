@@ -113,13 +113,17 @@ co-enabled at a reachable state were vacuously declared independent.
 
 For comparison we also compute the **static read/write footprint** relation
 used in Round-1 Lane B: `write(a)!=write(b)`, `write(a) not in reads(b)`,
-`write(b) not in reads(a)`. On path6/cycle6 this relation is sound: every
-adjacent statically independent pair occurring in a legal word was checked to
-be an operational diamond (`0` failures in every scenario, `471`-check suite).
-It is conservative, not complete: at some states footprint-overlapping events
-still commute contextually. Hence footprint classes refine operational classes;
-both are sound quotients, but only the operational relation captures actual
-local commutation.
+`write(b) not in reads(a)`. On the unconstrained path6/cycle6 baseline
+scenarios every adjacent statically independent pair occurring in a legal word
+was checked to be an operational diamond (`0` failures in the baseline
+cross-check suite, `471`-check suite). This soundness is **not** preserved by
+the serialised priority scheduler: its growth-L6 worlds have `32` (path6) and
+`40` (cycle6) static-footprint independence failures because priority can
+disable an event that static footprints mark independent. The static relation
+is conservative, not complete: at some states footprint-overlapping events
+still commute contextually. Hence footprint classes refine operational classes
+on the baseline worlds; both are declared quotients, but only the operational
+relation captures actual local commutation across scheduler restrictions.
 
 ### 1.3 Resource-constrained endogenous scheduler models
 

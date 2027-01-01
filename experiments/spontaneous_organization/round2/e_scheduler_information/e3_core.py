@@ -1079,8 +1079,12 @@ def trace_class_analysis(
     recs = legal_words_with_data(world, length)
     words = [w for w, _st, _pu, _ps, _pr in recs]
     states = [st[-1] for _w, st, _pu, _ps, _pr in recs]
-    pue_words = [pu for _w, _st, pu, _ps, _pr in recs]
-    pus_words = [ps for _w, _st, _pu, ps, _pr in recs]
+    pue_raw_words = [pu for _w, _st, pu, _ps, _pr in recs]
+    pus_raw_words = [ps for _w, _st, _pu, ps, _pr in recs]
+    q_ue_total = sum(pue_raw_words, Fraction(0))
+    q_us_total = sum(pus_raw_words, Fraction(0))
+    pue_words = [x / q_ue_total if q_ue_total != 0 else Fraction(0) for x in pue_raw_words]
+    pus_words = [x / q_us_total if q_us_total != 0 else Fraction(0) for x in pus_raw_words]
     products_words = [pr for _w, _st, _pu, _ps, pr in recs]
     part = _causal_partition_indices(world, recs, length, independence)
     classes = part["classes"]
@@ -1151,6 +1155,10 @@ def trace_class_analysis(
     tv_ue_us = sum(abs(a - b) for a, b in zip(pue_words, pus_words)) / 2
     tv_ue_uc = sum(abs(m - Fraction(1, n_classes)) for m in class_pue_mass) / 2
     tv_uh_uc = sum(abs(m - Fraction(1, n_classes)) for m in class_uh_mass) / 2
+    tv_raw_ue_uh = sum(abs(a - p_uh_word) for a in pue_raw_words) / 2
+    tv_raw_ue_us = sum(abs(a - b) for a, b in zip(pue_raw_words, pus_raw_words)) / 2
+    pue_goal_raw = sum((pue_raw_words[i] for i in range(len(words)) if world.goal(states[i])), Fraction(0))
+    pus_goal_raw = sum((pus_raw_words[i] for i in range(len(words)) if world.goal(states[i])), Fraction(0))
 
     endpoint_counts = Counter(rec["endpoint"] for rec in class_records)
     endpoints_all = {states[i] for i in range(len(words))}
@@ -1185,6 +1193,12 @@ def trace_class_analysis(
         "P_UE_goal": fstr(pue_goal),
         "P_US_goal": fstr(pus_goal),
         "P_UC_goal": fstr(uc_goal),
+        "P_UE_goal_raw": fstr(pue_goal_raw),
+        "P_US_goal_raw": fstr(pus_goal_raw),
+        "completion_mass_Q_UE": fstr(q_ue_total),
+        "completion_mass_Q_US": fstr(q_us_total),
+        "TV_raw_PUE_vs_PUH_word": fstr(tv_raw_ue_uh),
+        "TV_raw_PUE_vs_PUS_word": fstr(tv_raw_ue_us),
         "P_UE_word_prob_histogram": dict(
             sorted(pue_hist.items(), key=lambda kv: Fraction(kv[0]))
         ),
@@ -1235,20 +1249,26 @@ def fixed_length_summary(world: ScheduledWorld, length: int) -> Dict[str, Any]:
     recs = legal_words_with_data(world, length)
     words = [w for w, _st, _pu, _ps, _pr in recs]
     states = [st[-1] for _w, st, _pu, _ps, _pr in recs]
-    p_ue_goal = sum(
+    q_ue = sum((pu for _w, _st, pu, _ps, _pr in recs), Fraction(0))
+    q_us = sum((ps for _w, _st, _pu, ps, _pr in recs), Fraction(0))
+    p_ue_goal_raw = sum(
         (pu for _w, st, pu, _ps, _pr in recs if world.goal(st[-1])), Fraction(0)
     )
-    p_us_goal = sum(
+    p_us_goal_raw = sum(
         (ps for _w, st, _pu, ps, _pr in recs if world.goal(st[-1])), Fraction(0)
     )
-    p_ue_hit = sum(
+    p_ue_hit_raw = sum(
         (pu for _w, st, pu, _ps, _pr in recs if any(world.goal(s) for s in st)),
         Fraction(0),
     )
-    p_us_hit = sum(
+    p_us_hit_raw = sum(
         (ps for _w, st, _pu, ps, _pr in recs if any(world.goal(s) for s in st)),
         Fraction(0),
     )
+    p_ue_goal = p_ue_goal_raw / q_ue if q_ue != 0 else Fraction(0)
+    p_us_goal = p_us_goal_raw / q_us if q_us != 0 else Fraction(0)
+    p_ue_hit = p_ue_hit_raw / q_ue if q_ue != 0 else Fraction(0)
+    p_us_hit = p_us_hit_raw / q_us if q_us != 0 else Fraction(0)
     goal_words = sum(1 for s in states if world.goal(s))
     hit_words = sum(1 for _w, st, _pu, _ps, _pr in recs if any(world.goal(s) for s in st))
     goal_products = [
@@ -1265,6 +1285,12 @@ def fixed_length_summary(world: ScheduledWorld, length: int) -> Dict[str, Any]:
         "P_UE_hit": fstr(p_ue_hit),
         "P_US_goal": fstr(p_us_goal),
         "P_US_hit": fstr(p_us_hit),
+        "P_UE_goal_raw": fstr(p_ue_goal_raw),
+        "P_US_goal_raw": fstr(p_us_goal_raw),
+        "P_UE_hit_raw": fstr(p_ue_hit_raw),
+        "P_US_hit_raw": fstr(p_us_hit_raw),
+        "completion_mass_Q_UE": fstr(q_ue),
+        "completion_mass_Q_US": fstr(q_us),
         "min_goal_branch_product": min(goal_products) if goal_products else None,
         "goal_branch_product_histogram": {
             str(k): v for k, v in sorted(Counter(goal_products).items())

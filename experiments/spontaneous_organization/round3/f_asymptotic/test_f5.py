@@ -103,6 +103,33 @@ def test_harmful_feedback_exact_threshold_and_empty_stability():
     assert trace0 == trace and det0 == det
 
 
+def test_threshold_equality_witness_neutral_zero_eigenvalue():
+    p = fc.BudParams(Fraction(0), Fraction(3), Fraction(2), Fraction(0), Fraction(1), Fraction(1))
+    assert fc.invasion_threshold(p) == 0
+    assert p.beta * (p.gamma - p.delta_B) == p.delta_A * (p.delta_B + p.gamma + p.omega) == 3
+    M = fc.branching_matrix(p)
+    J0 = fc.jacobian_at(Fraction(0), Fraction(0), p)
+    assert M == J0 == fc.empty_state_jacobian(p)
+    assert M == [[Fraction(-4), Fraction(4)], [Fraction(3), Fraction(-3)]]
+    trace, det = fc.stability_signs(Fraction(0), Fraction(0), p)
+    assert trace == -7 and det == 0
+    eigs = fc.exact_2x2_eigenvalues(M)
+    assert set(eigs) == {Fraction(0), Fraction(-7)}
+    assert max(eigs) == 0  # neutral zero eigenvalue, no positive eigenvalue
+    assert not (trace < 0 and det > 0)  # not linearly asymptotically stable
+    v0 = (Fraction(1), Fraction(1))
+    mv0 = tuple(M[i][0] * v0[0] + M[i][1] * v0[1] for i in range(2))
+    assert mv0 == (Fraction(0), Fraction(0))
+
+
+def test_strictly_negative_threshold_is_saddle_at_lam0():
+    p = fc.BudParams(Fraction(0), Fraction(10), Fraction(5), Fraction(0), Fraction(1), Fraction(1))
+    assert fc.invasion_threshold(p) == Fraction(-17, 8)
+    assert fc.empty_state_jacobian(p) == fc.branching_matrix(p)
+    trace, det = fc.stability_signs(Fraction(0), Fraction(0), p)
+    assert trace < 0 and det < 0  # one positive and one negative eigenvalue
+
+
 def test_protection_only_threshold_formula():
     p = fc.BudParams(Fraction(4, 5), Fraction(10), Fraction(0), Fraction(0), Fraction(1), Fraction(1, 2))
     assert fc.invasion_threshold(p) == Fraction(11, 21)

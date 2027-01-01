@@ -1,21 +1,26 @@
 # Round 3 Status
 
-**Snapshot:** 2027-01-01, main integration after Round-2 completion drive.
+**Snapshot:** 2027-01-01, latest verification snapshot 17:41 UTC (main
+integration plus final F6/F5/E3 documentation sync).
 **Governing vision:** `DIRECTION.md`; operator acceptance recorded in
 `notes/autonomous_organization/dialectic/stage1/OPERATOR_ACCEPTANCE_20261231.md`.
 **Verification report:** `VERIFICATION_ROUND3.md` (2027-01-01 preserved report;
-in-file snapshots through 14:41 UTC are superseded by the current corrected
-reruns below). Current auditor-corrected lane reruns: B4 15 tests passed
-(`b4_verify` 1715 checks/0 errors; explicit-history-phase worktree results sha
-`325e6fd2…`; committed correction baseline `1ae988a5…`), A6 15 tests passed
-(`verify.py` PASS 24 check groups; data sha `8bfafeca…`; note sha `d14c7dc6…`;
-README sha `71ce6e3c…`), B6 16 tests passed (`verify_b6` 327/327 checks, 33/33
-tamper probes; results sha `bf0cd873…`; verification sha `1f47d768…`; note sha
+latest in-file snapshot 17:41 UTC supersedes earlier in-file counts). Latest
+corrected lane reruns: B4 15 tests passed (`b4_verify` 1715 checks/0 errors;
+current explicit-history-phase worktree results sha `325e6fd2…`; committed
+correction baseline `1ae988a5…`), A6 15 tests passed (`verify.py` PASS 24
+check groups; data sha `8bfafeca…`; note sha `d14c7dc6…`; README sha
+`71ce6e3c…`), B6 16 tests passed (`verify_b6` 327/327 checks, 33/33 tamper
+probes; results sha `bf0cd873…`; verification sha `1f47d768…`; note sha
 `b2f2ee0b…`; README sha `24deaf73…`), B1 12 tests passed (`b1_verify` 693/0
-checks, 12/12 probes; results sha `0031c65d…`), E3 (Round-2) 15 tests passed
-(`check_e3` 471/0; data sha `f6a5f521…`; E3_README sha `0764a9f1…`; manifest
-sha `61e63d24…`; manifest hashes match). `Round2Central`, `LaneCExtinction`, `Round3Lean` compile rc0
-with standard axioms only (Round3Lean sha `e038e79a…`).
+checks, 12/12 probes; results sha `0031c65d…`), F5 13 tests passed (`check_f5`
+70/0; f5_results sha `97066352…`; F5_README sha `8c08fcd8…`), F6 10 tests
+passed (`check_f6` 319/0, 9 tamper probes; results sha `5a1b7f16…`), E3
+(Round-2) 15 tests passed (`check_e3` 471/0; data sha `279afeb1…`; E3_README
+sha `71105c7c…`; canonical run_study no-runtime JSON sha `238c3d21…`;
+E3_MANIFEST.json is stale and its hash-match claim is withdrawn).
+`Round2Central`, `LaneCExtinction`, `Round3Lean` compile rc0 with standard
+axioms only (Round3Lean sha `e038e79a…`).
 **Adversarial report:** `ADVERSARIAL_REVIEW_ROUND3.md`.
 
 ## Complete Round-3 lanes
@@ -169,15 +174,40 @@ not `1/Z=3`); raw weights differ from conditioned while normalized
 corrected to `2^{-c} <= p <= N_G 2^{-c}`, equivalently
 `1 <= p*b_min <= N_G` (`b_min=2^c`); path growth L6 reads
 `1/64 <= 7/32 <= 35/64` and cycle growth L6 reads
-`1/512 <= 11/32 <= 53/128`. E3 verified 15 tests, `check_e3` 471/0, data sha
-`f6a5f521…`, E3_README sha `0764a9f1…`, manifest sha `61e63d24…`; Round3Lean's
-one-shot bit-setting model
-matches `e3_core` (`aa`/`bb` disabled, `r>=1`), compiles rc0 with standard
-axioms only, and the Python witness `ab`,`ba` is legal in all variants.
-Asymptotic definitions separate finite absorption, metastability and limit
-persistence. No physical/quantum/gravity lift is claimed, and no positive
-rootless autonomous cumulative-organization world has yet been demonstrated
-beyond calibration/constructed prototypes.
+`1/512 <= 11/32 <= 53/128`. Latest E3 correction: fixed-horizon
+`P_UE`/`P_US` goal/hit probabilities and TV are normalized by completion
+mass `Q` at the horizon, with raw masses and `Q` reported separately
+(`P_UE_goal_raw`, `P_US_goal_raw`, `P_UE_hit_raw`, `P_US_hit_raw`,
+`completion_mass_Q_UE`, `completion_mass_Q_US`,
+`TV_raw_PUE_vs_PUH_word`, `TV_raw_PUE_vs_PUS_word`); C13 normalized
+fixed-horizon goal is `1` and normalized TV `0`, while raw goal `2/3` and
+raw TV `1/6` remain as raw fields (`Q=2/3`, `Z=1/3`, constant `rho=2`).
+README static-footprint soundness is qualified: `0` failures in all tested
+baseline scenarios, but priority growth-L6 has `32` (path6) and `40`
+(cycle6) static-footprint independence failures (`16`/`16` at L5). E3
+verified 15 tests, `check_e3` 471/0, data sha `279afeb1…`, E3_README sha
+`71105c7c…`, canonical run_study no-runtime JSON sha `238c3d21…`;
+`E3_MANIFEST.json` is stale (4/6 listed hashes mismatch) and its hash-match
+claim is withdrawn. Round3Lean's one-shot bit-setting model matches
+`e3_core` (`aa`/`bb` disabled, `r>=1`), compiles rc0 with standard axioms
+only, and the Python witness `ab`,`ba` is legal in all variants.
+Asymptotic corrections: F5's threshold equality `lambda*=0` is a neutral
+zero eigenvalue with negative trace, not linear instability (witness
+`beta=3,gamma=2,omega=0,delta_A=delta_B=1`, Jacobian `[[-4,4],[3,-3]]`,
+trace `-7`, det `0`, eigenvalues `0,-7`), with mean-field-only and
+finite-chain-absorption caveats preserved. F6 separates maximum simultaneous
+occupancy `K` (`P(K>=m)=u_m`, `E[K]=2` at `lambda=1/2`) from ever-active
+recruited range `L` (tails `1,1/2,3/10,41/230,697/6670,...`, first-five sum
+`302/145>2`, certified `E[L] in [2.21968,2.22652]`, supermartingale tail
+certificate and independent ordered-state checker); strict `(L2)->1` from
+one seed fails at `lambda=2` (first-event death `1/5` for every `N>1`,
+`P_N(T>h)<=4/5`, `limsup_N P_N(tau_N>t_N)<=2/3<1`), while positive-probability
+diagonal survival, fixed-horizon positive limits, conditioning and
+noncommuting iterated limits (`2/3` vs `0`) remain; two-state jump returns
+are exactly `2` events versus continuous `(1+epsilon)/epsilon`. No
+physical/quantum/gravity lift is claimed, and no positive rootless
+autonomous cumulative-organization world has yet been demonstrated beyond
+calibration/constructed prototypes.
 
 ## Immediate Round-4 obligations
 

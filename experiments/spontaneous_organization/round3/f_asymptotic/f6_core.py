@@ -33,9 +33,17 @@ Models implemented
 
        b_k = 2*lambda   for k >= 1,      d_1 = 1,  d_k = 2 for k >= 2.
 
-   Finite capacity N suppresses recruitment at k=N (b_N = 0).  The model has a
-   genuine self-generated neighbourhood: the range R(w) = union of ever-active
-   sites is an interval; |R| = L is classified exactly below.
+   Finite capacity N suppresses recruitment at k=N (b_N = 0).  Two distinct
+   spatial quantities are kept separate:
+
+   * K = maximum simultaneous occupancy = maximum interval length reached.
+     P(K >= m) = P_1(hit m before 0) = u_m is the birth-death hitting
+     probability.
+   * L = |R(w)| = size of the ever-active recruited range, R(w) = union_n of
+     active sites at event n.  The interval can shift, so L >= K can be
+     strict (e.g. {0}->{0,1}->{1}->{1,2} has K=2, L=3).  P(L >= m) is computed
+     exactly by a finite absorbing Markov chain on the slack state
+     (a,k,b), where s=a+k+b is the current historical range length.
 
 No physical, metric, dimension, geometric or quantum-gravity claim is made:
 the integer index line is an explicitly declared specialization used to get
@@ -101,28 +109,52 @@ def finite_two_state_chain(eps: Fraction) -> Dict[str, object]:
     eps = Fraction(eps)
     if eps <= 0:
         raise ValueError("eps must be positive")
-    pi0 = Fraction(1) / (1 + eps)
-    pi1 = eps / (1 + eps)
-    # Mean return times m_i = 1/pi_i (Norris Thm 1.7.7).
-    m0 = 1 / pi0
-    m1 = 1 / pi1
-    # From state 1 the total exit rate is 1 (only jump to 0), so mean hit 0 = 1.
-    mean_hit0_from1 = Fraction(1)
+    # Continuous-time stationary law of the rate chain q(0,1)=eps, q(1,0)=1.
+    ct_pi0 = Fraction(1) / (1 + eps)
+    ct_pi1 = eps / (1 + eps)
+    # Embedded jump chain: 0->1 and 1->0 deterministically, so its invariant
+    # law is (1/2,1/2) and every return takes exactly 2 events, independent
+    # of eps.  Do NOT apply 1/ct_pi_i to the event-indexed chain.
+    jump_pi0 = Fraction(1, 2)
+    jump_pi1 = Fraction(1, 2)
+    jump_m0 = 1 / jump_pi0
+    jump_m1 = 1 / jump_pi1
+    # Holding-time measure: mean continuous return time to i is
+    # 1/(ct_pi_i * exit_rate_i), not 1/ct_pi_i (exit rates q0=eps, q1=1).
+    q0 = eps
+    q1 = Fraction(1)
+    ct_m0 = 1 / (ct_pi0 * q0)
+    ct_m1 = 1 / (ct_pi1 * q1)
+    # From state 1 the only exit is to 0: one jump event; holding time is
+    # Exp(q1=1) with mean 1 under the declared holding-time measure.
+    mean_hit0_from1_events = Fraction(1)
+    mean_hit0_from1_time = Fraction(1) / q1
     return {
         "eps": str(eps),
-        "stationary_pi0": str(pi0),
-        "stationary_pi1": str(pi1),
-        "mean_return_to0": str(m0),
-        "mean_return_to1": str(m1),
-        "mean_first_hit0_from1": str(mean_hit0_from1),
+        "ct_stationary_pi0": str(ct_pi0),
+        "ct_stationary_pi1": str(ct_pi1),
+        "stationary_pi0": str(ct_pi0),
+        "stationary_pi1": str(ct_pi1),
+        "jump_chain_stationary_pi0": str(jump_pi0),
+        "jump_chain_stationary_pi1": str(jump_pi1),
+        "jump_chain_mean_return_to0_events": str(jump_m0),
+        "jump_chain_mean_return_to1_events": str(jump_m1),
+        "ct_exit_rate_state0": str(q0),
+        "ct_exit_rate_state1": str(q1),
+        "ct_mean_return_time_to0": str(ct_m0),
+        "ct_mean_return_time_to1": str(ct_m1),
+        "mean_first_hit0_from1": str(mean_hit0_from1_events),
+        "mean_first_hit0_from1_events": str(mean_hit0_from1_events),
+        "mean_first_hit0_from1_time": str(mean_hit0_from1_time),
         "p_hit0_from1": "1",
         "p_survive_forever_from1": "0",
         "recurrent": True,
         "positive_recurrent": True,
         "finite_recurrence": True,
-        "stationary_active_mass_positive": pi1 > 0,
+        "stationary_active_mass_positive": ct_pi1 > 0,
         "note": ("finite irreducible positive recurrent; extinct a.s. because 0 "
-                 "is hit and organization is intermittent"),
+                 "is hit and organization is intermittent; jump returns are 2 "
+                 "events, continuous-time returns are (1+eps)/eps for both states"),
     }
 
 
@@ -404,12 +436,41 @@ def interval_expected_events_finite(lam: Fraction, N: int) -> Fraction:
     return (4 * lam ** N - 3 * lam - 1) / (lam - 1)
 
 
-def interval_hitting_prob(lam: Fraction, m: int) -> Fraction:
-    """P_1(hit interval length m before extinction 0), m >= 1.
+def interval_expected_births_infinite(lam: Fraction) -> Fraction:
+    """Exact E_1[number of recruitment/birth events before absorption], lam<1.
 
-    u_m = 1 / (1 + sum_{i=1}^{m-1} rho_i).  m=1 is 1.
-    Closed form: 2(1-lam)/(1-2lam+lam^{1-m}) for lam !=?  The product form is
-    used directly so it also handles lam = 1.
+    Along every absorbed path of the length chain the number of events is
+    T = 2*B + 1 (each birth increases k by 1, each death decreases k by 1,
+    start 1 and end 0).  Hence E[B] = (E[T] - 1)/2 = 2*lam/(1-lam).
+    """
+    lam = Fraction(lam)
+    if not (0 <= lam < 1):
+        raise ValueError("finite expected births only for 0 <= lam < 1")
+    return 2 * lam / (1 - lam)
+
+
+def interval_first_event_death_probability(lam: Fraction,
+                                           cap: Optional[int] = None) -> Fraction:
+    """Probability that the first event from k=1 is boundary damage.
+
+    For cap is None or cap >= 2 this is 1/(2*lam+1).  For cap == 1 birth is
+    suppressed, so the first event is necessarily death (probability 1).
+    """
+    b, d = interval_rates(lam, 1, cap)
+    return d / (b + d)
+
+
+# ---------------------------------------------------------------------------
+# Maximum simultaneous occupancy K = max_n k_n (NOT the ever-active range)
+# ---------------------------------------------------------------------------
+
+def interval_max_occupancy_tail(lam: Fraction, m: int) -> Fraction:
+    """P_1(K >= m) = P_1(hit interval length m before extinction 0), m >= 1.
+
+    This is the maximum simultaneous occupancy / maximum interval length
+    tail, u_m = 1 / (1 + sum_{i=1}^{m-1} rho_i).  It is NOT P(L >= m) for
+    the ever-active recruited range L: an interval can shift and recruit new
+    sites while never exceeding m active sites.
     """
     lam = Fraction(lam)
     m = int(m)
@@ -418,22 +479,23 @@ def interval_hitting_prob(lam: Fraction, m: int) -> Fraction:
     return Fraction(1) / (1 + interval_scale_sum(lam, m))
 
 
-def interval_expected_range_truncated(lam: Fraction, M: int) -> Fraction:
-    """sum_{m=1}^M P(L >= m) = sum_{m=1}^M P_1(hit m before 0)."""
+def interval_expected_max_occupancy_truncated(lam: Fraction, M: int) -> Fraction:
+    """sum_{m=1}^M P(K >= m), truncated tail sum for E[K]."""
     lam = Fraction(lam)
     M = int(M)
     if M < 1:
         raise ValueError("M >= 1")
-    return sum((interval_hitting_prob(lam, m) for m in range(1, M + 1)), Fraction(0))
+    return sum((interval_max_occupancy_tail(lam, m) for m in range(1, M + 1)),
+               Fraction(0))
 
 
-def interval_range_tail_bound(lam: Fraction, M: int) -> Fraction:
-    """Certified geometric tail bound for E[L] truncation at M (lam < 1).
+def interval_max_occupancy_tail_bound(lam: Fraction, M: int) -> Fraction:
+    """Certified geometric tail bound for E[K] truncation at M (lam < 1).
 
     For lam < 1, u_m = 2(1-lam) lam^{m-1} / (1 + (1-2lam) lam^{m-1}).
     D_m := 1+(1-2lam) lam^{m-1} is >= min(1, 2(1-lam)) (positive).
-    Hence u_{m} <= max(1,2(1-lam)) * lam^{m-1} and the tail after M is
-    <= max(1,2(1-lam)) * lam^M / (1-lam).  Bound returned exactly.
+    Hence u_m <= max(1,2(1-lam)) * lam^{m-1} and the tail after M is
+    <= max(1,2(1-lam)) * lam^M / (1-lam).
     """
     lam = Fraction(lam)
     M = int(M)
@@ -443,11 +505,10 @@ def interval_range_tail_bound(lam: Fraction, M: int) -> Fraction:
     return factor * (lam ** M) / (1 - lam)
 
 
-def interval_hitting_prob_closed(lam: Fraction, m: int) -> Fraction:
-    """Alternative closed form for P_1(hit m before 0), m>=1, lam != 1.
+def interval_max_occupancy_tail_closed(lam: Fraction, m: int) -> Fraction:
+    """Alternative closed form for P_1(K >= m), m>=1, lam != 1.
 
-    u_m = 2(1-lam)/(1-2lam+lam^{1-m}); derived from the scale sum.
-    At lam=1 use 2/(m+1).
+    u_m = 2(1-lam)/(1-2lam+lam^{1-m}); at lam=1 use 2/(m+1).
     """
     lam = Fraction(lam)
     m = int(m)
@@ -458,12 +519,200 @@ def interval_hitting_prob_closed(lam: Fraction, m: int) -> Fraction:
     return 2 * (1 - lam) / (1 - 2 * lam + lam ** (1 - m))
 
 
-def interval_expected_range_exact_special(lam: Fraction) -> Optional[Fraction]:
-    """Closed-form E[L] for the special case lam=1/2 (equals 2)."""
+def interval_expected_max_occupancy_exact_special(lam: Fraction) -> Optional[Fraction]:
+    """Exact E[K] for the special case lam=1/2 (equals 2; not E[L])."""
     lam = Fraction(lam)
     if lam == Fraction(1, 2):
         return Fraction(2)
     return None
+
+
+# ---------------------------------------------------------------------------
+# Ever-active recruited range L = |union_n active sites at event n|
+# ---------------------------------------------------------------------------
+
+def _canonical_slack_state(a: int, k: int, b: int) -> Tuple[int, int, int]:
+    """Reflection-symmetric representative (a,k,b) with a <= b."""
+    return (a, k, b) if a <= b else (b, k, a)
+
+
+def interval_ever_active_states(m: int) -> List[Tuple[int, int, int]]:
+    """Canonical slack states with historical range s=a+k+b <= m-1.
+
+    Before L reaches m, the process lives on the finite set of canonical
+    triples (a,k,b), a<=b, k>=1, a+k+b<=m-1.  Here a is the number of
+    inactive sites inside the historical range to the left of the current
+    active interval [l,r], b the number to the right, and k=r-l+1; thus
+    a+k+b = (max ever r) - (min ever l) + 1 is the current historical range.
+    """
+    if m < 1:
+        raise ValueError("m >= 1")
+    reps = set()
+    for k in range(1, m):
+        rem = m - 1 - k
+        for a in range(rem + 1):
+            for b in range(rem + 1 - a):
+                reps.add(_canonical_slack_state(a, k, b))
+    return sorted(reps)
+
+
+def _ever_active_transitions(state: Tuple[int, int, int], lam: Fraction,
+                             m: int) -> Dict[object, Fraction]:
+    """Aggregated embedded-chain transitions for one canonical slack state.
+
+    Returns a dict keyed by canonical next state, the string 'success' when
+    historical range reaches m, and omitted when absorption occurs.  Rates
+    are exactly those of the declared colony; probabilities are exact.
+    """
+    a, k, b = state
+    s = a + k + b
+    agg: Dict[object, Fraction] = {}
+
+    def add(prob: Fraction, nxt: object) -> None:
+        if nxt is None:
+            return
+        if nxt == "success":
+            key: object = "success"
+        else:
+            key = _canonical_slack_state(*nxt)  # type: ignore[arg-type]
+        agg[key] = agg.get(key, Fraction(0)) + prob
+
+    if k == 1:
+        tot = 2 * lam + 1
+        # birth left
+        if a > 0:
+            nxt_l: object = (a - 1, 2, b)
+        else:
+            nxt_l = "success" if s + 1 == m else (0, 2, b)
+        add(lam / tot, nxt_l)
+        # birth right
+        if b > 0:
+            nxt_r: object = (a, 2, b - 1)
+        else:
+            nxt_r = "success" if s + 1 == m else (a, 2, 0)
+        add(lam / tot, nxt_r)
+        # boundary damage kills the single site
+        add(Fraction(1) / tot, None)
+    else:
+        tot = 2 * lam + 2
+        if a > 0:
+            nxt_l = (a - 1, k + 1, b)
+        else:
+            nxt_l = "success" if s + 1 == m else (0, k + 1, b)
+        add(lam / tot, nxt_l)
+        if b > 0:
+            nxt_r = (a, k + 1, b - 1)
+        else:
+            nxt_r = "success" if s + 1 == m else (a, k + 1, 0)
+        add(lam / tot, nxt_r)
+        add(Fraction(1) / tot, (a + 1, k - 1, b))
+        add(Fraction(1) / tot, (a, k - 1, b + 1))
+    return agg
+
+
+def interval_ever_active_tail(lam: Fraction, m: int) -> Fraction:
+    """Exact P_1(L >= m) for the ever-active recruited range L.
+
+    Finite absorbing-chain linear solve on canonical slack states
+    (a,k,b), a<=b, a+k+b<=m-1; target historical range m; absorption when
+    k=1 is damaged.  Exact Fraction arithmetic, stdlib only.
+    """
+    lam = Fraction(lam)
+    m = int(m)
+    if lam <= 0:
+        raise ValueError("lam > 0")
+    if m < 1:
+        raise ValueError("m >= 1")
+    if m == 1:
+        return Fraction(1)
+    states = interval_ever_active_states(m)
+    idx = {st: i for i, st in enumerate(states)}
+    n = len(states)
+    A = [[Fraction(0) for _ in range(n)] for _ in range(n)]
+    rhs = [Fraction(0) for _ in range(n)]
+    for st, i in idx.items():
+        A[i][i] = Fraction(1)
+        for nxt, prob in _ever_active_transitions(st, lam, m).items():
+            if nxt == "success":
+                rhs[i] += prob
+            else:
+                A[i][idx[nxt]] -= prob
+    sol = solve_linear_fraction(A, rhs)
+    return sol[idx[(0, 1, 0)]]
+
+
+def interval_ever_active_tails(lam: Fraction, M: int) -> List[Fraction]:
+    """Exact list [P(L>=1), ..., P(L>=M)] by enumeration."""
+    lam = Fraction(lam)
+    M = int(M)
+    if M < 1:
+        raise ValueError("M >= 1")
+    return [interval_ever_active_tail(lam, m) for m in range(1, M + 1)]
+
+
+def interval_ever_active_supermartingale_base(lam: Fraction) -> Fraction:
+    """Maximal rational s>1 making the killed s^{A+B} process a supermartingale.
+
+    For coordinates A=-l, B=r, A+B=k-1.  The conditions are s<=1/lam
+    (from k>=2) and s<=1+1/(2*lam) (from k=1 killed), so take the minimum.
+    Valid for 0<lam<1; at lam=1/2 this equals 2.
+    """
+    lam = Fraction(lam)
+    if not (0 < lam < 1):
+        raise ValueError("supermartingale bound requires 0 < lam < 1")
+    return min(Fraction(1) / lam, Fraction(1) + Fraction(1) / (2 * lam))
+
+
+def interval_ever_active_tail_sum_bound(lam: Fraction, M: int) -> Fraction:
+    """Certified upper bound on sum_{m>M} P(L >= m) for 0<lam<1.
+
+    Theorem: with s = min(1/lam, 1+1/(2*lam)), the killed supermartingales
+    s^{A+B}, s^A, s^B imply P(L>=m) <= m * s^{-(m-1)} for every m>=1.
+    Hence the tail after M is at most
+        sum_{m=M+1}^inf m r^{m-1} = r^M ((M+1)-M r)/(1-r)^2,  r=1/s.
+    Exact Fraction, certified for the declared jump chain.
+    """
+    lam = Fraction(lam)
+    M = int(M)
+    if M < 1:
+        raise ValueError("M >= 1")
+    s = interval_ever_active_supermartingale_base(lam)
+    r = Fraction(1) / s
+    return (r ** M) * (Fraction(M + 1) - M * r) / ((1 - r) ** 2)
+
+
+def interval_ever_active_expected_bounds(lam: Fraction, M: int,
+                                         tails: Optional[Sequence[Fraction]] = None
+                                         ) -> Dict[str, object]:
+    """Exact lower bound and certified upper bound for E[L], 0<lam<1.
+
+    Lower bound is sum_{m=1}^M P(L>=m) from exact enumeration; upper bound
+    is min(lower + supermartingale tail bound,
+              1 + E[births] = 1 + 2 lam/(1-lam)) since L <= 1 + #births.
+    """
+    lam = Fraction(lam)
+    M = int(M)
+    if not (0 < lam < 1):
+        raise ValueError("finite mean ever-active range bounds require 0 < lam < 1")
+    if tails is None:
+        tails = interval_ever_active_tails(lam, M)
+    if len(tails) != M:
+        raise ValueError("tails length must equal M")
+    partial = sum(tails, Fraction(0))
+    tail_bound = interval_ever_active_tail_sum_bound(lam, M)
+    supermartingale_upper = partial + tail_bound
+    birth_upper = Fraction(1) + interval_expected_births_infinite(lam)
+    upper = min(supermartingale_upper, birth_upper)
+    return {
+        "M": M,
+        "partial_sum_lower_bound": str(partial),
+        "supermartingale_tail_bound": str(tail_bound),
+        "supermartingale_upper_bound": str(supermartingale_upper),
+        "birth_domination_upper_bound": str(birth_upper),
+        "certified_upper_bound": str(upper),
+        "certified_lower_bound": str(partial),
+        "supermartingale_base": str(interval_ever_active_supermartingale_base(lam)),
+    }
 
 
 # ---------------------------------------------------------------------------

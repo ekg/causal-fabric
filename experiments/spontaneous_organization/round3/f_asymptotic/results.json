@@ -229,12 +229,22 @@
   },
   "finite_two_state": [
     {
+      "ct_exit_rate_state0": "1/3",
+      "ct_exit_rate_state1": "1",
+      "ct_mean_return_time_to0": "4",
+      "ct_mean_return_time_to1": "4",
+      "ct_stationary_pi0": "3/4",
+      "ct_stationary_pi1": "1/4",
       "eps": "1/3",
       "finite_recurrence": true,
+      "jump_chain_mean_return_to0_events": "2",
+      "jump_chain_mean_return_to1_events": "2",
+      "jump_chain_stationary_pi0": "1/2",
+      "jump_chain_stationary_pi1": "1/2",
       "mean_first_hit0_from1": "1",
-      "mean_return_to0": "4/3",
-      "mean_return_to1": "4",
-      "note": "finite irreducible positive recurrent; extinct a.s. because 0 is hit and organization is intermittent",
+      "mean_first_hit0_from1_events": "1",
+      "mean_first_hit0_from1_time": "1",
+      "note": "finite irreducible positive recurrent; extinct a.s. because 0 is hit and organization is intermittent; jump returns are 2 events, continuous-time returns are (1+eps)/eps for both states",
       "p_hit0_from1": "1",
       "p_survive_forever_from1": "0",
       "positive_recurrent": true,
@@ -244,12 +254,22 @@
       "stationary_pi1": "1/4"
     },
     {
+      "ct_exit_rate_state0": "1/2",
+      "ct_exit_rate_state1": "1",
+      "ct_mean_return_time_to0": "3",
+      "ct_mean_return_time_to1": "3",
+      "ct_stationary_pi0": "2/3",
+      "ct_stationary_pi1": "1/3",
       "eps": "1/2",
       "finite_recurrence": true,
+      "jump_chain_mean_return_to0_events": "2",
+      "jump_chain_mean_return_to1_events": "2",
+      "jump_chain_stationary_pi0": "1/2",
+      "jump_chain_stationary_pi1": "1/2",
       "mean_first_hit0_from1": "1",
-      "mean_return_to0": "3/2",
-      "mean_return_to1": "3",
-      "note": "finite irreducible positive recurrent; extinct a.s. because 0 is hit and organization is intermittent",
+      "mean_first_hit0_from1_events": "1",
+      "mean_first_hit0_from1_time": "1",
+      "note": "finite irreducible positive recurrent; extinct a.s. because 0 is hit and organization is intermittent; jump returns are 2 events, continuous-time returns are (1+eps)/eps for both states",
       "p_hit0_from1": "1",
       "p_survive_forever_from1": "0",
       "positive_recurrent": true,
@@ -667,167 +687,279 @@
   ],
   "interval_infinite": [
     {
+      "ever_active_range": {
+        "E_range_finite": true,
+        "M": 8,
+        "birth_domination_upper_bound": "5/3",
+        "certified_lower_bound_E_L": "6241083590/4087559013",
+        "certified_upper_bound_E_L": "18224887622189/11919322081908",
+        "definition": "L = |union_n {i: site i active at event n}| = ever-active recruited range size; L>=K and L>K is possible when the interval shifts and recruits a never-active site",
+        "first_five_tail_sum": "1215/799",
+        "p_range_infinite": "0",
+        "supermartingale_base": "3",
+        "supermartingale_tail_bound": "19/8748",
+        "supermartingale_upper_bound": "18224887622189/11919322081908",
+        "tails": {
+          "1": "1",
+          "2": "1/3",
+          "3": "5/39",
+          "4": "47/1053",
+          "5": "937/64719",
+          "6": "643223/143793633",
+          "7": "1286729527/963422920077",
+          "8": "2836845076863/7294018792874101"
+        }
+      },
       "expected_events_infinite": "7/3",
       "expected_time_infinite": "4/3",
-      "hitting_probabilities_hit_m_before_0": {
-        "1": "1",
-        "10": "1/174763",
-        "2": "1/3",
-        "3": "1/11",
-        "5": "1/171"
-      },
       "lam": "1/4",
+      "max_occupancy": {
+        "E_max_occupancy_finite": true,
+        "M": 25,
+        "certified_lower_bound": "82345637645183334486119536603358121392324082666352998654772002465251602424330583436362813579283913864826812683265925399244308610103741894635119077761459/56583329536481326226815202769931709558767672451354231576179601046091386768303911293679525937624303080786579948499096040317040599233703070756598940660867",
+        "certified_tail_bound": "1/562949953421312",
+        "certified_upper_bound": "46356472876804250696241289783584455100613923669543937958111927937000151800192717213949359468057824478101504495705351481798171828477855290889598175790798734750203475075/31853582726984910118437306254290492418723380362032785067986376342279277090852363094620715798610590782818930764610664107701015261375757988642732956231489079476962197504",
+        "definition": "K = max_n k_n = maximum simultaneous occupancy / maximum interval length; P(K>=m)=u_m=P_1(hit m before 0)",
+        "p_max_occupancy_infinite": "0",
+        "partial_sum_lower_bound": "82345637645183334486119536603358121392324082666352998654772002465251602424330583436362813579283913864826812683265925399244308610103741894635119077761459/56583329536481326226815202769931709558767672451354231576179601046091386768303911293679525937624303080786579948499096040317040599233703070756598940660867",
+        "tails_hit_m_before_0": {
+          "1": "1",
+          "10": "1/174763",
+          "2": "1/3",
+          "3": "1/11",
+          "5": "1/171"
+        }
+      },
       "p_extinction": "1",
       "p_k_from_k1_k2_k3": [
         "0",
         "0",
         "0"
       ],
-      "p_survival_infinite": "0",
-      "range": {
-        "E_range_finite": true,
-        "M": 25,
-        "certified_tail_bound": "1/562949953421312",
-        "lower": "82345637645183334486119536603358121392324082666352998654772002465251602424330583436362813579283913864826812683265925399244308610103741894635119077761459/56583329536481326226815202769931709558767672451354231576179601046091386768303911293679525937624303080786579948499096040317040599233703070756598940660867",
-        "p_range_infinite": "0",
-        "partial_E_range": "82345637645183334486119536603358121392324082666352998654772002465251602424330583436362813579283913864826812683265925399244308610103741894635119077761459/56583329536481326226815202769931709558767672451354231576179601046091386768303911293679525937624303080786579948499096040317040599233703070756598940660867",
-        "upper": "46356472876804250696241289783584455100613923669543937958111927937000151800192717213949359468057824478101504495705351481798171828477855290889598175790798734750203475075/31853582726984910118437306254290492418723380362032785067986376342279277090852363094620715798610590782818930764610664107701015261375757988642732956231489079476962197504"
-      }
+      "p_survival_infinite": "0"
     },
     {
+      "ever_active_range": {
+        "E_range_finite": true,
+        "M": 12,
+        "birth_domination_upper_bound": "3",
+        "certified_lower_bound_E_L": "3335377056548115173/1502638653143181922",
+        "certified_upper_bound_E_L": "1712972288238636105303/769350990409309144064",
+        "definition": "L = |union_n {i: site i active at event n}| = ever-active recruited range size; L>=K and L>K is possible when the interval shifts and recruits a never-active site",
+        "first_five_tail_sum": "302/145",
+        "p_range_infinite": "0",
+        "supermartingale_base": "2",
+        "supermartingale_tail_bound": "7/1024",
+        "supermartingale_upper_bound": "1712972288238636105303/769350990409309144064",
+        "tails": {
+          "1": "1",
+          "10": "30015698810262323609/4918815505064076464690",
+          "11": "2025640402120957308404185/601458903882937126177912102",
+          "12": "689554584265687145739321330267/373442046191570799514067128904186",
+          "2": "1/2",
+          "3": "3/10",
+          "4": "41/230",
+          "5": "697/6670",
+          "6": "117723/1946770",
+          "7": "3551297/102682048",
+          "8": "52647654247/2689693931456",
+          "9": "1120657702663569/102112797992411810"
+        }
+      },
       "expected_events_infinite": "5",
       "expected_time_infinite": "2",
-      "hitting_probabilities_hit_m_before_0": {
-        "1": "1",
-        "10": "1/512",
-        "2": "1/2",
-        "3": "1/4",
-        "5": "1/16"
-      },
       "lam": "1/2",
+      "max_occupancy": {
+        "E_max_occupancy_finite": true,
+        "M": 25,
+        "certified_lower_bound": "33554431/16777216",
+        "certified_tail_bound": "1/16777216",
+        "certified_upper_bound": "2",
+        "definition": "K = max_n k_n = maximum simultaneous occupancy / maximum interval length; P(K>=m)=u_m=P_1(hit m before 0)",
+        "exact_E_max_occupancy": "2",
+        "p_max_occupancy_infinite": "0",
+        "partial_sum_lower_bound": "33554431/16777216",
+        "tails_hit_m_before_0": {
+          "1": "1",
+          "10": "1/512",
+          "2": "1/2",
+          "3": "1/4",
+          "5": "1/16"
+        }
+      },
       "p_extinction": "1",
       "p_k_from_k1_k2_k3": [
         "0",
         "0",
         "0"
       ],
-      "p_survival_infinite": "0",
-      "range": {
-        "E_range_finite": true,
-        "M": 25,
-        "certified_tail_bound": "1/16777216",
-        "exact_E_range": "2",
-        "lower": "33554431/16777216",
-        "p_range_infinite": "0",
-        "partial_E_range": "33554431/16777216",
-        "upper": "2"
-      }
+      "p_survival_infinite": "0"
     },
     {
+      "ever_active_range": {
+        "E_range_finite": true,
+        "M": 8,
+        "birth_domination_upper_bound": "7",
+        "certified_lower_bound_E_L": "1764932007526/579272391595",
+        "certified_upper_bound_E_L": "7",
+        "definition": "L = |union_n {i: site i active at event n}| = ever-active recruited range size; L>=K and L>K is possible when the interval shifts and recruits a never-active site",
+        "first_five_tail_sum": "32525/12497",
+        "p_range_infinite": "0",
+        "supermartingale_base": "4/3",
+        "supermartingale_tail_bound": "19683/4096",
+        "supermartingale_upper_bound": "18630979986590881/2372699715973120",
+        "tails": {
+          "1": "1",
+          "2": "3/5",
+          "3": "63/145",
+          "4": "891/2755",
+          "5": "290547/1187215",
+          "6": "8657308269/46214843275",
+          "7": "368738733858273/2550343035350575",
+          "8": "44851675847562951201/399489818209522308095"
+        }
+      },
       "expected_events_infinite": "13",
       "expected_time_infinite": "4",
-      "hitting_probabilities_hit_m_before_0": {
-        "1": "1",
-        "10": "19683/504605",
-        "2": "3/5",
-        "3": "9/23",
-        "5": "81/431"
-      },
       "lam": "3/4",
-      "p_extinction": "1",
-      "p_k_from_k1_k2_k3": [
-        "0",
-        "0",
-        "0"
-      ],
-      "p_survival_infinite": "0",
-      "range": {
-        "E_range_finite": true,
+      "max_occupancy": {
+        "E_max_occupancy_finite": true,
         "M": 25,
+        "certified_lower_bound": "70411825798202047714225364068274918529651451323179238073648658830675444515695520140425825533346703359939277583389538468282075859913900434757792500306012823911052530188441023389831/23827519204431794350048209895326457472945010869767702288311033886008663614464889075470975017068212316261309666063967068285673596779434486309503575035933921304151487051942478750135",
         "certified_tail_bound": "847288609443/281474976710656",
-        "lower": "70411825798202047714225364068274918529651451323179238073648658830675444515695520140425825533346703359939277583389538468282075859913900434757792500306012823911052530188441023389831/23827519204431794350048209895326457472945010869767702288311033886008663614464889075470975017068212316261309666063967068285673596779434486309503575035933921304151487051942478750135",
-        "p_range_infinite": "0",
-        "partial_E_range": "70411825798202047714225364068274918529651451323179238073648658830675444515695520140425825533346703359939277583389538468282075859913900434757792500306012823911052530188441023389831/23827519204431794350048209895326457472945010869767702288311033886008663614464889075470975017068212316261309666063967068285673596779434486309503575035933921304151487051942478750135",
-        "upper": "19839355812316888090637303321851707928576356906218876068444103354237770031984567558705294476995925116948185273406496942656425827422605216571897135504856573024464215165390920391997087747978263941/6706850413140147896061436724757837780735336545780812771843129581001441423968950754962015092443775873812184039808920427056854917676948654920425641657920272257408585296632899141959993300415938560"
-      }
-    },
-    {
-      "expected_events_infinite": "infinity",
-      "expected_time_infinite": "infinity",
-      "hitting_probabilities_hit_m_before_0": {
-        "1": "1",
-        "10": "2/11",
-        "2": "2/3",
-        "3": "1/2",
-        "5": "1/3"
+        "certified_upper_bound": "19839355812316888090637303321851707928576356906218876068444103354237770031984567558705294476995925116948185273406496942656425827422605216571897135504856573024464215165390920391997087747978263941/6706850413140147896061436724757837780735336545780812771843129581001441423968950754962015092443775873812184039808920427056854917676948654920425641657920272257408585296632899141959993300415938560",
+        "definition": "K = max_n k_n = maximum simultaneous occupancy / maximum interval length; P(K>=m)=u_m=P_1(hit m before 0)",
+        "p_max_occupancy_infinite": "0",
+        "partial_sum_lower_bound": "70411825798202047714225364068274918529651451323179238073648658830675444515695520140425825533346703359939277583389538468282075859913900434757792500306012823911052530188441023389831/23827519204431794350048209895326457472945010869767702288311033886008663614464889075470975017068212316261309666063967068285673596779434486309503575035933921304151487051942478750135",
+        "tails_hit_m_before_0": {
+          "1": "1",
+          "10": "19683/504605",
+          "2": "3/5",
+          "3": "9/23",
+          "5": "81/431"
+        }
       },
-      "lam": "1",
       "p_extinction": "1",
       "p_k_from_k1_k2_k3": [
         "0",
         "0",
         "0"
       ],
-      "p_survival_infinite": "0",
-      "range": {
-        "E_range_finite": false,
-        "M": 50,
-        "divergence_witness": "P(L>=m)=2/(m+1); sum_m 2/(m+1)=infinity; L finite a.s.",
-        "p_range_infinite": "0",
-        "partial_E_range": "10904958651492685640759/1549522252122998353200"
-      }
+      "p_survival_infinite": "0"
     },
     {
+      "ever_active_range": {
+        "E_range_finite": false,
+        "definition": "L = ever-active recruited range size; L>=K, so E[K]=infinity implies E[L]=infinity",
+        "divergence_witness": "K_max<=L; E[K_max]=infinity at lambda=1 and L<infinity a.s.",
+        "p_range_infinite": "0",
+        "tails": {
+          "1": "1",
+          "2": "2/3",
+          "3": "8/15",
+          "4": "4/9",
+          "5": "4126/10845"
+        }
+      },
       "expected_events_infinite": "infinity",
       "expected_time_infinite": "infinity",
-      "hitting_probabilities_hit_m_before_0": {
-        "1": "1",
-        "10": "19683/38854",
-        "2": "3/4",
-        "3": "9/14",
-        "5": "81/146"
+      "lam": "1",
+      "max_occupancy": {
+        "E_max_occupancy_finite": false,
+        "definition": "K = max_n k_n; P(K>=m)=u_m=2/(m+1) at lambda=1",
+        "divergence_witness": "u_m=2/(m+1); sum_m 2/(m+1)=infinity; K finite a.s.",
+        "p_max_occupancy_infinite": "0",
+        "tails_hit_m_before_0": {
+          "1": "1",
+          "10": "2/11",
+          "2": "2/3",
+          "3": "1/2",
+          "5": "1/3"
+        }
       },
+      "p_extinction": "1",
+      "p_k_from_k1_k2_k3": [
+        "0",
+        "0",
+        "0"
+      ],
+      "p_survival_infinite": "0"
+    },
+    {
+      "ever_active_range": {
+        "E_range_finite": false,
+        "P_L_infinity_equals_P_T_infinity": true,
+        "definition": "L = ever-active recruited range size; on survival the birth-death chain escapes to infinity, so L=infinity",
+        "p_range_infinite": "1/2",
+        "tails": {
+          "1": "1",
+          "2": "3/4",
+          "3": "45/68",
+          "4": "5427/8908",
+          "5": "1371573/2383676"
+        }
+      },
+      "expected_events_infinite": "infinity",
+      "expected_time_infinite": "infinity",
       "lam": "3/2",
+      "max_occupancy": {
+        "E_max_occupancy_finite": false,
+        "L_max_occupancy_infinity_with_probability_p": true,
+        "definition": "K = max_n k_n; P(K>=m)=u_m=P_1(hit m before 0)",
+        "p_max_occupancy_infinite": "1/2",
+        "tails_hit_m_before_0": {
+          "1": "1",
+          "10": "19683/38854",
+          "2": "3/4",
+          "3": "9/14",
+          "5": "81/146"
+        }
+      },
       "p_extinction": "1/2",
       "p_k_from_k1_k2_k3": [
         "1/2",
         "2/3",
         "7/9"
       ],
-      "p_survival_infinite": "1/2",
-      "range": {
-        "E_range_finite": false,
-        "L_is_infinity_with_probability_p": true,
-        "M": 10,
-        "p_range_infinite": "1/2",
-        "partial_E_range": "1726646071768463624455/281928258389915370772"
-      }
+      "p_survival_infinite": "1/2"
     },
     {
+      "ever_active_range": {
+        "E_range_finite": false,
+        "P_L_infinity_equals_P_T_infinity": true,
+        "definition": "L = ever-active recruited range size; on survival the birth-death chain escapes to infinity, so L=infinity",
+        "p_range_infinite": "2/3",
+        "tails": {
+          "1": "1",
+          "2": "4/5",
+          "3": "48/65",
+          "4": "1424/2015",
+          "5": "216544/314185"
+        }
+      },
       "expected_events_infinite": "infinity",
       "expected_time_infinite": "infinity",
-      "hitting_probabilities_hit_m_before_0": {
-        "1": "1",
-        "10": "1024/1535",
-        "2": "4/5",
-        "3": "8/11",
-        "5": "32/47"
-      },
       "lam": "2",
+      "max_occupancy": {
+        "E_max_occupancy_finite": false,
+        "L_max_occupancy_infinity_with_probability_p": true,
+        "definition": "K = max_n k_n; P(K>=m)=u_m=P_1(hit m before 0)",
+        "p_max_occupancy_infinite": "2/3",
+        "tails_hit_m_before_0": {
+          "1": "1",
+          "10": "1024/1535",
+          "2": "4/5",
+          "3": "8/11",
+          "5": "32/47"
+        }
+      },
       "p_extinction": "1/3",
       "p_k_from_k1_k2_k3": [
         "2/3",
         "5/6",
         "11/12"
       ],
-      "p_survival_infinite": "2/3",
-      "range": {
-        "E_range_finite": false,
-        "L_is_infinity_with_probability_p": true,
-        "M": 10,
-        "p_range_infinite": "2/3",
-        "partial_E_range": "141086509331823621/19458433076776265"
-      }
+      "p_survival_infinite": "2/3"
     }
   ],
   "interval_large_N_witnesses": [
@@ -971,7 +1103,20 @@
       "lim_t_to_inf_lim_N_to_inf_P_N_T_gt_t": "2/3"
     },
     "lam": "2",
-    "p_survival_infinite": "2/3"
+    "p_survival_infinite": "2/3",
+    "single_seed_growing_horizon": {
+      "claim": "From the single seed k=1, (L2) in the strict form P(tau_N>t_N)->1 is FALSE for every capacity N>1: first-event death has probability 1/5 at lambda=2, giving P_N(T>h)<=4/5 for all h>=1.  Coupling to the infinite line gives the sharper limsup bound P_N(tau_N>t)->p_1=2/3.  Positive persistence is still exact: fixed-horizon limits equal P_inf(tau>t)>0, and positive-probability growing horizons along a diagonal have limit p_1=2/3; conditioned on infinite-line survival tau=inf. The model does NOT realize (L2)->1 from a single seed.",
+      "first_event_death_probability_by_capacity": {
+        "1": "1",
+        "2": "1/5",
+        "3": "1/5",
+        "4": "1/5"
+      },
+      "first_event_death_probability_unbounded": "1/5",
+      "first_event_survival_at_event_1": "4/5",
+      "p_survival_infinite_limit": "2/3",
+      "upper_bound_on_P_N_T_gt_h_for_h_ge_1_and_N_gt_1": "4/5"
+    }
   },
   "reflecting_cap_null_recurrence": {
     "limit_statement": "each finite cap M is positive recurrent with mean return 2M and P_1(hit 0 before M)=(M-1)/M -> 1; limit chain is recurrent with infinite mean return and no invariant probability (null recurrent)",

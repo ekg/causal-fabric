@@ -93,43 +93,97 @@ def build() -> Dict[str, object]:
         p_surv = core.interval_survival_prob(lam)
         et = core.interval_expected_time_infinite(lam)
         ej = core.interval_expected_events_infinite(lam)
-        hitting = {str(m): str(core.interval_hitting_prob(lam, m)) for m in [1, 2, 3, 5, 10]}
+        max_occ_tails = {
+            str(m): str(core.interval_max_occupancy_tail(lam, m))
+            for m in [1, 2, 3, 5, 10]
+        }
         if lam < 1:
-            M = 25
-            part = core.interval_expected_range_truncated(lam, M)
-            tail = core.interval_range_tail_bound(lam, M)
-            range_info = {
+            Mmax = 25
+            part_max = core.interval_expected_max_occupancy_truncated(lam, Mmax)
+            tail_max = core.interval_max_occupancy_tail_bound(lam, Mmax)
+            max_occ_info = {
+                "definition": (
+                    "K = max_n k_n = maximum simultaneous occupancy / maximum "
+                    "interval length; P(K>=m)=u_m=P_1(hit m before 0)"
+                ),
+                "tails_hit_m_before_0": max_occ_tails,
+                "M": Mmax,
+                "partial_sum_lower_bound": str(part_max),
+                "certified_tail_bound": str(tail_max),
+                "certified_lower_bound": str(part_max),
+                "certified_upper_bound": str(part_max + tail_max),
+                "p_max_occupancy_infinite": "0",
+                "E_max_occupancy_finite": True,
+            }
+            if lam == Fraction(1, 2):
+                max_occ_info["exact_E_max_occupancy"] = str(
+                    core.interval_expected_max_occupancy_exact_special(lam)
+                )
+            M = 12 if lam == Fraction(1, 2) else 8
+            ever_tails = core.interval_ever_active_tails(lam, M)
+            bounds = core.interval_ever_active_expected_bounds(lam, M, tails=ever_tails)
+            ever_info = {
+                "definition": (
+                    "L = |union_n {i: site i active at event n}| = ever-active "
+                    "recruited range size; L>=K and L>K is possible when the "
+                    "interval shifts and recruits a never-active site"
+                ),
+                "tails": {str(i + 1): str(v) for i, v in enumerate(ever_tails)},
+                "first_five_tail_sum": str(sum(ever_tails[:5], Fraction(0))),
                 "M": M,
-                "partial_E_range": str(part),
-                "certified_tail_bound": str(tail),
-                "lower": str(part),
-                "upper": str(part + tail),
+                "certified_lower_bound_E_L": bounds["certified_lower_bound"],
+                "certified_upper_bound_E_L": bounds["certified_upper_bound"],
+                "supermartingale_tail_bound": bounds["supermartingale_tail_bound"],
+                "supermartingale_upper_bound": bounds["supermartingale_upper_bound"],
+                "birth_domination_upper_bound": bounds["birth_domination_upper_bound"],
+                "supermartingale_base": bounds["supermartingale_base"],
                 "p_range_infinite": "0",
                 "E_range_finite": True,
             }
-            if lam == Fraction(1, 2):
-                range_info["exact_E_range"] = str(core.interval_expected_range_exact_special(lam))
         elif lam == 1:
-            M = 50
-            part = core.interval_expected_range_truncated(lam, M)
-            harmonic_partial = str(part)
-            range_info = {
-                "M": M,
-                "partial_E_range": harmonic_partial,
+            ever_tails = core.interval_ever_active_tails(lam, 5)
+            max_occ_info = {
+                "definition": (
+                    "K = max_n k_n; P(K>=m)=u_m=2/(m+1) at lambda=1"
+                ),
+                "tails_hit_m_before_0": max_occ_tails,
+                "p_max_occupancy_infinite": "0",
+                "E_max_occupancy_finite": False,
+                "divergence_witness": (
+                    "u_m=2/(m+1); sum_m 2/(m+1)=infinity; K finite a.s."
+                ),
+            }
+            ever_info = {
+                "definition": (
+                    "L = ever-active recruited range size; L>=K, so E[K]=infinity "
+                    "implies E[L]=infinity"
+                ),
+                "tails": {str(i + 1): str(v) for i, v in enumerate(ever_tails)},
                 "p_range_infinite": "0",
                 "E_range_finite": False,
                 "divergence_witness": (
-                    "P(L>=m)=2/(m+1); sum_m 2/(m+1)=infinity; L finite a.s."
+                    "K_max<=L; E[K_max]=infinity at lambda=1 and L<infinity a.s."
                 ),
             }
         else:
-            M = 10
-            part = core.interval_expected_range_truncated(lam, M)
-            range_info = {
-                "M": M,
-                "partial_E_range": str(part),
+            ever_tails = core.interval_ever_active_tails(lam, 5)
+            max_occ_info = {
+                "definition": (
+                    "K = max_n k_n; P(K>=m)=u_m=P_1(hit m before 0)"
+                ),
+                "tails_hit_m_before_0": max_occ_tails,
+                "p_max_occupancy_infinite": str(p_surv),
+                "L_max_occupancy_infinity_with_probability_p": True,
+                "E_max_occupancy_finite": False,
+            }
+            ever_info = {
+                "definition": (
+                    "L = ever-active recruited range size; on survival the "
+                    "birth-death chain escapes to infinity, so L=infinity"
+                ),
+                "tails": {str(i + 1): str(v) for i, v in enumerate(ever_tails)},
                 "p_range_infinite": str(p_surv),
-                "L_is_infinity_with_probability_p": True,
+                "P_L_infinity_equals_P_T_infinity": True,
                 "E_range_finite": False,
             }
         infinite_tables.append({
@@ -138,8 +192,8 @@ def build() -> Dict[str, object]:
             "p_extinction": str(1 - p_surv),
             "expected_time_infinite": s(et),
             "expected_events_infinite": s(ej),
-            "hitting_probabilities_hit_m_before_0": hitting,
-            "range": range_info,
+            "max_occupancy": max_occ_info,
+            "ever_active_range": ever_info,
             "p_k_from_k1_k2_k3": [
                 str(core.interval_survival_prob_from(k, lam)) for k in (1, 2, 3)
             ],
@@ -231,6 +285,31 @@ def build() -> Dict[str, object]:
                 "event-index and continuous-time limits agree; P_N(T>t)->P_inf(T>t) "
                 "for each t (coupling: cap can matter only after N recruitments), "
                 "and each finite-N chain absorbs a.s."
+            ),
+        },
+        "single_seed_growing_horizon": {
+            "first_event_death_probability_by_capacity": {
+                str(N): str(core.interval_first_event_death_probability(lam_noncomm, N))
+                for N in [1, 2, 3, 4]
+            },
+            "first_event_death_probability_unbounded": str(
+                core.interval_first_event_death_probability(lam_noncomm)
+            ),
+            "first_event_survival_at_event_1": str(
+                core.event_survival_at_h(lam_noncomm, None, 1)
+            ),
+            "upper_bound_on_P_N_T_gt_h_for_h_ge_1_and_N_gt_1": "4/5",
+            "p_survival_infinite_limit": str(core.interval_survival_prob(lam_noncomm)),
+            "claim": (
+                "From the single seed k=1, (L2) in the strict form "
+                "P(tau_N>t_N)->1 is FALSE for every capacity N>1: first-event "
+                "death has probability 1/5 at lambda=2, giving P_N(T>h)<=4/5 "
+                "for all h>=1.  Coupling to the infinite line gives the sharper "
+                "limsup bound P_N(tau_N>t)->p_1=2/3.  Positive persistence is "
+                "still exact: fixed-horizon limits equal P_inf(tau>t)>0, and "
+                "positive-probability growing horizons along a diagonal have "
+                "limit p_1=2/3; conditioned on infinite-line survival tau=inf. "
+                "The model does NOT realize (L2)->1 from a single seed."
             ),
         },
     }

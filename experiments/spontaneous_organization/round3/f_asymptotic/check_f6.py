@@ -149,7 +149,23 @@ def check_two_state(errors: List[str]) -> int:
             errors.append("two-state active mass not positive")
         if pi0 + pi1 != 1:
             errors.append("two-state pi sum != 1")
-        n += 3
+        # Jump chain deterministically alternates 0<->1: jump invariant law
+        # (1/2,1/2), mean return 2 events for both states.
+        d = core.finite_two_state_chain(eps)
+        if d["jump_chain_stationary_pi0"] != "1/2" or d["jump_chain_stationary_pi1"] != "1/2":
+            errors.append(f"two-state jump stationary mismatch eps={eps}")
+        if d["jump_chain_mean_return_to0_events"] != "2" or d["jump_chain_mean_return_to1_events"] != "2":
+            errors.append(f"two-state jump return mismatch eps={eps}")
+        # Correct continuous-time renewal formula 1/(pi_i q_i).
+        ct_m0 = Fraction(1) / (pi0 * eps)
+        ct_m1 = Fraction(1) / (pi1 * Fraction(1))
+        if d["ct_mean_return_time_to0"] != str(ct_m0):
+            errors.append(f"two-state CT return0 mismatch eps={eps}")
+        if d["ct_mean_return_time_to1"] != str(ct_m1):
+            errors.append(f"two-state CT return1 mismatch eps={eps}")
+        if ct_m0 != ct_m1:
+            errors.append(f"two-state CT returns should be equal eps={eps}")
+        n += 7
     return n
 
 
@@ -240,6 +256,62 @@ def check_interval_finite(errors: List[str]) -> int:
     return n
 
 
+def ever_active_tail_independent(lam: Fraction, m: int) -> Fraction:
+    """Independent ordered-state solve for P(L >= m), ever-active range.
+
+    Does not use core's symmetric state enumeration or transitions: uses all
+    ordered slack triples (a,k,b), a,b>=0, k>=1, a+k+b<=m-1 and own gauss.
+    """
+    if m < 1:
+        raise ValueError("m >= 1")
+    if m == 1:
+        return Fraction(1)
+    states: List[Tuple[int, int, int]] = []
+    for k in range(1, m):
+        for a in range(0, m - k):
+            for b in range(0, m - k - a):
+                if a + k + b <= m - 1:
+                    states.append((a, k, b))
+    idx = {st: i for i, st in enumerate(states)}
+    N = len(states)
+    A = [[Fraction(0) for _ in range(N)] for _ in range(N)]
+    rhs = [Fraction(0) for _ in range(N)]
+    for st, i in idx.items():
+        a, k, b = st
+        s = a + k + b
+        A[i][i] = Fraction(1)
+        out: List[Tuple[Fraction, object]] = []
+        if k == 1:
+            tot = 2 * lam + 1
+            out.append((lam / tot,
+                        (a - 1, 2, b) if a > 0 else
+                        ("ok" if s + 1 == m else (0, 2, b))))
+            out.append((lam / tot,
+                        (a, 2, b - 1) if b > 0 else
+                        ("ok" if s + 1 == m else (a, 2, 0))))
+            out.append((Fraction(1) / tot, None))
+        else:
+            tot = 2 * lam + 2
+            out.append((lam / tot,
+                        (a - 1, k + 1, b) if a > 0 else
+                        ("ok" if s + 1 == m else (0, k + 1, b))))
+            out.append((lam / tot,
+                        (a, k + 1, b - 1) if b > 0 else
+                        ("ok" if s + 1 == m else (a, k + 1, 0))))
+            out.append((Fraction(1) / tot, (a + 1, k - 1, b)))
+            out.append((Fraction(1) / tot, (a, k - 1, b + 1)))
+        for prob, nxt in out:
+            if nxt is None:
+                continue
+            if nxt == "ok":
+                rhs[i] += prob
+            else:
+                j = idx[nxt]  # type: ignore[index]
+                A[i][j] -= prob
+    sol = gauss(A, rhs)
+    return sol[idx[(0, 1, 0)]]
+
+
 def check_interval_infinite(errors: List[str]) -> int:
     n = 0
     for lam in [Fraction(1, 2), Fraction(3, 4), Fraction(1), Fraction(3, 2), Fraction(2)]:
@@ -258,35 +330,66 @@ def check_interval_infinite(errors: List[str]) -> int:
                 n += 1
             if core.interval_survival_prob(lam) != p:
                 errors.append(f"p1 mismatch lam={lam}")
-        # hitting probability harmonic equations via direct residual
+        # max-occupancy hitting probability harmonic equations via residual
         for m in [1, 2, 3, 5, 10, 20]:
             if core.interval_hitting_equation_residual(lam, m) != 0:
                 errors.append(f"hitting residual nonzero lam={lam} m={m}")
-            # compare two product/closed forms
             if lam != 1:
-                if core.interval_hitting_prob(lam, m) != core.interval_hitting_prob_closed(lam, m):
-                    errors.append(f"hitting closed form mismatch lam={lam} m={m}")
+                if core.interval_max_occupancy_tail(lam, m) != core.interval_max_occupancy_tail_closed(lam, m):
+                    errors.append(f"max-occupancy closed form mismatch lam={lam} m={m}")
             n += 1
-    # range exact checks
+    # Max-occupancy K tail and exact special E[K]=2 at lam=1/2
     for lam in [Fraction(1, 4), Fraction(1, 2), Fraction(3, 4)]:
         M = 25
-        part = sum((core.interval_hitting_prob(lam, m) for m in range(1, M + 1)), Fraction(0))
-        tail = core.interval_range_tail_bound(lam, M)
+        part = sum((core.interval_max_occupancy_tail(lam, m) for m in range(1, M + 1)),
+                   Fraction(0))
+        tail = core.interval_max_occupancy_tail_bound(lam, M)
         if part <= 0 or tail <= 0:
-            errors.append(f"range bound invalid lam={lam}")
-        # all u_m positive decreasing for lam<1
-        us = [core.interval_hitting_prob(lam, m) for m in range(1, M + 1)]
+            errors.append(f"max-occupancy bound invalid lam={lam}")
+        us = [core.interval_max_occupancy_tail(lam, m) for m in range(1, M + 1)]
         if any(us[i] < us[i + 1] for i in range(len(us) - 1)):
-            errors.append(f"range probabilities not decreasing lam={lam}")
+            errors.append(f"max-occupancy probabilities not decreasing lam={lam}")
         n += 3
-    if core.interval_expected_range_exact_special(Fraction(1, 2)) != 2:
-        errors.append("special E[range] lam=1/2 != 2")
-    # critical harmonic partial sum formula 2(H_{M+1}-1)
+    if core.interval_expected_max_occupancy_exact_special(Fraction(1, 2)) != 2:
+        errors.append("special E[max occupancy] lam=1/2 != 2")
     M = 20
     H = sum((Fraction(1, k) for k in range(1, M + 2)), Fraction(0))
-    if core.interval_expected_range_truncated(Fraction(1), M) != 2 * (H - 1):
-        errors.append("critical range harmonic formula mismatch")
-    n += 4
+    if core.interval_expected_max_occupancy_truncated(Fraction(1), M) != 2 * (H - 1):
+        errors.append("critical max-occupancy harmonic formula mismatch")
+    n += 2
+    # Ever-active range L: independent ordered-state enumeration and the
+    # exact first-five rational values sum to 302/145 > 2 at lambda=1/2.
+    expected_first5 = [Fraction(1), Fraction(1, 2), Fraction(3, 10),
+                       Fraction(41, 230), Fraction(697, 6670)]
+    for m in range(1, 6):
+        val = ever_active_tail_independent(Fraction(1, 2), m)
+        if val != expected_first5[m - 1]:
+            errors.append(f"ever-active independent mismatch m={m}")
+        if val != core.interval_ever_active_tail(Fraction(1, 2), m):
+            errors.append(f"ever-active core mismatch m={m}")
+        n += 2
+    if sum(expected_first5, Fraction(0)) != Fraction(302, 145):
+        errors.append("ever-active first-five tail sum != 302/145")
+    if core.interval_ever_active_tail(Fraction(1, 2), 3) == core.interval_max_occupancy_tail(Fraction(1, 2), 3):
+        errors.append("range/occupancy tails wrongly equal at m=3")
+    n += 2
+    # Supermartingale tail certificate numerically dominates exact tails.
+    for lam in [Fraction(1, 4), Fraction(1, 2), Fraction(3, 4)]:
+        s = core.interval_ever_active_supermartingale_base(lam)
+        if not (s > 1):
+            errors.append(f"supermartingale base not >1 lam={lam}")
+        for m in range(1, 7):
+            val = core.interval_ever_active_tail(lam, m)
+            bound = Fraction(m) / (s ** (m - 1))
+            if val > bound:
+                errors.append(f"ever-active supermartingale bound violated lam={lam} m={m}")
+            n += 1
+        bounds = core.interval_ever_active_expected_bounds(lam, 6)
+        lo = Fraction(bounds["certified_lower_bound"])
+        hi = Fraction(bounds["certified_upper_bound"])
+        if not (lo <= hi):
+            errors.append(f"ever-active expectation bounds inverted lam={lam}")
+        n += 1
     return n
 
 
@@ -312,6 +415,15 @@ def check_event_dp(errors: List[str]) -> int:
     # single-step exact values lam=2: from1 up=4/5, down=1/5
     if inf_f[1] != Fraction(4, 5):
         errors.append("first event survival should be 4/5")
+    # First-event death at lam=2 is 1/5 for every capacity N>1 and 1 for N=1.
+    if core.interval_first_event_death_probability(lam, 1) != 1:
+        errors.append("cap-1 first-event death should be 1")
+    for N in [2, 3, 4]:
+        if core.interval_first_event_death_probability(lam, N) != Fraction(1, 5):
+            errors.append(f"cap-{N} first-event death should be 1/5")
+    if core.interval_first_event_death_probability(lam) != Fraction(1, 5):
+        errors.append("unbounded first-event death should be 1/5")
+    n += 5
     # finite cap absorption probabilities 1
     for N in [2, 3, 4]:
         aps = core.interval_finite_absorption_probabilities_direct(lam, N)
@@ -384,8 +496,25 @@ def run_tamper_probes(errors: List[str]) -> int:
     wrong_upper = Fraction(1, 15)
     probes.append(("wrong_gw_upper_bound", not (a5 <= wrong_upper)))
 
-    # 6. wrong range tail bound zero
-    probes.append(("wrong_range_tail_bound", Fraction(0) != core.interval_range_tail_bound(Fraction(1, 2), 10)))
+    # 6. wrong max-occupancy tail bound zero
+    probes.append(("wrong_max_occupancy_tail_bound",
+                   Fraction(0) != core.interval_max_occupancy_tail_bound(Fraction(1, 2), 10)))
+
+    # 7. wrong conflation of ever-active range with max simultaneous occupancy
+    #    (old claim P(L>=3)=u_3=1/4; exact enumeration gives 3/10)
+    wrong_old_range_tail = core.interval_max_occupancy_tail(Fraction(1, 2), 3)
+    probes.append(("wrong_range_vs_occupancy_conflation",
+                   wrong_old_range_tail != core.interval_ever_active_tail(Fraction(1, 2), 3)))
+
+    # 8. wrong two-state jump-chain return time 1/ct_pi_0 (=4/3 at eps=1/3,
+    #    not the exact 2 events); mixing measures must be caught.
+    wrong_jump_return0 = Fraction(1) / (Fraction(1) / (1 + eps))  # = 1+eps = 4/3
+    probes.append(("wrong_two_state_jump_return_measure",
+                   wrong_jump_return0 != Fraction(2)))
+
+    # 9. wrong growing-horizon survival claim P(T>1)=1 at lam=2 from single seed
+    probes.append(("wrong_single_seed_survival_one",
+                   core.event_survival_at_h(Fraction(2), None, 1) != Fraction(1)))
 
     caught = sum(1 for _, detected in probes if detected)
     if caught != len(probes):
@@ -409,11 +538,43 @@ def main() -> int:
     res_path = HERE / "results.json"
     if res_path.exists():
         r = json.loads(res_path.read_text())
-        # interval infinite p values
+        # interval infinite p values and separated range/occupancy entries
         for row in r["interval_infinite"]:
             lam = Fraction(row["lam"])
             if row["p_survival_infinite"] != str(core.interval_survival_prob(lam)):
                 errors.append(f"results p mismatch lam={lam}")
+            # max occupancy entries
+            mo = row["max_occupancy"]
+            if mo["tails_hit_m_before_0"]["3"] != str(core.interval_max_occupancy_tail(lam, 3)):
+                errors.append(f"results max occupancy tail mismatch lam={lam}")
+            # ever-active range entries
+            ea = row["ever_active_range"]
+            if "tails" in ea:
+                for key, val in ea["tails"].items():
+                    if val != str(core.interval_ever_active_tail(lam, int(key))):
+                        errors.append(f"results ever-active tail mismatch lam={lam} m={key}")
+            if lam < 1:
+                lo = Fraction(ea["certified_lower_bound_E_L"])
+                hi = Fraction(ea["certified_upper_bound_E_L"])
+                if not (lo <= hi):
+                    errors.append(f"results ever-active E bounds inverted lam={lam}")
+                if lo <= 0 or hi <= 0:
+                    errors.append(f"results ever-active E bounds nonpositive lam={lam}")
+        # two-state return measures and single-seed correction stored
+        for row in r["finite_two_state"]:
+            epsr = Fraction(row["eps"])
+            ct_pi0 = Fraction(row["ct_stationary_pi0"])
+            if row["jump_chain_mean_return_to0_events"] != "2":
+                errors.append(f"stored two-state jump return mismatch eps={epsr}")
+            if row["ct_mean_return_time_to0"] != str(Fraction(1) / (ct_pi0 * epsr)):
+                errors.append(f"stored two-state CT return mismatch eps={epsr}")
+        ss = r["noncommutation"]["single_seed_growing_horizon"]
+        for cap, val in ss["first_event_death_probability_by_capacity"].items():
+            expected = "1" if cap == "1" else "1/5"
+            if val != expected:
+                errors.append(f"stored first-event death mismatch cap={cap}")
+        if ss["first_event_survival_at_event_1"] != "4/5":
+            errors.append("stored first-event survival mismatch")
         # finite rows
         for tbl in r["interval_finite_capacity"]:
             lam = Fraction(tbl["lam"])

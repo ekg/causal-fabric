@@ -156,6 +156,24 @@ def symbolic_checks(r: dict) -> None:
     check("sym_F2_neutral_deltaD_eq_deltaA",
           sp.simplify(dAdt.subs(d2, a2) - (l2 * A2 * (1 - A2) - a2 * A2)) == 0)
 
+    # zero-threshold boundary: det at lam=0 equals the threshold numerator
+    # N = dA*q + beta*(dB-gamma) = dA*(dB+gamma+omega) - beta*(gamma-dB);
+    # trace at lam=0 is -(dA+beta+q) < 0.
+    num = dA * q + beta * (dB - gamma)
+    J0_lam0 = J0.subs(lam, 0)
+    check("sym_zero_boundary_equality_condition",
+          sp.simplify(num + beta * (gamma - dB) - dA * q) == 0)
+    check("sym_lam0_det_equals_threshold_numerator",
+          sp.simplify(J0_lam0.det() - num) == 0)
+    check("sym_lam0_trace_equals_minus_sum",
+          sp.simplify(J0_lam0.trace() + (dA + beta + q)) == 0)
+
+    # explicit symbolic zero-boundary wording and strict-negative distinction
+    zb = r["symbolic_analysis"]["linear_budding_symbolic"]["threshold_zero_boundary"]
+    check("sym_zero_boundary_wording_distinguishes_strict_and_equality",
+          "neutral zero eigenvalue, not linearly unstable" in zb["zero_equality_at_lam0"]
+          and "linearly unstable at lam=0" in zb["strictly_negative_at_lam0"])
+
     # numeric rational spot-checks of threshold formula vs determinant
     for vals in [
         {lam: sp.Rational(0), beta: sp.Rational(10), gamma: sp.Rational(5), omega: sp.Rational(0), dA: sp.Rational(1), dB: sp.Rational(1)},
@@ -169,10 +187,81 @@ def symbolic_checks(r: dict) -> None:
         check(f"num_det_zero_at_threshold_{vals[lam]}", sp.simplify(detv) == 0)
 
 
+def witness_checks(r: dict) -> None:
+    """Independently verify the exact lambda*=0 equality-boundary witness."""
+    w = r["threshold_boundary_witness"]
+    pe = {k: frac(v) for k, v in w["params_exact"].items()}
+    expected = {"lam": Fraction(0), "beta": Fraction(3), "gamma": Fraction(2),
+                "omega": Fraction(0), "delta_A": Fraction(1), "delta_B": Fraction(1)}
+    check("witness_params_exact", pe == expected, str(pe))
+    q = pe["gamma"] + pe["omega"] + pe["delta_B"]
+    th = (pe["delta_A"] * q + pe["beta"] * (pe["delta_B"] - pe["gamma"])) / (pe["beta"] + q)
+    check("witness_threshold_zero_fresh",
+          th == 0 and frac(w["threshold_exact"]) == 0)
+    lhs = pe["beta"] * (pe["gamma"] - pe["delta_B"])
+    rhs = pe["delta_A"] * (pe["delta_B"] + pe["gamma"] + pe["omega"])
+    check("witness_equality_condition_fresh",
+          lhs == rhs == 3
+          and frac(w["condition_lhs_exact"]) == lhs
+          and frac(w["condition_rhs_exact"]) == rhs)
+    # fresh executable Jacobian at the empty state (x,z)=(0,0)
+    M = [
+        [pe["lam"] - pe["delta_A"] - pe["beta"], pe["lam"] + 2 * pe["gamma"] + pe["omega"]],
+        [pe["beta"], -q],
+    ]
+    stored_M = [[frac(v) for v in row] for row in w["empty_jacobian_exact"]]
+    check("witness_fresh_jacobian_matches_stored",
+          M == stored_M == [[Fraction(-4), Fraction(4)], [Fraction(3), Fraction(-3)]],
+          f"{M} vs {stored_M}")
+    tr = M[0][0] + M[1][1]
+    det = M[0][0] * M[1][1] - M[0][1] * M[1][0]
+    check("witness_trace_det_fresh",
+          tr == -7 and det == 0
+          and frac(w["trace_exact"]) == tr and frac(w["det_exact"]) == det)
+    eigs = [frac(v) for v in w["eigenvalues_exact"]]
+    check("witness_eigenvalues_exact_set",
+          len(eigs) == 2 and set(eigs) == {Fraction(0), Fraction(-7)}
+          and sum(eigs) == tr and eigs[0] * eigs[1] == det,
+          str(eigs))
+    ep_ok = True
+    ep_seen = set()
+    for ep in w["eigenpairs_exact"]:
+        ev = frac(ep["eigenvalue"])
+        vec = [frac(v) for v in ep["vector"]]
+        ep_seen.add(ev)
+        mv = [M[0][0] * vec[0] + M[0][1] * vec[1],
+              M[1][0] * vec[0] + M[1][1] * vec[1]]
+        stored_mv = [frac(v) for v in ep["M_times_v"]]
+        if mv != [ev * vec[0], ev * vec[1]] or mv != stored_mv or vec == [0, 0]:
+            ep_ok = False
+    check("witness_eigenpairs_exact",
+          ep_ok and ep_seen == {Fraction(0), Fraction(-7)})
+    check("witness_neutral_not_unstable",
+          w["linearly_unstable"] is False
+          and w["has_positive_eigenvalue"] is False
+          and w["linearly_asymptotically_stable"] is False
+          and frac(w["linear_spectral_abscissa"]) == 0
+          and w["linearization_class"] == "neutral_zero_eigenvalue_remaining_negative"
+          and max(eigs) == 0)
+
+    # Contrast: a strictly negative threshold is linearly unstable at lam=0.
+    zb = r["parameter_studies"]["zero_baseline_survival"]
+    check("strict_negative_contrast_saddle_at_lam0",
+          frac(zb["lambda_star_exact"]) == Fraction(-17, 8)
+          and zb["threshold_regime"] == "negative_threshold"
+          and frac(zb["branching_trace_exact"]) < 0
+          and frac(zb["branching_det_exact"]) < 0
+          and zb["empty_state_linearization_class"] == "linear_saddle_one_positive_eigenvalue")
+    check("no_zero_or_negative_regime_label",
+          all(rec["threshold_regime"] != "zero_or_negative"
+              for rec in r["parameter_studies"].values()))
+
+
 def main() -> None:
     r = json.loads(RESULTS.read_text())
 
     symbolic_checks(r)
+    witness_checks(r)
 
     # parameter study exact thresholds and fresh finite-N recomputation
     studies = r["parameter_studies"]

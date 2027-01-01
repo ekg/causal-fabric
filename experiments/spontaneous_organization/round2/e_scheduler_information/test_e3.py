@@ -355,8 +355,10 @@ def test_counterexample_early_termination_separates_raw_and_normalized():
     summary = fixed_length_summary(budgeted, EARLY_TERMINATION_HORIZON)
     assert summary["legal_word_count"] == 2
     assert summary["goal_word_count"] == 2
-    # The summary's P_UE_goal is the raw product sum (2/3), not normalized by Q.
-    assert summary["P_UE_goal"] == "2/3"
+    # Fixed-horizon goal probability is normalized by completion mass Q;
+    # raw sub-probability mass remains available separately.
+    assert summary["P_UE_goal"] == "1"
+    assert summary["P_UE_goal_raw"] == "2/3"
 
 
 def test_nonadditive_resource_splits_class():

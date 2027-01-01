@@ -24,6 +24,9 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 from e3_core import (  # noqa: E402
+    AFFORDABLE_BRANCH_BUDGET,
+    AFFORDABLE_BRANCH_COSTS,
+    AFFORDABLE_BRANCH_HORIZON,
     FOUR_EVENT_BUDGET,
     FOUR_EVENT_BUDGET_COSTS,
     FOUR_EVENT_HORIZON,
@@ -32,6 +35,7 @@ from e3_core import (  # noqa: E402
     LocalWorld,
     PrioritySerialWorld,
     TwoSiteBitWorld,
+    make_affordable_branch_world,
     make_enabling_vacuity_world,
     make_four_event_budget_world,
     make_generational_world,
@@ -574,6 +578,135 @@ def main() -> int:
     check(ce["unrestricted"]["target_probability_P_UE"] == "1/6"
           and ce["unrestricted"]["target_probability_P_UH"] == "1/6",
           "counterexample 1/6 vs 1/5 unrestricted target appears 1/6")
+
+    # --- Counterexample 1/2 vs 1/2: affordable-set change is not sufficient ---
+    ce2 = R["affordable_set_change_law_equality_counterexample"]
+    check(ce2["name"] == "Counterexample 1/2 vs 1/2",
+          "counterexample 1/2 vs 1/2 name matches")
+    check(ce2["event_costs"] == {"a": 1, "b": 1, "c": 1, "d": 2},
+          "counterexample 1/2 vs 1/2 event costs are 1,1,1,2")
+    check(ce2["budget"] == 2 and ce2["horizon"] == 2,
+          "counterexample 1/2 vs 1/2 has budget 2 and horizon 2")
+    ce2_base = make_affordable_branch_world()
+    ce2_budgeted = GlobalBudgetWorld(
+        ce2_base, AFFORDABLE_BRANCH_BUDGET, AFFORDABLE_BRANCH_COSTS
+    )
+    ce2_base_dp = dp_fixed_horizon(ce2_base, AFFORDABLE_BRANCH_HORIZON)
+    ce2_budget_dp = dp_fixed_horizon(ce2_budgeted, AFFORDABLE_BRANCH_HORIZON)
+    check(ce2_base_dp["legal_word_count"] == 4
+          and ce2_base_dp["goal_word_count"] == 2,
+          "counterexample 1/2 vs 1/2 unrestricted 4 words / 2 target words")
+    check(ce2_budget_dp["legal_word_count"] == 2
+          and ce2_budget_dp["goal_word_count"] == 2,
+          "counterexample 1/2 vs 1/2 budgeted 2 words / 2 target words")
+    check(ce2_base_dp["P_UE_goal"] == Fraction(1, 2),
+          "counterexample 1/2 vs 1/2 unrestricted goal probability 1/2")
+    check(ce2_budget_dp["P_UE_goal"] == Fraction(1)
+          and ce2_budget_dp["P_US_goal"] == Fraction(1),
+          "counterexample 1/2 vs 1/2 budgeted goal probability 1")
+
+    def ce2_word_prob(world: Any, word: Tuple[str, ...], site_uniform: bool) -> Fraction:
+        st = world.initial
+        p = Fraction(1)
+        for a in word:
+            en = world.enabled(st)
+            if site_uniform:
+                by_site: Dict[int, List[str]] = defaultdict(list)
+                for e in en:
+                    by_site[world.site(e)].append(e)
+                site = world.site(a)
+                p *= Fraction(1, len(by_site) * len(by_site[site]))
+            else:
+                p *= Fraction(1, len(en))
+            st = world.apply(st, a)
+            assert st is not None
+        return p
+
+    ce2_base_words = literal_word_list(ce2_base, AFFORDABLE_BRANCH_HORIZON)
+    ce2_base_word_set = {"".join(w) for w in ce2_base_words}
+    check(ce2_base_word_set == {"ac", "ad", "bc", "bd"},
+          "counterexample 1/2 vs 1/2 unrestricted literal words ac,ad,bc,bd")
+    ce2_base_word_weights = {
+        "".join(w): ce2_word_prob(ce2_base, w, False) for w in ce2_base_words
+    }
+    check(all(v == Fraction(1, 4) for v in ce2_base_word_weights.values()),
+          "counterexample 1/2 vs 1/2 unrestricted per-word P_UE all 1/4")
+    ce2_budget_words = literal_word_list(ce2_budgeted, AFFORDABLE_BRANCH_HORIZON)
+    ce2_budget_word_set = {"".join(w) for w in ce2_budget_words}
+    check(ce2_budget_word_set == {"ac", "bc"},
+          "counterexample 1/2 vs 1/2 budgeted literal words ac,bc")
+    ce2_budget_word_weights = {
+        "".join(w): ce2_word_prob(ce2_budgeted, w, False)
+        for w in ce2_budget_words
+    }
+    ce2_budget_word_weights_us = {
+        "".join(w): ce2_word_prob(ce2_budgeted, w, True)
+        for w in ce2_budget_words
+    }
+    check(ce2_budget_word_weights == {"ac": Fraction(1, 2), "bc": Fraction(1, 2)},
+          "counterexample 1/2 vs 1/2 budgeted per-word P_UE ac=bc=1/2")
+    check(ce2_budget_word_weights_us == {"ac": Fraction(1, 2), "bc": Fraction(1, 2)},
+          "counterexample 1/2 vs 1/2 budgeted per-word P_US ac=bc=1/2")
+    ce2_cost = lambda w: sum(AFFORDABLE_BRANCH_COSTS[a] for a in w)
+    ce2_feasible_words = [
+        w for w in ce2_base_words if ce2_cost(w) <= AFFORDABLE_BRANCH_BUDGET
+    ]
+    ce2_feasible_set = {"".join(w) for w in ce2_feasible_words}
+    check(ce2_feasible_set == {"ac", "bc"},
+          "counterexample 1/2 vs 1/2 feasible slice ac,bc")
+    ce2_mass = sum(
+        (ce2_word_prob(ce2_base, w, False) for w in ce2_feasible_words), Fraction(0)
+    )
+    ce2_cond_weights = {
+        "".join(w): ce2_word_prob(ce2_base, w, False) / ce2_mass
+        for w in ce2_feasible_words
+    }
+    check(ce2_mass == Fraction(1, 2),
+          "counterexample 1/2 vs 1/2 feasible unrestricted mass 1/2")
+    check(ce2_cond_weights == {"ac": Fraction(1, 2), "bc": Fraction(1, 2)},
+          "counterexample 1/2 vs 1/2 conditioned per-word P_UE ac=bc=1/2")
+    ce2_branch_states = {
+        root: (
+            ce2_base.apply(ce2_base.initial, root),
+            ce2_budgeted.apply(ce2_budgeted.initial, root),
+        )
+        for root in ("a", "b")
+    }
+    for root, (bs, bud) in ce2_branch_states.items():
+        check(bs is not None and bud is not None,
+              f"counterexample 1/2 vs 1/2 {root} legal")
+        check(list(ce2_base.enabled(bs)) == ["c", "d"]
+              and list(ce2_budgeted.enabled(bud)) == ["c"],
+              f"counterexample 1/2 vs 1/2 branch {root} removes one continuation d")
+        check(bud[1] == 1,
+              f"counterexample 1/2 vs 1/2 branch {root} remaining budget 1")
+    # Recorded fields agree with independent recomputation.
+    check(ce2["unrestricted"]["word_weights_P_UE"] == {
+        "ac": "1/4", "ad": "1/4", "bc": "1/4", "bd": "1/4"
+    }, "counterexample 1/2 vs 1/2 recorded unrestricted weights")
+    check(ce2["budgeted_sequential"]["word_weights_P_UE"] == {
+        "ac": "1/2", "bc": "1/2"
+    }, "counterexample 1/2 vs 1/2 recorded budgeted weights")
+    check(ce2["feasible_slice"]["conditioned_word_weights_P_UE"] == {
+        "ac": "1/2", "bc": "1/2"
+    }, "counterexample 1/2 vs 1/2 recorded conditioned weights")
+    ce2_cmp = ce2["comparison"]
+    check(ce2_cmp["affordable_set_changed_on_every_branch"] is True,
+          "counterexample 1/2 vs 1/2 affordable set changed on every branch")
+    check(ce2_cmp["budgeted_P_UE_equals_conditioned_unrestricted_P_UE"] is True,
+          "counterexample 1/2 vs 1/2 budgeted equals conditioned P_UE")
+    check(ce2_cmp["budgeted_word_weights_equal_conditioned_word_weights"] is True,
+          "counterexample 1/2 vs 1/2 recorded word weights equal")
+    check(ce2_cmp["TV_budgeted_vs_conditioned_word_law"] == "0",
+          "counterexample 1/2 vs 1/2 TV budgeted vs conditioned is 0")
+    check(ce2_cmp["feasible_unrestricted_mass_Z_R"] == "1/2",
+          "counterexample 1/2 vs 1/2 Z_R recorded 1/2")
+    check(ce2_cmp["renormalisation_ratios_rho_word"] == {"ac": "2", "bc": "2"},
+          "counterexample 1/2 vs 1/2 rho constant 2")
+    check(ce["comparison"]["budgeted_P_UE_equals_conditioned_unrestricted_P_UE"] is False
+          and ce2_cmp["budgeted_P_UE_equals_conditioned_unrestricted_P_UE"] is True,
+          "counterexample contrast: 1/6 vs 1/5 differs; 1/2 vs 1/2 agrees "
+          "despite affordable-set change")
 
     # --- negative-case exact witnesses ---
     ab = R["abstract_negative_cases"]

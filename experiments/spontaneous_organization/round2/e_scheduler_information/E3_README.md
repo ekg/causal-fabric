@@ -35,10 +35,12 @@ negative cases; no audit loop, no physical/quantum/gravity lift, no novelty clai
    theorem that additive resource accounting preserves feasibility, endpoints,
    remaining budgets and the operational causal quotient on the feasible slice,
    together with the explicit qualification and exact **Counterexample 1/6 vs
-   1/5** showing it does *not* preserve `P_UE`/`P_US` by restriction, plus the
-   two boundary counterexamples (non-additive updates split classes;
-   serialization collapses classes and can trap); and an exact resource-
-   restricted selection-information sandwich. Boundary results: local budget 1
+   1/5** showing it does *not* preserve `P_UE`/`P_US` by restriction,
+   **Counterexample 1/2 vs 1/2** showing that a change in the affordable set is
+   *not* sufficient for a conditioned-law discrepancy (both laws assign `1/2`
+   to each remaining word), plus the two boundary counterexamples (non-additive
+   updates split classes; serialization collapses classes and can trap); and an
+   exact resource-restricted selection-information sandwich. Boundary results: local budget 1
    is vacuous for disruption-free growth; resource caps can *raise* goal
    probability; equal total budgets have unequal viability; causal class counts
    are independence-relation relative; ever-hit organization is not class
@@ -97,7 +99,7 @@ For comparison we also compute the **static read/write footprint** relation
 used in Round-1 Lane B: `write(a)!=write(b)`, `write(a) not in reads(b)`,
 `write(b) not in reads(a)`. On path6/cycle6 this relation is sound: every
 adjacent statically independent pair occurring in a legal word was checked to
-be an operational diamond (`0` failures in every scenario, `396`-check suite).
+be an operational diamond (`0` failures in every scenario, `427`-check suite).
 It is conservative, not complete: at some states footprint-overlapping events
 still commute contextually. Hence footprint classes refine operational classes;
 both are sound quotients, but only the operational relation captures actual
@@ -117,8 +119,9 @@ the declared world state, and no external planner selects events.
    State `(x,g)`; event affordable iff `g>=c(e)`, then `g:=g-c(e)`. The
    calibration scenarios below use unit costs `c(e)=1` and budget equal to the
    fixed horizon; **Counterexample 1/6 vs 1/5** uses costs `1,1,2,2` with budget
-   `3` and horizon `2`. The budget is shared but consumption is additive and
-   order-independent.
+   `3` and horizon `2`; **Counterexample 1/2 vs 1/2** uses costs `1,1,1,2` with
+   budget `2` and horizon `2`. The budget is shared but consumption is additive
+   and order-independent.
 3. **Serialised priority scheduler** (single activation token). At each state
    only events writing the least-index site that has any enabled event are
    authorised; at most one site is active at a time.
@@ -211,8 +214,10 @@ This confirms the operational-class/`P_UC` part of the additive-budget theorem
 on these calibration worlds; shared writable arithmetic need not destroy
 operational diamonds. It does **not** show that `P_UE`/`P_US` are the
 unconstrained laws restricted to the feasible slice; **Counterexample 1/6 vs
-1/5** in Section 3 refutes that claim, while `P_UH`/`P_UC` do coincide with the
-conditioned restrictions.
+1/5** in Section 3 refutes that general claim, while **Counterexample 1/2 vs
+1/2** shows an affordable-set change can leave the conditioned law unchanged
+(both laws assign `1/2` to each remaining word). `P_UH`/`P_UC` do coincide with
+the conditioned restrictions.
 
 ### 2.5 Serialised single-active-site priority scheduler
 
@@ -270,7 +275,7 @@ Round-1 Theorem 1, no novelty claimed:
 | path priority growth L6 | 7/32 | 32 | 7 | `1/32 <= 7/32 <= 7/32` | 5.000000 | 2.192645 | 7 |
 | cycle priority growth L6 | 11/32 | 32 | 14 | `1/32 <= 11/32 <= 7/16` | 5.000000 | 1.540568 | 11 |
 
-All exact sandwich inequalities hold (`396`-check verifier; `1/b_min <= p <= N_G/b_min`, equivalently `1<=N_eff<=N_G`).
+All exact sandwich inequalities hold (`427`-check verifier; `1/b_min <= p <= N_G/b_min`, equivalently `1<=N_eff<=N_G`).
 If a resource budget excludes all goal histories (e.g. total budget `<5`), then
 `p=0` and selection information is infinite: no endogenous scheduler can reach
 the goal without changing the resource model. Local budget 1 raises `p`, hence
@@ -286,7 +291,10 @@ feasible words are the unconstrained laws restricted to the feasible slice. The
 claim is **false** for `P_UE` and `P_US`: sequential resource-feasible
 selection re-normalises over the affordable enabled events/sites at each
 prefix, which is not endpoint conditioning. **Counterexample 1/6 vs 1/5** below
-refutes it exactly. `Round3Lean.lean` formalises only the narrower feasibility,
+refutes it exactly. **Counterexample 1/2 vs 1/2** below qualifies the converse:
+a change in the affordable set is necessary for a discrepancy but not
+sufficient, because the re-normalisation ratio can still be constant on the
+feasible slice. `Round3Lean.lean` formalises only the narrower feasibility,
 endpoint, cost and remaining-budget quotient core, not any selection-law
 restriction. The corrected theorem states only what holds.
 
@@ -321,16 +329,24 @@ affordable at `r` iff `r >= c(e)`, and firing it sends `(s,r)` to
    base trace class is wholly feasible or wholly infeasible. Fixed-horizon
    `P_UH` and `P_UC` over feasible words therefore equal the unrestricted `P_UH`
    and `P_UC` conditioned (re-normalised) on the feasible slice.
-4. *(Qualification: `P_UE`/`P_US` are not restrictions.)* Fixed-horizon `P_UE`
-   and `P_US` under sequential resource-feasible selection are **not** in
-   general the unrestricted laws conditioned on the feasible slice. At each
-   prefix the sequential law re-normalises over the currently affordable
-   enabled events/sites, so word weights depend on remaining budget and cannot
-   be obtained by endpoint conditioning. **Counterexample 1/6 vs 1/5** below
-   gives an exact refutation. No Lean theorem asserts selection-law restriction;
-   Round-3 `Round3Lean.lean` proves only the narrower feasibility/endpoint/
-   cost/remaining-budget quotient statement of parts 1-2 (plus witnesses and
-   boundaries).
+4. *(Qualification: `P_UE`/`P_US` are not restrictions; exact condition.)*
+   Fixed-horizon `P_UE` and `P_US` under sequential resource-feasible selection
+   are **not** in general the unrestricted laws conditioned on the feasible
+   slice. At a prefix let `E(s)` be the unrestricted enabled events/sites and
+   `A(s,r)` the affordable enabled subset. For a feasible word `w` let
+   `rho(w)=prod_t |E(s_t)|/|A(s_t,r_t)|` and let `Z_R` be the unrestricted mass
+   of the feasible slice. The sequential weight divided by the conditioned
+   unrestricted weight is `rho(w) Z_R`; hence the two laws coincide on the
+   feasible slice **iff** `rho(w)` is constant over feasible words (then it
+   equals `1/Z_R`). An affordable-set change is therefore necessary for a
+   discrepancy (`rho>1` on some feasible word) but **not sufficient**: `rho`
+   can stay constant across feasible words. **Counterexample 1/6 vs 1/5** below
+   has nonconstant `rho` (`1` vs `3/2`) and changes the law;
+   **Counterexample 1/2 vs 1/2** has `rho=2` constant and leaves both laws
+   assigning probability `1/2` to each remaining word. No Lean theorem asserts
+   selection-law restriction; Round-3 `Round3Lean.lean` proves only the
+   narrower feasibility/endpoint/cost/remaining-budget quotient statement of
+   parts 1-2 (plus witnesses and boundaries).
 
 *Proof in ordinary language.* (1) Resource executability of both orders is
 base executability plus affordability of `c(a)+c(b)` at each step; both orders
@@ -344,8 +360,13 @@ Trace invariance of cost partitions base trace classes into wholly feasible and
 wholly infeasible classes. (4) Sequential probabilities multiply branch factors
 over the affordable enabled set at each prefix, while endpoint conditioning
 multiplies unrestricted word probabilities and divides by the total feasible
-mass; these differ whenever the affordable set changes along feasible prefixes,
-as in **Counterexample 1/6 vs 1/5**. QED.
+mass `Z_R`. For a feasible word `w` the ratio of the sequential weight to the
+conditioned unrestricted weight is `rho(w) Z_R` with
+`rho(w)=prod_t |E(s_t)|/|A(s_t,r_t)|`; the laws differ iff `rho` is nonconstant
+over the feasible slice. An affordable-set change makes `rho>1` on some prefix
+but does not by itself make `rho` nonconstant: **Counterexample 1/6 vs 1/5**
+has `rho=1` vs `3/2` and differs, whereas **Counterexample 1/2 vs 1/2** has
+`rho=2` constant and both laws assign `1/2` to each remaining word. QED.
 
 *Boundary.* The theorem needs order-independent additive accounting. If the
 resource update depends on order (`a:r:=r+1`, `b:r:=2r`) both orders can remain
@@ -354,7 +375,9 @@ counterexample above). If a resource serialises access, classes collapse
 (Theorem 2). Exact path6/cycle6 checks at unit cost with budget equal to horizon
 (global budget 5/6) preserve partition digests and `P_UC` because no fixed-length
 word is excluded; they do not test heterogeneous-cost restriction of
-`P_UE`/`P_US`, which **Counterexample 1/6 vs 1/5** refutes.
+`P_UE`/`P_US`, which **Counterexample 1/6 vs 1/5** refutes;
+**Counterexample 1/2 vs 1/2** bounds the converse implication (an
+affordable-set change need not change the conditioned law).
 
 ### Theorem 2 (Serialising the scheduler degenerates causal equivalence)
 
@@ -467,6 +490,27 @@ identity.
   `data/e3_results.json` `additive_budget_law_restriction_counterexample`;
   independently checked by `check_e3.py` (including literal word and class
   enumeration) and `test_e3.py`.
+- **C11 — Counterexample 1/2 vs 1/2: "A change in the affordable set necessarily
+  changes the conditioned scheduling law."** False. Four actions
+  `a,b,c,d`: root actions `a,b` write the same readiness site `0` and are
+  mutually exclusive (`a:0->1`, `b:0->2`, enabled only at `0`); continuations
+  `c` (site 1) and `d` (site 2) are both enabled after either root action.
+  Costs `a=b=c=1`, `d=2`, initial budget `R=2`, horizon `L=2`. At the root only
+  `a,b` are enabled, so each has probability `1/2`. After either `a` or `b`
+  the unrestricted enabled set is `{c,d}`, but remaining budget `1` removes the
+  continuation `d` from each branch, leaving only `c` affordable. Thus the
+  affordable set changes on every branch. Unrestricted horizon-2 words are
+  `ac,ad,bc,bd` with `P_UE=P_US=1/4` each. Sequential budgeted `P_UE=P_US`
+  assigns `1/2` to each of the two remaining words `ac,bc`. The feasible slice
+  (total cost `<=2`) is exactly `{ac,bc}`, with unrestricted mass `Z_R=1/2`;
+  conditioning the unrestricted law on that slice gives `(1/4)/(1/2)=1/2` to
+  each word. Hence both laws assign probability `1/2` each to the remaining
+  words despite the affordable-set change (`TV=0`). The re-normalisation ratio
+  `rho(w)=prod_t |E|/|A|` is constant `2` on the feasible slice, so the two
+  laws coincide; contrast C10 where nonconstant ratios `1` and `3/2` yield
+  `1/6 != 1/5`. Exact data: `data/e3_results.json`
+  `affordable_set_change_law_equality_counterexample`; independently checked by
+  `check_e3.py` (budgeted DP plus literal word enumeration) and `test_e3.py`.
 
 ## 4. Prior art (primary sources read; no novelty claims)
 
@@ -555,9 +599,9 @@ identity.
 Run from this directory:
 
 ```bash
-python3 run_study.py        # ~94 s; writes data/e3_results.json (~656 KB)
-python3 check_e3.py         # independent DP + literal swap-closure checks: 396 passed, 0 errors
-python3 -m pytest -q test_e3.py   # 12 passed
+python3 run_study.py        # ~96 s; writes data/e3_results.json (~661 KB)
+python3 check_e3.py         # independent DP + literal swap-closure checks: 427 passed, 0 errors
+python3 -m pytest -q test_e3.py   # 13 passed
 ```
 
 `check_e3.py` recomputes fixed-horizon `P_UE/P_US/P_UH` by state-distribution
@@ -566,7 +610,9 @@ by literal swap closure on the growth and local-budget worlds, verifies exact
 rational identities, refinement, global-budget invariance and negative-case
 witnesses, independently recomputes **Counterexample 1/6 vs 1/5** (budgeted DP
 and literal word/class enumeration, checking `1/6` vs `1/5` and the `P_UH`/`P_UC`
-restrictions at `1/5`), and scans for undocumented floats.
+restrictions at `1/5`) and **Counterexample 1/2 vs 1/2** (budgeted DP plus literal
+word enumeration, checking the affordable-set branch removal and the exact
+`1/2` vs `1/2` word laws), and scans for undocumented floats.
 `data/e3_results.json` is the single generated data artifact; all leaves are
 exact integers/strings except `*_bits_approx` and `runtime_seconds_approx`.
 
@@ -599,10 +645,14 @@ exact integers/strings except `*_bits_approx` and `runtime_seconds_approx`.
   refuted by **Counterexample 1/6 vs 1/5**.
 - Additive-budget preservation is a statement about feasible support, endpoints,
   remaining budgets and the operational trace quotient, not about scheduler
-  probabilities: `P_UE`/`P_US` differ from the conditioned unrestricted laws
-  under heterogeneous costs (**Counterexample 1/6 vs 1/5**); only `P_UH`/`P_UC`
-  coincide with conditioned restrictions. Unit-cost `budget = horizon`
-  calibration equalities do not generalise to `P_UE`/`P_US`.
+  probabilities: `P_UE`/`P_US` need not equal the conditioned unrestricted laws
+  under heterogeneous costs. They differ when the re-normalisation ratio
+  `rho(w)=prod_t |E|/|A|` is nonconstant on the feasible slice (**Counterexample
+  1/6 vs 1/5**, `rho=1` vs `3/2`), but an affordable-set change alone is not
+  sufficient: when `rho` is constant they coincide (**Counterexample 1/2 vs
+  1/2**, `rho=2`, both laws assign `1/2` to each remaining word). Only
+  `P_UH`/`P_UC` coincide with conditioned restrictions in general. Unit-cost
+  `budget = horizon` calibration equalities do not generalise to `P_UE`/`P_US`.
 - Peer files `attribution.py` (E2) and `scheduler_checks.py` (E4) in this shared
   directory pre-existed this subprogram and were not modified. No physical,
   quantum, gravitational, agency or evolutionary-selection claim is made.

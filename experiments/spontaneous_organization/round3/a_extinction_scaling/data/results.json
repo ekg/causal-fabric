@@ -250,8 +250,429 @@
    }
   ]
  },
+ "degree_budget_accounting": {
+  "definition": "B = 2*beta*m_edges/n = beta*(2*m_edges/n) = beta*average_degree; matched beta = B*n/(2*m_edges); rows use B=1 (exact linear scale in B). B matches average per-node potential renewal capacity and the expected initial total activation rate from a uniformly random single active seed.",
+  "note": "B-matching does NOT match average degree or degree distribution. At n=8, ring C_8 has m_edges=8 and average degree 2 (beta=B/2 at matched B), whereas star S_7 has m_edges=7 and average degree 7/4 (beta=4B/7 at matched B); star/ring per-edge ratio is 8/7. Path P_8 has m_edges=7 and average degree 7/4, matching star in edge count, average degree and matched beta, but differs in degree distribution (max degree 2 vs 7) and diameter (7 vs 2). The ring/star average-degree and per-edge gaps are 2/n and n/(n-1), vanishing as n->infinity.",
+  "ring_vs_star_n8": {
+   "avg_degree_difference_exact": "1/4",
+   "beta_ratio_star_over_ring_exact": {
+    "denominator": 7,
+    "numerator": 8
+   },
+   "n": 8,
+   "path_avg_degree_equals_star": true,
+   "path_avg_degree_exact": "7/4",
+   "path_beta_at_B1_exact": {
+    "denominator": 7,
+    "numerator": 4
+   },
+   "path_beta_equals_star_at_matched_B": true,
+   "path_degree_distribution": {
+    "1": 2,
+    "2": 6
+   },
+   "path_diameter": 7,
+   "ring_avg_degree_exact": "2",
+   "ring_beta_at_B1_exact": {
+    "denominator": 2,
+    "numerator": 1
+   },
+   "ring_degree_distribution": {
+    "2": 8
+   },
+   "ring_diameter": 4,
+   "ring_m_edges": 8,
+   "same_avg_degree": false,
+   "star_avg_degree_exact": "7/4",
+   "star_beta_at_B1_exact": {
+    "denominator": 7,
+    "numerator": 4
+   },
+   "star_degree_distribution": {
+    "1": 7,
+    "7": 1
+   },
+   "star_diameter": 2,
+   "star_m_edges": 7
+  },
+  "rows": [
+   {
+    "avg_degree_decimal_approx": "2",
+    "avg_degree_exact": "2",
+    "beta_at_matched_B1_decimal_approx": "0.5",
+    "beta_at_matched_B1_exact": {
+     "denominator": 2,
+     "numerator": 1
+    },
+    "beta_times_avg_degree_equals_B": true,
+    "beta_times_avg_degree_exact": {
+     "denominator": 1,
+     "numerator": 1
+    },
+    "degree_distribution": {
+     "2": 6
+    },
+    "degree_sequence_sorted": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "diameter": 3,
+    "geometry": "ring",
+    "m_edges": 6,
+    "matched_B": "1",
+    "max_degree": 2,
+    "n": 6,
+    "total_2beta_edges_equals_nB": true,
+    "total_2beta_edges_exact": {
+     "denominator": 1,
+     "numerator": 6
+    },
+    "uniform_seed_initial_rate_exact": {
+     "denominator": 1,
+     "numerator": 1
+    }
+   },
+   {
+    "avg_degree_decimal_approx": "1.66666666667",
+    "avg_degree_exact": "5/3",
+    "beta_at_matched_B1_decimal_approx": "0.6",
+    "beta_at_matched_B1_exact": {
+     "denominator": 5,
+     "numerator": 3
+    },
+    "beta_times_avg_degree_equals_B": true,
+    "beta_times_avg_degree_exact": {
+     "denominator": 1,
+     "numerator": 1
+    },
+    "degree_distribution": {
+     "1": 2,
+     "2": 4
+    },
+    "degree_sequence_sorted": [
+     1,
+     1,
+     2,
+     2,
+     2,
+     2
+    ],
+    "diameter": 5,
+    "geometry": "path",
+    "m_edges": 5,
+    "matched_B": "1",
+    "max_degree": 2,
+    "n": 6,
+    "total_2beta_edges_equals_nB": true,
+    "total_2beta_edges_exact": {
+     "denominator": 1,
+     "numerator": 6
+    },
+    "uniform_seed_initial_rate_exact": {
+     "denominator": 1,
+     "numerator": 1
+    }
+   },
+   {
+    "avg_degree_decimal_approx": "1.66666666667",
+    "avg_degree_exact": "5/3",
+    "beta_at_matched_B1_decimal_approx": "0.6",
+    "beta_at_matched_B1_exact": {
+     "denominator": 5,
+     "numerator": 3
+    },
+    "beta_times_avg_degree_equals_B": true,
+    "beta_times_avg_degree_exact": {
+     "denominator": 1,
+     "numerator": 1
+    },
+    "degree_distribution": {
+     "1": 5,
+     "5": 1
+    },
+    "degree_sequence_sorted": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     5
+    ],
+    "diameter": 2,
+    "geometry": "star",
+    "m_edges": 5,
+    "matched_B": "1",
+    "max_degree": 5,
+    "n": 6,
+    "total_2beta_edges_equals_nB": true,
+    "total_2beta_edges_exact": {
+     "denominator": 1,
+     "numerator": 6
+    },
+    "uniform_seed_initial_rate_exact": {
+     "denominator": 1,
+     "numerator": 1
+    }
+   },
+   {
+    "avg_degree_decimal_approx": "5",
+    "avg_degree_exact": "5",
+    "beta_at_matched_B1_decimal_approx": "0.2",
+    "beta_at_matched_B1_exact": {
+     "denominator": 5,
+     "numerator": 1
+    },
+    "beta_times_avg_degree_equals_B": true,
+    "beta_times_avg_degree_exact": {
+     "denominator": 1,
+     "numerator": 1
+    },
+    "degree_distribution": {
+     "5": 6
+    },
+    "degree_sequence_sorted": [
+     5,
+     5,
+     5,
+     5,
+     5,
+     5
+    ],
+    "diameter": 1,
+    "geometry": "complete",
+    "m_edges": 15,
+    "matched_B": "1",
+    "max_degree": 5,
+    "n": 6,
+    "total_2beta_edges_equals_nB": true,
+    "total_2beta_edges_exact": {
+     "denominator": 1,
+     "numerator": 6
+    },
+    "uniform_seed_initial_rate_exact": {
+     "denominator": 1,
+     "numerator": 1
+    }
+   },
+   {
+    "avg_degree_decimal_approx": "2.33333333333",
+    "avg_degree_exact": "7/3",
+    "beta_at_matched_B1_decimal_approx": "0.428571428571",
+    "beta_at_matched_B1_exact": {
+     "denominator": 7,
+     "numerator": 3
+    },
+    "beta_times_avg_degree_equals_B": true,
+    "beta_times_avg_degree_exact": {
+     "denominator": 1,
+     "numerator": 1
+    },
+    "degree_distribution": {
+     "2": 4,
+     "3": 2
+    },
+    "degree_sequence_sorted": [
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ],
+    "diameter": 3,
+    "geometry": "grid2x3",
+    "m_edges": 7,
+    "matched_B": "1",
+    "max_degree": 3,
+    "n": 6,
+    "total_2beta_edges_equals_nB": true,
+    "total_2beta_edges_exact": {
+     "denominator": 1,
+     "numerator": 6
+    },
+    "uniform_seed_initial_rate_exact": {
+     "denominator": 1,
+     "numerator": 1
+    }
+   },
+   {
+    "avg_degree_decimal_approx": "2",
+    "avg_degree_exact": "2",
+    "beta_at_matched_B1_decimal_approx": "0.5",
+    "beta_at_matched_B1_exact": {
+     "denominator": 2,
+     "numerator": 1
+    },
+    "beta_times_avg_degree_equals_B": true,
+    "beta_times_avg_degree_exact": {
+     "denominator": 1,
+     "numerator": 1
+    },
+    "degree_distribution": {
+     "2": 8
+    },
+    "degree_sequence_sorted": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "diameter": 4,
+    "geometry": "ring",
+    "m_edges": 8,
+    "matched_B": "1",
+    "max_degree": 2,
+    "n": 8,
+    "total_2beta_edges_equals_nB": true,
+    "total_2beta_edges_exact": {
+     "denominator": 1,
+     "numerator": 8
+    },
+    "uniform_seed_initial_rate_exact": {
+     "denominator": 1,
+     "numerator": 1
+    }
+   },
+   {
+    "avg_degree_decimal_approx": "1.75",
+    "avg_degree_exact": "7/4",
+    "beta_at_matched_B1_decimal_approx": "0.571428571429",
+    "beta_at_matched_B1_exact": {
+     "denominator": 7,
+     "numerator": 4
+    },
+    "beta_times_avg_degree_equals_B": true,
+    "beta_times_avg_degree_exact": {
+     "denominator": 1,
+     "numerator": 1
+    },
+    "degree_distribution": {
+     "1": 2,
+     "2": 6
+    },
+    "degree_sequence_sorted": [
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "diameter": 7,
+    "geometry": "path",
+    "m_edges": 7,
+    "matched_B": "1",
+    "max_degree": 2,
+    "n": 8,
+    "total_2beta_edges_equals_nB": true,
+    "total_2beta_edges_exact": {
+     "denominator": 1,
+     "numerator": 8
+    },
+    "uniform_seed_initial_rate_exact": {
+     "denominator": 1,
+     "numerator": 1
+    }
+   },
+   {
+    "avg_degree_decimal_approx": "1.75",
+    "avg_degree_exact": "7/4",
+    "beta_at_matched_B1_decimal_approx": "0.571428571429",
+    "beta_at_matched_B1_exact": {
+     "denominator": 7,
+     "numerator": 4
+    },
+    "beta_times_avg_degree_equals_B": true,
+    "beta_times_avg_degree_exact": {
+     "denominator": 1,
+     "numerator": 1
+    },
+    "degree_distribution": {
+     "1": 7,
+     "7": 1
+    },
+    "degree_sequence_sorted": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     7
+    ],
+    "diameter": 2,
+    "geometry": "star",
+    "m_edges": 7,
+    "matched_B": "1",
+    "max_degree": 7,
+    "n": 8,
+    "total_2beta_edges_equals_nB": true,
+    "total_2beta_edges_exact": {
+     "denominator": 1,
+     "numerator": 8
+    },
+    "uniform_seed_initial_rate_exact": {
+     "denominator": 1,
+     "numerator": 1
+    }
+   },
+   {
+    "avg_degree_decimal_approx": "7",
+    "avg_degree_exact": "7",
+    "beta_at_matched_B1_decimal_approx": "0.142857142857",
+    "beta_at_matched_B1_exact": {
+     "denominator": 7,
+     "numerator": 1
+    },
+    "beta_times_avg_degree_equals_B": true,
+    "beta_times_avg_degree_exact": {
+     "denominator": 1,
+     "numerator": 1
+    },
+    "degree_distribution": {
+     "7": 8
+    },
+    "degree_sequence_sorted": [
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7,
+     7
+    ],
+    "diameter": 1,
+    "geometry": "complete",
+    "m_edges": 28,
+    "matched_B": "1",
+    "max_degree": 7,
+    "n": 8,
+    "total_2beta_edges_equals_nB": true,
+    "total_2beta_edges_exact": {
+     "denominator": 1,
+     "numerator": 8
+    },
+    "uniform_seed_initial_rate_exact": {
+     "denominator": 1,
+     "numerator": 1
+    }
+   }
+  ]
+ },
  "geometry": {
-  "budget_definition": "B = 2*beta*m_edges/n = average potential renewal rate per node (equals expected initial total activation rate from a uniformly random single active seed); matched beta = B*n/(2*m_edges)",
+  "budget_definition": "B = 2*beta*m_edges/n = beta*(2*m_edges/n) = beta*average_degree = average per-node potential renewal capacity (equals expected initial total activation rate from a uniformly random single active seed); matched beta = B*n/(2*m_edges). Matching B does NOT match average degree or degree distribution across geometries; see degree_budget_accounting.",
   "matched_budget_rows": [
    {
     "E_all_infected_decimal_approx": "3.04586285275",
@@ -4109,6 +4530,234 @@
     "matched_B": "1",
     "n": 64,
     "ratio_all_over_single_decimal_approx": "5.28870591980"
+   }
+  ]
+ },
+ "matched_rate_boundary": {
+  "definition": "At matched budget b=B/delta (delta=1 here): ring C_n has |E|=n and beta_ring=b/2 (size-independent); path P_n has |E|=n-1 and beta_path(n)=b*n/(2*(n-1))=(b/2)*n/(n-1) (size-dependent, strictly above ring beta for every finite n). The asymptotic threshold in b is b_c=2*lambda_c(Z) for both.",
+  "fixed_rate_critical_transfer": {
+   "path_at_b_c": "beta_path(n)=lambda_c(Z)*n/(n-1) > lambda_c(Z) for every finite n, so the fixed-rate critical finite-box result does not transfer directly. Monotone coupling from full occupancy gives tau_n(beta_path(n)) >= tau_n(lambda_c(Z)) pathwise, so tau_n/n -> infinity in probability (and E tau_n/n -> infinity) transfers from the fixed-rate critical law at beta=lambda_c. The upper bound tau_n/n^4 -> 0 does not transfer (beta_path(n)>lambda_c) and is not claimed. For any fixed beta'>lambda_c, eventually beta_path(n)<=beta', giving the coarse upper bound E tau_n=exp(O(n)) via the supercritical finite-box regime. No finite-box single-seed critical law is asserted.",
+   "ring_at_b_c": "beta_ring=b_c/2=lambda_c(Z) exactly for all n, so the ring sits at the fixed-rate critical point. The cited finite-box statement is for path boxes, not cycles; P_n subset C_n transfers the lower bound tau/n -> infinity to C_n by monotonicity, while the ring upper bound tau/n^4 -> 0 is not separately claimed.",
+   "source_statement": "Mountford et al. (2016) Sec. 1: at fixed lambda=lambda_c(Z), for the full-occupancy law tau=tau^{\\underline{1}} on boxes {0,...,n}^d (d=1 is the path), tau/n -> infinity and tau/n^4 -> 0 in probability (attributed there to Durrett, Schonmann and Tanaka 1989)."
+  },
+  "path_finite_n_critical_budget": "Solving beta_path(n)=lambda_c gives b_c^{path}(n)=2*lambda_c*(n-1)/n < 2*lambda_c=b_c; ring has b_c^{ring}(n)=2*lambda_c=b_c for every n.",
+  "placeholder_note": "c=3/2 is an arbitrary rational placeholder for the symbolic infinite-line threshold lambda_c(Z) in algebraic identities; no numerical value of lambda_c(Z) is asserted.",
+  "rows": [
+   {
+    "b_exact": {
+     "denominator": 1,
+     "numerator": 3
+    },
+    "b_minus_path_finite_n_critical_budget_exact": {
+     "denominator": 2,
+     "numerator": 1
+    },
+    "n": 6,
+    "path_beta_exact": {
+     "denominator": 5,
+     "numerator": 9
+    },
+    "path_beta_gt_placeholder_c": true,
+    "path_beta_size_dependent": true,
+    "path_finite_n_critical_budget_exact": {
+     "denominator": 2,
+     "numerator": 5
+    },
+    "path_finite_n_critical_budget_lt_b": true,
+    "path_minus_ring_beta_exact": {
+     "denominator": 10,
+     "numerator": 3
+    },
+    "path_over_ring_beta_ratio_exact": {
+     "denominator": 5,
+     "numerator": 6
+    },
+    "ring_beta_equals_placeholder_c": true,
+    "ring_beta_exact": {
+     "denominator": 2,
+     "numerator": 3
+    },
+    "ring_beta_size_dependent": false
+   },
+   {
+    "b_exact": {
+     "denominator": 1,
+     "numerator": 3
+    },
+    "b_minus_path_finite_n_critical_budget_exact": {
+     "denominator": 8,
+     "numerator": 3
+    },
+    "n": 8,
+    "path_beta_exact": {
+     "denominator": 7,
+     "numerator": 12
+    },
+    "path_beta_gt_placeholder_c": true,
+    "path_beta_size_dependent": true,
+    "path_finite_n_critical_budget_exact": {
+     "denominator": 8,
+     "numerator": 21
+    },
+    "path_finite_n_critical_budget_lt_b": true,
+    "path_minus_ring_beta_exact": {
+     "denominator": 14,
+     "numerator": 3
+    },
+    "path_over_ring_beta_ratio_exact": {
+     "denominator": 7,
+     "numerator": 8
+    },
+    "ring_beta_equals_placeholder_c": true,
+    "ring_beta_exact": {
+     "denominator": 2,
+     "numerator": 3
+    },
+    "ring_beta_size_dependent": false
+   },
+   {
+    "b_exact": {
+     "denominator": 1,
+     "numerator": 3
+    },
+    "b_minus_path_finite_n_critical_budget_exact": {
+     "denominator": 10,
+     "numerator": 3
+    },
+    "n": 10,
+    "path_beta_exact": {
+     "denominator": 3,
+     "numerator": 5
+    },
+    "path_beta_gt_placeholder_c": true,
+    "path_beta_size_dependent": true,
+    "path_finite_n_critical_budget_exact": {
+     "denominator": 10,
+     "numerator": 27
+    },
+    "path_finite_n_critical_budget_lt_b": true,
+    "path_minus_ring_beta_exact": {
+     "denominator": 6,
+     "numerator": 1
+    },
+    "path_over_ring_beta_ratio_exact": {
+     "denominator": 9,
+     "numerator": 10
+    },
+    "ring_beta_equals_placeholder_c": true,
+    "ring_beta_exact": {
+     "denominator": 2,
+     "numerator": 3
+    },
+    "ring_beta_size_dependent": false
+   },
+   {
+    "b_exact": {
+     "denominator": 1,
+     "numerator": 3
+    },
+    "b_minus_path_finite_n_critical_budget_exact": {
+     "denominator": 16,
+     "numerator": 3
+    },
+    "n": 16,
+    "path_beta_exact": {
+     "denominator": 5,
+     "numerator": 8
+    },
+    "path_beta_gt_placeholder_c": true,
+    "path_beta_size_dependent": true,
+    "path_finite_n_critical_budget_exact": {
+     "denominator": 16,
+     "numerator": 45
+    },
+    "path_finite_n_critical_budget_lt_b": true,
+    "path_minus_ring_beta_exact": {
+     "denominator": 10,
+     "numerator": 1
+    },
+    "path_over_ring_beta_ratio_exact": {
+     "denominator": 15,
+     "numerator": 16
+    },
+    "ring_beta_equals_placeholder_c": true,
+    "ring_beta_exact": {
+     "denominator": 2,
+     "numerator": 3
+    },
+    "ring_beta_size_dependent": false
+   },
+   {
+    "b_exact": {
+     "denominator": 1,
+     "numerator": 3
+    },
+    "b_minus_path_finite_n_critical_budget_exact": {
+     "denominator": 32,
+     "numerator": 3
+    },
+    "n": 32,
+    "path_beta_exact": {
+     "denominator": 31,
+     "numerator": 48
+    },
+    "path_beta_gt_placeholder_c": true,
+    "path_beta_size_dependent": true,
+    "path_finite_n_critical_budget_exact": {
+     "denominator": 32,
+     "numerator": 93
+    },
+    "path_finite_n_critical_budget_lt_b": true,
+    "path_minus_ring_beta_exact": {
+     "denominator": 62,
+     "numerator": 3
+    },
+    "path_over_ring_beta_ratio_exact": {
+     "denominator": 31,
+     "numerator": 32
+    },
+    "ring_beta_equals_placeholder_c": true,
+    "ring_beta_exact": {
+     "denominator": 2,
+     "numerator": 3
+    },
+    "ring_beta_size_dependent": false
+   },
+   {
+    "b_exact": {
+     "denominator": 1,
+     "numerator": 3
+    },
+    "b_minus_path_finite_n_critical_budget_exact": {
+     "denominator": 64,
+     "numerator": 3
+    },
+    "n": 64,
+    "path_beta_exact": {
+     "denominator": 21,
+     "numerator": 32
+    },
+    "path_beta_gt_placeholder_c": true,
+    "path_beta_size_dependent": true,
+    "path_finite_n_critical_budget_exact": {
+     "denominator": 64,
+     "numerator": 189
+    },
+    "path_finite_n_critical_budget_lt_b": true,
+    "path_minus_ring_beta_exact": {
+     "denominator": 42,
+     "numerator": 1
+    },
+    "path_over_ring_beta_ratio_exact": {
+     "denominator": 63,
+     "numerator": 64
+    },
+    "ring_beta_equals_placeholder_c": true,
+    "ring_beta_exact": {
+     "denominator": 2,
+     "numerator": 3
+    },
+    "ring_beta_size_dependent": false
    }
   ]
  },

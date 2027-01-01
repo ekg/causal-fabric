@@ -274,6 +274,36 @@ def make_edges(name: str, n: int):
     raise ValueError(name)
 
 
+def local_degrees(n: int, edges) -> List[int]:
+    deg = [0] * n
+    for u, v in edges:
+        deg[u] += 1
+        deg[v] += 1
+    return deg
+
+
+def local_diameter(n: int, edges) -> int:
+    if n == 1:
+        return 0
+    adj: List[List[int]] = [[] for _ in range(n)]
+    for u, v in edges:
+        adj[u].append(v)
+        adj[v].append(u)
+    diam = 0
+    for s in range(n):
+        dist = [-1] * n
+        dist[s] = 0
+        queue = [s]
+        for u in queue:
+            for w in adj[u]:
+                if dist[w] < 0:
+                    dist[w] = dist[u] + 1
+                    queue.append(w)
+        assert all(d >= 0 for d in dist)
+        diam = max(diam, max(dist))
+    return diam
+
+
 # ---------------------------------------------------------------------------
 # Checks against stored results
 # ---------------------------------------------------------------------------
@@ -800,6 +830,138 @@ def check_numeric_flags(D) -> None:
     ok("numeric diagnostics (float, not load-bearing): Ball/Doering subcritical/supercritical ratios near 1 at n=256; star log-rate within 0.2 of Jo c_lambda at n<=16")
 
 
+def check_degree_budget_accounting(D) -> None:
+    sec = D.get("degree_budget_accounting")
+    assert sec is not None, "missing degree_budget_accounting section"
+    rows = sec["rows"]
+    assert len(rows) == 9, "expected 4 geometries at n=6,8 plus grid2x3 at n=6"
+    seen = set()
+    for r in rows:
+        name, n = r["geometry"], r["n"]
+        seen.add((name, n))
+        edges = make_edges(name, n)
+        m_edges = len(edges)
+        deg = local_degrees(n, edges)
+        assert r["m_edges"] == m_edges
+        assert F(r["avg_degree_exact"]) == F(2 * m_edges, n)
+        assert r["degree_sequence_sorted"] == sorted(deg)
+        dist: Dict[str, int] = {}
+        for d in deg:
+            dist[str(d)] = dist.get(str(d), 0) + 1
+        assert r["degree_distribution"] == dist
+        assert r["max_degree"] == max(deg)
+        assert r["diameter"] == local_diameter(n, edges)
+        assert F(r["matched_B"]) == 1
+        beta = decode(r["beta_at_matched_B1_exact"])
+        # Independent matched-B=1 per-edge rate: B*n/(2*m) = n/(2m).
+        assert beta == F(n, 2 * m_edges)
+        assert F(2) * beta * F(m_edges) / F(n) == 1
+        avg = F(2 * m_edges, n)
+        assert beta * avg == 1
+        assert decode(r["beta_times_avg_degree_exact"]) == 1
+        assert r["beta_times_avg_degree_equals_B"] is True
+        assert decode(r["uniform_seed_initial_rate_exact"]) == 1
+        assert decode(r["total_2beta_edges_exact"]) == F(n)
+        assert r["total_2beta_edges_equals_nB"] is True
+    assert seen == {
+        ("ring", 6), ("path", 6), ("star", 6), ("complete", 6), ("grid2x3", 6),
+        ("ring", 8), ("path", 8), ("star", 8), ("complete", 8),
+    }
+
+    # The corrected n=8 accounting: ring and star do NOT have the same
+    # average degree (2 versus 7/4), nor the same per-edge rate.
+    rs = sec["ring_vs_star_n8"]
+    assert rs["ring_avg_degree_exact"] == "2"
+    assert rs["star_avg_degree_exact"] == "7/4"
+    assert F(rs["avg_degree_difference_exact"]) == F(1, 4)
+    assert rs["same_avg_degree"] is False
+    assert rs["ring_m_edges"] == 8 and rs["star_m_edges"] == 7
+    assert decode(rs["ring_beta_at_B1_exact"]) == F(1, 2)
+    assert decode(rs["star_beta_at_B1_exact"]) == F(4, 7)
+    assert decode(rs["beta_ratio_star_over_ring_exact"]) == F(8, 7)
+    assert rs["ring_diameter"] == 4 and rs["star_diameter"] == 2
+    assert rs["ring_degree_distribution"] == {"2": 8}
+    assert rs["star_degree_distribution"] == {"1": 7, "7": 1}
+    assert rs["path_avg_degree_equals_star"] is True
+    assert rs["path_beta_equals_star_at_matched_B"] is True
+    assert rs["path_diameter"] == 7
+    assert rs["path_degree_distribution"] == {"1": 2, "2": 6}
+    assert rs["path_degree_distribution"] != rs["star_degree_distribution"]
+
+    # Existing orbits_info agrees with the corrected degrees.
+    oi = D["geometry"]["orbits_info"]
+    assert oi["ring_n8"]["avg_degree_exact"] == "2"
+    assert oi["star_n8"]["avg_degree_exact"] == "7/4"
+    assert oi["path_n8"]["avg_degree_exact"] == "7/4"
+    ok(
+        "degree/budget accounting: B=2*beta*m/n=beta*average_degree=uniform-seed initial rate, "
+        "not average degree; at n=8 ring avg degree 2 vs star 7/4 (difference 1/4), beta 1/2 vs 4/7 "
+        "(ratio 8/7), diameters 4 vs 2; path n=8 shares avg degree 7/4 and beta 4/7 with star but "
+        "has degree distribution {1:2,2:6}, diameter 7 vs star {1:7,7:1}, diameter 2"
+    )
+
+
+def check_matched_rate_boundary(D) -> None:
+    sec = D.get("matched_rate_boundary")
+    assert sec is not None, "missing matched_rate_boundary section"
+    rows = sec["rows"]
+    assert [r["n"] for r in rows] == [6, 8, 10, 16, 32, 64]
+    c = F(3, 2)  # stored placeholder for symbolic lambda_c(Z)
+    for r in rows:
+        n = r["n"]
+        b = F(2) * c
+        assert decode(r["b_exact"]) == b
+        ring_beta = b / F(2)
+        path_beta = b * F(n, 2 * (n - 1))
+        assert decode(r["ring_beta_exact"]) == ring_beta == c
+        assert decode(r["path_beta_exact"]) == path_beta
+        assert path_beta > ring_beta
+        assert decode(r["path_minus_ring_beta_exact"]) == c / F(n - 1)
+        assert decode(r["path_over_ring_beta_ratio_exact"]) == F(n, n - 1)
+        assert r["ring_beta_size_dependent"] is False
+        assert r["path_beta_size_dependent"] is True
+        assert r["ring_beta_equals_placeholder_c"] is True
+        assert r["path_beta_gt_placeholder_c"] is True
+        bcrit = decode(r["path_finite_n_critical_budget_exact"])
+        assert bcrit == F(2) * c * F(n - 1, n)
+        assert bcrit < b
+        assert decode(r["b_minus_path_finite_n_critical_budget_exact"]) == F(2) * c / F(n)
+        assert r["path_finite_n_critical_budget_lt_b"] is True
+
+    # Algebraic identities hold for arbitrary rational placeholders c, not
+    # just the stored c=3/2; none is a claim about the numerical value of
+    # lambda_c(Z).
+    for c_alt in (F(2), F(5, 3), F(7, 4)):
+        for n in (6, 8, 16, 64):
+            b = F(2) * c_alt
+            # ring matched beta = b*n/(2*n) = c_alt, independent of n
+            assert b * F(n, 2 * n) == c_alt
+            # path matched beta = b*n/(2*(n-1)) > c_alt, size-dependent
+            beta_path = b * F(n, 2 * (n - 1))
+            assert beta_path == c_alt * F(n, n - 1) > c_alt
+            assert beta_path - c_alt == c_alt / F(n - 1)
+            # finite-n critical budget solving beta_path(b)=c_alt
+            bcrit = F(2) * c_alt * F(n - 1, n)
+            assert bcrit < b
+            assert bcrit * F(n, 2 * (n - 1)) == c_alt
+            assert b - bcrit == F(2) * c_alt / F(n)
+
+    tr = sec["fixed_rate_critical_transfer"]
+    assert "fixed lambda=lambda_c(Z)" in tr["source_statement"]
+    assert "full-occupancy" in tr["source_statement"]
+    assert "does not transfer directly" in tr["path_at_b_c"]
+    assert "tau_n/n^4 -> 0 does not transfer" in tr["path_at_b_c"]
+    assert "not separately claimed" in tr["ring_at_b_c"]
+    ok(
+        "matched rate boundary: ring beta=b/2 is size-independent; path beta_n=b*n/(2(n-1)) "
+        "is size-dependent and >b/2, with ratio n/(n-1); at b=b_c=2c (placeholder c) ring beta=c "
+        "and path beta=c*n/(n-1)>c, finite-n path critical budget 2c(n-1)/n<b; exact algebra "
+        "verified for multiple rational placeholders; fixed-rate critical transfer recorded only "
+        "as monotone full-occupancy lower bound tau/n->infinity, with tau/n^4->0 not transferred/claimed "
+        "and no finite-box single-seed critical law"
+    )
+
+
 def main() -> None:
     D = json.loads(DATA.read_text(encoding="utf-8"))
     check_meta_and_monomial(D)
@@ -810,6 +972,8 @@ def main() -> None:
     check_geometry_tables(D)
     check_ues_and_measure_distinction(D)
     check_numeric_flags(D)
+    check_degree_budget_accounting(D)
+    check_matched_rate_boundary(D)
     print("VERIFY A6 PASS")
     for i, c in enumerate(CHECKS, 1):
         print(f" {i:2d}. {c}")

@@ -35,7 +35,19 @@
 - **Geometry is made and paid for in writes, but is not universally idle.**
   B1/B4/B6 show exact register formation/maintenance costs, writable-vs-blocked
   damage separation, and cases where geometry is idle under writable minimal
-  damage. B4 carries an explicit `first_distinction_available` history phase:
+  damage. B1 distinguishes allowed links (potential pairs) from active links
+  (realized registers): exhaustive 64-subset enumeration gives four labeled
+  vertex-transitive allowed-link sets reaching `O_common` (three labeled C4
+  with 4 allowed links; K4 with 6; two isomorphism classes), so rootless
+  fixed allowed-link minimum is 4 while rootless active minimum is 3; under
+  active-link cap 3, `F_K4_common_cap3` (all 6 pairs allowed, <=3 active)
+  reaches `O_common` at cost 16 identically to `A_cap3` (16/34/43/17 across
+  high_nucleation/high_formation/high_communication/balanced), whereas
+  `F_C4_cap3`, `F_K4_strict_cap3` and cap<=2 fail; CE2 is corrected:
+  `F_star0::star3` ties `A::star3` in accessibility (16) and star repair
+  profile (min 2, avg 5/2, max 4) but not in lifetime (295.0425 vs 2307.2046
+  expected events under high_nucleation); only accessibility/repair tie. B4
+  carries an explicit `first_distinction_available` history phase:
   `seed_i` is enabled only on the empty history at the initial all-zero state;
   after any event, including extinction, all seeds are disabled; a resumed
   replay from any supplied state starts `post_first_event`; the auditor word
@@ -54,12 +66,18 @@
   `n+(n-1)=2n-1` regardless of `e>=n-1`: on the five-site cycle (`n=e=5`, ten
   initially live bits) exact Dijkstra gives 10 writes for exact restoration vs
   9 for predicate recovery (5 signal propagations + 4 register reinstalls),
-  while a spanning tree (`e=n-1`) gives 9 vs 9. Effective distance is the
-  executable constructive-event distance (`install`+`prop`); equality with
-  realized graph distance requires frozen registers (prop-only), with the
-  reachable damaged complete5 `P_5` example (`d_H(0,4)=4`, prop-only 4,
-  constructive 2 via `install:3,prop:3:4`); diameter-frontier and Hamiltonian
-  diameters are frozen-register realized-subgraph diameters. Geometry is not
+  while a spanning tree (`e=n-1`) gives 9 vs 9. Effective propagation distance
+  is measured from the current live source set `L(s)`:
+  `D_prop(s,v)=min_{u in L(s)} d_H(u,v)`, with
+  `D_cons(s,v)<=D_prop(s,v)<=d_H(u0,v)`; source-specific equality requires
+  `u0` to be a nearest live source (e.g. `L(s)={u0}`), and executable equality
+  additionally requires no install shortcut (sufficient: frozen registers/
+  prop-only alphabet). Reachable damaged complete5 `P_5` examples: unique
+  live source `{0}` graph 4 / prop-only 4 / constructive 2 via
+  `install:3,prop:3:4`; live sites `{0,3}` graph `d_H(0,4)=4` / prop-only
+  and constructive 1 via `prop:9:4`; frozen registers alone are insufficient.
+  Diameter-frontier and Hamiltonian diameters are frozen-register
+  realized-subgraph diameters. Geometry is not
   universally idle under writable damage: on complete5 two reachable
   five-register goal states both constructed in 9 events require 0 vs 1 repair
   after breaking edge (3,4) (non-bridge vs bridge). Executable propagation
@@ -72,8 +90,8 @@
   `D(M)=1-pM-p^M-(1-p)^M<=-p^M<0`. Additional registers lower the tolerable
   decay probability (at `p=1/16`, `D(14)>0` at `M=15` but `D(19)<0` at
   `M=20`). The current "self-built" models still activate registers on
-  supplied potential edges. B6 verification: 315/315 checks, 27/27 tamper
-  probes, 15 tests.
+  supplied potential edges. B6 verification: 326/326 checks, 32/32 tamper
+  probes, 16 tests; results sha `bf0cd873…`, verification sha `b3315da2…`.
 - **Blinded discovery produced honest negatives and measurement boundaries.**
   C6 out-of-sample n=7/8 finds the Round-2 DYN target rare (`320/5760`;
   `P_DYNAMIC_CORE=0/5936`) and definition-dependent; C7 finds an 18-feature
@@ -90,17 +108,26 @@
   subtle.** E3's corrected additive-resource theorem preserves feasibility,
   combined-cost diamonds, endpoints, remaining budget and causal classes on
   the feasible slice, with only `P_UH`/`P_UC` equal to conditioned unrestricted
-  laws; `P_UE`/`P_US` do not restrict, exactly refuted by four independent
-  one-shot events costs `1,1,2,2`, budget 3, horizon 2 giving budgeted
-  `P_UE=P_US=1/6` vs conditioned unrestricted `1/5` (`P_UH=P_UC=1/5`). The E3
+  laws; for a feasible word `w` the sequential/conditioned weight ratio is
+  `rho(w) Z_R` with `rho(w)=prod_t |E|/|A|`, so `P_UE`/`P_US` equal the
+  conditioned unrestricted laws iff `rho` is constant on the feasible slice
+  (an affordable-set change is necessary but not sufficient). `P_UE`/`P_US`
+  do not restrict in general, refuted by four independent one-shot events
+  costs `1,1,2,2`, budget 3, horizon 2 giving budgeted `P_UE=P_US=1/6` vs
+  conditioned unrestricted `1/5` (`P_UH=P_UC=1/5`, nonconstant `rho` 1 vs
+  3/2); Counterexample 1/2 vs 1/2 (roots `a,b`, continuations `c,d` both
+  enabled after either root; costs `1,1,1,2`, budget 2, horizon 2) removes
+  `d` from each branch yet has constant `rho=2`, `Z_R=1/2`, so both laws
+  assign `1/2` to `ac,bc` (`TV=0`). The E3
   selection-information proof is corrected to
   `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
   (`b_min=2^c`); path growth L6 reads `1/64 <= 7/32 <= 35/64` and cycle
   growth L6 reads `1/512 <= 11/32 <= 53/128`. Round3Lean's one-shot
   bit-setting model matches `e3_core` (`aa`/`bb` disabled, `r>=1`), compiles
   rc0 with standard axioms only, and the Python witness `ab`,`ba` is legal in
-  all variants (no-resource, additive, nonadditive). E6
-  separates UE/US/UH laws and shows unbounded credit from reuse of accumulated
+  all variants (no-resource, additive, nonadditive). E3 verified: 13 tests,
+  check_e3 427/0, data sha `bad63d30…`, E3_README sha `411441f3…`, manifest
+  sha `9896f67d…`. E6 separates UE/US/UH laws and shows unbounded credit from reuse of accumulated
   state; E7 gives exact finite counterexamples separating GF, event/site and
   WF fairness across linearizations (W_GF2: 6 linearizations, 2 GF-fair, 4
   not), resolving Round-2 T7.
@@ -126,10 +153,13 @@
   spanning trees, but not universally: same construction cost and register
   count can yield 0 vs 1 repair after the same edge break, and additional
   registers lower rather than raise tolerable decay in the maintenance chain.
-  Effective distance is constructive (`install`+`prop`), not realized graph
-  distance when installs are allowed (complete5 `P_5`: graph/prop-only 4 vs
-  constructive 2), and `n+e` is exact restoration while predicate recovery is
-  `2n-1` (five-cycle 10 vs 9; spanning tree 9 vs 9).
+  Effective propagation distance is measured from the current live source set
+  `L(s)` (`D_prop=min_{u in L(s)}d_H(u,v)`); source-specific equality needs a
+  nearest live source and executable equality additionally no install shortcut
+  (complete5 `P_5`: unique-live-source graph/prop-only 4 vs constructive 2;
+  live sites `{0,3}` graph 4 vs prop-only/constructive 1 via `prop:9:4`), and
+  `n+e` is exact restoration while predicate recovery is `2n-1` (five-cycle
+  10 vs 9; spanning tree 9 vs 9).
 - Star initial-law behaviour is seed-location sensitive: a hub seed has
   first-event extinction `1/(N+1)` and conditional leaf formation makes
   macroscopic initialization unnecessary for high-probability survival; only
@@ -140,7 +170,9 @@
 - Same costed world can be observer-identical while differing in maintenance
   cost; handled/potential/realized/effective geometry must be kept separate.
 - Adding a feasible-slice resource budget leaves `P_UH`/`P_UC` equal to the
-  conditioned unrestricted laws but not `P_UE`/`P_US` (`1/6` vs `1/5`).
+  conditioned unrestricted laws but not `P_UE`/`P_US` in general (`1/6` vs
+  `1/5`, nonconstant `rho`); an affordable-set change alone is not sufficient
+  (`1/2` vs `1/2`, constant `rho=2`, `Z_R=1/2`).
 
 ## Open questions / Round-4 priorities
 

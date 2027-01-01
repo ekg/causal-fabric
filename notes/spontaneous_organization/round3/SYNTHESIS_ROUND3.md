@@ -10,15 +10,16 @@ Under what conditions can an organization maintain and develop the causal
 fabric necessary for its own continued existence? Round 3 completed several
 interrupted Round-2 lanes and opened parallel alternative approaches.
 Verification snapshot: `VERIFICATION_ROUND3.md` (2027-01-01 preserved report;
-initial 213-test snapshot with a 14:17 corrected section; the report's
-A6/B4/B6/E3 entries are superseded by the current auditor-corrected reruns
-below). Current corrected lane reruns: B4 15
+in-file snapshots through 14:41 UTC are superseded by the current corrected
+reruns below). Current corrected lane reruns: B4 15
 tests passed (`b4_verify` 1715 checks/0 errors; current explicit-history-phase
 worktree results sha `325e6fd2…`; committed correction baseline `1ae988a5…`),
-A6 13 tests passed (`verify.py` PASS 22 check groups; data sha `e55a6e2b…`),
-B6 15 tests passed (`verify_b6` 315/315, 27/27 tamper; results sha
-`4e8c55be…`), E3 (Round-2) 12 tests passed (`check_e3` 396/0; data sha
-`781838e2…`; E3_README sha `cfc6de57…`; manifest hashes match).
+A6 15 tests passed (`verify.py` PASS 24 check groups; data sha `8bfafeca…`;
+note sha `c258025b…`), B6 16 tests passed (`verify_b6` 326/326, 32/32 tamper;
+results sha `bf0cd873…`; verification sha `b3315da2…`), B1 12 tests passed
+(`b1_verify` 693/0 checks, 12/12 probes; results sha `0031c65d…`), E3
+(Round-2) 13 tests passed (`check_e3` 427/0; data sha `bad63d30…`; E3_README
+sha `411441f3…`; manifest sha `9896f67d…`; manifest hashes match).
 `Round2Central`, `LaneCExtinction`, `Round3Lean` compile rc0 with standard
 axioms only (Round3Lean sha `e038e79a…`); its one-shot bit-setting model
 matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
@@ -67,7 +68,22 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   (formation `2(n-1)`; exact-restoration maintenance `n+e`; predicate recovery
   lower bound `2n-1`), register frontiers, writable-vs-blocked damage
   distinctions, observer-identical/different-maintenance-cost worlds, and B6's
-  maintenance-capacity bound. B4 carries an explicit
+  maintenance-capacity bound. B1's n=4 matched-cost comparison distinguishes
+  **allowed links** (potential pairs) from **active links** (realized
+  registers): exhaustive 64-subset enumeration gives four labeled
+  vertex-transitive allowed-link sets that reach `O_common` (three labeled
+  4-cycles with 4 allowed links and `K4` with 6; two isomorphism classes), so
+  the rootless fixed allowed-link minimum is **4** while the rootless active
+  minimum is **3**. Under active-link cap 3, rootless fixed
+  `F_K4_common_cap3` (all 6 pairs allowed, <=3 active) reaches `O_common` at
+  cost **16** identically to `A_cap3` (16/34/43/17 across high_nucleation/
+  high_formation/high_communication/balanced), whereas `F_C4_cap3`,
+  `F_K4_strict_cap3` and cap<=2 fail; the sharp restriction is an allowed-link
+  budget <=3 or the strict fixed-intact predicate. CE2 is corrected:
+  `F_star0::star3` ties `A::star3` in accessibility (16) and star repair
+  profile (min 2, avg 5/2, max 4) but **not** in lifetime (295.0425 vs
+  2307.2046 expected events under high_nucleation); only accessibility/repair
+  tie. B4 carries an explicit
   `first_distinction_available` history phase (`initial_empty_history` vs
   `post_first_event`): `seed_i` is enabled only on the empty history at the
   initial all-zero state; after any event, including extinction back to
@@ -92,15 +108,19 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   (`n=e=5`, ten initially live bits) exact Dijkstra gives 10 writes for exact
   restoration but 9 for `O` recovery (5 signal propagations + 4 register
   reinstalls); for a spanning tree (`e=n-1`) the two coincide at 9 vs 9.
-  Effective distance is the executable constructive-event distance (minimum
-  word of `install` and `prop` events); equality with the realized graph
-  shortest-path distance requires **frozen registers** (prop-only, no
-  installs). On a reachable damaged complete5 realization (`H(s)=P_5`, sites
-  1-4 dead, only site 0 live), the realized graph distance is
-  `d_H(0,4)=4`, the frozen prop-only distance is 4, but the executable
-  constructive distance is **2** via `install:3, prop:3:4`; the diameter/
-  register frontier and Hamiltonian-path diameters are frozen-register
-  realized-subgraph diameters. Capacity direction is corrected:
+  Effective propagation distance is measured from the current live source set
+  `L(s)`: with registers frozen `D_prop(s,v)=min_{u in L(s)} d_H(u,v)`, and
+  `D_cons(s,v)<=D_prop(s,v)<=d_H(u0,v)` for every `u0 in L(s)`. Source-specific
+  equality `D_prop(s,v)=d_H(u0,v)` requires `u0` to be a nearest live source
+  (e.g. `L(s)={u0}`); executable equality `D_cons(s,v)=d_H(u0,v)` additionally
+  requires no install shortcut (sufficient: frozen registers/prop-only
+  alphabet). On a reachable damaged complete5 realization (`H(s)=P_5`, sites
+  1-4 dead, only site 0 live), `d_H(0,4)=4`, prop-only 4, constructive **2**
+  via `install:3, prop:3:4`; on the same path with live sites `{0,3}`,
+  `d_H(0,4)=4` but `d_H(3,4)=1` and `prop:9:4` makes site 4 live in one step,
+  so prop-only and constructive distance are both **1**; frozen registers
+  alone are insufficient. The diameter/register frontier and Hamiltonian-path
+  diameters are frozen-register realized-subgraph diameters. Capacity direction is corrected:
   additional realized registers lower the tolerable decay probability, not
   raise it; at `p=1/16` (`k_cap=15`), `D(14)>0` at `M=15` but `D(19)<0` at
   `M=20`. Geometry is not universally idle under writable damage: on complete5
@@ -135,20 +155,30 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   its additive-resource theorem: order-independent additive accounting preserves
   feasibility, combined-cost operational diamonds (`c(a)+c(b)<=r`), endpoints,
   remaining budget and causal classes/trace partition on the feasible slice.
-  Its selection-information proof is corrected to
-  `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
-  (`b_min=2^c`); for path growth L6 (`p=7/32`, `b_min=64`, `N_G=35`) this is
-  `1/64 <= 7/32 <= 35/64`, and for cycle growth L6 (`p=11/32`,
-  `b_min=512`, `N_G=212`) it is `1/512 <= 11/32 <= 53/128`. Round3Lean's
-  one-shot bit-setting model matches `e3_core` (`aa`/`bb` disabled, `r>=1`),
-  compiles rc0 with standard axioms only, and the Python witness `ab`,`ba` is
-  legal in all variants (no-resource, additive, nonadditive).
   Fixed-horizon `P_UH` and `P_UC` equal the unrestricted laws conditioned on
   the feasible slice; `P_UE` and `P_US` do not, because sequential
   resource-feasible selection re-normalises over the currently affordable
-  enabled events/sites. Exact counterexample: four independent one-shot events
-  with costs `1,1,2,2`, budget `3`, horizon `2` give budgeted
-  `P_UE=P_US=1/6` versus `1/5` conditioned unrestricted (`P_UH=P_UC=1/5`).
+  enabled events/sites. For a feasible word `w`, the ratio of sequential to
+  conditioned unrestricted weight is `rho(w) Z_R` with
+  `rho(w)=prod_t |E(s_t)|/|A(s_t,r_t)|`; the two laws coincide iff `rho(w)` is
+  constant on the feasible slice (then `rho=1/Z_R`), so an affordable-set
+  change is necessary but not sufficient for a discrepancy. **Counterexample
+  1/6 vs 1/5**: four independent one-shot events costs `1,1,2,2`, budget `3`,
+  horizon `2` give budgeted `P_UE=P_US=1/6` versus `1/5` conditioned
+  unrestricted (`P_UH=P_UC=1/5`), with nonconstant `rho` (`1` vs `3/2`).
+  **Counterexample 1/2 vs 1/2**: actions `a,b` alternate roots (`a:0->1`,
+  `b:0->2`) and continuations `c,d` are both enabled after either root, costs
+  `1,1,1,2`, budget `2`, horizon `2`; affordability removes `d` from each
+  branch, yet `rho(ac)=rho(bc)=2` is constant and `Z_R=1/2`, so both laws
+  assign `1/2` to each remaining word `ac,bc` (`TV=0`). E3's
+  selection-information proof is corrected to
+  `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
+  (`b_min=2^c`); path growth L6 (`p=7/32`, `b_min=64`, `N_G=35`) gives
+  `1/64 <= 7/32 <= 35/64`, and cycle growth L6 (`p=11/32`, `b_min=512`,
+  `N_G=212`) gives `1/512 <= 11/32 <= 53/128`. Round3Lean's
+  one-shot bit-setting model matches `e3_core` (`aa`/`bb` disabled, `r>=1`),
+  compiles rc0 with standard axioms only, and the Python witness `ab`,`ba` is
+  legal in all variants (no-resource, additive, nonadditive).
   E6 gives UE/US/UH law separations, selection-attribution and state-feedback
   bounds, and unbounded reuse credit from accumulated structure; E7 gives exact
   finite counterexamples separating GF/event/site/WF fairness across
@@ -172,12 +202,16 @@ matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
   **E5**, **G6 note/verifier** (code only), and **D7** partial (no verifier/
   README). The interrupted workflow receipts are preserved; absence is not
   counted as success.
-- Completed Round-2 repairs: B1, B4, G4 notes/code verified (B4 corrected:
-  1715/0 verifier checks, 15 tests, explicit history phase, current worktree
-  results sha `325e6fd2…`; committed correction baseline `1ae988a5…`); E3
-  README corrected with Counterexample 1/6 vs 1/5 and the corrected
-  `2^{-c} <= p <= N_G 2^{-c}` sandwich proof (Round-2 E3 note remains the
-  earlier short summary); G2 code verified without note.
+- Completed Round-2 repairs: B1, B4, G4 notes/code verified (B1: 12 tests,
+  `b1_verify` 693/0 checks, 12/12 probes, results sha `0031c65d…`; B4
+  corrected: 1715/0 verifier checks, 15 tests, explicit history phase, current
+  worktree results sha `325e6fd2…`, committed correction baseline `1ae988a5…`);
+  E3 README corrected with Counterexamples 1/6 vs 1/5 and 1/2 vs 1/2, the
+  exact constant-`rho` condition and the corrected `2^{-c} <= p <= N_G 2^{-c}`
+  sandwich proof (13 tests, `check_e3` 427/0, data sha `bad63d30…`, E3_README
+  sha `411441f3…`, manifest sha `9896f67d…`, manifest hashes match; Round-2 E3
+  note remains the earlier short summary); G2 code verified without note (13
+  tests, verify 343/0).
 
 ## Adversarial boundary and next obligations
 

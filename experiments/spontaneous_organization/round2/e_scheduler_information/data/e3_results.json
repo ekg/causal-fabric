@@ -21218,6 +21218,105 @@
       "explanation": "After an expensive first event (cost 2), remaining budget 1 leaves exactly the two cheap events affordable, so the sequential law re-normalises over 2 rather than 3 enabled events: expensive-first feasible words get 1/4*1/2=1/8 while cheap-first words get 1/4*1/3=1/12. Conditioning the unrestricted law on the feasible slice would give every feasible word (1/12)/(5/6)=1/10 instead."
     }
   },
+  "affordable_set_change_law_equality_counterexample": {
+    "id": "counterexample_1_2_vs_1_2_affordable_set_change_not_sufficient",
+    "name": "Counterexample 1/2 vs 1/2",
+    "statement": "A change in the affordable enabled set along feasible prefixes is necessary for a discrepancy but not sufficient to make the sequential budgeted P_UE/P_US differ from the unrestricted law conditioned on the feasible slice: Counterexample 1/2 vs 1/2.",
+    "event_costs": {
+      "a": 1,
+      "b": 1,
+      "c": 1,
+      "d": 2
+    },
+    "budget": 2,
+    "horizon": 2,
+    "goal": "site 1 active (continuation c fired); per-word law is load-bearing",
+    "unrestricted": {
+      "legal_word_count": 4,
+      "word_weights_P_UE": {
+        "ac": "1/4",
+        "ad": "1/4",
+        "bc": "1/4",
+        "bd": "1/4"
+      },
+      "word_weights_P_US": {
+        "ac": "1/4",
+        "ad": "1/4",
+        "bc": "1/4",
+        "bd": "1/4"
+      },
+      "goal_probability_P_UE": "1/2"
+    },
+    "feasible_slice": {
+      "feasible_word_count": 2,
+      "feasible_words": [
+        "ac",
+        "bc"
+      ],
+      "unrestricted_P_UE_mass_on_feasible_slice": "1/2",
+      "conditioned_word_weights_P_UE": {
+        "ac": "1/2",
+        "bc": "1/2"
+      },
+      "conditioned_goal_probability_P_UE": "1"
+    },
+    "budgeted_sequential": {
+      "legal_word_count": 2,
+      "word_weights_P_UE": {
+        "ac": "1/2",
+        "bc": "1/2"
+      },
+      "word_weights_P_US": {
+        "ac": "1/2",
+        "bc": "1/2"
+      },
+      "goal_probability_P_UE": "1",
+      "goal_probability_P_US": "1",
+      "goal_probability_P_UH": "1"
+    },
+    "branch_affordability": {
+      "a": {
+        "remaining_budget": 1,
+        "unrestricted_enabled": [
+          "c",
+          "d"
+        ],
+        "budgeted_affordable_enabled": [
+          "c"
+        ],
+        "removed_continuations": [
+          "d"
+        ],
+        "affordable_set_changed": true
+      },
+      "b": {
+        "remaining_budget": 1,
+        "unrestricted_enabled": [
+          "c",
+          "d"
+        ],
+        "budgeted_affordable_enabled": [
+          "c"
+        ],
+        "removed_continuations": [
+          "d"
+        ],
+        "affordable_set_changed": true
+      }
+    },
+    "comparison": {
+      "affordable_set_changed_on_every_branch": true,
+      "budgeted_P_UE_equals_conditioned_unrestricted_P_UE": true,
+      "budgeted_word_weights_equal_conditioned_word_weights": true,
+      "TV_budgeted_vs_conditioned_word_law": "0",
+      "renormalisation_ratios_rho_word": {
+        "ac": "2",
+        "bc": "2"
+      },
+      "feasible_unrestricted_mass_Z_R": "1/2"
+    },
+    "qualification": "For a feasible word w, budgeted P_UE(w) = prod_t 1/|A(s_t,r_t)| and conditioned unrestricted P_UE(w) = (prod_t 1/|E(s_t)|)/Z_R, so equality for every feasible word holds iff the ratio rho(w) = prod_t |E(s_t)|/|A(s_t,r_t)| is constant over feasible words (and then equals 1/Z_R). An affordable-set change makes rho(w)>1 on some word but can still be constant: here rho(ac)=rho(bc)=2 and Z_R=1/2, so both laws assign 1/2 to ac and bc. Counterexample 1/6 vs 1/5 has nonconstant rho (1 vs 3/2), which is why its conditioned law differs."
+  },
   "priority_serial_model": {
     "path": {
       "growth_L5": {
@@ -23082,7 +23181,7 @@
       "static_independence_relation": "static read/write footprint independence (write(a)!=write(b), write(a) not in reads(b), write(b) not in reads(a)); every adjacent statically independent pair occurring in a legal word was checked to be an operational diamond (0 failures).",
       "operational_relation": "two adjacent event occurrences are independent iff both orders are defined at the actual prefix state and reach the same state; classes are the transitive closure of adjacent operational diamonds over legal fixed-length words.",
       "ever_hit_mixed_warning": "operational causal classes preserve endpoint and final goal, but not ever-hit status; classes_with_mixed_ever_hit_status counts classes whose linearizations differ on whether some prefix reached the goal (full-action L6 only listed scenarios).",
-      "additive_budget_scope": "Global-budget calibration scenarios have unit cost and budget equal to the fixed horizon, so every fixed-length word is feasible; their equal summaries/partitions confirm operational class and P_UC preservation but do not test heterogeneous-cost restriction of P_UE/P_US. Counterexample 1/6 vs 1/5 in additive_budget_law_restriction_counterexample refutes the latter; P_UE/P_US are not restrictions, while P_UH/P_UC are conditioned restrictions on the feasible slice."
+      "additive_budget_scope": "Global-budget calibration scenarios have unit cost and budget equal to the fixed horizon, so every fixed-length word is feasible; their equal summaries/partitions confirm operational class and P_UC preservation but do not test heterogeneous-cost restriction of P_UE/P_US. Counterexample 1/6 vs 1/5 in additive_budget_law_restriction_counterexample refutes the general restriction claim; P_UE/P_US are not restrictions, while P_UH/P_UC are conditioned restrictions on the feasible slice. An affordable-set change is necessary for a P_UE/P_US discrepancy but not sufficient: Counterexample 1/2 vs 1/2 in affordable_set_change_law_equality_counterexample has affordability change (d removed from each branch) while rho(w)=2 is constant on the feasible words, so both laws assign 1/2 to ac and bc. Equality holds iff rho(w)=prod_t |E_t|/|A_t| is constant over feasible words."
     }
   },
   "selection_accounting": {
@@ -23509,7 +23608,7 @@
   },
   "claims_witnesses": {
     "theorem_additive_budget_preserves_operational_classes": {
-      "qualified_claim": "On the feasible slice, additive order-independent costs preserve operational causal classes, endpoints and remaining budget, and P_UH/P_UC equal the unrestricted laws conditioned on that slice. P_UE/P_US are NOT preserved by restriction: see Counterexample 1/6 vs 1/5. Round3Lean formalises only the narrower feasibility/endpoint/cost/remaining-budget quotient core.",
+      "qualified_claim": "On the feasible slice, additive order-independent costs preserve operational causal classes, endpoints and remaining budget, and P_UH/P_UC equal the unrestricted laws conditioned on that slice. P_UE/P_US are NOT preserved by restriction in general: see Counterexample 1/6 vs 1/5. An affordable-set change is necessary but not sufficient for a discrepancy; equality holds iff rho(w)=prod_t |E_t|/|A_t| is constant over feasible words, as in Counterexample 1/2 vs 1/2. Round3Lean formalises only the narrower feasibility/endpoint/cost/remaining-budget quotient core.",
       "evidence": [
         "cycle_growth_L6_budget6: partition digest equal, P_UC equal",
         "path_full_L5_budget5: partition digest equal, P_UC equal",
@@ -23539,6 +23638,21 @@
       "budgeted_P_UH_equals_conditioned": true,
       "budgeted_P_UC_equals_conditioned": true,
       "counterexample_statement": "Counterexample 1/6 vs 1/5: sequential budgeted P_UE=1/6 != 1/5=unrestricted P_UE conditioned on feasible slice."
+    },
+    "counterexample_1_2_vs_1_2_affordable_set_change_not_sufficient": {
+      "name": "Counterexample 1/2 vs 1/2",
+      "affordable_set_changed_on_every_branch": true,
+      "budgeted_word_weights_P_UE": {
+        "ac": "1/2",
+        "bc": "1/2"
+      },
+      "conditioned_word_weights_P_UE": {
+        "ac": "1/2",
+        "bc": "1/2"
+      },
+      "budgeted_P_UE_equals_conditioned_unrestricted_P_UE": true,
+      "TV_budgeted_vs_conditioned_word_law": "0",
+      "counterexample_statement": "Counterexample 1/2 vs 1/2: affordability removes d from each branch yet budgeted and conditioned laws both assign 1/2 each to ac and bc; affordable-set change is not sufficient."
     },
     "counterexample_nonadditive_resource_splits_class": {
       "no_resource": {
@@ -24199,5 +24313,5 @@
       }
     }
   },
-  "runtime_seconds_approx": 94.57
+  "runtime_seconds_approx": 95.89
 }

@@ -10,14 +10,15 @@
     "own raw-event reachability and single-reset interleaved-cycle BFS for observer worlds",
     "own 0-1 BFS executable propagation distance over link-install and propagation events",
     "own tuple-state constructive distance BFS and complete5 damaged P5 recomputation",
+    "own live-source-set counterexample recomputation ({0,3} live path: d_H(0,4)=4, prop-only/constructive 1 via prop:9:4)",
     "own tuple-state Dijkstra for interleaved reset cycles (exact restoration vs O recovery)",
     "own exact Fraction Gaussian solve with exact residual assertion and p=1/16 drift checks"
   ],
-  "n_caught": 27,
-  "n_checks": 315,
+  "n_caught": 32,
+  "n_checks": 326,
   "n_errors": 0,
-  "n_ok": 315,
-  "n_tamper": 27,
+  "n_ok": 326,
+  "n_tamper": 32,
   "ok": true,
   "tamper_probes": [
     {
@@ -209,10 +210,52 @@
     {
       "caught": true,
       "example_failed": [
-        "constructive_dist:frozen_equality_condition"
+        "constructive_dist:unique_live_source_condition"
       ],
       "n_failed_checks": 1,
-      "probe": "frozen-register equality flag true->false"
+      "probe": "unique-live-source equality condition flipped"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "live_source_cex:frozen_prop_distance"
+      ],
+      "n_failed_checks": 1,
+      "probe": "live-source cex frozen prop distance 1->4"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "live_source_cex:constructive_distance",
+        "live_source_cex:constructive_witness_replay"
+      ],
+      "n_failed_checks": 2,
+      "probe": "live-source cex constructive witness changed"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "live_source_cex:frozen_registers_alone_insufficient"
+      ],
+      "n_failed_checks": 1,
+      "probe": "live-source cex frozen-registers-alone flag false->true"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "live_source_cex:world_and_target",
+        "live_source_cex:live_source_min_graph_distance"
+      ],
+      "n_failed_checks": 2,
+      "probe": "live-source cex live sites {0,3}->{0}"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "headline:constructive_distance"
+      ],
+      "n_failed_checks": 1,
+      "probe": "headline live-source prop distance 1->4"
     },
     {
       "caught": true,

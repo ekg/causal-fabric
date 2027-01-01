@@ -111,6 +111,15 @@ arXiv:1203.2972.
   class; finite-box subcritical/critical full-occupancy scaling; tree
   weak/strong survival. The initial-law boundary (critical scaling is not
   transferred to single seeds) is recorded in the A6 note §3.3.
+- Matched-rate qualification: the finite-box critical statement is at fixed
+  `lambda = lambda_c(Z)` and full occupancy `tau = tau^{\underline{1}}` on path boxes
+  (`d=1`); it is not a near-critical statement for `lambda_n -> lambda_c`.
+  Under A6 matched budget `B`, the path rate is
+  `beta_n = B*n/[2*(n-1)]`, so at `B = 2*lambda_c` one has
+  `beta_n = lambda_c*n/(n-1) > lambda_c` and finite-n critical budget
+  `2*lambda_c*(n-1)/n < B`; only the monotone full-occupancy lower transfer
+  (`tau/n -> infinity`, and `E tau/n -> infinity`) is used, while
+  `tau/n^4 -> 0` is not transferred (note §3.3; `verify.py` check 24).
 
 ### Huang & Durrett (2020)
 

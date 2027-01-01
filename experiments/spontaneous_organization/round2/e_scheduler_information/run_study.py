@@ -15,7 +15,8 @@ Generates ``data/e3_results.json`` with exact rational/integer results for:
   * negative cases: budget 1 vacuous on disruption-free growth, resource
     constraints raising goal probability, shared additive budgets preserving
     operational classes/P_UC on the feasible slice (but NOT preserving P_UE/P_US
-    by restriction: exact Counterexample 1/6 vs 1/5), serialisation collapsing
+    by restriction: exact Counterexample 1/6 vs 1/5; affordability-set change
+    alone is not sufficient: Counterexample 1/2 vs 1/2), serialisation collapsing
     classes and trapping on no-op disrupts, non-additive resource updates
     splitting classes, single-site budget deficits with equal total budget but
     unequal viability;
@@ -45,6 +46,9 @@ from e3_core import (  # noqa: E402
     RAW,
     SCAF,
     ROLE,
+    AFFORDABLE_BRANCH_BUDGET,
+    AFFORDABLE_BRANCH_COSTS,
+    AFFORDABLE_BRANCH_HORIZON,
     FOUR_EVENT_BUDGET,
     FOUR_EVENT_BUDGET_COSTS,
     FOUR_EVENT_HORIZON,
@@ -59,6 +63,7 @@ from e3_core import (  # noqa: E402
     legal_words,
     legal_words_with_data,
     log2_approx,
+    make_affordable_branch_world,
     make_enabling_vacuity_world,
     make_four_event_budget_world,
     make_generational_world,
@@ -737,6 +742,173 @@ def main() -> None:
     }
 
     # ------------------------------------------------------------------
+    # D3. Counterexample 1/2 vs 1/2: a change in the affordable set is not
+    # sufficient to change the conditioned scheduling law.  Four actions
+    # a,b (mutually exclusive root) and c,d (continuations); costs 1,1,1,2;
+    # budget 2; horizon 2.  Affordability removes d from each branch (after a
+    # or b only c is affordable), yet budgeted and conditioned laws both put
+    # probability 1/2 on each remaining word ac, bc.
+    # ------------------------------------------------------------------
+    ce2_base = make_affordable_branch_world()
+    ce2_costs = dict(AFFORDABLE_BRANCH_COSTS)
+    ce2_budget = AFFORDABLE_BRANCH_BUDGET
+    ce2_horizon = AFFORDABLE_BRANCH_HORIZON
+    ce2_budgeted = GlobalBudgetWorld(ce2_base, ce2_budget, ce2_costs)
+    ce2_base_recs = legal_words_with_data(ce2_base, ce2_horizon)
+    ce2_budget_recs = legal_words_with_data(ce2_budgeted, ce2_horizon)
+
+    def ce2_word_cost(word: Tuple[str, ...]) -> int:
+        return sum(ce2_costs[a] for a in word)
+
+    def ce2_goal_state(states: Tuple[Any, ...]) -> bool:
+        return ce2_base.goal(states[-1])
+
+    def ce2_budget_goal_state(states: Tuple[Any, ...]) -> bool:
+        return ce2_budgeted.goal(states[-1])
+
+    ce2_feasible_recs = [
+        r for r in ce2_base_recs if ce2_word_cost(r[0]) <= ce2_budget
+    ]
+    ce2_feasible_words = [r[0] for r in ce2_feasible_recs]
+    ce2_budget_words = [r[0] for r in ce2_budget_recs]
+    if {tuple(w) for w in ce2_budget_words} != {tuple(w) for w in ce2_feasible_words}:
+        raise AssertionError("resource-legal words differ from feasible slice")
+    ce2_unrestricted_word_weights = {
+        "".join(w): fstr(pu) for w, _st, pu, _ps, _pr in ce2_base_recs
+    }
+    ce2_budget_word_weights = {
+        "".join(w): fstr(pu) for w, _st, pu, _ps, _pr in ce2_budget_recs
+    }
+    ce2_feasible_pue_mass = sum(
+        (r[2] for r in ce2_feasible_recs), Fraction(0)
+    )
+    ce2_cond_word_weights = {
+        "".join(r[0]): fstr(r[2] / ce2_feasible_pue_mass)
+        for r in ce2_feasible_recs
+    }
+    ce2_budget_pue = sum(
+        (r[2] for r in ce2_budget_recs if ce2_budget_goal_state(r[1])), Fraction(0)
+    )
+    ce2_cond_pue = sum(
+        (r[2] for r in ce2_feasible_recs if ce2_goal_state(r[1])), Fraction(0)
+    ) / ce2_feasible_pue_mass
+    ce2_budget_summary = fixed_length_summary(ce2_budgeted, ce2_horizon)
+    ce2_base_summary = fixed_length_summary(ce2_base, ce2_horizon)
+    ce2_tv = sum(
+        (
+            abs(Fraction(ce2_budget_word_weights[w]) - Fraction(ce2_cond_word_weights[w]))
+            for w in ce2_cond_word_weights
+        ),
+        Fraction(0),
+    ) / 2
+    ce2_branch_enabled: Dict[str, Any] = {}
+    for root in ("a", "b"):
+        base_state = ce2_base.apply(ce2_base.initial, root)
+        budget_state = ce2_budgeted.apply(ce2_budgeted.initial, root)
+        if base_state is None or budget_state is None:
+            raise AssertionError("root action must be legal in both worlds")
+        base_enabled = list(ce2_base.enabled(base_state))
+        budget_enabled = list(ce2_budgeted.enabled(budget_state))
+        if base_enabled != ["c", "d"] or budget_enabled != ["c"]:
+            raise AssertionError("branch affordability pattern mismatch")
+        remaining = budget_state[1]
+        ce2_branch_enabled[root] = {
+            "remaining_budget": remaining,
+            "unrestricted_enabled": base_enabled,
+            "budgeted_affordable_enabled": budget_enabled,
+            "removed_continuations": sorted(set(base_enabled) - set(budget_enabled)),
+            "affordable_set_changed": set(base_enabled) != set(budget_enabled),
+        }
+    if ce2_budget_word_weights != {"ac": "1/2", "bc": "1/2"}:
+        raise AssertionError("budgeted 1/2 vs 1/2 weights mismatch")
+    if ce2_cond_word_weights != {"ac": "1/2", "bc": "1/2"}:
+        raise AssertionError("conditioned 1/2 vs 1/2 weights mismatch")
+    if ce2_unrestricted_word_weights != {
+        "ac": "1/4",
+        "ad": "1/4",
+        "bc": "1/4",
+        "bd": "1/4",
+    }:
+        raise AssertionError("unrestricted 1/4 weights mismatch")
+    if ce2_budget_summary["P_UE_goal"] != "1" or ce2_cond_pue != Fraction(1):
+        raise AssertionError("conditional and budgeted scalar goal probabilities should both be 1")
+    if ce2_tv != Fraction(0):
+        raise AssertionError("budgeted and conditioned laws should coincide exactly")
+    results["affordable_set_change_law_equality_counterexample"] = {
+        "id": "counterexample_1_2_vs_1_2_affordable_set_change_not_sufficient",
+        "name": "Counterexample 1/2 vs 1/2",
+        "statement": (
+            "A change in the affordable enabled set along feasible prefixes is "
+            "necessary for a discrepancy but not sufficient to make the "
+            "sequential budgeted P_UE/P_US differ from the unrestricted law "
+            "conditioned on the feasible slice: Counterexample 1/2 vs 1/2."
+        ),
+        "event_costs": dict(ce2_costs),
+        "budget": ce2_budget,
+        "horizon": ce2_horizon,
+        "goal": "site 1 active (continuation c fired); per-word law is load-bearing",
+        "unrestricted": {
+            "legal_word_count": ce2_base_summary["legal_word_count"],
+            "word_weights_P_UE": ce2_unrestricted_word_weights,
+            "word_weights_P_US": {
+                "".join(w): fstr(ps)
+                for w, _st, _pu, ps, _pr in ce2_base_recs
+            },
+            "goal_probability_P_UE": ce2_base_summary["P_UE_goal"],
+        },
+        "feasible_slice": {
+            "feasible_word_count": len(ce2_feasible_recs),
+            "feasible_words": ["".join(w) for w in ce2_feasible_words],
+            "unrestricted_P_UE_mass_on_feasible_slice": fstr(ce2_feasible_pue_mass),
+            "conditioned_word_weights_P_UE": ce2_cond_word_weights,
+            "conditioned_goal_probability_P_UE": fstr(ce2_cond_pue),
+        },
+        "budgeted_sequential": {
+            "legal_word_count": ce2_budget_summary["legal_word_count"],
+            "word_weights_P_UE": ce2_budget_word_weights,
+            "word_weights_P_US": {
+                "".join(w): fstr(ps)
+                for w, _st, _pu, ps, _pr in ce2_budget_recs
+            },
+            "goal_probability_P_UE": ce2_budget_summary["P_UE_goal"],
+            "goal_probability_P_US": ce2_budget_summary["P_US_goal"],
+            "goal_probability_P_UH": ce2_budget_summary["P_UH_goal"],
+        },
+        "branch_affordability": {
+            root: ce2_branch_enabled[root] for root in ("a", "b")
+        },
+        "comparison": {
+            "affordable_set_changed_on_every_branch": all(
+                ce2_branch_enabled[root]["affordable_set_changed"]
+                for root in ("a", "b")
+            ),
+            "budgeted_P_UE_equals_conditioned_unrestricted_P_UE": (
+                ce2_budget_pue == ce2_cond_pue
+            ),
+            "budgeted_word_weights_equal_conditioned_word_weights": (
+                ce2_budget_word_weights == ce2_cond_word_weights
+            ),
+            "TV_budgeted_vs_conditioned_word_law": fstr(ce2_tv),
+            "renormalisation_ratios_rho_word": {
+                "ac": "2",
+                "bc": "2",
+            },
+            "feasible_unrestricted_mass_Z_R": fstr(ce2_feasible_pue_mass),
+        },
+        "qualification": (
+            "For a feasible word w, budgeted P_UE(w) = prod_t 1/|A(s_t,r_t)| "
+            "and conditioned unrestricted P_UE(w) = (prod_t 1/|E(s_t)|)/Z_R, "
+            "so equality for every feasible word holds iff the ratio "
+            "rho(w) = prod_t |E(s_t)|/|A(s_t,r_t)| is constant over feasible "
+            "words (and then equals 1/Z_R). An affordable-set change makes "
+            "rho(w)>1 on some word but can still be constant: here rho(ac)=" 
+            "rho(bc)=2 and Z_R=1/2, so both laws assign 1/2 to ac and bc. "
+            "Counterexample 1/6 vs 1/5 has nonconstant rho (1 vs 3/2), which "
+            "is why its conditioned law differs."
+        ),
+    }
+
+    # ------------------------------------------------------------------
     # E. Serialised single-active-site priority scheduler
     # ------------------------------------------------------------------
     priority: Dict[str, Any] = {}
@@ -1022,8 +1194,15 @@ def main() -> None:
                 "class and P_UC preservation but do not test heterogeneous-cost "
                 "restriction of P_UE/P_US. Counterexample 1/6 vs 1/5 in "
                 "additive_budget_law_restriction_counterexample refutes the "
-                "latter; P_UE/P_US are not restrictions, while P_UH/P_UC are "
-                "conditioned restrictions on the feasible slice."
+                "general restriction claim; P_UE/P_US are not restrictions, "
+                "while P_UH/P_UC are conditioned restrictions on the feasible "
+                "slice. An affordable-set change is necessary for a P_UE/P_US "
+                "discrepancy but not sufficient: Counterexample 1/2 vs 1/2 in "
+                "affordable_set_change_law_equality_counterexample has "
+                "affordability change (d removed from each branch) while "
+                "rho(w)=2 is constant on the feasible words, so both laws assign "
+                "1/2 to ac and bc. Equality holds iff rho(w)="
+                "prod_t |E_t|/|A_t| is constant over feasible words."
             ),
         },
     }
@@ -1037,9 +1216,13 @@ def main() -> None:
                 "On the feasible slice, additive order-independent costs preserve "
                 "operational causal classes, endpoints and remaining budget, and "
                 "P_UH/P_UC equal the unrestricted laws conditioned on that slice. "
-                "P_UE/P_US are NOT preserved by restriction: see Counterexample "
-                "1/6 vs 1/5. Round3Lean formalises only the narrower feasibility/"
-                "endpoint/cost/remaining-budget quotient core."
+                "P_UE/P_US are NOT preserved by restriction in general: see "
+                "Counterexample 1/6 vs 1/5. An affordable-set change is "
+                "necessary but not sufficient for a discrepancy; equality holds "
+                "iff rho(w)=prod_t |E_t|/|A_t| is constant over feasible words, "
+                "as in Counterexample 1/2 vs 1/2. Round3Lean formalises only the "
+                "narrower feasibility/endpoint/cost/remaining-budget quotient "
+                "core."
             ),
             "evidence": [
                 "cycle_growth_L6_budget6: partition digest equal, P_UC equal",
@@ -1088,6 +1271,31 @@ def main() -> None:
             "counterexample_statement": (
                 "Counterexample 1/6 vs 1/5: sequential budgeted P_UE=1/6 != "
                 "1/5=unrestricted P_UE conditioned on feasible slice."
+            ),
+        },
+        "counterexample_1_2_vs_1_2_affordable_set_change_not_sufficient": {
+            "name": "Counterexample 1/2 vs 1/2",
+            "affordable_set_changed_on_every_branch": results[
+                "affordable_set_change_law_equality_counterexample"
+            ]["comparison"]["affordable_set_changed_on_every_branch"],
+            "budgeted_word_weights_P_UE": results[
+                "affordable_set_change_law_equality_counterexample"
+            ]["budgeted_sequential"]["word_weights_P_UE"],
+            "conditioned_word_weights_P_UE": results[
+                "affordable_set_change_law_equality_counterexample"
+            ]["feasible_slice"]["conditioned_word_weights_P_UE"],
+            "budgeted_P_UE_equals_conditioned_unrestricted_P_UE": results[
+                "affordable_set_change_law_equality_counterexample"
+            ]["comparison"][
+                "budgeted_P_UE_equals_conditioned_unrestricted_P_UE"
+            ],
+            "TV_budgeted_vs_conditioned_word_law": results[
+                "affordable_set_change_law_equality_counterexample"
+            ]["comparison"]["TV_budgeted_vs_conditioned_word_law"],
+            "counterexample_statement": (
+                "Counterexample 1/2 vs 1/2: affordability removes d from each "
+                "branch yet budgeted and conditioned laws both assign 1/2 each "
+                "to ac and bc; affordable-set change is not sufficient."
             ),
         },
         "counterexample_nonadditive_resource_splits_class": {

@@ -256,8 +256,18 @@
       0,
       0
     ],
+    "damaged_state_live_sites": [
+      0
+    ],
     "damaged_state_register_mask": 657,
-    "equality_with_realized_graph_distance_requires_frozen_registers": true,
+    "effective_distance_definition": "Let L(s)={u: live_u=1}. Executable constructive distance D_cons(s,v) is the minimum length of an install/prop word from s making v live. Frozen-register prop-only distance D_prop(s,v)=min_{u in L(s)} d_H(u,v) when L(s) is nonempty (any live source may enable propagation). Thus D_cons(s,v) <= D_prop(s,v) <= d_H(u0,v) for every u0 in L(s).",
+    "equality_conditions": {
+      "executable_constructive_vs_prop_only": "D_cons(s,v) <= D_prop(s,v); equality holds when no install event can shorten the route (sufficient: registers frozen/prop-only alphabet, or all supplied edges on a shorter route already installed). It can be strict (unique-live-source example: 4 -> 2 via install:3, prop:3:4).",
+      "executable_constructive_vs_source_specific_graph_distance": "D_cons(s,v)=d_H(u0,v) requires both conditions: u0 is a nearest live source in L(s), and no install shortcut reduces the constructive distance. The realized-subgraph diameter is the all-pairs graph-metric diameter of H(s), not a state-level distance from L(s).",
+      "live_source_set": "L(s)={u: live_u=1}",
+      "prop_only_vs_source_specific_graph_distance": "D_prop(s,v)=d_H(u0,v) requires u0 to be a nearest live source in L(s) (guaranteed if L(s)={u0}); it can fail when another live site is closer (live-source counterexample: L(s)={0,3}, d_H(0,4)=4, frozen prop-only distance 1 via prop:9:4)."
+    },
+    "executable_constructive_changes_distance_via_install_shortcut": true,
     "executable_constructive_distance_0_to_4": 2,
     "executable_constructive_witness_word": [
       "install:3",
@@ -275,16 +285,124 @@
       "install:7",
       "prop:7:3"
     ],
+    "frozen_prop_equality_reason": "L(s)={0} is a singleton live source, so min_{u in L(s)} d_H(u,4)=d_H(0,4)=4",
     "frozen_register_prop_distance_0_to_4": 4,
+    "frozen_register_prop_equals_source_specific_graph_distance": true,
     "frozen_register_witness_word": [
       "prop:0:1",
       "prop:4:2",
       "prop:7:3",
       "prop:9:4"
     ],
+    "graph_distance_from_live_source_set_to_4": 4,
+    "live_source_set_counterexample": {
+      "damage_word_from_goal": [
+        "break:3",
+        "kill:1",
+        "kill:2",
+        "kill:4"
+      ],
+      "damaged_state_live_bits": [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "damaged_state_live_sites": [
+        0,
+        3
+      ],
+      "damaged_state_register_mask": 657,
+      "executable_constructive_distance_live_set_to_4": 1,
+      "executable_constructive_witness_word": [
+        "prop:9:4"
+      ],
+      "formation_events_from_one_seed": 9,
+      "formation_witness_word": [
+        "install:0",
+        "install:3",
+        "prop:0:1",
+        "install:4",
+        "prop:3:4",
+        "install:9",
+        "prop:4:2",
+        "install:7",
+        "prop:7:3"
+      ],
+      "frozen_register_prop_distance_live_set_to_4": 1,
+      "frozen_register_witness_word": [
+        "prop:9:4"
+      ],
+      "frozen_registers_alone_sufficient_for_source_specific_equality": false,
+      "graph_distance_from_live_source_set_to_4": 1,
+      "m_supplied_edges": 10,
+      "n": 5,
+      "nearest_live_source_for_target_4": 3,
+      "note": "Reachable damaged complete5 realization (five-register cycle A with register 3 / edge (0,4) broken, leaving realized path 0-1-2-3-4; sites 1,2,4 killed, so live source set L(s)={0,3}). Source-specific graph distance d_H(0,4)=4, but min_{u in L(s)} d_H(u,4)=d_H(3,4)=1 and prop-only (frozen-register) distance from the state to a live site 4 is 1 via prop:9:4 (edge (3,4) already installed, live site 3 enables it); executable constructive distance is also 1. Frozen registers alone do not determine the state's effective propagation distance; the current live source set does.",
+      "reachable_from_initial": true,
+      "reachable_from_initial_witness": [
+        "install:0",
+        "install:3",
+        "prop:0:1",
+        "install:4",
+        "prop:3:4",
+        "install:9",
+        "prop:4:2",
+        "install:7",
+        "prop:7:3",
+        "break:3",
+        "kill:1",
+        "kill:2",
+        "kill:4"
+      ],
+      "realized_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "realized_graph_distance_0_to_4": 4,
+      "source_goal_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "source_goal_realization": "writable_damage_break_counterexample.networks.edge34_on_cycle",
+      "world": "complete5"
+    },
     "m_supplied_edges": 10,
     "n": 5,
-    "note": "Reachable damaged complete5 realization (five-register cycle A with register 3 / edge (0,4) broken, sites 1..4 damaged dead, only site 0 live). Realized graph H(s) is the path 0-1-2-3-4; d_H(0,4)=4 and prop-only (frozen-register) distance is 4, but executable constructive distance is 2 via install:3, prop:3:4. Effective distance equals realized graph distance only under frozen registers (prop-only; no installs).",
+    "note": "Reachable damaged complete5 realization (five-register cycle A with register 3 / edge (0,4) broken, sites 1..4 damaged dead, only site 0 live, so L(s)={0}). Realized graph H(s) is the path 0-1-2-3-4; d_H(0,4)=4 and the frozen-register prop-only distance from L(s) is 4 (unique live source), but executable constructive distance is 2 via install:3, prop:3:4. This shows install shortcuts break equality even when L(s) is a singleton; it does not show frozen registers alone are sufficient.",
     "reachable_from_initial": true,
     "reachable_from_initial_witness": [
       "install:0",
@@ -344,6 +462,7 @@
       ]
     ],
     "source_goal_realization": "writable_damage_break_counterexample.networks.edge34_on_cycle",
+    "unique_live_source": true,
     "world": "complete5"
   },
   "endogenous5": {
@@ -1141,15 +1260,31 @@
   },
   "headline": {
     "constructive_distance_brief": {
-      "equality_with_realized_graph_distance_requires_frozen_registers": true,
+      "executable_constructive_changes_distance_via_install_shortcut": true,
       "executable_constructive_distance_0_to_4": 2,
       "executable_constructive_witness_word": [
         "install:3",
         "prop:3:4"
       ],
       "frozen_register_prop_distance_0_to_4": 4,
+      "frozen_register_prop_equals_source_specific_graph_distance": true,
+      "live_source_set_counterexample": {
+        "executable_constructive_distance_live_set_to_4": 1,
+        "executable_constructive_witness_word": [
+          "prop:9:4"
+        ],
+        "frozen_register_prop_distance_live_set_to_4": 1,
+        "frozen_registers_alone_sufficient_for_source_specific_equality": false,
+        "graph_distance_from_live_source_set_to_4": 1,
+        "live_sites": [
+          0,
+          3
+        ],
+        "realized_graph_distance_0_to_4": 4
+      },
       "realized_graph_distance_0_to_4": 4,
-      "scope": "reachable damaged complete5 path realization; effective distance is executable-event distance and equals H(s) distance only with registers frozen (prop-only)",
+      "scope": "D_prop(s,v)=min_{u in L(s)} d_H(u,v); D_cons(s,v)<=D_prop(s,v); source-specific equality requires a nearest live source (e.g. L(s)={u0}) and no install shortcut; frozen registers alone are insufficient (live-source counterexample {0,3} live: graph 0->4=4, prop cost 1 via prop:9:4)",
+      "unique_live_source": true,
       "world": "complete5"
     },
     "diameter_register_frontier_brief": {
@@ -1930,7 +2065,7 @@
         "maintenance_exact_restoration_writes_per_cycle": 15,
         "maintenance_writes_per_cycle": 15,
         "realized_path_diameter": 7,
-        "realized_path_diameter_scope": "frozen-register realized-subgraph (prop-only) diameter",
+        "realized_path_diameter_scope": "all-pairs graph-metric diameter of the frozen-register realized subgraph H",
         "realized_registers": 7,
         "supplied_diameter": 1,
         "supplied_kappa": 7
@@ -1939,7 +2074,7 @@
         "maintenance_exact_restoration_writes_per_cycle": 15,
         "maintenance_writes_per_cycle": 15,
         "realized_path_diameter": 7,
-        "realized_path_diameter_scope": "frozen-register realized-subgraph (prop-only) diameter",
+        "realized_path_diameter_scope": "all-pairs graph-metric diameter of the frozen-register realized subgraph H",
         "realized_registers": 7,
         "supplied_diameter": 3,
         "supplied_kappa": 3
@@ -1948,7 +2083,7 @@
         "maintenance_exact_restoration_writes_per_cycle": 15,
         "maintenance_writes_per_cycle": 15,
         "realized_path_diameter": 7,
-        "realized_path_diameter_scope": "frozen-register realized-subgraph (prop-only) diameter",
+        "realized_path_diameter_scope": "all-pairs graph-metric diameter of the frozen-register realized subgraph H",
         "realized_registers": 7,
         "supplied_diameter": 4,
         "supplied_kappa": 2
@@ -1957,7 +2092,7 @@
         "maintenance_exact_restoration_writes_per_cycle": 15,
         "maintenance_writes_per_cycle": 15,
         "realized_path_diameter": 7,
-        "realized_path_diameter_scope": "frozen-register realized-subgraph (prop-only) diameter",
+        "realized_path_diameter_scope": "all-pairs graph-metric diameter of the frozen-register realized subgraph H",
         "realized_registers": 7,
         "supplied_diameter": 4,
         "supplied_kappa": 2
@@ -1966,7 +2101,7 @@
         "maintenance_exact_restoration_writes_per_cycle": 15,
         "maintenance_writes_per_cycle": 15,
         "realized_path_diameter": 7,
-        "realized_path_diameter_scope": "frozen-register realized-subgraph (prop-only) diameter",
+        "realized_path_diameter_scope": "all-pairs graph-metric diameter of the frozen-register realized subgraph H",
         "realized_registers": 7,
         "supplied_diameter": 7,
         "supplied_kappa": 1
@@ -1975,14 +2110,14 @@
         "maintenance_exact_restoration_writes_per_cycle": 15,
         "maintenance_writes_per_cycle": 15,
         "realized_path_diameter": 7,
-        "realized_path_diameter_scope": "frozen-register realized-subgraph (prop-only) diameter",
+        "realized_path_diameter_scope": "all-pairs graph-metric diameter of the frozen-register realized subgraph H",
         "realized_registers": 7,
         "supplied_diameter": 2,
         "supplied_kappa": 3
       }
     },
     "same_supplied_different_realized": {
-      "diameter_scope": "frozen-register realized-subgraph (prop-only) diameter; executable constructive distance can be smaller (N-B6-10)",
+      "diameter_scope": "all-pairs graph-metric diameter of the frozen-register realized subgraph H; state-level propagation depends on the live source set L(s) and executable constructive distance can be smaller (N-B6-10)",
       "realized_8_registers_diameter": 4,
       "realized_tree_registers_7_diameter": 5,
       "supplied_diameter": 4,

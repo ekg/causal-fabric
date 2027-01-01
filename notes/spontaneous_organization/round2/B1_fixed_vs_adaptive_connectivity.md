@@ -56,21 +56,24 @@ claim is made.
    viability, repair cost, maintenance/communication round cost and exact
    lifetime; an exact condition for when self-built pathways help or hurt; and
    exact counterexamples delimiting rootlessness and predicate dependence.
-   Boundary: `A` and full fixed potentiality `F_K4_common` are event-isomorphic;
-   rootless fixed connectivity cannot realize the cheap star at active-link cap
-   3; minimal adaptive star hurts worst-case site-loss repair even as it saves
-   formation/average repair. Failure would be claiming a general adaptive
-   advantage without matched budgets or rootlessness, confusing a supplied
+   Boundary: `A` and full fixed potentiality `F_K4_common` are event-isomorphic,
+   including under active-link cap 3 (`F_K4_common_cap3` reaches `O_common` at
+   16 = `A_cap3`); no rootless fixed allowed topology with ≤3 allowed pairs
+   reaches `O_common`; minimal adaptive star hurts worst-case site-loss repair
+   even as it saves formation/average repair. Failure would be claiming a
+   general adaptive advantage without matched budgets or rootlessness,
+   confusing a supplied
    privileged star with self-assembly, treating a scalar as geometry, or
    presenting finite n=4 values as asymptotic/physical laws.
 
-4. **Avoiding count/checklist progress.** The 653 independent verifier checks, 10
+4. **Avoiding count/checklist progress.** The 693 independent verifier checks, 12
    value-integrity probes and 12 pytest tests are reproducibility scaffolding,
    not explanatory progress. The substantive content is the exact identity
    `|E|+S(G)=12` and its maintenance/communication crossover, the
-   rootless cap-3 impossibility, the exact repair/viability tradeoffs, the
-   event-isomorphism boundary `A≅F_K4_common`, and the explicit help/hurt
-   regimes; none is inferred from check counts.
+   allowed-vs-active link boundary (`F_K4_common_cap3` matches `A_cap3` at 16;
+   rootless fixed allowed budgets ≤3 fail), the exact repair/viability
+   tradeoffs, the event-isomorphism boundary `A≅F_K4_common`, and the explicit
+   help/hurt regimes; none is inferred from check counts.
 
 5. **What remains unresolved and whether findings should redirect.** Open:
    larger n and non-binary alphabets; cumulative organization built on these
@@ -142,9 +145,11 @@ claim is made.
   | `F_star0` | star hub 0 `{01,02,03}` | same 3 | `O_common` | **no** (orbits `{0}`, `{1,2,3}`); supplied-hub control |
   | `F_path0` | path `{01,12,23}` | same 3 | `O_common` | **no** (orbits `{0,3}`, `{1,2}`); boundary/insufficient-shape control |
   | `F_2K2` | matching `{01,23}` | same 2 | `O_common` | yes (8 automorphisms); disconnected negative control |
-- **Cap-3 variants.** `A_cap3`, `F_C4_cap3`, `F_K4_strict_cap3`, `F_star0_cap3`,
-  `F_path0_cap3`, `F_2K2_cap3` have the same 6-register memory but at most 3
-  simultaneously active link registers; formation is disabled at the cap.
+- **Cap-3 variants.** `A_cap3`, `F_C4_cap3`, `F_K4_strict_cap3`,
+  `F_K4_common_cap3`, `F_star0_cap3`, `F_path0_cap3`, `F_2K2_cap3` have the same
+  6-register memory but at most 3 simultaneously active link registers;
+  formation is disabled at the cap. Allowed pairs remain as in the base world:
+  `F_K4_common_cap3` allows all 6 pairs but can hold ≤3 active at once.
 - **Rootlessness.** For fixed worlds we require the allowed-link topology `T`
   to be vertex-transitive under `Aut(T)` (no site orbit is privileged). The
   adaptive world's event family is uniform over all sites and pairs; its initial
@@ -170,12 +175,12 @@ nucleated. Since `r c_n+(4-r)c_c` is linear in `r`, the activation term equals
 `4c_n` if `c_n≤c_c` and `c_n+3c_c` if `c_n>c_c`. Exact forward Dijkstra matches
 this formula in all 4 cost vectors and all worlds (including cap variants).
 
-| Cost vector | `A` | `A_cap3` | `F_C4` | `F_C4_cap3` | `F_K4_strict` | `F_K4_strict_cap3` | `F_star0` | `F_K4_common` |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| high_nucleation `(10,1,1,5,1)` | 16 | 16 | 17 | unreachable | 19 | unreachable | 16 | 16 |
-| high_formation `(1,10,1,5,1)` | 34 | 34 | 44 | unreachable | 64 | unreachable | 34 | 34 |
-| high_communication `(10,1,10,5,1)` | 43 | 43 | 44 | unreachable | 46 | unreachable | 43 | 43 |
-| balanced `(2,3,5,2,2)` | 17 | 17 | 20 | unreachable | 26 | unreachable | 17 | 17 |
+| Cost vector | `A` | `A_cap3` | `F_K4_common_cap3` | `F_C4` | `F_C4_cap3` | `F_K4_strict` | `F_K4_strict_cap3` | `F_star0` | `F_K4_common` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| high_nucleation `(10,1,1,5,1)` | 16 | 16 | 16 | 17 | unreachable | 19 | unreachable | 16 | 16 |
+| high_formation `(1,10,1,5,1)` | 34 | 34 | 34 | 44 | unreachable | 64 | unreachable | 34 | 34 |
+| high_communication `(10,1,10,5,1)` | 43 | 43 | 43 | 44 | unreachable | 46 | unreachable | 43 | 43 |
+| balanced `(2,3,5,2,2)` | 17 | 17 | 17 | 20 | unreachable | 26 | unreachable | 17 | 17 |
 
 `F_path0` is connected but has diameter 3, and `F_2K2` is disconnected, so
 neither can ever satisfy `O_common` (`unreachable`); their minimum costs to
@@ -184,27 +189,34 @@ high_nucleation (path: 1 nucleate + 3 forms + 3 props; matching: 2 nucleates +
 2 forms + 2 props), but those endpoints fail `O_common`. Reachable state counts
 from `(0,0)` (constructive-only / full event family):
 `A` 545/1024, `F_K4_common` 545/1024, `F_K4_strict` 545/1024, `F_C4` 161/256,
-`F_star0` 91/128, `F_path0` 89/128, `F_2K2` 49/64, `A_cap3` 399/672.
+`F_star0` 91/128, `F_path0` 89/128, `F_2K2` 49/64, `A_cap3` 399/672,
+`F_K4_common_cap3` 399/672 (same event system as `A_cap3`).
 
 ### 2.1 Rootless fixed enumeration (exact over all 64 allowed-link sets)
 
 Enumerating all `2^6=64` subsets `T` of the six pairs:
 
 - Exactly **four labeled** vertex-transitive allowed-link sets can reach
-  `O_common` by activating a subset of their links: three labeled 4-cycles
-  `C4` (4 links each) and the complete graph `K4` (6 links). Up to
-  isomorphism: **two** rootless fixed topology classes; minimum links **4**.
-- No rootless fixed allowed set can reach `O_common` with at most 3 active
-  links. Twenty-two labeled non-vertex-transitive allowed sets can reach
-  `O_common`; their minimum is 3 links (the four labeled stars, each with a
-  privileged hub).
-- Therefore, under matched active-link cap 3 and rootlessness: `A_cap3` reaches
-  `O_common` at cost 16 (high_nucleation) by symmetry breaking to a star
-  (`nuc0`, then `form0j`/`prop0→j` for `j=1,2,3`), while `F_C4_cap3` and
-  `F_K4_strict_cap3` are unreachable and non-rootless `F_star0_cap3` ties
-  `A_cap3`. This is the sharpest positive accessibility result for self-built
-  pathways; it is a rootlessness + budget result, not a claim that self-assembly
-  beats a privileged supplied star.
+  `O_common` by activating a subset of their allowed links: three labeled
+  4-cycles `C4` (4 allowed links each) and the complete graph `K4` (6 allowed
+  links). Up to isomorphism: **two** rootless fixed topology classes; minimum
+  **allowed** links **4**. Twenty-two labeled non-vertex-transitive allowed
+  sets can reach `O_common`; their minimum is 3 allowed links (the four labeled
+  stars, each with a privileged hub). Hence no rootless fixed allowed-link set
+  with at most 3 **allowed** pairs reaches `O_common`.
+- **Allowed links are not active links.** Under the matched active-link cap 3,
+  rootless fixed `F_K4_common_cap3` (all 6 pairs allowed, at most 3
+  simultaneously active) reaches `O_common` at cost 16 (high_nucleation)
+  identically to `A_cap3` (34/43/17 under high_formation/high_communication/
+  balanced), by symmetry breaking to the same 3-link star (`nuc0`, then
+  `form0j`/`prop0→j` for `j=1,2,3`). `F_C4_cap3` (needs all 4 ring links) and
+  `F_K4_strict_cap3` (needs all 6 declared links) are unreachable; cap ≤2 fails
+  for every world because `O_common` needs at least 3 active links; non-rootless
+  `F_star0_cap3` also reaches 16. Thus active-link cap 3 does **not** create an
+  adaptive accessibility advantage over unrestricted rootless fixed
+  potentiality: `F_K4_common_cap3` matches `A_cap3` exactly. The sharp
+  restriction is an allowed-link budget ≤3 (or the strict fixed-intact
+  predicate), not the active-link cap with all pairs allowed.
 
 **Event-isomorphism boundary.** `A` and `F_K4_common` have the same allowed
 pairs (all six), same target `O_common`, same events and same initial state;
@@ -397,9 +409,16 @@ Exact observations:
   with density holds). `F_C4` is much shorter than `A::ring4` because allowed
   pairs differ (4 ring pairs vs all 6), even though both start from the same
   ring state; `F_star0 < F_C4 < A::star3` etc. `A_cap3` is intermediate.
+- `F_star0::star3` ties `A::star3` in accessibility (16) and star repair
+  profile (min 2, avg 5/2, max 4), but **not** in lifetime: 295.0425 vs
+  2307.2046 expected events under high_nucleation (CE2; exact fraction ratio
+  7.8199...). `F_star0` allows only the three star pairs, so it has fewer
+  enabled `form` events and recovery routes than `A` (all six pairs allowed).
+  The tie is an accessibility/repair tie only.
   Thus in this declared process, extra allowed/formed links **help lifetime**;
   the hurt regimes are not lifetime-to-empty but worst-case repair cost (§3),
-  round-maintenance/communication cost (§4) and restricted-cap geometry (CE10).
+  round-maintenance/communication cost (§4) and the adaptive cap-3 restriction
+  (`A_cap3` cannot build dense K4; matched by `F_K4_common_cap3`, CE10).
   This is a finite n=4 exact observation, not an asymptotic survival law.
 - The selection/rate model is declared, not claimed canonical; lifetime values
   depend on rates, starting state and the first-collapse boundary. No
@@ -417,11 +436,15 @@ All 13 exact witnesses are machine-readable under `counterexamples` in
   and identical initial state; accessibility (16) and lifetimes
   (`star3`, `k4_full6`) match exactly. Any claimed adaptive advantage relative
   to full fixed potentiality at matched memory is false.
-- **CE2 — Non-rootless fixed star ties adaptive star.** `F_star0` (supplied
-  privileged hub) and `A` have the same accessibility (16), same star repair
-  profile (min 2, avg 5/2, max 4), and same lifetime from `star3`. The cheap
-  3-link star is not an advantage of self-assembly per se; it requires
-  symmetry breaking (allowed adaptively, forbidden for rootless fixed topology).
+- **CE2 — Non-rootless fixed star ties accessibility and repair, not lifetime.**
+  `F_star0` (supplied privileged hub) and `A` have the same accessibility (16)
+  and same star repair profile (min 2, avg 5/2, max 4), but not the same
+  lifetime from `star3`: 295.0425 vs 2307.2046 expected events under
+  high_nucleation, because `F_star0` allows only the 3 star pairs while `A`
+  allows all 6 pairs (fewer enabled formation events and recovery routes). The
+  cheap 3-link star itself requires symmetry breaking (allowed adaptively,
+  forbidden for rootless fixed topology), but adaptive `A` retains broader
+  potential connectivity than fixed `F_star0`.
 - **CE3 — Minimal star hurts when communication dominates.** `c_m=1,c_c=3`:
   star3 round cost 30 > ring4 28 (`star-ring=2`); `S(star)=9 > S(ring)=8`.
 - **CE4 — Same star helps when maintenance dominates.** `c_m=3,c_c=1`:
@@ -443,12 +466,23 @@ All 13 exact witnesses are machine-readable under `counterexamples` in
 - **CE9 — Shape, not link count.** Fixed path `P4` (3 links) is connected but
   diameter 3, so cannot reach `O_common`; fixed/adaptive star3 (3 links) is
   diameter 2 and reaches `O_common`. Connectivity alone is insufficient.
-- **CE10 — Rootless fixed cap-3 impossibility.** All 64 allowed sets
-  enumerated: min links of a rootless fixed allowed set reaching `O_common` is
-  4 (three labeled C4 + K4; two isomorphism classes); no rootless fixed cap-3
-  world reaches `O_common`; `A_cap3` reaches it at 16 and non-rootless
-  `F_star0_cap3` also reaches it. Rootlessness plus active-link budget is the
-  exact source of the accessibility gap.
+- **CE10 — Allowed-link vs active-link budget boundary.** All 64 allowed sets
+  enumerated: the four labeled vertex-transitive allowed sets that can reach
+  `O_common` are three labeled `C4` (4 allowed links) and `K4` (6 allowed
+  links), two isomorphism classes; minimum **allowed** links is 4, and no
+  rootless fixed allowed set with ≤3 allowed pairs reaches `O_common` (22
+  non-vertex-transitive allowed sets can, minimum 3 allowed links, four labeled
+  stars with privileged hubs). However, active links are distinct from allowed
+  links: under active-link cap 3, rootless `F_K4_common_cap3` (all 6 pairs
+  allowed, ≤3 active) reaches `O_common` at cost 16 under high_nucleation,
+  identically to `A_cap3` (34/43/17 under the other three cost vectors), by
+  forming a star of 3 active links. `F_C4_cap3` (needs all 4 ring links) and
+  `F_K4_strict_cap3` (needs all 6 declared links) are unreachable; cap ≤2 fails
+  for all worlds because `O_common` needs ≥3 active links; non-rootless
+  `F_star0_cap3` also reaches 16. Thus active cap 3 does not create an adaptive
+  accessibility advantage over unrestricted rootless fixed potentiality; the
+  sharp restriction is allowed-link budget ≤3 (or the strict fixed-intact
+  predicate).
 - **CE11 — Predicate matters (strict fixed intact vs functional).** From the
   same full-K4 state, `F_K4_strict` site-loss worst 4 and link tolerance 0/6
   vs `F_K4_common` 2 and 6/6. “Fixed connectivity” must say whether all
@@ -499,8 +533,8 @@ Summary of the load-bearing comparison:
   that maintaining long links reduces network perennial (p. 2), and explicitly
   **assume a special root node/leader oracle** (p. 4). This is direct prior art
   that dynamic topology maintenance is nontrivial and that many formulations
-  rely on a privileged root; B1's rootlessness/cap-3 result is a finite exact
-  contrast, not a competitive-ratio claim.
+  rely on a privileged root; B1's rootless allowed-link/active-cap boundary is
+  a finite exact contrast, not a competitive-ratio claim.
 - **Gu, Gupta & Kumar (2013, arXiv:1307.3757v2)** prove Theorem 1.1 (p. 2):
   one edge swap per arrival maintains a constant-competitive online Steiner
   tree; Theorem 1.2 (p. 2) gives tight amortized `≤2n/ε` swaps; p. 1-2 recounts
@@ -531,7 +565,7 @@ and B3 §5, with explicit rootlessness, predicate and scope qualifications.
 
 ## 8. Validation, files and reproducibility
 
-Artifacts (new `b1_*` files only; existing B2/B3 files untouched):
+Artifacts (B1 `b1_*` files plus `test_b1.py`; existing B2/B3 files untouched):
 
 - `experiments/spontaneous_organization/round2/b_endogenous_geometry/b1_core.py`
 - `.../b1_worlds.py`
@@ -550,11 +584,14 @@ Commands run and outputs:
 python3 b1_study.py
   wrote b1_results.json; worlds 7; counterexamples 13
 python3 b1_verify.py
-  B1 VERIFY: checks=653 errors=0 probes=10 detected=10
+  B1 VERIFY: checks=693 errors=0 probes=12 detected=12
   B1 VERIFY PASS
 python3 -m pytest -q test_b1.py
   12 passed
 ```
+
+A rerun of `python3 b1_study.py` produced byte-identical `b1_results.json`
+(sha256 `0031c65d2145b74f205217d4ce6906b1cab6794604cb731ce539a98da7f95ae4`).
 
 `b1_verify.py` is an independent code path (no import of `b1_core`,
 `b1_worlds`, `b1_study`): it reimplements local-event semantics, uses reverse
@@ -585,7 +622,8 @@ this work; only the listed new files were written.
   typical persistence. Lifetime is for one declared rate-weighted first-collapse
   process, not a quasi-stationary/asymptotic survival theorem, and more links
   helped lifetime in all tested scenarios; no lifetime-hurt was found in that
-  process (hurt is in worst-case repair, round cost and cap-3 geometry).
+  process (hurt is in worst-case repair, round cost and the adaptive cap-3
+  restriction, which blocks dense K4 while `F_K4_common_cap3` matches `A_cap3`).
 - **Communication accounting.** `S(G)` in the round cost is a declared
   sequential-relay/effective-causal observable; it is not an implemented
   all-pairs message protocol and not a primitive metric or clock. The identity
@@ -617,8 +655,11 @@ this work; only the listed new files were written.
 ## 10. Disposition summary
 
 - **Established in declared finite class (exact):** matched-cost accessibility
-  formula and values; rootless fixed cap-3 impossibility (only C4/K4 rootless
-  fixed topologies can reach `O_common`, minimum 4 links); adaptive diagonal
+  formula and values; rootless allowed-link boundary (only three labeled C4 +
+  K4 rootless allowed sets reach `O_common`, minimum 4 allowed links; no
+  rootless fixed allowed set with ≤3 allowed pairs succeeds; active cap 3 is
+  matched by `F_K4_common_cap3` at 16 = `A_cap3`, while
+  `F_C4_cap3`/`F_K4_strict_cap3`/cap≤2 fail); adaptive diagonal
   repair advantage; star/ring/complete repair and link-tolerance tradeoffs;
   predicate-dependence strict vs functional; exact `|E|+S=12` identity and
   maintenance/communication crossover; event-isomorphism `A≅F_K4_common`; exact

@@ -12,8 +12,9 @@ Three declared finite models are used:
    supplied potential edge and is written by a local event).  Exact invariants:
    diameter, vertex connectivity, spanning trees, minimum-diameter spanning
    tree, the exact *diameter/register frontier* (minimum realized register
-   count for each achievable effective diameter and vice versa), and the exact
-   minimum register count for (k+1)-vertex-connected realizations.
+   count for each achievable realized-subgraph graph diameter and vice versa),
+   and the exact minimum register count for (k+1)-vertex-connected
+   realizations.
 
 2. ``endogenous`` -- a finite one-site-write local-event world on ``n`` signal
    sites plus one binary register site per supplied edge.  ``install_e`` writes
@@ -32,6 +33,15 @@ Three declared finite models are used:
    events require a live endpoint (matching the endogenous model); reachability
    and maintenance summaries are computed from the declared raw transition
    system, never hardcoded.
+
+Effective propagation is measured from the current live source set
+``L(s) = {u : live_u = 1}`` (any live source may enable a propagation), not
+from a source-specific graph distance alone: with registers frozen the
+prop-only distance to a target ``v`` is ``min_{u in L(s)} d_H(u,v)``, and
+with install events the constructive distance is at most that.  Equality
+with a source-specific ``d_H(u0,v)`` needs live-source and no-install-
+shortcut conditions.  The 4/4/2 and {0,3}-live path examples below separate
+the two failure modes.
 
 A fourth exact object is a declared finite stochastic maintenance chain: a
 step is one constructive event slot; each live required bit decodes
@@ -876,12 +886,14 @@ def _shortest_constructive_word_to_goal(
 
 
 def realized_graph_distance(w: EndogenousWorld, state: Tuple[int, int], src: int, dst: int) -> Optional[int]:
-    """Shortest-path distance in the realized graph H(s) (frozen registers).
+    """Source-specific shortest-path distance d_H(src,dst) in the realized graph H(s).
 
     H(s) is the subgraph of supplied edges whose link register is 1 at
-    ``state``.  This is a graph-metric quantity only; it is neither the
-    executable constructive distance when install events are allowed nor a
-    physical distance.
+    ``state``.  This is a graph-metric quantity computed with registers frozen;
+    it is not by itself the executable propagation distance from the state's
+    live source set L(s), which allows any live source and, with install
+    events enabled, supplied-but-uninstalled shortcuts.  Not a physical
+    distance.
     """
     if src == dst:
         return 0
@@ -891,16 +903,44 @@ def realized_graph_distance(w: EndogenousWorld, state: Tuple[int, int], src: int
     return None if d[dst] < 0 else d[dst]
 
 
+def live_source_set(w: EndogenousWorld, state: Tuple[int, int]) -> List[int]:
+    """Current live signal sites L(s) = {u : live_u = 1}."""
+    live, _reg = state
+    return [u for u in range(w.n) if (live >> u) & 1]
+
+
+def live_source_min_graph_distance(
+    w: EndogenousWorld, state: Tuple[int, int], dst: int
+) -> Optional[int]:
+    """Return min_{u in L(s)} d_H(u,dst), or None if no live source reaches dst.
+
+    This is the frozen-register prop-only propagation distance from the state's
+    current live source set (any live source may originate propagation), not a
+    source-specific graph distance unless that source is the nearest live one.
+    """
+    vals = []
+    for u in live_source_set(w, state):
+        d = realized_graph_distance(w, state, u, dst)
+        if d is not None:
+            vals.append(d)
+    return min(vals) if vals else None
+
+
 def shortest_event_word_to_live(
     w: EndogenousWorld, start: Tuple[int, int], dst: int,
     allowed_kinds: Sequence[str],
 ) -> Dict[str, Any]:
     """Exact BFS over events of ``allowed_kinds`` to make signal ``dst`` live.
 
+    The BFS starts from the whole state ``start``, so its source set is the
+    current live source set L(start): any live site may enable propagation.
     ``allowed_kinds`` is e.g. ``("install", "prop")`` for executable
     constructive distance (both event kinds cost 1) or ``("prop",)`` for the
-    frozen-register prop-only distance.  Returns the minimum event count and a
-    shortest witness word from ``start`` to any state with ``dst`` live.
+    frozen-register prop-only distance.  For prop-only, when L(start) is
+    nonempty the event count equals min_{u in L(start)} d_H(u,dst), not
+    necessarily the source-specific d_H(u0,dst) for a chosen live u0.  Returns
+    the minimum event count and a shortest witness word from ``start`` to any
+    state with ``dst`` live.
     """
     if (start[0] >> dst) & 1:
         return {"reachable": True, "event_count": 0, "witness_word": [],
@@ -934,7 +974,7 @@ def shortest_event_word_to_live(
 
 
 def complete5_damaged_constructive_distance() -> Dict[str, Any]:
-    """Complete5 damaged realization: realized distance 4 vs constructive 2.
+    """Complete5 damaged path, unique live source {0}: realized 4, frozen 4, constructive 2.
 
     Start from the reachable five-register cycle realization A of the
     writable-break counterexample, break the register of supplied edge (0,4)
@@ -943,11 +983,14 @@ def complete5_damaged_constructive_distance() -> Dict[str, Any]:
     The damaged state is reachable from the one-seed initial state by the
     9-event formation word followed by break:3, kill:1, kill:2, kill:3, kill:4.
 
-    In this state d_H(0,4) = 4 and the frozen-register (prop-only) distance is
-    4, but the executable constructive distance is 2 via install:3 (the
-    supplied edge (0,4)) and prop:3:4.  Equality between realized graph
-    distance and propagation distance therefore requires frozen registers
-    (prop-only events, no installs).
+    In this state L(s) = {0}, so the frozen-register prop-only distance to site
+    4 equals the source-specific graph distance d_H(0,4) = 4; the executable
+    constructive distance is 2 via install:3 (supplied edge (0,4)) and
+    prop:3:4.  This is the install-shortcut failure mode.  The frozen-register
+    equality here relies on the unique live source; it is NOT a general
+    frozen-register condition (see complete5_live_source_set_counterexample,
+    where L(s) = {0,3} and prop-only already costs 1 via prop:9:4 while
+    d_H(0,4) = 4).
     """
     n, edges = world_specs5()["complete5"]
     w = EndogenousWorld("complete5", n, edges)
@@ -967,6 +1010,8 @@ def complete5_damaged_constructive_distance() -> Dict[str, Any]:
     live, reg = st
     realized_edges = [list(w.edges[i]) for i in range(w.r) if (reg >> i) & 1]
     d_real = realized_graph_distance(w, st, 0, 4)
+    assert live_source_set(w, st) == [0]
+    assert live_source_min_graph_distance(w, st, 4) == 4
     frozen = shortest_event_word_to_live(w, st, 4, ("prop",))
     constructive = shortest_event_word_to_live(w, st, 4, ("install", "prop"))
     assert d_real == 4
@@ -991,23 +1036,117 @@ def complete5_damaged_constructive_distance() -> Dict[str, Any]:
         "reachable_from_initial": True,
         "reachable_from_initial_witness": form_word + damage_word,
         "damaged_state_live_bits": [1 if (live >> i) & 1 else 0 for i in range(n)],
+        "damaged_state_live_sites": live_source_set(w, st),
         "damaged_state_register_mask": reg,
         "realized_edges": realized_edges,
         "realized_graph_distance_0_to_4": d_real,
+        "graph_distance_from_live_source_set_to_4": live_source_min_graph_distance(w, st, 4),
         "frozen_register_prop_distance_0_to_4": frozen["event_count"],
         "frozen_register_witness_word": frozen["witness_word"],
         "executable_constructive_distance_0_to_4": constructive["event_count"],
         "executable_constructive_witness_word": constructive["witness_word"],
-        "equality_with_realized_graph_distance_requires_frozen_registers": bool(
-            frozen["event_count"] == d_real
-            and constructive["event_count"] < d_real),
+        "unique_live_source": True,
+        "frozen_register_prop_equals_source_specific_graph_distance": bool(
+            frozen["event_count"] == d_real),
+        "frozen_prop_equality_reason": "L(s)={0} is a singleton live source, so "
+                                      "min_{u in L(s)} d_H(u,4)=d_H(0,4)=4",
+        "executable_constructive_changes_distance_via_install_shortcut": bool(
+            constructive["event_count"] < d_real),
         "note": "Reachable damaged complete5 realization (five-register cycle A "
                 "with register 3 / edge (0,4) broken, sites 1..4 damaged dead, "
-                "only site 0 live). Realized graph H(s) is the path 0-1-2-3-4; "
-                "d_H(0,4)=4 and prop-only (frozen-register) distance is 4, but "
-                "executable constructive distance is 2 via install:3, prop:3:4. "
-                "Effective distance equals realized graph distance only under "
-                "frozen registers (prop-only; no installs).",
+                "only site 0 live, so L(s)={0}). Realized graph H(s) is the path "
+                "0-1-2-3-4; d_H(0,4)=4 and the frozen-register prop-only "
+                "distance from L(s) is 4 (unique live source), but executable "
+                "constructive distance is 2 via install:3, prop:3:4. This shows "
+                "install shortcuts break equality even when L(s) is a singleton; "
+                "it does not show frozen registers alone are sufficient.",
+    }
+
+
+def complete5_live_source_set_counterexample() -> Dict[str, Any]:
+    """Reachable complete5 path with live sites {0,3}: d_H(0,4)=4 but prop cost 1.
+
+    Same reachable damaged five-register cycle A / realized path P_5 as
+    complete5_damaged_constructive_distance, but damage only sites 1, 2 and 4
+    dead so the live source set is L(s) = {0,3}.  Then:
+      * source-specific graph distance d_H(0,4) = 4;
+      * min_{u in L(s)} d_H(u,4) = d_H(3,4) = 1;
+      * frozen-register (prop-only) distance from the state to a live site 4 is
+        1 via prop:9:4 (register 9 is edge (3,4), already installed, and live
+        site 3 is the enabler);
+      * executable constructive distance is also 1 with witness ["prop:9:4"].
+    Thus frozen registers alone are insufficient: the effective distance from
+    the state depends on the whole current live source set L(s), not solely on
+    frozen registers or a source-specific graph distance.
+    """
+    n, edges = world_specs5()["complete5"]
+    w = EndogenousWorld("complete5", n, edges)
+    cycle_edges = norm_edges(n, [(0, 1), (1, 2), (2, 3), (3, 4), (0, 4)])
+    cycle_reg = w.reg_mask(cycle_edges)
+    goal = (w.full_live, cycle_reg)
+    d_form, form_word = _shortest_constructive_word_to_target(w, (1, 0), goal)
+    assert d_form == 9 and form_word is not None
+    break_idx = w.edges.index((0, 4))
+    assert break_idx == 3
+    damage_word = [f"break:{break_idx}", "kill:1", "kill:2", "kill:4"]
+    st = goal
+    assert w.is_goal(st)
+    for ev in damage_word:
+        st = w.apply(st, ev)
+        assert st is not None
+    live, reg = st
+    assert live_source_set(w, st) == [0, 3]
+    realized_edges = [list(w.edges[i]) for i in range(w.r) if (reg >> i) & 1]
+    d_source = realized_graph_distance(w, st, 0, 4)
+    d_live_min = live_source_min_graph_distance(w, st, 4)
+    frozen = shortest_event_word_to_live(w, st, 4, ("prop",))
+    constructive = shortest_event_word_to_live(w, st, 4, ("install", "prop"))
+    assert d_source == 4
+    assert d_live_min == 1
+    assert frozen["event_count"] == 1
+    assert frozen["witness_word"] == ["prop:9:4"]
+    assert constructive["event_count"] == 1
+    assert constructive["witness_word"] == ["prop:9:4"]
+    assert w.apply(st, "prop:9:4") is not None
+    # the damaged state is reachable from the one-seed initial state
+    replay = (1, 0)
+    for ev in form_word + damage_word:
+        replay = w.apply(replay, ev)
+        assert replay is not None
+    assert replay == st
+    return {
+        "world": "complete5",
+        "n": n,
+        "m_supplied_edges": len(edges),
+        "source_goal_realization": "writable_damage_break_counterexample.networks.edge34_on_cycle",
+        "source_goal_edges": [list(e) for e in cycle_edges],
+        "formation_events_from_one_seed": d_form,
+        "formation_witness_word": form_word,
+        "damage_word_from_goal": damage_word,
+        "reachable_from_initial": True,
+        "reachable_from_initial_witness": form_word + damage_word,
+        "damaged_state_live_bits": [1 if (live >> i) & 1 else 0 for i in range(n)],
+        "damaged_state_live_sites": live_source_set(w, st),
+        "damaged_state_register_mask": reg,
+        "realized_edges": realized_edges,
+        "realized_graph_distance_0_to_4": d_source,
+        "graph_distance_from_live_source_set_to_4": d_live_min,
+        "nearest_live_source_for_target_4": 3,
+        "frozen_register_prop_distance_live_set_to_4": frozen["event_count"],
+        "frozen_register_witness_word": frozen["witness_word"],
+        "executable_constructive_distance_live_set_to_4": constructive["event_count"],
+        "executable_constructive_witness_word": constructive["witness_word"],
+        "frozen_registers_alone_sufficient_for_source_specific_equality": False,
+        "note": "Reachable damaged complete5 realization (five-register cycle A "
+                "with register 3 / edge (0,4) broken, leaving realized path "
+                "0-1-2-3-4; sites 1,2,4 killed, so live source set L(s)={0,3}). "
+                "Source-specific graph distance d_H(0,4)=4, but min_{u in L(s)} "
+                "d_H(u,4)=d_H(3,4)=1 and prop-only (frozen-register) distance "
+                "from the state to a live site 4 is 1 via prop:9:4 (edge (3,4) "
+                "already installed, live site 3 enables it); executable "
+                "constructive distance is also 1. Frozen registers alone do not "
+                "determine the state's effective propagation distance; the "
+                "current live source set does.",
     }
 
 

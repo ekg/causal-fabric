@@ -4,15 +4,16 @@
 **Governing vision:** `DIRECTION.md`; operator acceptance recorded in
 `notes/autonomous_organization/dialectic/stage1/OPERATOR_ACCEPTANCE_20261231.md`.
 **Verification report:** `VERIFICATION_ROUND3.md` (2027-01-01 preserved report;
-initial 213-test snapshot with a 14:17 corrected section; the report's
-A6/B4/B6/E3 entries are superseded by the current corrected reruns below).
-Current auditor-corrected lane reruns: B4 15 tests passed (`b4_verify`
-1715 checks/0 errors; explicit-history-phase worktree results sha `325e6fd2…`;
-committed correction baseline `1ae988a5…`), A6 13 tests passed (`verify.py` PASS
-22 check groups; data sha `e55a6e2b…`), B6 15 tests passed (`verify_b6` 315/315,
-27/27 tamper; results sha `4e8c55be…`), E3 (Round-2) 12 tests passed
-(`check_e3` 396/0; data sha `781838e2…`; E3_README sha `cfc6de57…`; manifest
-hashes match). `Round2Central`, `LaneCExtinction`, `Round3Lean` compile rc0
+in-file snapshots through 14:41 UTC are superseded by the current corrected
+reruns below). Current auditor-corrected lane reruns: B4 15 tests passed
+(`b4_verify` 1715 checks/0 errors; explicit-history-phase worktree results sha
+`325e6fd2…`; committed correction baseline `1ae988a5…`), A6 15 tests passed
+(`verify.py` PASS 24 check groups; data sha `8bfafeca…`; note sha `c258025b…`),
+B6 16 tests passed (`verify_b6` 326/326, 32/32 tamper; results sha `bf0cd873…`;
+verification sha `b3315da2…`), B1 12 tests passed (`b1_verify` 693/0 checks,
+12/12 probes; results sha `0031c65d…`), E3 (Round-2) 13 tests passed
+(`check_e3` 427/0; data sha `bad63d30…`; E3_README sha `411441f3…`; manifest
+sha `9896f67d…`; manifest hashes match). `Round2Central`, `LaneCExtinction`, `Round3Lean` compile rc0
 with standard axioms only (Round3Lean sha `e038e79a…`).
 **Adversarial report:** `ADVERSARIAL_REVIEW_ROUND3.md`.
 
@@ -56,7 +57,19 @@ necessary for hub-seed high-probability exponential survival is withdrawn;
 for a leaf seed the fixed `1/(1+lambda)` early-extinction precludes an
 unconditional `P_n(tau>e^{bn})->1`. Exact star bridge probability
 `9502720/27544209<25/68<e^{-1}` preserved). Geometry layers
-separate and costed register accounting is exact: B4 carries explicit history
+separate and costed register accounting is exact: B1's n=4 matched-cost
+comparison distinguishes allowed links (potential pairs) from active links
+(realized registers): exhaustive 64-subset enumeration gives four labeled
+vertex-transitive allowed-link sets that reach `O_common` (three labeled
+4-cycles with 4 allowed links; `K4` with 6; two isomorphism classes), so the
+rootless fixed allowed-link minimum is 4 while the rootless active minimum is
+3; under active-link cap 3, rootless fixed `F_K4_common_cap3` (all 6 pairs
+allowed, <=3 active) reaches `O_common` at cost 16 identically to `A_cap3`
+(16/34/43/17 across high_nucleation/high_formation/high_communication/
+balanced), whereas `F_C4_cap3`, `F_K4_strict_cap3` and cap<=2 fail; CE2 is
+corrected: `F_star0::star3` ties `A::star3` in accessibility (16) and repair
+profile (min 2, avg 5/2, max 4) but not in lifetime (295.0425 vs 2307.2046
+expected events under high_nucleation). B4 carries explicit history
 phase semantics (`seed_i` only on empty history at initial all-zero; after any
 event including extinction all seeds disabled; auditor word
 `seed_0,form_01,decay_node_0,seed_1,conduct_1_to_0,renew_01` rejected at
@@ -71,12 +84,18 @@ interleaved-reset assumption and is an exact-restoration identity (simultaneous
 reset is absorbing); predicate recovery has lower bound `2n-1` regardless of
 `e>=n-1`, with five-site cycle exact Dijkstra 10 exact vs 9 predicate (5 signal
 propagations + 4 register reinstalls), and spanning tree 9 vs 9. Effective
-distance is the executable constructive-event distance (`install`+`prop`); it
-equals realized graph distance only with frozen registers (prop-only). On the
-reachable damaged complete5 `P_5` example, graph distance `d_H(0,4)=4` and
-frozen prop-only distance 4, but executable constructive distance is 2 via
-`install:3, prop:3:4`; diameter-frontier and Hamiltonian diameters are
-frozen-register realized-subgraph diameters. B6's capacity
+propagation distance is measured from the current live source set `L(s)`:
+`D_prop(s,v)=min_{u in L(s)} d_H(u,v)`, with
+`D_cons(s,v)<=D_prop(s,v)<=d_H(u0,v)`; source-specific equality requires `u0`
+to be a nearest live source (e.g. `L(s)={u0}`), and executable equality
+additionally requires no install shortcut (sufficient: frozen registers/
+prop-only alphabet). On the reachable damaged complete5 `P_5` with unique live
+source `{0}`, `d_H(0,4)=4`, prop-only 4, constructive 2 via `install:3,
+prop:3:4`; with live sites `{0,3}`, `d_H(0,4)=4` but `d_H(3,4)=1` and
+`prop:9:4` makes site 4 live in one step, so prop-only and constructive
+distance are both 1 (frozen registers alone are insufficient); diameter
+frontier and Hamiltonian diameters are frozen-register realized-subgraph
+diameters. B6's capacity
 condition applies to non-full states `1<=k<=M-1`: interior
 `D(k)=1-pk-p^k` for `1<=k<M`; all non-full states have positive drift iff
 `(M-1)p+p^{M-1}<1` (~`p<1/(M-1)`); full occupancy
@@ -86,18 +105,23 @@ Geometry is not universally idle under writable damage: on complete5 two
 reachable five-register goal states both constructed in 9 events require 0 vs
 1 repair after breaking edge (3,4) (non-bridge vs bridge); executable
 propagation distance uses exact 0-1 BFS (direct 1, relay 2; dead supplied link
-potential hop 2->1 while executable stays 2), and equality with realized graph
-distance requires frozen registers. Blinded discovery audits produced
+potential hop 2->1 while executable stays 2). Blinded discovery audits produced
 honest negative/out-of-sample boundaries; ablation and scheduler-information
 theories have exact finite counterexamples (D6 `MD`/`SED` separation is enabled
 by damaged value 2; raw-reset shared-event single-input-guard MGR gives
 `SED=MD` in 90/90 worlds; AND-guard seeding fails 9/64 and 1080/4096). E3's
 corrected additive-resource theorem preserves feasibility, combined-cost
 diamonds, endpoints, remaining budget and causal classes on the feasible slice,
-with only `P_UH`/`P_UC` equal to conditioned unrestricted laws; exact
-counterexample costs `1,1,2,2`, budget 3, horizon 2 gives budgeted
-`P_UE=P_US=1/6` vs conditioned unrestricted `1/5` (`P_UH=P_UC=1/5`). E3's
-selection-information proof is corrected to
+with only `P_UH`/`P_UC` equal to conditioned unrestricted laws; for a feasible
+word `w`, sequential versus conditioned unrestricted weight is `rho(w) Z_R`
+with `rho(w)=prod_t |E|/|A|`, so equality holds iff `rho` is constant on the
+feasible slice (an affordable-set change is necessary but not sufficient).
+Exact counterexample costs `1,1,2,2`, budget 3, horizon 2 gives budgeted
+`P_UE=P_US=1/6` vs conditioned unrestricted `1/5` (`P_UH=P_UC=1/5`, nonconstant
+`rho` 1 vs 3/2); Counterexample 1/2 vs 1/2 (roots `a,b`, continuations `c,d`
+both enabled after either root; costs `1,1,1,2`, budget 2, horizon 2) removes
+`d` from every branch yet has constant `rho=2`, `Z_R=1/2`, so both laws assign
+`1/2` to `ac,bc` (`TV=0`). E3's selection-information proof is corrected to
 `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
 (`b_min=2^c`); path growth L6 reads `1/64 <= 7/32 <= 35/64` and cycle growth
 L6 reads `1/512 <= 11/32 <= 53/128`. Round3Lean's one-shot bit-setting model

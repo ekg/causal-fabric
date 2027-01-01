@@ -8,8 +8,9 @@ operator acceptance recorded in
 ## Verified artifacts (snapshot plus current auditor-corrected lane reruns)
 
 - A5: 11 tests passed; verify 629/0.
-- A6: 13 tests passed; `verify.py` PASS 22 check groups; current regenerated
-  data sha `e55a6e2b…` (superseding `635c7b2c…`). Corrected statements:
+- A6: 15 tests passed; `verify.py` PASS 24 check groups; current regenerated
+  data sha `8bfafeca…` (note sha `c258025b…`; README sha `9c330e01…`;
+  superseding `e55a6e2b…`/`635c7b2c…`). Corrected statements:
   full-occupancy `Z^d` has `P^V(tau=inf)=1` for every `lambda>=0`; fixed-site
   infection probability tends to 0 for `lambda<=lambda_c`, while for
   `lambda>lambda_c` the full-occupancy law converges to a nontrivial stationary
@@ -31,9 +32,9 @@ operator acceptance recorded in
   `lambda_c(Z)` a.s. extinction, exact star bound
   `9502720/27544209<25/68<e^{-1}`.
 - A7: 11 tests passed; verify_qsd 3557/0.
-- B6: 15 tests passed; `verify_b6.py` 315/315 checks, 27/27 tamper probes;
-  results sha `4e8c55be…`; verification sha `b51523c0…` (superseding
-  `91e714e4…`/`d725431b…`). Corrections verified:
+- B6: 16 tests passed; `verify_b6.py` 326/326 checks, 32/32 tamper probes;
+  results sha `bf0cd873…`; verification sha `b3315da2…` (superseding
+  `4e8c55be…`/`b51523c0…`). Corrections verified:
   observer worlds require active link registers and live enablers for
   propagation and live endpoints for installation; direct all-live
   `(1,1,1,1)` is unreachable (`maintenance_writes_per_cycle_all_live=null`;
@@ -47,11 +48,16 @@ operator acceptance recorded in
   registers lower tolerable decay (`p=1/16`: `D(14)>0` at `M=15`, `D(19)<0`
   at `M=20`); complete5 two reachable five-register goal states both
   constructed in 9 events require 0 vs 1 repair after breaking edge (3,4)
-  (non-bridge vs bridge); effective distance is executable constructive-event
-  distance (`install`+`prop`), equal to realized graph distance only with
-  frozen registers (prop-only); reachable damaged complete5 `P_5` example has
-  `d_H(0,4)=4`, prop-only 4, constructive 2 via `install:3,prop:3:4`;
-  diameter-frontier and Hamiltonian diameters are frozen-register
+  (non-bridge vs bridge); effective propagation distance is measured from the
+  current live source set `L(s)`: `D_prop(s,v)=min_{u in L(s)} d_H(u,v)`,
+  `D_cons<=D_prop<=d_H(u0,v)`; source-specific equality requires `u0` to be a
+  nearest live source (e.g. `L(s)={u0}`), and executable equality additionally
+  requires no install shortcut (sufficient: frozen registers/prop-only);
+  reachable damaged complete5 `P_5` examples: unique live source `{0}` graph
+  4 / prop-only 4 / constructive 2 via `install:3,prop:3:4`; live sites
+  `{0,3}` graph `d_H(0,4)=4` / prop-only and constructive 1 via `prop:9:4`;
+  frozen registers alone are insufficient; diameter-frontier and Hamiltonian
+  diameters are frozen-register
   realized-subgraph diameters; executable propagation distance by 0-1 BFS over
   link-install/propagation events (direct 1, relay 2; dead supplied link
   potential hop 2->1, executable remains 2); hardcoded 4-vs-5 all-live claim
@@ -63,14 +69,21 @@ operator acceptance recorded in
   single-input-guard MGR gives SED=MD 90/90; AND-guard seeding fails 9/64,
   1080/4096.
 - D7: partial; 13 tests passed; study rc0; no verifier/data/README.
-- E3 (Round-2, current corrected): 12 tests passed; `check_e3.py` 396/0;
-  data sha `781838e2…`; E3_README sha `cfc6de57…`; manifest hashes match.
-  Verified: feasibility, combined-cost diamonds (`c(a)+c(b)<=r`), endpoints,
-  remaining budget and causal classes preserved on feasible slice; only
-  `P_UH`/`P_UC` equal conditioned unrestricted laws; exact counterexample four
-  independent one-shot events costs `1,1,2,2`, budget 3, horizon 2 gives
-  budgeted `P_UE=P_US=1/6` vs conditioned unrestricted `1/5`
-  (`P_UH=P_UC=1/5`). Selection-information proof corrected to
+- E3 (Round-2, current corrected): 13 tests passed; `check_e3.py` 427/0;
+  data sha `bad63d30…`; E3_README sha `411441f3…`; manifest sha `9896f67d…`;
+  manifest hashes match. Verified: feasibility, combined-cost diamonds
+  (`c(a)+c(b)<=r`), endpoints, remaining budget and causal classes preserved
+  on feasible slice; only `P_UH`/`P_UC` equal conditioned unrestricted laws;
+  for feasible word `w` the sequential/conditioned weight ratio is
+  `rho(w) Z_R` with `rho(w)=prod_t |E|/|A|`, so equality holds iff `rho` is
+  constant on the feasible slice (affordable-set change necessary but not
+  sufficient); exact counterexample four independent one-shot events costs
+  `1,1,2,2`, budget 3, horizon 2 gives budgeted `P_UE=P_US=1/6` vs
+  conditioned unrestricted `1/5` (`P_UH=P_UC=1/5`, nonconstant `rho` 1 vs
+  3/2); Counterexample 1/2 vs 1/2 (roots `a,b`, continuations `c,d` both
+  enabled after either root, costs `1,1,1,2`, budget 2, horizon 2) removes
+  `d` from every branch but has constant `rho=2`, `Z_R=1/2`, so both laws
+  assign `1/2` to `ac,bc` (`TV=0`). Selection-information proof corrected to
   `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
   (`b_min=2^c`); path growth L6 `1/64 <= 7/32 <= 35/64`; cycle growth L6
   `1/512 <= 11/32 <= 53/128`.
@@ -78,8 +91,15 @@ operator acceptance recorded in
 - F5: 11 tests passed; check_f5 56/0. F6: 10 tests; check_f6 275/0, 6 tamper.
 - F7: 9 tests; verify 13/13.
 - H3: 19 tests; verify_rcr 609/18 worlds. H4: 13 tests; verify_tsf 648.
-- Round-2 completed repairs: B1 12 tests; b1_verify 653/0, 10/10 tamper;
-  B4 corrected to 15 tests; `b4_verify.py` 1715/0 checks; explicit
+- Round-2 completed repairs: B1 12 tests; b1_verify 693/0 checks, 12/12
+  tamper probes; results sha `0031c65d…`; verification sha `0bead197…`;
+  allowed-vs-active link boundary: rootless fixed allowed-link minimum 4
+  (three labeled C4 + K4), rootless active minimum 3; active-link cap 3
+  `F_K4_common_cap3` reaches `O_common` at cost 16 identically to `A_cap3`
+  (16/34/43/17), while `F_C4_cap3`, `F_K4_strict_cap3` and cap<=2 fail; CE2
+  corrected: `F_star0::star3` 295.0425 vs `A::star3` 2307.2046 expected events
+  under high_nucleation, only accessibility/repair tie; B4 corrected to 15
+  tests; `b4_verify.py` 1715/0 checks; explicit
   `first_distinction_available`/`HistoryPhase` replay and BFS
   (`initial_empty_history` vs `post_first_event`; supplied-state resumes never
   restore seed permission; auditor word `seed_0,form_01,decay_node_0,seed_1,
@@ -100,13 +120,13 @@ operator acceptance recorded in
   nonadditive `r>=1`), and the Python witness `ab`,`ba` is legal in all
   variants (no-resource, additive, nonadditive).
 - Verification total snapshot: 213 tests passed (2027-01-01 12:12 snapshot);
-  current post-audit reruns A6 13, B4 15, B6 15 passed (per-lane sum 227 if
-  re-snapshotted, with E3's 12 Round-2 tests separate). The preserved
-  `VERIFICATION_ROUND3.md` file is a 14:17 snapshot and was not edited in this
-  docs-sync step; its A6/B4/B6/E3 counts and hashes are superseded by the
-  current reruns above. Incomplete lanes remain A3 (py_compile only), D7
-  partial, G6 code/results only, G2 note absent, and absent lanes
-  C5/B5/B7/D5/E5/G5/F4/E1.
+  current corrected lane reruns A6 15, B4 15, B6 16, B1 12 passed, with E3's
+  13 Round-2 tests separate; no unified re-snapshotted total is asserted. The
+  preserved `VERIFICATION_ROUND3.md` file is a 2027-01-01 report (in-file
+  snapshots through 14:41 UTC) and was not edited in this docs-sync step; its
+  A6/B4/B6/E3 counts and hashes are superseded by the current reruns above.
+  Incomplete lanes remain A3 (py_compile only), D7 partial, G6 code/results
+  only, G2 note absent, and absent lanes C5/B5/B7/D5/E5/G5/F4/E1.
 
 ## Read-only/prior context
 
@@ -133,11 +153,18 @@ claimed only for the specific quantities named (exact-restoration full-reset
 count, predicate-recovery minimum `2n-1`, signal-kill repair, canonical-tree
 values, stochastic chain through `M`), not for writable register-break repair;
 simultaneous all-live reset is absorbing; capacity statements concern non-full
-states only; effective distance equals realized graph distance only with
-frozen registers. A6 star hub-seed survival does not require macroscopic
-initialization (conditional binomial leaf formation); only the leaf seed has
-fixed positive early-extinction probability `1/(1+lambda)`. E3 additive
-preservation covers feasibility/diamonds/endpoints/remaining budget/causal
-classes, not `P_UE`/`P_US` restriction; its selection-information proof
-inequality is `2^{-c} <= p <= N_G 2^{-c}` equivalently
-`1 <= p*b_min <= N_G`.
+states only; effective propagation distance is measured from the current live
+source set `L(s)` as `D_prop(s,v)=min_{u in L(s)} d_H(u,v)`; source-specific
+equality requires a nearest live source and executable equality additionally
+requires no install shortcut (frozen registers alone are insufficient). B1
+distinguishes allowed from active links (rootless fixed allowed minimum 4,
+rootless active minimum 3; `F_K4_common_cap3` reaches `O_common` at 16
+identically to `A_cap3`; CE2 only accessibility/repair tie). A6 star hub-seed
+survival does not require macroscopic initialization (conditional binomial
+leaf formation); only the leaf seed has fixed positive early-extinction
+probability `1/(1+lambda)`. E3 additive preservation covers
+feasibility/diamonds/endpoints/remaining budget/causal classes, not
+`P_UE`/`P_US` restriction; `P_UE`/`P_US` equal conditioned unrestricted laws
+iff `rho=prod_t |E|/|A|` is constant on the feasible slice; its
+selection-information proof inequality is `2^{-c} <= p <= N_G 2^{-c}`
+equivalently `1 <= p*b_min <= N_G`.

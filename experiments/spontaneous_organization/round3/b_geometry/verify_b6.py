@@ -1311,10 +1311,90 @@ def run_checks(R: Dict[str, Any]) -> List[Dict[str, Any]]:
         st_cons is not None and st_cons[0][4] == 1
         and len(cd["executable_constructive_witness_word"]) == 2,
         str(err_cons))
-    add("constructive_dist:frozen_equality_condition",
-        cd["equality_with_realized_graph_distance_requires_frozen_registers"] is True
+    add("constructive_dist:unique_live_source_condition",
+        cd["unique_live_source"] is True
+        and cd["damaged_state_live_sites"] == [0]
+        and cd["graph_distance_from_live_source_set_to_4"] == 4
+        and cd["frozen_register_prop_equals_source_specific_graph_distance"] is True
+        and cd["executable_constructive_changes_distance_via_install_shortcut"] is True
+        and ind_endo_apply(n5d, edges5t, damaged_state, "prop:9:4") is None
         and d_prop_ind == d_real_ind == 4 and d_cons_ind == 2 and d_cons_ind < d_real_ind,
         f"real={d_real_ind} prop={d_prop_ind} cons={d_cons_ind}")
+    add("constructive_dist:equality_conditions_documented",
+        "min_{u in L(s)} d_H(u,v)" in cd["effective_distance_definition"]
+        and "nearest live source" in cd["equality_conditions"]["prop_only_vs_source_specific_graph_distance"]
+        and "no install shortcut" in cd["equality_conditions"]["executable_constructive_vs_source_specific_graph_distance"],
+        cd["effective_distance_definition"])
+
+    # ---- live-source-set counterexample on the same reachable realized path ----
+    ls = cd["live_source_set_counterexample"]
+    live_state = ((1, 0, 0, 1, 0), path_reg)
+    add("live_source_cex:world_and_target",
+        ls["world"] == "complete5" and ls["n"] == 5 and ls["m_supplied_edges"] == 10
+        and ls["reachable_from_initial"] is True
+        and ls["damaged_state_live_bits"] == [1, 0, 0, 1, 0]
+        and ls["damaged_state_live_sites"] == [0, 3]
+        and ls["damaged_state_register_mask"]
+        == sum((1 << i) for i, b in enumerate(path_reg) if b)
+        and [tuple(sorted(e)) for e in ls["realized_edges"]]
+        == [(0, 1), (1, 2), (2, 3), (3, 4)],
+        str(ls["realized_edges"]))
+    ls_form = tuple(ls["formation_witness_word"])
+    st_ls_form, err_ls_form = ind_replay_actions(n5d, edges5t, start_one_seed, ls_form)
+    add("live_source_cex:formation_witness",
+        st_ls_form == source_state
+        and len(ls_form) == ls["formation_events_from_one_seed"] == 9,
+        f"err={err_ls_form} len={len(ls_form)}")
+    ls_dmg = tuple(ls["damage_word_from_goal"])
+    st_ls_dmg, err_ls_dmg = ind_replay_actions(n5d, edges5t, source_state, ls_dmg)
+    add("live_source_cex:damage_witness",
+        st_ls_dmg == live_state
+        and ls["damage_word_from_goal"] == ["break:3", "kill:1", "kill:2", "kill:4"],
+        f"err={err_ls_dmg}")
+    st_ls_reach, err_ls_reach = ind_replay_actions(
+        n5d, edges5t, start_one_seed, tuple(ls["reachable_from_initial_witness"]))
+    add("live_source_cex:reachable_from_initial_witness",
+        st_ls_reach == live_state, str(err_ls_reach))
+    ls_source = ind_dist(5, path_edges, 0)[4]
+    ls_min = min(ind_dist(5, path_edges, u)[4] for u in (0, 3))
+    ls_prop, ls_prop_word = ind_event_distance(
+        n5d, edges5t, live_state[0], live_state[1], 4, False, True)
+    ls_cons, ls_cons_word = ind_event_distance(
+        n5d, edges5t, live_state[0], live_state[1], 4, True, True)
+    add("live_source_cex:source_specific_graph_distance",
+        ls["realized_graph_distance_0_to_4"] == ls_source == 4,
+        f"{ls['realized_graph_distance_0_to_4']} vs {ls_source}")
+    add("live_source_cex:live_source_min_graph_distance",
+        ls["graph_distance_from_live_source_set_to_4"] == ls_min == 1
+        and ls["nearest_live_source_for_target_4"] == 3
+        and ls_min == min(ind_dist(5, path_edges, u)[4]
+                          for u in ls["damaged_state_live_sites"]),
+        f"{ls['graph_distance_from_live_source_set_to_4']} vs {ls_min}")
+    add("live_source_cex:frozen_prop_distance",
+        ls["frozen_register_prop_distance_live_set_to_4"] == ls_prop == 1
+        and ls_prop_word is not None
+        and tuple(ls["frozen_register_witness_word"]) == tuple(ls_prop_word)
+        and tuple(ls_prop_word) == ("prop:9:4",),
+        f"{ls['frozen_register_prop_distance_live_set_to_4']} vs {ls_prop}; "
+        f"{ls['frozen_register_witness_word']} vs {ls_prop_word}")
+    add("live_source_cex:constructive_distance",
+        ls["executable_constructive_distance_live_set_to_4"] == ls_cons == 1
+        and ls_cons_word is not None
+        and tuple(ls["executable_constructive_witness_word"]) == tuple(ls_cons_word)
+        and tuple(ls_cons_word) == ("prop:9:4",),
+        f"{ls['executable_constructive_distance_live_set_to_4']} vs {ls_cons}")
+    st_ls_cons, err_ls_cons = ind_replay_actions(
+        n5d, edges5t, live_state, tuple(ls["executable_constructive_witness_word"]))
+    add("live_source_cex:constructive_witness_replay",
+        st_ls_cons is not None and st_ls_cons[0][4] == 1
+        and live_state[0][4] == 0
+        and ind_endo_apply(n5d, edges5t, live_state, "prop:9:4") == st_ls_cons,
+        str(err_ls_cons))
+    add("live_source_cex:frozen_registers_alone_insufficient",
+        ls["frozen_registers_alone_sufficient_for_source_specific_equality"] is False
+        and ls_prop == 1 < ls_source == 4
+        and ls["graph_distance_from_live_source_set_to_4"] == 1,
+        f"d_H(0,4)={ls_source} prop={ls_prop}")
 
     # ---- reset recovery: exact restoration vs predicate recovery ----
     rr = R["reset_recovery_costs"]
@@ -1395,7 +1475,16 @@ def run_checks(R: Dict[str, Any]) -> List[Dict[str, Any]]:
         and cdb["frozen_register_prop_distance_0_to_4"] == 4
         and cdb["executable_constructive_distance_0_to_4"] == 2
         and cdb["executable_constructive_witness_word"] == ["install:3", "prop:3:4"]
-        and cdb["equality_with_realized_graph_distance_requires_frozen_registers"] is True,
+        and cdb["unique_live_source"] is True
+        and cdb["frozen_register_prop_equals_source_specific_graph_distance"] is True
+        and cdb["executable_constructive_changes_distance_via_install_shortcut"] is True
+        and cdb["live_source_set_counterexample"]["live_sites"] == [0, 3]
+        and cdb["live_source_set_counterexample"]["realized_graph_distance_0_to_4"] == 4
+        and cdb["live_source_set_counterexample"]["frozen_register_prop_distance_live_set_to_4"] == 1
+        and cdb["live_source_set_counterexample"]["executable_constructive_distance_live_set_to_4"] == 1
+        and cdb["live_source_set_counterexample"]["executable_constructive_witness_word"] == ["prop:9:4"]
+        and cdb["live_source_set_counterexample"]["frozen_registers_alone_sufficient_for_source_specific_equality"] is False
+        and "min_{u in L(s)}" in cdb["scope"],
         str(cdb))
 
     # ---- stochastic ----
@@ -1585,7 +1674,18 @@ def tamper_probes(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     def m22(r):
         r["constructive_distance_vs_realized_distance"]["executable_constructive_witness_word"] = ["install:0", "prop:0:4"]
     def m23(r):
-        r["constructive_distance_vs_realized_distance"]["equality_with_realized_graph_distance_requires_frozen_registers"] = False
+        r["constructive_distance_vs_realized_distance"]["unique_live_source"] = False
+        r["constructive_distance_vs_realized_distance"]["frozen_register_prop_equals_source_specific_graph_distance"] = False
+    def m23b(r):
+        r["constructive_distance_vs_realized_distance"]["live_source_set_counterexample"]["frozen_register_prop_distance_live_set_to_4"] = 4
+    def m23c(r):
+        r["constructive_distance_vs_realized_distance"]["live_source_set_counterexample"]["executable_constructive_witness_word"] = ["install:3", "prop:3:4"]
+    def m23d(r):
+        r["constructive_distance_vs_realized_distance"]["live_source_set_counterexample"]["frozen_registers_alone_sufficient_for_source_specific_equality"] = True
+    def m23e(r):
+        r["constructive_distance_vs_realized_distance"]["live_source_set_counterexample"]["damaged_state_live_sites"] = [0]
+    def m23f(r):
+        r["headline"]["constructive_distance_brief"]["live_source_set_counterexample"]["frozen_register_prop_distance_live_set_to_4"] = 4
     def m24(r):
         r["reset_recovery_costs"]["cycle5_full_cycle_realization"]["predicate_recovery_writes"] = 10
     def m25(r):
@@ -1618,7 +1718,12 @@ def tamper_probes(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     try_probe("damaged complete5 constructive distance 2->4", m20)
     try_probe("damaged complete5 frozen prop distance 4->3", m21)
     try_probe("damaged complete5 constructive witness changed", m22)
-    try_probe("frozen-register equality flag true->false", m23)
+    try_probe("unique-live-source equality condition flipped", m23)
+    try_probe("live-source cex frozen prop distance 1->4", m23b)
+    try_probe("live-source cex constructive witness changed", m23c)
+    try_probe("live-source cex frozen-registers-alone flag false->true", m23d)
+    try_probe("live-source cex live sites {0,3}->{0}", m23e)
+    try_probe("headline live-source prop distance 1->4", m23f)
     try_probe("cycle5 predicate recovery 9->10", m24)
     try_probe("cycle5 exact restoration 10->9", m25)
     try_probe("cycle5 tree predicate recovery 9->10", m26)
@@ -1654,6 +1759,7 @@ def main() -> int:
             "own raw-event reachability and single-reset interleaved-cycle BFS for observer worlds",
             "own 0-1 BFS executable propagation distance over link-install and propagation events",
             "own tuple-state constructive distance BFS and complete5 damaged P5 recomputation",
+            "own live-source-set counterexample recomputation ({0,3} live path: d_H(0,4)=4, prop-only/constructive 1 via prop:9:4)",
             "own tuple-state Dijkstra for interleaved reset cycles (exact restoration vs O recovery)",
             "own exact Fraction Gaussian solve with exact residual assertion and p=1/16 drift checks",
         ],

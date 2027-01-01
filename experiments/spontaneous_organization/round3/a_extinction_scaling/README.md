@@ -17,8 +17,8 @@ Governing documents read first: `AGENTS.md`, `DIRECTION.md`,
 |---|---|
 | `models.py` | exact `Fraction`/sympy-QQ models: monomial count chain, basal chain, complete-graph contact chain, star lumped chain, graph orbit-quotient chains, full micro solver |
 | `study.py` | deterministic generation of `data/results.json` (all exact tables + labelled numeric diagnostics) |
-| `verify.py` | independent exact verification (22 checks, no floating point in pass/fail) |
-| `test_a6.py` | 13 pytest contract tests |
+| `verify.py` | independent exact verification (24 checks, no floating point in pass/fail) |
+| `test_a6.py` | 15 pytest contract tests |
 | `data/results.json` | generated exact results (Fractions stored as numerator/denominator) |
 | `LITERATURE.md` | primary-source ledger with exact equations/theorems/pages and evidence labels |
 | `README.md` | this file |
@@ -54,6 +54,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_a6.py
    complete (`n=6,8,10,12,16`) at `B in {1/2,1,2,4}` (delta=1).
    Unit-rate UES expected event counts at `n=6,8` are a separate declared
    measure and are not matched-budget comparisons.
+   `B = 2*beta*|E|/n = beta*average_degree` matches average per-node
+   capacity / uniform-seed initial activation rate, NOT average degree or
+   degree distribution: at `n=8`, ring `C_8` has average degree `2` and
+   `beta=B/2`, while star `S_7` has average degree `7/4` and `beta=4B/7`
+   (ratio `8/7`); path `P_8` matches star in average degree `7/4` and
+   `beta=4B/7` but not in degree distribution/diameter.
 4. Labelled 2^6-state micro checks, orbit-invariance checks, star lumping
    checks, scale-covariance checks `E_{delta,beta}=delta^{-1}E_{1,beta/delta}`.
 5. Critical-threshold initial-law boundary on `K_n` at matched `B=1`
@@ -87,10 +93,29 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_a6.py
   - star `S_{n-1}`: threshold `b_c = 0` for exponential-in-n lifetime; sparse
     crossover at `beta ~ alpha/sqrt(N)` gives `O(log N)` lifetime;
   - complete `K_n`: `b_c = 1`;
-  - path/ring: `b_c = 2*lambda_c(Z) >= 1` (in the per-neighbour convention;
-    standard numerical estimate `lambda_c(Z) ~= 1.6489` gives ~3.30).
+  - ring `C_n`: `b_c = 2*lambda_c(Z)` with matched `beta = b/2`
+    size-independent; at `b=b_c`, `beta=lambda_c` exactly;
+  - path `P_n`: limit `b_c = 2*lambda_c(Z)` but matched
+    `beta_n = b*n/(2(n-1)) = (b/2)*n/(n-1)` is size-dependent (rates in
+    delta=1 units; `b=B/delta`). At `b=b_c`,
+    `beta_n = lambda_c*n/(n-1) > lambda_c` and the finite-n
+    critical budget is `2*lambda_c*(n-1)/n < b_c`; the fixed-rate critical
+    finite-box bounds at `beta=lambda_c` (full-occupancy path boxes:
+    `tau/n -> infinity`, `tau/n^4 -> 0`) do not transfer directly. Only the
+    monotone full-occupancy lower bound `tau/n -> infinity` (and
+    `E tau/n -> infinity`) transfers; `tau/n^4 -> 0` is not claimed, no
+    finite-box single-seed critical law is asserted, and the ring upper
+    bound is not separately claimed (the cited box statement is for paths;
+    `P_n subset C_n` transfers the lower bound only).
   - Ordering `0 < 1 <= 2*lambda_c(Z)`; exact finite-n tables and asymptotic
     rate crossing at large `B` are reported without overclaiming.
+  - Degree/budget accounting: `B=2*beta*|E|/n` is average per-node capacity,
+    not average degree; ring vs star at `n=8` is `2` vs `7/4` average degree
+    and `B/2` vs `4B/7` per-edge rate (ratio `8/7`); exact rows in
+    `degree_budget_accounting` and `matched_rate_boundary`.
+    Exact algebra for the matched-rate boundary is checked in `verify.py`
+    check 24 using a rational placeholder for `lambda_c(Z)`; no numerical
+    value of `lambda_c(Z)` is asserted.
 - Finite graphs always absorb a.s.; exponential finite-n lifetimes are
   metastability. True infinite persistence requires declared infinite graph,
   initial law and limit order: single-seed `Z^d` survives iff
@@ -119,4 +144,7 @@ Finite graphs only for exact computations; infinite-volume statements are
 cited theorems plus an elementary full-occupancy proof, not new theorems.
 No physical, quantum or gravitational lift is claimed. No Monte Carlo, no
 random seed. Decimal fields are renderings; only exact Fractions/QQ are
-load-bearing; numeric diagnostics are explicitly labelled.
+load-bearing; numeric diagnostics are explicitly labelled. The matched
+`B` normalization does not match average degree, degree distribution or
+per-edge rate; matched-budget path critical scaling is qualified as above
+because the path rate is size-dependent at `b=b_c`.

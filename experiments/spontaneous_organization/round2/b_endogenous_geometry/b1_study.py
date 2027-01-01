@@ -372,7 +372,17 @@ def topology_tradeoffs(worlds: Dict[str, World]) -> Dict[str, object]:
 
     # Rootless fixed topology enumeration over all 64 allowed-pair sets.
     # Classify allowed sets T by vertex-transitivity, connectedness, and
-    # whether T contains an O_common subgraph on all 4 active sites.
+    # whether T contains an O_common subgraph on all 4 active sites.  Keep
+    # ALLOWED link count (len(T)) distinct from ACTIVE link count (subset size
+    # actually formed and simultaneously active).
+    def min_active_links_O(allowed):
+        allowed = sorted(allowed)
+        for r in range(0, len(allowed) + 1):
+            for sub in itertools.combinations(allowed, r):
+                if is_org_common((1 << N) - 1, bits_of(sub)):
+                    return r
+        return None
+
     enum_rows = []
     rootless_that_can_O = []
     nonrootless_that_can_O = []
@@ -380,28 +390,51 @@ def topology_tradeoffs(worlds: Dict[str, World]) -> Dict[str, object]:
         T = frozenset(k for k in ALL_LINKS if (x >> k) & 1)
         vt = core.is_vertex_transitive(T)
         connected = diameter(x) is not None if len(T) > 0 else False
-        can_O = any(is_org_common((1 << N) - 1, bits_of(sub))
-                    for r in range(0, len(T) + 1)
-                    for sub in itertools.combinations(T, r))
-        row = {"links": sorted(T), "num_links": len(T), "vertex_transitive": vt,
-               "connected": connected, "can_reach_O_common": can_O}
+        min_active_O = min_active_links_O(T)
+        can_O = min_active_O is not None
+        row = {"links": sorted(T), "num_links": len(T),
+               "allowed_links_count": len(T),
+               "min_active_links_to_O_common": min_active_O,
+               "vertex_transitive": vt,
+               "connected": connected, "can_reach_O_common": can_O,
+               "can_reach_O_common_cap3": can_O and min_active_O <= 3}
         enum_rows.append(row)
         if vt and can_O:
             rootless_that_can_O.append(row)
         if (not vt) and can_O:
             nonrootless_that_can_O.append(row)
+    rootless_cap3 = [r for r in rootless_that_can_O
+                     if r["min_active_links_to_O_common"] <= 3]
+    rootless_cap2 = [r for r in rootless_that_can_O
+                     if r["min_active_links_to_O_common"] <= 2]
+    rootless_allowed_le3 = [r for r in rootless_that_can_O if r["num_links"] <= 3]
+    cap3 = worlds_mod.cap_worlds(3)
     rows["_rootless_fixed_enumeration"] = {
         "total_allowed_sets_T": len(enum_rows),
         "rootless_T_that_can_reach_O_common": rootless_that_can_O,
         "rootless_can_reach_O_count": len(rootless_that_can_O),
+        "min_allowed_links_rootless_fixed_reaching_O": min(
+            (r["num_links"] for r in rootless_that_can_O), default=None),
+        "min_active_links_rootless_fixed_reaching_O": min(
+            (r["min_active_links_to_O_common"] for r in rootless_that_can_O),
+            default=None),
         "min_links_rootless_fixed_reaching_O": min(
             (r["num_links"] for r in rootless_that_can_O), default=None),
         "nonrootless_can_reach_O_count": len(nonrootless_that_can_O),
         "nonrootless_min_links": min(
             (r["num_links"] for r in nonrootless_that_can_O), default=None),
-        "cap3_rootless_fixed_can_reach_O": any(
-            r["num_links"] <= 3 for r in rootless_that_can_O),
-        "cap3_adaptive_star_reaches_O": formula_accessibility(worlds["A"], costs) is not None,
+        "rootless_fixed_allowed_le3_can_reach_O": len(rootless_allowed_le3) > 0,
+        "cap3_rootless_fixed_can_reach_O": len(rootless_cap3) > 0,
+        "cap3_rootless_fixed_reaching_O_count": len(rootless_cap3),
+        "cap3_rootless_fixed_reaching_O_allowed_sets": [
+            r["links"] for r in rootless_cap3],
+        "cap2_rootless_fixed_can_reach_O": len(rootless_cap2) > 0,
+        "cap3_adaptive_star_reaches_O": formula_accessibility(cap3["A_cap3"], costs) is not None,
+        "cap3_fixed_K4_common_reaches_O": formula_accessibility(
+            cap3["F_K4_common_cap3"], costs) is not None,
+        "cap3_adaptive_cost": formula_accessibility(cap3["A_cap3"], costs),
+        "cap3_fixed_K4_common_cost": formula_accessibility(
+            cap3["F_K4_common_cap3"], costs),
     }
 
     return {"costs_for_repair": list(costs), "rows": rows}
@@ -752,6 +785,27 @@ def counterexamples(worlds: Dict[str, World],
             return None
         return lifetime_res["scenarios"][scenario]["rows"][key]["expected_steps"]["decimal"]
 
+    cap3_worlds = worlds_mod.cap_worlds(3)
+    cap2_complete = {
+        "A_cap2": World("A_cap2", core.complete_links(), fixed_links=None,
+                        target="common", max_active_links=2, adaptive=True),
+        "F_K4_common_cap2": World("F_K4_common_cap2", core.complete_links(),
+                                  fixed_links=None, target="common",
+                                  max_active_links=2, adaptive=False),
+    }
+    cap3_costs = {
+        sc_name: {
+            name: formula_accessibility(cap3_worlds[name], sc_costs)
+            for name in ("A_cap3", "F_K4_common_cap3", "F_C4_cap3",
+                         "F_K4_strict_cap3", "F_star0_cap3")
+        }
+        for sc_name, sc_costs in worlds_mod.COST_VECTORS.items()
+    }
+    adaptive_star_steps = lifetime_step("high_nucleation", "A::star3")
+    fixed_star0_steps = lifetime_step("high_nucleation", "F_star0::star3")
+    adaptive_star_dec = lifetime_decimal("high_nucleation", "A::star3")
+    fixed_star0_dec = lifetime_decimal("high_nucleation", "F_star0::star3")
+
     out = [
         {
             "id": "CE1_no_universal_adaptive_benefit",
@@ -775,18 +829,31 @@ def counterexamples(worlds: Dict[str, World],
             },
         },
         {
-            "id": "CE2_nonrootless_fixed_star_ties_adaptive_star",
-            "claim": "The cheap 3-link adaptive star is not an advantage of self-assembly per se; a fixed star with a privileged hub achieves identical costs.",
+            "id": "CE2_nonrootless_fixed_star_ties_accessibility_not_lifetime",
+            "claim": "A fixed star with a privileged hub ties adaptive accessibility (16) and star repair profile (min 2, avg 5/2, max 4), but NOT lifetime: under the high_nucleation rate process F_star0::star3 has 295.0425 expected events vs 2307.2046 for A::star3, because F_star0 allows only the 3 star pairs while A allows all 6 pairs (fewer enabled formation events and recovery routes).",
             "witness": {
                 "adaptive_star_cost": formula_accessibility(worlds["A"], c1),
                 "fixed_star0_cost": formula_accessibility(worlds["F_star0"], c1),
-                "equal": formula_accessibility(worlds["A"], c1) == formula_accessibility(worlds["F_star0"], c1),
+                "accessibility_equal": formula_accessibility(worlds["A"], c1) == formula_accessibility(worlds["F_star0"], c1),
                 "adaptive_star_repair": {
                     "min": prof_star["site_repair_min"],
                     "avg": prof_star["site_repair_avg"],
                     "max": prof_star["site_repair_max"],
                 },
                 "fixed_star0_repair": prof_fixed(worlds["F_star0"], c1),
+                "repair_profile_equal": (
+                    prof_star["site_repair_min"] == prof_fixed(worlds["F_star0"], c1)["min"]
+                    and prof_star["site_repair_avg"] == prof_fixed(worlds["F_star0"], c1)["avg"]
+                    and prof_star["site_repair_max"] == prof_fixed(worlds["F_star0"], c1)["max"]),
+                "adaptive_star_lifetime_steps_high_nucleation": adaptive_star_dec,
+                "fixed_star0_lifetime_steps_high_nucleation": fixed_star0_dec,
+                "adaptive_star_lifetime_steps_fraction_high_nucleation": adaptive_star_steps,
+                "fixed_star0_lifetime_steps_fraction_high_nucleation": fixed_star0_steps,
+                "lifetimes_equal": (None if adaptive_star_steps is None or fixed_star0_steps is None
+                                    else adaptive_star_steps == fixed_star0_steps),
+                "lifetime_ratio_adaptive_over_fixed": (None if adaptive_star_dec is None or fixed_star0_dec is None
+                                                        else adaptive_star_dec / fixed_star0_dec),
+                "lifetime_explanation": "F_star0 allows only 3 star pairs; A allows all 6 pairs, giving more enabled formation events and recovery routes in the declared lifetime process.",
             },
         },
         {
@@ -903,16 +970,28 @@ def counterexamples(worlds: Dict[str, World],
             },
         },
         {
-            "id": "CE10_rootless_fixed_cap3_impossibility",
-            "claim": "No rootless (vertex-transitive) fixed allowed-link topology on 4 sites can reach O_common with at most 3 active links; adaptive symmetry breaking can.",
+            "id": "CE10_rootless_fixed_cap3_boundary",
+            "claim": "Allowed links and active links are distinct budgets: no vertex-transitive fixed allowed-link set with <=3 allowed pairs reaches O_common, but under an active-link cap of 3 the rootless fixed world F_K4_common (all 6 pairs allowed, <=3 active) reaches O_common at cost 16 under high_nucleation, identically to A_cap3; F_C4_cap3, F_K4_strict_cap3 and all cap<=2 worlds fail.",
             "witness": {
-                "rootless_fixed_labeled_sets_reaching_O": 4,
+                "rootless_fixed_labeled_allowed_sets_reaching_O": 4,
                 "rootless_fixed_isomorphism_classes": 2,
-                "min_links_rootless_fixed": 4,
-                "rootless_fixed_topologies": "C4 (4 links, three labeled 4-cycles), K4 (6 links)",
-                "adaptive_cap3_reaches_O": formula_accessibility(worlds_mod.cap_worlds(3)["A_cap3"], c1) is not None,
-                "fixed_C4_cap3_reaches_O": formula_accessibility(worlds_mod.cap_worlds(3)["F_C4_cap3"], c1) is not None,
-                "nonrootless_fixed_star_cap3_reaches_O": formula_accessibility(worlds_mod.cap_worlds(3)["F_star0_cap3"], c1) is not None,
+                "min_allowed_links_rootless_fixed": 4,
+                "min_active_links_rootless_fixed": 3,
+                "rootless_fixed_topologies": "C4 (4 allowed links, 3 labeled 4-cycles; min 4 active to reach O_common), K4 (6 allowed links; min 3 active to reach O_common)",
+                "rootless_fixed_allowed_le3_reaches_O": False,
+                "active_cap3_rootless_fixed_reaches_O": True,
+                "fixed_K4_common_cap3_reaches_O": cap3_costs["high_nucleation"]["F_K4_common_cap3"] is not None,
+                "fixed_K4_common_cap3_cost_high_nucleation": cap3_costs["high_nucleation"]["F_K4_common_cap3"],
+                "adaptive_cap3_reaches_O": cap3_costs["high_nucleation"]["A_cap3"] is not None,
+                "adaptive_cap3_cost_high_nucleation": cap3_costs["high_nucleation"]["A_cap3"],
+                "fixed_K4_common_cap3_equals_adaptive_cap3_cost": (cap3_costs["high_nucleation"]["F_K4_common_cap3"]
+                                                                  == cap3_costs["high_nucleation"]["A_cap3"]),
+                "fixed_C4_cap3_reaches_O": cap3_costs["high_nucleation"]["F_C4_cap3"] is not None,
+                "fixed_K4_strict_cap3_reaches_O": cap3_costs["high_nucleation"]["F_K4_strict_cap3"] is not None,
+                "cap2_rootless_fixed_reaches_O": formula_accessibility(cap2_complete["F_K4_common_cap2"], c1) is not None,
+                "cap2_adaptive_reaches_O": formula_accessibility(cap2_complete["A_cap2"], c1) is not None,
+                "nonrootless_fixed_star_cap3_reaches_O": cap3_costs["high_nucleation"]["F_star0_cap3"] is not None,
+                "cap3_costs_by_scenario": cap3_costs,
             },
         },
         {

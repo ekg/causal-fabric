@@ -43,15 +43,22 @@ register, costs are positive integers, and all exact quantities are integer or
   vacant/all links off; identical cost vector `(c_n,c_f,c_c,c_d,c_b)`; identical
   event alphabet; one-site-write damage/break events (single-site-loss burst is
   a word, not a multi-write event).
-- **Rootlessness.** Adaptive rules are S4-equivariant and initial state is
-  S4-invariant. Fixed allowed-link topologies are rootless iff vertex-transitive:
-  C4 and K4 and 2K2 are rootless; star and path are explicitly non-rootless
-  controls.  Exhaustive 64-subset enumeration: exactly four labeled rootless
-  fixed allowed sets can reach `O_common` (three labeled C4 + K4), minimum 4
-  links; no rootless fixed topology succeeds under active-link cap 3.
+- **Rootlessness and allowed-vs-active links.** Adaptive rules are
+  S4-equivariant and initial state is S4-invariant. Fixed allowed-link
+  topologies are rootless iff vertex-transitive: C4 and K4 and 2K2 are rootless;
+  star and path are explicitly non-rootless controls. Exhaustive 64-subset
+  enumeration: exactly four labeled rootless fixed allowed sets can reach
+  `O_common` (three labeled C4 + K4), minimum **allowed** 4 links; no rootless
+  fixed allowed set with ≤3 **allowed** pairs reaches `O_common`. Allowed links
+  are not active links: under active-link cap 3, rootless fixed
+  `F_K4_common_cap3` (all 6 pairs allowed, ≤3 active) reaches `O_common` at cost
+  16, identically to `A_cap3`; only `F_C4_cap3`/`F_K4_strict_cap3` and cap≤2
+  fail among rootless fixed, and non-rootless `F_star0_cap3` also reaches 16.
 - **Accessibility from empty.** `cost = k_O*c_f + min_r(r*c_n+(4-r)*c_c)`;
-  for high-nucleation costs `(10,1,1,5,1)`: A=16, A_cap3=16, F_C4=17,
-  F_K4_strict=19, F_star0=16; F_path0/F_2K2 unreachable (`O_common` impossible).
+  for high-nucleation costs `(10,1,1,5,1)`: A=16, A_cap3=16,
+  F_K4_common_cap3=16, F_C4=17, F_K4_strict=19, F_star0=16, F_star0_cap3=16;
+  F_path0/F_2K2 unreachable (`O_common` impossible); `F_C4_cap3` and
+  `F_K4_strict_cap3` unreachable.
 - **Repair.** Adaptive diagonal formation repairs a site-loss burst from the
   same all-active ring state in 2 events (`form` diagonal + `prop`) versus 3 for
   fixed C4. Minimal star: average site repair 5/2 and worst 4; fixed ring
@@ -68,12 +75,15 @@ register, costs are positive integers, and all exact quantities are integer or
   all-links-off state (empty state as absorbing measurement boundary), solved
   exactly on verified orbit quotients. More allowed/formed links increased
   expected lifetime in all four tested rate scenarios; worst-case repair and
-  round cost supply the hurt regimes. Exact rationals are in `b1_results.json`.
+  round cost supply the hurt regimes. `F_star0::star3` ties `A::star3` in
+  accessibility/repair but not lifetime: 295.0425 vs 2307.2046 expected events
+  under high_nucleation (CE2). Exact rationals are in `b1_results.json`.
 - **Counterexamples.** 13 exact boundary witnesses `CE1`–`CE13`, including
   `CE1` (A and full fixed potentiality are event-isomorphic under `O_common`),
-  `CE2` (non-rootless fixed star ties adaptive star), `CE3`/`CE4` (star hurts
-  when communication dominates and helps when maintenance dominates), `CE6`
-  (hub worst-case), `CE10` (rootless cap-3 impossibility), `CE13` (adaptive
+  `CE2` (non-rootless fixed star ties accessibility/repair but not star
+  lifetime), `CE3`/`CE4` (star hurts when communication dominates and helps
+  when maintenance dominates), `CE6` (hub worst-case), `CE10` (allowed-vs-active
+  link boundary: `F_K4_common_cap3` matches `A_cap3` at 16), `CE13` (adaptive
   diagonal repair), plus shape/link-count and predicate warnings.
 
 ## Commands
@@ -81,7 +91,7 @@ register, costs are positive integers, and all exact quantities are integer or
 ```bash
 cd experiments/spontaneous_organization/round2/b_endogenous_geometry
 python3 b1_study.py                 # writes b1_results.json
-python3 b1_verify.py                # independent verification: PASS 653 checks, 0 errors
+python3 b1_verify.py                # independent verification: PASS 693 checks, 0 errors, 12/12 probes
 python3 -m pytest -q test_b1.py     # 12 passed
 ```
 

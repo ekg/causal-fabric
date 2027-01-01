@@ -14,6 +14,9 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 from e3_core import (  # noqa: E402
+    AFFORDABLE_BRANCH_BUDGET,
+    AFFORDABLE_BRANCH_COSTS,
+    AFFORDABLE_BRANCH_HORIZON,
     FOUR_EVENT_BUDGET,
     FOUR_EVENT_BUDGET_COSTS,
     FOUR_EVENT_HORIZON,
@@ -24,6 +27,8 @@ from e3_core import (  # noqa: E402
     TwoSiteBitWorld,
     class_partition,
     fixed_length_summary,
+    legal_words_with_data,
+    make_affordable_branch_world,
     make_enabling_vacuity_world,
     make_four_event_budget_world,
     make_generational_world,
@@ -167,6 +172,62 @@ def test_counterexample_1_6_vs_1_5_additive_budget_does_not_restrict_selection_l
     assert summary["P_UE_goal"] == "1/6"
     assert summary["P_US_goal"] == "1/6"
     assert summary["P_UH_goal"] == "1/5"
+
+
+def test_counterexample_1_2_vs_1_2_affordable_set_change_not_sufficient():
+    ce = RESULTS["affordable_set_change_law_equality_counterexample"]
+    assert ce["name"] == "Counterexample 1/2 vs 1/2"
+    assert ce["event_costs"] == {"a": 1, "b": 1, "c": 1, "d": 2}
+    assert ce["budget"] == 2 and ce["horizon"] == 2
+    assert ce["branch_affordability"]["a"]["unrestricted_enabled"] == ["c", "d"]
+    assert ce["branch_affordability"]["a"]["budgeted_affordable_enabled"] == ["c"]
+    assert ce["branch_affordability"]["a"]["removed_continuations"] == ["d"]
+    assert ce["branch_affordability"]["b"]["unrestricted_enabled"] == ["c", "d"]
+    assert ce["branch_affordability"]["b"]["budgeted_affordable_enabled"] == ["c"]
+    assert ce["branch_affordability"]["b"]["removed_continuations"] == ["d"]
+    assert ce["unrestricted"]["word_weights_P_UE"] == {
+        "ac": "1/4", "ad": "1/4", "bc": "1/4", "bd": "1/4"
+    }
+    assert ce["budgeted_sequential"]["word_weights_P_UE"] == {
+        "ac": "1/2", "bc": "1/2"
+    }
+    assert ce["feasible_slice"]["conditioned_word_weights_P_UE"] == {
+        "ac": "1/2", "bc": "1/2"
+    }
+    assert ce["comparison"]["affordable_set_changed_on_every_branch"] is True
+    assert ce["comparison"]["budgeted_P_UE_equals_conditioned_unrestricted_P_UE"] is True
+    assert ce["comparison"]["TV_budgeted_vs_conditioned_word_law"] == "0"
+    assert ce["comparison"]["feasible_unrestricted_mass_Z_R"] == "1/2"
+    assert ce["comparison"]["renormalisation_ratios_rho_word"] == {
+        "ac": "2", "bc": "2"
+    }
+    # Direct recomputation.
+    base = make_affordable_branch_world()
+    budgeted = GlobalBudgetWorld(
+        base, AFFORDABLE_BRANCH_BUDGET, AFFORDABLE_BRANCH_COSTS
+    )
+    base_recs = legal_words_with_data(base, AFFORDABLE_BRANCH_HORIZON)
+    budget_recs = legal_words_with_data(budgeted, AFFORDABLE_BRANCH_HORIZON)
+    assert { "".join(w): str(p) for w, _s, p, _u, _r in base_recs } == {
+        "ac": "1/4", "ad": "1/4", "bc": "1/4", "bd": "1/4"
+    }
+    assert { "".join(w): str(p) for w, _s, p, _u, _r in budget_recs } == {
+        "ac": "1/2", "bc": "1/2"
+    }
+    base_summary = fixed_length_summary(base, AFFORDABLE_BRANCH_HORIZON)
+    budget_summary = fixed_length_summary(budgeted, AFFORDABLE_BRANCH_HORIZON)
+    assert base_summary["legal_word_count"] == 4
+    assert base_summary["goal_word_count"] == 2
+    assert budget_summary["legal_word_count"] == 2
+    assert budget_summary["goal_word_count"] == 2
+    assert budget_summary["P_UE_goal"] == "1"
+    # Existing 1/6 vs 1/5 contrast is preserved.
+    ce15 = RESULTS["additive_budget_law_restriction_counterexample"]
+    assert ce15["budgeted_sequential"]["target_probability_P_UE"] == "1/6"
+    assert ce15["feasible_slice"]["conditioned_target_probability_P_UE"] == "1/5"
+    assert ce15["comparison"][
+        "budgeted_P_UE_equals_conditioned_unrestricted_P_UE"
+    ] is False
 
 
 def test_nonadditive_resource_splits_class():

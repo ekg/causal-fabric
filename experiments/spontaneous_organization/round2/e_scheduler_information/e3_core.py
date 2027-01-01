@@ -288,6 +288,15 @@ FOUR_EVENT_BUDGET_COSTS: Dict[str, int] = {"a": 1, "b": 1, "c": 2, "d": 2}
 FOUR_EVENT_BUDGET = 3
 FOUR_EVENT_HORIZON = 2
 
+# Costs and geometry of the Round-3 follow-up counterexample (README C11):
+# two mutually exclusive root actions a,b (cost 1 each) each enable two
+# continuations c,d (costs 1,2); budget 2 at horizon 2 removes d from each
+# branch, yet the budgeted law and the conditioned unrestricted law both put
+# probability 1/2 on each remaining word ac, bc.
+AFFORDABLE_BRANCH_COSTS: Dict[str, int] = {"a": 1, "b": 1, "c": 1, "d": 2}
+AFFORDABLE_BRANCH_BUDGET = 2
+AFFORDABLE_BRANCH_HORIZON = 2
+
 
 def make_four_event_budget_world() -> LocalWorld:
     """Four independent one-shot events on four sites for Counterexample 1/6 vs 1/5.
@@ -315,6 +324,52 @@ def make_four_event_budget_world() -> LocalWorld:
         description=(
             "four independent one-shot events a,b (cost 1) and c,d (cost 2); "
             "goal = both cheap sites 0 and 1 active"
+        ),
+    )
+
+
+def make_affordable_branch_world() -> LocalWorld:
+    """Four-action branching world for Counterexample 1/2 vs 1/2.
+
+    Sites: 0 is a readiness/root register, 1 and 2 are continuation sites.
+    Root actions ``a`` and ``b`` both write site 0 and are mutually exclusive
+    (``a: 0->1``, ``b: 0->2``, enabled only while site 0 is 0).  Once either
+    root action fires, continuations ``c`` (writes site 1) and ``d`` (writes
+    site 2) are both enabled.  At horizon 2 the unrestricted legal words are
+    ``ac, ad, bc, bd`` with probability 1/4 each.  With additive costs
+    ``a=b=c=1, d=2`` and initial budget 2, after either root action the
+    remaining budget 1 makes only ``c`` affordable, so affordability removes
+    the continuation ``d`` from each branch.  The budgeted law and the
+    unrestricted law conditioned on the feasible slice (``ac, bc``) both put
+    probability 1/2 on each remaining word, even though the affordable set
+    changed along every feasible prefix.  Goal is site 1 active (``c``
+    fired); the load-bearing distinction is the per-word law, not the scalar
+    goal probability.
+    """
+    events: Dict[str, EventSpec] = {
+        "a": EventSpec("a", (), 0, lambda reads, old: 1 if old == 0 else None),
+        "b": EventSpec("b", (), 0, lambda reads, old: 2 if old == 0 else None),
+        "c": EventSpec(
+            "c",
+            (0,),
+            1,
+            lambda reads, old: 1 if (old == 0 and reads[0] != 0) else None,
+        ),
+        "d": EventSpec(
+            "d",
+            (0,),
+            2,
+            lambda reads, old: 1 if (old == 0 and reads[0] != 0) else None,
+        ),
+    }
+    return LocalWorld(
+        n=3,
+        initial=(0, 0, 0),
+        events=events,
+        goal=lambda s: s[1] == 1,
+        description=(
+            "four-action branching world: root a,b (cost 1 each), continuations "
+            "c (cost 1), d (cost 2); budget 2 removes d from each branch"
         ),
     )
 

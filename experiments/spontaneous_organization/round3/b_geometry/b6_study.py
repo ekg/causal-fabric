@@ -17,6 +17,14 @@ Round 3 Program B, worker B6.  Runs exact finite computations for:
       exact drift formulas (interior and full-occupancy boundary), interior
       positive-drift threshold near 1/(M-1) with full occupancy always
       negative, geometry independence (chain depends on M = n + e only).
+  S6. Effective/constructive distance depends on the current live source set
+      L(s) and allowed installs: unique-live-source complete5 path has
+      realized/frozen/constructive 4/4/2 via install:3,prop:3:4; the same
+      path with live sites {0,3} has source-specific graph distance 0->4 = 4
+      but prop-only and constructive distance 1 via prop:9:4 (frozen
+      registers alone are insufficient).  Exact reset-recovery costs compare
+      exact restoration with organization-predicate recovery (five-site cycle
+      10 vs 9).
 
 Writes data/results.json.  No physical, quantum, gravitational, metric,
 dimension or curvature claim is made; all graphs are declared potential
@@ -280,8 +288,9 @@ def layer_separation_study(struct8: Dict[str, Any]) -> Dict[str, Any]:
             "realized_7_edges": fr["witness_by_edges"]["7"],
             "realized_8_edges": fr["witness_by_edges"]["8"],
         },
-        "diameter_scope": "frozen-register realized-subgraph (prop-only) diameter; "
-        "executable constructive distance can be smaller (N-B6-10)",
+        "diameter_scope": "all-pairs graph-metric diameter of the frozen-register "
+        "realized subgraph H; state-level propagation depends on the live source "
+        "set L(s) and executable constructive distance can be smaller (N-B6-10)",
     }
 
     # (b) same realized (P8), different supplied
@@ -292,8 +301,8 @@ def layer_separation_study(struct8: Dict[str, Any]) -> Dict[str, Any]:
                 "supplied_diameter": rec["diameter"],
                 "supplied_kappa": rec["vertex_connectivity"],
                 "realized_path_diameter": rec["hamiltonian_path_diameter"],
-                "realized_path_diameter_scope": "frozen-register realized-subgraph "
-                "(prop-only) diameter",
+                "realized_path_diameter_scope": "all-pairs graph-metric diameter of "
+                "the frozen-register realized subgraph H",
                 "realized_registers": rec["hamiltonian_path_register_count"],
                 "maintenance_exact_restoration_writes_per_cycle": rec["hamiltonian_path_maintenance_writes_per_cycle"],
                 "maintenance_writes_per_cycle": rec["hamiltonian_path_maintenance_writes_per_cycle"],
@@ -389,8 +398,49 @@ def layer_separation_study(struct8: Dict[str, Any]) -> Dict[str, Any]:
 # ---------------------------------------------------------------------------
 
 def constructive_distance_study() -> Dict[str, Any]:
-    """Complete5 damaged realization: graph distance 4 vs constructive distance 2."""
-    return C.complete5_damaged_constructive_distance()
+    """Complete5 damaged-path distance examples and corrected equality condition.
+
+    Effective distance is measured from the current live source set L(s) (any
+    live source may enable propagation), not from a source-specific graph
+    distance alone.  Two reachable complete5 damaged path states separate the
+    two failure modes: unique live source {0} gives realized/frozen/constructive
+    4/4/2 (install shortcut), while live sites {0,3} give source-specific graph
+    distance 0->4 = 4 but frozen prop-only and constructive distance 1 via
+    prop:9:4 (live-source-set effect even with frozen registers).
+    """
+    out = C.complete5_damaged_constructive_distance()
+    live = C.complete5_live_source_set_counterexample()
+    out["live_source_set_counterexample"] = live
+    out["effective_distance_definition"] = (
+        "Let L(s)={u: live_u=1}. Executable constructive distance D_cons(s,v) is "
+        "the minimum length of an install/prop word from s making v live. "
+        "Frozen-register prop-only distance D_prop(s,v)=min_{u in L(s)} d_H(u,v) "
+        "when L(s) is nonempty (any live source may enable propagation). Thus "
+        "D_cons(s,v) <= D_prop(s,v) <= d_H(u0,v) for every u0 in L(s)."
+    )
+    out["equality_conditions"] = {
+        "prop_only_vs_source_specific_graph_distance": (
+            "D_prop(s,v)=d_H(u0,v) requires u0 to be a nearest live source in "
+            "L(s) (guaranteed if L(s)={u0}); it can fail when another live site "
+            "is closer (live-source counterexample: L(s)={0,3}, d_H(0,4)=4, "
+            "frozen prop-only distance 1 via prop:9:4)."
+        ),
+        "executable_constructive_vs_prop_only": (
+            "D_cons(s,v) <= D_prop(s,v); equality holds when no install event can "
+            "shorten the route (sufficient: registers frozen/prop-only alphabet, "
+            "or all supplied edges on a shorter route already installed). It can "
+            "be strict (unique-live-source example: 4 -> 2 via install:3, "
+            "prop:3:4)."
+        ),
+        "executable_constructive_vs_source_specific_graph_distance": (
+            "D_cons(s,v)=d_H(u0,v) requires both conditions: u0 is a nearest live "
+            "source in L(s), and no install shortcut reduces the constructive "
+            "distance. The realized-subgraph diameter is the all-pairs "
+            "graph-metric diameter of H(s), not a state-level distance from L(s)."
+        ),
+        "live_source_set": "L(s)={u: live_u=1}",
+    }
+    return out
 
 
 def reset_recovery_study() -> Dict[str, Any]:
@@ -768,10 +818,22 @@ def main() -> Dict[str, Any]:
             "frozen_register_prop_distance_0_to_4": constructive_dist["frozen_register_prop_distance_0_to_4"],
             "executable_constructive_distance_0_to_4": constructive_dist["executable_constructive_distance_0_to_4"],
             "executable_constructive_witness_word": constructive_dist["executable_constructive_witness_word"],
-            "equality_with_realized_graph_distance_requires_frozen_registers": constructive_dist["equality_with_realized_graph_distance_requires_frozen_registers"],
-            "scope": "reachable damaged complete5 path realization; effective distance is "
-                     "executable-event distance and equals H(s) distance only with registers "
-                     "frozen (prop-only)",
+            "unique_live_source": constructive_dist["unique_live_source"],
+            "frozen_register_prop_equals_source_specific_graph_distance": constructive_dist["frozen_register_prop_equals_source_specific_graph_distance"],
+            "executable_constructive_changes_distance_via_install_shortcut": constructive_dist["executable_constructive_changes_distance_via_install_shortcut"],
+            "live_source_set_counterexample": {
+                "live_sites": constructive_dist["live_source_set_counterexample"]["damaged_state_live_sites"],
+                "realized_graph_distance_0_to_4": constructive_dist["live_source_set_counterexample"]["realized_graph_distance_0_to_4"],
+                "graph_distance_from_live_source_set_to_4": constructive_dist["live_source_set_counterexample"]["graph_distance_from_live_source_set_to_4"],
+                "frozen_register_prop_distance_live_set_to_4": constructive_dist["live_source_set_counterexample"]["frozen_register_prop_distance_live_set_to_4"],
+                "executable_constructive_distance_live_set_to_4": constructive_dist["live_source_set_counterexample"]["executable_constructive_distance_live_set_to_4"],
+                "executable_constructive_witness_word": constructive_dist["live_source_set_counterexample"]["executable_constructive_witness_word"],
+                "frozen_registers_alone_sufficient_for_source_specific_equality": constructive_dist["live_source_set_counterexample"]["frozen_registers_alone_sufficient_for_source_specific_equality"],
+            },
+            "scope": "D_prop(s,v)=min_{u in L(s)} d_H(u,v); D_cons(s,v)<=D_prop(s,v); "
+                     "source-specific equality requires a nearest live source (e.g. L(s)={u0}) "
+                     "and no install shortcut; frozen registers alone are insufficient "
+                     "(live-source counterexample {0,3} live: graph 0->4=4, prop cost 1 via prop:9:4)",
         },
         "writable_damage_boundary": {
             "summary": "Geometry is not universally idle under writable damage: "

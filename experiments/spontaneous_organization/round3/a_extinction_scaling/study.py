@@ -441,9 +441,12 @@ def geometry_study() -> Dict[str, Any]:
             )
     return {
         "budget_definition": (
-            "B = 2*beta*m_edges/n = average potential renewal rate per node "
-            "(equals expected initial total activation rate from a uniformly "
-            "random single active seed); matched beta = B*n/(2*m_edges)"
+            "B = 2*beta*m_edges/n = beta*(2*m_edges/n) = beta*average_degree = "
+            "average per-node potential renewal capacity (equals expected "
+            "initial total activation rate from a uniformly random single "
+            "active seed); matched beta = B*n/(2*m_edges). Matching B does "
+            "NOT match average degree or degree distribution across "
+            "geometries; see degree_budget_accounting."
         ),
         "matched_budget_rows": rows,
         "orbits_info": orbits_info,
@@ -652,6 +655,223 @@ def star_initial_law_boundary_study() -> Dict[str, Any]:
     }
 
 
+def _degree_spec_edges(name: str, n: int):
+    if name == "ring":
+        return M.graph_edges_ring(n)
+    if name == "path":
+        return M.graph_edges_path(n)
+    if name == "star":
+        return [(0, v) for v in range(1, n)]
+    if name == "complete":
+        return [(i, j) for i in range(n) for j in range(i + 1, n)]
+    if name == "grid2x3":
+        if n != 6:
+            raise ValueError("grid2x3 has n=6")
+        return M.graph_edges_grid_2x3()
+    raise ValueError(name)
+
+
+def degree_budget_accounting_study() -> Dict[str, Any]:
+    """Exact degree/budget accounting at matched B=1.
+
+    B = 2*beta*|E|/n = beta*average_degree matches average per-node capacity
+    and the uniform-seed expected initial activation rate, but not average
+    degree, degree distribution, maximum degree, diameter or per-edge rate.
+    At n=8 ring C_8 has average degree 2 and beta=B/2, whereas star S_7 has
+    average degree 7/4 and beta=4B/7 (star/ring beta ratio 8/7).  Path P_8
+    shares |E|=7 and average degree 7/4 with star S_7 but has a different
+    degree distribution and diameter.
+    """
+    rows: List[Dict[str, Any]] = []
+    for n in (6, 8):
+        names = ["ring", "path", "star", "complete"]
+        if n == 6:
+            names.append("grid2x3")
+        for name in names:
+            edges = _degree_spec_edges(name, n)
+            m_edges = len(edges)
+            degs = M.graph_degrees(n, edges)
+            avg = M.graph_avg_degree(n, edges)
+            dist = M.graph_degree_distribution(n, edges)
+            B = F(1)
+            beta = M.matched_beta(B, m_edges, n)
+            rows.append(
+                {
+                    "geometry": name,
+                    "n": n,
+                    "m_edges": m_edges,
+                    "degree_sequence_sorted": sorted(degs),
+                    "degree_distribution": {str(k): v for k, v in sorted(dist.items())},
+                    "avg_degree_exact": str(avg),
+                    "avg_degree_decimal_approx": frac_dec(avg),
+                    "max_degree": max(degs),
+                    "diameter": M.graph_diameter(n, edges),
+                    "matched_B": str(B),
+                    "beta_at_matched_B1_exact": exact(beta),
+                    "beta_at_matched_B1_decimal_approx": frac_dec(beta),
+                    "beta_times_avg_degree_exact": exact(beta * avg),
+                    "beta_times_avg_degree_equals_B": bool(beta * avg == B),
+                    "uniform_seed_initial_rate_exact": exact(
+                        sum((beta * F(d) for d in degs), F(0)) / F(n)
+                    ),
+                    "total_2beta_edges_exact": exact(F(2) * beta * F(m_edges)),
+                    "total_2beta_edges_equals_nB": bool(F(2) * beta * F(m_edges) == F(n) * B),
+                }
+            )
+
+    def row_of(name: str, n: int) -> Dict[str, Any]:
+        for r in rows:
+            if r["geometry"] == name and r["n"] == n:
+                return r
+        raise KeyError((name, n))
+
+    ring8 = row_of("ring", 8)
+    star8 = row_of("star", 8)
+    path8 = row_of("path", 8)
+    ring_star = {
+        "n": 8,
+        "ring_m_edges": ring8["m_edges"],
+        "star_m_edges": star8["m_edges"],
+        "ring_avg_degree_exact": ring8["avg_degree_exact"],
+        "star_avg_degree_exact": star8["avg_degree_exact"],
+        "avg_degree_difference_exact": str(
+            F(ring8["avg_degree_exact"]) - F(star8["avg_degree_exact"])
+        ),
+        "same_avg_degree": bool(ring8["avg_degree_exact"] == star8["avg_degree_exact"]),
+        "ring_beta_at_B1_exact": ring8["beta_at_matched_B1_exact"],
+        "star_beta_at_B1_exact": star8["beta_at_matched_B1_exact"],
+        "beta_ratio_star_over_ring_exact": exact(
+            F(star8["beta_at_matched_B1_exact"]["numerator"], star8["beta_at_matched_B1_exact"]["denominator"])
+            / F(ring8["beta_at_matched_B1_exact"]["numerator"], ring8["beta_at_matched_B1_exact"]["denominator"])
+        ),
+        "ring_diameter": ring8["diameter"],
+        "star_diameter": star8["diameter"],
+        "ring_degree_distribution": ring8["degree_distribution"],
+        "star_degree_distribution": star8["degree_distribution"],
+        "path_avg_degree_exact": path8["avg_degree_exact"],
+        "path_beta_at_B1_exact": path8["beta_at_matched_B1_exact"],
+        "path_diameter": path8["diameter"],
+        "path_degree_distribution": path8["degree_distribution"],
+        "path_avg_degree_equals_star": bool(
+            path8["avg_degree_exact"] == star8["avg_degree_exact"]
+        ),
+        "path_beta_equals_star_at_matched_B": bool(
+            path8["beta_at_matched_B1_exact"] == star8["beta_at_matched_B1_exact"]
+        ),
+    }
+    return {
+        "definition": (
+            "B = 2*beta*m_edges/n = beta*(2*m_edges/n) = beta*average_degree; "
+            "matched beta = B*n/(2*m_edges); rows use B=1 (exact linear scale "
+            "in B). B matches average per-node potential renewal capacity and "
+            "the expected initial total activation rate from a uniformly "
+            "random single active seed."
+        ),
+        "note": (
+            "B-matching does NOT match average degree or degree distribution. "
+            "At n=8, ring C_8 has m_edges=8 and average degree 2 (beta=B/2 at "
+            "matched B), whereas star S_7 has m_edges=7 and average degree "
+            "7/4 (beta=4B/7 at matched B); star/ring per-edge ratio is 8/7. "
+            "Path P_8 has m_edges=7 and average degree 7/4, matching star in "
+            "edge count, average degree and matched beta, but differs in "
+            "degree distribution (max degree 2 vs 7) and diameter (7 vs 2). "
+            "The ring/star average-degree and per-edge gaps are 2/n and "
+            "n/(n-1), vanishing as n->infinity."
+        ),
+        "rows": rows,
+        "ring_vs_star_n8": ring_star,
+    }
+
+
+def matched_rate_boundary_study() -> Dict[str, Any]:
+    """Exact algebra distinguishing ring and path matched rates at b_c.
+
+    At matched budget b=B/delta (delta=1 here): ring C_n has |E|=n and
+    beta_ring=b/2 (n-independent); path P_n has |E|=n-1 and
+    beta_path(n)=b*n/(2(n-1))=(b/2)*n/(n-1) (size-dependent, >b/2).
+    At b_c=2*lambda_c(Z): ring beta=lambda_c exactly, whereas path
+    beta_n=lambda_c*n/(n-1)>lambda_c for every finite n and its finite-n
+    critical budget is b_c^{path}(n)=2*lambda_c*(n-1)/n < b_c.
+    """
+    # c is an arbitrary rational placeholder for the symbolic lambda_c(Z);
+    # these are algebraic identities, not a numerical estimate of lambda_c.
+    c = F(3, 2)
+    rows: List[Dict[str, Any]] = []
+    for n in (6, 8, 10, 16, 32, 64):
+        b = F(2) * c
+        ring_beta = b / F(2)
+        path_beta = b * F(n, 2 * (n - 1))
+        bcrit_path = M.path_finite_n_critical_budget(c, n)
+        rows.append(
+            {
+                "n": n,
+                "b_exact": exact(b),
+                "ring_beta_exact": exact(ring_beta),
+                "path_beta_exact": exact(path_beta),
+                "path_minus_ring_beta_exact": exact(path_beta - ring_beta),
+                "path_over_ring_beta_ratio_exact": exact(path_beta / ring_beta),
+                "ring_beta_size_dependent": False,
+                "path_beta_size_dependent": True,
+                "ring_beta_equals_placeholder_c": bool(ring_beta == c),
+                "path_beta_gt_placeholder_c": bool(path_beta > c),
+                "path_finite_n_critical_budget_exact": exact(bcrit_path),
+                "b_minus_path_finite_n_critical_budget_exact": exact(b - bcrit_path),
+                "path_finite_n_critical_budget_lt_b": bool(bcrit_path < b),
+            }
+        )
+    return {
+        "placeholder_note": (
+            "c=3/2 is an arbitrary rational placeholder for the symbolic "
+            "infinite-line threshold lambda_c(Z) in algebraic identities; no "
+            "numerical value of lambda_c(Z) is asserted."
+        ),
+        "definition": (
+            "At matched budget b=B/delta (delta=1 here): ring C_n has |E|=n "
+            "and beta_ring=b/2 (size-independent); path P_n has |E|=n-1 and "
+            "beta_path(n)=b*n/(2*(n-1))=(b/2)*n/(n-1) (size-dependent, "
+            "strictly above ring beta for every finite n). The asymptotic "
+            "threshold in b is b_c=2*lambda_c(Z) for both."
+        ),
+        "path_finite_n_critical_budget": (
+            "Solving beta_path(n)=lambda_c gives "
+            "b_c^{path}(n)=2*lambda_c*(n-1)/n < 2*lambda_c=b_c; ring has "
+            "b_c^{ring}(n)=2*lambda_c=b_c for every n."
+        ),
+        "fixed_rate_critical_transfer": {
+            "source_statement": (
+                "Mountford et al. (2016) Sec. 1: at fixed lambda=lambda_c(Z), "
+                "for the full-occupancy law tau=tau^{\\underline{1}} on boxes "
+                "{0,...,n}^d (d=1 is the path), tau/n -> infinity and "
+                "tau/n^4 -> 0 in probability (attributed there to Durrett, "
+                "Schonmann and Tanaka 1989)."
+            ),
+            "ring_at_b_c": (
+                "beta_ring=b_c/2=lambda_c(Z) exactly for all n, so the ring "
+                "sits at the fixed-rate critical point. The cited finite-box "
+                "statement is for path boxes, not cycles; P_n subset C_n "
+                "transfers the lower bound tau/n -> infinity to C_n by "
+                "monotonicity, while the ring upper bound tau/n^4 -> 0 is not "
+                "separately claimed."
+            ),
+            "path_at_b_c": (
+                "beta_path(n)=lambda_c(Z)*n/(n-1) > lambda_c(Z) for every "
+                "finite n, so the fixed-rate critical finite-box result does "
+                "not transfer directly. Monotone coupling from full occupancy "
+                "gives tau_n(beta_path(n)) >= tau_n(lambda_c(Z)) pathwise, so "
+                "tau_n/n -> infinity in probability (and E tau_n/n -> "
+                "infinity) transfers from the fixed-rate critical law at "
+                "beta=lambda_c. The upper bound tau_n/n^4 -> 0 does not "
+                "transfer (beta_path(n)>lambda_c) and is not claimed. For any "
+                "fixed beta'>lambda_c, eventually beta_path(n)<=beta', "
+                "giving the coarse upper bound E tau_n=exp(O(n)) via the "
+                "supercritical finite-box regime. No finite-box single-seed "
+                "critical law is asserted."
+            ),
+        },
+        "rows": rows,
+    }
+
+
 def numeric_diagnostics() -> Dict[str, Any]:
     """Explicitly numeric (floating point) cross-checks; not load-bearing."""
     out: Dict[str, Any] = {"label": "numeric_diagnostic_float_not_exact"}
@@ -733,6 +953,8 @@ def main() -> None:
         "initial_law_boundary": initial_law_boundary_study(),
         "basal": basal_study(),
         "geometry": geometry_study(),
+        "degree_budget_accounting": degree_budget_accounting_study(),
+        "matched_rate_boundary": matched_rate_boundary_study(),
         "star_single_seed_bridge": star_bridge_study(),
         "star_initial_law_boundary": star_initial_law_boundary_study(),
         "numeric_diagnostics": numeric_diagnostics(),
@@ -750,6 +972,16 @@ def main() -> None:
             bad += 1
     for r in results["geometry"]["matched_budget_rows"]:
         if not r["matched_B_check_ok"]:
+            bad += 1
+    for r in results["degree_budget_accounting"]["rows"]:
+        if not (r["beta_times_avg_degree_equals_B"] and r["total_2beta_edges_equals_nB"]):
+            bad += 1
+    for r in results["matched_rate_boundary"]["rows"]:
+        if not (
+            r["ring_beta_equals_placeholder_c"]
+            and r["path_beta_gt_placeholder_c"]
+            and r["path_finite_n_critical_budget_lt_b"]
+        ):
             bad += 1
     for r in results["star_single_seed_bridge"]["rows"]:
         if not r["P_le_suppressed"]:

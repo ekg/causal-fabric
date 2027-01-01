@@ -661,6 +661,52 @@ def graph_gens_grid_2x3() -> List[Tuple[int, ...]]:
     return [swap_rows, rev_cols]
 
 
+def graph_degrees(n: int, edges: Sequence[Tuple[int, int]]) -> List[int]:
+    deg = [0] * n
+    for u, v in edges:
+        deg[u] += 1
+        deg[v] += 1
+    return deg
+
+
+def graph_avg_degree(n: int, edges: Sequence[Tuple[int, int]]) -> Fraction:
+    """Average degree 2|E|/n of an undirected graph."""
+    return F(2 * len(edges), n)
+
+
+def graph_degree_distribution(n: int, edges: Sequence[Tuple[int, int]]) -> Dict[int, int]:
+    dist: Dict[int, int] = {}
+    for d in graph_degrees(n, edges):
+        dist[d] = dist.get(d, 0) + 1
+    return dist
+
+
+def graph_diameter(n: int, edges: Sequence[Tuple[int, int]]) -> int:
+    """Unweighted diameter of a connected undirected graph."""
+    if n <= 0:
+        raise ValueError("graph needs at least one vertex")
+    if n == 1:
+        return 0
+    adj: List[List[int]] = [[] for _ in range(n)]
+    for u, v in edges:
+        adj[u].append(v)
+        adj[v].append(u)
+    diam = 0
+    for s in range(n):
+        dist = [-1] * n
+        dist[s] = 0
+        queue = [s]
+        for u in queue:
+            for w in adj[u]:
+                if dist[w] < 0:
+                    dist[w] = dist[u] + 1
+                    queue.append(w)
+        if any(d < 0 for d in dist):
+            raise ValueError("graph is disconnected")
+        diam = max(diam, max(dist))
+    return diam
+
+
 def orbit_map(n: int, gens: Sequence[Tuple[int, ...]]):
     """Return (oid, repmask, orbit_members) for bitmask states 0..2^n-1."""
     size = 1 << n
@@ -870,6 +916,19 @@ def matcher_budget(beta, m_edges: int, n: int) -> Fraction:
 def matched_beta(B, m_edges: int, n: int) -> Fraction:
     """Per-edge rate beta realising matched average capacity B."""
     return as_fraction(B) * F(n) / (F(2) * F(m_edges))
+
+
+def path_finite_n_critical_budget(lam_c, n: int) -> Fraction:
+    """Matched budget b at which a finite path P_n has per-edge rate lam_c.
+
+    On ``P_n`` (``n`` vertices, ``n-1`` edges) the matched-budget rate is
+    ``beta_n(b) = b*n/(2*(n-1))``.  Solving ``beta_n(b) = lam_c`` gives
+    ``b = 2*lam_c*(n-1)/n``, strictly below the n -> infinity threshold
+    ``2*lam_c`` for every finite ``n >= 2``.
+    """
+    if n < 2:
+        raise ValueError("path needs at least two vertices")
+    return F(2) * as_fraction(lam_c) * F(n - 1, n)
 
 
 def fraction_to_json(x: Fraction) -> Dict[str, int]:

@@ -58,7 +58,7 @@ def cap_worlds(cap: int = 3) -> Dict[str, World]:
     """Matched active-link cap variants.  Memory remains 6 registers in all."""
     base = worlds()
     out: Dict[str, World] = {}
-    for name in ("A", "F_C4", "F_K4_strict", "F_star0", "F_path0", "F_2K2"):
+    for name in ("A", "F_C4", "F_K4_strict", "F_K4_common", "F_star0", "F_path0", "F_2K2"):
         w = base[name]
         out[name + f"_cap{cap}"] = World(name + f"_cap{cap}", w.allowed_links,
                                         fixed_links=w.fixed_links, target=w.target,

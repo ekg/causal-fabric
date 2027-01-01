@@ -13,10 +13,10 @@ rationals.
 
 | file | role |
 |---|---|
-| `b6_core.py` | graph constructors and exact invariants; spanning trees; realized-subgraph diameter/register frontier; k-vertex-connectivity register minima; endogenous one-site-write link-register world (exact BFS + monotone-DP repair table); complete5 same-cost break-repair counterexample; executable constructive-distance BFS and the complete5 damaged P5 example; exact interleaved reset-recovery Dijkstra (exact restoration vs organization-predicate recovery); direct/relay observation worlds with exact product-BFS trace equivalence and executable propagation distance; exact rational maintenance chain and linear solver |
-| `b6_study.py` | runs S1–S6 and writes `data/results.json` |
-| `verify_b6.py` | independent recomputation (own BFS/Bareiss determinant/subgraph enumeration/tuple-state endogenous and counterexample BFS/own product BFS/own 0-1 BFS executable propagation/own tuple-state constructive-distance and reset-recovery Dijkstra/own Fraction solve with residual assertions) and 27 tamper probes; writes `data/verification.json` |
-| `test_b6.py` | 15 pytest contract tests |
+| `b6_core.py` | graph constructors and exact invariants; spanning trees; realized-subgraph diameter/register frontier; k-vertex-connectivity register minima; endogenous one-site-write link-register world (exact BFS + monotone-DP repair table); complete5 same-cost break-repair counterexample; executable constructive-distance BFS, prop-only BFS and live-source helpers (`live_source_set`, `live_source_min_graph_distance`); both complete5 damaged P5 examples (unique live source 4/4/2; live sites {0,3} graph 0->4=4 vs prop 1 via `prop:9:4`); exact interleaved reset-recovery Dijkstra (exact restoration vs organization-predicate recovery); direct/relay observation worlds with exact product-BFS trace equivalence and executable propagation distance; exact rational maintenance chain and linear solver |
+| `b6_study.py` | runs S1–S6 and writes `data/results.json` (including `constructive_distance_vs_realized_distance.live_source_set_counterexample` and corrected equality conditions) |
+| `verify_b6.py` | independent recomputation (own BFS/Bareiss determinant/subgraph enumeration/tuple-state endogenous and counterexample BFS/own product BFS/own 0-1 BFS executable propagation/own tuple-state constructive-distance, live-source-set counterexample and reset-recovery Dijkstra/own Fraction solve with residual assertions) and 32 tamper probes; writes `data/verification.json` |
+| `test_b6.py` | 16 pytest contract tests |
 | `data/results.json` | exact results |
 | `data/verification.json` | verifier output |
 
@@ -48,17 +48,26 @@ python3 -m pytest -q test_b6.py
   propagations + 4 register reinstalls). The two coincide at `e=n-1` (spanning
   tree). Exact-restoration full-reset count is idle in shape (diameter, degree,
   boundary); single-register-break repair is not (next bullet).
-- **Effective/constructive vs realized distance (frozen-register condition).**
-  Effective distance is the executable constructive-event distance (minimum
-  word of `install` and `prop` events), not the realized graph distance in
-  general; equality with the `H(s)` shortest-path distance requires **frozen
-  registers** (prop-only events, no installs). Counterexample: a reachable
-  damaged complete5 realization (five-register cycle with register 3 / edge
-  (0,4) broken, sites 1–4 dead, only site 0 live) has realized path `P5`, graph
-  distance `d_H(0,4)=4` and prop-only distance 4, but executable constructive
-  distance **2** via `install:3, prop:3:4`. The diameter/register frontier and
-  Hamiltonian-path diameters below are frozen-register realized-subgraph
-  diameters.
+- **Effective/constructive vs realized distance (live source set + installs).**
+  Effective propagation distance is measured from the current live source set
+  `L(s) = {u: live_u=1}` (any live source may enable propagation), not from a
+  source-specific graph distance alone. With registers frozen,
+  `D_prop(s,v) = min_{u in L(s)} d_H(u,v)`; with installs enabled,
+  `D_cons(s,v) <= D_prop(s,v) <= d_H(u0,v)` for every `u0 in L(s)`.
+  Equality with source-specific `d_H(u0,v)` requires `u0` to be a nearest live
+  source (e.g. `L(s)={u0}`); equality of the executable constructive distance
+  additionally requires no install shortcut (sufficient: frozen registers /
+  prop-only alphabet). Two reachable damaged complete5 path examples (same
+  five-register cycle with register 3 / edge (0,4) broken, realized path `P5`):
+  (i) unique live source `{0}` (sites 1–4 dead): graph distance `d_H(0,4)=4`,
+  frozen prop-only distance 4, executable constructive distance **2** via
+  `install:3, prop:3:4`; (ii) live sites `{0,3}` (only sites 1,2,4 dead):
+  `d_H(0,4)=4` but `prop:9:4` (edge (3,4) already installed, live site 3)
+  makes site 4 live in **1** propagation, so frozen prop-only and executable
+  constructive distance are both **1**. Frozen registers alone are insufficient;
+  they do not determine the state-level distance without `L(s)`. The
+  diameter/register frontier and Hamiltonian-path diameters below are all-pairs
+  graph-metric diameters of the frozen-register realized subgraph.
 - **Writable-damage boundary and same-cost counterexample.** On a canonical
   spanning-tree realization: single kill = 1, single tree-register break = 1,
   pair kill = 2, break all tree registers = `n-1`; killing all sites is
@@ -107,7 +116,10 @@ python3 -m pytest -q test_b6.py
 All claims are exact only for the declared finite worlds, event family,
 damage models and declared chain. No asymptotic/infinite-site claim, no
 independent blinded discovery claim, no priority claim. Effective distance is
-the executable constructive-event distance (realized graph distance only with
-frozen registers); the `n+e` maintenance identity is exact restoration, while
+the executable constructive-event distance from the current live source set
+`L(s)`; with frozen registers it is `min_{u in L(s)} d_H(u,v)`, and
+source-specific equality requires a nearest live source plus no install
+shortcut (complete5 examples: unique-live-source 4/4/2 and `{0,3}`-live graph
+4 vs prop 1). The `n+e` maintenance identity is exact restoration, while
 predicate recovery has lower bound `2n-1` (five-site cycle 9 vs 10).
 Physical/quantum/gravity lifts remain conditional and unclaimed.

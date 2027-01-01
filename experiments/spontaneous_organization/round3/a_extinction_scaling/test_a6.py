@@ -147,6 +147,80 @@ def test_matched_budget_identity_and_scale_covariance():
     ) / F(2)
 
 
+def test_degree_budget_accounting_ring_vs_star_n8():
+    # At matched B, B = 2*beta*|E|/n = beta*average_degree equals the
+    # uniform-seed expected initial rate, NOT average degree across graphs.
+    n = 8
+    ring_edges = M.graph_edges_ring(n)
+    path_edges = M.graph_edges_path(n)
+    star_edges = [(0, v) for v in range(1, n)]
+    complete_edges = [(i, j) for i in range(n) for j in range(i + 1, n)]
+    assert M.graph_avg_degree(n, ring_edges) == F(2)
+    assert M.graph_avg_degree(n, star_edges) == F(7, 4)
+    assert M.graph_avg_degree(n, path_edges) == F(7, 4)
+    assert M.graph_avg_degree(n, complete_edges) == F(7)
+    assert M.graph_degrees(n, ring_edges) == [2] * 8
+    assert M.graph_degree_distribution(n, ring_edges) == {2: 8}
+    assert M.graph_degree_distribution(n, star_edges) == {1: 7, 7: 1}
+    assert M.graph_degree_distribution(n, path_edges) == {1: 2, 2: 6}
+    assert M.graph_diameter(n, ring_edges) == 4
+    assert M.graph_diameter(n, star_edges) == 2
+    assert M.graph_diameter(n, path_edges) == 7
+    assert M.graph_diameter(n, complete_edges) == 1
+    # Matched B=1: ring beta=1/2, star/path beta=4/7, ratio 8/7.
+    B = F(1)
+    beta_ring = M.matched_beta(B, len(ring_edges), n)
+    beta_path = M.matched_beta(B, len(path_edges), n)
+    beta_star = M.matched_beta(B, len(star_edges), n)
+    beta_complete = M.matched_beta(B, len(complete_edges), n)
+    assert beta_ring == F(1, 2)
+    assert beta_star == F(4, 7) == beta_path
+    assert beta_complete == F(1, 7)
+    assert beta_star / beta_ring == F(8, 7)
+    for edges, beta in [
+        (ring_edges, beta_ring),
+        (path_edges, beta_path),
+        (star_edges, beta_star),
+        (complete_edges, beta_complete),
+    ]:
+        avg = M.graph_avg_degree(n, edges)
+        deg = M.graph_degrees(n, edges)
+        assert M.matcher_budget(beta, len(edges), n) == B
+        assert beta * avg == B
+        assert sum(beta * F(d) for d in deg) / n == B
+        assert F(2) * beta * len(edges) == n * B
+    assert beta_ring * M.graph_avg_degree(n, ring_edges) == 1
+    assert beta_star * M.graph_avg_degree(n, star_edges) == 1
+
+
+def test_matched_rate_path_size_dependence_and_critical_budget():
+    # Arbitrary rational c stands in for the symbolic threshold lambda_c(Z);
+    # no numerical value of lambda_c(Z) is asserted.
+    for c in (F(2), F(5, 3), F(7, 4)):
+        for n in (6, 8, 10, 16, 64):
+            b = 2 * c
+            # ring C_n: |E|=n, beta = b*n/(2n) = b/2 = c, independent of n.
+            beta_ring = M.matched_beta(b, n, n)
+            assert beta_ring == c
+            # path P_n: |E|=n-1, beta_n = b*n/(2(n-1)) > b/2, size-dependent.
+            beta_path = M.matched_beta(b, n - 1, n)
+            assert beta_path == c * F(n, n - 1)
+            assert beta_path > beta_ring
+            assert beta_path - beta_ring == c / F(n - 1)
+            assert beta_path / beta_ring == F(n, n - 1)
+            # Solving beta_path(b)=c gives finite-n critical budget
+            # b_c^{path}(n)=2c(n-1)/n < b=2c.
+            bcrit = M.path_finite_n_critical_budget(c, n)
+            assert bcrit == F(2) * c * F(n - 1, n)
+            assert bcrit < b
+            assert b - bcrit == F(2) * c / F(n)
+            assert M.matched_beta(bcrit, n - 1, n) == c
+            # At b=bcrit the ring rate is below c, not critical.
+            assert M.matched_beta(bcrit, n, n) == c * F(n - 1, n) < c
+    with pytest.raises(ValueError):
+        M.path_finite_n_critical_budget(F(1), 1)
+
+
 def test_declared_measures_time_vs_ues_event_count():
     # unit-rate ring n=6: expected absorption time and expected UES jump count differ
     ch = M.GraphChain(6, M.graph_edges_ring(6), M.graph_gens_ring(6))

@@ -48,7 +48,7 @@ def test_initial_state_rootless_and_no_supplied_structure():
     assert min_links == 3
 
 
-def test_rootless_fixed_cap3_impossibility():
+def test_rootless_fixed_cap3_allowed_vs_active_boundary():
     rootless_reaching = []
     nonrootless_reaching = []
     for x in range(1 << core.N_PAIRS):
@@ -66,10 +66,27 @@ def test_rootless_fixed_cap3_impossibility():
     assert min(len(t) for t in nonrootless_reaching) == 3
     cap3 = wm.cap_worlds(3)
     c = wm.COST_VECTORS["high_nucleation"]
+    assert "F_K4_common_cap3" in cap3
     assert study.formula_accessibility(cap3["A_cap3"], c) == 16
+    assert study.formula_accessibility(cap3["F_K4_common_cap3"], c) == 16
+    # rootless fixed F_K4_common under active cap 3 matches A_cap3 exactly
+    d, word = core.dijkstra(cap3["F_K4_common_cap3"], c, 0, cap3["F_K4_common_cap3"].is_org)
+    assert d == 16 and word is not None
+    for sc, costs in wm.COST_VECTORS.items():
+        assert (study.formula_accessibility(cap3["F_K4_common_cap3"], costs)
+                == study.formula_accessibility(cap3["A_cap3"], costs))
+    assert study.min_links_for_target(cap3["F_K4_common_cap3"]) == 3
+    assert study.min_links_for_target(cap3["F_C4_cap3"]) is None
     assert study.formula_accessibility(cap3["F_C4_cap3"], c) is None
     assert study.formula_accessibility(cap3["F_K4_strict_cap3"], c) is None
     assert study.formula_accessibility(cap3["F_star0_cap3"], c) == 16
+    # active cap <=2 cannot realize O_common (minimum 3 active links)
+    A_cap2 = core.World("A_cap2", core.complete_links(), fixed_links=None,
+                        target="common", max_active_links=2, adaptive=True)
+    F_cap2 = core.World("F_K4_common_cap2", core.complete_links(), fixed_links=None,
+                        target="common", max_active_links=2, adaptive=False)
+    assert study.formula_accessibility(A_cap2, c) is None
+    assert study.formula_accessibility(F_cap2, c) is None
 
 
 def test_accessibility_formulas_exact():
@@ -178,6 +195,12 @@ def test_lifetime_exact_equality_and_ordering():
     assert 0 < star < ring < k4m1 < k4
     fixed_ring = Fraction(rows["F_C4::ring4"]["expected_steps"]["num"], rows["F_C4::ring4"]["expected_steps"]["den"])
     assert fixed_ring < ring
+    # CE2: non-rootless fixed star ties accessibility/repair but not lifetime
+    fixed_star0 = Fraction(rows["F_star0::star3"]["expected_steps"]["num"],
+                           rows["F_star0::star3"]["expected_steps"]["den"])
+    assert fixed_star0 != star
+    assert round(float(star), 4) == 2307.2046
+    assert round(float(fixed_star0), 4) == 295.0425
     # orbit quotient equitability verified
     for info in R["lifetime"]["orbit_quotients"].values():
         assert info["equitable_verified_all_states"] is True
@@ -209,8 +232,30 @@ def test_counterexamples_and_matched_budgets():
     ids = {c["id"] for c in R["counterexamples"]}
     assert len(ids) == 13
     assert "CE1_no_universal_adaptive_benefit" in ids
-    assert "CE10_rootless_fixed_cap3_impossibility" in ids
+    assert "CE2_nonrootless_fixed_star_ties_accessibility_not_lifetime" in ids
+    assert "CE10_rootless_fixed_cap3_boundary" in ids
     assert "CE13_adaptive_diagonal_helps_site_loss_repair_even_from_ring_state" in ids
+    by_id = {c["id"]: c["witness"] for c in R["counterexamples"]}
+    ce2 = by_id["CE2_nonrootless_fixed_star_ties_accessibility_not_lifetime"]
+    assert ce2["accessibility_equal"] is True and ce2["repair_profile_equal"] is True
+    assert ce2["lifetimes_equal"] is False
+    assert round(ce2["adaptive_star_lifetime_steps_high_nucleation"], 4) == 2307.2046
+    assert round(ce2["fixed_star0_lifetime_steps_high_nucleation"], 4) == 295.0425
+    ce10 = by_id["CE10_rootless_fixed_cap3_boundary"]
+    assert ce10["rootless_fixed_allowed_le3_reaches_O"] is False
+    assert ce10["min_allowed_links_rootless_fixed"] == 4
+    assert ce10["min_active_links_rootless_fixed"] == 3
+    assert ce10["fixed_K4_common_cap3_reaches_O"] is True
+    assert ce10["fixed_K4_common_cap3_cost_high_nucleation"] == 16
+    assert ce10["adaptive_cap3_cost_high_nucleation"] == 16
+    assert ce10["fixed_K4_common_cap3_equals_adaptive_cap3_cost"] is True
+    assert ce10["fixed_C4_cap3_reaches_O"] is False
+    assert ce10["fixed_K4_strict_cap3_reaches_O"] is False
+    assert ce10["cap2_rootless_fixed_reaches_O"] is False
+    assert ce10["cap2_adaptive_reaches_O"] is False
+    for vals in ce10["cap3_costs_by_scenario"].values():
+        assert vals["A_cap3"] == vals["F_K4_common_cap3"]
+        assert vals["F_C4_cap3"] is None and vals["F_K4_strict_cap3"] is None
     mb = R["matched_budgets"]
     assert mb["link_registers_memory"] == 6
     assert mb["event_word_one_site_write"] is True

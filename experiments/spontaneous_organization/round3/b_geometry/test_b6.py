@@ -373,16 +373,20 @@ def test_stochastic_chain_exact():
 
 
 def test_complete5_damaged_constructive_vs_realized_distance():
-    """Complete5 damaged P5: H-distance 4, prop-only 4, constructive 2."""
+    """Unique-live-source complete5 damaged P5: realized 4, frozen 4, constructive 2."""
     cd = C.complete5_damaged_constructive_distance()
     assert cd["world"] == "complete5"
+    assert cd["unique_live_source"] is True
+    assert cd["damaged_state_live_sites"] == [0]
     assert cd["realized_graph_distance_0_to_4"] == 4
+    assert cd["graph_distance_from_live_source_set_to_4"] == 4
     assert cd["frozen_register_prop_distance_0_to_4"] == 4
+    assert cd["frozen_register_prop_equals_source_specific_graph_distance"] is True
     assert cd["executable_constructive_distance_0_to_4"] == 2
+    assert cd["executable_constructive_changes_distance_via_install_shortcut"] is True
     assert cd["executable_constructive_witness_word"] == ["install:3", "prop:3:4"]
     assert cd["frozen_register_witness_word"] == [
         "prop:0:1", "prop:4:2", "prop:7:3", "prop:9:4"]
-    assert cd["equality_with_realized_graph_distance_requires_frozen_registers"] is True
     assert cd["realized_edges"] == [[0, 1], [1, 2], [2, 3], [3, 4]]
     n, edges = C.world_specs5()["complete5"]
     w = C.EndogenousWorld("complete5", n, edges)
@@ -394,12 +398,54 @@ def test_complete5_damaged_constructive_vs_realized_distance():
     live_expected = sum((1 << i) for i, b in enumerate(cd["damaged_state_live_bits"]) if b)
     assert st == (live_expected, cd["damaged_state_register_mask"])
     assert live_expected == 1  # only site 0 live
+    assert C.live_source_set(w, st) == [0]
     # constructive witness installs first, then propagates
     assert w.apply(st, "prop:3:4") is None
+    assert w.apply(st, "prop:9:4") is None  # live enabler site 3 is dead here
     st2 = w.apply(st, "install:3")
     assert st2 is not None
     st3 = w.apply(st2, "prop:3:4")
     assert st3 is not None and ((st3[0] >> 4) & 1) == 1
+    # frozen prop-only witness does NOT need an install, but is long because
+    # the live source set is the singleton {0}
+    stf = st
+    for ev in cd["frozen_register_witness_word"]:
+        stf = w.apply(stf, ev)
+        assert stf is not None
+    assert ((stf[0] >> 4) & 1) == 1
+
+
+def test_live_source_set_counterexample_on_realized_path():
+    """Reachable complete5 path with live sites {0,3}: graph d(0,4)=4 but prop cost 1."""
+    ls = C.complete5_live_source_set_counterexample()
+    assert ls["world"] == "complete5"
+    assert ls["damage_word_from_goal"] == ["break:3", "kill:1", "kill:2", "kill:4"]
+    assert ls["damaged_state_live_bits"] == [1, 0, 0, 1, 0]
+    assert ls["damaged_state_live_sites"] == [0, 3]
+    assert ls["realized_edges"] == [[0, 1], [1, 2], [2, 3], [3, 4]]
+    assert ls["realized_graph_distance_0_to_4"] == 4
+    assert ls["graph_distance_from_live_source_set_to_4"] == 1
+    assert ls["nearest_live_source_for_target_4"] == 3
+    assert ls["frozen_register_prop_distance_live_set_to_4"] == 1
+    assert ls["frozen_register_witness_word"] == ["prop:9:4"]
+    assert ls["executable_constructive_distance_live_set_to_4"] == 1
+    assert ls["executable_constructive_witness_word"] == ["prop:9:4"]
+    assert ls["frozen_registers_alone_sufficient_for_source_specific_equality"] is False
+    n, edges = C.world_specs5()["complete5"]
+    w = C.EndogenousWorld("complete5", n, edges)
+    # reachable from one seed via the 9-event formation + break:3, kill:1,2,4
+    st = (1, 0)
+    for ev in ls["reachable_from_initial_witness"]:
+        st = w.apply(st, ev)
+        assert st is not None
+    assert st == ((1 << 0) | (1 << 3), ls["damaged_state_register_mask"])
+    assert C.live_source_set(w, st) == [0, 3]
+    assert C.live_source_min_graph_distance(w, st, 4) == 1
+    # site 4 is dead; prop:9:4 is enabled by live site 3 and already-installed
+    # register 9 (edge (3,4)) with registers frozen: one propagation suffices.
+    assert ((st[0] >> 4) & 1) == 0
+    nxt = w.apply(st, "prop:9:4")
+    assert nxt is not None and ((nxt[0] >> 4) & 1) == 1
 
 
 def test_reset_recovery_exact_vs_predicate_five_site_cycle():
@@ -528,7 +574,18 @@ def test_results_and_verification_consistency():
     assert cd["frozen_register_prop_distance_0_to_4"] == 4
     assert cd["executable_constructive_distance_0_to_4"] == 2
     assert cd["executable_constructive_witness_word"] == ["install:3", "prop:3:4"]
-    assert cd["equality_with_realized_graph_distance_requires_frozen_registers"] is True
+    assert cd["unique_live_source"] is True
+    assert cd["frozen_register_prop_equals_source_specific_graph_distance"] is True
+    assert cd["executable_constructive_changes_distance_via_install_shortcut"] is True
+    assert "min_{u in L(s)} d_H(u,v)" in cd["effective_distance_definition"]
+    ls = cd["live_source_set_counterexample"]
+    assert ls["damaged_state_live_sites"] == [0, 3]
+    assert ls["realized_graph_distance_0_to_4"] == 4
+    assert ls["graph_distance_from_live_source_set_to_4"] == 1
+    assert ls["frozen_register_prop_distance_live_set_to_4"] == 1
+    assert ls["executable_constructive_distance_live_set_to_4"] == 1
+    assert ls["executable_constructive_witness_word"] == ["prop:9:4"]
+    assert ls["frozen_registers_alone_sufficient_for_source_specific_equality"] is False
     rc = R["reset_recovery_costs"]["cycle5_full_cycle_realization"]
     assert rc["n_initially_live_bits"] == 10
     assert rc["exact_restoration_writes"] == 10
@@ -541,3 +598,14 @@ def test_results_and_verification_consistency():
     assert cdb["frozen_register_prop_distance_0_to_4"] == 4
     assert cdb["executable_constructive_distance_0_to_4"] == 2
     assert cdb["executable_constructive_witness_word"] == ["install:3", "prop:3:4"]
+    assert cdb["unique_live_source"] is True
+    assert cdb["frozen_register_prop_equals_source_specific_graph_distance"] is True
+    assert cdb["executable_constructive_changes_distance_via_install_shortcut"] is True
+    lcb = cdb["live_source_set_counterexample"]
+    assert lcb["live_sites"] == [0, 3]
+    assert lcb["realized_graph_distance_0_to_4"] == 4
+    assert lcb["frozen_register_prop_distance_live_set_to_4"] == 1
+    assert lcb["executable_constructive_distance_live_set_to_4"] == 1
+    assert lcb["executable_constructive_witness_word"] == ["prop:9:4"]
+    assert lcb["frozen_registers_alone_sufficient_for_source_specific_equality"] is False
+    assert "min_{u in L(s)}" in cdb["scope"]

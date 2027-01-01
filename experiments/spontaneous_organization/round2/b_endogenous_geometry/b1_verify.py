@@ -146,7 +146,7 @@ def build_worlds():
         "F_2K2": W("F_2K2", matching(), matching(), "common"),
     }
     cap = {}
-    for name in ("A", "F_C4", "F_K4_strict", "F_star0", "F_path0", "F_2K2"):
+    for name in ("A", "F_C4", "F_K4_strict", "F_K4_common", "F_star0", "F_path0", "F_2K2"):
         base = w[name]
         cap[name + "_cap3"] = W(name + "_cap3", base.allowed, base.fixed,
                                 base.target, cap=3)
@@ -566,26 +566,60 @@ def main():
         check(rc["ring_C4_cost"] - rc["star3_cost"] == cm - cc, f"round opt {name}: crossover ring-star = cm-cc")
         check(rc["star_minus_ring"] == cc - cm, f"round opt {name}: crossover star-ring = cc-cm")
     enumrow = R["topology_tradeoffs"]["rows"]["_rootless_fixed_enumeration"]
-    rootless_can = []
+    rootless_can = []          # ALLOWED link counts for rootless T reaching O_common
+    rootless_min_active = []   # minimum ACTIVE link counts for those same T
+    rootless_cap3_sets = []
     nonroot_can = []
     for x in range(1 << NP):
         T = frozenset(k for k in range(NP) if (x >> k) & 1)
-        can = any(is_O_common((1 << N) - 1, bits(sub))
-                  for r in range(0, len(T) + 1)
-                  for sub in itertools.combinations(T, r))
+        min_active = None
+        for r in range(0, len(T) + 1):
+            if any(is_O_common((1 << N) - 1, bits(sub))
+                   for sub in itertools.combinations(T, r)):
+                min_active = r
+                break
+        can = min_active is not None
         if is_vt(T) and can:
             rootless_can.append(len(T))
+            rootless_min_active.append(min_active)
+            if min_active <= 3:
+                rootless_cap3_sets.append(sorted(T))
         if (not is_vt(T)) and can:
             nonroot_can.append(len(T))
     check(len(rootless_can) == enumrow["rootless_can_reach_O_count"],
           "rootless enum count")
+    check(min(rootless_can) == enumrow["min_allowed_links_rootless_fixed_reaching_O"],
+          "rootless enum min allowed links")
     check(min(rootless_can) == enumrow["min_links_rootless_fixed_reaching_O"],
-          "rootless enum min links")
+          "rootless enum min links legacy field")
+    check(min(rootless_min_active) == enumrow["min_active_links_rootless_fixed_reaching_O"],
+          "rootless enum min active links")
     check(len(nonroot_can) == enumrow["nonrootless_can_reach_O_count"],
           "nonrootless enum count")
     check(min(nonroot_can) == enumrow["nonrootless_min_links"],
           "nonrootless enum min links")
-    check(not any(k <= 3 for k in rootless_can), "cap3 rootless fixed should be impossible")
+    check(any(k <= 3 for k in rootless_can) == enumrow["rootless_fixed_allowed_le3_can_reach_O"],
+          "rootless allowed<=3 reachability flag")
+    check(not any(k <= 3 for k in rootless_can),
+          "no rootless fixed allowed set with <=3 allowed links reaches O_common")
+    check(any(a <= 3 for a in rootless_min_active) == enumrow["cap3_rootless_fixed_can_reach_O"],
+          "cap3 rootless fixed reachability flag")
+    check(len(rootless_cap3_sets) == enumrow["cap3_rootless_fixed_reaching_O_count"],
+          "cap3 rootless fixed count")
+    check(rootless_cap3_sets == enumrow["cap3_rootless_fixed_reaching_O_allowed_sets"],
+          "cap3 rootless fixed allowed sets")
+    check(rootless_cap3_sets == [sorted(all_links())],
+          "only rootless K4 allowed set reaches O_common under active cap 3")
+    check(not any(a <= 2 for a in rootless_min_active) and enumrow["cap2_rootless_fixed_can_reach_O"] is False,
+          "cap2 rootless fixed should be impossible")
+    check(enumrow["cap3_adaptive_star_reaches_O"] is True
+          and enumrow["cap3_fixed_K4_common_reaches_O"] is True,
+          "cap3 adaptive and fixed K4_common reach O_common")
+    check(enumrow["cap3_adaptive_cost"] == goal_costs["high_nucleation"]["A_cap3"].get((0, 0))
+          and enumrow["cap3_fixed_K4_common_cost"] == goal_costs["high_nucleation"]["F_K4_common_cap3"].get((0, 0)),
+          "cap3 adaptive/fixed K4_common costs match independent reverse Dijkstra")
+    check(enumrow["cap3_adaptive_cost"] == enumrow["cap3_fixed_K4_common_cost"] == 16,
+          "cap3 fixed K4_common cost equals adaptive cap3 cost 16")
 
     # 5. Symmetry / equivariance
     print("symmetry checks...", file=sys.stderr)
@@ -800,10 +834,47 @@ def main():
           "CE13 A ring4 max")
     check(ce["CE13_adaptive_diagonal_helps_site_loss_repair_even_from_ring_state"]["witness"]["F_C4_max"] == 3,
           "CE13 F_C4 max")
-    check(ce["CE10_rootless_fixed_cap3_impossibility"]["witness"]["adaptive_cap3_reaches_O"] is True,
+    ce10w = ce["CE10_rootless_fixed_cap3_boundary"]["witness"]
+    check(ce10w["adaptive_cap3_reaches_O"] is True,
           "CE10 adaptive cap3")
-    check(ce["CE10_rootless_fixed_cap3_impossibility"]["witness"]["fixed_C4_cap3_reaches_O"] is False,
-          "CE10 fixed cap3")
+    check(ce10w["fixed_K4_common_cap3_reaches_O"] is True,
+          "CE10 fixed K4_common cap3 reaches O_common")
+    check(ce10w["fixed_K4_common_cap3_cost_high_nucleation"] == 16
+          and ce10w["adaptive_cap3_cost_high_nucleation"] == 16
+          and ce10w["fixed_K4_common_cap3_equals_adaptive_cap3_cost"] is True,
+          "CE10 fixed K4_common cap3 cost equals adaptive cap3 16")
+    check(ce10w["fixed_C4_cap3_reaches_O"] is False
+          and ce10w["fixed_K4_strict_cap3_reaches_O"] is False
+          and ce10w["cap2_rootless_fixed_reaches_O"] is False
+          and ce10w["cap2_adaptive_reaches_O"] is False,
+          "CE10 other rootless fixed topologies and cap<=2 fail")
+    check(ce10w["rootless_fixed_allowed_le3_reaches_O"] is False
+          and ce10w["min_allowed_links_rootless_fixed"] == 4
+          and ce10w["min_active_links_rootless_fixed"] == 3,
+          "CE10 allowed vs active link budget distinction")
+    for sc_name, vals in ce10w["cap3_costs_by_scenario"].items():
+        check(vals["A_cap3"] == vals["F_K4_common_cap3"]
+              and vals["F_C4_cap3"] is None and vals["F_K4_strict_cap3"] is None,
+              f"CE10 cap3 scenario costs {sc_name}")
+    ce2w = ce["CE2_nonrootless_fixed_star_ties_accessibility_not_lifetime"]["witness"]
+    check(ce2w["accessibility_equal"] is True and ce2w["repair_profile_equal"] is True,
+          "CE2 accessibility and repair tie")
+    check(ce2w["lifetimes_equal"] is False,
+          "CE2 lifetimes are not equal")
+    model_A = orbit_models[(tuple(sorted(worlds["A"].allowed)), None)]
+    model_S = orbit_models[(tuple(sorted(worlds["F_star0"].allowed)), None)]
+    a_star_steps = sol_cache[("high_nucleation", (tuple(sorted(worlds["A"].allowed)), None))][0][
+        model_A["idx"][canon_key(st_org(star(0)), worlds["A"].allowed)]]
+    s_star_steps = sol_cache[("high_nucleation", (tuple(sorted(worlds["F_star0"].allowed)), None))][0][
+        model_S["idx"][canon_key(st_org(star(0)), worlds["F_star0"].allowed)]]
+    check(Fraction(ce2w["adaptive_star_lifetime_steps_fraction_high_nucleation"])
+          == a_star_steps
+          and Fraction(ce2w["fixed_star0_lifetime_steps_fraction_high_nucleation"])
+          == s_star_steps,
+          "CE2 lifetime fractions match independent exact solve")
+    check(round(ce2w["adaptive_star_lifetime_steps_high_nucleation"], 4) == 2307.2046
+          and round(ce2w["fixed_star0_lifetime_steps_high_nucleation"], 4) == 295.0425,
+          "CE2 lifetime decimals 2307.2046 vs 295.0425")
     check(ce["CE3_minimal_star_hurts_when_communication_dominates"]["witness"]["star_minus_ring"] == 2,
           "CE3 star minus ring")
     check(ce["CE4_minimal_star_helps_when_maintenance_dominates"]["witness"]["star_minus_ring"] == -2,
@@ -851,6 +922,15 @@ def main():
         goal_costs["high_nucleation"]["F_K4_strict"][site_burst(st_org(all_links()), i, worlds["F_K4_strict"].allowed)[0]] for i in SITES))
     # Probe 10: O_common edge count changed
     probe("O_common_edge_count_changed", R["topology_tradeoffs"]["rows"]["_identity_E_plus_S_12"]["counts_by_edge_number"] == dict(sorted(counts.items())))
+    # Probe 11: F_K4_common_cap3 accessibility cost changed
+    probe("accessibility_F_K4_common_cap3_changed",
+          R["accessibility"]["high_nucleation"]["rows"]["F_K4_common_cap3"]["dijkstra_cost"]
+          == goal_costs["high_nucleation"]["F_K4_common_cap3"][(0, 0)] == 16)
+    # Probe 12: CE2 star lifetimes changed to equal
+    probe("CE2_star_lifetimes_changed",
+          ce2w["lifetimes_equal"] is False
+          and Fraction(ce2w["adaptive_star_lifetime_steps_fraction_high_nucleation"]) == a_star_steps
+          and Fraction(ce2w["fixed_star0_lifetime_steps_fraction_high_nucleation"]) == s_star_steps)
 
     # Each probe asserts a committed exact value against independent
     # recomputation; a tampered results file would make the assertion false.

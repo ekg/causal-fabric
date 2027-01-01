@@ -248,6 +248,55 @@
           "word_end_is_org": true,
           "word_replay_ok": true
         },
+        "F_K4_common_cap3": {
+          "allowed_links": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 3,
+          "dijkstra_cost": 17,
+          "formula_cost": 17,
+          "ok": true,
+          "reachable": true,
+          "target": "common",
+          "word": [
+            [
+              "nuc0",
+              2
+            ],
+            [
+              "nuc1",
+              2
+            ],
+            [
+              "nuc2",
+              2
+            ],
+            [
+              "nuc3",
+              2
+            ],
+            [
+              "form01",
+              3
+            ],
+            [
+              "form02",
+              3
+            ],
+            [
+              "form03",
+              3
+            ]
+          ],
+          "word_cost_total": 17,
+          "word_end_is_org": true,
+          "word_replay_ok": true
+        },
         "F_K4_strict": {
           "allowed_links": [
             0,
@@ -657,6 +706,55 @@
             5
           ],
           "cap": null,
+          "dijkstra_cost": 43,
+          "formula_cost": 43,
+          "ok": true,
+          "reachable": true,
+          "target": "common",
+          "word": [
+            [
+              "nuc0",
+              10
+            ],
+            [
+              "form01",
+              1
+            ],
+            [
+              "form02",
+              1
+            ],
+            [
+              "form03",
+              1
+            ],
+            [
+              "nuc1",
+              10
+            ],
+            [
+              "nuc2",
+              10
+            ],
+            [
+              "nuc3",
+              10
+            ]
+          ],
+          "word_cost_total": 43,
+          "word_end_is_org": true,
+          "word_replay_ok": true
+        },
+        "F_K4_common_cap3": {
+          "allowed_links": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 3,
           "dijkstra_cost": 43,
           "formula_cost": 43,
           "ok": true,
@@ -1144,6 +1242,55 @@
           "word_end_is_org": true,
           "word_replay_ok": true
         },
+        "F_K4_common_cap3": {
+          "allowed_links": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 3,
+          "dijkstra_cost": 34,
+          "formula_cost": 34,
+          "ok": true,
+          "reachable": true,
+          "target": "common",
+          "word": [
+            [
+              "nuc0",
+              1
+            ],
+            [
+              "nuc1",
+              1
+            ],
+            [
+              "nuc2",
+              1
+            ],
+            [
+              "nuc3",
+              1
+            ],
+            [
+              "form01",
+              10
+            ],
+            [
+              "form02",
+              10
+            ],
+            [
+              "form03",
+              10
+            ]
+          ],
+          "word_cost_total": 34,
+          "word_end_is_org": true,
+          "word_replay_ok": true
+        },
         "F_K4_strict": {
           "allowed_links": [
             0,
@@ -1592,6 +1739,55 @@
           "word_end_is_org": true,
           "word_replay_ok": true
         },
+        "F_K4_common_cap3": {
+          "allowed_links": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "cap": 3,
+          "dijkstra_cost": 16,
+          "formula_cost": 16,
+          "ok": true,
+          "reachable": true,
+          "target": "common",
+          "word": [
+            [
+              "nuc0",
+              10
+            ],
+            [
+              "form01",
+              1
+            ],
+            [
+              "prop0->1",
+              1
+            ],
+            [
+              "form02",
+              1
+            ],
+            [
+              "prop0->2",
+              1
+            ],
+            [
+              "form03",
+              1
+            ],
+            [
+              "prop0->3",
+              1
+            ]
+          ],
+          "word_cost_total": 16,
+          "word_end_is_org": true,
+          "word_replay_ok": true
+        },
         "F_K4_strict": {
           "allowed_links": [
             0,
@@ -1821,6 +2017,10 @@
         "constructive_reachable": 545,
         "full_reachable": 1024
       },
+      "F_K4_common_cap3": {
+        "constructive_reachable": 399,
+        "full_reachable": 672
+      },
       "F_K4_strict": {
         "constructive_reachable": 545,
         "full_reachable": 1024
@@ -1880,10 +2080,13 @@
       }
     },
     {
-      "claim": "The cheap 3-link adaptive star is not an advantage of self-assembly per se; a fixed star with a privileged hub achieves identical costs.",
-      "id": "CE2_nonrootless_fixed_star_ties_adaptive_star",
+      "claim": "A fixed star with a privileged hub ties adaptive accessibility (16) and star repair profile (min 2, avg 5/2, max 4), but NOT lifetime: under the high_nucleation rate process F_star0::star3 has 295.0425 expected events vs 2307.2046 for A::star3, because F_star0 allows only the 3 star pairs while A allows all 6 pairs (fewer enabled formation events and recovery routes).",
+      "id": "CE2_nonrootless_fixed_star_ties_accessibility_not_lifetime",
       "witness": {
+        "accessibility_equal": true,
         "adaptive_star_cost": 16,
+        "adaptive_star_lifetime_steps_fraction_high_nucleation": "495689986892697480709233136845402991958727801515063620874031377699092844047512412526982067402334209778695071191130990083023577/214844399672849545039485795353858147121237177063349438340714473204582883536476283628761387203016051080576422948355216816225",
+        "adaptive_star_lifetime_steps_high_nucleation": 2307.204598525726,
         "adaptive_star_repair": {
           "avg": {
             "decimal": 2.5,
@@ -1894,8 +2097,9 @@
           "max": 4,
           "min": 2
         },
-        "equal": true,
         "fixed_star0_cost": 16,
+        "fixed_star0_lifetime_steps_fraction_high_nucleation": "5313364805931662804372258349560935736168014180051/18008813475698276589745266888621637865391349530",
+        "fixed_star0_lifetime_steps_high_nucleation": 295.04246979412073,
         "fixed_star0_repair": {
           "avg": {
             "decimal": 2.5,
@@ -1905,7 +2109,11 @@
           },
           "max": 4,
           "min": 2
-        }
+        },
+        "lifetime_explanation": "F_star0 allows only 3 star pairs; A allows all 6 pairs, giving more enabled formation events and recovery routes in the declared lifetime process.",
+        "lifetime_ratio_adaptive_over_fixed": 7.819906741343654,
+        "lifetimes_equal": false,
+        "repair_profile_equal": true
       }
     },
     {
@@ -2160,16 +2368,56 @@
       }
     },
     {
-      "claim": "No rootless (vertex-transitive) fixed allowed-link topology on 4 sites can reach O_common with at most 3 active links; adaptive symmetry breaking can.",
-      "id": "CE10_rootless_fixed_cap3_impossibility",
+      "claim": "Allowed links and active links are distinct budgets: no vertex-transitive fixed allowed-link set with <=3 allowed pairs reaches O_common, but under an active-link cap of 3 the rootless fixed world F_K4_common (all 6 pairs allowed, <=3 active) reaches O_common at cost 16 under high_nucleation, identically to A_cap3; F_C4_cap3, F_K4_strict_cap3 and all cap<=2 worlds fail.",
+      "id": "CE10_rootless_fixed_cap3_boundary",
       "witness": {
+        "active_cap3_rootless_fixed_reaches_O": true,
+        "adaptive_cap3_cost_high_nucleation": 16,
         "adaptive_cap3_reaches_O": true,
+        "cap2_adaptive_reaches_O": false,
+        "cap2_rootless_fixed_reaches_O": false,
+        "cap3_costs_by_scenario": {
+          "balanced": {
+            "A_cap3": 17,
+            "F_C4_cap3": null,
+            "F_K4_common_cap3": 17,
+            "F_K4_strict_cap3": null,
+            "F_star0_cap3": 17
+          },
+          "high_communication": {
+            "A_cap3": 43,
+            "F_C4_cap3": null,
+            "F_K4_common_cap3": 43,
+            "F_K4_strict_cap3": null,
+            "F_star0_cap3": 43
+          },
+          "high_formation": {
+            "A_cap3": 34,
+            "F_C4_cap3": null,
+            "F_K4_common_cap3": 34,
+            "F_K4_strict_cap3": null,
+            "F_star0_cap3": 34
+          },
+          "high_nucleation": {
+            "A_cap3": 16,
+            "F_C4_cap3": null,
+            "F_K4_common_cap3": 16,
+            "F_K4_strict_cap3": null,
+            "F_star0_cap3": 16
+          }
+        },
         "fixed_C4_cap3_reaches_O": false,
-        "min_links_rootless_fixed": 4,
+        "fixed_K4_common_cap3_cost_high_nucleation": 16,
+        "fixed_K4_common_cap3_equals_adaptive_cap3_cost": true,
+        "fixed_K4_common_cap3_reaches_O": true,
+        "fixed_K4_strict_cap3_reaches_O": false,
+        "min_active_links_rootless_fixed": 3,
+        "min_allowed_links_rootless_fixed": 4,
         "nonrootless_fixed_star_cap3_reaches_O": true,
+        "rootless_fixed_allowed_le3_reaches_O": false,
         "rootless_fixed_isomorphism_classes": 2,
-        "rootless_fixed_labeled_sets_reaching_O": 4,
-        "rootless_fixed_topologies": "C4 (4 links, three labeled 4-cycles), K4 (6 links)"
+        "rootless_fixed_labeled_allowed_sets_reaching_O": 4,
+        "rootless_fixed_topologies": "C4 (4 allowed links, 3 labeled 4-cycles; min 4 active to reach O_common), K4 (6 allowed links; min 3 active to reach O_common)"
       }
     },
     {
@@ -6034,14 +6282,33 @@
         "verified_all_O_common_subsets": true
       },
       "_rootless_fixed_enumeration": {
+        "cap2_rootless_fixed_can_reach_O": false,
+        "cap3_adaptive_cost": 16,
         "cap3_adaptive_star_reaches_O": true,
-        "cap3_rootless_fixed_can_reach_O": false,
+        "cap3_fixed_K4_common_cost": 16,
+        "cap3_fixed_K4_common_reaches_O": true,
+        "cap3_rootless_fixed_can_reach_O": true,
+        "cap3_rootless_fixed_reaching_O_allowed_sets": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "cap3_rootless_fixed_reaching_O_count": 1,
+        "min_active_links_rootless_fixed_reaching_O": 3,
+        "min_allowed_links_rootless_fixed_reaching_O": 4,
         "min_links_rootless_fixed_reaching_O": 4,
         "nonrootless_can_reach_O_count": 22,
         "nonrootless_min_links": 3,
         "rootless_T_that_can_reach_O_common": [
           {
+            "allowed_links_count": 4,
             "can_reach_O_common": true,
+            "can_reach_O_common_cap3": false,
             "connected": true,
             "links": [
               1,
@@ -6049,11 +6316,14 @@
               3,
               4
             ],
+            "min_active_links_to_O_common": 4,
             "num_links": 4,
             "vertex_transitive": true
           },
           {
+            "allowed_links_count": 4,
             "can_reach_O_common": true,
+            "can_reach_O_common_cap3": false,
             "connected": true,
             "links": [
               0,
@@ -6061,11 +6331,14 @@
               3,
               5
             ],
+            "min_active_links_to_O_common": 4,
             "num_links": 4,
             "vertex_transitive": true
           },
           {
+            "allowed_links_count": 4,
             "can_reach_O_common": true,
+            "can_reach_O_common_cap3": false,
             "connected": true,
             "links": [
               0,
@@ -6073,11 +6346,14 @@
               4,
               5
             ],
+            "min_active_links_to_O_common": 4,
             "num_links": 4,
             "vertex_transitive": true
           },
           {
+            "allowed_links_count": 6,
             "can_reach_O_common": true,
+            "can_reach_O_common_cap3": true,
             "connected": true,
             "links": [
               0,
@@ -6087,11 +6363,13 @@
               4,
               5
             ],
+            "min_active_links_to_O_common": 3,
             "num_links": 6,
             "vertex_transitive": true
           }
         ],
         "rootless_can_reach_O_count": 4,
+        "rootless_fixed_allowed_le3_can_reach_O": false,
         "total_allowed_sets_T": 64
       },
       "_round_cost_optima": {

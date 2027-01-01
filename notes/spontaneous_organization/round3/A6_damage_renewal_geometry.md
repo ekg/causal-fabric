@@ -48,8 +48,10 @@ No physical lift is claimed.
    the declared process measure (rate-weighted duration versus uniform
    enabled-event count); (ii) the initial condition (uniform single seed versus
    full occupancy); (iii) the budget normalization (fixed per-edge rate
-   confounds geometry with total edge capacity; matched average per-node
-   capacity does not); (iv) parameters scaled with `n` (`K_n` with `β=c/n`,
+   confounds geometry with total edge capacity; matching average per-node
+   capacity `B` removes that total-capacity confound but does not match
+   average degree, degree distribution or per-edge rate across graphs);
+   (iv) parameters scaled with `n` (`K_n` with `β=c/n`,
    stars with `β=α/√n`); (v) finite-`n` exponential expectations mistaken for
    infinite persistence; (vi) importing a physical lattice, metric or global
    clock. Declared assumptions: finite simple supplied potential graph `G`,
@@ -62,7 +64,8 @@ No physical lift is claimed.
    theorem for the symmetric monomial renewal/failure count chain; explicit
    exact lumped/orbit-quotient formulas and exact rational tables for
    star, complete, path, ring and grid geometries under a matched budget; a
-   threshold ordering and matched-budget comparison isolating genuine geometry
+   threshold ordering and matched-average-capacity comparison (which does not
+   equalize average degree or degree distribution) isolating geometry
    effects; and a declared-measure boundary catalogue. Boundary results:
    finite-state extinction obstruction; exponential finite-`n` mean is
    metastability; full-occupancy infinite-lattice survival is global and not
@@ -383,7 +386,13 @@ bounded-degree spanning tree (Mountford et al. Theorems 1.1–1.3; `P_n` is a
 tree, `C_n` has spanning tree `P_n`); for path/ring a single-seed exponential
 lower bound follows by the standard positive-probability growth-to-full-
 occupancy bridge and attractiveness, not by a critical transfer.
-**[read + secondary-read for BG]**
+The finite-box scaling statements are at fixed `λ=β/δ` and full occupancy on
+path boxes `P_n` (`d=1` of Mountford et al.); for `C_n` the supercritical
+class follows from the bounded-degree spanning tree `P_n`, while at fixed
+critical `λ=λ_c` only the monotone lower bound `τ/n→∞` transfers by
+`P_n⊂C_n` (the ring upper bound is not separately claimed). Under matched
+`B`, `β_n` is `n`-independent for the ring (`β=B/2`) but size-dependent for
+the path (`β_n=B n/[2(n−1)]`), which matters at `b=b_c` (see §3.3). **[read + secondary-read for BG]**
 
 ### 3.2 Matched budget normalization
 
@@ -400,22 +409,35 @@ Equivalently, `B` is the expected initial total activation rate from a
 uniformly random single active seed: `(1/n) Σ_v β deg(v) = B`. Matching `B`
 across graphs removes the edge-count confound; `β = B n/(2|E|)`:
 
-| geometry | `|E|` | `β` at matched `B` |
-|---|---:|---|
-| ring `C_n` | `n` | `B/2` |
-| path `P_n` | `n−1` | `B n/(2(n−1))` |
-| star `S_{n−1}` | `n−1` | `B n/(2(n−1))` |
-| complete `K_n` | `n(n−1)/2` | `B/(n−1)` |
-| grid `2×3` | 7 | `3B/7` |
+| geometry | `|E|` | average degree `2|E|/n` | `β` at matched `B` |
+|---|---:|---:|---:|
+| ring `C_n` | `n` | `2` | `B/2` |
+| path `P_n` | `n−1` | `2−2/n` | `B n/(2(n−1))` |
+| star `S_{n−1}` | `n−1` | `2−2/n` | `B n/(2(n−1))` |
+| complete `K_n` | `n(n−1)/2` | `n−1` | `B/(n−1)` |
+| grid `2×3` | 7 | `7/3` | `3B/7` |
 
-Dimensionless budget is `b=B/δ`. Under this matching, ring and star have
-the *same* average degree `2−2/n` and nearly the same per-edge rate
-(`β≈B/2`): their comparison is a genuine low-diameter-versus-geometric
-comparison, not a budget effect. (**Note:** the unit-rate UES table in
-`results.json` has one channel per edge, i.e. it is *per-edge* matched, not
-`B`-matched; complete has `n/2` times more capacity and its huge event counts
-at `n=8`—27 399 versus ring 20.64—are a budget-confounding illustration, not a
-matched comparison.)
+Dimensionless budget is `b=B/δ`. The matched quantity is
+`B=β·(2|E|/n)=β·average degree`, the average per-node potential renewal
+capacity (equivalently the expected initial total activation rate from a
+uniformly random single active seed); matching `B` does **not** match average
+degree, degree distribution, maximum degree or per-edge rate. In particular,
+ring `C_n` and star `S_{n−1}` do **not** have the same average degree: ring has
+`|E|=n`, average degree `2` and `β=B/2`, while star has `|E|=n−1`, average
+degree `2−2/n` and `β=B n/(2(n−1))`. At `n=8` these are average degrees
+`2` versus `7/4` and per-edge rates `B/2` versus `4B/7` (ratio `8/7`). Path
+`P_n` shares `|E|=n−1`, average degree `2−2/n` and matched `β` with the star
+but differs in degree distribution (maximum degree `2` versus `n−1`) and
+diameter (`n−1` versus `2`). Thus ring-versus-star at matched `B` equalizes
+average per-node capacity and the uniform-seed initial activation rate, while
+retaining residual average-degree (`2/n`) and per-edge (`n/(n−1)`) differences
+that vanish as `n→∞`; it is a matched-average-capacity low-diameter-versus-
+geometric comparison, not a matched-average-degree one. Exact accounting is in
+`data/results.json` (`degree_budget_accounting`) and verified in `verify.py`
+check 23. (**Note:** the unit-rate UES table in `results.json` has one channel
+per edge, i.e. it is *per-edge* matched, not `B`-matched; complete has `n/2`
+times more capacity and its huge event counts at `n=8`—27 399 versus ring
+20.64—are a budget-confounding illustration, not a matched comparison.)
 
 ### 3.3 Matched-budget threshold classification
 
@@ -425,7 +447,8 @@ Using `b=B/δ`:
 |---|---|---|---|
 | star `S_{n−1}` | `b_c=0` (exp for every fixed `b>0`); crossover `b≍2/√n` | `exp(c_λ n)` with `λ→b/2` (Jo); `O(log n)` at `b=Θ(1/√n)` (Huang–Durrett) | same exp scale |
 | complete `K_n` | `b_c=1` (`λ_B=b n/(n−1)→b`) | `b<1` bounded; `b=1` critical `~(1/2)log n`; `b>1` `exp(n g(b))`, `g(b)=log b−1+1/b` | `b<1` `Θ(log n)`; `b=1` `Θ(√n)`; `b>1` same exp scale |
-| path / ring | `b_c=2λ_c(Z)` | `b<b_c` bounded (finite seed); `b=b_c` extinction a.s. on `ℤ` from a finite seed (no finite-box single-seed critical law asserted); `b>b_c` `exp(Θ(n))` | `b<b_c` `Θ(log n)`; `b=b_c` `τ/n→∞`, `τ/n^4→0` (full-occupancy boxes); `b>b_c` `exp(Θ(n))` |
+| ring `C_n` | `b_c=2λ_c(Z)`; `β=b/2` (size-independent) | `b<b_c` bounded (finite seed); `b=b_c` finite seed dies out a.s. on `ℤ` at fixed `β=λ_c` (no finite-box single-seed critical law asserted); `b>b_c` `exp(Θ(n))` | `b<b_c` `Θ(log n)`; `b=b_c` fixed-rate `β=λ_c`: path-box critical law `τ/n→∞`, `τ/n^4→0` cited; `P_n⊂C_n` transfers only the lower bound `τ/n→∞` to the ring; `b>b_c` `exp(Θ(n))` |
+| path `P_n` | `b_c=2λ_c(Z)`; `β_n=b n/[2(n−1)]→b/2` (size-dependent) | `b<b_c` bounded (eventually subcritical); `b=b_c` fixed-`λ_c` extinction a.s. on `ℤ` from finite seed, but matched `β_n=λ_c n/(n−1)>λ_c` at every finite `n` (no finite-box single-seed critical law asserted); `b>b_c` `exp(Θ(n))` | `b<b_c` `Θ(log n)`; `b=b_c` matched `β_n=λ_c n/(n−1)>λ_c` and finite-n critical budget `2λ_c(n−1)/n<b_c`: only monotone lower bound `τ_n/n→∞` (and `Eτ_n/n→∞`) transfers from fixed-`β=λ_c` full-occupancy box; `τ_n/n^4→0` not transferred/claimed; coarse upper `Eτ_n=exp(O(n))`; `b>b_c` `exp(Θ(n))` |
 
 Ordering: `b_c(star)=0 < b_c(complete)=1 ≤ b_c(path/ring)=2λ_c(Z)`.
 The right inequality is rigorous from the standard branching/first-moment bound
@@ -434,6 +457,34 @@ The right inequality is rigorous from the standard branching/first-moment bound
 giving `2λ_c(Z)≈3.2978`. Thresholds are stated in units of `δ`; since
 `E_{δ,β}=δ^{−1}E_{1,β/δ}`, increasing `δ` at fixed `b=B/δ` leaves the table
 unchanged and only rescales time.
+
+**Path matched-rate qualification.** At matched budget the ring and path share
+the limit threshold `b_c=2λ_c(Z)` but not the finite-`n` critical rate. Set
+`δ=1` for the displayed rates (general `δ` rescales `β` and time as in §2.3
+while `b=B/δ` is unchanged). For the path,
+`β_path(n)=b n/[2(n−1)]=(b/2)n/(n−1)`, so at `b=b_c` one has
+`β_path(n)=λ_c n/(n−1)=λ_c+λ_c/(n−1)>λ_c` for every finite `n`; equivalently
+the finite-`n` critical budget is `b_c^{path}(n)=2λ_c(n−1)/n<b_c` (exact
+algebra in `data/results.json`, `matched_rate_boundary`, verified in
+`verify.py` check 24; `c=3/2` there is an arbitrary rational placeholder for
+`λ_c`, not a numerical estimate). The fixed-rate critical finite-box statement
+of Mountford et al. §1 is at fixed `λ=λ_c(Z)` and full occupancy
+`τ=τ^{\underline{1}}` on boxes `{0,…,n}^d` (`d=1` is the path): `τ/n→∞` and
+`τ/n^4→0` in probability. Let `τ_n^{P_n}(β)` be the full-occupancy extinction
+time on the path at rate `β`. For the matched path at `b=b_c`, monotone
+coupling gives `τ_n^{P_n}(β_path(n))≥τ_n^{P_n}(λ_c)` pathwise, so
+`τ_n/n→∞` in probability—and, for nonnegative variables, `Eτ_n/n→∞`—transfers
+from the fixed-rate critical law; the upper bound `τ_n/n^4→0` does **not**
+transfer (`β_path(n)>λ_c`) and is not claimed. A coarse upper bound
+`Eτ_n=exp(O(n))` follows by comparison with any fixed `β'>λ_c` for large `n`
+(supercritical finite-box regime). At any fixed `b<b_c` or `b>b_c`, the path
+rate satisfies `β_path(n)→b/2` strictly below or above `λ_c`, so comparison
+with fixed subcritical/supercritical rates applies for large `n` (log scale /
+`exp(Θ(n))`). For the ring at `b=b_c`, `β=b/2=λ_c` is fixed and
+size-independent; the cited box statement is literally for path boxes, and
+`P_n⊂C_n` transfers only the monotone lower bound `τ/n→∞` to `C_n`; the ring
+upper bound is not separately claimed. No finite-box single-seed critical law
+is asserted in either geometry.
 
 **Important qualification.** A lower threshold does not imply a larger
 exponential rate at every budget. At matched `B=4` (`δ=1`), complete graph
@@ -446,8 +497,9 @@ the budget axis.
 **Critical initial-law boundary.** Mountford et al. explicitly define
 `τ=τ^{\underline{1}}` as the extinction time from full occupancy; the critical
 finite-box bounds `τ/n→∞` and `τ/n^4→0` are therefore full-occupancy
-statements, not single-seed statements. At `b=b_c` on `ℤ`, a single finite seed
-dies out a.s. (Bezuidenhout–Grimmett, §5.2), so no critical single-seed
+statements, not single-seed statements. At the fixed critical rate
+`λ=λ_c(Z)` on `ℤ`, a single finite seed dies out a.s.
+(Bezuidenhout–Grimmett, §5.2), so no critical single-seed
 infinite-volume persistence exists; by contrast the full-occupancy law on `ℤ`
 has `τ=∞` a.s. for every `λ≥0` (§5.3). The same initial-law sensitivity is
 already visible in the exact finite complete-graph model: at matched critical
@@ -491,6 +543,12 @@ Observations (exact values in JSON; no finite-`n` claim is substituted for the
 asymptotic theorems):
 
 - `E_all ≥ E_uni` in every row (monotonicity in initial set; verified exactly).
+- Degree/budget accounting at `n=8`: ring `C_8` has average degree `2` and
+  `β=B/2`; star `S_7` has average degree `7/4` and `β=4B/7` (per-edge ratio
+  `8/7`, `|E|=7` vs `8`). Path `P_8` shares average degree `7/4` and
+  `β=4B/7` with star but has degree distribution `{1:2,2:6}` and diameter `7`
+  vs star `{1:7,7:1}` and diameter `2`. `B=2β|E|/n` matches average capacity,
+  not average degree; exact rows in `degree_budget_accounting`.
 - At `B=1/2` all geometries are finite and modest; asymptotically complete is
   subcritical bounded and ring subcritical bounded/log, while star (fixed
   `λ≈B/2`) is exponential but with tiny rate `c_{1/4}=2log(5/4)−log(3/2)≈0.0408`
@@ -620,7 +678,11 @@ delta-distribution on full occupancy.
   interchange `lim_n` and `t→∞` or read infinite survival off a finite-`n`
   expectation. For `β<λ_c(Z)`, finite-box full-occupancy `τ_n~c log n`
   diverges while the infinite full-occupancy law has `τ=∞` a.s.; both are
-  consistent because the order of `n→∞` and `t→∞` differs.
+  consistent because the order of `n→∞` and `t→∞` differs. Under matched `B`
+  the path rate is `β_n=B n/[2(n−1)]`, not fixed; at `b=b_c=2λ_c` (δ=1
+  units) it is `β_n=λ_c n/(n−1)>λ_c` for every finite `n`, so the fixed-rate
+  critical finite-box bounds are not transferred directly (only the monotone
+  `τ/n→∞` lower bound is; §3.3).
 - **QSD/spectral.** A finite transient generator's Perron eigenvalue gives a
   conditional QSD timescale `1/λ₁`, distinct from single-seed and
   full-occupancy expectations (Round-2 A4 CE4; Darroch–Seneta 1965). It is not
@@ -658,7 +720,10 @@ Full ledger with URLs and equation/page locators: `LITERATURE.md`.
   (`τ/log n→const` subcritical; `τ/n→∞`, `τ/n⁴→0` critical; exponential
   supercritical); Theorems 1.1–1.3 for bounded-degree trees and graphs with
   bounded-degree spanning trees. Used for path/ring classes and tree
-  boundary.
+  boundary. The finite-box critical bounds are at fixed `λ=λ_c(Z)` and full
+  occupancy `τ=τ^{\underline{1}}` on path boxes; they are not near-critical
+  statements for `λ_n↓λ_c` and are not directly transferred to the matched
+  path rate `β_n=λ_c n/(n−1)>λ_c` (§3.3).
 - **[read]** Huang & Durrett (2020), ALEA 17:159–182 PDF: pp. 159–164
   Harris `λ_c`, star state/rates, Lemma 4, sparse-star `λ=α/√n` upper bound,
   Galton–Watson `λ₂=0`; pp. 164–166 finite-graph regimes and star crossover.
@@ -699,7 +764,7 @@ and this note.
 
 - `python3 study.py` → writes deterministic `data/results.json` (~10 s);
   self-consistency failures: 0.
-- `python3 verify.py` → `VERIFY A6 PASS`, 22 exact check groups: independent
+- `python3 verify.py` → `VERIFY A6 PASS`, 24 exact check groups: independent
   product-sum/dense birth–death recomputation of all monomial and basal rows,
   exact boundedness/domination certificates, symbolic/exact subcritical-limit
   factor verification, critical-threshold initial-law boundary recomputation,
@@ -712,8 +777,14 @@ and this note.
   product formula, star local dense equations), orbit-invariance on every
   micro state, star lumping on all 32 labelled N=4 micro states, independent
   `2^6=64`-state full micro solves for all five geometries (time and UES
-  events), rate-rescaling identities, measure-distinction check, numeric flags.
-- `python3 -m pytest -q -p no:cacheprovider test_a6.py` → 13 passed.
+  events), rate-rescaling identities, measure-distinction check, numeric flags,
+  degree/budget accounting (ring vs star at `n=8`: average degree `2` vs
+  `7/4`, `β=B/2` vs `4B/7`, ratio `8/7`; path shares star's average degree
+  `7/4` but differs in degree distribution/diameter), and matched-rate boundary
+  (ring `β=b/2` size-independent; path `β_n=b n/[2(n−1)]` size-dependent;
+  at `b_c` path rate `>λ_c` and finite-`n` critical budget `<b_c`; only the
+  monotone full-occupancy `τ/n→∞` lower bound transfers).
+- `python3 -m pytest -q -p no:cacheprovider test_a6.py` → 15 passed.
 
 **Exact vs numeric.** All expectations, tables, lumping/orbit checks and
 residual identities use `Fraction`/sympy `QQ`. Decimals are renderings.
@@ -748,6 +819,12 @@ load-bearing.
   polynomial prefactor.
 - `m` basal channels are supplied external maintenance, not self-maintained
   structure; `B` matching is one natural budget choice, not the only possible
-  one. Adaptive/heterogeneous geometry under matched cost remains open.
+  one. Matched `B` equalizes average per-node capacity but not average degree
+  or degree distribution: at `n=8`, ring `C_8` and star `S_7` have average
+  degrees `2` and `7/4` (per-edge rates `B/2` and `4B/7`). Path matched-rate
+  `β_n=b n/[2(n−1)]` is size-dependent; at `b_c` the fixed-rate critical
+  upper bound `τ/n^4→0` is not transferred and no finite-box single-seed
+  critical law is asserted. Adaptive/heterogeneous geometry under matched cost
+  remains open.
 - No infinite star process is defined; no physical/quantum/gravity lift,
   evolutionary-selection or agency claim is made.

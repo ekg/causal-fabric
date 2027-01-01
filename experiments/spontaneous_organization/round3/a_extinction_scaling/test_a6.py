@@ -245,3 +245,50 @@ def test_star_hit_probability_exact_and_suppressed_upper_bound_direction():
         M.star_hit_probability(4, 0, 1, 1)
     with pytest.raises(ValueError):
         M.star_hit_probability(4, 5, 1, 1)
+
+
+def test_star_hub_vs_leaf_first_event_and_conditional_leaf_formation():
+    # Unit rates: hub seed first-event extinction is 1/(N+1) (vanishes with N),
+    # unlike a leaf seed, whose first-event extinction is 1/2 for every N.
+    for N in (4, 8, 16, 32, 64):
+        probs = M.star_first_event_extinction(N, 1, 1)
+        assert probs["hub_seed"] == F(1, N + 1)
+        assert probs["leaf_seed"] == F(1, 2)
+    # General lambda=beta/delta formulas and consistency with star rate sums.
+    for N in (4, 8):
+        for lam in (F(1, 2), F(1), F(3, 2), F(2)):
+            probs = M.star_first_event_extinction(N, lam, 1)
+            assert probs["hub_seed"] == F(1) / (F(1) + lam * N)
+            assert probs["leaf_seed"] == F(1) / (F(1) + lam)
+            st = M.StarChain(N)
+            hub_rates = st.rates((1, 0), lam, 1)
+            leaf_rates = st.rates((0, 1), lam, 1)
+            assert probs["hub_seed"] == hub_rates[(0, 0)] / sum(
+                hub_rates.values(), F(0)
+            )
+            assert probs["leaf_seed"] == leaf_rates[(0, 0)] / sum(
+                leaf_rates.values(), F(0)
+            )
+    assert all(
+        M.star_first_event_extinction(N, 1, 1)["hub_seed"]
+        > M.star_first_event_extinction(N + 1, 1, 1)["hub_seed"]
+        for N in (8, 16, 32)
+    )
+    # Given hub survival through [0,t], L_t ~ Bin(N,p_t) with
+    # p_t = beta/(beta+delta)*(1-exp(-(beta+delta)t)). At beta=delta=1,
+    # t=log(3), p_t=4/9 exactly; K=floor(N/4) is macroscopic and the tail ->1.
+    t = sp.log(3)
+    p_t = sp.simplify(M.star_conditional_leaf_infection_probability(1, 1, t))
+    assert p_t == sp.Rational(4, 9)
+    tails = []
+    for N in (8, 16, 32, 64):
+        K = N // 4
+        tail = M.binomial_tail_probability(N, K, F(4, 9))
+        direct = sum(
+            F(math.comb(N, k)) * F(4, 9) ** k * F(5, 9) ** (N - k)
+            for k in range(K, N + 1)
+        )
+        assert tail == direct
+        tails.append(tail)
+    assert all(a < b for a, b in zip(tails, tails[1:]))
+    assert tails[-1] > F(999, 1000)

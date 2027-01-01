@@ -225,9 +225,17 @@ def endogenous_study(specs: Dict[str, Tuple[int, List[Tuple[int, int]]]]) -> Dic
             "break_all_tree_registers_cost": break_all_cost,
             "kill_by_size": kill_sizes,
             "maintenance_writes_full_reset_cycle": n + (n - 1),
+            "maintenance_exact_restoration_writes": n + (n - 1),
+            "maintenance_predicate_recovery_writes": n + (n - 1),
             "maintenance_cycle_assumption": "interleaved single-site reset/repair with a "
-            "live enabler remaining; simultaneous reset of all live bits disables every "
-            "constructive event (kill all unreachable)",
+            "live enabler remaining; count is for EXACT restoration of the canonical "
+            "spanning-tree goal state (e=n-1), where exact restoration and predicate "
+            "recovery coincide at 2n-1; simultaneous reset of all live bits disables "
+            "every constructive event (kill all unreachable)",
+            "maintenance_cycle_scope": "e=n-1 spanning tree: exact restoration and "
+            "predicate recovery coincide at 2n-1; for e>n-1 exact restoration is n+e "
+            "while predicate recovery is 2n-1 (five-site cycle 9 vs 10; see "
+            "reset_recovery_costs)",
             "extra_non_tree_register": extra,
         }
     return out
@@ -272,6 +280,8 @@ def layer_separation_study(struct8: Dict[str, Any]) -> Dict[str, Any]:
             "realized_7_edges": fr["witness_by_edges"]["7"],
             "realized_8_edges": fr["witness_by_edges"]["8"],
         },
+        "diameter_scope": "frozen-register realized-subgraph (prop-only) diameter; "
+        "executable constructive distance can be smaller (N-B6-10)",
     }
 
     # (b) same realized (P8), different supplied
@@ -282,7 +292,10 @@ def layer_separation_study(struct8: Dict[str, Any]) -> Dict[str, Any]:
                 "supplied_diameter": rec["diameter"],
                 "supplied_kappa": rec["vertex_connectivity"],
                 "realized_path_diameter": rec["hamiltonian_path_diameter"],
+                "realized_path_diameter_scope": "frozen-register realized-subgraph "
+                "(prop-only) diameter",
                 "realized_registers": rec["hamiltonian_path_register_count"],
+                "maintenance_exact_restoration_writes_per_cycle": rec["hamiltonian_path_maintenance_writes_per_cycle"],
                 "maintenance_writes_per_cycle": rec["hamiltonian_path_maintenance_writes_per_cycle"],
             }
     out["same_realized_path_different_supplied"] = same_p8
@@ -369,6 +382,55 @@ def layer_separation_study(struct8: Dict[str, Any]) -> Dict[str, Any]:
                 "is not executable propagation distance.",
     }
     return out
+
+
+# ---------------------------------------------------------------------------
+# S6: executable constructive distance vs realized graph distance; reset recovery
+# ---------------------------------------------------------------------------
+
+def constructive_distance_study() -> Dict[str, Any]:
+    """Complete5 damaged realization: graph distance 4 vs constructive distance 2."""
+    return C.complete5_damaged_constructive_distance()
+
+
+def reset_recovery_study() -> Dict[str, Any]:
+    """Exact interleaved reset-cycle costs: exact restoration vs predicate recovery."""
+    n, edges = C.world_specs5()["cycle5"]
+    w = C.EndogenousWorld("cycle5", n, edges)
+    full_cycle = C.norm_edges(n, [(i, (i + 1) % n) for i in range(n)])
+    tree_path = C.norm_edges(n, [(0, 1), (1, 2), (2, 3), (3, 4)])
+    full_target = (w.full_live, w.reg_mask(full_cycle))
+    tree_target = (w.full_live, w.reg_mask(tree_path))
+    full_rep = C.reset_recovery_report(w, full_target)
+    tree_rep = C.reset_recovery_report(w, tree_target)
+    full_rep["note"] = (
+        "five-site cycle (n=e=5, ten initially live bits): resetting all ten live bits "
+        "permits recovery to the organization predicate O in 9 writes, not 10; exact "
+        "restoration of the same five-register cycle state costs 10 writes. The n+e "
+        "maintenance identity is an exact-restoration identity; predicate recovery has "
+        "lower bound n+(n-1)=2n-1.")
+    tree_rep["note"] = (
+        "spanning-tree realization (e=n-1=4, nine initially live bits): exact restoration "
+        "and predicate recovery coincide at 2n-1=9 writes.")
+    return {
+        "definitions": {
+            "reset_cycle": "starting from a goal state s, the adversary resets every bit that "
+                           "is live in s at least once, one live bit at a time (cost 0), "
+                           "interleaved with constructive install/prop writes (cost 1); a "
+                           "reset leaving no live signal enabler is disallowed; repeated "
+                           "resets of a bit are omitted because they cannot reduce the "
+                           "write count",
+            "exact_restoration": "final state equals s; lower bound n+e (all n signal bits "
+                               "and e realized registers rewritten after their last reset)",
+            "predicate_recovery": "final state satisfies O = all n signal sites live and "
+                                 "realized register graph connected; lower bound "
+                                 "n+(n-1)=2n-1 when all e>=n-1 realized registers are reset",
+            "search": "exact Dijkstra over (live, register, reset_mask) states; writes are "
+                     "the cost",
+        },
+        "cycle5_full_cycle_realization": full_rep,
+        "cycle5_spanning_tree_realization": tree_rep,
+    }
 
 
 def complete_graph_witnesses() -> Dict[str, Any]:
@@ -661,6 +723,8 @@ def main() -> Dict[str, Any]:
     stoch = stochastic_study()
     complete_witnesses = complete_graph_witnesses()
     break_cex = C.writable_break_counterexample_complete5()
+    constructive_dist = constructive_distance_study()
+    reset_recovery = reset_recovery_study()
 
     # compact "headline" summary
     headline = {
@@ -677,14 +741,37 @@ def main() -> Dict[str, Any]:
             "n5_spanning_tree_count": {k: v["spanning_tree_count"] for k, v in endo5.items()},
         },
         "maintenance_identity": {
-            "statement": "writes per interleaved full-reset maintenance cycle (each live bit "
-                         "reset individually with a live enabler remaining) = n + e where e is "
-                         "the number of realized link registers; minimum e = n-1 "
-                         "(spanning tree), so minimum = 2n-1, attained in every "
-                         "connected supplied world. Simultaneous reset of all live bits "
-                         "leaves no live enabler and is the absorbing loss class.",
+            "statement": "Under interleaved single-bit resets with at least one live signal "
+                         "enabler remaining: exact restoration of a goal state with e realized "
+                         "registers costs exactly n + e constructive writes (each of the n signal "
+                         "sites and e realized registers rewritten after its last reset); minimum "
+                         "e = n-1 gives 2n-1 (15 at n=8), attained in every connected world. "
+                         "Recovery to the organization predicate O instead has lower bound "
+                         "n + (n-1) = 2n-1 regardless of e >= n-1 and can be strictly cheaper than "
+                         "exact restoration: on the five-site cycle (n=e=5, ten initially live "
+                         "bits) exact search gives 10 writes for exact restoration and 9 for O "
+                         "recovery (5 signal propagations + 4 register reinstalls). Exact "
+                         "restoration and predicate recovery coincide at e = n-1 (spanning tree). "
+                         "Simultaneous reset of all live bits leaves no live enabler and is the "
+                         "absorbing loss class.",
             "n6_minimum_writes_per_cycle": 2 * 6 - 1,
             "n8_minimum_writes_per_cycle": 2 * 8 - 1,
+            "cycle5_exact_restoration_writes": reset_recovery["cycle5_full_cycle_realization"]["exact_restoration_writes"],
+            "cycle5_predicate_recovery_writes": reset_recovery["cycle5_full_cycle_realization"]["predicate_recovery_writes"],
+            "cycle5_initially_live_bits": reset_recovery["cycle5_full_cycle_realization"]["n_initially_live_bits"],
+            "cycle5_exact_restoration_lower_bound": reset_recovery["cycle5_full_cycle_realization"]["exact_restoration_lower_bound"],
+            "cycle5_predicate_recovery_lower_bound": reset_recovery["cycle5_full_cycle_realization"]["predicate_recovery_lower_bound"],
+        },
+        "constructive_distance_brief": {
+            "world": constructive_dist["world"],
+            "realized_graph_distance_0_to_4": constructive_dist["realized_graph_distance_0_to_4"],
+            "frozen_register_prop_distance_0_to_4": constructive_dist["frozen_register_prop_distance_0_to_4"],
+            "executable_constructive_distance_0_to_4": constructive_dist["executable_constructive_distance_0_to_4"],
+            "executable_constructive_witness_word": constructive_dist["executable_constructive_witness_word"],
+            "equality_with_realized_graph_distance_requires_frozen_registers": constructive_dist["equality_with_realized_graph_distance_requires_frozen_registers"],
+            "scope": "reachable damaged complete5 path realization; effective distance is "
+                     "executable-event distance and equals H(s) distance only with registers "
+                     "frozen (prop-only)",
         },
         "writable_damage_boundary": {
             "summary": "Geometry is not universally idle under writable damage: "
@@ -770,6 +857,8 @@ def main() -> Dict[str, Any]:
         "stochastic": stoch,
         "complete_graph_witnesses": complete_witnesses,
         "writable_damage_break_counterexample": break_cex,
+        "constructive_distance_vs_realized_distance": constructive_dist,
+        "reset_recovery_costs": reset_recovery,
     }
     path = os.path.join(DATA, "results.json")
     with open(path, "w") as fh:

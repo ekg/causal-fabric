@@ -16,12 +16,22 @@
   `lambda>=0`; fixed-site infection probability tends to 0 for
   `lambda<=lambda_c`, while for `lambda>lambda_c` the full-occupancy law
   converges to a nontrivial stationary distribution with positive fixed-site
-  density (not necessarily full occupancy);
-  `P_n(tau>e^{bn})->1` is restricted to the macroscopic/full-occupancy initial
-  law because a single finite seed has positive early-extinction probability.
-  The exact star single-seed bridge bound is
-  `9502720/27544209<25/68<e^{-1}`. Finite `rho<1` still absorbs, so exponential
-  finite lifetimes are metastability, not persistence.
+  density (not necessarily full occupancy). The `K_n` caution is preserved:
+  finite-`n` statements only, no locally finite infinite `K_n` limit, and the
+  mean-field ODE/density is a moment closure, not a probability measure. On
+  the star, initial law is seed-location dependent: hub seed `(1,0)` has
+  first-event extinction `1/(N+1)` at unit rates (`1/(1+lambda*N)` general)
+  vs leaf seed `(0,1)` `1/2` (`1/(1+lambda)` general), independent of `N`;
+  conditional on hub survival over any fixed positive interval `[0,t]`,
+  `L_t ~ Bin(N,p_t)` with
+  `p_t=(beta/(beta+delta))(1-e^{-(beta+delta)t})>0`, so a macroscopic leaf
+  population forms w.h.p., and the earlier claim that macroscopic
+  initialization is necessary for hub-seed high-probability exponential
+  survival is withdrawn. For a leaf seed the fixed `1/(1+lambda)`
+  early-extinction precludes unconditional `P_n(tau>e^{bn})->1` (Jo's Theorem
+  2.1 is stated for macroscopic leaf occupancy). The exact star single-seed
+  bridge bound is `9502720/27544209<25/68<e^{-1}`. Finite `rho<1` still
+  absorbs, so exponential finite lifetimes are metastability, not persistence.
 - **Geometry is made and paid for in writes, but is not universally idle.**
   B1/B4/B6 show exact register formation/maintenance costs, writable-vs-blocked
   damage separation, and cases where geometry is idle under writable minimal
@@ -39,20 +49,31 @@
   Direct all-live is unreachable (all-live maintenance null; max reachable
   support 3 bits, computed interleaved reset cycle 3 writes); relay all-live
   is reachable (5 bits, 5 writes). The full-reset `n+e` identity requires the
-  interleaved-reset assumption; simultaneous all-live reset is absorbing.
-  Geometry is not universally idle under writable damage: on complete5 two
-  reachable five-register goal states both constructed in 9 events require 0
-  vs 1 repair after breaking edge (3,4) (non-bridge vs bridge). Executable
-  propagation distance is exact 0-1 BFS over link-install and propagation
-  events (direct 1, relay 2; a dead supplied link changes potential hop 2->1
-  while executable propagation stays 2). B6's maintenance-capacity condition
+  interleaved-reset assumption and is an exact-restoration identity;
+  simultaneous all-live reset is absorbing. Predicate recovery has lower bound
+  `n+(n-1)=2n-1` regardless of `e>=n-1`: on the five-site cycle (`n=e=5`, ten
+  initially live bits) exact Dijkstra gives 10 writes for exact restoration vs
+  9 for predicate recovery (5 signal propagations + 4 register reinstalls),
+  while a spanning tree (`e=n-1`) gives 9 vs 9. Effective distance is the
+  executable constructive-event distance (`install`+`prop`); equality with
+  realized graph distance requires frozen registers (prop-only), with the
+  reachable damaged complete5 `P_5` example (`d_H(0,4)=4`, prop-only 4,
+  constructive 2 via `install:3,prop:3:4`); diameter-frontier and Hamiltonian
+  diameters are frozen-register realized-subgraph diameters. Geometry is not
+  universally idle under writable damage: on complete5 two reachable
+  five-register goal states both constructed in 9 events require 0 vs 1 repair
+  after breaking edge (3,4) (non-bridge vs bridge). Executable propagation
+  distance is exact 0-1 BFS over link-install and propagation events (direct 1,
+  relay 2; a dead supplied link changes potential hop 2->1 while executable
+  propagation stays 2). B6's maintenance-capacity condition
   applies to non-full states `1<=k<=M-1`: interior `D(k)=1-pk-p^k` for
   `1<=k<M`; all non-full states have positive drift iff
   `(M-1)p+p^{M-1}<1` (~`p<1/(M-1)`); full occupancy always has
   `D(M)=1-pM-p^M-(1-p)^M<=-p^M<0`. Additional registers lower the tolerable
   decay probability (at `p=1/16`, `D(14)>0` at `M=15` but `D(19)<0` at
   `M=20`). The current "self-built" models still activate registers on
-  supplied potential edges.
+  supplied potential edges. B6 verification: 315/315 checks, 27/27 tamper
+  probes, 15 tests.
 - **Blinded discovery produced honest negatives and measurement boundaries.**
   C6 out-of-sample n=7/8 finds the Round-2 DYN target rare (`320/5760`;
   `P_DYNAMIC_CORE=0/5936`) and definition-dependent; C7 finds an 18-feature
@@ -71,7 +92,14 @@
   the feasible slice, with only `P_UH`/`P_UC` equal to conditioned unrestricted
   laws; `P_UE`/`P_US` do not restrict, exactly refuted by four independent
   one-shot events costs `1,1,2,2`, budget 3, horizon 2 giving budgeted
-  `P_UE=P_US=1/6` vs conditioned unrestricted `1/5` (`P_UH=P_UC=1/5`). E6
+  `P_UE=P_US=1/6` vs conditioned unrestricted `1/5` (`P_UH=P_UC=1/5`). The E3
+  selection-information proof is corrected to
+  `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
+  (`b_min=2^c`); path growth L6 reads `1/64 <= 7/32 <= 35/64` and cycle
+  growth L6 reads `1/512 <= 11/32 <= 53/128`. Round3Lean's one-shot
+  bit-setting model matches `e3_core` (`aa`/`bb` disabled, `r>=1`), compiles
+  rc0 with standard axioms only, and the Python witness `ab`,`ba` is legal in
+  all variants (no-resource, additive, nonadditive). E6
   separates UE/US/UH laws and shows unbounded credit from reuse of accumulated
   state; E7 gives exact finite counterexamples separating GF, event/site and
   WF fairness across linearizations (W_GF2: 6 linearizations, 2 GF-fair, 4
@@ -98,6 +126,14 @@
   spanning trees, but not universally: same construction cost and register
   count can yield 0 vs 1 repair after the same edge break, and additional
   registers lower rather than raise tolerable decay in the maintenance chain.
+  Effective distance is constructive (`install`+`prop`), not realized graph
+  distance when installs are allowed (complete5 `P_5`: graph/prop-only 4 vs
+  constructive 2), and `n+e` is exact restoration while predicate recovery is
+  `2n-1` (five-cycle 10 vs 9; spanning tree 9 vs 9).
+- Star initial-law behaviour is seed-location sensitive: a hub seed has
+  first-event extinction `1/(N+1)` and conditional leaf formation makes
+  macroscopic initialization unnecessary for high-probability survival; only
+  the leaf seed has fixed `1/2` early extinction at unit rates.
 - The D6 `MD`/`SED` separation runs opposite to a simple "damaged value causes
   collapse" reading: damaged value 2 enables the separation, while raw reset
   `1->0` with shared events collapses it (`SED=MD` 90/90).

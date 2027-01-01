@@ -17,8 +17,8 @@ Governing documents read first: `AGENTS.md`, `DIRECTION.md`,
 |---|---|
 | `models.py` | exact `Fraction`/sympy-QQ models: monomial count chain, basal chain, complete-graph contact chain, star lumped chain, graph orbit-quotient chains, full micro solver |
 | `study.py` | deterministic generation of `data/results.json` (all exact tables + labelled numeric diagnostics) |
-| `verify.py` | independent exact verification (21 checks, no floating point in pass/fail) |
-| `test_a6.py` | 12 pytest contract tests |
+| `verify.py` | independent exact verification (22 checks, no floating point in pass/fail) |
+| `test_a6.py` | 13 pytest contract tests |
 | `data/results.json` | generated exact results (Fractions stored as numerator/denominator) |
 | `LITERATURE.md` | primary-source ledger with exact equations/theorems/pages and evidence labels |
 | `README.md` | this file |
@@ -66,6 +66,20 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_a6.py
    upper bound (not a lower bound).  Exact `N=32, lambda=1, K=16` probability is
    `9502720/27544209 < 25/68 < e^{-1}`; the subexponential lower bound for the
    single-seed log-rate transfer is derived in the note.
+7. Star initial-law boundary (`data/results.json` `star_initial_law_boundary`):
+   distinguishes hub seed `(1,0)` from leaf seed `(0,1)` at unit rates.
+   First-event extinction from the hub seed is `1/(N+1)` (`1/(1+lambda*N)`
+   generally), whereas from the leaf seed it is `1/2` (`1/(1+lambda)`
+   generally), independent of `N`. Conditional on the hub surviving any fixed
+   positive interval `t>0`, leaves are independent two-state chains with
+   infection probability `p_t = beta/(beta+delta)*(1-exp(-(beta+delta)*t))>0`,
+   so `L_t | hub survives [0,t] ~ Bin(N,p_t)` and a macroscopic leaf fraction
+   forms with probability tending to 1 (law of large numbers/Chernoff). Exact
+   rows at `beta=delta=1`, `t=log(3)`, `p_t=4/9`, `K=floor(N/4)` for
+   `N=8,16,32,64` show the binomial tail increasing to 1. Thus macroscopic
+   initialization is not necessary for hub-seed high-probability exponential
+   survival; the fixed positive early-extinction probability belongs to the
+   leaf seed, not the hub seed.
 
 ## Threshold summary (proved/cited in note)
 
@@ -92,6 +106,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -q -p no:cacheprovider test_a6.py
   No infinite-star contact process is declared (the star is not locally
   finite); Galton-Watson trees with subexponential offspring have
   `lambda_2 = 0`.
+  Star initial-law correction: a single hub seed has first-event extinction
+  `1/(N+1)` at unit rates (`1/(1+lambda*N)` generally), unlike a leaf seed's
+  `1/2` (`1/(1+lambda)`); conditional on hub survival over any fixed positive
+  interval a macroscopic leaf population forms with high probability, so
+  macroscopic initialization is not necessary for hub-seed high-probability
+  survival.
 
 ## Scope limits
 

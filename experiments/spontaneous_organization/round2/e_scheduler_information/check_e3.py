@@ -376,13 +376,31 @@ def main() -> int:
     )
 
     # --- selection sandwich exactness ---
+    expected_intervals = {
+        "path_growth_L6": (Fraction(1, 64), Fraction(35, 64)),
+        "cycle_growth_L6": (Fraction(1, 512), Fraction(53, 128)),
+        "path_full_L6": (Fraction(1, 250880), Fraction(45, 50176)),
+        "cycle_full_L6": (Fraction(1, 490000), Fraction(353, 245000)),
+        "path_LB1_full_L6": (Fraction(1, 20160), Fraction(31, 6720)),
+        "cycle_LB1_full_L6": (Fraction(1, 20160), Fraction(13, 720)),
+        "path_priority_growth_L6": (Fraction(1, 32), Fraction(7, 32)),
+        "cycle_priority_growth_L6": (Fraction(1, 32), Fraction(7, 16)),
+    }
     for label, row in R["selection_accounting"].items():
         if row.get("goal_reachable"):
             p = frac(row["P_UE_goal"])
             b = Fraction(row["min_goal_branch_product"])
             neff = frac(row["N_eff_exact"])
+            lo = Fraction(1, 1) / b
+            hi = Fraction(row["goal_word_count"], 1) / b
+            expected_ok = True
+            if label in expected_intervals:
+                expected_ok = (lo, hi) == expected_intervals[label]
             check(neff == p * b, f"{label}: N_eff == p*b_min exact")
-            check(1 <= neff <= row["goal_word_count"], f"{label}: 1 <= N_eff <= N_G")
+            check(
+                lo <= p <= hi and 1 <= neff <= row["goal_word_count"] and expected_ok,
+                f"{label}: 1/b_min <= P_UE <= N_G/b_min and 1 <= N_eff <= N_G",
+            )
             check(bool(row["sandwich_holds_exact"]), f"{label}: sandwich flag true")
         else:
             check(frac(row["P_UE_goal"]) == 0, f"{label}: unreachable goal has p=0")

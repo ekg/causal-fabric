@@ -587,11 +587,28 @@ delta-distribution on full occupancy.
 - **Star fixed `β>0`.** Every finite `S_N` absorbs a.s.; Jo's Theorem 2.1 gives
   finite but exponentially large expectation for macroscopic initial states,
   and our subexponential-probability bridge gives the same log rate for single
-  seeds. High-probability exponential survival `P_n(τ>e^{bn})→1` likewise
-  requires a declared macroscopic/full-occupancy initial law; a single finite
-  seed has positive early-extinction probability. There is no standard
-  locally finite infinite star graph: with infinitely many leaves an active hub
-  has unbounded total activation rate. A declared infinite construction is
+  seeds. The initial-law discussion must distinguish a **hub seed** from a
+  **leaf seed**. At unit rates (`β=δ=1`) a single hub seed `(1,0)` has
+  first-event extinction probability `1/(N+1)` (hub recovery before any of the
+  `N` leaf infections; `1/(1+λN)` for general `λ=β/δ`), whereas a leaf seed
+  `(0,1)` has first-event extinction probability `1/2` (`1/(1+λ)` generally),
+  independent of `N`. Conditional on the hub surviving any fixed positive
+  interval `[0,t]`, the leaves evolve as independent two-state chains: the
+  number infected at time `t` is `Bin(N,p_t)` with
+  `p_t=(β/(β+δ))(1−e^{−(β+δ)t})>0`, so
+  `P(L_t≥εN | hub survives [0,t])→1` for every `0<ε<p_t` (law of large
+  numbers/Chernoff). Thus a macroscopic leaf population forms with high
+  probability given positive hub survival; macroscopic initialization is
+  **not** necessary for hub-seed high-probability exponential survival, and
+  the earlier necessity claim is withdrawn. For a leaf seed the fixed positive
+  first-event extinction probability `1/(1+λ)` precludes an unconditional
+  `P_n(τ>e^{bn})→1`: `P_n(τ>e^{bn}) ≤ λ/(1+λ)+e^{−(β+δ)e^{bn}}` without
+  conditioning or a survival factor (Jo's Theorem 2.1 itself is stated for
+  macroscopic leaf occupancy). Exact first-event and conditional binomial
+  values are in `data/results.json` (`star_initial_law_boundary`) and
+  `verify.py`. There is no standard locally
+  finite infinite star graph: with infinitely many leaves an active hub has
+  unbounded total activation rate. A declared infinite construction is
   required before any "infinite star persistence" claim. The legitimate
   locally finite infinite analogue of hub-driven threshold collapse is a
   Galton–Watson tree with subexponential offspring, where `λ₂=0`
@@ -682,20 +699,21 @@ and this note.
 
 - `python3 study.py` → writes deterministic `data/results.json` (~10 s);
   self-consistency failures: 0.
-- `python3 verify.py` → `VERIFY A6 PASS`, 21 exact check groups: independent
+- `python3 verify.py` → `VERIFY A6 PASS`, 22 exact check groups: independent
   product-sum/dense birth–death recomputation of all monomial and basal rows,
   exact boundedness/domination certificates, symbolic/exact subcritical-limit
   factor verification, critical-threshold initial-law boundary recomputation,
   exact star single-seed bridge recomputation (independent dense first-step
   solves; suppressed-death product verified as an upper bound, not a lower
   bound; exact `N=32, λ=1, K=16` probability `9502720/27544209<25/68<e^{−1}`),
-  matched-budget identity, full recomputation of stored geometry rows
-  (ring/path/grid quotient, complete product formula, star local dense
-  equations), orbit-invariance on every micro state, star lumping on all 32
-  labelled N=4 micro states, independent `2^6=64`-state full micro solves for
-  all five geometries (time and UES events), rate-rescaling identities,
-  measure-distinction check, numeric flags.
-- `python3 -m pytest -q -p no:cacheprovider test_a6.py` → 12 passed.
+  star initial-law boundary recomputation (hub vs leaf first-event extinction
+  and conditional binomial leaf tail), matched-budget identity, full
+  recomputation of stored geometry rows (ring/path/grid quotient, complete
+  product formula, star local dense equations), orbit-invariance on every
+  micro state, star lumping on all 32 labelled N=4 micro states, independent
+  `2^6=64`-state full micro solves for all five geometries (time and UES
+  events), rate-rescaling identities, measure-distinction check, numeric flags.
+- `python3 -m pytest -q -p no:cacheprovider test_a6.py` → 13 passed.
 
 **Exact vs numeric.** All expectations, tables, lumping/orbit checks and
 residual identities use `Fraction`/sympy `QQ`. Decimals are renderings.

@@ -255,22 +255,22 @@ prevent organization altogether.
 
 For every goal-bearing scenario, with `p=P_UE(G)`, `N_G` goal words and
 `b_min=min_{w in G} b(w)`, the exact identity `N_eff = p*b_min` satisfies
-`1 <= N_eff <= N_G` (equivalent to
+`1 <= N_eff <= N_G`, equivalently `1/b_min <= p <= N_G/b_min` or
 `log2(1/p) <= log2 b_min <= log2(1/p)+log2 N_G`; a finite corollary of
-Round-1 Theorem 1, no novelty claimed):
+Round-1 Theorem 1, no novelty claimed:
 
-| scenario | p = P_UE | b_min | c=log2 b_min (bits approx) | I_sel=log2(1/p) (bits approx) | N_eff exact |
-|---|---:|---:|---:|---:|---:|
-| path growth L6 | 7/32 | 64 | 6.000000 | 2.192645 | 14 |
-| cycle growth L6 | 11/32 | 512 | 9.000000 | 1.540568 | 176 |
-| path full L6 | 639417/1254400000 | 250880 | 17.936638 | 10.937953 | 639417/5000 |
-| cycle full L6 | 99899/88200000 | 490000 | 18.902422 | 9.786093 | 99899/180 |
-| path LB1 full L6 | 19/7560 | 20160 | 14.299208 | 8.636243 | 152/3 |
-| cycle LB1 full L6 | 37/6048 | 20160 | 14.299208 | 7.352789 | 370/3 |
-| path priority growth L6 | 7/32 | 32 | 5.000000 | 2.192645 | 7 |
-| cycle priority growth L6 | 11/32 | 32 | 5.000000 | 1.540568 | 11 |
+| scenario | p = P_UE | b_min | N_G | exact interval `1/b_min <= p <= N_G/b_min` | c=log2 b_min (bits approx) | I_sel=log2(1/p) (bits approx) | N_eff exact |
+|---|---:|---:|---:|---|---:|---:|---:|
+| path growth L6 | 7/32 | 64 | 35 | `1/64 <= 7/32 <= 35/64` | 6.000000 | 2.192645 | 14 |
+| cycle growth L6 | 11/32 | 512 | 212 | `1/512 <= 11/32 <= 53/128` | 9.000000 | 1.540568 | 176 |
+| path full L6 | 639417/1254400000 | 250880 | 225 | `1/250880 <= 639417/1254400000 <= 45/50176` | 17.936638 | 10.937953 | 639417/5000 |
+| cycle full L6 | 99899/88200000 | 490000 | 706 | `1/490000 <= 99899/88200000 <= 353/245000` | 18.902422 | 9.786093 | 99899/180 |
+| path LB1 full L6 | 19/7560 | 20160 | 93 | `1/20160 <= 19/7560 <= 31/6720` | 14.299208 | 8.636243 | 152/3 |
+| cycle LB1 full L6 | 37/6048 | 20160 | 364 | `1/20160 <= 37/6048 <= 13/720` | 14.299208 | 7.352789 | 370/3 |
+| path priority growth L6 | 7/32 | 32 | 7 | `1/32 <= 7/32 <= 7/32` | 5.000000 | 2.192645 | 7 |
+| cycle priority growth L6 | 11/32 | 32 | 14 | `1/32 <= 11/32 <= 7/16` | 5.000000 | 1.540568 | 11 |
 
-All exact sandwich inequalities hold (`396`-check verifier; `1<=N_eff<=N_G`).
+All exact sandwich inequalities hold (`396`-check verifier; `1/b_min <= p <= N_G/b_min`, equivalently `1<=N_eff<=N_G`).
 If a resource budget excludes all goal histories (e.g. total budget `<5`), then
 `p=0` and selection information is infinite: no endogenous scheduler can reach
 the goal without changing the resource model. Local budget 1 raises `p`, hence
@@ -388,10 +388,17 @@ where `c=min_{w in G_R} I(w)` and `N_G=|G_R|`; exact certificate
 lower bound is infinite, and no admissible scheduler succeeds without changing
 the resource model.
 
-*Proof.* Conditioning on `G_R` gives the KL lower bound; `p=sum_{w in G_R}
-2^{-I(w)}` gives `2^{-c} >= p` and `p >= N_G 2^{-c}`. This is the finite
-Round-1 selection bound applied to the resource-restricted history set; no
-novelty is claimed for the KL identity.
+*Proof.* Conditioning on `G_R` gives the KL lower bound. Since
+`p = sum_{w in G_R} P_UE(w) = sum_{w in G_R} 2^{-I(w)}` and
+`c = min_{w in G_R} I(w)`, every goal word has `2^{-I(w)} <= 2^{-c}` while
+the minimising word contributes `2^{-c}`; hence
+`2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G` with
+`b_min = 2^c`. Taking `log2` gives
+`log2(1/p) <= c <= log2(1/p)+log2 N_G`. For the reproduced path growth L6
+values (`p=7/32`, `b_min=64`, `N_G=35`) this reads
+`1/64 <= 7/32 <= 35/64`. This is the finite Round-1 selection bound applied
+to the resource-restricted history set; no novelty is claimed for the KL
+identity.
 
 ### Counterexamples (ordinary language, exact witnesses)
 

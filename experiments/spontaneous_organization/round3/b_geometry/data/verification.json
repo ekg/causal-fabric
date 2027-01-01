@@ -9,13 +9,15 @@
     "own product-BFS trace equivalence (vs b6_core observation_equivalence)",
     "own raw-event reachability and single-reset interleaved-cycle BFS for observer worlds",
     "own 0-1 BFS executable propagation distance over link-install and propagation events",
+    "own tuple-state constructive distance BFS and complete5 damaged P5 recomputation",
+    "own tuple-state Dijkstra for interleaved reset cycles (exact restoration vs O recovery)",
     "own exact Fraction Gaussian solve with exact residual assertion and p=1/16 drift checks"
   ],
-  "n_caught": 18,
-  "n_checks": 292,
+  "n_caught": 27,
+  "n_checks": 315,
   "n_errors": 0,
-  "n_ok": 292,
-  "n_tamper": 18,
+  "n_ok": 315,
+  "n_tamper": 27,
   "ok": true,
   "tamper_probes": [
     {
@@ -170,6 +172,86 @@
       ],
       "n_failed_checks": 1,
       "probe": "dead supplied executable distance 2->1"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "constructive_dist:realized_graph_distance"
+      ],
+      "n_failed_checks": 1,
+      "probe": "damaged complete5 realized graph distance 4->2"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "constructive_dist:constructive_distance"
+      ],
+      "n_failed_checks": 1,
+      "probe": "damaged complete5 constructive distance 2->4"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "constructive_dist:frozen_register_distance"
+      ],
+      "n_failed_checks": 1,
+      "probe": "damaged complete5 frozen prop distance 4->3"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "constructive_dist:constructive_distance",
+        "constructive_dist:constructive_witness_replay"
+      ],
+      "n_failed_checks": 2,
+      "probe": "damaged complete5 constructive witness changed"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "constructive_dist:frozen_equality_condition"
+      ],
+      "n_failed_checks": 1,
+      "probe": "frozen-register equality flag true->false"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "reset_recovery:cycle5_full_cycle_realization:writes",
+        "reset_recovery:cycle5_full_cycle_realization:independent",
+        "reset_recovery:cycle5_full_cycle_realization:predicate_recovery:witness"
+      ],
+      "n_failed_checks": 3,
+      "probe": "cycle5 predicate recovery 9->10"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "reset_recovery:cycle5_full_cycle_realization:writes",
+        "reset_recovery:cycle5_full_cycle_realization:independent",
+        "reset_recovery:cycle5_full_cycle_realization:exact_restoration:witness"
+      ],
+      "n_failed_checks": 3,
+      "probe": "cycle5 exact restoration 10->9"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "reset_recovery:cycle5_spanning_tree_realization:writes",
+        "reset_recovery:cycle5_spanning_tree_realization:independent",
+        "reset_recovery:cycle5_spanning_tree_realization:predicate_recovery:witness"
+      ],
+      "n_failed_checks": 3,
+      "probe": "cycle5 tree predicate recovery 9->10"
+    },
+    {
+      "caught": true,
+      "example_failed": [
+        "headline:maintenance_exact_vs_predicate",
+        "headline:constructive_distance"
+      ],
+      "n_failed_checks": 2,
+      "probe": "headline cycle5/constructive distance flipped"
     }
   ]
 }

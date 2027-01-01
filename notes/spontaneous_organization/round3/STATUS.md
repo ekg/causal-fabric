@@ -3,16 +3,17 @@
 **Snapshot:** 2027-01-01, main integration after Round-2 completion drive.
 **Governing vision:** `DIRECTION.md`; operator acceptance recorded in
 `notes/autonomous_organization/dialectic/stage1/OPERATOR_ACCEPTANCE_20261231.md`.
-**Verification report:** `VERIFICATION_ROUND3.md` (2027-01-01 snapshot: 213
-tests passed across completed lanes; Lean `Round2Central.lean`,
-`LaneCExtinction.lean`, `Round3Lean.lean` compile rc0, standard axioms only;
-the report's A6/B4/B6 entries are superseded by the current corrected reruns
-below). Current auditor-corrected lane reruns: B4 15 tests passed (`b4_verify`
+**Verification report:** `VERIFICATION_ROUND3.md` (2027-01-01 preserved report;
+initial 213-test snapshot with a 14:17 corrected section; the report's
+A6/B4/B6/E3 entries are superseded by the current corrected reruns below).
+Current auditor-corrected lane reruns: B4 15 tests passed (`b4_verify`
 1715 checks/0 errors; explicit-history-phase worktree results sha `325e6fd2…`;
-committed correction baseline `1ae988a5…`), A6 12 tests passed (`verify.py` PASS
-21 check groups; data sha `635c7b2c…`), B6 13 tests passed (`verify_b6` 292/0,
-18/18 tamper; results sha `91e714e4…`), E3 (Round-2) 12 tests passed
-(`check_e3` 396/0; data sha `781838e2…`).
+committed correction baseline `1ae988a5…`), A6 13 tests passed (`verify.py` PASS
+22 check groups; data sha `e55a6e2b…`), B6 15 tests passed (`verify_b6` 315/315,
+27/27 tamper; results sha `4e8c55be…`), E3 (Round-2) 12 tests passed
+(`check_e3` 396/0; data sha `781838e2…`; E3_README sha `cfc6de57…`; manifest
+hashes match). `Round2Central`, `LaneCExtinction`, `Round3Lean` compile rc0
+with standard axioms only (Round3Lean sha `e038e79a…`).
 **Adversarial report:** `ADVERSARIAL_REVIEW_ROUND3.md`.
 
 ## Complete Round-3 lanes
@@ -42,10 +43,19 @@ vs full-occupancy `Theta(sqrt n)`; full-occupancy `Z^d` has
 `P^V(tau=inf)=1` for every `lambda>=0`, with fixed-site infection probability
 tending to 0 for `lambda<=lambda_c`, while for `lambda>lambda_c` the
 full-occupancy law converges to a nontrivial stationary distribution with
-positive fixed-site density; `P_n(tau>e^{bn})->1`
-is restricted to the macroscopic/full-occupancy initial law, while a single
-finite seed has positive early-extinction probability; exact star bridge
-probability `9502720/27544209<25/68<e^{-1}` preserved). Geometry layers
+positive fixed-site density (not necessarily full occupancy). The `K_n` caution
+is preserved: finite-`n` statements only, no locally finite infinite `K_n`
+limit, and the mean-field ODE/density is a moment closure, not a probability
+measure. On the star, hub seed `(1,0)` has first-event extinction `1/(N+1)` at
+unit rates (`1/(1+lambda*N)` general) vs leaf seed `(0,1)` `1/2`
+(`1/(1+lambda)` general); conditional on hub survival over any fixed positive
+interval `[0,t]`, `L_t ~ Bin(N,p_t)` with
+`p_t=(beta/(beta+delta))(1-e^{-(beta+delta)t})>0`, so a macroscopic leaf
+population forms w.h.p. The earlier claim that macroscopic initialization is
+necessary for hub-seed high-probability exponential survival is withdrawn;
+for a leaf seed the fixed `1/(1+lambda)` early-extinction precludes an
+unconditional `P_n(tau>e^{bn})->1`. Exact star bridge probability
+`9502720/27544209<25/68<e^{-1}` preserved). Geometry layers
 separate and costed register accounting is exact: B4 carries explicit history
 phase semantics (`seed_i` only on empty history at initial all-zero; after any
 event including extinction all seeds disabled; auditor word
@@ -57,7 +67,16 @@ and live enablers for propagation and live endpoints for installation; direct
 all-live is unreachable (all-live maintenance null; max reachable support 3
 bits, computed interleaved reset cycle 3 writes) while relay all-live is
 reachable (5 bits, 5 writes). The full-reset `n+e` identity requires the
-interleaved-reset assumption; simultaneous reset is absorbing. B6's capacity
+interleaved-reset assumption and is an exact-restoration identity (simultaneous
+reset is absorbing); predicate recovery has lower bound `2n-1` regardless of
+`e>=n-1`, with five-site cycle exact Dijkstra 10 exact vs 9 predicate (5 signal
+propagations + 4 register reinstalls), and spanning tree 9 vs 9. Effective
+distance is the executable constructive-event distance (`install`+`prop`); it
+equals realized graph distance only with frozen registers (prop-only). On the
+reachable damaged complete5 `P_5` example, graph distance `d_H(0,4)=4` and
+frozen prop-only distance 4, but executable constructive distance is 2 via
+`install:3, prop:3:4`; diameter-frontier and Hamiltonian diameters are
+frozen-register realized-subgraph diameters. B6's capacity
 condition applies to non-full states `1<=k<=M-1`: interior
 `D(k)=1-pk-p^k` for `1<=k<M`; all non-full states have positive drift iff
 `(M-1)p+p^{M-1}<1` (~`p<1/(M-1)`); full occupancy
@@ -67,7 +86,8 @@ Geometry is not universally idle under writable damage: on complete5 two
 reachable five-register goal states both constructed in 9 events require 0 vs
 1 repair after breaking edge (3,4) (non-bridge vs bridge); executable
 propagation distance uses exact 0-1 BFS (direct 1, relay 2; dead supplied link
-potential hop 2->1 while executable stays 2). Blinded discovery audits produced
+potential hop 2->1 while executable stays 2), and equality with realized graph
+distance requires frozen registers. Blinded discovery audits produced
 honest negative/out-of-sample boundaries; ablation and scheduler-information
 theories have exact finite counterexamples (D6 `MD`/`SED` separation is enabled
 by damaged value 2; raw-reset shared-event single-input-guard MGR gives
@@ -76,7 +96,13 @@ corrected additive-resource theorem preserves feasibility, combined-cost
 diamonds, endpoints, remaining budget and causal classes on the feasible slice,
 with only `P_UH`/`P_UC` equal to conditioned unrestricted laws; exact
 counterexample costs `1,1,2,2`, budget 3, horizon 2 gives budgeted
-`P_UE=P_US=1/6` vs conditioned unrestricted `1/5` (`P_UH=P_UC=1/5`).
+`P_UE=P_US=1/6` vs conditioned unrestricted `1/5` (`P_UH=P_UC=1/5`). E3's
+selection-information proof is corrected to
+`2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
+(`b_min=2^c`); path growth L6 reads `1/64 <= 7/32 <= 35/64` and cycle growth
+L6 reads `1/512 <= 11/32 <= 53/128`. Round3Lean's one-shot bit-setting model
+matches `e3_core` (`aa`/`bb` disabled, `r>=1`), compiles rc0 with standard
+axioms only, and the Python witness `ab`,`ba` is legal in all variants.
 Asymptotic definitions separate finite absorption, metastability and limit
 persistence. No physical/quantum/gravity lift is claimed, and no positive
 rootless autonomous cumulative-organization world has yet been demonstrated

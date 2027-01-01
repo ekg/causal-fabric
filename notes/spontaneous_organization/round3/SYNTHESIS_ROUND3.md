@@ -9,15 +9,20 @@ Round-2/3 orientations. Additive synthesis; no physical/quantum/gravity claims.*
 Under what conditions can an organization maintain and develop the causal
 fabric necessary for its own continued existence? Round 3 completed several
 interrupted Round-2 lanes and opened parallel alternative approaches.
-Verification snapshot: `VERIFICATION_ROUND3.md` (2027-01-01 snapshot: 213
-tests passed; Lean `Round2Central`, `LaneCExtinction`, `Round3Lean` rc0 with
-standard axioms; the report's A6/B4/B6 entries are superseded by the current
-auditor-corrected reruns below). Current corrected lane reruns: B4 15 tests
-passed (`b4_verify` 1715 checks/0 errors; current explicit-history-phase worktree
-results sha `325e6fd2…`; committed correction baseline `1ae988a5…`), A6 12 tests
-passed (`verify.py` PASS 21 check groups; data sha `635c7b2c…`), B6 13 tests
-passed (`verify_b6` 292/0, 18/18 tamper; results sha `91e714e4…`), E3 (Round-2)
-12 tests passed (`check_e3` 396/0; data sha `781838e2…`). Adversarial synthesis:
+Verification snapshot: `VERIFICATION_ROUND3.md` (2027-01-01 preserved report;
+initial 213-test snapshot with a 14:17 corrected section; the report's
+A6/B4/B6/E3 entries are superseded by the current auditor-corrected reruns
+below). Current corrected lane reruns: B4 15
+tests passed (`b4_verify` 1715 checks/0 errors; current explicit-history-phase
+worktree results sha `325e6fd2…`; committed correction baseline `1ae988a5…`),
+A6 13 tests passed (`verify.py` PASS 22 check groups; data sha `e55a6e2b…`),
+B6 15 tests passed (`verify_b6` 315/315, 27/27 tamper; results sha
+`4e8c55be…`), E3 (Round-2) 12 tests passed (`check_e3` 396/0; data sha
+`781838e2…`; E3_README sha `cfc6de57…`; manifest hashes match).
+`Round2Central`, `LaneCExtinction`, `Round3Lean` compile rc0 with standard
+axioms only (Round3Lean sha `e038e79a…`); its one-shot bit-setting model
+matches `e3_core` (`aa`/`bb` disabled, `r>=1`), and the Python witness
+`ab`,`ba` is legal in all variants. Adversarial synthesis:
 `ADVERSARIAL_REVIEW_ROUND3.md`.
 
 ## What was established (scoped)
@@ -39,18 +44,30 @@ passed (`verify_b6` 292/0, 18/18 tamper; results sha `91e714e4…`), E3 (Round-2
   `lambda>=0`, with fixed-site infection probability tending to 0 for
   `lambda<=lambda_c`, while for `lambda>lambda_c` the full-occupancy law
   converges to a nontrivial stationary distribution with positive fixed-site
-  density (not necessarily full occupancy); the
-  high-probability exponential-survival statement `P_n(tau>e^{bn})->1` is
-  explicitly restricted to the macroscopic/full-occupancy initial law, since a
-  single finite seed has positive early-extinction probability. The exact star
-  single-seed bridge bound is preserved: `N=32,lambda=1,K=16` probability
+  density (not necessarily full occupancy). The `K_n` caution is preserved:
+  finite-`n` statements only, no locally finite infinite `K_n` limit, and the
+  mean-field ODE/density is a moment closure, not a probability measure. On
+  the star, initial law is seed-location dependent: a single hub seed `(1,0)`
+  has first-event extinction `1/(N+1)` at unit rates (`1/(1+lambda*N)`
+  general), whereas a leaf seed `(0,1)` has `1/2` (`1/(1+lambda)` general),
+  independent of `N`. Conditional on hub survival over any fixed positive
+  interval `[0,t]`, leaves are independent two-state chains and
+  `L_t ~ Bin(N,p_t)` with `p_t=(beta/(beta+delta))(1-e^{-(beta+delta)t})>0`,
+  so a macroscopic leaf fraction forms w.h.p. (law of large numbers/Chernoff);
+  the earlier claim that macroscopic initialization is necessary for
+  hub-seed high-probability exponential survival is withdrawn. For a leaf seed
+  the fixed positive early-extinction probability `1/(1+lambda)` precludes an
+  unconditional `P_n(tau>e^{bn})->1` (Jo's Theorem 2.1 is stated for
+  macroscopic leaf occupancy). The exact star single-seed bridge bound is
+  preserved: `N=32,lambda=1,K=16` probability
   `9502720/27544209 < 25/68 < e^{-1}`. Finite `rho<1` still absorbs; brackets
   `minE <= 1/alpha <= maxE` are convexity bounds, not sharp lifetime laws.
   CTMC and UES event measures differ and must be declared.
 - **Endogenous geometry (B1, B4, B6).** Exact costed register accounting
-  (formation `2(n-1)`, maintenance `n+e`), register frontiers, writable-vs-
-  blocked damage distinctions, observer-identical/different-maintenance-cost
-  worlds, and B6's maintenance-capacity bound. B4 carries an explicit
+  (formation `2(n-1)`; exact-restoration maintenance `n+e`; predicate recovery
+  lower bound `2n-1`), register frontiers, writable-vs-blocked damage
+  distinctions, observer-identical/different-maintenance-cost worlds, and B6's
+  maintenance-capacity bound. B4 carries an explicit
   `first_distinction_available` history phase (`initial_empty_history` vs
   `post_first_event`): `seed_i` is enabled only on the empty history at the
   initial all-zero state; after any event, including extinction back to
@@ -68,8 +85,22 @@ passed (`verify_b6` 292/0, 18/18 tamper; results sha `91e714e4…`), E3 (Round-2
   all-live is reachable (5 live bits, 5 writes). Computed raw-transition
   interleaved reset-cycle costs are 3 vs 5 writes for maximal reachable live
   support 3 vs 5 bits. The full-reset identity `n+e` explicitly assumes
-  interleaved one-bit-at-a-time resets; a simultaneous reset of all live bits
-  leaves no live enabler and is absorbing. Capacity direction is corrected:
+  interleaved one-bit-at-a-time resets and is an **exact-restoration**
+  identity; a simultaneous reset of all live bits leaves no live enabler and
+  is absorbing. Recovery to the organization predicate `O` instead has lower
+  bound `n+(n-1)=2n-1` regardless of `e>=n-1`: on the five-site cycle
+  (`n=e=5`, ten initially live bits) exact Dijkstra gives 10 writes for exact
+  restoration but 9 for `O` recovery (5 signal propagations + 4 register
+  reinstalls); for a spanning tree (`e=n-1`) the two coincide at 9 vs 9.
+  Effective distance is the executable constructive-event distance (minimum
+  word of `install` and `prop` events); equality with the realized graph
+  shortest-path distance requires **frozen registers** (prop-only, no
+  installs). On a reachable damaged complete5 realization (`H(s)=P_5`, sites
+  1-4 dead, only site 0 live), the realized graph distance is
+  `d_H(0,4)=4`, the frozen prop-only distance is 4, but the executable
+  constructive distance is **2** via `install:3, prop:3:4`; the diameter/
+  register frontier and Hamiltonian-path diameters are frozen-register
+  realized-subgraph diameters. Capacity direction is corrected:
   additional realized registers lower the tolerable decay probability, not
   raise it; at `p=1/16` (`k_cap=15`), `D(14)>0` at `M=15` but `D(19)<0` at
   `M=20`. Geometry is not universally idle under writable damage: on complete5
@@ -104,6 +135,14 @@ passed (`verify_b6` 292/0, 18/18 tamper; results sha `91e714e4…`), E3 (Round-2
   its additive-resource theorem: order-independent additive accounting preserves
   feasibility, combined-cost operational diamonds (`c(a)+c(b)<=r`), endpoints,
   remaining budget and causal classes/trace partition on the feasible slice.
+  Its selection-information proof is corrected to
+  `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
+  (`b_min=2^c`); for path growth L6 (`p=7/32`, `b_min=64`, `N_G=35`) this is
+  `1/64 <= 7/32 <= 35/64`, and for cycle growth L6 (`p=11/32`,
+  `b_min=512`, `N_G=212`) it is `1/512 <= 11/32 <= 53/128`. Round3Lean's
+  one-shot bit-setting model matches `e3_core` (`aa`/`bb` disabled, `r>=1`),
+  compiles rc0 with standard axioms only, and the Python witness `ab`,`ba` is
+  legal in all variants (no-resource, additive, nonadditive).
   Fixed-horizon `P_UH` and `P_UC` equal the unrestricted laws conditioned on
   the feasible slice; `P_UE` and `P_US` do not, because sequential
   resource-feasible selection re-normalises over the currently affordable
@@ -136,7 +175,8 @@ passed (`verify_b6` 292/0, 18/18 tamper; results sha `91e714e4…`), E3 (Round-2
 - Completed Round-2 repairs: B1, B4, G4 notes/code verified (B4 corrected:
   1715/0 verifier checks, 15 tests, explicit history phase, current worktree
   results sha `325e6fd2…`; committed correction baseline `1ae988a5…`); E3
-  README corrected with Counterexample 1/6 vs 1/5 (Round-2 E3 note remains the
+  README corrected with Counterexample 1/6 vs 1/5 and the corrected
+  `2^{-c} <= p <= N_G 2^{-c}` sandwich proof (Round-2 E3 note remains the
   earlier short summary); G2 code verified without note.
 
 ## Adversarial boundary and next obligations

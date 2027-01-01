@@ -5492,6 +5492,140 @@
    }
   ]
  },
+ "star_initial_law_boundary": {
+  "conditional_leaf_formation": {
+   "chosen_interval": "t = log(3)",
+   "chosen_rates": {
+    "beta": "1",
+    "delta": "1"
+   },
+   "conclusion": "Conditional on hub survival through any fixed positive interval (hence p_t>0), P(L_t >= epsilon*N | hub survives [0,t]) -> 1 for every 0<epsilon<p_t (law of large numbers/Chernoff). Exact rows illustrate beta=delta=1, t=log(3), p_t=4/9, epsilon=1/4 (K=floor(N/4)) with the binomial tail increasing to 1. Thus macroscopic initial law is not necessary for hub-seed high-probability exponential survival; only the leaf seed has a fixed positive first-event extinction probability 1/(1+lambda) (1/2 at unit rates).",
+   "definition": "Given the hub stays infected throughout a fixed positive interval [0,t], each leaf is an independent two-state chain (0->1 at rate beta, 1->0 at rate delta), so starting from all healthy L_t ~ Bin(N,p_t) with p_t = beta/(beta+delta)*(1-exp(-(beta+delta)*t)).",
+   "hub_interval_survival_probability_exact": {
+    "denominator": 3,
+    "numerator": 1
+   },
+   "hub_interval_survival_probability_note": "At beta=delta=1 and t=log(3), P(hub stays active on [0,t]) = exp(-delta*t) = 1/3 from the hub seed; the conditional law below conditions on this positive-probability event.",
+   "macroscopic_fraction": "1/4",
+   "macroscopic_threshold": "K = floor(N/4)",
+   "p_t_decimal_approx": "0.444444444444",
+   "p_t_exact": "4/9",
+   "p_t_formula": "beta/(beta+delta)*(1-exp(-(beta+delta)*t))",
+   "rows": [
+    {
+     "K": 2,
+     "N_leaves": 8,
+     "P_Bin_ge_K_decimal_approx": "0.932849124559",
+     "P_Bin_ge_K_exact": {
+      "denominator": 43046721,
+      "numerator": 40156096
+     },
+     "macroscopic_threshold": "K = floor(N/4)"
+    },
+    {
+     "K": 4,
+     "N_leaves": 16,
+     "P_Bin_ge_K_decimal_approx": "0.968929392547",
+     "P_Bin_ge_K_exact": {
+      "denominator": 1853020188851841,
+      "numerator": 1795445725961216
+     },
+     "macroscopic_threshold": "K = floor(N/4)"
+    },
+    {
+     "K": 8,
+     "N_leaves": 32,
+     "P_Bin_ge_K_decimal_approx": "0.993035975826",
+     "P_Bin_ge_K_exact": {
+      "denominator": 381520424476945831628649898809,
+      "numerator": 378863507017875149103015133184
+     },
+     "macroscopic_threshold": "K = floor(N/4)"
+    },
+    {
+     "K": 16,
+     "N_leaves": 64,
+     "P_Bin_ge_K_decimal_approx": "0.999597687371",
+     "P_Bin_ge_K_exact": {
+      "denominator": 1310020508637620352391208095712502073964245732475093456566329,
+      "numerator": 1309493470842264517801065244031408257668048258472255321800704
+     },
+     "macroscopic_threshold": "K = floor(N/4)"
+    }
+   ]
+  },
+  "definition": "Star S_N with N leaves; first-event extinction from a single hub seed (1,0) versus a single leaf seed (0,1), and conditional macroscopic leaf formation given the hub survives a fixed positive interval [0,t].",
+  "first_event_extinction": {
+   "general_formulas": {
+    "hub_seed": "1/(1+lambda*N)",
+    "lambda": "beta/delta",
+    "leaf_seed": "1/(1+lambda)"
+   },
+   "rows": [
+    {
+     "N_leaves": 8,
+     "hub_seed_first_event_extinction_decimal_approx": "0.111111111111",
+     "hub_seed_first_event_extinction_exact": {
+      "denominator": 9,
+      "numerator": 1
+     },
+     "lambda": "1",
+     "leaf_seed_first_event_extinction_decimal_approx": "0.5",
+     "leaf_seed_first_event_extinction_exact": {
+      "denominator": 2,
+      "numerator": 1
+     },
+     "n_vertices": 9
+    },
+    {
+     "N_leaves": 16,
+     "hub_seed_first_event_extinction_decimal_approx": "0.0588235294118",
+     "hub_seed_first_event_extinction_exact": {
+      "denominator": 17,
+      "numerator": 1
+     },
+     "lambda": "1",
+     "leaf_seed_first_event_extinction_decimal_approx": "0.5",
+     "leaf_seed_first_event_extinction_exact": {
+      "denominator": 2,
+      "numerator": 1
+     },
+     "n_vertices": 17
+    },
+    {
+     "N_leaves": 32,
+     "hub_seed_first_event_extinction_decimal_approx": "0.0303030303030",
+     "hub_seed_first_event_extinction_exact": {
+      "denominator": 33,
+      "numerator": 1
+     },
+     "lambda": "1",
+     "leaf_seed_first_event_extinction_decimal_approx": "0.5",
+     "leaf_seed_first_event_extinction_exact": {
+      "denominator": 2,
+      "numerator": 1
+     },
+     "n_vertices": 33
+    },
+    {
+     "N_leaves": 64,
+     "hub_seed_first_event_extinction_decimal_approx": "0.0153846153846",
+     "hub_seed_first_event_extinction_exact": {
+      "denominator": 65,
+      "numerator": 1
+     },
+     "lambda": "1",
+     "leaf_seed_first_event_extinction_decimal_approx": "0.5",
+     "leaf_seed_first_event_extinction_exact": {
+      "denominator": 2,
+      "numerator": 1
+     },
+     "n_vertices": 65
+    }
+   ],
+   "unit_rate_summary": "At beta=delta=1, hub seed first-event extinction is 1/(N+1) (hub recovery before any of the N leaf infections), while leaf seed first-event extinction is 1/2 (leaf recovery before hub infection), independent of N."
+  }
+ },
  "star_single_seed_bridge": {
   "definition": "Star S_N with N leaves, hub seed (1,0), delta=1 normalization; q(N,K,lambda)=P(reach K infected leaves before first hub recovery) with lambda=beta/delta.",
   "exact_N32_lambda1_K16_example": {

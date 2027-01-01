@@ -240,6 +240,25 @@ def local_suppressed_death_product(N: int, K: int, beta: F, delta: F) -> F:
     return prod
 
 
+def local_binomial_tail(N: int, K: int, p: F) -> F:
+    """Independent exact P(Bin(N,p) >= K) by direct binomial sum."""
+    return sum(
+        F(math.comb(N, k)) * p**k * (F(1) - p) ** (N - k)
+        for k in range(K, N + 1)
+    )
+
+
+def local_star_first_event_extinction(N: int, beta: F, delta: F):
+    """First-event absorption probabilities from the star transition rates."""
+    # From (1,0): hub recovery rate delta to (0,0); leaf-infection rate beta*N.
+    hub_total = delta + beta * F(N)
+    hub_ext = delta / hub_total
+    # From (0,1): leaf recovery rate delta to (0,0); hub-infection rate beta*1.
+    leaf_total = delta + beta
+    leaf_ext = delta / leaf_total
+    return hub_ext, leaf_ext
+
+
 def make_edges(name: str, n: int):
     if name == "ring":
         return M.graph_edges_ring(n)
@@ -532,6 +551,50 @@ def check_star_bridge(D) -> None:
     )
 
 
+def check_star_initial_law_boundary(D) -> None:
+    sec = D.get("star_initial_law_boundary")
+    assert sec is not None, "missing star_initial_law_boundary section"
+    fe = sec["first_event_extinction"]
+    rows = fe["rows"]
+    assert [r["N_leaves"] for r in rows] == [8, 16, 32, 64]
+    for r in rows:
+        N = r["N_leaves"]
+        hub, leaf = local_star_first_event_extinction(N, F(1), F(1))
+        assert decode(r["hub_seed_first_event_extinction_exact"]) == hub == F(1, N + 1)
+        assert decode(r["leaf_seed_first_event_extinction_exact"]) == leaf == F(1, 2)
+        assert r["n_vertices"] == N + 1 and F(r["lambda"]) == 1
+    # General lambda formula check (independent rate ratio) at two nontrivial rates.
+    for N, lam in ((8, F(2)), (8, F(1, 2))):
+        hub, leaf = local_star_first_event_extinction(N, lam, F(1))
+        assert hub == F(1) / (F(1) + lam * F(N))
+        assert leaf == F(1) / (F(1) + lam)
+
+    cond = sec["conditional_leaf_formation"]
+    p_t = F(cond["p_t_exact"])
+    assert p_t == F(4, 9)
+    p_check = sp.simplify(sp.Rational(1, 2) * (1 - sp.exp(-2 * sp.log(3))))
+    assert p_check == sp.Rational(4, 9)
+    assert decode(cond["hub_interval_survival_probability_exact"]) == F(1, 3)
+    crows = cond["rows"]
+    assert [r["N_leaves"] for r in crows] == [8, 16, 32, 64]
+    prev = F(0)
+    for r in crows:
+        N = r["N_leaves"]
+        K = r["K"]
+        assert K == N // 4
+        tail = local_binomial_tail(N, K, p_t)
+        assert decode(r["P_Bin_ge_K_exact"]) == tail
+        assert tail > prev
+        prev = tail
+    assert prev > F(999, 1000)
+    ok(
+        "star initial-law boundary: hub-seed first-event extinction exactly 1/(N+1) at unit rates "
+        "(vs leaf seed 1/2, independent of N; 1/(1+lambda*N) vs 1/(1+lambda) generally); "
+        "conditional leaf count Bin(N,4/9) at beta=delta=1, t=log(3) recomputed exactly for "
+        "N=8,16,32,64 with K=floor(N/4), tails strictly increasing and > 999/1000 at N=64"
+    )
+
+
 def check_geometry_tables(D) -> None:
     g = D["geometry"]
     rows = g["matched_budget_rows"]
@@ -743,6 +806,7 @@ def main() -> None:
     check_subcritical_limit(D)
     check_initial_law_boundary(D)
     check_star_bridge(D)
+    check_star_initial_law_boundary(D)
     check_geometry_tables(D)
     check_ues_and_measure_distinction(D)
     check_numeric_flags(D)

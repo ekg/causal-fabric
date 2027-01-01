@@ -8,31 +8,51 @@ operator acceptance recorded in
 ## Verified artifacts (snapshot plus current auditor-corrected lane reruns)
 
 - A5: 11 tests passed; verify 629/0.
-- A6: 12 tests passed; `verify.py` PASS 21 check groups; current regenerated
-  data sha `635c7b2c…` (superseding the earlier `87293165…` snapshot). Corrected
-  statements: full-occupancy `Z^d` has `P^V(tau=inf)=1` for every `lambda>=0`;
-  fixed-site infection probability tends to 0 for `lambda<=lambda_c`, while
-  for `lambda>lambda_c` the full-occupancy law converges to a nontrivial
-  stationary distribution with positive fixed-site density; `P_n(tau>e^{bn})->1` restricted to the
-  macroscopic/full-occupancy initial law (a single finite seed has positive
-  early-extinction probability). Preserved: `1/lambda` mean factor,
+- A6: 13 tests passed; `verify.py` PASS 22 check groups; current regenerated
+  data sha `e55a6e2b…` (superseding `635c7b2c…`). Corrected statements:
+  full-occupancy `Z^d` has `P^V(tau=inf)=1` for every `lambda>=0`; fixed-site
+  infection probability tends to 0 for `lambda<=lambda_c`, while for
+  `lambda>lambda_c` the full-occupancy law converges to a nontrivial stationary
+  distribution with positive fixed-site density (not necessarily full
+  occupancy). The `K_n` caution is preserved: finite-`n` statements only, no
+  locally finite infinite `K_n` limit, and the mean-field ODE/density is a
+  moment closure, not a probability measure. Star initial-law correction: hub
+  seed `(1,0)` has first-event extinction `1/(N+1)` at unit rates
+  (`1/(1+lambda*N)` general) vs leaf seed `(0,1)` `1/2` (`1/(1+lambda)`
+  general), independent of `N`; conditional on hub survival over any fixed
+  positive interval `[0,t]`, `L_t ~ Bin(N,p_t)` with
+  `p_t=(beta/(beta+delta))(1-e^{-(beta+delta)t})>0`, so a macroscopic leaf
+  fraction forms w.h.p.; the earlier claim that macroscopic initialization is
+  necessary for hub-seed high-probability exponential survival is withdrawn.
+  For a leaf seed the fixed positive early-extinction probability
+  `1/(1+lambda)` precludes unconditional `P_n(tau>e^{bn})->1` (Jo's Theorem 2.1
+  is stated for macroscopic leaf occupancy). Preserved: `1/lambda` mean factor,
   `alpha=beta=0,delta=1,lambda=1/2` limit `2(1-2^{-n})->2`, single-seed
   `lambda_c(Z)` a.s. extinction, exact star bound
   `9502720/27544209<25/68<e^{-1}`.
 - A7: 11 tests passed; verify_qsd 3557/0.
-- B6: 13 tests passed; `verify_b6.py` 292/0 checks, 18/18 tamper probes;
-  results sha `91e714e4…` (superseding `9115c16d…`). Corrections verified:
+- B6: 15 tests passed; `verify_b6.py` 315/315 checks, 27/27 tamper probes;
+  results sha `4e8c55be…`; verification sha `b51523c0…` (superseding
+  `91e714e4…`/`d725431b…`). Corrections verified:
   observer worlds require active link registers and live enablers for
   propagation and live endpoints for installation; direct all-live
   `(1,1,1,1)` is unreachable (`maintenance_writes_per_cycle_all_live=null`;
   max reachable live support 3 bits, computed interleaved reset cycle 3 writes)
   while relay all-live `(1,1,1,1,1)` is reachable (5 live bits, computed
   interleaved cycle 5 writes); full-reset `n+e` identity assumes interleaved
-  resets and simultaneous reset is absorbing; capacity direction shows extra
+  resets and is **exact restoration**; predicate recovery has lower bound
+  `n+(n-1)=2n-1` (five-site cycle exact Dijkstra 10 exact vs 9 predicate, 5
+  signal propagations + 4 register reinstalls; spanning tree 9 vs 9);
+  simultaneous reset is absorbing; capacity direction shows extra
   registers lower tolerable decay (`p=1/16`: `D(14)>0` at `M=15`, `D(19)<0`
   at `M=20`); complete5 two reachable five-register goal states both
   constructed in 9 events require 0 vs 1 repair after breaking edge (3,4)
-  (non-bridge vs bridge); executable propagation distance by 0-1 BFS over
+  (non-bridge vs bridge); effective distance is executable constructive-event
+  distance (`install`+`prop`), equal to realized graph distance only with
+  frozen registers (prop-only); reachable damaged complete5 `P_5` example has
+  `d_H(0,4)=4`, prop-only 4, constructive 2 via `install:3,prop:3:4`;
+  diameter-frontier and Hamiltonian diameters are frozen-register
+  realized-subgraph diameters; executable propagation distance by 0-1 BFS over
   link-install/propagation events (direct 1, relay 2; dead supplied link
   potential hop 2->1, executable remains 2); hardcoded 4-vs-5 all-live claim
   removed from README.
@@ -44,13 +64,16 @@ operator acceptance recorded in
   1080/4096.
 - D7: partial; 13 tests passed; study rc0; no verifier/data/README.
 - E3 (Round-2, current corrected): 12 tests passed; `check_e3.py` 396/0;
-  data sha `781838e2…`; E3_README sha `9e517bab…`; manifest hashes match.
+  data sha `781838e2…`; E3_README sha `cfc6de57…`; manifest hashes match.
   Verified: feasibility, combined-cost diamonds (`c(a)+c(b)<=r`), endpoints,
   remaining budget and causal classes preserved on feasible slice; only
   `P_UH`/`P_UC` equal conditioned unrestricted laws; exact counterexample four
   independent one-shot events costs `1,1,2,2`, budget 3, horizon 2 gives
   budgeted `P_UE=P_US=1/6` vs conditioned unrestricted `1/5`
-  (`P_UH=P_UC=1/5`).
+  (`P_UH=P_UC=1/5`). Selection-information proof corrected to
+  `2^{-c} <= p <= N_G 2^{-c}`, equivalently `1 <= p*b_min <= N_G`
+  (`b_min=2^c`); path growth L6 `1/64 <= 7/32 <= 35/64`; cycle growth L6
+  `1/512 <= 11/32 <= 53/128`.
 - E6: 11 tests passed; check_e6 302/0. E7: 10 tests; verify_e7 143/0.
 - F5: 11 tests passed; check_f5 56/0. F6: 10 tests; check_f6 275/0, 6 tamper.
 - F7: 9 tests; verify 13/13.
@@ -69,18 +92,21 @@ operator acceptance recorded in
   no README/note/test/verifier.
 - Lean: `Round2Central.lean` sha `780e1b78…b968`,
   `LaneCExtinction.lean` sha `9f8e35c6…d66929`,
-  `Round3Lean.lean` sha `a764c63b…b42df` all compile rc0 with standard axioms
-  only. Round3Lean fixes only the narrower E3 feasibility/endpoint/cost/
+  `Round3Lean.lean` sha `e038e79a…` all compile rc0 with standard axioms
+  only. Round3Lean fixes the narrower E3 feasibility/endpoint/cost/
   remaining-budget quotient core (`additive_resource_quotient_sound`,
-  `diamond_additive_resource`), not selection-law restriction, and lacks an
-  operational Python correspondence.
-- Verification total snapshot: 213 tests passed (2027-01-01); current
-  post-audit reruns A6 12, B4 15, B6 13 passed (updating the per-lane sum to
-  221 if re-snapshotted, with E3's 12 Round-2 tests separate). The preserved
-  `VERIFICATION_ROUND3.md` file is a 12:12/12:57 snapshot and was not edited in
-  this docs-sync step; its A6/B4/B6 counts and hashes are superseded by the
-  current reruns above. Incomplete lanes remain A3, D7 partial, G6 plus missing
-  note/verifier files for G2 and absent lanes C5/B5/B7/D5/E5/G5/F4/E1.
+  `diamond_additive_resource`), not selection-law restriction; its one-shot
+  `bitStep` matches `TwoSiteBitWorld` in `e3_core.py` (`aa`/`bb` disabled,
+  nonadditive `r>=1`), and the Python witness `ab`,`ba` is legal in all
+  variants (no-resource, additive, nonadditive).
+- Verification total snapshot: 213 tests passed (2027-01-01 12:12 snapshot);
+  current post-audit reruns A6 13, B4 15, B6 15 passed (per-lane sum 227 if
+  re-snapshotted, with E3's 12 Round-2 tests separate). The preserved
+  `VERIFICATION_ROUND3.md` file is a 14:17 snapshot and was not edited in this
+  docs-sync step; its A6/B4/B6/E3 counts and hashes are superseded by the
+  current reruns above. Incomplete lanes remain A3 (py_compile only), D7
+  partial, G6 code/results only, G2 note absent, and absent lanes
+  C5/B5/B7/D5/E5/G5/F4/E1.
 
 ## Read-only/prior context
 
@@ -103,9 +129,15 @@ shared-event single-input-guard MGR collapses to SED=MD. B4 graph hop metrics
 are not executable conduct costs; operational accessibility uses executable
 conduct events and full-alphabet controls, and first-distinction permission is
 part of the history phase, not physical state equality. B6 geometry-idle is
-claimed only for the specific quantities named (interleaved full-reset count,
-signal-kill repair, canonical-tree values, stochastic chain through `M`), not
-for writable register-break repair; simultaneous all-live reset is absorbing;
-capacity statements concern non-full states only. E3 additive preservation
-covers feasibility/diamonds/endpoints/remaining budget/causal classes, not
-`P_UE`/`P_US` restriction.
+claimed only for the specific quantities named (exact-restoration full-reset
+count, predicate-recovery minimum `2n-1`, signal-kill repair, canonical-tree
+values, stochastic chain through `M`), not for writable register-break repair;
+simultaneous all-live reset is absorbing; capacity statements concern non-full
+states only; effective distance equals realized graph distance only with
+frozen registers. A6 star hub-seed survival does not require macroscopic
+initialization (conditional binomial leaf formation); only the leaf seed has
+fixed positive early-extinction probability `1/(1+lambda)`. E3 additive
+preservation covers feasibility/diamonds/endpoints/remaining budget/causal
+classes, not `P_UE`/`P_US` restriction; its selection-information proof
+inequality is `2^{-c} <= p <= N_G 2^{-c}` equivalently
+`1 <= p*b_min <= N_G`.

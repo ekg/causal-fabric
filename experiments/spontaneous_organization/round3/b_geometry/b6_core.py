@@ -44,6 +44,7 @@ from __future__ import annotations
 from collections import deque
 from dataclasses import dataclass
 from fractions import Fraction
+from heapq import heappop, heappush
 from itertools import combinations
 from math import comb
 from typing import Any, Callable, Dict, Iterable, Iterator, List, Optional, Sequence, Set, Tuple
@@ -872,6 +873,271 @@ def _shortest_constructive_word_to_goal(
                 return dist[nxt], word
             q.append(nxt)
     return None, None
+
+
+def realized_graph_distance(w: EndogenousWorld, state: Tuple[int, int], src: int, dst: int) -> Optional[int]:
+    """Shortest-path distance in the realized graph H(s) (frozen registers).
+
+    H(s) is the subgraph of supplied edges whose link register is 1 at
+    ``state``.  This is a graph-metric quantity only; it is neither the
+    executable constructive distance when install events are allowed nor a
+    physical distance.
+    """
+    if src == dst:
+        return 0
+    reg = state[1]
+    sub = [w.edges[i] for i in range(w.r) if (reg >> i) & 1]
+    d = bfs_dist(w.n, adjacency(w.n, sub), src)
+    return None if d[dst] < 0 else d[dst]
+
+
+def shortest_event_word_to_live(
+    w: EndogenousWorld, start: Tuple[int, int], dst: int,
+    allowed_kinds: Sequence[str],
+) -> Dict[str, Any]:
+    """Exact BFS over events of ``allowed_kinds`` to make signal ``dst`` live.
+
+    ``allowed_kinds`` is e.g. ``("install", "prop")`` for executable
+    constructive distance (both event kinds cost 1) or ``("prop",)`` for the
+    frozen-register prop-only distance.  Returns the minimum event count and a
+    shortest witness word from ``start`` to any state with ``dst`` live.
+    """
+    if (start[0] >> dst) & 1:
+        return {"reachable": True, "event_count": 0, "witness_word": [],
+                "allowed_kinds": list(allowed_kinds)}
+    allowed_set = set(allowed_kinds)
+    allowed = [ev for ev in w.event_names() if ev.split(":")[0] in allowed_set]
+    dist: Dict[Tuple[int, int], int] = {start: 0}
+    parent: Dict[Tuple[int, int], Tuple[Tuple[int, int], str]] = {}
+    q: deque[Tuple[int, int]] = deque([start])
+    while q:
+        st = q.popleft()
+        for ev in allowed:
+            nxt = w.apply(st, ev)
+            if nxt is None or nxt == st or nxt in dist:
+                continue
+            dist[nxt] = dist[st] + 1
+            parent[nxt] = (st, ev)
+            if (nxt[0] >> dst) & 1:
+                word: List[str] = []
+                cur = nxt
+                while cur != start:
+                    prev, pev = parent[cur]
+                    word.append(pev)
+                    cur = prev
+                word.reverse()
+                return {"reachable": True, "event_count": dist[nxt],
+                        "witness_word": word, "allowed_kinds": list(allowed_kinds)}
+            q.append(nxt)
+    return {"reachable": False, "event_count": None, "witness_word": None,
+            "allowed_kinds": list(allowed_kinds)}
+
+
+def complete5_damaged_constructive_distance() -> Dict[str, Any]:
+    """Complete5 damaged realization: realized distance 4 vs constructive 2.
+
+    Start from the reachable five-register cycle realization A of the
+    writable-break counterexample, break the register of supplied edge (0,4)
+    (register index 3 in the sorted complete5 edge list), leaving the realized
+    path 0-1-2-3-4, and damage signal sites 1..4 dead so only site 0 is live.
+    The damaged state is reachable from the one-seed initial state by the
+    9-event formation word followed by break:3, kill:1, kill:2, kill:3, kill:4.
+
+    In this state d_H(0,4) = 4 and the frozen-register (prop-only) distance is
+    4, but the executable constructive distance is 2 via install:3 (the
+    supplied edge (0,4)) and prop:3:4.  Equality between realized graph
+    distance and propagation distance therefore requires frozen registers
+    (prop-only events, no installs).
+    """
+    n, edges = world_specs5()["complete5"]
+    w = EndogenousWorld("complete5", n, edges)
+    cycle_edges = norm_edges(n, [(0, 1), (1, 2), (2, 3), (3, 4), (0, 4)])
+    cycle_reg = w.reg_mask(cycle_edges)
+    goal = (w.full_live, cycle_reg)
+    d_form, form_word = _shortest_constructive_word_to_target(w, (1, 0), goal)
+    assert d_form == 9 and form_word is not None
+    break_idx = w.edges.index((0, 4))
+    assert break_idx == 3
+    damage_word = [f"break:{break_idx}"] + [f"kill:{v}" for v in range(1, n)]
+    st = goal
+    assert w.is_goal(st)
+    for ev in damage_word:
+        st = w.apply(st, ev)
+        assert st is not None
+    live, reg = st
+    realized_edges = [list(w.edges[i]) for i in range(w.r) if (reg >> i) & 1]
+    d_real = realized_graph_distance(w, st, 0, 4)
+    frozen = shortest_event_word_to_live(w, st, 4, ("prop",))
+    constructive = shortest_event_word_to_live(w, st, 4, ("install", "prop"))
+    assert d_real == 4
+    assert frozen["event_count"] == 4
+    assert constructive["event_count"] == 2
+    assert constructive["witness_word"] == ["install:3", "prop:3:4"]
+    # the damaged state is reachable from the one-seed initial state
+    replay = (1, 0)
+    for ev in form_word + damage_word:
+        replay = w.apply(replay, ev)
+        assert replay is not None
+    assert replay == st
+    return {
+        "world": "complete5",
+        "n": n,
+        "m_supplied_edges": len(edges),
+        "source_goal_realization": "writable_damage_break_counterexample.networks.edge34_on_cycle",
+        "source_goal_edges": [list(e) for e in cycle_edges],
+        "formation_events_from_one_seed": d_form,
+        "formation_witness_word": form_word,
+        "damage_word_from_goal": damage_word,
+        "reachable_from_initial": True,
+        "reachable_from_initial_witness": form_word + damage_word,
+        "damaged_state_live_bits": [1 if (live >> i) & 1 else 0 for i in range(n)],
+        "damaged_state_register_mask": reg,
+        "realized_edges": realized_edges,
+        "realized_graph_distance_0_to_4": d_real,
+        "frozen_register_prop_distance_0_to_4": frozen["event_count"],
+        "frozen_register_witness_word": frozen["witness_word"],
+        "executable_constructive_distance_0_to_4": constructive["event_count"],
+        "executable_constructive_witness_word": constructive["witness_word"],
+        "equality_with_realized_graph_distance_requires_frozen_registers": bool(
+            frozen["event_count"] == d_real
+            and constructive["event_count"] < d_real),
+        "note": "Reachable damaged complete5 realization (five-register cycle A "
+                "with register 3 / edge (0,4) broken, sites 1..4 damaged dead, "
+                "only site 0 live). Realized graph H(s) is the path 0-1-2-3-4; "
+                "d_H(0,4)=4 and prop-only (frozen-register) distance is 4, but "
+                "executable constructive distance is 2 via install:3, prop:3:4. "
+                "Effective distance equals realized graph distance only under "
+                "frozen registers (prop-only; no installs).",
+    }
+
+
+def _reset_recovery_bfs(
+    w: EndogenousWorld, target: Tuple[int, int],
+    goal_fn: Callable[[Tuple[int, int]], bool], max_writes: int,
+) -> Dict[str, Any]:
+    """Exact Dijkstra over (live, reg, reset_mask) for an interleaved reset cycle.
+
+    Start at ``target``.  The adversary resets each bit that is live in
+    ``target`` at least once, one bit at a time (cost 0); resets are only
+    applied to currently-live target bits and at most once per bit (repeating a
+    reset cannot lower the number of writes and can be deleted).  A reset that
+    would leave no live signal enabler is disallowed.  Constructive install/prop
+    events cost 1 and may be interleaved arbitrarily.  Goal: ``reset_mask``
+    covers every target-live bit and the current (live, reg) satisfies
+    ``goal_fn``.
+    """
+    live_bits = ([(0, i) for i in range(w.n) if (target[0] >> i) & 1]
+                 + [(1, i) for i in range(w.r) if (target[1] >> i) & 1])
+    full_mask = (1 << len(live_bits)) - 1
+    start = (target[0], target[1], 0)
+    dist: Dict[Tuple[int, int, int], int] = {start: 0}
+    parent: Dict[Tuple[int, int, int], Tuple[Tuple[int, int, int], str]] = {}
+    heap: List[Tuple[int, Tuple[int, int, int]]] = [(0, start)]
+    constructive = [ev for ev in w.event_names() if ev.startswith(("install:", "prop:"))]
+    while heap:
+        d, key = heappop(heap)
+        if d != dist.get(key):
+            continue
+        live, reg, rm = key
+        if rm == full_mask and goal_fn((live, reg)):
+            actions: List[str] = []
+            cur = key
+            while cur in parent:
+                prev, act = parent[cur]
+                actions.append(act)
+                cur = prev
+            actions.reverse()
+            return {
+                "found": True,
+                "writes": d,
+                "witness_actions": actions,
+                "n_states_explored": len(dist),
+            }
+        if d > max_writes:
+            continue
+        # adversary resets (cost 0)
+        for k, (kind, idx) in enumerate(live_bits):
+            if (rm >> k) & 1:
+                continue
+            if kind == 0:
+                if not ((live >> idx) & 1):
+                    continue
+                nl = live & ~(1 << idx)
+                if nl == 0:
+                    continue  # keep at least one live signal enabler
+                ns = (nl, reg, rm | (1 << k))
+                label = f"reset:signal:{idx}"
+            else:
+                if not ((reg >> idx) & 1):
+                    continue
+                ns = (live, reg & ~(1 << idx), rm | (1 << k))
+                label = f"reset:register:{idx}"
+            if d < dist.get(ns, 10 ** 9):
+                dist[ns] = d
+                parent[ns] = (key, label)
+                heappush(heap, (d, ns))
+        # constructive writes (cost 1)
+        for ev in constructive:
+            nxt = w.apply((live, reg), ev)
+            if nxt is None or nxt == (live, reg):
+                continue
+            ns = (nxt[0], nxt[1], rm)
+            nd = d + 1
+            if nd < dist.get(ns, 10 ** 9):
+                dist[ns] = nd
+                parent[ns] = (key, ev)
+                heappush(heap, (nd, ns))
+    return {"found": False, "writes": None, "witness_actions": None,
+            "n_states_explored": len(dist)}
+
+
+def reset_recovery_report(w: EndogenousWorld, target: Tuple[int, int]) -> Dict[str, Any]:
+    """Exact reset-cycle costs: exact restoration vs organization-predicate recovery.
+
+    The adversary resets every bit live in ``target`` at least once, interleaved
+    with constructive writes.  ``exact_restoration_writes`` is the exact minimum
+    number of constructive writes to end in ``target`` itself (lower bound
+    n+e = number of live bits of target).  ``predicate_recovery_writes`` is the
+    exact minimum to end in the organization predicate O (lower bound
+    n+(n-1) = 2n-1 when all e>=n-1 realized registers are reset).  For a
+    spanning tree (e=n-1) the two coincide at 2n-1; for e>n-1 they can differ.
+    """
+    live_bits = ([(0, i) for i in range(w.n) if (target[0] >> i) & 1]
+                 + [(1, i) for i in range(w.r) if (target[1] >> i) & 1])
+    m_live = len(live_bits)
+    e_regs = sum(1 for kind, _ in live_bits if kind == 1)
+    exact = _reset_recovery_bfs(w, target, lambda st: st == target, m_live)
+    predicate = _reset_recovery_bfs(w, target, w.is_goal, m_live)
+    exact_lower = m_live
+    predicate_lower = w.n + (w.n - 1)
+    return {
+        "world": w.name,
+        "n": w.n,
+        "m_supplied_edges": w.r,
+        "target_live_bits": [1 if (target[0] >> i) & 1 else 0 for i in range(w.n)],
+        "target_register_mask": target[1],
+        "target_register_count": e_regs,
+        "target_edges": [list(w.edges[i]) for i in range(w.r) if (target[1] >> i) & 1],
+        "target_goal_satisfied": w.is_goal(target),
+        "n_initially_live_bits": m_live,
+        "exact_restoration_lower_bound": exact_lower,
+        "predicate_recovery_lower_bound": predicate_lower,
+        "exact_restoration_writes": exact["writes"],
+        "exact_restoration_witness_actions": exact["witness_actions"],
+        "exact_restoration_matches_lower_bound": bool(
+            exact["found"] and exact["writes"] == exact_lower),
+        "predicate_recovery_writes": predicate["writes"],
+        "predicate_recovery_witness_actions": predicate["witness_actions"],
+        "predicate_recovery_matches_lower_bound": bool(
+            predicate["found"] and predicate["writes"] == predicate_lower),
+        "n_states_explored_exact": exact["n_states_explored"],
+        "n_states_explored_predicate": predicate["n_states_explored"],
+        "reset_semantics": "adversary resets each target-live bit at least once "
+                           "one bit at a time (cost 0) interleaved with constructive "
+                           "writes (cost 1), keeping at least one live signal "
+                           "enabler; repeated resets of a bit are omitted because "
+                           "they cannot reduce the write count",
+    }
 
 
 def writable_break_counterexample_complete5() -> Dict[str, Any]:

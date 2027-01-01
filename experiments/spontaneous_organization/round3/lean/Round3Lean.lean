@@ -30,9 +30,11 @@ defect of declaring never-co-enabled events independent.
   adjacent operational-diamond swaps) have the same base endpoint and the same
   total cost, and remain executable with the same remaining budget.
 * `additive_resource_witness`: a positive two-bit witness with two independent
-  events, additive cost 1, initial budget 2, where `[0,1]` and `[1,0]` are
-  distinct but trace-equivalent histories reaching the same endpoint and same
-  remaining budget 0.
+  one-shot bit-setting events (repeated setting disabled, matching
+  `TwoSiteBitWorld` in `round2/e_scheduler_information/e3_core.py`), additive
+  cost 1, initial budget 2, where `[0,1]` and `[1,0]` are the only legal
+  length-two words, distinct but trace-equivalent histories reaching the same
+  endpoint and same remaining budget 0.
 * `nonAdditive_splits_class`: boundary counterexample showing that order-
   dependent resource updates can keep both orders legal and organizationally
   equal while splitting the operational class, so additivity is necessary.
@@ -264,15 +266,41 @@ end AdditiveResource
 
 section PositiveWitness
 
-/-- Two independent bits: action `0` sets the first bit, action `1` sets the
-second bit; every action costs one unit. -/
+/-- Two independent one-shot bits: action `0` sets the first bit only while it
+is unset, action `1` sets the second bit only while it is unset; every action
+costs one unit.  This matches the executable `TwoSiteBitWorld` transition
+system in `round2/e_scheduler_information/e3_core.py`, where repeated setting
+of an already-set bit is disabled (both `aa` and `bb` are illegal). -/
 def bitStep (s : Bool × Bool) (a : Fin 2) : Option (Bool × Bool) :=
-  if a = 0 then some (true, s.2) else some (s.1, true)
+  if a = 0 then
+    if s.1 = true then none else some (true, s.2)
+  else
+    if s.2 = true then none else some (s.1, true)
 
 def bitCost (_ : Fin 2) : Nat := 1
 
 lemma bit_diamond : Diamond bitStep (false, false) 0 1 := by
   refine ⟨(true, true), ?_, ?_⟩ <;> decide
+
+/-- Exhaustive length-two transition table of `bitStep`: the only legal
+length-two words are `[0,1]` and `[1,0]`; repeated setting of an already-set
+bit (`[0,0]`, `[1,1]`) is disabled.  This is the exact executable law check
+against `TwoSiteBitWorld` in `e3_core.py`. -/
+lemma bit_length_two_transitions :
+    run bitStep (false, false) [(0 : Fin 2), 0] = none ∧
+    run bitStep (false, false) [(0 : Fin 2), 1] = some (true, true) ∧
+    run bitStep (false, false) [1, (0 : Fin 2)] = some (true, true) ∧
+    run bitStep (false, false) [1, (1 : Fin 2)] = none := by
+  decide
+
+/-- Repeated one-shot setting remains disabled under the additive resource
+wrapper at budget 2, matching `TwoSiteBitWorld("additive")` in `e3_core.py`. -/
+lemma bit_resource_repeated_disabled :
+    run (ResourceStep bitStep bitCost) ((false, false), 2) [(0 : Fin 2), 0] =
+        none ∧
+    run (ResourceStep bitStep bitCost) ((false, false), 2) [1, (1 : Fin 2)] =
+        none := by
+  decide
 
 lemma bit_traceStep :
     TraceStep bitStep (false, false) [(0 : Fin 2), 1] [1, 0] := by
@@ -286,10 +314,13 @@ lemma bit_traceEq :
     TraceEq bitStep (false, false) [(0 : Fin 2), 1] [1, 0] :=
   Relation.ReflTransGen.single bit_traceStep
 
-/-- Positive witness: two distinct, trace-equivalent histories with an actual
-operational diamond, additive cost 2, initial budget 2.  Both histories reach
-the same organization endpoint `(true, true)` and the same remaining budget 0.
-This makes the quotient soundness theorem nonvacuous. -/
+/-- Positive witness: two distinct, trace-equivalent one-shot histories with an
+actual operational diamond, additive cost 2, initial budget 2.  Both histories
+reach the same organization endpoint `(true, true)` and the same remaining
+budget 0, while repeated setting `[0,0]` and `[1,1]` is disabled; hence the
+witness reproduces the executable `TwoSiteBitWorld` transition system rather
+than a repeatable-set variant.  This makes the quotient soundness theorem
+nonvacuous. -/
 theorem additive_resource_witness :
     TraceEq bitStep (false, false) [(0 : Fin 2), 1] [1, 0] ∧
     Diamond bitStep (false, false) 0 1 ∧
@@ -298,17 +329,16 @@ theorem additive_resource_witness :
     run (ResourceStep bitStep bitCost) ((false, false), 2) [(0 : Fin 2), 1] =
       some ((true, true), 0) ∧
     run (ResourceStep bitStep bitCost) ((false, false), 2) [1, (0 : Fin 2)] =
-      some ((true, true), 0) := by
-  have h01 : run bitStep (false, false) [(0 : Fin 2), 1] = some (true, true) := by
-    decide
-  have h10 : run bitStep (false, false) [1, (0 : Fin 2)] = some (true, true) := by
-    decide
+      some ((true, true), 0) ∧
+    run bitStep (false, false) [(0 : Fin 2), 0] = none ∧
+    run bitStep (false, false) [1, (1 : Fin 2)] = none := by
+  obtain ⟨h00, h01, h10, h11⟩ := bit_length_two_transitions
   obtain ⟨_, _, hres⟩ :=
     additive_resource_quotient_sound bitStep bitCost bit_traceEq h01 2
       (by decide)
   have h01r := run_resource_of_run bitStep bitCost [(0 : Fin 2), 1]
     (false, false) (true, true) 2 h01 (by decide)
-  refine ⟨bit_traceEq, bit_diamond, h01, h10, ?_, ?_⟩
+  refine ⟨bit_traceEq, bit_diamond, h01, h10, ?_, ?_, h00, h11⟩
   · simpa [bitCost, totalCost] using h01r
   · simpa [bitCost, totalCost] using hres
 
@@ -325,12 +355,22 @@ end PositiveWitness
 
 section NonAdditiveBoundary
 
-/-- Same two bits, but resource updates are order-dependent: action `0` maps
-`r ↦ r + 1` and action `1` maps `r ↦ 2r`.  Initial resource is 1. -/
+/-- Same two one-shot bits, but resource updates are order-dependent: action
+`0` maps `r ↦ r + 1` and action `1` maps `r ↦ 2r`.  Initial resource is 1.  As
+in `TwoSiteBitWorld("nonadditive")` in `e3_core.py`, insufficient budget or
+setting an already-set bit is disabled, so repeated `aa`/`bb` are illegal. -/
 def nonAddStep : (Bool × Bool) × Nat → Fin 2 → Option ((Bool × Bool) × Nat)
   | ((b₀, b₁), r), a =>
-      if a = 0 then some ((true, b₁), r + 1)
-      else some ((b₀, true), 2 * r)
+      if r < 1 then none
+      else if a = 0 then
+        if b₀ = true then none else some ((true, b₁), r + 1)
+      else
+        if b₁ = true then none else some ((b₀, true), 2 * r)
+
+lemma nonAdd_repeated_disabled :
+    run nonAddStep ((false, false), 1) [(0 : Fin 2), 0] = none ∧
+    run nonAddStep ((false, false), 1) [1, (1 : Fin 2)] = none := by
+  decide
 
 lemma nonAdd_runs :
     run nonAddStep ((false, false), 1) [(0 : Fin 2), 1] =
@@ -339,7 +379,7 @@ lemma nonAdd_runs :
         some ((true, true), 3) := by
   constructor <;> decide
 
-/-- Non-additive boundary: both orders remain legal and reach the same
+/-- Non-additive boundary: both one-shot orders remain legal and reach the same
 organization endpoint, but their resource endpoints differ, so no operational
 diamond exists at the resource state and the two histories lie in distinct
 causal classes.  This delimits the additivity hypothesis of the soundness
@@ -380,6 +420,9 @@ end SpontaneousOrganization.Round3Lean
 #print axioms SpontaneousOrganization.Round3Lean.run_resource_of_run
 #print axioms SpontaneousOrganization.Round3Lean.diamond_additive_resource
 #print axioms SpontaneousOrganization.Round3Lean.additive_resource_quotient_sound
+#print axioms SpontaneousOrganization.Round3Lean.bit_length_two_transitions
+#print axioms SpontaneousOrganization.Round3Lean.bit_resource_repeated_disabled
 #print axioms SpontaneousOrganization.Round3Lean.additive_resource_witness
 #print axioms SpontaneousOrganization.Round3Lean.budget_boundary
+#print axioms SpontaneousOrganization.Round3Lean.nonAdd_repeated_disabled
 #print axioms SpontaneousOrganization.Round3Lean.nonAdditive_splits_class

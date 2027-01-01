@@ -545,6 +545,113 @@ def star_bridge_study() -> Dict[str, Any]:
     }
 
 
+def star_initial_law_boundary_study() -> Dict[str, Any]:
+    """Exact hub-seed vs leaf-seed first-event extinction and conditional leaf formation.
+
+    At unit rates beta=delta=1, a hub seed (1,0) has first-event extinction
+    probability 1/(N+1) (hub recovery before any of the N leaf infections),
+    whereas a leaf seed (0,1) has first-event extinction probability 1/2
+    (leaf recovery before hub infection), independent of N.  Conditional on
+    the hub surviving a fixed positive interval [0,t], each leaf is an
+    independent two-state chain, so L_t ~ Bin(N, p_t) with
+    p_t = beta/(beta+delta) * (1-exp(-(beta+delta)*t)) > 0.  At beta=delta=1
+    and t=log(3), p_t=4/9; for K=floor(N/4) the exact binomial tail
+    P(L_t >= K | hub survives [0,t]) increases to 1 with N.
+    """
+    first_event_rows: List[Dict[str, Any]] = []
+    for N in (8, 16, 32, 64):
+        probs = M.star_first_event_extinction(N, F(1), F(1))
+        first_event_rows.append(
+            {
+                "N_leaves": N,
+                "n_vertices": N + 1,
+                "lambda": "1",
+                "hub_seed_first_event_extinction_exact": exact(probs["hub_seed"]),
+                "hub_seed_first_event_extinction_decimal_approx": frac_dec(probs["hub_seed"]),
+                "leaf_seed_first_event_extinction_exact": exact(probs["leaf_seed"]),
+                "leaf_seed_first_event_extinction_decimal_approx": frac_dec(probs["leaf_seed"]),
+            }
+        )
+
+    # Exact conditional p_t at unit rates and t=log(3): 1/2*(1-1/3)=4/9.
+    t_expr = sp.log(3)
+    p_expr = sp.simplify(
+        M.star_conditional_leaf_infection_probability(F(1), F(1), t_expr)
+    )
+    assert p_expr == sp.Rational(4, 9)
+    p_t = F(4, 9)
+    conditional_rows: List[Dict[str, Any]] = []
+    for N in (8, 16, 32, 64):
+        K = N // 4
+        tail = M.binomial_tail_probability(N, K, p_t)
+        conditional_rows.append(
+            {
+                "N_leaves": N,
+                "K": K,
+                "macroscopic_threshold": "K = floor(N/4)",
+                "P_Bin_ge_K_exact": exact(tail),
+                "P_Bin_ge_K_decimal_approx": frac_dec(tail),
+            }
+        )
+
+    return {
+        "definition": (
+            "Star S_N with N leaves; first-event extinction from a single hub "
+            "seed (1,0) versus a single leaf seed (0,1), and conditional "
+            "macroscopic leaf formation given the hub survives a fixed positive "
+            "interval [0,t]."
+        ),
+        "first_event_extinction": {
+            "general_formulas": {
+                "hub_seed": "1/(1+lambda*N)",
+                "leaf_seed": "1/(1+lambda)",
+                "lambda": "beta/delta",
+            },
+            "unit_rate_summary": (
+                "At beta=delta=1, hub seed first-event extinction is 1/(N+1) "
+                "(hub recovery before any of the N leaf infections), while leaf "
+                "seed first-event extinction is 1/2 (leaf recovery before hub "
+                "infection), independent of N."
+            ),
+            "rows": first_event_rows,
+        },
+        "conditional_leaf_formation": {
+            "definition": (
+                "Given the hub stays infected throughout a fixed positive "
+                "interval [0,t], each leaf is an independent two-state chain "
+                "(0->1 at rate beta, 1->0 at rate delta), so starting from all "
+                "healthy L_t ~ Bin(N,p_t) with p_t = "
+                "beta/(beta+delta)*(1-exp(-(beta+delta)*t))."
+            ),
+            "chosen_rates": {"beta": "1", "delta": "1"},
+            "chosen_interval": "t = log(3)",
+            "p_t_formula": "beta/(beta+delta)*(1-exp(-(beta+delta)*t))",
+            "p_t_exact": str(p_t),
+            "p_t_decimal_approx": frac_dec(p_t),
+            "hub_interval_survival_probability_exact": exact(F(1, 3)),
+            "hub_interval_survival_probability_note": (
+                "At beta=delta=1 and t=log(3), P(hub stays active on [0,t]) = "
+                "exp(-delta*t) = 1/3 from the hub seed; the conditional law "
+                "below conditions on this positive-probability event."
+            ),
+            "macroscopic_fraction": "1/4",
+            "macroscopic_threshold": "K = floor(N/4)",
+            "rows": conditional_rows,
+            "conclusion": (
+                "Conditional on hub survival through any fixed positive interval "
+                "(hence p_t>0), P(L_t >= epsilon*N | hub survives [0,t]) -> 1 "
+                "for every 0<epsilon<p_t (law of large numbers/Chernoff). Exact "
+                "rows illustrate beta=delta=1, t=log(3), p_t=4/9, epsilon=1/4 "
+                "(K=floor(N/4)) with the binomial tail increasing to 1. Thus "
+                "macroscopic initial law is not necessary for hub-seed "
+                "high-probability exponential survival; only the leaf seed has "
+                "a fixed positive first-event extinction probability 1/(1+lambda) "
+                "(1/2 at unit rates)."
+            ),
+        },
+    }
+
+
 def numeric_diagnostics() -> Dict[str, Any]:
     """Explicitly numeric (floating point) cross-checks; not load-bearing."""
     out: Dict[str, Any] = {"label": "numeric_diagnostic_float_not_exact"}
@@ -627,6 +734,7 @@ def main() -> None:
         "basal": basal_study(),
         "geometry": geometry_study(),
         "star_single_seed_bridge": star_bridge_study(),
+        "star_initial_law_boundary": star_initial_law_boundary_study(),
         "numeric_diagnostics": numeric_diagnostics(),
     }
     path = DATA_DIR / "results.json"

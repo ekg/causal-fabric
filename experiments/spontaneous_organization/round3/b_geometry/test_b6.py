@@ -372,6 +372,95 @@ def test_stochastic_chain_exact():
     assert float(e21) / float(e19) - 1 < 1e-4  # plateau above capacity
 
 
+def test_complete5_damaged_constructive_vs_realized_distance():
+    """Complete5 damaged P5: H-distance 4, prop-only 4, constructive 2."""
+    cd = C.complete5_damaged_constructive_distance()
+    assert cd["world"] == "complete5"
+    assert cd["realized_graph_distance_0_to_4"] == 4
+    assert cd["frozen_register_prop_distance_0_to_4"] == 4
+    assert cd["executable_constructive_distance_0_to_4"] == 2
+    assert cd["executable_constructive_witness_word"] == ["install:3", "prop:3:4"]
+    assert cd["frozen_register_witness_word"] == [
+        "prop:0:1", "prop:4:2", "prop:7:3", "prop:9:4"]
+    assert cd["equality_with_realized_graph_distance_requires_frozen_registers"] is True
+    assert cd["realized_edges"] == [[0, 1], [1, 2], [2, 3], [3, 4]]
+    n, edges = C.world_specs5()["complete5"]
+    w = C.EndogenousWorld("complete5", n, edges)
+    # reachable from the one-seed initial state via formation + damage
+    st = (1, 0)
+    for ev in cd["reachable_from_initial_witness"]:
+        st = w.apply(st, ev)
+        assert st is not None
+    live_expected = sum((1 << i) for i, b in enumerate(cd["damaged_state_live_bits"]) if b)
+    assert st == (live_expected, cd["damaged_state_register_mask"])
+    assert live_expected == 1  # only site 0 live
+    # constructive witness installs first, then propagates
+    assert w.apply(st, "prop:3:4") is None
+    st2 = w.apply(st, "install:3")
+    assert st2 is not None
+    st3 = w.apply(st2, "prop:3:4")
+    assert st3 is not None and ((st3[0] >> 4) & 1) == 1
+
+
+def test_reset_recovery_exact_vs_predicate_five_site_cycle():
+    """Five-site cycle: ten live bits, exact restoration 10, O recovery 9."""
+    n, edges = C.world_specs5()["cycle5"]
+    w = C.EndogenousWorld("cycle5", n, edges)
+    full_edges = C.norm_edges(n, [(i, (i + 1) % n) for i in range(n)])
+    tree_edges = C.norm_edges(n, [(0, 1), (1, 2), (2, 3), (3, 4)])
+    full_target = (w.full_live, w.reg_mask(full_edges))
+    tree_target = (w.full_live, w.reg_mask(tree_edges))
+    full = C.reset_recovery_report(w, full_target)
+    tree = C.reset_recovery_report(w, tree_target)
+    # full five-site cycle (e=5): exact restoration n+e=10; predicate recovery 9
+    assert full["n_initially_live_bits"] == 10
+    assert full["target_register_count"] == 5
+    assert full["exact_restoration_lower_bound"] == 10
+    assert full["predicate_recovery_lower_bound"] == 9
+    assert full["exact_restoration_writes"] == 10
+    assert full["predicate_recovery_writes"] == 9
+    assert full["exact_restoration_matches_lower_bound"] is True
+    assert full["predicate_recovery_matches_lower_bound"] is True
+    # spanning tree (e=n-1): the two coincide at 2n-1=9
+    assert tree["n_initially_live_bits"] == 9
+    assert tree["exact_restoration_lower_bound"] == 9
+    assert tree["predicate_recovery_lower_bound"] == 9
+    assert tree["exact_restoration_writes"] == 9
+    assert tree["predicate_recovery_writes"] == 9
+
+    def replay(target, actions):
+        st = target
+        for act in actions:
+            if act.startswith("reset:signal:"):
+                i = int(act.split(":")[2])
+                assert (st[0] >> i) & 1
+                st = (st[0] & ~(1 << i), st[1])
+                assert st[0] != 0  # maintain a live signal enabler
+            elif act.startswith("reset:register:"):
+                i = int(act.split(":")[2])
+                assert (st[1] >> i) & 1
+                st = (st[0], st[1] & ~(1 << i))
+            else:
+                nxt = w.apply(st, act)
+                assert nxt is not None
+                st = nxt
+        return st
+
+    expected_resets = ({f"reset:signal:{i}" for i in range(n)}
+                       | {f"reset:register:{i}" for i in range(w.r)})
+    for kind, goal in (("exact_restoration", lambda s: s == full_target),
+                       ("predicate_recovery", w.is_goal)):
+        acts = full[f"{kind}_witness_actions"]
+        st_end = replay(full_target, acts)
+        assert goal(st_end)
+        assert sum(1 for a in acts if not a.startswith("reset:")) == full[f"{kind}_writes"]
+        assert {a for a in acts if a.startswith("reset:")} == expected_resets
+        if kind == "predicate_recovery":
+            # O holds at the end but the five-register cycle state is not restored
+            assert st_end != full_target
+            assert bin(st_end[1]).count("1") == 4  # one spanning-tree register short
+
+
 def test_results_and_verification_consistency():
     rpath = os.path.join(HERE, "data", "results.json")
     vpath = os.path.join(HERE, "data", "verification.json")
@@ -428,3 +517,27 @@ def test_results_and_verification_consistency():
     assert ex["M_20_wagner_e12"]["penultimate_drift_positive"] is False
     assert ex["more_registers_lowers_tolerable_p"] is True
     assert R["headline"]["maintenance_identity"]["n8_minimum_writes_per_cycle"] == 15
+    mi = R["headline"]["maintenance_identity"]
+    assert mi["cycle5_initially_live_bits"] == 10
+    assert mi["cycle5_exact_restoration_writes"] == 10
+    assert mi["cycle5_predicate_recovery_writes"] == 9
+    assert mi["cycle5_exact_restoration_lower_bound"] == 10
+    assert mi["cycle5_predicate_recovery_lower_bound"] == 9
+    cd = R["constructive_distance_vs_realized_distance"]
+    assert cd["realized_graph_distance_0_to_4"] == 4
+    assert cd["frozen_register_prop_distance_0_to_4"] == 4
+    assert cd["executable_constructive_distance_0_to_4"] == 2
+    assert cd["executable_constructive_witness_word"] == ["install:3", "prop:3:4"]
+    assert cd["equality_with_realized_graph_distance_requires_frozen_registers"] is True
+    rc = R["reset_recovery_costs"]["cycle5_full_cycle_realization"]
+    assert rc["n_initially_live_bits"] == 10
+    assert rc["exact_restoration_writes"] == 10
+    assert rc["predicate_recovery_writes"] == 9
+    rc_tree = R["reset_recovery_costs"]["cycle5_spanning_tree_realization"]
+    assert rc_tree["exact_restoration_writes"] == 9
+    assert rc_tree["predicate_recovery_writes"] == 9
+    cdb = R["headline"]["constructive_distance_brief"]
+    assert cdb["realized_graph_distance_0_to_4"] == 4
+    assert cdb["frozen_register_prop_distance_0_to_4"] == 4
+    assert cdb["executable_constructive_distance_0_to_4"] == 2
+    assert cdb["executable_constructive_witness_word"] == ["install:3", "prop:3:4"]

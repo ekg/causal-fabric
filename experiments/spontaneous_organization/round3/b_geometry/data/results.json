@@ -241,6 +241,111 @@
       "witness_kappa": 3
     }
   },
+  "constructive_distance_vs_realized_distance": {
+    "damage_word_from_goal": [
+      "break:3",
+      "kill:1",
+      "kill:2",
+      "kill:3",
+      "kill:4"
+    ],
+    "damaged_state_live_bits": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "damaged_state_register_mask": 657,
+    "equality_with_realized_graph_distance_requires_frozen_registers": true,
+    "executable_constructive_distance_0_to_4": 2,
+    "executable_constructive_witness_word": [
+      "install:3",
+      "prop:3:4"
+    ],
+    "formation_events_from_one_seed": 9,
+    "formation_witness_word": [
+      "install:0",
+      "install:3",
+      "prop:0:1",
+      "install:4",
+      "prop:3:4",
+      "install:9",
+      "prop:4:2",
+      "install:7",
+      "prop:7:3"
+    ],
+    "frozen_register_prop_distance_0_to_4": 4,
+    "frozen_register_witness_word": [
+      "prop:0:1",
+      "prop:4:2",
+      "prop:7:3",
+      "prop:9:4"
+    ],
+    "m_supplied_edges": 10,
+    "n": 5,
+    "note": "Reachable damaged complete5 realization (five-register cycle A with register 3 / edge (0,4) broken, sites 1..4 damaged dead, only site 0 live). Realized graph H(s) is the path 0-1-2-3-4; d_H(0,4)=4 and prop-only (frozen-register) distance is 4, but executable constructive distance is 2 via install:3, prop:3:4. Effective distance equals realized graph distance only under frozen registers (prop-only; no installs).",
+    "reachable_from_initial": true,
+    "reachable_from_initial_witness": [
+      "install:0",
+      "install:3",
+      "prop:0:1",
+      "install:4",
+      "prop:3:4",
+      "install:9",
+      "prop:4:2",
+      "install:7",
+      "prop:7:3",
+      "break:3",
+      "kill:1",
+      "kill:2",
+      "kill:3",
+      "kill:4"
+    ],
+    "realized_edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "realized_graph_distance_0_to_4": 4,
+    "source_goal_edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "source_goal_realization": "writable_damage_break_counterexample.networks.edge34_on_cycle",
+    "world": "complete5"
+  },
   "endogenous5": {
     "complete5": {
       "break_all_tree_registers_cost": 4,
@@ -289,7 +394,10 @@
         }
       },
       "m_edges": 10,
-      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; count is for EXACT restoration of the canonical spanning-tree goal state (e=n-1), where exact restoration and predicate recovery coincide at 2n-1; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_scope": "e=n-1 spanning tree: exact restoration and predicate recovery coincide at 2n-1; for e>n-1 exact restoration is n+e while predicate recovery is 2n-1 (five-site cycle 9 vs 10; see reset_recovery_costs)",
+      "maintenance_exact_restoration_writes": 9,
+      "maintenance_predicate_recovery_writes": 9,
       "maintenance_writes_full_reset_cycle": 9,
       "min_formation_cost": 8,
       "n": 5,
@@ -371,7 +479,10 @@
         }
       },
       "m_edges": 5,
-      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; count is for EXACT restoration of the canonical spanning-tree goal state (e=n-1), where exact restoration and predicate recovery coincide at 2n-1; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_scope": "e=n-1 spanning tree: exact restoration and predicate recovery coincide at 2n-1; for e>n-1 exact restoration is n+e while predicate recovery is 2n-1 (five-site cycle 9 vs 10; see reset_recovery_costs)",
+      "maintenance_exact_restoration_writes": 9,
+      "maintenance_predicate_recovery_writes": 9,
       "maintenance_writes_full_reset_cycle": 9,
       "min_formation_cost": 8,
       "n": 5,
@@ -449,7 +560,10 @@
         }
       },
       "m_edges": 4,
-      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; count is for EXACT restoration of the canonical spanning-tree goal state (e=n-1), where exact restoration and predicate recovery coincide at 2n-1; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_scope": "e=n-1 spanning tree: exact restoration and predicate recovery coincide at 2n-1; for e>n-1 exact restoration is n+e while predicate recovery is 2n-1 (five-site cycle 9 vs 10; see reset_recovery_costs)",
+      "maintenance_exact_restoration_writes": 9,
+      "maintenance_predicate_recovery_writes": 9,
       "maintenance_writes_full_reset_cycle": 9,
       "min_formation_cost": 8,
       "n": 5,
@@ -527,7 +641,10 @@
         }
       },
       "m_edges": 4,
-      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; count is for EXACT restoration of the canonical spanning-tree goal state (e=n-1), where exact restoration and predicate recovery coincide at 2n-1; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_scope": "e=n-1 spanning tree: exact restoration and predicate recovery coincide at 2n-1; for e>n-1 exact restoration is n+e while predicate recovery is 2n-1 (five-site cycle 9 vs 10; see reset_recovery_costs)",
+      "maintenance_exact_restoration_writes": 9,
+      "maintenance_predicate_recovery_writes": 9,
       "maintenance_writes_full_reset_cycle": 9,
       "min_formation_cost": 8,
       "n": 5,
@@ -617,7 +734,10 @@
         }
       },
       "m_edges": 9,
-      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; count is for EXACT restoration of the canonical spanning-tree goal state (e=n-1), where exact restoration and predicate recovery coincide at 2n-1; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_scope": "e=n-1 spanning tree: exact restoration and predicate recovery coincide at 2n-1; for e>n-1 exact restoration is n+e while predicate recovery is 2n-1 (five-site cycle 9 vs 10; see reset_recovery_costs)",
+      "maintenance_exact_restoration_writes": 11,
+      "maintenance_predicate_recovery_writes": 11,
       "maintenance_writes_full_reset_cycle": 11,
       "min_formation_cost": 10,
       "n": 6,
@@ -707,7 +827,10 @@
         }
       },
       "m_edges": 6,
-      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; count is for EXACT restoration of the canonical spanning-tree goal state (e=n-1), where exact restoration and predicate recovery coincide at 2n-1; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_scope": "e=n-1 spanning tree: exact restoration and predicate recovery coincide at 2n-1; for e>n-1 exact restoration is n+e while predicate recovery is 2n-1 (five-site cycle 9 vs 10; see reset_recovery_costs)",
+      "maintenance_exact_restoration_writes": 11,
+      "maintenance_predicate_recovery_writes": 11,
       "maintenance_writes_full_reset_cycle": 11,
       "min_formation_cost": 10,
       "n": 6,
@@ -797,7 +920,10 @@
         }
       },
       "m_edges": 7,
-      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; count is for EXACT restoration of the canonical spanning-tree goal state (e=n-1), where exact restoration and predicate recovery coincide at 2n-1; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_scope": "e=n-1 spanning tree: exact restoration and predicate recovery coincide at 2n-1; for e>n-1 exact restoration is n+e while predicate recovery is 2n-1 (five-site cycle 9 vs 10; see reset_recovery_costs)",
+      "maintenance_exact_restoration_writes": 11,
+      "maintenance_predicate_recovery_writes": 11,
       "maintenance_writes_full_reset_cycle": 11,
       "min_formation_cost": 10,
       "n": 6,
@@ -883,7 +1009,10 @@
         }
       },
       "m_edges": 5,
-      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; count is for EXACT restoration of the canonical spanning-tree goal state (e=n-1), where exact restoration and predicate recovery coincide at 2n-1; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_scope": "e=n-1 spanning tree: exact restoration and predicate recovery coincide at 2n-1; for e>n-1 exact restoration is n+e while predicate recovery is 2n-1 (five-site cycle 9 vs 10; see reset_recovery_costs)",
+      "maintenance_exact_restoration_writes": 11,
+      "maintenance_predicate_recovery_writes": 11,
       "maintenance_writes_full_reset_cycle": 11,
       "min_formation_cost": 10,
       "n": 6,
@@ -969,7 +1098,10 @@
         }
       },
       "m_edges": 5,
-      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_assumption": "interleaved single-site reset/repair with a live enabler remaining; count is for EXACT restoration of the canonical spanning-tree goal state (e=n-1), where exact restoration and predicate recovery coincide at 2n-1; simultaneous reset of all live bits disables every constructive event (kill all unreachable)",
+      "maintenance_cycle_scope": "e=n-1 spanning tree: exact restoration and predicate recovery coincide at 2n-1; for e>n-1 exact restoration is n+e while predicate recovery is 2n-1 (five-site cycle 9 vs 10; see reset_recovery_costs)",
+      "maintenance_exact_restoration_writes": 11,
+      "maintenance_predicate_recovery_writes": 11,
       "maintenance_writes_full_reset_cycle": 11,
       "min_formation_cost": 10,
       "n": 6,
@@ -1008,6 +1140,18 @@
     }
   },
   "headline": {
+    "constructive_distance_brief": {
+      "equality_with_realized_graph_distance_requires_frozen_registers": true,
+      "executable_constructive_distance_0_to_4": 2,
+      "executable_constructive_witness_word": [
+        "install:3",
+        "prop:3:4"
+      ],
+      "frozen_register_prop_distance_0_to_4": 4,
+      "realized_graph_distance_0_to_4": 4,
+      "scope": "reachable damaged complete5 path realization; effective distance is executable-event distance and equals H(s) distance only with registers frozen (prop-only)",
+      "world": "complete5"
+    },
     "diameter_register_frontier_brief": {
       "complete8": {
         "diameter_at_tree_budget": 2,
@@ -1182,9 +1326,14 @@
       ]
     },
     "maintenance_identity": {
+      "cycle5_exact_restoration_lower_bound": 10,
+      "cycle5_exact_restoration_writes": 10,
+      "cycle5_initially_live_bits": 10,
+      "cycle5_predicate_recovery_lower_bound": 9,
+      "cycle5_predicate_recovery_writes": 9,
       "n6_minimum_writes_per_cycle": 11,
       "n8_minimum_writes_per_cycle": 15,
-      "statement": "writes per interleaved full-reset maintenance cycle (each live bit reset individually with a live enabler remaining) = n + e where e is the number of realized link registers; minimum e = n-1 (spanning tree), so minimum = 2n-1, attained in every connected supplied world. Simultaneous reset of all live bits leaves no live enabler and is the absorbing loss class."
+      "statement": "Under interleaved single-bit resets with at least one live signal enabler remaining: exact restoration of a goal state with e realized registers costs exactly n + e constructive writes (each of the n signal sites and e realized registers rewritten after its last reset); minimum e = n-1 gives 2n-1 (15 at n=8), attained in every connected world. Recovery to the organization predicate O instead has lower bound n + (n-1) = 2n-1 regardless of e >= n-1 and can be strictly cheaper than exact restoration: on the five-site cycle (n=e=5, ten initially live bits) exact search gives 10 writes for exact restoration and 9 for O recovery (5 signal propagations + 4 register reinstalls). Exact restoration and predicate recovery coincide at e = n-1 (spanning tree). Simultaneous reset of all live bits leaves no live enabler and is the absorbing loss class."
     },
     "writable_damage_boundary": {
       "canonical_tree_single_tree_break_costs": {
@@ -1778,49 +1927,62 @@
     },
     "same_realized_path_different_supplied": {
       "complete8": {
+        "maintenance_exact_restoration_writes_per_cycle": 15,
         "maintenance_writes_per_cycle": 15,
         "realized_path_diameter": 7,
+        "realized_path_diameter_scope": "frozen-register realized-subgraph (prop-only) diameter",
         "realized_registers": 7,
         "supplied_diameter": 1,
         "supplied_kappa": 7
       },
       "cube_Q3": {
+        "maintenance_exact_restoration_writes_per_cycle": 15,
         "maintenance_writes_per_cycle": 15,
         "realized_path_diameter": 7,
+        "realized_path_diameter_scope": "frozen-register realized-subgraph (prop-only) diameter",
         "realized_registers": 7,
         "supplied_diameter": 3,
         "supplied_kappa": 3
       },
       "cycle8": {
+        "maintenance_exact_restoration_writes_per_cycle": 15,
         "maintenance_writes_per_cycle": 15,
         "realized_path_diameter": 7,
+        "realized_path_diameter_scope": "frozen-register realized-subgraph (prop-only) diameter",
         "realized_registers": 7,
         "supplied_diameter": 4,
         "supplied_kappa": 2
       },
       "grid2x4": {
+        "maintenance_exact_restoration_writes_per_cycle": 15,
         "maintenance_writes_per_cycle": 15,
         "realized_path_diameter": 7,
+        "realized_path_diameter_scope": "frozen-register realized-subgraph (prop-only) diameter",
         "realized_registers": 7,
         "supplied_diameter": 4,
         "supplied_kappa": 2
       },
       "path8": {
+        "maintenance_exact_restoration_writes_per_cycle": 15,
         "maintenance_writes_per_cycle": 15,
         "realized_path_diameter": 7,
+        "realized_path_diameter_scope": "frozen-register realized-subgraph (prop-only) diameter",
         "realized_registers": 7,
         "supplied_diameter": 7,
         "supplied_kappa": 1
       },
       "wagner_M8": {
+        "maintenance_exact_restoration_writes_per_cycle": 15,
         "maintenance_writes_per_cycle": 15,
         "realized_path_diameter": 7,
+        "realized_path_diameter_scope": "frozen-register realized-subgraph (prop-only) diameter",
         "realized_registers": 7,
         "supplied_diameter": 2,
         "supplied_kappa": 3
       }
     },
     "same_supplied_different_realized": {
+      "diameter_scope": "frozen-register realized-subgraph (prop-only) diameter; executable constructive distance can be smaller (N-B6-10)",
       "realized_8_registers_diameter": 4,
       "realized_tree_registers_7_diameter": 5,
       "supplied_diameter": 4,
@@ -1970,6 +2132,189 @@
     "no_clock": true,
     "no_physical_claim": true,
     "note": "Graphs are declared potential adjacency specializations. 'Geometry' means declared graph structure or realized register structure only; no metric, dimension, curvature, quantum, gravity, agency or evolutionary-selection claim is made."
+  },
+  "reset_recovery_costs": {
+    "cycle5_full_cycle_realization": {
+      "exact_restoration_lower_bound": 10,
+      "exact_restoration_matches_lower_bound": true,
+      "exact_restoration_witness_actions": [
+        "reset:signal:4",
+        "reset:signal:0",
+        "reset:register:4",
+        "reset:register:3",
+        "reset:register:2",
+        "reset:register:1",
+        "install:4",
+        "reset:signal:3",
+        "install:3",
+        "reset:signal:2",
+        "prop:0:0",
+        "reset:register:0",
+        "install:2",
+        "reset:signal:1",
+        "install:0",
+        "install:1",
+        "prop:0:1",
+        "prop:2:2",
+        "prop:3:3",
+        "prop:1:4"
+      ],
+      "exact_restoration_writes": 10,
+      "m_supplied_edges": 5,
+      "n": 5,
+      "n_initially_live_bits": 10,
+      "n_states_explored_exact": 58806,
+      "n_states_explored_predicate": 58806,
+      "note": "five-site cycle (n=e=5, ten initially live bits): resetting all ten live bits permits recovery to the organization predicate O in 9 writes, not 10; exact restoration of the same five-register cycle state costs 10 writes. The n+e maintenance identity is an exact-restoration identity; predicate recovery has lower bound n+(n-1)=2n-1.",
+      "predicate_recovery_lower_bound": 9,
+      "predicate_recovery_matches_lower_bound": true,
+      "predicate_recovery_witness_actions": [
+        "reset:signal:4",
+        "reset:signal:3",
+        "reset:signal:0",
+        "reset:register:4",
+        "reset:register:3",
+        "reset:register:2",
+        "reset:register:1",
+        "install:3",
+        "reset:signal:2",
+        "prop:0:0",
+        "reset:register:0",
+        "install:2",
+        "reset:signal:1",
+        "install:0",
+        "install:1",
+        "prop:0:1",
+        "prop:2:2",
+        "prop:3:3",
+        "prop:1:4"
+      ],
+      "predicate_recovery_writes": 9,
+      "reset_semantics": "adversary resets each target-live bit at least once one bit at a time (cost 0) interleaved with constructive writes (cost 1), keeping at least one live signal enabler; repeated resets of a bit are omitted because they cannot reduce the write count",
+      "target_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "target_goal_satisfied": true,
+      "target_live_bits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "target_register_count": 5,
+      "target_register_mask": 31,
+      "world": "cycle5"
+    },
+    "cycle5_spanning_tree_realization": {
+      "exact_restoration_lower_bound": 9,
+      "exact_restoration_matches_lower_bound": true,
+      "exact_restoration_witness_actions": [
+        "reset:signal:4",
+        "reset:signal:0",
+        "reset:register:4",
+        "reset:register:3",
+        "reset:register:2",
+        "install:4",
+        "reset:signal:3",
+        "install:3",
+        "reset:signal:2",
+        "prop:0:0",
+        "reset:register:0",
+        "install:2",
+        "reset:signal:1",
+        "install:0",
+        "prop:0:1",
+        "prop:2:2",
+        "prop:3:3",
+        "prop:4:4"
+      ],
+      "exact_restoration_writes": 9,
+      "m_supplied_edges": 5,
+      "n": 5,
+      "n_initially_live_bits": 9,
+      "n_states_explored_exact": 39204,
+      "n_states_explored_predicate": 39204,
+      "note": "spanning-tree realization (e=n-1=4, nine initially live bits): exact restoration and predicate recovery coincide at 2n-1=9 writes.",
+      "predicate_recovery_lower_bound": 9,
+      "predicate_recovery_matches_lower_bound": true,
+      "predicate_recovery_witness_actions": [
+        "reset:signal:4",
+        "reset:signal:3",
+        "reset:signal:0",
+        "reset:register:4",
+        "reset:register:3",
+        "reset:register:2",
+        "install:3",
+        "reset:signal:2",
+        "prop:0:0",
+        "reset:register:0",
+        "install:2",
+        "reset:signal:1",
+        "install:0",
+        "install:1",
+        "prop:0:1",
+        "prop:2:2",
+        "prop:3:3",
+        "prop:1:4"
+      ],
+      "predicate_recovery_writes": 9,
+      "reset_semantics": "adversary resets each target-live bit at least once one bit at a time (cost 0) interleaved with constructive writes (cost 1), keeping at least one live signal enabler; repeated resets of a bit are omitted because they cannot reduce the write count",
+      "target_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "target_goal_satisfied": true,
+      "target_live_bits": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "target_register_count": 4,
+      "target_register_mask": 29,
+      "world": "cycle5"
+    },
+    "definitions": {
+      "exact_restoration": "final state equals s; lower bound n+e (all n signal bits and e realized registers rewritten after their last reset)",
+      "predicate_recovery": "final state satisfies O = all n signal sites live and realized register graph connected; lower bound n+(n-1)=2n-1 when all e>=n-1 realized registers are reset",
+      "reset_cycle": "starting from a goal state s, the adversary resets every bit that is live in s at least once, one live bit at a time (cost 0), interleaved with constructive install/prop writes (cost 1); a reset leaving no live signal enabler is disallowed; repeated resets of a bit are omitted because they cannot reduce the write count",
+      "search": "exact Dijkstra over (live, register, reset_mask) states; writes are the cost"
+    }
   },
   "stochastic": {
     "capacity_threshold": {

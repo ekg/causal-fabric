@@ -13,10 +13,10 @@ rationals.
 
 | file | role |
 |---|---|
-| `b6_core.py` | graph constructors and exact invariants; spanning trees; realized-subgraph diameter/register frontier; k-vertex-connectivity register minima; endogenous one-site-write link-register world (exact BFS + monotone-DP repair table); complete5 same-cost break-repair counterexample; direct/relay observation worlds with exact product-BFS trace equivalence and executable propagation distance; exact rational maintenance chain and linear solver |
-| `b6_study.py` | runs S1–S5 and writes `data/results.json` |
-| `verify_b6.py` | independent recomputation (own BFS/Bareiss determinant/subgraph enumeration/tuple-state endogenous and counterexample BFS/own product BFS/own 0-1 BFS executable propagation/own Fraction solve with residual assertions) and 18 tamper probes; writes `data/verification.json` |
-| `test_b6.py` | 13 pytest contract tests |
+| `b6_core.py` | graph constructors and exact invariants; spanning trees; realized-subgraph diameter/register frontier; k-vertex-connectivity register minima; endogenous one-site-write link-register world (exact BFS + monotone-DP repair table); complete5 same-cost break-repair counterexample; executable constructive-distance BFS and the complete5 damaged P5 example; exact interleaved reset-recovery Dijkstra (exact restoration vs organization-predicate recovery); direct/relay observation worlds with exact product-BFS trace equivalence and executable propagation distance; exact rational maintenance chain and linear solver |
+| `b6_study.py` | runs S1–S6 and writes `data/results.json` |
+| `verify_b6.py` | independent recomputation (own BFS/Bareiss determinant/subgraph enumeration/tuple-state endogenous and counterexample BFS/own product BFS/own 0-1 BFS executable propagation/own tuple-state constructive-distance and reset-recovery Dijkstra/own Fraction solve with residual assertions) and 27 tamper probes; writes `data/verification.json` |
+| `test_b6.py` | 15 pytest contract tests |
 | `data/results.json` | exact results |
 | `data/verification.json` | verifier output |
 
@@ -35,11 +35,30 @@ python3 -m pytest -q test_b6.py
   `2(n-1)` one-site writes in every connected supplied world; the number of
   optimal goal states equals the number of spanning trees `tau(G)` (exact BFS:
   n=5/6 worlds; e.g. path6 1, cycle6 6, grid2x3 15, K3,3 81, complete5 125).
-- **Maintenance identity.** With a register per supplied edge, a full-reset
-  maintenance cycle costs exactly `n + e` writes for a realized graph of `e`
-  registers; minimum `e = n-1` gives `2n-1` writes (15 at n=8), attained in
-  every connected world. This full-reset count is idle in shape (diameter,
-  degree, boundary); single-register-break repair is not (next bullet).
+- **Maintenance identity (exact restoration vs predicate recovery).** With a
+  register per supplied edge and interleaved single-bit resets leaving a live
+  signal enabler, **exact restoration** of a goal state with `e` realized
+  registers costs exactly `n + e` writes (every one of the `n` signals and `e`
+  registers rewritten after its last reset); minimum `e = n-1` gives `2n-1`
+  writes (15 at n=8), attained in every connected world. **Recovery to the
+  organization predicate `O`** instead has lower bound `n + (n-1) = 2n-1`
+  regardless of `e >= n-1` and can be strictly cheaper than exact restoration:
+  on the five-site cycle (`n=e=5`, ten initially live bits) exact search gives
+  **10** writes for exact restoration but **9** for `O` recovery (5 signal
+  propagations + 4 register reinstalls). The two coincide at `e=n-1` (spanning
+  tree). Exact-restoration full-reset count is idle in shape (diameter, degree,
+  boundary); single-register-break repair is not (next bullet).
+- **Effective/constructive vs realized distance (frozen-register condition).**
+  Effective distance is the executable constructive-event distance (minimum
+  word of `install` and `prop` events), not the realized graph distance in
+  general; equality with the `H(s)` shortest-path distance requires **frozen
+  registers** (prop-only events, no installs). Counterexample: a reachable
+  damaged complete5 realization (five-register cycle with register 3 / edge
+  (0,4) broken, sites 1–4 dead, only site 0 live) has realized path `P5`, graph
+  distance `d_H(0,4)=4` and prop-only distance 4, but executable constructive
+  distance **2** via `install:3, prop:3:4`. The diameter/register frontier and
+  Hamiltonian-path diameters below are frozen-register realized-subgraph
+  diameters.
 - **Writable-damage boundary and same-cost counterexample.** On a canonical
   spanning-tree realization: single kill = 1, single tree-register break = 1,
   pair kill = 2, break all tree registers = `n-1`; killing all sites is
@@ -50,7 +69,8 @@ python3 -m pytest -q test_b6.py
   edge (3,4) — the edge lies on a cycle in one (non-bridge, `O` still holds)
   and is a bridge in the other (`O` disconnects). Geometry is not universally
   idle under writable damage.
-- **Exact diameter/register frontier (n=8).** Realized subgraphs `H <= G`:
+- **Exact diameter/register frontier (n=8).** Frozen-register realized-subgraph
+  diameters for `H <= G`:
   path8 cannot beat diam 7; cycle8 7->4 costs 8 registers; grid2x4 5->4 costs
   8; cube_Q3 5->4->3 costs 8 then 9; wagner_M8 4->3->2 costs 9 then all 12;
   star8 diam 2 at 7; complete8 diam 2 at 7 and diam 1 only at 28. Bounded-degree
@@ -60,16 +80,19 @@ python3 -m pytest -q test_b6.py
   complete, impossible in path/star; `kappa>=3` costs all 12 in cube/Wagner or
   12 in complete8, impossible in cycle/grid/path/star.
 - **Layer separation.** Same supplied -> different realized (grid2x4 7 vs 8
-  registers, diam 5 vs 4). Same realized P8 (7 registers, 15 writes/cycle) in
-  6 of 7 n=8 worlds (supplied diam 7,4,4,1,3,2; kappa 1,2,2,7,3,3). Direct vs
+  registers, frozen-register diameters 5 vs 4; exact restoration 15 vs 16,
+  predicate recovery 15 in both). Same realized P8 (7 registers, frozen-register
+  diameter 7, 15 exact-restoration writes/cycle = predicate recovery at e=n-1)
+  in 6 of 7 n=8 worlds (supplied diam 7,4,4,1,3,2; kappa 1,2,2,7,3,3). Direct vs
   relay worlds are trace-equivalent for all finite words at reads {0,2} with
   actions {pulse,reset1,toggle} (relation size 6) but need 1 vs 2 registers, 3
   vs 5 raw events per pulse, executable propagation distance 0->2 of 1 vs 2
   (exact 0-1 BFS over link-install and propagation events; potential hop is 1
   vs 2). Reachability and maintenance are computed from the raw transition
   system: direct all-live is unreachable (max reachable live support 3 bits,
-  computed interleaved reset cycle 3 writes); relay all-live is reachable
-  (5 live bits, computed interleaved reset cycle 5 writes). An extra supplied-
+  computed exact-restoration interleaved reset cycle 3 writes); relay all-live
+  is reachable (5 live bits, computed exact-restoration interleaved reset cycle
+  5 writes). An extra supplied-
   but-unwritable link is unobservable (relation 6) and drops potential hop
   0->2 from 2 to 1 while executable propagation stays 2.
 - **Maintenance capacity (exact chain).** Interior drift `D(k)=1-pk-p^k`
@@ -83,5 +106,8 @@ python3 -m pytest -q test_b6.py
 
 All claims are exact only for the declared finite worlds, event family,
 damage models and declared chain. No asymptotic/infinite-site claim, no
-independent blinded discovery claim, no priority claim. Physical/quantum/
-gravity lifts remain conditional and unclaimed.
+independent blinded discovery claim, no priority claim. Effective distance is
+the executable constructive-event distance (realized graph distance only with
+frozen registers); the `n+e` maintenance identity is exact restoration, while
+predicate recovery has lower bound `2n-1` (five-site cycle 9 vs 10).
+Physical/quantum/gravity lifts remain conditional and unclaimed.

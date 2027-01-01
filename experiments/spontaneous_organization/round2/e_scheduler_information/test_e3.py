@@ -228,14 +228,31 @@ def test_zero_site_budget_equal_total_but_asymmetric_viability():
 
 
 def test_selection_sandwich_exact_and_hit_warning():
+    expected_intervals = {
+        "path_growth_L6": (Fraction(1, 64), Fraction(35, 64)),
+        "cycle_growth_L6": (Fraction(1, 512), Fraction(53, 128)),
+        "path_full_L6": (Fraction(1, 250880), Fraction(45, 50176)),
+        "cycle_full_L6": (Fraction(1, 490000), Fraction(353, 245000)),
+        "path_LB1_full_L6": (Fraction(1, 20160), Fraction(31, 6720)),
+        "cycle_LB1_full_L6": (Fraction(1, 20160), Fraction(13, 720)),
+        "path_priority_growth_L6": (Fraction(1, 32), Fraction(7, 32)),
+        "cycle_priority_growth_L6": (Fraction(1, 32), Fraction(7, 16)),
+    }
     for label, row in RESULTS["selection_accounting"].items():
         if row.get("goal_reachable"):
             p = Fraction(row["P_UE_goal"])
             b = Fraction(row["min_goal_branch_product"])
             neff = Fraction(row["N_eff_exact"])
             assert neff == p * b
+            lo = Fraction(1, 1) / b
+            hi = Fraction(row["goal_word_count"], 1) / b
+            assert lo <= p <= hi
             assert Fraction(1) <= neff <= row["goal_word_count"]
+            if label in expected_intervals:
+                assert (lo, hi) == expected_intervals[label]
+                assert expected_intervals[label][0] <= p <= expected_intervals[label][1]
             assert row["sandwich_holds_exact"] is True
+    assert Fraction(1, 64) <= Fraction(7, 32) <= Fraction(35, 64)
     hm = RESULTS["cross_checks"]["hit_mixed_ever_hit_class_counts"]
     assert hm["path_full_L6"] == 16 and hm["cycle_full_L6"] == 37
     assert hm["path_full_L5"] == 0 and hm["cycle_full_L5"] == 0

@@ -58,6 +58,7 @@ Theorem 1 Eq. (2.7)).
 """
 from __future__ import annotations
 
+import math
 from fractions import Fraction
 from typing import Dict, Iterable, List, Sequence, Tuple
 
@@ -553,6 +554,72 @@ def star_suppressed_death_product(N: int, K: int, beta, delta) -> Fraction:
         val = lam * F(N - k)
         prod *= val / (val + 1)
     return prod
+
+
+def star_first_event_extinction(N: int, beta, delta) -> Dict[str, Fraction]:
+    """Exact first-event extinction probabilities from a hub seed vs a leaf seed.
+
+    On ``S_N`` with ``N`` leaves, rates ``beta`` per active-inactive edge and
+    ``delta`` per active site, ``lambda = beta/delta``.  From the hub seed
+    ``(1,0)`` the first event is hub recovery (to the absorbing ``(0,0)``) with
+    probability ``delta/(delta + beta*N) = 1/(1 + lambda*N)``.  From a leaf
+    seed ``(0,1)`` the first event is leaf recovery (to ``(0,0)``) with
+    probability ``delta/(delta + beta) = 1/(1 + lambda)``.  At unit rates
+    ``beta=delta=1`` these are ``1/(N+1)`` and ``1/2``, respectively.
+    """
+    N = int(N)
+    if N < 1:
+        raise ValueError("star needs at least one leaf")
+    b = as_fraction(beta)
+    d = as_fraction(delta)
+    if b <= 0 or d <= 0:
+        raise ValueError("rates must be positive")
+    lam = b / d
+    return {
+        "hub_seed": F(1) / (F(1) + lam * F(N)),
+        "leaf_seed": F(1) / (F(1) + lam),
+    }
+
+
+def star_conditional_leaf_infection_probability(beta, delta, t):
+    """Leaf infection probability at time ``t`` given the hub survives [0,t].
+
+    Conditional on the hub remaining active throughout ``[0,t]``, each leaf is
+    an independent two-state chain with 0->1 rate ``beta`` and 1->0 rate
+    ``delta``.  Starting from all healthy,
+
+        p_t = beta/(beta+delta) * (1 - exp(-(beta+delta)*t)).
+
+    Returns a sympy expression; for rational rates and a symbolic ``t`` this
+    can be simplified exactly (e.g. ``beta=delta=1``, ``t=log(3)`` gives
+    ``4/9``).
+    """
+    b = as_fraction(beta)
+    d = as_fraction(delta)
+    if b <= 0 or d <= 0:
+        raise ValueError("rates must be positive")
+    b_s = sp.Rational(b.numerator, b.denominator)
+    d_s = sp.Rational(d.numerator, d.denominator)
+    return b_s / (b_s + d_s) * (1 - sp.exp(-(b_s + d_s) * t))
+
+
+def binomial_tail_probability(N: int, K: int, p) -> Fraction:
+    """Exact ``P(Bin(N, p) >= K)`` for rational ``p``."""
+    N = int(N)
+    K = int(K)
+    p = as_fraction(p)
+    if N < 0:
+        raise ValueError("N must be nonnegative")
+    if not (F(0) <= p <= F(1)):
+        raise ValueError("p must lie in [0,1]")
+    if K <= 0:
+        return F(1)
+    if K > N:
+        return F(0)
+    return sum(
+        F(math.comb(N, k)) * p**k * (F(1) - p) ** (N - k)
+        for k in range(K, N + 1)
+    )
 
 
 # ---------------------------------------------------------------------------

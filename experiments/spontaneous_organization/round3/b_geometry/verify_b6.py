@@ -16,6 +16,7 @@ import os
 import sys
 from collections import deque
 from fractions import Fraction
+from functools import lru_cache
 from itertools import combinations
 from math import comb
 from typing import Any, Dict, List, Sequence, Tuple
@@ -653,6 +654,234 @@ def ind_break_counterexample(n, edges, chosen_edges, break_edge):
 
 
 # ---------------------------------------------------------------------------
+# Independent endogenous event application, constructive distance and reset BFS
+# ---------------------------------------------------------------------------
+
+def ind_endo_apply(n, edges, state, ev):
+    """Apply one endogenous event (install/prop/kill/break) to a tuple state."""
+    live, reg = state
+    parts = ev.split(":")
+    kind = parts[0]
+    if kind == "install":
+        i = int(parts[1])
+        u, v = edges[i]
+        if not (live[u] or live[v]):
+            return None
+        nr = list(reg)
+        nr[i] = 1
+        return (live, tuple(nr))
+    if kind == "prop":
+        i = int(parts[1])
+        target = int(parts[2])
+        u, v = edges[i]
+        if target not in (u, v):
+            return None
+        other = v if target == u else u
+        if not reg[i] or not live[other]:
+            return None
+        nl = list(live)
+        nl[target] = 1
+        return (tuple(nl), reg)
+    if kind == "kill":
+        v = int(parts[1])
+        nl = list(live)
+        nl[v] = 0
+        return (tuple(nl), reg)
+    if kind == "break":
+        i = int(parts[1])
+        nr = list(reg)
+        nr[i] = 0
+        return (live, tuple(nr))
+    return None
+
+
+def ind_endo_goal(n, edges, state):
+    live, reg = state
+    if any(x != 1 for x in live):
+        return False
+    sub = [edges[i] for i in range(len(edges)) if reg[i]]
+    return ind_connected(n, sub)
+
+
+def ind_replay_actions(n, edges, start_state, actions):
+    """Replay reset/install/prop actions; returns (final_state, error_or_None)."""
+    st = start_state
+    for act in actions:
+        if act.startswith("reset:signal:"):
+            idx = int(act.split(":")[2])
+            if not st[0][idx]:
+                return None, f"reset of dead signal {idx}"
+            nl = list(st[0])
+            nl[idx] = 0
+            if sum(nl) == 0:
+                return None, "reset leaves no live signal enabler"
+            st = (tuple(nl), st[1])
+        elif act.startswith("reset:register:"):
+            idx = int(act.split(":")[2])
+            if not st[1][idx]:
+                return None, f"reset of dead register {idx}"
+            nr = list(st[1])
+            nr[idx] = 0
+            st = (st[0], tuple(nr))
+        else:
+            nxt = ind_endo_apply(n, edges, st, act)
+            if nxt is None:
+                return None, f"invalid event {act}"
+            st = nxt
+    return st, None
+
+
+def ind_reset_covered(start_live, start_reg, actions):
+    covered = set()
+    for act in actions:
+        parts = act.split(":")
+        if parts[0] == "reset" and len(parts) == 3:
+            covered.add((parts[1], int(parts[2])))
+    need = ({("signal", i) for i, v in enumerate(start_live) if v}
+            | {("register", i) for i, v in enumerate(start_reg) if v})
+    return covered, need
+
+
+@lru_cache(maxsize=None)
+def ind_event_distance(n, edges, live, reg, dst, allow_install, allow_prop):
+    """Independent BFS over install/prop events to make site dst live."""
+    if live[dst]:
+        return 0, ()
+    start = (live, reg)
+
+    def nexts(state):
+        out = []
+        lv, rg = state
+        for i, (u, v) in enumerate(edges):
+            if allow_install and (lv[u] or lv[v]) and not rg[i]:
+                nr = list(rg)
+                nr[i] = 1
+                out.append(((lv, tuple(nr)), f"install:{i}"))
+            if allow_prop and rg[i]:
+                if lv[u] and not lv[v]:
+                    nl = list(lv)
+                    nl[v] = 1
+                    out.append(((tuple(nl), rg), f"prop:{i}:{v}"))
+                if lv[v] and not lv[u]:
+                    nl = list(lv)
+                    nl[u] = 1
+                    out.append(((tuple(nl), rg), f"prop:{i}:{u}"))
+        return out
+
+    dist = {start: 0}
+    parent = {}
+    q = deque([start])
+    while q:
+        st = q.popleft()
+        for nxt, ev in nexts(st):
+            if nxt in dist:
+                continue
+            dist[nxt] = dist[st] + 1
+            parent[nxt] = (st, ev)
+            if nxt[0][dst]:
+                word = []
+                cur = nxt
+                while cur != start:
+                    prev, pev = parent[cur]
+                    word.append(pev)
+                    cur = prev
+                return dist[nxt], tuple(reversed(word))
+            q.append(nxt)
+    return None, None
+
+
+@lru_cache(maxsize=None)
+def ind_reset_recovery(n, edges, target_live, target_reg, goal_kind):
+    """Independent Dijkstra for interleaved reset cycles.
+
+    goal_kind = 'exact' (final state == target) or 'predicate' (final in O).
+    Returns (writes, witness_actions, n_states_explored).
+    """
+    r = len(edges)
+    live_bits = ([(0, i) for i in range(n) if target_live[i]]
+                 + [(1, i) for i in range(r) if target_reg[i]])
+    m_live = len(live_bits)
+    full_mask = (1 << m_live) - 1
+    start = (target_live, target_reg, 0)
+    target_state = (target_live, target_reg)
+
+    def goal_ok(state):
+        if goal_kind == "exact":
+            return state == target_state
+        return ind_endo_goal(n, edges, state)
+
+    def nexts(state):
+        out = []
+        lv, rg = state
+        for i, (u, v) in enumerate(edges):
+            if (lv[u] or lv[v]) and not rg[i]:
+                nr = list(rg)
+                nr[i] = 1
+                out.append(((lv, tuple(nr)), f"install:{i}"))
+            if rg[i]:
+                if lv[u] and not lv[v]:
+                    nl = list(lv)
+                    nl[v] = 1
+                    out.append(((tuple(nl), rg), f"prop:{i}:{v}"))
+                if lv[v] and not lv[u]:
+                    nl = list(lv)
+                    nl[u] = 1
+                    out.append(((tuple(nl), rg), f"prop:{i}:{u}"))
+        return out
+
+    import heapq as _hq
+    dist = {start: 0}
+    parent = {}
+    heap = [(0, start)]
+    while heap:
+        d, key = _hq.heappop(heap)
+        if d != dist.get(key):
+            continue
+        lv, rg, rm = key
+        if rm == full_mask and goal_ok((lv, rg)):
+            actions = []
+            cur = key
+            while cur in parent:
+                prev, act = parent[cur]
+                actions.append(act)
+                cur = prev
+            return d, tuple(reversed(actions)), len(dist)
+        if d > m_live:
+            continue
+        for k, (kind, idx) in enumerate(live_bits):
+            if (rm >> k) & 1:
+                continue
+            if kind == 0:
+                if not lv[idx]:
+                    continue
+                nl = list(lv)
+                nl[idx] = 0
+                if sum(nl) == 0:
+                    continue
+                ns = (tuple(nl), rg, rm | (1 << k))
+                label = f"reset:signal:{idx}"
+            else:
+                if not rg[idx]:
+                    continue
+                nr = list(rg)
+                nr[idx] = 0
+                ns = (lv, tuple(nr), rm | (1 << k))
+                label = f"reset:register:{idx}"
+            if d < dist.get(ns, 10 ** 9):
+                dist[ns] = d
+                parent[ns] = (key, label)
+                _hq.heappush(heap, (d, ns))
+        for nxt, ev in nexts((lv, rg)):
+            ns = (nxt[0], nxt[1], rm)
+            nd = d + 1
+            if nd < dist.get(ns, 10 ** 9):
+                dist[ns] = nd
+                parent[ns] = (key, ev)
+                _hq.heappush(heap, (nd, ns))
+    return None, None, len(dist)
+
+
+# ---------------------------------------------------------------------------
 # Independent exact Markov solver
 # ---------------------------------------------------------------------------
 
@@ -1016,6 +1245,159 @@ def run_checks(R: Dict[str, Any]) -> List[Dict[str, Any]]:
         and formation_vals == [9, 9],
         f"repair={sorted(repair_vals_expected)} formation={formation_vals}")
 
+    # ---- constructive vs realized distance (complete5 damaged P5) ----
+    cd = R["constructive_distance_vs_realized_distance"]
+    n5d, edges5d = E["complete5"]
+    edges5t = tuple(edges5d)
+    path_edges = [(0, 1), (1, 2), (2, 3), (3, 4)]
+    path_set = {tuple(sorted(e)) for e in path_edges}
+    path_reg = tuple(1 if tuple(sorted(e)) in path_set else 0 for e in edges5d)
+    source_set = {tuple(sorted(tuple(e))) for e in cd["source_goal_edges"]}
+    source_reg = tuple(1 if tuple(sorted(e)) in source_set else 0 for e in edges5d)
+    source_state = (tuple([1] * 5), source_reg)
+    damaged_state = ((1, 0, 0, 0, 0), path_reg)
+    start_one_seed = ((1, 0, 0, 0, 0), tuple([0] * len(edges5d)))
+    add("constructive_dist:world_and_target",
+        cd["world"] == "complete5" and cd["n"] == 5
+        and cd["m_supplied_edges"] == 10
+        and ind_endo_goal(n5d, edges5t, source_state)
+        and [tuple(sorted(e)) for e in cd["source_goal_edges"]]
+        == sorted(tuple(sorted(e)) for e in [(0, 1), (1, 2), (2, 3), (3, 4), (0, 4)]),
+        str(cd["source_goal_edges"]))
+    form_word = tuple(cd["formation_witness_word"])
+    st_form, err_form = ind_replay_actions(n5d, edges5t, start_one_seed, form_word)
+    add("constructive_dist:formation_witness",
+        st_form == source_state
+        and len(form_word) == cd["formation_events_from_one_seed"] == 9,
+        f"err={err_form} len={len(form_word)}")
+    dmg_word = tuple(cd["damage_word_from_goal"])
+    st_dmg, err_dmg = ind_replay_actions(n5d, edges5t, source_state, dmg_word)
+    add("constructive_dist:damage_witness",
+        st_dmg == damaged_state
+        and cd["damaged_state_live_bits"] == [1, 0, 0, 0, 0]
+        and cd["damaged_state_register_mask"]
+        == sum((1 << i) for i, b in enumerate(path_reg) if b)
+        and [tuple(sorted(e)) for e in cd["realized_edges"]]
+        == [(0, 1), (1, 2), (2, 3), (3, 4)]
+        and cd["reachable_from_initial"] is True,
+        f"err={err_dmg}")
+    st_reach, err_reach = ind_replay_actions(
+        n5d, edges5t, start_one_seed, tuple(cd["reachable_from_initial_witness"]))
+    add("constructive_dist:reachable_from_initial_witness",
+        st_reach == damaged_state, str(err_reach))
+    d_real_ind = ind_dist(5, path_edges, 0)[4]
+    d_prop_ind, w_prop_ind = ind_event_distance(
+        n5d, edges5t, damaged_state[0], damaged_state[1], 4, False, True)
+    d_cons_ind, w_cons_ind = ind_event_distance(
+        n5d, edges5t, damaged_state[0], damaged_state[1], 4, True, True)
+    add("constructive_dist:realized_graph_distance",
+        cd["realized_graph_distance_0_to_4"] == d_real_ind == 4,
+        f"{cd['realized_graph_distance_0_to_4']} vs {d_real_ind}")
+    add("constructive_dist:frozen_register_distance",
+        cd["frozen_register_prop_distance_0_to_4"] == d_prop_ind == 4
+        and w_prop_ind is not None
+        and tuple(cd["frozen_register_witness_word"]) == tuple(w_prop_ind),
+        f"{cd['frozen_register_prop_distance_0_to_4']} vs {d_prop_ind}")
+    add("constructive_dist:constructive_distance",
+        cd["executable_constructive_distance_0_to_4"] == d_cons_ind == 2
+        and cd["executable_constructive_witness_word"] == ["install:3", "prop:3:4"]
+        and w_cons_ind is not None
+        and tuple(cd["executable_constructive_witness_word"]) == tuple(w_cons_ind),
+        f"{cd['executable_constructive_distance_0_to_4']} vs {d_cons_ind}; "
+        f"{cd['executable_constructive_witness_word']} vs {w_cons_ind}")
+    st_cons, err_cons = ind_replay_actions(
+        n5d, edges5t, damaged_state, tuple(cd["executable_constructive_witness_word"]))
+    add("constructive_dist:constructive_witness_replay",
+        st_cons is not None and st_cons[0][4] == 1
+        and len(cd["executable_constructive_witness_word"]) == 2,
+        str(err_cons))
+    add("constructive_dist:frozen_equality_condition",
+        cd["equality_with_realized_graph_distance_requires_frozen_registers"] is True
+        and d_prop_ind == d_real_ind == 4 and d_cons_ind == 2 and d_cons_ind < d_real_ind,
+        f"real={d_real_ind} prop={d_prop_ind} cons={d_cons_ind}")
+
+    # ---- reset recovery: exact restoration vs predicate recovery ----
+    rr = R["reset_recovery_costs"]
+    n5c, edges5c = E["cycle5"]
+    edges5ct = tuple(edges5c)
+    target_live = tuple([1] * 5)
+    reset_cases = (
+        ("cycle5_full_cycle_realization",
+         [(0, 1), (0, 4), (1, 2), (2, 3), (3, 4)], 10, 9, 10),
+        ("cycle5_spanning_tree_realization",
+         [(0, 1), (1, 2), (2, 3), (3, 4)], 9, 9, 9),
+    )
+    for label, tedges, exp_exact, exp_pred, exp_M in reset_cases:
+        rec = rr[label]
+        tset = {tuple(sorted(e)) for e in tedges}
+        treg = tuple(1 if tuple(sorted(e)) in tset else 0 for e in edges5c)
+        tstate = (target_live, treg)
+        add(f"reset_recovery:{label}:target",
+            rec["n"] == 5 and rec["m_supplied_edges"] == 5
+            and rec["target_live_bits"] == [1] * 5
+            and rec["target_register_count"] == len(tedges)
+            and rec["target_goal_satisfied"] is True
+            and [tuple(sorted(e)) for e in rec["target_edges"]]
+            == sorted(tuple(sorted(e)) for e in tedges)
+            and rec["n_initially_live_bits"] == exp_M,
+            f"M={rec['n_initially_live_bits']} vs {exp_M}")
+        add(f"reset_recovery:{label}:bounds",
+            rec["exact_restoration_lower_bound"] == exp_exact
+            and rec["predicate_recovery_lower_bound"] == exp_pred,
+            f"{rec['exact_restoration_lower_bound']}/{rec['predicate_recovery_lower_bound']}")
+        add(f"reset_recovery:{label}:writes",
+            rec["exact_restoration_writes"] == exp_exact
+            and rec["exact_restoration_matches_lower_bound"] is True
+            and rec["predicate_recovery_writes"] == exp_pred
+            and rec["predicate_recovery_matches_lower_bound"] is True,
+            f"{rec['exact_restoration_writes']}/{rec['predicate_recovery_writes']}")
+        ind_exact, _wa, _nse = ind_reset_recovery(
+            n5c, edges5ct, target_live, treg, "exact")
+        ind_pred, _wb, _nsp = ind_reset_recovery(
+            n5c, edges5ct, target_live, treg, "predicate")
+        add(f"reset_recovery:{label}:independent",
+            ind_exact == exp_exact and ind_pred == exp_pred
+            and rec["exact_restoration_writes"] == ind_exact
+            and rec["predicate_recovery_writes"] == ind_pred,
+            f"ind exact={ind_exact} pred={ind_pred}")
+        for kind, goal_kind in (("exact_restoration", "exact"),
+                                ("predicate_recovery", "predicate")):
+            acts = tuple(rec[f"{kind}_witness_actions"])
+            st_end, werr = ind_replay_actions(n5c, edges5ct, tstate, acts)
+            covered, need = ind_reset_covered(target_live, treg, acts)
+            n_constructive = sum(1 for a in acts if not a.startswith("reset:"))
+            if goal_kind == "exact":
+                goal_ok = st_end == tstate
+            else:
+                goal_ok = st_end is not None and ind_endo_goal(n5c, edges5ct, st_end)
+            add(f"reset_recovery:{label}:{kind}:witness",
+                st_end is not None and goal_ok and covered == need
+                and n_constructive == rec[f"{kind}_writes"] and werr is None,
+                f"err={werr} goal={goal_ok} covered={covered == need} "
+                f"writes={n_constructive} vs {rec[f'{kind}_writes']}")
+
+    # ---- headline consistency for the new qualifications ----
+    mi = R["headline"]["maintenance_identity"]
+    add("headline:maintenance_exact_vs_predicate",
+        mi["cycle5_exact_restoration_writes"] == 10
+        and mi["cycle5_predicate_recovery_writes"] == 9
+        and mi["cycle5_initially_live_bits"] == 10
+        and mi["cycle5_exact_restoration_lower_bound"] == 10
+        and mi["cycle5_predicate_recovery_lower_bound"] == 9
+        and mi["n6_minimum_writes_per_cycle"] == 11
+        and mi["n8_minimum_writes_per_cycle"] == 15
+        and "exact restoration" in mi["statement"]
+        and "9" in mi["statement"],
+        str({k: mi[k] for k in mi if k != "statement"}))
+    cdb = R["headline"]["constructive_distance_brief"]
+    add("headline:constructive_distance",
+        cdb["realized_graph_distance_0_to_4"] == 4
+        and cdb["frozen_register_prop_distance_0_to_4"] == 4
+        and cdb["executable_constructive_distance_0_to_4"] == 2
+        and cdb["executable_constructive_witness_word"] == ["install:3", "prop:3:4"]
+        and cdb["equality_with_realized_graph_distance_requires_frozen_registers"] is True,
+        str(cdb))
+
     # ---- stochastic ----
     st = R["stochastic"]
     di = st["drift_identity"]
@@ -1194,6 +1576,25 @@ def tamper_probes(R: Dict[str, Any]) -> List[Dict[str, Any]]:
         r["layer_separation"]["direct_vs_relay"]["direct"]["executable_propagation_distance_0_to_2"] = 2
     def m18(r):
         r["layer_separation"]["supplied_dead_link_unobservable"]["dead_supplied_executable_propagation_distance_0_to_2"] = 1
+    def m19(r):
+        r["constructive_distance_vs_realized_distance"]["realized_graph_distance_0_to_4"] = 2
+    def m20(r):
+        r["constructive_distance_vs_realized_distance"]["executable_constructive_distance_0_to_4"] = 4
+    def m21(r):
+        r["constructive_distance_vs_realized_distance"]["frozen_register_prop_distance_0_to_4"] = 3
+    def m22(r):
+        r["constructive_distance_vs_realized_distance"]["executable_constructive_witness_word"] = ["install:0", "prop:0:4"]
+    def m23(r):
+        r["constructive_distance_vs_realized_distance"]["equality_with_realized_graph_distance_requires_frozen_registers"] = False
+    def m24(r):
+        r["reset_recovery_costs"]["cycle5_full_cycle_realization"]["predicate_recovery_writes"] = 10
+    def m25(r):
+        r["reset_recovery_costs"]["cycle5_full_cycle_realization"]["exact_restoration_writes"] = 9
+    def m26(r):
+        r["reset_recovery_costs"]["cycle5_spanning_tree_realization"]["predicate_recovery_writes"] = 10
+    def m27(r):
+        r["headline"]["maintenance_identity"]["cycle5_predicate_recovery_writes"] = 10
+        r["headline"]["constructive_distance_brief"]["executable_constructive_distance_0_to_4"] = 4
 
     try_probe("star8 diameter 2->3", m1)
     try_probe("grid2x4 frontier e=8 4->9", m2)
@@ -1213,6 +1614,15 @@ def tamper_probes(R: Dict[str, Any]) -> List[Dict[str, Any]]:
     try_probe("break counterexample repair 0->1", m16)
     try_probe("direct executable propagation distance 1->2", m17)
     try_probe("dead supplied executable distance 2->1", m18)
+    try_probe("damaged complete5 realized graph distance 4->2", m19)
+    try_probe("damaged complete5 constructive distance 2->4", m20)
+    try_probe("damaged complete5 frozen prop distance 4->3", m21)
+    try_probe("damaged complete5 constructive witness changed", m22)
+    try_probe("frozen-register equality flag true->false", m23)
+    try_probe("cycle5 predicate recovery 9->10", m24)
+    try_probe("cycle5 exact restoration 10->9", m25)
+    try_probe("cycle5 tree predicate recovery 9->10", m26)
+    try_probe("headline cycle5/constructive distance flipped", m27)
     return probes
 
 
@@ -1243,6 +1653,8 @@ def main() -> int:
             "own product-BFS trace equivalence (vs b6_core observation_equivalence)",
             "own raw-event reachability and single-reset interleaved-cycle BFS for observer worlds",
             "own 0-1 BFS executable propagation distance over link-install and propagation events",
+            "own tuple-state constructive distance BFS and complete5 damaged P5 recomputation",
+            "own tuple-state Dijkstra for interleaved reset cycles (exact restoration vs O recovery)",
             "own exact Fraction Gaussian solve with exact residual assertion and p=1/16 drift checks",
         ],
     }
